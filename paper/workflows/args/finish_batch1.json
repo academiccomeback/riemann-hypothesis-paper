@@ -1,0 +1,360 @@
+{
+ "status": "INCOMPLETE: paused on 2026-11-23. Scope at the pause: batch 1 = Part I (P1_S1 to P1_S5) and Appendix A.1 (A.1.1 to A.1.5); Part 0, Part II and Part III are out. Part I was then put on hold. Tasks marked DRAFT are decided in principle but the exact text to change was not read: do not release them to a writer before section 10 of paper/tex/reviews/editorial_batch1.md is worked off.",
+ "record": "E:/Riemann Hypothesis/paper/tex/reviews/editorial_batch1.md",
+ "macros": [],
+ "macro_proposals_not_for_part_I": {
+  "note": "None of these is needed by the Part I tasks. Items 1 and 2 are additions for Parts II and III (no clash with macros.tex, checked by reading it). Items 3 and 4 are replacements of existing definitions and were NOT compiled.",
+  "additions_later_batches": [
+   "\\newcommand{\\wfl}{w_{\\flat}}",
+   "\\newcommand{\\Xff}{X_{\\flat\\flat}}"
+  ],
+  "replacement_Lean_breakable_at_dots_untested": [
+   "\\makeatletter",
+   "\\def\\Lean@brk#1.#2\\@nil{#1\\ifx\\relax#2\\relax\\else.\\allowbreak\\Lean@brk#2\\@nil\\fi}",
+   "\\renewcommand{\\Lean}[1]{\\par\\noindent\\textsc{Lean.}\\ {\\small\\ttfamily\\raggedright\\Lean@brk#1.\\relax\\@nil\\par}}",
+   "\\makeatother"
+  ],
+  "replacement_Sha_glyph_untested": [
+   "\\DeclareFontFamily{U}{wncy}{}",
+   "\\DeclareFontShape{U}{wncy}{m}{n}{<->wncyr10}{}",
+   "\\DeclareSymbolFont{mcy}{U}{wncy}{m}{n}",
+   "\\DeclareMathSymbol{\\Sha}{\\mathord}{mcy}{\"58}"
+  ]
+ },
+ "files": [
+  {
+   "key": "P1_S1",
+   "tasks": [
+    {
+     "id": "P1_S1-1",
+     "unit": "opening (new, unnumbered)",
+     "kind": "input",
+     "state": "DRAFT",
+     "instruction": "File E:/Riemann Hypothesis/paper/tex/sections/P1_S1.tex. Part I is released without Part 0 and without Parts II to XIV, so the statements of other Parts that the text of Part I refers to are listed once, in an unnumbered opening placed at the top of the file (directly after the \\section line, before the first paragraph). Insert the LaTeX given in the field 'latex' unchanged, then build. Before inserting, settle the four open points of the draft: (1) compare items (i), (ii) with the definition of RH in the definition res:P1.S1.R02 of the same file and use its wording (the Lean statement `RiemannZetaZerosOnLine` is: for all s, zeta(s) = 0, s not of the form -2(n+1) with n a natural number, s != 1 imply Re s = 1/2); (2) for (I2) confirm with `python \"E:/Riemann Hypothesis/analysis/rhq.py\" src Formalism.HC.HostDer --max 90` and `src Formalism.HC.HostRaw --max 60` that (D1) of res:P1.S5.R09 is the field `art_surj` and (D2) the field `art_ch`, and that `Formalism.HC.HostRaw.der` proves `HostDer H` for every raw host H (its signature was read: `theorem HostRaw.der {phi : Frame} (H : HostRaw phi) : HostDer H`); (3) for (I4) read the whole body of `UpperTheory.Comparison₂.core_gm` and confirm that it applies `Deduction.ch_core` with the constant max(eD+eL,0)+3 (seen at line 21 of the declaration) and concludes `Λ.Gm x <= x^(1/2 + (eD+eL+7) eps)`; (4) add to the lead paragraph one sentence explaining the origin marks [F], [C], [R] and the 'Lean' lines if Part I explains them nowhere else. Do not state Theorems C, D, V precisely: their statements need notions of Parts II, III, XIV. New labels: res:P1.S0.I1, res:P1.S0.I2, res:P1.S0.I3, res:P1.S0.I4.",
+     "latex": "\\subsection*{Statements referred to}\nThis document is Part~I of a longer paper. It proves Theorem~A (\\cref{res:P1.S3.R16}~(c)) and\nTheorem~B (\\cref{res:P1.S5.R15}), and the classical reductions of\n\\cref{res:P1.S1.R04,res:P1.S1.R05,res:P1.S1.R06}. It does not prove the Main Theorem.\nThe statements \\textup{(I1)} to \\textup{(I4)} below are proved in other Parts of the paper;\nthey are listed because the text refers to them, and no proof in this Part uses them.\nThe notation is that of \\cref{res:P1.S1.R02} and \\cref{res:P1.S5.R09}.\n\\begin{enumerate}[label=\\textup{(I\\arabic*)},leftmargin=*]\n\\item\\label{res:P1.S0.I1} \\emph{Main Theorem (proved in Part~XIV).} The following five statements hold.\n\\textup{(i)} $\\mathrm{RH}$: if $\\zeta(s)=0$, $s\\notin\\{-2,-4,-6,\\dots\\}$ and $s\\ne1$, then $\\re s=\\tfrac12$.\n\\textup{(ii)} The same statement, as it is written out in the formalization.\n\\textup{(iii)} $\\mathrm{HP}$: for every integer $N\\ge1$, every Dirichlet character $\\chi$ modulo $N$ and\nevery $s\\in\\C$ with $\\re s>\\tfrac12$ and \\textup{(}$\\chi\\ne1$ or $s\\ne1$\\textup{)}, $L(s,\\chi)\\ne0$.\n\\textup{(iv)} $\\mathrm{GRH}$: for every integer $N\\ge1$, every Dirichlet character $\\chi$ modulo $N$ and\nevery $s\\in\\C$ with $0<\\re s<1$ and $L(s,\\chi)=0$, $\\re s=\\tfrac12$.\n\\textup{(v)} $\\mathrm{GRH}_{\\mathrm{prim}}$: the same for primitive $\\chi$.\n\\Lean{riemannHypothesis, riemannZeta\\_eq\\_zero\\_re, LFunction\\_ne\\_zero\\_of\\_half\\_lt\\_re,\nLFunction\\_eq\\_zero\\_re, LFunction\\_eq\\_zero\\_re\\_of\\_isPrimitive}\n\\item\\label{res:P1.S0.I2} \\emph{Derived facts of raw hosts (proved in Part~II).} Every raw host\n\\textup{(}\\cref{res:P1.S5.R09}~\\textup{(c))} satisfies \\textup{(D1)} and \\textup{(D2)}.\n\\Lean{Formalism.HC.HostRaw.der, Formalism.HC.HostDer}\n\\item\\label{res:P1.S0.I3} \\emph{The final assembly (Part~XIV; described, not stated).} The proof of\nstatement~\\textup{(iii)} for primitive characters applies \\cref{res:P1.S3.R17} to the detector of a\nprimitive character $\\psi$. The upper bound for the detector is supplied by Theorem~B, and the\nhypotheses of Theorem~B are supplied by three theorems of later Parts: hosts exist on windows of\nratio $\\tfrac32$ (Theorem~C, Part~II), tied families exist and satisfy the gap bound (Theorem~D,\nParts~III to~XIV), and a bound on windows for sums of lengths of Tate--Shafarevich groups\n(Theorem~V, Part~XII). Their statements use notions that are not defined in this Part.\n\\Lean{UpperTheory.Top.zeroFreeAll\\_of\\_topG, Formalism.HC.zeroFreeOn\\_of\\_tiedWin\\_cyc}\n\\item\\label{res:P1.S0.I4} \\emph{The detector bound at tied scales (Part~XIV; described, not stated).}\nIn the formalization the gap bound \\textup{(3)} of \\cref{res:P1.S5.R15} is derived from a record of\ninequalities attached to a host, with exponents $e_D$, $e_L$, and Theorem~B is then applied with\n$c=\\max(e_D+e_L,0)+3$; the result is $\\Gdet(x)\\le x^{1/2+(e_D+e_L+7)\\eps}$ for all large $x$.\n\\Lean{UpperTheory.Comparison\\textsubscript{2}.core\\_gm, Deduction.ch\\_core}\n\\end{enumerate}\n"
+    },
+    {
+     "id": "P1_S1-2",
+     "unit": "section opening and text after P1.S1.R02",
+     "kind": "crossref",
+     "state": "READY (old strings verified in the file on 2026-11-23); requires task P1_S1-1",
+     "instruction": "File E:/Riemann Hypothesis/paper/tex/sections/P1_S1.tex. Replace five passages exactly, so that no reference to Part 0 or Part XIV remains. (a) `This section reduces the theorems stated in the Introduction to a single statement about primitive characters.` -> `This section reduces the statements of the Main Theorem (\\cref{res:P1.S0.I1}) to a single statement about primitive characters.` (b) `which is the Main Theorem (\\cref{res:P0.S1.R01})` -> `which is statement~(iii) of the Main Theorem (\\cref{res:P1.S0.I1})`. (c) `The results are used in the corollary of the Introduction (\\cref{res:P0.S1.R02}) and in the final section of Part XIV (\\cref{res:P14.S8.R02,res:P14.S8.R03a});` -> `The results are used, in Part~XIV of the paper, to pass from $\\mathrm{HP}_{\\mathrm{prim}}$ to the five statements of the Main Theorem (\\cref{res:P1.S0.I1});`. (d) in the sentence beginning `In the numbering of the five statements of the main theorem`, `(\\cref{res:P14.S8.R03a})` -> `(\\cref{res:P1.S0.I1})`. (e) `The statements above exclude that point, as required by the general conventions (\\cref{res:P0.S2.R01}).` -> `The statements above exclude that point: in this paper a statement ``$L(s,\\chi)\\ne0$'' never includes the point $s=1$ for a principal character $\\chi$.` Afterwards the file must contain no label beginning res:P0. or res:P14. Build with `python build_section.py sections/P1_S1.tex --name P1_S1`."
+    },
+    {
+     "id": "P1_S1-3",
+     "unit": "P1.S1.R05",
+     "kind": "notation",
+     "state": "DRAFT (occurrence not located)",
+     "instruction": "File E:/Riemann Hypothesis/paper/tex/sections/P1_S1.tex, proof of the proposition res:P1.S1.R05. The imaginary unit is written $i$ once there (evidence file P1_S1, ledger L3). Write it `\\mathrm i`, as P1_S3.tex does. Change nothing else."
+    }
+   ]
+  },
+  {
+   "key": "P1_S2",
+   "tasks": [
+    {
+     "id": "P1_S2-1",
+     "unit": "P1.S2.R09",
+     "kind": "crossref",
+     "state": "DRAFT (sentence not read; requires that Appendix entry A.1.1 contains the item)",
+     "instruction": "File E:/Riemann Hypothesis/paper/tex/sections/P1_S2.tex, proof of res:P1.S2.R09, case N = 1. The limit zeta(s) - 1/(s-1) -> gamma as s -> 1 is cited there from Titchmarsh section 2.1 and Montgomery-Vaughan Corollary 1.16. Add `\\cref{res:A.1.1}` in front of the two book references (the entry A.1.1 is extended by this item) and keep the references."
+    },
+    {
+     "id": "P1_S2-2",
+     "unit": "P1.S2 (all units citing Rudin)",
+     "kind": "crossref",
+     "state": "DRAFT (citations not read; requires the new Appendix entry A.1.6, which the main session must first accept and add to results_part15.jsonl)",
+     "instruction": "File E:/Riemann Hypothesis/paper/tex/sections/P1_S2.tex. At each citation of Rudin, Real and Complex Analysis (Theorems 1.38, 7.26, 10.18, 10.20, 10.28) add `\\cref{res:A.1.6}` and keep the book reference. Find them with a search for `Rudin`. Change nothing else."
+    }
+   ]
+  },
+  {
+   "key": "P1_S3",
+   "tasks": [
+    {
+     "id": "P1_S3-1",
+     "unit": "section opening, P1.S3.R16, remark after P1.S3.R17",
+     "kind": "crossref",
+     "state": "READY (old strings verified in the file on 2026-11-23); requires task P1_S1-1",
+     "instruction": "File E:/Riemann Hypothesis/paper/tex/sections/P1_S3.tex. Replace exactly: (a) `This section proves Theorem A of the Introduction (\\cref{res:P0.S1.R04}).` -> `This section proves Theorem~A (\\cref{res:P1.S3.R16}~(c)).` (b) `(\\cref{res:P14.S8.R01}; outline in \\cref{res:P0.S1.R10})` -> `(Part~XIV of the paper; see \\cref{res:P1.S0.I3})`. (c) in the statement of res:P1.S3.R16 delete `; this is the notion of the Introduction (\\cref{res:P0.S1.R03})` (the sentence then ends after `$[Y,Y^{\\lambda}]\\subseteq S$`). (d) in res:P1.S3.R16 (c): `This is Theorem A of the Introduction (\\cref{res:P0.S1.R04}).` -> `This is Theorem~A.` (e) in the remark after res:P1.S3.R17: `(\\cref{res:P14.S8.R01})` -> `(\\cref{res:P1.S0.I3})`. Afterwards the file must contain no label beginning res:P0. or res:P14. Build."
+    },
+    {
+     "id": "P1_S3-2",
+     "unit": "P1.S3 (units citing Rudin, Ahlfors, Heine-Borel)",
+     "kind": "crossref",
+     "state": "DRAFT (citations not read; requires the new Appendix entry A.1.6)",
+     "instruction": "File E:/Riemann Hypothesis/paper/tex/sections/P1_S3.tex. At the citations of Rudin, Real and Complex Analysis, Theorem 7.26, of Ahlfors, Complex Analysis, Chapter 4, Section 2.3 (Cauchy's integral formula for derivatives) and of the Heine-Borel theorem add `\\cref{res:A.1.6}` and keep the references."
+    }
+   ]
+  },
+  {
+   "key": "P1_S5",
+   "tasks": [
+    {
+     "id": "P1_S5-1",
+     "unit": "section opening, P1.S5.R09, sentence before the proof of P1.S5.R15",
+     "kind": "crossref",
+     "state": "READY (old strings verified in the file on 2026-11-23); requires task P1_S1-1",
+     "instruction": "File E:/Riemann Hypothesis/paper/tex/sections/P1_S5.tex. Replace exactly: (a) `Theorem~B is combined with Theorems A, C, D and V in the proof of the Main Theorem (\\cref{res:P14.S8.R01}); its form in the packaging of the formalization is \\cref{res:P14.S7.R04}.` -> `Theorem~B is combined with Theorem~A and with three theorems of later Parts in the proof of the Main Theorem (\\cref{res:P1.S0.I3}); its form in the packaging of the formalization is described in \\cref{res:P1.S0.I4}.` (b) at the end of the definition res:P1.S5.R09: `For the hosts constructed in Part~II, \\textup{(D1)} and \\textup{(D2)} are proved there (\\cref{res:P2.S1.R03}); in this section they are hypotheses.` -> `\\textup{(D1)} and \\textup{(D2)} are proved in Part~II of the paper (\\cref{res:P1.S0.I2}); in this section they are hypotheses.` (c) after the statement of res:P1.S5.R15: `it is derived there from the skeleton inequality of Part~III, and the resulting statement is \\cref{res:P14.S7.R04}.` -> `it is derived there from the skeleton inequality of Part~III of the paper (\\cref{res:P1.S0.I4}).` Afterwards the file must contain no label beginning res:P2. or res:P14. Build."
+    },
+    {
+     "id": "P1_S5-2",
+     "unit": "P1.S5.R10 and remark rem:P1.S5.chid",
+     "kind": "crossref",
+     "state": "DRAFT (passages not read; requires the new Appendix entry A.1.7 on quadratic reciprocity)",
+     "instruction": "File E:/Riemann Hypothesis/paper/tex/sections/P1_S5.tex. In res:P1.S5.R10 the law of quadratic reciprocity and its two supplements are cited from Serre, A Course in Arithmetic, Chapter I, section 3, Theorems 5 and 6: add `\\cref{res:A.1.7}` and keep the reference. In the remark rem:P1.S5.chid, which identifies the Legendre symbol modulo d with the quadratic character of Q(sqrt(-d)) without proof, add the justification `by the law of quadratic reciprocity (\\cref{res:A.1.7}), since $d\\equiv3\\pmod4$`."
+    },
+    {
+     "id": "P1_S5-3",
+     "unit": "P1.S5.R08",
+     "kind": "order",
+     "state": "PROPOSED, not decided (the passage was not read)",
+     "instruction": "File E:/Riemann Hypothesis/paper/tex/sections/P1_S5.tex. The statement of res:P1.S5.R08 is printed between R07 and R04 and its proof after the proof of R06 (evidence file P1_S5, finding X1). Proposal: move the statement of R08 with its \\Lean line to directly before its proof and delete the two sentences that announce the postponed proof; keep the notation paragraph where it is. Do this only after confirming in the text that the statements and proofs of R04, R05, R06 use the notation paragraph and not R08."
+    }
+   ]
+  }
+ ],
+ "files_without_task": {
+  "P1_S4": "No change decided. Its notes E1 to E4 are confirmed as printed, E5 is the untested macro proposal, E6 and E7 are open checks listed under not_yet_examined."
+ },
+ "ledger_closure": [],
+ "inputs": [
+  {
+   "ref": "P0.S1.R01",
+   "used_in": [
+    "P1_S1 section opening (line 5)"
+   ],
+   "role": "pointer",
+   "instruction": "Repoint to res:P1.S0.I1 (task P1_S1-2 (b))."
+  },
+  {
+   "ref": "P0.S1.R02",
+   "used_in": [
+    "P1_S1 section opening (line 5)"
+   ],
+   "role": "pointer",
+   "instruction": "Reworded without reference (task P1_S1-2 (c))."
+  },
+  {
+   "ref": "P0.S2.R01",
+   "used_in": [
+    "P1_S1 text after P1.S1.R02 (line 33)"
+   ],
+   "role": "pointer",
+   "instruction": "The convention is stated in place (task P1_S1-2 (e))."
+  },
+  {
+   "ref": "P14.S8.R02",
+   "used_in": [
+    "P1_S1 section opening (line 5)"
+   ],
+   "role": "pointer",
+   "instruction": "Replaced by res:P1.S0.I1 (task P1_S1-2 (c)). Lean roots of P14.S8.R02 not read."
+  },
+  {
+   "ref": "P14.S8.R03a",
+   "used_in": [
+    "P1_S1 section opening (line 5)",
+    "P1_S1 text after P1.S1.R02 (line 31)"
+   ],
+   "role": "pointer",
+   "instruction": "Named input I1: the five statements of the Main Theorem, Lean riemannHypothesis, riemannZeta_eq_zero_re, LFunction_ne_zero_of_half_lt_re, LFunction_eq_zero_re, LFunction_eq_zero_re_of_isPrimitive (statements read in Statements.lean and Main.lean). Printed in the opening (task P1_S1-1); references repointed (task P1_S1-2 (c), (d))."
+  },
+  {
+   "ref": "P0.S1.R03",
+   "used_in": [
+    "P1.S3.R16 statement (line 634)"
+   ],
+   "role": "pointer",
+   "instruction": "Deleted; lambda-windows are defined in P1.S3.R16 itself (task P1_S3-1 (c))."
+  },
+  {
+   "ref": "P0.S1.R04",
+   "used_in": [
+    "P1_S3 section opening (line 5)",
+    "P1.S3.R16 (c) (line 638)"
+   ],
+   "role": "pointer",
+   "instruction": "Theorem A is P1.S3.R16 (c); reworded (task P1_S3-1 (a), (d))."
+  },
+  {
+   "ref": "P0.S1.R10",
+   "used_in": [
+    "P1_S3 section opening (line 5)"
+   ],
+   "role": "pointer",
+   "instruction": "Replaced by res:P1.S0.I3 (task P1_S3-1 (b))."
+  },
+  {
+   "ref": "P14.S8.R01",
+   "used_in": [
+    "P1_S3 section opening (line 5)",
+    "remark after P1.S3.R17 (line 692)",
+    "P1_S5 section opening (line 7)"
+   ],
+   "role": "pointer",
+   "instruction": "Item I3 of the opening: described, not stated, because the statement needs the notions of hosts and families of Parts II, III, XIV. Lean UpperTheory.Top.zeroFreeAll_of_topG (statement and body read). Tasks P1_S3-1 (b), (e), P1_S5-1 (a)."
+  },
+  {
+   "ref": "P14.S7.R04",
+   "used_in": [
+    "P1_S5 section opening (line 7)",
+    "sentence after the statement of P1.S5.R15 (line 806)"
+   ],
+   "role": "pointer",
+   "instruction": "Item I4 of the opening: described, not stated. Lean UpperTheory.Comparison₂.core_gm (statement and first 22 lines of the body read). Task P1_S5-1 (a), (c)."
+  },
+  {
+   "ref": "P2.S1.R03",
+   "used_in": [
+    "P1.S5.R09, last paragraph (line 566)"
+   ],
+   "role": "pointer",
+   "instruction": "(D1), (D2) are hypotheses throughout P1.S5. Named input I2: every raw host satisfies (D1) and (D2); Lean Formalism.HC.HostRaw.der, fields art_surj and art_ch of Formalism.HC.HostDer (signature and first 40 lines read; correspondence of the coordinates inferred). Task P1_S5-1 (b)."
+  }
+ ],
+ "key_results": [
+  {
+   "id": "P1.S1.R02-R06",
+   "key": "P1_S1",
+   "why": "Statements of Mathlib lemmas were inferred from their call sites; Mathlib is not in the archive index.",
+   "check": "With the Mathlib source: DirichletCharacter.LFunction_changeLevel, IsPrimitive.completedLFunction_one_sub, LFunction_eq_completed_div_gammaFactor, riemannZeta_one_sub, riemannZeta_ne_zero_of_one_le_re, LFunction_modOne_eq, LFunction_eq_LSeries, differentiable_LFunction; locate the call site of differentiableAt_LFunction."
+  },
+  {
+   "id": "P1.S2.R02, R03, R04, R05, R06, R10",
+   "key": "P1_S2",
+   "why": "Declarations read at statement level only by the final editor (list possibly incomplete: evidence lines were read cut at 700 characters).",
+   "check": "Read the bodies: private helpers of PChar.of_self, PChar.of_one, PChar.of_inv (R02); level_family_wt_pos, level_family_adm, level_family_sum (R03); Deduction.mellin_Gchi_of_ne_one_norm (R04); measurable_Gchi_floor (R05); mellin_Gchi_modOne_sum, mellin_Gchi_of_ne_one_ne, mellin_Gchi_of_ne_one_hasSum, mellin_Gchi_of_ne_one_ramp and the _int, _term, _log_int helpers (R06); ofReal_cpow_conj, Gamma_R conj lemma, hurwitz_conj_of_re, differentiable_reg, pole_conj, hurwitz_conj_real, Deduction.deriv_conj_comp_conj (R10). Full names to be resolved with rhx.py find."
+  },
+  {
+   "id": "P1.S3 (all units)",
+   "key": "P1_S3",
+   "why": "Mathlib statements named in proof bodies are inferred; one use claim rests on the textual index.",
+   "check": "The Mathlib list of P1_S3.evidence.md line 7; that Deduction.lemmaL is used only through zeroFree_of_rpow_window."
+  },
+  {
+   "id": "P1.S4.R02, R05, R06, R07, R08, R09",
+   "key": "P1_S4",
+   "why": "Statement-level reading in the final pass, and Mathlib inputs that could not be read.",
+   "check": "R02: AN.truncC, AN.truncR, sum_cut. R05: Mathlib AddChar.sum_apply_eq_ite. R06: askExp, lunram, lsplit, ld, ramifiedPrimeTerm_eq_zero_of_lt_ramifiedPrime, sum_vonMangoldt_primePow. R07: inner_eq, term_real, sum_cut. R08: Chebyshev.psi_le, Chebyshev.psi_le_const_mul_self, Chebyshev.psi_eq_zero_of_lt_two, Real.pow_div_factorial_le_exp, Nat.factorial_le_pow, ArithmeticFunction.vonMangoldt_sum, and the step where the text deduces a bound from (i) while the Lean quotes psi_le_const_mul_self. R09: Mathlib's Euler constant as the limit used."
+  },
+  {
+   "id": "P1.S5.R02, R07 and others",
+   "key": "P1_S5",
+   "why": "Bodies not read by the final editor (evidence file P1_S5, ledger L4). Short names only; units of most of them not identified in this run.",
+   "check": "R07: SZ.T1, SZ.T2, SZ.T3, SZ.T4. R02: CR.norm_avg_le, CR.card_S_le, CR.De_re, CR.card_char. Statements read, bodies not: thick_filter, thick_inj, toE_bij, chr_bij, Gz_eq, gChi_eq, parts_of_eq, jac_two_d, jacobi_neg_recip. Inferred: jacobi_congr, exists_unit_crt, mem_localUnits_iff, CR.partner_inPhi, CR.GC_host, SZ.nT_bound, kept_iff. For each: read the body and confirm that the printed computation proves the same statement."
+  }
+ ],
+ "appendix_a": {
+  "cited_by_part_I": [
+   "A.1.1",
+   "A.1.2",
+   "A.1.3",
+   "A.1.4",
+   "A.1.5"
+  ],
+  "requirements": {
+   "A.1.1": "Besides the functional equations, Gamma_R without zeros and the change of level: (i) every Dirichlet character modulo N is induced by exactly one character modulo its conductor, which is primitive; (ii) continuation of L(s,chi): entire for chi != 1, holomorphic off s = 1 for chi = 1; (iii) zeta(0) = -1/2; (iv) Gamma is meromorphic with poles exactly at 0, -1, -2, ... and has no zeros; (v) zeta(s) - 1/(s-1) -> gamma as s -> 1. Record the normalisations xi(1-s, chi-bar) = W(chi) xi(s,chi) with xi(s,chi) = (N/pi)^{(s+kappa)/2} Gamma((s+kappa)/2) L(s,chi) and zeta(1-s) = 2 (2 pi)^{-s} Gamma(s) cos(pi s/2) zeta(s).",
+   "A.1.2": "Stated for every Dirichlet character of any modulus, Re s >= 1, (chi != 1 or s != 1), including L(1,chi) != 0; if the published form is for primitive characters, print the reduction through P1.S1.R04 (a), P1.S1.R03, P1.S1.R02 (2).",
+   "A.1.3": "L(s-bar, chi-bar) is the conjugate of L(s,chi); used in P1.S2.R10 (a).",
+   "A.1.4": "The bounds proved in full as P1.S4.R08; may point to it. Do not write a bare psi(y): psi is the primitive character.",
+   "A.1.5": "Landau's theorem; cited in a remark of P1.S3 only."
+  },
+  "facts_without_entry": [
+   {
+    "fact": "Rudin RCA Theorems 1.38, 7.26, 10.18, 10.20, 10.28; Cauchy's integral formula for derivatives (Ahlfors); Heine-Borel",
+    "where": "P1.S2, P1.S3",
+    "decision": "proposed new entry A.1.6; not in the batch as fixed by the user, needs acceptance"
+   },
+   {
+    "fact": "quadratic reciprocity and the two supplements (Serre, Course in Arithmetic, I.3, Theorems 5, 6)",
+    "where": "P1.S5.R10, rem:P1.S5.chid",
+    "decision": "proposed new entry A.1.7; needs acceptance"
+   },
+   {
+    "fact": "(I1) to (I4) on induced characters and conductors",
+    "where": "P1.S5 before R09",
+    "decision": "keep the printed proofs; no entry"
+   },
+   {
+    "fact": "characters of finite abelian groups",
+    "where": "P1.S4.R05, P1.S5 conventions",
+    "decision": "proved in the text; no entry"
+   }
+  ]
+ },
+ "notation_decisions_part_I": [
+  "N1 characters of the host group G are \\varphi (confirmed); characters of the sign group G^x of a raw host are \\vartheta.",
+  "N2 Iverson bracket [P] and \\mathrm{De} confirmed, no macro.",
+  "N3 K_{\\zeta,0}, K_\\zeta, C_d confirmed.",
+  "N4 \\ell(.) with an argument is the function of P1.S4, P1.S5; \\ell alone is a prime. Kept.",
+  "N5 n and l are both allowed as bound summation variables; not where n = |A| occurs free (check open).",
+  "N6 the local letters of P1.S3 are kept (declared in its notation paragraph).",
+  "N7 local notation of P1.S1 confirmed; imaginary unit \\mathrm i.",
+  "N8 local notation of P1.S2 confirmed, except S_\\rho (open).",
+  "N9 Part I prints no symbol for Chebyshev's function.",
+  "N10 the raw-host notation of P1.S5.R09 is the reference for the paper."
+ ],
+ "blueprint_corrections_part_I": [
+  "P1.S1: add P1.S1.R02 to the deps of R03, R04, R05; add A.1.1 to the deps of R05, R06.",
+  "P1.S2: remove GlobalTheory.HkLocal.logDeriv_local from the roots of R13; add A.1.2 to the deps of R01, R06, R09, R10; add P1.S1.R02 to the deps of R02, R03.",
+  "P1.S3: roots of R05, R11, R15 repeat declarations stated in other units; deps R05 -> R01; R13 -> P1.S2.R12, R04; R14 -> R06; R16 -> P1.S2.R02, P1.S1.R02.",
+  "P1.S5: first root of R08 = Deduction.ch_core; sum_Th belongs to R03; first root of R06 = one_char; deps R04: [P1.S4.R07, P1.S4.R11, P1.S5.R02, P1.S5.R03]; R06: [P1.S4.R10]; R08: add P1.S5.R04, P1.S5.R06; place R08 after R06.",
+  "results_part15.jsonl: extend A.1.1, fix the form of A.1.2; lines A.1.6, A.1.7 if accepted."
+ ],
+ "open_questions_for_user": [
+  "Reference checking: all textbook and paper citations of Part I are from memory and the agents have no library and no network. Provide a source for the check, or mark the citations as unverified in the released PDF."
+ ],
+ "later_batches": {
+  "note": "Unpolished material gathered before the scope changes. Details in section 9 of the record. Nothing here is a finished plan.",
+  "part_0_requirements": [
+   "P0.S1.R03 states lambda-windows as P1.S3.R16 (with Y > 0) or cites it; Theorem A is P1.S3.R16 (c), Theorem B is P1.S5.R15.",
+   "P0.S2.R01 states the convention on s = 1 for principal characters.",
+   "The notation table records N4, N5, N6, N10 above.",
+   "The numbering (i) to (v) of the five statements agrees with P1.S1 and P14.S8.R03a."
+  ],
+  "part_II_notation_directions": [
+   "Raw host: P1.S5.R09 is the one definition; the paragraph (RH1)-(RH9) of P2_S1_a becomes a declared recall with a dictionary ((RH1) = (R1) and nu >= 2 of (R2); (RH2) = rest of (R2); (RH3),(RH4) = (R3); (RH5) = (R4) and (R5)(a); (RH6)-(RH9) = (R5)(b)-(e)); 47 citations of (RH..) in P2_S1_a, P2_S1_b, P2_S4_a, P2_S5, P3_S4_a.",
+   "Coordinates of the sign group: Part I subscripts (omega_q, omega_d, omega_A) in place of (g_1, g_2, g_A) / (g_1, g_2, t); removes the clash with the level prime g_1 in P2_S4_a and with the rank t.",
+   "P2_S1_b must write beta for the map called xi = pr_B o eta (renamed in P2_S1_a).",
+   "\\Thick: S_2 for the integer set, \\Thick for the subset of A; change P2_S4_a (P2.S4.R05), drop the identification sentences of P2.S5.R07.",
+   "Chebyshev functions: two-argument psi(y,chi), psi_0(y,chi) everywhere; P2_S3_a changes Psi(X) to psi(X,1).",
+   "Keep (U,m_0,a_0) and the residue letter u of P2.S1 as declared local letters.",
+   "Auxiliary lemma labels P2.S2.R22.L1-L3, P2.S3.R10.L1, P2.S3.R11.L1, P2.S4.R09.L1-L4 become final.",
+   "Origin marks: P2.S2.R01, R02 C -> R; P2.S2.R14 R -> F; P2.S4.R03 R -> F; P2.S2.R15 to be confirmed.",
+   "Density: keep P2.S2.R03 and P2.S2.R05.",
+   "Macros \\wfl, \\Xff; repair \\Sha."
+  ],
+  "part_II_proof_check_candidates": [
+   "Constants NOT CHECKED by audit_P2_b: P2.S2.R17l, P2.S2.R17n, P2.S3.R03, P2.S3.R04, P2.S3.R06, P2.S3.R07, P2.S3.R08.",
+   "P2.S2.R15 (rewritten route), P2.S3.R11.L1 (own route), P2.S4.R09.L3 (audit repair), P2.S4.R09.L1 (coupling), origin C and R units of P2_S2_a, P2.S5.R09."
+  ],
+  "part_III": [
+   "Move P3.S1.R07 after P3.S1.R10l (from P3_S1_a.tex to P3_S1_b.tex); move P3.S4.R14, R15 before R08a in P3_S4_b.tex.",
+   "P3_S3: X'' (22 occurrences) -> \\Xff; P3_S4_c: delete the stale parenthesis on X'' in the conventions paragraph.",
+   "Origin marks P3.S1.R10a, R10c, R10d-R10h C -> F; number the facts (G1)-(G5) of P3_S1_a.",
+   "Five Ledger remarks (res:P3.S4.R01e.ledger, res:P3.S4.R08a.ledger, res:P3.S4.R09a.ledger, rem:P3.S4.R22c.ledger, rem:P3.S4.R19.ledger): closure not planned, no Lean read.",
+   "Route differences to check at proof level: P3.S2.R08 Step A, P3.S2.R02 (first root not proved in the archive), P3.S1.R10l.L1 (origin R), P3.S4.R22b, P3.S4.R25a.L1 (b)."
+  ],
+  "inputs_part_II_and_III": [
+   "Part II: P12.S10.R02 in P2.S5.R07a (pointer).",
+   "Part III: P11.S1.R01, P11.S4.R05, P13.S6.R07, P14.S6.R08, P14.S7.R01, P14.S7.R03, P6.S10.R01, P6.S6.R43a, P7.S7.R01, P0.S1.R06; all in definitions, remarks or budget lines."
+  ]
+ },
+ "not_yet_examined": [
+  "P1_S5.evidence.md lines 1 to 40 (per-unit evidence; units and full Lean names of the unread declarations).",
+  "Per-unit lines of P1_S1 to P1_S4 evidence beyond the first 700 characters; per-unit lines of P1_S2 for R01, R07-R09, R11-R13 and of P1_S4 for R01, R03, R10, R11.",
+  "The five Part I referee reviews (they concern drafts X and Y).",
+  "Exact text for the DRAFT tasks: citations of Rudin, Ahlfors, Heine-Borel in P1_S2.tex and P1_S3.tex; the zeta Laurent citation in P1.S2.R09; the Serre citation in P1.S5.R10; rem:P1.S5.chid; the imaginary unit in the proof of P1.S1.R05.",
+  "P1_S3.tex: whether the growth constant of pole data is written C_0 (clash with \\Czero).",
+  "P1_S2.tex: S_\\rho against the ramp sum S_\\chi.",
+  "P1_S4.tex, P1_S5.tex: bound n against n = |A| in one unit; occurrences of \\ell; sense of \\Thick in P1_S5.",
+  "P1_S5.tex: the passage of R08 (proposed move); positivity of the weights on Phi where the gap is used (P1_S4 E7); Step 2 of the proof of P1.S4.R05 as cited by P1.S5 (L3).",
+  "Lean: Formalism.MainNotions.Lnk.char_at; Mathlib RiemannHypothesis; rest of the body of UpperTheory.Comparison₂.core_gm; fields of Formalism.HC.HostRaw against (R1)-(R5); remaining fields of Formalism.HC.HostDer; roots of P14.S8.R02; statements of Theorems C, D, V.",
+  "P14_S7_a.tex, P14_S8.tex, P2_S1_a.tex (R03) were not opened to compare with the opening.",
+  "Which symbols of C.2 the sections P1.S4, P1.S5 use without defining them; whether Part I explains the origin marks and the Lean lines.",
+  "results_part15.jsonl beyond title and sketch of A.1.1, A.1.2, A.1.4, A.1.5; P15_S1.tex did not exist yet.",
+  "The macro proposals were not compiled.",
+  "Parts II and III: no per-file task lists; no Lean read for the Ledger closure; no page estimates."
+ ]
+}

@@ -1,0 +1,381 @@
+% P12_S4_b.tex -- Part XII, section 4 (The minus part), chunk 2 of 2:
+% the units P12.S4.R07 (with helper lemmas P12.S4.R07.L1 to L6) and P12.S4.R08.
+
+% ======================================================================
+\begin{lemma}[Higher Stickelberger elements and $\ell$-adic congruence]\label{res:P12.S4.R07.L1}\Origin{F}
+For integers $M\ge 1$, $\mathsf k\ge 1$, and $s\in\N$, write $\mathsf b_{M,\mathsf k}(s):=M^{\mathsf k-1}B_{\mathsf k}(s/M)\in\Q$ as in \cref{res:P12.S4.R01} \textup{(}with $B_{\mathsf k}$ the $\mathsf k$-th Bernoulli polynomial\textup{)}. For $\mathsf v\in\Z/M\Z$, denote by $\overline{\mathsf v}\in\{0,\dots,M-1\}$ its least non-negative residue, and put $E_{\mathsf k}(M,\mathsf v):=\mathsf b_{M,\mathsf k}(\overline{\mathsf v})/\mathsf k$. Let $\Gamma$ be a finite abelian group and $\varphi\colon(\Z/M\Z)^\times\to\Gamma$ a homomorphism; define
+\[
+\theta_{\mathsf k}^{(M)}(\varphi):=-\sum_{\mathsf v\in(\Z/M\Z)^\times} E_{\mathsf k}(M,\mathsf v)\,[\varphi(\mathsf v)^{-1}]\in\Q[\Gamma],
+\]
+and, for any integer $\mathsf a\ge 1$ with $\gcd(\mathsf a,M)=1$,
+\[
+y_{\mathsf k,\mathsf a}^{(M)}(\varphi):=\bigl(1-\mathsf a^{\mathsf k}[\varphi(\mathsf a)^{-1}]\bigr)\,\theta_{\mathsf k}^{(M)}(\varphi)\in\Q[\Gamma].
+\]
+When $\mathsf a$ is odd and $\gcd(\mathsf a,M)=1$, put $j_M(\mathsf a,\mathsf v):=\bigl(\mathsf a\,\overline{\mathsf a^{-1}\mathsf v}-\overline{\mathsf v}\bigr)/M\in\Z$ and $E_{1,\mathsf a}(M,\mathsf v):=(\mathsf a-1)/2-j_M(\mathsf a,\mathsf v)\in\Z$, and for each integer $i\ge 0$ define
+\[
+\tilde y_{i,\mathsf a}^{(M)}(\varphi):=-\sum_{\mathsf v\in(\Z/M\Z)^\times} \overline{\mathsf v}^{\,i}\,E_{1,\mathsf a}(M,\mathsf v)\,[\varphi(\mathsf v)^{-1}]\in\Z[\Gamma].
+\]
+
+Let $\ell$ be a prime, $\Gamma$ a finite abelian group, $N\ge 1$ an integer with $\ell\mid N$, $\varphi\colon(\Z/N\Z)^\times\to\Gamma$ a homomorphism, $i\ge 0$ an integer, and $\mathsf a\ge 1$ an odd integer with $\gcd(\mathsf a,N)=1$. Then there exists $z\in\Zl[\Gamma]$ \textup{(}unique since $\Zl\hookrightarrow\Ql$\textup{)} whose image in $\Ql[\Gamma]$ equals $y_{i+1,\mathsf a}^{(N)}(\varphi)$ such that, for every $\mathsf r\in\N$, there exists $\mathsf m_0\in\N$ so that for all integers $\mathsf m\ge\mathsf m_0$, putting $M:=N\ell^{\mathsf m}$ and $\varphi_M:=\varphi\circ\mathrm{proj}_{M\to N}\colon(\Z/M\Z)^\times\to\Gamma$ \textup{(}where $\mathrm{proj}_{M\to N}\colon(\Z/M\Z)^\times\to(\Z/N\Z)^\times$ is reduction modulo~$N$\textup{)}, one has
+\[
+\tilde y_{i,\mathsf a}^{(M)}(\varphi_M)\equiv z \pmod{\ell^{\mathsf r}\Zl[\Gamma]}.
+\]
+\end{lemma}
+{\raggedright\sloppy\Lean{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}congr, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}yLevel, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}yNear, UpperTheory.\allowbreak{}V.\allowbreak{}B4.\allowbreak{}yEl, UpperTheory.\allowbreak{}V.\allowbreak{}B4.\allowbreak{}ytEl, UpperTheory.\allowbreak{}V.\allowbreak{}Stk.\allowbreak{}twistedBernoulliValue\_\allowbreak{}congr\_\allowbreak{}pow\_\allowbreak{}mul\_\allowbreak{}first}\par}
+\begin{proof}
+Fix $\mathsf k:=i+1\ge 1$. We first show that for every $\mathsf m\in\N$, putting $M:=N\ell^{\mathsf m}$ and $\varphi_M:=\varphi\circ\mathrm{proj}_{M\to N}$ (note $\gcd(\mathsf a,M)=1$ since $\ell\mid N$ and $\gcd(\mathsf a,N)=1$), one has
+\begin{equation}\label{eq:P12S4R07-ylevel}
+y_{\mathsf k,\mathsf a}^{(M)}(\varphi_M)=y_{\mathsf k,\mathsf a}^{(N)}(\varphi)\qquad\text{in }\Q[\Gamma].
+\end{equation}
+Since $\varphi_M(\mathsf a)=\varphi(\mathsf a)$, it suffices to prove $\theta_{\mathsf k}^{(M)}(\varphi_M)=\theta_{\mathsf k}^{(N)}(\varphi)$. For each $\mathsf v\in(\Z/N\Z)^\times$, the fibre of $\mathrm{proj}_{M\to N}\colon(\Z/M\Z)^\times\to(\Z/N\Z)^\times$ over $\mathsf v$ has least non-negative representatives $\overline{\mathsf v}+\mathsf s N$ for $0\le \mathsf s<\ell^{\mathsf m}$ (since $\ell\mid N$ implies $\gcd(\overline{\mathsf v}+\mathsf s N,M)=1$). Grouping the sum defining $\theta_{\mathsf k}^{(M)}(\varphi_M)$ along the fibres of $\mathrm{proj}_{M\to N}$ and applying Raabe's distribution identity for Bernoulli polynomials,
+\[
+\mathsf b_{N,\mathsf k}(\overline{\mathsf v})=\sum_{\mathsf s=0}^{\ell^{\mathsf m}-1} \mathsf b_{N\ell^{\mathsf m},\mathsf k}(\overline{\mathsf v}+\mathsf s N)
+\]
+(formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Bern.\allowbreak{}b\_\allowbreak{}raabe}), yields $\theta_{\mathsf k}^{(M)}(\varphi_M)=\theta_{\mathsf k}^{(N)}(\varphi)$ and hence~\eqref{eq:P12S4R07-ylevel}.
+
+{\sloppy Next we relate the coefficients of $y_{i+1,\mathsf a}^{(M)}(\varphi_M)$ and $\tilde y_{i,\mathsf a}^{(M)}(\varphi_M)$. In $y_{i+1,\mathsf a}^{(M)}(\varphi_M)$, changing summation variable $\mathsf v\mapsto \mathsf a\mathsf v$ in the $\mathsf a^{i+1}[\varphi_M(\mathsf a)^{-1}]\theta_{i+1}^{(M)}(\varphi_M)$ term shows that the coefficient of $[\varphi_M(\mathsf v)^{-1}]$ is $-\bigl(E_{i+1}(M,\mathsf v)-\mathsf a^{i+1}E_{i+1}(M,\mathsf a^{-1}\mathsf v)\bigr)$ (collected over $\mathsf v$, formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Stk.\allowbreak{}twistedStickelbergerElements\_\allowbreak{}agree}). Expanding $B_{i+1}(T)=\sum_{\mathsf s=0}^{i+1}\binom{i+1}{\mathsf s}B_{\mathsf s} T^{i+1-\mathsf s}$ gives, for any $\mathsf u\in\N$,
+\[
+E_{i+1}(M,\mathsf u)=\frac{1}{i+1}\sum_{\mathsf s=0}^{i+1}\binom{i+1}{\mathsf s}B_{\mathsf s} M^{\mathsf s-1}\overline{\mathsf u}^{\,i+1-\mathsf s}.
+\]
+By the von Staudt--Clausen theorem (and $B_0=1$, $B_1=-1/2$, $B_{2\mathsf s+1}=0$ for $\mathsf s\ge 1$), every denominator of $B_{\mathsf s}$ for $0\le\mathsf s\le i+1$ divides $(i+2)\#$ (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Bern.\allowbreak{}b\_\allowbreak{}primden}). Putting $d_{i+1}:=2(i+1)(i+2)\#\in\N$, the terms $\mathsf s\ge 2$ above contribute an integer multiple of $2M/d_{i+1}$ (empty, hence~$0$, when $i=0$), so for every $\mathsf u\in\Z/M\Z$ there exists $z_{\mathsf u}\in\Z$ with
+\[
+E_{i+1}(M,\mathsf u)=\frac{\overline{\mathsf u}^{\,i+1}}{(i+1)M}-\frac{\overline{\mathsf u}^{\,i}}{2}+\frac{2M}{d_{i+1}}\,z_{\mathsf u}.
+\]
+Using $\mathsf a\,\overline{\mathsf a^{-1}\mathsf v}=\overline{\mathsf v}+M\,j_M(\mathsf a,\mathsf v)$, the binomial expansion gives integers $\mathsf w_1,\mathsf w_2\in\Z$ such that
+\begin{align*}
+\mathsf a^{i+1}\overline{\mathsf a^{-1}\mathsf v}^{\,i+1}
+&=\overline{\mathsf v}^{\,i+1}+(i+1)\overline{\mathsf v}^{\,i}M\,j_M(\mathsf a,\mathsf v)+M^2 \mathsf w_1,\\
+\mathsf a^i\overline{\mathsf a^{-1}\mathsf v}^{\,i}
+&=\overline{\mathsf v}^{\,i}+M \mathsf w_2.
+\end{align*}
+Writing $\mathsf a=2\mathsf c+1$ with $\mathsf c=(\mathsf a-1)/2\in\Z$ and substituting these expansions into $E_{i+1}(M,\mathsf v)-\mathsf a^{i+1}E_{i+1}(M,\mathsf a^{-1}\mathsf v)$, the $\overline{\mathsf v}^{\,i+1}/((i+1)M)$ terms cancel and the remaining $\mathsf s=0,1$ terms simplify to
+\[
+\frac{\mathsf a-1}{2}\,\overline{\mathsf v}^{\,i}-\overline{\mathsf v}^{\,i}\,j_M(\mathsf a,\mathsf v)=\overline{\mathsf v}^{\,i}\,E_{1,\mathsf a}(M,\mathsf v),
+\]
+while all remaining terms combine into $\frac{M}{d_{i+1}}z_{\mathsf v}$ for an integer $z_{\mathsf v}\in\Z$ (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Stk.\allowbreak{}twistedBernoulliValue\_\allowbreak{}congr\_\allowbreak{}pow\_\allowbreak{}mul\_\allowbreak{}first}). Negating, summing over $\mathsf v\in(\Z/M\Z)^\times$, and using~\eqref{eq:P12S4R07-ylevel} gives
+\[
+y_{i+1,\mathsf a}^{(N)}(\varphi)-\tilde y_{i,\mathsf a}^{(M)}(\varphi_M)=-\frac{M}{d_{i+1}}\sum_{\mathsf v\in(\Z/M\Z)^\times} z_{\mathsf v}\,[\varphi_M(\mathsf v)^{-1}]\in\frac{M}{d_{i+1}}\,\Z[\Gamma].
+\]\par}
+Since $\ell\mid N$ and $M=N\ell^{\mathsf m}$, we have $v_\ell(M)\ge \mathsf m+1$. Put $\mathsf c_\ell:=v_\ell(d_{i+1})$. Whenever $\mathsf m\ge\mathsf r+\mathsf c_\ell+1$, the rational number $M/d_{i+1}$ lies in $\ell^{\mathsf r}\Z_{(\ell)}$ (its reduced denominator is prime to $\ell$, and $\ell^{\mathsf r}$ divides its numerator; formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Stk.\allowbreak{}groupRing\_\allowbreak{}intAt\_\allowbreak{}div\_\allowbreak{}smul\_\allowbreak{}of\_\allowbreak{}padicValNat\_\allowbreak{}le}). Hence every coefficient of $y_{i+1,\mathsf a}^{(N)}(\varphi)-\tilde y_{i,\mathsf a}^{(M)}(\varphi_M)$ lies in $\ell^{\mathsf r}\Z_{(\ell)}$.
+
+Taking $\mathsf r=0$ and $\mathsf m=\mathsf c_\ell+1$ shows that $y_{i+1,\mathsf a}^{(N)}(\varphi)$ has coefficients in $\Z_{(\ell)}$ (since $\tilde y_{i,\mathsf a}^{(M)}(\varphi_M)\in\Z[\Gamma]$), so it lifts uniquely to an element $z\in\Zl[\Gamma]$; for any $\mathsf r\in\N$, setting $\mathsf m_0:=\mathsf r+\mathsf c_\ell+1$ then yields $\tilde y_{i,\mathsf a}^{(M)}(\varphi_M)-z\in\ell^{\mathsf r}\Zl[\Gamma]$ for all $\mathsf m\ge\mathsf m_0$.
+\end{proof}
+
+% ======================================================================
+\begin{lemma}[Annihilation of $\varphi(N)\Sha(D,i)$ by the $\ell$-adic Stickelberger element]\label{res:P12.S4.R07.L2}\Origin{F}
+Let $E$ be a number field admitting a $\Q$-embedding into $\Q(\zeta_N)$ \textup{(}$N\ge 1$\textup{)} with algebraic closure $\Omega$, $\ell$ a prime dividing $N$, $D$ a local datum for $(E,\Omega,\ell)$ \textup{(\cref{res:P12.S1.R01})}, and $i\ge 1$ an integer. Assume that either $\ell\ne 2$ or $\mu_4\subset E$. Let $\rho\colon(\Z/N\Z)^\times\to\operatorname{Aut}(E/\Q)$ be a homomorphism such that for every $\mathsf v\in(\Z/N\Z)^\times$ and every $\sigma\in\operatorname{Aut}(\Omega)$ satisfying $\sigma(\zeta)=\zeta^{\mathsf v}$ for all $\zeta\in\mu_N(\Omega)$, one has $\sigma|_E=\rho(\mathsf v)$ \textup{(}such $\rho$ exists, is surjective onto $\Gal(E/\Q)$, and satisfies $\rho(-1)=c_E$ when $E$ is CM\textup{)}. Let $\pi_\rho\colon(\Z/N\Z)^\times\twoheadrightarrow \Gamma_\rho:=(\Z/N\Z)^\times/\ker\rho\cong\Gal(E/\Q)$ be the quotient map, let $\mathsf a\ge 1$ be an odd integer with $\gcd(\mathsf a,N)=1$, and let $z\in\Zl[\Gamma_\rho]$ be the unique $\ell$-adic lift of $y_{i+1,\mathsf a}^{(N)}(\pi_\rho^{-1})$ from \cref{res:P12.S4.R07.L1}. Then for every $\mathsf x\in\Sha(D,i)$,
+\[
+z\cdot\bigl(\varphi(N)\mathsf x\bigr)=0
+\]
+in $H^1(G_{E,\ell},\Ql/\Zl(-i))$, where $\Gamma_\rho\cong\Gal(E/\Q)$ acts via \cref{res:P12.S1.R03}~(b).
+\end{lemma}
+{\raggedright\sloppy\Lean{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}zKill, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}resKill, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}totKill, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}homKill, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}clKill, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}actEx, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}actFacts, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}actConj, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}fixLev, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}fixField}\par}
+\begin{proof}
+{\sloppy We first note the existence and basic properties of $\rho$ (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}actEx}, \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}actFacts}, \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}actConj}): lifting a $\Q$-embedding $E\hookrightarrow\Q(\zeta_N)$ to an embedding $\Q(\zeta_N)\hookrightarrow\Omega$ over $E$ and restricting the cyclotomic isomorphism $(\Z/N\Z)^\times\xrightarrow{\sim}\Gal(\Q(\zeta_N)/\Q)$ produces $\rho$; since every automorphism of $E$ extends to $\Omega$ and every $\sigma\in\operatorname{Aut}(\Omega)$ acts on $\mu_N(\Omega)$ by some $\mathsf v\in(\Z/N\Z)^\times$ (via the minimal polynomial of a primitive $N$-th root of unity; formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}liftEx}), $\rho$ is surjective and induces $\Gamma_\rho\cong\Gal(E/\Q)$ of cardinality $[E:\Q]$. For any $M\ge 1$ with $N\mid M$, $\rho_M:=\rho\circ\mathrm{proj}_{M\to N}$ enjoys the same property at level $M$. Moreover, if $E$ is CM, complex conjugation on $\Omega$ acts on $\mu_N(\Omega)$ as $\zeta\mapsto\zeta^{-1}$, so $\rho(-1)=c_E\ne\mathrm{id}_E$.\par}
+
+Put $U_\infty:=G_E\cap\ker(\mathrm{cyc}_\ell)=\Gal(\Omega/E(\mu_{\ell^\infty}))$, and let
+\[
+\mathrm{res}_\infty\colon H^1\bigl(G_{E,\ell},\Ql/\Zl(-i)\bigr)\longrightarrow \Hom_{\mathrm{cont}}(U_\infty,\Ql/\Zl)
+\]
+be the restriction map along $U_\infty\le G_E\twoheadrightarrow G_{E,\ell}$. We claim that $\mathrm{res}_\infty$ is injective. Indeed, since $G_E$ is compact and $[G_\Q:G_E]=[E:\Q]<\infty$ while $\mathrm{cyc}_\ell(G_\Q)=\Zl^\times$, the image $\mathrm{cyc}_\ell(G_E)$ is a closed subgroup of finite index (hence open) in $\Zl^\times$; since either $\ell\ne 2$ (in which case $\Zl^\times\cong\mu_{\ell-1}\times(1+\ell\Zl)$ has every open subgroup topologically cyclic, as $\gcd(\ell-1,\ell)=1$) or $\mu_4\subset E$ (so $\mathrm{cyc}_\ell(G_E)\le 1+4\Z_2$, which is procyclic), $\mathrm{cyc}_\ell(G_E)$ is topologically generated by $\mathrm{cyc}_\ell(\gamma)$ for some $\gamma\in G_E$ (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Kum.\allowbreak{}existsGen}). As $i\ge 1$ and $\mathrm{cyc}_\ell(G_E)$ is infinite, $\mathrm{cyc}_\ell(\gamma)^{-i}-1\ne 0$ in $\Zl$, so multiplication by $\mathrm{cyc}_\ell(\gamma)^{-i}-1$ is surjective on $\Ql/\Zl$. By the same procyclic coboundary argument as in Step~1 of \cref{res:P12.S2.R00b}~(b), any cocycle $z'\colon G_{E,\ell}\to\Ql/\Zl(-i)$ vanishing on $U_\infty$ is a coboundary (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Kum.\allowbreak{}resInfInj}).
+
+Now let $\mathsf x\in\Sha(D,i)$. Since $G_{E,\ell}$ is compact and $\Ql/\Zl$ is discrete, any cocycle representing $\mathsf x$ takes finitely many values and is therefore annihilated by $\ell^{\mathsf r}$ for some $\mathsf r\in\N$, whence $\ell^{\mathsf r}\mathsf x=0$ (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}Z1\_\allowbreak{}H1\_\allowbreak{}qz\_\allowbreak{}twist\_\allowbreak{}l\_\allowbreak{}power\_\allowbreak{}torsion}). Moreover, $\mathrm{res}_\infty(\mathsf x)$ is locally constant on $U_\infty$, so it extends to a locally constant homomorphism $\psi\colon U_{\ell^{\mathsf n}}\to\Ql/\Zl$ on the open subgroup $U_{\ell^{\mathsf n}}:=\{g\in G_E:\mathrm{cyc}_\ell(g)\equiv 1\pmod{\ell^{\mathsf n}}\}$ for some $\mathsf n\in\N$, vanishing on all inertia subgroups inside $U_{\ell^{\mathsf n}}$ and on all decomposition intersections above $\ell$ (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Kum.\allowbreak{}xdualExt} and \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Kum.\allowbreak{}resInfMem}).
+
+Let $\mathsf m_0$ be as in \cref{res:P12.S4.R07.L1} for $\mathsf r$, and fix $\mathsf m:=\max(\mathsf m_0,\mathsf n,\mathsf r,2)$ and $M:=N\ell^{\mathsf m}\ge 8$ (so $M>2$ and $\gcd(\mathsf a,M)=1$). Write $\pi_M:=\pi_\rho\circ\mathrm{proj}_{M\to N}\colon(\Z/M\Z)^\times\twoheadrightarrow\Gamma_\rho$. By \cref{res:P12.S4.R07.L1}, there exists $\mathsf w\in\Zl[\Gamma_\rho]$ such that $\tilde y_{i,\mathsf a}^{(M)}(\pi_M^{-1})=z+\ell^{\mathsf r}\mathsf w$ in $\Zl[\Gamma_\rho]$. Since $\ell^{\mathsf r}\mathsf x=0$, we have $\tilde y_{i,\mathsf a}^{(M)}(\pi_M^{-1})\cdot \mathsf x=z\cdot \mathsf x$.
+
+For any $K'\ge 1$, let $U_{\mathrm{fix}}(K'):=\{g\in G_E: g(\zeta)=\zeta\text{ for all }\zeta\in\mu_{K'}(\Omega)\}$. Since $\mathrm{cyc}_\ell(\mathsf u)=1$ for $\mathsf u\in U_\infty$, we have $U_\infty\cap U_{\mathrm{fix}}(N)\le U_{\mathrm{fix}}(M)\le U_{\ell^{\mathsf n}}$ (as $\ell^{\mathsf m}\mid M$ and $\mathsf m\ge\mathsf n$; formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}fixLev}). Fix any $\mathsf u\in U_\infty\cap U_{\mathrm{fix}}(N)$. For each $\mathsf v\in(\Z/M\Z)^\times$, choose $\sigma_{\mathsf v}\in\operatorname{Aut}(\Omega)$ acting on $\mu_M(\Omega)$ by $\zeta\mapsto\zeta^{\mathsf v}$; then $\sigma_{\mathsf v}|_E=\rho_M(\mathsf v)$ and $\mathsf w_{\mathsf v}:=\sigma_{\mathsf v}^{-1}\mathsf u\sigma_{\mathsf v}$ lies in $U_\infty\cap U_{\mathrm{fix}}(M)$. By the definition of the Galois action on cohomology (\cref{res:P12.S1.R03}~(b)),
+\[
+\mathrm{res}_\infty\bigl(\rho_M(\mathsf v)\cdot \mathsf x\bigr)(\mathsf u)=\mathrm{cyc}_\ell(\sigma_{\mathsf v})^{-i}\,\mathrm{res}_\infty(\mathsf x)(\mathsf w_{\mathsf v})
+\]
+(formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Kum.\allowbreak{}resInfConj}). Because $\sigma_{\mathsf v}(\zeta)=\zeta^{\mathsf v}$ for $\zeta\in\mu_M(\Omega)$ and $\ell^{\mathsf m}\mid M$, we have $\mathrm{cyc}_\ell(\sigma_{\mathsf v})\equiv \overline{\mathsf v}\pmod{\ell^{\mathsf m}}$ (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}fixLev}), hence $\overline{\mathsf v}^{\,i}\,\mathrm{cyc}_\ell(\sigma_{\mathsf v})^{-i}\equiv 1\pmod{\ell^{\mathsf m}}$. Since $\ell^{\mathsf r}\,\mathrm{res}_\infty(\mathsf x)(\mathsf w_{\mathsf v})=0$ and $\mathsf m\ge\mathsf r$, it follows that
+\[
+\overline{\mathsf v}^{\,i}\,\mathrm{res}_\infty\bigl(\rho_M(\mathsf v)\cdot \mathsf x\bigr)(\mathsf u)=\mathrm{res}_\infty(\mathsf x)(\mathsf w_{\mathsf v})=\psi(\mathsf w_{\mathsf v}).
+\]
+Noting that $\tilde y_{i,\mathsf a}^{(M)}(\pi_M^{-1})=-\sum_{\mathsf v\in(\Z/M\Z)^\times} \overline{\mathsf v}^{\,i}E_{1,\mathsf a}(M,\mathsf v)\,[\pi_M(\mathsf v)]$, multiplying by $-E_{1,\mathsf a}(M,\mathsf v)$ and summing over $\mathsf v\in(\Z/M\Z)^\times$ yields
+\[
+\mathrm{res}_\infty(z\cdot \mathsf x)(\mathsf u)=\mathrm{res}_\infty\bigl(\tilde y_{i,\mathsf a}^{(M)}(\pi_M^{-1})\cdot \mathsf x\bigr)(\mathsf u)=-\sum_{\mathsf v\in(\Z/M\Z)^\times} E_{1,\mathsf a}(M,\mathsf v)\,\psi(\mathsf w_{\mathsf v}).
+\]
+
+To see that this sum vanishes, note that by the cyclotomic-action property of $\rho$, every $\sigma\in\operatorname{Aut}(\Omega)$ fixing $\mu_N(\Omega)$ restricts to $\rho(1)=\mathrm{id}_E$, whence $E\subseteq\Q(\mu_N)\subseteq\Q(\mu_M)$ inside $\Omega$; hence the fixed field of $U_{\mathrm{fix}}(M)$ in $\Omega$ is $K_M:=E(\mu_M)=\Q(\mu_M)\subset\Omega$, so $U_{\mathrm{fix}}(M)=G_{K_M}$ and each $\sigma_{\mathsf v}$ restricts to the automorphism $\tau_{\mathsf v}\in\Gal(K_M/\Q)$ sending $\zeta\mapsto\zeta^{\mathsf v}$ on $\mu_M$ (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}fixField}). Because $\psi|_{G_{K_M}}$ is a locally constant homomorphism vanishing on all inertia groups (as $\mathsf x\in\Sha(D,i)$ vanishes on all inertia outside $\ell$ and all decomposition groups above $\ell$, and $U_{\mathrm{fix}}(M)\le U_{\ell^{\mathsf n}}$; formalized via \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Kum.\allowbreak{}restrMem}), global class field theory (\cref{res:A.4.1}, formalized for general coefficients as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Kum.\allowbreak{}pullOnto}; cf.\ \cref{res:P12.S3.R09}~(a), applicable since $M>2$ makes $K_M$ totally complex) provides a homomorphism $\psi'\colon\mathrm{Cl}(K_M)\to\Ql/\Zl$ such that $\psi(g)=\psi'(\mathrm{art}_{K_M}(g))$ for all $g\in G_{K_M}$, where $\mathrm{art}_{K_M}\colon G_{K_M}\twoheadrightarrow\mathrm{Cl}(K_M)$ is the Artin map. By equivariance of the Artin map under conjugation (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Kum.\allowbreak{}artConj}), $\mathrm{art}_{K_M}(\mathsf w_{\mathsf v})=\tau_{\mathsf v}^{-1}\bigl(\mathrm{art}_{K_M}(\mathsf u)\bigr)$, so writing $\mathrm{Cl}(K_M)$ multiplicatively gives
+\[
+\sum_{\mathsf v\in(\Z/M\Z)^\times} E_{1,\mathsf a}(M,\mathsf v)\,\psi(\mathsf w_{\mathsf v})=\psi'\Bigl(\prod_{\mathsf v\in(\Z/M\Z)^\times} \tau_{\mathsf v}^{-1}(c_{\mathsf u})^{E_{1,\mathsf a}(M,\mathsf v)}\Bigr),
+\]
+where $c_{\mathsf u}:=\mathrm{art}_{K_M}(\mathsf u)\in\mathrm{Cl}(K_M)$ (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}homKill}). Recall $E_{1,\mathsf a}(M,\mathsf v)=\frac{\mathsf a-1}{2}-j_M(\mathsf a,\mathsf v)$, and note that
+\[
+\prod_{\mathsf v\in(\Z/M\Z)^\times}\tau_{\mathsf v}^{-1}(c_{\mathsf u}) = 1
+\]
+because the relative norm $\mathrm{N}_{K_M/\Q}(I)$ of any fractional ideal $I$ of $\cO_{K_M}$ is generated by a rational integer and hence principal (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Stk.\allowbreak{}prod\_\allowbreak{}galois\_\allowbreak{}classGroup\_\allowbreak{}map\_\allowbreak{}eq\_\allowbreak{}one}). Meanwhile, since $\mathsf a\,\overline{\mathsf a^{-1}\mathsf v}=\overline{\mathsf v}+M\,j_M(\mathsf a,\mathsf v)$ with $0\le\overline{\mathsf v}<M$, we have $j_M(\mathsf a,\mathsf v)=\floor{\mathsf a\,\overline{\mathsf a^{-1}\mathsf v}/M}$, so $-E_{1,\mathsf a}(M,\mathsf v)=\floor{\mathsf a\,\overline{\mathsf a^{-1}\mathsf v}/M}-\frac{\mathsf a-1}{2}$ is the coefficient $\mathrm{gc}_{M,\mathsf a}(\mathsf v)$ of \cref{res:P12.S3.R08.L1}~(a). By Stickelberger's theorem (\cref{res:P12.S3.R08.L1}~(b) / \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Stick.\allowbreak{}coef}), $\prod_{\mathsf v\in(\Z/M\Z)^\times}\tau_{\mathsf v}^{-1}(c_{\mathsf u})^{\mathrm{gc}_{M,\mathsf a}(\mathsf v)}=1$; combining this with $j_M(\mathsf a,\mathsf v)=\mathrm{gc}_{M,\mathsf a}(\mathsf v)+\frac{\mathsf a-1}{2}$ and $\prod_{\mathsf v}\tau_{\mathsf v}^{-1}(c_{\mathsf u})=1$ yields $\prod_{\mathsf v\in(\Z/M\Z)^\times}\tau_{\mathsf v}^{-1}(c_{\mathsf u})^{j_M(\mathsf a,\mathsf v)}=1$ and hence $\prod_{\mathsf v\in(\Z/M\Z)^\times}\tau_{\mathsf v}^{-1}(c_{\mathsf u})^{E_{1,\mathsf a}(M,\mathsf v)}=1$ (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}clKill}). Consequently $\mathrm{res}_\infty(z\cdot \mathsf x)(\mathsf u)=0$ for all $\mathsf u\in U_\infty\cap U_{\mathrm{fix}}(N)$.
+
+Finally, for any $\mathsf u\in U_\infty$, the action of $\mathsf u$ on $\mu_N(\Omega)$ lies in $(\Z/N\Z)^\times$, so $\mathsf u^{\varphi(N)}\in U_\infty\cap U_{\mathrm{fix}}(N)$ by Euler's theorem (\LeanRef{pow\_\allowbreak{}tot\_\allowbreak{}mem} in \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}totKill}). Since $\mathrm{res}_\infty(z\cdot \mathsf x)\colon U_\infty\to\Ql/\Zl$ is a homomorphism,
+\[
+\mathrm{res}_\infty\bigl(z\cdot(\varphi(N)\mathsf x)\bigr)(\mathsf u)=\varphi(N)\,\mathrm{res}_\infty(z\cdot \mathsf x)(\mathsf u)=\mathrm{res}_\infty(z\cdot \mathsf x)(\mathsf u^{\varphi(N)})=0
+\]
+for all $\mathsf u\in U_\infty$. Injectivity of $\mathrm{res}_\infty$ gives $z\cdot(\varphi(N)\mathsf x)=0$ (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}totKill}).
+\end{proof}
+
+% ======================================================================
+\begin{lemma}[Group-ring determinant on the minus eigenspace]\label{res:P12.S4.R07.L3}\Origin{F}
+Let $A$ be a commutative ring, $\Gamma$ a finite abelian group, $c\in\Gamma$ an element with $c^2=1$ and $c\ne 1$, and $\epsilon\in\{\pm 1\}$. Let $Q_c:=\Gamma/\langle c\rangle$ \textup{(}so $\abs{\Gamma}=2\abs{Q_c}$\textup{)}, choose a system of coset representatives $\{\mathsf r_\alpha\}_{\alpha\in Q_c}\subset\Gamma$, and for $z=\sum_{g\in\Gamma} z_g[g]\in A[\Gamma]$ define the $Q_c\times Q_c$ matrix $M_{c,\epsilon}(z)$ over $A$ by
+\[
+\bigl(M_{c,\epsilon}(z)\bigr)_{\alpha,\beta}:=z_{\mathsf r_\alpha \mathsf r_\beta^{-1}}+\epsilon\,z_{c \mathsf r_\alpha \mathsf r_\beta^{-1}}\qquad(\alpha,\beta\in Q_c),
+\]
+and set $\det_{c,\epsilon}(z):=\det M_{c,\epsilon}(z)\in A$. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item The scalar $\det_{c,\epsilon}(z)\cdot 1\in A[\Gamma]$ belongs to the ideal generated by $[c]-\epsilon$ and $z$. In particular, for any $A[\Gamma]$-module $X$ and any $\mathsf x\in X$ satisfying $c\cdot \mathsf x=\epsilon \mathsf x$ and $z\cdot \mathsf x=0$, one has $\det_{c,\epsilon}(z)\,\mathsf x=0$.
+\item Suppose $A\to F$ is a ring homomorphism into a field $F$ containing a primitive $\exp(\Gamma)$-th root of unity. Viewing $\det_{c,\epsilon}(z)$ and the coefficients of $z$ in $F$ via $A\to F$, one has
+\[
+\det{}_{c,\epsilon}(z)=\prod_{\substack{\chi\in\Hom(\Gamma,F^\times)\\ \chi(c)=\epsilon}}\chi(z)\qquad\text{in }F,
+\]
+where $\chi(z):=\sum_{g\in\Gamma} z_g\,\chi(g)$ in~$F$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}adjKill, UpperTheory.\allowbreak{}V.\allowbreak{}B5.\allowbreak{}detR, UpperTheory.\allowbreak{}V.\allowbreak{}B5.\allowbreak{}algebraMap\_\allowbreak{}signedInvolutionQuotientDet\_\allowbreak{}mem\_\allowbreak{}span, UpperTheory.\allowbreak{}V.\allowbreak{}B5.\allowbreak{}det\_\allowbreak{}mul\_\allowbreak{}quotientByOrderTwo\_\allowbreak{}eq\_\allowbreak{}prod\_\allowbreak{}charEval}\par}
+\begin{proof}
+(a) Since $c^2=1$ and $c\ne 1$, each coset $\alpha\in Q_c$ is the two-element set $\{\mathsf r_\alpha,c\mathsf r_\alpha\}$. Define the $A$-linear map $\mathrm{coord}\colon A[\Gamma]\to A^{Q_c}$ by $\mathrm{coord}(\mathsf w)_\alpha:=\mathsf w_{\mathsf r_\alpha}+\epsilon \mathsf w_{c\mathsf r_\alpha}$. A direct coefficient check shows that $\ker(\mathrm{coord})=([c]-\epsilon)A[\Gamma]$ and $\mathrm{coord}$ is surjective (evaluating at $\sum_{\alpha\in Q_c} \mathsf v_\alpha[\mathsf r_\alpha]$), inducing an $A$-module isomorphism $A[\Gamma]/([c]-\epsilon)\xrightarrow{\sim} A^{Q_c}$ (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}B5.\allowbreak{}exists\_\allowbreak{}linearEquiv\_\allowbreak{}quotientByOrderTwo\_\allowbreak{}coords}). Moreover, writing $\mathsf w=\sum_{\beta\in Q_c}(\mathsf w_{\mathsf r_\beta}[\mathsf r_\beta]+\mathsf w_{c\mathsf r_\beta}[c\mathsf r_\beta])$ and using $\epsilon^2=1$ gives $\mathrm{coord}(z\mathsf w)=M_{c,\epsilon}(z)\,\mathrm{coord}(\mathsf w)$ (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}B5.\allowbreak{}coords\_\allowbreak{}mul\_\allowbreak{}eq\_\allowbreak{}quotientMatrix\_\allowbreak{}mulVec}). Choosing $\mathsf u\in A[\Gamma]$ such that $\mathrm{coord}(\mathsf u)=\operatorname{adj}(M_{c,\epsilon}(z))\,\mathrm{coord}(1)$, we obtain
+\begin{align*}
+\mathrm{coord}(z\mathsf u)
+&=M_{c,\epsilon}(z)\operatorname{adj}(M_{c,\epsilon}(z))\,\mathrm{coord}(1) \\
+&=\det{}_{c,\epsilon}(z)\,\mathrm{coord}(1)=\mathrm{coord}\bigl(\det{}_{c,\epsilon}(z)\cdot 1\bigr).
+\end{align*}
+Hence $\det_{c,\epsilon}(z)\cdot 1-z\mathsf u\in([c]-\epsilon)A[\Gamma]$, proving $\det_{c,\epsilon}(z)\cdot 1\in([c]-\epsilon,z)$. If $\mathsf x\in X$ satisfies $([c]-\epsilon)\cdot \mathsf x=0$ and $z\cdot \mathsf x=0$, then $\det_{c,\epsilon}(z)\,\mathsf x=0$.
+
+(b) Let $\mathrm{Ch}(F,c,\epsilon):=\{\chi\in\Hom(\Gamma,F^\times):\chi(c)=\epsilon\}$. Base changing $z$ along $A\to F$ commutes with $\det_{c,\epsilon}$, so we may work over $F$. Since $\exp(\Gamma)$ divides the order of roots of unity in $F$, $\Hom(\Gamma/\langle c\rangle,F^\times)$ has cardinality $\abs{Q_c}$ and is non-empty; choosing one $\chi_0\in\mathrm{Ch}(F,c,\epsilon)$ (take $\chi_0=1$ if $\epsilon=1$; when $\epsilon=-1$, because $c\ne 1$ has order~$2$ and $F$ contains primitive $\exp(\Gamma)$-th roots of unity, some $\chi_0\in\Hom(\Gamma,F^\times)$ satisfies $\chi_0(c)\ne 1$ and hence $\chi_0(c)=-1$) and multiplying by $\mathrm{Ch}(F,c,1)\cong\Hom(Q_c,F^\times)$ shows $\abs{\mathrm{Ch}(F,c,\epsilon)}=\abs{Q_c}$ (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}B5.\allowbreak{}card\_\allowbreak{}signedInvolutionChar\_\allowbreak{}eq\_\allowbreak{}card\_\allowbreak{}involutionQuotient}).
+
+{\sloppy For each $\chi\in\mathrm{Ch}(F,c,\epsilon)$ and $\beta\in Q_c$, using $\Gamma=\bigsqcup_{\alpha\in Q_c}\{\mathsf r_\alpha,c\mathsf r_\alpha\}$ and $\chi(c\mathsf r_\alpha)=\epsilon\chi(\mathsf r_\alpha)$ yields
+\begin{align*}
+\sum_{\alpha\in Q_c}\chi(\mathsf r_\alpha)\,\bigl(M_{c,\epsilon}(z)\bigr)_{\alpha,\beta}
+&=\chi(\mathsf r_\beta)\sum_{\alpha\in Q_c}\Bigl(z_{\mathsf r_\alpha \mathsf r_\beta^{-1}}\chi(\mathsf r_\alpha \mathsf r_\beta^{-1})+z_{c\mathsf r_\alpha \mathsf r_\beta^{-1}}\chi(c\mathsf r_\alpha \mathsf r_\beta^{-1})\Bigr) \\
+&=\chi(z)\,\chi(\mathsf r_\beta)
+\end{align*}
+(\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}B5.\allowbreak{}sum\_\allowbreak{}char\_\allowbreak{}mul\_\allowbreak{}quotientMatrix\_\allowbreak{}eq\_\allowbreak{}charEval\_\allowbreak{}mul}). Moreover, the vectors $\bigl(\chi(\mathsf r_\alpha)\bigr)_{\alpha\in Q_c}$ for $\chi\in\mathrm{Ch}(F,c,\epsilon)$ are linearly independent over $F$, because any $F$-linear relation on $\{\mathsf r_\alpha\}_{\alpha\in Q_c}$ extends to $\{c\mathsf r_\alpha\}_{\alpha\in Q_c}$ via $\chi(c\mathsf r_\alpha)=\epsilon\chi(\mathsf r_\alpha)$ and hence to all of $\Gamma$, contradicting Dedekind's linear independence of characters on $\Gamma$ (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}B5.\allowbreak{}linearIndependent\_\allowbreak{}characters\_\allowbreak{}on\_\allowbreak{}quotientReps}). Forming the invertible $\abs{Q_c}\times\abs{Q_c}$ matrix $P:=(\chi(\mathsf r_\alpha))_{\chi,\alpha}$ gives $P M_{c,\epsilon}(z)=\operatorname{diag}(\chi(z))P$, and taking determinants yields (b).\par}
+\end{proof}
+
+% ======================================================================
+\begin{lemma}[Annihilating power $\ell^{\mathsf r}$ for $\Sha^-$]\label{res:P12.S4.R07.L4}\Origin{F}
+For integers $N,\mathsf a,\mathsf k\ge 1$, put $\mathrm{den}_Y(N,\mathsf k):=N\,\mathsf k\,(\mathsf k+1)!$, $\mathrm{size}_Y(N,\mathsf a,\mathsf k):=2\,\mathsf a^{\mathsf k} N^{\mathsf k}\,\mathsf k!$, and $\mathrm{bd}_X(N,\mathsf a,\mathsf k):=\mathrm{den}_Y(N,\mathsf k)\,\mathrm{size}_Y(N,\mathsf a,\mathsf k)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Let $\ell$ be a prime, $\Gamma$ a finite abelian group, $N\ge 1$, $\varphi\colon(\Z/N\Z)^\times\twoheadrightarrow\Gamma$ a surjection with $\varphi(-1)\ne 1$, $i\ge 1$ and $\mathsf a>1$ integers with $\gcd(\mathsf a,N)=1$, and $z\in\Zl[\Gamma]$ an element whose image in $\Ql[\Gamma]$ equals $y_{i+1,\mathsf a}^{(N)}(\varphi)$ \textup{(\cref{res:P12.S4.R07.L1})}. Then there exists $\mathsf r\in\N$ such that $\det_{\varphi(-1),(-1)^{i+1}}(z)$ divides $\ell^{\mathsf r}$ in $\Zl$ and
+\[
+\mathsf r\log\ell\;\le\;\abs{\Gamma}\,\log\mathrm{bd}_X(N,\mathsf a,i+1).
+\]
+\item There exists an absolute constant $C_1\ge 0$ \textup{(}one may take $C_1=30$\textup{)} such that for every CM number field $E$ admitting a $\Q$-embedding into $\Q(\zeta_N)$ \textup{(}$N\ge 1$\textup{)} with algebraic closure $\Omega$, every prime $\ell$ with \textup{(}$\ell\ne 2$ or $\mu_4\subset E$\textup{)}, every local datum $D$ for $(E,\Omega,\ell)$, and every integer $i\ge 1$, there exists $\mathsf r\in\N$ such that
+\[
+\mathsf r\log\ell\;\le\; C_1\,[E:\Q]\,(i+1)\,\log(i\ell N)
+\]
+and $\ell^{\mathsf r}\mathsf x=0$ for all $\mathsf x\in\Sha(D,i)\cap\ker\bigl((c_E)_\ast-(-1)^{i+1}\bigr)$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}detVal, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}bdxLog, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}killPow, UpperTheory.\allowbreak{}V.\allowbreak{}B5.\allowbreak{}higherStickelberger\_\allowbreak{}det\_\allowbreak{}exists\_\allowbreak{}int\_\allowbreak{}bounded}\par}
+\begin{proof}
+{\sloppy (a) Set $\mathsf k:=i+1\ge 2$, $\epsilon:=(-1)^{\mathsf k}$, and $c:=\varphi(-1)\in\Gamma$; since $\varphi(-1)\ne 1$, we must have $N\ge 2$ (for $N=1$, $(\Z/1\Z)^\times$ is trivial) and $c^2=1$, $c\ne 1$. Since $(\mathsf k+1)\#\mid(\mathsf k+1)!$, \cref{res:P12.S4.R01}~(a) (specifically $\mathrm{den}(N,\mathsf k)\,\mathsf b_{N,\mathsf k}(\overline{\mathsf v})=N(\mathsf k+1)\#\,\mathsf b_{N,\mathsf k}(\overline{\mathsf v})\in\Z$, formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Bern.\allowbreak{}b\_\allowbreak{}denint}) implies that $\mathrm{den}_Y(N,\mathsf k)\,E_{\mathsf k}(N,\mathsf v)=\frac{(\mathsf k+1)!}{(\mathsf k+1)\#}\,\mathrm{den}(N,\mathsf k)\,\mathsf b_{N,\mathsf k}(\overline{\mathsf v})\in\Z$ for all $\mathsf v\in\Z/N\Z$. Hence there exists $\mathsf w\in\Z[\Gamma]$ whose image in $\Q[\Gamma]$ equals $\mathrm{den}_Y(N,\mathsf k)\,y_{\mathsf k,\mathsf a}^{(N)}(\varphi)$ (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}B5.\allowbreak{}exists\_\allowbreak{}int\_\allowbreak{}higherStickelbergerDenom\_\allowbreak{}smul}). Set $X:=\det_{c,\epsilon}(\mathsf w)\in\Z$. Since $\det_{c,\epsilon}$ is the determinant of a $(\abs{\Gamma}/2)\times(\abs{\Gamma}/2)$ matrix homogeneous of degree $\abs{\Gamma}/2$, we have
+\begin{equation}\label{eq:P12S4R07-Xdet}
+X=\mathrm{den}_Y(N,\mathsf k)^{\abs{\Gamma}/2}\,\det{}_{c,\epsilon}\bigl(y_{\mathsf k,\mathsf a}^{(N)}(\varphi)\bigr)\qquad\text{in }\Q.
+\end{equation}
+
+Applying \cref{res:P12.S4.R07.L3}~(b) over $\C$ gives
+\[
+\det{}_{c,\epsilon}\bigl(y_{\mathsf k,\mathsf a}^{(N)}(\varphi)\bigr)=\prod_{\substack{\chi\in\Hom(\Gamma,\C^\times)\\ \chi(c)=\epsilon}}\chi\bigl(y_{\mathsf k,\mathsf a}^{(N)}(\varphi)\bigr).
+\]
+For each $\chi$ in this product, let $\tilde\chi:=(\chi\circ\varphi)^{-1}\colon(\Z/N\Z)^\times\to\C^\times$ be the associated Dirichlet character modulo $N$; then $\tilde\chi(-1)=\epsilon=(-1)^{\mathsf k}$ and a direct evaluation gives
+\[
+\chi\bigl(y_{\mathsf k,\mathsf a}^{(N)}(\varphi)\bigr)=\bigl(1-\mathsf a^{\mathsf k}\tilde\chi(\mathsf a)\bigr)\,\Bigl(-\frac{B_{\mathsf k}(\tilde\chi)}{\mathsf k}\Bigr)
+\]
+(formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}B5.\allowbreak{}groupRingCharEval\_\allowbreak{}stickelbergerY\_\allowbreak{}eq\_\allowbreak{}euler\_\allowbreak{}mul\_\allowbreak{}genBernoulli}). Since $\mathsf a>1$ and $\mathsf k\ge 2$, we have $\abs{1-\mathsf a^{\mathsf k}\tilde\chi(\mathsf a)}\ge\mathsf a^{\mathsf k}-1>0$; moreover, $B_{\mathsf k}(\tilde\chi)\ne 0$ by \cref{res:P12.S4.R01}~(e) (as $\mathsf k\ge 2$ and $\tilde\chi(-1)=(-1)^{\mathsf k}$; formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Bern.\allowbreak{}b\_\allowbreak{}nzC}). Hence $X\ne 0$.
+
+For the archimedean upper bound, from the Fourier expansion of $B_{\mathsf k}(T)$ on $[0,1]$ we have $\abs{B_{\mathsf k}(T)}\le 2\zeta(2)\,\mathsf k!/(2\pi)^{\mathsf k}=\frac{\pi^2}{3}\,\mathsf k!/(2\pi)^{\mathsf k}<4\,\mathsf k!/(2\pi)^{\mathsf k}$ (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Bern.\allowbreak{}b\_\allowbreak{}polybound}). Summing over $1\le s\le N$ gives $\abs{B_{\mathsf k}(\tilde\chi)}\le 4N^{\mathsf k}\mathsf k!/(2\pi)^{\mathsf k}\le N^{\mathsf k}\mathsf k!$ (using $2\pi>4$ and $\mathsf k\ge 2$; formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Bern.\allowbreak{}b\_\allowbreak{}upper}), whence
+\[
+\abs{\chi\bigl(y_{\mathsf k,\mathsf a}^{(N)}(\varphi)\bigr)}\le (1+\mathsf a^{\mathsf k})\,\frac{N^{\mathsf k}\mathsf k!}{\mathsf k}\le 2\mathsf a^{\mathsf k} N^{\mathsf k}\mathsf k!=\mathrm{size}_Y(N,\mathsf a,\mathsf k)
+\]
+(formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}B5.\allowbreak{}norm\_\allowbreak{}charEval\_\allowbreak{}higherStickelberger\_\allowbreak{}le}). Multiplying over the $\abs{\Gamma}/2$ characters and using~\eqref{eq:P12S4R07-Xdet} gives
+\[
+1\le \abs{X}\le\mathrm{bd}_X(N,\mathsf a,\mathsf k)^{\abs{\Gamma}/2}.
+\]
+Write $\abs{X}=\ell^{\mathsf r}\mathsf u$ with $\mathsf r=v_\ell(X)\in\N$ and $\ell\nmid\mathsf u$; then $\mathsf u\in\Zl^\times$, so $X\mid\ell^{\mathsf r}$ in $\Zl$ and $\ell^{\mathsf r}\le\abs{X}\le\mathrm{bd}_X(N,\mathsf a,\mathsf k)^{\abs{\Gamma}/2}$, giving $\mathsf r\log\ell\le\frac{\abs{\Gamma}}{2}\log\mathrm{bd}_X(N,\mathsf a,\mathsf k)\le\abs{\Gamma}\log\mathrm{bd}_X(N,\mathsf a,\mathsf k)$ (as $\mathrm{bd}_X(N,\mathsf a,\mathsf k)\ge 2>1$). Finally, viewing~\eqref{eq:P12S4R07-Xdet} in $\Ql$ where the image of $z$ equals $y_{\mathsf k,\mathsf a}^{(N)}(\varphi)$, we have $X=\mathrm{den}_Y(N,\mathsf k)^{\abs{\Gamma}/2}\det_{c,\epsilon}(z)$ in $\Zl$, so $\det_{c,\epsilon}(z)\mid X\mid\ell^{\mathsf r}$ in $\Zl$.\par}
+
+{\sloppy (b) Let $M:=N\ell$ and $\mathsf a:=2M+1$ (odd, $>1$, and coprime to $M$). Since $E$ embeds into $\Q(\zeta_N)\subseteq\Q(\zeta_M)$, \cref{res:P12.S4.R07.L2} provides a cyclotomic action $\rho_M\colon(\Z/M\Z)^\times\twoheadrightarrow\Gal(E/\Q)$ with quotient $\pi_M\colon(\Z/M\Z)^\times\twoheadrightarrow\Gamma_{\rho_M}\cong\Gal(E/\Q)$ (so $\abs{\Gamma_{\rho_M}}=[E:\Q]$ and $\pi_M(-1)$ acts as $c_E\ne\mathrm{id}_E$). Let $z\in\Zl[\Gamma_{\rho_M}]$ be the lift of $y_{i+1,\mathsf a}^{(M)}(\pi_M^{-1})$ from \cref{res:P12.S4.R07.L1}. By \cref{res:P12.S4.R07.L2}, $z\cdot(\varphi(M)\mathsf x)=0$ for all $\mathsf x\in\Sha(D,i)$. If moreover $(c_E)_\ast \mathsf x=(-1)^{i+1}\mathsf x$, then $\pi_M^{-1}(-1)=\pi_M(-1)$ acts on $\varphi(M)\mathsf x$ by $(-1)^{i+1}$, so \cref{res:P12.S4.R07.L3}~(a) yields $\det_{\pi_M(-1),(-1)^{i+1}}(z)\,(\varphi(M)\mathsf x)=0$.
+
+By (a) (applied to $\varphi:=\pi_M^{-1}$), there exists $\mathsf r_0\in\N$ such that $\det_{\pi_M(-1),(-1)^{i+1}}(z)$ divides $\ell^{\mathsf r_0}$ in $\Zl$ and $\mathsf r_0\log\ell\le [E:\Q]\log\mathrm{bd}_X(M,\mathsf a,i+1)$. Writing $\varphi(M)=\ell^{\mathsf r_1}\mathsf u$ with $\mathsf r_1=v_\ell(\varphi(M))$ and $\ell\nmid\mathsf u$ ($\mathsf u\in\Zl^\times$), we have $\ell^{\mathsf r_1}\le\varphi(M)\le M$, so $\mathsf r_1\log\ell\le\log M$, and $\ell^{\mathsf r}\mathsf x=0$ for $\mathsf r:=\mathsf r_0+\mathsf r_1$.
+
+To bound $\mathsf r\log\ell$, set $T:=3\,i\ell N$. Since $i\ge 1$, $\ell\ge 2$, and $N\ge 1$, we have $i\ell N\ge 2$, $M=N\ell\le T$, $\mathsf a=2N\ell+1\le T^3$, $i+1\le T$, $(i+1)!\le T^{i+1}$, and $(i+2)!\le (T^2)^{i+2}$ (using $i+2\le T^2$ as $T\ge 6$). Hence
+\begin{align*}
+\mathrm{bd}_X(M,\mathsf a,i+1)\cdot M
+&= M(i+1)(i+2)!\cdot 2\mathsf a^{i+1}M^{i+1}(i+1)!\cdot M \\
+&\le T^{7(i+1)+6}\le T^{10(i+1)}
+\end{align*}
+(formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}bdxLog}). Taking logarithms and using $\log 3\le 2\log 2\le 2\log(i\ell N)$ gives $\log T\le 3\log(i\ell N)$, so\par}
+\[
+\log\mathrm{bd}_X(M,\mathsf a,i+1)+\log M\le 30\,(i+1)\,\log(i\ell N).
+\]
+Multiplying by $[E:\Q]\ge 1$ and noting $\log M\ge 0$ yields $\mathsf r\log\ell\le 30\,[E:\Q]\,(i+1)\,\log(i\ell N)$.
+\end{proof}
+
+% ======================================================================
+\begin{lemma}[$\ell$-torsion length bound on $H^1(G_{E,\ell},\Ql/\Zl(-i))$]\label{res:P12.S4.R07.L5}\Origin{F}
+Let $E$ be a number field admitting a $\Q$-embedding into $\Q(\zeta_N)$ \textup{(}$N\ge 1$\textup{)} with algebraic closure $\Omega$, $\ell$ a prime, $D$ a local datum for $(E,\Omega,\ell)$ \textup{(\cref{res:P12.S1.R01})}, and $i\in\Z$. Then the $\ell$-torsion submodule $H^1(G_{E,\ell},\Ql/\Zl(-i))[\ell]$ has finite $\Zl$-length, and there exists $\mathsf g\in\N$ such that
+\[
+\len_{\Zl}\Bigl(H^1\bigl(G_{E,\ell},\Ql/\Zl(-i)\bigr)[\ell]\Bigr)\;\le\;\mathsf g\;\le\;8\ell\,[E:\Q]\,\log(\ell N).
+\]
+\end{lemma}
+{\raggedright\sloppy\Lean{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}gen, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}unrInj, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}unrSel, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}selCard, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}logH, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}logDisc, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}fnOne, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}cobOne, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}torsRep}\par}
+\begin{proof}
+Set $F_1:=E(\mu_\ell)\subseteq\Omega$. Then $F_1/E$ is Galois of degree $[F_1:E]\mid (\ell-1)$ (in particular $[F_1:\Q]\le\ell[E:\Q]$), and adjoining an $\ell$-th root of unity to an embedding $E\hookrightarrow\Q(\zeta_N)$ gives a $\Q$-embedding $F_1\hookrightarrow\Q(\zeta_{\ell N})$ (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}fnOne}).
+
+Let $\mathcal{H}_{\mathrm{unr}}(F_1,\ell)$ be the group of continuous homomorphisms $\phi\colon G_{F_1}\to\Z/\ell\Z$ that vanish on the inertia group $I(A)$ for every finite place $A$ of $\Omega$ not lying above $\ell$. We construct an injection $H^1(G_{E,\ell},\Ql/\Zl(-i))[\ell]\hookrightarrow\mathcal{H}_{\mathrm{unr}}(F_1,\ell)$. First, if $\mathsf x=[z]\in H^1(G_{E,\ell},\Ql/\Zl(-i))[\ell]$, then $\ell z=d^0\mu$ for some $\mu\in\Ql/\Zl$; choosing $\mu'\in\Ql/\Zl$ with $\ell\mu'=\mu$ and replacing $z$ by $z-d^0\mu'$ represents $\mathsf x$ by a cocycle $z$ taking values in $(\Ql/\Zl)[\ell]\cong\Z/\ell\Z$ pointwise (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}torsRep}). Since $\mathrm{cyc}_\ell(g)\equiv 1\pmod{\ell}$ for all $g\in G_{F_1}$, $G_{F_1}$ acts trivially on $(\Ql/\Zl)[\ell]$, so restricting $z$ along $G_{F_1}\le G_E\twoheadrightarrow G_{E,\ell}$ gives a continuous homomorphism $\phi_{\mathsf x}\colon G_{F_1}\to\Z/\ell\Z$. Every place $A$ of $\Omega$ not lying over $\ell$ has $I_{F_1}(A)=I_E(A)\cap G_{F_1}\le N_\ell$, so $\phi_{\mathsf x}$ vanishes on $I_{F_1}(A)$ and lies in $\mathcal{H}_{\mathrm{unr}}(F_1,\ell)$ (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}unrInj}).
+
+To check injectivity of $\mathsf x\mapsto\phi_{\mathsf x}$, suppose $\phi_{\mathsf x}=0$, so the cocycle $z\colon G_{E,\ell}\to\Ql/\Zl(-i)$ vanishes on the image $H$ of $G_{F_1}$ in $G_{E,\ell}$. Then $[G_{E,\ell}:H]$ divides $[G_E:G_{F_1}]=[F_1:E]\mid (\ell-1)$, hence is finite and coprime to $\ell$, so $\mathsf d:=[G_{E,\ell}:H]\in\Zl^\times$. Since $z$ is invariant under right translation by $H$ ($z(\mathsf q h)=z(\mathsf q)+\mathsf q\cdot z(h)=z(\mathsf q)$ for $\mathsf q\in G_{E,\ell}$ and $h\in H$), setting $\mu_0:=-\mathsf d^{-1}\sum_{\mathsf q\in G_{E,\ell}/H} z(\mathsf q)\in\Ql/\Zl$ gives
+\begin{align*}
+g\cdot\mu_0-\mu_0
+&=-\mathsf d^{-1}\sum_{\mathsf q\in G_{E,\ell}/H}\bigl(g\cdot z(\mathsf q)-z(\mathsf q)\bigr)\\
+&=-\mathsf d^{-1}\sum_{\mathsf q\in G_{E,\ell}/H}\bigl(z(g\mathsf q)-z(g)-z(\mathsf q)\bigr)=z(g)
+\end{align*}
+for all $g\in G_{E,\ell}$, so $\mathsf x=0$ (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}cobOne}).
+
+Next, because $\mu_\ell\subset F_1$, Kummer theory embeds $\mathcal{H}_{\mathrm{unr}}(F_1,\ell)$ into the $S_\ell$-Selmer quotient $\mathrm{Sel}_{S_\ell}(F_1,\ell)/(F_1^\times)^\ell$, where $\mathrm{Sel}_{S_\ell}(F_1,\ell):=\{\mathsf a\in F_1^\times : \ell\mid v_{\mathfrak q}(\mathsf a)\text{ for all }\mathfrak q\notin S_\ell(F_1)\}$: each $\phi\in\mathcal{H}_{\mathrm{unr}}(F_1,\ell)$ corresponds to a radical $\beta\in\Omega^\times$ with $\beta^\ell=\mathsf a_\phi\in F_1^\times$ and $g(\beta)=\zeta_\ell^{\phi(g)}\beta$, unramified outside $S_\ell(F_1)$ (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}unrSel}, using \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Kum.\allowbreak{}radExists}, \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Kum.\allowbreak{}dvdOfIne}). By the standard Kummer exact sequence and Dirichlet's $S$-unit theorem (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Kum.\allowbreak{}cardSel}, \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Kum.\allowbreak{}cardSUnit}), writing $h_{F_1}$ for the class number of $F_1$, $\mathsf r_1(F_1),\mathsf r_2(F_1)$ for its numbers of real and complex places, and $\mathrm{Cl}_{S_\ell}(F_1)$ for its $S_\ell$-class group,
+\begin{align*}
+\abs{\mathrm{Sel}_{S_\ell}(F_1,\ell)/(F_1^\times)^\ell}
+&=\abs{\cO_{F_1,S_\ell}^\times/(\cO_{F_1,S_\ell}^\times)^\ell}\cdot\abs{\mathrm{Cl}_{S_\ell}(F_1)[\ell]}\\
+&=\ell^{\,\mathsf r_1(F_1)+\mathsf r_2(F_1)-1+\abs{S_\ell(F_1)}}\,\abs{\mu_\ell(F_1)}\cdot\abs{\mathrm{Cl}_{S_\ell}(F_1)[\ell]}\\
+&\le \ell^{\,2[F_1:\Q]}\,h_{F_1}
+\end{align*}
+(\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}selCard}, since $\mathsf r_1(F_1)+\mathsf r_2(F_1)\ge 1$ and $\abs{\mu_\ell(F_1)}\le\ell$ give $\mathsf r_1(F_1)+\mathsf r_2(F_1)-1+\abs{S_\ell(F_1)}+1=\mathsf r_1(F_1)+\mathsf r_2(F_1)+\abs{S_\ell(F_1)}\le 2[F_1:\Q]$, while $\mathrm{Cl}(F_1)\twoheadrightarrow\mathrm{Cl}_{S_\ell}(F_1)$).
+
+Put $\mathsf m:=[F_1:\Q]\le\ell[E:\Q]$. Since $F_1\hookrightarrow\Q(\zeta_{\ell N})$, we have $\mathsf m\le\varphi(\ell N)\le\ell N$, and by the conductor--discriminant formula for abelian extensions (each of the $\mathsf m$ Dirichlet characters of $F_1$ has conductor dividing $\ell N$), $\abs{\operatorname{disc}(F_1)}\le (\ell N)^{\mathsf m}$ (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}logDisc}). Applying \cref{res:P12.S2.R22.L1}~(a) to $F_1$ gives
+\begin{align*}
+\log h_{F_1}
+&\le \frac{1}{2}\log\abs{\operatorname{disc}(F_1)}+\mathsf m\log\Bigl(1+\frac{1}{2}\log\abs{\operatorname{disc}(F_1)}\Bigr)\\
+&\le \frac{\mathsf m}{2}\log(\ell N)+\mathsf m\log\Bigl(1+\frac{\mathsf m}{2}\log(\ell N)\Bigr).
+\end{align*}
+Since $\ell N\ge 2$ and $\mathsf m\le\ell N$, we have $\log(\ell N)\le \ell N-1$ and $1+\frac{\mathsf m}{2}\log(\ell N)\le (\ell N)^2$, whence $\log h_{F_1}\le 3\mathsf m\log(\ell N)$ (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}logH}).
+
+In particular, $H^1(G_{E,\ell},\Ql/\Zl(-i))[\ell]$ is finite, so it has finite $\Zl$-length $\mathsf g\in\N$ and cardinality $\ell^{\mathsf g}$ (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Kum.\allowbreak{}lenOfCard}). Taking logarithms in $\ell^{\mathsf g}\le\ell^{2\mathsf m}h_{F_1}$ yields
+\[
+\mathsf g\log\ell\le 2\mathsf m\log\ell + 3\mathsf m\log(\ell N)\le 5\mathsf m\log(\ell N).
+\]
+Since $\ell\ge 2$, we have $\log\ell\ge\log 2>5/8$ (as $e^{5}<2^8=256$), so $\mathsf g\le 8\mathsf m\log(\ell N)\le 8\ell[E:\Q]\log(\ell N)$.
+\end{proof}
+
+% ======================================================================
+\begin{lemma}[Length bound from an annihilating power]\label{res:P12.S4.R07.L6}\Origin{F}
+Let $R$ be a commutative ring, $X$ an $R$-module, $P\le X$ an $R$-submodule, $\mathsf a\in R$, and $\mathsf r\in\N$. If $\mathsf a^{\mathsf r}\mathsf x=0$ for all $\mathsf x\in P$, then
+\[
+\len_R P\;\le\;\mathsf r\cdot\len_R X[\mathsf a]\qquad\text{in }\N\cup\{\infty\},
+\]
+where $X[\mathsf a]:=\{\mathsf x\in X: \mathsf a\mathsf x=0\}$.
+\end{lemma}
+{\raggedright\sloppy\Lean{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}lenPow}\par}
+\begin{proof}
+Let $\varphi\in\End_R(X)$ be multiplication by $\mathsf a$. We prove by induction on $\mathsf s\in\N$ that $\len_R\ker(\varphi^{\mathsf s})\le\mathsf s\cdot\len_R\ker\varphi$. For $\mathsf s=0$, $\ker(\varphi^0)=\{0\}$ has length $0$. For $\mathsf s+1$, noting $\varphi^{\mathsf s+1}=\varphi^{\mathsf s}\circ\varphi$, $\varphi^{\mathsf s}$ maps $\ker(\varphi^{\mathsf s+1})$ into $\ker\varphi$ with kernel $\ker(\varphi^{\mathsf s})$ and image a submodule of $\ker\varphi$, so additivity on $0\to\ker(\varphi^{\mathsf s})\to\ker(\varphi^{\mathsf s+1})\to\operatorname{im}(\varphi^{\mathsf s}|_{\ker(\varphi^{\mathsf s+1})})\to 0$ and monotonicity of length \textup{(}or directly subadditivity of kernel lengths under composition, formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Base.\allowbreak{}lenComp}\textup{)} give
+\[
+\len_R\ker(\varphi^{\mathsf s+1})\le\len_R\ker(\varphi^{\mathsf s})+\len_R\ker\varphi\le (\mathsf s+1)\len_R\ker\varphi.
+\]
+Since $P\le\ker(\varphi^{\mathsf r})$ and $\ker\varphi=X[\mathsf a]$, monotonicity of length gives $\len_R P\le\len_R\ker(\varphi^{\mathsf r})\le\mathsf r\len_R X[\mathsf a]$.
+\end{proof}
+
+% ======================================================================
+\begin{proposition}[Annihilation bound for $\Sha^-$ at all odd $\ell$]\label{res:P12.S4.R07}\Origin{F}
+There exists an absolute constant $C\ge 0$ \textup{(}for instance $C=240$\textup{)} with the following property. Let $E$ be a CM number field admitting a $\Q$-embedding into $\Q(\zeta_N)$ \textup{(}$N\ge 1$\textup{)}, $\Omega$ an algebraic closure of $E$, $\ell$ a prime such that either $\ell$ is odd or $\mu_4\subset E$, $D$ a local datum for $(E,\Omega,\ell)$ \textup{(\cref{res:P12.S1.R01})}, and $i\ge 1$ an integer. Write $\Sha^-_\ell(D,i):=\Sha(D,i)\cap\ker\bigl((c_E)_\ast-(-1)^{i+1}\bigr)$ \textup{(}which agrees with $\Sha^-_\ell(E,i)$ of \cref{res:P12.S1.R03}~(b) when $\ell$ is odd\textup{)}. Then $\len_{\Zl}\Sha^-_\ell(D,i)<\infty$ and
+\[
+\len_{\Zl}\Sha^-_\ell(D,i)\cdot\log\ell\;\le\; C\,\ell\,[E:\Q]^2\,(i+1)\,\log^2(i\ell N).
+\]
+\end{proposition}
+{\raggedright\sloppy\Lean{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}stickBound, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}StickBound, UpperTheory.\allowbreak{}V.\allowbreak{}Kum.\allowbreak{}Procyc}\par}
+\begin{proof}
+Let $C_1\ge 0$ be the constant of \cref{res:P12.S4.R07.L4}~(b) and set $C:=8C_1$. By \cref{res:P12.S4.R07.L4}~(b), there exists $\mathsf r\in\N$ such that $\ell^{\mathsf r}$ annihilates $\Sha^-_\ell(D,i)$ and
+\[
+\mathsf r\log\ell\;\le\; C_1\,[E:\Q]\,(i+1)\,\log(i\ell N).
+\]
+By \cref{res:P12.S4.R07.L5}, there exists $\mathsf g\in\N$ such that
+\[
+\len_{\Zl}\Bigl(H^1\bigl(G_{E,\ell},\Ql/\Zl(-i)\bigr)[\ell]\Bigr)\;\le\;\mathsf g\;\le\;8\ell\,[E:\Q]\,\log(\ell N).
+\]
+Applying \cref{res:P12.S4.R07.L6} with $R=\Zl$, $X=H^1(G_{E,\ell},\Ql/\Zl(-i))$, $P=\Sha^-_\ell(D,i)$, and $\mathsf a=\ell$ gives $\len_{\Zl}\Sha^-_\ell(D,i)\le \mathsf r\mathsf g<\infty$. Since $i\ge 1$ and $\ell N\ge 2$, we have $\log(\ell N)\le\log(i\ell N)$ and $\log(i\ell N)>0$ (in fact $N\ge 3$ as $E$ is CM). Multiplying the bounds for $\mathsf r\log\ell$ and $\mathsf g$ yields
+\[
+\len_{\Zl}\Sha^-_\ell(D,i)\cdot\log\ell\;\le\; (\mathsf r\log\ell)\,\mathsf g\;\le\; 8C_1\,\ell\,[E:\Q]^2\,(i+1)\,\log^2(i\ell N).\qedhere
+\]
+\end{proof}
+
+% ======================================================================
+\begin{theorem}[Minus part, total (Theorem~B(c))]\label{res:P12.S4.R08}\Origin{F}
+Assume \cref{res:A.4.2}, \cref{res:A.11.1}~(d), and \cref{res:A.11.2}~(a) \textup{(}under which \cref{res:P12.S4.R06} holds\textup{)}. There exists an absolute constant $C\ge 0$ with the following property.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{Scale-free form.} Let $\mathfrak a=(M,H)$ be an abelian datum of degree $o:=\deg\mathfrak a$ \textup{(\cref{res:P2.S1.R11a}~(1))}, let $\pg\ge 2$ and $t\ge 2$ be integers, let $(q,d)$ be a prime pair for $M$ \textup{(\cref{res:P2.S1.R11a}~(4))}, and let $E$ be any CM composite field of $(\mathfrak a,\pg,q,d)$ \textup{(\cref{res:P2.S1.R11a}~(3))}. Set $n:=[E:\Q]$ and $N_E:=\operatorname{cond}(E)$ \textup{(\cref{res:P2.S1.R11a}~(9))}. Then for every algebraic closure $\Omega$ of $E$ and every family $(D_\ell)_\ell$ of local data, all groups $\Sha^-_\ell(E,i)$ \textup{(}$\ell$ an odd prime, $1\le i<t$\textup{)} have finite $\Zl$-length, and for every finite set $S$ of odd primes,
+\[
+\sum_{\ell\in S}\log\ell\sum_{1\le i<t}\len_{\Zl}\Sha^-_\ell(E,i)\;\le\; 3n\,t^2\log(t N_E) + C\sum_{\substack{\ell\mid o\\ \ell\ne 2}}\ell\,n^2\,t^2\log^2(t\ell N_E).
+\]
+\item \emph{Admitted-function form.} Equivalently, for every real $C_t\ge 1$, every real $A_1$, and all functions $\pg,t\colon\R\to\N$ satisfying $2\le\pg(x)$, $2^{\pg(x)}\le x^{A_1}$, and $2\le t(x)\le x^{C_t}$ for all $x\ge 2$, the conclusion of~\textup{(a)} holds with $\pg=\pg(x)$ and $t=t(x)$ at every $x\ge 2$ \textup{(}with the same constant~$C$, and~\textup{(a)} is already equivalent to this statement for any single fixed $C_t\ge 1$\textup{)}.
+\end{enumerate}
+\end{theorem}
+{\raggedright\sloppy\Lean{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}thmBcFree\_\allowbreak{}of, UpperTheory.\allowbreak{}V.\allowbreak{}minusBound, UpperTheory.\allowbreak{}V.\allowbreak{}ThmBcFree, UpperTheory.\allowbreak{}V.\allowbreak{}ThmBc, UpperTheory.\allowbreak{}V.\allowbreak{}thmBc\_\allowbreak{}iff, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}PrimeBound, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}primeBound\_\allowbreak{}of, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}prime\_\allowbreak{}of, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}thmBc\_\allowbreak{}of, UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}deg}\par}
+\begin{proof}
+Let $C\ge 0$ be the constant of \cref{res:P12.S4.R07}. We first prove (a). Fix $\mathfrak a=(M,H)$, $\pg\ge 2$, $t\ge 2$, $(q,d)$, and a CM composite field $E$ of $(\mathfrak a,\pg,q,d)$. By \cref{res:P2.S1.R11a}~(3),(9), $E$ embeds into $\Q(\zeta_{N_E})$ for $N_E=\operatorname{cond}(E)\ge 1$.
+
+\emph{Step 1: Odd primes dividing $n=[E:\Q]$ divide $o=\deg\mathfrak a$.}
+By \cref{res:P2.S1.R11a}~(3), there exist $N_0\ge 1$ divisible by $2^{\pg+2}$, $M$, $q$, and $d$, an embedding $\jmath\colon E\hookrightarrow\Q(\zeta_{N_0})$, and a primitive $N_0$-th root of unity $\zeta\in\Q(\zeta_{N_0})$ such that $\tau\in\Gal(\Q(\zeta_{N_0})/\Q)$ with $\tau(\zeta)=\zeta^{\mathsf a}$ ($\mathsf a\ge 0$) fixes $\jmath(E)$ pointwise if and only if $\mathsf a\equiv\pm 1\pmod{2^{\pg+2}}$, $\mathsf a$ lies in $H$, and $(\frac{\mathsf a}{q})=(\frac{\mathsf a}{d})=1$. For any $\tau\in\Gal(\Q(\zeta_{N_0})/\Q)$ with $\tau(\zeta)=\zeta^{\mathsf a}$ ($\gcd(\mathsf a,N_0)=1$), put $\mathsf a':=\mathsf a^{2^{\pg+1}o}$. Then $\tau^{2^{\pg+1}o}(\zeta)=\zeta^{\mathsf a'}$, and:
+\begin{itemize}[leftmargin=1.5em]
+\item since $\varphi(2^{\pg+2})=2^{\pg+1}$, Euler's theorem gives $\mathsf a'\equiv 1\pmod{2^{\pg+2}}$;
+\item since $o=[(\Z/M\Z)^\times:H]$, $(\mathsf a\bmod M)^o\in H$, so $\mathsf a'$ lies in $H$;
+\item since $\mathsf a'$ is an even power of $\mathsf a$ coprime to $qd$, $(\frac{\mathsf a'}{q})=(\frac{\mathsf a'}{d})=1$.
+\end{itemize}
+Hence $\tau^{2^{\pg+1}o}$ fixes $\jmath(E)$ pointwise for every $\tau\in\Gal(\Q(\zeta_{N_0})/\Q)$. Thus every element of the quotient group $\Gal(\Q(\zeta_{N_0})/\Q)/H_E\cong\Gal(E/\Q)$ (where $H_E$ is the subgroup fixing $\jmath(E)$, of index $n=[E:\Q]$) has order dividing $2^{\pg+1}o$. If $\ell$ is an odd prime dividing $n$, Cauchy's theorem gives an element of order $\ell$ in $\Gal(E/\Q)$, so $\ell\mid 2^{\pg+1}o$ and hence $\ell\mid o$ (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}deg}).
+
+\emph{Step 2: Single-prime Bernoulli bound for odd $\ell\nmid n$.}
+Let $\Omega$ be an algebraic closure of $E$ and $\ell$ an odd prime with $\ell\nmid n$. Choose a cyclotomic action $\rho\colon(\Z/N_E\Z)^\times\twoheadrightarrow\Gal(E/\Q)$ as in \cref{res:P12.S4.R07.L2}. For any integer $i\ge 1$, choose inside $\Qlbar$ a discrete valuation ring $\cO$ finite over $\Zl$ containing primitive $\exp(\Gal(E/\Q))$-th roots of unity (for instance, the integral closure of $\Zl$ in $\Ql(\zeta_{\exp(\Gal(E/\Q))})\subset\Qlbar$; formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Base.\allowbreak{}existsO}). Write $e_{\cO}:=\len_{\cO}(\cO/\ell\cO)=v_{\cO}(\ell)\in[1,\infty)$. Using base change from $\Zl$ to $\cO$ (\cref{res:P12.S1.R05} and \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Base.\allowbreak{}shaLenEq}, \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Base.\allowbreak{}qoBase}) and decomposing into characters $\phi\colon\Gal(E/\Q)\to\cO^\times$ just as in \cref{res:P12.S1.R06} (with $(-1)^{i+1}$ in place of $(-1)^i$; formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Base.\allowbreak{}shaDecompSign}), we obtain
+\[
+e_{\cO}\cdot\len_{\Zl}\Sha^-_\ell(E,i)\;\le\;\sum_{\phi\in T} V(\Q;i,\psi_\phi),
+\]
+where $T:=\{\phi\colon\Gal(E/\Q)\to\cO^\times : \phi(\rho(-1))=(-1)^{i+1}\}$, $\psi_\phi\colon G_{\Q}\twoheadrightarrow\Gal(E/\Q)\xrightarrow{\phi}\cO^\times$ is the corresponding continuous character over $\Q$ (agreeing with $\chi_\phi\circ\mathrm{cls}_{\Q,N_E}$ via the cyclotomic-action property of~$\rho$), and $V(\Q;i,\psi_\phi)$ is the $\cO$-length of \cref{res:P12.S1.R05}. For each $\phi\in T$, let $\chi_\phi:=\phi\circ\rho\colon(\Z/N_E\Z)^\times\to\cO^\times\subset\Qlbar^\times$ be the associated Dirichlet character modulo $N_E$, and let $\chi_{\phi,0}$ be the primitive character inducing it. Since $\chi_\phi(-1)=(-1)^{i+1}$ and $\ell\nmid n=[E:\Q]$ (whence $\ell\nmid\operatorname{ord}(\chi_\phi)$ because $\chi_\phi=\phi\circ\rho$ factors through $\Gal(E/\Q)$ of order~$n$), \cref{res:P12.S4.R06}~(a) (under \cref{res:A.4.2}, \cref{res:A.11.1}~(d), and \cref{res:A.11.2}~(a), at modulus $N_E$) yields
+\[
+V(\Q;i,\psi_\phi)\;\le\; v_{\cO}\bigl(\mathrm{den}(N_E,i+1)\,B_{i+1,\chi_{\phi,0}}\bigr),
+\]
+where $\mathsf a_\phi:=\mathrm{den}(N_E,i+1)\,B_{i+1,\chi_{\phi,0}}$ lies in $\cO$ and is non-zero by \cref{res:P12.S4.R01}~(b),(e) (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}chiFacts} and \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Bern.\allowbreak{}b\_\allowbreak{}nzany}). Writing $\norm{\cdot}_\ell$ for the normalised $\ell$-adic absolute value on $\Qlbar$ ($\norm{\ell}_\ell=\ell^{-1}$), one has $\norm{\mathsf a_\phi}_\ell^{e_{\cO}}=\ell^{-v_{\cO}(\mathsf a_\phi)}$ (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Base.\allowbreak{}normO}), so $v_{\cO}(\mathsf a_\phi)\log\ell=e_{\cO}\bigl(-\log\norm{\mathsf a_\phi}_\ell\bigr)$. Since $1\le e_{\cO}<\infty$ and $\phi\mapsto\chi_\phi$ is injective (as $\rho$ is surjective), dividing by $e_{\cO}$ and setting $T_\ell:=\{\chi_\phi:\phi\in T\}$ shows that $\len_{\Zl}\Sha^-_\ell(E,i)<\infty$ and
+\begin{equation}\label{eq:P12S4R08-single}
+\len_{\Zl}\Sha^-_\ell(E,i)\cdot\log\ell\;\le\;\sum_{\chi\in T_\ell}-\log\norm{\mathrm{den}(N_E,i+1)\,B_{i+1,\chi_0}}_\ell,
+\end{equation}
+where $T_\ell\subseteq\{\chi\colon(\Z/N_E\Z)^\times\to\Qlbar^\times : \ker\rho\le\ker\chi\text{ and }\chi(-1)=(-1)^{i+1}\}$ (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}atPrime} and \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}psiReal}).
+
+\emph{Step 3: Global product bound over all odd $\ell\nmid n$.}
+Fix $1\le i<t$, and let $P_i:=\{\chi\colon(\Z/N_E\Z)^\times\to\C^\times : \ker\rho\le\ker\chi\text{ and }\chi(-1)=(-1)^{i+1}\}$. Notice that $\abs{P_i}\le\abs{(\Z/N_E\Z)^\times/\ker\rho}=n$. Consider the product
+\[
+\mathsf M_i:=\prod_{\chi\in P_i}\mathrm{den}(N_E,i+1)\,B_{i+1,\chi_0}.
+\]
+Because the set of characters $P_i$ is stable under $\operatorname{Aut}(\C/\Q)$, $\mathsf M_i$ lies in $\Q$ (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Bern.\allowbreak{}b\_\allowbreak{}ratprod}), and since each factor is an algebraic integer by \cref{res:P12.S4.R01}~(b) (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Bern.\allowbreak{}b\_\allowbreak{}primmem}), we have $\mathsf M_i\in\Z$. By \cref{res:P12.S4.R01}~(c),(e), each factor is non-zero and has complex absolute value at most $\mathrm{bnd}(N_E,i+1):=16\,N_E^{i+2}\,(i+1)!$ (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Bern.\allowbreak{}b\_\allowbreak{}denupper}), so $\mathsf M_i\ne 0$ and
+\[
+\log\abs{\mathsf M_i}\;\le\; \abs{P_i}\log\mathrm{bnd}(N_E,i+1)\;\le\; n\log\bigl(16\,N_E^{i+2}\,(i+1)!\bigr)
+\]
+(formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Bern.\allowbreak{}b\_\allowbreak{}prodint}). On the other hand, for every prime $\ell$, since $\Qlbar$ has characteristic~$0$ and contains primitive $\exp\bigl((\Z/N_E\Z)^\times\bigr)$-th roots of unity, we obtain $\prod_{\chi}\mathrm{den}(N_E,i+1)\,B_{i+1,\chi_0}=\mathsf M_i$ in $\Qlbar$ as well (by \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Bern.\allowbreak{}b\_\allowbreak{}ratprod}), where $\chi$ runs over all $\Qlbar^\times$-valued characters of $(\Z/N_E\Z)^\times$ trivial on $\ker\rho$ with $\chi(-1)=(-1)^{i+1}$. Each factor $\beta_\chi:=\mathrm{den}(N_E,i+1)\,B_{i+1,\chi_0}$ is $\ell$-adically integral, hence $\norm{\beta_\chi}_\ell\le 1$ and $-\log\norm{\beta_\chi}_\ell\ge 0$. Because $T_\ell$ is a subset of these characters,
+\[
+\sum_{\chi\in T_\ell}-\log\norm{\beta_\chi}_\ell\;\le\;\sum_{\chi}-\log\norm{\beta_\chi}_\ell=-\log\norm{\mathsf M_i}_\ell=v_\ell(\mathsf M_i)\log\ell
+\]
+(formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Bern.\allowbreak{}b\_\allowbreak{}ultra} and \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}prodVal}). Combining this with~\eqref{eq:P12S4R08-single} and summing over any finite set $S_{\mathrm{unr}}$ of odd primes not dividing $n$ yields
+\begin{equation}\label{eq:P12S4R08-primebound}
+\begin{aligned}
+\sum_{\ell\in S_{\mathrm{unr}}}\log\ell\,\len_{\Zl}\Sha^-_\ell(E,i)
+&\;\le\;\sum_{\ell\in S_{\mathrm{unr}}} v_\ell(\mathsf M_i)\log\ell \\
+&\;\le\;\log\abs{\mathsf M_i}
+\;\le\; n\log\bigl(16\,N_E^{i+2}\,(i+1)!\bigr)
+\end{aligned}
+\end{equation}
+(formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Bern.\allowbreak{}b\_\allowbreak{}sumval} and \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}prime\_\allowbreak{}of}). Since $t\ge 2$, $N_E\ge 1$, and $i+1\le t$, we have $16\le (tN_E)^4$, $N_E^{i+2}\le (tN_E)^{t+1}$, and $(i+1)!\le (i+1)^{i+1}\le t^t\le (tN_E)^t$, whence $16 N_E^{i+2}(i+1)!\le (tN_E)^{2t+5}$ and
+\[
+\log\bigl(16\,N_E^{i+2}\,(i+1)!\bigr)\;\le\; (2t+5)\log(tN_E)
+\]
+(formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}log\_\allowbreak{}bnd\_\allowbreak{}le\_\allowbreak{}mul\_\allowbreak{}log}).
+
+\emph{Step 4: Assembly over all odd primes.}
+Given any finite set $S$ of odd primes, partition $S=S_1\sqcup S_2$ where $S_1:=\{\ell\in S:\ell\nmid n\}$ and $S_2:=\{\ell\in S:\ell\mid n\}$. By Step~2 and \cref{res:P12.S4.R07}, every $\Sha^-_\ell(E,i)$ ($\ell$ odd, $1\le i<t$) has finite $\Zl$-length. Summing~\eqref{eq:P12S4R08-primebound} over $1\le i<t$ and using $(t-1)(2t+5)=2t^2+3t-5\le 3t^2$ gives
+\begin{align*}
+\sum_{\ell\in S_1}\log\ell\sum_{1\le i<t}\len_{\Zl}\Sha^-_\ell(E,i)
+&\;\le\; n(t-1)(2t+5)\log(tN_E) \\
+&\;\le\; 3n\,t^2\log(tN_E).
+\end{align*}
+For every $\ell\in S_2$, Step~1 gives $\ell\mid o$ (and $\ell\ne 2$). Summing \cref{res:P12.S4.R07} over $1\le i<t$ (using $i+1\le t$, $\log(i\ell N_E)\le\log(t\ell N_E)$, and $t-1\le t$) yields
+\begin{align*}
+\sum_{\ell\in S_2}\log\ell\sum_{1\le i<t}\len_{\Zl}\Sha^-_\ell(E,i)
+&\;\le\; C\sum_{\ell\in S_2}\ell\,n^2\,t^2\log^2(t\ell N_E) \\
+&\;\le\; C\sum_{\substack{\ell\mid o\\ \ell\ne 2}}\ell\,n^2\,t^2\log^2(t\ell N_E).
+\end{align*}
+Adding the bounds on $S_1$ and $S_2$ establishes (a) from \cref{res:P12.S4.R06,res:P12.S4.R07} (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}thmBc\_\allowbreak{}of} and \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Odd.\allowbreak{}thmBcFree\_\allowbreak{}of}).
+
+\emph{Step 5: Equivalence with~(b).}
+Given (a), if $\pg,t\colon\R\to\N$ satisfy $\pg(x)\ge 2$ and $t(x)\ge 2$ for $x\ge 2$, then (b) follows immediately by applying (a) at $\pg=\pg(x)$ and $t=t(x)$. Conversely, given (b) for some single $C_t\ge 1$ and given $\mathfrak a$, $\pg\ge 2$, $t\ge 2$, $(q,d)$, and $E$, set $x:=\max(2^{\pg},t)\ge 2$, $A_1:=2$, and define $\tilde\pg(y):=\pg$ if $y=x$ and $2$ otherwise, $\tilde t(y):=t$ if $y=x$ and $2$ otherwise. Since $x\ge 2$ and $C_t\ge 1$, we have $2^{\pg}\le x\le x^2$ and $t\le x\le x^{C_t}$ (and $4\le x^2$, $2\le x^{C_t}$), so $\tilde\pg,\tilde t$ satisfy the admissibility conditions at every $y\ge 2$; applying (b) at $y=x$ recovers (a) with the same constant~$C$ (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}thmBc\_\allowbreak{}iff}).
+\end{proof}

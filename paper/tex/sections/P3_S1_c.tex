@@ -1,0 +1,116 @@
+% P3_S1_c.tex -- Part III, Section 1 (chunk 3 of 3): hermitian lattices over number fields.
+% Body only. Units P3.S1.R19a, P3.S1.R19b, P3.S1.R19c of blueprint/results_part3.jsonl, in file order.
+
+\begin{lemma}[Unit vectors of a diagonal hermitian space have self-dual complements]\label{res:P3.S1.R19a}\Origin{F}
+Let $\mathbb K$ be a number field with an involution $c\mapsto\bar c$ (a field automorphism with $\bar{\bar c}=c$, possibly the identity). For a $\mathbb K$-vector space $V$, a map $h:V\times V\to\mathbb K$ which is conjugate-linear in the first and linear in the second variable, and an $\cO_{\mathbb K}$-submodule $L\subseteq V$, put
+\[
+L^{\#}=\{w\in V:\ h(w',w)\in\cO_{\mathbb K}\ \text{for all }w'\in L\}
+\]
+and $w^{\perp}=\{w'\in V:\ h(w,w')=0\}$ for $w\in V$; $L$ is an \emph{$\cO_{\mathbb K}$-lattice} if it is finitely generated and spans $V$ over $\mathbb K$, and a \emph{self-dual lattice} if moreover $L^{\#}=L$.
+
+A \emph{hermitian space datum} over $\mathbb K$ is a tuple $W=(V,h,(e_i)_{0\le i<\mathsf n},\mathrm{sg},L_0)$: a finite-dimensional $\mathbb K$-vector space $V$ of dimension $\mathsf n$ (the \emph{rank} of $W$); a non-degenerate hermitian form $h$ on $V$, that is, $h$ is conjugate-linear in the first and linear in the second variable, $h(w',w)=\overline{h(w,w')}$, and $h(w,\cdot)=0$ or $h(\cdot,w)=0$ only for $w=0$; a basis $(e_i)_{0\le i<\mathsf n}$ of $V$ (the \emph{frame}); a map $\mathrm{sg}$ from the set of field embeddings $\sigma:\mathbb K\to\C$ to $\N^2$; and a self-dual $\cO_{\mathbb K}$-lattice $L_0\subseteq V$. A complex $\mathsf n\times\mathsf n$ matrix $H$ \emph{has signature $\sig{s^+}{s^-}$} if there are a bijection $\beta$ of $\{0,\dots,\mathsf n-1\}$ onto the disjoint union $I=\{1,\dots,s^+\}\sqcup\{1,\dots,s^-\}$ and an invertible complex matrix $P$ with rows and columns indexed by $I$ such that $\bar P^{\mathsf T}H_\beta P=\operatorname{diag}(1_{s^+},-1_{s^-})$, where $H_\beta$ is $H$ with rows and columns re-indexed by $\beta$. The datum $W$ is \emph{of kind $(\mathsf n,s^+,s^-)$} if it has rank $\mathsf n$, $\mathrm{sg}(\sigma)=\sig{s^+}{s^-}$ for every $\sigma$, and for every $\sigma$ the matrix $\bigl(\sigma(h(e_i,e_{i'}))\bigr)_{i,i'}$ has signature $\mathrm{sg}(\sigma)$. For $\mathsf n\in\N$, $\kappa\in\{1,-1\}^{\mathsf n}$ and $s^+,s^-\in\N$ the \emph{standard datum} is
+\[
+\operatorname{St}(\mathsf n,\kappa;s^+,s^-)=\bigl(\mathbb K^{\mathsf n},\,h_\kappa,\,\text{standard basis},\,\mathrm{sg}\equiv\sig{s^+}{s^-},\,\cO_{\mathbb K}^{\mathsf n}\bigr),
+\]
+where $h_\kappa(z,z')=\sum_{i<\mathsf n}\bar z_i\,\kappa_i\,z'_i$.
+
+Let $W$ be a hermitian space datum over $\mathbb K$ with space $V$ and form $h$, let $N\ge0$, let $(v_0,\dots,v_N)$ be a basis of $V$ with $h(v_i,v_{i'})=\kappa_i\delta_{ii'}$ for some $\kappa_0,\dots,\kappa_N\in\{1,-1\}$, and let $0\le i_0\le N$. Let $\theta:\{0,\dots,N-1\}\to\{0,\dots,N\}\setminus\{i_0\}$ be the increasing bijection, $\kappa'=(\kappa_{\theta(i)})_{0\le i<N}$, and let $s^+,s^-\in\N$ be such that $W':=\operatorname{St}(N,\kappa';s^+,s^-)$ is of kind $(N,s^+,s^-)$. Put $L=\bigoplus_{i=0}^N\cO_{\mathbb K}v_i$. Then:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item $L$ is a self-dual $\cO_{\mathbb K}$-lattice in $V$, $v_{i_0}\in L$, and $L=\cO_{\mathbb K}v_{i_0}+\bigl(L\cap v_{i_0}^{\perp}\bigr)$;
+\item $W'$ is a hermitian space datum of kind $(N,s^+,s^-)$, and the $\mathbb K$-linear map $\iota:\mathbb K^N\to V$, $\iota(z)=\sum_{i<N}z_iv_{\theta(i)}$, is injective, satisfies $h(\iota z,\iota z')=h_{\kappa'}(z,z')$ for all $z,z'\in\mathbb K^N$, has image $v_{i_0}^{\perp}$, and maps $\cO_{\mathbb K}^N$ onto $L\cap v_{i_0}^{\perp}$.
+\end{enumerate}
+\end{lemma}
+{\raggedright
+\Lean{GlobalTheory.UnitPerp.hasComplement\_of\_basis, GlobalTheory.IndefiniteRowSideFullHecke.\allowbreak UnitVectorOrthogonal.HasComplement, GlobalTheory.IndefiniteRowSideFullHecke.\allowbreak UnitVectorOrthogonal.OfKind, Formalism.BasicNotions.Examples$_2$.stdSpace}
+}
+
+\begin{proof}
+\emph{Integrality of conjugates.} The involution is a ring automorphism of $\mathbb K$, so it maps a root of a monic polynomial with integer coefficients to a root of the same polynomial; hence $\bar c\in\cO_{\mathbb K}$ for $c\in\cO_{\mathbb K}$. Moreover $\cO_{\mathbb K}$ is a free $\Z$-module of rank $[\mathbb K:\Q]$ (Neukirch, \emph{Algebraic Number Theory}, Ch.~I, (2.10)). So \cref{res:P3.S1.R19}~(b) applies with $S=\cO_{\mathbb K}$, the field $\mathbb K$ and any form $B$ as in its statement.
+
+\emph{The standard datum.} Since $\bar\kappa_i=\kappa_i$, we have $\overline{h_\kappa(z,z')}=\sum_iz_i\kappa_i\bar z'_i=h_\kappa(z',z)$, and $h_\kappa$ is conjugate-linear in $z$ and linear in $z'$. With $\delta_i\in\mathbb K^N$ the $i$-th standard basis vector, $h_\kappa(\delta_i,z)=\kappa_iz_i$ and $h_\kappa(z,\delta_i)=\kappa_i\bar z_i$, so $h_\kappa$ is non-degenerate. The module $\cO_{\mathbb K}^N=\bigoplus_i\cO_{\mathbb K}\delta_i$ is finitely generated and spans $\mathbb K^N$; its Gram matrix $\operatorname{diag}(\kappa_i)$ has entries in $\cO_{\mathbb K}$ and determinant $\prod_i\kappa_i=\pm1\in\cO_{\mathbb K}^{\times}$, so $(\cO_{\mathbb K}^N)^{\#}=\cO_{\mathbb K}^N$ by \cref{res:P3.S1.R19}~(b)(ii). Thus $\operatorname{St}(N,\kappa;s^+,s^-)$ is a hermitian space datum of rank $N$, for every $\kappa\in\{1,-1\}^N$ and all $s^\pm$. For $\kappa=\kappa'$ it is of kind $(N,s^+,s^-)$ by hypothesis.
+
+\emph{Coordinates.} Let $v_i^{*}:V\to\mathbb K$ be the coordinate functionals of the basis $(v_i)$, so $w=\sum_iv_i^*(w)v_i$. By linearity of $h$ in the second variable and $h(v_i,v_{i'})=\kappa_i\delta_{ii'}$,
+\begin{equation}\label{eq:P3S1R19a-coord}
+h(v_i,w)=\sum_{i'}v_{i'}^*(w)\,h(v_i,v_{i'})=\kappa_i\,v_i^*(w)\qquad(w\in V,\ 0\le i\le N).
+\end{equation}
+Since $\kappa_{i_0}\ne0$, \eqref{eq:P3S1R19a-coord} gives $v_{i_0}^{\perp}=\{w\in V:\ v_{i_0}^*(w)=0\}$. As $(v_i)$ is a $\mathbb K$-basis, an element $w\in V$ lies in $L$ if and only if $v_i^*(w)\in\cO_{\mathbb K}$ for all $i$.
+
+\emph{Part (1).} $L$ is generated by $v_0,\dots,v_N$ and spans $V$ over $\mathbb K$. Its Gram matrix in the basis $(v_i)$ is $\operatorname{diag}(\kappa_i)$, with entries in $\cO_{\mathbb K}$ and determinant $\pm1\in\cO_{\mathbb K}^{\times}$; by \cref{res:P3.S1.R19}~(b)(ii) (with $B=h$), $L^{\#}=L$. By definition, $v_{i_0}\in L$, and $\cO_{\mathbb K}v_{i_0}+(L\cap v_{i_0}^{\perp})\subseteq L$. Conversely this sum is an $\cO_{\mathbb K}$-submodule containing every generator of $L$: $v_{i_0}$ lies in the first summand, and for $i\ne i_0$ we have $v_i\in L$ and $v_{i_0}^*(v_i)=0$, so $v_i\in L\cap v_{i_0}^{\perp}$. Hence $L=\cO_{\mathbb K}v_{i_0}+(L\cap v_{i_0}^{\perp})$.
+
+\emph{Part (2).} The first assertion was proved above. By definition of $\iota$, for $z\in\mathbb K^N$,
+\begin{equation}\label{eq:P3S1R19a-iota}
+v_{\theta(i)}^*(\iota z)=z_i\quad(0\le i<N),\qquad v_{i_0}^*(\iota z)=0 .
+\end{equation}
+Hence $\iota$ is injective. Using conjugate-linearity in the first variable, \eqref{eq:P3S1R19a-coord} and \eqref{eq:P3S1R19a-iota},
+\[
+h(\iota z,\iota z')=\sum_{i<N}\bar z_i\,h(v_{\theta(i)},\iota z')=\sum_{i<N}\bar z_i\,\kappa_{\theta(i)}\,z'_i=h_{\kappa'}(z,z').
+\]
+By \eqref{eq:P3S1R19a-iota} and the description of $v_{i_0}^{\perp}$, the image of $\iota$ lies in $v_{i_0}^{\perp}$. Conversely, let $v_{i_0}^*(w)=0$. As $\theta$ is a bijection onto $\{0,\dots,N\}\setminus\{i_0\}$, we get $w=\sum_{i'\ne i_0}v_{i'}^*(w)v_{i'}=\iota(z)$ with $z_i=v_{\theta(i)}^*(w)$. If $z\in\cO_{\mathbb K}^N$, then all coordinates of $\iota z$ lie in $\cO_{\mathbb K}$ by \eqref{eq:P3S1R19a-iota}, so $\iota z\in L\cap v_{i_0}^{\perp}$; if $w\in L\cap v_{i_0}^{\perp}$, the vector $z$ just constructed has $z_i=v_{\theta(i)}^*(w)\in\cO_{\mathbb K}$ and $\iota z=w$. Hence $\iota(\cO_{\mathbb K}^N)=L\cap v_{i_0}^{\perp}$.
+\end{proof}
+
+\begin{lemma}[The lattice spanned by an orthonormal frame is unimodular]\label{res:P3.S1.R19b}\Origin{F}
+Let $\mathbb K$ be a number field with an involution $c\mapsto\bar c$, $V$ a finite-dimensional $\mathbb K$-vector space, $h:V\times V\to\mathbb K$ conjugate-linear in the first and linear in the second variable, and $(e_i)_{0\le i<N}$ a basis of $V$ with $h(e_i,e_{i'})=\delta_{ii'}$. Then $\Lambda=\bigoplus_i\cO_{\mathbb K}e_i$ satisfies $\Lambda^{\#}=\Lambda$, where $\Lambda^{\#}=\{w\in V:\ h(w',w)\in\cO_{\mathbb K}\ \text{for all }w'\in\Lambda\}$.
+\end{lemma}
+{\raggedright
+\Lean{GlobalTheory.SplitVacAlg.frameLat\_unimod, GlobalTheory.SplitVacAlg.frameLat}
+}
+
+\begin{proof}
+As in the first step of the proof of \cref{res:P3.S1.R19a}, the image of $\cO_{\mathbb K}$ in $\mathbb K$ is stable under the involution and $\cO_{\mathbb K}$ is free of finite rank over $\Z$. The Gram matrix of $(e_i)$ is the identity matrix, which has entries in $\cO_{\mathbb K}$ and determinant $1\in\cO_{\mathbb K}^{\times}$. By \cref{res:P3.S1.R19}~(b)(ii) with $S=\cO_{\mathbb K}$, the field $\mathbb K$ and $B=h$, we get $\Lambda^{\#}=\Lambda$.
+\end{proof}
+
+\noindent The formalization states \cref{res:P3.S1.R19b} for the space, form and frame of a hermitian space datum (\cref{res:P3.S1.R19a}) over the host field $E$ with complex conjugation, under the hypothesis that the Gram matrix of the frame is the identity; the proof uses only the hypotheses listed.
+
+\begin{lemma}[Trace-dual lattice: basis, covolume, and a covolume bound from an exponent]\label{res:P3.S1.R19c}\Origin{F}
+Let $\mathbb K$ be a number field with an involution $c\mapsto\bar c$, $V$ a $\mathbb K$-vector space, $h:V\times V\to\mathbb K$ a map conjugate-linear in the first and linear in the second variable, $N\in\N$, and $\iota:V\to\R^N$ a homomorphism of additive groups such that
+\[
+\langle\iota w,\iota w'\rangle=\operatorname{Tr}_{\mathbb K/\Q}h(w,w')\qquad\text{for all }w,w'\in V,
+\]
+where $\langle\cdot,\cdot\rangle$ is the standard inner product of $\R^N$. Let $M\subseteq V$ be an $\cO_{\mathbb K}$-submodule such that $\iota(M)$ is a discrete subgroup of $\R^N$ spanning $\R^N$ over $\R$, and put
+\[
+M^{\dagger}=\{y\in V:\ \operatorname{Tr}_{\mathbb K/\Q}h(w,y)\in\Z\ \text{for all }w\in M\},
+\]
+an $\cO_{\mathbb K}$-submodule of $V$. Covolumes are those of \cref{res:P3.S1.R01}~(i) (square roots of Gram determinants of $\Z$-bases); by \cref{res:P3.S1.R19}~(c) they are the Lebesgue volumes of fundamental domains in $\R^N$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item There is a basis $(e^{\vee}_\alpha)_{1\le\alpha\le N}$ of $\R^N$ with $\iota(M^{\dagger})=\bigoplus_\alpha\Z e^{\vee}_\alpha$ and $\covol(\iota M)\cdot\covol\bigl(\bigoplus_\alpha\Z e^{\vee}_\alpha\bigr)=1$.
+\item Let $D\ge1$ be an integer such that $D\operatorname{Tr}_{\mathbb K/\Q}h(y,y')\in\Z$ for all $y,y'\in M^{\dagger}$. Then
+\[
+\covol(\iota M)\le D^{N/2}.
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright
+\Lean{Formalism.HermitianLatticesTheory.genusCovol\_dualBasis, Formalism.HermitianLatticesTheory.genusCovolBound\_covol\_le, Formalism.HermitianLatticesTheory.genusCovol\_tdual}
+}
+
+\begin{proof}
+Write $\operatorname{Tr}=\operatorname{Tr}_{\mathbb K/\Q}$; it is $\Q$-linear.
+
+\emph{$M^{\dagger}$ is an $\cO_{\mathbb K}$-submodule.} It contains $0$ and is closed under addition, since $h(w,\cdot)$ and $\operatorname{Tr}$ are additive. Let $\lambda\in\cO_{\mathbb K}$, $y\in M^{\dagger}$ and $w\in M$. Then $\bar\lambda\in\cO_{\mathbb K}$ (first step of the proof of \cref{res:P3.S1.R19a}), so $\bar\lambda w\in M$, and $h(w,\lambda y)=\lambda\,h(w,y)=h(\bar\lambda w,y)$ by the two linearity properties of $h$; hence $\operatorname{Tr}h(w,\lambda y)\in\Z$ and $\lambda y\in M^{\dagger}$.
+
+\emph{A basis of $\iota(M)$ and its Gram matrix.} The set $\Lambda=\iota(M)$ is a subgroup of $\R^N$, being the image of a subgroup under an additive map. By (G1) after \cref{res:P3.S1.R01}, the discrete subgroup $\Lambda$ is free and every $\Z$-basis of $\Lambda$ is $\R$-linearly independent; as $\Lambda$ spans $\R^N$, it has a $\Z$-basis $(e_\alpha)_{1\le\alpha\le N}$ which is an $\R$-basis of $\R^N$. Choose $w_\alpha\in M$ with $\iota(w_\alpha)=e_\alpha$ and put
+\[
+G=(G_{\alpha\beta}),\qquad G_{\alpha\beta}=\langle e_\alpha,e_\beta\rangle=\operatorname{Tr}h(w_\alpha,w_\beta)\in\Q .
+\]
+As the Gram matrix of a basis of a Euclidean space, $G$ is symmetric and positive definite, so $\det G>0$, and $G^{-1}$ is a symmetric matrix with rational entries. By definition (\cref{res:P3.S1.R01}~(i)),
+\begin{equation}\label{eq:P3S1R19c-covM}
+\covol(\Lambda)=\sqrt{\det G}.
+\end{equation}
+
+\emph{The dual vectors.} Put $y_\alpha=\sum_\beta(G^{-1})_{\alpha\beta}\,w_\beta\in V$, the rational coefficients acting through $\Q\subseteq\mathbb K$. Since $h(z,\cdot)$ is $\mathbb K$-linear and $\operatorname{Tr}$ is $\Q$-linear, $\operatorname{Tr}h(z,y_\alpha)=\sum_\beta(G^{-1})_{\alpha\beta}\operatorname{Tr}h(z,w_\beta)$ for every $z\in V$; for $z=w_\gamma$, by symmetry of $G^{-1}$,
+\[
+\operatorname{Tr}h(w_\gamma,y_\alpha)=\sum_\beta G_{\gamma\beta}(G^{-1})_{\beta\alpha}=\delta_{\gamma\alpha}.
+\]
+Put $e^{\vee}_\alpha=\iota(y_\alpha)$. By the hypothesis on $\iota$,
+\begin{equation}\label{eq:P3S1R19c-dual}
+\langle e_\gamma,e^{\vee}_\alpha\rangle=\langle\iota w_\gamma,\iota y_\alpha\rangle=\operatorname{Tr}h(w_\gamma,y_\alpha)=\delta_{\gamma\alpha}\qquad(1\le\alpha,\gamma\le N).
+\end{equation}
+If $\sum_\alpha c_\alpha e^{\vee}_\alpha=0$ with $c_\alpha\in\R$, pairing with $e_\gamma$ gives $c_\gamma=0$; so the $N$ vectors $e^{\vee}_\alpha$ are linearly independent and form a basis of $\R^N$. For each $\beta$, pairing with every basis vector $e_\alpha$ gives $\langle e_\alpha,\sum_\gamma(G^{-1})_{\gamma\beta}e_\gamma\rangle=\sum_\gamma G_{\alpha\gamma}(G^{-1})_{\gamma\beta}=\delta_{\alpha\beta}=\langle e_\alpha,e^{\vee}_\beta\rangle$ by \eqref{eq:P3S1R19c-dual}; as $(e_\alpha)$ is a basis of $\R^N$ and the inner product is non-degenerate, $e^{\vee}_\beta=\sum_\gamma(G^{-1})_{\gamma\beta}e_\gamma$. Hence, by \eqref{eq:P3S1R19c-dual},
+\begin{equation}\label{eq:P3S1R19c-gram}
+\operatorname{Tr}h(y_\alpha,y_\beta)=\langle e^{\vee}_\alpha,e^{\vee}_\beta\rangle=\sum_\gamma(G^{-1})_{\gamma\alpha}\langle e_\gamma,e^{\vee}_\beta\rangle=(G^{-1})_{\beta\alpha}.
+\end{equation}
+
+\emph{Part (a).} First, $y_\alpha\in M^{\dagger}$: for $z\in M$ we have $\iota z\in\Lambda$, so $\iota z=\sum_\gamma c_\gamma e_\gamma$ with $c_\gamma\in\Z$, and by \eqref{eq:P3S1R19c-dual} $\operatorname{Tr}h(z,y_\alpha)=\langle\iota z,e^{\vee}_\alpha\rangle=c_\alpha\in\Z$. Since $\iota(M^{\dagger})$ is a subgroup of $\R^N$ containing every $e^{\vee}_\alpha$, it contains $\bigoplus_\alpha\Z e^{\vee}_\alpha$. Conversely, let $y\in M^{\dagger}$ and $c_\alpha=\operatorname{Tr}h(w_\alpha,y)$, an integer because $w_\alpha\in M$. By \eqref{eq:P3S1R19c-dual}, $\langle e_\gamma,\iota y-\sum_\alpha c_\alpha e^{\vee}_\alpha\rangle=\operatorname{Tr}h(w_\gamma,y)-c_\gamma=0$ for every $\gamma$; as $(e_\gamma)$ is a basis and the inner product is non-degenerate, $\iota y=\sum_\alpha c_\alpha e^{\vee}_\alpha$. Thus $\iota(M^{\dagger})=\bigoplus_\alpha\Z e^{\vee}_\alpha$, which is discrete by (G1) after \cref{res:P3.S1.R01} because $(e^{\vee}_\alpha)$ is a basis of $\R^N$. By \eqref{eq:P3S1R19c-gram} the Gram matrix of $(e^{\vee}_\alpha)$ is $(G^{-1})^{\mathsf T}$, of determinant $(\det G)^{-1}$, so $\covol(\bigoplus_\alpha\Z e^{\vee}_\alpha)=(\det G)^{-1/2}$ by \cref{res:P3.S1.R01}~(i); with \eqref{eq:P3S1R19c-covM} the product of the two covolumes is $1$.
+
+\emph{Part (b).} Since $y_\alpha,y_\beta\in M^{\dagger}$, the hypothesis and \eqref{eq:P3S1R19c-gram} give $D(G^{-1})_{\beta\alpha}\in\Z$ for all $\alpha,\beta$. Hence $\det(DG^{-1})=D^N(\det G)^{-1}$ is an integer, and it is positive because $D\ge1$ and $\det G>0$; so $D^N(\det G)^{-1}\ge1$, that is $\det G\le D^N$. By \eqref{eq:P3S1R19c-covM}, $\covol(\Lambda)=\sqrt{\det G}\le D^{N/2}$. (For $N=0$ all matrices are empty, with determinant $1$, and both sides equal $1$.)
+\end{proof}

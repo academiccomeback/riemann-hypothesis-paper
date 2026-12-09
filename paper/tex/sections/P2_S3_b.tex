@@ -1,0 +1,343 @@
+% P2_S3_b.tex -- Part II, Section 3 (chunk 2 of 2): Auxiliary prime pairs on windows.
+% Body only. Units P2.S3.R08, P2.S3.R08a, P2.S3.R09, P2.S3.R10, P2.S3.R11 of blueprint/results_part2.jsonl, in file order,
+% with the auxiliary lemmas P2.S3.R10.L1 (before P2.S3.R10) and P2.S3.R11.L1 (before P2.S3.R11).
+
+\medskip\noindent\emph{Conventions for the rest of this section.} For an odd prime $\ell$ and an integer $v$, $\big(\frac v\ell\big)$ is the Legendre symbol; for an odd integer $v'\ge1$, $\big(\frac D{v'}\big)$ is the Jacobi symbol (with the convention $0^0=1$ throughout). Arguments of characters are written $v$; in sums $\sum\vM(n)\dots$ the summation variable is $n$, as in \cref{res:P2.S3.R04} and \cref{res:P2.S3.R05}. A primitive character is the pair of its modulus (equal to its conductor) and its values; $N_\xi$ denotes the modulus of a primitive character $\xi$, and $1$ is the character modulo $1$. For a primitive character $\chi$, $\gch\chi$ is defined in \cref{res:P1.S2.R01} ($\gch1=\Gz$). We use two standard facts on Dirichlet characters (Davenport, \emph{Multiplicative Number Theory}, ch.~5; Montgomery and Vaughan, \emph{Multiplicative Number Theory I}, \S9.1): every character is induced by exactly one primitive character; and if $\chi_1$, $\chi_2$ are primitive of coprime moduli $N_1$, $N_2$, then the product character $\chi_1\chi_2$ modulo $N_1N_2$ is primitive. A character $\chi$ modulo $N$ is induced by a character modulo a divisor $N'$ of $N$ if and only if $\chi(v)=1$ for every $v\equiv1\ (N')$ prime to $N$ (loc.\ cit.).
+
+% ---------------------------------------------------------------- R08
+\begin{proposition}[One selection stage]\label{res:P2.S3.R08}\Origin{F}
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Twist by a Legendre symbol.)} Let $\xi$ be a primitive Dirichlet character of modulus $N_\xi\ge1$ and let $q$ be an odd prime with $q\nmid N_\xi$. Then the function $v\mapsto\xi(v)\big(\frac vq\big)$ ($v\in\Z$) is a primitive non-principal Dirichlet character of modulus $N_\xi q$. It is denoted $\xi_q$.
+\item \emph{(Uniqueness of the primitive character.)} Let $M\ge1$ and let $\chi_1$, $\chi_2$ be primitive Dirichlet characters of moduli $N_1$, $N_2$ with $\chi_1(v)=\chi_2(v)$ for every integer $v\ge0$ prime to $M$. Then $N_1=N_2$ and $\chi_1=\chi_2$.
+\item \emph{(One selection stage.)} There is an absolute constant $C>0$ (the proof gives $C=403$) with the following property. Let $0<\eps\le\frac14$, $\tau>0$, $K\ge1$, $\eta>0$ and $R_\Xi\in\N$. There is $Y_0=Y_0(\eps,\tau,K,\eta,R_\Xi)$ such that for every $Y\ge Y_0$ the following holds. Let $(U,m_0,a_0)$ be admitted at $(\eps,Y)$ (\cref{res:P2.S2.R16}; then $\log U\ge Y^{\eps/6}>0$, so $U>1$), and assume that every prime factor $p$ of $m_0$ satisfies $p\le Y^{\eps/5}$ or $p>Y^{400K}$. Let $F$ be real with $1\le F\le U^{1/2}$, and let $\Xi$ be a set of at most $R_\Xi$ primitive characters, each of modulus at most $F$. Put $P=\{q\text{ prime}:\ q\equiv a_0\ (m_0),\ U^{1/2}<q\le U\}$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item $P\ne\emptyset$;
+\item every $q\in P$ is an odd prime dividing the modulus of no $\xi\in\Xi$; hence $\xi_q$ is defined by (a), and it is a primitive non-principal character of modulus $N_\xi q\le FU$;
+\item call $q\in P$ \emph{good for} $\xi\in\Xi$ if
+\begin{gather*}
+L(s,\xi_q)\ne0\ \text{ for }\re s>1-\tfrac1{400},\ \abs{\im s}\le FU,\\
+\abs{\LdL{\xi_q}}\le C\log Y,\qquad \abs{\gch{\xi_q}(y)}\le y^{1/2+\tau}\ \ (Y\le y\le Y^K).
+\end{gather*}
+Then the number of $q\in P$ for which there is $\xi\in\Xi$ such that $q$ is not good for $\xi$ is at most $\eta\abs P$.
+\end{enumerate}
+\end{enumerate}
+\end{proposition}
+{\raggedright
+\Lean{QH.stage, QH.twist\_prim, QH.ind\_unique, QH.BoxAll, QH.Ind, QH.J}
+}
+
+\begin{proof}
+(a) The Legendre symbol modulo $q$ is a non-principal character modulo the prime $q$; its conductor divides $q$ and is not $1$, so it is primitive. Since $\gcd(N_\xi,q)=1$, the product of $\xi$ and the Legendre symbol is a primitive character modulo $N_\xi q$. Its value at $v$ prime to $N_\xi q$ is $\xi(v)(\frac vq)$; if $\gcd(v,N_\xi q)>1$, then $\xi(v)=0$ or $q\mid v$, so $\xi(v)(\frac vq)=0$, which is the value of a character modulo $N_\xi q$ at $v$. The only primitive principal character is the character modulo $1$, and $N_\xi q\ge3$; so $\xi_q$ is non-principal.
+
+(b) Put $N_3=N_1N_2M$ and let $\chi$ be the character modulo $N_3$ with $\chi(v)=\chi_1(v)$ for $v$ prime to $N_3$. Then $\chi_1$ induces $\chi$; so does $\chi_2$, since $N_2\mid N_3$ and $\chi_2(v)=\chi_1(v)$ for $v\ge0$ prime to $N_3$ (such $v$ are prime to $M$), hence for all $v\in\Z$ prime to $N_3$ by $N_3$-periodicity. The primitive character inducing $\chi$ is unique; hence $\chi_1=\chi_2$ as primitive characters, that is, $N_1=N_2$ and the values agree.
+
+(c) Let $C=403$, the constant of \cref{res:P2.S3.R07}~(e); let $C_m$ be the constant of \cref{res:P2.S3.R04}, and $C_b\ge0$ that of \cref{res:P2.S2.R11}~(b). Given $(\eps,\tau,K,\eta,R_\Xi)$, let $Y_1$ be the threshold of \cref{res:P2.S3.R07}~(e) for $(\eps,K)$, $Y_2$ that of \cref{res:P2.S3.R04} for $(\eps,K)$ (note $\eps\le1$), $Y_3$ that of \cref{res:P2.S3.R05}~(c) for $(C_m,\tau,\eta/(2(R_\Xi+1)))$, and $Y_4$ that of \cref{res:P2.S2.R16} for $\eps$. Put $U_0=\max\big(4,(2C_b/\eta)^{40/21}\big)$ and let $Y_5\ge1$ be such that for $Y\ge Y_5$
+\begin{equation}\label{eq:P2S3b-stage-log}
+\tfrac32\,Y^{\eps/5}\log^2Y\le Y^{\eps/4}\qquad\text{and}\qquad Y^{\eps/6}\ge U_0 ;
+\end{equation}
+it exists because $Y^{\eps/4}/(Y^{\eps/5}\log^2Y)=Y^{\eps/20}/\log^2Y\to\infty$. Let $Y_0=\max(Y_1,\dots,Y_5)$, fix $Y\ge Y_0$ and data as in the statement, and put $Q=FU$, $Z=Y^{400K}$.
+
+Since $\log U\le U-1$, we have $U>\log U\ge Y^{\eps/6}\ge U_0$; in particular $U\ge4$ and $U^{21/40}\ge2C_b/\eta$, that is,
+\begin{equation}\label{eq:P2S3b-stage-pow}
+C_bU^{3/8}\le\tfrac\eta2\,U^{9/10}.
+\end{equation}
+
+(i) By \cref{res:P2.S2.R16} ($Y\ge Y_4$), $\abs P\ge U^{9/10}>0$.
+
+(ii) Let $q\in P$. Then $q>U^{1/2}\ge2$, so $q$ is an odd prime, and for $\xi\in\Xi$ we have $N_\xi\le F\le U^{1/2}<q$, so $q\nmid N_\xi$. By (a), $\xi_q$ is primitive and non-principal of modulus $N_\xi q\le FU$.
+
+(iii) Since $0\le\log F\le\frac12\log U$ and by \eqref{eq:P2S3b-stage-log} and the definition of an admitted triple,
+\begin{equation}\label{eq:P2S3b-logQ}
+Y^{\eps/6}\le\log U\le\log Q\le\tfrac32\log U\le\tfrac32Y^{\eps/5}\log^2Y\le Y^{\eps/4};
+\end{equation}
+moreover $Q\ge U\ge4$.
+
+Let $B_1$ be the set of $q\in P$ for which there are an integer $N'$ with $1\le N'\le F$ and a primitive character of modulus $N'q\le Q$ whose $L$-function has a zero $s$ with $\re s>1-\frac1{400}$, $\abs{\im s}\le Q$. Every $q\in B_1$ is a prime with $q>U^{1/2}\ge F$. By \cref{res:P2.S2.R11}~(b) (with this $Q\ge3$ and this $F$), by $(FU)^{1/4}\le(U^{3/2})^{1/4}$, by \eqref{eq:P2S3b-stage-pow} and by (i),
+\[
+\abs{B_1}\le C_bQ^{1/4}\le C_bU^{3/8}\le\tfrac\eta2U^{9/10}\le\tfrac\eta2\abs P .
+\]
+For $\xi\in\Xi$ let $B_2(\xi)$ be the set of $q\in P$ such that $\abs{S_q(y;Z,\xi)}>\frac12y^{1/2+\tau}$ for some $y\in[Y,Y^K]$, where $S_q(y;Z,\kappa)=\sum_{1\le n\le Z}\vM(n)\min(1,\frac yn)\kappa(n)(\frac nq)$ is the sum of \cref{res:P2.S3.R04} and \cref{res:P2.S3.R05}, taken with $\kappa=\xi$ (so $\abs{\kappa}\le1$). By \cref{res:P2.S3.R04} ($Y\ge Y_2$; the triple is admitted and the prime factors of $m_0$ are as required) the pair $(P,Z)$ has mean square at most $C_m$ on $[Y,Y^K]$; the elements of $P$ are odd. By \cref{res:P2.S3.R05}~(c) ($Y\ge Y_3$, with $X=Y^K$), $\abs{B_2(\xi)}\le\frac{\eta}{2(R_\Xi+1)}\abs P$. Since $\abs\Xi\le R_\Xi$, the union $B_2$ of the sets $B_2(\xi)$, $\xi\in\Xi$, has at most $\frac\eta2\abs P$ elements.
+
+Let $q\in P\setminus(B_1\cup B_2)$ and $\xi\in\Xi$. By (ii), $\xi_q$ is a primitive non-principal character of modulus $N_\xi q\le Q$ with $1\le N_\xi\le F$; since $q\notin B_1$, $L(s,\xi_q)\ne0$ for $\re s>1-\frac1{400}$, $\abs{\im s}\le Q$. Thus $\xi_q$ satisfies the standing hypotheses of \cref{res:P2.S3.R07} with this $Q$, and \eqref{eq:P2S3b-logQ} gives the range of $\log Q$ required in \cref{res:P2.S3.R07}~(c), (e). Since $\xi_q(n)=\xi(n)(\frac nq)$ for all $n$, we have $S_q(y;Z,\xi)=\sum_{n\le Z}\vM(n)\min(1,\frac yn)\xi_q(n)$, and $q\notin B_2(\xi)$ says that this sum has absolute value at most $\frac12y^{1/2+\tau}$ for $Y\le y\le Y^K$. By \cref{res:P2.S3.R07}~(e) ($Y\ge Y_1$, $\eps\le\frac14$): $\abs{\gch{\xi_q}(y)}\le y^{1/2+\tau}$ for $Y\le y\le Y^K$ and $\abs{\LdL{\xi_q}}\le C\log Y$. So $q$ is good for every $\xi\in\Xi$. Hence every $q\in P$ for which there is $\xi\in\Xi$ such that $q$ is not good for $\xi$ lies in $B_1\cup B_2$, and the number of these $q$ is at most $\abs{B_1}+\abs{B_2}\le\eta\abs P$.
+\end{proof}
+
+\begin{remark}
+The formalization states (iii) in the following form: the number of $q\in P$ such that, for some $\xi\in\Xi$ and some integer $M\ge1$, some primitive character agreeing with $v\mapsto\xi(v)(\frac vq)$ at all integers $v\ge0$ prime to $M$ is principal, or has modulus $>FU$, or violates one of the three conditions of (iii), is at most $\eta\abs P$. By (a) and (b) every such character is $\xi_q$, which agrees with $v\mapsto\xi(v)(\frac vq)$ at all $v$ and is non-principal of modulus at most $FU$ by (ii); so these $q$ are exactly the $q$ counted in (iii), and the two forms are equivalent.
+\end{remark}
+
+% ---------------------------------------------------------------- R08a
+\begin{definition}[Good pairs]\label{res:P2.S3.R08a}\Origin{F}
+Let $M\ge1$ be an integer, let $\eps>0$, $Y>1$ and $X$ be real numbers, and put $z=Y^{\eps/5}$, $z'=z\log^2Y$. For an integer $M'\ge1$ and $i_d\in\{0,1\}$ the \emph{box height} is
+\[
+\mathcal H_{M'}(i_d)=\mathcal H_{M'}(i_d;\eps,Y)=8M'e^{z}e^{i_dz'} .
+\]
+A pair $(q,d)$ of positive integers is \emph{good for $M$ at $(\eps,Y)$ on $[Y,X]$} if the following four conditions hold.
+\begin{enumerate}[label=(G\arabic*)]
+\item $(q,d)$ is admissible at $(\eps,Y)$ (\cref{res:P2.S3.R01}); in particular $q\equiv3\ (8)$ and $d\equiv7\ (16)$ are distinct odd primes.
+\item $\gcd(M,qd)=1$.
+\item For every Dirichlet character $\xi$ modulo $M$, every $(i_q,i_d)\in\{0,1\}^2\setminus\{(0,0)\}$ and every primitive Dirichlet character $\chi$ such that
+\[
+\chi(v)=\xi(v)\Big(\frac vq\Big)^{i_q}\Big(\frac vd\Big)^{i_d}\qquad\text{for all integers }v\ge0\text{ prime to }2Mqd,
+\]
+one has, for all $y$ with $Y\le y\le X$: $\abs{\gch\chi(y)}\le y^{1/2+\eps/2}$ and $\abs{\LdL\chi}\le4\log y$.
+\item For every primitive Dirichlet character $\rho$ with real values whose modulus divides $8M$, every $(i_q,i_d)\in\{0,1\}^2\setminus\{(0,0)\}$ and every primitive Dirichlet character $\chi$ with $\chi(v)=\rho(v)(\frac vq)^{i_q}(\frac vd)^{i_d}$ for all integers $v\ge0$ prime to $2Mqd$:
+\[
+L(s,\chi)\ne0\qquad\text{for all }s\text{ with }\re s>1-\tfrac1{400},\ \abs{\im s}\le\mathcal H_M(i_d).
+\]
+\end{enumerate}
+\end{definition}
+{\raggedright
+\Lean{UpperTheory.Top.PairGood, UpperTheory.Top.tw, UpperTheory.Top.ZeroBox, UpperTheory.Top.height, UpperTheory.Top.PairGood.mono}
+}
+
+\noindent\emph{Comments.} (1) Let $\xi$, $(i_q,i_d)$ be as in (G3) (or $\rho$, $(i_q,i_d)$ as in (G4)), assume (G1), (G2), and let $\omega$ be the character modulo $8Mqd$ with $\omega(v)=\xi(v)(\frac vq)^{i_q}(\frac vd)^{i_d}$ (respectively $\rho(v)(\frac vq)^{i_q}(\frac vd)^{i_d}$) for $v$ prime to $8Mqd$; this is well defined because $M$ and $N_\rho$ both divide $8M$. Since $2Mqd$ and $8Mqd$ have the same prime factors, an integer $v$ is prime to $8Mqd$ if and only if it is prime to $2Mqd$. Hence the primitive character inducing $\omega$ has the property required of $\chi$, and by \cref{res:P2.S3.R08}~(b) it is the only one. So (G3) and (G4) are conditions on one character for each datum. This character is non-principal: if $i_d=1$, choose by the Chinese remainder theorem an integer $v\ge0$ with $v\equiv1\ (8Mq)$ that is a quadratic non-residue modulo $d$ (possible since $d\nmid8Mq$ by (G1), (G2)); then $v$ is prime to $2Mqd$, $\xi(v)=1$ (respectively $\rho(v)=1$, as $N_\rho\mid8M$), $(\frac vq)=1$ and $(\frac vd)=-1$, so $\chi(v)=-1$. If $i_d=0$, then $i_q=1$ and the same argument with the roles of $q$ and $d$ exchanged applies. Hence $\gch\chi(y)=\Sramp\chi(y)+y\LdL\chi$ in (G3). (2) Since $\log y\ge\log Y$ for $y\ge Y$, the second bound of (G3) for all $y\in[Y,X]$ is, when $Y\le X$, the bound $\abs{\LdL\chi}\le4\log Y$. (3) If $(q,d)$ is good for $M$ at $(\eps,Y)$ on $[Y,X]$ and $X'\le X$, it is good for $M$ at $(\eps,Y)$ on $[Y,X']$: only (G3) depends on $X$, through the range of $y$.
+
+% ---------------------------------------------------------------- R09
+\begin{theorem}[Existence of good auxiliary pairs]\label{res:P2.S3.R09}\Origin{F}
+For every integer $M\ge1$, every $\eps\in(0,\frac1{52})$ and every real $A\ge1$ there is $Y_1=Y_1(M,\eps,A)$ such that for every $Y\ge Y_1$ there is a pair $(q,d)$ that is good for $M$ at $(\eps,Y)$ on $[Y,Y^A]$ (\cref{res:P2.S3.R08a}).
+\end{theorem}
+{\raggedright
+\Lean{QH.pairEx, UpperTheory.Top.PairGood, UpperTheory.Top.PairEx, QH.pair\_exists, QH.pair\_share, QH.stage1, QH.stage2, QH.share\_of\_bad, QH.pairEx\_box, QH.pairEx\_g}
+}
+
+\begin{proof}
+Put $N_0=8M$, $\tau=\eps/2$, $z=Y^{\eps/5}$, $z'=z\log^2Y$, and let $C$ be the absolute constant of \cref{res:P2.S3.R08}~(c). For $Q>0$ call a primitive character $\chi$ \emph{$Q$-good} if $\chi\ne1$, $N_\chi\le Q$, $L(s,\chi)\ne0$ for $\re s>1-\frac1{400}$, $\abs{\im s}\le Q$, $\abs{\LdL\chi}\le C\log Y$, and $\abs{\gch\chi(y)}\le y^{1/2+\eps/2}$ for $Y\le y\le Y^A$. Let $\Xi_1$ be the set of primitive characters whose modulus divides $N_0$. Each of them induces a character modulo $N_0$, and distinct ones induce distinct characters; so $\abs{\Xi_1}\le\varphi(N_0)$, the number of characters modulo $N_0$.
+
+\emph{Choice of $Y_1$.} Let $Y_1$ be the maximum of: the thresholds of \cref{res:P2.S3.R08}~(c) for the parameters $(\eps,\frac\eps2,A,\frac12,\varphi(N_0))$ and for $(\frac{6\eps}5,\frac\eps2,A,\frac12,2\varphi(N_0))$ (note $\frac{6\eps}5<\frac14$); the threshold of \cref{res:P2.S3.R07}~(b) for $\eps$ and the parameter $3$; the numbers $8eM$ and $e^2$; and a number $Y_6$ such that for $Y\ge Y_6$
+\begin{equation}\label{eq:P2S3b-Y6}
+z\ge\max(2N_0,\ 800A\log Y)\qquad\text{and}\qquad\log^2Y\le z/2 ,
+\end{equation}
+which exists because $z=Y^{\eps/5}$ grows faster than every power of $\log Y$. Fix $Y\ge Y_1$. Then $\log Y\ge2$, $z\ge2N_0\ge16$, and $\log N_0\le N_0-1<z/2$.
+
+\emph{Step 1 (first stage).} Apply \cref{res:P2.S3.R08}~(c) with $(\eps,\tau,K,\eta,R_\Xi)=(\eps,\frac\eps2,A,\frac12,\varphi(N_0))$ to $U=e^z$, $(m_0,a_0)=(8,3)$, $F=N_0$ and $\Xi=\Xi_1$. The triple $(e^z,8,3)$ is admitted at $(\eps,Y)$: $8\mid8$, $\gcd(3,8)=1$, $\frac14\log^2Y\log8\le\frac14\cdot\frac z2\cdot8=z=\log U$ by \eqref{eq:P2S3b-Y6} and $\log8<8$, $Y^{\eps/6}\le Y^{\eps/5}=\log U$, and $\log U=z\le z\log^2Y$. The only prime factor of $8$ is $2\le z=Y^{\eps/5}$. Further $1\le F=N_0\le z/2<e^{z/2}=U^{1/2}$ by \eqref{eq:P2S3b-Y6}, and every element of $\Xi_1$ has modulus at most $N_0=F$. Let $P_1=\{q\text{ prime}:q\equiv3\ (8),\ e^{z/2}<q\le e^z\}$ and let $G_1$ be the set of $q\in P_1$ that are good (in the sense of \cref{res:P2.S3.R08}~(c)(iii)) for every $\kappa\in\Xi_1$. Then $P_1\ne\emptyset$ and $\abs{G_1}\ge\frac12\abs{P_1}>0$. By \cref{res:P2.S3.R08}~(c)(ii), (iii): for $q\in G_1$ and $\kappa\in\Xi_1$, the character $\kappa_q$ is $(N_0e^z)$-good.
+
+\emph{Step 2 (second stage).} Fix $q\in G_1$. Then $q$ is a prime, $q\equiv3\ (8)$ and $q>e^{z/2}>z/2\ge N_0$. Let $m_0=m_0(z,q)=16q\prod_{3\le p\le z}p$ (product over odd primes). By \cref{res:P2.S3.R02}~(b) there is $a_0$ prime to $m_0$ such that $P_2:=P_2(z,z';q)=\{d\text{ prime}:\ d\equiv a_0\ (m_0),\ e^{z'/2}<d\le e^{z'}\}$. Let $\Xi_2=\Xi_1\cup\{\kappa_q:\kappa\in\Xi_1\}$ ($\kappa_q$ is defined because $q$ is odd and $q>N_0\ge N_\kappa$); then $\abs{\Xi_2}\le2\varphi(N_0)$ and every element of $\Xi_2$ has modulus at most $N_0q\le N_0e^z=:F_2$. Apply \cref{res:P2.S3.R08}~(c) with $(\eps',\tau,K,\eta,R_\Xi)=(\frac{6\eps}5,\frac\eps2,A,\frac12,2\varphi(N_0))$ to $U=e^{z'}$, $(m_0,a_0)$, $F=F_2$ and $\Xi=\Xi_2$. Its hypotheses hold:
+\begin{itemize}
+\item The triple $(e^{z'},m_0,a_0)$ is admitted at $(\eps',Y)$. Indeed $m_0>0$, $8\mid m_0$ and $\gcd(a_0,m_0)=1$. By \cref{res:P2.S3.R02}~(c), $\log q\le z$ and $z\ge2$,
+\[
+\log m_0\le\log16+\log q+z\log4\le4\log2+z(1+2\log2)\le4z,
+\]
+because $4\log2<2(3-2\log2)\le z(3-2\log2)$; hence $\frac14\log^2Y\log m_0\le z\log^2Y=z'=\log U$. Next $Y^{\eps'/6}=Y^{\eps/5}=z\le z'$, and $z'=z\log^2Y\le zY^{\eps/25}\log^2Y=Y^{\eps'/5}\log^2Y$.
+\item The prime factors of $m_0$ are $2$, the odd primes $p\le z$ and $q$; the first two kinds are $\le z\le Y^{\eps'/5}$, and $q>e^{z/2}\ge e^{400A\log Y}=Y^{400A}$ by \eqref{eq:P2S3b-Y6}.
+\item $F_2\ge1$ and $\log F_2=\log N_0+z<\frac32z\le\frac{z'}2$ (as $\log^2Y\ge4$), so $F_2\le e^{z'/2}=U^{1/2}$.
+\end{itemize}
+Let $G_2(q)$ be the set of $d\in P_2$ that are good for every $\kappa'\in\Xi_2$ (in the sense of \cref{res:P2.S3.R08}~(c)(iii) for these data; the conditions do not involve $\eps'$). Then $P_2\ne\emptyset$ and $\abs{G_2(q)}\ge\frac12\abs{P_2}>0$, and for $d\in G_2(q)$ and $\kappa'\in\Xi_2$ the character $\kappa'_d$ is $(F_2e^{z'})$-good, where $F_2e^{z'}=N_0e^{z+z'}$.
+
+\emph{Step 3 (the pair).} Choose $q\in G_1$ and then $d\in G_2(q)$. Since $z>0$, $z'\ge2z$, $q\in P(e^z,8,3)=P_1$ and $d\in P_2(z,z';q)$, \cref{res:P2.S3.R02}~(d) shows that $q<d$ and, as $\log^2Y\ge2$, that $(q,d)$ is admissible at $(\eps,Y)$; this is (G1). Since $q>N_0>M$ and $d>q$ are primes, neither divides $M$: this is (G2).
+
+\emph{Step 4 (the characters).} Let $\kappa\in\Xi_1$, $(i_q,i_d)\in\{0,1\}^2\setminus\{(0,0)\}$, and let $\chi$ be primitive with $\chi(v)=\kappa(v)(\frac vq)^{i_q}(\frac vd)^{i_d}$ for all $v$ prime to $2Mqd$. We show that $\chi$ is $\mathcal H_M(i_d)$-good. If $i_d=0$, then $i_q=1$; by \cref{res:P2.S3.R08}~(a), $\kappa_q(v)=\kappa(v)(\frac vq)$ for all $v$, so $\chi$ and $\kappa_q$ agree at all $v$ prime to $2Mqd$, and $\chi=\kappa_q$ by \cref{res:P2.S3.R08}~(b); by Step~1 it is $N_0e^z=\mathcal H_M(0)$-good. If $i_d=1$, let $\kappa'=\kappa$ if $i_q=0$ and $\kappa'=\kappa_q$ if $i_q=1$; then $\kappa'\in\Xi_2$ and $\kappa'(v)=\kappa(v)(\frac vq)^{i_q}$ for all $v$. The prime $d$ is odd and does not divide $N_{\kappa'}$, which divides $N_0q$ (as $d>q>N_0$). Hence $\kappa'_d(v)=\kappa(v)(\frac vq)^{i_q}(\frac vd)$ for all $v$, and $\chi=\kappa'_d$ by \cref{res:P2.S3.R08}~(b); by Step~2 it is $N_0e^{z+z'}=\mathcal H_M(1)$-good.
+
+\emph{Proof of (G3).} Let $\xi$ be a character modulo $M$, $\xi^*$ the primitive character inducing it, and $(i_q,i_d)$, $\chi$ as in (G3). The modulus of $\xi^*$ divides $M\mid N_0$, so $\xi^*\in\Xi_1$, and $\xi^*(v)=\xi(v)$ for $v$ prime to $M$; hence $\chi(v)=\xi^*(v)(\frac vq)^{i_q}(\frac vd)^{i_d}$ for $v$ prime to $2Mqd$, and by Step~4 $\chi$ is $Q$-good with $Q=\mathcal H_M(i_d)$. In particular $\abs{\gch\chi(y)}\le y^{1/2+\eps/2}$ for $Y\le y\le Y^A$. Further $\log Q=\log(8M)+z+i_dz'$ satisfies $\log Q\ge z\ge Y^{\eps/6}$ and, since $\log(8M)\le\log Y\le\log^2Y\le z'$ (because $Y\ge8eM$) and $z\le z'$, $\log Q\le3z'=3Y^{\eps/5}\log^2Y$. Since $\chi\ne1$, $N_\chi\le Q$ and $L(\cdot,\chi)$ has no zero in the box of height $Q$, \cref{res:P2.S3.R07}~(b) (with the parameter $3$) gives $\abs{\LdL\chi}\le4\log Y\le4\log y$ for $y\ge Y$.
+
+\emph{Proof of (G4).} If $\rho$ is real primitive of modulus dividing $8M=N_0$, then $\rho\in\Xi_1$, and by Step~4 every $\chi$ as in (G4) is $\mathcal H_M(i_d)$-good; in particular $L(s,\chi)\ne0$ for $\re s>1-\frac1{400}$, $\abs{\im s}\le\mathcal H_M(i_d)$.
+\end{proof}
+
+% ---------------------------------------------------------------- R10.L1
+\begin{lemma}[Real primitive characters]\label{res:P2.S3.R10.L1}\Origin{F}
+\begin{enumerate}[label=(\alph*)]
+\item Let $\chi$ be a primitive character with real values, of modulus $N$. Then $p^2\nmid N$ for every odd prime $p$, and $16\nmid N$.
+\item Let $S\ge1$ be an integer with odd part $S'$, let $q\ne d$ be odd primes with $\gcd(S,qd)=1$, and let $\chi$ be a primitive character with real values whose modulus $N$ divides $Sqd$. Then there are a primitive character $\rho$ with real values whose modulus $N_\rho$ divides $8S'$, and $i_q,i_d\in\{0,1\}$, such that
+\[
+N=N_\rho\,q^{i_q}d^{i_d}\qquad\text{and}\qquad\chi(v)=\rho(v)\Big(\frac vq\Big)^{i_q}\Big(\frac vd\Big)^{i_d}\quad\text{for all integers }v\ge0 .
+\]
+In particular $q\mid N$ if and only if $i_q=1$, and $d\mid N$ if and only if $i_d=1$.
+\end{enumerate}
+\end{lemma}
+\Lean{QH.real\_cond, QH.real\_decomp, UpperTheory.Top.realSplit}
+
+\begin{proof}
+(a) For $v$ prime to $N$, $\chi(v)$ is a real root of unity, so $\chi(v)^2=1$. Let $p$ be an odd prime with $N=p^2N''$, and put $N'=pN''$. Let $v\equiv1\ (N')$ be prime to $N$, say $v=1+N'w_0$, and put $w=1+\frac{p+1}2N'w_0$ (an integer, as $p$ is odd). Then $w^2=1+(p+1)N'w_0+\big(\frac{p+1}2\big)^2N'^2w_0^2\equiv1+N'w_0=v\pmod N$, because $pN'=N$ and $N\mid N'^2$. Hence $w$ is prime to $N$ and $\chi(v)=\chi(w)^2=1$. So $\chi$ is induced by a character modulo $N'<N$, contradicting primitivity. If $N=16N''$, put $N'=8N''$; for $v=1+N'w_0$ prime to $N$ and $w=1+4N''w_0$ one has $w^2=1+8N''w_0+16N''^2w_0^2\equiv v\pmod N$, and the same argument applies.
+
+(b) \emph{The modulus.} By (a), $N=2^\alpha m$ with $\alpha\le3$ and $m$ odd and squarefree. Every prime factor of $m$ divides $Sqd$ and is odd, so it divides $S'$ or equals $q$ or $d$; as $m$ is squarefree, $m\mid S'qd$. Hence $N\mid8S'qd$.
+
+\emph{Splitting.} Let $\tilde\chi$ be the character modulo $8S'qd$ induced by $\chi$. The moduli $8S'$, $q$, $d$ are pairwise coprime, so by the Chinese remainder theorem $\tilde\chi(v)=\xi(v)\eta_q(v)\eta_d(v)$ for $v$ prime to $8S'qd$, with characters $\xi$, $\eta_q$, $\eta_d$ modulo $8S'$, $q$, $d$ (the restrictions of $\tilde\chi$ to the three factors of $(\Z/8S'qd)^\times$); since $\tilde\chi^2$ is principal, so are $\xi^2$, $\eta_q^2$, $\eta_d^2$. As $(\Z/q\Z)^\times$ is cyclic, the only characters modulo $q$ with principal square are the principal character and the Legendre symbol; likewise for $d$. Hence there are $i_q,i_d\in\{0,1\}$ with $\chi(v)=\xi(v)(\frac vq)^{i_q}(\frac vd)^{i_d}$ for $v$ prime to $8S'qd$.
+
+\emph{The character $\rho$.} Let $\rho$ be the primitive character inducing $\xi$; $N_\rho\mid8S'$. For $v$ prime to $N_\rho$ choose $v'\equiv v\ (N_\rho)$ prime to $8S'$ (the reduction map $(\Z/8S')^\times\to(\Z/N_\rho)^\times$ is onto); then $\rho(v)=\rho(v')=\xi(v')\in\{\pm1\}$. So $\rho$ has real values. Since $q$, $d$ are odd and prime to $S$, they do not divide $N_\rho$, and $d\nmid N_\rho q$. Applying \cref{res:P2.S3.R08}~(a) to $\rho$ and $q$ if $i_q=1$, and then to the result and $d$ if $i_d=1$, we obtain a primitive character $\chi'$ of modulus $N_\rho q^{i_q}d^{i_d}$ with $\chi'(v)=\rho(v)(\frac vq)^{i_q}(\frac vd)^{i_d}$ for all $v$. For $v$ prime to $8S'qd$ we have $\rho(v)=\xi(v)$, hence $\chi(v)=\chi'(v)$; by \cref{res:P2.S3.R08}~(b), $\chi=\chi'$. This gives both displayed identities. Finally $q\nmid N_\rho d$ and $d\nmid N_\rho q$, which gives the last assertion.
+\end{proof}
+
+% ---------------------------------------------------------------- R10
+\begin{proposition}[Transfer to the host field]\label{res:P2.S3.R10}\Origin{F}
+\emph{Setting.} Let $(\pg,A,h,a_0)$ be a frame with group $G=\{\pm1\}^2\times A$, element $\iota_d\in G$ and embedding $\tau_1\colon A\to G$ (\cref{res:P2.S1.R01}), and let $H=(q,d,Q_S,E,\mathrm{gal},\mathrm{art})$ be a raw host over this frame (\cref{res:P1.S5.R09}); put $N_H=Q_Sqd$, so that $\mathrm{art}\colon(\Z/N_H)^\times\to G$, and let $Q_S'$ be the odd part of $Q_S$. For a character $\theta$ of $G$ let $\chi_\theta$ be the primitive character with $\chi_\theta(v)=\theta(\mathrm{art}(v))$ for all $v$ prime to $N_H$ (\cref{res:P2.S1.R11}); a primitive character \emph{comes from $H$} if it is of the form $\chi_\theta$. For $\eps>0$, $Y>1$ let $z$, $z'$, $\mathcal H_{M'}(i_d)$ be as in \cref{res:P2.S3.R08a}. For an integer $D$ put $(\frac D2)=0$ if $D$ is even, $(\frac D2)=1$ if $D\equiv\pm1\ (8)$ and $(\frac D2)=-1$ if $D\equiv\pm3\ (8)$; for an integer $v=2^\alpha v'\ge1$ with $\alpha\ge0$ and $v'$ odd, the Kronecker symbol is $(\frac Dv)=(\frac D{v'})(\frac D2)^\alpha$ (with $(\frac D2)^0=1$). Let $\chi_8$ be the even real primitive character modulo $8$ ($\chi_8(v)=(\frac2v)$ for odd $v\ge1$), and for a prime $\ell\equiv3\ (4)$ let $\chi_{-\ell}=(\frac\cdot\ell)$, the primitive character of modulus $\ell$ attached to $\Q(\sqrt{-\ell})$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Bounded characters.)} Let $\psi$ be a primitive character of modulus $\cond$ with cyclic level $\Lev$ (\cref{res:P1.S2.R02}). Let $\eps>0$ and $1<Y\le x$. Assume:
+\begin{enumerate}[label=(\Alph*)]
+\item[(T)] for every character $\theta$ of $G$ that is trivial on $\tau_1(\Azero)$ there are an element $\xi$ of the group $\langle\psi\rangle$ of characters modulo $\cond$ and $(i_q,i_d)\in\{0,1\}^2$ such that $\theta(\iota_d)=(-1)^{i_d}$ and $\theta(\mathrm{art}(v))=\xi(v)(\frac vq)^{i_q}(\frac vd)^{i_d}$ for all integers $v\ge0$ prime to $N_H$;
+\item[(D)] $\cond\mid Q_S$, and every prime divisor of $Q_S$ divides $2\cond$;
+\item[(P)] $(q,d)$ is good for $\cond$ at $(\eps,Y)$ on $[Y,x]$ (\cref{res:P2.S3.R08a}).
+\end{enumerate}
+Then for every character $\theta$ of $G$ that is bounded with respect to $\Lev$ (\cref{res:P2.S1.R11}: $\theta\in X^-$, or $\theta\in X^+$ and $\chi_\theta\notin\Lev$):
+\[
+\abs{\gch{\chi_\theta}(x)}\le x^{1/2+\eps}\qquad\text{and}\qquad\abs{\LdL{\chi_\theta}}\le4\log x .
+\]
+\item \emph{(Real characters with $q$ or $d$ in the conductor.)} Let $M\ge1$, $\eps>0$, $Y>1$, $X\in\R$. Assume that every prime divisor of $Q_S$ divides $2M$, that $Q_S'\mid M$, and that $(q,d)$ is good for $M$ at $(\eps,Y)$ on $[Y,X]$. (Both divisibility assumptions hold if $Q_S\mid\operatorname{lcm}(2^{\pg+2},M)$.) Let $\chi$ be a primitive character with real values, of modulus $N_\chi$, which comes from $H$ and satisfies $q\mid N_\chi$ or $d\mid N_\chi$; put $i_d=1$ if $d\mid N_\chi$ and $i_d=0$ otherwise. Then
+\[
+L(s,\chi)\ne0\quad\text{for }\re s>1-\tfrac1{400},\ \abs{\im s}\le\mathcal H_M(i_d),
+\]
+and $N_\chi\le\mathcal H_{Q_S'}(i_d)\le\mathcal H_M(i_d)$.
+In particular $L(\beta,\chi)\ne0$ for every real $\beta>1-\frac1{400}$, and $L(\cdot,\chi)$ has no zero in the box $\re s>1-\frac1{400}$, $\abs{\im s}\le\mathcal H_{Q_S'}(i_d)$, whose height is at least $N_\chi$.
+\item \emph{(The rows of a good pair.)} Let $0<\eps<\frac1{52}$ and let $C_0'\ge1$ be real (in the application, $C_0'=J+o+8\cond$, with $J$ as below). Put
+\[
+x_0=\exp\big(C_0'\max(2,\,41000\,C_0'/\eps^2)\big).
+\] Let $x\ge x_0$, let $J$ be real with $1\le J\le C_0'$, and $x^{1/J}\le Y\le x$; let $n\ge1$ be an integer with $n\le2x^{2+8\eps}$, assume $Q_S\le C_0'n$, let $M\ge1$, and assume that $(q,d)$ is good for $M$ at $(\eps,Y)$ on $[Y,x]$. Then:
+\begin{enumerate}[label=(c\arabic*)]
+\item \emph{(pair row at $Y$)} $q$ is prime, $q\equiv3\ (8)$, $e^{z/2}<q\le e^z$; $d$ is prime, $d\equiv7\ (16)$, $e^{z'/2}<d\le e^{z'}$; the Kronecker symbols satisfy $(\frac{-d}q)=1$ and $(\frac{-d}p)=1$ for every prime $p\le z$, the prime $p=2$ included; and $\log(Q_Sqd)\le2z\log^2Y$;
+\item \emph{(bounds at $x$)} for each $\chi\in\{\chi_{-q},\chid,\chi_{-q}\chid\}$ (primitive of moduli $q$, $d$, $qd$; the unique primitive characters agreeing with $(\frac{-q}v)$, $(\frac{-d}v)$, $(\frac{-q}v)(\frac{-d}v)$ at all $v\ge1$ prime to $8qd$): $\abs{\gch\chi(x)}\le x^{1/2+\eps}$ and $\abs{\LdL\chi}\le4\log x$; in particular $\abs{\re\LdL{\chid}}\le4\log x$;
+\item \emph{(boxes at $Y$)} each of the six real primitive characters $\chi_{-q}$, $\chi_8\chi_{-q}$ (put $i_d=0$) and $\chid$, $\chi_8\chid$, $\chi_{-q}\chid$, $\chi_8\chi_{-q}\chid$ (put $i_d=1$) has modulus at most $\mathcal H_1(i_d)$ and satisfies $L(s,\chi)\ne0$ for $\re s>1-\frac1{400}$, $\abs{\im s}\le\mathcal H_1(i_d)$.
+\end{enumerate}
+Moreover, for every $\eps>0$ there is $x_f(\eps)$ with $4\log x\le x^\eps$ for $x\ge x_f(\eps)$; so $\abs{\re\LdL{\chid}}\le x^\eps$ in (c2) for such $x$.
+\end{enumerate}
+\end{proposition}
+{\raggedright
+\Lean{UpperTheory.Top.boundedTw, UpperTheory.Top.realBox, UpperTheory.Top.RealBox, UpperTheory.Top.pairRows, GlobalTheory.EX.PairRow, Formalism.MainNotions.Inhab.Boxq, GlobalTheory.EX.BoxH, GlobalTheory.EX.BoxW, GlobalTheory.EX.dlogH, hof\_box, hof\_abs\_dlogH\_le, UpperTheory.Top.TwistForm}
+}
+
+\begin{proof}
+(a) Let $\theta$ be bounded. Both $X^+$ and $X^-$ consist of characters trivial on $\tau_1(\Azero)$ (\cref{res:P2.S1.R01}), so (T) gives $\xi\in\langle\psi\rangle$ and $(i_q,i_d)$. Suppose $(i_q,i_d)=(0,0)$. Then $\theta(\iota_d)=1$, so $\theta\notin X^-$, hence $\theta\in X^+$ and $\chi_\theta\notin\Lev$. Let $\xi^*$ be the primitive character inducing $\xi$; it belongs to $\Lev$ by the definition of the cyclic level. For $v$ prime to $N_H$ (hence to $\cond$, as $\cond\mid Q_S$ by (D)) we have $\chi_\theta(v)=\theta(\mathrm{art}(v))=\xi(v)=\xi^*(v)$, so $\chi_\theta=\xi^*$ by \cref{res:P2.S3.R08}~(b), a contradiction. Thus $(i_q,i_d)\ne(0,0)$. Let $v\ge0$ be prime to $2\cond qd$. Every prime divisor of $Q_S$ divides $2\cond$ by (D), so $v$ is prime to $Q_S$, hence to $N_H$, and $\chi_\theta(v)=\theta(\mathrm{art}(v))=\xi(v)(\frac vq)^{i_q}(\frac vd)^{i_d}$. Condition (G3) of (P), with $M=\cond$, this $\xi$ and $y=x\in[Y,x]$, gives $\abs{\gch{\chi_\theta}(x)}\le x^{1/2+\eps/2}\le x^{1/2+\eps}$ (as $x>1$) and $\abs{\LdL{\chi_\theta}}\le4\log x$.
+
+(b) Write $\chi=\chi_\theta$. Then $\chi$ is the primitive character inducing the character $v\mapsto\theta(\mathrm{art}(v))$ modulo $N_H$, so $N_\chi\mid N_H=Q_Sqd$. By the axioms of a raw host (\cref{res:P1.S5.R09}) $\gcd(Q_S,qd)=1$, and $q\ne d$ are odd primes by (G1). \Cref{res:P2.S3.R10.L1}~(b) with $S=Q_S$ gives a real primitive $\rho$ with $N_\rho\mid8Q_S'$ and $i_q,i_d\in\{0,1\}$ with $N_\chi=N_\rho q^{i_q}d^{i_d}$ and $\chi(v)=\rho(v)(\frac vq)^{i_q}(\frac vd)^{i_d}$ for all $v$; moreover $d\mid N_\chi$ if and only if $i_d=1$, so $i_d$ is the number defined in the statement, and $(i_q,i_d)\ne(0,0)$ because $q\mid N_\chi$ or $d\mid N_\chi$. Since $Q_S'\mid M$, $N_\rho\mid8M$. Hence (G4) applies to $\rho$, $(i_q,i_d)$ and $\chi$ (the identity holds for all $v$, in particular for $v$ prime to $2Mqd$; the hypothesis that the prime divisors of $Q_S$ divide $2M$ is not needed for this step), and gives $L(s,\chi)\ne0$ for $\re s>1-\frac1{400}$, $\abs{\im s}\le\mathcal H_M(i_d)$. By (G1), $q\le e^z$ and $d\le e^{z'}$; as $N_\rho\le8Q_S'$ and $e^z\ge1$,
+\[
+N_\chi=N_\rho q^{i_q}d^{i_d}\le8Q_S'e^{z}e^{i_dz'}=\mathcal H_{Q_S'}(i_d)\le\mathcal H_M(i_d),
+\]
+the last inequality because $Q_S'\le M$. Real $\beta>1-\frac1{400}$ lie in the box ($\abs{\im\beta}=0$), and the box of height $\mathcal H_{Q_S'}(i_d)$ lies in that of height $\mathcal H_M(i_d)$. Finally, if $Q_S\mid\operatorname{lcm}(2^{\pg+2},M)$, then $Q_S\mid2^{\pg+2}M$: every prime divisor of $Q_S$ is $2$ or divides $M$, hence divides $2M$, and the odd number $Q_S'$ divides $M$.
+
+(c) \emph{The named characters.} By (G1), $(q,d)$ is admissible at $(\eps,Y)$, so \cref{res:P2.S3.R02}~(a) applies to it. By \cref{res:P2.S3.R02}~(a)(iii), for $\ell\in\{q,d\}$ (a prime $\equiv3\ (4)$) and odd $v\ge1$, $\chi_{-\ell}(v)=(\frac v\ell)=(\frac{-\ell}v)$. By \cref{res:P2.S3.R08}~(a), applied to $\chi_{-q}$ (modulus $q$) and $d$, to $\chi_8$ and $q$, to $\chi_8$ and $d$, and to $\chi_8\chi_{-q}$ (modulus $8q$) and $d$, the products $\chi_{-q}\chid$, $\chi_8\chi_{-q}$, $\chi_8\chid$, $\chi_8\chi_{-q}\chid$ are primitive of moduli $qd$, $8q$, $8d$, $8qd$, with values the products of the values. All six characters have real values, and each agrees, at odd $v\ge1$, with the corresponding product of Kronecker symbols ($\chi_8(v)=(\frac2v)$, and the Kronecker symbol at odd $v\ge1$ is the Jacobi symbol); by \cref{res:P2.S3.R08}~(b) it is the only primitive character agreeing with that product at all integers $v\ge1$ prime to $8qd$.
+
+\emph{(c1).} The congruences and $\frac z2<\log q\le z$, $\frac{z'}2<\log d\le z'$ are (G1). By \cref{res:P2.S3.R02}~(a)(i), (ii), $(\frac{-d}q)=1$ and $(\frac{-d}p)=1$ for every odd prime $p\le z$ (for odd $p$ the Kronecker symbol is the Legendre symbol); and $d\equiv7\ (16)$ gives $-d\equiv1\ (8)$, so $(\frac{-d}2)=1$. For the last bound put $\lambda_Y=\log Y>0$. From $x^{1/J}\le Y$ we get $\log x\le J\lambda_Y\le C_0'\lambda_Y$; together with $\log x\ge\log x_0=C_0'\max(2,41000C_0'/\eps^2)$ this gives $\lambda_Y\ge2$ and $\lambda_Y\ge41000C_0'/\eps^2$. Using $e^t\ge t^2/2$ for $t\ge0$,
+\[
+z=e^{\eps\lambda_Y/5}\ge\frac{\eps^2\lambda_Y^2}{50}\ge820\,C_0'\lambda_Y .
+\]
+Since $\eps<\frac1{52}$, $2+8\eps<\frac94$, so $Q_S\le C_0'n\le2C_0'x^{9/4}$ and, by $\log C_0'\le C_0'-1$ and $\log2<1$,
+\[
+\log Q_S\le2C_0'+\tfrac94\log x\le2C_0'+\tfrac94C_0'\lambda_Y .
+\]
+With $\log q\le z$, $\log d\le z\lambda_Y^2$, $z(\lambda_Y^2-1)\ge3z\ge2460\,C_0'\lambda_Y$ and $2C_0'\le C_0'\lambda_Y$, we obtain
+\[
+\log(Q_Sqd)\le2C_0'+\tfrac94C_0'\lambda_Y+z+z\lambda_Y^2\le z\lambda_Y^2+z\lambda_Y^2=2z\log^2Y .
+\]
+
+\emph{(c2).} Let $1_M$ be the principal character modulo $M$. For $v$ prime to $2Mqd$: $\chi_{-q}(v)=1_M(v)(\frac vq)^1(\frac vd)^0$, $\chid(v)=1_M(v)(\frac vq)^0(\frac vd)^1$ and $\chi_{-q}\chid(v)=1_M(v)(\frac vq)(\frac vd)$. Condition (G3) with $\xi=1_M$ and $y=x\in[Y,x]$ gives, for each of the three characters, $\abs{\gch\chi(x)}\le x^{1/2+\eps/2}\le x^{1/2+\eps}$ and $\abs{\LdL\chi}\le4\log x$; and $\abs{\re w}\le\abs w$.
+
+\emph{(c3).} The characters $1$ (modulus $1$) and $\chi_8$ (modulus $8$) are real primitive of modulus dividing $8M$. Each of the six characters is $v\mapsto\rho(v)(\frac vq)^{i_q}(\frac vd)^{i_d}$ for all $v$, with $\rho\in\{1,\chi_8\}$ and $(i_q,i_d)\in\{(1,0),(0,1),(1,1)\}$ as listed. Its modulus is $N_\rho q^{i_q}d^{i_d}\le8e^ze^{i_dz'}=\mathcal H_1(i_d)$, and by (G4) it has no zero with $\re s>1-\frac1{400}$, $\abs{\im s}\le\mathcal H_M(i_d)$, a box containing the box of height $\mathcal H_1(i_d)$ since $M\ge1$.
+
+\emph{Moreover.} $\log x/x^\eps\to0$ as $x\to\infty$.
+\end{proof}
+
+\begin{remark}
+In the formalization, (c) is stated for a host over ranks $(k,m,t)$ with $r=k+m-1$ (\cref{res:P2.S5.R05}), whose raw host is $H$; besides (c1) to (c3), its conclusion contains the inequalities $q>4tr+1$ and $d>4tr+1$. These are condition (H2) of that host, returned unchanged; they play no role here.
+\end{remark}
+
+% ---------------------------------------------------------------- R11.L1
+\begin{lemma}[The normalised sum as a tail integral]\label{res:P2.S3.R11.L1}\Origin{F}
+Let $\chi$ be a primitive character, let $\psi(w,\chi)=\sum_{n\le w}\vM(n)\chi(n)$ and $\psi_0(w,\chi)=\psi(w,\chi)-\delta_\chi w$, where $\delta_\chi=1$ if $\chi=1$ and $\delta_\chi=0$ otherwise (as in \cref{res:P2.S2.R14}). Then
+\[
+\int_1^\infty\abs{\psi_0(w,\chi)}\,w^{-2}\,dw<\infty ,
+\]
+and for every $y\ge1$
+\[
+\gch\chi(y)=-y\int_y^\infty\psi_0(w,\chi)\,w^{-2}\,dw .
+\]
+\end{lemma}
+\Lean{QH.g\_integral}
+
+\begin{proof}
+\emph{Integrability.} The function $\psi(\cdot,\chi)$ is constant on each interval $[n,n+1)$, $n\ge1$, so $\psi_0(\cdot,\chi)$ is measurable. For $w\ge1$, since $0\le\vM(n)\le\log n$ and $\abs{\chi(n)}\le1$, $\abs{\psi(w,\chi)}\le\sum_{n\le w}\log n\le w\log w$, hence $\abs{\psi_0(w,\chi)}\le w\log w+w$, which is at most $2e$ on $[1,e]$; so $\int_1^e\abs{\psi_0(w,\chi)}w^{-2}dw\le2e(e-1)$. For $w\ge e$ we use \cref{res:P2.S2.R14}. Let $N$ be the modulus of $\chi$ and $\lambda=\max(1,\log N)$. If $\chi$ is real and non-principal, then $L(\cdot,\chi)$ is entire (\cref{res:P1.S1.R02}~(3)), so $\beta\mapsto L(\beta,\chi)$ is continuous on $\R$, and $L(1,\chi)\ne0$ (\cref{res:A.1.2}); hence there is $c_0=c_0(\chi)>0$ with $L(\beta,\chi)\ne0$ for all real $\beta\in(1-c_0,1)$. Otherwise put $c_0=1$; the hypothesis of \cref{res:P2.S2.R14} on real zeros is then void. Let $C,c>0$ be the constants of \cref{res:P2.S2.R14} for this $c_0$. That proposition gives, for $w\ge e$,
+\[
+\abs{\psi_0(w,\chi)}\le C\,w\,(\log w+\lambda)^2\exp\Bigl(-\frac{c\log w}{\lambda+\sqrt{\log w}}\Bigr).
+\]
+With $w=e^v$ ($dw=w\,dv$) this yields
+\[
+\int_e^\infty\abs{\psi_0(w,\chi)}w^{-2}dw\le C\int_1^\infty(v+\lambda)^2\exp\Bigl(-\frac{cv}{\lambda+\sqrt v}\Bigr)dv .
+\]
+The integrand on the right is continuous on $[1,\infty)$, so its integral over $[1,\lambda^2]$ is finite ($\lambda^2\ge1$). For $v\ge\lambda^2$ we have $\lambda\le\sqrt v\le v$, so $v+\lambda\le2v$ and $\lambda+\sqrt v\le2\sqrt v$, whence the integrand is at most $4v^2e^{-(c/2)\sqrt v}$; with $v=t^2$, its integral over $[\lambda^2,\infty)$ is therefore at most
+\[
+4\int_1^\infty v^2e^{-(c/2)\sqrt v}dv=8\int_1^\infty t^5e^{-(c/2)t}dt\le8\cdot5!\,(2/c)^6<\infty .
+\]
+Hence $\int_1^\infty\abs{\psi_0(w,\chi)}w^{-2}dw<\infty$, the first assertion. Since $\abs{\psi_0(w,\chi)w^{-s-1}}\le\abs{\psi_0(w,\chi)}w^{-2}$ for $w\ge1$ and real $s\ge1$, the function $w\mapsto\abs{\psi_0(w,\chi)}w^{-2}$ is an integrable majorant, on $[1,\infty)$, of all the functions $w\mapsto\psi_0(w,\chi)w^{-s-1}$ ($s\ge1$); this is how the first assertion is used below.
+
+\emph{The identity.} For $1\le n\le y$ we have $\frac yn-1=y\int_n^yw^{-2}dw$; summing over $n\le y$ and interchanging the finite sum with the integral, $\Sramp\chi(y)=y\int_1^y\psi(w,\chi)w^{-2}dw$. For real $s>1$, the Euler product and partial summation give
+\[
+-\frac{L'}L(s,\chi)=\sum_{n\ge1}\vM(n)\chi(n)n^{-s}=s\int_1^\infty\psi(w,\chi)w^{-s-1}dw ,
+\]
+absolutely convergent, as $\abs{\psi(w,\chi)}\le w\log w$.
+
+If $\chi\ne1$, then $\psi_0=\psi$, and $\abs{\psi(w,\chi)w^{-s-1}}\le\abs{\psi(w,\chi)}w^{-2}$ for $w\ge1$, $s\ge1$, the majorant being integrable on $[1,\infty)$ by the first part; by dominated convergence the right-hand side tends to $\int_1^\infty\psi(w,\chi)w^{-2}dw$ as $s\downarrow1$. The function $L(\cdot,\chi)$ is entire and $L(1,\chi)\ne0$ (\cref{res:A.1.2}), so $\frac{L'}L(s,\chi)\to\LdL\chi$. Hence
+\begin{gather*}
+-\LdL\chi=\int_1^\infty\psi(w,\chi)w^{-2}dw,\\
+\gch\chi(y)=\Sramp\chi(y)+y\LdL\chi=-y\int_y^\infty\psi(w,\chi)w^{-2}dw .
+\end{gather*}
+
+If $\chi=1$, then for $s>1$, since $s\int_1^\infty w\cdot w^{-s-1}dw=\frac s{s-1}$,
+\[
+-\frac{\zeta'}\zeta(s)-\frac s{s-1}=s\int_1^\infty\psi_0(w,1)w^{-s-1}dw ,
+\]
+and the right-hand side tends to $\int_1^\infty\psi_0(w,1)w^{-2}dw$ as $s\downarrow1$, by dominated convergence with the integrable majorant $\abs{\psi_0(w,1)}w^{-2}$ of the first part. For the left-hand side, let $\{w\}=w-\lfloor w\rfloor$ and let $\gamma=\lim_{N\to\infty}\big(\sum_{n\le N}\frac1n-\log N\big)$ be Euler's constant. For $s>1$, partial summation gives $\zeta(s)=s\int_1^\infty\lfloor w\rfloor w^{-s-1}dw=\frac s{s-1}-s\int_1^\infty\{w\}w^{-s-1}dw$, that is,
+\[
+\zeta(s)=\frac1{s-1}+h(s),\qquad h(s)=1-s\int_1^\infty\{w\}w^{-s-1}dw .
+\]
+Since $0\le\{w\}<1$, differentiation under the integral sign (the $s$-derivative of $\{w\}w^{-s-1}$ is bounded by $w^{-2}\log w$ for $s\ge1$, which is integrable on $[1,\infty)$) shows that $h$ is continuously differentiable on $[1,\infty)$. For integers $N\ge1$, $\int_1^N\lfloor w\rfloor w^{-2}dw=\sum_{n=1}^{N-1}n\big(\frac1n-\frac1{n+1}\big)=\sum_{n\le N}\frac1n-1$, so $\int_1^N\{w\}w^{-2}dw=\log N-\sum_{n\le N}\frac1n+1\to1-\gamma$ and $h(1)=\gamma$. From $\zeta=\frac1{s-1}+h$ and $\zeta'=-\frac1{(s-1)^2}+h'$,
+\[
+-\frac{\zeta'}\zeta(s)-\frac1{s-1}=-\frac{h(s)+(s-1)h'(s)}{1+(s-1)h(s)}\longrightarrow-h(1)=-\gamma\qquad(s\downarrow1);
+\]
+since $\frac s{s-1}=1+\frac1{s-1}$, the left-hand side of the previous display tends to $-1-\gamma$. Hence $\int_1^\infty\psi_0(w,1)w^{-2}dw=-1-\gamma$, and with $y\log y=y\int_1^yw^{-1}dw$,
+\[
+\Gz(y)=y\int_1^y\psi_0(w,1)w^{-2}dw+(1+\gamma)y=-y\int_y^\infty\psi_0(w,1)w^{-2}dw .\qedhere
+\]
+\end{proof}
+
+\begin{remark}
+The formalization proves the integrability for each fixed $\chi$ by the prime number theorem for arithmetic progressions in the form of Siegel and Walfisz (a bound $\abs{\psi_0(w,\chi)}\le K_\chi\,w/\log^2w$ for $w\ge w_\chi>1$, and $\int_{w_\chi}^\infty dw/(w\log^2w)<\infty$) instead of \cref{res:P2.S2.R14}, and it identifies the constant through the series $\sum_n\vM(n)\chi(n)n^{-1}=-\LdL\chi$ ($\chi\ne1$) and the value $-1-\gamma$ of $\int_1^\infty\psi_0(w,1)w^{-2}dw$, instead of the limits $s\downarrow1$ taken above.
+\end{remark}
+
+% ---------------------------------------------------------------- R11
+\begin{proposition}[The thin bound $\vert g_\chi(y)\vert \le y\,e^{-c x^{\varepsilon/8}}$ for all host characters]\label{res:P2.S3.R11}\Origin{F}
+The following holds with $c=1$. For every real $B$ and every $\eps\in(0,\frac1{52})$ there is $x_0=x_0(B,\eps)$ with the following property. Let $x\ge x_0$, and let $H=(q,d,Q_S,E,\mathrm{gal},\mathrm{art})$ be a raw host over a frame (\cref{res:P1.S5.R09}), with $N_H=Q_Sqd$ and $Q_S'$ the odd part of $Q_S$. Assume:
+\begin{enumerate}[label=(\roman*)]
+\item $Q_S'\le B$;
+\item $\log N_H\le2x^{\eps/5}\log^2x$;
+\item every primitive character $\chi$ with real values which comes from $H$ (see \cref{res:P2.S3.R10}) and whose modulus is divisible by $q$ or by $d$ satisfies $L(\beta,\chi)\ne0$ for every real $\beta>1-\frac1{400}$.
+\end{enumerate}
+Then every primitive character $\chi$ that comes from $H$ (the character $1$ included) satisfies
+\[
+\abs{\gch\chi(y)}\le y\,e^{-x^{\eps/8}}\qquad\text{for all real }y\ge\tfrac13e^{x^{\eps/3}} .
+\]
+\end{proposition}
+{\raggedright
+\Lean{QH.thinH, UpperTheory.Top.ThinH, QH.thin, QH.int\_thin, QH.small\_zeros, QH.gauss\_sum\_function\_eq, GlobalTheory.EX.ThinOK, GlobalTheory.EX.thinScales\_iff\_hostBound}
+}
+
+\begin{proof}
+Since $Q_S'\ge1$, we may assume $B\ge1$.
+
+\emph{The constant $c_0$.} The non-principal Dirichlet characters of modulus at most $8B$ are finitely many. For each of them, $\beta\mapsto L(\beta,\chi)$ is continuous on $\R$ ($L(\cdot,\chi)$ is entire) and $L(1,\chi)\ne0$ (\cref{res:A.1.2}), so there is $c_\chi>0$ with $L(\beta,\chi)\ne0$ for $\abs{\beta-1}<c_\chi$. Let $c_1>0$ be the minimum of the $c_\chi$, and put $c_0=\min(c_1,\frac1{400})$. Let $C_R,c_R>0$ be the constants $C,c$ of \cref{res:P2.S2.R14} for this $c_0$; they depend only on $B$.
+
+\emph{Choice of $x_0$.} Let $K_R=\int_0^\infty w^2e^{-(c_R/4)w^{39/100}}dw$, which is finite (it equals $\Gamma(\frac{300}{39})\big/\big(\frac{39}{100}(c_R/4)^{300/39}\big)$). Let $x_0\ge e$ be such that for $x\ge x_0$:
+\begin{equation}\label{eq:P2S3b-x0}
+\begin{gathered}
+x^{\eps/3}\ge4,\qquad 6\log^2x\le x^{\eps/300},\qquad x^{\eps/200}\ge\frac{32}{c_R},\\
+4K_R\le e^{(c_R/16)x^{13\eps/100}},\qquad C_R\le e^{(c_R/32)x^{13\eps/100}} .
+\end{gathered}
+\end{equation}
+Such $x_0$ exists because $x^\delta\to\infty$ and $\log^2x/x^\delta\to0$ as $x\to\infty$, for every $\delta>0$; it depends on $\eps$ and on $c_R,C_R,K_R$, hence on $(B,\eps)$.
+
+\emph{The characters.} Let $x\ge x_0$, $H$ as in the statement, and $\chi=\chi_\theta$ a primitive character coming from $H$. As in the proof of \cref{res:P2.S3.R10}~(b), $N_\chi\mid N_H$, so $\log N_\chi\le2x^{\eps/5}\log^2x$ by (ii). We check the hypothesis of \cref{res:P2.S2.R14}: let $\chi$ have real values, $\chi\ne1$, and $1-c_0<\beta<1$. If $q\mid N_\chi$ or $d\mid N_\chi$, then $L(\beta,\chi)\ne0$ by (iii), since $\beta>1-c_0\ge1-\frac1{400}$. Otherwise, \cref{res:P2.S3.R10.L1}~(b) (with $S=Q_S$; $\gcd(Q_S,qd)=1$ and $q\ne d$ are odd primes by the axioms of a raw host) gives $N_\chi=N_\rho q^{i_q}d^{i_d}$ with $N_\rho\mid8Q_S'$, and $i_q=i_d=0$ as $q,d\nmid N_\chi$; so $N_\chi\le8Q_S'\le8B$, and $L(\beta,\chi)\ne0$ since $\beta>1-c_1$.
+
+Put $\lambda=\max(1,\log N_\chi)$. Since $x\ge e$, $x^{\eps/5}\log^2x\ge1$, so $\lambda\le3x^{\eps/5}\log^2x$. By \cref{res:P2.S2.R14},
+\begin{equation}\label{eq:P2S3b-psi}
+\abs{\psi_0(w,\chi)}\le C_R\,w\,(\log w+\lambda)^2\exp\Big(-\frac{c_R\log w}{\lambda+\sqrt{\log w}}\Big)\qquad(w\ge e).
+\end{equation}
+Put $F_\lambda(v)=(v+\lambda)^2\exp\big(-c_Rv/(\lambda+\sqrt v)\big)$ for $v\ge1$.
+
+\emph{The estimate.} Let $y\ge\frac13e^{x^{\eps/3}}$ and $V=\log y$. Since $\log3<2\le\frac12x^{\eps/3}$ by \eqref{eq:P2S3b-x0}, $V\ge x^{\eps/3}-\log3\ge\frac12x^{\eps/3}=:V_0\ge2$; in particular $y\ge e^2>e$. By \cref{res:P2.S3.R11.L1}, \eqref{eq:P2S3b-psi} and $w=e^v$,
+\[
+\abs{\gch\chi(y)}\le y\int_y^\infty\abs{\psi_0(w,\chi)}w^{-2}dw\le C_Ry\int_V^\infty F_\lambda(v)\,dv .
+\]
+By \eqref{eq:P2S3b-x0}, $\lambda\le3x^{\eps/5}\log^2x\le\frac12x^{\eps/5+\eps/300}\le2^{-61/100}x^{61\eps/300}=V_0^{61/100}$. Let $v\ge V_0$. Then $\lambda\le v^{61/100}\le v$ and $\sqrt v\le v^{61/100}$ (as $v\ge1$); hence $(v+\lambda)^2\le4v^2$ and $\lambda+\sqrt v\le2v^{61/100}$, so $c_Rv/(\lambda+\sqrt v)\ge\frac{c_R}2v^{39/100}$. Moreover $v^{39/100}\ge V_0^{39/100}=2^{-39/100}x^{13\eps/100}\ge\frac12x^{13\eps/100}$, so $\frac{c_R}2v^{39/100}\ge\frac{c_R}4v^{39/100}+\frac{c_R}8x^{13\eps/100}$. Therefore
+\[
+\int_V^\infty F_\lambda(v)\,dv\le4e^{-(c_R/8)x^{13\eps/100}}\int_{V_0}^\infty v^2e^{-(c_R/4)v^{39/100}}dv\le4K_R\,e^{-(c_R/8)x^{13\eps/100}},
+\]
+which is at most $e^{-(c_R/16)x^{13\eps/100}}$
+by \eqref{eq:P2S3b-x0}. Using \eqref{eq:P2S3b-x0} twice more, and $\frac{c_R}{32}x^{13\eps/100}=\frac{c_R}{32}x^{\eps/200}\,x^{\eps/8}\ge x^{\eps/8}$,
+\[
+\abs{\gch\chi(y)}\le C_R\,y\,e^{-(c_R/16)x^{13\eps/100}}\le y\,e^{-(c_R/32)x^{13\eps/100}}\le y\,e^{-x^{\eps/8}} .\qedhere
+\]
+\end{proof}

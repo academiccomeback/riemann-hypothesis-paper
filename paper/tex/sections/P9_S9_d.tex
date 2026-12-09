@@ -1,0 +1,136 @@
+% P9_S9_d.tex -- Part IX, section 9: The covolume bound (units P9.S9.R11, P9.S9.R12, file order).
+
+\begin{theorem}[Covolume bound for the lift lattices]
+\label{res:P9.S9.R11}
+\Origin{F}
+Assume the fifteen classical and internal hypothesis bundles summarised in \cref{res:P9.S9.R12} (of which the Hilbert--Samuel use package and Moriwaki bigness are proved outright inside Part~IX, while the remaining thirteen are supplied from Appendix~A). Then the covolume bound is closed on the class of parameter families satisfying the standing family hypotheses: there exists $\eps_1 > 0$ such that for every $\eps$ with $0 < \eps \le \eps_1$, there exists a largeness threshold $K$ (in the sense of \cref{res:P0.S2.R03,res:P0.S2.R04f}) with the following property. For every parameter family $\Fam$ of parameter $\eps$ satisfying the standing family hypotheses (fixed page parameters and page windows, small first auxiliary prime $q_0 < \Xfl$, tame distinctness, wall condition, eventual divisibility $D_\Gamma(u) \mid M(2fN_m)$ into Minkowski's number for every word $u$, zero-free boxes, $(q,d)$-rows, parameter bound $C_{YL} \le 9$, smoothness of $D_\Gamma$, good twists, chosen with design constant $3$ at some parameter $\CH' \in \R$, and the size bounds on $T_u$ and $D_\Gamma$) and every $\CH \in \R$ at which $\Fam$ is $K$-large, there exist $C_0 \ge 0$ and a scale threshold $x_0$ (depending on $\Fam$ and $\CH$) such that for every scale $x > \xF$ with $x \ge x_0$, every index $\iota \in I(x)$, every realised point $P$ at $(x,\iota)$ satisfying the point compatibility and realisation conditions together with the core-field size and level-series ties, every $C \ge C_0$, and every row $j \in \{1,\dots,m\}$:
+\begin{equation}
+\label{eq:P9.S9.R11.L3}
+\frac{\lcv(X_{W,j}, M_j)}{D}
+\;\le\;
+\sum_{\rho \in \Pl} \bigl((k + j - 1) - (m - j)\bigr)\, w_{j,\rho}\, \log\Om
+\;+\; C\,\err,
+\end{equation}
+where $M_j \subseteq \LL^D$ is the coordinate lift lattice of row $j$ on the indefinite side (which is a full-rank $\OL$-lattice under the point conditions, so $\rk_{\OL}(M_j) = D$), equipped with its invertible archimedean complex frame matrices $X_{W,j} = (X_{W,j,v})_{v\in S_\infty(\LL)} \in \GL_D(\C)^{S_\infty(\LL)}$ (with each place $v \in S_\infty(\LL)$ represented by a complex embedding $\sigma_v \colon \LL \hookrightarrow \C$), its normalised log-covolume (\cref{res:P0.S2.R05,res:P9.S9.R06}) is
+\[
+\lcv(X_{W,j}, M_j) := \frac{2}{[\LL:\Q]}\log\Bigl(2^{([\LL:\Q]/2)D}\abs{d_{\LL}}^{-D/2}\covol\bigl(\rho_{X_{W,j}}(M_j)\bigr)\Bigr)
+\]
+with frame realisation map $\rho_{X_{W,j}}(y) = \bigl(X_{W,j,v}^{-1}\sigma_v(y)\bigr)_{v\in S_\infty(\LL)}$, and where $w_{j,\rho}$ are the row weights, $\log\Om =\allowbreak \gamma + \log(2\pi/\rd_E) -\allowbreak \re\LdL{\chid}$, and $\err =\allowbreak f\,m\,b\,\Lx\log\log x$.
+\end{theorem}
+{\raggedright\sloppy\Lean{SelfIntersectionVolumeEstimates.\allowbreak{}topCovolSlim2\_\allowbreak{}use\_\allowbreak{}alt\_\allowbreak{}alt, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}CovolumeBoundOfX, SelfIntersectionVolumeEstimates.\allowbreak{}topCovolG\_\allowbreak{}alt\_\allowbreak{}alt, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}Assembly.\allowbreak{}covolX\_\allowbreak{}of\_\allowbreak{}lift\_\allowbreak{}bounds\_\allowbreak{}and\_\allowbreak{}coreLe, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}Assembly.\allowbreak{}lcv\_\allowbreak{}le, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}Assembly.\allowbreak{}exists\_\allowbreak{}loss\_\allowbreak{}le, Formalism.\allowbreak{}MainNotions.\allowbreak{}Closed, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}EventuallyAtAllPoints, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}RowsTAlt, Formalism.\allowbreak{}L2.\allowbreak{}DIV.\allowbreak{}ZscOfNum}\par}
+
+\begin{proof}
+We trace the three layers of the formal proof: packaging the external inputs, deriving the closed family conditions, and assembling the pointwise slope inequalities.
+
+\medskip
+\noindent\emph{Step 1: Assembling the geometric and analytic inputs.}
+From the fifteen input bundles listed in \cref{res:P9.S9.R12}, the top-level theorem builds the five composite packages required by the family-level assembly:
+\begin{enumerate}
+\item the auxiliary geometric package, combining unitary toroidal compactifications for admissible fans with rigid charts and log Kodaira--Spencer, semi-negativity of Lie algebras of semi-abelian schemes, Green's parametrisation of cuspidal characters (\cref{res:A.7.3}) derived from regular characters, point separation, and the Fubini--Study Chow-height formula derived from the Hodge-bundle package;
+\item the Hodge-chart package, combining the integral Siegel toroidal compactification with toroidal charts for fans (derived from the unitary and Siegel compactification inputs) and arithmetic degree;
+\item the volume-estimate package of \cref{res:P9.S9.R10a}, combining the Chow-form height comparison with the injectivity of small sections on toroidal compactifications (using toroidal non-vanishing deduced from the unitary and Siegel compactifications);
+\item the quoted Hilbert--Samuel package, extracting Kawamata--Viehweg vanishing, $L^2$-extension, Serre's holomorphic sections, nef numerics, Chow forms, and proper intersection lengths from the Hodge-bundle package together with the integral Chow-form existence and hyperplane-section properties; and
+\item the mean volume-slope bound on deep covers of \cref{res:P9.S8.R06}, proved from resolution, principalisation, Poincar\'e--Lelong, the Hilbert--Samuel and Moriwaki bigness packages, Fargues's Hodge--Tate exactness, Zarhin's trick, and nef Riemann--Roch.
+\end{enumerate}
+
+\medskip
+\noindent\emph{Step 2: Closed conditions on the class of families.}
+From these five packages, the family-level theorem establishes the following closed properties on the class of parameter families satisfying the standing family hypotheses:
+\begin{itemize}
+\item the Gram and recursion properties (\cref{res:P9.S9.R06});
+\item the size and anchor estimates (\cref{res:P9.S8.R17a});
+\item the measure comparison, rationality, and core comparison (\cref{res:P9.S9.R10});
+\item the existence and goodness of deep covers (\cref{res:P9.S8.R08}), their flat-line degrees (\cref{res:P9.S7.R15}), component degrees (\cref{res:P9.S8.R11}), and rank shares (\cref{res:P9.S8.R13});
+\item the component height lower bound (\cref{res:P9.S9.R09b}), effective component Hilbert--Samuel bound (\cref{res:P9.S9.R09a}), and cusp-lattice slope bound on covers (\cref{res:P9.S9.R09c});
+\item the definite-case defect bound for $j = m$ (\cref{res:P9.S9.R04}) and the cover-descent core slope bound for $j < m$ (\cref{res:P9.S9.R01}), using also the twisted multiplication maps (\cref{res:P9.S8.R24}), short generators (\cref{res:P9.S8.R17}), and flat twists (\cref{res:P9.S8.R22});
+\item the isotypic cut and bad-rank bound (\cref{res:P9.S9.R08}); and
+\item the maximal-slope bound on all integral lifts (\cref{res:P9.S9.R09}).
+\end{itemize}
+In particular, the eight closed properties needed for the final assembly hold on this class of families: the Gram condition, lift recursion, isotypic cut, bad-rank bound, maximal-slope bound, size bounds, core comparison, and core lower bound.
+
+\medskip
+\noindent\emph{Step 3: Uniform thresholds from closedness.}
+By the closure calculus (\cref{res:P3.S4.R11}), the conjunction of these eight closed properties is closed on the class of parameter families satisfying the standing family hypotheses, yielding $\eps_1 > 0$ and, for each $0 < \eps \le \eps_1$, a largeness threshold $K$. Fix such an $\eps$, a family $\Fam$ of parameter $\eps$ satisfying the standing family hypotheses, and $\CH \in \R$ at which $\Fam$ is $K$-large. The eight closed properties give uniform non-negative exponent constants $A, B \ge 0$ and error constants $C_1, C_2 \ge 0$ (where $A$ comes from the maximal-slope bound, $B$ from the size bounds, $C_1$ from the core comparison, and $C_2$ from the core lower bound) and a scale threshold $x_1$ such that, for all $x > \xF$ with $x \ge x_1$, all $\iota \in I(x)$, all realised points $P$ at $(x,\iota)$ satisfying the point conditions and tied-record bounds, and every row $j \in \{1,\dots,m\}$, all eight pointwise inequalities hold.
+
+Along the family $\Fam$, the exponent $\varepsilon_z = \eps / J > 0$ is constant (witnessed at an index in $I(0)$). Since $e^{-x^{\varepsilon_z/7}} x^A \to 0$, $e^{-x^{\varepsilon_z/7}} x^B \to 0$, and $e^{-x^{\varepsilon_z/7}} \to 0$ as $x \to \infty$, there exists $x_0'$ such that for all $x \ge x_0'$,
+\begin{equation}
+\label{eq:P9.S9.R11.delta}
+12\,\exp\bigl(-x^{\varepsilon_z/7}\bigr)\,\bigl(x^A + x^B + C_1 + C_2 + 1\bigr) \le 1
+\end{equation}
+(formalised as \LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}Assembly.\allowbreak{}exists\_\allowbreak{}loss\_\allowbreak{}le}). Set $C_0 := C_1 + C_2 + 1 \ge 0$ and $x_0 := \max(x_0', x_1)$.
+
+\medskip
+\noindent\emph{Step 4: Pointwise assembly.}
+Let $x > \xF$ with $x \ge x_0$ (in particular $x > 1$ since $\xF \ge 1$), let $\iota \in I(x)$, let $P$ be a realised point at $(x,\iota)$ satisfying the point conditions and tied-record bounds, let $C \ge C_0$, and let $j \in \{1,\dots,m\}$. Write
+\[
+\mathrm{cov}_j := \sum_{\rho \in \Pl} \bigl((k + j - 1) - (m - j)\bigr)\, w_{j,\rho}\, \log\Om,
+\qquad
+\delta := \exp\bigl(-x^{\varepsilon_z/7}\bigr) > 0,
+\]
+and $Q := (x^A + x^B + C_1 + C_2 + 1)\,\err$. By the size bounds (\cref{res:P9.S8.R17a}), we have $1 \le b \le \err$ and $\abs{\mathrm{cov}_j} \le x^B b \le x^B\,\err$; in particular $\err \ge 1 > 0$ and $Q \ge 0$.
+
+Let $\Lambda_{\mathrm{all}}$ denote the lattice of all integral lifts of row $j$ equipped with its theta-side norm family, $\Lambda_{\mathrm{type}} \le \Lambda_{\mathrm{all}}$ the type sublattice, $\Lambda_{\mathrm{good}} = \Lambda_{\mathrm{type}} \cap \operatorname{im}(e_{\mathrm{good}})$ the good cut, and $\Lambda_{\mathrm{bad}} = \Lambda_{\mathrm{type}} \cap \ker(e_{\mathrm{good}})$ the bad kernel, where $e_{\mathrm{good}}$ is the isotypic idempotent and $G_p$ is the associated finite group. Let $\slope$ denote the squared-norm slope of \cref{res:P0.S2.R05} and $\slope_{\mathrm{core}}$ the slope of the corresponding core lattice of cusp forms. We verify the hypotheses of the idempotent cut lemma (\cref{res:P3.S1.R15}) for $\Lambda_{\mathrm{type}} \le \Lambda_{\mathrm{all}}$, $e_{\mathrm{good}}$, $|G_p| \ge 1$, $\delta$, and $Q$:
+\begin{enumerate}
+\item By the Gram and recursion properties (\cref{res:P9.S9.R06}), the lift norm has a Gram frame, $\Lambda_{\mathrm{all}}$ is finitely generated, and $\Lambda_{\mathrm{good}} \neq \{0\}$, whence $\Lambda_{\mathrm{type}} \neq \{0\}$.
+\item By the cut property (\cref{res:P9.S9.R08}), $e_{\mathrm{good}}$ is idempotent and orthogonal at every archimedean place, $|G_p|\,e_{\mathrm{good}}(\Lambda_{\mathrm{type}}) \subseteq \Lambda_{\mathrm{type}}$, and $2\log|G_p| \le b \le \err \le Q$.
+\item From \eqref{eq:P9.S9.R11.delta} and $x^A + x^B + C_1 + C_2 + 1 \ge 1$, we have $0 < \delta \le 1/12$, and by the bad-rank bound (\cref{res:P9.S9.R08}), $\rk_{\OL}(\Lambda_{\mathrm{bad}}) \le 3\delta\,\rk_{\OL}(\Lambda_{\mathrm{type}})$.
+\item By the maximal-slope bound (\cref{res:P9.S9.R09}), $\mumax(\Lambda_{\mathrm{all}}) \le x^A b \le x^A\,\err \le Q$.
+\item By the core comparison (\cref{res:P9.S9.R10}) and the core lower bound (\cref{res:P9.S9.R01} for $j < m$, \cref{res:P9.S9.R04} for $j = m$),
+\begin{align*}
+\slope(\Lambda_{\mathrm{type}})
+&\ge \slope_{\mathrm{core}} - C_1\,\err \\
+&\ge -\mathrm{cov}_j - (C_1 + C_2)\,\err \\
+&\ge -(x^B + C_1 + C_2)\,\err \ge -Q.
+\end{align*}
+\end{enumerate}
+Applying \cref{res:P3.S1.R15} therefore yields
+\begin{align*}
+\slope(\Lambda_{\mathrm{good}})
+&\ge \slope(\Lambda_{\mathrm{type}}) - 12\delta Q \\
+&= \slope(\Lambda_{\mathrm{type}}) - 12\delta(x^A + x^B + C_1 + C_2 + 1)\,\err \\
+&\ge \slope(\Lambda_{\mathrm{type}}) - \err,
+\end{align*}
+using \eqref{eq:P9.S9.R11.delta} and $\err \ge 0$. Combining this with the lift-recursion inequality $\lcv(X_{W,j}, M_j) / D \le -\slope(\Lambda_{\mathrm{good}})$ (\cref{res:P9.S9.R06}; under the point conditions $\rk_{\OL}(M_j) = D$), the core comparison, and the core lower bound gives
+\begin{align*}
+\frac{\lcv(X_{W,j}, M_j)}{D}
+&\le -\slope(\Lambda_{\mathrm{good}})
+\le -\slope(\Lambda_{\mathrm{type}}) + \err \\
+&\le -\slope_{\mathrm{core}} + (C_1 + 1)\,\err \\
+&\le \mathrm{cov}_j + (C_1 + C_2 + 1)\,\err
+\le \mathrm{cov}_j + C\,\err,
+\end{align*}
+since $C \ge C_0 = C_1 + C_2 + 1$ and $\err \ge 0$. {\sloppy The routine algebraic chaining of these inequalities is formalised as \LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}Assembly.\allowbreak{}lcv\_\allowbreak{}le} and \LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}Assembly.\allowbreak{}covolX\_\allowbreak{}of\_\allowbreak{}lift\_\allowbreak{}bounds\_\allowbreak{}and\_\allowbreak{}coreLe}. This proves~\eqref{eq:P9.S9.R11.L3}.\par}
+\end{proof}
+
+\begin{remark}[Classical inputs in the form used]
+\label{res:P9.S9.R12}
+\Origin{F}\sloppy
+In the formalisation, the top-level proof of \cref{res:P9.S9.R11} is parametrised by fifteen hypothesis bundles, thirteen of which are supplied at the global apex from the literature interface (whose unconditional discharge is documented in Appendix~A), while the remaining two Hilbert--Samuel and Moriwaki inputs are proved outright inside Part~IX:
+\begin{enumerate}
+\item \emph{Resolution in characteristic $0$} (\cref{res:A.9.1}): resolution of singularities of reduced separated schemes locally of finite type over a characteristic-$0$ field.
+\item \emph{Principalisation in characteristic $0$} (\cref{res:A.9.1}): principalisation of ideal sheaves nonzero on every irreducible component on smooth separated characteristic-$0$ schemes with a locally normal-crossings closed subset.
+\item \emph{Poincar\'e--Lelong inversion} (\cref{res:A.9.4}): the archimedean Green-current integration formula for smooth conjugation-invariant hermitian line bundles on multiprojective arithmetic varieties.
+\item \emph{Hilbert--Samuel use package} (\cref{res:A.9.6}): the arithmetic Kleiman criterion, the upper bound for monomially bounded metrics, and the nef arithmetic volume bound (\cref{res:P9.S2.R24,res:P9.S2.R25}), proved outright in the archive from resolution, principalisation, Poincar\'e--Lelong, and dense curves.
+\item \emph{Moriwaki bigness} (\cref{res:A.9.6}): the inequality $\bar A^{D+1} \le \widehat{\vol}$ (\cref{res:P9.S2.R20}), likewise proved outright in the archive from the same inputs.
+\item \emph{Fargues's Hodge--Tate exactness} (\cref{res:A.9.11}): exactness of the Hodge--Tate and $\mathrm{dlog}$ sequence for $p$-divisible groups over complete valuation rings of mixed characteristic.
+\item \emph{Zarhin's trick} (\cref{res:A.9.7}): over an algebraically closed valuation ring, any relatively ample polarised abelian scheme is a direct summand of a principally polarised one.
+\item \emph{Nef Riemann--Roch} (\cref{res:A.9.2,res:A.9.6}): asymptotic dimension growth $\lim_{\tau\to\infty} D!\, \dim_\Q\bigl(H^0_{\mathrm{lat}}(X, a^{\otimes\tau}) \otimes \Q\bigr)/\tau^D = \deg_X(a)$ for generically nef bundles on birational multiprojective arithmetic varieties of relative dimension $D$.
+\item \emph{Integral Siegel toroidal compactification} (\cref{res:A.9.8}): existence of projective toroidal compactifications of Siegel moduli at odd levels $N \ge 3$ with polarised charts and ample boundary-twisted Hodge bundles.
+\item \emph{Unitary toroidal compactification with log Kodaira--Spencer} (\cref{res:A.9.8}): toroidal compactifications for unitary PEL moduli and admissible fans without self-intersections with rigid boundary charts and the log Kodaira--Spencer isomorphism (from which the chart packages for fans are derived).
+\item \emph{Semi-abelian Lie semi-negativity} (\cref{res:A.9.12}): non-positivity of the degree of vector subbundles of the Lie algebra of a semi-abelian scheme over a smooth projective curve.
+\item \emph{Point separation} (\cref{res:A.9.3}): Angehrn--Siu-type effective point separation for adjoint line bundles on normal complex projective varieties.
+\item \emph{Arithmetic degree} (\cref{res:A.9.5,res:A.9.10}): birational invariance of arithmetic self-intersections and equality of the top Chern integral with the algebraic intersection number.
+\item \emph{The $28$-field Hodge-bundle package} (together with $3$ derived theorems proved outright in the same file: finiteness of hermitian classes, rank-one canonical extensions, and proper intersection lengths):
+\begin{itemize}
+\item toroidal compactifications of unitary PEL moduli with SNC boundary and log Kodaira--Spencer (\cref{res:A.9.8}), Mumford's good-metric Hirzebruch proportionality via good-metric Chern--Weil integrability and flag push-forward (\cref{res:A.9.10}), and arithmetic volume bounds for fibre-nef semipositive and nef bundles (\cref{res:A.9.6});
+\item arithmetic intersection calculus, Chow forms, and cycle heights (\cref{res:A.9.5});
+\item abelian-scheme de Rham cohomology, semistable reduction, unique extension of homomorphisms of semi-abelian schemes, unit section count $\dim H^0(A,L) = 1$ for principal polarisations, multiplication by $n$, and Grothendieck--Messing (\cref{res:A.9.7});
+\item ray class fields (\cref{res:A.4.1}), strong approximation for $\mathrm{SU}$ (\cref{res:A.4.4}), Landherr's theorem and the Hasse norm theorem (\cref{res:A.4.3});
+\item Harish-Chandra generic character series (\cref{res:A.7.3}\textup{(c)}), lowest-alcove irreducibility of dual Weyl modules (\cref{res:A.8.18}), and prismatic Dieudonn\'e--Hodge comparison (\cref{res:A.10.6});
+\item Kawamata--Viehweg vanishing, $L^2$-extension for log-canonical divisors, and Nadel vanishing with isolated non-klt divisors (\cref{res:A.9.3});
+\item nef numerics and arithmetic Hilbert--Samuel for nef hermitian line bundles (\cref{res:A.9.2,res:A.9.6}), Serre's holomorphic sections (GAGA) and formal algebraisation (\cref{res:A.9.2}), and principalisation (\cref{res:A.9.1}).
+\end{itemize}
+\item \emph{Grothendieck--Messing deformation} (\cref{res:A.9.7}): crystalline deformation theory for nilpotent divided-power thickenings.
+\end{enumerate}
+\end{remark}
+{\raggedright\sloppy\Lean{UpperTheory.\allowbreak{}LiteratureTheorems.\allowbreak{}published\_\allowbreak{}results\_\allowbreak{}arithmetic, PositivityTheory.\allowbreak{}Pf1.\allowbreak{}HilbertSamuelMoriwaki.\allowbreak{}hsUse\_\allowbreak{}outright, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}PublishedHodgeBundleTheorems, UpperTheory.\allowbreak{}LiteratureTheorems.\allowbreak{}every\_\allowbreak{}character\_\allowbreak{}of\_\allowbreak{}literature\_\allowbreak{}of\_\allowbreak{}vWin}\par}

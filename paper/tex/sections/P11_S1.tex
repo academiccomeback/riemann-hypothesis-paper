@@ -1,0 +1,451 @@
+% P11_S1.tex -- Part XI, Section 1: congruence modules and congruence ideals
+% (units P11.S1.R01, R02, R03, R04, R05, R07, R06, R08, R09, R12, in file order). Body only.
+
+\section{Congruence modules and congruence ideals}
+
+This section sets up the local objects with which the link $\LN$ measures congruences at the twisted places of a point, and proves the algebraic statements that relate them. It defines the local Hecke datum of a point (\cref{res:P11.S1.R01}), the local congruence lengths and the congruence lengths $\etaj jw$ (\cref{res:P11.S1.R02}), and the congruence length $\eta(\mu,j,w)$ of the theta-detected part of the lattice of type forms (\cref{res:P11.S1.R03}). It proves that the lattice operations commute with completion at a place (\cref{res:P11.S1.R04}) and that congruence lengths add over independent sums (\cref{res:P11.S1.R05}), and deduces the localisation identity $\etaj jw=\eta(\mu_{\rm tw}(w),j,w)$ (\cref{res:P11.S1.R07}) from a decomposition of the completed space of type forms along the maximal ideals of its Hecke algebra (\cref{res:P11.S1.R06}). It then defines the theta-image indices of which $A_j(w)$ is made (\cref{res:P11.S1.R08}), bounds a congruence module by congruence ideals in the presence of a commuting operator (\cref{res:P11.S1.R09}), and bounds the multiplicities of the good eigensystems by the theta rank (\cref{res:P11.S1.R12}). The two inequalities are used in the bound for $\etaj jw$ at the end of this Part; the localisation identity is used, through the division family, in Parts~XIII and~XIV.
+
+\smallskip
+\noindent\emph{Conventions of this section.}
+(1) Let $\mathcal O$ be a discrete valuation ring with fraction field $\mathcal K$, maximal ideal $\mathfrak m_{\mathcal O}$ and normalised valuation $v_{\mathcal O}$ (with $v_{\mathcal O}(0)=\infty$). Lengths $\len_{\mathcal O}$ take values in $\N\cup\{\infty\}$. For a prime number $\ell\in\mathfrak m_{\mathcal O}$ and an $\mathcal O$-module $N$ of finite length, the \emph{normalised length} is
+\[
+\len^{\natural}_{\ell}(N)=\frac{\len_{\mathcal O}(N)}{\len_{\mathcal O}(\mathcal O/\ell\mathcal O)},\qquad \len_{\mathcal O}(\mathcal O/\ell\mathcal O)=v_{\mathcal O}(\ell)\ge1 .
+\]
+The formalization assigns the value $0$ to the normalised length of a module of infinite length; every module whose normalised length is taken below has finite length, and this is checked where it is not evident.
+(2) For a number field $\mathbb K$ and a finite place $w$ of $\mathbb K$ (identified with the prime $\fp_w$ of $\cO_{\mathbb K}$), $\cO_{(w)}$ is the localisation of $\cO_{\mathbb K}$ at $\fp_w$, $A_{(w)}=\cO_{(w)}A$ for an $\cO_{\mathbb K}$-submodule $A$ of a $\mathbb K$-vector space, $\len_w$ is the length of $\cO_{(w)}$-modules, and $e_w$ is the ramification index of $\fp_w$ over the prime $p_w$ below it (\cref{res:P3.S1.R01,res:P3.S1.R17}). For the coefficient field $\LL$ of a point, the places $w\in\mathrm{Pl}$ of its rows datum are identified with the primes $\fp_w$ of $\OL$ as in \cref{res:P3.S4.R02}~(P3), so that $\operatorname{val}_w=v_{\fp_w}$ on $\LL^\times$.
+(3) \emph{Eigenspaces.} Let $X$ be a finite set, $\mathbb T\subseteq\mathcal O^X$ an $\mathcal O$-subalgebra (functions on $X$ with pointwise operations), $M$ an $\mathcal O$-module with an $\mathcal O$-algebra homomorphism $\mathbb T\to\End_{\mathcal O}(M)$, $h\mapsto h_M$, and $V=\mathcal K\otimes_{\mathcal O}M$. For $z\in X$ the \emph{eigenspace} of $z$ is $V_z=\{v\in V:\ (1\otimes h_M)v=h(z)v\ \text{for all}\ h\in\mathbb T\}$, and $V(Y)=\sum_{z\in Y}V_z$ for $Y\subseteq X$. If $\mathbb T$ separates the points of $X$, the eigenspaces of distinct points are independent (joint eigenspaces of a commuting family for distinct systems of eigenvalues), so that $V(Y)\cap V(X\smallsetminus Y)=0$ (formalized as \LeanRef{Formalism.\allowbreak{}MainNotions.\allowbreak{}PairedCharacterCondition.\allowbreak{}CongruenceModules.\allowbreak{}heckeEig\_\allowbreak{}indep}). The image of $M$ in $V$ is written $\overline M$; it is identified with $M$ when $M$ is free.
+(4) \emph{Type spaces.} For a point, the type space $\mathsf M^t_{\mu,j}$ with its finite spanning set $\Gamma^t_{\mu,j}$ and the $\mathsf O$-lattice $\mathsf M^{t,\rm int}_{\mu,j}$ that it generates, the rational structure $\iota^t_{\mu,j}:\mathsf M^t_{\mu,j,\LL}\to\mathsf M^t_{\mu,j}$, the idempotent $e^t_{\mu,j}$, the map $\theta'_{\mu,j}:\mathsf M^t_{\mu,j}\to\mathsf M_j$ and $Z_j(\mu)=\operatorname{im}(\theta'_{\mu,j})^*=(\ker\theta'_{\mu,j})^\perp$ are those of the rows datum (\cref{res:P3.S4.R01b}~(R9), (c)). The map $\iota^t_{\mu,j}$ is injective, since it carries a basis to a basis. For a $\C$-subspace $U\subseteq\mathsf M^t_{\mu,j}$ we write $U_{\LL}=(\iota^t_{\mu,j})^{-1}(U)$ for the $\LL$-subspace of its \emph{rational points}, and $U^\perp$ for its orthogonal complement in the Hilbert space $\mathsf M^t_{\mu,j}$, whose inner product $\langle\ ,\ \rangle$ is conjugate-linear in the first variable.
+
+%=====================================================================
+\subsection*{Local Hecke data and congruence lengths}
+
+\begin{definition}[Local Hecke datum at the twisted places]\label{res:P11.S1.R01}\Origin{F}
+Let $\mathsf P$ be a point (\cref{res:P3.S4.R02}) with ranks $(k,m,t)$, $r=k+m-1$ and $n_V=r+t$ (\cref{res:P2.S4.R01b}); host field $E$ with conjugation $x\mapsto\bar x$, modulus $Q_S$ and level primes $g_0,g_1,p_{de},p'_{de}$ (\cref{res:P2.S5.R05}); and rows datum with coefficient field $\LL$, places datum $(\mathrm{Pl},\operatorname{val}_w,w\mapsto\bar w,p_w,e_w)$, labels $\mu(w)$, $\mu_{\rm tw}(w)$, base label $\mu_0$, set of types $\Pi$, integer $c_{\rm gp}$ and numbers $\operatorname{sl}(\ell,s)$ (\cref{res:P3.S4.R01b}). A finite place $v$ of $E$ is \emph{split} if $v\ne\bar v$, and lies \emph{above} a prime $p$ if $p\in\fp_v$. A \emph{local Hecke datum} for $\mathsf P$ consists of the following data, subject to the conditions stated with them.
+\begin{enumerate}[label=(H\arabic*),leftmargin=*]
+\item (\emph{Galois data}) An algebraic closure $\Omega_E$ of $E$, with $G_E=\Gal(\Omega_E/E)$ and its Krull topology; for every finite place $v$ of $E$ a valuation ring $A_v\subset\Omega_E$ lying over $v$, with inertia group $I_v$ (the $\sigma\in G_E$ with $\sigma(A_v)=A_v$ which act trivially on the residue field of $A_v$) and the set $P_v$ of $\sigma\in G_E$ such that $\sigma(y)/y-1$ lies in the maximal ideal of $A_v$ for every $y\in\Omega_E^\times$. For every prime $\ell$, a \emph{Selmer datum at $\ell$}: valuation rings of $\Omega_E$ above the places of $E$ above $\ell$, and a homomorphism to $\Zl^\times$ from the Galois group of the maximal extension of $E$ in $\Omega_E$ unramified outside these places, whose inflation to $G_E$ is the $\ell$-adic cyclotomic character $\chi_{{\rm cyc},\ell}$. These data define the groups $\ShaOne Es$ of the Introduction (their construction is recalled in section~3 of this Part), and it is required that $\operatorname{sl}(\ell,s)=\len_{\Zl}\ShaOne Es$ for every prime $\ell$ and every integer $0<s<t$ for which this length is finite.
+\item (\emph{Local indices}) A set $\mathcal I$ of \emph{local indices}, not required to be finite, and for $i\in\mathcal I$ a prime $\ell_i$, an integer $1\le j_i\le m$ and a place $w_i\in\mathrm{Pl}$ with $p_{w_i}=\ell_i$ which is twisted, $\mu(w_i)\ne\mu_0$; we put $\mu_i=\mu_{\rm tw}(w_i)$. For $j\in\N$ and $w\in\mathrm{Pl}$, a finite set $\operatorname{locs}(j,w)\subseteq\mathcal I$ such that $i\in\operatorname{locs}(j,w)$ if and only if $j_i=j$ and $w_i=w$.
+\item (\emph{Coefficient rings}) For every $i$, a discrete valuation ring $\cO_i$, complete and separated for the topology of its maximal ideal, which is a finite $\Z_{\ell_i}$-algebra, with fraction field $K_i$, and a ring homomorphism $\operatorname{emb}_i:\LL\to K_i$ such that $\operatorname{val}_{w_i}(y)\ge0$ if and only if $\operatorname{emb}_i(y)\in\cO_i$ ($y\in\LL$).
+\item (\emph{Hecke algebra}) A finite non-empty set $X_i$ (the \emph{eigensystems}) and an $\cO_i$-subalgebra $\mathbb T_i\subseteq\cO_i^{X_i}$ which is a local ring and separates the points of $X_i$.
+\item (\emph{Module of forms}) A free $\cO_i$-module $M_i$ of finite rank and an injective $\cO_i$-algebra homomorphism $\mathbb T_i\to\End_{\cO_i}(M_i)$ such that, with $V_i=K_i\otimes_{\cO_i}M_i$ and the notation of convention~(3), every eigenspace $V_{i,z}$, $z\in X_i$, is non-zero. We write $V_i(Y)$ for $\sum_{z\in Y}V_{i,z}$.
+\item (\emph{Comparison with the type space}) A map $\mathrm{pr}_i:\mathsf M^t_{\mu_i,j_i,\LL}\to V_i$, semilinear for $\operatorname{emb}_i$, whose image spans $V_i$ over $K_i$, such that $M_i$ is the $\cO_i$-span of the set $\mathrm{pr}_i\bigl((\iota^t_{\mu_i,j_i})^{-1}(\Gamma^t_{\mu_i,j_i})\bigr)$.
+\item (\emph{Galois characters}) Continuous homomorphisms $\chi_{i,c}:G_E\to\cO_i^\times$ ($c\in\N$) with $\chi_{i,c}=\chi_{i,1}\,\chi_{{\rm cyc},\ell_i}^{\,1-c}$ for $1\le c\le t$, the cyclotomic character being viewed in $\cO_i^\times$ through $\Z_{\ell_i}\to\cO_i$.
+\item (\emph{Two sets of eigensystems}) Subsets $Z_i$ and $Z^{\rm good}_i$ of $X_i$; no inclusion between them is required.
+\item (\emph{Level exponent}) The integer $s_0(i)=\max\bigl(1,v_{\ell_i}(Q_S)\bigr)$ if $\ell_i\ne2$ and $s_0(i)=v_2(Q_S)$ if $\ell_i=2$.
+\item (\emph{Level places}) Disjoint finite sets $S_i$ and $Q_i$ of split places of $E$, none of them above $\ell_i$, where $S_i$ is the set of places of $E$ above $g_0$, $g_1$ or $p^\ast_i$ and not above $\ell_i$, with $p^\ast_i=p'_{de}$ if $\ell_i=p_{de}$ and $p^\ast_i=p_{de}$ otherwise.
+\item (\emph{Hecke operators}) Elements $T_i(v,s)\in\mathbb T_i$ for all finite places $v$ of $E$ and $s\in\N$, such that $\mathbb T_i$ is generated as an $\cO_i$-algebra by the $T_i(v,s)$ with $v$ split, $v$ not above $\ell_i$, $v\notin S_i\cup Q_i$ and $1\le s\le n_V$.
+\item (\emph{Tame generators}) For every finite place $v$ of $E$ an element $\gamma_{i,v}\in I_v$ such that, for $v\in S_i\cup Q_i$, $I_v$ is contained in the closure of the subgroup of $G_E$ generated by $\gamma_{i,v}$ and $P_v$; and $\chi_{i,1}$ is ramified at every $v\in Q_i$, that is $\chi_{i,1}(I_v)\ne\{1\}$.
+\item (\emph{Auxiliary modules}) Free $\cO_i$-modules $B_i$ of finite rank.
+\item (\emph{Level group}) For $h\in\{0,1\}$: the prime $g_h$ splits completely in $E$ (it has $[E:\Q]$ places above it); a finite set $\mathrm{Pl}^G_h$ with $f$ elements; for every type $\pi\in\Pi$ and $v\in\mathrm{Pl}^G_h$ a monic polynomial $\operatorname{lab}_h(\pi,v)\in\F_{g_h}[Y]$ of degree $r$; and elements $\chi^T_h(v,c)\in\F_{g_h}^\times$ ($v\in\mathrm{Pl}^G_h$, $1\le c\le m$). Moreover $c_{\rm gp}=\prod_{h\in\{0,1\}}\abs{\GL_r(\F_{g_h})}^{f}$.
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{Formalism.\allowbreak{}BasicNotions.\allowbreak{}NData, Formalism.\allowbreak{}BasicNotions.\allowbreak{}heckeEig, Formalism.\allowbreak{}BasicNotions.\allowbreak{}NData.\allowbreak{}LocsCover, GlobalTheory.\allowbreak{}LocCoincide.\allowbreak{}main\_\allowbreak{}alt\_\allowbreak{}alt}\par}
+
+\begin{remark}\label{res:P11.S1.R01.rem}
+(a) By (H2) no local index lies at an untwisted place, and $\operatorname{locs}(j,w)=\emptyset$ unless $1\le j\le m$ and $w$ is twisted. For $i\in\operatorname{locs}(j,w)$ one has $\mu_i=\mu_{\rm tw}(w)$ and $j_i=j$, so all maps $\mathrm{pr}_i$, $i\in\operatorname{locs}(j,w)$, have the same source $\mathsf M^t_{\mu_{\rm tw}(w),j,\LL}$.
+(b) The local Hecke datum of a point is the component (X6) of \cref{res:P3.S4.R01e}; there the sets $Z_i$ and $Z^{\rm good}_i$ are tied to the automorphic record by two identities, and four ties (local, base change, residual representation, type parameter) relate it to the twisting, automorphic, base-change and type records attached to it. These records are not used in this section; where a statement below needs a consequence of them, the consequence is stated as an explicit hypothesis. The local Hecke data of the points that are built are produced in Part~XIV.
+(c) The datum is \emph{covering} if $\sum_{i\in\operatorname{locs}(j,w)}\rk_{\cO_i}M_i=\dim_{\LL}\mathsf M^t_{\mu_{\rm tw}(w),j,\LL}$ for $1\le j\le m$ and twisted $w$. This condition is stated in the formalization; it is not used in this section.
+\end{remark}
+
+\begin{definition}[Local congruence length, congruence ideal, multiplicity; $\etaj jw$, $\eta^{\Sigma}_j$, $\dZ j$]\label{res:P11.S1.R02}\Origin{F}
+Let $\mathsf P$ be a point with a local Hecke datum (\cref{res:P11.S1.R01}) and $i$ a local index; we use convention~(3) with $\mathcal O=\cO_i$, $X=X_i$, $\mathbb T=\mathbb T_i$ and $M=M_i\subseteq V_i$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The \emph{local congruence module} of $i$ is $\mathrm{up}_i/\mathrm{low}_i$, where
+\[
+\mathrm{up}_i=V_i(Z^{\rm good}_i)\cap\bigl(M_i+V_i(X_i\smallsetminus Z^{\rm good}_i)\bigr),\qquad\mathrm{low}_i=M_i\cap V_i(Z^{\rm good}_i),
+\]
+and the \emph{local congruence length} of $i$ is $\eta^{\rm loc}_i=\len^\natural_{\ell_i}(\mathrm{up}_i/\mathrm{low}_i)$.
+\item The \emph{congruence ideal} of $Z_i$ is $I_{Z_i}=\{h\in\mathbb T_i:\ h(z)=0\ \text{for all}\ z\in X_i\smallsetminus Z_i\}$. For $z\in Z_i$ put $\operatorname{ev}_z(I_{Z_i})=\{h(z):h\in I_{Z_i}\}$, an ideal of $\cO_i$, and $c_i(z)=\len^\natural_{\ell_i}\bigl(\cO_i/\operatorname{ev}_z(I_{Z_i})\bigr)$. (For $z\notin Z_i$ the ideal $\operatorname{ev}_z(I_{Z_i})$ is $0$ and the formalization assigns the value $0$; only $z\in Z_i$ is used.)
+\item The \emph{multiplicity} of $z\in X_i$ is $\operatorname{mult}_i(z)=\dim_{K_i}V_{i,z}\ (\ge1)$.
+\item For $1\le j\le m$ and $w\in\mathrm{Pl}$ the \emph{congruence length} is
+\[
+\etaj jw=\sum_{i\in\operatorname{locs}(j,w)}\eta^{\rm loc}_i .
+\]
+(This is the identity (P11) of \cref{res:P3.S4.R02} for the rational number $\etaj jw$ of the rows datum, which is otherwise unconstrained; we use the sum as the definition.)
+\item For size data $\mathsf L$ on $\mathsf P$ with support $S\subseteq\mathrm{Pl}$ (\cref{res:P3.S4.R03}~(S4)) and $1\le j\le m$,
+\[
+\eta^{\Sigma}_j=\sum_{w\in S,\ \mu(w)\ne\mu_0}\frac{\log\mathrm N\fp_w}{[\LL:\Q]}\,e_w\,\etaj jw .
+\]
+(The formalization forms the same sum for every $j\in\N$ with the rational numbers $\etaj jw$ of (R11) of the rows datum, which agree with (d) for $1\le j\le m$.)
+\item The \emph{theta rank} of the lift $j$ is $\dZ j=\dim_\C Z_j(\mu_0)=\dim_\C(\ker\theta'_{\mu_0,j})^\perp$.
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{Formalism.\allowbreak{}BasicNotions.\allowbreak{}NData.\allowbreak{}etaLoc, Formalism.\allowbreak{}BasicNotions.\allowbreak{}NData.\allowbreak{}MtUp, Formalism.\allowbreak{}BasicNotions.\allowbreak{}NData.\allowbreak{}MtLow, Formalism.\allowbreak{}BasicNotions.\allowbreak{}NData.\allowbreak{}vcc, Formalism.\allowbreak{}BasicNotions.\allowbreak{}NData.\allowbreak{}mult, Formalism.\allowbreak{}BasicNotions.\allowbreak{}ccIdeal, Formalism.\allowbreak{}BasicNotions.\allowbreak{}ccAt, Formalism.\allowbreak{}BasicNotions.\allowbreak{}lenUnit, Formalism.\allowbreak{}MainNotions.\allowbreak{}etaSum}\par}
+
+\begin{remark}\label{res:P11.S1.R02.rem}
+The lengths in (a) and (b) are finite. In (a), put $G=V_i(Z^{\rm good}_i)$ and $B=V_i(X_i\smallsetminus Z^{\rm good}_i)$; then $G\cap B=0$ by convention~(3), $\mathrm{up}_i$ is the image of the finitely generated module $M_i\cap(G+B)$ under the projection of $G\oplus B$ onto $G$, and $\mathrm{low}_i$ spans $G$ because $M_i$ is a lattice in $V_i$; so $\mathrm{up}_i/\mathrm{low}_i$ is a finitely generated torsion module. In (b), choose for every $y\ne z$ an element $h_{zy}\in\mathbb T_i$ with $h_{zy}(z)\ne h_{zy}(y)$ (separation of points); then $g_z=\prod_{y\ne z}\bigl(h_{zy}-h_{zy}(y)\bigr)\in\mathbb T_i$ vanishes off $z$ and $g_z(z)\ne0$, so $g_z\in I_{Z_i}$ when $z\in Z_i$ and $\operatorname{ev}_z(I_{Z_i})\ne0$ (formalized as \LeanRef{Formalism.\allowbreak{}MainNotions.\allowbreak{}TruncatedSeriesCountingIdentities.\allowbreak{}Br.\allowbreak{}vcc\_\allowbreak{}ne\_\allowbreak{}top}). Note that $c_i(z)$ is defined with $Z_i$ while $\eta^{\rm loc}_i$ is defined with $Z^{\rm good}_i$.
+\end{remark}
+
+\begin{definition}[Global congruence module of the theta-detected part]\label{res:P11.S1.R03}\Origin{F}
+Let $\mathsf P$ be a point, $\mu$ a label and $j\in\N$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The \emph{theta-detected part} is $Z^\theta_{\mu,j}=Z_j(\mu)\cap\operatorname{im}e^t_{\mu,j}=(\ker\theta'_{\mu,j})^\perp\cap\operatorname{im}e^t_{\mu,j}\subseteq\mathsf M^t_{\mu,j}$. Its rational points are $\mathcal Z_{\mu,j}=(Z^\theta_{\mu,j})_{\LL}$, and $\mathcal Z'_{\mu,j}=\bigl((Z^\theta_{\mu,j})^\perp\bigr)_{\LL}$ is the space of rational points of its orthogonal complement.
+\item The \emph{lattice of integral rational forms} is the $\OL$-span $\Lambda^t_{\mu,j}\subseteq\mathsf M^t_{\mu,j,\LL}$ of $(\iota^t_{\mu,j})^{-1}(\Gamma^t_{\mu,j})$.
+\item $\mathrm{up}(\mu,j)=\mathcal Z_{\mu,j}\cap(\Lambda^t_{\mu,j}+\mathcal Z'_{\mu,j})$ and $\mathrm{low}(\mu,j)=\Lambda^t_{\mu,j}\cap\mathcal Z_{\mu,j}$; their quotient is the \emph{global congruence module}.
+\item For $w\in\mathrm{Pl}$, the \emph{global congruence length} is
+\[
+\eta(\mu,j,w)=\frac1{e_w}\,\len_w\bigl(\mathrm{up}(\mu,j)_{(w)}/\mathrm{low}(\mu,j)_{(w)}\bigr).
+\]
+\item The pair $(\mu,j)$ is \emph{rational} if $\mathcal Z_{\mu,j}+\mathcal Z'_{\mu,j}=\mathsf M^t_{\mu,j,\LL}$.
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}EtaJoin.\allowbreak{}ratSub, GlobalTheory.\allowbreak{}EtaJoin.\allowbreak{}lat, GlobalTheory.\allowbreak{}EtaJoin.\allowbreak{}up, GlobalTheory.\allowbreak{}EtaJoin.\allowbreak{}low, GlobalTheory.\allowbreak{}EtaJoin.\allowbreak{}etaRat, GlobalTheory.\allowbreak{}EtaJoin.\allowbreak{}ZRat, Formalism.\allowbreak{}BasicNotions.\allowbreak{}Idx.\allowbreak{}Z0, Formalism.\allowbreak{}L2.\allowbreak{}Col.\allowbreak{}lenUW}\par}
+
+\begin{remark}\label{res:P11.S1.R03.rem}
+Always $\mathcal Z_{\mu,j}\cap\mathcal Z'_{\mu,j}=0$, since $\iota^t_{\mu,j}$ is injective and $Z^\theta_{\mu,j}\cap(Z^\theta_{\mu,j})^\perp=0$; so $(\mu,j)$ is rational exactly when $\mathsf M^t_{\mu,j,\LL}=\mathcal Z_{\mu,j}\oplus\mathcal Z'_{\mu,j}$. The space $\mathcal Z'_{\mu,j}$ is defined through the complex orthogonal complement of $Z^\theta_{\mu,j}$, not as an orthogonal complement inside $\mathsf M^t_{\mu,j,\LL}$. The set $(\iota^t_{\mu,j})^{-1}(\Gamma^t_{\mu,j})$ is finite, as $\iota^t_{\mu,j}$ is injective, and it spans $\mathsf M^t_{\mu,j,\LL}$ over $\LL$: a linear form $l$ vanishing on it extends to a $\C$-linear form $l'$ on $\mathsf M^t_{\mu,j}$ with $l'\circ\iota^t_{\mu,j}=\sigma_0\circ l$ ($\iota^t_{\mu,j}$ carries a basis to a basis), $l'$ vanishes on $\Gamma^t_{\mu,j}\subseteq\operatorname{im}\iota^t_{\mu,j}$, hence on $\mathsf M^t_{\mu,j}$, and so $l=0$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}LatSplit.\allowbreak{}form\_\allowbreak{}gen\_\allowbreak{}span}); hence $\Lambda^t_{\mu,j}$ is a lattice, $\mathrm{low}(\mu,j)$ spans $\mathcal Z_{\mu,j}$, $\mathrm{up}(\mu,j)$ is the image of $\Lambda^t_{\mu,j}\cap(\mathcal Z_{\mu,j}\oplus\mathcal Z'_{\mu,j})$ under the projection onto $\mathcal Z_{\mu,j}$, and $\eta(\mu,j,w)$ is a finite length.
+\end{remark}
+
+\begin{lemma}[Lattice operations commute with completion at a place]\label{res:P11.S1.R04}\Origin{F}
+Let $\mathbb K$ be a number field, $\mathcal O$ a discrete valuation ring with fraction field $\mathcal K$, and $\varsigma:\mathbb K\to\mathcal K$ a ring homomorphism with $\varsigma(\cO_{\mathbb K})\subseteq\mathcal O$. Let $V$ be a finite-dimensional $\mathbb K$-vector space with a basis $(b_a)_a$, $V'$ a $\mathcal K$-vector space and $\iota:V\to V'$ a $\varsigma$-semilinear map such that the vectors $\iota(b_a)$ are $\mathcal K$-linearly independent. For an $\cO_{\mathbb K}$-submodule $A\subseteq V$ let $A_{\rm c}$ be the $\mathcal O$-span of $\iota(A)$, and for a $\mathbb K$-subspace $U\subseteq V$ let $U_{\rm c}$ be the $\mathcal K$-span of $\iota(U)$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item For every $\cO_{\mathbb K}$-submodule $A$ and every subspace $U$: $(A\cap U)_{\rm c}=A_{\rm c}\cap U_{\rm c}$.
+\item If $V=U\oplus U'$, then $\bigl(U\cap(A+U')\bigr)_{\rm c}=U_{\rm c}\cap(A_{\rm c}+U'_{\rm c})$ for every $A$, and $U\cap(A+U')$ is finitely generated when $A$ is.
+\item For every subset $\Gamma\subseteq V$, the $\mathcal O$-span of $\iota(\cO_{\mathbb K}\Gamma)$ equals the $\mathcal O$-span of $\iota(\Gamma)$.
+\item Let $w$ be a finite place of $\mathbb K$ and $\ell$ a prime with $\ell\in\fp_w$, and assume that for $a\in\cO_{\mathbb K}$ one has $a\in\fp_w$ if and only if $\varsigma(a)\notin\mathcal O^\times$. Then $s=v_{\mathcal O}(\varsigma(\varpi))\ge1$ for a uniformiser $\varpi$ of $\cO_{(w)}$, and for finitely generated $\cO_{\mathbb K}$-submodules $B\subseteq A\subseteq V$:
+\[
+\len_{\mathcal O}(A_{\rm c}/B_{\rm c})=s\,\len_w(A_{(w)}/B_{(w)}),\qquad\len_{\mathcal O}(\mathcal O/\ell\mathcal O)=s\,e_w,
+\]
+both sides of the first identity being infinite together. In particular $\len^\natural_\ell(A_{\rm c}/B_{\rm c})=\len_w(A_{(w)}/B_{(w)})/e_w$ when these lengths are finite.
+\item Let $w$ be a finite place of $\mathbb K$ with residue characteristic $p_w$, and let $\varsigma:\mathbb K\to\mathcal K$ be a ring homomorphism with $v_{\fp_w}(y)\ge0$ if and only if $\varsigma(y)\in\mathcal O$. Then $\varsigma(\cO_{\mathbb K})\subseteq\mathcal O$, $p_w\in\fp_w$, and $a\in\fp_w\iff\varsigma(a)\notin\mathcal O^\times$ for $a\in\cO_{\mathbb K}$; so the hypotheses of (iv) hold with $\ell=p_w$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}lattice\_\allowbreak{}inf\_\allowbreak{}subspace\_\allowbreak{}baseChange\_\allowbreak{}dvr, GlobalTheory.\allowbreak{}T.\allowbreak{}latticeProjection\_\allowbreak{}baseChange\_\allowbreak{}dvr\_\allowbreak{}comm, GlobalTheory.\allowbreak{}T.\allowbreak{}normalizedLength\_\allowbreak{}latticeQuotient\_\allowbreak{}baseChange\_\allowbreak{}eq, GlobalTheory.\allowbreak{}T.\allowbreak{}span\_\allowbreak{}image\_\allowbreak{}semilinear\_\allowbreak{}lattice\_\allowbreak{}eq, GlobalTheory.\allowbreak{}T.\allowbreak{}fg\_\allowbreak{}inf\_\allowbreak{}sup\_\allowbreak{}of\_\allowbreak{}isCompl', GlobalTheory.\allowbreak{}T.\allowbreak{}coeffEmbedding\_\allowbreak{}integers\_\allowbreak{}resChar\_\allowbreak{}unit}\par}
+\begin{proof}
+Since the $\iota(b_a)$ are independent, every $\mathbb K$-linear form $\phi$ on $V$ has a $\mathcal K$-linear extension $\phi'$ to $V'$ with $\phi'(\iota y)=\varsigma(\phi(y))$ (define $\phi'$ on the span of the $\iota(b_a)$ by $\phi'(\iota b_a)=\varsigma(\phi(b_a))$ and extend linearly).
+
+(i) The inclusion $\subseteq$ is clear. Let $\phi_1,\dots,\phi_{N_U}$ be linear forms with $U=\bigcap_k\ker\phi_k$ (coordinates on $V/U$) and $\phi'_k$ their extensions; then $\phi'_k$ vanishes on $U_{\rm c}$. By induction on $N_U$ it suffices to prove: \emph{if $y\in A_{\rm c}$ and $\phi'(y)=0$ for a linear form $\phi$, then $y\in(A\cap\ker\phi)_{\rm c}$}; indeed, applying this to $\phi_1$ and the submodule $A$, then to $\phi_2$ and $A\cap\ker\phi_1$, and so on, gives $A_{\rm c}\cap U_{\rm c}\subseteq(A\cap U)_{\rm c}$. Write $y=\sum_{k=1}^n \omega_k\,\iota(a_k)$ with $\omega_k\in\mathcal O$, $a_k\in A$, and put $c_k=\phi(a_k)\in\mathbb K$. If all $c_k=0$ there is nothing to prove. Otherwise the $c_k$ generate a non-zero fractional ideal $\mathfrak c$ of $\cO_{\mathbb K}$; since $\mathfrak c\mathfrak c^{-1}=\cO_{\mathbb K}$ there are $\beta_1,\dots,\beta_n\in\mathfrak c^{-1}$ with $\sum_k\beta_kc_k=1$, and $\beta_kc_l\in\cO_{\mathbb K}$ for all $k,l$. Put $\tilde a_l=a_l-\sum_k(\beta_kc_l)a_k\in A$. Then $\phi(\tilde a_l)=c_l-c_l\sum_k\beta_kc_k=0$, and
+\[
+\sum_l\omega_l\,\iota(\tilde a_l)=y-\sum_k\varsigma(\beta_k)\Bigl(\sum_l\omega_l\varsigma(c_l)\Bigr)\iota(a_k)=y,
+\]
+because $\sum_l\omega_l\varsigma(c_l)=\phi'(y)=0$. So $y\in(A\cap\ker\phi)_{\rm c}$.
+
+(ii) Let $p:V\to V$ be the projection onto $U$ along $U'$, and $\tilde p$ the $\mathcal K$-linear endomorphism of $V'$ with $\tilde p(\iota b_a)=\iota(p b_a)$ on the span of the $\iota(b_a)$, extended arbitrarily; then $\tilde p\circ\iota=\iota\circ p$, $\tilde p$ is the identity on $U_{\rm c}$ and $0$ on $U'_{\rm c}$. The inclusion $\subseteq$ is clear. Let $y\in U_{\rm c}\cap(A_{\rm c}+U'_{\rm c})$, $y=a+y'$ with $a\in A_{\rm c}$ and $y'\in U'_{\rm c}$. Then $y=\tilde p(y)=\tilde p(a)$, and $\tilde p(a)$ lies in the $\mathcal O$-span of the $\tilde p(\iota a_k)=\iota(p a_k)$ ($a_k\in A$); and $p a_k=a_k+(p a_k-a_k)\in U\cap(A+U')$. If $A$ is finitely generated, $U\cap(A+U')=p(A)$ is finitely generated (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}fg\_\allowbreak{}inf\_\allowbreak{}sup\_\allowbreak{}of\_\allowbreak{}isCompl'}).
+
+(iii) holds because $\varsigma(\cO_{\mathbb K})\subseteq\mathcal O$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}span\_\allowbreak{}image\_\allowbreak{}semilinear\_\allowbreak{}lattice\_\allowbreak{}eq}).
+
+(iv) By hypothesis $\varsigma$ maps $\cO_{\mathbb K}\smallsetminus\fp_w$ into $\mathcal O^\times$, hence extends to a ring homomorphism $\cO_{(w)}\to\mathcal O$, injective (as $\varsigma$ is) and local (it maps $\fp_w$ into $\mathfrak m_{\mathcal O}$); so $s\ge1$. Since $\mathcal O$ is torsion-free over the principal ideal domain $\cO_{(w)}$, it is flat over $\cO_{(w)}$. The map $\mathcal K\otimes_{\mathbb K}V\to V'$ induced by $\iota$ is injective (it carries a basis to independent vectors), and $\mathcal O\otimes_{\cO_{(w)}}N\to\mathcal K\otimes_{\mathbb K}V$ is injective for every $\cO_{(w)}$-submodule $N\subseteq V$ by flatness; its image is the $\mathcal O$-span of $\iota(N)$, which for $N=A_{(w)}$ is $A_{\rm c}$, since the elements of $\cO_{\mathbb K}\smallsetminus\fp_w$ act on $\mathcal O$ by units. By flatness again, $A_{\rm c}/B_{\rm c}\cong\mathcal O\otimes_{\cO_{(w)}}(A_{(w)}/B_{(w)})$. For a finitely generated $\cO_{(w)}$-module $N$: if $N$ has finite length, a composition series with factors $\cO_{(w)}/\varpi$ gives $\len_{\mathcal O}(\mathcal O\otimes N)=s\,\len_w(N)$, since $\mathcal O\otimes\cO_{(w)}/\varpi=\mathcal O/\varsigma(\varpi)\mathcal O$ has length $s$; otherwise $N$ has a free direct summand of rank $1$ and both lengths are infinite. Finally $\ell\cO_{(w)}=\varpi^{e_w}\cO_{(w)}$, so $v_{\mathcal O}(\ell)=s\,e_w$, and $\len_{\mathcal O}(\mathcal O/\ell\mathcal O)=v_{\mathcal O}(\ell)$.
+
+(v) For $a\in\cO_{\mathbb K}$, $v_{\fp_w}(a)\ge0$, so $\varsigma(a)\in\mathcal O$; $p_w\in\fp_w$ by definition. For $a\ne0$, $\varsigma(a)$ is a unit of $\mathcal O$ if and only if $\varsigma(a)^{-1}=\varsigma(a^{-1})\in\mathcal O$, that is $v_{\fp_w}(a^{-1})\ge0$, that is $v_{\fp_w}(a)=0$; and $a=0$ is in $\fp_w$ and maps to the non-unit $0$ (formalized, for $\mathbb K=\LL$ and the comparison datum of the formalization, as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}coeffEmbedding\_\allowbreak{}integers\_\allowbreak{}resChar\_\allowbreak{}unit}).
+\end{proof}
+
+\begin{lemma}[Additivity of the congruence length over an independent sum]\label{res:P11.S1.R05}\Origin{F}
+Let $\mathcal R$ be a commutative ring and $V$ an $\mathcal R$-module. For submodules $G,L,B$ of $V$ put
+\[
+\operatorname{cg}(G,L,B)=\len_{\mathcal R}\bigl((G\cap(L+B))/(L\cap G)\bigr)\in\N\cup\{\infty\}.
+\]
+Let $F$ be a finite set and $(G_s,L_s,B_s)_{s\in F}$ submodules of $V$ such that the submodules $G_s+B_s$ ($s\in F$) are independent, $G_s\cap B_s=0$ and $L_s\subseteq G_s+B_s$ for every $s$. Write $G=\sum_sG_s$, $L=\sum_sL_s$, $B=\sum_sB_s$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $\operatorname{cg}(G,L,B)=\sum_{s\in F}\operatorname{cg}(G_s,L_s,B_s)$.
+\item $G\cap B=0$.
+\item Let $\mathcal R$ be a discrete valuation ring with fraction field $\mathcal K$, $V$ a $\mathcal K$-vector space, $G,B\subseteq V$ subspaces with $G\cap B=0$ and $L\subseteq V$ a finitely generated $\mathcal R$-submodule. If $L$ spans $V$ over $\mathcal K$ and $G+B=V$, then $\operatorname{cg}(G,L,B)<\infty$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}congruenceLength\_\allowbreak{}finset\_\allowbreak{}sup\_\allowbreak{}eq\_\allowbreak{}sum, GlobalTheory.\allowbreak{}T.\allowbreak{}disjoint\_\allowbreak{}finset\_\allowbreak{}sup\_\allowbreak{}of\_\allowbreak{}supIndep\_\allowbreak{}sup', GlobalTheory.\allowbreak{}T.\allowbreak{}finiteLength\_\allowbreak{}lattice\_\allowbreak{}projection\_\allowbreak{}quotient}\par}
+\begin{proof}
+(a) Induction on $\abs F$; the case $F=\emptyset$ is trivial ($G=0$). If $F=F'\sqcup\{s_0\}$, the sums $G',L',B'$ over $F'$ satisfy $L'\subseteq G'+B'$, and $W_1=G_{s_0}+B_{s_0}$, $W_2=G'+B'$ are independent; the family over $F'$ satisfies the hypotheses, so by induction it suffices to prove $\operatorname{cg}(G_1+G_2,L_1+L_2,B_1+B_2)=\operatorname{cg}(G_1,L_1,B_1)+\operatorname{cg}(G_2,L_2,B_2)$ for $(G_1,L_1,B_1)=(G_{s_0},L_{s_0},B_{s_0})$ and $(G_2,L_2,B_2)=(G',L',B')$, with $W_1\cap W_2=0$ and $L_k\subseteq W_k$. Every element of $W_1+W_2$ has unique components in $W_1$ and $W_2$. If $g_1+g_2=(l_1+b_1)+(l_2+b_2)$ with $g_k\in G_k$, $l_k\in L_k$, $b_k\in B_k$, both sides decompose along $W_1\oplus W_2$, so $g_k=l_k+b_k$; hence
+\[
+(G_1+G_2)\cap(L_1+L_2+B_1+B_2)=T_1+T_2,\quad T_k=G_k\cap(L_k+B_k),
+\]
+and in the same way $(L_1+L_2)\cap(G_1+G_2)=S_1+S_2$ with $S_k=L_k\cap G_k\subseteq T_k$. Since $T_k\subseteq W_k$, $(T_1+T_2)/(S_1+S_2)\cong T_1/S_1\oplus T_2/S_2$, and lengths add.
+
+(b) If $\sum_sg_s=\sum_sb_s$ with $g_s\in G_s$, $b_s\in B_s$, independence of the $G_s+B_s$ gives $g_s=b_s\in G_s\cap B_s=0$ for every $s$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}disjoint\_\allowbreak{}finset\_\allowbreak{}sup\_\allowbreak{}of\_\allowbreak{}supIndep\_\allowbreak{}sup'}).
+
+(c) Let $p$ be the projection of $V=G\oplus B$ onto $G$. Then $G\cap(L+B)=p(L)$: if $g=l+b$ then $g=p(g)=p(l)$, and conversely $p(l)=l-(l-p(l))$ with $l-p(l)\in B$. So $G\cap(L+B)$ is finitely generated. Every $y\in V$ has a multiple $\alpha y\in L$ with $0\ne\alpha\in\mathcal R$, because $L$ spans $V$; so the quotient $p(L)/(L\cap G)$ is a finitely generated torsion $\mathcal R$-module, of finite length.
+\end{proof}
+
+\begin{theorem}[Localisation identity]\label{res:P11.S1.R07}\Origin{F}
+Let $\mathsf P$ be a point with a local Hecke datum (\cref{res:P11.S1.R01}), $1\le j\le m$ and $w\in\mathrm{Pl}$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item If $w$ is not twisted, $\etaj jw=0$.
+\item Let $w$ be twisted and $\mu=\mu_{\rm tw}(w)$, and let a \emph{comparison datum at $(j,w)$} be given:
+\begin{enumerate}[label=(C\arabic*),leftmargin=*]
+\item a discrete valuation ring $\cO_{\rm c}$ with fraction field $K_{\rm c}$ and a ring homomorphism $\varsigma:\LL\to K_{\rm c}$ with $\operatorname{val}_w(y)\ge0$ if and only if $\varsigma(y)\in\cO_{\rm c}$;
+\item a $K_{\rm c}$-vector space $V_{\rm c}$ and a $\varsigma$-semilinear map $\iota_{\rm c}:\mathsf M^t_{\mu,j,\LL}\to V_{\rm c}$ carrying an $\LL$-basis to a $K_{\rm c}$-basis;
+\item for every $i\in\operatorname{locs}(j,w)$ a ring isomorphism $\phi_i:\cO_i\to\cO_{\rm c}$, whose extension $\phi_i:K_i\to K_{\rm c}$ satisfies $\phi_i\circ\operatorname{emb}_i=\varsigma$, and an injective $\phi_i$-semilinear map $\Psi_i:V_i\to V_{\rm c}$.
+\end{enumerate}
+Let $\Lambda_{\rm c}$ be the $\cO_{\rm c}$-span of $\iota_{\rm c}(\Lambda^t_{\mu,j})$ (\cref{res:P11.S1.R03}). Assume:
+\begin{enumerate}[label=(\textup{D\arabic*}),leftmargin=*]
+\item the subspaces $\Psi_i(V_i)$, $i\in\operatorname{locs}(j,w)$, of $V_{\rm c}$ are independent;
+\item $\iota_{\rm c}(y)=\sum_{i\in\operatorname{locs}(j,w)}\Psi_i(\mathrm{pr}_i(y))$ for every $y\in\mathsf M^t_{\mu,j,\LL}$;
+\item $\Lambda_{\rm c}=\sum_{i\in\operatorname{locs}(j,w)}\Psi_i(M_i)$;
+\end{enumerate}
+\begin{enumerate}[label=(\textup{Rat}),leftmargin=*]
+\item the pair $(\mu,j)$ is rational: $\mathcal Z_{\mu,j}+\mathcal Z'_{\mu,j}=\mathsf M^t_{\mu,j,\LL}$;
+\end{enumerate}
+\begin{enumerate}[label=(\textup{Spec}),leftmargin=*]
+\item for every $i\in\operatorname{locs}(j,w)$: $\mathrm{pr}_i(\mathcal Z_{\mu,j})\subseteq V_i(Z^{\rm good}_i)$ and $\mathrm{pr}_i(\mathcal Z'_{\mu,j})\subseteq V_i(X_i\smallsetminus Z^{\rm good}_i)$.
+\end{enumerate}
+Then $\etaj jw=\eta(\mu_{\rm tw}(w),j,w)$.
+\end{enumerate}
+\end{theorem}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}EtaJoinSum.\allowbreak{}sum\_\allowbreak{}etaLoc\_\allowbreak{}eq\_\allowbreak{}etaRat, Formalism.\allowbreak{}L2.\allowbreak{}HeckeStdTw, GlobalTheory.\allowbreak{}T.\allowbreak{}sum\_\allowbreak{}localCongruenceLength\_\allowbreak{}eq\_\allowbreak{}rationalLength, GlobalTheory.\allowbreak{}etaJ\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}untwisted, GlobalTheory.\allowbreak{}etaJ\_\allowbreak{}join, GlobalTheory.\allowbreak{}etaJ\_\allowbreak{}join\_\allowbreak{}closed, GlobalTheory.\allowbreak{}T.\allowbreak{}rationalFormLength\_\allowbreak{}eq\_\allowbreak{}definiteFamily, GlobalTheory.\allowbreak{}EtaJoinSum.\allowbreak{}etaLoc\_\allowbreak{}eq\_\allowbreak{}loc, GlobalTheory.\allowbreak{}EtaJoinSum.\allowbreak{}length\_\allowbreak{}loc, GlobalTheory.\allowbreak{}StEta.\allowbreak{}sEta\_\allowbreak{}alt\_\allowbreak{}alt\_\allowbreak{}alt}\par}
+\begin{proof}
+(a) By \cref{res:P11.S1.R02}~(d), $\etaj jw$ is a sum over $\operatorname{locs}(j,w)$, which is empty when $w$ is not twisted (\cref{res:P11.S1.R01.rem}~(a)).
+
+(b) Put $\mathcal I_w=\operatorname{locs}(j,w)$, $\ell=p_w$ and, for $i\in\mathcal I_w$ (so $\ell_i=\ell$, $\mu_i=\mu$, $j_i=j$),
+\[
+G_i=\Psi_i\bigl(V_i(Z^{\rm good}_i)\bigr),\qquad B_i=\Psi_i\bigl(V_i(X_i\smallsetminus Z^{\rm good}_i)\bigr),\qquad L_i=\Psi_i(M_i),
+\]
+and $G'=(\mathcal Z_{\mu,j})_{\rm c}$, $B'=(\mathcal Z'_{\mu,j})_{\rm c}$ (the $K_{\rm c}$-spans of $\iota_{\rm c}(\mathcal Z_{\mu,j})$ and $\iota_{\rm c}(\mathcal Z'_{\mu,j})$). The $G_i,B_i,G',B'$ are $K_{\rm c}$-subspaces of $V_{\rm c}$ (since $\Psi_i$ is semilinear for the isomorphism $\phi_i$) and the $L_i$ are $\cO_{\rm c}$-submodules. Throughout, $\operatorname{cg}$ is the function of \cref{res:P11.S1.R05} for $\mathcal R=\cO_{\rm c}$. By (C1) and \cref{res:P11.S1.R04}~(v) (with $\mathbb K=\LL$, $\mathcal O=\cO_{\rm c}$ and the place $w$), $\varsigma(\OL)\subseteq\cO_{\rm c}$, $\ell\in\fp_w$ and the hypotheses of \cref{res:P11.S1.R04}~(iv) hold; in particular $\ell\in\mathfrak m_{\cO_{\rm c}}$.
+
+\emph{Step 1: the global side.} By (Rat) and \cref{res:P11.S1.R03.rem}, $\mathsf M^t_{\mu,j,\LL}=\mathcal Z_{\mu,j}\oplus\mathcal Z'_{\mu,j}$, and $\Lambda^t_{\mu,j}$ is finitely generated. \Cref{res:P11.S1.R04}~(ii), (i) and (iii), applied to $\iota_{\rm c}$, $A=\Lambda^t_{\mu,j}$, $U=\mathcal Z_{\mu,j}$, $U'=\mathcal Z'_{\mu,j}$, give
+\[
+\mathrm{up}(\mu,j)_{\rm c}=G'\cap(\Lambda_{\rm c}+B'),\qquad\mathrm{low}(\mu,j)_{\rm c}=\Lambda_{\rm c}\cap G',
+\]
+and $\mathrm{up}(\mu,j)$ is finitely generated, with $\mathrm{low}(\mu,j)\subseteq\mathrm{up}(\mu,j)$. By \cref{res:P11.S1.R04}~(iv) and the finiteness in \cref{res:P11.S1.R03.rem},
+\begin{equation}\label{eq:P11.S1.R07.glob}
+\eta(\mu,j,w)=\len^\natural_{\ell}\bigl(\mathrm{up}(\mu,j)_{\rm c}/\mathrm{low}(\mu,j)_{\rm c}\bigr)=\frac{\operatorname{cg}(G',\Lambda_{\rm c},B')}{\len_{\cO_{\rm c}}(\cO_{\rm c}/\ell\cO_{\rm c})}.
+\end{equation}
+
+\emph{Step 2: the local side.} Fix $i\in\mathcal I_w$. By (Rat) and (Spec), $\mathrm{pr}_i(\mathsf M^t_{\mu,j,\LL})\subseteq V_i(Z^{\rm good}_i)+V_i(X_i\smallsetminus Z^{\rm good}_i)$; as this image spans $V_i$ (H6), $V_i=V_i(Z^{\rm good}_i)\oplus V_i(X_i\smallsetminus Z^{\rm good}_i)$, the sum being direct by convention~(3). Hence, applying the injective map $\Psi_i$: $G_i\cap B_i=0$, $G_i+B_i=\Psi_i(V_i)$ and $L_i\subseteq G_i+B_i$. The map $\Psi_i$ is an isomorphism of $V_i$ onto $\Psi_i(V_i)$ which is semilinear for the ring isomorphism $\phi_i:\cO_i\to\cO_{\rm c}$ and carries $\mathrm{up}_i$, $\mathrm{low}_i$ onto $G_i\cap(L_i+B_i)$, $L_i\cap G_i$; so it identifies the local congruence module of $i$ with $(G_i\cap(L_i+B_i))/(L_i\cap G_i)$, lengths over $\cO_i$ and over $\cO_{\rm c}$ correspond, and $\len_{\cO_i}(\cO_i/\ell\cO_i)=\len_{\cO_{\rm c}}(\cO_{\rm c}/\ell\cO_{\rm c})$ (formalized, for the comparison datum of the formalization, as \LeanRef{GlobalTheory.\allowbreak{}EtaJoinSum.\allowbreak{}length\_\allowbreak{}loc} and \LeanRef{GlobalTheory.\allowbreak{}EtaJoinSum.\allowbreak{}etaLoc\_\allowbreak{}eq\_\allowbreak{}loc}). By \cref{res:P11.S1.R05}~(c) for $M_i\subseteq V_i$ (finitely generated, spanning) this length is finite, and
+\begin{equation}\label{eq:P11.S1.R07.loc}
+\eta^{\rm loc}_i=\frac{\operatorname{cg}(G_i,L_i,B_i)}{\len_{\cO_{\rm c}}(\cO_{\rm c}/\ell\cO_{\rm c})}<\infty .
+\end{equation}
+
+\emph{Step 3: the subspaces.} By (D1) the subspaces $G_i+B_i=\Psi_i(V_i)$, $i\in\mathcal I_w$, are independent, and $G_i\cap B_i=0$; so $\bigl(\sum_iG_i\bigr)\cap\bigl(\sum_iB_i\bigr)=0$ by \cref{res:P11.S1.R05}~(b). For $y\in\mathcal Z_{\mu,j}$, (D2) and (Spec) give $\iota_{\rm c}(y)=\sum_i\Psi_i(\mathrm{pr}_iy)\in\sum_iG_i$; hence $G'\subseteq\sum_iG_i$, and likewise $B'\subseteq\sum_iB_i$. By (Rat) and (C2), $G'+B'=V_{\rm c}$. Now let $a\subseteq c$ and $d\subseteq e$ be subspaces with $a+d=V_{\rm c}$ and $c\cap e=0$; the modular law gives $c=(a+d)\cap c=a+(d\cap c)$ and $d\cap c\subseteq e\cap c=0$, so $c=a$. Applied with $(a,c,d,e)=(G',\sum G_i,B',\sum B_i)$ and with $(B',\sum B_i,G',\sum G_i)$:
+\[
+\sum_{i\in\mathcal I_w}G_i=G',\qquad\sum_{i\in\mathcal I_w}B_i=B'.
+\]
+By (D3), $\sum_iL_i=\Lambda_{\rm c}$.
+
+\emph{Step 4: additivity.} The $\cO_{\rm c}$-submodules $G_i,L_i,B_i$ satisfy the hypotheses of \cref{res:P11.S1.R05}~(a) (Steps 2 and 3), so by Step 3
+\[
+\operatorname{cg}(G',\Lambda_{\rm c},B')=\operatorname{cg}\Bigl(\sum_iG_i,\sum_iL_i,\sum_iB_i\Bigr)=\sum_{i\in\mathcal I_w}\operatorname{cg}(G_i,L_i,B_i),
+\]
+a finite sum of finite numbers by \eqref{eq:P11.S1.R07.loc}. Dividing by $\len_{\cO_{\rm c}}(\cO_{\rm c}/\ell\cO_{\rm c})\ge1$ and using \eqref{eq:P11.S1.R07.glob}, \eqref{eq:P11.S1.R07.loc} and \cref{res:P11.S1.R02}~(d): $\eta(\mu,j,w)=\sum_{i\in\mathcal I_w}\eta^{\rm loc}_i=\etaj jw$.
+\end{proof}
+
+\begin{remark}[The hypotheses of the formalization]\label{res:P11.S1.R07.rem}
+In the formalization the comparison datum of (b) is part of a \emph{normalised local compatibility} (defined in \cref{res:P11.S1.R06} below), and the theorem is stated with two Hecke-theoretic hypotheses in place of (D1)--(D3): the normalised Hecke operators commute and have integral eigenvalues (for all lifts $1\le j\le m$ and all twisted places at once), and the completed lattice $\Lambda_{\rm c}$ at $(j,w)$ is stable under them. \Cref{res:P11.S1.R06} shows that these imply (D1)--(D3) at $(j,w)$, and the proof above is the proof of the formalization, which obtains (D1)--(D3) in this way; the hypotheses (Rat) and (Spec) are those of the formalization. So (b) together with \cref{res:P11.S1.R06}~(iii) and~(v) is the formal statement (first Lean root).
+\end{remark}
+
+\begin{remark}[Uses of the localisation identity at the points that are built]\label{res:P11.S1.R07.ledger}\raggedright
+Three further groups of statements are listed with this unit in the formalization. They combine part (b) with objects of Parts~XIII and~XIV (the definite family, the member construction, the realisation data); they are not results of this section, and part (b) is the only form of the localisation identity proved here. (1) For the lattices of the definite (division) family of a point: if at every twisted label of the family the type space is identified with the coordinate space of the family compatibly with the hermitian forms, the idempotents, the integral lattices and the theta-detected parts, then every pair $(\mu,j)$ involved is rational and $\eta(\mu,j,w)$ is the congruence length of the family; with (b), $\etaj jw$ ($1\le j\le m$) is the congruence length of the family at its twisted places and $0$ elsewhere. (2) Under the Hecke, rationality, automorphic, class-sum, eigenspace, isotypic and parameter conditions of a point with a normalised local compatibility, the hypotheses (Lat) of \cref{res:P11.S1.R06} and (Spec) of (b) hold, so that the conclusion of (1) holds without them. (3) At the states of the member construction, every point forced by the automorphic semisimple data of a level datum has congruence lengths $\etaj jw$ equal to the lengths read off its realisation datum. Statements (1)--(3) are proved in \cref{res:P14.S2.R09.L10} (\cref{res:P14.S2.R09.ledger}, item~(c)): (1) and (2) are the steps of its proof, whose algebraic core is part~(b) of the present theorem with \cref{res:P11.S1.R06}, and (3), in the form of \cref{res:P14.S2.R09.L10}, is item~(2) of the proof of the $\eta$-statement \cref{res:P14.S2.R09.L5}, where it is used. A citation of the $\eta$-statement refers to \cref{res:P14.S2.R09.L5}.
+\end{remark}
+
+\begin{proposition}[Decomposition of the completed space of forms along the components of the Hecke algebra]\label{res:P11.S1.R06}\Origin{R}
+Let $\cO_{\rm c}$ be a discrete valuation ring with fraction field $K_{\rm c}$ and residue field $k_{\rm c}$, $V_{\rm c}$ a finite-dimensional $K_{\rm c}$-vector space and $\mathcal H$ a set of $K_{\rm c}$-linear endomorphisms of $V_{\rm c}$, each of which is \emph{split} ($V_{\rm c}$ is the sum of its generalised eigenspaces). Let $\mathbb T_{\rm c}$ be the $\cO_{\rm c}$-subalgebra of $\End_{K_{\rm c}}(V_{\rm c})$ generated by $\mathcal H$. For an $\cO_{\rm c}$-algebra homomorphism $\lambda:\mathbb T_{\rm c}\to\cO_{\rm c}$ let $W(\lambda)=\bigcap_{h\in\mathbb T_{\rm c}}\bigcup_{N\ge1}\ker(h-\lambda(h))^N$, let $\operatorname{cls}(\lambda)$ be the kernel of $\mathbb T_{\rm c}\xrightarrow{\lambda}\cO_{\rm c}\to k_{\rm c}$ (a maximal ideal), and for a maximal ideal $\mathfrak m$ of $\mathbb T_{\rm c}$ put
+\[
+V_{\rm c}[\mathfrak m]=\sum_{\operatorname{cls}(\lambda)=\mathfrak m}W(\lambda),\qquad V_{\rm c}[\ne\mathfrak m]=\sum_{\operatorname{cls}(\lambda)\ne\mathfrak m}W(\lambda).
+\]
+Assume (Std): the elements of $\mathcal H$ commute pairwise and all their eigenvalues lie in $\cO_{\rm c}$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item The $W(\lambda)$ are independent, finitely many are non-zero, and $V_{\rm c}=\sum_\lambda W(\lambda)$; hence $V_{\rm c}=V_{\rm c}[\mathfrak m]\oplus V_{\rm c}[\ne\mathfrak m]$ for every $\mathfrak m$, and the $V_{\rm c}[\mathfrak m]$ for distinct $\mathfrak m$ are independent.
+\item For every maximal ideal $\mathfrak m$ there is $\mathbf e_{\mathfrak m}\in\mathbb T_{\rm c}$ acting as the identity on $V_{\rm c}[\mathfrak m]$ and as $0$ on $V_{\rm c}[\ne\mathfrak m]$.
+\end{enumerate}
+Now let $\mathsf P$ be a point with a local Hecke datum, $1\le j\le m$, $w$ twisted, $\mu=\mu_{\rm tw}(w)$, and let $(\cO_{\rm c},\varsigma,V_{\rm c},\iota_{\rm c},(\phi_i,\Psi_i)_{i\in\operatorname{locs}(j,w)})$ be a comparison datum at $(j,w)$ as in \cref{res:P11.S1.R07}~(C1)--(C3), with $\Lambda_{\rm c}$ as there. A \emph{normalised local compatibility} for it consists of a finite set $Q_{\rm c}$ of finite places of $E$ with $Q_i=Q_{\rm c}$ for $i\in\operatorname{locs}(j,w)$; for every $(v,s)$ in the set $\mathrm{Gen}(j,w)$ of pairs with $v$ a split place of $E$ not above $p_w$, not above $g_0$, $g_1$ or $p^\ast$ ($p^\ast=p'_{de}$ if $p_w=p_{de}$, $p^\ast=p_{de}$ otherwise), $v\notin Q_{\rm c}$, and $1\le s\le n_V$: an $\LL$-linear endomorphism $\mathsf h^{\LL}_{v,s}$ of $\mathsf M^t_{\mu,j,\LL}$ (in the formalization, the operator corresponding to the normalised Hecke operator of degree $s$ at $v$ under a realisation of $\mathsf M^t_{\mu,j}$ as a space of automorphic forms) and a split $K_{\rm c}$-linear endomorphism $\mathsf h_{v,s}$ of $V_{\rm c}$ with $\mathsf h_{v,s}\circ\iota_{\rm c}=\iota_{\rm c}\circ\mathsf h^{\LL}_{v,s}$; and, with $\mathcal H=\{\mathsf h_{v,s}\}$ and $\mathbb T_{\rm c}$ as above: maximal ideals $\mathfrak m_i$ of $\mathbb T_{\rm c}$ ($i\in\operatorname{locs}(j,w)$), pairwise distinct, such that every maximal ideal of $\mathbb T_{\rm c}$ is some $\mathfrak m_i$; and, for every $i$,
+\[
+\Psi_i(V_i)=V_{\rm c}[\mathfrak m_i],\qquad\Psi_i(\mathrm{pr}_iy)-\iota_{\rm c}(y)\in V_{\rm c}[\ne\mathfrak m_i]\quad(y\in\mathsf M^t_{\mu,j,\LL}),
+\]
+together with a bijection of $X_i$ onto the set of $\lambda$ with $\operatorname{cls}(\lambda)=\mathfrak m_i$ and $W(\lambda)\ne0$, under which $\phi_i(T_i(v,s)(z))=\lambda_z(\mathsf h_{v,s})$, and complex embeddings of $\cO_i$ and $\cO_{\rm c}$ compatible with $\phi_i$. Assume (Std) for $\mathcal H$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=*,resume]
+\item (D1) and (D2) of \cref{res:P11.S1.R07} hold; more precisely
+\[
+V_{\rm c}=\bigoplus_{i\in\operatorname{locs}(j,w)}\Psi_i(V_i),\qquad\iota_{\rm c}(y)=\sum_{i\in\operatorname{locs}(j,w)}\Psi_i(\mathrm{pr}_iy)\quad(y\in\mathsf M^t_{\mu,j,\LL}).
+\]
+\item $\Psi_i(M_i)=V_{\rm c}[\mathfrak m_i]\cap\bigl(\Lambda_{\rm c}+V_{\rm c}[\ne\mathfrak m_i]\bigr)$ for every $i$.
+\item If moreover (Lat) $\Lambda_{\rm c}$ is stable under every $\mathsf h_{v,s}$, then (D3) holds: $\Lambda_{\rm c}=\bigoplus_i\Psi_i(M_i)$.
+\end{enumerate}
+\textup{(}In the formalization, \textup{(ii)} includes an additional unused hypothesis of a finitely generated stable lattice spanning $V_{\rm c}$, the complex embedding of $\cO_i$ in a normalised local compatibility is fixed by the point \textup{(}\cref{res:P11.S1.R06.rem}\textup{)}, and the first Lean root of this unit is the downstream Part~XIV local-compatibility assembly described in item~\textup{(3)} of \cref{res:P11.S1.R07.ledger}, which belongs to the proof of \cref{res:P14.S2.R09.L5}.\textup{)}
+\end{proposition}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}etaJ\_\allowbreak{}local\_\allowbreak{}compatibility\_\allowbreak{}alt, GlobalTheory.\allowbreak{}T.\allowbreak{}rationalForm\_\allowbreak{}eq\_\allowbreak{}sum\_\allowbreak{}localisation\_\allowbreak{}projections, Formalism.\allowbreak{}L2.\allowbreak{}NCov.\allowbreak{}cls, GlobalTheory.\allowbreak{}T.\allowbreak{}integralFormLattice\_\allowbreak{}eq\_\allowbreak{}sum\_\allowbreak{}localised\_\allowbreak{}lattices, Formalism.\allowbreak{}L2.\allowbreak{}NCov.\allowbreak{}part, Formalism.\allowbreak{}L2.\allowbreak{}NCov.\allowbreak{}disjoint\_\allowbreak{}part\_\allowbreak{}off, Formalism.\allowbreak{}L2.\allowbreak{}NormalizedLocalCompatibility, Formalism.\allowbreak{}L2.\allowbreak{}NormalizedLocalCompatibility.\allowbreak{}Psi, Formalism.\allowbreak{}L2.\allowbreak{}NormalizedLocalCompatibility.\allowbreak{}Psi\_\allowbreak{}inj, Formalism.\allowbreak{}L2.\allowbreak{}NormalizedLocalCompatibility.\allowbreak{}phO; also Formalism.\allowbreak{}L2.\allowbreak{}NLocBase, Formalism.\allowbreak{}L2.\allowbreak{}heckeAlg, Formalism.\allowbreak{}L2.\allowbreak{}NCov.\allowbreak{}off, Formalism.\allowbreak{}L2.\allowbreak{}NCov.\allowbreak{}W, GlobalTheory.\allowbreak{}T.\allowbreak{}generalizedEigenPartProjector\_\allowbreak{}mem\_\allowbreak{}heckeAlgebra}\par}
+\begin{proof}
+The proof reduces the statement to two classical facts of linear algebra over a field. (F1) A commuting family of split endomorphisms of a finite-dimensional vector space has a decomposition of the space into the direct sum of its simultaneous generalised eigenspaces $\bigcap_h\bigcup_N\ker(h-\chi(h))^N$, indexed by the functions $\chi$ on the family for which this space is non-zero; this decomposition is preserved by every endomorphism commuting with the family, and it is also the simultaneous generalised eigenspace decomposition for the algebra generated by the family (Bourbaki, \emph{Groupes et alg\`ebres de Lie}, ch.~VII, \S1, no.~1, decomposition of a vector space relative to a commutative family of endomorphisms). (F2) If $\gamma,\gamma'\in\cO_{\rm c}$ and $\gamma-\gamma'\in\cO_{\rm c}^\times$, then $Y-\gamma$ and $Y-\gamma'$ generate the unit ideal of $\cO_{\rm c}[Y]$ (their difference is a unit); hence finite products of powers of such factors, taken over two sets of roots that are pairwise incongruent modulo $\mathfrak m_{\cO_{\rm c}}$, are coprime in $\cO_{\rm c}[Y]$.
+
+(i) The algebra $\mathbb T_{\rm c}$ is commutative. On a non-zero simultaneous generalised eigenspace $W$ of $\mathcal H$, every $h\in\mathbb T_{\rm c}$ has a single eigenvalue $\chi(h)$; $h\mapsto\chi(h)$ is additive and multiplicative (sums and products of commuting operators with a single eigenvalue), $\cO_{\rm c}$-linear, and takes values in $\cO_{\rm c}$ on $\mathcal H$ by (Std), hence on $\mathbb T_{\rm c}$; so $\chi=\lambda$ for an $\cO_{\rm c}$-algebra homomorphism $\lambda:\mathbb T_{\rm c}\to\cO_{\rm c}$ and $W=W(\lambda)$ (formalized as \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}NCov.\allowbreak{}exists\_\allowbreak{}pt}). With (F1) this gives (i): distinct $\lambda$ give independent $W(\lambda)$, and $V_{\rm c}$ is the finite sum of the non-zero ones (formalized as \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}NCov.\allowbreak{}exists\_\allowbreak{}finset\_\allowbreak{}pts}). The class $\operatorname{cls}(\lambda)$ is maximal since $\mathbb T_{\rm c}\to k_{\rm c}$ is surjective (it is $\cO_{\rm c}$-linear and maps $1$ to $1$).
+
+(ii) If no $\lambda$ has class $\mathfrak m$, take $\mathbf e_{\mathfrak m}=0$. Otherwise let $F_A$ (resp.\ $F_B$) be the finite set of $\lambda$ with $W(\lambda)\ne0$ and $\operatorname{cls}(\lambda)=\mathfrak m$ (resp.\ $\ne\mathfrak m$). For $\lambda'\in F_B$ the maximal ideal $\operatorname{cls}(\lambda')$ is not contained in $\mathfrak m$; pick $h_{\lambda'}\in\operatorname{cls}(\lambda')\smallsetminus\mathfrak m$ and put $h_0=\prod_{\lambda'\in F_B}h_{\lambda'}$. Then $\lambda(h_0)\in\cO_{\rm c}^\times$ for $\lambda\in F_A$ (no factor lies in $\mathfrak m=\operatorname{cls}(\lambda)$), and $\lambda'(h_0)\in\mathfrak m_{\cO_{\rm c}}$ for $\lambda'\in F_B$. Let $d_\lambda$ be the nilpotency index of $h_0-\lambda(h_0)$ on $W(\lambda)$, and
+\[
+P_A=\prod_{\lambda\in F_A}(Y-\lambda(h_0))^{d_\lambda},\qquad P_B=\prod_{\lambda'\in F_B}(Y-\lambda'(h_0))^{d_{\lambda'}}.
+\]
+By (F2) there are $R_A,R_B\in\cO_{\rm c}[Y]$ with $R_AP_A+R_BP_B=1$. Put $\mathbf e_{\mathfrak m}=(R_BP_B)(h_0)\in\mathbb T_{\rm c}$. On $W(\lambda')$, $\lambda'\in F_B$, the operator $P_B(h_0)$ vanishes (it contains the factor $(h_0-\lambda'(h_0))^{d_{\lambda'}}$, and all factors commute), so $\mathbf e_{\mathfrak m}=0$; on $W(\lambda)$, $\lambda\in F_A$, $P_A(h_0)=0$, so $\mathbf e_{\mathfrak m}=1-(R_AP_A)(h_0)=1$. By (i) this proves (ii) (formalized, with an additional hypothesis, a finitely generated $\mathcal H$-stable $\cO_{\rm c}$-lattice spanning $V_{\rm c}$, that its proof does not use, as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}generalizedEigenPartProjector\_\allowbreak{}mem\_\allowbreak{}heckeAlgebra}).
+
+(iii) The $V_{\rm c}[\mathfrak m_i]=\Psi_i(V_i)$ are independent by (i), since the $\mathfrak m_i$ are distinct, and their sum is $\sum_{\mathfrak m}V_{\rm c}[\mathfrak m]=V_{\rm c}$, since every class is a maximal ideal and every maximal ideal is an $\mathfrak m_i$. A vector $\xi$ which lies in $V_{\rm c}[\ne\mathfrak m]$ for every maximal $\mathfrak m$ is $0$: its components in the $W(\lambda)$ vanish for every class. Let $y\in\mathsf M^t_{\mu,j,\LL}$ and $\xi=\iota_{\rm c}(y)-\sum_i\Psi_i(\mathrm{pr}_iy)$. For $\mathfrak m=\mathfrak m_{i_0}$, $\xi=\bigl(\iota_{\rm c}(y)-\Psi_{i_0}(\mathrm{pr}_{i_0}y)\bigr)-\sum_{i\ne i_0}\Psi_i(\mathrm{pr}_iy)$ lies in $V_{\rm c}[\ne\mathfrak m_{i_0}]$, because $V_{\rm c}[\mathfrak m_i]\subseteq V_{\rm c}[\ne\mathfrak m_{i_0}]$ for $i\ne i_0$. So $\xi=0$.
+
+(iv) Let $\Gamma=(\iota^t_{\mu,j})^{-1}(\Gamma^t_{\mu,j})$. By (H6), $M_i$ is the $\cO_i$-span of $\mathrm{pr}_i(\Gamma)$, so $L'=\Psi_i(M_i)$ is the $\cO_{\rm c}$-span of the $\Psi_i(\mathrm{pr}_i\gamma)$, $\gamma\in\Gamma$; and $\Lambda_{\rm c}$ is the $\cO_{\rm c}$-span of $\iota_{\rm c}(\Gamma)$ by \cref{res:P11.S1.R04}~(iii) (applicable by (C1) and \cref{res:P11.S1.R04}~(v)). Put $P=V_{\rm c}[\mathfrak m_i]$, $Q=V_{\rm c}[\ne\mathfrak m_i]$, so $P\cap Q=0$. Then $L'\subseteq P$; $\Psi_i(\mathrm{pr}_i\gamma)=\iota_{\rm c}(\gamma)+(\Psi_i(\mathrm{pr}_i\gamma)-\iota_{\rm c}(\gamma))\in\Lambda_{\rm c}+Q$, so $L'\subseteq P\cap(\Lambda_{\rm c}+Q)$; and $\iota_{\rm c}(\gamma)\in L'+Q$ in the same way, so $\Lambda_{\rm c}\subseteq L'+Q$. Hence, by the modular law, $P\cap(\Lambda_{\rm c}+Q)\subseteq P\cap(L'+Q)=L'+(P\cap Q)=L'$.
+
+(v) By (Lat), $\Lambda_{\rm c}$ is stable under $\mathbb T_{\rm c}$, in particular under the $\mathbf e_{\mathfrak m}$ of (ii). If $y_1=l+y_2\in P\cap(\Lambda_{\rm c}+Q)$ with $l\in\Lambda_{\rm c}$, $y_2\in Q$, then $y_1=\mathbf e_{\mathfrak m_i}y_1=\mathbf e_{\mathfrak m_i}l\in\Lambda_{\rm c}$; with (iv) this gives $\Psi_i(M_i)\subseteq\Lambda_{\rm c}$. Conversely, for $y\in\Lambda_{\rm c}$, $\mathbf e_{\mathfrak m_i}y\in P\cap\Lambda_{\rm c}\subseteq\Psi_i(M_i)$ by (iv), and $\xi=y-\sum_i\mathbf e_{\mathfrak m_i}y$ lies in $V_{\rm c}[\ne\mathfrak m]$ for every $\mathfrak m=\mathfrak m_{i_0}$ (as $y-\mathbf e_{\mathfrak m_{i_0}}y\in V_{\rm c}[\ne\mathfrak m_{i_0}]$ and $\mathbf e_{\mathfrak m_i}y\in V_{\rm c}[\mathfrak m_i]\subseteq V_{\rm c}[\ne\mathfrak m_{i_0}]$ for $i\ne i_0$), so $\xi=0$ as in (iii). The sum is direct by (iii).
+\end{proof}
+
+\begin{remark}\label{res:P11.S1.R06.rem}
+The proposition is the decomposition of a module over a commutative algebra with split, integral spectrum into its components at the maximal ideals, written out because the formalization works with generalised eigenspaces over a discrete valuation ring that is not assumed to be complete or henselian; (F2) replaces Hensel's lemma, the eigenvalues being in $\cO_{\rm c}$. The idempotents $\mathbf e_{\mathfrak m}$ exist under (Std) alone; the lattice stability (Lat) is used only to conclude that they preserve $\Lambda_{\rm c}$. The structure of the formalization contains more than the normalised local compatibility defined above: the operators $\mathsf h^{\LL}_{v,s}$ are tied to the normalised Hecke operators of a realisation of $\mathsf M^t_{\mu,j}$, the set $Q_{\rm c}$ is closed under conjugation and under passing to the places above the same place of $E^+$, all lifts and twisted places are treated at once, and the complex embedding of $\cO_i$ is the one given with the point. None of this is used above, so the proposition holds for the weaker notion printed here and implies the formal statements. In the formalization the first Lean root of this unit is not the decomposition but the place in the member construction where a normalised local compatibility is produced and \cref{res:P11.S1.R07} is applied; see item (3) of \cref{res:P11.S1.R07.ledger}.
+\end{remark}
+
+%=====================================================================
+\subsection*{Index, commuting operator, multiplicities}
+
+\begin{definition}[Theta-image index and discriminant]\label{res:P11.S1.R08}\Origin{F}
+Let $\mathsf P$ be a point, $\mu$ a label and $j\in\N$. Let $\mathsf M_j$ be the Hilbert space of (R8) of its rows datum, with its finite spanning set $\Gamma_j\subset\mathsf M_j$ \textup{(}generating the $\mathsf O$-lattice $\mathsf M_j^{\rm int}$\textup{)}, and assume given (as part of the division record of the point, Part~XIII) a framed lattice over $\LL$ (\cref{res:P3.S1.R01}) with space $V^H_j$ and lattice $L^H_j$, and a $\sigma_0$-semilinear map $\iota_j:V^H_j\to\mathsf M_j$ carrying a basis to a $\C$-basis, such that, for $1\le j\le m$, $y\in L^H_j$ if and only if $\iota_j(y)$ lies in the $\sigma_0(\OL)$-span of $\Gamma_j$. For $\OL$-submodules $A,B$ of a finite-dimensional $\LL$-vector space and a finite place $w$, $\operatorname{idx}_w(A,B)=\len_w(A_{(w)}/(A\cap B)_{(w)})-\len_w(B_{(w)}/(A\cap B)_{(w)})$, as in \cref{res:P3.S1.R08a} (a length that is infinite is counted as $0$, the convention of the formalization; the lengths are finite when $A$ and $B$ are lattices in the same space).
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The \emph{theta lattice} $\Theta_{\mu,j}\subseteq\mathsf M^t_{\mu,j,\LL}$ is the $\OL$-span of the rational vectors $y$ with $\iota^t_{\mu,j}(y)\in e^t_{\mu,j}\operatorname{proj}_{Z_j(\mu)}\bigl(\mathsf M^{t,\rm int}_{\mu,j}\bigr)$, where $\operatorname{proj}_{Z_j(\mu)}$ is the orthogonal projection onto $Z_j(\mu)$.
+\item Its \emph{dual} is $\Theta^\vee_{\mu,j}=\bigl\{y\in\LL\Theta_{\mu,j}:\ \langle\iota^t_{\mu,j}a,\iota^t_{\mu,j}y\rangle\in\sigma_0(\OL)\ \text{for all}\ a\in\Theta_{\mu,j}\bigr\}$, an $\OL$-submodule of the $\LL$-span $\LL\Theta_{\mu,j}$.
+\item The \emph{theta image} of an $\OL$-submodule $A\subseteq\mathsf M^t_{\mu,j,\LL}$ is $\theta(A)=\{y\in V^H_j:\ \iota_j(y)=\theta'_{\mu,j}(\iota^t_{\mu,j}x)\ \text{for some}\ x\in A\}$.
+\item For $w\in\mathrm{Pl}$: the \emph{theta-image index} $I_w(\mu,j)=\operatorname{idx}_w\bigl(L^H_j,\theta(\Theta_{\mu,j})\bigr)$ and the \emph{discriminant index} $\jmath_w(\mu,j)=\operatorname{idx}_w\bigl(\Theta_{\mu,j},\Theta^\vee_{\mu,j}\bigr)$.
+\item The point satisfies the \emph{index definitions} if $I_{\mu,j,w}=I_w(\mu,j)$ and $\jmath_{\mu,j,w}=\jmath_w(\mu,j)$ for all labels $\mu$, $1\le j\le m$ and $w\in\mathrm{Pl}$, where $I_{\mu,j,w},\jmath_{\mu,j,w}$ are the integers (R11) of the rows datum. Then $A_j(w)=I_w(\mu(w),j)+I_{\bar w}(\mu(w),j)+\jmath_w(\mu(w),j)$ for $1\le j\le m$ (\cref{res:P3.S4.R01b}~(c)).
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{Formalism.\allowbreak{}BasicNotions.\allowbreak{}Idx.\allowbreak{}TjL, Formalism.\allowbreak{}BasicNotions.\allowbreak{}Idx.\allowbreak{}TjDual, Formalism.\allowbreak{}BasicNotions.\allowbreak{}Idx.\allowbreak{}thTj, Formalism.\allowbreak{}BasicNotions.\allowbreak{}Idx.\allowbreak{}IjIdx, Formalism.\allowbreak{}BasicNotions.\allowbreak{}Idx.\allowbreak{}jwIdx, Formalism.\allowbreak{}BasicNotions.\allowbreak{}IdxDefs, Formalism.\allowbreak{}BasicNotions.\allowbreak{}Rows.\allowbreak{}Data.\allowbreak{}TjSet, Formalism.\allowbreak{}BasicNotions.\allowbreak{}Rows.\allowbreak{}Data.\allowbreak{}Zj, Formalism.\allowbreak{}BasicNotions.\allowbreak{}Rows.\allowbreak{}Data.\allowbreak{}Aj, Formalism.\allowbreak{}HermitianLatticesTheory.\allowbreak{}lidx}\par}
+
+\begin{lemma}[Congruence module versus congruence ideals, with a commuting operator]\label{res:P11.S1.R09}\Origin{F}
+Let $\mathcal O$ be a discrete valuation ring with fraction field $\mathcal K$ and $\ell$ a prime with $\ell\in\mathfrak m_{\mathcal O}$. Let $X$ be a finite set and $\mathbb T\subseteq\mathcal O^X$ an $\mathcal O$-subalgebra which is a local ring and separates the points of $X$; let $M$ be a finitely generated $\mathcal O$-module with an $\mathcal O$-algebra homomorphism $\mathbb T\to\End_{\mathcal O}(M)$, and use the notation $V$, $V_z$, $V(Y)$, $\overline M$ of convention~(3). For $Z\subseteq X$ let $I_Z=\{h\in\mathbb T: h|_{X\smallsetminus Z}=0\}$ and, for $z\in Z$, $c_Z(z)=\len^\natural_\ell(\mathcal O/\operatorname{ev}_z(I_Z))$; let $\operatorname{mult}(z)=\dim_{\mathcal K}V_z$. Let $Z'\subseteq Z\subseteq X$, $\beta\in\Z\smallsetminus\{0\}$, and $\alpha\in\End_{\mathcal O}(M)$ commuting with the action of $\mathbb T$, such that $1\otimes\alpha$ acts on $V_z$ as $\beta$ for $z\in Z'$ and as $0$ for $z\in Z\smallsetminus Z'$. Put
+\[
+\mathcal C=\bigl(V(Z')\cap(\overline M+V(X\smallsetminus Z'))\bigr)\big/\bigl(\overline M\cap V(Z')\bigr).
+\]
+Then $\mathcal C$ has finite length and
+\[
+\len^\natural_\ell(\mathcal C)\ \le\ \sum_{z\in Z'}\operatorname{mult}(z)\bigl(c_Z(z)+v_\ell(\beta)\bigr).
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}TruncatedSeriesCountingIdentities.\allowbreak{}Br.\allowbreak{}hecke\_\allowbreak{}length\_\allowbreak{}bound, Formalism.\allowbreak{}MainNotions.\allowbreak{}TruncatedSeriesCountingIdentities.\allowbreak{}EndomorphismIndexBound, Formalism.\allowbreak{}NG.\allowbreak{}etaBound, Formalism.\allowbreak{}BasicNotions.\allowbreak{}lenUnit, Formalism.\allowbreak{}MainNotions.\allowbreak{}TruncatedSeriesCountingIdentities.\allowbreak{}Br.\allowbreak{}addVal\_\allowbreak{}int}\par}
+\begin{proof}
+Write $L=\overline M$, $v=v_{\mathcal O}$, $h_V=1\otimes h_M$ for $h\in\mathbb T$, $\alpha_V=1\otimes\alpha$, and $S^c=X\smallsetminus S$.
+
+\emph{Step 0: idempotents.} As in the remark after \cref{res:P11.S1.R02}, separation of points gives $g_z\in\mathbb T$ with $g_z(z)\ne0$ and $g_z(y)=0$ for $y\ne z$. With $C=\prod_zg_z(z)\ne0$ and $e_S=\sum_{z\in S}g_z\prod_{z'\ne z}g_{z'}(z')$, one has $e_S=C\cdot\mathbf 1_S$ for every $S\subseteq X$ (formalized as \LeanRef{Formalism.\allowbreak{}MainNotions.\allowbreak{}TruncatedSeriesCountingIdentities.\allowbreak{}Br.\allowbreak{}exists\_\allowbreak{}ind}). Since $h e_{\{z\}}=h(z)e_{\{z\}}$ for $h\in\mathbb T$, $(e_{\{z\}})_V$ maps $V$ into $V_z$, and $C^{-1}(e_X)_V=1$; hence $V=\sum_zV_z$ (and the sum is direct, convention~(3)), and $\varpi_S=C^{-1}(e_S)_V$ is the projection of $V=V(S)\oplus V(S^c)$ onto $V(S)$.
+
+\emph{Step 1: reduction to a lattice quotient.} For $S\subseteq X$ the map $l\mapsto\varpi_S(l)$ induces a surjection
+\[
+L\big/\bigl(L\cap V(S)+L\cap V(S^c)\bigr)\ \twoheadrightarrow\ \bigl(V(S)\cap(L+V(S^c))\bigr)\big/\bigl(L\cap V(S)\bigr).
+\]
+Indeed $\varpi_S(l)=l-(l-\varpi_S l)\in V(S)\cap(L+V(S^c))$; an element $y=l+y'$ of the target ($y'\in V(S^c)$) equals $\varpi_S(y)=\varpi_S(l)$; and $\varpi_S(y_1+y_2)=y_1\in L\cap V(S)$ for $y_1\in L\cap V(S)$, $y_2\in L\cap V(S^c)$. So $\len_{\mathcal O}(\mathcal C)$ is at most the length of $L/(L\cap V(Z')+L\cap V(Z'^c))$.
+
+\emph{Step 2: a lattice bound.} \emph{Claim.} Let $\mathcal E$ be a set of $\mathcal K$-linear endomorphisms of $V$ commuting with every $h_V$ (so that each $g\in\mathcal E$ preserves every $V_z$), let $S\subseteq X$, $U\subseteq V$ a subspace preserved by $\mathcal E$, and $N\subseteq V$ a finitely generated $\mathcal O$-submodule preserved by $\mathcal E$ with $N\subseteq V(S)+U$. Assume that for every $z\in S$ there are $g_z\in\mathcal E$ and $\lambda_z\in\mathcal O$ with $g_z=\lambda_z$ on $V_z$. Let $D(N)=\mathcal E(N)+(U\cap N)$, where $\mathcal E(N)$ is the $\mathcal O$-span of the $g(y)$, $g\in\mathcal E$, $y\in N$. Then
+\[
+\len_{\mathcal O}\bigl(N/D(N)\bigr)\le\sum_{z\in S}\operatorname{mult}(z)\,v(\lambda_z).
+\]
+We prove the claim by induction on $\abs S$. If $S=\emptyset$, then $N\subseteq U$, so $D(N)=N$. Let $S=\{z\}\sqcup S'$, $U_1=V(S')+U$ (preserved by $\mathcal E$) and $N'=N\cap U_1$, a finitely generated $\mathcal O$-module ($\mathcal O$ is noetherian) preserved by $\mathcal E$, with $N'\subseteq V(S')+U$ and $D(N')\subseteq D(N)\cap N'$. For $y\in N$ write $y=y_z+y_1$ with $y_z\in V_z$, $y_1\in U_1$; then $g_z(y)-\lambda_zy=g_z(y_1)-\lambda_zy_1\in N\cap U_1=N'$, while $g_z(y)\in\mathcal E(N)$; hence $\lambda_zN\subseteq D(N)+N'$. Therefore
+\begin{align*}
+\len\bigl(N/D(N)\bigr)&=\len\bigl(N/(D(N)+N')\bigr)+\len\bigl((D(N)+N')/D(N)\bigr)\\
+&\le\len\bigl(N/(\lambda_zN+N')\bigr)+\len\bigl(N'/D(N')\bigr),
+\end{align*}
+because $(D(N)+N')/D(N)\cong N'/(N'\cap D(N))$ is a quotient of $N'/D(N')$. The module $\overline N=N/N'$ embeds into $(V_z+U_1)/U_1$, a $\mathcal K$-vector space of dimension at most $\operatorname{mult}(z)$; being finitely generated and torsion-free, it is free of rank at most $\operatorname{mult}(z)$, so $\len(N/(\lambda_zN+N'))=\len(\overline N/\lambda_z\overline N)\le\operatorname{mult}(z)v(\lambda_z)$. The induction hypothesis for $N'$ and $S'$ completes the proof of the claim.
+
+\emph{Step 3: the operators.} Let $\mathcal E=\{\alpha_V\circ c_V:\ c\in I_Z\}$. These commute with the $h_V$ ($\mathbb T$ is commutative and $\alpha$ commutes with it) and preserve $L$. For $c\in I_Z$, $c_V$ preserves each $V_y$ and kills $V_y$ for $y\notin Z$, so $c_V(V)\subseteq V(Z)$ by Step 0; and $\alpha_V(V(Z))\subseteq V(Z')$, as $\alpha_V$ is $\beta$ on $V(Z')$ and $0$ on $V(Z\smallsetminus Z')$. Hence $\mathcal E(L)\subseteq L\cap V(Z')$, and $L/(L\cap V(Z')+L\cap V(Z'^c))$ is a quotient of $L/D(L)$ for $U=V(Z'^c)$. For $z\in Z'$ the ideal $\operatorname{ev}_z(I_Z)$ of the discrete valuation ring $\mathcal O$ is generated by a value $c_z(z)$, $c_z\in I_Z$, of minimal valuation, and $v(c_z(z))=\len_{\mathcal O}(\mathcal O/\operatorname{ev}_z(I_Z))$ (formalized as \LeanRef{Formalism.\allowbreak{}MainNotions.\allowbreak{}TruncatedSeriesCountingIdentities.\allowbreak{}Br.\allowbreak{}length\_\allowbreak{}ccAt}); this is finite by Step 0, as $e_{\{z\}}\in I_Z$ (\cref{res:P11.S1.R02.rem}). The operator $g_z=\alpha_V\circ(c_z)_V$ acts on $V_z$ as $\lambda_z=\beta\,c_z(z)$. Since $L\subseteq V=V(Z')+V(Z'^c)$, Steps 1 and 2 give
+\[
+\len_{\mathcal O}(\mathcal C)\le\sum_{z\in Z'}\operatorname{mult}(z)\bigl(v(\beta)+\len_{\mathcal O}(\mathcal O/\operatorname{ev}_z(I_Z))\bigr)<\infty .
+\]
+
+\emph{Step 4: normalisation.} Let $e=v(\ell)=\len_{\mathcal O}(\mathcal O/\ell\mathcal O)\ge1$. Write $\beta=\ell^{v_\ell(\beta)}\beta'$ with $\ell\nmid\beta'$; since $c_1\ell+c_2\beta'=1$ for some integers $c_1,c_2$ and $\ell\in\mathfrak m_{\mathcal O}$, $\beta'$ is a unit of $\mathcal O$, so $v(\beta)=v_\ell(\beta)\,e$ (formalized as \LeanRef{Formalism.\allowbreak{}MainNotions.\allowbreak{}TruncatedSeriesCountingIdentities.\allowbreak{}Br.\allowbreak{}addVal\_\allowbreak{}int}). Dividing the last inequality by $e$ gives the lemma.
+\end{proof}
+
+\begin{remark}\label{res:P11.S1.R09.rem}
+At a local index $i$ of a local Hecke datum (\cref{res:P11.S1.R01}) the lemma applies with $\mathcal O=\cO_i$, $\ell=\ell_i$ (which lies in the maximal ideal, $\cO_i$ being finite over $\Z_{\ell_i}$), $X=X_i$, $\mathbb T=\mathbb T_i$, $M=M_i$ and $Z=Z_i$; when $Z^{\rm good}_i\subseteq Z_i$ (which (H8) does not require), it applies with $Z'=Z^{\rm good}_i$, its left-hand side is $\eta^{\rm loc}_i$ and its right-hand side is $\sum_{z\in Z^{\rm good}_i}\operatorname{mult}_i(z)(c_i(z)+v_{\ell_i}(\beta))$ (\cref{res:P11.S1.R02}). The formalization also states the lemma in this specialised form, for every $Z'\subseteq Z_i$. The operator $\alpha$, with $\beta=c_{\rm gp}$, is constructed in the last section of this Part, after the datum has been cut so that $Z_i$ meets the kept eigensystems in $Z^{\rm good}_i$.
+\end{remark}
+
+\begin{lemma}[Multiplicities are bounded by the theta rank]\label{res:P11.S1.R12}\Origin{F}
+Let $\mathsf P$ be a point with a local Hecke datum (\cref{res:P11.S1.R01}), $1\le j\le m$, $w\in\mathrm{Pl}$ twisted and $\mu=\mu_{\rm tw}(w)$; let $\operatorname{isot}_j(\pi)\subseteq\mathsf M_j$ ($\pi\in\Pi$) be the subspaces (R10) of the rows datum. Let $G(i)\subseteq\Pi$, $i\in\operatorname{locs}(j,w)$, be sets of types such that:
+\begin{enumerate}[label=(\textup{\Alph*}),leftmargin=*]
+\item (\emph{isotypic decomposition}) $\mathsf M_j=\bigoplus_{\pi\in\Pi}\operatorname{isot}_j(\pi)$;
+\item (\emph{scalar theta}) for every $\pi$ with $\operatorname{isot}_j(\pi)\ne0$ there is a real $\lambda_\pi>0$ with $\theta'_{\mu,j}(\theta'_{\mu,j})^*=\lambda_\pi$ on $\operatorname{isot}_j(\pi)$;
+\item (\emph{multiplicities}) for every $i\in\operatorname{locs}(j,w)$ with $Z^{\rm good}_i\ne\emptyset$,
+\[
+\sum_{z\in Z^{\rm good}_i}\operatorname{mult}_i(z)=\dim_\C\sum_{\pi\in G(i)}\operatorname{isot}_j(\pi);
+\]
+\item (\emph{uniqueness of localisation}) the sets $G(i)$, $i\in\operatorname{locs}(j,w)$, are pairwise disjoint.
+\end{enumerate}
+Then
+\[
+\sum_{i\in\operatorname{locs}(j,w)}\ \sum_{z\in Z^{\rm good}_i}\operatorname{mult}_i(z)\ \le\ \dim_\C Z_j(\mu_{\rm tw}(w)).
+\]
+If moreover (E) $\dim_\C Z_j(\mu_{\rm tw}(w))=\dim_\C Z_j(\mu_0)$, the right-hand side is the theta rank $\dZ j$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}goodPointMultiplicityLeRank\_\allowbreak{}proof, GlobalTheory.\allowbreak{}NLink.\allowbreak{}MultLe, Formalism.\allowbreak{}MainNotions.\allowbreak{}TwistedPlaces.\allowbreak{}adm3, Formalism.\allowbreak{}BasicNotions.\allowbreak{}SizeData{\textsubscript{2}}.\allowbreak{}zeroSpaceRankAtPlace, Formalism.\allowbreak{}MainNotions.\allowbreak{}N.\allowbreak{}KillingConditions.\allowbreak{}LocalisationUniqueness, GlobalTheory.\allowbreak{}LocCoincide.\allowbreak{}main\_\allowbreak{}alt\_\allowbreak{}alt, Formalism.\allowbreak{}MainNotions.\allowbreak{}SumRepresentations.\allowbreak{}Conclusion42, Formalism.\allowbreak{}MainNotions.\allowbreak{}SumRepresentations.\allowbreak{}ConclusionZ, Formalism.\allowbreak{}BasicNotions.\allowbreak{}Rows.\allowbreak{}IsotInternal}\par}
+\begin{proof}
+If $\operatorname{locs}(j,w)=\emptyset$ the left-hand side is $0$. Otherwise, by (C) (and trivially when $Z^{\rm good}_i=\emptyset$), and by (A), which makes the $\operatorname{isot}_j(\pi)$ independent,
+\begin{align*}
+\sum_i\sum_{z\in Z^{\rm good}_i}\operatorname{mult}_i(z)&\le\sum_i\dim\sum_{\pi\in G(i)}\operatorname{isot}_j(\pi)=\sum_i\sum_{\pi\in G(i)}\dim\operatorname{isot}_j(\pi)\\
+&=\sum_{\pi\in\bigcup_iG(i)}\dim\operatorname{isot}_j(\pi),
+\end{align*}
+the first equality by (A) (dimension of an independent sum: formalized as \LeanRef{GlobalTheory.\allowbreak{}MultiplicityBound.\allowbreak{}finrank\_\allowbreak{}biSup\_\allowbreak{}indep}), the last by (D) (the sets $G(i)$ are pairwise disjoint). By (A) again the last sum is the dimension of $\bigoplus_{\pi\in\bigcup G(i)}\operatorname{isot}_j(\pi)\subseteq\mathsf M_j$, hence at most $\dim\mathsf M_j$. The adjoint $(\theta'_{\mu,j})^*:\mathsf M_j\to\mathsf M^t_{\mu,j}$ is injective: if $(\theta'_{\mu,j})^*\xi=0$ with $\xi=\sum_\pi\xi_\pi$, $\xi_\pi\in\operatorname{isot}_j(\pi)$, then $0=\theta'_{\mu,j}(\theta'_{\mu,j})^*\xi=\sum_\pi\lambda_\pi\xi_\pi$ by (B), so every $\xi_\pi=0$ by (A) and $\lambda_\pi\ne0$. Hence $\dim\mathsf M_j=\dim\operatorname{im}(\theta'_{\mu,j})^*=\dim Z_j(\mu)$. The last assertion is the definition of $\dZ j$ (\cref{res:P11.S1.R02}~(f)).
+\end{proof}
+
+\begin{remark}\label{res:P11.S1.R12.rem}
+In the formalization $G(i)$ is the set of types $\pi$ that are \emph{good} (the labels $\operatorname{lab}_h(\pi,\cdot)$ of \cref{res:P11.S1.R01}~(H14), with the characters $\chi^T_h$ and their inverses, satisfy the goodness condition of the cyclotomic norms at $g_0$ and $g_1$) and \emph{attached to $i$}: for some automorphic parameter of the rows of type $\pi$ (in the automorphic record of the point) there is an eigensystem $z\in X_i$ such that, at every split place outside the level, the characteristic polynomial of the twisted local parameter is the image of a polynomial over $\cO_i$ whose reduction modulo $\mathfrak m_{\cO_i}$ is that of the Hecke polynomial of $z$. In the formal statement, hypothesis (A) is the isotypic decomposition of the rows datum for $1\le j\le m$; (B) is the first clause of the representation-theoretic conclusions of the point at a local index of $\operatorname{locs}(j,w)$; (C) is the last clause of the conclusions on the good eigensystems, together with the identity of the point describing $Z^{\rm good}_i$; (D) is the uniqueness of localisation (each good type is attached to at most one local index with given lift and twisted place); (E) is the third admissibility condition of the norm facts. The proof uses these predicates only through (A)--(E), so the lemma is stated for arbitrary sets $G(i)$; the statement of the formalization is the special case.
+\end{remark}
+
+\begin{lemma}[Uniqueness of localisation from a Hecke tie]\label{res:P11.S1.R12.L1}\Origin{F}
+Let $\mathsf P$ be a point with a local Hecke datum (\cref{res:P11.S1.R01}) and, for every local index $i$, let $\iota_i\colon\cO_i\to\C$ be the injective ring homomorphism of the automorphic record of $\mathsf P$ (\cref{res:P11.S5.R07.D1}). Call a finite place $v$ of $E$ \emph{outside the level of $i$} if $v$ is split, not above $\ell_i$ and $v\notin S_i\cup Q_i$; for such $v$ and $x\in X_i$ the \emph{Hecke polynomial} is
+\[
+H_{i,x,v}(Y)=Y^{n_V}+\sum_{k=1}^{n_V}(-1)^k\,\mathrm N(v)^{k(k-1)/2}\,T_i(v,k)(x)\,Y^{n_V-k}\in\cO_i[Y],
+\]
+where $\mathrm N(v)=\abs{\cO_E/\fp_v}$. Let $i,i'$ be local indices with $j_i=j_{i'}$ and $w_i=w_{i'}$, and assume:
+\begin{enumerate}[label=(\textup{T\arabic*}),leftmargin=*]
+\item there is a ring isomorphism $\phi\colon\cO_i\to\cO_{i'}$ with $\iota_{i'}\circ\phi=\iota_i$;
+\item (\emph{separation}) if $i\ne i'$, then for every ring isomorphism $\phi$ as in \textup{(T1)}, every $x\in X_i$ and every $x'\in X_{i'}$ there are a place $v$ outside the levels of $i$ and of $i'$ and an integer $1\le k\le n_V$ such that $\phi\bigl(T_i(v,k)(x)\bigr)-T_{i'}(v,k)(x')\in\cO_{i'}^\times$;
+\end{enumerate}
+\begin{enumerate}[label=(\textup{P}),leftmargin=*]
+\item there are $x\in X_i$ and $x'\in X_{i'}$ such that for every place $v$ outside the levels of $i$ and of $i'$ there are $p_v\in\cO_i[Y]$ and $p'_v\in\cO_{i'}[Y]$ with $\iota_i(p_v)=\iota_{i'}(p'_v)$ (coefficientwise), $p_v\equiv H_{i,x,v}\bmod\mathfrak m_{\cO_i}$ and $p'_v\equiv H_{i',x',v}\bmod\mathfrak m_{\cO_{i'}}$.
+\end{enumerate}
+Then $i=i'$.
+
+Consequently, if \textup{(T1)} and \textup{(T2)} hold for all local indices $i,i'$ with $j_i=j_{i'}$ and $w_i=w_{i'}$ (they are the two clauses of the Hecke tie of $\mathsf P$ used here), and the local parameters of the automorphic record of $\mathsf P$ satisfy the three laws recalled in \cref{res:P11.S1.R12.ledger} (at every split place the local parameter of an automorphic parameter of a given type does not depend on the local index; the $\mu$-parts of two local indices with the same lift and the same place coincide; twisting local parameters by characters is additive, compatible with the shifts and with products of characters, and trivial for the trivial unramified character), then hypothesis \textup{(D)} of \cref{res:P11.S1.R12} holds for the sets $G(i)$ of \cref{res:P11.S1.R12.rem}, for every lift $j$ and every twisted place $w$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}LocSepTie.\allowbreak{}main, GlobalTheory.\allowbreak{}T.\allowbreak{}localization\_\allowbreak{}eq\_\allowbreak{}of\_\allowbreak{}heckeAgreement\_\allowbreak{}twistLaws, GlobalTheory.\allowbreak{}LocCoincide.\allowbreak{}main\_\allowbreak{}alt\_\allowbreak{}alt, Formalism.\allowbreak{}L2.\allowbreak{}HeckeTied, Formalism.\allowbreak{}BasicNotions.\allowbreak{}heckePol, Formalism.\allowbreak{}BasicNotions.\allowbreak{}SplitOut}\par}
+\begin{proof}
+\emph{First assertion.} Suppose $i\ne i'$. Let $\phi$ be as in (T1) and $x,x'$ as in (P), and let $v$, $k$ be given by (T2) for $\phi,x,x'$. For the polynomials $p_v,p'_v$ of (P), $\iota_{i'}(\phi(p_v))=\iota_i(p_v)=\iota_{i'}(p'_v)$, so $\phi(p_v)=p'_v$ because $\iota_{i'}$ is injective. Compare the coefficients of $Y^{n_V-k}$. The isomorphism $\phi$ of local rings maps $\mathfrak m_{\cO_i}$ onto $\mathfrak m_{\cO_{i'}}$, so it induces an isomorphism of the residue fields, and the two congruences of (P) give
+\[
+\epsilon\bigl(\phi(T_i(v,k)(x))-T_{i'}(v,k)(x')\bigr)\in\mathfrak m_{\cO_{i'}},\qquad\epsilon=(-1)^k\,\mathrm N(v)^{k(k-1)/2}.
+\]
+Since $v$ is not above $\ell_{i'}$, $\mathrm N(v)$ is a power of a prime different from $\ell_{i'}$, hence a unit of $\cO_{i'}$ (which is finite over $\Z_{\ell_{i'}}$; formalized as \LeanRef{GlobalTheory.\allowbreak{}PtLocalEig.\allowbreak{}normV\_\allowbreak{}unit}); so $\epsilon$ is a unit and $\phi(T_i(v,k)(x))-T_{i'}(v,k)(x')\in\mathfrak m_{\cO_{i'}}$, contradicting (T2).
+
+\emph{The automorphic record.} For the second assertion we recall the part of the automorphic record of $\mathsf P$ on which the sets $G(i)$ and the three laws depend. This record is one of the records attached to the local Hecke datum in (X6) of \cref{res:P3.S4.R01e}, where it is stated in full, partly through the notions of the present proof (\cref{res:P3.S4.R01e.ledger}); the data listed now, and the conditions (AR1)--(AR6) below, are among its defining data and conditions. For every finite place $v$ of $E$ the record gives a set $\mathrm{LP}_v$ of \emph{local parameters at $v$}, with a dimension $\dim L\in\N$ for $L\in\mathrm{LP}_v$, a zero parameter $0_v$, a sum $L\oplus L'$, a shift $L\langle s\rangle$ for $s\in\R$, a twist $L\otimes\chi$ for $\chi\in\mathrm{LP}_v$, a predicate ``unramified'', a finite multiset $\operatorname{Frob}(L)$ of complex numbers (the Frobenius eigenvalues of $L$) and, for every finite multiset $\mathcal F$ of complex numbers, a parameter $U_v(\mathcal F)\in\mathrm{LP}_v$. We write $\operatorname{ch}(L)=\prod_{\alpha\in\operatorname{Frob}(L)}(Y-\alpha)\in\C[Y]$ (product with multiplicities). For every $\mathsf a\in\N$ the record gives a set $\mathrm{CG}_{\mathsf a}$ of \emph{cuspidal data of rank $\mathsf a$}, with local parameters $\operatorname{loc}_v(c)\in\mathrm{LP}_v$ and twists $c^{\chi'}\in\mathrm{CG}_{\mathsf a}$ ($c\in\mathrm{CG}_{\mathsf a}$, $\chi'\in\mathrm{CG}_1$); a cuspidal datum $\eta_T^{-1}\in\mathrm{CG}_1$; for every local index $i$ a cuspidal datum $\mu^{\rm C}_i\in\mathrm{CG}_1$; and for every local index $i$, every type $\pi\in\Pi$ and every finite place $v$ a parameter $\operatorname{loc}_v(\pi;i)\in\mathrm{LP}_v$, the \emph{local parameter of type $\pi$ at $i$}. The conditions used below are, for every finite place $v$, all $L,L',L'',\chi\in\mathrm{LP}_v$, $c\in\mathrm{CG}_{\mathsf a}$ and $\chi'\in\mathrm{CG}_1$:
+\begin{enumerate}[label=(\textup{AR\arabic*}),leftmargin=*]
+\item $L\oplus L'=L'\oplus L$ and $(L\oplus L')\oplus L''=L\oplus(L'\oplus L'')$;
+\item $\dim0_v=0$, $0_v$ is unramified and $\operatorname{Frob}(0_v)$ is empty;
+\item if $L$ is unramified, then $\operatorname{Frob}(L)$ has $\dim L$ elements, counted with multiplicity, and $L=U_v(\operatorname{Frob}(L))$;
+\item if $\dim\chi=1$, then $\dim(L\otimes\chi)=\dim L$, and $L\otimes\chi$ is unramified whenever $L$ and $\chi$ are;
+\item $\dim\operatorname{loc}_v(c)=\mathsf a$ and $\operatorname{loc}_v(c^{\chi'})=\operatorname{loc}_v(c)\otimes\operatorname{loc}_v(\chi')$;
+\item $\operatorname{loc}_v(\eta_T^{-1})$ is unramified.
+\end{enumerate}
+A \emph{part} is a triple $p=(\mathsf a,c,\mathsf b)$ with $\mathsf a,\mathsf b\in\N$ and $c\in\mathrm{CG}_{\mathsf a}$; for $\chi'\in\mathrm{CG}_1$ its twist is $p^{\chi'}=(\mathsf a,c^{\chi'},\mathsf b)$, and finite lists $P$ of parts are twisted partwise, $P\mapsto P^{\chi'}$; $\mathbin{+\!\!+}$ denotes concatenation of lists. For $c\in\mathrm{CG}_{\mathsf a}$ and a finite list $\mathbf s$ of real numbers put $\operatorname{Sp}_v(c;\emptyset)=0_v$ and $\operatorname{Sp}_v(c;[s]\mathbin{+\!\!+}\mathbf s)=\operatorname{loc}_v(c)\langle s\rangle\oplus\operatorname{Sp}_v(c;\mathbf s)$. The local parameters of parts and of lists of parts are
+\begin{gather*}
+\operatorname{loc}_v(\mathsf a,c,\mathsf b)=\operatorname{Sp}_v\bigl(c;[\tfrac{\mathsf b-1}2,\tfrac{\mathsf b-1}2-1,\dots,\tfrac{\mathsf b-1}2-(\mathsf b-1)]\bigr),\\
+\operatorname{loc}_v(\emptyset)=0_v,\qquad\operatorname{loc}_v([p]\mathbin{+\!\!+}P)=\operatorname{loc}_v(p)\oplus\operatorname{loc}_v(P).
+\end{gather*}
+The \emph{$\mu$-part} of a local index $i$ is $\mu^\flat_i=(1,\mu^{\rm C}_i,t)$. With this notation the sets $G(i)$ of \cref{res:P11.S1.R12.rem} are as follows. An \emph{automorphic parameter of type $\pi$ at $i$} is a finite list $\Sigma$ of parts $(\mathsf a,c,\mathsf b)$ with $\mathsf a,\mathsf b\ge1$, $\sum_{(\mathsf a,c,\mathsf b)\in\Sigma}\mathsf a\mathsf b=r$, and $\operatorname{loc}_v(\Sigma)=\operatorname{loc}_v(\pi;i)$ at every split place $v$. A type $\pi$ is \emph{attached to $i$} if there are an automorphic parameter $\Sigma$ of type $\pi$ at $i$ and $x\in X_i$ such that for every place $v$ outside the level of $i$ there is $p\in\cO_i[Y]$ with
+\begin{gather*}
+\iota_i(p)=\operatorname{ch}\bigl(L_v(\Sigma,i)\langle\tfrac{1-n_V}2\rangle\bigr)\quad\text{and}\quad p\equiv H_{i,x,v}\bmod\mathfrak m_{\cO_i},\\
+\text{where}\quad L_v(\Sigma,i)=\operatorname{loc}_v\bigl((\Sigma\mathbin{+\!\!+}[\mu^\flat_i])^{\eta_T^{-1}}\bigr);
+\end{gather*}
+and $G(i)$ is the set of the good types attached to $i$. The three laws of the second assertion are, for all local indices $i,i'$, types $\pi$ and finite places $v$:
+\begin{itemize}[leftmargin=3.2em]
+\item[(Ind)] if $v$ is split, then $\operatorname{loc}_v(\pi;i)=\operatorname{loc}_v(\pi;i')$;
+\item[(Mu)] if $j_i=j_{i'}$ and $w_i=w_{i'}$, then $\mu^{\rm C}_i=\mu^{\rm C}_{i'}$, hence $\mu^\flat_i=\mu^\flat_{i'}$;
+\item[(Ch)] for $L,L',\chi\in\mathrm{LP}_v$ with $\dim\chi=1$ and $s\in\R$: $(L\oplus L')\otimes\chi=(L\otimes\chi)\oplus(L'\otimes\chi)$ and $L\langle s\rangle\otimes\chi=(L\otimes\chi)\langle s\rangle$.
+\end{itemize}
+(The character laws contain further identities, for shifts of $\chi$, for products of characters and for the trivial unramified character; they are not used.)
+
+\emph{Step 1: the zero parameter.} If $\chi\in\mathrm{LP}_v$ is unramified and $\dim\chi=1$, then $0_v\otimes\chi=0_v$. Indeed, by (AR2) and (AR4) the parameter $0_v\otimes\chi$ is unramified of dimension $\dim0_v=0$, so by (AR3) $\operatorname{Frob}(0_v\otimes\chi)$ is empty, that is, equal to $\operatorname{Frob}(0_v)$ (AR2); applying (AR3) to $0_v\otimes\chi$ and to $0_v$ gives $0_v\otimes\chi=U_v(\emptyset)=0_v$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}LocSepTie.\allowbreak{}lpChar\_\allowbreak{}zero\_\allowbreak{}unr}).
+
+\emph{Step 2: twisting a part.} Let $\chi'\in\mathrm{CG}_1$ with $0_v\otimes\chi_v=0_v$, where $\chi_v=\operatorname{loc}_v(\chi')$ has dimension $1$ by (AR5). For $c\in\mathrm{CG}_{\mathsf a}$ and every finite list $\mathbf s$ of real numbers, $\operatorname{Sp}_v(c^{\chi'};\mathbf s)=\operatorname{Sp}_v(c;\mathbf s)\otimes\chi_v$. We argue by induction on the length of $\mathbf s$. For the empty list both sides are $0_v$, by the assumption on $\chi'$. For $[s]\mathbin{+\!\!+}\mathbf s$,
+\begin{align*}
+\operatorname{Sp}_v(c^{\chi'};[s]\mathbin{+\!\!+}\mathbf s)&=\bigl(\operatorname{loc}_v(c)\otimes\chi_v\bigr)\langle s\rangle\oplus\bigl(\operatorname{Sp}_v(c;\mathbf s)\otimes\chi_v\bigr)\\
+&=\bigl(\operatorname{loc}_v(c)\langle s\rangle\otimes\chi_v\bigr)\oplus\bigl(\operatorname{Sp}_v(c;\mathbf s)\otimes\chi_v\bigr)\\
+&=\bigl(\operatorname{loc}_v(c)\langle s\rangle\oplus\operatorname{Sp}_v(c;\mathbf s)\bigr)\otimes\chi_v=\operatorname{Sp}_v(c;[s]\mathbin{+\!\!+}\mathbf s)\otimes\chi_v,
+\end{align*}
+by the definition of $\operatorname{Sp}_v$, (AR5) and the induction hypothesis, then the second and the first identity of (Ch). In particular $\operatorname{loc}_v(p^{\chi'})=\operatorname{loc}_v(p)\otimes\chi_v$ for every part $p$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}LocSepTie.\allowbreak{}spehLoc\_\allowbreak{}twist\_\allowbreak{}of\_\allowbreak{}laws}).
+
+\emph{Step 3: twisting a list.} With $\chi'$ as in Step~2, $\operatorname{loc}_v(P^{\chi'})=\operatorname{loc}_v(P)\otimes\chi_v$ for every finite list $P$ of parts. By induction on the length of $P$: for $P=\emptyset$ both sides are $0_v$; and $\operatorname{loc}_v(([p]\mathbin{+\!\!+}P)^{\chi'})=\operatorname{loc}_v(p^{\chi'})\oplus\operatorname{loc}_v(P^{\chi'})=(\operatorname{loc}_v(p)\otimes\chi_v)\oplus(\operatorname{loc}_v(P)\otimes\chi_v)=(\operatorname{loc}_v(p)\oplus\operatorname{loc}_v(P))\otimes\chi_v=\operatorname{loc}_v([p]\mathbin{+\!\!+}P)\otimes\chi_v$ by Step~2, the induction hypothesis and the first identity of (Ch) (formalized as \LeanRef{GlobalTheory.\allowbreak{}LocSepTie.\allowbreak{}isoLoc\_\allowbreak{}twist\_\allowbreak{}of\_\allowbreak{}laws}).
+
+\emph{Step 4: appending a part.} For every finite list $P$ of parts and every part $q$, $\operatorname{loc}_v(P\mathbin{+\!\!+}[q])=\operatorname{loc}_v(P)\oplus\operatorname{loc}_v(q)$. By induction on the length of $P$: $\operatorname{loc}_v([q])=\operatorname{loc}_v(q)\oplus0_v=0_v\oplus\operatorname{loc}_v(q)=\operatorname{loc}_v(\emptyset)\oplus\operatorname{loc}_v(q)$ by (AR1); and
+\begin{align*}
+\operatorname{loc}_v([p]\mathbin{+\!\!+}P\mathbin{+\!\!+}[q])&=\operatorname{loc}_v(p)\oplus\operatorname{loc}_v(P\mathbin{+\!\!+}[q])\\
+&=\operatorname{loc}_v(p)\oplus\bigl(\operatorname{loc}_v(P)\oplus\operatorname{loc}_v(q)\bigr)\\
+&=\bigl(\operatorname{loc}_v(p)\oplus\operatorname{loc}_v(P)\bigr)\oplus\operatorname{loc}_v(q)\\
+&=\operatorname{loc}_v([p]\mathbin{+\!\!+}P)\oplus\operatorname{loc}_v(q),
+\end{align*}
+by the definition, the induction hypothesis and (AR1). This step is formalized as \LeanRef{GlobalTheory.\allowbreak{}LocSepTie.\allowbreak{}isoLoc\_\allowbreak{}append\_\allowbreak{}one}.
+
+\emph{Step 5: the second assertion.} Let $j$ be a lift, $w$ a twisted place, $i,i'\in\operatorname{locs}(j,w)$ and $\pi\in G(i)\cap G(i')$; we show $i=i'$, which is (D). By (H2), $j_i=j=j_{i'}$ and $w_i=w=w_{i'}$, so (T1) and (T2) hold for $i,i'$ by hypothesis, and $\mu^\flat_i=\mu^\flat_{i'}$ by (Mu). Since $\pi$ is attached to $i$ and to $i'$, there are automorphic parameters $\Sigma$ of type $\pi$ at $i$ and $\Sigma'$ of type $\pi$ at $i'$, and $x\in X_i$, $x'\in X_{i'}$, as in the definition. Let $v$ be a place outside the levels of $i$ and of $i'$; it is split. The parameter $\chi_v=\operatorname{loc}_v(\eta_T^{-1})$ is unramified (AR6) of dimension $1$ (AR5), so $0_v\otimes\chi_v=0_v$ by Step~1, and Steps~3 and~4 apply with $\chi'=\eta_T^{-1}$. They give, with the defining property of $\Sigma$ at the split place $v$,
+\begin{align*}
+L_v(\Sigma,i)&=\operatorname{loc}_v(\Sigma\mathbin{+\!\!+}[\mu^\flat_i])\otimes\chi_v=\bigl(\operatorname{loc}_v(\Sigma)\oplus\operatorname{loc}_v(\mu^\flat_i)\bigr)\otimes\chi_v\\
+&=\bigl(\operatorname{loc}_v(\pi;i)\oplus\operatorname{loc}_v(\mu^\flat_i)\bigr)\otimes\chi_v,
+\end{align*}
+and in the same way $L_v(\Sigma',i')=\bigl(\operatorname{loc}_v(\pi;i')\oplus\operatorname{loc}_v(\mu^\flat_{i'})\bigr)\otimes\chi_v$. The two right-hand sides are equal by (Ind) and $\mu^\flat_i=\mu^\flat_{i'}$. Hence the polynomials $p_v\in\cO_i[Y]$ and $p'_v\in\cO_{i'}[Y]$ given at $v$ by the attachment of $\pi$ to $i$ (with $\Sigma$, $x$) and to $i'$ (with $\Sigma'$, $x'$) satisfy
+\[
+\iota_i(p_v)=\operatorname{ch}\bigl(L_v(\Sigma,i)\langle\tfrac{1-n_V}2\rangle\bigr)=\operatorname{ch}\bigl(L_v(\Sigma',i')\langle\tfrac{1-n_V}2\rangle\bigr)=\iota_{i'}(p'_v),
+\]
+with $p_v\equiv H_{i,x,v}\bmod\mathfrak m_{\cO_i}$ and $p'_v\equiv H_{i',x',v}\bmod\mathfrak m_{\cO_{i'}}$. This is (P) for $x,x'$, and the first assertion gives $i=i'$. Hence the sets $G(i)$, $i\in\operatorname{locs}(j,w)$, are pairwise disjoint. (Neither the goodness of $\pi$ nor the twistedness of $w$ was used.)
+\end{proof}
+
+\begin{remark}[Hypothesis (D) at the points that are built]\label{res:P11.S1.R12.ledger}\raggedright
+\Cref{res:P11.S1.R12.L1} gives hypothesis (D) of \cref{res:P11.S1.R12}, for the sets $G(i)$ of \cref{res:P11.S1.R12.rem}, at every point with a Hecke tie whose local parameters satisfy the laws below. Let $\pi$ be a good type attached to $i$ and to $i'$, with $j_i=j_{i'}$ and $w_i=w_{i'}$: by definition there are automorphic parameters $\Sigma,\Sigma'$ of the rows of type $\pi$ and $x\in X_i$, $x'\in X_{i'}$ such that, at every place $v$ outside the level, the characteristic polynomial $P_v$ (resp.\ $P'_v$) of the local parameter at $v$ of $\Sigma$ (resp.\ $\Sigma'$) extended by the $\mu$-part of $i$ (resp.\ $i'$) and twisted by the inverse of the twisting character is $\iota_i(p_v)$ (resp.\ $\iota_{i'}(p'_v)$) with $p_v\equiv H_{i,x,v}$ (resp.\ $p'_v\equiv H_{i',x',v}$). So (P) holds as soon as $P_v=P'_v$. For the points produced by the norm-choice construction of Part~XIV, three laws of the construction give this: the local parameters of $\Sigma$ and $\Sigma'$ at every split $v$ are those of the type $\pi$ and do not depend on the local index; the $\mu$-parts of two local indices with the same lift and the same place coincide; and twisting by a character is additive on local parameters and commutes with the shifts (the character laws of the twisting record). These laws are read off the fields of the construction (formalized as \LeanRef{GlobalTheory.\allowbreak{}LocCoincide.\allowbreak{}built\_\allowbreak{}laws\_\allowbreak{}alt}), and the computation of the twisted parameter from them is an induction on the list of parts (formalized as \LeanRef{GlobalTheory.\allowbreak{}LocSepTie.\allowbreak{}isoLoc\_\allowbreak{}twist\_\allowbreak{}of\_\allowbreak{}laws}). Conditions (T1) and (T2) are the two clauses of the Hecke tie of the point (same coefficient ring up to an isomorphism compatible with the complex embeddings, and separation of distinct local indices by a Hecke eigenvalue at a place outside the level). Hence at these points (D) holds whenever the Hecke tie does; this is the third Lean root on the \Lean line of \cref{res:P11.S1.R12.L1}, used to supply (D) in the Galois preconditions (\cref{res:P11.S5.R11.D1}).
+\end{remark}

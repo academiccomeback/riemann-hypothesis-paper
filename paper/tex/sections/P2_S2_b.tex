@@ -1,0 +1,395 @@
+% P2_S2_b.tex -- Part II, Section 2 (chunk 2 of 3): units P2.S2.R17 to P2.S2.R17k of blueprint/results_part2.jsonl, in file order.
+% Body only.
+
+% ---------------------------------------------------------------- R17
+\begin{theorem}[A small prime $\equiv1$ mod $M$ (Linnik-type)]\label{res:P2.S2.R17}\Origin{C}
+\begin{enumerate}[label=(\roman*)]
+\item There is a real number $A\ge1$ such that for every integer $M\ge2$ there is a prime $p$ with $p\equiv1\pmod M$ and $p\le M^{A}$.
+\item Let $A$ be as in \textup{(i)} and put $C_{\mathrm{Lin}}=A\bigl(1+2A+(2A+2)A\bigr)$, an absolute constant. For every integer $N\ge30$ there are three pairwise distinct primes $p,p',q_0$ with
+\[
+p\equiv p'\equiv1\pmod{15N},\qquad q_0\equiv1\pmod N,\qquad p,\,p',\,q_0\le N^{C_{\mathrm{Lin}}}.
+\]
+\end{enumerate}
+\end{theorem}
+\begingroup\raggedright
+\Lean{UpperTheory.T3.smallOne, UpperTheory.T3.SmallOne, UpperTheory.T3.exists\_three\_primes\_one\_mod\_le\_rpow, GlobalTheory.EX.SmallPrimeOne, GlobalTheory.Lin.primesRel\_holds, UpperTheory.T3.smallOne\_of, GlobalTheory.EX.smallPrimeOne\_of\_primesRel, GlobalTheory.T.primesInProgressions\_relativeError, GlobalTheory.Lin.LogFree.zero\_density, GlobalTheory.Lin.PsiRel.psiAP\_relative}
+\endgroup
+
+\begin{proof}
+(i) By Linnik's theorem (\cref{res:A.2.8}) there are absolute constants $c'>0$ and $L'>0$ such that for all coprime integers $a',q'\ge1$ the least prime $\equiv a'\pmod{q'}$ is at most $c'q'^{L'}$. Put $e'=\max(0,\log_2c')$ and $A=\max(1,L'+e')$. For $M\ge2$ the least prime $p\equiv1\pmod M$ satisfies $p\le c'M^{L'}\le2^{e'}M^{L'}\le M^{e'}M^{L'}\le M^{A}$.
+
+(ii) Let $N\ge30$. Since $15<N$ we have $15N\le N^2$, so (i) with $M=15N$ gives a prime $p\equiv1\pmod{15N}$ with $p\le N^{2A}$. The modulus $15Np\ge2$ satisfies $15Np\le N^{2}N^{2A}$, so (i) gives a prime $p'\equiv1\pmod{15Np}$ with $p'\le N^{(2A+2)A}$. The modulus $Npp'\ge2$ satisfies $Npp'\le N^{1+2A+(2A+2)A}$, so (i) gives a prime $q_0\equiv1\pmod{Npp'}$ with $q_0\le N^{C_{\mathrm{Lin}}}$. Then $p'\equiv1\pmod{15N}$, $q_0\equiv1\pmod N$, and $p'\equiv1\pmod p$, $q_0\equiv1\pmod p$, $q_0\equiv1\pmod{p'}$. If $p'=p$, then $p\mid p'$ and $p'\equiv1\pmod p$ give $p\mid1$, which is absurd; in the same way $q_0\ne p$ and $q_0\ne p'$. Finally $A\ge1$ gives $2A\le(2A+2)A\le C_{\mathrm{Lin}}$, and $N\ge1$, so $p,p'\le N^{C_{\mathrm{Lin}}}$.
+\end{proof}
+
+\noindent\emph{The route of the formalization.} The formalization does not quote (i): it deduces (i) from a prime number theorem for arithmetic progressions with relative error. With absolute constants $0<c_E\le\frac18$ and $c_S,c_X,c_R>0$, this theorem states, for every modulus $M\ge3$: there is at most one exceptional pair $(\chi_1,\beta_1)$, that is, a real character $\chi_1$ mod $M$ and a zero $\beta_1\in(1-c_E/\log M,1)$ of $L(s,\chi_1^*)$, where $\chi_1^*$ is the primitive character inducing $\chi_1$; such a pair satisfies $1-\beta_1\ge c_S/(M^2\log M)$; and for every integer $b'\ge1$ prime to $M$ and every real $X\ge M^{c_X}$, $\varphi(M)\,\#\{p\le X:p\equiv b'\ (M)\}$ is approximated by $\mathrm{Li}(X)-\chi_1(b')\mathrm{Li}(X^{\beta_1})$ (by $\mathrm{Li}(X)$ if there is no exceptional pair), $\mathrm{Li}(X)=\int_2^X dy/\log y$, with relative error $\ll e^{-c_R\log X/\log M}+e^{-\sqrt{c_R\log X}}$. It holds for every modulus $M\ge3$, not only for $8\mid M$, and for every $X\ge M^{c_X}$; this range of $X$ contains that of \cref{res:P2.S2.R15} for every $M$ with $C_0\log(\log M+2)\ge c_X$, where $C_0$ is the constant of \cref{res:P2.S2.R15}. From it the formalization obtains a lower bound for the number of primes $\equiv1\pmod M$ in $(Y,2Y]$ at $Y=(4M)^{K'}$, for a fixed large square $K'$, hence (i) with $A=3K'+1$ (and $p=3$ for $M=2$). The paper uses (i) only in the form cited, and the deduction is not reproduced.
+
+\medskip\noindent\emph{Abstract $L$-families.} The next units prove, for an axiomatic family of Dirichlet series, the analytic facts needed for primes in short intervals (\cref{res:P2.S2.R20}): continuation to $\re s>\frac12$, a local formula for the logarithmic derivative, a zero-free region of de la Vall\'ee Poussin type, at most one exceptional real zero, and a polynomial lower bound for its distance to $1$. No functional equation or Euler product of the functions $F_\chi$ and no class number formula is used.
+
+% ---------------------------------------------------------------- R17a
+\begin{definition}[$L$-families and their $L$-functions]\label{res:P2.S2.R17a}\Origin{F}
+\emph{Characters.} Let $\mathcal G$ be a finite abelian group, written additively with neutral element $0$. A \emph{character} of $\mathcal G$ is a homomorphism $\chi\colon\mathcal G\to\C^\times$; then $\abs{\chi(g)}=1$ for all $g$. We write $\chi=1$ for the trivial character, $\delta_\chi=1$ if $\chi=1$ and $\delta_\chi=0$ otherwise; $\chi$ is \emph{real} if $\chi^2=1$, that is, $\chi(g)\in\{1,-1\}$ for all $g$. We use the orthogonality relation $\sum_{g\in\mathcal G}\chi(g)=\abs{\mathcal G}\,\delta_\chi$.
+
+\emph{$L$-families.} An \emph{$L$-family} is a tuple $\mathcal F=(\mathcal G,B,\kappa,\alpha,\lambda)$ consisting of a finite abelian group $\mathcal G$, real numbers $B$ and $\kappa$, and functions $\alpha,\lambda\colon\mathcal G\times\Z_{\ge0}\to\R$, such that:
+\begin{enumerate}[label=(F\arabic*),leftmargin=*]
+\item $B\ge4$, $\abs{\mathcal G}\le B$ and $\frac1B\le\kappa\le4$;
+\item $\alpha(g,n)\ge0$ for all $g,n$; $\alpha(g,0)=0$ for all $g$; $\alpha(0,1)=1$; $\alpha(g,1)=0$ for $g\ne0$;
+\item $\bigl|\sum_{1\le n\le y}\alpha(g,n)-\kappa y\bigr|\le10\sqrt y$ for all $g\in\mathcal G$ and all real $y\ge1$;
+\item $\bigl|\sum_{n\ge0}\alpha(g,n)e^{-tn}-\kappa/t\bigr|\le B^{10}\,t$ for all $g\in\mathcal G$ and all real $0<t\le1$;
+\item $\lambda(g,n)\ge0$ for all $g,n$, and $\sum_{g\in\mathcal G}\lambda(g,n)\le2\vM(n)$ for all $n\ge0$, where $\vM(0)=0$;
+\item $\alpha(g,n)\log n=\sum_{g'\in\mathcal G}\sum_{n_1n_2=n}\lambda(g',n_1)\,\alpha(g-g',n_2)$ for all $g\in\mathcal G$ and $n\ge1$, the inner sum running over the ordered pairs of positive integers with product $n$;
+\item for every real character $\chi$ of $\mathcal G$ and every $n\ge1$, with $\alpha_1(n)=\sum_g\alpha(g,n)$ and $\alpha_\chi(n)=\sum_g\chi(g)\alpha(g,n)$:
+\[
+\sum_{n_1n_2=n}\alpha_1(n_1)\,\alpha_\chi(n_2)\ \ge\ 0\qquad\text{and}\qquad\alpha_1(n)\ \le\sum_{n_1n_2=n^2}\alpha_1(n_1)\,\alpha_\chi(n_2).
+\]
+\end{enumerate}
+The series in (F4) converges, since for $n\ge1$, by (F2), (F3) with $y=n$, and (F1),
+\begin{equation}\label{eq:R17a-14n}
+0\le\alpha(g,n)\le\sum_{1\le n'\le n}\alpha(g,n')\le\kappa n+10\sqrt n\le14n .
+\end{equation}
+
+\emph{Associated objects.} For a character $\chi$ of $\mathcal G$ put
+\begin{gather*}
+\alpha_\chi(n)=\sum_{g}\chi(g)\alpha(g,n),\qquad\lambda_\chi(n)=\sum_{g}\chi(g)\lambda(g,n),\qquad r_\chi=\delta_\chi\,\kappa\,\abs{\mathcal G},\\
+\psi(y,\chi)=\sum_{1\le n\le y}\lambda_\chi(n)\ \ (y\ge0),\qquad D_\chi(s)=\sum_{n\ge1}\lambda_\chi(n)\,n^{-s}\ \ (\re s>1),\\
+\ell(t)=\log\bigl(B(\abs t+2)\bigr)\ \ (t\in\R).
+\end{gather*}
+Since $B(\abs t+2)\ge8>e^2$, $\ell(t)>2$. The series $D_\chi(s)$ converges absolutely for $\re s>1$: by $\abs{\chi(g)}=1$ and (F5),
+\begin{equation}\label{eq:R17a-lam}
+\abs{\lambda_\chi(n)}\le\sum_{g}\lambda(g,n)\le2\vM(n)\le2\log n\qquad(n\ge1),
+\end{equation}
+and $\sum_{n\ge1}(\log n)\,n^{-\sigma}<\infty$ for $\sigma>1$. In particular $\lambda_\chi(1)=0$. By orthogonality $r_\chi=\sum_g\chi(g)\kappa$, so (F3) gives, for real $y\ge1$,
+\begin{equation}\label{eq:R17a-count}
+\Bigl|\sum_{1\le n\le y}\alpha_\chi(n)-r_\chi y\Bigr|=\Bigl|\sum_g\chi(g)\Bigl(\sum_{1\le n\le y}\alpha(g,n)-\kappa y\Bigr)\Bigr|\le10\abs{\mathcal G}\sqrt y\le10B\sqrt y .
+\end{equation}
+Hence for $\re s>\frac12$ the integral
+\[
+\mathcal I_\chi(s)=\int_1^\infty\Bigl(\sum_{1\le n\le y}\alpha_\chi(n)-r_\chi\,y\Bigr)y^{-s-1}\,dy
+\]
+converges absolutely (its integrand is bounded by $10B\,y^{-\re s-1/2}$), and for $\re s>\frac12$ we define
+\[
+F_\chi(s)=r_\chi\,s+(s-1)\,s\,\mathcal I_\chi(s)\ \ (\chi=1),\qquad F_\chi(s)=s\,\mathcal I_\chi(s)\ \ (\chi\ne1).
+\]
+The functions $\mathcal I_\chi$ and $F_\chi$ are defined on $\re s>\frac12$ only.
+
+\emph{Exceptional sets.} Let $0<c_0\le1$. A finite set $Z\subset\R$ is an \emph{exceptional set of $\chi$ with constant $c_0$} if $\abs Z\le1$; every $\beta\in Z$ satisfies $1-c_0/\ell(0)\le\beta<1$, $F_\chi(\beta)=0$ and $F_\chi'(\beta)\ne0$; and every $s\in\C$ with $\re s\ge1-c_0/\ell(\im s)$ and $F_\chi(s)=0$ is real and belongs to $Z$. Since $\ell>2$ and $c_0\le1$, the region $\re s\ge1-c_0/\ell(\im s)$ lies in $\re s>\frac12$, where $F_\chi$ is defined.
+\end{definition}
+\begingroup\raggedright
+\Lean{GlobalTheory.Hk.LFam, GlobalTheory.Hk.LFam.aChi, GlobalTheory.Hk.LFam.lamChi, GlobalTheory.Hk.LFam.res, GlobalTheory.Hk.LFam.mel, GlobalTheory.Hk.LFam.F, GlobalTheory.Hk.LFam.psi, GlobalTheory.Hk.LFam.ell, GlobalTheory.Hk.LFam.ExcZ, GlobalTheory.Hk.LFam.two\_lt\_ell, GlobalTheory.Hk.LFam.half\_lt\_re\_of\_region}
+\endgroup
+
+\noindent In the units \cref{res:P2.S2.R17b} to \cref{res:P2.S2.R17k}, the axiom (F6) is used only through \cref{res:P2.S2.R17c}, the axiom (F4) only through \cref{res:P2.S2.R17i}, and of (F7) only the first inequality is used, in \cref{res:P2.S2.R17j}.
+
+% ---------------------------------------------------------------- R17b
+\begin{lemma}[Continuation and growth of $F_\chi$]\label{res:P2.S2.R17b}\Origin{F}
+Let $\mathcal F=(\mathcal G,B,\kappa,\alpha,\lambda)$ be an $L$-family \textup{(\cref{res:P2.S2.R17a})} and $\chi$ a character of $\mathcal G$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item $F_\chi$ is holomorphic on $\{\re s>\frac12\}$;
+\item for $\re s>1$ the series $\sum_{n\ge1}\alpha_\chi(n)n^{-s}$ converges absolutely and $F_\chi(s)=(s-1)^{\delta_\chi}\sum_{n\ge1}\alpha_\chi(n)n^{-s}$;
+\item $\abs{F_\chi(s)}\le300\,B\,(\abs s+1)^2$ for $\re s\ge\frac{11}{20}$;
+\item if $\chi$ is real, then $F_\chi(\bar s)=\overline{F_\chi(s)}$ for $\re s>\frac12$.
+\end{enumerate}
+\end{lemma}
+\begingroup\raggedright
+\Lean{GlobalTheory.Hk.RayCont.continuation\_growth, GlobalTheory.T.rayClassLFunctionFamily\_continuation\_growth}
+\endgroup
+
+\begin{proof}
+For $y\ge1$ put $A_\chi(y)=\sum_{1\le n\le y}\alpha_\chi(n)$ and $R_\chi(y)=A_\chi(y)-r_\chi y$; by \eqref{eq:R17a-count}, $\abs{R_\chi(y)}\le10B\sqrt y$, and $R_\chi$ is piecewise continuous.
+
+(i) Let $\sigma_0>\frac12$. For $\re s\ge\sigma_0$ and $y>1$ the integrand of $\mathcal I_\chi(s)$ is bounded by $10By^{-\sigma_0-1/2}$, which is integrable on $(1,\infty)$, and it is an entire function of $s$ for fixed $y$. By the theorem on holomorphy of integrals depending on a parameter (continuity by dominated convergence, holomorphy by the theorems of Fubini and Morera), $\mathcal I_\chi$ is holomorphic on $\re s>\sigma_0$. As $\sigma_0>\frac12$ is arbitrary, $\mathcal I_\chi$ and hence $F_\chi$ are holomorphic on $\re s>\frac12$.
+
+(ii) By $\abs{\chi(g)}=1$, (F2), (F3) and (F1), for $y\ge1$
+\[
+\bar A(y):=\sum_{1\le n\le y}\abs{\alpha_\chi(n)}\le\sum_g\sum_{1\le n\le y}\alpha(g,n)\le\abs{\mathcal G}(\kappa y+10\sqrt y)\le14\abs{\mathcal G}\,y .
+\]
+Let $\sigma=\re s>1$. For $Y\ge1$ partial summation gives
+\[
+\sum_{1\le n\le Y}\abs{\alpha_\chi(n)}n^{-\sigma}=\bar A(Y)Y^{-\sigma}+\sigma\int_1^Y\bar A(y)y^{-\sigma-1}dy\le14\abs{\mathcal G}\Bigl(1+\frac{\sigma}{\sigma-1}\Bigr),
+\]
+so the series converges absolutely. Partial summation also gives
+\[
+\sum_{1\le n\le Y}\alpha_\chi(n)n^{-s}=A_\chi(Y)Y^{-s}+s\int_1^YA_\chi(y)y^{-s-1}dy ;
+\]
+as $Y\to\infty$, $\abs{A_\chi(Y)Y^{-s}}\le14\abs{\mathcal G}Y^{1-\sigma}\to0$ and the integral converges absolutely, whence
+\[
+\sum_{n\ge1}\alpha_\chi(n)n^{-s}=s\int_1^\infty\bigl(R_\chi(y)+r_\chi y\bigr)y^{-s-1}dy=s\,\mathcal I_\chi(s)+\frac{s\,r_\chi}{s-1}.
+\]
+If $\chi\ne1$, then $r_\chi=0$ and the right side is $s\,\mathcal I_\chi(s)=F_\chi(s)$. If $\chi=1$, multiplying by $s-1$ gives $(s-1)s\,\mathcal I_1(s)+r_1s=F_1(s)$.
+
+(iii) Let $\sigma=\re s\ge\frac{11}{20}$. Then $\abs{\mathcal I_\chi(s)}\le10B\int_1^\infty y^{-\sigma-1/2}dy=10B/(\sigma-\frac12)\le200B$, and $\abs{r_\chi}\le\kappa\abs{\mathcal G}\le4B$ by (F1). If $\chi\ne1$, $\abs{F_\chi(s)}\le200B\abs s$. If $\chi=1$, $\abs{F_1(s)}\le4B\abs s+200B\abs s\abs{s-1}\le204B(\abs s+1)^2$. Both are at most $300B(\abs s+1)^2$.
+
+(iv) If $\chi$ is real, then $\chi(g)=\pm1$, so $\alpha_\chi(n)$ and $r_\chi$ are real and $R_\chi$ is real-valued. Since $\overline{y^{-s-1}}=y^{-\bar s-1}$ for $y>0$, $\mathcal I_\chi(\bar s)=\overline{\mathcal I_\chi(s)}$; as $F_\chi(s)$ is a polynomial with real coefficients in $s$, $r_\chi$ and $\mathcal I_\chi(s)$, $F_\chi(\bar s)=\overline{F_\chi(s)}$.
+\end{proof}
+
+% ---------------------------------------------------------------- R17c
+\begin{lemma}[The logarithmic derivative of $F_\chi$ to the right of $1$]\label{res:P2.S2.R17c}\Origin{F}
+Let $\mathcal F$ be an $L$-family \textup{(\cref{res:P2.S2.R17a})} and $\chi$ a character of $\mathcal G$. For every $s$ with $\sigma=\re s>1$:
+\begin{enumerate}[label=(\roman*)]
+\item $D_\chi(s)=\sum_{n\ge1}\lambda_\chi(n)n^{-s}$ converges absolutely;
+\item $\bigl|\sum_{n\ge1}\alpha_\chi(n)n^{-s}\bigr|\ge\bigl(\frac{\sigma-1}{\sigma}\bigr)^{2}$;
+\item $F_\chi(s)\ne0$;
+\item $-\dfrac{F_\chi'(s)}{F_\chi(s)}+\dfrac{\delta_\chi}{s-1}=D_\chi(s)$.
+\end{enumerate}
+\end{lemma}
+\begingroup\raggedright
+\Lean{GlobalTheory.Hk.LogDeriv.logDeriv\_F, GlobalTheory.T.rayClassFamily\_logDeriv\_re\_gt\_one, GlobalTheory.Hk.LogDeriv.norm\_ge\_of\_conv}
+\endgroup
+
+\begin{proof}
+Write $\mathcal L_\chi(s)=\sum_{n\ge1}\alpha_\chi(n)n^{-s}$ for $\re s>1$; by \cref{res:P2.S2.R17b}(ii) it converges absolutely and $F_\chi(s)=(s-1)^{\delta_\chi}\mathcal L_\chi(s)$. Any Dirichlet series $\sum_{n\ge1}c_nn^{-s}$ converging absolutely on $\re s>1$ converges uniformly on every half-plane $\re s\ge\sigma_0>1$ (since $\abs{c_nn^{-s}}\le\abs{c_n}n^{-\sigma_0}$), hence uniformly on every compact subset of $\{\re s>1\}$; by Weierstrass's theorem (\cref{res:A.1.6}~(j)), its sum is holomorphic on $\re s>1$ and may be differentiated termwise. Moreover, by absolute convergence, multiplying two such series term by term and grouping terms with $n_1n_2=n$ gives the Dirichlet series of the Dirichlet convolution of their coefficients.
+
+(i) This was shown in \cref{res:P2.S2.R17a}, together with the bound \eqref{eq:R17a-lam}, $\abs{\lambda_\chi(n)}\le2\vM(n)$, and $\lambda_\chi(1)=0$. Moreover $\alpha_\chi(1)=\chi(0)\alpha(0,1)=1$ by (F2).
+
+\emph{The twisted identity.} Multiplying (F6) by $\chi(g)$, summing over $g$ and writing $g=g'+h$, $\chi(g)=\chi(g')\chi(h)$, we obtain for $n\ge1$
+\begin{equation}\label{eq:R17c-conv}
+\begin{split}
+\alpha_\chi(n)\log n&=\sum_{n_1n_2=n}\Bigl(\sum_{g'}\chi(g')\lambda(g',n_1)\Bigr)\Bigl(\sum_{h}\chi(h)\alpha(h,n_2)\Bigr)\\
+&=\sum_{n_1n_2=n}\lambda_\chi(n_1)\,\alpha_\chi(n_2).
+\end{split}
+\end{equation}
+
+\emph{An exponential formula.} By termwise differentiation and \eqref{eq:R17c-conv}, on $\re s>1$
+\[
+\mathcal L_\chi'(s)=-\sum_{n\ge1}\alpha_\chi(n)(\log n)\,n^{-s}=-D_\chi(s)\,\mathcal L_\chi(s).
+\]
+Let $H_\chi(s)=\sum_{n\ge2}\lambda_\chi(n)(\log n)^{-1}n^{-s}$; it converges absolutely on $\re s>1$, since its coefficients are bounded by $2\vM(n)/\log2$, and $H_\chi'=-D_\chi$ because $\lambda_\chi(1)=0$. Hence $(\mathcal L_\chi e^{-H_\chi})'=0$ on the connected half-plane $\re s>1$, so $\mathcal L_\chi e^{-H_\chi}$ is constant there. For real $\sigma\to+\infty$ we have $\mathcal L_\chi(\sigma)\to\alpha_\chi(1)=1$ and $H_\chi(\sigma)\to0$, because a series $\sum_{n\ge2}c_nn^{-\sigma}$ with $\sum_{n\ge2}\abs{c_n}n^{-2}<\infty$ is bounded by $2^{2-\sigma}\sum_{n\ge2}\abs{c_n}n^{-2}$ for $\sigma\ge2$. Therefore $\mathcal L_\chi=\exp(H_\chi)$ on $\re s>1$. For real $\sigma>1$, expanding the finite products $\prod_{p\le X}(1-p^{-\sigma})^{-1}=\prod_{p\le X}\sum_{k\ge0}p^{-k\sigma}=\sum_{p\mid n\Rightarrow p\le X}n^{-\sigma}$ by unique factorisation and letting $X\to\infty$ gives the Euler product $\zeta(\sigma)=\prod_p(1-p^{-\sigma})^{-1}$ (cf.\ \cref{res:A.1.2}); taking logarithms and using $-\log(1-y)=\sum_{k\ge1}y^k/k$ for $0\le y<1$ yields $\log\zeta(\sigma)=\sum_p\sum_{k\ge1}p^{-k\sigma}/k=\sum_{n\ge2}\vM(n)(\log n)^{-1}n^{-\sigma}$, since $\vM(p^k)/\log p^k=1/k$ and $\vM(n)=0$ unless $n$ is a prime power; moreover $\zeta(\sigma)\le1+\int_1^\infty y^{-\sigma}dy=\frac{\sigma}{\sigma-1}$.
+
+(ii) By $\abs{\lambda_\chi(n)}\le2\vM(n)$, $\abs{H_\chi(s)}\le2\sum_{n\ge2}\vM(n)(\log n)^{-1}n^{-\sigma}=2\log\zeta(\sigma)$. Hence $\abs{\mathcal L_\chi(s)}=e^{\re H_\chi(s)}\ge\zeta(\sigma)^{-2}\ge\bigl(\frac{\sigma-1}{\sigma}\bigr)^2$.
+
+(iii) $s\ne1$ and $\mathcal L_\chi(s)\ne0$ by (ii), so $F_\chi(s)=(s-1)^{\delta_\chi}\mathcal L_\chi(s)\ne0$.
+
+(iv) On the open half-plane $\re s>1$, $F_\chi=(s-1)^{\delta_\chi}\mathcal L_\chi$, so $F_\chi'/F_\chi=\delta_\chi/(s-1)+\mathcal L_\chi'/\mathcal L_\chi=\delta_\chi/(s-1)-D_\chi$.
+\end{proof}
+
+% ---------------------------------------------------------------- R17d
+\begin{lemma}[Positivity of the Dirichlet series $D_\chi$]\label{res:P2.S2.R17d}\Origin{F}
+Let $\mathcal F$ be an $L$-family \textup{(\cref{res:P2.S2.R17a})}, $\chi,\chi'$ characters of $\mathcal G$, $\sigma>1$ and $t\in\R$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item $3\re D_1(\sigma)+4\re D_\chi(\sigma+it)+\re D_{\chi^2}(\sigma+2it)\ge0$;
+\item $\re D_1(\sigma)\ge0$;
+\item if $\chi$ and $\chi'$ are real, then $\re D_1(\sigma)+\re D_\chi(\sigma)\ge0$ and $\re D_1(\sigma)+\re D_\chi(\sigma)+\re D_{\chi'}(\sigma)+\re D_{\chi\chi'}(\sigma)\ge0$.
+\end{enumerate}
+\end{lemma}
+\begingroup\raggedright
+\Lean{GlobalTheory.Hk.LFamPos.positivity, GlobalTheory.T.rayClassLFunctionFamily\_logDeriv\_positivity}
+\endgroup
+
+\begin{proof}
+For a character $\chi''$ and $t'\in\R$, the double series $D_{\chi''}(\sigma+it')=\sum_{n\ge1}\sum_g\lambda(g,n)n^{-\sigma}\chi''(g)n^{-it'}$ converges absolutely by (F5), so $\re D_{\chi''}(\sigma+it')=\sum_{n,g}\lambda(g,n)n^{-\sigma}\re\bigl(\chi''(g)n^{-it'}\bigr)$, and all weights $\lambda(g,n)n^{-\sigma}$ are $\ge0$. (i) With $z=\chi(g)n^{-it}$ we have $\abs z=1$ and $\chi^2(g)n^{-2it}=z^2$, so the left side is $\sum_{n,g}\lambda(g,n)n^{-\sigma}(3+4\re z+\re z^2)$; for $z=e^{i\theta}$, $3+4\cos\theta+\cos2\theta=2(1+\cos\theta)^2\ge0$. (ii) The terms are $\lambda(g,n)n^{-\sigma}\ge0$. (iii) For real characters $\chi(g),\chi'(g)\in\{\pm1\}$, so the terms are $\lambda(g,n)n^{-\sigma}(1+\chi(g))\ge0$ and $\lambda(g,n)n^{-\sigma}(1+\chi(g))(1+\chi'(g))\ge0$, and $(1+\chi(g))(1+\chi'(g))=1+\chi(g)+\chi'(g)+(\chi\chi')(g)$.
+\end{proof}
+
+% ---------------------------------------------------------------- R17e
+\begin{lemma}[Zeros and the logarithmic derivative on a disc]\label{res:P2.S2.R17e}\Origin{F}
+Let $0<\rho_1<\rho_2<1$ and put
+\[
+c_\rho=\log\frac1{\rho_2},\qquad c'_\rho=\log\frac1{1-\rho_2},\qquad C(\rho_1,\rho_2)=\frac1{c_\rho}+\frac{8\rho_2}{(\rho_2-\rho_1)^2}\Bigl(1+\frac{c'_\rho}{c_\rho}\Bigr).
+\]
+Let $\phi$ be holomorphic on an open neighbourhood of the closed unit disc, with $\phi(0)\ne0$, and let $M_\phi$ be a real number with $\abs{\phi(z)}\le M_\phi$ for $\abs z\le1$; put $L_\phi=\log(M_\phi/\abs{\phi(0)})$, which is $\ge0$. Let $\mathcal Z=\{w\in\C:\abs w\le\rho_2,\ \phi(w)=0\}$. Then $\mathcal Z$ is finite, each $w\in\mathcal Z$ is a zero of $\phi$ of finite order $\operatorname{ord}_w\phi\ge1$,
+\[
+\sum_{w\in\mathcal Z}\operatorname{ord}_w\phi\ \le\ C(\rho_1,\rho_2)\,(1+L_\phi),
+\]
+and for every $z$ with $\abs z\le\rho_1$ and $\phi(z)\ne0$:
+\[
+\Bigl|\frac{\phi'(z)}{\phi(z)}-\sum_{w\in\mathcal Z}\frac{\operatorname{ord}_w\phi}{z-w}\Bigr|\ \le\ C(\rho_1,\rho_2)\,(1+L_\phi).
+\]
+\end{lemma}
+\begingroup\raggedright
+\Lean{GlobalTheory.LogDerivZeros.main}
+\endgroup
+
+\begin{proof}
+\emph{Step 1: the logarithmic derivative of a zero-free function.} Let $0<r'<R'$, $H>0$, and let $\phi_1$ be holomorphic and zero-free on the open disc $\abs z<R'$ with $\abs{\phi_1(z)}\le\abs{\phi_1(0)}e^H$ there. We show $\abs{\phi_1'(z)/\phi_1(z)}\le8R'H/(R'-r')^2$ for $\abs z\le r'$. The disc is convex, so $\phi_1'/\phi_1$ has a holomorphic primitive $h$ with $h(0)=0$; then $(\phi_1e^{-h})'=0$, so $\phi_1=\phi_1(0)e^{h}$ and $\re h(u)=\log\abs{\phi_1(u)/\phi_1(0)}\le H$. For any $R''\in(0,R')$ we obtain $\abs{h(u)}\le2H\abs u/(R''-\abs u)$ on $\abs u<R''$ (the Borel--Carath\'eodory theorem; Titchmarsh, \emph{The Theory of Functions}, 2nd ed., \S5.5): indeed $g(u)=h(u)/(2H-h(u))$ is holomorphic on $\abs u<R'$ (as $\re(2H-h(u))\ge H>0$), vanishes at $0$, and satisfies $\abs{g(u)}\le1$ because $\abs{2H-h(u)}^2-\abs{h(u)}^2=4H(H-\re h(u))\ge0$; thus $g(u)/u$ extends holomorphically across $0$ (\cref{res:A.1.6}~(i)) and has modulus $\le1/R''$ on $\abs u=R''$, hence $\abs{g(u)}\le\abs u/R''$ for $\abs u\le R''$ by the maximum principle, and solving $h(u)=2Hg(u)/(1+g(u))$ gives $\abs{h(u)}\le2H\abs{g(u)}/(1-\abs{g(u)})\le2H\abs u/(R''-\abs u)$ for $\abs u<R''$. Letting $R''\to R'$ gives $\abs{h(u)}\le2H\abs u/(R'-\abs u)$ for $\abs u<R'$. If $\abs z\le r'$ and $\abs{u-z}\le(R'-r')/2$, then $\abs u\le(R'+r')/2<R'$, so $h$ is holomorphic on a neighbourhood of this closed disc and satisfies $\abs{h(u)}\le2HR'/((R'-r')/2)$ on its boundary; Cauchy's estimate (\cref{res:A.1.6}~(k)) then gives $\abs{h'(z)}\le2HR'/((R'-r')/2)^2=8R'H/(R'-r')^2$, and $h'=\phi_1'/\phi_1$.
+
+\emph{Step 2: factorisation.} As $\phi$ is holomorphic on an open set containing the compact closed unit disc, it is holomorphic on a disc $D=\{\abs z<1+\eta\}$ for some $\eta>0$. The disc $D$ is connected and $\phi(0)\ne0$, so $\phi$ is not identically zero on $D$, and by the identity theorem (\cref{res:A.1.6}~(h)) its zeros in $D$ have no accumulation point in $D$ and each of them has finite order. Hence $\mathcal Z$, a set of zeros of $\phi$ contained in the compact disc $\abs z\le\rho_2$, which lies in $D$, is finite: an infinite subset of this disc would have an accumulation point in it (Bolzano--Weierstrass). Write $N_{\mathcal Z}=\sum_{w\in\mathcal Z}\operatorname{ord}_w\phi$ and $\phi(z)=\prod_{w\in\mathcal Z}(z-w)^{\operatorname{ord}_w\phi}\phi_1(z)$, with $\phi_1$ holomorphic on $D$ and $\phi_1(w)\ne0$ for $w\in\mathcal Z$ (divide successively by $(z-w)^{\operatorname{ord}_w\phi}$ using \cref{res:A.1.6}~(h)). A zero of $\phi_1$ with $\abs z\le\rho_2$ would be a zero of $\phi$, hence in $\mathcal Z$; so $\phi_1$ has no zero in $\abs z\le\rho_2$.
+
+\emph{Step 3: $\abs{\phi_1(0)}\le M_\phi$.} Let $\phi_2(z)=\prod_{w\in\mathcal Z}(1-\bar wz)^{\operatorname{ord}_w\phi}\phi_1(z)$, holomorphic on $D$. For $\abs z=1$, $1-\bar wz=\overline{(z-w)}\,z$, so $\abs{1-\bar wz}=\abs{z-w}$ and $\abs{\phi_2(z)}=\abs{\phi(z)}\le M_\phi$. By the maximum principle $\abs{\phi_1(0)}=\abs{\phi_2(0)}\le M_\phi$.
+
+\emph{Step 4: the zero count.} $\abs{\phi(0)}=\prod_{w}\abs w^{\operatorname{ord}_w\phi}\abs{\phi_1(0)}\le\rho_2^{N_{\mathcal Z}}M_\phi$, so $N_{\mathcal Z}c_\rho\le L_\phi$, that is $N_{\mathcal Z}\le L_\phi/c_\rho\le C(\rho_1,\rho_2)(1+L_\phi)$. Also $\abs{\phi(0)}\le\abs{\phi_1(0)}$, since $\rho_2^{N_{\mathcal Z}}\le1$.
+
+\emph{Step 5: growth of $\phi_1$.} For $\abs u=1$ and $w\in\mathcal Z$, $\abs{u-w}\ge1-\rho_2$, so $\abs{\phi_1(u)}\le M_\phi(1-\rho_2)^{-N_{\mathcal Z}}$; by the maximum principle this holds for $\abs u\le1$. Since $M_\phi(1-\rho_2)^{-N_{\mathcal Z}}=\abs{\phi(0)}e^{L_\phi+N_{\mathcal Z}c'_\rho}\le\abs{\phi_1(0)}e^{H}$ with $H=1+L_\phi+N_{\mathcal Z}c'_\rho>0$, Step 1 applies to $\phi_1$ with $(r',R')=(\rho_1,\rho_2)$ and gives $\abs{\phi_1'(z)/\phi_1(z)}\le8\rho_2H/(\rho_2-\rho_1)^2$ for $\abs z\le\rho_1$.
+
+\emph{Step 6: conclusion.} Let $\abs z\le\rho_1$ with $\phi(z)\ne0$; then $z\notin\mathcal Z$ and $\phi'(z)/\phi(z)=\sum_{w\in\mathcal Z}\operatorname{ord}_w\phi/(z-w)+\phi_1'(z)/\phi_1(z)$. By Step 4, $H\le1+L_\phi+c'_\rho L_\phi/c_\rho\le(1+c'_\rho/c_\rho)(1+L_\phi)$, and Step 5 gives the bound $8\rho_2(\rho_2-\rho_1)^{-2}(1+c'_\rho/c_\rho)(1+L_\phi)\le C(\rho_1,\rho_2)(1+L_\phi)$.
+\end{proof}
+
+% ---------------------------------------------------------------- R17f
+\begin{lemma}[Local formula for $F_\chi'/F_\chi$]\label{res:P2.S2.R17f}\Origin{F}
+Let $C_{\mathrm{loc}}=12\,C(\frac57,\frac67)$, with $C(\cdot,\cdot)$ as in \cref{res:P2.S2.R17e}. For every $L$-family $\mathcal F$ \textup{(\cref{res:P2.S2.R17a})}, every character $\chi$ of $\mathcal G$ and every $t\in\R$, with $s_t=\frac54+it$ and $\mathcal Z_t=\{w\in\C:\abs{w-s_t}\le\frac35,\ F_\chi(w)=0\}$:
+\begin{enumerate}[label=(\roman*)]
+\item $\mathcal Z_t$ is finite and $\sum_{w\in\mathcal Z_t}\operatorname{ord}_wF_\chi\le C_{\mathrm{loc}}\,\ell(t)$;
+\item for every $s$ with $\abs{s-s_t}\le\frac12$ and $F_\chi(s)\ne0$:
+\[
+\Bigl|\frac{F_\chi'(s)}{F_\chi(s)}-\sum_{w\in\mathcal Z_t}\frac{\operatorname{ord}_wF_\chi}{s-w}\Bigr|\ \le\ C_{\mathrm{loc}}\,\ell(t).
+\]
+\end{enumerate}
+\end{lemma}
+\begingroup\raggedright
+\Lean{GlobalTheory.HkLocal.logDeriv\_local, GlobalTheory.T.rayClassLFunction\_logDeriv\_local\_formula}
+\endgroup
+
+\begin{proof}
+By \cref{res:P2.S2.R17b}(i) and \cref{res:P2.S2.R17c}(iii), $F_\chi$ is holomorphic and not identically zero on the connected half-plane $\re s>\frac12$; hence its zeros there are isolated and of finite order $\ge1$. Let $\phi(z)=F_\chi(s_t+\frac7{10}z)$. For $\abs z\le1$ we have $\re(s_t+\frac7{10}z)\ge\frac54-\frac7{10}=\frac{11}{20}$, so $\phi$ is holomorphic on an open neighbourhood of the closed unit disc, and $\abs{s_t+\frac7{10}z}+1\le\abs t+3$; \cref{res:P2.S2.R17b}(iii) gives $\abs{\phi(z)}\le M_\phi:=300B(\abs t+3)^2$. By \cref{res:P2.S2.R17b}(ii) and \cref{res:P2.S2.R17c}(ii) at $\sigma=\frac54$, $\abs{\phi(0)}=\abs{F_\chi(s_t)}=\abs{s_t-1}^{\delta_\chi}\bigl|\sum_n\alpha_\chi(n)n^{-s_t}\bigr|\ge\frac14\cdot\frac1{25}=\frac1{100}$, because $\abs{s_t-1}\ge\re(s_t-1)=\frac14$ (and $\abs{s_t-1}^0=1\ge\frac14$ when $\chi\ne1$) and $((\sigma-1)/\sigma)^2=\frac1{25}$. Let $X_t=B(\abs t+2)\ge8$, so $\ell(t)=\log X_t\ge1$. Since $(\abs t+3)^2\le\frac94(\abs t+2)^2$ and $4B(\abs t+2)^2\le X_t^2$ (as $B\ge4$),
+\[
+\frac{M_\phi}{\abs{\phi(0)}}\le100\cdot300\cdot\tfrac94\cdot\tfrac14\,X_t^2<8^5X_t^2\le X_t^7,
+\]
+so $1+L_\phi\le1+7\ell(t)\le8\ell(t)$. Apply \cref{res:P2.S2.R17e} with $(\rho_1,\rho_2)=(\frac57,\frac67)$. The map $z\mapsto s_t+\frac7{10}z$ sends $\{\abs z\le\frac67\}$ onto $\{\abs{w-s_t}\le\frac35\}$ and $\{\abs z\le\frac57\}$ onto $\{\abs{s-s_t}\le\frac12\}$, maps zeros of $\phi$ bijectively to zeros of $F_\chi$ and preserves orders (its derivative is $\frac7{10}\ne0$). Hence (i): $\sum_{w\in\mathcal Z_t}\operatorname{ord}_wF_\chi\le8C(\frac57,\frac67)\ell(t)$. For (ii), with $s=s_t+\frac7{10}z$, $\phi'(z)/\phi(z)=\frac7{10}F_\chi'(s)/F_\chi(s)$ and $\operatorname{ord}_{z_w}\phi/(z-z_w)=\frac7{10}\operatorname{ord}_wF_\chi/(s-w)$ for $w=s_t+\frac7{10}z_w$; so \cref{res:P2.S2.R17e} gives the bound $\frac{10}7\cdot8C(\frac57,\frac67)\ell(t)\le C_{\mathrm{loc}}\ell(t)$.
+\end{proof}
+
+% ---------------------------------------------------------------- R17g
+\begin{lemma}[Zero-free region for $F_\chi$ away from real zeros of real characters]\label{res:P2.S2.R17g}\Origin{F}
+Let $C_{\mathrm{loc}}$ be the constant of \cref{res:P2.S2.R17f}, $C_{\mathrm{zf}}=300\,C_{\mathrm{loc}}$ and $c_{\mathrm{zf}}=1/(4C_{\mathrm{zf}}+400)$. Let $\mathcal F$ be an $L$-family \textup{(\cref{res:P2.S2.R17a})}, $\chi$ a character of $\mathcal G$, and $\mathcal Z_t$ as in \cref{res:P2.S2.R17f}.
+\begin{enumerate}[label=(\roman*)]
+\item Let $1<\sigma\le\frac74$, $t\in\R$, and $P\ge0$ with $\delta_\chi(\sigma-1)/((\sigma-1)^2+t^2)\le P$, and let $S\subseteq\mathcal Z_t$. Then $\re\frac1{\sigma+it-w}>0$ for every $w\in S$, and
+\[
+\re D_\chi(\sigma+it)\ \le\ P+C_{\mathrm{loc}}\,\ell(t)-\sum_{w\in S}\operatorname{ord}_wF_\chi\cdot\re\frac1{\sigma+it-w}.
+\]
+\item For every $s\in\C$ with $\re s\ge\frac34$ and $F_\chi(s)=0$: if $\chi$ is not real, or $\im s\ne0$, then $\re s<1-c_{\mathrm{zf}}/\ell(\im s)$.
+\end{enumerate}
+\end{lemma}
+\begingroup\raggedright
+\Lean{GlobalTheory.Hk.ZeroFree.zero\_free\_region, GlobalTheory.T.rayClassLFunction\_zero\_free\_region, GlobalTheory.Hk.ZeroFree.inv\_le\_ell, GlobalTheory.Hk.ZeroFree.re\_LSeries\_le}
+\endgroup
+
+\begin{proof}
+(i) Let $s=\sigma+it$. Then $\abs{s-s_t}=\abs{\sigma-\frac54}\le\frac12$, and $F_\chi(s)\ne0$ by \cref{res:P2.S2.R17c}(iii). By \cref{res:P2.S2.R17c}(iv), $D_\chi(s)=-F_\chi'(s)/F_\chi(s)+\delta_\chi/(s-1)$, and $\re\frac{\delta_\chi}{s-1}=\delta_\chi\frac{\sigma-1}{(\sigma-1)^2+t^2}\le P$. By \cref{res:P2.S2.R17f}(ii), $-\re\frac{F_\chi'(s)}{F_\chi(s)}\le C_{\mathrm{loc}}\ell(t)-\sum_{w\in\mathcal Z_t}\operatorname{ord}_wF_\chi\re\frac1{s-w}$. Every zero $w$ of $F_\chi$ has $\re w\le1$ by \cref{res:P2.S2.R17c}(iii), so $\re(s-w)\ge\sigma-1>0$ and $\re\frac1{s-w}=\re(s-w)/\abs{s-w}^2>0$; dropping the terms with $w\in\mathcal Z_t\setminus S$ only increases the right side.
+
+(ii) \emph{Step A.} We show: if $0<\tau\le\frac1{400}$, $0\le\eta\le\tau$, $\gamma\in\R$, $F_\chi(1-\eta+i\gamma)=0$, and $\chi$ is not real or $\gamma\ne0$, then $1/\tau\le C_{\mathrm{zf}}\,\ell(\gamma)$. Let $\rho=1-\eta+i\gamma$. We use $\ell(0)\le\ell(\gamma)$ and $\ell(2\gamma)\le2\ell(\gamma)$; the latter holds since $2\abs\gamma+2\le4(\abs\gamma+2)^2\le B(\abs\gamma+2)^2$. In every application of (i) below, $\operatorname{ord}_wF_\chi\ge1$ and the positivity in (i) give $\sum_{w\in S}\operatorname{ord}_wF_\chi\re\frac1{\sigma+it-w}\ge\sum_{w\in S}\re\frac1{\sigma+it-w}$.
+
+\emph{Case 1: $\chi$ is real and $\abs\gamma<30\tau$.} Then $\gamma\ne0$, and $\bar\rho\ne\rho$ is a zero of $F_\chi$ by \cref{res:P2.S2.R17b}(iv). Both lie in $\mathcal Z_0$: $\abs{w-\frac54}\le\frac14+\eta+\abs\gamma\le\frac14+\frac{31}{400}<\frac35$. Let $\sigma=1+60\tau\le\frac74$ and $Q=(60\tau+\eta)/((60\tau+\eta)^2+\gamma^2)$, so that $\re\frac1{\sigma-\rho}+\re\frac1{\sigma-\bar\rho}=2Q$. If $\chi=1$, \cref{res:P2.S2.R17d}(ii) and (i) with $t=0$, $P=\frac1{60\tau}$, $S=\{\rho,\bar\rho\}$ give $0\le\frac1{60\tau}+C_{\mathrm{loc}}\ell(0)-2Q$. If $\chi\ne1$, (i) for the character $1$ with $S=\emptyset$, $P=\frac1{60\tau}$, and for $\chi$ with $P=0$, $S=\{\rho,\bar\rho\}$, together with \cref{res:P2.S2.R17d}(iii), give $0\le\re D_1(\sigma)+\re D_\chi(\sigma)\le\frac1{60\tau}+2C_{\mathrm{loc}}\ell(0)-2Q$. In both cases $2Q\le\frac1{60\tau}+2C_{\mathrm{loc}}\ell(0)$. With $y=(60\tau+\eta)/\tau\in[60,61]$ and $\gamma^2<900\tau^2$, $Q\ge\frac{y}{(y^2+900)\tau}\ge\frac{60}{4621\tau}$, because $60y^2-4621y+54000\le0$ on $[60,61]$ (it is convex in $y$, with values $-7260$ and $-4621$ at the endpoints). Hence $\bigl(\frac{120}{4621}-\frac1{60}\bigr)\frac1\tau=\frac{2579}{277260\,\tau}\le2C_{\mathrm{loc}}\ell(0)$, and $1/\tau\le216\,C_{\mathrm{loc}}\ell(\gamma)$.
+
+\emph{Case 2: otherwise.} Then $\abs\gamma\ge30\tau$ if $\chi=1$, and $\abs{2\gamma}\ge30\tau$ if $\chi^2=1$. Let $\sigma=1+6\tau$. By \cref{res:P2.S2.R17d}(i), $0\le3\re D_1(\sigma)+4\re D_\chi(\sigma+i\gamma)+\re D_{\chi^2}(\sigma+2i\gamma)$. Apply (i) three times: to $1$ with $t=0$, $S=\emptyset$, $P=\frac1{6\tau}$; to $\chi$ with $t=\gamma$, $S=\{\rho\}$, $P=\frac1{156\tau}$, admissible since $\abs{\rho-s_\gamma}=\frac14+\eta<\frac35$ and, if $\chi=1$, $6\tau/(36\tau^2+\gamma^2)\le6\tau/(936\tau^2)=\frac1{156\tau}$; to $\chi^2$ with $t=2\gamma$, $S=\emptyset$, $P=\frac1{156\tau}$, admissible since, if $\chi^2=1$, $6\tau/(36\tau^2+4\gamma^2)\le\frac1{156\tau}$. As $\re\frac1{\sigma+i\gamma-\rho}=\frac1{6\tau+\eta}\ge\frac1{7\tau}$, we obtain
+\[
+0\le\frac3{6\tau}+\frac4{156\tau}-\frac4{7\tau}+\frac1{156\tau}+C_{\mathrm{loc}}\bigl(3\ell(0)+4\ell(\gamma)+\ell(2\gamma)\bigr)\le-\frac{43}{1092\,\tau}+9C_{\mathrm{loc}}\ell(\gamma),
+\]
+so $1/\tau\le\frac{9828}{43}C_{\mathrm{loc}}\ell(\gamma)\le229\,C_{\mathrm{loc}}\ell(\gamma)$. In both cases $1/\tau\le C_{\mathrm{zf}}\ell(\gamma)$.
+
+\emph{Step B.} Let $s$ be as in (ii) and suppose $\re s\ge1-c_{\mathrm{zf}}/\ell(\im s)$. Put $\gamma=\im s$, $\eta=1-\re s$ and $\tau=1/((2C_{\mathrm{zf}}+200)\ell(\gamma))$. Then $\eta\ge0$ by \cref{res:P2.S2.R17c}(iii), $\eta\le c_{\mathrm{zf}}/\ell(\gamma)\le\tau$, and $0<\tau\le\frac1{400}$ since $\ell(\gamma)>2$. Step A gives $(2C_{\mathrm{zf}}+200)\ell(\gamma)\le C_{\mathrm{zf}}\ell(\gamma)$, which is false as $\ell(\gamma)>0$. (Of the hypothesis $\re s\ge\frac34$ only $\re s>\frac12$ is used, so that $F_\chi(s)$ is defined.)
+\end{proof}
+
+% ---------------------------------------------------------------- R17h
+\begin{lemma}[At most one real zero near $1$, and it is simple]\label{res:P2.S2.R17h}\Origin{F}
+Let $C_{\mathrm{loc}}$ be the constant of \cref{res:P2.S2.R17f} and $c_{\mathrm{ex}}=1/(100(C_{\mathrm{loc}}+1))$. For every $L$-family $\mathcal F$ \textup{(\cref{res:P2.S2.R17a})}, all real characters $\chi,\chi'$ of $\mathcal G$ and all real numbers $\beta,\beta'$ with
+\[
+\beta,\beta'\ \ge\ \max\Bigl(\tfrac34,\ 1-\frac{c_{\mathrm{ex}}}{\ell(0)}\Bigr),\qquad F_\chi(\beta)=0,\qquad F_{\chi'}(\beta')=0,
+\]
+one has $\chi=\chi'$, $\beta=\beta'$ and $(F_\chi)'(\beta)\ne0$.
+\end{lemma}
+\begingroup\raggedright
+\Lean{GlobalTheory.Hk.RealZero.main, GlobalTheory.T.rayClassLFunction\_unique\_simple\_exceptional\_zero, GlobalTheory.Hk.RealZero.exists\_bound}
+\endgroup
+
+\begin{proof}
+Write $\ell=\ell(0)$, $c=c_{\mathrm{ex}}$ and $\sigma=1+2c/\ell$; as $\ell>2$ and $c<\frac1{100}$, $1<\sigma<\frac74$, and $\frac1{\sigma-1}=\frac{\ell}{2c}$. Call a real number $x$ \emph{admissible for $\varphi$} ($\varphi$ a real character) if $x\ge\max(\frac34,1-c/\ell)$ and $F_\varphi(x)=0$. Such $x$ satisfies $x\le1$ (\cref{res:P2.S2.R17c}(iii)), so $\abs{x-\frac54}\le\frac12$, $x\in\mathcal Z_0$, and $0<\sigma-x\le3c/\ell$, whence
+\begin{equation}\label{eq:R17h-term}
+\frac{\operatorname{ord}_xF_\varphi}{\sigma-x}\ \ge\ \operatorname{ord}_xF_\varphi\cdot\frac{\ell}{3c}.
+\end{equation}
+By \cref{res:P2.S2.R17g}(i) with $t=0$ and $P=\delta_\varphi\frac{\ell}{2c}$, for every finite set $T$ of admissible numbers for $\varphi$,
+\begin{equation}\label{eq:R17h-bound}
+\re D_\varphi(\sigma)\le\delta_\varphi\frac{\ell}{2c}+C_{\mathrm{loc}}\ell-\sum_{x\in T}\frac{\operatorname{ord}_xF_\varphi}{\sigma-x}.
+\end{equation}
+We use: \emph{there is no real $X\ge\frac{2\ell}{3c}$ with $0\le\frac{\ell}{2c}+4C_{\mathrm{loc}}\ell-X$.} Indeed $1/c=100(C_{\mathrm{loc}}+1)$ would give $0\le\ell\bigl(50(C_{\mathrm{loc}}+1)+4C_{\mathrm{loc}}-\frac{200}3(C_{\mathrm{loc}}+1)\bigr)<0$.
+
+\emph{Case $\chi=\chi'$.} Suppose $\beta\ne\beta'$ or $(F_\chi)'(\beta)=0$. If $\beta\ne\beta'$, let $T=\{\beta,\beta'\}$; otherwise $\beta=\beta'$ and $(F_\chi)'(\beta)=0$, so $\beta$ is a zero of order $\ge2$ (as $F_\chi$ is holomorphic on $\re s>\frac12$ and not identically zero, by \cref{res:P2.S2.R17b}~(i) and \cref{res:P2.S2.R17c}~(iii)), and let $T=\{\beta\}$. By \eqref{eq:R17h-term}, $X:=\sum_{x\in T}\operatorname{ord}_xF_\chi/(\sigma-x)\ge\frac{2\ell}{3c}$. If $\chi=1$, \cref{res:P2.S2.R17d}(ii) and \eqref{eq:R17h-bound} give $0\le\frac{\ell}{2c}+C_{\mathrm{loc}}\ell-X$. If $\chi\ne1$, \cref{res:P2.S2.R17d}(iii) and \eqref{eq:R17h-bound} for $1$ (with $T=\emptyset$) and for $\chi$ give $0\le\re D_1(\sigma)+\re D_\chi(\sigma)\le\frac{\ell}{2c}+2C_{\mathrm{loc}}\ell-X$. Both contradict the statement above.
+
+\emph{Case $\chi\ne\chi'$.} Let $X=\operatorname{ord}_\beta F_\chi/(\sigma-\beta)+\operatorname{ord}_{\beta'}F_{\chi'}/(\sigma-\beta')\ge\frac{2\ell}{3c}$. If one of the characters is trivial, say $\chi=1$ (the case $\chi'=1$ is symmetric), then $\chi'\ne1$, and \cref{res:P2.S2.R17d}(iii) with \eqref{eq:R17h-bound} for $1$ with $T=\{\beta\}$ and for $\chi'$ with $T=\{\beta'\}$ gives $0\le\frac{\ell}{2c}+2C_{\mathrm{loc}}\ell-X$. If $\chi\ne1\ne\chi'$, then $\chi\chi'$ is real and $\chi\chi'\ne1$ (otherwise $\chi'=\chi^{-1}=\chi$), and the four-term inequality of \cref{res:P2.S2.R17d}(iii) with \eqref{eq:R17h-bound} for $1$ and $\chi\chi'$ (with $T=\emptyset$), for $\chi$ (with $T=\{\beta\}$) and for $\chi'$ (with $T=\{\beta'\}$) gives $0\le\frac{\ell}{2c}+4C_{\mathrm{loc}}\ell-X$. Both contradict the statement above. Hence $\chi=\chi'$, $\beta=\beta'$ and $(F_\chi)'(\beta)\ne0$.
+\end{proof}
+
+% ---------------------------------------------------------------- R17i
+\begin{lemma}[The exponential sums $\sum_n\alpha_\chi(n)e^{-tn}$]\label{res:P2.S2.R17i}\Origin{F}
+Let $C_\vartheta=4+28\sum_{n\ge1}ne^{-n/2}$. For every $L$-family $\mathcal F$ \textup{(\cref{res:P2.S2.R17a})} and every character $\chi$ of $\mathcal G$, with $\vartheta_\chi(t)=\sum_{n\ge0}\alpha_\chi(n)e^{-tn}$:
+\begin{enumerate}[label=(\roman*)]
+\item for every real $t>0$ the series $\vartheta_\chi(t)$ converges absolutely and $\bigl|\vartheta_\chi(t)-\frac{r_\chi}{t}\bigr|\le C_\vartheta B^{11}\min\bigl(t,\frac1t\bigr)$;
+\item if $\chi\ne1$, then $\abs{\vartheta_\chi(t)}\le C_\vartheta Be^{-t/2}$ for all $t\ge1$, the function $\vartheta_\chi$ is integrable on $(0,\infty)$, and $\int_0^\infty\vartheta_\chi(t)\,dt=F_\chi(1)$.
+\end{enumerate}
+\end{lemma}
+\begingroup\raggedright
+\Lean{GlobalTheory.Hk.LFam.exp\_sum\_bounds, GlobalTheory.T.tsum\_exp\_mul\_aChi\_bounds}
+\endgroup
+
+\begin{proof}
+By \eqref{eq:R17a-14n}, (F1) and (F2) (for $n=0$), $\abs{\alpha_\chi(n)}\le\sum_g\alpha(g,n)\le14Bn$ for $n\ge0$, so $\vartheta_\chi(t)$ converges absolutely for $t>0$. Let $S_\vartheta=14\sum_{n\ge1}ne^{-n/2}$, so $C_\vartheta=2S_\vartheta+4$.
+
+(i) Let $0<t\le1$. Since each series $\sum_n\alpha(g,n)e^{-tn}$ converges and $r_\chi/t=\sum_g\chi(g)\kappa/t$, (F4) and (F1) give $\abs{\vartheta_\chi(t)-r_\chi/t}\le\sum_g\bigl|\sum_n\alpha(g,n)e^{-tn}-\kappa/t\bigr|\le\abs{\mathcal G}B^{10}t\le B^{11}t$. Let $t\ge1$. For $n\ge1$, $tn\ge\frac t2+\frac n2$, because $(t-\frac12)(n-\frac12)\ge\frac14$; with $\alpha_\chi(0)=0$ this gives
+\begin{equation}\label{eq:R17i-large}
+\abs{\vartheta_\chi(t)}\le14B\sum_{n\ge1}ne^{-tn}\le S_\vartheta Be^{-t/2}.
+\end{equation}
+Since $e^{t/2}\ge t/2$ and $\abs{r_\chi}\le4B$, $\abs{\vartheta_\chi(t)-r_\chi/t}\le(2S_\vartheta+4)B/t\le C_\vartheta B^{11}/t$. In both ranges the bound is at most $C_\vartheta B^{11}\min(t,1/t)$.
+
+(ii) The first claim is \eqref{eq:R17i-large}. Let $\chi\ne1$, so $r_\chi=0$, and $A_\chi(y)=\sum_{1\le n\le y}\alpha_\chi(n)$ satisfies $\abs{A_\chi(y)}\le10B\sqrt y$ for $y\ge1$ by \eqref{eq:R17a-count}. For $t>0$ and $n\ge1$, $e^{-tn}=\int_1^\infty\mathbf 1_{y\ge n}\,te^{-ty}\,dy$; since $\alpha_\chi(0)=0$ and $\sum_{n\ge1}\abs{\alpha_\chi(n)}e^{-tn}<\infty$, termwise integration (\cref{res:A.1.6}~(c)) gives $\vartheta_\chi(t)=\int_1^\infty A_\chi(y)\,te^{-ty}\,dy$. By Tonelli's theorem and $\int_0^\infty te^{-ty}dt=y^{-2}$,
+\[
+\int_0^\infty\!\!\int_1^\infty\abs{A_\chi(y)}\,te^{-ty}\,dy\,dt=\int_1^\infty\frac{\abs{A_\chi(y)}}{y^{2}}\,dy\le10B\int_1^\infty\frac{dy}{y^{3/2}}=20B .
+\]
+Hence, by Fubini's theorem, $\vartheta_\chi$ is integrable on $(0,\infty)$ and $\int_0^\infty\vartheta_\chi(t)\,dt=\int_1^\infty A_\chi(y)y^{-2}dy=\mathcal I_\chi(1)=F_\chi(1)$, by the definition of $F_\chi$ for $\chi\ne1$.
+\end{proof}
+
+% ---------------------------------------------------------------- R17j
+\begin{proposition}[Lower bound for $F_\chi(1)$, $\chi$ real]\label{res:P2.S2.R17j}\Origin{F}
+There is an absolute constant $c_F>0$ \textup{(given explicitly in the proof)} such that for every $L$-family $\mathcal F$ \textup{(\cref{res:P2.S2.R17a})} and every real character $\chi$ of $\mathcal G$:
+\[
+\abs{F_\chi(1)}\ \ge\ c_F\,B^{-45}.
+\]
+\end{proposition}
+\begingroup\raggedright
+\Lean{GlobalTheory.Hk.RealChar.norm\_F\_one\_ge, GlobalTheory.T.norm\_rayClassFamily\_F\_one\_ge\_of\_real\_character, GlobalTheory.Hk.RealChar.besW\_le\_integral, GlobalTheory.Hk.RealChar.integral\_le}
+\endgroup
+
+\begin{proof}
+\emph{Constants.} For $y>0$ let $\mathcal K(y)=\int_0^\infty e^{-y/w}e^{-w}\,\frac{dw}{w}$. Since $e^{-y/w}\le6(w/y)^3$ and $\int_0^\infty w^2e^{-w}dw=2$, $0<\mathcal K(y)\le12y^{-3}$; $\mathcal K$ is non-increasing; and the substitution $w\mapsto w/N'$ gives
+\begin{equation}\label{eq:R17j-scale}
+\int_0^\infty e^{-y/w}e^{-N'w}\,\frac{dw}w=\mathcal K(yN')\qquad(y,N'>0).
+\end{equation}
+With $C_\vartheta$ from \cref{res:P2.S2.R17i} let
+\begin{gather*}
+Q_0=\int_0^\infty\min\bigl(w,\tfrac1w\bigr)\,w^{-3/2}\,dw=\tfrac83,\qquad w_0=\mathcal K(1)>0,\\
+\delta_0=\min\Bigl(1,\frac{w_0}{2(Q_0C_\vartheta^2+1)}\Bigr),\qquad c_F=\min\Bigl(1,\frac{\delta_0^2w_0}8\Bigr).
+\end{gather*}
+
+\emph{The trivial character.} $F_1(1)=r_1=\kappa\abs{\mathcal G}\ge\kappa\ge B^{-1}\ge c_FB^{-45}$ by (F1).
+
+Let now $\chi\ne1$ be real. Then $\alpha_1(n)$ and $\alpha_\chi(n)$ are real, $\abs{\alpha_1(n)},\abs{\alpha_\chi(n)}\le14Bn$ (proof of \cref{res:P2.S2.R17i}) and $\alpha_1(0)=\alpha_\chi(0)=0$, so $\vartheta_1$ and $\vartheta_\chi$ are real-valued. Let $v>0$ and $\mathcal J(v)=\int_0^\infty\vartheta_1(v/w)\vartheta_\chi(w)\frac{dw}w$.
+
+\emph{Lower bound: $\mathcal J(v)$ converges absolutely and $\mathcal J(v)\ge\mathcal K(v)$.} For $w>0$, the product of the two absolutely convergent series is
+\[
+\vartheta_1(v/w)\vartheta_\chi(w)\,w^{-1}=\sum_{n_1,n_2\ge1}\alpha_1(n_1)\alpha_\chi(n_2)\,e^{-vn_1/w}e^{-n_2w}\,w^{-1}.
+\]
+By \eqref{eq:R17j-scale} the $(n_1,n_2)$ term integrates to $\alpha_1(n_1)\alpha_\chi(n_2)\mathcal K(vn_1n_2)$, and
+\[
+\sum_{n_1,n_2\ge1}\abs{\alpha_1(n_1)\alpha_\chi(n_2)}\,\mathcal K(vn_1n_2)\le(14B)^2\,\frac{12}{v^3}\sum_{n_1,n_2\ge1}\frac1{n_1^2n_2^2}<\infty .
+\]
+By the theorems of Tonelli and Fubini, $\mathcal J(v)$ converges absolutely and
+\[
+\mathcal J(v)=\sum_{n_1,n_2\ge1}\alpha_1(n_1)\alpha_\chi(n_2)\mathcal K(vn_1n_2)=\sum_{N'\ge1}c(N')\,\mathcal K(vN'),
+\]
+where $c(N')=\sum_{n_1n_2=N'}\alpha_1(n_1)\alpha_\chi(n_2)\ge0$ by the first inequality of (F7). All terms are $\ge0$ and $c(1)=\alpha_1(1)\alpha_\chi(1)=1$ by (F2), so $\mathcal J(v)\ge\mathcal K(v)$.
+
+\emph{Upper bound.} By \cref{res:P2.S2.R17i}, $\abs{\vartheta_1(t)-r_1/t}\le E_\vartheta\min(t,\frac1t)$ and $\abs{\vartheta_\chi(t)}\le E_\vartheta\min(t,\frac1t)$ for $t>0$, where $E_\vartheta=C_\vartheta B^{11}$, and $\vartheta_\chi$ is integrable on $(0,\infty)$ with integral $F_\chi(1)$. In particular $F_\chi(1)$ is real, since $\vartheta_\chi$ is real-valued and $F_\chi(1)=\int_0^\infty\vartheta_\chi(t)\,dt$ by \cref{res:P2.S2.R17i}(ii). We show $\mathcal J(v)\le\frac{r_1}{v}F_\chi(1)+Q_0E_\vartheta^2\sqrt v$. Write $\vartheta_1(v/w)\vartheta_\chi(w)/w=\frac{r_1}v\vartheta_\chi(w)+\mathcal R(w)$ with $\mathcal R(w)=\bigl(\vartheta_1(v/w)-\frac{r_1w}v\bigr)\vartheta_\chi(w)/w$. Since $\min(y',1/y')\le\sqrt{y'}$ for $y'>0$,
+\[
+\abs{\mathcal R(w)}\le E_\vartheta\sqrt{v/w}\cdot E_\vartheta\min(w,\tfrac1w)\cdot\tfrac1w=E_\vartheta^2\sqrt v\,\min(w,\tfrac1w)\,w^{-3/2},
+\]
+which is integrable with integral $E_\vartheta^2\sqrt v\,Q_0$. Integrating gives the upper bound.
+
+\emph{Conclusion.} Take $v=\delta_0^2B^{-44}\in(0,1]$. Then $Q_0E_\vartheta^2\sqrt v=Q_0C_\vartheta^2\delta_0\le w_0/2$, and $\mathcal K(v)\ge\mathcal K(1)=w_0$ because $\mathcal K$ is non-increasing. The two bounds give $w_0\le\frac{r_1}vF_\chi(1)+\frac{w_0}2$, so, with $0<r_1\le4B$ (F1),
+\[
+\abs{F_\chi(1)}\ \ge\ \frac{v\,w_0}{2r_1}\ \ge\ \frac{\delta_0^2w_0}{8}\,B^{-45}\ \ge\ c_FB^{-45}.\qedhere
+\]
+\end{proof}
+
+\noindent Besides (F1) and (F2), the proof uses only the asymptotics (F3) and (F4) of the coefficients, through \cref{res:P2.S2.R17i}, and the first inequality of (F7); the second inequality of (F7) is not used. This is where an $L$-family excludes a real zero very close to $1$ without a class number formula.
+
+% ---------------------------------------------------------------- R17k
+\begin{lemma}[Real zeros of $F_\chi$, $\chi$ real, are at distance $\gg B^{-46}$ from $1$]\label{res:P2.S2.R17k}\Origin{F}
+Let $c_F$ be the constant of \cref{res:P2.S2.R17j}, $c_\beta=c_F/18000$ and $A_\beta=46$. For every $L$-family $\mathcal F$ \textup{(\cref{res:P2.S2.R17a})}, every real character $\chi$ of $\mathcal G$ and every real $\beta\ge\frac34$ with $F_\chi(\beta)=0$:
+\[
+1-\beta\ \ge\ c_\beta\,B^{-A_\beta}.
+\]
+\end{lemma}
+\begingroup\raggedright
+\Lean{GlobalTheory.Hk.LFam.real\_zero\_far\_from\_one, GlobalTheory.T.exists\_rayClassLFunction\_real\_zero\_far\_from\_one, GlobalTheory.Hk.LFam.norm\_deriv\_F\_le\_near\_one}
+\endgroup
+
+\begin{proof}
+By \cref{res:P2.S2.R17c}(iii), $\beta\le1$, so $\abs{\beta-1}\le\frac14$. Let $\abs{z-1}\le\frac14$. Every $w$ with $\abs{w-z}\le\frac1{10}$ satisfies $\abs{w-1}\le\frac7{20}$, hence $\re w\ge\frac{13}{20}$ and $(\abs w+1)^2\le(\frac{47}{20})^2<6$, so $\abs{F_\chi(w)}\le1800B$ by \cref{res:P2.S2.R17b}(iii). As $F_\chi$ is holomorphic on a neighbourhood of this closed disc (\cref{res:P2.S2.R17b}(i)), Cauchy's estimate (\cref{res:A.1.6}~(k)) gives $\abs{F_\chi'(z)}\le1800B/\frac1{10}=18000B$. The segment $[\beta,1]$ lies in the disc $\abs{z-1}\le\frac14$, so, as $F_\chi(\beta)=0$,
+\[
+\abs{F_\chi(1)}=\Bigl|\int_\beta^1F_\chi'(y)\,dy\Bigr|\le18000B\,(1-\beta).
+\]
+With \cref{res:P2.S2.R17j}, $c_FB^{-45}\le18000B(1-\beta)$, that is $1-\beta\ge c_\beta B^{-46}=c_\beta B^{-A_\beta}$.
+\end{proof}

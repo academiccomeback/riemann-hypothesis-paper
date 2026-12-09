@@ -1,0 +1,3434 @@
+[
+ {
+  "compiled": true,
+  "ledger_remarks_before": 5,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "res:P3.S4.R01e.ledger — automorphic record (beyond parts recalled in P11), base-change record, theta record of the local Hecke datum, local/base-change/residual ties: definitions (~370 Lean lines) not unfolded anywhere",
+   "res:P3.S4.R08a.ledger — level data beyond stage 0 with the two level conditions, and the theta record ThetaX with its tie: definitions not unfolded"
+  ],
+  "changed_or_added": [
+   "res:P3.S4.R01e",
+   "res:P3.S4.R08a",
+   "res:P3.S4.R09a",
+   "res:P3.S4.R19"
+  ],
+  "items": 35,
+  "written_elsewhere": 25,
+  "routine": 7,
+  "real_argument_written": 0,
+  "classical": 0,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 0,
+  "pages_added": 3,
+  "notes": "R22c resolved by citing res:P14.S7.R06b; its proofs remain open in rem:P14.S7.R06b.ledger (P14_S7_a). P14_S4_f must re-point its citation of rem:P3.S4.R22c.ledger (label kept, no longer a Ledger). R19's former ledger label is now inside Definition R19. All open items are unfolded definitions, not arguments. All three files build with 0 undefined control sequences.",
+  "id": "P3_S4_a+2",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P3_S4_a",
+   "P3_S4_b",
+   "P3_S4_c"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 5,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P4.S3.R14.ledger: inputs of the formalization's own proof of R14 not on the page: (A) polar-rank bound, (B) the finite-place cutoff and the bound on the cut theta kernel, (C) the residue identification via Hermitian cell measures; about 3,990 declarations under PositivityTheory.Rg.Rsw.resCore"
+  ],
+  "changed_or_added": [
+   "res:P4.S3.R13.L4 (added)",
+   "res:P4.S3.R13.L5 (added)",
+   "res:P4.S3.R13.L6 (added)",
+   "res:P4.S3.R13.L7 (added)",
+   "res:P4.S3.R14.L1 (added)"
+  ],
+  "items": 43,
+  "written_elsewhere": 0,
+  "classical": 11,
+  "routine": 16,
+  "real_argument_written": 5,
+  "appendix_requests": 5,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 9,
+  "notes": "No existing statement was changed. The index lists PositivityTheory.Rg.Rsw.L.cfRel at root level (namespace quirk). Appendix entry A.5.7(b) attributes the general form of R14 to literature that covers only K-finite data; this is forwarded to P15_S5. Three \"ref. to verify\" citations were replaced. Build passes: 34 pages, 0 undefined control sequences.",
+  "id": "P4_S3_b",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P4_S3_b"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 0,
+  "still_open": [],
+  "changed_or_added": [],
+  "items": 16,
+  "written_elsewhere": 6,
+  "classical": 6,
+  "routine": 4,
+  "real_argument_written": 0,
+  "appendix_requests": 5,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 3,
+  "notes": "Both Ledger labels kept on retitled ordinary remarks (classical inputs (i)-(v); trivial-representation Satake parameter). Proofs of R03(a),(b),(c) and R04 rewritten; no statement changed. Iwasawa request duplicates P4_S3_b request 3; Macdonald trivial-bound request also serves P6.S3.R02.ledger(i). Build: 10 pages, 0 undefined control sequences; all 71 Lean names resolve.",
+  "id": "P4_S4",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P4_S4"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 8,
+  "ledger_remarks_after": 4,
+  "still_open": [
+   "res:P6.S2.R08.ledger: proof of R08 (iii), algebraicity of Taylor coefficients of torsion translates of the basic family (algTAll, ~900 decls; real inputs thMM_spec ~230 and coefIn_translate ~360); statement now complete",
+   "res:P6.S3.R03.ledger: proof of the archimedean theta correspondence R03 (a)-(d) outside the stable range (archimedeanThetaCorrespondence_towers_real_data, ~1e4 decls)",
+   "res:P6.S3.R04.ledger: local lower-block transfer (125 decls), linear-model embedding W_P/T_P (~2.6e3), lattice-vacuum property of pt(p) off S (~7e2)",
+   "res:P6.S3.R05.ledger: upward multiplicity theorem (~1.2e4) and local law of the step vector under the level groups (vecLawQ)"
+  ],
+  "changed_or_added": [
+   "res:P6.S2.R03.rem (changed: theta_B now defined by (Theta1),(Theta2) with fourfold kernel written out)",
+   "res:P6.S2.R06b.L4 (added: identities for sigma*, division values)",
+   "res:P6.S2.R06b.L5 (added: conjugate-jet calculus)",
+   "res:P6.S2.R06b.L6 (added: Galois compatibility of Taylor series of sigma*, Lean galSg)",
+   "res:P6.S2.R06b.L7 (added: (G1), Lean gal1)",
+   "res:P6.S2.R08.rem (added remark: at-point applications in P7.S5.R13, P7.S5.R19.L3)",
+   "res:P6.S3.R02 (Lean line reordered, first root now ChainOnto.LevFacts; statement unchanged)",
+   "res:P6.S3.R02.ledger (now ordinary remark stating the classical Satake/trivial-bound input and conjugation stability)"
+  ],
+  "items": 23,
+  "written_elsewhere": 5,
+  "classical": 3,
+  "routine": 4,
+  "real_argument_written": 2,
+  "flagged_proofs_repaired": 2,
+  "appendix_requests": 5,
+  "pages_added": 8,
+  "notes": "(G1) fully written (L4-L7, Lean generality). R07/R08 at-point items cite P7.S5.R13, P7.S5.R19.L3. P6_S3 remaining ledgers are 1e2-1e4-declaration developments (archimedean correspondence, upward multiplicity, local transfer). P7.S5.R13.ledger wording (\"deferred by P6 ledgers\") should be updated by its editor. Reports: reviews/closure/P6_S2.closure.md, P6_S3.closure.md.",
+  "id": "P6_S2+1",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P6_S2",
+   "P6_S3"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 4,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "rem:P6.S4.R02.ledger: even-chain inputs (F1)-(F6) of L2 and (C3),(C7) of L5 (EvenOnto, ~100 dominated decls on the shared archimedean theta machinery), plus missing full axiom list of grid/Weil/volume data",
+   "rem:P6.S4.R03.ledger: R03.L5 hermitian theta-span theorem (value_mem_span ~990 decls, kernel identity 782) and the full definition of real data (21 model laws, 7 theta-pair laws)"
+  ],
+  "changed_or_added": [
+   "res:P6.S4.R02.L7",
+   "res:P6.S4.R04.L8",
+   "res:P6.S4.R04",
+   "res:P6.S4.R04.L5",
+   "res:P6.S4.R04.L6",
+   "res:P6.S4.R03",
+   "res:P6.S4.R03.L3"
+  ],
+  "items": 32,
+  "classical": 3,
+  "routine": 11,
+  "written_elsewhere": 2,
+  "real_argument_written": 8,
+  "appendix_requests": 1,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 7,
+  "notes": "Build OK, 33 pp, 0 undefined control sequences. Two plain remarks keep the old ledger labels. R04, R04.L5, R04.L6, R03 and R03.L3 change through definitions only: the doubling hypothesis now states its moderate-growth clause, and the family-law tie is unfolded. Some mechanism sentences are marked INFERRED in the evidence. Report: reviews/closure/P6_S4_a.closure.md.",
+  "id": "P6_S4_a",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P6_S4_a"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 5,
+  "ledger_remarks_after": 3,
+  "still_open": [
+   "res:P6.S4.R05.ledger: (i) local generation of clean level-type theta functions in L5(ii), 407 decls; (ii) vanishing of c*e^good in L5(iv), good types (G5) not unfolded, about 61 decls; (iii) full clause lists of (G1)-(G7), (W2), (W3) and real data",
+   "rem:P6S5a.ledgerR03: fact (d) of res:P6.S5.R03.L5 (lower-block coefficient is a spherical eigenfunction), sketched only; 89+9 decls",
+   "rem:P6S5a.ledgerR05: no full definition of the real (realisation) datum and of (G); shared with rem:P6.S4.R03.ledger (ii)"
+  ],
+  "changed_or_added": [
+   "res:P6.S4.R05 (definition only: chi_W, chi_V restrictions; Satake family made explicit via P4.S5.R02)",
+   "res:P6.S4.R05.L3 (definition only, same)",
+   "res:P6.S4.R05.L4 (definition only, same)",
+   "res:P6.S4.R05.L6 (definition only, same)",
+   "res:P6.S4.R05.L7 (definition only, same)",
+   "res:P6.S5.R05 (definition only: realisation datum = real datum, (G) = (G1)-(G7))",
+   "res:P6.S5.R06 (definition only, same)",
+   "res:P6.S5.R07.L1 (definition only, same)",
+   "res:P6.S5.R07 (definition only, same)"
+  ],
+  "items": 72,
+  "written_elsewhere": 4,
+  "classical": 11,
+  "routine": 42,
+  "real_argument_written": 10,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 4,
+  "pages_added": 8,
+  "notes": "No new numbered lemmas; kind-4 arguments written inline. Normalisation of eq. (unr) checked against P4.S5.R02 stepPar; chi_V/chi_W naming differs from A.5.1 and is now explicit. R04/R07 remarks retitled, labels and Lean lines kept. All 95 LeanRefs resolve. Remaining gaps: definitional (real datum) plus two local computations.",
+  "id": "P6_S4_b+1",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P6_S4_b",
+   "P6_S5_a"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "rem:P6.S5.R11.ledger: core conditions (D1) of the realisation datum not defined anywhere in the paper (GlobalTheory.Hk3.Core; ~240+625 decls); statements precise relative to them",
+   "rem:P6.S5.R12.ledger: bound at infinite places v != v0 via the Galois output of the rational theta lift (lowForm_six 32 decls; conjugatesOfRationalThetaLift_from_characterisation ~618)"
+  ],
+  "changed_or_added": [
+   "res:P6.S5.R11 (changed: setting; realisation datum cited, (R5) level group and chi_V explicit, m_W normalisation stated)",
+   "res:P6.S5.R11.L4 (changed via setting: K_xi explicit)",
+   "res:P6.S5.R11.L5 (changed via setting: K_xi, chi_V explicit)",
+   "res:P6.S5.R11.L6 (changed via setting: m_rho defined, m_W normalisation)",
+   "res:P6.S5.R11.L10 (changed via setting: K_xi, K_0 explicit)",
+   "res:P6.S5.R11.L12 (changed via setting: m_rho defined)",
+   "res:P6.S5.R12 (changed: Part XIV objects cited, P14.S4.R14b, P14.S4.O00b)"
+  ],
+  "items": 12,
+  "real_argument_written": 7,
+  "routine": 2,
+  "written_elsewhere": 1,
+  "classical": 0,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 1,
+  "pages_added": 7,
+  "notes": "Task said 3 Ledger remarks; third is R08 \"Per-lift ledger\", a numbered result, unchanged. Proofs of L4-L7, L9, L10, L12 written (repairs referee M5); L7 found independent of harmonicModule_of (unused binder). Fixed wrong P6.S3.R01 item numbers (9)->(10). A.5.9 covers only rk B<=2rk A; request noted.",
+  "id": "P6_S5_b",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P6_S5_b"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 4,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "rem:P6.S6.R08.ledger: definitions not unfolded -- family datum/real datum/face as data, core condition (H5) laws, e_0 in (H11), oscillator formula of (H14)/(H15), remaining grid/Weil datum axioms, grid-choice and choice components (shared gap with rem:P6S5a.ledgerR05)",
+   "rem:P6.S6.R10a.ledger: definitions not unfolded -- flat integrability, aa-scalars, branching pairing, SumOK weight/reading conditions, Vol.Is, IsFlipFin, psiC, coefficient map, maps j_X, Theta_mu, e_0, lift_mu"
+  ],
+  "changed_or_added": [
+   "res:P6.S6.R08 (changed: Hida conditions cited/written out; (H6)-(H10) corrected to finite places of LL; (b) grid characters, pairs, splitting characters, theta kernels, Fock vectors, coefficient system, PA made precise)",
+   "res:P6.S6.R10.L1 (added: coefficient system in duality with an all-plus definite model is W(N, Lambda^vee); root GlobalTheory.CoefBase.core)",
+   "res:P6.S6.R10 (changed: hypotheses of (b) made explicit)"
+  ],
+  "items": 28,
+  "written_elsewhere": 5,
+  "classical": 2,
+  "routine": 14,
+  "real_argument_written": 1,
+  "appendix_requests": 2,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 6,
+  "notes": "Lean shows R08 (H6)-(H10) range over finite places of LL, not E: corrected; P13_S5_c/P14_S4_e should align. R09 Steps 2-3 now rest on the vacuum character (VC), cited plus an Appendix A request (proved in Lean). The two remaining Ledgers are purely definitional: the realisation-data gap shared with P6_S5_a and P6_S4_a. Build OK, 32 pages.",
+  "id": "P6_S6_a",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P6_S6_a"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 3,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "res:P6.S6.R10b.Ledger: (i) the grid of a real datum is not defined in full in the paper (GridPre/GridPre.Is); (ii) derivation of (LC) from the published inputs (liftsCuspidal_of_functoriality, cone ~12,500); (iii) realisation of a choice by a grid and transfer statements (exists_gridPre, 306 dominated)",
+   "res:P6.S6.R10c.Ledger: (a) five SumOK field lemmas of grid choices; (b) rationality of v_K (vK_mem); (c) square estimates (three lemmas, cones 12-15k); (d) matching grid, transport lemmas, Bessel convergence; (e) equivariance thDn_act and idempotence of e_0 on the composite lift"
+  ],
+  "changed_or_added": [
+   "res:P6.S6.R10b.D1 (changed: Heisenberg translation, level, action, two Weil-datum axioms made explicit)",
+   "res:P6.S6.R10b.L4 (added: kernel bound)",
+   "res:P6.S6.R10b.L5 (added: density of Fock vectors)",
+   "res:P6.S6.R10b.L6 (added: kernel systems, lifts smooth automorphic; theta kernels are kernel systems)",
+   "res:P6.S6.R10b.L7 (added: closedness of type; listed forms have type; definite sums)",
+   "res:P6.S6.R10b.L8 (added: density of listed cusp forms)",
+   "res:P6.S6.R10b.L9 (added: totally definite nodes)",
+   "res:P6.S6.R10c (changed: notation u -> \\mathsf u in (d) only)"
+  ],
+  "items": 19,
+  "written_elsewhere": 0,
+  "classical": 1,
+  "routine": 3,
+  "real_argument_written": 7,
+  "appendix_requests": 3,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 11,
+  "notes": "Old forward reference to P6.S6.R43a/P9.S6.R01 for the grid was false (no file defines GridPre); removed, kept as open item. (LC)=LiftsCuspidal now defined in the grid paragraph. R10c Ledger objects are only named in P6_S6_a (request filed). Appendix B table needs rows for L4-L9.",
+  "id": "P6_S6_b",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P6_S6_b"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 8,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "res:P6.S6.R19.ledger: R19(a) steps (i),(ii) only: FB-flattening equivariance under R_B and the application of R17 to (W,V) (base point, adaptedness, identification with t, exchange); about 300 Lean lines",
+   "res:P6.S6.R26.ledger: proof of the first statement of R26.L1 (uniform reduction of a double definite lift to Fock vectors: central averages, CenFock, BiAct, LiftSum); about 140 dominated declarations; assembly outline printed"
+  ],
+  "changed_or_added": [
+   "res:P6.S6.R16.L1 (added)",
+   "res:P6.S6.R16.L2 (added)",
+   "res:P6.S6.R16.L3 (added)",
+   "res:P6.S6.R16.L4 (added)",
+   "res:P6.S6.R16.L5 (added)",
+   "res:P6.S6.R16.L6 (added)",
+   "res:P6.S6.R17.L6 (added)",
+   "res:P6.S6.R18.L1 (added)",
+   "res:P6.S6.R25 (changed: definition made precise)"
+  ],
+  "items": 45,
+  "written_elsewhere": 9,
+  "classical": 8,
+  "routine": 9,
+  "real_argument_written": 16,
+  "appendix_requests": 5,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 10,
+  "notes": "Mixed-model formulas, orthogonal-sum tensor rules, line exchange, Witt and Heisenberg irreducibility are cited as classical with five Appendix A requests; the Lean proves them. Local-model flattening laws (blueprint root of R16) are moved by request to P6.S7.R18 (E7, E4). One mechanism in R21.L1(c) is inferred from lemma calls (marked in the evidence file).",
+  "id": "P6_S6_c",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P6_S6_c"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 3,
+  "ledger_remarks_after": 0,
+  "still_open": [],
+  "changed_or_added": [
+   "res:P6.S6.R32.L1 (changed: vacuum at P now matches Lean IsLatVac)",
+   "res:P6.S6.R32.L6 (added: real kernels, bi-theta kernel defined)",
+   "res:P6.S6.R32.L7 (added: quotient integrals over product of place groups)",
+   "res:P6.S6.R32.L8 (added: hand-over invariance under R_J, R_B')",
+   "res:P6.S6.R32.L9 (added: invariances and support of twisted integrand)",
+   "res:P6.S6.R32.L10 (added: collapse to Q-places)",
+   "res:P6.S6.R32.L11 (added: last-step period as integral over F_Upsilon)"
+  ],
+  "items": 8,
+  "written_elsewhere": 0,
+  "classical": 0,
+  "routine": 4,
+  "real_argument_written": 4,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 10,
+  "notes": "All three Ledger remarks resolved; labels kept and retitled. R32.L11 step (5) cites the Weil bi-action commutation, which is still open as law (i) of res:P6.S6.R26.ledger in P6_S6_c. Flattening equivariance is cited from R18's proof because R18.L1 is not in the label index. The integrand symbol was renamed to mathcal J. 33 pages (was 23).",
+  "id": "P6_S6_d",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P6_S6_d"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 12,
+  "ledger_remarks_after": 7,
+  "still_open": [
+   "res:P6.S6.R42.L8led: translates (A), normaliser of the row level (N), placed Bessel compatibility (D); about 915 decl.",
+   "res:P6.S6.R42.L9led: existence of coherent true geometric families (true family geometry, core data of the point); about 720",
+   "res:P6.S6.R42.L12led: the four place laws (level-prime, G-place, unramified support, vacuum); about 850",
+   "res:P6.S6.R42.L13led: column data at the twist places and the twist-place laws; about 3,200",
+   "res:P6.S6.R42.L14led: local data and reduction levels at the T-places (statements printed); about 166",
+   "res:P6.S6.R42.L15led: non-zero scalars, Weil condition, level identity, real equality, class pin data, unit shift relation; about 1,150",
+   "res:P6.S6.R42.Ledger: statement pass of (W1)-(W6) and L1 (a),(b),(e) recorded by role, not unfolded field by field"
+  ],
+  "changed_or_added": [
+   "res:P6.S6.R42.L16 (added)",
+   "res:P6.S6.R42.L17 (added)",
+   "res:P6.S6.R42.L18 (added)",
+   "res:P6.S6.R42.L19 (added)",
+   "res:P6.S6.R42.L1 (changed: citation of the node gap only)"
+  ],
+  "items": 51,
+  "written_elsewhere": 1,
+  "classical": 1,
+  "routine": 18,
+  "real_argument_written": 10,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 8,
+  "notes": "The five closed remarks keep their labels as remarks titled \"Formal sources of ...\" because P16_S13_a cites them. New lemmas L16-L19 carry the level-lift equivariance (step-vector law, Schur separation via P6.S3.R02(d)). The equivariance argument is in L17-L18. 21 items stay open; each is narrowed. The build has 0 undefined control sequences but 13 overfull boxes, the largest 111pt.",
+  "id": "P6_S6_e",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P6_S6_e"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "rem:P6.S6.R42a.ledger: Step 1 of res:P6.S6.R42a.L11. The quotient <omega(b,1)pt_tau(x;P),pt_tau(x;Q)>/<x,x> is independent of the Fock vacuum x (Fock-model uniqueness at one real place). Lean: GlobalTheory.VacCoefAtPlace.coef_vac, cone about 5.4e3 declarations"
+  ],
+  "changed_or_added": [
+   "res:P6.S6.R42a.L9 (added)",
+   "res:P6.S6.R42a.L10 (added)",
+   "res:P6.S6.R42a.L11 (added)",
+   "res:P6.S6.R42a.L12 (added)",
+   "res:P6.S6.R42a.L13 (added)",
+   "res:P6.S6.R42a.L14 (added)",
+   "res:P6.S6.R42a.L1 (changed)",
+   "res:P6.S6.R42a.L4 (changed)",
+   "res:P6.S6.R42a.L5 (changed)",
+   "res:P6.S6.R42a.L7 (changed via L5 hypotheses)",
+   "res:P6.S6.R42a (changed)",
+   "res:P6.S6.R43a (changed, clause C12)"
+  ],
+  "items": 16,
+  "written_elsewhere": 4,
+  "classical": 0,
+  "routine": 6,
+  "real_argument_written": 5,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 3,
+  "pages_added": 7,
+  "notes": "One open item remains: Step 1 of L11, the one-place Fock uniqueness; L12, L14, L4, L5, L7 and R42a depend on it. Requests: P6.S3.R05 needs \"(or for c)\"; P6.S5.R05.L1 calls (F) and (B) routine, which is inaccurate. Repaired: F9 via (N12), F10 checked, F16 (C12). A faulty scripted cut was fully recovered and the file verified. Backups are in the scratch directory.",
+  "id": "P6_S6_f",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P6_S6_f"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 4,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "rem:P6.S6.R43e.ledger: non-vanishing of the operator-valued Bessel integral of the lowest K-type coefficient (BesselNVGap via besselNVG, ~2,000 decls), used only in Step 5 of R43e.L4(d)",
+   "rem:P6.S6.R44.ledger: bottom/level hypotheses (B1),(B4),(B5),(B7) and level clauses only named; Steps 2-4 of R44 incl. anchor relation and bottom relation (botRel, 124 decls) not reconstructed"
+  ],
+  "changed_or_added": [
+   "res:P6.S6.R43e.L7",
+   "res:P6.S6.R43f.L5",
+   "res:P6.S6.R43f.L6"
+  ],
+  "items": 21,
+  "written_elsewhere": 2,
+  "classical": 4,
+  "routine": 0,
+  "real_argument_written": 9,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 4,
+  "pages_added": 7,
+  "notes": "R43e.L7 Step 1 (explicit discrete-series decay) is cited as classical and pointed to coef_dec_of_isDS, with the explicit constants coming only from the archive. R43f.L6 uses its own lattice-count route. Hilbert-space convention sentence added (editors' item 8). Bottom relation moved into the R44 open remark. Requests: A.6.8(b) should cite R43e; R42.L1 should define the bottom and level hypotheses.",
+  "id": "P6_S6_g",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P6_S6_g"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 4,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "res:P6.S7.R05.ledger: theta-parameter matching (~232), conjugate jet formula, small-member kernel (~177), Theorem K / local-matching transport to bottom triangles, degree matching (~162)",
+   "res:P6.S7.R06.ledger: stage inputs S1-S4 with Theorem K transport (~240), seesaw reduction (~75), step identity (~84), step-factor ratio via Gauss sums (~57), square tower and norm comparison (~365), bottom transport (~234)"
+  ],
+  "changed_or_added": [
+   "res:P6.S7.R02.L1",
+   "res:P6.S7.R02.L2",
+   "res:P6.S7.R03.L1"
+  ],
+  "items": 41,
+  "written_elsewhere": 3,
+  "classical": 0,
+  "routine": 23,
+  "real_argument_written": 4,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 7,
+  "notes": "The R02 and R03 Ledger remarks are fully resolved; their labels are kept on short remarks titled \"Formal sources\". Three lemmas were added: equivariance of readings, coset orthogonality, exact dictionaries. The R05 and R06 Ledger remarks now list only the large transports. Some wording in R02.L1 Step 3 and R02.L2 Step 4 is a sketch, with the bookkeeping delegated to the Lean. The build is clean at 30 pages.",
+  "id": "P6_S7_a",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P6_S7_a"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "res:P6.S7.R13.Ledger: (1) initial term (I4) of the flip (~175 decls); (2) bound for the translated small-route kernel in Step 2(a) of L6; (3) the local square flip is still not defined in ordinary mathematics (shared with P6.S6.R10a)",
+   "res:P6.S7.R15.Ledger: the inputs (B), (R), (KF), (Lin) of part (d), invariance of the integrand (~22-33 decls each)"
+  ],
+  "changed_or_added": [
+   "res:P6.S7.R13.L3 (added: independence of the representing tensor)",
+   "res:P6.S7.R13.L4 (added: class decomposition around a square)",
+   "res:P6.S7.R13.L5 (added: sandwiched flip)",
+   "res:P6.S7.R13.L6 (added: a square commutes with its square constant)"
+  ],
+  "items": 33,
+  "written_elsewhere": 6,
+  "classical": 0,
+  "routine": 14,
+  "real_argument_written": 6,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 7,
+  "notes": "(N12) now defines matched pairs, \"commutes with c\" and the flip map Q->Q^(ij). P6_S6_b (R10c) and P6_S7_a (N8) can cite it. The (N13) reference for (LC) was wrong and is now fixed. Seven items remain open in the two rewritten Ledgers. The label index lacks R10b.L4-L9.",
+  "id": "P6_S7_b",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P6_S7_b"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P6.S7.R18.Ledger: six inputs still open: (E1) tilted support for L6 (offAt_of_shape plus lastRowLatticesGoodPosition, about 190 decls); (E2) local one-coset theorem for L7 (about 24 decls, needs a local grid model the paper does not define); (E3) base vacua for L8 (about 46); (E4) flat dictionary for L9 (about 440); (E5) cell masses, L10(ii) (about 114); (E6) moved vectors and column Fock combinations for L11 (about 69)"
+  ],
+  "changed_or_added": [
+   "res:P6.S7.R18.L12 (added: local matrices and row groups; the lifting lemma and local matrices in J giving K_j)",
+   "res:P6.S7.R19.L1 (added: s_AA is a positive real, s_AA^2 is rational, aa(w)=(Nw)^{n_w/2})",
+   "res:P6.S7.R18.L3 (printed text unchanged; its meaning changed through the setting: bi-theta is now defined and the support condition of Cb is corrected to the half of e+e-bar)"
+  ],
+  "items": 19,
+  "routine": 9,
+  "real_argument_written": 4,
+  "written_elsewhere": 0,
+  "classical": 0,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 6,
+  "notes": "Ten old inputs were split into 19 items: 13 resolved, 6 kept open and renumbered (E1)-(E6). Setting now defines R^loc and bi-theta, and fixes the Cb support to the half of e+e-bar per Lean IsCombOf. Open items need a local grid model; R10a (P6_S6_a) should define it. Requests filed for R21.ledger and for aa(w) in R10a.",
+  "id": "P6_S7_c",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P6_S7_c"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P6.S7.R21.Ledger (A): real averaging identities of the arrow kernels used in L4(iii); open step is the compact-unitary average (Howe span), Lean avg_col 27 + lastColumnArrow 20, resting on KJAvg.avg_span 51 / howeSpan 50",
+   "res:P6.S7.R21.Ledger (B): L5 parts (a)-(d), level invariance of the pairing of points, levels_invariant, 617 decls (local_invariant 276); needs local unfolding terms, place models, vacua not unfolded in P6.S6.R08(b)",
+   "res:P6.S7.R21.Ledger (C): first-row transformation law (e2) in L5(e), vertex_pair_points_transformation_law, 78 decls"
+  ],
+  "changed_or_added": [
+   "res:P6.S7.R22"
+  ],
+  "items": 22,
+  "written_elsewhere": 2,
+  "classical": 0,
+  "routine": 17,
+  "real_argument_written": 0,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 0,
+  "pages_added": 2,
+  "notes": "I resolved 19 of 22 items in place and rewrote the Ledger to hold the 3 open ones. R22 changed only where the square statements define the families theta. Requests to P6_S6_a: list the grid-datum signature axiom and the chain-vector axiom; define local unfolding terms, place models, vacua and B^br. The editors' items were dismissed (one already fixed, one cross-file).",
+  "id": "P6_S7_d",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P6_S7_d"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 0,
+  "still_open": [],
+  "changed_or_added": [
+   "res:P6.S8.R02.L12: added, definition (unitary (gl_n,sigma)-modules, Cas, K-types, smooth vectors, exterior algebra, operator D)",
+   "res:P6.S8.R02.L13: added, lemma (facts on unitary modules; D symmetric, odd, K-equivariant; formula for 2D^2; roots two_D_sq, CasCoord, CasScal)",
+   "res:P6.S8.R02.L14: added, lemma (weights wt(S); coordinates of highest weight vectors, khw_extract in stronger form; extremal PRV vector)",
+   "res:P6.S8.R02.L15: added, lemma (Dirac inequality; first root TRGap.dirac_sharp, hypotheses Gap3)",
+   "res:P6.S8.R02.L16: added, lemma (layers, Casimir inequality, multiplicity one; roots khw_lowK_mem, khw_layer_succ_bound, hypotheses StdGap)",
+   "res:P6.S8.R02.L17: added, lemma (Casimir of a discrete series; root casOnSmooth_of_isDS)",
+   "res:P6.S8.R02.L18: added, lemma (rigidity of the lowest K-type; root eq_discreteSeries_of_lowestKType_casimir = DatumEquiv)",
+   "res:P6.S8.R02.L11a: changed, Ledger remark replaced by a remark (same label and Lean line) on the route of the formalization and the uses of the gap",
+   "res:P6.S8.R02.L1: changed, citation wording only in (i) (Weil's formula: theorem number replaced by section and name)",
+   "res:P6.S8.R02.L10: changed, citation wording only in the statement (theorem of the highest weight: theorem number replaced by chapter and name)"
+  ],
+  "items": 10,
+  "written_elsewhere": 0,
+  "classical": 1,
+  "routine": 1,
+  "real_argument_written": 8,
+  "appendix_requests": 5,
+  "flagged_proofs_repaired": 1,
+  "pages_added": 12,
+  "notes": "Blocker L11(b) now proved on the page (Dirac operator, Dirac inequality, layer inequality, rigidity). 12 pages added, guide was 7. Some sub-steps are own routes consistent with Lean statements, not proof-read (cross-operator eigenvalues, PRV, Casimir of Pi); see evidence. P16_S13_a table rows and label_index need updating. Unverified textbook theorem numbers replaced by chapter references.",
+  "id": "P6_S8_b",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P6_S8_b"
+  ],
+  "model": "fable"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 4,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "rem:P6.S8.R09.L2.ledger: property (H), level-lift surjectivity and split frames for R09.L2; all depend on the standing conditions of the real links, which the paper does not unfold (hypH_of_goodProj, cone of about 1450 declarations)",
+   "rem:P6.S8.R09.ledger: concerns R09(b) only. Open are the bridge given_of_top/characterisation_of_weak (cone of about 810 declarations), the unfolding of the standing conditions LiftRows.Given, and (H2) parAt_fst. Part (a) is complete."
+  ],
+  "changed_or_added": [
+   "res:P6.S8.R05.L5 (added: trace = integral of the continuous kernel diagonal)",
+   "res:P6.S8.R05.L6 (added: Siegel sets, stable flags and lattice counts)",
+   "res:P6.S8.R05.L7 (added: regular semisimple elements of a frame parabolic)",
+   "res:P6.S8.R05.L8 (added: decay of unipotent sums)",
+   "res:P6.S8.R05.L9 (added: orbital integrals vanish when unipotent integrals vanish)",
+   "res:P6.S8.R05.L10 (added: vanishing principle for invariant class functionals)",
+   "res:P6.S8.R09.L3 (added: square-integrable representatives of cuspidal M-maps)",
+   "res:P6.S8.R09.L4 (added: invariant smooth representatives come from cuspidal M-maps)",
+   "res:P6.S8.R09 (changed: status parenthesis in (b) replaced by a citation of res:P14.S2.R30ba; hypotheses and conclusion unchanged)"
+  ],
+  "items": 16,
+  "written_elsewhere": 1,
+  "classical": 2,
+  "routine": 0,
+  "real_argument_written": 7,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 5,
+  "pages_added": 11,
+  "notes": "All five items of the R05 ledger are now written out in six new lemmas, so R05 is complete. R09(a) is complete through R09.L3 and R09.L4. Several sub-lemma routes are my own (marked INFERRED in the evidence files). Part XIV applies R09 in its first-root form, which remains open. Appendix D rows for the eight new lemmas are requested.",
+  "id": "P6_S8_c+1",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P6_S8_c",
+   "P6_S8_d"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P6.S9.R01.ledger: rewritten to three items only: (I2) rational equivariance (GlobalTheory.OddRank.oddEq_of_mem, 116 decls); (V) the vacuum at adelic points (GlobalTheory.NormSum.vacuum_under_adelic_pair, plus exists_scalar and field odd4); (I4deg) the one-variable p-adic jet bound (GlobalTheory.TorsionJets.jet_translate_le plus the p-adic CM-theta fields, about 470 decls)"
+  ],
+  "changed_or_added": [
+   "res:P6.S9.R01.L5",
+   "res:P6.S9.R01.L6",
+   "res:P6.S9.R01.L7"
+  ],
+  "items": 4,
+  "written_elsewhere": 0,
+  "classical": 0,
+  "routine": 0,
+  "real_argument_written": 3,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 5,
+  "notes": "(I1) is now fully proved (L5). (I3) and (I4) are proved (L7, L6) except for two inputs, (V) and (I4deg), which stay in the rewritten Ledger together with (I2). The Notation adds pair axioms (V1), (V2) and (W3), which are missing from P6_S7_a (N5); a request is filed. P13_S5_c wrongly cites R01 for the CM-theta inputs. R02.rem (ArchSt) is still unproved and unchanged.",
+  "id": "P6_S9_a",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P6_S9_a"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 9,
+  "ledger_remarks_after": 4,
+  "items": 32,
+  "written_elsewhere": 11,
+  "classical": 2,
+  "routine": 5,
+  "real_argument_written": 7,
+  "still_open": [
+   "res:P6.S9.R06.L3.Ledger: single-lift statement (stable-range archimedean theta correspondence in Lean form, cuspidality, global factorisation; ThetaPar relation)",
+   "res:P6.S9.R06.L6.Ledger: Step 1 of L6, one non-zero core period at level K_0 by a Poincare series (x_1, C_F >= 6510)",
+   "res:P6.S9.R06.L7.Ledger: existence of good frames (T) and the three rungs R_0, R_B, R_J of the Bessel ascent",
+   "res:P6.S9.R06.Ledger: theorem summary, depends exactly on the three items above"
+  ],
+  "changed_or_added": [
+   "res:P6.S9.R06.L12",
+   "res:P6.S9.R06.L13",
+   "res:P6.S9.R06.L14"
+  ],
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 3,
+  "pages_added": 6,
+  "notes": "Three lemmas added: L12 (row/core parameter lists, gap), L13 (uniform Sobolev bound, K-finite density), L14 (orthogonality via closable Schur and double commutant). Remark res:P6.S9.R06.D1.rem replaces the D1 Ledger. Removed Ledger labels were referenced nowhere else. Requests to P6_S4_a: row-node signatures; (Gap) index typo. Request to P6_S6_a: (H2), (H11). Build: 26 pages, 0 undefined control sequences.",
+  "id": "P6_S9_b",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P6_S9_b"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 5,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "res:P6.S9.R07.ledger — (S1)-(S3) from published inputs; bottom triangles (TriEx, factorisation, bottom-constant rationality); four moves of Step 5 (Part XIV objects); real-datum properties (M1)-(M3)",
+   "res:P6.S10.R09.Ledger — coordinates from tied symmetric column forms (record not unfolded in paper; colValOfTiedS_holds, ~167 declarations)"
+  ],
+  "changed_or_added": [
+   "res:P6.S10.R08 (changed: (iv) no longer assumes (DB),(BA))",
+   "res:P6.S10.R08.L1 (added: (DB),(BA) at family points)",
+   "res:P6.S10.R14.L3 (added: Fock norm of a linear substitution)",
+   "res:P6.S10.R16 (changed: part (d) added, first Lean root form)",
+   "res:P6.S10.R16.L2 (added: (H) from parameter record and log T_u bound)"
+  ],
+  "items": 17,
+  "written_elsewhere": 2,
+  "classical": 0,
+  "routine": 2,
+  "real_argument_written": 4,
+  "flagged_proofs_repaired": 3,
+  "pages_added": 6,
+  "appendix_requests": 1,
+  "notes": "R14.L1 proof now written (with new Fock-substitution lemma L3). LB in P6.S9.R07 cited as P6.S6.R10c(d) for base choices (request filed to restate R10c(d)). P14.S7.R02a ledger (BA) can now cite P6.S10.R08.L1(b). Banaszczyk Appendix A entry requested; Lean proves it. Remaining opens depend on unfolding the real datum (P6.S6.R08) and the tied-forms record.",
+  "id": "P6_S9_c+2",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P6_S9_c",
+   "P6_S10_a",
+   "P6_S10_b"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 0,
+  "still_open": [],
+  "changed_or_added": [
+   "res:P7.S2.R10 (changed: title only, 'genus-one models at inert primes' instead of 'the curve dictionary'; statement unchanged)"
+  ],
+  "items": 3,
+  "written_elsewhere": 3,
+  "classical": 0,
+  "routine": 0,
+  "real_argument_written": 0,
+  "appendix_requests": 1,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 0,
+  "notes": "P7_S2 no longer has a Ledger remark. The curve dictionary (CD) is stated at P7.S5.R20.D1(d), but its proof is still open in P7.S5.R20.L1.ledger item (4). The closure report gives a few-line argument for steps (i) and (iv), using P7.S5.R05.L12(a) and R10(a). It also asks P7_S5_c and P7_S5_d to change citations of the deleted remark, and asks P16_S13_b to fix its R10 row ('p-power' should be prime-to-p).",
+  "id": "P7_S2",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P7_S2"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 0,
+  "still_open": [],
+  "changed_or_added": [
+   "res:P7.S4.R09.L7",
+   "res:P7.S4.R09.L8",
+   "res:P7.S4.R09.L9",
+   "res:P7.S4.R09.L10",
+   "res:P7.S4.R09.L11",
+   "res:P7.S4.R09.L12",
+   "res:P7.S4.R09.L13",
+   "res:P7.S4.R11.L7",
+   "res:P7.S4.R11.L8",
+   "res:P7.S4.R11.L9"
+  ],
+  "items": 12,
+  "written_elsewhere": 1,
+  "classical": 1,
+  "routine": 1,
+  "real_argument_written": 9,
+  "appendix_requests": 2,
+  "flagged_proofs_repaired": 2,
+  "pages_added": 15,
+  "notes": "Blocker closed: L5, L6 and (h1) now proved on the page; all ten labels are new lemmas, no existing statement changed. 34 pages (was 19), over the 10-page guide. Both Ledger labels deleted. P16_S13_a table and label_index.tsv need the new lemmas. Appendix A requests: Gauss norm, LP duality; section numbers cited from memory, not checked.",
+  "id": "P7_S4_b",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P7_S4_b"
+  ],
+  "model": "fable"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 3,
+  "ledger_remarks_after": 0,
+  "still_open": [],
+  "changed_or_added": [
+   "res:P7.S5.R07.L12 (added, definition: translation and shift systems)",
+   "res:P7.S5.R07.L13 (added: local algebra of translates)",
+   "res:P7.S5.R07.L14 (added: torsion translates are units)",
+   "res:P7.S5.R07.L15 (added: shift systems)",
+   "res:P7.S5.R07.L16 (added: analytic translation system)",
+   "res:P7.S5.R07.L17 (added: three-point relation of F_W)",
+   "res:P7.S5.R07.L18 (added: sigma-cocycle at every prime)",
+   "res:P7.S5.R07.L19 (added: comparison at a two-division point)",
+   "res:P7.S5.R07.L20 (added: isogeny formula and norm relation at a two-division point)",
+   "res:P7.S5.R07.L21 (added: vanishing at the prime two)",
+   "res:P7.S5.R08.L6 (added: parallelogram relation of F_W)",
+   "res:P7.S5.R08.L7 (added: parallelogram law for phi_{W,s2})",
+   "res:P7.S5.R08.L8 (added: parallelogram law implies (Bil) when 2 is invertible)"
+  ],
+  "items": 6,
+  "written_elsewhere": 1,
+  "classical": 1,
+  "routine": 0,
+  "real_argument_written": 4,
+  "flagged_proofs_repaired": 4,
+  "appendix_requests": 3,
+  "pages_added": 14,
+  "notes": "No numbered statement was changed. All three Ledger remarks keep their labels but are retitled. Forward citations go only to independent proofs: from R07.L17-L18 to R08.L6-L7, and to R05.L5 and R05.L12 in P7_S5_b. Several printed proofs differ from the Lean route (R08.L6, R07.L13(e)(f), R07.L17); these are marked INF. Appendix A requests: the Frobenius-Stickelberger formula, the sigma addition formula and Euler's addition theorem. Labels R07.L12-L21 still need adding to label_index.",
+  "id": "P7_S5_a+1",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P7_S5_a",
+   "P7_S5_b"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P7.S5.R11.LG — only (Hyp) => (Hyp*) remains: the reading/seam/ambient objects are not defined in the paper, and the Heisenberg expansion is not written (Lean reading_is_kernel, cone ~630 decls)"
+  ],
+  "changed_or_added": [
+   "res:P7.S5.R11.L9 (added)",
+   "res:P7.S5.R11.L10 (added)",
+   "res:P7.S5.R11.L11 (added)",
+   "res:P7.S5.R11.L12 (added)",
+   "res:P7.S5.R11.L13 (added)",
+   "res:P7.S5.R11.L14 (added)",
+   "res:P7.S5.R11.L15 (added)",
+   "res:P7.S5.R11.P1 (changed: hypotheses now cite (CD), (Int) of res:P7.S5.R20.D1 and res:P7.S5.R20.L1 (3))",
+   "res:P7.S5.R11 (changed: parenthetical Ledger reference only)"
+  ],
+  "items": 7,
+  "real_argument_written": 4,
+  "written_elsewhere": 2,
+  "classical": 0,
+  "routine": 0,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 6,
+  "notes": "Items (i)-(iv) written as new lemmas L9-L14 following the Lean. The curve's cube relation is cited from P7.S5.R08.L7-L8, which P7_S5_a wrote meanwhile. Items (vi) and (vii) now cite P7_S5_f (L15, R20.D1, R20.L1). Remark R1 also edited. The 4 overfull boxes are pre-existing. P7_S5_d's request for (Hyp)=>(Hyp*) is not met; it stays open.",
+  "id": "P7_S5_c",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P7_S5_c"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 7,
+  "ledger_remarks_after": 5,
+  "still_open": [
+   "res:P7.S5.R13.L5.ledger: odd/one-letter host-logarithm calculus (unitary substitution, one-letter shape, unit quotients, odd orbit coordinates, odd period); ~250 decl",
+   "res:P7.S5.R13.L7.ledger: integral jets of p-combinations away from d (normalised kernel satisfies R05 hypotheses at every p, models at 2,3,>=5); ~130 decl",
+   "res:P7.S5.R13.L8.ledger: local shape theorem at d (latAt_all, eigenframe from dual bases at d); ~79+62 decl",
+   "res:P7.S5.R13.L9.ledger: record-level facts of L9/L10/L11 ((Hyp) from column side, duties, unit pair scalars) and unfolding of (H0),(H2),(H4),(H5),(H7)",
+   "res:P7.S5.R13.ledger: (K2) images of rational value vectors of constructed entry data; (K3) hypotheses of P6.S2.R07(ii) (kFi_of_tie, 335 decl)"
+  ],
+  "changed_or_added": [
+   "res:P7.S5.R13.L12 (added: generators are units at primes l not dividing Q_S, l != q, in particular at d)",
+   "res:P7.S5.R13.L13 (added: change of bases preserves integral jets, giving Hurwitz integrality)"
+  ],
+  "items": 25,
+  "written_elsewhere": 4,
+  "classical": 0,
+  "routine": 4,
+  "real_argument_written": 4,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 4,
+  "notes": "L2 now relies on the (Hyp)=>(Hyp*) bridge, which is item (v) of P7_S5_c's ledger; a request to write it is filed. (K4) now cites res:P7.S5.R19.L3. Remaining ledgers concern CM-theta local theory and Part XIV records that the paper never unfolds. Closure report: E:/Riemann Hypothesis/paper/tex/reviews/closure/P7_S5_d.closure.md",
+  "id": "P7_S5_d",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P7_S5_d"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 6,
+  "ledger_remarks_after": 6,
+  "still_open": [
+   "res:P7.S5.R19.L2.ledger: existence of joints at true columns (chain-chart input 129 + joints from chain charts 288 decls)",
+   "res:P7.S5.R19.L5.ledger: adelic character laws of L5 (iv) (708 decls)",
+   "res:P7.S5.R19.L6.ledger: local analysis at a kernel site: (Pair),(Move),(Away),(Scal),(4),(5) (~1,230 decls; objects undefined in paper)",
+   "res:P7.S5.R19.L11.ledger: first kernel law under (CM2) (358) and clause suppliers (A2c)-(A9) (1,231 total)",
+   "res:P7.S5.R19.L12.ledger: Steps 1-2 of new L12 (Low from one-place jet valuation; letter coordinates, ~200 decls)",
+   "res:P7.S5.R19.ledger: theorem relative to the L2, L5, L6, L11, L12 items"
+  ],
+  "changed_or_added": [
+   "res:P7.S5.R19 (changed: (b)(2) hypothesis now the (A8) conditions of P3.S4.R08a; F = ledger F of P3.S4.R03, E = explicit value of P3.S4.R06 (E2))",
+   "res:P7.S5.R19.L12 (added: lower bound Low at second-embedding orbits; root GlobalTheory.T.local_model_bound_place_over_second_embedding)"
+  ],
+  "items": 38,
+  "written_elsewhere": 8,
+  "classical": 3,
+  "routine": 14,
+  "real_argument_written": 2,
+  "appendix_requests": 2,
+  "pages_added": 6,
+  "flagged_proofs_repaired": 0,
+  "notes": "L3 Ledger removed. The theorem's (b)(2) proof is now written; its orbit bound became new lemma L12, which has its own Ledger. About 4,000 Lean declarations stay open: joints, adelic laws, local kernel analysis, the CM2 clauses. Requests filed for P16_S13_a (add L12) and P7.S7.R41a.D3 (fix \"(A2) to (A11)\"). Lang theorem numbers removed.",
+  "id": "P7_S5_e",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P7_S5_e"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 1,
+  "items": 9,
+  "written_elsewhere": 0,
+  "classical": 0,
+  "routine": 0,
+  "real_argument_written": 8,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 2,
+  "pages_added": 9,
+  "still_open": [
+   "res:P7.S5.R20.L1.ledger: item (4), proof of the curve dictionary (CD) not reconstructed (statement now printed in res:P7.S5.R20.D1 (d); curveDict_of_cm, 110 declarations plus eight input theorems and the norm relation)",
+   "res:P7.S5.R20.L1.ledger: item (5), inert integrality (Int) reduced by res:P7.S5.R20.L5 to four inputs (I-a) one-copy integrality (oneCopyLoc_of_isom, 262), (I-b) change of basis (unit_substitution_local, 192), (I-c) algebraicity (70), (I-d) unitary covariance of the basic family (about 1400), which remain unproved on the page"
+  ],
+  "changed_or_added": [
+   "res:P7.S5.R20.D1 (added)",
+   "res:P7.S5.R20.L5 (added)",
+   "res:P7.S5.R20.L4 (added)",
+   "res:P7.S5.R20.L1 (changed: items (4), (5) now name the printed statements of D1)"
+  ],
+  "notes": "Blocker only partly closed: (Int) is reduced to four deep inputs, (CD) is stated but unproved; both stay in one Ledger. L2 ledger fully closed by L4. P7_S2 and P7_S5_c ledgers hold the same items: merge if their editors prove them. Unitary covariance of the basic family is stated nowhere else. 17 pages (was 8).",
+  "id": "P7_S5_f",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P7_S5_f"
+  ],
+  "model": "fable"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P7.S6.R12.Ledger: proof of L3 (iv), stability package (F1)-(U) at true-column chains; five kernel laws incl. integral p-adic jet moments (fivePointLaws_trueChains, 1,961 decls) and laws-to-stability via point models (sharpBound_stability_latticeColumnChain, 324 decls)"
+  ],
+  "changed_or_added": [
+   "res:P7.S6.R12.L4"
+  ],
+  "items": 5,
+  "written_elsewhere": 1,
+  "classical": 0,
+  "routine": 1,
+  "real_argument_written": 1,
+  "appendix_requests": 1,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 3,
+  "notes": "Items (3),(4),(5) resolved: definitional pointers in L3; new L4 (step-zero operators); (c) now cites res:P7.S6.R15.L8. Items (1),(2) (≈2,285 decls, p-adic moments) remain one honest Ledger for L3 (iv); theorem (a)-(c) depend on it. Appendix A request: simplicity of H^0(λ) in closed lowest alcove (Lean proves it). Review F2 unrepaired.",
+  "id": "P7_S6_b",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P7_S6_b"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P7.S6.R15.Ledger: 5 items, about 1,120 Lean declarations in all. Items (1) to (4) are about tied symmetric column forms, an object the paper names but never defines: (1) standard forms with period tie, level-character shape and lower-map tie (colsTiedSym_std, 417); (2) twisted period ties (colsTwPTiedS_std, 281); (3) integral coordinates at the base tuple (pending object, 79); (4) class-map properties (symmetric_level_clauses_hold, 274). Item (5) is about column-input records that Part XIV lists without unfolding: twisted point-map coordinates (lowerTieTwAt_all, 69)."
+  ],
+  "changed_or_added": [
+   "res:P7.S6.R15.L3 (changed: hypothesis (Du) removed, now proved by L6; Delta_c and nabla_c defined through L6)",
+   "res:P7.S6.R15.L6 (added: Fock duality, integrality direction, of transported Weyl and dual Weyl lattices)",
+   "res:P7.S6.R15.L7 (added: definition of the standard branching map and proof that it is integral)",
+   "res:P7.S6.R15.L8 (added: transport to constructed points, including the sign law)"
+  ],
+  "items": 11,
+  "real_argument_written": 3,
+  "written_elsewhere": 1,
+  "routine": 1,
+  "classical": 0,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 4,
+  "notes": "6 of 11 items remain open (old 1-6); old (3) is split: its branching-norm half is closed by a pointer, its lower-map-tie half is folded into new item (1). The theorem cannot be fully closed until the paper defines tied symmetric column forms (ColsTiedSym, about 90 fields). L6 states only the inclusion it uses; the Lean root states an equivalence, and the statement says so. Requested: P7_S6_b should cite L8 in place of its Ledger item (5).",
+  "id": "P7_S6_c",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P7_S6_c"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P7.S7.R38.Ledger (1): L9, Gamma_z(y) as a polynomial in y (degree, top coefficient, Mahler integrality); gamma_degree_bound 62, gamma_leading_term 163, gamma_integral_holds 80",
+   "res:P7.S7.R38.Ledger (2): L10, graded Gram bound / restricted saturation; gram_hypothesis_of_log_bound dom 508",
+   "res:P7.S7.R38.Ledger (3): L19(iii), integrality of isotypic (type) projectors with exponent binom(r,2)floor(log_p(|L|+r-1)); PW namespace 294",
+   "res:P7.S7.R38.Ledger (4): L13(b), tie operators, denominators, rank bound, Weyl-lattice hypothesis; tieOpsX_main 202 (tie_core 160)"
+  ],
+  "changed_or_added": [
+   "res:P7.S7.R38.L17 (added: highest-weight theory for the prefix action, [C])",
+   "res:P7.S7.R38.L18 (added: freezing lemma)",
+   "res:P7.S7.R38.L19 (added: integral type projectors; (iii) open)"
+  ],
+  "items": 8,
+  "written_elsewhere": 0,
+  "classical": 0,
+  "routine": 0,
+  "real_argument_written": 4,
+  "flagged_proofs_repaired": 1,
+  "appendix_requests": 1,
+  "pages_added": 8,
+  "notes": "L12(a),(b) are fully proved, using the new L17 and L18. L13(a) is proved except for the integrality L19(iii). Still open in the one Ledger remark: L9, L10, L19(iii) and L13(b), roughly 1,000 Lean declarations in all. One Appendix A entry is requested (gl_r highest-weight theory). Statements of existing results are unchanged. The file grew from 19 to 27 pages. The build is clean: the only undefined reference is res:A.3.4.",
+  "id": "P7_S7_b",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P7_S7_b"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 0,
+  "still_open": [],
+  "changed_or_added": [
+   "res:P7.S7.R21.L19",
+   "res:P7.S7.R21.L20",
+   "res:P7.S7.R21.L21",
+   "res:P7.S7.R21.L22",
+   "res:P7.S7.R21.L23",
+   "res:P7.S7.R21.L24"
+  ],
+  "items": 8,
+  "real_argument_written": 5,
+  "classical": 1,
+  "routine": 0,
+  "written_elsewhere": 2,
+  "flagged_proofs_repaired": 1,
+  "appendix_requests": 0,
+  "pages_added": 14,
+  "notes": "Blocker repaired: L17 now proved (statement unchanged) from new L19-L24 plus res:P7.S7.R38. R21 therefore inherits the status of R38, whose Ledger in P7_S7_b was still open. Proof uses (HI) only; thresholds 1,1,2. Several Lean sub-lemma bodies unread, replaced by direct proofs (listed in evidence CLOSURE). 14 pages added, guide 10.",
+  "id": "P7_S7_d",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P7_S7_d"
+  ],
+  "model": "fable"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "items": 10,
+  "written_elsewhere": 0,
+  "classical": 2,
+  "routine": 0,
+  "real_argument_written": 7,
+  "appendix_requests": 5,
+  "flagged_proofs_repaired": 1,
+  "pages_added": 15,
+  "still_open": [
+   "res:P7.S7.R40.R2: extended closed form of the column-system theorem (field Loc8.p15, Formalism.MainNotions.ColumnSystems.Pf.extendedClosedForm): statements of 15 admissions and 8 of 10 conclusions not unfolded, proof (about 400 declarations) not reconstructed"
+  ],
+  "changed_or_added": [
+   "res:P7.S7.R40.L20",
+   "res:P7.S7.R40.L21",
+   "res:P7.S7.R40.L22",
+   "res:P7.S7.R40.L23",
+   "res:P7.S7.R40.L24",
+   "res:P7.S7.R40.L25",
+   "res:P7.S7.R40.L26",
+   "res:P7.S7.R40.L27",
+   "res:P7.S7.R40.L28",
+   "res:P7.S7.R40.L29",
+   "res:P7.S7.R40.L30",
+   "res:P7.S7.R40.L31",
+   "res:P7.S7.R40.L32",
+   "res:P7.S7.R40",
+   "res:P7.S7.R40.R1",
+   "res:P7.S7.R40.R2"
+  ],
+  "notes": "Blocker B1 repaired for nine of ten items; test side now unconditional. Open item (L10) is the extended window theorem that P7_S7_g (res:P7.S7.R13.L24) relies on, so Local Theorem I still depends on it. Several new proofs follow my own route where Lean bodies were not read (listed in evidence). L20-L24 stand before L18.",
+  "id": "P7_S7_e",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P7_S7_e"
+  ],
+  "model": "fable"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "rem:P7.S7.R33.ledger: proofs of four propositions now stated on the page, on which res:P7.S7.R33.L7 and Theorem R33 (a)-(c) depend: res:P7.S7.R33.L14 (rank and normal degree of the symbol module; plane-counting theorem, 906 declarations), res:P7.S7.R33.L15 (realisation of symbols; about 630 shared declarations), res:P7.S7.R33.L20 (reduction of tests to the flat part; about 410), res:P7.S7.R33.L21 (flat test functionals; about 1,600 incl. PlaneGram), plus the discharge of the 37-clause admissibility package (177)"
+  ],
+  "changed_or_added": [
+   "res:P7.S7.R33.L9",
+   "res:P7.S7.R33.L10",
+   "res:P7.S7.R33.L11",
+   "res:P7.S7.R33.L12",
+   "res:P7.S7.R33.L13",
+   "res:P7.S7.R33.L14",
+   "res:P7.S7.R33.L15",
+   "res:P7.S7.R33.L16",
+   "res:P7.S7.R33.L17",
+   "res:P7.S7.R33.L18",
+   "res:P7.S7.R33.L19",
+   "res:P7.S7.R33.L20",
+   "res:P7.S7.R33.L21",
+   "res:P7.S7.R33.L22",
+   "rem:P7.S7.R33.formal",
+   "rem:P7.S7.R33.ledger"
+  ],
+  "items": 16,
+  "written_elsewhere": 2,
+  "classical": 0,
+  "routine": 1,
+  "real_argument_written": 8,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 0,
+  "pages_added": 15,
+  "notes": "Blocker reduced, not closed: L7 is now proved from four precisely stated but unproved propositions (L14, L15, L20, L21); 5 of 16 Ledger items stay open (about 2,000 Lean declarations). Local Theorem II therefore remains conditional on them. Needs a further split into units. No existing statement changed. Requests to P7_S7_e in the closure report.",
+  "id": "P7_S7_f",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P7_S7_f"
+  ],
+  "model": "fable"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 4,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P7.S7.R13.Ledger: 3 items still open: L9 (lattice functor comparison, ~2,500 lines), L12 (cloud maps, ~4,200 lines), L24 (discharge of admissibility (A), ~4,000 lines; also rests on fields of the R40 packages that are not established)"
+  ],
+  "changed_or_added": [
+   "res:P7.S7.R41.L5 (added: (HII) of R41.L2 holds eventually, given N_1<=K_CN log x and (Adm1) eventually)"
+  ],
+  "items": 11,
+  "written_elsewhere": 1,
+  "classical": 0,
+  "routine": 1,
+  "real_argument_written": 6,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 6,
+  "notes": "New proofs: R13a.L4 (a),(b); R41.L1; inputs (T),(O) of L11; (F3)-(F5). R41 now cites res:P7.S7.R40.L23. That label exists in P7_S7_e.tex but is missing from label_index.tsv. Remarks R41.ledger, R41.L1.ledger and R13a.L4.ledger were retitled and their labels kept. P7_S8 should cite R41.L5 for (HII). No statements changed.",
+  "id": "P7_S7_g+2",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P7_S7_g",
+   "P7_S7_h",
+   "P7_S7_i"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 4,
+  "ledger_remarks_after": 0,
+  "still_open": [],
+  "changed_or_added": [
+   "res:P7.S7.R41a.L12",
+   "res:P7.S7.R41a.L13",
+   "res:P7.S7.R41a.L14",
+   "res:P7.S7.R41a.L15",
+   "res:P7.S7.R41a.L16",
+   "res:P7.S7.R41c.L4",
+   "res:P7.S7.R41c.L5"
+  ],
+  "items": 9,
+  "classical": 1,
+  "routine": 0,
+  "written_elsewhere": 3,
+  "real_argument_written": 5,
+  "appendix_requests": 2,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 9,
+  "notes": "L5 now has a full proof. Its clauses (d) and (e) rest on my ring-form reading of P7.S3.R10.L1, checked by hand; the Lean body of restGc was not read. The labels of the former Ledger remarks are kept on retitled remarks. Appendix A requests: Witt vectors (Serre) and extension of absolute values (Neukirch). Builds: j 37pp, k 20pp, 0 undefined control sequences.",
+  "id": "P7_S7_j+1",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P7_S7_j",
+   "P7_S7_k"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P7.S8.R08.ledger: (L1)-(L3) (E),(S),(N) of R08.L2 from the unfolded (GC) (gatE_of_gatIs ~650, stdSubAt_of_ring ~480, Cmp.npDescF_of_valRatF ~1200); (L4) (H2) of P7.S7.R13a, edge operators preserve lattices (Model.operators_preserve_lattices ~750)"
+  ],
+  "changed_or_added": [
+   "res:P7.S8.R08.L3",
+   "res:P7.S8.R08.L4",
+   "res:P7.S8.R08.L5",
+   "res:P7.S8.R08.L6",
+   "res:P7.S8.R09.L7",
+   "res:P7.S8.R09.L8",
+   "res:P7.S8.R08"
+  ],
+  "items": 12,
+  "written_elsewhere": 1,
+  "classical": 0,
+  "routine": 1,
+  "real_argument_written": 6,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 9,
+  "notes": "The section grew from 20 to 29 pages, at the budget. R08 was changed in wording only. Several delegated pointers are marked STATEMENT-READ or INFERRED in the evidence (hypI_69_to_13, tI_le_tIf, lo_le_loG, fl_le_flG). Items (L1) to (L3) need (GC) unfolded, which is a statement-pass task for P3.S4/P7.S7. P7_S7_h suggests a route to (H2) for M^na that has not been checked.",
+  "id": "P7_S8",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P7_S8"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 3,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "rem:P8.S2.R05.ledger — normal position (NP1)-(NP3) of relevant pairs with G = 0 (normal form of a pair of flags; Lean PI.SchurPlaces.nfRat / P.existsNormalForm); only R05(c) depends on it; same as item (6) of rem:P8.S6.R05.ledger"
+  ],
+  "changed_or_added": [
+   "res:P8.S2.R04.L7",
+   "res:P8.S2.R04.L8",
+   "res:P8.S2.R04.L9",
+   "res:P8.S2.R05.L2",
+   "res:P8.S2.R05.L3",
+   "res:P8.S2.R05.L4",
+   "res:P8.S2.R06.L1",
+   "res:P8.S2.R06.L2",
+   "res:P8.S2.R06.L3",
+   "res:P8.S2.R06.L4"
+  ],
+  "items": 11,
+  "written_elsewhere": 2,
+  "classical": 1,
+  "routine": 0,
+  "real_argument_written": 8,
+  "appendix_requests": 1,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 11,
+  "notes": "R05(c) depends on the normal form, which stays open and is shared with P8_S6_a item 6; R05.L4 proves (GeomB) and the decomposition from it. res:P8.S2.R06.Ledger is kept as a second label on Proposition R06.L4, whose statement is stronger than the Lean root. Neatness cites P14.S2.R23.L5; its Lean argument (Step 2) goes to P14_S2_g.",
+  "id": "P8_S2_a+1",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P8_S2_a",
+   "P8_S2_b"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 5,
+  "ledger_remarks_after": 0,
+  "items": 14,
+  "routine": 0,
+  "classical": 0,
+  "written_elsewhere": 2,
+  "real_argument_written": 5,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 10,
+  "still_open": [
+   "rem:P8.S3.R05.ledger (now a pointer remark, not a Ledger): conjuncts 10-23 of PB.GlobalCores (Poisson input, CM lattice sums and (A1)/(A12) for instantiated data, size analysis) are not proved anywhere in the paper; they stay open where they are used, as (L1)-(L3) of rem:P8.S5.R07.ledger in P8_S5_d"
+  ],
+  "changed_or_added": [
+   "res:P8.S3.R11.L13 (added: triangularity criterion, Lean A5.TTStep)",
+   "res:P8.S3.R11.L14 (added: bijection between bad isomorphisms and lifted data, Lean P.A5x9.countId)",
+   "res:P8.S3.R11.L15 (added: structured isomorphisms of bordered matrices, Lean P.A5x8.card_iso_big)",
+   "rem:P8.S3.R05.ledger (changed: remark text only, retitled, no mathematical statement)"
+  ],
+  "notes": "P8_S3_b: all four Ledgers written, with new lemmas L13-L15 and structured proofs of L4(c), L4(d) and L5(h); 32 to 42 pages. P8_S3_a: conjuncts 24-27 are in P8.S5.R07, Steps 1 and 6. Conjuncts 10-23 were deliberately not written here, to avoid duplicating P8_S5_d's (L1)-(L3). Appendix B still cites the removed labels res:P8.S3.R11.Ledger1-4.",
+  "id": "P8_S3_a+1",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P8_S3_a",
+   "P8_S3_b"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "res:P8.S4.R16.ledger (1): adjointness (H5) and the adjointness step of L6(c) (P.adjoint_bounded, P.theorem_P_adjoint)",
+   "res:P8.S4.R16.ledger (2): integrability (H8) and the term integrability in L6(c) (P.fourth_identity_dual, P.MAx3.PG.term_integrable)",
+   "res:P8.S4.R16.ledger (3): entry bounds of the residue estimate (P.MAx3.R.Ctx.let_entry, Ctx.ss_entry, core_SS)",
+   "res:P8.S4.R16.ledger (4): construction of B_Y and mon_y (P.factor_exists)",
+   "res:P8.S4.R16.ledger (5): integrability of the coefficient pairings (P.MAx3.I1.first_identity_of_form)",
+   "res:P8.S4.R21.ledger (1): normal form of the actual transfer matrix (P.normal_form_actual)",
+   "res:P8.S4.R21.ledger (2): pointwise action of G^{-1}T_22 by a Capelli determinant and its self-adjointness (P5.Kfp.diagonal_transfer_action, qdet_symm)",
+   "res:P8.S4.R21.ledger (3): formal adjointness of the Capelli-type operators (P5.HerA.pairAt_t_adj_cpt')",
+   "res:P8.S4.R21.ledger (4): existence of the level transport (P.level_transport_hermitian)",
+   "res:P8.S4.R21.ledger (5): analytic core, which is the square-integrable derivative expansion plus level-0 square integrability (P.CutSE.expansion_l2_of_open_estimates, P5.HerD.hermitian_level_zero_positive_rank)",
+   "res:P8.S4.R21.ledger (6): domination of the Bessel integrand (P.bessel_integral_domain)"
+  ],
+  "changed_or_added": [
+   "res:P8.S4.R16.L7 (added: the words identity for raising words; P8_S4_b)",
+   "res:P8.S4.R21.L19 (added: the frame theorem for admitted words over a *-algebra with a level datum and a start; P8_S4_c)",
+   "proofs rewritten without the ledger: res:P8.S4.R16.L4 (a)-(d), res:P8.S4.R16.L5 (H4),(H10 structure), res:P8.S4.R21.L10, res:P8.S4.R21.L11 (iii), res:P8.S4.R21.L16 (b)"
+  ],
+  "items": 17,
+  "written_elsewhere": 1,
+  "real_argument_written": 6,
+  "classical": 0,
+  "routine": 0,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 2,
+  "pages_added": 10,
+  "notes": "Wrote the frame theorem (c L19) and the words identity (b L7). Proved L4, (H4), the Z-twist L11(iii) and L16(b). (H10) is written up to its entry bounds, which stay in the Ledger. The new labels L19 and L7 must be added to label_index.tsv. Both builds pass: 0 undefined control sequences, 0 overfull boxes. Still open: 5 analytic items in b, 6 in c.",
+  "id": "P8_S4_b+1",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P8_S4_b",
+   "P8_S4_c"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 5,
+  "ledger_remarks_after": 4,
+  "still_open": [
+   "rem:P8.S4.R27.L12.ledger: proof of new L12 (Bessel pairing lemma: continuity, adjointness; formal adjoint of C(Y)); entry P.b_any_of_xi, cone ~3460",
+   "rem:P8.S4.R27.L2.ledger: gauge theorem (normal form ~3700, gauge construction ~5760, truncation, descent)",
+   "rem:P8.S4.R27.L4.ledger: (H) hat operators, (B) bounded operators, (S) adjoints and assembly (A); (D) now written",
+   "rem:P8.S4.R27.ledger: statement objects named only (letter operators, slices, orbital vectors, top lift, type projectors, top kernel, class D+)"
+  ],
+  "changed_or_added": [
+   "rem:P8.S4.R27.anconv (added: notation for L7-L12)",
+   "res:P8.S4.R27.L7 (added: orbit bound)",
+   "res:P8.S4.R27.L8 (added: domination, differentiation under Bessel integral)",
+   "res:P8.S4.R27.L9 (added: decay classes and budget)",
+   "res:P8.S4.R27.L10 (added: no characteristic nilpotent on Omega)",
+   "res:P8.S4.R27.L11 (added: regularity of the Bessel system)",
+   "res:P8.S4.R27.L12 (added: Bessel pairing, proof open)",
+   "res:P8.S4.R27.D7 (changed: lattice formula, thresholds/normaliser identified)",
+   "rem:P8.S4.R27.D4.RR (changed: b(p), Gamma_i explicit)"
+  ],
+  "items": 28,
+  "written_elsewhere": 11,
+  "classical": 1,
+  "routine": 1,
+  "real_argument_written": 6,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 7,
+  "notes": "Part (B) proof now cites R07.L6 (same formal statement), removing the R30 order problem. New L7-L11 fully write L1's domination and elliptic-regularity arguments. New L12 isolates the remaining analytic input (Lean Lemma B, formal adjoint of C(Y)) behind L3 and L4(D), with its own Ledger. Gauge theorem L2 and L4 (H),(B),(S) stay open.",
+  "id": "P8_S4_d",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P8_S4_d"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "items": 10,
+  "real_argument_written": 2,
+  "routine": 0,
+  "classical": 0,
+  "written_elsewhere": 0,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 11,
+  "still_open": [
+   "rem:P8.S4.R07.ledger: open items are (L1) form limit, (L2)-(L4) local wave, lift, top and germ statements, (L5) the lattice sum over the period lattices, (L6) the real-place analytic inputs, (L8) top lifts, (L9) the carrier construction and (L10) the energy identity, each with Lean entry points and sizes"
+  ],
+  "changed_or_added": [
+   "res:P8.S4.R07.L9 (added: product inequality)",
+   "res:P8.S4.R07.L10 (added: positivity of built local kernels)",
+   "res:P8.S4.R07.L11 (added: top Gram identity at a built place, unconditional form)",
+   "res:P8.S4.R07.L12 (added: lattice bound of Herglotz type)",
+   "res:P8.S4.R07.L13 (added: means at infinity, germ correction)",
+   "res:P8.S4.R07.L14 (added: diagonal blocks and coset sums; GridsOK hypothesis omitted, unused)"
+  ],
+  "notes": "Old items L5 (sum form) and L7 (three transfers) were written as L9-L14. The routine parts of L4 (threshold positivity) and L6 (position statement), and the lift/top transfers, became pointers. L6 duplicates R27(B) in P8_S4_d; a request was filed. No existing statement changed. 40 pages; 0 undefined control sequences.",
+  "id": "P8_S4_f",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P8_S4_f"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "rem:P8.S4.R31.ledger (L1): finiteness of J(A,s), (A) Step 3(i); aStepBase_of 104, StepA.aStep_fin 259",
+   "rem:P8.S4.R31.ledger (L2): finiteness of I_z(s,delta), (A) Step 3(ii); bStepSucc_of 148, oscillatoryBound' 84",
+   "rem:P8.S4.R31.ledger (L3): three-places bound behind (D) and its case inputs; capelli_eigenfunction_bound_three_places 351",
+   "rem:P8.S4.R31.ledger (L4): domination (E), (E1),(E2),(E5); top_density_dominated 373, wordBound 349",
+   "rem:P8.S4.R31.ledger (L5): unfolding identity beta_D = c_D * regularised pairing (TopH.lemB_of), input of Lemma L2; its proof belongs to res:P8.S4.R27.L12"
+  ],
+  "changed_or_added": [
+   "res:P8.S4.R31.L1 (added): positivity of the Bessel operator via folding identity",
+   "res:P8.S4.R31.L2 (added): 2x2 minors identity, Gelfand-Kazhdan structured proof",
+   "res:P8.S4.R31.L3 (added): weighting by the Zuckerman tensor theorems",
+   "res:P8.S4.R31 (changed): (F2) now defines the one-Bessel-torus identity via res:P8.S5.R14.L6(a) with C_gf"
+  ],
+  "items": 14,
+  "written_elsewhere": 5,
+  "classical": 1,
+  "routine": 0,
+  "real_argument_written": 4,
+  "flagged_proofs_repaired": 1,
+  "appendix_requests": 2,
+  "pages_added": 8,
+  "notes": "Step (W3) of (F1) is now deduced from (D), not from the Lean's end-bound variants; every hypothesis is checked in the text. (C)(i),(ii) and (F2) cite P8.S5.R14.L7, L4(a),(c) and P8.S5.R14; these are forward references but not circular. Lemma L2's unfolding input stays open as (L5); its proof belongs to R27.L12. Report: reviews/closure/P8_S4_g.closure.md.",
+  "id": "P8_S4_g",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P8_S4_g"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P8.S5.R03.Ledger: proofs of cut-datum statements (C2)-(C8) used in L6 (unramified places/restrictedness, kinds of scalar partners, coefficient product formula, partner and fibre counts, local classes, normal representatives); cutAt_of_deep ~2531 decls, partnerCount_holds_all 1419, CutLeavesDeep_outright 1142"
+  ],
+  "changed_or_added": [
+   "res:P8.S5.R03.L8 (added: total positivity of G for two flags)",
+   "res:P8.S5.R03.L9 (added: finiteness of terms at a point)",
+   "res:P8.S5.R03.L10 (added: local orbit sums (C1), finite-support form)",
+   "res:P8.S5.R03.L2 (changed via corrected (N5) definition of the frame Gram matrix; text unchanged)",
+   "res:P8.S5.R03.L6 (changed via corrected (N5); text unchanged)",
+   "res:P8.S5.R03.L7 (changed via corrected (N5); text unchanged)",
+   "res:P8.S5.R03 (changed via corrected (N5); text unchanged)"
+  ],
+  "items": 4,
+  "real_argument_written": 3,
+  "written_elsewhere": 0,
+  "classical": 0,
+  "routine": 0,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 3,
+  "pages_added": 6,
+  "notes": "Item 1 split: (C1) written as L10, (C2)-(C8) kept in the Ledger. Items 2 and 3 resolved as L9 and L8, plus a rewritten Step 1 of L2. (N5) had the conjugate of the frame Gram matrix; it now matches Lean ZhatL and P8.S2.R01 (O4), so L2, L6, L7 and R03 change meaning, not wording. Build OK, 25 pages. Report: reviews/closure/P8_S5_a.closure.md",
+  "id": "P8_S5_a",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P8_S5_a"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "rem:P8.S5.R24.ledger: items (1) coordinate covolume/box volume, (2) gauge Jacobian and (G1),(G2), (3) A' at infinity chart/limits, (5) local densities of L6, (6) archimedean disintegration and energy inequality, (7) normalising arithmetic and (V),(I), row mass",
+   "unlabelled Ledger remark after res:P8.S5.R06: items (L5) typed local orbit volume (locMassTyp; entry point corrected), (L6) Formula C below top level, (L7) pinned volumes, (L8) rows sum/row form, (L9) finiteness statements of L11"
+  ],
+  "changed_or_added": [
+   "res:P8.S5.R24.L8 (added: orbit-measure decomposition and finite volume)",
+   "res:P8.S5.R06.L12 (added: scalar relation of flags is an equivalence relation; defines pairs of flags)"
+  ],
+  "items": 16,
+  "written_elsewhere": 1,
+  "real_argument_written": 4,
+  "classical": 0,
+  "routine": 0,
+  "appendix_requests": 3,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 7,
+  "notes": "Written: L8 (b), L12, L2(a) stabiliser measure, L7(i) D-frames. Norm expansion now relies on P8.S2.R06.Ledger. 11 items remain open, all large Lean developments. The (L5) entry point was wrong and is now corrected. Requested Appendix A entries: Witt's theorem, restricted product measures, Weil's quotient theorem. The paper did not define pair of flags; L12 now does. Blueprint-roots remark dismissed as blueprint-only.",
+  "id": "P8_S5_b+1",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P8_S5_b",
+   "P8_S5_c"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P8.S5.R11.Ledger: six real arguments of the non-generic row are still not written out. They are the local non-generic bound (~450 decls), the local families (~1300), points/normals (~170), the factorisation through the point with pinned measures, the pinned Theorem B (~400), and the frame volumes / u=u' admissibility (~70). All are proved in Lean; the Ledger was rewritten with sizes and entry points."
+  ],
+  "changed_or_added": [
+   "res:P8.S5.R07.L1 (added: Poisson summation with product decay)",
+   "res:P8.S5.R07.L2 (added: Poisson input implies (A9))",
+   "res:P8.S5.R07.L3 (added: smoothed lattice-point count, constant 800)",
+   "res:P8.S5.R07.L4 (added: (A1),(A12) for instantiated data, C_1=800*2^{5/2})",
+   "res:P8.S5.R07.L5 (added: size statement)"
+  ],
+  "items": 9,
+  "real_argument_written": 3,
+  "classical": 0,
+  "routine": 0,
+  "written_elsewhere": 0,
+  "appendix_requests": 2,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 9,
+  "notes": "P8_S5_d Ledger fully resolved (L1-L5, +8 pages). Its remark label is kept but retitled, no longer a Ledger. P8_S5_e's six items stay open; the Ledger was rewritten, and its Bessel-uniqueness component is now cited as res:P6.S6.R43d. P8_S3_a's ledger items (10)-(25) are now proved here: request filed. Also concurrent closer scratch_close_P8_S3_a_1 exists; avoid duplicating.",
+  "id": "P8_S5_d+1",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P8_S5_d",
+   "P8_S5_e"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 2,
+  "items": 25,
+  "written_elsewhere": 1,
+  "classical": 3,
+  "routine": 1,
+  "real_argument_written": 5,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 3,
+  "pages_added": 6,
+  "still_open": [
+   "rem:P8.S5.R14.ledger: the input (I2) of R31 with the infinite-range decay; the top-level identity; rank-one integrability and non-vanishing; existence of the tied top place datum (4 items, with sizes)",
+   "res:P8.S5.R18.ledger: the mass formula along families, counting constants, amplitude bounds, Theorem A, pair count, degenerate and corank-one estimates, stabiliser covolume, L8 Steps (2)-(4), construction of the ties, infinite-range decay (11 items, with sizes)"
+  ],
+  "changed_or_added": [
+   "res:P8.S5.R14.L7 (added: decay and regularity of K-finite coefficients above a Zuckerman threshold)",
+   "res:P8.S5.R18.L10 (added: mass of the standard hermitian plane, mass_2 <= b^{64m^2f})",
+   "res:P8.S5.R18.L6 (changed, citation in the statement only)",
+   "res:P8.S5.R18.L7 (changed, citation in the statement only)"
+  ],
+  "notes": "The new labels res:P8.S5.R14.L7 and res:P8.S5.R18.L10 must go into label_index; g cites the f label. The index marks tieTopXk and topLevelBesselHypothesis outside the cone, but wLoc1N_of calls them. Step (1) of L8 was corrected: its proof uses neither the gap hypothesis nor the Bessel property. Three Appendix A requests: Zuckerman, Poulsen, density of K-finite vectors.",
+  "id": "P8_S5_f+1",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P8_S5_f",
+   "P8_S5_g"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 2,
+  "items": 13,
+  "written_elsewhere": 1,
+  "classical": 0,
+  "routine": 0,
+  "real_argument_written": 3,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 1,
+  "pages_added": 8,
+  "still_open": [
+   "rem:P8.S5.R26.ledger: family form only - (1) frame condition (TF) from the rank formulas (critical-level formula and lower bound), (2) size conditions (Z1)-(Z8) at selected points, (3) ratio bounds; pointwise Theorem S now ledger-free",
+   "rem:P8.S6.R05.ledger: (1) (N1),(N2) and the left/right actions for the norm expansion on T_deg (shared with P8_S2_b), (2) three volume statements of L6, (3) archimedean estimates of L6, (4) per-row count of L7, (5) genus mean of triples, (6) normal forms of relevant degenerate terms"
+  ],
+  "changed_or_added": [
+   "res:P8.S6.R05.L8 (added: fibre bound of the column system)",
+   "res:P8.S6.R05.L9 (added: integrality of the minors)",
+   "res:P8.S6.R05.L10 (added: gluing along a primitive vector)",
+   "res:P8.S6.R05.L11 (added: row lattices and the genus of the definite part)"
+  ],
+  "notes": "Neatness now cites res:P14.S2.R23.L5, whose own Step 2 is still open in P14_S2_g. P8_S6_d cites 'item (2)' of rem:P8.S5.R26.ledger; this is now item (1), so a request is filed. L2 of P8_S6_a needs (N1)-(N3) for T_deg from P8_S2_b; a request is filed there too. L9 takes a direct route, not the Lean's normal-form route.",
+  "id": "P8_S5_h+1",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P8_S5_h",
+   "P8_S6_a"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 5,
+  "ledger_remarks_after": 2,
+  "items": 33,
+  "written_elsewhere": 6,
+  "classical": 1,
+  "routine": 4,
+  "real_argument_written": 6,
+  "appendix_requests": 1,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 9,
+  "still_open": [
+   "rem:P8.S6.R06.ledger: generic-row inputs of Step 1 (scalar corank-one equivalence, normal-class invariant, integrality, N_G,N_D>=1, vanishing at J=0, local families) and Theorem B global inputs (ampUnif 314, ptUnifG, rowDataUnifN, joint factorisation); shared with P8.S5.R11 ledger",
+   "res:P8.S6.R11.ledger: compression formula of L3 (141); one-class bound of L8 (Iwasawa 329, unipotent covolume 219, Levi 162, unfoldBound 854); L12(a) steps (1)-(3); L6 internals; class-number bound h_2(E) (149); facts (F1),(F2) of L12"
+  ],
+  "changed_or_added": [
+   "res:P8.S7.R02.L3 (added: exchange of roots)",
+   "res:P8.S7.R02.L4 (added: mirabolic expansion of column-vanishing trace)",
+   "res:P8.S6.R11.L14 (added: rational points in a box)",
+   "res:P8.S6.R11.L15 (added: near elements at a point)"
+  ],
+  "notes": "16 items remain open: 10 in P8_S6_b and 6 in P8_S6_c. P8_S6_d's two items now cite P14.S4.W20.L1, which has its own Ledger. In P8_S6_c, L12 step (1) was corrected to match the Lean. The P8_S6_b Ledger had named entry points outside the main dependency cone; now corrected. One Appendix A request (finite-field derivatives) is filed in P8_S7.closure.md. All four files build with 0 undefined control sequences.",
+  "id": "P8_S6_b+3",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P8_S6_b",
+   "P8_S6_c",
+   "P8_S6_d",
+   "P8_S7"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 0,
+  "still_open": [],
+  "changed_or_added": [
+   "res:P9.S1.R14.L1 (added)",
+   "res:P9.S1.R14.L2 (added)",
+   "res:P9.S1.R14.L3 (added)",
+   "res:P9.S1.R14.L4 (added)",
+   "res:P9.S1.R23.L4 (added)",
+   "res:P9.S1.R23.L5 (added)",
+   "res:P9.S1.R23.L6 (added)",
+   "res:P9.S1.R23.L7 (added)"
+  ],
+  "items": 9,
+  "written_elsewhere": 0,
+  "classical": 2,
+  "routine": 0,
+  "real_argument_written": 7,
+  "appendix_requests": 4,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 12,
+  "notes": "Both Ledger remarks removed, with no statement of an existing result changed. Added: R14.L1-L4 (the analytic log-resolution construction) and R23.L4-L7 (pushforward on R, generic count, semilocal rank and length, projection formula). About 12 pages added against the guide of 8. R14.L3 uses R14(i), stated after it; the reference runs forward but is not circular. Both builds are clean, with 0 undefined control sequences.",
+  "id": "P9_S1_a+1",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P9_S1_a",
+   "P9_S1_c"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 4,
+  "ledger_remarks_after": 3,
+  "still_open": [
+   "rem:P9.S4.R11.ledger: compactification package of R11.L1(i)-(iii), Fourier-Jacobi inputs of R11.L1(iv), point-rigid tautological charts of R11.L2 and semi-abelian extension of R11.L3(iii) (about 320+460, 520, 1000+120 dominated declarations)",
+   "rem:P9.S4.R12.ledger: two boundary cores only: regular KS matrix on a rigid Mumford chart (heat operators, about 540) and 'vanishing KS matrix gives constant first-order variation' (about 320); outer arguments now written",
+   "rem:P9.S4.R09.ledger: W8-theta Fourier system in R09.L1 (about 640), Siegel tautological charts and semi-abelian descent in R09.L2 (about 1230+660), three finite-extension steps of R09.L3(i)"
+  ],
+  "changed_or_added": [
+   "res:P9.S4.R12.L3 (added)",
+   "res:P9.S4.R12.L4 (added)",
+   "res:P9.S4.R12.L5 (added)",
+   "res:P9.S4.R12.L6 (added; stronger form, unused hypotheses dropped)"
+  ],
+  "items": 16,
+  "real_argument_written": 4,
+  "classical": 3,
+  "routine": 0,
+  "written_elsewhere": 0,
+  "appendix_requests": 2,
+  "pages_added": 7,
+  "flagged_proofs_repaired": 0,
+  "notes": "8 items still open: R11 has 3, R12 has 2 (outer proofs now written as steps), R09 has 3. One item was a blueprint-only note, removed. The definition of unitary moduli scheme in Conventions changed: \"formally unramified\" became the Lean's dual-number rigidity; the auditor should check it. Four inaccurate descriptions were fixed. Report: E:/Riemann Hypothesis/paper/tex/reviews/closure/P9_S4_b.closure.md",
+  "id": "P9_S4_b",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P9_S4_b"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "res:P9.S6.R09.Rem: integrality of the key-formula invariant at every DVR, reduced in R09.L1 to the unit theorem on integral models (keyUnitOnModels, ~170 decls)",
+   "res:P9.S6.R11.Rem: flat eigen-line generator theorem from resolution and GAGA (flat_zero_of_resolution_gaga, ~450 decls)"
+  ],
+  "changed_or_added": [
+   "res:P9.S6.R09.L6 (added: Gaussian mean-square and pointwise theta bound)",
+   "res:P9.S6.R11.L7 (added: lattice inclusion tested at valued points, abstract stronger form of chart_ii)",
+   "res:P9.S6.R11.L8 (added: uniform Lie-metric comparison on toric parts)",
+   "res:P9.S6.R11.L5 (changed: Ledger hypothesis removed)",
+   "res:P9.S6.R11.L5b (changed: cross-reference only)"
+  ],
+  "items": 5,
+  "written_elsewhere": 0,
+  "classical": 0,
+  "routine": 0,
+  "real_argument_written": 3,
+  "appendix_requests": 2,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 4,
+  "notes": "Three Ledger items are now written out: the theta bound (R09.L6), the test-point lattice criterion (R11.L7) and the torus metric bound (R11.L8). Two remain open: key-invariant integrality and the flat line generator. R09.L1, R09.L5 and R09 still assume bad-prime integrality. Appendix A requests: Poisson summation, reflexive lattices. Build: 0 undefined control sequences, 0 overfull boxes.",
+  "id": "P9_S6_c",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P9_S6_c"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 3,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P9.S6.R12a.Rem: rewritten; six items left open: the generic-fibre construction (~114 declarations), the cusp weight and tied regularisations (~687), positivity and point heights (~569), Haar transfer and cusp-weight integrability (~218), the limit passages (~300), the relay comparison (~280)"
+  ],
+  "changed_or_added": [
+   "res:P9.S6.R12.L1",
+   "res:P9.S6.R12.L2",
+   "res:P9.S6.R12.L3",
+   "res:P9.S6.R13.L1"
+  ],
+  "items": 23,
+  "written_elsewhere": 2,
+  "classical": 2,
+  "routine": 8,
+  "real_argument_written": 5,
+  "appendix_requests": 6,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 12,
+  "notes": "Remarks res:P9.S6.R12.Rem and res:P9.S6.R13.Rem kept their labels because the Appendix D table cites them; they are now ordinary remarks titled \"Inputs of …\". R13's flag pushforward step (muMass) still depends on open item R12a.Rem (ii). P16_S13_a should update its table. Report: paper/tex/reviews/closure/P9_S6_d.closure.md",
+  "id": "P9_S6_d",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P9_S6_d"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P9.S7.R06.rem: still open for 2 items. (1) The degree-one flag model of L4 (SquareStatements.tie_of, about 625 decls). (2) The adjacent-swap square systems of L5 (flag_cover_realisation_pullback / t_c_sqsys, about 920 decls). The remark is rewritten to name only these two."
+  ],
+  "changed_or_added": [
+   "res:P9.S7.R06.L6 (added: zonal evaluation of the log-sine kernel)",
+   "res:P9.S7.R06.D1 (added definition: algebraic realisations, Hodge ties)",
+   "res:P9.S7.R06.L7 (added: algebraicity of root-origin realisations)",
+   "res:P9.S7.R06.L8 (added: comparison of Hodge ties under a moduli automorphism)",
+   "res:P9.S7.R06.L4 (changed: cross-reference to D1(b) for 'Hodge tie' only)",
+   "res:P9.S7.R08.L1 (added: Galois twists of PEL moduli objects)"
+  ],
+  "items": 9,
+  "real_argument_written": 4,
+  "written_elsewhere": 2,
+  "classical": 1,
+  "routine": 0,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 2,
+  "pages_added": 11,
+  "notes": "L8 is a structured proof following pair_iso. Its sub-constructions (l_genflag, j_normal, CmpHodgeTied_holds) were read at statement level, with the ideas on the page. L8 drops the two Prop hypotheses that the archive proves. The label index needs new labels: R06.L6/L7/L8/D1, R08.L1. P9_S7_b cites the new P9_S7_a labels. The R08 ledger label is kept on an ordinary remark.",
+  "id": "P9_S7_a+1",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P9_S7_a",
+   "P9_S7_b"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 7,
+  "ledger_remarks_after": 4,
+  "still_open": [
+   "rem:P9.S7.R13.L2.ledger: invariance of pair numbers under change of flag pair on one model (Segre flag closure, FlagIndependence.main ~233 decls)",
+   "rem:P9.S7.R13.L7.ledger: step orders, higher-rank F-stable Hopf-order flag statements (~95 decls), torsion Hopf order and Hodge-Tate generation for principally polarised schemes (~65 decls)",
+   "rem:P9.S7.R13.L8.ledger: test-point Hopf order, relays, Theta-compatibility, three step theorems (~650 decls)",
+   "rem:P9.S7.R13.L9.ledger: transfer of Fargues comparison to chart lattices and chart-package constructions (~420 decls)"
+  ],
+  "changed_or_added": [
+   "res:P9.S7.R13.L10 (added)",
+   "res:P9.S7.R13.L11 (added)",
+   "res:P9.S7.R13.L12 (added)"
+  ],
+  "items": 23,
+  "written_elsewhere": 0,
+  "classical": 6,
+  "routine": 2,
+  "real_argument_written": 6,
+  "appendix_requests": 3,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 7,
+  "notes": "L1 recast as Fulton commutativity over a DVR (Appendix A request); L2 further terms are the Whitney formula and L7 rank-one facts are Raynaud (both requested). New lemmas L10/L11 resolve the R13 Ledger; L12 (Pluecker flattening) resolves L5. Appendix D table (P16_S13_a) needs rows for L10–L12. Kept Ledgers rewritten with sizes.",
+  "id": "P9_S7_c",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P9_S7_c"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 3,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "res:P9.S7.R15.L6: three steps of R15(ii) used through statements: archimedean comparison of flat line function with analytic unit function (GAGA step exists_gen_of_unitAn ~240 decls, plus anUnit, wedge/uniqueness, conjugation), finite-place constancy (eigen_line_p_adic_frame ~380, p_adic_bound, valuation_agree), regularity of reading section (~70)",
+   "res:P9.S8.R06c.R1: narrowed to 34 entry points in 5 groups: chart/copy/power-uniformisation transfer packages (incl. abelian-scheme laws), torus extension and series characters, canonical gauges and eigen-lifts, formal-group kernels/finite height/translation units (exists_trUnit ~170), depth engines and level-prime translates"
+  ],
+  "changed_or_added": [],
+  "items": 61,
+  "written_elsewhere": 1,
+  "classical": 8,
+  "routine": 10,
+  "real_argument_written": 4,
+  "appendix_requests": 10,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 4,
+  "notes": "res:P9.S7.R16.L1 fully resolved; label kept (Appendix D cites it) but retitled 'Local inputs of Step 1', so P16_S13_a rows for R16.L1, R15.L6, R06c.R1 need updating. No statement changed. Real arguments written as proof sketches inside proofs/remark, not new lemmas. Appendix A request 1 (abelian-scheme laws) must be completed from the Lean field statements.",
+  "id": "P9_S7_d+1",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P9_S7_d",
+   "P9_S8_d"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 0,
+  "still_open": [],
+  "changed_or_added": [
+   "res:P9.S9.R10a.L6 (added: non-dominant weight sections vanish)",
+   "res:P9.S9.R10a.L7 (added: holomorphic cusp sections from sections on toroidal flag model)",
+   "res:P9.S9.R10a.L8 (added: boundary-vanishing sections give cusp forms on Z)",
+   "res:P9.S9.R10a.L9 (added: specialising a valuation to a complete-DVR point)",
+   "res:P9.S9.R10a.L10 (added: approximation by generic complex embeddings)"
+  ],
+  "items": 11,
+  "real_argument_written": 6,
+  "classical": 1,
+  "routine": 3,
+  "written_elsewhere": 1,
+  "appendix_requests": 3,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 10,
+  "notes": "Ledger remark deleted (label rem:P9.S9.R10a.ledger gone; only this file cited it). Proofs of L2(i), L3, L5 rewritten; L5 direction of pi corrected (X to Z_proj). BGS/Philippon identity and Koecher principle cited as classical (proved in Lean). 26 pages (was 16), slightly over the 8-page guide. Label index needs L6-L10.",
+  "id": "P9_S9_c",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P9_S9_c"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 5,
+  "ledger_remarks_after": 0,
+  "still_open": [],
+  "changed_or_added": [
+   "res:P10.S3.R09.L2 (added: etale level structures at etale places, finite etale Galois cover; FinCover/FinModel)",
+   "res:P10.S3.R12.L1 (added: infinitesimal points killed by Frob^f (InfW); one-dimensional tangent space of (p,omega-r)-torsion (TanOne))",
+   "res:P10.S4.R13.L5 (added: valuative and absolutely integrally closed rings; lifting from S/varpi^2)",
+   "res:P10.S4.R13.L1 (changed: H^j(P,F) and MH_a(P)^j now defined in the statement; (c) no longer 'sheaf cohomology')"
+  ],
+  "items": 13,
+  "written_elsewhere": 1,
+  "classical": 4,
+  "routine": 2,
+  "real_argument_written": 6,
+  "appendix_requests": 4,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 11,
+  "notes": "All 5 Ledger labels kept on ordinary remarks. Four Appendix A requests are in the closure reports: Mumford A_{g,1,n}, prime-to-p Hecke action, Roos derived limits, and the integral A_cris crystalline comparison. P16_S13_a (Appendix D) still lists R13.L1.rem and R13.L3.rem as ledger rows and must be updated. In R12.L1(b), N>=3 prime to p is narrower than the Lean root (any N).",
+  "id": "P10_S3_a+2",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P10_S3_a",
+   "P10_S3_c",
+   "P10_S4_c"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 0,
+  "still_open": [],
+  "changed_or_added": [
+   "res:P10.S7.R11.L7 (added: truncated logarithm of the Breuil--Kisin variable)",
+   "res:P10.S7.R11.L8 (added: Frobenius section over A_cris, Dwork's trick)",
+   "res:P10.S8.R11.L1 (added: split rigidity over CM fields)"
+  ],
+  "items": 29,
+  "written_elsewhere": 0,
+  "classical": 17,
+  "routine": 8,
+  "real_argument_written": 4,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 4,
+  "pages_added": 7,
+  "notes": "P10.S7.R11 is now framed as classical A.10.5(b). Its remark keeps its label but is retitled \"Internal steps of the formalized proof\"; it lists 5 unwritten internal steps (~250 declarations), counted here as classical. The paper relies on A.10.5(b)/(c) for them. Split rigidity is written as S8_b L1. Fixed the bad-collection description (\"regular\") in R11 Step 1.",
+  "id": "P10_S7_c+1",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P10_S7_c",
+   "P10_S8_b"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 8,
+  "ledger_remarks_after": 5,
+  "still_open": [
+   "rem:P11.S2.R01.ledger: clauses (C) of R01 derived from the Wach/Fontaine/comparison axioms (wach_used_clauses, ~736 decl)",
+   "rem:P11.S2.R01a.ledger: verification of the axioms for data built from prismatic F-crystals (exists_wach 383, WachLattice.main 137)",
+   "rem:P11.S2.R01b.ledger: inputs (b),(c),(e) of Step 1; (L2)-(L7) (141); cocycle lifting cases A/B (297)",
+   "res:P11.S2.R07.LedgerReal: realisation by Wach modules, (W10): coordinates, level data, (Y1)-(Y12),(Y14), hypotheses of new L14 (242 + 591 decl)",
+   "res:P11.S2.R07.LedgerInputs: inputs of L12 other than R01, R01b, (W7) (arc tools 114, Fontaine full faithfulness 67, decompletion, D_dR=D_cris, unit generator, Bloch-Kato extension, base change)"
+  ],
+  "changed_or_added": [
+   "res:P11.S1.R12.L1 (added: uniqueness of localisation from a Hecke tie)",
+   "res:P11.S2.R07.L13 (added: level conditions along an arc word, five cases)",
+   "res:P11.S2.R07.L14 (added: Lemma C, coordinate lifting giving (Y13))"
+  ],
+  "items": 13,
+  "written_elsewhere": 4,
+  "classical": 0,
+  "routine": 0,
+  "real_argument_written": 2,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 0,
+  "pages_added": 5,
+  "notes": "The P11_S1 R07 items point to P14.S2.R09.L5. Their proofs remain open in P14's ledger (c). The P11_S2_b blocker is narrowed but not repaired: Lemma C is written, while the Wach realisation is still open. P11_S2_a has no text change. Three labels are kept on non-Ledger remarks: R07.ledger, R12.ledger and LedgerArc. Two requests are filed for other files: P14_S2_k line 312 and P16_S13_a.",
+  "id": "P11_S1+2",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P11_S1",
+   "P11_S2_a",
+   "P11_S2_b"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 8,
+  "ledger_remarks_after": 4,
+  "items": 38,
+  "written_elsewhere": 2,
+  "classical": 2,
+  "routine": 1,
+  "real_argument_written": 19,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 10,
+  "still_open": [
+   "res:P11.S2.R14.L8.ledger: steps (2)-(6) of the existence of Breuil-Kisin realisations (about 1000 decls)",
+   "res:P11.S2.R14.L9.ledger: (c) exactness of the triple of realisations (about 110 decls)",
+   "res:P11.S2.R14.L13.ledger: polar-module parts (c), (e), (h), (j), Z finite free (about 130 decls)",
+   "res:P11.S2.R14.L15.ledger: (ii) vanishing monodromy gives crystallinity plus the l^s bound, and continuity of kappa (about 275 decls)"
+  ],
+  "changed_or_added": [
+   "res:P11.S2.R14.L17 (added)",
+   "res:P11.S2.R14.L18 (added)",
+   "res:P11.S2.R14.L19 (added)",
+   "res:P11.S2.R14.L20 (added)",
+   "res:P11.S2.R14.L21 (added)",
+   "res:P11.S2.R14.L22 (added)",
+   "res:P11.S2.R14.L23 (added)"
+  ],
+  "notes": "The L12 (G2) proof uses diagonalisation, a different route from the Lean; the L19 digit bound is the editor's own proof. L12 relies on L13(e), which is still open. L23 states 3 of 7 Lean clauses, L18 drops the unused T and Theta, and L19 is specialised to e=l^alpha-1. No existing statements changed. Closure report: E:/Riemann Hypothesis/paper/tex/reviews/closure/P11_S2_c.closure.md",
+  "id": "P11_S2_c",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P11_S2_c"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 4,
+  "ledger_remarks_after": 3,
+  "still_open": [
+   "rem:P11.S2.R17.ledger - Theorem TB (L5) Step 2 torsion bound under Wach condition (~158 decls) and Step 3 scalar step via dual exponential (~380 decls)",
+   "rem:P11.S2.R25.ledger - proofs of (U4)-(U8): frames, letter model, three propositions (several hundred decls)",
+   "res:P11.S2.R26.ledger - reality of the residual realisation (~400 decls) and (M5), (M7)-(M10) (Herr pairs, Sen count, counting lemma, character cases)"
+  ],
+  "changed_or_added": [
+   "res:P11.S2.R26.L7 (added: lattices in (phi,Gamma)-modules - preimages/images, Sen additivity, shift inclusion and Sen closeness)",
+   "res:P11.S2.R26.L8 (added: models - good lattices, preimages, Sen subquotient bound, sums and largest model)"
+  ],
+  "items": 30,
+  "written_elsewhere": 8,
+  "classical": 0,
+  "routine": 1,
+  "real_argument_written": 8,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 1,
+  "pages_added": 4,
+  "notes": "S3_d ledger fully resolved and removed. R17.L4 now cites Theorem TOP (R26), same Lean root. BK4/BK5 written in R17.L1, so P14.S2.R05f can cite it (request filed). R25 is untouched apart from a precise ledger. One Appendix A request: graded commutativity of the cup product (NSW Ch. I §4).",
+  "id": "P11_S2_d+3",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P11_S2_d",
+   "P11_S2_e",
+   "P11_S2_f",
+   "P11_S3_d"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "res:P11.S4.R10.ledger: (i) nu>0 inductive step of L3 (NewPrime.step 244, Growth.grow 56, spanTwo 8; entry 366 decls); (ii) input record of part (B) (exists_inputs_of_galHodgeN_roots, 560 decls); (iii) full rank at base indices (128 decls)",
+   "rem:P11.S4.R04.ledger: (1) local Theorem B proof (1,854 decls); (2) local Theorem C proof (1,334 decls); (3) hub theorem and (G2) in L1 (82+13 decls); (4) split components of L6 plus statement-level unfolding of the split list and (U1)"
+  ],
+  "changed_or_added": [
+   "res:P11.S4.R10.L8 (added: saturation of the local condition)",
+   "res:P11.S4.R10.L9 (added: local count)",
+   "res:P11.S4.R10.L10 (added: obstruction bound)",
+   "res:P11.S4.R10.L11 (added: residual Selmer groups of T and T-dual have equal dimension)",
+   "res:P11.S4.R10.L12 (added: choice of Frobenius classes, corank zero, nu=0)",
+   "res:P11.S4.R10.L13 (added: reciprocity at second-kind places)",
+   "res:P11.S4.R10.L14 (added: line specialisation, first-order kernels)",
+   "res:P11.S4.R10 (changed: part (B) now cites P14.S2.R28.L1/L2/R28 for the records; no mathematical change)"
+  ],
+  "items": 25,
+  "written_elsewhere": 1,
+  "classical": 1,
+  "routine": 4,
+  "real_argument_written": 11,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 3,
+  "pages_added": 9,
+  "notes": "Open: 8 items. P11_S4_a (15 items): 10 written as new lemmas L8-L14 plus rewritten L4/L5(ii) proofs; 3 open. P11_S4_b (10 items): 4 routine, TG written; Theorems B/C, hub, G2, split list open. Both build: 0 undefined control sequences. Every undefined reference is in the label index. Theorem (B) wording changed (citations only). Lean line of R10 contains an unrelated InclAt root (kept).",
+  "id": "P11_S4_a+1",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P11_S4_a",
+   "P11_S4_b"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 4,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "res:P11.S5.R02.Ledger: Tate-Sen type step, invariants of a crystalline lattice without jump 0 killed by l^{ic(T)} (about 90 Lean declarations)",
+   "rem:P11S5R04-ledger: split-shape Selmer bound at l=2 and l=3 not dividing Q_S; it needs the split list of P11.S4.R04.L6 unfolded (other file)"
+  ],
+  "changed_or_added": [
+   "res:P11.S4.R04a.L7 (added: the jump conditions)",
+   "res:P11.S4.R04a.L3 (changed: hypothesis on eps_0 now names the defined (SJ_eps0))",
+   "res:P11.S5.R03a.L5 (changed: hypothesis (J) is now (SJ_eps) of L7)",
+   "res:P11.S5.R03 (changed, reference only: the jump conditions hypothesis in (a) now cites L7)"
+  ],
+  "items": 7,
+  "real_argument_written": 5,
+  "written_elsewhere": 0,
+  "classical": 0,
+  "routine": 0,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 0,
+  "pages_added": 6,
+  "notes": "P11_S4_c has no Ledger left: new lemma L7 derives the jump conditions from (U1) and (U3), and L3 now proves (J4). New label res:P11.S4.R04a.L7 is cited from P11_S5_a and P11_S5_b but is not yet in label_index.tsv. The flagged proof of L1 was repaired before this pass. Two items stay open; the split-prime one needs P11_S4_b's split list unfolded. All three files build with 0 undefined control sequences.",
+  "id": "P11_S4_c+2",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P11_S4_c",
+   "P11_S5_a",
+   "P11_S5_b"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 3,
+  "ledger_remarks_after": 3,
+  "still_open": [
+   "res:P11.S5.R07.ledger — only the four ties (T1)-(T4) at the points of Part XIV layer-point members remain open (Lean GlobalTheory.T.tieChi_at_members_of_depthZero, 556 decls). They are hypotheses of R07/R07a/R07b(ii), so the open item is checking them where R07 is applied, not a step of its proof.",
+   "res:P11.S5.R07b.ledger — open: the norm-choice facts at the cut point in R07b(ii): transfer of the Galois preconditions (pre_cut_alt, 39 decls) and the four missing facts G5/G6, de Rham, admJ, duties (facts_of_galois_preconditions_of_cutRec, 321 decls)",
+   "res:P11.S5.R10b.Ledger — open: Steps 1, 2, 4, 5, 6 of the theta conditions (rows A–C, type non-vanishing), about 807 decls; conclusion (e) is proved"
+  ],
+  "changed_or_added": [
+   "res:P11.S5.R07.D1 (changed: pending datum now lists the tame characters and the label tie)",
+   "res:P11.S5.R07.L5 (changed: hypotheses without Lean identifiers; sixteen steps by reference; good congruence objects (N15))",
+   "res:P11.S5.R07.L6 (changed: good congruence objects made precise by (N15) of P11.S3.R14.D2)",
+   "res:P11.S5.R07.L8 (added: potential crystallinity on a type locus, direct and dual)",
+   "res:P11.S5.R07.L9 (added: lifting for the twisted family from Theorem T)",
+   "res:P11.S5.R07.L10 (added: local bound 2ke for cut cocycles)",
+   "res:P11.S5.R07.L11 (added: cut cocycle modules)",
+   "res:P11.S5.R07.steps (added remark: the sixteen steps)"
+  ],
+  "items": 15,
+  "written_elsewhere": 2,
+  "classical": 0,
+  "routine": 2,
+  "real_argument_written": 3,
+  "flagged_proofs_repaired": 1,
+  "appendix_requests": 0,
+  "pages_added": 9,
+  "notes": "R07's core is now fully written: new L8–L11, the sixteen-steps remark, rewritten proofs of L5 and L6 (repairs referee finding 4). D1(d) gained the tame characters and the label tie. Still open: R07 ties at Part XIV points, R07b norm-choice facts at the cut, R10b Steps 1,2,4,5,6. Both files compile with 0 undefined control sequences. Closure reports are in reviews/closure.",
+  "id": "P11_S5_c+1",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P11_S5_c",
+   "P11_S5_d"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 5,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P12.S8.R18.R1 (P12_S8_b): three items left: (i) ultrafilter-limit Selmer conditions and patched support in L6 (cohLim, s5; about 200 declarations); (ii) Hida inputs of L9: integral types, Hecke determinant, decomposition, twist invariance, TW local data, level change (about 780); (iii) U(n) multiplicity constant of L10(b) and rank-3 comparison of L11 (about 1,200)"
+  ],
+  "changed_or_added": [
+   "res:P12.S8.R18.L12 (added: determinantal-locus lemma in a regular local ring, used for L5(c))",
+   "res:P12.S8.R18.L5 (changed: hypotheses K1(D0), K2, K3 in (c) now stated in words instead of a Lean pointer)",
+   "res:P12.S8.R21.L8 (changed: transfer hypothesis removed, discharged by res:P12.S8.R32; the old hypothesis also had the wrong quantifier order)",
+   "res:P12.S8.R21 (changed: parenthetical transfer hypothesis removed, now matches its Lean root)"
+  ],
+  "items": 23,
+  "written_elsewhere": 1,
+  "classical": 18,
+  "routine": 0,
+  "real_argument_written": 1,
+  "appendix_requests": 3,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 4,
+  "notes": "P12_S7: Kato items are marked classical by citing Kato 2004, Scholl and Rubin without theorem numbers. Lemmas L1–L5 are the formalization's own forms, so the chain now rests on the requested Kato Appendix A entry. P12_S8_b: the Laurent Selmer groups in L5(b) are still undefined. A.12.8's claim that R18 is \"proved in full\" needs qualifying while R18.R1 is open.",
+  "id": "P12_S6_b+4",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P12_S6_b",
+   "P12_S7",
+   "P12_S8_a",
+   "P12_S8_b",
+   "P12_S8_d"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P12.S8.R40.R2: only facts (i) U(n)-type trace count and (ii) multiplicity one in the proof of L10 remain (countG_holds ~380 decls; multG_of_multFor + multiplicity_formula_holds ~1460); L10 is not used by R40"
+  ],
+  "changed_or_added": [
+   "res:P12.S8.R40.L11",
+   "res:P12.S8.R40.L12",
+   "res:P12.S8.R40.L13",
+   "res:P12.S8.R40.L14",
+   "res:P12.S8.R40.L15",
+   "res:P12.S8.R40.L16",
+   "res:P12.S8.R40.L17",
+   "res:P12.S8.R40.L18",
+   "res:P12.S8.R40.L19",
+   "res:P12.S8.R40.L20"
+  ],
+  "items": 7,
+  "classical": 1,
+  "real_argument_written": 5,
+  "routine": 0,
+  "written_elsewhere": 0,
+  "appendix_requests": 1,
+  "pages_added": 11,
+  "flagged_proofs_repaired": 0,
+  "notes": "L1 now cites A.12.9(b). Ten new lemmas, L11 to L20, written; L8(b) Case II corrected (it was missing the uniform C). R2 kept for L10 only. The label index and the P16_S13_a table need the new labels. About 11 pages added, over the ~9 guide. Appendix A request is optional (Hecke characters).",
+  "id": "P12_S8_h",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P12_S8_h"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 1,
+  "items": 12,
+  "written_elsewhere": 1,
+  "classical": 0,
+  "routine": 2,
+  "real_argument_written": 3,
+  "flagged_proofs_repaired": 1,
+  "appendix_requests": 4,
+  "pages_added": 12,
+  "still_open": [
+   "rem:P13.S2.R10.ledger: R10 (review blocker F1) is still proved only relative to open statements, now listed precisely with Lean entry points and sizes: counts (I4), (I5); coefficient fields (V); conjugate theta-null norms (N1) and the genus-one mean bound (N2, 263 declarations); coset theta functions (Theta1), (Theta2); Galois conjugation (Theta3); finite data (Xi) and scalars (mu); and the column datum and its ties, which are defined nowhere in the paper"
+  ],
+  "changed_or_added": [
+   "res:P13.S2.R10.L3",
+   "res:P13.S2.R10.L4",
+   "res:P13.S2.R10.L5",
+   "res:P13.S2.R10.L6",
+   "res:P13.S2.R10.L7"
+  ],
+  "notes": "R01 ledger closed: its first Lean root is now L4 (with L3). R10 blocker only partly repaired: (I2) and the top-level argument of (I3) are on the page; (I1), (I4), (I5), (I7), (I8) stay open. L7's proof is my own (Lean proofs unopened). No existing statement changed. The paper lacks a column-datum definition unit.",
+  "id": "P13_S2_a",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P13_S2_a"
+  ],
+  "model": "fable"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 4,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "res:P13.S2.R03.rem: (K4) and (K5) at a bundle, needed only for the bundle form of R03; the row-side block data and good parts are not defined in the paper (Lean BlockDat.HV_pos, ev_ipAt_le_normAt_sq_alt, about 45 declarations)",
+   "res:P13.S2.R07.ledger: about fifteen record notions of the kernel datum and bundle are named only (definitions, no proof missing)"
+  ],
+  "changed_or_added": [
+   "res:P13.S2.R12.L7",
+   "res:P13.S2.R12.L8",
+   "res:P13.S2.R12.L9",
+   "res:P13.S2.R03.L1",
+   "res:P13.S2.R03"
+  ],
+  "items": 13,
+  "written_elsewhere": 4,
+  "classical": 0,
+  "routine": 3,
+  "real_argument_written": 4,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 2,
+  "pages_added": 11,
+  "notes": "L6 is now fully proved (L7-L9 follow the Lean). R03 statement changed by cross-references only. P13_S2_c R13 (T4) still cites R03.rem items (a)-(d); now only (K4),(K5). Four new labels need indexing. L7/L8 cite Steps 2-5 of the proof of P5.S2.R18 by number. Report: E:/Riemann Hypothesis/paper/tex/reviews/closure/P13_S2_b.closure.md",
+  "id": "P13_S2_b",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P13_S2_b"
+  ],
+  "model": "fable"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 5,
+  "ledger_remarks_after": 3,
+  "items": 10,
+  "written_elsewhere": 2,
+  "classical": 0,
+  "routine": 0,
+  "real_argument_written": 5,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 2,
+  "pages_added": 8,
+  "still_open": [
+   "res:P13.S3.R06.ledger: checking R06's hypotheses for the formalization's lifted-form sides (records FamIn/DefFam/BlockDat not defined in the paper); feeds the division inputs (B2),(B4),(B5), which lie on the main path",
+   "rem:P13.S3.R09.ledger: showing that complex data form a level ambient (CxPass.steps3: ten steps, about 160 declarations), which is needed to get (Pas) from the passage input",
+   "rem:P13.S3.R10.ledgerB: the cuspidal-product property of the row-side characters (207 declarations; step relating squarefree labels to Harish-Chandra induction, 193 declarations)"
+  ],
+  "changed_or_added": [
+   "res:P13.S2.R13.L1 (added)",
+   "res:P13.S2.R13 (changed: part (a) unconditional)",
+   "res:P13.S3.R10.L8 (added)",
+   "res:P13.S3.R10.L9 (added)",
+   "res:P13.S3.R10.L10 (added)",
+   "res:P13.S3.R10.L11 (added)",
+   "res:P13.S3.R10.L12 (added)",
+   "res:P13.S3.R10 (changed: last sentence only)"
+  ],
+  "notes": "The rhx index wrongly marks R06's formal roots as outside the cone: a dot-notation call in toDivInputs0R puts them on the main path, so R06.ledger is a real gap. T1 now cites P7.S6.R15(v), whose own ledger item (1) is still open. P14.S4.O12(C) should cite P13.S2.R13(c) for (n1). P14.S4.R14e.L2(ii) now reduces to R10.ledgerB.",
+  "id": "P13_S2_c+2",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P13_S2_c",
+   "P13_S3_a",
+   "P13_S3_b"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 3,
+  "ledger_remarks_after": 0,
+  "still_open": [],
+  "changed_or_added": [
+   "res:P13.S4.R15",
+   "res:P13.S4.R15.L15",
+   "res:P13.S4.R15.L16",
+   "res:P13.S4.R15.L17",
+   "res:P13.S4.R15.L18",
+   "res:P13.S4.R15.L19"
+  ],
+  "items": 10,
+  "written_elsewhere": 1,
+  "classical": 3,
+  "routine": 3,
+  "real_argument_written": 3,
+  "flagged_proofs_repaired": 3,
+  "appendix_requests": 5,
+  "pages_added": 11,
+  "notes": "All three blockers closed: L11, L12 proved; Theorem 0's assumed bound (C) replaced by hypothesis (VI) (size conditions Z1-Z7) and proved in L18, L19. P13_S4_c's R02.L6 duplicates that derivation and still cites \"(C)\": needs cross-reference. L18 Step 2 is an own write-up (trans_of_stages partly read). PDF not inspected visually; log clean.",
+  "id": "P13_S4_a",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P13_S4_a"
+  ],
+  "model": "fable"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 11,
+  "ledger_remarks_after": 9,
+  "items": 46,
+  "written_elsewhere": 7,
+  "classical": 0,
+  "routine": 17,
+  "real_argument_written": 7,
+  "flagged_proofs_repaired": 1,
+  "appendix_requests": 1,
+  "pages_added": 9,
+  "still_open": [
+   "rem:P13.S4.R23.L3.ledger: CM frame near the maximum (l3) and lower bound at a CM frame (l5); cones 60+245 lines, 69",
+   "rem:P13.S4.R23.L5.ledger: CM theorem bundle, Kill, Detect, quotient bound (q2)-(q5); arc datums not unfolded; cone 818",
+   "rem:P13.S4.R23.L6.ledger: prime sum of omega, integrality of scaled lattices, hypotheses at an instance, short theta series span (h1)-(h5); cones 8 to 69",
+   "rem:P13.S4.R23.L7.ledger: short theta family, product bound, no common zero, archimedean lower bound, degree-two extension form; cones 1 to 36",
+   "rem:P13.S4.R23.L8.ledger: central share statement (printed), archimedean theta data, cusp readings onto, definite analytic facts; cone 742",
+   "rem:P13.S4.R23.L9.ledger: four inputs of new L12: uniformised chart, quadratic form/short basis, finite depth, least value prime to level; cones 4 to 45",
+   "rem:P13.S4.R23.L10.ledger: net of the uniformisation carrying a quarter of every supremum; cone 49",
+   "rem:P13.S4.R23.L11.ledger: realisation prime data, two height inequalities, cusp page hypotheses, generic-frame statements; cone 1362",
+   "rem:P13.S4.R23.ledger: statement level only: top datum, its laws and the constructions B(Q), X_j(Q) described, not unfolded"
+  ],
+  "changed_or_added": [
+   "res:P13.S4.R23.L12 (added: depth bound at the points of the run)",
+   "res:P13.S4.R23.L1 (changed: part (d) uses the value set and no-common-zero now defined in (O10))",
+   "res:P13.S4.R23 (changed via object list: c_1, N_E, c_2, p_14 explicit; new (O10); field K'_l corrected in (F8),(F11),(F12),(P2); generation condition explicit; dictionary with R15)",
+   "res:P13.S4.R23.L8 (changed only through (F8),(F11),(F12): field K'_l)",
+   "res:P13.S4.R23.L11 (changed only through (P2): field K'_l, generation condition)"
+  ],
+  "notes": "Not finished: 9 Ledgers remain. Every lemma is taken one level deeper and HT is now cited from R43(a), but the leaf theorems (cones up to 793 declarations) are unread. Found and fixed a statement error: spans in (F8),(F11),(F12),(P2) are over the Gauss-extension field, not K_l. Forward references to P13_S4_d and P13_S4_j added.",
+  "id": "P13_S4_b",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P13_S4_b"
+  ],
+  "model": "fable"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P13.S4.R02.L.ledger: (1) L1(ii) reduced to two unproved statements: top datum over a core (exists_top_of_core, 176 decl.) and completion to a run (exists_full_of_xiRec, 59); (2) L2(i) reduced to series identity and tuple data over the coefficient field (shared T-theorems, not opened); (3) L3, all thirteen export conditions (about 670 decl., no body read); (4) local index bound at j=m, printed in R15.L13 only for j<m (localBound, 237 decl.)"
+  ],
+  "changed_or_added": [
+   "res:P13.S4.R02.L6 (added: Theorem 0 from the four-part inputs, with the summation hypothesis (C) derived)",
+   "res:P13.S4.R02.L5 (text unchanged; the notion 'four-part inputs' it uses is now defined explicitly by (Q1)-(Q5) in the notation paragraph)",
+   "res:P13.S4.R02 (text unchanged; same notion in part (e) now explicit)"
+  ],
+  "items": 14,
+  "written_elsewhere": 1,
+  "classical": 1,
+  "routine": 6,
+  "real_argument_written": 3,
+  "appendix_requests": 1,
+  "flagged_proofs_repaired": 1,
+  "pages_added": 12,
+  "notes": "12 pages added (guide 7). New L6 derives R15's hypothesis (C); P13_S4_a may duplicate it. Finding: at j=m the conclusion clause is proved in Lean by theorem_zero_of_named_inputs, so R15.Rem (\"nothing is proved\") needs correcting; R15 is printed only for j<m. Three items remain open (L1(ii), L2(i), L3). Appendix A request: Banaszczyk transference.",
+  "id": "P13_S4_c",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P13_S4_c"
+  ],
+  "model": "fable"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 4,
+  "ledger_remarks_after": 3,
+  "items": 18,
+  "written_elsewhere": 3,
+  "classical": 0,
+  "routine": 8,
+  "real_argument_written": 1,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 1,
+  "pages_added": 4,
+  "still_open": [
+   "res:P13.S4.R39.R1: existence of integral charts at algebraic integral framed points (intChart_exists; chartTransport_holds ~165 decls)",
+   "res:P13.S4.R39.R2: (Q1) host splitting/discriminant exponents at small primes (twoPlaces_host, 31 decls) and (Q3) depth bound from (Av_p),(HT_p) (nuW_le_two, 78 decls); route recorded",
+   "res:P13.S4.R39.R3: seven package statements and pointwise good-prime bounds (nuGood 842, goodPrime_packages 3634 decls)"
+  ],
+  "changed_or_added": [
+   "res:P13.S4.R39.L14 (added: crude depth bound)",
+   "res:P13.S4.R39.D1 (changed: integral charts cited to P9.S8.R06c.D1)",
+   "res:P13.S4.R39.D4 (changed: discriminant exponent / eigenbasis cited to P13.S4.R43.L4, L1(g))"
+  ],
+  "notes": "L4 now fully proved except chart existence; new L14 proves the crude bound (Pmin minors, linear-part reduction, Legendre). R5 retitled as plain summary remark. R39 remains conditional on R1-R3 inputs. Request: kappa_j/lambda_j/phi_j weight families are printed nowhere (D2 cites P3.S4.R08a, which only has (A4)).",
+  "id": "P13_S4_d",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P13_S4_d"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 5,
+  "ledger_remarks_after": 4,
+  "items": 44,
+  "written_elsewhere": 6,
+  "classical": 0,
+  "routine": 18,
+  "real_argument_written": 14,
+  "flagged_proofs_repaired": 2,
+  "appendix_requests": 2,
+  "pages_added": 10,
+  "still_open": [
+   "res:P13.S4.R03.L4.ledger: evaluation identities for theta rules on the cover behind the new lemma L4 (block product, more columns, level-move transport); about 140 declarations under mul_mem_span and exists_const",
+   "res:P13.S4.R03.ledger: coefficient field algebraically closed in the function fields of X_o(j) under the curve condition (period-space uniformisation, fnAlgClosed_of_curveOver); about 90 declarations plus two short proofs",
+   "res:P13.S4.R04.ledger: inputs of part (b): adapted orbit family, comparison of short series trace with adelic theta series, free lower block vector, class sums span; about 440 declarations",
+   "res:P13.S4.R06.ledger: model statement (Step 1), ranks with shifted weights, form with independent translates, definite-case inputs, bad share (Step 4); about 720 declarations"
+  ],
+  "changed_or_added": [
+   "res:P13.S4.R03.L4",
+   "res:P13.S4.R04"
+  ],
+  "notes": "L3 (G1)-(G4) now fully proved relative to new lemma L4; R05 ledger removed; (G6) cites R43. Four ledgers remain, each narrowed to named deep Lean inputs (about 1,400 declarations total, read as statements only). R04 statement now defines its objects; three interiors are described in words (INFERRED, flagged in evidence). Requests to P13_S4_c in closure report.",
+  "id": "P13_S4_e",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P13_S4_e"
+  ],
+  "model": "fable"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 0,
+  "still_open": [],
+  "changed_or_added": [
+   "res:P13.S4.R29.L11",
+   "res:P13.S4.R29.L12",
+   "res:P13.S4.R29.L13",
+   "res:P13.S4.R29.L14"
+  ],
+  "items": 5,
+  "written_elsewhere": 0,
+  "classical": 2,
+  "routine": 0,
+  "real_argument_written": 3,
+  "appendix_requests": 2,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 8,
+  "notes": "The Lemma D proof (Down.hG, about 425 declarations) is now printed along the Lean route as L11-L14 plus a six-step proof; this adds about 8 pages, over the 6-page guide. Appendix A requests: irreducibility of nabla_Q, and the Pieri rule with Casimir values. P16_S13_a concordance row for L2 should drop +L and add rows for L11-L14. An extra build directory, P13_S4_f_origcheck, was left behind.",
+  "id": "P13_S4_f",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P13_S4_f"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P13.S4.R47.Ledger: 7 open items remain: (1) Levi cut, LeviCut.exCut, ~230 decls; (2) recursion sum, ~100; (3) linkage to Theorem-W inputs, ~150; (4) frame statement, ~230; (5) Galois statement, ~250; (6) crystalline lattice link, ~710; (7) linkage inputs from frame (winputs_frame), ~430"
+  ],
+  "changed_or_added": [
+   "res:P13.S4.R47.L13 (added)",
+   "res:P13.S4.R47.L14 (added)"
+  ],
+  "items": 23,
+  "written_elsewhere": 0,
+  "classical": 2,
+  "routine": 10,
+  "real_argument_written": 3,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 1,
+  "pages_added": 3,
+  "notes": "Cover lemma written: new L13 and L14, plus the L11(i) argument. Hecke stability is written out in L8(ii). L6 thin-window bound corrected to 2b' < l_J; L5 (iii)/(iv) corrected against the Lean. Seven large sub-proofs stay open in the single rewritten Ledger. No existing statement changed. Whether (H4) follows from Theorem G is unchecked, so it is forwarded as a request.",
+  "id": "P13_S4_g",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P13_S4_g"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 0,
+  "still_open": [],
+  "changed_or_added": [
+   "res:P13.S4.R08.D2 (added: weights of lift j; kappa-, lambda-, phi-weights; top degree Delta_F)",
+   "res:P13.S4.R08.L4 (added: (a) T_O <= deg lambda_j + 1, (b) kappa_j = phi_j + T_O lambda_j, (c) deg kappa_j <= k(2fb+f(S_c+eta_sz)))",
+   "res:P13.S4.R08.L2 (changed: removed the sentence making (pi21) conditional on Ledger input (Wt2))"
+  ],
+  "items": 3,
+  "real_argument_written": 2,
+  "written_elsewhere": 1,
+  "routine": 0,
+  "classical": 0,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 2,
+  "notes": "No other file defined the weights lambda_j and kappa_j. The new D2 defines them, and L4 proves (Wt1) and (Wt2) following the Lean. R39.L4 (P13_S4_d) proves (Wt2) only at a point with a geometric core. R39.D2 wrongly cites P3.S4.R08a for these weights; that file and P16_S13_a get requests. R10 flags had already been repaired. 7 new kind-(c) pointers.",
+  "id": "P13_S4_h",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P13_S4_h"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 8,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "rem:P13S4i-ledger-L3: proofs of steps LS1-LS7 of the level-series bound (vacuum_pair_uniform_level_bound, central flip 176, translate denominators 44, harmonic substitution 22, level-point means 13, class scalar 10, short-series identity 129) and preparatory identifications; about 460 declarations; statements and assembly printed",
+   "rem:P13S4i-ledger-L5: determinant root with delta_c(y)=1 (exists_root_one, 34) and, in L9, period spaces/components fixed by automorphisms fixing the CM curve (8+2+14); about 60 declarations"
+  ],
+  "changed_or_added": [
+   "res:P13.S4.R10a.L8 (added)",
+   "res:P13.S4.R10a.L9 (added)",
+   "res:P13.S4.R01.L7 (added)"
+  ],
+  "items": 45,
+  "written_elsewhere": 6,
+  "classical": 1,
+  "routine": 16,
+  "real_argument_written": 12,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 2,
+  "pages_added": 8,
+  "notes": "No existing statement changed. series_bound assembly written as structured proof (LS1-LS8). New L8/L9 (component multiplication; ray class field -> geometric irreducibility via Weber values, A.4.5) and R01.L7 (mirabolic Mackey, full proof). curveOver_of_rayIn ignores RayClassFieldSt. L9 open step duplicates P13_S4_e's open fnAlgClosed item. Closure: reviews/closure/P13_S4_i.closure.md.",
+  "id": "P13_S4_i",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P13_S4_i"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "rem:P13.S4.R43.ledger: proofs not written for L14 (Hodge-Tate datum via the period tower, dom>=339), L18 (split-place colength, dom 167) and L19 (unramified length, u7, dom 185); L20 and R43(a)-(c) are proved modulo these three"
+  ],
+  "changed_or_added": [
+   "res:P13.S4.R43.L21 (added)",
+   "res:P13.S4.R43.L22 (added)",
+   "res:P13.S4.R43.L23 (added)",
+   "res:P13.S4.R43.L24 (added)"
+  ],
+  "items": 8,
+  "real_argument_written": 5,
+  "classical": 0,
+  "routine": 0,
+  "written_elsewhere": 0,
+  "appendix_requests": 3,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 9,
+  "notes": "Added 9 pages, over the guide of about 7. Proofs now written for L10(a) (N2),(N3), L10(b), L12, L13 and L15, using four new lemmas L21 to L24. The rewritten Ledger keeps L14, L18 and L19 open. No existing statement changed. L8's audit flag was already repaired. The editors' order item (R43 must precede R03) is forwarded.",
+  "id": "P13_S4_j",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P13_S4_j"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 9,
+  "ledger_remarks_after": 4,
+  "still_open": [
+   "rem:P13.S5.R05.L8.ledger: bound (J2), jet integrality at the CM point (Hilbert-Eisenstein jets, q-expansion principle; JetIntElliptic.core 66 / jetInt 155 decls)",
+   "rem:P13.S5.R05.L11.ledger: algebraicity of lattice values (RoadELatAlg.latAlg_of_siegelKlingen 35 decls, shared Hilbert-modular machinery)",
+   "rem:P13.S5.R05.L12.ledger: Galois conjugation of lattice values (LatConjEll.latConj 110 decls)",
+   "rem:P13.S5.R05.ledger: grid facts (V0), (V3), (V4) used in (v); need clauses of Part VI definitions not printed in (N3)"
+  ],
+  "changed_or_added": [
+   "res:P13.S5.R05.L15 (added: continuation of the order series)",
+   "res:P13.S5.R05.L16 (added: weight two, Steinitz form and comparison with Hecke's function)"
+  ],
+  "items": 17,
+  "real_argument_written": 2,
+  "classical": 5,
+  "routine": 4,
+  "written_elsewhere": 0,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 1,
+  "pages_added": 4,
+  "notes": "L15 and L16 added; s=1 case of L7 now proved; L6 cited as Hecke's theorem (Appendix A request). Four Ledgers remain. L8, L11 and L12 need the Hilbert-modular CM-value machinery, which the paper does not define. R05 keeps V0/V3/V4: they need clauses that Part VI (N3) omits; request filed to P6_S7_a. Theorem parts (i), (ii)(3), (iii) and (v) are still conditional.",
+  "id": "P13_S5_a",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P13_S5_a"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "rem:P13.S5.R06.ledger: three statements remain open. (1) In (C1), the existence of grid choices (gridChoice_nonempty_of). (2) In (C2), the existence of base choices (square constants with a real match, a non-zero chain vector, a sum choice). (3) In (C3), the jets, the toric-sum expression of the L-values (toricSum_eq) and the bottom values (bottomField_isNumberField)."
+  ],
+  "changed_or_added": [
+   "res:P13.S5.R06 (changed: toric values defined explicitly in the square values; the field condition is cited)",
+   "res:P13.S5.R06.L1 (added: Weil data lying over the real datum)",
+   "res:P13.S5.R06.L2 (added: admissible choices from base choices)",
+   "res:P13.S5.R06.L3 (added: square values in a number field)"
+  ],
+  "items": 17,
+  "written_elsewhere": 5,
+  "classical": 0,
+  "routine": 8,
+  "real_argument_written": 1,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 1,
+  "pages_added": 6,
+  "notes": "Transports (C5)-(C12) are closed by pointers; square values (C4) are proved in L3. (C1)-(C3) are only partly closed: one Ledger remains, with three precisely stated open items. The (C3) characters part cites Weil's type A_0 theorem (Appendix A request). LB is cited from P13.S5.R11.L6 Step 1. Requests to other files: P6_S6_a (\"lies over\"), P6_S9_c, P6_S6_b, P13_S5_c.",
+  "id": "P13_S5_b",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P13_S5_b"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 9,
+  "ledger_remarks_after": 6,
+  "still_open": [
+   "rem:P13.S5.R11.L3.ledger: L3(e) base-level complex-data conditions and row data of S_0 (also (R1)-(R3) of L8); IndefiniteReal development, size not countable by the index",
+   "rem:P13.S5.R11.L8.ledger: (R1)-(R3), resting on the same base-level conditions",
+   "rem:P13.S5.R11.L4.ledger: (Q1)-(Q3),(Q5)-(Q9),(Q11) and three supporting statements, ~360 declarations",
+   "rem:P13.S5.R11.L5.ledger: local size statements (Fin),(Away),(Inf), 1,185 declarations",
+   "rem:P13.S5.R11.L9.ledger: slope bound for test lattices (104 decls) and the two clauses of (ThA) (~120 decls)",
+   "rem:P13.S5.R11.ledger: summary of the five open inputs"
+  ],
+  "changed_or_added": [
+   "res:P13.S5.R11.L9"
+  ],
+  "items": 69,
+  "written_elsewhere": 14,
+  "classical": 1,
+  "routine": 30,
+  "real_argument_written": 1,
+  "appendix_requests": 1,
+  "pages_added": 3,
+  "flagged_proofs_repaired": 0,
+  "notes": "L6, L7, L10 Ledgers closed: (SqR) now cites P6.S9.R07.L2/L3; (Q4) argument written. Strip bounds and field data had been wrongly credited to P6.S7.R01; corrected. L9(viii) hypothesis made explicit. The Order note is now plain remark rem:P13.S5.R11.order. Forward references P14.S4.R14b and P14.S2.R05c still need editor reordering.",
+  "id": "P13_S5_c",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P13_S5_c"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 0,
+  "still_open": [],
+  "changed_or_added": [
+   "res:P13.S6.R04.L3 (added: the gain bound, Lean gain_bounds)",
+   "res:P13.S6.R04.L2 (changed (c): gain-bound hypothesis removed; non-negative gain constants made explicit, as in ga_le_at)"
+  ],
+  "items": 1,
+  "written_elsewhere": 1,
+  "classical": 0,
+  "routine": 0,
+  "real_argument_written": 0,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 1,
+  "notes": "The gain bound is now Lemma R04.L3, proved from P7.S7.R13b.L4(a) and L2(b),(c). P7.S7.R13b.L6(i) states it only under extra hypotheses. The remark keeps label res:P13.S6.R04.L2.ledger, retitled \"On the formalization of (b) and (c)\" (the Mertens-constant note). Build OK: 20 pages, 0 undefined control sequences.",
+  "id": "P13_S6",
+  "run": "wf_4e433a42-3a4",
+  "keys": [
+   "P13_S6"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 6,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "rem:P14.S2.R05a.ledger: proofs of R05a.L1 (heckeFrameInt ~280 decls, theta-unit step ~240), R05a.L3 (heckeTransform_of_pointLaws ~430) and R05a.L4 (heckeReadTie ~340, plus notions FramePin/ReadsAt) not given; structures recorded in their proofs"
+  ],
+  "changed_or_added": [
+   "res:P14.S2.R05 (changed: daggers removed, (N2.6) form of A.12.2(a), (t1.9) side condition and compatibility written out)",
+   "res:P14.S2.R05b (changed: (i) base-change clauses referred to A.12.2(a))",
+   "res:P14.S2.R05a.L1 (text unchanged; its notions now defined in the Moduli data paragraphs)",
+   "res:P14.S2.R05a.L2 (text unchanged; notions now defined)",
+   "res:P14.S2.R05a.L3 (changed: references for cores; notions now defined)",
+   "res:P14.S2.R05a.L4 (changed: references for realisation records)",
+   "res:P14.S2.R05f (text unchanged; period-datum notions now defined)"
+  ],
+  "items": 41,
+  "written_elsewhere": 22,
+  "classical": 6,
+  "routine": 5,
+  "real_argument_written": 5,
+  "appendix_requests": 1,
+  "flagged_proofs_repaired": 1,
+  "pages_added": 7,
+  "notes": "(BK3)-(BK5) proofs written (referee F21 repaired). R05a.L1/L3/L4 remain open, but each proof now records its structure. Frame-point and Hecke notions are defined in P14_S2_a over P9.S6.R01.D1. The theta-trace wording is partly INFERRED. Section is wrapped in emergencystretch. Report: reviews/closure/P14_S2_a.closure.md; CLOSURE section appended to the evidence file.",
+  "id": "P14_S2_a",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P14_S2_a"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 3,
+  "ledger_remarks_after": 3,
+  "still_open": [
+   "rem:P14.S2.R05h.ledger: type datum at a state (inMt_state, 211); L1 (i) lifts (124); spherical local component off g0,g1 (23); parity laws (par_laws_bare); first spherical-inert conclusion (305)",
+   "rem:P14.S2.R05i.ledger: meaning of Part XI predicates; L1 (1) linked inputs (98); L1 (4) adm8 and LamUsed; four Part XI inputs of (5)",
+   "rem:P14.S2.R05j.ledger: only the R05h ledger items (b)-(e) used by its proof"
+  ],
+  "changed_or_added": [
+   "res:P14.S2.R05h.L2 (added: Speh block of a lift lies in every base-change datum)",
+   "res:P14.S2.R05h.L3 (added: good cusp parameter from a base-change datum at a good row)"
+  ],
+  "items": 18,
+  "written_elsewhere": 4,
+  "classical": 0,
+  "routine": 2,
+  "real_argument_written": 3,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 0,
+  "pages_added": 6,
+  "notes": "Written: R05h.L1 (iii), (iv) (via new L2, L3) and (ii) apart from Step 1; parity laws, base-change data and (O) are now defined in prose. 9 items are still open because they are deep Lean subtrees (inMt_state 211, liftAll 124, Conclusion1 305, inputs 98) or Part XI predicates that Part XI does not unfold either. No existing statement changed. Requests filed to P11, P14_S2_i and P14_S2_d.",
+  "id": "P14_S2_b",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P14_S2_b"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 5,
+  "ledger_remarks_after": 4,
+  "still_open": [
+   "rem:P14.S2.R26.L2.ledger: (K3) adapted bases/kernel-entirety (Pdv.kerEntC_true, 516) and (K4) lattice layer, kernel data at served places (55+152)",
+   "rem:P14.S2.R26.L3.ledger: gauge measure theory (C3) stepRel_basis 19, (C4) GaugeSquare.square 178, (C6) 70, (C7) 39, (C10) stdX_props 6",
+   "rem:P14.S2.R26.L4.ledger: condition at the level primes via Hecke U-operator (LevelHecke.commensurable_of_tied, 166)",
+   "rem:P14.S2.R03.L1.ledger: (P1) ev_preX_frame 29, (P2) evLg_canonical 86, (P5) laws_of_ok 91 + law0 3"
+  ],
+  "changed_or_added": [
+   "res:P14.S2.R26.L5",
+   "res:P14.S2.R03.L4"
+  ],
+  "items": 26,
+  "written_elsewhere": 2,
+  "classical": 2,
+  "routine": 4,
+  "real_argument_written": 8,
+  "appendix_requests": 4,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 7,
+  "notes": "rem:P14.S2.R03.ledger resolved by new lemma R03.L4; remark kept with label, retitled Route. New auxiliary statement (C10) inside L3 proof (open) and Weil's formula statement there should be audited. Proofs of (C1), (C5), reduction of (C2), (K2), (P3), (P4), L4 clauses added. Appendix A requests: Haar, Weil formula, Tate character, unimodularity.",
+  "id": "P14_S2_c",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P14_S2_c"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P14.S2.R06.ledger: in the proof of R06.L3 the construction is now on the page, but the leaf checks are not written: tame generators, Green labels, the true cuspidal and base-change records, the ray-class type record and the Weil-Deligne side. About 350 declarations, entry point conclusion_of_group_side"
+  ],
+  "changed_or_added": [
+   "res:P14.S2.R06.D1 (changed: (S2) cites the good realisation datum of rem:P14.S2.R31d.vocab (c); (G3) and (A11) now define CG^u_a(E) and the automorphic representations of the unitary group)",
+   "res:P14.S2.R11.D1 (changed: new part (h) defines 'attached with shift s' (IsRepOf) and the twist by eta^{-1})"
+  ],
+  "items": 10,
+  "written_elsewhere": 3,
+  "classical": 0,
+  "routine": 2,
+  "real_argument_written": 4,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 2,
+  "pages_added": 7,
+  "notes": "The R11 Ledger is removed and all its proofs are written. Findings: R06.L1 does not use (T). A.6.9 is passed to step (3c) of R06.L3 and never used. R11.L5 does not use eExp integrality, and its c2 is the trivial bound. R06.L2 now relies on P14.S4.R10ac.L2, whose own Ledger is still open. The forward-reference order problem (R30*, R31a, R31b) needs action by the editors.",
+  "id": "P14_S2_d",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P14_S2_d"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 5,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "rem:P14.S2.R14.L7.ledger: weight map (6c) of Step 3 of L7 (exists_wtMap; sub-lemmas irreducible_weight_descends_to_polynomial_module 37 decls, exists_weightEmbedding_harmonicPolynomials_lattices 16 decls) not reconstructed",
+   "rem:P14.S2.R14.ledger: records of the statements (NTw, NExp, NTh, NExpTied, NExpRealS, SideB, Setup/Good/RealPin, Comparison2, IsLamTieFull, Dat, RowPk, St; ~600 lines of fields) described at one level only"
+  ],
+  "changed_or_added": [
+   "res:P14.S2.R14.L9",
+   "res:P14.S2.R14.L10",
+   "res:P14.S2.R14.L7"
+  ],
+  "items": 20,
+  "written_elsewhere": 3,
+  "classical": 2,
+  "routine": 7,
+  "real_argument_written": 6,
+  "appendix_requests": 2,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 9,
+  "notes": "L9 and L10 added before L3, and L3 Step 1 rewritten on them. L7 Step 3 is now a structured proof. In L7 (T3) the scalars are unfolded and nu is renamed varsigma. The labels of the L3, L6 and L8 remarks are kept on ordinary remarks. Appendix D (P16_S13_a) needs rows for L9 and L10. Final build: OK, 25 pages, 0 undefined control sequences.",
+  "id": "P14_S2_e",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P14_S2_e"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 3,
+  "ledger_remarks_after": 3,
+  "still_open": [
+   "res:P14.S2.R19.ledger: sub-results of the localisation theorem (eigen data 337, level data 81, character facts, type independence, type data 28), the Hecke part of the Galois ties, the moved-data/inputs/reading/relation theorems, the level-C group tie and default-extension statements",
+   "res:P14.S2.R09.ledger: isotypy and rationality inputs (eigenspace span 96 and others), the true-eigenvalue and Galois-polynomial statements, the eta-equalities (152) and largeness (~200), export tie and rows theorem (117), side-place lemma and Stage C (560), the Stage B0/B1/B2 inputs (twist rings 99, geometric laws 171, theta-tie twist 67 and others)",
+   "rem:P14.S2.R23.ledger: neatness (74), the genus and level-conjugation transport steps (62, 274), existence of the setting (~1557 plus instance facts), reduction-data clauses (2)-(8) (208), finiteness inputs (folding 444, fibres, pair independence, volumes)"
+  ],
+  "changed_or_added": [
+   "res:P14.S2.R19.L1"
+  ],
+  "items": 38,
+  "written_elsewhere": 5,
+  "classical": 1,
+  "routine": 12,
+  "real_argument_written": 1,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 3,
+  "notes": "The three Ledger remarks are kept, rewritten to list only what is open, with sizes and Lean entry points. Results written or delegated: rho-ties, open types, N/local ties, twist frame, row-local ties, level-C facts, value statement, forms, transport (R14.L6), host frames (R10ac.L2), coefficient-map inputs, (K). R19.L1 change adds a citation only. Leftover pairs with open items in P14_S4_d and P14_S2_h.",
+  "id": "P14_S2_f+1",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P14_S2_f",
+   "P14_S2_g"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "rem:P14.S2.R28.ledger: framing (exists_framed_half), rationality on framed sides (dom 111), integral-combination core (dom 98), one-map statement, reading of cusp forms in the clause theorem",
+   "rem:P14.S2.R30.ledger: (S0) components (dom 390/233), growth stage (dom 440) and completion stages in (S1), step statements (S2),(S3),(S5),(S6), seed and goodness lemmas, extension of pinned words"
+  ],
+  "changed_or_added": [
+   "res:P14.S2.R28.L3 (added: faithful readings)",
+   "res:P14.S2.R28.L1 (changed: conventions list all conditions of real/series sides)",
+   "res:P14.S2.R28.L2 (changed: Hecke datum, constant, representation defined)",
+   "res:P14.S2.R28 (changed: Galois side and Hodge-Tate condition defined)",
+   "res:P14.S2.R30.L3 (changed: seed defined; wrong 'Q contained in A' corrected to disjoint)"
+  ],
+  "items": 34,
+  "written_elsewhere": 7,
+  "classical": 0,
+  "routine": 10,
+  "real_argument_written": 2,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 0,
+  "pages_added": 4,
+  "notes": "15 items still open (large Lean cones: framing/one-map, theta rationality, S0, stage statements, seed/goodness). The ORDER item became an editors' request: R28 duplicates R31l, R30 duplicates R31i(ii). R30.L3(b) had a real statement error, now fixed (seed conductor sets are disjoint from A). Build: 23 pages, 0 undefined control sequences.",
+  "id": "P14_S2_h",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P14_S2_h"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P14.S2.R30ba.ledger: the data and conditions of bundle components (B1), (B2), (B3) beyond P14.S4.O00b, (B4), (B6) and (B7) are not written out anywhere in the paper; entry point GlobalTheory.Fc.BundleCondition, about 3,500 declarations beyond the point and its extras"
+  ],
+  "changed_or_added": [
+   "res:P14.S2.R30ab",
+   "res:P14.S2.R30ab.ledger",
+   "res:P14.S2.R30ba"
+  ],
+  "items": 5,
+  "written_elsewhere": 2,
+  "routine": 1,
+  "real_argument_written": 1,
+  "classical": 0,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 1,
+  "notes": "The kind-(4) item is the character-frame definition, written out as (CF1)-(CF5). The res:P14.S2.R30ab.ledger label stays on a short non-Ledger remark because P14_S2_b cites it. R30ab also corrects pl(T) to a subset of N and 'index data' to 'tower maps'. The R30ba changes are cross-references only. Closure report: tex/reviews/closure/P14_S2_i.closure.md.",
+  "id": "P14_S2_i",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P14_S2_i"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 8,
+  "ledger_remarks_after": 3,
+  "still_open": [
+   "rem:P14.S2.R34.L3.ledger: row-side identity eq:P14.S2.R34.L3.rowside (tower map = theta lift after good projector; rowSide_definition_both_levels -> DTheta.composite_eq_lift, ~65 decl.), the only place the 5 classical hypotheses enter",
+   "rem:P14.S2.R34.L5.ledger: step (2) selected realisation (exists_selected_realization_alt, 73 decl.) and step (4) realisation of the side (selected_realization_side_alt, 121 decl.)",
+   "rem:P14.S2.R31b.ledger: records of the formalization named by role in R31b (ColW, Built, Wit, BundleWitness, RXs, RealExpansionExtraData and their field types) not unfolded"
+  ],
+  "changed_or_added": [
+   "res:P14.S2.R34.L7 (added: rational map values from rational coordinates, linear algebra, full proof)",
+   "res:P14.S2.R34.L3 (changed: objects cited from P3.S4.R01b/R02/R15; notation C_u, \\mathcal B_u, sigma_0(zeta_{u,mu}))",
+   "res:P14.S2.R34.L4 (changed: Weber citation A.4.1 -> A.4.5(c))",
+   "res:P14.S2.R34.L5 (changed: MultEq notions cited from P6.S8.R01, identified with R31f)",
+   "res:P14.S2.R34.L6 (changed: Weber citation)",
+   "res:P14.S2.R34 (changed: Weber citation)",
+   "res:P14.S2.R31 (changed: Weber citation; (RR) cites P6.S9.R07(b))",
+   "res:P14.S2.R31b (changed: law in (b) stated via Convention (6) and (B_Q) of P3.S4.R15)",
+   "res:P14.S2.R31c (changed: citations A.6.1(b),(d),(e), P6.S8.R01(d), A.4.5(c))"
+  ],
+  "items": 49,
+  "written_elsewhere": 13,
+  "classical": 8,
+  "routine": 18,
+  "real_argument_written": 2,
+  "appendix_requests": 3,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 4,
+  "notes": "8 kind-(5) items = 3 distinct open items (5 merged into R31b Ledger). L3 step (2) no longer cites the 403-decl. square-integrable-columns part (unused by Lean). Weber was miscited to A.4.1; fixed to A.4.5(c) in 5 statements. P14_S2_o's R31n duplicates R34; request filed. Removed ledger labels are cited nowhere else.",
+  "id": "P14_S2_j",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P14_S2_j"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 10,
+  "ledger_remarks_after": 5,
+  "still_open": [
+   "rem:P14.S2.R31d.L3.ledger: F6, family condition at level 1 for large data (valsIn_and_fam3_ok_of_coefficientField, ~300 decl.)",
+   "rem:P14.S2.R31e.L1.ledger: G1 primitivity theorem for sized families (~290 decl.), G2 Weber level, G3 LUnif/LIntegral, G5 series/inert clauses and geometric ties",
+   "rem:P14.S2.R31e.L3.ledger: G6 closure theorem (LiftsOnly.holdsL_of_ties_alt), G7 ties (components of G5)",
+   "rem:P14.S2.R31e.ledger: H1 fine data (~200), H2 saturated untwisted data (47), H4 Galois stage via exists_nStage_act, H6 spectral stage, H7 moved data and reading",
+   "rem:P14.S2.R31h.L3.ledger: K1 isotypy theorem, K3 export-tie theorem (same gaps as P14_S2_f items (a),(d))"
+  ],
+  "changed_or_added": [
+   "res:P14.S2.R31d.L4"
+  ],
+  "appendix_requests": 1,
+  "classical": 1,
+  "routine": 6,
+  "written_elsewhere": 15,
+  "real_argument_written": 1,
+  "items": 37,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 3,
+  "notes": "R31d.L2 and R31f are now fully closed (modulo cited results). R31h is proved by citing P14.S2.R09 (the same Lean root). Several citations go to results that carry their own Ledgers (R10ac.L2, R30.L2 S2, R09.*). The Appendix A request is Green's series partition of Irr GL_n(F_g). V3 (moving P14.S4.D15/O01 earlier in the results order) is forwarded to the editors.",
+  "id": "P14_S2_k",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P14_S2_k"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "rem:P14.S2.R31i.ledger: inputs F1 (growth stage with (Gr), about 440 decls) and F2 (completion with given growth stage, about 100) of R31i.L5 (a); statements R31i.L5 (b) extend_pinned/exists_colIn (about 290), (d) starting choices (298), (e) bare states (21 plus H6/H7 of P14_S2_k), (g) move to base (411), (h) Stage C (560)"
+  ],
+  "changed_or_added": [
+   "res:P14.S2.R31i.L7 (added: seeds from kept norm choices = nonempty_seed_of_kept)",
+   "res:P14.S2.R31i.L8 (added: goodness of kept norm choices = goodO_of_alt_alt)",
+   "res:P14.S2.R31i.L4 (changed: seed definition moved verbatim to new convention (P9); content unchanged)",
+   "res:P14.S2.R31i.L5 (changed: Frobenius element in (c) renamed phi; content unchanged)"
+  ],
+  "items": 23,
+  "written_elsewhere": 3,
+  "classical": 0,
+  "routine": 6,
+  "real_argument_written": 7,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 0,
+  "pages_added": 7,
+  "notes": "R31k Ledger fully resolved and deleted. The 7 open items here are the same Lean statements left open in P14_S2_h (R30.ledger), P14_S2_f (R09.ledger e), P14_S2_k (R31e.ledger H6/H7) and P14_S2_c; one resolution should serve all. R30 in P14_S2_h duplicates R31i (ii); it can now cite R31i.L7, L8 and the proof of L5 (c). Added a non-numbered convention (P9). Witnesses renamed \\mathfrak w.",
+  "id": "P14_S2_l",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P14_S2_l"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "rem:P14.S2.R31l.ledger — three items remain: (1) the Galois side with a true correspondence at the members, (E3) of L6 (exists_galSide_cf_eq_cgTrue_at_members, 158 decl.; Galois triple 114 decl.); (2) the half-integral Hecke character used in L4 (i) (exists_halfChar/etaT_exists, 80 decl.); (3) component records of the real/series/Galois sides, the same obstacle as rem:P14.S2.R31b.ledger"
+  ],
+  "changed_or_added": [
+   "res:P14.S2.R31l.L1 (changed: citations to P11.S4.R10.L1, P3.S4.R09a, P10.S1.R02 added only; no content change)",
+   "res:P14.S2.R31l.L7 (added: definition of WD relations, WD ties, Theorem G data, forms of (e22)/(e24))",
+   "res:P14.S2.R31l.L8 (added: potential crystallinity at places of type Nc)",
+   "res:P14.S2.R31l.L4 (changed: (i) de Rham clause now with HT multiset per Lean IsDeRhamOf.jumps; RegAlgShift spelled out; (e22)/(e24) in the forms of L7)"
+  ],
+  "items": 19,
+  "written_elsewhere": 5,
+  "classical": 0,
+  "routine": 4,
+  "real_argument_written": 7,
+  "appendix_requests": 2,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 8,
+  "notes": "L2 and L3 now cite R28.L1 and R28.L2 (P14_S2_h, same Lean roots), so P14_S2_h must not cite R31l.L2/L3 back. L4 (i) was missing the Lean's Hodge–Tate clause; it is now added. R05 should print (e22)/(e24) in the forms of L7 (c). Three items stay open in the Ledger.",
+  "id": "P14_S2_m",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P14_S2_m"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 7,
+  "ledger_remarks_after": 4,
+  "still_open": [
+   "rem:P14.S2.R31m.L1.ledger: records used by role in L1 (b)-(d): those of rem:P14.S2.R31b.ledger, plus gate numbers, theta choices and the M_j tie, which are not in that list",
+   "rem:P14.S2.R31m.L3.ledger: saturation theorem (I1), satOfDiscreteSeries (371 decls), chain of 6 statements listed",
+   "rem:P14.S2.R31m.L6.ledger: construction of the division datum, exists_divT (307 decls), ordered chain listed",
+   "rem:P14.S2.R31m.L7.ledger: recFun_of_rows (180) and exists_allTied_eqTied_on (524) for theta data"
+  ],
+  "changed_or_added": [
+   "res:P14.S2.R31m.L1 (citations only: W11, P3.S4.R09a, P11.S4.R05, R30ac)",
+   "res:P14.S2.R31m.L3 ((I2): scale, true scale (junk value 1 made explicit), lambda_SH, epsilon_SH, d^true defined; (I5): L-label, e_L, Hecke series tie defined)"
+  ],
+  "items": 33,
+  "written_elsewhere": 10,
+  "classical": 2,
+  "routine": 11,
+  "real_argument_written": 4,
+  "appendix_requests": 2,
+  "pages_added": 3,
+  "flagged_proofs_repaired": 0,
+  "notes": "The theorem's proof is complete; its open inputs are 3 large Lean developments: L3 (I1) saturation, L6 division datum, L7 theta data. The removed Ledger labels L4, L5 and R31m were cited nowhere else. Requests: add GatNum/ThData/MjAre to rem:P14.S2.R31b.ledger; state the reversal criterion as its own item in P14.S4.R14d.L3. Line endings of P14_S2_n.tex may now be LF.",
+  "id": "P14_S2_n",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P14_S2_n"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 5,
+  "ledger_remarks_after": 0,
+  "still_open": [],
+  "changed_or_added": [
+   "res:P14.S2.R31n.L3 (changed: 'movable' cited to R34.L1)",
+   "res:P14.S2.R31n (changed: 'movable' cited to R34.L1)",
+   "res:P14.S2.R35c.L1 (changed: 'filled' = gain ledgers explicit, P3.S4.R06 (G))",
+   "res:P14.S2.R35c.L2 (changed: admissible letters -> served set VV(p_w); gate range cited)",
+   "res:P14.S3.R02b.L2 (changed: hypothesis made explicit as (T1),(T2); stronger form)",
+   "res:P14.S3.R02b (changed: self-dual tied datum explained, wrong R30b citation removed)",
+   "res:P14.S3.R02c.L1 (changed: 'carries level data' defined in the statement)"
+  ],
+  "items": 17,
+  "written_elsewhere": 11,
+  "classical": 1,
+  "routine": 1,
+  "real_argument_written": 4,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 4,
+  "pages_added": 2,
+  "notes": "R31n lemmas now cite the parallel R34 development in P14_S2_j, whose own Ledgers remain there. R07a now rests on P7.S7.R13 (Ledger there). Labels rem:P14.S3.R02d.ledger and rem:P14.S3.R07a.ledger are kept on retitled remarks because P15_S2 and P14_S3_b cite them; the 'pending'/'conditional' sentences in those files need updating.",
+  "id": "P14_S2_o+1",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P14_S2_o",
+   "P14_S3_a"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "rem:P14.S4.D06.ledger: interior of the geometric core beyond its PEL parameter, one-map data (28 fields, 11 pins), theta classes, level action, real-links components, phase conjugation (cones ~500-1330 decls)",
+   "rem:P14.S4.D15.ledger: interior records of a realisation datum, geometric half and its 7 clauses, existence clause, core laws/canonicity, split-prime column data (cones ~1080-2900 decls); the statement itself is proved in P6.S9.R07(b)"
+  ],
+  "changed_or_added": [
+   "res:P14.S4.D06",
+   "res:P14.S4.D15"
+  ],
+  "items": 28,
+  "written_elsewhere": 12,
+  "classical": 0,
+  "routine": 0,
+  "real_argument_written": 4,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 0,
+  "pages_added": 2,
+  "notes": "Both units are definitions. In D06 the PEL parameter, level lifts, c_K and extremal vectors are now cited or written. D15 Part B is rewritten: admissible fields, realisation-datum record, nine conditions; it is statement (RR), proved in P6.S9.R07(b). Two reduced Ledgers remain for records of 500-2900 declarations. D01a/D07a etc. order needs the editors (P14_S4_g).",
+  "id": "P14_S4_a",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P14_S4_a"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 5,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "rem:P14.S4.R12.L1.ledger: one step of the R12.L1 proof is not proved here, the field ties of the frame of an exact column stage, items (F1) and (F3) (fieldTies_of_ksExact, 104 decls); R12 depends on it",
+   "rem:P14.S4.R12a.ledger: statement (GT) is not proved here, namely the Galois preconditions and the four ties at the points of bundles linked at p_dep(c) (galois_preconditions_at_mem 115, tieChi_at_members_of_depthZero 557, atMem_at_wit_alt 13); R12a(b) and W26 depend on it"
+  ],
+  "changed_or_added": [
+   "res:P14.S4.R07 (changed: lambda-datum and full lambda-tie defined in (2); the good-slot twist clauses spelled out in (4); citations added)",
+   "res:P14.S4.R12.L2 (added: the ray position on large bases)",
+   "res:P14.S4.R12a.L1 (added: Link N along a selection, from the Galois preconditions)"
+  ],
+  "items": 51,
+  "written_elsewhere": 35,
+  "classical": 0,
+  "routine": 11,
+  "real_argument_written": 3,
+  "appendix_requests": 0,
+  "pages_added": 7,
+  "flagged_proofs_repaired": 0,
+  "notes": "P14.S2.R31b prints p_dep with the origin extension, but the Lean uses the list extension; a request is filed to P14_S2_j. R12 and R12a(b)/W26 rest on the two narrowed Ledgers. The new labels R12.L2 and R12a.L1 must be added to the label index. The lambda-tie in R07(2) is taken from IsLamTieFull; the lattice and PicO details are described only by their role.",
+  "id": "P14_S4_b",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P14_S4_b"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 10,
+  "ledger_remarks_after": 5,
+  "still_open": [
+   "res:P14.S4.R14b.L1.ledger: 7 of 8 theta-correspondence existence statements, 3 geometric-core firing conditions, bounded rows (46), frame condition (123), theta-lift intertwining under level lifts (cone 4,508) and good-part membership",
+   "res:P14.S4.R14b.L2.ledger: adoption of lattice families (53); majorant datum, rational datum, M_j L-structures undefined in paper",
+   "res:P14.S4.R14d.L2.ledger: properties (alpha)-(gamma) of the rational embedding, conjugate intertwiners (classification), Step 5 (i)/(ii), Step 6",
+   "res:P14.S4.R14d.ledger: R14d.L1 steps (2a)-(2c) (261), the two finite-unitary existence statements of step (4), clause (B) of the row-level matching (30)",
+   "res:P14.S4.R14f.L1.ledger: jet tables at split primes (320) and type-prime valuation rows (238); objects undefined in paper"
+  ],
+  "changed_or_added": [
+   "res:P14.S4.R14b.L3 (added: forms vanishing on lowest K-types)",
+   "res:P14.S4.R14b.L1 (changed: clause (iv) clauses described)",
+   "res:P14.S4.R14d.L3 (added: the good idempotent is real)",
+   "res:P14.S4.R14d.L1 (statement text unchanged; terms defined in new Conventions paragraph before it)",
+   "res:P14.S4.R14f.L1 (changed: row pin unfolded)",
+   "res:P14.S4.R14g.L1 (changed: cross-reference to P14.S4.W04 added)"
+  ],
+  "items": 44,
+  "classical": 0,
+  "routine": 14,
+  "written_elsewhere": 12,
+  "real_argument_written": 7,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 8,
+  "appendix_requests": 0,
+  "notes": "Audit-flagged proofs R14b.L1 and R14d.L2 were extended (Steps 2, 4, Step 4) but not fully repaired; their residuals are in the remaining Ledgers. R09 items now cite P14.S4.W01/W02.L2/W03/W22; the class-number proof still sits in W01's own ledger. Report: E:/Riemann Hypothesis/paper/tex/reviews/closure/P14_S4_c.closure.md",
+  "id": "P14_S4_c",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P14_S4_c"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 14,
+  "ledger_remarks_after": 7,
+  "still_open": [
+   "res:P14.S4.R10ad.L1.ledger: row-lattice ties and the join construction (rowLat_ties 42, core_latTie 42, kernelJoin 39)",
+   "res:P14.S4.R10ae.ledger: diagonal row L2 (546), true packages L3 (173), frames/constants inputs of L1, hypothesis supply of L4; L5 now proved",
+   "res:P14.S4.R10af.L2.ledger: six inputs of the division rows (divTied3_read components, row-side definition)",
+   "res:P14.S4.R10ag.L2.ledger: (i) idemTie/isotRank_of_multEq/cuspDecomp; (ii) facts F1-F6 (dimension count written)",
+   "res:P14.S4.R10ah.L1.ledger: (i) idemTie and exists_mem_isotL; (ii) kapR_eq_rows_kappa (53)",
+   "res:P14.S4.R10ai.L1.ledger: coefficient duty pin, type-vector conjugation, non-Galois twist type theorem (cone ~8000)",
+   "res:P14.S4.R10aj.L1.ledger: irreducibility conditions (214) and local Bessel multiplicity one in the form used"
+  ],
+  "changed_or_added": [
+   "res:P14.S4.R10ac.L2 (changed: host hypothesis (HH1)-(HH4) now defined in the statement; content unchanged; proof added)"
+  ],
+  "items": 42,
+  "written_elsewhere": 5,
+  "classical": 0,
+  "routine": 14,
+  "real_argument_written": 9,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 2,
+  "pages_added": 8,
+  "notes": "I wrote full proofs for host frames (R10ac.L2), base-tuple vanishing (R10af.L1) and L5 of R10ae (via P6.S6.R42a/R42/R44 plus the served condition). Proofs added to R10ad.L1, R10ae.L1, R10ae.L4, R10af.L2 and R10ag.L2(ii) are structured, with their open inputs kept in Ledger remarks. R10ae.L1 uses three alternative routes that the paper proves (see evidence). Requests to P14_S4_b: define the bundle witness and the recursion datum.",
+  "id": "P14_S4_d",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P14_S4_d"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 13,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "rem:P14.S4.R16.ledger: derivation of the square statements (S1)-(S3) of P6.S7 (twisted Theorem K: convergence, local matching, agreement of theta integrals) from (H2),(H3); entry points weilConvergence_of_siegelSet, twisted_square_local_matching (dom 140), twisted_theta_integrals_agree"
+  ],
+  "changed_or_added": [
+   "res:P14.S4.R16.L2 (added: grid with constant c at summands of linked bundles)",
+   "res:P14.S4.O01 (changed: clauses P11, P14, P16-P18, P21-P23 unfolded; P22 now lambda only)",
+   "res:P14.S4.O03 (changed: rationality law in (B) and jump number in (D5) unfolded)",
+   "res:P14.S4.O05 (changed: (J2) made precise, (J5) references)"
+  ],
+  "items": 30,
+  "written_elsewhere": 19,
+  "classical": 2,
+  "routine": 1,
+  "real_argument_written": 7,
+  "appendix_requests": 1,
+  "flagged_proofs_repaired": 0,
+  "pages_added": 3,
+  "notes": "Ten lemmas here duplicate P14_S4_d lemmas (same Lean roots). They now cite R10ac, R10ad, R10ae, R10af, R10ag, R10ah, R10ai.L1, R10aj.L1 and R10ak.L1 there; open parts stay only in P14_S4_d's ledgers, and that file cites nothing here. Grid lemma R16.L2 and the O07.L1 proof are written. Requests filed to P14_S4_d, P14_S4_b, P6_S7_d, P14_S8 and P16_S13_b.",
+  "id": "P14_S4_e",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P14_S4_e"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 8,
+  "ledger_remarks_after": 3,
+  "still_open": [
+   "res:P14.S4.O12.ledger: in (D), (F1)-(F3) of P3.S4.R22c from the real-place conditions (same gap as rem:P3.S4.R22c.ledger; entry GlobalTheory.Fc.RL.DefSide.full_rank, ~780 decls)",
+   "res:P14.S4.W11.ledger: the system of tied symmetric column forms is named, not defined (ColsTiedSym/FormsTiedSym, ~90 fields; existence P7.S6.R15 (v))",
+   "res:P14.S4.W20.L1.ledger: (b) frame condition from the rank formulas (= item (1) of rem:P8.S5.R26.ledger; entry SzHypFam.tFrame_of_ranks, ~3000-decl cone)"
+  ],
+  "changed_or_added": [
+   "res:P14.S4.W01.L1 (added: class number formula at a word with a level datum (LD1)-(LD5))",
+   "res:P14.S4.D01b (changed: objects of clauses (5)-(8) now defined via P6.S6.R43a (D) and the Part VIII local model data)"
+  ],
+  "items": 23,
+  "written_elsewhere": 9,
+  "classical": 1,
+  "routine": 4,
+  "real_argument_written": 6,
+  "flagged_proofs_repaired": 1,
+  "appendix_requests": 1,
+  "pages_added": 7,
+  "notes": "W01.L1 is new and not yet in label_index; file g names it through W01. L4 (iii) is now proved directly, replacing the unread abstract log-Vandermonde bound. The three open items are the same steps left open in the ledgers of P3.S4.R22c, P7.S6.R15/P14.S3.R02b.L2 and P8.S5.R26. One Appendix A request: central idempotents of characters.",
+  "id": "P14_S4_f+2",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P14_S4_f",
+   "P14_S4_g",
+   "P14_S4_h"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 4,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "rem:P14.S7.R06a.ledger - rows of level zero of P_b from primitivity (IndefiniteRealisation.rowsHold0; same chain as rem:P13.S5.R11.L3.ledger)",
+   "rem:P14.S7.R06b.ledger - proofs of (i)-(v) of R06b and definition of tied symmetric column forms (about 780 declarations; same as rem:P3.S4.R22c.ledger)"
+  ],
+  "changed_or_added": [
+   "res:P14.S7.R06.L1 (added: Hecke operators on type spaces, (HS0)-(HS3), root heckeStd)",
+   "res:P14.S7.R06 (changed: meta-clause about an unestablished input removed; mathematics unchanged)"
+  ],
+  "items": 17,
+  "written_elsewhere": 4,
+  "classical": 0,
+  "routine": 4,
+  "real_argument_written": 2,
+  "appendix_requests": 1,
+  "flagged_proofs_repaired": 1,
+  "pages_added": 4,
+  "notes": "(HS) is now proved as res:P14.S7.R06.L1, so L_eta in R06 is complete. R02a cites res:P6.S10.R08.L1, which is defined in P6_S10_a.tex but missing from label_index.tsv. R06b and P3.S4.R22c have duplicate Ledgers for the same five theorems. Moving P14.S7.R00a is requested. Report: E:/Riemann Hypothesis/paper/tex/reviews/closure/P14_S7_a.closure.md",
+  "id": "P14_S7_a",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P14_S7_a"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 6,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P14.S7.R07d.Ledger: the proof of R07d (b), building the division package along the selection. Five construction steps remain, about 140 Lean declarations plus arithClause_rec. They need the bundle components (B3), (B6), (B7) of P14.S2.R30ba unfolded. R08 is stated granted this result."
+  ],
+  "changed_or_added": [
+   "res:P14.S7.R07a (changed: kernel data determine a rows face; division package for kernel data defined via P13.S6.R07.D1 + kernel ties)",
+   "res:P14.S7.R07a.Ledger (changed remark: kernel data described, kernel ties K1-K3 defined)",
+   "res:P14.S7.R06c.Ledger (changed remark: stabiliser condition (S) stated and proved for x > x_F)",
+   "res:P14.S7.R07c.L1 (added: gap hypothesis from parameter record; closed on every class, stronger than Lean)",
+   "res:P14.S7.R07c.L1.rem (added remark, formal route)",
+   "res:P14.S7.R08.L1 (added: second complement from its inputs, c_g >= 0, stronger than Lean)",
+   "res:P14.S7.R07d (wording of last sentence only)",
+   "res:P14.S7.R08 (wording of closing parenthetical only)",
+   "res:P14.S7.R09.rem (remark wording on L_eta)"
+  ],
+  "items": 20,
+  "written_elsewhere": 9,
+  "classical": 0,
+  "routine": 8,
+  "real_argument_written": 2,
+  "appendix_requests": 0,
+  "flagged_proofs_repaired": 1,
+  "pages_added": 4,
+  "notes": "Theorem D (R09/R10) still rests on R07d (b) through (5) via R08. R07c.L1 proves the gap hypothesis by a different route from the Lean, using (Q2), (Q9), (Q10). Requests made to other files: P14_S4_b (R26 wording), P14_S2_i (unfold the bundle components B3, B6, B7), P13_S6 (cite R08.L1). Report: E:/Riemann Hypothesis/paper/tex/reviews/closure/P14_S7_b.closure.md",
+  "id": "P14_S7_b",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P14_S7_b"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 0,
+  "still_open": [],
+  "changed_or_added": [],
+  "items": 10,
+  "written_elsewhere": 4,
+  "classical": 5,
+  "routine": 1,
+  "real_argument_written": 0,
+  "flagged_proofs_repaired": 0,
+  "appendix_requests": 1,
+  "pages_added": 1,
+  "notes": "Label rem:P14.S8.R03.ledger kept because other files cite it; retitled \"Eight statements proved in the archive\". Polarisation passage now cites P14.S2.R05b (d),(e); P14_S4_e closure had already assigned five of the eight. No statement was changed. P0_S1, P16_S13_a, P16_S13_b and P16_S15 still describe this Ledger as open and should be updated (see closure report). The (g,K) Appendix A request repeats P14_S4_e's and is not counted again.",
+  "id": "P14_S8",
+  "run": "wf_82cec9be-efd",
+  "keys": [
+   "P14_S8"
+  ],
+  "model": "opus"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 4,
+  "ledger_remarks_after": 0,
+  "still_open": [],
+  "changed_or_added": [
+   "res:A.6.1 (changed)",
+   "res:A.6.2 (changed)",
+   "res:A.6.3 (changed)",
+   "res:A.6.4 (changed)",
+   "res:A.6.5 (changed)",
+   "res:A.6.7 (changed)",
+   "res:A.6.8 (changed)",
+   "res:A.6.9 (changed)",
+   "res:A.6.11 (changed)",
+   "res:A.11.6 (changed)",
+   "res:A.11.6.L1 (added)",
+   "res:A.11.6.L2 (added)",
+   "res:A.11.6.L3 (added)",
+   "res:A.11.6.L4 (added)"
+  ],
+  "items": 19,
+  "written_elsewhere": 15,
+  "classical": 0,
+  "routine": 0,
+  "real_argument_written": 4,
+  "flagged_proofs_repaired": 3,
+  "appendix_requests": 0,
+  "pages_added": 8,
+  "notes": "The P15_S6 referee findings had never been repaired; this pass repaired blocker B1 (A.6.8(a)), majors M1 and M2, and most minors. Ledgers in A.6.5, A.11.4 and A.11.5 now cite Part VI and Part XII. A.11.6 gained lemmas L1–L4. Some steps are only sketched: the compactness step in L2, the local step at w in L4, and a Lie-algebra fact in L4. Closure reports: reviews/closure/P15_S6.closure.md and P15_S11.closure.md.",
+  "id": "P15_S6+1",
+  "run": "wf_c52f48a3-73c",
+  "keys": [
+   "P15_S6",
+   "P15_S11"
+  ],
+  "model": "opus"
+ }
+]

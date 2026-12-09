@@ -1,0 +1,695 @@
+% Part I, Section 3: The windowed one-sided Landau criterion.
+% Units P1.S3.R01 to P1.S3.R17 (blueprint/results_part1.jsonl), in file order. Final text after review P1_S3.review.md (base: draft X, grafts from draft Y).
+\section{The windowed one-sided Landau criterion}
+
+This section proves Theorem A of the Introduction (\cref{res:P0.S1.R04}). In its abstract form (\cref{res:P1.S3.R13}) it is a statement about pole data $(g,\Phi,Z)$ in the sense of \cref{res:P1.S2.R12}: if $g$ is bounded from above by $e^{\theta v}$, in an integrated sense and only on a sequence of windows $[U,(1+\delta)U]$ with $U\to\infty$, then no pole of $\Phi$ has real part greater than $\theta$. Applied to the pole data of a weighted family of characters (\cref{res:P1.S2.R13}) it gives \cref{res:P1.S3.R15}: a bound $G_F(y)\le Cy^{\theta}$ on windows $[Y,Y^{1+\delta}]$ implies that no $L$-function of the family vanishes in $\re s>\theta$. \Cref{res:P1.S3.R16} is the same statement for the detector of a level and contains Theorem A, and \cref{res:P1.S3.R17} is the form in which the criterion enters the final assembly of the proof of the Main Theorem (\cref{res:P14.S8.R01}; outline in \cref{res:P0.S1.R10}), where the upper bound for the detector is supplied by Theorem B (\cref{res:P1.S5.R15}).
+
+The argument runs as follows. For a real $\sigma>2$ and a real $\tau$, the coefficients of the expansion of $\Phi$ at $\sigma+\mathrm i\tau$ are the integrals of $g$ against the kernels $v^ke^{-(\sigma+\mathrm i\tau)v}/k!$ (\cref{res:P1.S3.R01}). For $k$ close to $(1+\delta/2)\sigma U$ the kernel $v^ke^{-(\sigma-2)v}/k!$, which bounds $\abs{g(v)}\,v^ke^{-\sigma v}/k!$ up to the growth constant of $g$, has mass at most a constant times $\sigma^{-k}$ outside the window $[U,(1+\delta)U]$ (\cref{res:P1.S3.R02,res:P1.S3.R03,res:P1.S3.R04}); since $\abs g+g\le2R$ wherever $g\le R$, this bounds a combination of two coefficients of order $k$ from above along the windows (\cref{res:P1.S3.R05,res:P1.S3.R06}). On the other hand, if one pole $\rho$ is strictly nearer to the base point $z$ than all other poles, the coefficients at $z$ grow like $\abs{z-\rho}^{-k}$ (\cref{res:P1.S3.R11}). \Cref{res:P1.S3.R07,res:P1.S3.R08,res:P1.S3.R09,res:P1.S3.R10} show that a pole with real part greater than $\theta$ produces such a base point, either the real point $\sigma$ with a real nearest pole (this is where the positivity of the residues at real poles is used) or a point $\sigma+\mathrm i\tau$, and \cref{res:P1.S3.R12} shows that the two estimates are incompatible.
+
+\medskip\noindent\emph{Notation and conventions.} We write $\mathrm i$ for the imaginary unit; the letter $i$ denotes an index (\cref{res:P1.S3.R15}). Integrals are Lebesgue integrals. For real $a$, $\int_a^\infty$ is the integral over $(a,\infty)$; for real numbers $U,V$ the symbol $[U,V]$ denotes the closed interval $\{v\in\R:U\le v\le V\}$, which is empty if $V<U$, and $\int_U^V$ denotes the integral over $[U,V]$; an integral over the empty set is $0$. As in Section~2, a function is \emph{integrable} (absolutely integrable) on a set if it is measurable there and the integral of its absolute value over the set is finite. A function is \emph{holomorphic at} a point if it is holomorphic on an open disc centred at that point. For $z\in\C$ and a real number $r$ we write $B(z,r)=\{w\in\C:\abs{w-z}<r\}$ and $\overline B(z,r)=\{w\in\C:\abs{w-z}\le r\}$; thus $B(z,r)$ is empty for $r\le0$ and $\overline B(z,r)$ is empty for $r<0$. A real number is regarded as a complex number where a centre of a disc or an argument of $\Phi$ is meant. For real $y>0$ and real $c$ we have $y^c=e^{c\log y}$ as in \cref{res:P1.S1.R02}; powers of non-positive numbers do not occur. For real $y$, $\ceil y$ is the least integer $\ge y$, and $e=\exp(1)$. In this section $k$ always denotes an integer $\ge0$ (the order of a coefficient), $v$ and $y$ are real variables, $r$ and $r'$ are radii of discs, $\tau$ is a real number (an ordinate), and $l$ is a real parameter (\cref{res:P1.S3.R03,res:P1.S3.R04}); the letters $k$, $r$ and $a$ (in $a_k$) have here only these local meanings. If $\Phi$ is holomorphic at $s\in\C$ and $k\ge0$, we put
+\begin{equation}\label{eq:P1S3-coeff}
+a_k(\Phi;s)=\frac{(-1)^k}{k!}\,\Phi^{(k)}(s),
+\end{equation}
+where the derivatives exist by \cref{res:A.1.6}~(k). These numbers are the coefficients of the expansion of $\Phi(s-w)$ in powers of $w$, which explains the sign; the expansion itself is not used below, only the derivatives of $\Phi$ at $s$ enter. A set $Z\subseteq\C$ \emph{has no accumulation point in the right half-plane} if every $z\in\C$ with $\re z>0$ has a punctured disc $\{w:0<\abs{w-z}<\epsilon\}$, $\epsilon>0$, disjoint from $Z$; this is condition (vi) of \cref{res:P1.S2.R12}.
+
+% ---------------------------------------------------------------- R01
+\begin{lemma}[Taylor coefficients of a Laplace transform]\label{res:P1.S3.R01}\Origin{F}
+Let $g\colon\R\to\R$ be Borel measurable and let $C_g$ be a real number with $\abs{g(v)}\le C_ge^{2v}$ for every $v\ge0$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $k\ge0$ and every $s\in\C$ with $\re s>2$ the function $v\mapsto g(v)v^ke^{-sv}$ is integrable on $(0,\infty)$. Put
+\[
+\mathcal L_k(g;s)=\int_0^\infty g(v)\,\frac{v^k}{k!}\,e^{-sv}\,dv\qquad(\re s>2).
+\]
+The function $s\mapsto\mathcal L_0(g;s)$ is holomorphic on the half-plane $\{s:\re s>2\}$, and its derivative of order $k$ is $s\mapsto(-1)^kk!\,\mathcal L_k(g;s)$, for every $k\ge0$.
+\item Let $\Phi$ be a complex function, defined on a subset of $\C$ containing $\{s:\re s>2\}$, with $\Phi(s)=\int_0^\infty g(v)e^{-sv}\,dv$ for every $s$ with $\re s>2$. Then $\Phi$ is holomorphic on $\{s:\re s>2\}$ and, for every $k\ge0$ and every $s$ with $\re s>2$,
+\[
+a_k(\Phi;s)=\mathcal L_k(g;s)=\int_0^\infty g(v)\,\frac{v^k}{k!}\,e^{-sv}\,dv .
+\]
+\end{enumerate}
+\end{lemma}
+\begingroup\raggedright
+\Lean{Deduction.iteratedDeriv\_laplace, Deduction.iteratedDeriv\_laplace\_int, Deduction.iteratedDeriv\_laplace\_meas, Deduction.iteratedDeriv\_laplace\_bound, Deduction.iteratedDeriv\_laplace\_hasDerivAt, Deduction.landau\_coeff}
+\endgroup
+
+\begin{proof}
+Since $\abs{g(0)}\le C_g$, we have $C_g\ge0$. Two elementary bounds are used. First, let $k\ge0$ be an integer and $\beta>0$. For $v\ge0$ all terms of the exponential series of $e^{\beta v/2}$ are $\ge0$, so $e^{\beta v/2}\ge(\beta v/2)^k/k!$, that is, $v^ke^{-\beta v}\le k!\,(2/\beta)^ke^{-\beta v/2}$. Since $\int_0^\infty e^{-\beta v/2}\,dv=2/\beta$, the continuous function $v\mapsto v^ke^{-\beta v}$ is integrable on $(0,\infty)$ and
+\begin{equation}\label{eq:P1S3-crude}
+\int_0^\infty v^ke^{-\beta v}\,dv\le k!\,(2/\beta)^{k+1}.
+\end{equation}
+Secondly, if $z\in\C$ satisfies $\re z\ge2+\beta$ and $v>0$, then $\abs{e^{-zv}}=e^{-v\re z}\le e^{-(2+\beta)v}$, and the hypothesis on $g$ gives
+\begin{equation}\label{eq:P1S3-dom}
+\abs{g(v)\,v^k\,e^{-zv}}\le C_ge^{2v}\,v^k\,e^{-(2+\beta)v}=C_g\,v^ke^{-\beta v}.
+\end{equation}
+
+\emph{(a).} Let $\re s>2$ and $k\ge0$. The function $v\mapsto g(v)v^ke^{-sv}$ is Borel measurable, being a product of Borel functions, and by \eqref{eq:P1S3-dom} with $\beta=\re s-2$ and \eqref{eq:P1S3-crude} it is integrable on $(0,\infty)$. Hence
+\[
+I_k(s)=\int_0^\infty g(v)(-v)^ke^{-sv}\,dv=(-1)^kk!\,\mathcal L_k(g;s)
+\]
+is defined for every $s$ with $\re s>2$ and every $k\ge0$. We show that $I_k$ is complex differentiable at every such $s$, with derivative $I_{k+1}(s)$.
+
+Fix $k$ and $s$ with $\re s>2$, and put $\beta=(\re s-2)/2>0$, so that $\re s=2+2\beta$. Let $z\in\C$ with $0<\abs{z-s}<\beta$. Then $\re z>2+\beta>2$, the three integrals $I_k(z)$, $I_k(s)$, $I_{k+1}(s)$ converge absolutely, and by linearity
+\[
+\frac{I_k(z)-I_k(s)}{z-s}-I_{k+1}(s)=\int_0^\infty g(v)(-v)^ke^{-sv}\Bigl(\frac{e^{-(z-s)v}-1}{z-s}+v\Bigr)dv .
+\]
+For every $w\in\C$, Taylor's formula with integral remainder for the function $\vartheta\mapsto e^{\vartheta w}$ on $[0,1]$ (\cref{res:A.1.6}~(f)) gives $e^w-1-w=w^2\int_0^1(1-\vartheta)e^{\vartheta w}\,d\vartheta$; since $\abs{e^{\vartheta w}}\le e^{\abs w}$ for $0\le\vartheta\le1$ and $\int_0^1(1-\vartheta)\,d\vartheta=\frac12$,
+\[
+\abs{e^w-1-w}\le\frac{\abs w^2}{2}\,e^{\abs w}.
+\]
+With $w=-(z-s)v$, $v>0$, for which $-w/(z-s)=v$, this gives
+\[
+\Bigl\lvert\frac{e^{-(z-s)v}-1}{z-s}+v\Bigr\rvert=\frac{\abs{e^{w}-1-w}}{\abs{z-s}}\le\frac{\abs{z-s}\,v^2}{2}\,e^{\abs{z-s}v}\le\frac{\abs{z-s}\,v^2}{2}\,e^{\beta v}.
+\]
+By \eqref{eq:P1S3-dom}, applied to $s$ with $2\beta$ in place of $\beta$, $\abs{g(v)(-v)^ke^{-sv}}\le C_gv^ke^{-2\beta v}$. Therefore the integrand above is bounded in modulus by $\frac{\abs{z-s}}{2}C_gv^{k+2}e^{-\beta v}$, and by \eqref{eq:P1S3-crude}
+\[
+\Bigl\lvert\frac{I_k(z)-I_k(s)}{z-s}-I_{k+1}(s)\Bigr\rvert\le\frac{\abs{z-s}}{2}\,C_g\,(k+2)!\,(2/\beta)^{k+3}.
+\]
+The right-hand side tends to $0$ as $z\to s$. Hence $I_k$ is complex differentiable at $s$ and $I_k'(s)=I_{k+1}(s)$.
+
+Since $s$ was arbitrary in the open half-plane $H=\{s:\re s>2\}$, every $I_k$ is holomorphic on $H$ with $I_k'=I_{k+1}$. By induction on $k$, the derivative of order $k$ of $I_0$ on $H$ is $I_k$. As $I_0(s)=\mathcal L_0(g;s)$ and $I_k(s)=(-1)^kk!\,\mathcal L_k(g;s)$, this proves (a).
+
+\emph{(b).} The functions $\Phi$ and $I_0$ coincide on the open set $H$. Hence $\Phi$ is holomorphic on $H$ and $\Phi^{(k)}(s)=I_0^{(k)}(s)=I_k(s)$ for $s\in H$ and $k\ge0$. By the definition \eqref{eq:P1S3-coeff},
+\[
+a_k(\Phi;s)=\frac{(-1)^k}{k!}\,I_k(s)=\frac{(-1)^k}{k!}\,(-1)^kk!\,\mathcal L_k(g;s)=\mathcal L_k(g;s).\qedhere
+\]
+\end{proof}
+
+% ---------------------------------------------------------------- R02
+\begin{lemma}[Gamma kernel]\label{res:P1.S3.R02}\Origin{F}
+Let $\omega>0$ be a real number and $k\ge0$ an integer.
+\begin{enumerate}[label=(\alph*)]
+\item For every real $v\ge0$,
+\[
+\frac{v^k}{k!}\,e^{-\omega v}\le\omega^{-k}.
+\]
+\item The function $v\mapsto\frac{v^k}{k!}e^{-\omega v}$ is integrable on $(0,\infty)$, and
+\[
+\int_0^\infty\frac{v^k}{k!}\,e^{-\omega v}\,dv=\omega^{-k-1}.
+\]
+\end{enumerate}
+\end{lemma}
+\begingroup\raggedright
+\Lean{Deduction.landau\_kernel\_max, Deduction.kernel\_integral, Deduction.landau\_tails\_integrable, Deduction.landau\_window\_ineq\_int}
+\endgroup
+
+\begin{proof}
+(a) For $v\ge0$ all terms of the exponential series of $e^{\omega v}$ are $\ge0$; hence $e^{\omega v}\ge(\omega v)^k/k!$. Multiplying by the positive number $e^{-\omega v}\omega^{-k}$ gives (a).
+
+(b) Put $J_k=\int_0^\infty v^ke^{-\omega v}\,dv\in[0,\infty]$; the integrand is continuous and $\ge0$ on $(0,\infty)$, and by monotone convergence (\cref{res:A.1.6}~(a)) $J_k=\lim_{T\to\infty}\int_0^Tv^ke^{-\omega v}\,dv$. We show by induction on $k$ that $J_k=k!\,\omega^{-k-1}$. For $k=0$, $\int_0^Te^{-\omega v}\,dv=(1-e^{-\omega T})/\omega\to1/\omega$ as $T\to\infty$. Let $k\ge1$ and assume $J_{k-1}=(k-1)!\,\omega^{-k}$. The function $v\mapsto v^ke^{-\omega v}$ has derivative $kv^{k-1}e^{-\omega v}-\omega v^ke^{-\omega v}$ and vanishes at $v=0$; integrating the derivative over $[0,T]$ gives
+\[
+\omega\int_0^Tv^ke^{-\omega v}\,dv=k\int_0^Tv^{k-1}e^{-\omega v}\,dv-T^ke^{-\omega T}\qquad(T>0).
+\]
+By (a) with $k+1$ in place of $k$, $0\le T^ke^{-\omega T}\le(k+1)!\,\omega^{-k-1}T^{-1}$, which tends to $0$ as $T\to\infty$. Letting $T\to\infty$ we obtain $\omega J_k=kJ_{k-1}$; hence $J_k=k\,(k-1)!\,\omega^{-k}/\omega=k!\,\omega^{-k-1}$. This completes the induction. In particular $J_k<\infty$, so the non-negative continuous function $v\mapsto\frac{v^k}{k!}e^{-\omega v}$ is integrable on $(0,\infty)$, with integral $J_k/k!=\omega^{-k-1}$.
+\end{proof}
+
+% ---------------------------------------------------------------- R03
+\begin{lemma}[Exponential-tilt tail bound]\label{res:P1.S3.R03}\Origin{F}
+Let $l$ and $\omega$ be real numbers with $0\le l<\omega$, let $U,V$ be real numbers and $k\ge0$ an integer. Then
+\[
+\int_{(0,\infty)\setminus[U,V]}\frac{v^k}{k!}\,e^{-\omega v}\,dv\ \le\ e^{-lV}(\omega-l)^{-k-1}+e^{lU}(\omega+l)^{-k-1}.
+\]
+\end{lemma}
+\begingroup\raggedright
+\Lean{Deduction.landau\_tails\_chernoff}
+\endgroup
+
+\begin{proof}
+Let $v\in(0,\infty)\setminus[U,V]$. Then $v<U$ or $v>V$ (if $V<U$ the interval is empty and every real $v$ satisfies at least one of the two inequalities). If $v>V$, then $l(v-V)\ge0$ and $e^{l(v-V)}\ge1$; if $v<U$, then $l(U-v)\ge0$ and $e^{l(U-v)}\ge1$. Both exponentials being positive, in either case
+\[
+1\le e^{l(v-V)}+e^{l(U-v)} .
+\]
+Multiplying by $\frac{v^k}{k!}e^{-\omega v}\ge0$ we obtain, for every $v\in(0,\infty)\setminus[U,V]$,
+\begin{equation}\label{eq:P1S3-tilt}
+\frac{v^k}{k!}\,e^{-\omega v}\le e^{-lV}\,\frac{v^k}{k!}\,e^{-(\omega-l)v}+e^{lU}\,\frac{v^k}{k!}\,e^{-(\omega+l)v}.
+\end{equation}
+The right-hand side of \eqref{eq:P1S3-tilt} is a non-negative function of $v\in(0,\infty)$, and by \cref{res:P1.S3.R02}(b), applied with $\omega-l>0$ and with $\omega+l>0$, it is integrable on $(0,\infty)$ with integral $e^{-lV}(\omega-l)^{-k-1}+e^{lU}(\omega+l)^{-k-1}$. The left-hand side of \eqref{eq:P1S3-tilt} is integrable on $(0,\infty)$ by \cref{res:P1.S3.R02}(b). Integrating \eqref{eq:P1S3-tilt} over $(0,\infty)\setminus[U,V]$ (monotonicity of the integral) and then enlarging the domain of integration of the non-negative right-hand side to $(0,\infty)$ gives the assertion.
+\end{proof}
+
+% ---------------------------------------------------------------- R04
+\begin{lemma}[Choice of $\sigma$ and $k$: the off-window mass is $O(\sigma^{-k})$]\label{res:P1.S3.R04}\Origin{F}
+Let $\delta>0$ and put
+\[
+l=2+\frac6\delta,\quad M=l(1+\delta),\quad \sigma=M(2+l),\quad C=\frac{e}{\sigma-2-l}+\frac{1}{\sigma-2+l}.
+\]
+Then $l>2$ and $\sigma-2-l=(M-1)(2+l)>0$; in particular $\sigma>2$, and $C$ is a well-defined positive number. For every real $U\ge1$ the integer $k=\ceil{(1+\delta/2)\,\sigma U}$ satisfies $k\ge U$ and
+\[
+\int_{(0,\infty)\setminus[U,(1+\delta)U]}\frac{v^k}{k!}\,e^{-(\sigma-2)v}\,dv\ \le\ C\,\sigma^{-k}.
+\]
+When the dependence on $\delta$ is to be recorded we write $\sigma(\delta)$ and $C(\delta)$ for the numbers $\sigma$ and $C$.
+\end{lemma}
+\begingroup\raggedright
+\Lean{Deduction.landau\_tails, Deduction.landau\_tails\_pow}
+\endgroup
+
+\begin{proof}
+\emph{The parameters.} Since $6/\delta>0$ we have $l>2$, and $l\delta=2\delta+6$. Hence
+\begin{equation}\label{eq:P1S3-M}
+M=l+l\delta=l+2\delta+6>l+6>8 .
+\end{equation}
+From $\sigma=M(2+l)$ we get $\sigma-2-l=(M-1)(2+l)>0$, so that $\sigma>2+l>4$ and $\sigma-2+l>0$; thus $C$ is defined and positive. Two identities follow from $l\delta=2\delta+6$:
+\begin{align}
+\Bigl(1+\frac\delta2\Bigr)(2+l)&=2+l+\delta+\frac{l\delta}{2}=l+2\delta+5=M-1,\label{eq:P1S3-id1}\\
+\Bigl(1+\frac\delta2\Bigr)(l-2)&=l-2+\frac{l\delta}{2}-\delta=l+1.\label{eq:P1S3-id2}
+\end{align}
+By \eqref{eq:P1S3-id1}, $(1+\delta/2)\sigma=M(M-1)$.
+
+\emph{The integer $k$.} Let $U\ge1$ and $k=\ceil{(1+\delta/2)\sigma U}$. Then
+\begin{equation}\label{eq:P1S3-k}
+\Bigl(1+\frac\delta2\Bigr)\sigma U\le k<\Bigl(1+\frac\delta2\Bigr)\sigma U+1 ,
+\end{equation}
+and $k\ge(1+\delta/2)\sigma U\ge U$ because $(1+\delta/2)\sigma>1$ and $U>0$.
+
+\emph{An elementary inequality.} Let $\omega_1>0$ and let $y,c$ be real numbers with $y+k(\sigma-\omega_1)/\omega_1\le c$. Then
+\begin{equation}\label{eq:P1S3-pow}
+e^y\omega_1^{-k-1}\le\frac{e^c}{\omega_1\,\sigma^k}.
+\end{equation}
+Indeed, the inequality $1+\vartheta\le e^\vartheta$ with $\vartheta=(\sigma-\omega_1)/\omega_1$ gives $0<\sigma/\omega_1\le e^{(\sigma-\omega_1)/\omega_1}$, hence $(\sigma/\omega_1)^k\le e^{k(\sigma-\omega_1)/\omega_1}$, and
+\[
+e^y\omega_1^{-k-1}=\frac{e^y(\sigma/\omega_1)^k}{\omega_1\,\sigma^k}\le\frac{e^{y+k(\sigma-\omega_1)/\omega_1}}{\omega_1\,\sigma^k}\le\frac{e^c}{\omega_1\,\sigma^k}.
+\]
+
+\emph{The two tails.} We have $0\le l<\sigma-2$. By \cref{res:P1.S3.R03} with $\omega=\sigma-2$ and $V=(1+\delta)U$, and since $l(1+\delta)U=MU$,
+\[
+\int_{(0,\infty)\setminus[U,(1+\delta)U]}\frac{v^k}{k!}\,e^{-(\sigma-2)v}\,dv\le e^{-MU}(\sigma-2-l)^{-k-1}+e^{lU}(\sigma-2+l)^{-k-1}.
+\]
+\emph{First term.} Apply \eqref{eq:P1S3-pow} with $\omega_1=\sigma-2-l=(M-1)(2+l)$, $y=-MU$ and $c=1$. Here $(\sigma-\omega_1)/\omega_1=(2+l)/((M-1)(2+l))=1/(M-1)$, and by \eqref{eq:P1S3-k} and $(1+\delta/2)\sigma=M(M-1)$,
+\[
+y+\frac{k}{M-1}<-MU+\frac{M(M-1)U+1}{M-1}=\frac1{M-1}\le1,
+\]
+the last step because $M-1\ge1$ by \eqref{eq:P1S3-M}. Hence $e^{-MU}(\sigma-2-l)^{-k-1}\le e\,(\sigma-2-l)^{-1}\sigma^{-k}$.
+
+\emph{Second term.} Apply \eqref{eq:P1S3-pow} with $\omega_1=\sigma-2+l$, $y=lU$ and $c=0$. Here $(\sigma-\omega_1)/\omega_1=-(l-2)/(\sigma-2+l)$, and the condition to verify is $lU\,(\sigma-2+l)\le k\,(l-2)$. Since $l-2>0$, \eqref{eq:P1S3-k} and \eqref{eq:P1S3-id2} give $k(l-2)\ge(1+\delta/2)(l-2)\,\sigma U=(l+1)\sigma U$. Moreover $(l+1)\sigma-l(\sigma-2+l)=\sigma-l(l-2)>0$, because $\sigma=M(2+l)>l(l+2)>l(l-2)$. As $U>0$, this yields $l(\sigma-2+l)U\le(l+1)\sigma U\le k(l-2)$. Hence $e^{lU}(\sigma-2+l)^{-k-1}\le(\sigma-2+l)^{-1}\sigma^{-k}$.
+
+Adding the two bounds gives the assertion with the constant $C$.
+\end{proof}
+
+% ---------------------------------------------------------------- R05
+\begin{lemma}[Window inequality]\label{res:P1.S3.R05}\Origin{F}
+Let $g\colon\R\to\R$ be Borel measurable and $C_g$ a real number with $\abs{g(v)}\le C_ge^{2v}$ for every $v\ge0$. Let $\sigma>2$ and $\theta<\sigma$ be real, let $U>0$ and $V$ be real, and let $R$ be a real function on $[U,V]$ such that $v\mapsto R(v)e^{-\theta v}$ is integrable on $[U,V]$ and
+\[
+R(v)\ge0\quad\text{and}\quad g(v)\le R(v)\qquad\text{for every }v\in[U,V].
+\]
+Then, with $\mathcal L_k(g;s)$ as in \cref{res:P1.S3.R01}, for every integer $k\ge0$ and every real $\tau$,
+\begin{multline*}
+\abs{\mathcal L_k(g;\sigma+\mathrm i\tau)}+\re\mathcal L_k(g;\sigma)\\
+\le\frac{2}{(\sigma-\theta)^k}\int_U^VR(v)e^{-\theta v}\,dv+2C_g\int_{(0,\infty)\setminus[U,V]}\frac{v^k}{k!}\,e^{-(\sigma-2)v}\,dv .
+\end{multline*}
+If moreover $\Phi$ is a function as in \cref{res:P1.S3.R01}\textup{(b)}, then the left-hand side equals $\abs{a_k(\Phi;\sigma+\mathrm i\tau)}+\re a_k(\Phi;\sigma)$.
+\end{lemma}
+\begingroup\raggedright
+\Lean{Deduction.landau\_window\_ineq}
+\endgroup
+
+\begin{proof}
+Fix $k$ and $\tau$. For $v\ge0$ put
+\[
+w_0(v)=\frac{v^k}{k!}\,e^{-\sigma v},\qquad w_2(v)=\frac{v^k}{k!}\,e^{-(\sigma-2)v}=e^{2v}w_0(v).
+\]
+Both functions are continuous and $\ge0$, and $w_2$ is integrable on $(0,\infty)$ by \cref{res:P1.S3.R02}(b) with $\omega=\sigma-2>0$. By the hypothesis on $g$ and since $w_0\ge0$,
+\begin{equation}\label{eq:P1S3-gw}
+\abs{g(v)}\,w_0(v)\le C_ge^{2v}w_0(v)=C_g\,w_2(v)\qquad(v\ge0).
+\end{equation}
+Hence the Borel functions $\abs g\,w_0$ and $g\,w_0$ are integrable on $(0,\infty)$.
+
+\emph{Step 1.} For $v>0$ we have $\abs{e^{-(\sigma+\mathrm i\tau)v}}=e^{-\sigma v}$, hence $\abs{g(v)\frac{v^k}{k!}e^{-(\sigma+\mathrm i\tau)v}}=\abs{g(v)}w_0(v)$ and
+\[
+\abs{\mathcal L_k(g;\sigma+\mathrm i\tau)}\le\int_0^\infty\abs{g(v)}\,w_0(v)\,dv .
+\]
+The number $\mathcal L_k(g;\sigma)=\int_0^\infty g(v)w_0(v)\,dv$ is real. Therefore
+\begin{equation}\label{eq:P1S3-step1}
+\abs{\mathcal L_k(g;\sigma+\mathrm i\tau)}+\re\mathcal L_k(g;\sigma)\le\int_0^\infty\bigl(\abs{g(v)}+g(v)\bigr)w_0(v)\,dv .
+\end{equation}
+
+\emph{Step 2.} Since $U>0$, the interval $[U,V]$ is contained in $(0,\infty)$, and the integral in \eqref{eq:P1S3-step1} is the sum of the integrals of the same function over $[U,V]$ and over $(0,\infty)\setminus[U,V]$.
+
+\emph{Step 3: the window.} Let $v\in[U,V]$. Then $\abs{g(v)}+g(v)\le2R(v)$: if $g(v)\ge0$ the left-hand side is $2g(v)\le2R(v)$, and if $g(v)<0$ it is $0\le2R(v)$. By \cref{res:P1.S3.R02}(a) with $\omega=\sigma-\theta>0$,
+\[
+w_0(v)=\frac{v^k}{k!}\,e^{-(\sigma-\theta)v}\cdot e^{-\theta v}\le(\sigma-\theta)^{-k}e^{-\theta v}.
+\]
+Since $w_0(v)\ge0$ and $R(v)\ge0$,
+\[
+\bigl(\abs{g(v)}+g(v)\bigr)w_0(v)\le2R(v)\,w_0(v)\le\frac{2}{(\sigma-\theta)^k}\,R(v)e^{-\theta v}.
+\]
+The right-hand side is integrable on $[U,V]$ by hypothesis, so
+\[
+\int_{[U,V]}\bigl(\abs{g(v)}+g(v)\bigr)w_0(v)\,dv\le\frac{2}{(\sigma-\theta)^k}\int_U^VR(v)e^{-\theta v}\,dv .
+\]
+
+\emph{Step 4: off the window.} For every $v>0$, by $g(v)\le\abs{g(v)}$ and \eqref{eq:P1S3-gw}, $(\abs{g(v)}+g(v))w_0(v)\le2\abs{g(v)}w_0(v)\le2C_gw_2(v)$. Hence
+\[
+\int_{(0,\infty)\setminus[U,V]}\bigl(\abs{g(v)}+g(v)\bigr)w_0(v)\,dv\le2C_g\int_{(0,\infty)\setminus[U,V]}w_2(v)\,dv .
+\]
+Adding the bounds of Steps 3 and 4 and using \eqref{eq:P1S3-step1} and Step 2 gives the inequality. The last assertion follows from \cref{res:P1.S3.R01}(b), since $\re(\sigma+\mathrm i\tau)=\re\sigma=\sigma>2$.
+\end{proof}
+
+% ---------------------------------------------------------------- window hypothesis (definition used by R06, R13, R14)
+\begin{definition}[Window hypothesis]\label{def:P1S3-window}
+Let $g\colon\R\to\R$ be a function and let $\theta$ and $\delta>0$ be real numbers. The \emph{window hypothesis} $\mathrm W(g,\theta,\delta)$ is the following statement: for every real $\eta>0$ and every real $U_0$ there are a real $U\ge U_0$ and a real function $R$ on $[U,(1+\delta)U]$ such that
+\begin{enumerate}[label=(\roman*)]
+\item $v\mapsto R(v)e^{-\theta v}$ is integrable on $[U,(1+\delta)U]$;
+\item $R(v)\ge0$ and $g(v)\le R(v)$ for every $v\in[U,(1+\delta)U]$;
+\item $\displaystyle\int_U^{(1+\delta)U}R(v)e^{-\theta v}\,dv\le e^{\eta U}$.
+\end{enumerate}
+\end{definition}
+
+% ---------------------------------------------------------------- R06
+\begin{proposition}[Upper bound for the coefficients along windows]\label{res:P1.S3.R06}\Origin{F}
+Let $(g,\Phi,Z)$ be pole data (\cref{res:P1.S2.R12}), let $C_g$ be a real number with $\abs{g(v)}\le C_ge^{2v}$ for all $v\ge0$, let $0<\theta<1$ and $\delta>0$, and assume the window hypothesis $\mathrm W(g,\theta,\delta)$ (\cref{def:P1S3-window}). Let $\sigma=\sigma(\delta)$ and $C=C(\delta)$ be the numbers of \cref{res:P1.S3.R04} and put
+\[
+C'=2+2C_gC .
+\]
+Then for every real $\eta>0$ and every real $U_0$ there are a real $U\ge\max(U_0,1)$ and an integer $k\ge U$ such that, for every real $\tau$,
+\[
+\abs{a_k(\Phi;\sigma+\mathrm i\tau)}+\re a_k(\Phi;\sigma)\ \le\ C'\,e^{\eta U}\,(\sigma-\theta)^{-k}.
+\]
+\end{proposition}
+\begingroup\raggedright
+\Lean{Deduction.landau\_window\_key, Deduction.WindowHypU}
+\endgroup
+
+\begin{proof}
+By conditions (i), (ii) and (iii) of \cref{res:P1.S2.R12} (measurability, the growth bound, and the Laplace integral), \cref{res:P1.S3.R01}(b) applies to $g$, $C_g$ and $\Phi$: the function $\Phi$ is holomorphic on $\{\re s>2\}$ and $a_k(\Phi;s)=\mathcal L_k(g;s)$ for $\re s>2$ and $k\ge0$. Recall that $\sigma>2$ by \cref{res:P1.S3.R04}, and that $C_g\ge0$ because $\abs{g(0)}\le C_g$.
+
+Let $\eta>0$ and $U_0$ be given. The hypothesis $\mathrm W(g,\theta,\delta)$, applied with $\eta$ and with $\max(U_0,1)$ in place of $U_0$, gives a real $U\ge\max(U_0,1)$ and a function $R$ on $[U,(1+\delta)U]$ with (i), (ii), (iii) of \cref{def:P1S3-window}. Since $U\ge1$, \cref{res:P1.S3.R04} applies: the integer $k=\ceil{(1+\delta/2)\sigma U}$ satisfies $k\ge U$ and
+\begin{equation}\label{eq:P1S3-tail}
+\int_{(0,\infty)\setminus[U,(1+\delta)U]}\frac{v^k}{k!}\,e^{-(\sigma-2)v}\,dv\le C\sigma^{-k}.
+\end{equation}
+Let $\tau$ be real. We have $\sigma>2$, $\theta<1<\sigma$ and $U>0$, so \cref{res:P1.S3.R05} applies with $V=(1+\delta)U$; together with (iii), with \eqref{eq:P1S3-tail} and with $2C_g\ge0$ it gives
+\[
+\abs{\mathcal L_k(g;\sigma+\mathrm i\tau)}+\re\mathcal L_k(g;\sigma)\le\frac{2}{(\sigma-\theta)^k}\,e^{\eta U}+2C_gC\,\sigma^{-k}.
+\]
+Since $\theta>0$ we have $0<\sigma-\theta\le\sigma$, hence $\sigma^{-k}\le(\sigma-\theta)^{-k}$; and $e^{\eta U}\ge1$ because $\eta U>0$. As $2C_gC\ge0$, the right-hand side is at most $(2+2C_gC)\,e^{\eta U}(\sigma-\theta)^{-k}$. Finally $\mathcal L_k(g;\sigma+\mathrm i\tau)=a_k(\Phi;\sigma+\mathrm i\tau)$ and $\mathcal L_k(g;\sigma)=a_k(\Phi;\sigma)$, since $\re(\sigma+\mathrm i\tau)=\sigma>2$. The integer $k$ and the number $U$ do not depend on $\tau$.
+\end{proof}
+
+% ---------------------------------------------------------------- R07
+\begin{lemma}[No pole with real part $>2$]\label{res:P1.S3.R07}\Origin{F}
+Let $(g,\Phi,Z)$ be pole data (\cref{res:P1.S2.R12}) and let $C_g$ be a real number with $\abs{g(v)}\le C_ge^{2v}$ for all $v\ge0$.
+\begin{enumerate}[label=(\alph*)]
+\item For every real $\sigma'>2$ and every $s\in\C$ with $\re s\ge\sigma'$: $\abs{\Phi(s)}\le C_g/(\sigma'-2)$.
+\item $\re\rho\le2$ for every $\rho\in Z$.
+\end{enumerate}
+\end{lemma}
+\begingroup\raggedright
+\Lean{Deduction.landau\_pole\_re\_le\_bound, Deduction.landau\_pole\_re\_le}
+\endgroup
+
+\begin{proof}
+(a) Let $\re s\ge\sigma'>2$. By condition (iii) of \cref{res:P1.S2.R12},
+$\Phi(s)=\int_0^\infty g(v)e^{-sv}\,dv$. For $v>0$ we have $\abs{e^{-sv}}=e^{-v\re s}\le e^{-\sigma'v}$, so $\abs{g(v)e^{-sv}}\le C_ge^{2v}e^{-\sigma'v}=C_ge^{-(\sigma'-2)v}$. Hence
+\[
+\abs{\Phi(s)}\le C_g\int_0^\infty e^{-(\sigma'-2)v}\,dv=\frac{C_g}{\sigma'-2}.
+\]
+
+(b) Suppose that $\rho\in Z$ and $\re\rho>2$. Put $\sigma'=(2+\re\rho)/2$, so that $2<\sigma'<\re\rho$, and $M=C_g/(\sigma'-2)$. By condition (vii) of \cref{res:P1.S2.R12} there are $c_\rho\ne0$, $\epsilon>0$ and a function $h$ holomorphic on $B(\rho,\epsilon)$ with $\Phi(s)=c_\rho/(s-\rho)+h(s)$ for $0<\abs{s-\rho}<\epsilon$. For such $s$,
+\[
+(s-\rho)\Phi(s)=c_\rho+(s-\rho)h(s).
+\]
+If moreover $\abs{s-\rho}<\re\rho-\sigma'$, then $\re s>\sigma'$ and $\abs{(s-\rho)\Phi(s)}\le M\abs{s-\rho}$ by (a). Let $s\to\rho$ with $s\ne\rho$: the left-hand side tends to $0$, and the right-hand side tends to $c_\rho$ because $h$ is continuous at $\rho$. Hence $c_\rho=0$, a contradiction.
+\end{proof}
+
+% ---------------------------------------------------------------- R08
+\begin{lemma}[Finitely many poles in a disc]\label{res:P1.S3.R08}\Origin{F}
+Let $Z\subseteq\C$ have no accumulation point in the right half-plane, let $z\in\C$, and let $r$ be a real number with $r<\re z$. Then $Z\cap\overline B(z,r)$ is finite.
+\end{lemma}
+\begingroup\raggedright
+\Lean{Deduction.landau\_finite}
+\endgroup
+
+\begin{proof}
+If $r<0$ the disc $\overline B(z,r)$ is empty. Let $r\ge0$; then $\overline B(z,r)$ is compact. For $w\in\overline B(z,r)$ we have $\re w\ge\re z-\abs{w-z}\ge\re z-r>0$, so by hypothesis there is $\epsilon_w>0$ such that the punctured disc $\{w':0<\abs{w'-w}<\epsilon_w\}$ is disjoint from $Z$. The open discs $B(w,\epsilon_w)$, $w\in\overline B(z,r)$, cover $\overline B(z,r)$; by compactness (the Heine--Borel theorem, \cref{res:A.1.6}~(g)) there is a finite set $P\subseteq\overline B(z,r)$ with $\overline B(z,r)\subseteq\bigcup_{w\in P}B(w,\epsilon_w)$. Let $\rho\in Z\cap\overline B(z,r)$ and choose $w\in P$ with $\rho\in B(w,\epsilon_w)$. Since $\rho\in Z$, the point $\rho$ does not lie in the punctured disc around $w$; hence $\rho=w\in P$. Therefore $Z\cap\overline B(z,r)\subseteq P$, a finite set.
+\end{proof}
+
+% ---------------------------------------------------------------- R09
+\begin{lemma}[Dichotomy for the pole nearest to $\sigma$]\label{res:P1.S3.R09}\Origin{F}
+Let $Z\subseteq\C$ have no accumulation point in the right half-plane, and let $\theta,\sigma$ be real numbers with $0<\theta<\sigma$ such that $\re\rho<\sigma$ for every $\rho\in Z$. Let $\rho_0\in Z$ with $\re\rho_0>\theta$. Then at least one of the following holds.
+\begin{enumerate}[label=(\Alph*)]
+\item There are a real number $D\le\sigma-\theta$ with $Z\cap B(\sigma,D)=\emptyset$ and a point $\rho_1\in Z$ with $\sigma-\re\rho_1<D$.
+\item There are a real number $\beta>\theta$ with $\beta\in Z$ and a real number $r$ with $\sigma-\beta<r\le\sigma-\theta$ such that $\beta$ is the only point of $Z$ in $B(\sigma,r)$.
+\end{enumerate}
+\end{lemma}
+\begingroup\raggedright
+\Lean{Deduction.landau\_dichotomy, Deduction.eq\_ofReal\_sub\_of\_dist\_le\_of\_le\_sub\_re}
+\endgroup
+
+\begin{proof}
+Put $Z'=Z\cap\overline B(\sigma,\sigma-\theta)$. Since $\sigma-\theta<\sigma=\re\sigma$, the set $Z'$ is finite by \cref{res:P1.S3.R08}.
+
+\emph{Case 1: $Z'=\emptyset$.} Take $D=\sigma-\theta$ and $\rho_1=\rho_0$. Then $Z\cap B(\sigma,D)\subseteq Z'=\emptyset$, and $\sigma-\re\rho_0<\sigma-\theta=D$. So (A) holds.
+
+\emph{Case 2: $Z'\ne\emptyset$.} Since $Z'$ is finite and non-empty there is $\rho_*\in Z'$ with $\abs{\rho_*-\sigma}\le\abs{w-\sigma}$ for all $w\in Z'$. Put $D=\abs{\rho_*-\sigma}$; then $D\le\sigma-\theta$. No point of $Z$ lies in $B(\sigma,D)$: a point $w\in Z$ with $\abs{w-\sigma}<D\le\sigma-\theta$ would belong to $Z'$ and would contradict the minimality of $D$.
+
+If there is $\rho_1\in Z$ with $\sigma-\re\rho_1<D$, then (A) holds with this $D$ and this $\rho_1$.
+
+Assume from now on that $\sigma-\re\rho\ge D$ for every $\rho\in Z$. We first show:
+\begin{equation}\label{eq:P1S3-real}
+\text{if } w\in Z \text{ and } \abs{w-\sigma}=D,\ \text{then } w=\sigma-D .
+\end{equation}
+Indeed, $\sigma-\re w\ge D\ge0$ gives $(\sigma-\re w)^2\ge D^2$, while $(\sigma-\re w)^2+(\im w)^2=\abs{w-\sigma}^2=D^2$. Hence $(\im w)^2\le0$, so $\im w=0$ and $(\sigma-\re w)^2=D^2$; as both $\sigma-\re w$ and $D$ are $\ge0$, $\sigma-\re w=D$. Thus $w=\sigma-D$.
+
+Put $\beta=\sigma-D$. By \eqref{eq:P1S3-real} applied to $w=\rho_*$ we get $\rho_*=\beta$; in particular $\beta$ is a real number and $\beta\in Z$. Next, $D<\sigma-\theta$: we know $D\le\sigma-\theta$, and if $D=\sigma-\theta$ then the assumption gives $\sigma-\re\rho_0\ge D=\sigma-\theta$, that is $\re\rho_0\le\theta$, contrary to the hypothesis on $\rho_0$. Hence $\beta=\sigma-D>\theta$.
+
+Every $w\in Z'\setminus\{\beta\}$ satisfies $\abs{w-\sigma}>D$: the minimality of $D$ gives $\abs{w-\sigma}\ge D$, and equality is excluded by \eqref{eq:P1S3-real}. Since $Z'\setminus\{\beta\}$ is finite, there is a real number $r_0>D$ with $\abs{w-\sigma}\ge r_0$ for all $w\in Z'\setminus\{\beta\}$ (take $r_0=D+1$ if this set is empty, and the least of the numbers $\abs{w-\sigma}$ otherwise). Put $r=\min(r_0,\sigma-\theta)$. Then $\sigma-\beta=D<r\le\sigma-\theta$, and $\beta\in B(\sigma,r)$. Let $w\in Z\cap B(\sigma,r)$. Then $\abs{w-\sigma}<r\le\sigma-\theta$, so $w\in Z'$; if $w\ne\beta$ we would have $\abs{w-\sigma}\ge r_0\ge r$, a contradiction. Hence $w=\beta$, and (B) holds.
+\end{proof}
+
+% ---------------------------------------------------------------- R10
+\begin{lemma}[A unique nearest pole after a vertical shift]\label{res:P1.S3.R10}\Origin{F}
+Let $Z\subseteq\C$ have no accumulation point in the right half-plane, let $\sigma$ be a real number with $\re\rho<\sigma$ for every $\rho\in Z$, let $D<\sigma$ be real, and let $\rho_1\in Z$ with $\sigma-\re\rho_1<D$. Then there are a real number $\tau$, a point $\rho\in Z$ and a real number $r$ with
+\[
+\abs{\sigma+\mathrm i\tau-\rho}<r\le D
+\]
+such that $\rho$ is the only point of $Z$ in $B(\sigma+\mathrm i\tau,r)$.
+\end{lemma}
+\begingroup\raggedright
+\Lean{Deduction.landau\_nearest, Deduction.landau\_nearest\_equi}
+\endgroup
+
+\begin{proof}
+\emph{Equidistant points.} Let $\tau$ be real, $c=\sigma+\mathrm i\tau$, and let $w_1,w_2\in\C$ with $\re w_1<\sigma$, $\re w_2<\sigma$ and $\abs{c-w_1}=\abs{c-w_2}$. Expanding $\abs{c-w_1}^2=(\sigma-\re w_1)^2+(\tau-\im w_1)^2$ and the same for $w_2$, the equality of the squares reads
+\begin{equation}\label{eq:P1S3-equi}
+2\tau\,(\im w_1-\im w_2)=(\sigma-\re w_1)^2+(\im w_1)^2-(\sigma-\re w_2)^2-(\im w_2)^2 .
+\end{equation}
+For complex numbers $w_1,w_2$ with $\im w_1\ne\im w_2$ put
+\[
+\tau(w_1,w_2)=\frac{(\sigma-\re w_1)^2+(\im w_1)^2-(\sigma-\re w_2)^2-(\im w_2)^2}{2(\im w_1-\im w_2)}\in\R .
+\]
+By \eqref{eq:P1S3-equi}, if $\im w_1\ne\im w_2$ then $\tau=\tau(w_1,w_2)$. Consequently:
+\begin{equation}\label{eq:P1S3-equi2}
+\text{if }\im w_1=\im w_2,\ \text{or if }\im w_1\ne\im w_2\text{ and }\tau\ne\tau(w_1,w_2),\ \text{then }w_1=w_2 .
+\end{equation}
+Indeed, the second alternative cannot occur, so $\im w_1=\im w_2$. Then \eqref{eq:P1S3-equi} gives $(\sigma-\re w_1)^2=(\sigma-\re w_2)^2$, and since $\sigma-\re w_1$ and $\sigma-\re w_2$ are both positive, $\re w_1=\re w_2$. Hence $w_1=w_2$.
+
+\emph{Choice of $\tau$.} Put
+\[
+\epsilon=\tfrac12\min\bigl(D-(\sigma-\re\rho_1),\ \sigma-D\bigr),\qquad c_0=\sigma+\mathrm i\,\im\rho_1,
+\]
+so that $\epsilon>0$ by the hypotheses $\sigma-\re\rho_1<D<\sigma$, and put
+\[
+Z'=Z\cap\overline B(c_0,D+\epsilon).
+\]
+Since $\epsilon<\sigma-D$ we have $D+\epsilon<\sigma=\re c_0$, so $Z'$ is finite by \cref{res:P1.S3.R08}. Let $\mathcal E$ be the set of the real numbers $\tau(w_1,w_2)$ with $w_1,w_2\in Z'$ and $\im w_1\ne\im w_2$; it is finite. The interval $(\im\rho_1-\epsilon,\im\rho_1+\epsilon)$ is infinite, so it contains a number $\tau\notin\mathcal E$. Fix such a $\tau$ and put $c=\sigma+\mathrm i\tau$. Then
+\begin{equation}\label{eq:P1S3-cc0}
+\abs{c-c_0}=\abs{\tau-\im\rho_1}<\epsilon,\qquad\abs{c_0-\rho_1}=\sigma-\re\rho_1,
+\end{equation}
+the second because $c_0-\rho_1=\sigma-\re\rho_1$ is a positive real number. In particular $\abs{\rho_1-c_0}<D\le D+\epsilon$, so $\rho_1\in Z'$.
+
+\emph{The nearest point.} Since $Z'$ is finite and non-empty there is $\rho\in Z'$ with $\abs{c-\rho}\le\abs{c-w}$ for all $w\in Z'$. By \eqref{eq:P1S3-cc0} and $\epsilon\le\frac12(D-(\sigma-\re\rho_1))$,
+\[
+\abs{c-\rho}\le\abs{c-\rho_1}\le\abs{c-c_0}+\abs{c_0-\rho_1}<\epsilon+(\sigma-\re\rho_1)\le\tfrac12\bigl(D+(\sigma-\re\rho_1)\bigr)<D .
+\]
+Every $w\in Z'\setminus\{\rho\}$ satisfies $\abs{c-w}>\abs{c-\rho}$: we have $\abs{c-w}\ge\abs{c-\rho}$ by the choice of $\rho$, and if equality held, then \eqref{eq:P1S3-equi2}, applied to $w_1=w$ and $w_2=\rho$ (both in $Z$, so with real parts $<\sigma$; both in $Z'$, so that $\tau\ne\tau(w,\rho)$ if $\im w\ne\im\rho$, because $\tau\notin\mathcal E$), would give $w=\rho$.
+
+\emph{The radius.} Since $Z'\setminus\{\rho\}$ is finite, there is a real number $r_0>\abs{c-\rho}$ with $\abs{c-w}\ge r_0$ for all $w\in Z'\setminus\{\rho\}$ (take $r_0=\abs{c-\rho}+1$ if this set is empty, and the least of the numbers $\abs{c-w}$ otherwise). Put $r=\min(r_0,D)$. Then $\abs{c-\rho}<r\le D$. Let $w\in Z\cap B(c,r)$. By \eqref{eq:P1S3-cc0}, $\abs{w-c_0}\le\abs{w-c}+\abs{c-c_0}<r+\epsilon\le D+\epsilon$, so $w\in Z'$; if $w\ne\rho$ we would have $\abs{c-w}\ge r_0\ge r$, a contradiction. Hence $w=\rho$. Since $\rho\in Z'\subseteq Z$ and $\rho\in B(c,r)$, the point $\rho$ is the only point of $Z$ in $B(\sigma+\mathrm i\tau,r)$.
+\end{proof}
+
+% ---------------------------------------------------------------- R11
+\begin{lemma}[Cauchy estimates; coefficients next to a simple pole]\label{res:P1.S3.R11}\Origin{F}
+Let $z\in\C$ and let $0<r'<r$ be real numbers.
+\begin{enumerate}[label=(\alph*)]
+\item Let $\Phi$ be holomorphic on $B(z,r)$, and put $M=\frac1{2\pi}\int_0^{2\pi}\abs{\Phi(z+r'e^{\mathrm i\vartheta})}\,d\vartheta$. Then for every $k\ge0$
+\[
+\abs{a_k(\Phi;z)}=\Bigl\lvert\frac{\Phi^{(k)}(z)}{k!}\Bigr\rvert\le M\,r'^{-k}.
+\]
+\item Let $\rho\in B(z,r)$ with $\rho\ne z$, let $\Phi$ be holomorphic on $B(z,r)\setminus\{\rho\}$, let $c\in\C$, and suppose that there are $\epsilon>0$ and a function $h$ holomorphic on $B(\rho,\epsilon)$ with
+\[
+\Phi(s)=\frac{c}{s-\rho}+h(s)\qquad(0<\abs{s-\rho}<\epsilon).
+\]
+Then there is a real number $M$ such that for every $k\ge0$
+\[
+\Bigl\lvert a_k(\Phi;z)-\frac{c}{(z-\rho)^{k+1}}\Bigr\rvert\le M\,r'^{-k}.
+\]
+\end{enumerate}
+\end{lemma}
+\begingroup\raggedright
+\Lean{Deduction.landau\_cauchy, Deduction.landau\_pole\_asym, Deduction.landau\_pole\_asym\_deriv}
+\endgroup
+
+\begin{proof}
+(a) The closed disc $\overline B(z,r')$ is contained in $B(z,r)$. By Cauchy's integral formula for the derivatives (\cref{res:A.1.6}~(k)),
+\[
+\frac{\Phi^{(k)}(z)}{k!}=\frac1{2\pi\mathrm i}\int_{\abs{w-z}=r'}\frac{\Phi(w)}{(w-z)^{k+1}}\,dw=\frac1{2\pi}\int_0^{2\pi}\Phi(z+r'e^{\mathrm i\vartheta})\,(r'e^{\mathrm i\vartheta})^{-k}\,d\vartheta ,
+\]
+and the modulus of the last integral is at most $r'^{-k}\cdot\frac1{2\pi}\int_0^{2\pi}\abs{\Phi(z+r'e^{\mathrm i\vartheta})}\,d\vartheta=Mr'^{-k}$. The first equality in (a) holds because $\abs{(-1)^k}=1$.
+
+(b) Define $\Psi$ on $B(z,r)$ by
+\[
+\Psi(s)=\Phi(s)-\frac{c}{s-\rho}\quad(s\ne\rho),\qquad \Psi(\rho)=h(\rho).
+\]
+On the open set $B(z,r)\setminus\{\rho\}$ the function $\Psi$ is holomorphic, as a difference of holomorphic functions. On the open set $B(z,r)\cap B(\rho,\epsilon)$, which contains $\rho$, the function $\Psi$ coincides with $h$: for $s\ne\rho$ by the assumed identity, and at $s=\rho$ by definition. Hence $\Psi$ is holomorphic at $\rho$ as well, and so $\Psi$ is holomorphic on $B(z,r)$. By (a) applied to $\Psi$ there is a real number $M$ with
+\begin{equation}\label{eq:P1S3-Psi}
+\Bigl\lvert\frac{\Psi^{(k)}(z)}{k!}\Bigr\rvert\le M\,r'^{-k}\qquad(k\ge0).
+\end{equation}
+Since $z\ne\rho$, there is a disc centred at $z$ and contained in $B(z,r)\setminus\{\rho\}$, on which $\Phi(s)=\Psi(s)+c\,(s-\rho)^{-1}$. By induction on $k$, the derivative of order $k$ of $s\mapsto(s-\rho)^{-1}$ on $\C\setminus\{\rho\}$ is $s\mapsto(-1)^kk!\,(s-\rho)^{-k-1}$. Hence
+\[
+\Phi^{(k)}(z)=\Psi^{(k)}(z)+(-1)^kk!\,\frac{c}{(z-\rho)^{k+1}},
+\]
+and, multiplying by $(-1)^k/k!$,
+\[
+a_k(\Phi;z)-\frac{c}{(z-\rho)^{k+1}}=(-1)^k\,\frac{\Psi^{(k)}(z)}{k!}.
+\]
+The assertion follows from \eqref{eq:P1S3-Psi}.
+\end{proof}
+
+% ---------------------------------------------------------------- R12
+\begin{lemma}[Exponential comparison]\label{res:P1.S3.R12}\Origin{F}
+Let $c>0$, let $0<\varrho_0<\varrho_1\le\varrho_2$, and let $M$ and $C$ be real numbers. Put
+\[
+\kappa=\log\frac{\varrho_1}{\varrho_0}>0,\qquad\eta_0=\frac\kappa2,\qquad U_1=\frac{2(\abs M+\abs C)}{c\,\kappa}.
+\]
+Then for every real $U\ge U_1$ and every integer $k\ge U$
+\[
+M\varrho_1^{-k}+C\,e^{\eta_0U}\varrho_2^{-k}<c\,\varrho_0^{-k}.
+\]
+Consequently the following statement is false: for every real $\eta>0$ and every real $U_0$ there are a real $U\ge U_0$ and an integer $k\ge U$ with $c\,\varrho_0^{-k}\le M\varrho_1^{-k}+C\,e^{\eta U}\varrho_2^{-k}$.
+\end{lemma}
+\begingroup\raggedright
+\Lean{Deduction.landau\_growth\_contra, Deduction.landau\_window\_contra}
+\endgroup
+
+\begin{proof}
+Let $U\ge U_1$ and let $k\ge U$ be an integer; then $U\ge0$ and $k\ge0$. Put $y=e^{\eta_0U}=e^{\kappa U/2}$, so $y\ge1$. Since $y\ge1$ and $\varrho_1^{-k}>0$, we have $M\varrho_1^{-k}\le\abs M\,y\,\varrho_1^{-k}$; since $0<\varrho_1\le\varrho_2$, we have $\varrho_2^{-k}\le\varrho_1^{-k}$ and $C\,y\,\varrho_2^{-k}\le\abs C\,y\,\varrho_2^{-k}\le\abs C\,y\,\varrho_1^{-k}$. Hence
+\begin{equation}\label{eq:P1S3-cmp}
+M\varrho_1^{-k}+C\,e^{\eta_0U}\varrho_2^{-k}\le(\abs M+\abs C)\,y\,\varrho_1^{-k}.
+\end{equation}
+By $e^\vartheta\ge1+\vartheta$ for real $\vartheta$, and by $U\ge U_1$,
+\[
+c\,y\ge c\Bigl(1+\frac{\kappa U}{2}\Bigr)\ge c+\frac{c\,\kappa}{2}\,U_1=c+\abs M+\abs C>\abs M+\abs C .
+\]
+Moreover $y^2=e^{\kappa U}\le e^{\kappa k}=(\varrho_1/\varrho_0)^k$, because $\kappa>0$ and $U\le k$. Therefore, multiplying the previous inequality by $y>0$,
+\[
+(\abs M+\abs C)\,y<c\,y^2\le c\,\varrho_1^{k}\varrho_0^{-k},
+\]
+and multiplying by $\varrho_1^{-k}>0$ and using \eqref{eq:P1S3-cmp} we obtain the first assertion. For the second, suppose the statement were true; applied with $\eta=\eta_0$ and $U_0=U_1$ it would give $U\ge U_1$ and an integer $k\ge U$ with $c\,\varrho_0^{-k}\le M\varrho_1^{-k}+C\,e^{\eta_0U}\varrho_2^{-k}$, which contradicts the first assertion.
+\end{proof}
+
+% ---------------------------------------------------------------- R13
+\begin{theorem}[Windowed one-sided Landau criterion, abstract form]\label{res:P1.S3.R13}\Origin{F}
+Let $(g,\Phi,Z)$ be pole data (\cref{res:P1.S2.R12}), let $0<\theta<1$ and $\delta>0$, and assume the window hypothesis $\mathrm W(g,\theta,\delta)$ (\cref{def:P1S3-window}). Then
+\[
+\re\rho\le\theta\qquad\text{for every }\rho\in Z .
+\]
+\end{theorem}
+\begingroup\raggedright
+\Lean{Deduction.landau\_window, Deduction.landau\_window\_re\_pos}
+\endgroup
+
+\begin{proof}
+Suppose, for a contradiction, that there is $\rho_0\in Z$ with $\re\rho_0>\theta$. Let $\sigma=\sigma(\delta)>2$ be the number of \cref{res:P1.S3.R04}, let $C_g$ be a real number with $\abs{g(v)}\le C_ge^{2v}$ for all $v\ge0$ (it exists by condition (ii) of \cref{res:P1.S2.R12}), and let $C'=2+2C_gC(\delta)$ be the constant of \cref{res:P1.S3.R06}. By that proposition:
+\begin{equation}\label{eq:P1S3-key}
+\begin{minipage}{0.86\textwidth}
+for every $\eta>0$ and every real $U_0$ there are a real $U\ge U_0$ and an integer $k\ge U$ such that $\abs{a_k(\Phi;\sigma+\mathrm i\tau)}+\re a_k(\Phi;\sigma)\le C'e^{\eta U}(\sigma-\theta)^{-k}$ for every real $\tau$.
+\end{minipage}
+\end{equation}
+By \cref{res:P1.S3.R07}(b), $\re\rho\le2<\sigma$ for every $\rho\in Z$. By condition (vi) of \cref{res:P1.S2.R12}, $Z$ has no accumulation point in the right half-plane. We shall use the following remark:
+\begin{equation}\label{eq:P1S3-repos}
+\text{if } z\in\C,\ r\le\re z \text{ and } w\in B(z,r),\ \text{then } \re w>0 ,
+\end{equation}
+because $\re w\ge\re z-\abs{w-z}>\re z-r\ge0$. By condition (v) of \cref{res:P1.S2.R12}, $\Phi$ is holomorphic on $\{\re s>0\}\setminus Z$; hence, by \eqref{eq:P1S3-repos}, $\Phi$ is holomorphic on $B(z,r)\setminus Z$ whenever $r\le\re z$.
+
+Since $0<\theta<1<\sigma$, \cref{res:P1.S3.R09} applies to $Z$, $\theta$, $\sigma$ and $\rho_0$. We treat its two cases.
+
+\emph{Case (A).} There are $D\le\sigma-\theta$ with $Z\cap B(\sigma,D)=\emptyset$ and $\rho_1\in Z$ with $\sigma-\re\rho_1<D$. Then $D<\sigma$ because $\theta>0$, and \cref{res:P1.S3.R10} gives a real $\tau$, a point $\rho\in Z$ and a real $r$ such that, with $z=\sigma+\mathrm i\tau$,
+\[
+\varrho_0:=\abs{z-\rho}<r\le D,\qquad Z\cap B(z,r)=\{\rho\}.
+\]
+Since $\re\rho<\sigma=\re z$, we have $\rho\ne z$ and $\varrho_0>0$. Put $r'=(\varrho_0+r)/2$, so that $0<\varrho_0<r'<r\le D\le\sigma-\theta$.
+
+As $r\le D<\sigma=\re z$, the function $\Phi$ is holomorphic on $B(z,r)\setminus Z=B(z,r)\setminus\{\rho\}$. By condition (vii) of \cref{res:P1.S2.R12} there are $c_\rho\ne0$, $\epsilon>0$ and $h$ holomorphic on $B(\rho,\epsilon)$ with $\Phi(s)=c_\rho/(s-\rho)+h(s)$ for $0<\abs{s-\rho}<\epsilon$. Hence \cref{res:P1.S3.R11}(b) applies at $z$ with the radii $r'<r$: there is a real $M$ with
+\[
+\Bigl\lvert a_k(\Phi;z)-\frac{c_\rho}{(z-\rho)^{k+1}}\Bigr\rvert\le M\,r'^{-k}\qquad(k\ge0),
+\]
+and therefore, by the triangle inequality,
+\begin{equation}\label{eq:P1S3-A1}
+\abs{c_\rho}\,\varrho_0^{-k-1}\le\abs{a_k(\Phi;z)}+M\,r'^{-k}\qquad(k\ge0).
+\end{equation}
+Similarly $D<\sigma$ and $Z\cap B(\sigma,D)=\emptyset$ show that $\Phi$ is holomorphic on $B(\sigma,D)$, and $0<r'<D$; by \cref{res:P1.S3.R11}(a) there is a real $M'$ with $\abs{a_k(\Phi;\sigma)}\le M'r'^{-k}$, hence
+\begin{equation}\label{eq:P1S3-A2}
+\re a_k(\Phi;\sigma)\ge-M'\,r'^{-k}\qquad(k\ge0).
+\end{equation}
+Adding \eqref{eq:P1S3-A1} and \eqref{eq:P1S3-A2} gives, for every $k\ge0$,
+\[
+\frac{\abs{c_\rho}}{\varrho_0}\,\varrho_0^{-k}\le\abs{a_k(\Phi;\sigma+\mathrm i\tau)}+\re a_k(\Phi;\sigma)+(M+M')\,r'^{-k}.
+\]
+Combined with \eqref{eq:P1S3-key} (for the present $\tau$) this shows: for every $\eta>0$ and every real $U_0$ there are a real $U\ge U_0$ and an integer $k\ge U$ with
+\[
+\frac{\abs{c_\rho}}{\varrho_0}\,\varrho_0^{-k}\le(M+M')\,r'^{-k}+C'\,e^{\eta U}(\sigma-\theta)^{-k}.
+\]
+This contradicts \cref{res:P1.S3.R12}, applied with $c=\abs{c_\rho}/\varrho_0>0$, with $\varrho_0<\varrho_1=r'\le\varrho_2=\sigma-\theta$, and with the constants $M+M'$ and $C'$.
+
+\emph{Case (B).} There are a real $\beta>\theta$ with $\beta\in Z$ and a real $r$ with $\sigma-\beta<r\le\sigma-\theta$ such that $Z\cap B(\sigma,r)=\{\beta\}$. Put $\varrho_0=\sigma-\beta$; then $\varrho_0>0$ because $\beta=\re\beta<\sigma$, and $\beta\ne\sigma$. Put $r'=(\varrho_0+r)/2$, so that $0<\varrho_0<r'<r\le\sigma-\theta$. As $r\le\sigma-\theta<\sigma$, the function $\Phi$ is holomorphic on $B(\sigma,r)\setminus\{\beta\}$. By condition (vii) of \cref{res:P1.S2.R12}, since $\beta$ is real, there are a real number $c_\beta>0$, an $\epsilon>0$ and $h$ holomorphic on $B(\beta,\epsilon)$ with $\Phi(s)=c_\beta/(s-\beta)+h(s)$ for $0<\abs{s-\beta}<\epsilon$. By \cref{res:P1.S3.R11}(b) at $z=\sigma$ there is a real $M$ with
+\[
+\Bigl\lvert a_k(\Phi;\sigma)-\frac{c_\beta}{(\sigma-\beta)^{k+1}}\Bigr\rvert\le M\,r'^{-k}\qquad(k\ge0).
+\]
+The number $c_\beta(\sigma-\beta)^{-k-1}=c_\beta\varrho_0^{-k-1}$ is real, and the real part of a complex number is at least minus its modulus; hence
+\[
+\re a_k(\Phi;\sigma)\ge\frac{c_\beta}{\varrho_0}\,\varrho_0^{-k}-M\,r'^{-k}\qquad(k\ge0).
+\]
+Now use \eqref{eq:P1S3-key} with $\tau=0$ and discard the term $\abs{a_k(\Phi;\sigma)}\ge0$: for every $\eta>0$ and every real $U_0$ there are a real $U\ge U_0$ and an integer $k\ge U$ with
+\[
+\frac{c_\beta}{\varrho_0}\,\varrho_0^{-k}\le M\,r'^{-k}+C'\,e^{\eta U}(\sigma-\theta)^{-k}.
+\]
+This contradicts \cref{res:P1.S3.R12}, applied with $c=c_\beta/\varrho_0>0$ and $\varrho_0<\varrho_1=r'\le\varrho_2=\sigma-\theta$.
+
+Both cases lead to a contradiction; hence $\re\rho\le\theta$ for every $\rho\in Z$.
+\end{proof}
+
+\begin{remark}\label{rem:P1S3-landau}
+The hypothesis $\theta<1$ enters the proof of \cref{res:P1.S3.R13} only through $\theta<\sigma$. The positivity of the residue at a real pole (the last clause of condition (vii) of \cref{res:P1.S2.R12}) is used only in Case (B); in Case (A) only $c_\rho\ne0$ is used. \Cref{res:P1.S3.R13} is a windowed form of Landau's theorem on integrals of non-negative functions (\cref{res:A.1.5}), in which the one-sided condition is required on a whole half-line; its proof is Landau's argument through the Taylor coefficients at a real point, with kernels concentrated on the windows $[U,(1+\delta)U]$. Localised one-sided results of a related kind are in the literature. According to the survey of G.~Martin and J.~Scarfy (Comparative prime number theory: a survey, arXiv:1202.3408, 2012), S.~Knapowski and P.~Tur\'an (Comparative prime-number theory~II, Acta Math.\ Acad.\ Sci.\ Hungar.\ 13 (1962)) derived from a zero of a Dirichlet $L$-function, by Tur\'an's power-sum method and under a hypothesis on real zeros, both large positive and large negative values of differences of prime-counting functions in every interval $[T^{1/3},T]$ with $T$ large. Effective forms of Landau's theorem, which draw a conclusion on zeros from a bound on a finite range, are obtained by the power-sum method; D.~Johnston and T.~Trudgian (A round of Pintz to celebrate oscillations in sums, arXiv:2511.09978, 2025) attribute them to J.~Pintz and give two papers in Acta Arith.\ 36 and~37 (1980) as references. The number of sign changes of such remainder terms in an interval was studied by J.~Kaczorowski and J.~Pintz (Oscillatory properties of arithmetical functions~I,~II, Acta Math.\ Hungar.\ 48 (1986) and~49 (1987)). The works of Knapowski and Tur\'an, of Pintz and of Kaczorowski and Pintz were not read for the present text: what is said about them is taken from the survey, from the paper of Johnston and Trudgian and from a review, \cref{res:P1.S3.R13} was not compared with their statements in detail, and no claim of priority is made for it. This comparison is not used in any proof.
+\end{remark}
+
+% ---------------------------------------------------------------- R14
+\begin{lemma}[Window hypotheses in the variable $y$; power bounds]\label{res:P1.S3.R14}\Origin{F}
+Let $G\colon(0,\infty)\to\R$ be a function, let $\theta$ and $\delta>0$ be real numbers, and put $g(v)=G(e^v)$ for $v\in\R$.
+\begin{enumerate}[label=(\alph*)]
+\item Suppose that for every real $\eta>0$ and every real $Y_0$ there are a real $Y\ge Y_0$ with $Y>0$ and a real function $R$ on $[Y,Y^{1+\delta}]$ such that
+\begin{enumerate}[label=(\roman*)]
+\item $y\mapsto R(y)\,y^{-\theta-1}$ is integrable on $[Y,Y^{1+\delta}]$;
+\item $R(y)\ge0$ and $G(y)\le R(y)$ for every $y\in[Y,Y^{1+\delta}]$;
+\item $\displaystyle\int_Y^{Y^{1+\delta}}R(y)\,y^{-\theta-1}\,dy\le Y^{\eta}$.
+\end{enumerate}
+Then the window hypothesis $\mathrm W(g,\theta,\delta)$ (\cref{def:P1S3-window}) holds.
+\item Let $C$ be a real number and suppose that for every real $Y_0$ there is a real $Y\ge Y_0$ with $Y>0$ such that
+\[
+G(y)\le C\,y^{\theta}\qquad\text{for every }y\in[Y,Y^{1+\delta}].
+\]
+Then the hypothesis of \textup{(a)} holds, with functions of the form $R(y)=\abs C\,y^{\theta}$; consequently $\mathrm W(g,\theta,\delta)$ holds.
+\end{enumerate}
+\end{lemma}
+\begingroup\raggedright
+\Lean{Deduction.windowHypU\_of\_windowHyp, Deduction.WindowHyp, Deduction.windowHypU\_of\_windowHyp\_image, Deduction.windowHypU\_of\_windowHyp\_fun, Deduction.windowHyp\_of\_rpow, Deduction.windowHyp\_of\_rpow\_eventually}
+\endgroup
+
+\begin{proof}
+(a) Let $\eta>0$ and a real $U_0$ be given. Apply the hypothesis with $\eta$ and $Y_0=e^{U_0}$: there are $Y\ge e^{U_0}$, so $Y>0$, and $R$ on $[Y,Y^{1+\delta}]$ with (i), (ii), (iii). Put $U=\log Y$; then $U\ge U_0$ and $Y^{1+\delta}=e^{(1+\delta)U}$. The map $v\mapsto e^v$ is a strictly increasing, continuously differentiable bijection from $\R$ onto $(0,\infty)$, with derivative $e^v>0$, and it maps the interval $[U,(1+\delta)U]$ onto $[e^U,e^{(1+\delta)U}]=[Y,Y^{1+\delta}]$ (both intervals are empty if $U<0$). Define $R_1(v)=R(e^v)$ for $v\in[U,(1+\delta)U]$. For such $v$ we have $e^v\in[Y,Y^{1+\delta}]$, hence $R_1(v)\ge0$ and $g(v)=G(e^v)\le R(e^v)=R_1(v)$ by (ii); this is condition (ii) of $\mathrm W(g,\theta,\delta)$. Put $R_0(y)=R(y)y^{-\theta-1}$ on $[Y,Y^{1+\delta}]$. Then
+\[
+R_0(e^v)\,e^v=R(e^v)\,e^{-(\theta+1)v}\,e^v=R_1(v)\,e^{-\theta v}\qquad(v\in[U,(1+\delta)U]).
+\]
+By the change of variables $y=e^v$ (\cref{res:A.1.6}~(d), with $I=[U,(1+\delta)U]$, $J=[Y,Y^{1+\delta}]$ and $H=R_0$), the integrability of $R_0$ on $[Y,Y^{1+\delta}]$ implies that $v\mapsto R_0(e^v)e^v$ is integrable on $[U,(1+\delta)U]$, with the same integral. Hence $v\mapsto R_1(v)e^{-\theta v}$ is integrable on $[U,(1+\delta)U]$, and by (iii)
+\[
+\int_U^{(1+\delta)U}R_1(v)e^{-\theta v}\,dv=\int_Y^{Y^{1+\delta}}R(y)\,y^{-\theta-1}\,dy\le Y^{\eta}=e^{\eta U}.
+\]
+Thus $U$ and $R_1$ satisfy (i), (ii), (iii) of $\mathrm W(g,\theta,\delta)$.
+
+(b) Let $\eta>0$ and a real $Y_0$ be given. Put $C_1=\abs C\delta\ge0$ and
+\[
+Y_1=\Bigl(\max\Bigl(1,\ \frac{2C_1}{\eta}\Bigr)\Bigr)^{2/\eta}\ge1 .
+\]
+The hypothesis of (b), applied with $\max(Y_0,Y_1)$ in place of $Y_0$, gives a real $Y\ge\max(Y_0,Y_1)$ with $G(y)\le Cy^{\theta}$ for all $y\in[Y,Y^{1+\delta}]$. Then $Y\ge Y_0$ and $Y\ge1>0$, and $Y\ge1$ gives $Y\le Y^{1+\delta}$. Define $R(y)=\abs C\,y^{\theta}$ on $[Y,Y^{1+\delta}]$. Condition (ii) holds: $R(y)\ge0$, and $G(y)\le Cy^\theta\le\abs Cy^\theta=R(y)$ because $y^\theta>0$. Condition (i) holds: $R(y)y^{-\theta-1}=\abs C\,y^{-1}$ is continuous on the compact interval $[Y,Y^{1+\delta}]$. For condition (iii) we compute
+\[
+\int_Y^{Y^{1+\delta}}R(y)\,y^{-\theta-1}\,dy=\abs C\int_Y^{Y^{1+\delta}}\frac{dy}{y}=\abs C\bigl((1+\delta)\log Y-\log Y\bigr)=C_1\log Y .
+\]
+It remains to show $C_1\log Y\le Y^{\eta}$. For every real $\vartheta>0$ we have $\log\vartheta\le\vartheta-1<\vartheta$; with $\vartheta=Y^{\eta/2}$ this gives $\frac\eta2\log Y<Y^{\eta/2}$, hence $C_1\log Y\le\frac{2C_1}{\eta}\,Y^{\eta/2}$ because $C_1\ge0$. Since $Y\ge Y_1$ and $y\mapsto y^{\eta/2}$ is increasing on $(0,\infty)$, we have $Y^{\eta/2}\ge Y_1^{\eta/2}=\max(1,2C_1/\eta)\ge2C_1/\eta$. Therefore
+\[
+C_1\log Y\le\frac{2C_1}{\eta}\,Y^{\eta/2}\le Y^{\eta/2}\cdot Y^{\eta/2}=Y^{\eta}.
+\]
+This proves the hypothesis of (a), and (a) gives $\mathrm W(g,\theta,\delta)$.
+\end{proof}
+
+% ---------------------------------------------------------------- R15
+\begin{theorem}[Windowed Landau criterion for a weighted family]\label{res:P1.S3.R15}\Origin{F}
+Let $F$ be a weighted family (\cref{res:P1.S2.R03}) with index set $I$ and characters $\chi_i$ modulo $N_i$, and let $0<\theta<1$ and $\delta>0$.
+\begin{enumerate}[label=(\alph*)]
+\item If the function $G=G_F$ satisfies the hypothesis of \cref{res:P1.S3.R14}\textup{(a)} with these $\theta$ and $\delta$, then $F$ is zero-free to the right of $\theta$: $L(s,\chi_i)\ne0$ for every $i\in I$ and every $s\in\C$ with $\re s>\theta$ and \textup{(}$N_i>1$ or $s\ne1$\textup{)}.
+\item Let $C$ be a real number. If for every real $Y_0$ there is a real $Y\ge Y_0$ with $Y>0$ such that
+\[
+G_F(y)\le C\,y^{\theta}\qquad\text{for every }y\in[Y,Y^{1+\delta}],
+\]
+then $F$ is zero-free to the right of $\theta$.
+\end{enumerate}
+\end{theorem}
+\begingroup\raggedright
+\Lean{Deduction.lemmaL, Deduction.zeroFree\_of\_rpow\_window}
+\endgroup
+
+\begin{proof}
+(a) By \cref{res:P1.S3.R14}(a), applied to $G=G_F$, the window hypothesis $\mathrm W(g_F,\theta,\delta)$ holds for the function $g_F(v)=G_F(e^v)$ of \cref{res:P1.S2.R03}. By \cref{res:P1.S2.R13}~(b), $(g_F,\Phi_F,Z_F)$ is pole data. Hence \cref{res:P1.S3.R13} gives
+\begin{equation}\label{eq:P1S3-ZF}
+\re\rho\le\theta\qquad\text{for every }\rho\in Z_F .
+\end{equation}
+Let $i\in I$ and let $s\in\C$ with $\re s>\theta$ and ($N_i>1$ or $s\ne1$). If $\re s\ge1$, then $L(s,\chi_i)\ne0$ by \cref{res:P1.S2.R11}. Let $\re s<1$, and suppose that $L(s,\chi_i)=0$. Then $s\ne1$, and $\re s>\theta>0$; so the point $s$ belongs to $Z_F$ by the definition of $Z_F$ in \cref{res:P1.S2.R03}, and \eqref{eq:P1S3-ZF} gives $\re s\le\theta$, a contradiction. Hence $L(s,\chi_i)\ne0$.
+
+(b) By \cref{res:P1.S3.R14}(b), applied to $G=G_F$, the function $G_F$ satisfies the hypothesis of part (a) of that lemma; now (a) applies.
+\end{proof}
+
+% ---------------------------------------------------------------- R16
+\begin{corollary}[Detector form]\label{res:P1.S3.R16}\Origin{F}
+Let $\lambda$ be a real number. A set $S\subseteq\R$ \emph{has $\lambda$-windows} if for every real $Y_0$ there is a real $Y\ge\max(Y_0,1)$ with $[Y,Y^{\lambda}]\subseteq S$; this is the definition of the Introduction (\cref{res:P0.S1.R03}~(4)). Applying the definition with $\max(Y_0,Y_1)$ in place of $Y_0$, one may in addition require $Y\ge Y_1$ for any given real $Y_1$. In the formal definition $Y$ is only required to satisfy $Y\ge Y_0$ (powers of non-positive numbers have conventional values there); applying it to $\max(Y_0,1)$ shows that the two definitions agree.
+\begin{enumerate}[label=(\alph*)]
+\item If $S$ has $\lambda$-windows, $x_0$ is a real number and $S'\subseteq\R$ satisfies $S\cap[x_0,\infty)\subseteq S'$, then $S'$ has $\lambda$-windows.
+\item Let $(K,\ord,\xi^*)$ be a level (\cref{res:P1.S2.R02}), and let $\lambda>1$ and $0<\theta<1$. If the set $\{x>0:G_{(K,\ord,\xi^*)}(x)\le x^{\theta}\}$ has $\lambda$-windows, then $K$ is zero-free to the right of $\theta$ (\cref{res:P1.S1.R02}): $L(s,\xi)\ne0$ for every $\xi\in K$ and every $s\in\C$ with $\re s>\theta$ and \textup{(}$\xi\ne1$ or $s\ne1$\textup{)}.
+\item Let $\psi$ be a primitive character, and let $\lambda>1$ and $0<\theta<1$. If the set $\{x>1:\Gdet(x)\le x^{\theta}\}$ has $\lambda$-windows, then $L(s,\xi)\ne0$ for every $\xi\in\Lev$ and every $s\in\C$ with $\re s>\theta$ and \textup{(}$\xi\ne1$ or $s\ne1$\textup{)}. This is Theorem A of the Introduction (\cref{res:P0.S1.R04}).
+\end{enumerate}
+\end{corollary}
+\begingroup\raggedright
+\Lean{UpperTheory.Comparison\textsubscript{2}.formB, Formalism.HC.HasWindows, Formalism.HC.HasWindows.mono, Formalism.HC.Level.FormBAt, Formalism.HC.Level.FormB}
+\endgroup
+
+\begin{proof}
+(a) Let $Y_0$ be real. Since $S$ has $\lambda$-windows, the definition, applied with $\max(Y_0,x_0)$ in place of $Y_0$, gives a real $Y\ge\max(Y_0,x_0,1)$ with $[Y,Y^\lambda]\subseteq S$. Every $x\in[Y,Y^\lambda]$ satisfies $x\ge Y\ge x_0$, hence $x\in S\cap[x_0,\infty)\subseteq S'$. Thus $Y\ge\max(Y_0,1)$ and $[Y,Y^\lambda]\subseteq S'$.
+
+(b) Let $F_K$ be the weighted family attached to the level in \cref{res:P1.S2.R03}; by that lemma $G_{F_K}(y)=G_{(K,\ord,\xi^*)}(y)$ for all $y>0$, and $F_K$ is zero-free to the right of $\theta$ if and only if $K$ is. Put $\delta=\lambda-1>0$. Let $Y_0$ be real. By the hypothesis on windows there is $Y\ge\max(Y_0,1)$, so that $Y\ge Y_0$ and $Y>0$, with $[Y,Y^{\lambda}]\subseteq\{x>0:G_{(K,\ord,\xi^*)}(x)\le x^\theta\}$, that is, since $1+\delta=\lambda$,
+\[
+G_{F_K}(y)=G_{(K,\ord,\xi^*)}(y)\le y^{\theta}\qquad\text{for every }y\in[Y,Y^{1+\delta}].
+\]
+Hence \cref{res:P1.S3.R15}(b) applies to $F_K$ with $C=1$, and $F_K$ is zero-free to the right of $\theta$. This proves (b).
+
+(c) The set $\{x>0:\Gdet(x)\le x^\theta\}$ contains the set $\{x>1:\Gdet(x)\le x^\theta\}$, so it has $\lambda$-windows by (a) (with any $x_0$). By \cref{res:P1.S2.R02}~(4) the cyclic level of $\psi$ is a level whose set of characters is $\Lev$ and whose detector is $\Gdet$. Now (b), applied to the cyclic level, gives the assertion.
+\end{proof}
+
+% ---------------------------------------------------------------- R17
+\begin{proposition}[The $\eps$-scheme]\label{res:P1.S3.R17}\Origin{F}
+Let $(K,\ord,\xi^*)$ be a level (\cref{res:P1.S2.R02}), and let $\lambda>1$, $\alpha$ and $\eps_1>0$ be real numbers. Suppose that for every real $\eps$ with $0<\eps<\eps_1$ there are a set $\mathcal W_\eps\subseteq\R$ with $\lambda$-windows (\cref{res:P1.S3.R16}) and a real number $x_1(\eps)$ such that
+\[
+G_{(K,\ord,\xi^*)}(x)\le x^{1/2+\alpha\eps}\qquad\text{for every }x\in\mathcal W_\eps\text{ with }x>0\text{ and }x\ge x_1(\eps).
+\]
+Then $K$ is zero-free to the right of $\tfrac12$: $L(s,\xi)\ne0$ for every $\xi\in K$ and every $s\in\C$ with $\re s>\tfrac12$ and \textup{(}$\xi\ne1$ or $s\ne1$\textup{)}.
+
+In particular, let $\psi$ be a primitive character and suppose that the hypothesis holds for the cyclic level of $\psi$ (\cref{res:P1.S2.R02}~(4)), that is, with $\Gdet$ in place of $G_{(K,\ord,\xi^*)}$. Then $L(s,\psi)\ne0$ for every $s\in\C$ with $\re s>\tfrac12$ and \textup{(}$\psi\ne1$ or $s\ne1$\textup{)}.
+\end{proposition}
+\begingroup\raggedright
+\Lean{Formalism.HC.level\_of\_tiedWin, Formalism.HC.exists\_small\_eps, Formalism.HC.windows\_iff, Formalism.HC.zeroFreeOn\_of\_tiedWin, Formalism.HC.zeroFreeOn\_of\_tiedWin\_cyc, Formalism.HC.zeroFreeOn\_of\_levels, Formalism.HC.ChebyshevInequalityOnFamilyWindows, Formalism.HC.ChebyshevInequalityOnWindows, Formalism.HC.ChebyshevInequalityAtWindowScale}
+\endgroup
+
+\begin{proof}
+Let $\xi\in K$ and let $s_0\in\C$ with $\re s_0>\tfrac12$ and ($\xi\ne1$ or $s_0\ne1$). Put
+\[
+\mu=\min\bigl(\re s_0-\tfrac12,\ \tfrac12\bigr),\qquad\theta=\tfrac12+\tfrac\mu2 .
+\]
+Then $0<\mu\le\tfrac12$, hence $0<\theta\le\tfrac34<1$ and $\theta<\tfrac12+\mu\le\re s_0$.
+
+\emph{Choice of $\eps$.} Put
+\[
+\eps=\min\Bigl(\frac{\eps_1}{2},\ \frac{\mu/2}{\abs\alpha+1}\Bigr).
+\]
+Then $0<\eps<\eps_1$, and $\alpha\eps\le\abs\alpha\eps\le\frac{\abs\alpha}{\abs\alpha+1}\cdot\frac\mu2\le\frac\mu2$. Hence $\tfrac12+\alpha\eps\le\theta$.
+
+\emph{Windows.} Let $\mathcal W_\eps$ and $x_1(\eps)$ be as in the hypothesis, and let $S_\theta$ be the set $\{x>0:G_{(K,\ord,\xi^*)}(x)\le x^{\theta}\}$. Put $x_0=\max(x_1(\eps),1)$, and let $x\in\mathcal W_\eps$ with $x\ge x_0$. Then $x\ge1>0$ and $x\ge x_1(\eps)$, so the hypothesis gives $G_{(K,\ord,\xi^*)}(x)\le x^{1/2+\alpha\eps}$; and $x^{1/2+\alpha\eps}\le x^{\theta}$ because $x\ge1$ and $\tfrac12+\alpha\eps\le\theta$. Thus $x\in S_\theta$. This shows $\mathcal W_\eps\cap[x_0,\infty)\subseteq S_\theta$, and by \cref{res:P1.S3.R16}(a) the set $S_\theta$ has $\lambda$-windows.
+
+\emph{Conclusion.} By \cref{res:P1.S3.R16}(b) with this $\theta$, $L(s,\xi)\ne0$ for every $s$ with $\re s>\theta$ and ($\xi\ne1$ or $s\ne1$). Since $\re s_0>\theta$, we get $L(s_0,\xi)\ne0$.
+
+The last assertion follows because $\psi$ belongs to $\Lev$, the set of characters of the cyclic level of $\psi$ (\cref{res:P1.S2.R02}~(4)).
+\end{proof}
+
+\begin{remark}\label{rem:P1S3-scheme}
+In \cref{res:P1.S3.R17} the number $\alpha$ is fixed before $\eps$, whereas the set $\mathcal W_\eps$ and the threshold $x_1(\eps)$ may depend on $\eps$ in an arbitrary way; the number $\eps$ is chosen after the point $s_0$. This is the order of quantifiers in which the proposition is applied in the final assembly of the proof of the Main Theorem (\cref{res:P14.S8.R01}).
+
+The proposition is the form used in this paper of the first declaration of its \textsc{Lean} line. The hypothesis of that declaration is expressed through families of points, which are objects of the later Parts, and has two parts: there are real numbers $\eD$, $\eL$ and $\eps_1>0$ such that for every $\eps\in(0,\eps_1)$ some family of parameter $\eps$ has certain properties, one of which depends on $\eD$ and $\eL$, and a window set with $\lambda$-windows; and for all real numbers $\eD$, $\eL$ and every family of a parameter $\eps>0$ with these properties there is a real number $x_1$ such that $G_{(K,\ord,\xi^*)}(x)\le x^{1/2+(\eD+\eL+7)\eps}$ for all $x\ge x_1$ of its window set. Together the two parts give the hypothesis printed above, with $\alpha=\eD+\eL+7$ and with the window set of the family as $\mathcal W_\eps$. In place of $\lambda>1$ that declaration assumes the assertion of \cref{res:P1.S3.R16}~(b) for the given $\lambda$ and every $\theta$ with $0<\theta<1$. The second declaration of the \textsc{Lean} line is the step ``Choice of $\eps$'' of the proof.
+\end{remark}

@@ -1,0 +1,428 @@
+% P3_S1_a.tex -- Part III, Section 1 (chunk 1 of 3): hermitian lattices over number fields.
+% Body only. Units P3.S1.R01 to P3.S1.R10c of blueprint/results_part3.jsonl, in file order.
+
+\section{Hermitian lattices over number fields}
+
+This section fixes the language of hermitian lattices used by the proof: finitely generated modules over the ring of integers of a number field, inside a vector space with a basis and a frame at every infinite place, realised as discrete subgroups of a Euclidean space (\cref{res:P3.S1.R01}). It proves their elementary properties: the realisation and the Gram formula for the height (\cref{res:P3.S1.R16}), the normalisation of the slope $\slope$ (\cref{res:P3.S1.R02}), the place weights (\cref{res:P3.S1.R03}), multiplication by ideals, the index formula and monotonicity (\cref{res:P3.S1.R04,res:P3.S1.R05,res:P3.S1.R06}), duality of the extreme slopes (\cref{res:P3.S1.R07}), gluing of lattices from local data and shifts by divisors (\cref{res:P3.S1.R17,res:P3.S1.R08,res:P3.S1.R08a,res:P3.S1.R09}), and the Euclidean notions of Harder--Narasimhan theory (\cref{res:P3.S1.R10,res:P3.S1.R10a,res:P3.S1.R10b,res:P3.S1.R10c}). These results are used for the lattices $\Mu u$, $\Nzero u$, $\Nu u$, $\Rrow$ of a point (last section of this Part), in the skeleton inequality (\cref{res:P3.S3.R11}) and in Parts VII, IX, XIII and XIV. No inequality of this section carries an error term, so no budget lines occur.
+
+\smallskip
+\noindent\emph{Conventions of this section.} $\mathbb K$ is a number field, $\cO=\cO_{\mathbb K}$ its ring of integers, $d_{\mathbb K}$ its discriminant and $S_\infty$ its set of infinite places; for every $v\in S_\infty$ we fix an embedding $\sigma_v\colon\mathbb K\to\C$ inducing $v$ (for a complex place, one of the two conjugate embeddings). $\mathbb K$ is \emph{totally complex} if it has no real place; then $[\mathbb K:\Q]=2\abs{S_\infty}$. A finite place $w$ is identified with the non-zero prime ideal $\fp_w$ of $\cO$; $\cO_{(w)}$ is the localisation of $\cO$ at $\fp_w$ (a discrete valuation ring), and for $\alpha\in\mathbb K^\times$, $v_w(\alpha)\in\Z$ is the exponent of $\fp_w$ in the factorisation of the fractional ideal $\alpha\cO$. For a complex matrix, ${}^*$ is the conjugate transpose and ${}^{\mathsf T}$ the transpose. Suprema and infima of sets of reals are taken in $[-\infty,+\infty]$; where they are used as real numbers, finiteness is proved first.
+
+% ------------------------------------------------------------------ R01
+\begin{definition}[Framed hermitian lattices, slopes, dual, height of a map, place weights]\label{res:P3.S1.R01}\Origin{F}
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{Discrete subgroups.} Let $\mathcal E$ be a finite-dimensional real inner product space. A discrete subgroup $\Lambda\subseteq\mathcal E$ is free of finite rank $\rk\Lambda$ (see (G1) below); $\covol(\Lambda)=\det\bigl(\langle\lambda_i,\lambda_{i'}\rangle\bigr)_{i,i'}^{1/2}$ for a $\Z$-basis $(\lambda_i)$ of $\Lambda$ (a change of basis has determinant $\pm1$, so this does not depend on the basis), $\covol(0)=1$, $\deg\Lambda=-\log\covol(\Lambda)$, and $\operatorname{slope}\Lambda=\deg\Lambda/\rk\Lambda$ if $\Lambda\ne0$. A subgroup $\Lambda'\subseteq\Lambda$ is \emph{saturated in $\Lambda$} if $\Lambda\cap\R\Lambda'=\Lambda'$; the \emph{quotient lattice} is $\Lambda/\!\!/\Lambda'=\pi(\Lambda)$, where $\pi$ is the orthogonal projection of $\mathcal E$ onto $(\R\Lambda')^{\perp}$.
+\item \emph{Framed spaces and their realisation.} A \emph{framed space} over $\mathbb K$ is a triple $(V,\beta,X)$: a $\mathbb K$-vector space $V$ with a finite basis $\beta=(\beta_i)_{i\in\iota}$, and a family $X=(X_v)_{v\in S_\infty}$ of invertible matrices $X_v\in\GL_\iota(\C)$ (the \emph{frame}). For $y=\sum_iy_i\beta_i\in V$ put $\sigma_v(y)=(\sigma_v(y_i))_{i\in\iota}\in\C^\iota$, $[y]_v=X_v^{-1}\sigma_v(y)$ (the \emph{frame coordinates} at $v$), $\abs{y}_v=\bigl(\sum_i\abs{[y]_{v,i}}^2\bigr)^{1/2}$ and $h_v(y,y')=\sum_i\overline{[y]_{v,i}}\,[y']_{v,i}$. Let $\mathcal E_\iota=\C^{S_\infty\times\iota}$, a real inner product space of dimension $2\abs{S_\infty}\abs\iota$ for $\langle z,z'\rangle=\re\sum_{v,i}\overline{z_{v,i}}z'_{v,i}$. The \emph{realisation} is the additive map $\rho=\rho_{\beta,X}\colon V\to\mathcal E_\iota$, $\rho(y)=([y]_v)_{v\in S_\infty}$; thus $\norm{\rho(y)}^2=\sum_v\abs{y}_v^2$. A \emph{framed lattice} is $(V,\beta,X,L)$ with $(V,\beta,X)$ a framed space and $L\subseteq V$ an $\cO$-submodule; it is \emph{good} if $L$ is finitely generated and $\mathbb KL=V$.
+\item \emph{Ranks, heights, slopes.} For an $\cO$-submodule $N\subseteq V$ put $\rk_{\mathbb K}N=\dim_{\mathbb K}\mathbb KN$ (we also write $\rk N$). If $\rho(N)$ is discrete, put $\rk_\rho N=\rk\rho(N)$, $\deg_\rho N=\deg\rho(N)$, $\operatorname{slope}_\rho N=\operatorname{slope}\rho(N)$ (for $N\ne0$),
+\[
+\operatorname{ht}(N)=2^{\abs{S_\infty}\rk N}\abs{d_{\mathbb K}}^{-\rk N/2}\covol\rho(N),\qquad \lcv(N)=\frac2{[\mathbb K:\Q]}\log\operatorname{ht}(N),
+\]
+and, for $N\ne0$, $\slope(N)=2\operatorname{slope}_\rho N-\log2+\log\abs{d_{\mathbb K}}/[\mathbb K:\Q]$. For $\cO$-submodules $N\subseteq L$ with discrete realisations, $N$ is \emph{saturated in $L$} if $\rho(N)$ is saturated in $\rho(L)$. For $L\ne0$ with $\rho(L)$ discrete (then $\rho(N)$ is discrete for every $N\subseteq L$, by (G1) below):
+\begin{gather*}
+\mumax^{\rho}(L)=\sup\{\operatorname{slope}_\rho N:\ 0\ne N\subseteq L\},\\
+\mumin^{\rho}(L)=\inf\{\operatorname{slope}(\rho(L)/\!\!/\rho(N)):\ N\ \text{saturated in }L,\ N\ne L\},
+\end{gather*}
+$N$ running over $\cO$-submodules, and $\mumax(L)$, $\mumin(L)$ are obtained from $\mumax^\rho(L)$, $\mumin^\rho(L)$ by the same affine map $s\mapsto2s-\log2+\log\abs{d_{\mathbb K}}/[\mathbb K:\Q]$. For $\theta\in\R$ the \emph{canonical step} $L_{\ge\theta}$ is the sum of all non-zero $\cO$-submodules $N\subseteq L$ with $\mumin^\rho(N)\ge\theta$ ($L_{\ge\theta}=0$ if there is none). \emph{Sizes}: for $N\ne0$, $\operatorname{size}(N)=\operatorname{ht}(N)^{1/(2\abs{S_\infty}\rk N)}$; for $S$ saturated in $N$ with $\rk S<\rk N$,
+\begin{gather*}
+\operatorname{ht}(N,S)=2^{\abs{S_\infty}(\rk N-\rk S)}\abs{d_{\mathbb K}}^{-(\rk N-\rk S)/2}\covol\bigl(\rho(N)/\!\!/\rho(S)\bigr),\\
+\operatorname{size}(N,S)=\operatorname{ht}(N,S)^{1/(2\abs{S_\infty}(\rk N-\rk S))};
+\end{gather*}
+the \emph{least size} of $N$ is $\inf\{\operatorname{size}(N'):0\ne N'\subseteq N\}$ and the \emph{largest size} is $\sup\{\operatorname{size}(N,S): S\ \text{saturated in }N,\ S\ne N\}$.
+\item \emph{Dual.} $V^*=\Hom_{\mathbb K}(V,\mathbb K)$ with the dual basis $\beta^*$ and the \emph{dual frame} $X^\vee_v=(X_v^{\mathsf T})^{-1}$; $L^\vee=\{\phi\in V^*: \phi(L)\subseteq\cO\}$. The \emph{dual} of $(V,\beta,X,L)$ is $(V^*,\beta^*,X^\vee,L^\vee)$.
+\item \emph{Height of a map.} Let $(V,\beta,X)$, $(W,\beta',X')$ be framed spaces with index sets $\iota,\iota'$ and $\varphi\colon V\to W$ a $\mathbb K$-linear map with matrix $[\varphi]\in M_{\iota'\times\iota}(\mathbb K)$, $\varphi(\beta_i)=\sum_{i'}[\varphi]_{i'i}\beta'_{i'}$. Let $\norm\varphi_v$ be the operator norm of $X'^{-1}_v\sigma_v([\varphi])X_v\colon\C^\iota\to\C^{\iota'}$ for the standard hermitian norms. If $\varphi\ne0$, then $\norm\varphi_v>0$ for all $v$ and $\hgt(\varphi)=\abs{S_\infty}^{-1}\sum_{v}\log\norm\varphi_v^2$.
+\item \emph{Place weights.} For a finite place $w$: $\mathrm N\fp_w=\abs{\cO/\fp_w}$, $p_w$ is the residue characteristic, $e_w$ the ramification index of $\fp_w$ over $p_w$, $\ell_w=\log\mathrm N\fp_w/[\mathbb K:\Q]$, and $\operatorname{sz}(w,y)=2\ell_we_wy$ for $y\in\R$. A place $w$ is \emph{above} the prime $p$ if $p\in\fp_w$.
+\item \emph{Averages over words.} Let $\mathcal W$ be a finite non-empty set, $N_u$ ($u\in\mathcal W$) good framed lattices over $\mathbb K$ with $\rk N_u\ge1$, and $h_u\in\R$. Put $s_{\mathcal W}=\sum_u\rk N_u\,(\slope(N_u)-h_u)\big/\sum_u\rk N_u$ and $u_F=\max_u(\mumax(N_u)-h_u)-s_{\mathcal W}$.
+\end{enumerate}
+\end{definition}
+{\raggedright
+\Lean{Formalism.BasicNotions.HLat, Formalism.BasicNotions.HLat.Good, Formalism.BasicNotions.HLat.rank, Formalism.BasicNotions.HLat.mu, Formalism.BasicNotions.HLat.muMax, Formalism.BasicNotions.HLat.muMin, Formalism.BasicNotions.HLat.lcv, Formalism.BasicNotions.HLat.dualL, Formalism.BasicNotions.HLat.dualB, Formalism.BasicNotions.HLat.dualX, Formalism.BasicNotions.HLat.muDual, Formalism.BasicNotions.HLat.muMinDual, Formalism.HN.muDef, Formalism.HN.muMaxDef, Formalism.HN.muMinDef, Formalism.HN.rkK, Formalism.HN.nPl, Formalism.HN.logDisc, Formalism.HN.ht, Formalism.HN.size, Formalism.HN.htQ, Formalism.HN.sizeQ, Formalism.HN.leastSize, Formalism.HN.largestSize, Formalism.HN.gramPl, Formalism.HN.slope, Formalism.HN.muMax, Formalism.HN.muMin, Formalism.HN.IsSat, Formalism.HN.hnStep, Formalism.HN.dualLat, Formalism.HN.dualFrame, Formalism.HN.htMap, Formalism.HN.opNormAt, Formalism.HermitianLatticesTheory.realize, Formalism.HermitianLatticesTheory.fcoord, Formalism.HermitianLatticesTheory.normAt, Formalism.HermitianLatticesTheory.majAt, Formalism.F.covol, Formalism.F.quot, Formalism.BasicNotions.lw, Formalism.BasicNotions.eWL, Formalism.BasicNotions.SizeData$_2$.sz, Formalism.BasicNotions.sFrame, Formalism.BasicNotions.uFrame}
+}
+
+\smallskip
+In the formalization the frame matrices are arbitrary and ``good'' requires them to be invertible; here invertibility is part of the notion of a framed space, and the formalization's values for non-invertible frames, for non-discrete realisations ($\covol=0$) and for empty or unbounded sets ($\sup=\inf=0$) are never used. The realisation of the formalization takes values in $\R^{S_\infty\times\iota\times\{0,1\}}$ (real and imaginary parts) with the standard inner product; this is $\mathcal E_\iota$.
+
+\medskip
+\noindent\emph{Facts from the geometry of numbers.} Let $\mathcal E$, $\mathcal E'$ be finite-dimensional real inner product spaces. We use the following standard facts (Cassels, \emph{An Introduction to the Geometry of Numbers}, Ch.~I; Martinet, \emph{Perfect Lattices in Euclidean Spaces}, Ch.~1), with the reason for each.
+\begin{enumerate}[label=(G\arabic*),leftmargin=*]
+\item A subgroup $\Lambda\subseteq\mathcal E$ is discrete if and only if it is generated by $\R$-linearly independent vectors (Bourbaki, \emph{General Topology}, VII.1.1, Theorem~1). Then $\Lambda$ is free of rank $\dim\R\Lambda$, every $\Z$-basis of $\Lambda$ is $\R$-linearly independent, $\covol\Lambda>0$, and every subgroup of $\Lambda$ is discrete.
+\item If $\Lambda'\subseteq\Lambda$ are discrete with $\rk\Lambda'=\rk\Lambda$, then $[\Lambda:\Lambda']<\infty$ and $\covol\Lambda'=[\Lambda:\Lambda']\covol\Lambda$: the matrix of a basis of $\Lambda'$ in a basis of $\Lambda$ has determinant $\pm[\Lambda:\Lambda']$ (elementary divisors). In particular $\covol\Lambda'\ge\covol\Lambda$.
+\item Let $\Lambda'\subseteq\Lambda$ be discrete. Then $\Lambda\cap\R\Lambda'$ contains $\Lambda'$, has the same rank (it lies in $\R\Lambda'$, of dimension $\rk\Lambda'$) and is saturated in $\Lambda$. If $\Lambda'$ is saturated, then $\Lambda/\Lambda'$ is torsion-free, so a basis $\lambda_1,\dots,\lambda_{s'}$ of $\Lambda'$ extends to a basis $\lambda_1,\dots,\lambda_s$ of $\Lambda$; the vectors $\pi\lambda_{s'+1},\dots,\pi\lambda_s$ are linearly independent and generate $\Lambda/\!\!/\Lambda'$, and since $\pi\lambda_i-\lambda_i\in\R\Lambda'$ the Gram determinant of $(\lambda_i)_{i\le s}$ is the product of those of $(\lambda_i)_{i\le s'}$ and $(\pi\lambda_i)_{i>s'}$. Hence $\Lambda/\!\!/\Lambda'$ is discrete of rank $\rk\Lambda-\rk\Lambda'$ and $\covol\Lambda=\covol\Lambda'\cdot\covol(\Lambda/\!\!/\Lambda')$.
+\item Let $\Lambda\subseteq\mathcal E$ be discrete. There is $c_\Lambda\in(0,1]$ with $\covol\Lambda'\ge c_\Lambda$ for every subgroup $\Lambda'\subseteq\Lambda$, and for every $C>0$ only finitely many saturated subgroups of $\Lambda$ have covolume $\le C$. Indeed, let $\lambda_1,\dots,\lambda_s$ be a basis of $\Lambda$ and $1\le s'\le s$; the wedges $\lambda_{i_1}\wedge\dots\wedge\lambda_{i_{s'}}$ ($i_1<\dots<i_{s'}$) are linearly independent in $\bigwedge^{s'}\mathcal E$ (with the inner product $\langle y_1\wedge\dots\wedge y_{s'},z_1\wedge\dots\wedge z_{s'}\rangle=\det\langle y_{\mathsf a},z_{\mathsf c}\rangle$), so they span a discrete subgroup $\Lambda^{(s')}$, which has a positive minimum and finitely many elements in every ball. A basis $y_1,\dots,y_{s'}$ of a subgroup $\Lambda'$ of rank $s'$ gives $0\ne y_1\wedge\dots\wedge y_{s'}\in\Lambda^{(s')}$ of norm $\covol\Lambda'$, and a saturated $\Lambda'=\Lambda\cap\R\Lambda'$ is determined by $\R\Lambda'=\{z: z\wedge y_1\wedge\dots\wedge y_{s'}=0\}$. Consequently $\deg\Lambda'\le-\log c_\Lambda$ for every subgroup $\Lambda'\subseteq\Lambda$.
+\item If $\Lambda\subseteq\mathcal E$ is discrete and $T\colon\mathcal E\to\mathcal E'$ is linear, injective on $\R\Lambda$, with $\norm{Tz}\le\norm z$ for $z\in\R\Lambda$, then $T\Lambda$ is discrete and $\covol(T\Lambda)\le\covol\Lambda$: for a basis $(\lambda_i)$ of $\Lambda$ the Gram matrices satisfy $0<(\langle T\lambda_i,T\lambda_{i'}\rangle)\le(\langle\lambda_i,\lambda_{i'}\rangle)$ as positive definite matrices, and the determinant is monotone on positive definite matrices.
+\end{enumerate}
+
+% ------------------------------------------------------------------ R16
+\begin{proposition}[Place structure of hermitian lattices]\label{res:P3.S1.R16}\Origin{F}
+Let $(V,\beta,X)$ be a framed space over $\mathbb K$, $\rho=\rho_{\beta,X}$, and $N\subseteq V$ a finitely generated $\cO$-submodule.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $\rho$ is injective on $V$; $\rho(N)$ is discrete; $\rk_\rho N=[\mathbb K:\Q]\rk_{\mathbb K}N$; $\operatorname{ht}(N)>0$; and every $\cO$-submodule of $N$ is finitely generated.
+\item For every $v\in S_\infty$, $\dim_\C\operatorname{span}_\C\{[y]_v:y\in N\}=\rk_{\mathbb K}N$.
+\item If $(W,\beta',X')$ is a framed space and $\varphi\colon V\to W$ is $\mathbb K$-linear, then $[\varphi(y)]'_v=X'^{-1}_v\sigma_v([\varphi])X_v[y]_v$ for $y\in V$; in particular $\abs{\varphi(y)}'_v\le\norm\varphi_v\abs y_v$.
+\end{enumerate}
+Assume from now on that $\mathbb K$ is totally complex.
+\begin{enumerate}[label=(\alph*),leftmargin=*,resume]
+\item \emph{(Gram formula.)} Let $y_1,\dots,y_s\in V$ be $\mathbb K$-linearly independent and $Y=\sum_{\mathsf a}\cO y_{\mathsf a}$. The matrices $G_v(y)=(h_v(y_{\mathsf a},y_{\mathsf c}))_{\mathsf a,\mathsf c}$ are positive definite hermitian and $\operatorname{ht}(Y)=\prod_{v}\det G_v(y)$. If $Y\subseteq N$ and $\rk N=s$, then $[N:Y]<\infty$ and $\operatorname{ht}(N)\,[N:Y]=\operatorname{ht}(Y)$.
+\item \emph{(Sizes.)} Let $N\ne0$ and $c_{\mathbb K}=\frac12\log2-\log\abs{d_{\mathbb K}}/(2[\mathbb K:\Q])$. Then $\operatorname{size}(N)=\exp(c_{\mathbb K}-\operatorname{slope}_\rho N)$ and $\slope(N)=-2\log\operatorname{size}(N)$. Every $S$ saturated in $N$ with $S\ne N$ has $\rk S<\rk N$ and $\operatorname{size}(N,S)=\exp\bigl(c_{\mathbb K}-\operatorname{slope}(\rho(N)/\!\!/\rho(S))\bigr)$. The numbers $\mumax^\rho(N)$, $\mumin^\rho(N)$ are finite; the least size of $N$ is $\exp(c_{\mathbb K}-\mumax^\rho(N))$ and the largest size is $\exp(c_{\mathbb K}-\mumin^\rho(N))$. If $N\subseteq N'$ with $N'$ finitely generated and $\rk N'=\rk N$, then $\operatorname{ht}(N')\le\operatorname{ht}(N)$.
+\item \emph{(Twist.)} Let $c_v>0$ ($v\in S_\infty$), $X'_v=c_vX_v$, $\rho'=\rho_{\beta,X'}$ and $\bar c=\abs{S_\infty}^{-1}\sum_v\log c_v$. Then $\covol\rho'(N)=\bigl(\prod_vc_v\bigr)^{-2\rk N}\covol\rho(N)$. If $N\ne0$, then $\operatorname{slope}_{\rho'}N=\operatorname{slope}_\rho N+\bar c$, $\mumax^{\rho'}(N)=\mumax^\rho(N)+\bar c$, $\mumin^{\rho'}(N)=\mumin^\rho(N)+\bar c$, and $\slope(N)$, $\mumax(N)$, $\mumin(N)$ computed with $X'$ exceed those computed with $X$ by $2\bar c$. For every $\theta\in\R$ the canonical step of $N$ at $\theta+\bar c$ for $X'$ equals the canonical step of $N$ at $\theta$ for $X$.
+\end{enumerate}
+\end{proposition}
+{\raggedright
+\Lean{Formalism.HN.place\_lattice\_structure, Formalism.HN.PlLat, Formalism.HN.plLat, Formalism.HN.PlaceDecomposition.finrank\_span\_complex, Formalism.HN.PlaceOperatorNorms.fcoord\_map, Formalism.HN.htGram, Formalism.HN.HtGram, Formalism.HN.height\_gram\_determinant, Formalism.HN.htGram\_of, Formalism.HN.sizeMu, Formalism.HN.SizeMu, Formalism.HN.size\_maximal\_slope, Formalism.HN.sizeMu\_of, Formalism.HN.twist, Formalism.HN.Twist, Formalism.HN.twist\_of, Formalism.HN.rescaleCovol, Formalism.HN.RescaleCovol, Formalism.HN.rescale\_covolume\_formula, Formalism.HN.place\_decomposition}
+}
+\begin{proof}
+Let $(\omega_{\mathsf k})_{1\le\mathsf k\le[\mathbb K:\Q]}$ be a $\Z$-basis of $\cO$. Since $[\alpha y]_v=\sigma_v(\alpha)[y]_v$ for $\alpha\in\mathbb K$, the map $\rho$ is $\Q$-linear.
+
+(a) If $\rho(y)=0$, then $\sigma_v(y)=X_v[y]_v=0$ for one $v$, so every coordinate $y_i$ vanishes. For a finitely generated $\cO$-submodule $N'\subseteq V$ and a $\mathbb K$-linearly independent family $(z_{\mathsf a})$ whose $\mathbb K$-span contains $N'$ there is an integer $\vartheta\ge1$ with $\vartheta N'\subseteq\sum_{\mathsf a}\cO z_{\mathsf a}$ (clear the denominators of the coordinates of finitely many generators). \emph{Independence.} For $\mathbb K$-independent $z_1,\dots,z_s$, the elements $\omega_{\mathsf k}z_{\mathsf a}$ are $\Q$-independent in $V$, so the $\rho(\omega_{\mathsf k}z_{\mathsf a})$ are $\Z$-independent ($\rho$ is injective and additive) and $\rho(\sum_{\mathsf a}\cO z_{\mathsf a})$ is free of rank $[\mathbb K:\Q]s$. \emph{Discreteness.} With $z_i=\vartheta^{-1}\beta_i$ and $N\subseteq\sum_i\cO z_i$: if $\sum_{\mathsf k,i}\lambda_{\mathsf ki}\rho(\omega_{\mathsf k}z_i)=0$ with $\lambda_{\mathsf ki}\in\R$, then for every $v$ and $i$, applying $X_v$, $\sigma_v(\vartheta^{-1})\sum_{\mathsf k}\lambda_{\mathsf ki}\sigma_v(\omega_{\mathsf k})=0$; as the $\lambda_{\mathsf ki}$ are real, also $\sum_{\mathsf k}\lambda_{\mathsf ki}\overline{\sigma_v(\omega_{\mathsf k})}=0$, so $\sum_{\mathsf k}\lambda_{\mathsf ki}\sigma(\omega_{\mathsf k})=0$ for every embedding $\sigma\colon\mathbb K\to\C$, and all $\lambda_{\mathsf ki}=0$ because the matrix $(\sigma(\omega_{\mathsf k}))_{\sigma,\mathsf k}$ is invertible (its squared determinant is $d_{\mathbb K}\ne0$). So $\rho(\sum_i\cO z_i)$ is generated by $\R$-independent vectors, hence discrete, and so is its subgroup $\rho(N)$ (G1). \emph{Rank.} Choose a basis $z_1,\dots,z_s$ of $\mathbb KN$ inside $N$ and $\vartheta$ with $\vartheta N\subseteq\sum_{\mathsf a}\cO z_{\mathsf a}$; then $\sum_{\mathsf a}\cO z_{\mathsf a}\subseteq N\subseteq\vartheta^{-1}\sum_{\mathsf a}\cO z_{\mathsf a}$ and both bounds have realisations of rank $[\mathbb K:\Q]s$. Finally $\operatorname{ht}(N)>0$ since $\covol\rho(N)>0$ (G1), and $\cO$ is Noetherian.
+
+(b) Let $z_1,\dots,z_s\in N$ be a basis of $\mathbb KN$. Then the $\C$-span of $\sigma_v(N)$ is that of $\sigma_v(z_1),\dots,\sigma_v(z_s)$, since $N\subseteq\sum_{\mathsf a}\mathbb Kz_{\mathsf a}$ and $\sigma_v(\alpha z)=\sigma_v(\alpha)\sigma_v(z)$. The coordinate matrix of $(z_{\mathsf a})$ in $\beta$ has a non-zero $s\times s$ minor, which stays non-zero under $\sigma_v$, so the $\sigma_v(z_{\mathsf a})$ are $\C$-independent; and $\operatorname{span}_\C\{[y]_v\}=X_v^{-1}\operatorname{span}_\C\sigma_v(N)$.
+
+(c) The coordinates of $\varphi(y)$ in $\beta'$ are $[\varphi](y_i)_i$, so $\sigma_v(\varphi(y))=\sigma_v([\varphi])\sigma_v(y)$ and $[\varphi(y)]'_v=X'^{-1}_v\sigma_v([\varphi])X_vX_v^{-1}\sigma_v(y)$.
+
+(d) The vectors $\rho(\omega_{\mathsf k}z)$, $z\in\{y_1,\dots,y_s\}$, form a $\Z$-basis of $\rho(Y)$ (they generate it and are independent by (a)). For real $\lambda=(\lambda_{\mathsf k\mathsf a})$ the vector $\sum_{\mathsf k,\mathsf a}\lambda_{\mathsf k\mathsf a}\rho(\omega_{\mathsf k}y_{\mathsf a})$ has $v$-component $\sum_{\mathsf a}\tau_{v,\mathsf a}[y_{\mathsf a}]_v$ with $\tau_{v,\mathsf a}=\sum_{\mathsf k}\lambda_{\mathsf k\mathsf a}\sigma_v(\omega_{\mathsf k})$, so its squared norm is $\sum_v\tau_v^*G_v(y)\tau_v$, $\tau_v=(\tau_{v,\mathsf a})_{\mathsf a}$. Let $\Psi\colon\R^{[\mathbb K:\Q]}\to\C^{S_\infty}=\R^{2\abs{S_\infty}}$, $\lambda\mapsto(\sum_{\mathsf k}\lambda_{\mathsf k}\sigma_v(\omega_{\mathsf k}))_v$; it maps $\Z^{[\mathbb K:\Q]}$ onto the image of $\cO$ in Minkowski space, so $\abs{\det\Psi}=2^{-\abs{S_\infty}}\abs{d_{\mathbb K}}^{1/2}$ (Neukirch, \emph{Algebraic Number Theory}, Ch.~I, (5.1) and (5.2): the canonical measure is $2^{\abs{S_\infty}}$ times Lebesgue measure). The map $\lambda\mapsto(\tau_{v,\mathsf a})$ is $\Psi$ applied to each column, of determinant $(\det\Psi)^s$. A hermitian matrix $G$, viewed as the real quadratic form $\tau\mapsto\tau^*G\tau$ on $\C^s=\R^{2s}$, has real determinant $\abs{\det G}^2$ (its real matrix is similar over $\C$ to $\operatorname{diag}(G,\bar G)$). Hence the Gram determinant of the basis is $(\det\Psi)^{2s}\prod_v\abs{\det G_v(y)}^2$ and $\covol\rho(Y)=\abs{\det\Psi}^s\prod_v\abs{\det G_v(y)}$. Each $G_v(y)=B_v^*B_v$, with $B_v$ the matrix of columns $[y_{\mathsf a}]_v$, is positive semi-definite, so $\det G_v(y)\ge0$; since $\covol\rho(Y)>0$, all $\det G_v(y)>0$ and the $G_v(y)$ are positive definite. Therefore $\operatorname{ht}(Y)=2^{\abs{S_\infty}s}\abs{d_{\mathbb K}}^{-s/2}\,2^{-\abs{S_\infty}s}\abs{d_{\mathbb K}}^{s/2}\prod_v\det G_v(y)=\prod_v\det G_v(y)$. If $Y\subseteq N$ with $\rk N=s$, then $\rho(Y)\subseteq\rho(N)$ have the same rank by (a), so (G2) gives $\covol\rho(Y)=[\rho(N):\rho(Y)]\covol\rho(N)$, and $[\rho(N):\rho(Y)]=[N:Y]$ by injectivity; multiply by $2^{\abs{S_\infty}s}\abs{d_{\mathbb K}}^{-s/2}$.
+
+(e) Put $s=\rk N$. Then $\rk_\rho N=2\abs{S_\infty}s$, so
+\[
+\operatorname{slope}_\rho N=-\frac{\log\covol\rho(N)}{2\abs{S_\infty}s}
+\]
+and
+\[
+\log\operatorname{size}(N)=\frac1{2\abs{S_\infty}s}\Bigl(\abs{S_\infty}s\log2-\frac s2\log\abs{d_{\mathbb K}}+\log\covol\rho(N)\Bigr)=c_{\mathbb K}-\operatorname{slope}_\rho N,
+\]
+and $\slope(N)=-2(c_{\mathbb K}-\operatorname{slope}_\rho N)=-2\log\operatorname{size}(N)$. If $S$ is saturated in $N$ with $\rk S=\rk N$, then $\R\rho(S)=\R\rho(N)$ (equal dimensions by (G1) and (a)), so $\rho(N)\subseteq\rho(N)\cap\R\rho(S)=\rho(S)$ and $S=N$. For $S$ saturated, $S\ne N$, (G3) gives $\rk(\rho(N)/\!\!/\rho(S))=2\abs{S_\infty}(\rk N-\rk S)$, and the computation just made, with $\covol\rho(N)$ replaced by $\covol(\rho(N)/\!\!/\rho(S))$ and $s$ by $\rk N-\rk S$, gives the formula for $\operatorname{size}(N,S)$. \emph{Finiteness.} By (G4) there is $c\in(0,1]$ with $\deg_\rho N'\le B:=-\log c$ for every $N'\subseteq N$, so $\operatorname{slope}_\rho N'\le B$ for $N'\ne0$, and $\mumax^\rho(N)\in\R$ (the set contains $\operatorname{slope}_\rho N$). For $S$ saturated, $S\ne N$, (G3) gives $\operatorname{slope}(\rho(N)/\!\!/\rho(S))=(\deg_\rho N-\deg_\rho S)/(\rk_\rho N-\rk_\rho S)$ with denominator in $[1,\rk_\rho N]$ and numerator $\ge\deg_\rho N-B$; so this slope is $\ge\min(0,\deg_\rho N-B)$, and $\mumin^\rho(N)\in\R$ (the set contains the value for $S=0$). Since $\exp(c_{\mathbb K}-\cdot\,)$ is continuous and decreasing on $\R$, the infimum of $\exp(c_{\mathbb K}-\operatorname{slope}_\rho N')$ over $N'$ is $\exp(c_{\mathbb K}-\mumax^\rho(N))$, and the supremum of $\exp(c_{\mathbb K}-\operatorname{slope}(\rho(N)/\!\!/\rho(S)))$ is $\exp(c_{\mathbb K}-\mumin^\rho(N))$. Finally, if $N\subseteq N'$ with $\rk N'=\rk N$, then $\covol\rho(N)\ge\covol\rho(N')$ by (G2) and (a), and the prefactors of $\operatorname{ht}$ agree.
+
+(f) \emph{Place decomposition.} Let $\mathcal E_v\subseteq\mathcal E_\iota$ be the vectors supported on $\{v\}\times\iota$, so $\mathcal E_\iota=\bigoplus_v\mathcal E_v$ orthogonally, each $\mathcal E_v=\C^\iota$ is stable under multiplication by $\sqrt{-1}$, and let $\operatorname{pr}_v$ be the orthogonal projection onto $\mathcal E_v$. Put $W=\R\rho(N)$. As $\mathbb K$ is totally complex, $\mathbb K\otimes_\Q\R\to\C^{S_\infty}$, $\alpha\otimes\lambda\mapsto(\lambda\sigma_v(\alpha))_v$, is an isomorphism (Neukirch, loc.\ cit.), so for every $(z_v)\in\C^{S_\infty}$ there are reals $\lambda_{\mathsf k}$ with $\sum_{\mathsf k}\lambda_{\mathsf k}\sigma_v(\omega_{\mathsf k})=z_v$ for all $v$; then $\sum_{\mathsf k}\lambda_{\mathsf k}\rho(\omega_{\mathsf k}y)=(z_v[y]_v)_v\in W$ for $y\in N$. Taking $z$ equal to $1$, resp.\ $\sqrt{-1}$, at $v$ and $0$ elsewhere shows $\operatorname{pr}_v\rho(y)\in W$ and $\sqrt{-1}\operatorname{pr}_v\rho(y)\in W$. Hence $W=\bigoplus_vW_v$ with $W_v=\operatorname{pr}_v(W)=W\cap\mathcal E_v=\operatorname{span}_\C\{[y]_v:y\in N\}$, of real dimension $2\rk N$ by (b). \emph{Covolume.} Since $X'^{-1}_v=c_v^{-1}X_v^{-1}$, $\rho'=\Delta\circ\rho$ with $\Delta=\bigoplus_vc_v^{-1}\mathrm{id}_{\mathcal E_v}$; $\Delta$ preserves each $W_v$ and $\Delta|_W$ is self-adjoint with determinant $\prod_vc_v^{-2\rk N}$. If $\Lambda$ is the matrix of a basis $(\lambda_i)$ of $\rho(N)$ in an orthonormal basis of $W$, the Gram matrices of $(\lambda_i)$ and $(\Delta\lambda_i)$ are $\Lambda^{\mathsf T}\Lambda$ and $\Lambda^{\mathsf T}(\Delta|_W)^2\Lambda$; so $\covol\rho'(N)=\prod_vc_v^{-2\rk N}\covol\rho(N)$. \emph{Slopes.} Applied to any $\cO$-submodule $N_1\subseteq N$ (finitely generated by (a)): $\rk_{\rho'}N_1=\rk_\rho N_1$ and
+\begin{equation}\label{eq:P3S1a-twistdeg}
+\deg_{\rho'}N_1=\deg_\rho N_1+2\rk N_1\sum_v\log c_v=\deg_\rho N_1+\bar c\,\rk_\rho N_1 .
+\end{equation}
+So $\operatorname{slope}_{\rho'}N_1=\operatorname{slope}_\rho N_1+\bar c$ for $N_1\ne0$, and $\mumax^{\rho'}(N)=\mumax^\rho(N)+\bar c$ (both finite by (e)). As $\Delta$ is a linear automorphism of $\mathcal E_\iota$, $\rho'(N)\cap\R\rho'(S)=\Delta(\rho(N)\cap\R\rho(S))$, so $S$ is saturated in $N$ for $\rho'$ if and only if it is for $\rho$. For such $S\ne N$, (G3) and \eqref{eq:P3S1a-twistdeg} give $\deg(\rho'(N)/\!\!/\rho'(S))=\deg(\rho(N)/\!\!/\rho(S))+\bar c(\rk_\rho N-\rk_\rho S)$ and equal ranks, so every quotient slope increases by $\bar c$ and $\mumin^{\rho'}(N)=\mumin^\rho(N)+\bar c$. The normalised slopes increase by $2\bar c$. Applying the identity for $\mumin^{\rho'}$ to every non-zero $N_1\subseteq N$ in place of $N$: $\mumin^{\rho'}(N_1)\ge\theta+\bar c$ if and only if $\mumin^\rho(N_1)\ge\theta$, so the two canonical steps are sums of the same submodules.
+\end{proof}
+
+% ------------------------------------------------------------------ R02
+\begin{proposition}[Normalisation of $\slope$]\label{res:P3.S1.R02}\Origin{F}
+Let $\mathbb K$ be totally complex.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item If $(V,\beta,X,L)$ is a good framed lattice with $\rk L\ge1$, then $\slope(L)=-\lcv(L)/\rk L=-\frac{2}{[\mathbb K:\Q]\rk L}\log\operatorname{ht}(L)$, and $\slope(L)\le\mumax(L)<\infty$. In particular, for $V=\mathbb K^D$ ($D\ge1$) with its standard basis and a finitely generated $\cO$-submodule $M$ with $\mathbb KM=\mathbb K^D$, $\lcv(M)=-D\,\slope(M)$.
+\item For $V=\mathbb K^D$ ($D\ge1$) with its standard basis and $X_v=1$ for all $v$: $\operatorname{ht}(\cO^D)=1$ and $\slope(\cO^D)=0$.
+\item If $L\ne0$ is finitely generated and $c_v>0$, replacing $X_v$ by $c_vX_v$ for all $v$ changes $\slope(L)$, $\mumax(L)$, $\mumin(L)$ by $\frac2{\abs{S_\infty}}\sum_v\log c_v$; in particular, replacing $X_v$ by $\lambda^{-1}X_v$ ($\lambda>0$), which multiplies every $\abs{\cdot}_v$ by $\lambda$, changes them by $-2\log\lambda$.
+\item Let $(V,\beta,X)$ be a framed space, $A\subseteq V$ a non-zero finitely generated $\cO$-submodule and $s\ge1$. Let $V^s=V^{\oplus s}$ carry the basis formed by the copies of $\beta$ and the block-diagonal frame $\operatorname{diag}(X_v,\dots,X_v)$, and let $A^s=A\oplus\dots\oplus A$. Then $\rk A^s=s\rk A$, $\slope(A^s)=\slope(A)$ and $\mumax(A^s)=\mumax(A)$.
+\end{enumerate}
+\end{proposition}
+{\raggedright
+\Lean{Formalism.BasicNotions.bridge\_hn\_mu\_holds, Formalism.BasicNotions.bridge\_hn\_mu, Formalism.ExtensionFiltration.LcvMu, Formalism.ExtensionFiltration.lcvMu, Formalism.ExtensionFiltration.log\_covolume\_slope\_mu, Formalism.LFunctionChainParameters.\allowbreak MatrixLatticeEstimates.slope\_le\_max\_slope, Formalism.HN.PlLat, Formalism.HN.SizeMu, Formalism.HN.size\_maximal\_slope, Formalism.HN.twist, Formalism.HN.Twist, Formalism.BranchingDeterminantCap.power\_slope\_mu, Formalism.BranchingDeterminantCap.PowMu}
+}
+\begin{proof}
+(a) By \cref{res:P3.S1.R16}~(e), $\slope(L)=-2\log\operatorname{size}(L)=-\frac{2}{2\abs{S_\infty}\rk L}\log\operatorname{ht}(L)$, which is $-\lcv(L)/\rk L$ as $[\mathbb K:\Q]=2\abs{S_\infty}$. The module $L$ belongs to the set defining $\mumax^\rho(L)$, which is finite by \cref{res:P3.S1.R16}~(e); apply the affine normalisation. For $M\subseteq\mathbb K^D$ as stated, $\rk M=D$.
+
+(b) Apply \cref{res:P3.S1.R16}~(d) to the standard basis $e^\circ_1,\dots,e^\circ_D$: $[e^\circ_{\mathsf a}]_v$ is the $\mathsf a$-th standard vector, so $G_v=1$, $\operatorname{ht}(\cO^D)=1$, $\lcv(\cO^D)=0$ and $\slope(\cO^D)=0$ by (a).
+
+(c) This is \cref{res:P3.S1.R16}~(f): the shift is $2\bar c=\frac2{\abs{S_\infty}}\sum_v\log c_v$. For $c_v=\lambda^{-1}$, $\abs y_v$ becomes $\abs{\lambda X_v^{-1}\sigma_v(y)}=\lambda\abs y_v$ and the shift is $-2\log\lambda$.
+
+(d) Let $\rho^{(s)}$ be the realisation of $V^s$. The frame coordinates of $(y_1,\dots,y_s)$ at $v$ are $([y_1]_v,\dots,[y_s]_v)$, so $\rho^{(s)}(y_1,\dots,y_s)=(\rho(y_1),\dots,\rho(y_s))$ after an isometric reordering of coordinates: $\mathcal E^{(s)}=\mathcal E_\iota^{\oplus s}$ orthogonally. Hence $\rho^{(s)}(A^s)=\rho(A)^{\oplus s}$, with block-diagonal Gram matrix: $\covol\rho^{(s)}(A^s)=(\covol\rho(A))^s$, $\rk_{\rho^{(s)}}A^s=s\rk_\rho A$, $\rk A^s=s\rk A$, so the slopes and $\slope$ agree. For $0\ne Q\subseteq A$, $Q\oplus0\oplus\dots\oplus0$ has a realisation isometric to $\rho(Q)$, so $\mumax^{\rho^{(s)}}(A^s)\ge\mumax^\rho(A)$. We prove $\deg_{\rho^{(s)}}Q\le\mumax^\rho(A)\rk_{\rho^{(s)}}Q$ for every $\cO$-submodule $Q\subseteq A^s$ by induction on $s$; this gives the reverse inequality. For $s=1$ it is the definition of $\mumax^\rho(A)$ (finite by \cref{res:P3.S1.R16}~(e); both sides vanish for $Q=0$). Let $s\ge2$, $p\colon V^s\to V$ the last projection, $Q'=Q\cap(V^{s-1}\oplus0)$, $Q''=p(Q)\subseteq A$, $\Lambda=\rho^{(s)}(Q)$, $\Lambda'=\rho^{(s)}(Q')$, and $\operatorname{pr}$ the orthogonal projection of $\mathcal E^{(s)}$ onto its last summand, so $\operatorname{pr}\rho^{(s)}=\rho p$ and $\Lambda\cap\ker\operatorname{pr}=\Lambda'$ (injectivity of $\rho$). Then $\Lambda'$ is saturated in $\Lambda$ ($\Lambda\cap\R\Lambda'\subseteq\Lambda\cap\ker\operatorname{pr}=\Lambda'$), $\operatorname{pr}$ induces $\Lambda/\Lambda'\cong \operatorname{pr}(\Lambda)=\rho(Q'')$, so $\rk\Lambda=\rk\Lambda'+\rk \operatorname{pr}(\Lambda)$, and (G3) gives $\covol\Lambda=\covol\Lambda'\cdot\covol(\Lambda/\!\!/\Lambda')$. Let $\pi$ be the projection onto $(\R\Lambda')^\perp$. As $\R\Lambda'\subseteq\ker\operatorname{pr}$, $\operatorname{pr}=\operatorname{pr}\circ\pi$. The kernel of $\operatorname{pr}$ on $\R\Lambda$ has dimension $\rk\Lambda-\rk \operatorname{pr}(\Lambda)=\rk\Lambda'$ and contains $\R\Lambda'$, so it equals $\R\Lambda'$; hence $\operatorname{pr}$ is injective on $\pi(\R\Lambda)$, and it is a contraction, so (G5) gives $\covol \operatorname{pr}(\Lambda)\le\covol(\Lambda/\!\!/\Lambda')$. Thus $\deg_{\rho^{(s)}}Q\le\deg_{\rho^{(s)}}Q'+\deg_\rho Q''$. Here $Q'$ is a submodule of $A^{s-1}\oplus0$, whose realisation is isometric to that of $A^{s-1}$, so by induction $\deg_{\rho^{(s)}}Q'\le\mumax^\rho(A)\rk\Lambda'$, and $\deg_\rho Q''\le\mumax^\rho(A)\rk \operatorname{pr}(\Lambda)$. Adding gives the claim. The normalisations of $\mumax$ coincide since the field is the same.
+\end{proof}
+
+% ------------------------------------------------------------------ R03
+\begin{lemma}[Sum of place weights over a prime]\label{res:P3.S1.R03}\Origin{F}
+Let $\mathbb K$ be a number field and $p$ a prime number. The set of finite places above $p$ is finite, and
+\[
+\sum_{w\ \text{above}\ p}\ell_we_w=\log p,\qquad\text{hence}\qquad\sum_{w\ \text{above}\ p}\operatorname{sz}(w,y)=2y\log p\quad(y\in\R).
+\]
+If $F$ is a finite set of finite places and $P$ a finite set of positive integers containing the residue characteristic of every $w\in F$, then $\sum_{w\in F}\ell_w\le\sum_{p\in P}\log p$.
+\end{lemma}
+{\raggedright
+\Lean{Formalism.MainNotions.J.sum\_lw\_e, Formalism.MainNotions.J.sum\_e\_f, Formalism.MainNotions.J.sum\_lwP\_le\_primes, Formalism.MainNotions.J.sum\_lwP\_le, Formalism.BasicNotions.factEtaMean, Formalism.BasicNotions.FactEtaMean; Mathlib input: Ideal.sum\_ramification\_inertia\_eq\_finrank}
+}
+\begin{proof}
+The places above $p$ are the prime factors of $p\cO\ne\cO$, finitely many. For such $w$, $\mathrm N\fp_w=p^{\mathsf f_w}$ with $\mathsf f_w$ the residue degree, and $\sum_{w\ \text{above}\ p}e_w\mathsf f_w=[\mathbb K:\Q]$ (Neukirch, \emph{Algebraic Number Theory}, Ch.~I, (8.2)). So $\ell_we_w=e_w\mathsf f_w\log p/[\mathbb K:\Q]$ and the first sum is $\log p$; multiply by $2y$ for the second. For the inequality, group $F$ by residue characteristic: $F=\bigsqcup_{p\in P}F_p$, where $F_p$ is the set of $w\in F$ of residue characteristic $p$ (empty unless $p$ is prime, in which case these are the $w\in F$ above $p$). For prime $p$, $\sum_{w\in F_p}\ell_w\le\sum_{w\ \text{above}\ p}\ell_we_w=\log p$ since $\ell_w\ge0$ and $e_w\ge1$; for other $p\in P$, $F_p=\emptyset$ and $\log p\ge0$. Sum over $P$.
+\end{proof}
+
+% ------------------------------------------------------------------ R04
+\begin{lemma}[Slope under multiplication by a fractional ideal]\label{res:P3.S1.R04}\Origin{F}
+Let $\mathbb K$ be totally complex and $(V,\beta,X)$ a framed space. For a non-zero fractional ideal $I$ and an $\cO$-submodule $M\subseteq V$ let $IM$ be the $\cO$-span of $\{\alpha y:\alpha\in I,\ y\in M\}$, and let $\mathrm N(I)\in\Q_{>0}$ be the absolute norm ($\mathrm N(I)=\mathrm N(J)/\mathrm N(\delta\cO)$ if $I=\delta^{-1}J$ with $\delta\in\cO\setminus0$ and $J$ integral).
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item If $M\ne0$ is finitely generated and $\mathfrak b\ne0$ is an integral ideal, then $\slope(\mathfrak bM)=\slope(M)-2\log\mathrm N\mathfrak b/[\mathbb K:\Q]$.
+\item If $IM$ is finitely generated and non-zero, then $M$ is finitely generated and $\slope(IM)=\slope(M)-2\log\mathrm N(I)/[\mathbb K:\Q]$. In particular $\slope(\fp_w^{-\kappa}M)=\slope(M)+2\kappa\ell_w$ for $M\ne0$ finitely generated, $w$ finite and $\kappa\in\Z$.
+\item If $L\ne0$ is finitely generated, then $\mumax(IL)\le\mumax(L)-2\log\mathrm N(I)/[\mathbb K:\Q]$.
+\end{enumerate}
+\end{lemma}
+{\raggedright
+\Lean{Formalism.MainNotions.J.mu\_smul\_ideal, Formalism.MainNotions.J.mu\_frac, Formalism.HN.DualPolygon.twist\_index, Formalism.HN.DualPolygon.twist\_span\_smul, Formalism.RankSupermodularCovolume.covol\_eq\_relIndex\_mul\_covol, Formalism.LFunctionChainParameters.\allowbreak slopeLatticeData.muMaxDef\_fractional\_le, Formalism.LFunctionChainParameters.\allowbreak slopeLatticeData.muDef\_le\_muMaxDef, Formalism.LFunctionChainParameters.\allowbreak slopeLatticeData.muMaxDef\_le, Formalism.L2.GlobalTheoryTheory.Places.muMax\_le}
+}
+\begin{proof}
+(a) Let $s=\rk M\ge1$. The ideal $\mathfrak b$ contains the positive integer $\mathrm N\mathfrak b$, so $\mathbb K\mathfrak bM=\mathbb KM$ and $\rk\mathfrak bM=s$. The module $M\subseteq V$ is finitely generated and torsion-free over the Dedekind domain $\cO$, so $M\cong\cO^{s-1}\oplus\mathfrak a$ for a non-zero ideal $\mathfrak a$ (Steinitz's theorem; e.g.\ Milnor, \emph{Introduction to Algebraic K-Theory}, \S1), and $M/\mathfrak bM\cong(\cO/\mathfrak b)^{s-1}\oplus\mathfrak a/\mathfrak b\mathfrak a$ has order $\mathrm N\mathfrak b^{s-1}\cdot\mathrm N(\mathfrak b\mathfrak a)/\mathrm N\mathfrak a=\mathrm N\mathfrak b^s$ by multiplicativity of the absolute norm. By \cref{res:P3.S1.R16}~(a) and (G2), $\covol\rho(\mathfrak bM)=\mathrm N\mathfrak b^s\covol\rho(M)$, so $\operatorname{slope}_\rho(\mathfrak bM)=\operatorname{slope}_\rho M-s\log\mathrm N\mathfrak b/([\mathbb K:\Q]s)$; apply the normalisation.
+
+(b) Let $\alpha\in I\setminus0$. Then $\alpha M\subseteq IM$ is finitely generated ($\cO$ is Noetherian), hence so is $M\cong\alpha M$, and $M\ne0$. Write $I=\delta^{-1}J$ with $\delta\in\cO\setminus0$, $J=\delta I$ integral. Then $(\delta\cO)(IM)=JM$, and (a), applied to $IM$ and to $M$, gives $\slope(IM)-2\log\mathrm N(\delta\cO)/[\mathbb K:\Q]=\slope(M)-2\log\mathrm NJ/[\mathbb K:\Q]$, which is the claim as $\mathrm N(I)=\mathrm NJ/\mathrm N(\delta\cO)$. For $I=\fp_w^{-\kappa}$, $IM$ is finitely generated and non-zero, and $-2\log\mathrm N(\fp_w^{-\kappa})/[\mathbb K:\Q]=2\kappa\ell_w$.
+
+(c) $IL$ is finitely generated and non-zero. Let $0\ne Q\subseteq IL$ and $Q'=I^{-1}Q$. Since $(I_1I_2)M=I_1(I_2M)$ and $I^{-1}I=\cO$, we have $Q'\subseteq I^{-1}(IL)=L$ and $Q=IQ'$; $Q'$ is non-zero and finitely generated. By (b) and the definition of $\mumax$ (finite by \cref{res:P3.S1.R16}~(e)), $\slope(Q)=\slope(Q')-2\log\mathrm N(I)/[\mathbb K:\Q]\le\mumax(L)-2\log\mathrm N(I)/[\mathbb K:\Q]$. Take the supremum over $Q$.
+\end{proof}
+
+% ------------------------------------------------------------------ R05
+\begin{lemma}[Index formula for slopes]\label{res:P3.S1.R05}\Origin{F}
+Let $\mathbb K$ be totally complex, $(V,\beta,X)$ a framed space, and $N\subseteq M\subseteq V$ $\cO$-submodules with $M$ finitely generated, $N\ne0$ and $\rk N=\rk M=s$. For a finite place $w$ let $M_{(w)}=\{y\in V:\alpha y\in M\ \text{for some}\ \alpha\in\cO\setminus\fp_w\}$, similarly $N_{(w)}$, and let $\len_w(M/N)$ be the length of the $\cO_{(w)}$-module $M_{(w)}/N_{(w)}$. Then $[M:N]<\infty$, every $\len_w(M/N)$ is finite and vanishes for all $w$ outside a finite set, and for every finite set $S$ of finite places containing those with $\len_w(M/N)\ne0$,
+\[
+\slope(N)=\slope(M)-\frac2{[\mathbb K:\Q]s}\log[M:N]=\slope(M)-\frac1s\sum_{w\in S}2\ell_w\len_w(M/N).
+\]
+\end{lemma}
+{\raggedright
+\Lean{Formalism.L2.GlobalTheoryTheory.Places.mu\_index\_sum, Formalism.LFunctionChainParameters.slopeLatticeData.muDef\_index, Formalism.LFunctionChainParameters.slopeLatticeData.index\_finsupp, Formalism.LFunctionChainParameters.slopeLatticeData.relIndex\_ne\_zero, Formalism.BasicNotions.DV.lenLoc}
+}
+\begin{proof}
+$N$ is finitely generated (\cref{res:P3.S1.R16}~(a)) and $\rho(N)\subseteq\rho(M)$ have the same rank, so (G2) and the injectivity of $\rho$ give $[M:N]<\infty$ and $\covol\rho(N)=[M:N]\covol\rho(M)$; dividing $\log$ by $-\rk_\rho N=-[\mathbb K:\Q]s$ and normalising gives the first equality. The finite $\cO$-module $Q=M/N$ is annihilated by $\vartheta=\abs Q$, so it is a module over $\cO/\vartheta\cO\cong\prod_{w\mid\vartheta}\cO/\fp_w^{v_w(\vartheta)}$ (Chinese remainder theorem). Hence $Q=\bigoplus_{w\mid\vartheta}Q_w$, with $Q_w$ the part on which the idempotent $\mathbf 1_w$ of the factor $\cO/\fp_w^{v_w(\vartheta)}$ acts as $1$. On $Q_w$ every element of $\cO\setminus\fp_w$ acts invertibly, and on $Q_{w'}$ ($w'\ne w$) the element $\mathbf 1_w\notin\fp_w$ acts as $0$; so the localisation of $Q$ at $w$ is $Q_w$, and it is $0$ if $\vartheta\notin\fp_w$. Localisation is exact and identifies the localisations of the torsion-free modules $M,N\subseteq V$ with $M_{(w)},N_{(w)}$, so $M_{(w)}/N_{(w)}\cong Q_w$ for $w\mid\vartheta$ and $M_{(w)}/N_{(w)}=0$ otherwise. A composition series of $Q_w$ has $\len_w(M/N)$ factors, each isomorphic to $\cO/\fp_w$ of order $\mathrm N\fp_w$. Hence $[M:N]=\prod_w\mathrm N\fp_w^{\len_w(M/N)}$ and $\log[M:N]=[\mathbb K:\Q]\sum_{w\in S}\ell_w\len_w(M/N)$.
+\end{proof}
+
+% ------------------------------------------------------------------ R06
+\begin{lemma}[Monotonicity of the maximal slope]\label{res:P3.S1.R06}\Origin{F}
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Let $\mathbb K$ be totally complex and $(V,\beta,X)$ a framed space. If $N\subseteq M\subseteq V$ are $\cO$-submodules, $M$ finitely generated and $N\ne0$, then $\mumax(N)\le\mumax(M)$.
+\item Let $\mathbb K$ be a number field, $\mathcal V$ an $\cO$-module, $M,N\subseteq\mathcal V$ submodules, $S$ a finite set of finite places and $\kappa\colon S\to\Z_{\ge0}$. Assume: for $w\in S$ and $y\in N$ there is $\alpha\in\cO\setminus\fp_w$ with $\alpha y\in\fp_w^{\kappa_w}M$; for $w\notin S$ and $y\in N$ there is $\alpha\in\cO\setminus\fp_w$ with $\alpha y\in M$. Then $N\subseteq\bigl(\prod_{w\in S}\fp_w^{\kappa_w}\bigr)M$.
+\end{enumerate}
+\end{lemma}
+{\raggedright
+\Lean{Formalism.LFunctionChainParameters.slopeLatticeData.muMaxDef\_mono, Formalism.L2.GlobalTheoryTheory.Places.le\_prod\_smul, Formalism.L2.GlobalTheoryTheory.Places.exists\_prod\_notMem, Formalism.BasicNotions.DV.LocLe, Formalism.MainNotions.Lnk.mem\_of\_locally, Formalism.L2.GlobalTheoryTheory.Places.muMax\_le}
+}
+\begin{proof}
+(a) Every non-zero $Q\subseteq N$ is a submodule of $M$, so $\operatorname{slope}_\rho Q\le\mumax^\rho(M)$, which is finite by \cref{res:P3.S1.R16}~(e); take the supremum over $Q$ and normalise.
+
+(b) Put $\mathfrak b=\prod_{w\in S}\fp_w^{\kappa_w}$ and let $y\in N$. For each finite $w_0$ there is $\tau\in\prod_{w\in S\setminus\{w_0\}}\fp_w^{\kappa_w}$ with $\tau\notin\fp_{w_0}$: otherwise the product is contained in the prime $\fp_{w_0}$, so some $\fp_w^{\kappa_w}\subseteq\fp_{w_0}$ with $w\ne w_0$ and $\kappa_w\ge1$, hence $\fp_w=\fp_{w_0}$ by maximality, which is absurd. If $w_0\in S$, take $\alpha$ as in the hypothesis: $\tau\alpha y\in\tau\fp_{w_0}^{\kappa_{w_0}}M\subseteq\mathfrak bM$. If $w_0\notin S$, then $\tau\in\mathfrak b$ and $\tau\alpha y\in\mathfrak bM$. In both cases $\tau\alpha\notin\fp_{w_0}$. So the ideal $\{\gamma\in\cO:\gamma y\in\mathfrak bM\}$ is contained in no maximal ideal ($\cO$ is not a field, so every maximal ideal is some $\fp_{w_0}$); it is $\cO$, and $y\in\mathfrak bM$.
+\end{proof}
+
+% ------------------------------------------------------------------ R07
+\begin{lemma}[Duality of extreme slopes]\label{res:P3.S1.R07}\Origin{F}
+Let $\mathbb K$ be totally complex and $(V,\beta,X,L)$ a good framed lattice with $\rk L\ge1$. Then $L^\vee$ is a finitely generated $\cO$-submodule of $V^*$ with $\mathbb KL^\vee=V^*$ and $L^\vee\ne0$, the dual frame is invertible, and $(V^*,\beta^*,X^\vee,L^\vee)$ is a good framed lattice with $\rk L^\vee=\rk L$. Moreover
+\begin{enumerate}[label=\textup{(D$_L$)},leftmargin=*]
+\item the largest size of $L^\vee$, for $(\beta^*,X^\vee)$, is the inverse of the least size of $L$, for $(\beta,X)$,
+\end{enumerate}
+and $\mumin(L^\vee)=-\mumax(L)$, the left side computed for $(\beta^*,X^\vee)$.
+\end{lemma}
+{\raggedright
+\Lean{Formalism.BasicNotions.bridge\_dual\_mu\_holds, Formalism.BasicNotions.bridge\_dual\_mu, Formalism.HN.DualPl, Formalism.HN.dualPl, Formalism.HN.dual\_polygon\_identity, Formalism.HN.DualPolygon.key\_lemma, Formalism.HN.duality\_basic, Formalism.HN.sizeMu}
+}
+\begin{proof}
+As $\mathbb KL=V$, choose a basis $z_1,\dots,z_D$ of $V$ inside $L$ and an integer $\vartheta\ge1$ with $\vartheta L\subseteq\sum_{\mathsf a}\cO z_{\mathsf a}$. With $(z_{\mathsf a}^*)$ the dual basis, $\bigl(\sum_{\mathsf a}\cO z_{\mathsf a}\bigr)^\vee=\sum_{\mathsf a}\cO z_{\mathsf a}^*$ and $\bigl(\vartheta^{-1}\sum_{\mathsf a}\cO z_{\mathsf a}\bigr)^\vee=\vartheta\sum_{\mathsf a}\cO z_{\mathsf a}^*$, and duality reverses inclusions, so $\vartheta\sum_{\mathsf a}\cO z_{\mathsf a}^*\subseteq L^\vee\subseteq\sum_{\mathsf a}\cO z_{\mathsf a}^*$. Hence $L^\vee$ is finitely generated, spans $V^*$ and is non-zero ($D\ge\rk L\ge1$), and $\rk L^\vee=D=\rk L$; $X^\vee_v=(X_v^{\mathsf T})^{-1}$ is invertible.
+
+\emph{Assertion} (D$_L$). $\mathbb K$ is totally complex, $(V,\beta,X)$ is a framed space, $L\subseteq V$ is a finitely generated $\cO$-submodule with $\mathbb KL=V$, and $\dim V=D\ge1$. So \cref{res:P3.S1.R10l} applies to $A=L$: its dual $A^\vee$ is the module $L^\vee$ of \cref{res:P3.S1.R01}~(iv), the quantities on $V^*$ are computed there for the realisation $\rho^\vee$ of $(V^*,\beta^*,X^\vee)$, and the identity of \cref{res:P3.S1.R10l} for the largest size of $A^\vee$ says that the largest size of $L^\vee$ is the inverse of the least size of $L$ (computed for $\rho=\rho_{\beta,X}$). This is (D$_L$). The proof of \cref{res:P3.S1.R10l}, and of every result it uses, does not use the present lemma.
+
+\emph{The identity} $\mumin(L^\vee)=-\mumax(L)$. By \cref{res:P3.S1.R16}~(e), applied to $L$ and to $L^\vee$ with its realisation $\rho^\vee$, the least size of $L$ is $\exp(c_{\mathbb K}-\mumax^\rho(L))$ and the largest size of $L^\vee$ is $\exp(c_{\mathbb K}-\mumin^{\rho^\vee}(L^\vee))$. By (D$_L$), $c_{\mathbb K}-\mumin^{\rho^\vee}(L^\vee)=-c_{\mathbb K}+\mumax^\rho(L)$, that is $\mumin^{\rho^\vee}(L^\vee)=\log2-\log\abs{d_{\mathbb K}}/[\mathbb K:\Q]-\mumax^\rho(L)$. Normalising, $\mumin(L^\vee)=2\mumin^{\rho^\vee}(L^\vee)-\log2+\log\abs{d_{\mathbb K}}/[\mathbb K:\Q]=\log2-\log\abs{d_{\mathbb K}}/[\mathbb K:\Q]-2\mumax^\rho(L)=-\mumax(L)$.
+\end{proof}
+
+% ------------------------------------------------------------------ R17
+\begin{lemma}[Local-global principle and gluing]\label{res:P3.S1.R17}\Origin{F}
+Let $\mathbb K$ be a number field and $D\ge0$. A \emph{lattice} in $\mathbb K^D$ is a finitely generated $\cO$-submodule spanning $\mathbb K^D$. For an $\cO$-submodule $A\subseteq\mathbb K^D$ and a finite place $w$ put $A_{(w)}=\{y\in\mathbb K^D:\alpha y\in A\ \text{for some}\ \alpha\in\cO\setminus\fp_w\}$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item If $A,B\subseteq\mathbb K^D$ are $\cO$-submodules with $A_{(w)}=B_{(w)}$ for every $w$, then $A=B$.
+\item Let $L_0$ and $L(w)$ ($w$ finite) be lattices with $L(w)_{(w)}=(L_0)_{(w)}$ for all $w$ outside a finite set. Then $G=\bigcap_wL(w)_{(w)}$ is a lattice and $G_{(w)}=L(w)_{(w)}$ for every $w$.
+\item In particular, let $\mathfrak T$ be a set, $L_{\mathfrak t}$ ($\mathfrak t\in\mathfrak T$) lattices, $\mathfrak t_0\in\mathfrak T$, and $w\mapsto\mathfrak t(w)\in\mathfrak T$ a map with $\mathfrak t(w)=\mathfrak t_0$ for all $w$ outside a finite set. Then $\Rrow=\bigcap_w(L_{\mathfrak t(w)})_{(w)}$ is a lattice with $\Rrow_{(w)}=(L_{\mathfrak t(w)})_{(w)}$ for every $w$.
+\end{enumerate}
+\end{lemma}
+{\raggedright
+\Lean{Formalism.DivisionValues.shift\_eq\_of\_locP, Formalism.DivisionValues.lattice\_gluing, Formalism.DivisionValues.LatticeGlue, Formalism.DivisionValues.glueLat, Formalism.DivisionValues.GluingInclusion.glueLat\_spec, Formalism.DivisionValues.GluingInclusion.glue\_spec, Formalism.HermitianLatticesTheory.localization$_2$, Formalism.L2.Indef.IndefData.RR, Formalism.L2.Indef.IndefColsR.RR\_spec, Formalism.L2.DIV.RR\_spec}
+}
+\begin{proof}
+We use three elementary facts. (L1) $A_{(w)}$ is an $\cO$-submodule, $A\subseteq A_{(w)}$, $(A_{(w)})_{(w)}=A_{(w)}$, and $A\subseteq B$ implies $A_{(w)}\subseteq B_{(w)}$ ($\cO\setminus\fp_w$ is multiplicative). (L2) If $y\in\mathbb K^D$ and for every $w$ some $\alpha\in\cO\setminus\fp_w$ has $\alpha y\in B$, then $y\in B$: the ideal $\{\gamma:\gamma y\in B\}$ lies in no maximal ideal, so it is $\cO$. (L3) For $\gamma\in\cO\setminus0$ and a finite $w$ there is $\tau\in\cO\setminus\fp_w$ with $\tau\in\gamma\cO_{(w')}$ for every finite $w'\ne w$: the finite product $\mathfrak c=\prod_{w'\ne w}\fp_{w'}^{v_{w'}(\gamma)}$ is not contained in $\fp_w$ (otherwise some $\fp_{w'}\subseteq\fp_w$ with $w'\ne w$, contradicting maximality), so take $\tau\in\mathfrak c\setminus\fp_w$; at $w'\ne w$, $\mathfrak c$ and $\gamma\cO=\mathfrak c\,\fp_w^{v_w(\gamma)}$ generate the same ideal of $\cO_{(w')}$.
+
+(a) For $y\in A$ and every $w$, $y\in A_{(w)}=B_{(w)}$; by (L2), $y\in B$. By symmetry $A=B$.
+
+(b) Let $F$ be the finite exceptional set. For $w\in F$ there are $\alpha_w,\beta_w\in\cO\setminus0$ with $\alpha_wL_0\subseteq L(w)$ and $\beta_wL(w)\subseteq L_0$ (finitely many generators, each with a multiple in the other lattice, as both span). Put $\alpha=\prod_{w\in F}\alpha_w$, $\beta=\prod_{w\in F}\beta_w$. \emph{$\alpha L_0\subseteq G$:} for $y\in L_0$, $\alpha y\in L(w)$ if $w\in F$, and $\alpha y\in L_0\subseteq(L_0)_{(w)}=L(w)_{(w)}$ if $w\notin F$. \emph{$\beta G\subseteq L_0$:} let $y\in G$ and $w$ finite. If $w\in F$, some $\tau\notin\fp_w$ has $\tau y\in L(w)$, so $\tau\beta y=(\beta/\beta_w)\beta_w\tau y\in L_0$; if $w\notin F$, some $\tau\notin\fp_w$ has $\tau y\in L_0$, so $\tau\beta y\in L_0$; by (L2), $\beta y\in L_0$. Hence $\beta G$ is finitely generated ($\cO$ Noetherian), so is $G\cong\beta G$, and $G\supseteq\alpha L_0$ spans: $G$ is a lattice. \emph{Localisations:} $G\subseteq L(w)_{(w)}$ gives $G_{(w)}\subseteq L(w)_{(w)}$ by (L1). Conversely let $y\in L(w)$. As $L_0$ spans, $\gamma'y\in L_0$ for some $\gamma'\in\cO\setminus0$, so $\gamma y\in G$ for $\gamma=\alpha\gamma'$. Take $\tau$ as in (L3). Then $\tau y\in L(w)\subseteq L(w)_{(w)}$; and for $w'\ne w$, $\tau=\gamma\mu/\eta$ with $\mu\in\cO$, $\eta\in\cO\setminus\fp_{w'}$, so $\eta\tau y=\mu\gamma y\in L(w')_{(w')}$ and $\tau y\in L(w')_{(w')}$ by (L1). So $\tau y\in G$ and $y\in G_{(w)}$; by (L1), $L(w)_{(w)}\subseteq G_{(w)}$.
+
+(c) Apply (b) with $L(w)=L_{\mathfrak t(w)}$ and $L_0=L_{\mathfrak t_0}$: the exceptional set is contained in $\{w:\mathfrak t(w)\ne\mathfrak t_0\}$.
+\end{proof}
+
+% ------------------------------------------------------------------ R08
+\begin{lemma}[Shift of a lattice by a divisor]\label{res:P3.S1.R08}\Origin{F}
+Let $\mathbb K$ be a number field, $N\subseteq\mathbb K^D$ a lattice, and $\varsigma$ a $\Z$-valued function on the finite places with finite support ($v_w$ and $\cO_{(w)}$ as in the conventions of this section, $A_{(w)}$ as in \cref{res:P3.S1.R17}). Call an $\cO$-submodule $N''\subseteq\mathbb K^D$ a \emph{shift of $N$ by $\varsigma$} if for every $w$ there is $\alpha_w\in\mathbb K^\times$ with $v_w(\alpha_w)=-\varsigma_w$ and $N''_{(w)}=(\alpha_wN)_{(w)}$. Let $\mathfrak J_\varsigma=\prod_w\fp_w^{-\varsigma_w}$ (a non-zero fractional ideal) and let $N'=\mathfrak J_\varsigma N$ be the $\cO$-span of $\{\gamma y:\gamma\in\mathfrak J_\varsigma,\ y\in N\}$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $N'_{(w)}=(\alpha N)_{(w)}$ for every $w$ and every $\alpha\in\mathbb K^\times$ with $v_w(\alpha)=-\varsigma_w$; in particular $N'$ is a shift of $N$ by $\varsigma$;
+\item $N'$ is a lattice;
+\item every $\cO$-submodule of $\mathbb K^D$ which is a shift of $N$ by $\varsigma$ equals $N'$.
+\end{enumerate}
+For a real-valued function $s$ on the finite places with finite support, the \emph{shift of $N$ by $s$} is $\mathfrak J_{\lfloor s\rfloor}N$.
+\end{lemma}
+{\raggedright
+\Lean{Formalism.DivisionValues.shift\_existence, Formalism.DivisionValues.ShiftEx, Formalism.DivisionValues.IsShift, Formalism.DivisionValues.IsShiftAt, Formalism.DivisionValues.smulLat, Formalism.DivisionValues.shiftIdeal, Formalism.HermitianLatticesTheory.idealSmul, Formalism.L2.DIV.shiftLat, Formalism.L2.DIV.shiftZ}
+}
+\begin{proof}
+(i) Let $\alpha$ be as stated. In the discrete valuation ring $\cO_{(w)}$ a non-zero fractional ideal is determined by its exponent at $w$, and the primes $\fp_{w'}$, $w'\ne w$, become trivial there; so $\mathfrak J_\varsigma\cO_{(w)}=\fp_w^{-\varsigma_w}\cO_{(w)}=\alpha\cO_{(w)}$. If $\gamma\in\mathfrak J_\varsigma$ and $y\in N$, write $\gamma=\alpha\mu/\eta$ with $\mu\in\cO$, $\eta\in\cO\setminus\fp_w$; then $\eta\gamma y=\alpha\mu y\in\alpha N$, so $\gamma y\in(\alpha N)_{(w)}$; hence $N'\subseteq(\alpha N)_{(w)}$ and $N'_{(w)}\subseteq(\alpha N)_{(w)}$ (since $\cO\setminus\fp_w$ is multiplicative). Conversely $\alpha=\gamma/\eta$ with $\gamma\in\mathfrak J_\varsigma$, $\eta\notin\fp_w$, so $\eta\alpha y=\gamma y\in N'$ for $y\in N$, whence $\alpha N\subseteq N'_{(w)}$ and $(\alpha N)_{(w)}\subseteq N'_{(w)}$. A valid $\alpha$ exists for every $w$ (a power of a uniformiser).
+
+(ii) $\mathfrak J_\varsigma$ and $N$ are finitely generated, so is $N'$; for $\gamma\in\mathfrak J_\varsigma\setminus0$, $\gamma N\subseteq N'$ spans $\mathbb K^D$.
+
+(iii) If $N''$ is a shift, then $N''_{(w)}=(\alpha_wN)_{(w)}=N'_{(w)}$ for every $w$ by (i), and $N''=N'$ by \cref{res:P3.S1.R17}~(a).
+\end{proof}
+
+% ------------------------------------------------------------------ R08a
+\begin{lemma}[Local invariants of a glued lattice]\label{res:P3.S1.R08a}\Origin{F}
+Let $\mathbb K$ be a number field with an involution $\alpha\mapsto\alpha^*$ (a field automorphism with $\alpha^{**}=\alpha$). For a finite place $w$ let $\bar w$ be the place with $\fp_{\bar w}=\fp_w^*$; $v_w$ is as in the conventions of this section. For vectors and matrices over $\mathbb K$, $y^*$ is the transpose with $*$ applied to the entries. For $\cO$-submodules $A,B\subseteq\mathbb K^D$ for which the lengths are finite (for instance lattices), put
+\[
+\operatorname{idx}_w(A,B)=\len_w\bigl(A_{(w)}/(A\cap B)_{(w)}\bigr)-\len_w\bigl(B_{(w)}/(A\cap B)_{(w)}\bigr)\in\Z,
+\]
+lengths of $\cO_{(w)}$-modules, notation of \cref{res:P3.S1.R17}. For $H\in M_D(\mathbb K)$ let $A^{\#}=\{z:y^*Hz\in\cO\ \text{for all}\ y\in A\}$ and $j_w(H,A)=\operatorname{idx}_w(A,A^{\#})$. Let $A_{(w,\bar w)}=\{y:\alpha y\in A\ \text{for some}\ \alpha\in\cO\setminus(\fp_w\cup\fp_{\bar w})\}$; a \emph{local basis of $A$ at $w$} is a basis $e=(e_1,\dots,e_D)$ of $\mathbb K^D$ with $\bigl(\sum_i\cO e_i\bigr)_{(w,\bar w)}=A_{(w,\bar w)}$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item For $\alpha,\gamma\in\mathbb K^\times$: $v_w(\alpha\gamma)=v_w(\alpha)+v_w(\gamma)$, $v_w(\alpha^{-1})=-v_w(\alpha)$, $v_w(1)=0$, $v_w(\alpha^*)=v_{\bar w}(\alpha)$, and $v_w(\alpha)\ge0$ if $\alpha\in\cO$. Moreover $\ell_{\bar w}=\ell_w$ and $\bar{\bar w}=w$.
+\item Let $p$ be a prime. The places above $p$ form a finite non-empty set; $w$ is above $p$ if and only if $v_w(p)>0$; $\ell_w>0$ for every $w$; $\sum_w\ell_wv_w(p)=\log p$; $\sum_{w\ \text{above}\ p}\ell_w\le\log p$; and if $v_w(p)=\mathsf e$ for all $w$ above $p$, then $\sum_{w\ \text{above}\ p}\ell_w=\log p/\mathsf e$.
+\item Let $\mathbb K$ be totally complex and $X$ a frame on $\mathbb K^D$ (standard basis). For lattices $A,B\subseteq\mathbb K^D$ and every basis $e$ of $\mathbb K^D$, the functions $w\mapsto\operatorname{idx}_w(A,B)$ and $w\mapsto\operatorname{idx}_w(\sum_i\cO e_i,B)$ have finite support, and
+\begin{gather*}
+\lcv(B)=\frac2{[\mathbb K:\Q]}\sum_v\log\det G_v(e)+2\sum_w\ell_w\operatorname{idx}_w\Bigl(\sum_i\cO e_i,B\Bigr),\\
+\lcv(B)=\lcv(A)+2\sum_w\ell_w\operatorname{idx}_w(A,B),
+\end{gather*}
+with $G_v(e)$ as in \cref{res:P3.S1.R16}~(d).
+\item Let $\mathbb K$ be totally complex; let $K_0\subseteq\mathbb K$ be a subfield with $\sigma(\alpha^*)=\overline{\sigma(\alpha)}$ for every embedding $\sigma\colon\mathbb K\to\C$ and every $\alpha\in K_0$, and let $v_0\in S_\infty$ satisfy $\sigma_{v_0}(\alpha^*)=\overline{\sigma_{v_0}(\alpha)}$ for all $\alpha\in\mathbb K$. Let $D'\ge0$, $H\in M_{D'}(K_0)$ with $\sigma_v(H)$ positive definite hermitian for every $v$, $P\in M_{D\times D'}(\mathbb K)$ of rank $D$, and $X$ a frame on $\mathbb K^D$ with
+\[
+(X_v^{-1})^*X_v^{-1}=\bigl(\sigma_v(P)\sigma_v(H)^{-1}\sigma_v(P)^*\bigr)^{-1}\quad\text{for every }v
+\]
+(the \emph{quotient metric}).
+Then $PH^{-1}P^*$ is invertible; put $Q=(PH^{-1}P^*)^{-1}$ and, for a basis $e$ of $\mathbb K^D$, $\operatorname{gr}(e)=\det(e_{\mathsf a}^*Qe_{\mathsf c})_{\mathsf a,\mathsf c}\in\mathbb K^\times$. Let $M\subseteq\mathbb K^{D'}$ be a lattice and $e(w)$, for every finite $w$, a local basis of $PM$ at $w$. Then $PM$ is a lattice, $w\mapsto\ell_wv_w(\operatorname{gr}(e(w)))$ has finite support, and
+\[
+\lcv(PM)\le\sum_w\ell_w\,v_w\bigl(\operatorname{gr}(e(w))\bigr).
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright
+\Lean{Formalism.DivisionValues.vw, Formalism.DivisionValues.lw, Formalism.DivisionValues.conjPl, Formalism.DivisionValues.idx, Formalism.HermitianLatticesTheory.lidx, Formalism.HermitianLatticesTheory.locLen, Formalism.DivisionValues.jw, Formalism.HermitianLatticesTheory.jIdx, Formalism.E.hdual, Formalism.DivisionValues.IsLocBasis, Formalism.HermitianLatticesTheory.loc, Formalism.HermitianLatticesTheory.hcompl, Formalism.DivisionValues.valuation\_basic\_properties, Formalism.DivisionValues.ValBasic, Formalism.DivisionValues.lattice\_weight\_sum\_prime, Formalism.DivisionValues.LwSumPrime, Formalism.DivisionValues.covolume\_via\_basis, Formalism.DivisionValues.LcvBasis, Formalism.DivisionValues.idxLcv\_of, Formalism.DivisionValues.IdxLcv, Formalism.DivisionValues.reduction\_lemma\_second, Formalism.DivisionValues.LemmaRb, Formalism.DivisionValues.lemmaRb\_of, Formalism.DivisionValues.Rb.place\_ineq, Formalism.DivisionValues.ProdFormula, Formalism.DivisionValues.DetCS, Formalism.DivisionValues.IdxChange, Formalism.DivisionValues.index\_change\_formula, Formalism.DivisionValues.GramChange, Formalism.DivisionValues.FinsumConj, Formalism.DivisionValues.gramR, Formalism.DivisionValues.quotGram, Formalism.DivisionValues.IsQuotMetric, Formalism.DivisionValues.IsCMSub, Formalism.DivisionValues.IsConjAt}
+}
+\begin{proof}
+(a) $v_w(\alpha)$ is the exponent of $\fp_w$ in the factorisation of the fractional ideal $\alpha\cO$ (Neukirch, Ch.~I, (3.8)); $(\alpha\gamma)\cO=(\alpha\cO)(\gamma\cO)$ gives additivity, hence the rules for $\alpha^{-1}$ and $1$, and $\alpha\cO\subseteq\cO$ for $\alpha\in\cO$ gives $v_w(\alpha)\ge0$. The automorphism $*$ maps $\cO$ onto $\cO$, so it permutes the non-zero primes, $\fp_w^{**}=\fp_w$, and $\cO/\fp_w\cong\cO/\fp_w^*$, whence $\bar{\bar w}=w$ and $\ell_{\bar w}=\ell_w$. Applying $*$ to $\alpha\cO=\prod_{w_1}\fp_{w_1}^{v_{w_1}(\alpha)}$ gives $\alpha^*\cO=\prod_{w_1}\fp_{\bar w_1}^{v_{w_1}(\alpha)}$, so $v_w(\alpha^*)=v_{\bar w}(\alpha)$.
+
+(b) $p\cO=\prod_{w\ \text{above}\ p}\fp_w^{e_w}$, so $v_w(p)=e_w\ge1$ for $w$ above $p$ and $v_w(p)=0$ otherwise; $p\cO\ne\cO$ ($1/p\notin\cO$), so the set is non-empty. $\ell_w>0$ as $\mathrm N\fp_w\ge2$. By \cref{res:P3.S1.R03}, $\sum_w\ell_wv_w(p)=\sum_{w\ \text{above}\ p}\ell_we_w=\log p$; since $e_w\ge1$, $\sum_{w\ \text{above}\ p}\ell_w\le\log p$; and if all $e_w=\mathsf e$ ($\mathsf e\ge1$), the sum is $\log p/\mathsf e$.
+
+(c) Lengths: an $\cO_{(w)}$-module of finite length is finite, and its $\cO$-submodules are $\cO_{(w)}$-submodules (an element of $\cO\setminus\fp_w$ acts injectively, hence bijectively, on a finite $\cO$-submodule), so lengths over $\cO$ and over $\cO_{(w)}$ agree; length is additive in short exact sequences, and localisation is exact and commutes with finite intersections. If $D=0$, every lattice is $0$, every $\operatorname{idx}_w$ vanishes, $\operatorname{ht}(0)=1$ and all terms of the two formulas are $0$; let $D\ge1$. \emph{Cocycle rule.} If $C$ is a lattice with $C\subseteq A\cap B$, then $C$ has finite index in $A$, $B$ and $A\cap B$ (same rank, \cref{res:P3.S1.R16}~(a) and (G2)), and additivity applied to $C\subseteq A\cap B\subseteq A$ and $C\subseteq A\cap B\subseteq B$ gives $\operatorname{idx}_w(A,B)=\len_w(A_{(w)}/C_{(w)})-\len_w(B_{(w)}/C_{(w)})$; by \cref{res:P3.S1.R05} (applied to $C\subseteq A$ and $C\subseteq B$) this vanishes for all $w$ outside a finite set. For lattices $A,B,B'$ there is an integer $\vartheta\ge1$ with $C=\vartheta\cO^D\subseteq A\cap B\cap B'$ (each lattice spans $\mathbb K^D$, so contains an integer multiple of every standard vector), and the formula just proved gives $\operatorname{idx}_w(A,B')=\operatorname{idx}_w(A,B)+\operatorname{idx}_w(B,B')$. \emph{First formula.} Let $L_e=\sum_i\cO e_i$, $\vartheta\ge1$ an integer with $\vartheta e_i\in B$ for all $i$, and $L_e'=\vartheta L_e\subseteq L_e\cap B$. By \cref{res:P3.S1.R16}~(d), $\operatorname{ht}(L_e)=\prod_v\det G_v(e)$, $\operatorname{ht}(B)[B:L_e']=\operatorname{ht}(L_e')=\operatorname{ht}(L_e)[L_e:L_e']$. For lattices $N\subseteq M$ of $\mathbb K^D$ the two expressions of $\slope(N)$ in \cref{res:P3.S1.R05} give $\log[M:N]=[\mathbb K:\Q]\sum_w\ell_w\len_w(M/N)=\sum_w\log\mathrm N\fp_w\len_w(M_{(w)}/N_{(w)})$, a finite sum. Applied to $L_e'\subseteq L_e$ and $L_e'\subseteq B$, with the cocycle rule for $C=L_e'$, this gives $\log[L_e:L_e']-\log[B:L_e']=\sum_w\log\mathrm N\fp_w\operatorname{idx}_w(L_e,B)$. So $\log\operatorname{ht}(B)=\sum_v\log\det G_v(e)+\sum_w\log\mathrm N\fp_w\operatorname{idx}_w(L_e,B)$; multiply by $2/[\mathbb K:\Q]$. \emph{Second formula.} Apply the first to $A$ and to $B$ with the standard basis and subtract, using $\operatorname{idx}_w(\cO^D,B)-\operatorname{idx}_w(\cO^D,A)=\operatorname{idx}_w(A,B)$.
+
+(d) \emph{$Q$ exists.} As $\sigma_{v_0}\circ*=\overline{\sigma_{v_0}}$, $\sigma_{v_0}(PH^{-1}P^*)=\sigma_{v_0}(P)\sigma_{v_0}(H)^{-1}\sigma_{v_0}(P)^*$, which is positive definite since $\sigma_{v_0}(H)^{-1}$ is and $\sigma_{v_0}(P)$ has rank $D$ (a non-zero $D\times D$ minor stays non-zero). Hence $\det(PH^{-1}P^*)\ne0$. Put $\varpi=\operatorname{gr}(e^\circ)=\det Q$ for the standard basis $e^\circ$. $PM$ is finitely generated and spans $\mathbb K^D$ as $P$ is onto, so it is a lattice. \emph{Archimedean places.} For $v\in S_\infty$ let $\tau_v=\overline{\sigma_v\circ*}$, an embedding, and $v'$ its place. As $H$ has entries in $K_0$, $\tau_v(H)=\sigma_v(H)$; and $\overline{\tau_v(\alpha)}=\sigma_v(\alpha^*)$ gives $\sigma_v(PH^{-1}P^*)=\sigma_v(P)\sigma_v(H)^{-1}\tau_v(P)^*$. The determinantal Cauchy--Schwarz inequality
+for $A,B\in M_{D\times D'}(\C)$ and $H_c$ positive definite,
+\[
+\abs{\det(AH_cB^*)}^2\le\det(AH_cA^*)\det(BH_cB^*)
+\]
+(write $H_c=CC^*$ and apply the Cauchy--Binet formula and the Cauchy--Schwarz inequality to $\det(AC(BC)^*)=\sum_J\det(AC)_J\overline{\det(BC)_J}$, $J$ running over the $D$-subsets of columns) with $A=\sigma_v(P)$, $B=\tau_v(P)$, $H_c=\sigma_v(H)^{-1}$ gives
+\begin{multline*}
+\abs{\sigma_v(\varpi)}^{-2}=\abs{\sigma_v\det(PH^{-1}P^*)}^2\\
+\le\det\bigl(\sigma_v(P)\sigma_v(H)^{-1}\sigma_v(P)^*\bigr)\det\bigl(\tau_v(P)\tau_v(H)^{-1}\tau_v(P)^*\bigr).
+\end{multline*}
+Now $G_v(e^\circ)=(X_v^{-1})^*X_v^{-1}=(\sigma_v(P)\sigma_v(H)^{-1}\sigma_v(P)^*)^{-1}$; and $\tau_v$ is $\sigma_{v'}$ or $\overline{\sigma_{v'}}$, so the second determinant is $\det G_{v'}(e^\circ)^{-1}$ (complex conjugation does not change a real determinant). Hence $\log\det G_v(e^\circ)+\log\det G_{v'}(e^\circ)\le2\log\abs{\sigma_v(\varpi)}$. The map $v\mapsto v'$ is an involution of $S_\infty$: with $T(\sigma)=\overline{\sigma\circ*}$ we have $T(T(\sigma))=\sigma$ and $T(\bar\sigma)=\overline{T(\sigma)}$, so the place of $T(\sigma_{v'})$, with $\sigma_{v'}\in\{\tau_v,\overline{\tau_v}\}$, is $v$. Summing over $v$ gives $\sum_v\log\det G_v(e^\circ)\le\sum_v\log\abs{\sigma_v(\varpi)}$. By the product formula,
+\[
+\frac2{[\mathbb K:\Q]}\sum_v\log\abs{\sigma_v(\varpi)}=\frac1{[\mathbb K:\Q]}\log\abs{\mathrm N_{\mathbb K/\Q}(\varpi)}=\sum_w\ell_wv_w(\varpi),
+\]
+a finite sum ($\abs{\mathrm N_{\mathbb K/\Q}\varpi}=\prod_v\abs{\sigma_v\varpi}^2$ as every place is complex, and $\abs{\mathrm N_{\mathbb K/\Q}\varpi}=\mathrm N(\varpi\cO)=\prod_w\mathrm N\fp_w^{v_w(\varpi)}$). \emph{Finite places.} Fix $w$ and let $\gamma\in\GL_D(\mathbb K)$ have the vectors $e(w)_i$ as columns, so $e(w)=e^\circ\gamma$ and $(e(w)_{\mathsf a}^*Qe(w)_{\mathsf c})=\gamma^*Q\gamma$; hence $\operatorname{gr}(e(w))=(\det\gamma)^*\,\varpi\,\det\gamma$ and, by (a), $v_w(\operatorname{gr}(e(w)))=v_w(\varpi)+v_w(\det\gamma)+v_{\bar w}(\det\gamma)$. Localising $(\sum_i\cO e(w)_i)_{(w,\bar w)}=(PM)_{(w,\bar w)}$ further at $w$ gives $(PM)_{(w)}=\sum_i\cO_{(w)}e(w)_i$, while $(\cO^D)_{(w)}=\cO_{(w)}^D$. Clearing denominators by a power of a uniformiser $\pi$ of $\cO_{(w)}$ and applying the elementary divisor theorem over the discrete valuation ring $\cO_{(w)}$ (\cref{res:A.3.4}~(a)), we write $\gamma=U\operatorname{diag}(\pi^{c_1},\dots,\pi^{c_D})U'$ with $U,U'\in\GL_D(\cO_{(w)})$ and $c_1,\dots,c_D\in\Z$; in the basis given by the columns of $U$ the two modules are $\bigoplus_i\cO_{(w)}$ and $\bigoplus_i\pi^{c_i}\cO_{(w)}$, so
+\[
+\operatorname{idx}_w(\cO^D,PM)=\sum_i\max(c_i,0)-\sum_i\max(-c_i,0)=\sum_ic_i=v_w(\det\gamma).
+\]
+ The same argument at $\bar w$ gives $\operatorname{idx}_{\bar w}(\cO^D,PM)=v_{\bar w}(\det\gamma)$. Therefore
+\[
+\ell_wv_w(\operatorname{gr}(e(w)))=\ell_wv_w(\varpi)+\ell_w\operatorname{idx}_w(\cO^D,PM)+\ell_{\bar w}\operatorname{idx}_{\bar w}(\cO^D,PM).
+\]
+All three terms have finite support in $w$ (by the product formula, by (c), and by (c) composed with the bijection $w\mapsto\bar w$). Summing, and re-indexing the last sum by $w\mapsto\bar w$,
+\[
+\sum_w\ell_wv_w(\operatorname{gr}(e(w)))=\sum_w\ell_wv_w(\varpi)+2\sum_w\ell_w\operatorname{idx}_w(\cO^D,PM).
+\] \emph{Conclusion.} By (c) with $e=e^\circ$ and the archimedean bound,
+\begin{align*}
+\lcv(PM)&=\frac2{[\mathbb K:\Q]}\sum_v\log\det G_v(e^\circ)+2\sum_w\ell_w\operatorname{idx}_w(\cO^D,PM)\\
+&\le\sum_w\ell_wv_w(\varpi)+2\sum_w\ell_w\operatorname{idx}_w(\cO^D,PM),
+\end{align*}
+which is the right-hand side.
+\end{proof}
+
+% ------------------------------------------------------------------ R09
+\begin{lemma}[Slope of a shifted lattice]\label{res:P3.S1.R09}\Origin{F}
+Let $\mathbb K$ be totally complex, $D\ge1$, $X$ a frame on $\mathbb K^D$ (standard basis), $N\subseteq\mathbb K^D$ a lattice, $\varsigma$ a $\Z$-valued function on the finite places, and $N'$ an $\cO$-submodule which is a shift of $N$ by $\varsigma$ (\cref{res:P3.S1.R08}).
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $\operatorname{idx}_w(N,N')=-D\varsigma_w$ for every finite $w$.
+\item If $N'$ is a lattice, then $\varsigma$ has finite support, $\lcv(N')=\lcv(N)-2D\sum_w\ell_w\varsigma_w$ and $\slope(N')=\slope(N)+2\sum_w\ell_w\varsigma_w$.
+\end{enumerate}
+In particular, for a real-valued function $s$ with finite support on the finite places, $\slope(\mathfrak J_{\lfloor s\rfloor}N)=\slope(N)+2\sum_w\ell_w\lfloor s_w\rfloor$.
+\end{lemma}
+{\raggedright
+\Lean{Formalism.DivisionValues.shift\_slope\_mu, Formalism.DivisionValues.ShiftMu, Formalism.DivisionValues.shift\_index\_formula, Formalism.DivisionValues.ShiftIndex, Formalism.DivisionValues.mu\_log\_conductor, Formalism.DivisionValues.MuLcv, Formalism.L2.DIV.DivClausesR}
+}
+\begin{proof}
+(i) Let $\alpha\in\mathbb K^\times$ with $v_w(\alpha)=-\varsigma_w$ and $N'_{(w)}=(\alpha N)_{(w)}$. Since $(N\cap N')_{(w)}=N_{(w)}\cap N'_{(w)}$, $\operatorname{idx}_w$ depends only on the localisations at $w$, so $\operatorname{idx}_w(N,N')=\operatorname{idx}_w(N,\alpha N)$. The module $N_{(w)}$ is free of rank $D$ over the discrete valuation ring $\cO_{(w)}$ ($N$ is finitely generated, torsion-free, and spans $\mathbb K^D$), and $(\alpha N)_{(w)}=\alpha N_{(w)}=\pi^cN_{(w)}$ with $c=v_w(\alpha)$, $\pi$ a uniformiser. If $c\ge0$, the intersection is $\pi^cN_{(w)}$ and $\operatorname{idx}_w=\len(N_{(w)}/\pi^cN_{(w)})=Dc$; if $c<0$, the intersection is $N_{(w)}$ and $\operatorname{idx}_w=-\len(\pi^cN_{(w)}/N_{(w)})=Dc$. So $\operatorname{idx}_w(N,N')=Dv_w(\alpha)=-D\varsigma_w$.
+
+(ii) By \cref{res:P3.S1.R08a}~(c), $w\mapsto\ell_w\operatorname{idx}_w(N,N')=-D\ell_w\varsigma_w$ has finite support and $\lcv(N')=\lcv(N)+2\sum_w\ell_w\operatorname{idx}_w(N,N')=\lcv(N)-2D\sum_w\ell_w\varsigma_w$; as $\ell_w>0$ and $D\ge1$, $\varsigma$ has finite support. By \cref{res:P3.S1.R02}~(a), $\slope=-\lcv/D$ for lattices of $\mathbb K^D$, which gives the formula for $\slope(N')$. For the last statement, $\mathfrak J_{\lfloor s\rfloor}N$ is a lattice and a shift of $N$ by $\lfloor s\rfloor$ (\cref{res:P3.S1.R08}).
+\end{proof}
+
+% ------------------------------------------------------------------ R10
+\begin{definition}[Lattices with a module structure in a Euclidean space: degree, saturation, extreme slopes, canonical steps, slope list, polygon]\label{res:P3.S1.R10}\Origin{F}
+Let $\mathcal E$ be a finite-dimensional real inner product space.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{Subgroups of $\mathcal E$.} $\rk$, $\covol$, $\deg$, $\operatorname{slope}$, saturation and the quotient lattice $\Lambda/\!\!/\Lambda'$ of discrete subgroups are as in \cref{res:P3.S1.R01}~(i); the \emph{saturation} of $\Lambda'$ in $\Lambda$ is $\Lambda\cap\R\Lambda'$. The \emph{dual} of a discrete $\Lambda$ is $\Lambda^*=\{y\in\R\Lambda:\langle z,y\rangle\in\Z\ \text{for all}\ z\in\Lambda\}$.
+\item \emph{Realised modules.} Let $\mathcal R$ be a ring, $V$ a left $\mathcal R$-module and $\rho\colon V\to\mathcal E$ an additive map. For an $\mathcal R$-submodule $N\subseteq V$ with $\rho(N)$ discrete put $\rk_\rho N=\rk\rho(N)$, $\deg_\rho N=\deg\rho(N)$, $\operatorname{slope}_\rho N=\operatorname{slope}\rho(N)$ ($N\ne0$). An $\mathcal R$-submodule $L\subseteq V$ is a \emph{$\rho$-lattice} if $\rho$ is injective on $L$ and $\rho(L)$ is discrete. A submodule $N$ is \emph{saturated in $L$} if $N\subseteq L$ and $\rho(N)$ is saturated in $\rho(L)$. For a $\rho$-lattice $L\ne0$,
+\begin{gather*}
+\mumax^{\rho}(L)=\sup\{\operatorname{slope}_\rho N:\ 0\ne N\subseteq L\},\\
+\mumin^{\rho}(L)=\inf\{\operatorname{slope}(\rho(L)/\!\!/\rho(N)):\ N\ \text{saturated in}\ L,\ N\ne L\},
+\end{gather*}
+$N$ running over $\mathcal R$-submodules.
+\item \emph{Canonical steps, slope list, polygon.} For a $\rho$-lattice $L$ and $\theta\in\R$, the \emph{canonical step} $L_{\ge\theta}$ is the sum of all non-zero $\mathcal R$-submodules $N\subseteq L$ with $\mumin^\rho(N)\ge\theta$ ($L_{\ge\theta}=0$ if there is none). The \emph{slope list} of $L$ is $\lambda_{\mathsf j}(L)=\sup\{\theta\in\R:\rk_\rho(L_{\ge\theta})\ge\mathsf j\}$ for $1\le\mathsf j\le\rk_\rho L$, and the \emph{polygon} is $P_L(\mathsf i)=\sum_{1\le\mathsf j\le\min(\mathsf i,\rk_\rho L)}\lambda_{\mathsf j}(L)$ for $\mathsf i\in\N$.
+\item \emph{Relation with \cref{res:P3.S1.R01}.} For a framed space $(V,\beta,X)$ over $\mathbb K$, $\mathcal R=\cO$ and $\rho=\rho_{\beta,X}$, every finitely generated $\cO$-submodule is a $\rho$-lattice (\cref{res:P3.S1.R16}~(a)), and $\operatorname{slope}_\rho$, $\mumax^\rho$, $\mumin^\rho$, saturation and $L_{\ge\theta}$ are those of \cref{res:P3.S1.R01}; by definition $\slope(L)=2\operatorname{slope}_\rho L-\log2+\log\abs{d_{\mathbb K}}/[\mathbb K:\Q]$, and $\mumax(L)$, $\mumin(L)$ are the same affine function of $\mumax^\rho(L)$, $\mumin^\rho(L)$.
+\end{enumerate}
+\emph{Conventions of totality} (not used in any statement of the paper, recorded for the comparison with the formalization): in the formalization $\covol(\Lambda)=0$ if $\Lambda$ is not discrete, $\log0=0$, a quotient by $0$ is $0$, and the supremum or infimum of an empty or unbounded set of reals is $0$; all statements below are made for $\rho$-lattices, where none of these conventions intervenes.
+\end{definition}
+{\raggedright
+\Lean{Formalism.HN.IsLat, Formalism.HN.zl, Formalism.HN.deg, Formalism.HN.rk, Formalism.HN.slope, Formalism.HN.IsSat, Formalism.HN.muMax, Formalism.HN.muMin, Formalism.HN.hnStep, Formalism.HN.slopeList, Formalism.HN.hnPoly, Formalism.F.covol, Formalism.F.rk, Formalism.F.deg, Formalism.F.slope, Formalism.F.IsSaturated, Formalism.F.satur, Formalism.F.quot, Formalism.HN.dualZ}
+}
+
+% ------------------------------------------------------------------ R10a
+\begin{theorem}[Sublattices, saturation and finiteness of sums]\label{res:P3.S1.R10a}\Origin{C}
+Notation of \cref{res:P3.S1.R10}: $\mathcal R$ a ring, $V$ a left $\mathcal R$-module, $\mathcal E$ a finite-dimensional real inner product space, $\rho\colon V\to\mathcal E$ additive. Let $L\subseteq V$ be a $\rho$-lattice; all modules below are $\mathcal R$-submodules.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Every $N\subseteq L$ is a $\rho$-lattice, and $\rk_\rho N=0$ if and only if $N=0$; $\deg_\rho0=0$; $0$ and $L$ are saturated in $L$.
+\item For $A\subseteq B\subseteq L$: $\rk_\rho A\le\rk_\rho B$, and if $\rk_\rho A=\rk_\rho B$ then $\deg_\rho A\le\deg_\rho B$.
+\item If $S$ is saturated in $L$, $S\subseteq N\subseteq L$ and $\rk_\rho N=\rk_\rho S$, then $N=S$.
+\item If $S$ is saturated in $L$, then $\rk_\rho S\le\rk_\rho L$, $\rk(\rho(L)/\!\!/\rho(S))=\rk_\rho L-\rk_\rho S$ and $\deg(\rho(L)/\!\!/\rho(S))=\deg_\rho L-\deg_\rho S$.
+\item \emph{(Saturation is a submodule.)} For every $N\subseteq L$ there is $N'$ with $N\subseteq N'\subseteq L$ and $\rho(N')=\rho(L)\cap\R\rho(N)$.
+\item \emph{(Sums are finite sums.)} For every set $\mathscr S$ of submodules of $L$ there is a finite subset $\mathscr S_0\subseteq\mathscr S$ with $\sum_{N\in\mathscr S}N=\sum_{N\in\mathscr S_0}N$.
+\end{enumerate}
+\end{theorem}
+{\raggedright
+\Lean{Formalism.HN.saturation\_basic\_properties, Formalism.HN.SatBasic, Formalism.HN.satBasic, Formalism.HN.real\_saturation\_property, Formalism.HN.SatR, Formalism.HN.satR, Formalism.HN.finite\_supremum\_slopes, Formalism.HN.FinSup, Formalism.HN.finSup; inputs Formalism.F.degQuot, Formalism.F.saturProps, Formalism.F.covolAntiSameRank}
+}
+\begin{proof}
+For $\mathcal R=\Z$ these are the elementary properties of sublattices of a Euclidean lattice (\cref{res:A.3.2}; Grayson, \emph{Reduction theory using semistability}, Comment.\ Math.\ Helv.\ 59 (1984), \S1); the passage to $\mathcal R$-submodules uses only the injectivity of $\rho$ on $L$, and we give the argument. For $N_1,N_2\subseteq L$, $\rho(N_1)\subseteq\rho(N_2)$ implies $N_1\subseteq N_2$: if $y\in N_1$, then $\rho(y)=\rho(z)$ with $z\in N_2\subseteq L$, so $y=z$.
+
+(a) $\rho$ is injective on $N$ and $\rho(N)\subseteq\rho(L)$ is discrete (G1). A free abelian group of rank $0$ is $0$, so $\rk_\rho N=0$ iff $\rho(N)=0$ iff $N=0$. $\deg_\rho0=-\log1=0$. $\rho(L)\cap\R\cdot0=0$ and $\rho(L)\cap\R\rho(L)=\rho(L)$.
+
+(b) A subgroup of a free abelian group of finite rank has smaller or equal rank; if the ranks agree, (G2) gives $\covol\rho(A)\ge\covol\rho(B)$.
+
+(c) $\R\rho(S)\subseteq\R\rho(N)$ have equal dimensions (G1), so $\rho(N)\subseteq\rho(L)\cap\R\rho(S)=\rho(S)$ and $N\subseteq S$.
+
+(d) This is (G3) for $\rho(S)\subseteq\rho(L)$; $\rk_\rho S\le\rk_\rho L$ by (b).
+
+(e) Let $N'=\{y\in L:\rho(y)\in\R\rho(N)\}$, an additive subgroup containing $N$, with $\rho(N')=\rho(L)\cap\R\rho(N)$. By (G3) this group has the same rank as $\rho(N)$, so by (G2) for $y\in N'$ there is an integer $\vartheta\ge1$ with $\vartheta\rho(y)=\rho(\vartheta y)\in\rho(N)$, hence $\vartheta y\in N$ by injectivity. For $\alpha\in\mathcal R$, $\vartheta(\alpha y)=\alpha(\vartheta y)\in N$, so $\vartheta\rho(\alpha y)\in\rho(N)$ and $\rho(\alpha y)\in\R\rho(N)$; as $\alpha y\in L$, $\alpha y\in N'$.
+
+(f) By the first remark, $N\mapsto\rho(N)$ is strictly increasing from submodules of $L$ to subgroups of $\rho(L)\cong\Z^{\rk_\rho L}$, which satisfies the ascending chain condition. So the set of finite sums $\sum_{N\in\mathscr S_0}N$ ($\mathscr S_0\subseteq\mathscr S$ finite) has a maximal element $M_0$; for $N\in\mathscr S$, $M_0+N$ is again such a sum, so $N\subseteq M_0$, and $M_0=\sum_{N\in\mathscr S}N$.
+\end{proof}
+
+% ------------------------------------------------------------------ R10b
+\begin{theorem}[Supermodularity of the degree]\label{res:P3.S1.R10b}\Origin{C}
+Notation of \cref{res:P3.S1.R10}. Let $L\subseteq V$ be a $\rho$-lattice and $A,B\subseteq L$ two $\mathcal R$-submodules. Then
+\begin{gather*}
+\rk_\rho(A+B)+\rk_\rho(A\cap B)=\rk_\rho A+\rk_\rho B,\\
+\deg_\rho A+\deg_\rho B\le\deg_\rho(A+B)+\deg_\rho(A\cap B).
+\end{gather*}
+\end{theorem}
+{\raggedright
+\Lean{Formalism.HN.degree\_supermodular, Formalism.HN.DegSupermod, Formalism.HN.degSupermod, Formalism.HN.degree\_supermodular\_integral, Formalism.HN.DegSupermodZ}
+}
+\begin{proof}
+This is the classical supermodularity of the degree of Euclidean lattices: for discrete subgroups $\Lambda_1,\Lambda_2$ of $\mathcal E$ with $\Lambda_1+\Lambda_2$ discrete, $\rk(\Lambda_1+\Lambda_2)+\rk(\Lambda_1\cap\Lambda_2)=\rk\Lambda_1+\rk\Lambda_2$ and
+\[
+\covol(\Lambda_1+\Lambda_2)\,\covol(\Lambda_1\cap\Lambda_2)\le\covol\Lambda_1\,\covol\Lambda_2
+\]
+(\cref{res:A.3.2}; Stuhler, \emph{Eine Bemerkung zur Reduktionstheorie quadratischer Formen}, Arch.\ Math.\ 27 (1976); Grayson, loc.\ cit., \S1). It applies to $\Lambda_1=\rho(A)$, $\Lambda_2=\rho(B)$, whose sum lies in the discrete group $\rho(L)$ (G1), and gives the statement, because $\rho(A+B)=\Lambda_1+\Lambda_2$ ($\rho$ is additive) and $\rho(A\cap B)=\Lambda_1\cap\Lambda_2$ ($\rho$ is injective on $L\supseteq A+B$).
+\end{proof}
+
+% ------------------------------------------------------------------ R10c
+\begin{theorem}[Characterisation of the extreme slopes]\label{res:P3.S1.R10c}\Origin{C}
+Notation of \cref{res:P3.S1.R10}. Let $L\subseteq V$ be a $\rho$-lattice; all modules are $\mathcal R$-submodules.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item \emph{(A quotient of maximal slope.)} If $S$ is saturated in $L$ and $S\ne L$, there is $N$ saturated in $L$ with $S\subsetneq N$ such that for every $N'$ with $S\subsetneq N'\subseteq L$
+\[
+(\deg_\rho N'-\deg_\rho S)(\rk_\rho N-\rk_\rho S)\le(\deg_\rho N-\deg_\rho S)(\rk_\rho N'-\rk_\rho S).
+\]
+\item Assume $L\ne0$. Then $\mumax^\rho(L)$ and $\mumin^\rho(L)$ are real numbers, and for every $\theta\in\R$: $\mumax^\rho(L)\le\theta$ if and only if $\deg_\rho N\le\theta\rk_\rho N$ for every $N\subseteq L$; $\theta\le\mumin^\rho(L)$ if and only if $\theta(\rk_\rho L-\rk_\rho N)\le\deg_\rho L-\deg_\rho N$ for every $N\subseteq L$. Moreover there is a non-zero $N$, saturated in $L$, with $\operatorname{slope}_\rho N=\mumax^\rho(L)$, and $\mumin^\rho(L)\le\operatorname{slope}_\rho L\le\mumax^\rho(L)$.
+\end{enumerate}
+\end{theorem}
+{\raggedright
+\Lean{Formalism.HN.slope\_characterization, Formalism.HN.MuChar, Formalism.HN.muChar, Formalism.HN.muChar\_of, Formalism.HN.maximal\_slope\_ratio, Formalism.HN.RatioMax, Formalism.HN.ratioMax, Formalism.HN.ratioMax\_of; inputs Formalism.F.finiteSaturated, Formalism.F.slopesBdd}
+}
+\begin{proof}
+This is the existence of the destabilising sublattice and the characterisation of the extreme slopes (\cref{res:A.3.2}; Stuhler, loc.\ cit.; Grayson, loc.\ cit., \S1), here for $\mathcal R$-submodules; we give the proof. By (G4) there is $B_L\ge0$ with $\deg_\rho N\le B_L$ for every $N\subseteq L$.
+
+(a) For $S\subsetneq N'\subseteq L$, $\rk_\rho N'>\rk_\rho S$ by \cref{res:P3.S1.R10a}~(b), (c); put $\varkappa_S(N')=(\deg_\rho N'-\deg_\rho S)/(\rk_\rho N'-\rk_\rho S)$. Let $\mathscr T$ be the set of $N$ saturated in $L$ with $S\subsetneq N$ and $\varkappa_S(N)\ge \varkappa_S(L)$; $L\in\mathscr T$. For $N\in\mathscr T$, $\deg_\rho N\ge\deg_\rho S-\abs{\varkappa_S(L)}\rk_\rho L$, so $\covol\rho(N)$ is bounded; by (G4) only finitely many saturated subgroups $\rho(N)$ occur, and $N\mapsto\rho(N)$ is injective (as $\rho$ is injective on $L$); so $\mathscr T$ is finite. Choose $N\in\mathscr T$ maximising $\varkappa_S$. Let $S\subsetneq N'\subseteq L$. If $\varkappa_S(N')<\varkappa_S(L)$, then $\varkappa_S(N')<\varkappa_S(N)$. Otherwise let $N''$ be the saturation of $N'$ (\cref{res:P3.S1.R10a}~(e)); then $N''$ is saturated with $\rk_\rho N''=\rk_\rho N'$ (G3) and $\deg_\rho N''\ge\deg_\rho N'$ (\cref{res:P3.S1.R10a}~(b)), so $\varkappa_S(N'')\ge \varkappa_S(N')\ge \varkappa_S(L)$, $N''\in\mathscr T$ and $\varkappa_S(N')\le \varkappa_S(N'')\le \varkappa_S(N)$. In both cases $\varkappa_S(N')\le \varkappa_S(N)$; multiply by the positive denominators.
+
+(b) For $0\ne N\subseteq L$, $\rk_\rho N\ge1$ and $\operatorname{slope}_\rho N\le B_L$; the set defining $\mumax^\rho(L)$ contains $\operatorname{slope}_\rho L$, so $\mumax^\rho(L)\in\R$ and $\operatorname{slope}_\rho L\le\mumax^\rho(L)$. The first equivalence follows from the definition (for $N=0$ both sides of $\deg_\rho N\le\theta\rk_\rho N$ vanish). For $S$ saturated, $S\ne L$, $\rk_\rho L-\rk_\rho S\in[1,\rk_\rho L]$ and by \cref{res:P3.S1.R10a}~(d) the quotient slope is $(\deg_\rho L-\deg_\rho S)/(\rk_\rho L-\rk_\rho S)\ge\min(0,\deg_\rho L-B_L)$; the set contains the value for $S=0$, which is $\operatorname{slope}_\rho L$ as $\rho(L)/\!\!/\rho(0)=\rho(L)$; so $\mumin^\rho(L)\in\R$ and $\mumin^\rho(L)\le\operatorname{slope}_\rho L$. If $\theta(\rk_\rho L-\rk_\rho N)\le\deg_\rho L-\deg_\rho N$ for all $N$, dividing for saturated $N\ne L$ gives $\theta\le\mumin^\rho(L)$. Conversely let $\theta\le\mumin^\rho(L)$, $N\subseteq L$, and $N'$ its saturation: $\rk_\rho N'=\rk_\rho N$ and $\deg_\rho N\le\deg_\rho N'$. If $N'=L$, then $\rk_\rho N=\rk_\rho L$ and $\deg_\rho N\le\deg_\rho L$, which is the inequality. Otherwise $\theta(\rk_\rho L-\rk_\rho N')\le\deg_\rho L-\deg_\rho N'\le\deg_\rho L-\deg_\rho N$. Finally, (a) with $S=0$ gives a saturated $N\ne0$ with $\deg_\rho N'\rk_\rho N\le\deg_\rho N\rk_\rho N'$ for all $N'\ne0$, i.e.\ $\operatorname{slope}_\rho N'\le\operatorname{slope}_\rho N$, so $\operatorname{slope}_\rho N=\mumax^\rho(L)$.
+\end{proof}

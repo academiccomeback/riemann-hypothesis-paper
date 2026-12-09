@@ -1,0 +1,168 @@
+% P6_S10_b.tex -- Part VI, Section 10 (chunk 2 of 2): the upper bound for mu_max(M_u) and the slope bounds in the family.
+% Body only. Units P6.S10.R15 and P6.S10.R16 of blueprint/results_part6.jsonl, with the lemmas of their proofs.
+% Repaired after the referee report reviews/P6_S10_b.review.md.
+
+\paragraph{Conventions for the rest of this section.}
+In \cref{res:P6.S10.R15.L1} to \cref{res:P6.S10.R16.L1}, $u$ is a word of a point $\mathsf P$ (\cref{res:P3.S4.R02}) which admits coordinates (\cref{res:P6.S10.R09}). The field $\LL$ is totally complex (\cref{res:P3.S4.R02}~(P3)), so Part~III, Section~1 applies with $\mathbb K=\LL$, $\cO=\OL$; $S_\infty$ is the set of infinite places of $\LL$. The bottom lattice is the good framed lattice $\Mu u=\Lambda_0(u)=(V_0(u),b_0(u),\Xi_0(u),L_0(u))$ (\cref{res:P3.S4.R01d}~(I6), \cref{res:P3.S4.R14}). We write $V=V_0(u)$, so that $V=\LL L_0(u)$, we identify $\Mu u$ with its $\OL$-module $L_0(u)$, and all norms $\abs y_v$, hermitian forms $h_v$ and slopes of $\OL$-submodules of $V$ (\cref{res:P3.S1.R01}) are those of the framed space $(V,b_0(u),\Xi_0(u))$. Of the coordinates we use the non-empty class set $\mathrm{cls}_0$, the $\LL$-linear bijection $F_u$ of $V$ onto the space of all maps $\mathrm{cls}_0\to\Delta_u$, where $\Delta_u=\bigotimes_\tau\Delta(\nu_\tau)_\LL\ne0$ (\cref{res:P6.S10.R09}) is finite-dimensional, and the two conditions in the following form, which is (C7) and (C8) of \cref{res:P6.S10.R09} with $\Delta_{w,c}=\operatorname{act}_\lambda((\gamma_{c,\tau})_\tau)\Delta_{u,w}$ for local bases $\gamma_{c,\tau}$ at $w$, and $H_{v,c}(p,q)=\operatorname{nf}_\lambda(A_{v,c}q,A_{v,c}p)$ with $A_{v,c}p=\operatorname{act}_\lambda((X_{c,\tau,v}^{-1})_\tau)(v(p))$:
+(\textsc{c}1) for every finite place $w$ there are $\OL$-submodules $\Delta_{w,c}\subseteq\Delta_u$ ($c\in\mathrm{cls}_0$) such that $y\in(\Mu u)_{(w)}$ (notation of \cref{res:P3.S1.R17}, transported to $V$ by the basis $b_0(u)$) if and only if $F_u(y)(c)\in\Delta_{w,c}$ for every $c\in\mathrm{cls}_0$ (the finite condition);
+(\textsc{c}2) for every $v\in S_\infty$ and $c$ there is a biadditive $H_{v,c}\colon\Delta_u^2\to\C$, conjugate-linear through $\sigma_v$ in the first and linear through $\sigma_v$ in the second variable, with $h_v(y,y)=\sum_cH_{v,c}(F_u(y)(c),F_u(y)(c))$ for $y\in V$ (the archimedean condition; $H_{v,c}$ is the normalised Fock form in the frames at $v$).
+The index $\tau$ runs over the set $\Pl$ of the $f$ places. Put $\lambda_{\tau,i}=u_{i+1}(\tau)-\frac{k-1}2+i$ ($0\le i<k$), with $(u_1(\tau),\dots,u_k(\tau))$ the first component of the Harish-Chandra parameter of $u$ at $\tau$ (\cref{res:P3.S4.R01}); as $u_i(\tau)-u_{i+1}(\tau)$ is a positive integer and $k$ is even (\cref{res:P2.S4.R01b}), $\lambda_\tau\in\Z^k$ is non-increasing. Let $\nu_\tau=(\lambda_{\tau,i}-\lambda_{\tau,k-1})_i\in\N^k$, $\abs{\nu_\tau}=\sum_i\nu_{\tau,i}$, $s_\tau=\sum_i\lambda_{\tau,i}$. A place is \emph{top} if it is the top place $\tau_1(t)$ of some $t\in\Top$ (\cref{res:P3.S4.R02}~(P1)); as $\tau_1(\gamma)=(1,1,\gamma)$ (\cref{res:P2.S5.R05}), distinct $t$ have distinct top places, so there are exactly $\abs\Top$ top places. $\Tu u$ is the level prime of $u$, so $\log\Tu u>0$, and $\rd_E\ge4$ by \cref{res:P6.S10.R13}.
+
+% ------------------------------------------------------------------ R15.L1
+\begin{lemma}[Orthogonal decomposition of $\Mu u$ over the classes]\label{res:P6.S10.R15.L1}\Origin{F}
+For $c\in\mathrm{cls}_0$ let $\mathrm{pr}_c\colon V\to V$ be the $\LL$-linear map with $F_u(\mathrm{pr}_cy)(c)=F_u(y)(c)$ and $F_u(\mathrm{pr}_cy)(c')=0$ for $c'\ne c$, and $\Mu{u,c}=\mathrm{pr}_c(\Mu u)$. Then \textup{(a)} $\Mu{u,c}\subseteq\Mu u$ and $\Mu u=\sum_c\Mu{u,c}$; \textup{(b)} $h_v(y,y')=0$ for $v\in S_\infty$, $y\in\Mu{u,c}$, $y'\in\Mu{u,c'}$, $c\ne c'$; \textup{(c)} $\rk\Mu{u,c}=\dim_\LL\Delta_u\ge1$; \textup{(d)} $\mumax(\Mu u)=\max_c\mumax(\Mu{u,c})$.
+\end{lemma}
+{\raggedright
+\Lean{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}muMax\_le\_class, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}NC, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}prjC\_mem, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}NC\_orth, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}majorant\_lattice\_eq\_sum, Formalism.\allowbreak{}L2.\allowbreak{}Col.\allowbreak{}hlat\_orth\_sum}
+}
+\begin{proof}
+$\mathrm{pr}_c$ is well defined as $F_u$ is bijective, and $\sum_c\mathrm{pr}_c=\mathrm{id}$. (a) Let $y\in\Mu u$ and $w$ finite. By (\textsc{c}1), $F_u(y)(c)\in\Delta_{w,c}$, and $0\in\Delta_{w,c'}$, so $\mathrm{pr}_cy\in(\Mu u)_{(w)}$. For $A=\Mu u+\OL\,\mathrm{pr}_cy$ and $z\in A_{(w)}$, say $\alpha z=y_1+\gamma\,\mathrm{pr}_cy$ with $\alpha\notin\fp_w$, $y_1\in\Mu u$, $\gamma\in\OL$, there is $\alpha'\notin\fp_w$ with $\alpha'\mathrm{pr}_cy\in\Mu u$, so $\alpha'\alpha z\in\Mu u$. Thus $A_{(w)}=(\Mu u)_{(w)}$ for all $w$, and $A=\Mu u$ by \cref{res:P3.S1.R17}~(a) (transported by $b_0(u)$): $\mathrm{pr}_cy\in\Mu u$. Finally $y=\sum_c\mathrm{pr}_cy$.
+
+(b) $G_v(y,y')=\sum_cH_{v,c}(F_u(y)(c),F_u(y')(c))$ and $h_v$ are both biadditive, conjugate-linear in the first and linear in the second variable, and agree on the diagonal by (\textsc{c}2). For such a form $B$, $q(y)=B(y,y)$, $\alpha\in\LL$ and $\zeta=\sigma_v(\alpha)$, one has $B(y,y')+B(y',y)=q(y+y')-q(y)-q(y')$ and $\zeta B(y,y')+\bar\zeta B(y',y)=q(y+\alpha y')-q(y)-\abs\zeta^2q(y')$; choosing $\zeta\notin\R$ ($\LL$ is totally complex), $(\zeta-\bar\zeta)B(y,y')$ is determined by $q$. So $h_v=G_v$, and for $y\in\Mu{u,c}$, $y'\in\Mu{u,c'}$, $c\ne c'$, every term of $G_v(y,y')$ has a vanishing argument.
+
+(c) $\LL\Mu{u,c}=\mathrm{pr}_c(V)$, which $F_u$ maps onto the maps supported at $c$, a space isomorphic to $\Delta_u$.
+
+(d) The $\Mu{u,c}$ are finitely generated and non-zero, so their realisations are discrete (\cref{res:P3.S1.R16}~(a)); for the realisation $\rho$, $\langle\rho(y),\rho(y')\rangle=\re\sum_vh_v(y,y')$, which vanishes for $y\in\Mu{u,c}$, $y'\in\sum_{c'\ne c}\Mu{u,c'}$ by (b). \Cref{res:P3.S1.R10g}~(b), applied inductively over an enumeration of $\mathrm{cls}_0$, gives $\mumax^\rho(\sum_c\Mu{u,c})=\max_c\mumax^\rho(\Mu{u,c})$; normalise (an increasing affine map) and use (a).
+\end{proof}
+
+% ------------------------------------------------------------------ R15.L2
+\begin{lemma}[Slope inequality into a weighted coordinate lattice]\label{res:P6.S10.R15.L2}\Origin{F}
+Let $\mathbb K$ be a totally complex number field with ring of integers $\cO$, $(V,\beta,X)$ a framed space over $\mathbb K$ and $N\subseteq V$ a finitely generated $\cO$-submodule. Let $\mathfrak M$ be a finite set, $\omega_{\mathfrak m}>0$ ($\mathfrak m\in\mathfrak M$), and give $\mathbb K^{\mathfrak M}$ the standard basis $(e_{\mathfrak m})$ and the frames $\operatorname{diag}(\omega_{\mathfrak m}^{-1/2})$, so that $(\abs z^\omega_v)^2=\sum_{\mathfrak m}\omega_{\mathfrak m}\abs{\sigma_v(z_{\mathfrak m})}^2$. Let $\varphi\colon V\to\mathbb K^{\mathfrak M}$ be $\mathbb K$-linear and injective on $N$ with $\varphi(N)\ne0$, $\mathfrak I$ a non-zero fractional ideal with $\varphi(y)_{\mathfrak m}\in\mathfrak I$ for $y\in N$ and all $\mathfrak m$, $B_v>0$ with $(\abs{\varphi(y)}^\omega_v)^2\le B_v\abs y_v^2$ for all $y\in V$ and $v\in S_\infty$, and $c_\omega>0$ with $c_\omega\le\omega_{\mathfrak m}$ for all $\mathfrak m$. Then
+\[
+\mumax(N)\le-\log c_\omega-\frac{2\log\mathrm N(\mathfrak I)}{[\mathbb K:\Q]}+\frac1{\abs{S_\infty}}\sum_{v\in S_\infty}\log B_v .
+\]
+\end{lemma}
+{\raggedright
+\Lean{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}muMax\_le\_mon, Formalism.\allowbreak{}L2.\allowbreak{}Col.\allowbreak{}max\_slope\_line\_neg\_log, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}slopeLatticeData.\allowbreak{}muMaxDef\_fractional\_le, Formalism.\allowbreak{}L2.\allowbreak{}Geo.\allowbreak{}ExtensionFiltration.\allowbreak{}opNormAt\_le\_of\_points}
+}
+\begin{proof}
+$N\ne0$ and $\mathfrak M\ne\emptyset$. Let $L_0=\sum_{\mathfrak m}\cO e_{\mathfrak m}$. (i) $[e_{\mathfrak m}]_v$ has the single entry $\omega_{\mathfrak m}^{1/2}$, so $\abs{e_{\mathfrak m}}_v^2=\omega_{\mathfrak m}$ and the lines $\cO e_{\mathfrak m}$ are pairwise orthogonal for every $h_v$. By \cref{res:P3.S1.R16}~(d) ($s=1$) and~(e), $\slope(\cO e_{\mathfrak m})=-\abs{S_\infty}^{-1}\log\prod_v\omega_{\mathfrak m}=-\log\omega_{\mathfrak m}\le-\log c_\omega$; every non-zero $Q\subseteq\cO e_{\mathfrak m}$ has rank $1$, so $\slope(Q)\le\slope(\cO e_{\mathfrak m})$ (\cref{res:P3.S1.R05}) and $\mumax(\cO e_{\mathfrak m})\le-\log c_\omega$. (ii) By \cref{res:P3.S1.R10g}~(b), applied inductively, $\mumax(L_0)\le-\log c_\omega$. (iii) $\mathfrak IL_0=\{z:z_{\mathfrak m}\in\mathfrak I\ \forall\mathfrak m\}\supseteq\varphi(N)$ and $\mumax(\mathfrak IL_0)\le\mumax(L_0)-2\log\mathrm N(\mathfrak I)/[\mathbb K:\Q]$ (\cref{res:P3.S1.R04}~(c)). (iv) Let $T_v$ be the matrix with $[\varphi(y)]^\omega_v=T_v[y]_v$ (\cref{res:P3.S1.R16}~(c)). The set $\{[y]_v:y\in V\}=X_v^{-1}\sigma_v(\mathbb K)^\iota$ is dense in $\C^\iota$, $\sigma_v(\mathbb K)$ containing $\Q$ and a non-real number; so $\norm{T_vz}^2\le B_v\norm z^2$ for all $z$ by continuity, $\norm\varphi_v^2\le B_v$, and $\hgt(\varphi)\le\abs{S_\infty}^{-1}\sum_v\log B_v$ ($\varphi\ne0$). (v) \Cref{res:P3.S1.R12}~(b) for $A=N$, $B=\mathfrak IL_0$ and $\varphi$ injective on $N$ gives $\mumax(N)\le\mumax(\mathfrak IL_0)+\hgt(\varphi)$. Combine.
+\end{proof}
+
+% ------------------------------------------------------------------ R15
+\begin{proposition}[Upper bound for $\mumax(\Mu u)$]\label{res:P6.S10.R15}\Origin{F}
+For every point and every word $u$ which admits coordinates, with the constants $c_\nu$ of \cref{res:P5.S2.R10} \textup{(}$c_\nu\ge1$ by \cref{res:P5.S2.R13}\textup{)},
+\begin{align}
+\mumax(\Mu u)&\le\sum_{\tau\in\Pl}\Bigl[\abs{\nu_\tau}\log\bigl(k^4\rd_E^2\bigr)+\log c_{\nu_\tau}-\lambda_{\tau,k-1}\log\Tu u\Bigr]\label{eq:P6S10b-R15a}\\
+&\le\sum_{\tau\in\Pl}\Bigl[4\abs{\nu_\tau}\log\tfrac{k\rd_E}2+k^2\log(\nu_{\tau,0}+k)-\lambda_{\tau,k-1}\log\Tu u\Bigr]\label{eq:P6S10b-R15b}\\
+&\le\sum_{\tau\in\Pl}\Bigl[4\abs{\nu_\tau}\log\tfrac{k\rd_E}2+k^2\log(\nu_{\tau,0}+k)+\abs{\lambda_{\tau,k-1}}\log\Tu u\Bigr].\label{eq:P6S10b-R15c}
+\end{align}
+\end{proposition}
+{\raggedright
+\Lean{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}slope\_inequality\_constant\_four, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}slopeMaxGiven\_free, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}slopeMaxClass\_of\_map, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}slopeMaxGiven\_of\_class, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}monCnu, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}monW\_ge\_cNu, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}log\_monCnu, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}slope\_bound\_of\_max\_slope, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}slope\_max\_open\_four\_of\_hookBound, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}slopeMaxOpen\_of\_hook\_two\_le\_v}
+}
+\begin{proof}
+\emph{Step 1.} By \cref{res:P6.S10.R15.L1}~(d) there is $c$ with $\mumax(\Mu u)=\mumax(\Mu{u,c})$. \emph{Step 2.} The class lattice of $c$ satisfies the index condition of the coordinates, so \cref{res:P6.S10.R13} gives short vectors at $c$ and \cref{res:P6.S10.R14} gives: the finite set $\mathrm{Mon}$ of maps $\mathfrak m\colon\Pl\times\{0,\dots,k-1\}^2\to\N$ with $\sum_a\mathfrak m(\tau,a,l)=\nu_{\tau,l}$, weighted by $\omega_{\mathfrak m}=\mathfrak m!/\prod_\tau\langle\mathrm{hw}_{\nu_\tau},\mathrm{hw}_{\nu_\tau}\rangle$ ($\mathfrak m!=\prod\mathfrak m(\tau,a,l)!$, $\langle\ ,\ \rangle$ the Fock form); an $\LL$-linear $\varphi\colon V\to\LL^{\mathrm{Mon}}$ injective on $\Mu{u,c}$; a non-zero fractional ideal $\mathfrak I$ with $\varphi(\Mu{u,c})\subseteq\mathfrak I^{\mathrm{Mon}}$; and $B_v>0$ with $(\abs{\varphi(y)}^\omega_v)^2\le B_v\abs y_v^2$ on $V$, such that (as $4(\rd_E/2)^2=\rd_E^2$)
+\begin{equation}\label{eq:P6S10b-R14}
+-\frac{2\log\mathrm N(\mathfrak I)}{[\LL:\Q]}+\frac1{\abs{S_\infty}}\sum_v\log B_v\le\sum_\tau\Bigl[\abs{\nu_\tau}\log\bigl(k^3\rd_E^2\bigr)-\lambda_{\tau,k-1}\log\Tu u\Bigr].
+\end{equation}
+As $\Mu{u,c}\ne0$ (\cref{res:P6.S10.R15.L1}~(c)), $\varphi(\Mu{u,c})\ne0$. \emph{Step 3.} By the definition in \cref{res:P5.S2.R10}, $c_\nu=\langle\mathrm{hw}_\nu,\mathrm{hw}_\nu\rangle/\prod_l\nu_l!$; so $\omega_{\mathfrak m}=\mathfrak m!/\prod_\tau(c_{\nu_\tau}\prod_l\nu_{\tau,l}!)$. For each $(\tau,l)$, $\nu_{\tau,l}!/\prod_a\mathfrak m(\tau,a,l)!$ is one of the multinomial coefficients whose sum is $(1+\dots+1)^{\nu_{\tau,l}}=k^{\nu_{\tau,l}}$ ($k$ summands); so $\prod_{\tau,l}\nu_{\tau,l}!\le k^{\sum_\tau\abs{\nu_\tau}}\mathfrak m!$ and
+\[
+\omega_{\mathfrak m}\ge c_\omega:=\Bigl(k^{\sum_\tau\abs{\nu_\tau}}\prod_\tau c_{\nu_\tau}\Bigr)^{-1}>0,
+\]
+with $-\log c_\omega=\sum_\tau(\abs{\nu_\tau}\log k+\log c_{\nu_\tau})$. \emph{Step 4.} \Cref{res:P6.S10.R15.L2} ($\mathbb K=\LL$, $N=\Mu{u,c}$, $\mathfrak M=\mathrm{Mon}$), \eqref{eq:P6S10b-R14} and $\log k+\log(k^3\rd_E^2)=\log(k^4\rd_E^2)$ give \eqref{eq:P6S10b-R15a}. \emph{Step 5.} As $\rd_E\ge4$, $k^4\rd_E^2\le(k\rd_E/2)^4$; as $\nu_\tau\in\N^k$ is non-increasing, $\log c_{\nu_\tau}\le k^2\log(\nu_{\tau,0}+k)$ (\cref{res:P5.S2.R13}, $N=k$). This is \eqref{eq:P6S10b-R15b}, and \eqref{eq:P6S10b-R15c} follows from $\log\Tu u>0$.
+\end{proof}
+
+% ------------------------------------------------------------------ R16.L1
+\begin{lemma}[Bottom slopes under numerical and weight conditions]\label{res:P6.S10.R16.L1}\Origin{F}
+Let $C_n\in\R$, $C_n^+=\max(C_n,1)$ and $C=8C_n^+$. Let size data on $\mathsf P$ be given, with scale variable $x$, let $u$ admit coordinates, and let $\beta,\Lambda,\beta',\Sigma\in\R$ satisfy, with $N_m=k+m(t+1)$:
+(N1) $x\ge\max(2,C_n)$; (N2) $\beta>0$, $\log(x\beta\rd_E/2)\le\Lambda$; (N3) $\beta'\le\beta$; (N4) $\Sigma\ge0$, $\Sigma+mt\le\beta'/x$; (N5) $N_m\Lambda+\log\Tu u\le\beta'$;
+(W1) at every top place $\tau$: $\lambda_{\tau,0}\le2x\beta$, $\beta'\le-\lambda_{\tau,k-1}\le2\beta'$, and $0\le\lambda_{\tau,i}\le\Sigma$ for $0<i<k-1$;
+(W2) at every other place: $0\le\lambda_{\tau,i}\le C_n\Sigma$ for all $i$.
+Then
+\begin{gather}
+\begin{multlined}[t][0.85\displaywidth]
+\slope(\Mu u)\ge-\sum_{\tau\ \mathrm{top}}\frac{\lambda_{\tau,0}}k\log\Tu u-C\abs\Top x\beta\log k\\
+-Cfk(\beta'+\Sigma)\log k-Cf\Sigma\log\Tu u-Cfk^2\Lambda,
+\end{multlined}\label{eq:P6S10b-Z5}\\
+\mumax(\Mu u)\le C\abs\Top x\beta\log\tfrac{k\rd_E}2+Cf(\beta'+\Sigma)\bigl(k\log\tfrac{k\rd_E}2+\log\Tu u\bigr)+Cfk^2\Lambda.\label{eq:P6S10b-Z6}
+\end{gather}
+\end{lemma}
+{\raggedright
+\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}Conclusion5, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}Conclusion6, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}Nums, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}Wts, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}familySlopeLower\_of\_open, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}familySlopeMax\_of\_open, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}ramifiedLattice\_of\_chain\_estimates, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}classMap\_estimate\_of\_partial, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}col\_setup, Formalism.\allowbreak{}HermitianLattices.\allowbreak{}TraceIntegrality.\allowbreak{}zeta\_proposition\_second, Formalism.\allowbreak{}HermitianLattices.\allowbreak{}TraceIntegrality.\allowbreak{}zeta\_proposition\_third}
+}
+\begin{proof}
+Put $\alpha=x\beta$, $\Sigma^+=C_n^+\Sigma$ and $\varkappa=\log(k\rd_E/2)\ge0$. As $m\ge2$, $t\ge1$ (\cref{res:P2.S4.R01b}) and $x\ge2$, (N4) gives $\beta'\ge xmt\ge4$; by (N3), $\alpha\ge\beta\ge\beta'$ and $\alpha\ge x\beta'\ge8$; by (N2) and $\rd_E\ge4$, $\Lambda\ge\log16>2$ and $\log\alpha\le\Lambda$. Then (N5) gives $k\le N_m\le\beta'$, and (N1), (N4) give $\Sigma^+\le x\Sigma\le\beta'$ (as $x\ge C_n^+$ and $\Sigma\ge0$). So $1\le k\le\beta'\le\alpha$ and $\Sigma^+\le\beta'\le\alpha$.
+
+\emph{Top places.} By (W1), $\lambda_{\tau,k-1}<0$ and $\sum_{0<i<k-1}\lambda_{\tau,i}\in[0,k\Sigma^+]$, so $s_\tau\le\lambda_{\tau,0}+k\Sigma^+$ and $\abs{\nu_\tau}=s_\tau-k\lambda_{\tau,k-1}\le2\alpha+k\Sigma^++2k\beta'\le2\alpha+2k(\beta'+\Sigma^+)$. As $0\le\nu_{\tau,0}\le\abs{\nu_\tau}$, $\nu_{\tau,0}+k\le2\alpha+3\alpha^2+\alpha\le4\alpha^2$ and $\log(\nu_{\tau,0}+k)\le\log4+2\Lambda\le3\Lambda$; and $\abs{\lambda_{\tau,k-1}}\le2\beta'$. \emph{Other places.} By (W2) and $C_n\Sigma\le\Sigma^+$, $\lambda_{\tau,i}\in[0,\Sigma^+]$, so $\abs{\nu_\tau}\le s_\tau\le k\Sigma^+$, $\nu_{\tau,0}+k\le2\alpha^2$, $\log(\nu_{\tau,0}+k)\le3\Lambda$ and $\abs{\lambda_{\tau,k-1}}\le\Sigma^+$.
+
+\emph{Lower bound.} \Cref{res:P6.S10.R12} gives $\slope(\Mu u)\ge-\sum_\tau[\frac{s_\tau}k\log\Tu u+\abs{\nu_\tau}\log k+k^2\log(\nu_{\tau,0}+k)]$. With $\frac{s_\tau}k\le\frac{\lambda_{\tau,0}}k+\Sigma^+$ at top places, $\frac{s_\tau}k\le\Sigma^+$ elsewhere, and the bounds above ($\abs\Top$ top places, $f$ places in all),
+\begin{multline*}
+\slope(\Mu u)\ge-\sum_{\tau\ \mathrm{top}}\frac{\lambda_{\tau,0}}k\log\Tu u-2\abs\Top\alpha\log k\\
+-2fk(\beta'+\Sigma^+)\log k-f\Sigma^+\log\Tu u-3fk^2\Lambda;
+\end{multline*}
+as $\Sigma^+=C_n^+\Sigma$ and $\beta'+\Sigma^+\le C_n^+(\beta'+\Sigma)$, every coefficient is at most $C$ and every term is non-negative, whence \eqref{eq:P6S10b-Z5}. \emph{Upper bound.} In \eqref{eq:P6S10b-R15c} the place $\tau$ contributes $4\abs{\nu_\tau}\varkappa+k^2\log(\nu_{\tau,0}+k)+\abs{\lambda_{\tau,k-1}}\log\Tu u$, which is at most $[\tau\ \mathrm{top}]\,8\alpha\varkappa+8k(\beta'+\Sigma^+)\varkappa+3k^2\Lambda+2(\beta'+\Sigma^+)\log\Tu u$. Summing over $\tau$ and using $\beta'+\Sigma^+\le C_n^+(\beta'+\Sigma)$ gives \eqref{eq:P6S10b-Z6}.
+\end{proof}
+
+% ------------------------------------------------------------------ R16.L2
+\begin{lemma}[The numerical and weight conditions in a family]\label{res:P6.S10.R16.L2}\Origin{F}
+Let $\Fam$ be a family of parameter $\eps$ (\cref{res:P3.S4.R09}), and let $C_T\in\R$ and $x_T$ be such that $\log\Tu u\le C_T\,m\,\Lx$ at every point $\mathsf P_{x,i}$ with $x\ge x_T$, $x>\xF$, $i\in I(x)$, and for every word $u$ of $\mathsf P_{x,i}$. Then for all $C_n\ge3$ and $c_L\ge3$ there is $x_1>\xF$ such that for all $x\ge x_1$, $i\in I(x)$ and words $u$ of $\mathsf P_{x,i}$ the conditions \textup{(N1)} to \textup{(N5)}, \textup{(W1)}, \textup{(W2)} of \cref{res:P6.S10.R16.L1} hold for the size data of $\mathsf P_{x,i}$, with these $C_n$ and $(\beta,\Lambda,\beta',\Sigma)=(b,c_L\Lx,b',S_c)$.
+\end{lemma}
+{\raggedright
+\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}nums\_wts\_of\_fam, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}nums\_of\_params, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}wts\_of\_params, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}size\_bounds\_of\_scale, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}lam\_off, Formalism.\allowbreak{}MainNotions.\allowbreak{}J.\allowbreak{}numsL\_wtsL\_fam, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}nums\_wts\_of\_tuSize}
+}
+\begin{proof}
+Choose $x_1\ge\max(x_T,32,\xF+1)$ such that $\log x\le x^{\eps/3}$, $x\ge C_n$ and $(c_L+\max(C_T,0))\,x^{\eps}\le x$ for all $x\ge x_1$ (possible as $\eps<\frac1{52}$). Let $x\ge x_1$, $i\in I(x)$, and let $\mathsf L$ be the size data of $\mathsf P=\mathsf P_{x,i}$. As in the proof of \cref{res:P3.S4.R21b}: the scale of $\mathsf P$ is $(x,\eps,J)$ (\cref{res:P3.S4.R09}~(F2)), $\mathsf P$ carries a parameter record and satisfies the size conditions (F9), and $x\ge4$, $x\le\Xfl$ and $n\ge3$; so \cref{res:P3.S4.R21b.L1} applies to $(\mathsf P,\mathsf L)$. Its numbering of weights is ours shifted by one: by \cref{res:P3.S4.R01d}~(I4), $\lambda^u_0(\tau)_c=u^u_c(\tau)-\frac{k+1-2c}2$, which for $c=i+1$ is $\lambda_{\tau,i}$. Write $L=\Lx$.
+
+(N1) $x\ge32$ and $x\ge C_n$. (N2) $b=e^{L}>0$. By (Z7) and (Z6) of \cref{res:P3.S4.R05}, and since $q,d,Q_S,t\ge1$,
+\[
+\tfrac12\rd_E\le\rd_E\le\tfrac12Q_S\sqrt{qd}\le Q_Sqd=N_E\le N_E^{36}t^{150}\le\sqrt b\le b,
+\]
+so $\log(xb\rd_E/2)\le\log x+2L\le3L\le c_LL$, using $\log x\le x^{\eps/3}\le L$. (N3) $b'\le b$ is \cref{res:P3.S4.R21b.L1}~(a). (N4) $S_c>0$ (\cref{res:P3.S4.R03}~(S16)), and $S_c+mt\le S_c+\eta+mt\le b'/x$ by \cref{res:P3.S4.R21b.L1}~(a), as $\eta>0$. (N5) $\log\Tu u\le C_TmL\le\max(C_T,0)N_mL$ because $m\le N_m$, and $N_m\le N_mm^{12}\le w_\flat\le b'/x$ by \cref{res:P3.S4.R21b.L1}~(a); hence $N_mc_LL+\log\Tu u\le(c_L+\max(C_T,0))L\,N_m\le xN_m\le b'$. (W1) At a top place, \cref{res:P3.S4.R21b.L1}~(W1) gives $\lambda_{\tau,0}\le2xb$, $b'\le-\lambda_{\tau,k-1}\le\frac54b'\le2b'$ and $0\le\lambda_{\tau,i}\le S_c$ for $0<i<k-1$. (W2) At any other place, \cref{res:P3.S4.R21b.L1}~(W2) gives $0\le\lambda_{\tau,i}\le3S_c\le C_nS_c$.
+\end{proof}
+
+\begin{remark}\label{res:P6.S10.R16.L2.rem}
+The first formal statement has a different form. Under the additional hypothesis $\abs{\ell_d}\le x^{\eps}$ for large $x$ (which holds at every family, by (Z7)), it provides a threshold $C_n^0=\max(3,C_T,C_{YL}+1)$, $C_{YL}$ the constant of the parameter records of the family (\cref{res:P3.S4.R09}~(F9)), such that for every $C_n\ge C_n^0$ and every $c_L\ge3$ the conditions hold eventually; its predicates contain further clauses (among them $\log g_i\le C_nc_L\Lx$ and $\abs{\ell_d}\le C_nc_L\Lx$). So the formal statement is not a stronger form of the lemma above: it gives more clauses, but only for $C_n\ge C_n^0$ and under the hypothesis on $\ell_d$. Only the clauses used by \cref{res:P6.S10.R16.L1} are stated here, and the proof above gives them for every $C_n\ge3$ without that hypothesis: the weight clauses hold for every $C_n\ge3$ (as in the formalization, where the weight predicate is proved for every $C_n\ge3$; at the places which are not top they come from the parameter record, through \cref{res:P3.S4.R21b.L1}~(W2): (Q5) and (S18)), and $C_n$ enters (N1) to (N5) only through $x\ge C_n$.
+\end{remark}
+
+% ------------------------------------------------------------------ R16
+\begin{theorem}[Slope bounds for $\Mu u$ in the family]\label{res:P6.S10.R16}\Origin{F}
+Let $\Fam$ be a family of parameter $\eps$ (\cref{res:P3.S4.R09}) with points $\mathsf P_{x,i}$ and size data with $\Lx$, $b$, $a=xb$, $b'=a/\Xfl$, $S_c$ and top weights $a_t$ (\cref{res:P3.S4.R03}); put $\mathrm{La}=\log(a\,\rd_E)$. Assume
+\textup{(H)}: there are $C_n\in\R$, $c_L\ge1$ and $x_1>\xF$ such that for all $x\ge x_1$, $i\in I(x)$ and words $u$ of $\mathsf P_{x,i}$, $u$ admits coordinates and (N1) to (N5), (W1), (W2) of \cref{res:P6.S10.R16.L1} hold for $(\beta,\Lambda,\beta',\Sigma)=(b,c_L\Lx,b',S_c)$.
+Then:
+
+\textup{(a)} with $C=8\max(C_n,1)c_L$, for all $x\ge x_1$, $i\in I(x)$ and words $u$ of $\mathsf P_{x,i}$:
+\begin{gather*}
+\begin{multlined}[0.85\displaywidth]
+\slope(\Mu u)\ge-\sum_{t\in\Top}\frac{a_t}k\log\Tu u-C\abs\Top a\log k\\
+-Cfk(b'+S_c)\log k-CfS_c\log\Tu u-Cfk^2\Lx,
+\end{multlined}\\
+\mumax(\Mu u)\le C\abs\Top a\log\tfrac{k\rd_E}2+Cf(b'+S_c)\bigl(k\log\tfrac{k\rd_E}2+\log\Tu u\bigr)+Cfk^2\Lx;
+\end{gather*}
+
+\textup{(b)} if moreover there is $C_T\ge0$ with $\log\Tu u\le C_T\,m\,\Lx$ for all $x\ge x_1$, $i\in I(x)$ and words $u$ of $\mathsf P_{x,i}$, then there are $C'\ge0$ and $x_0$ such that for all $x\ge x_0$, $i\in I(x)$ and words $u$ of $\mathsf P_{x,i}$:
+\[
+-C'\abs\Top\,a\,\mathrm{La}\,(1+m/k)\le\slope(\Mu u),\qquad\mumax(\Mu u)\le C'\abs\Top\,a\,\mathrm{La};
+\]
+
+\textup{(c)} under the hypotheses of \textup{(b)} there is $x_0'$ such that for all $x\ge x_0'$, $i\in I(x)$ and words $u$ of $\mathsf P_{x,i}$
+\[
+\mumax(\Mu u)\le x^{6}b\le x^{E}b,\qquad E=4\max(C_t,5)+13,
+\]
+where $C_t$ is the constant of $\Fam$ of \cref{res:P3.S4.R09}~(F6) \textup{(}the number $C_t$ of the size data, \cref{res:P3.S4.R03}~(S20)\textup{)};
+
+\textup{(d)} if there are $C_T\in\R$ and $x_T$ such that for all $x\ge x_T$ with $x>\xF$, all $i\in I(x)$ and all words $u$ of $\mathsf P_{x,i}$, the word $u$ admits coordinates and $\log\Tu u\le C_T\,m\,\Lx$, then \textup{(H)} holds with $C_n=3$ and $c_L=3$; consequently \textup{(a)} holds with $C=72$, and \textup{(b)}, \textup{(c)} hold \textup{(}with $\max(C_T,0)$ in place of $C_T$ in \textup{(b))}.
+\end{theorem}
+{\raggedright
+\Lean{Formalism.\allowbreak{}L2.\allowbreak{}DIV.\allowbreak{}SlopeMaxB.\allowbreak{}slopes\_of\_values, Formalism.\allowbreak{}L2.\allowbreak{}DIV.\allowbreak{}SlopeMaxB.\allowbreak{}boundB\_of\_values, Formalism.\allowbreak{}MainNotions.\allowbreak{}J.\allowbreak{}slopes\_family\_of\_column\_values, Formalism.\allowbreak{}MainNotions.\allowbreak{}J.\allowbreak{}family\_orderBound\_of\_fifth\_sixth, Formalism.\allowbreak{}MainNotions.\allowbreak{}J.\allowbreak{}orderBound\_of\_fifth\_sixth, Formalism.\allowbreak{}MainNotions.\allowbreak{}LocalQuadraticParts.\allowbreak{}SlopesFamily, Formalism.\allowbreak{}MainNotions.\allowbreak{}LocalQuadraticParts.\allowbreak{}FrobeniusExpansionCongruence, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}slopesMF\_of\_count\_fam, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}JSL.\allowbreak{}slopesM\_at\_of, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}JSL.\allowbreak{}jnt\_sizes\_slopes, Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}SlopesMF, Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}SlopesM\_at, Formalism.\allowbreak{}L2.\allowbreak{}DIV.\allowbreak{}SlopeMaxB.\allowbreak{}boundB\_of\_slopes, Formalism.\allowbreak{}L2.\allowbreak{}DIV.\allowbreak{}SlopeMaxB.\allowbreak{}BoundB, Formalism.\allowbreak{}L2.\allowbreak{}DIV.\allowbreak{}SlopeMaxB.\allowbreak{}EbMu}
+}
+\begin{proof}
+(a) For $x>\xF$ the scale variable of $\mathsf P_{x,i}$ is $x$ (\cref{res:P3.S4.R09}~(F2)), so \cref{res:P6.S10.R16.L1} applies with $x\beta=a$, $\Lambda=c_L\Lx$. The top place $\tau$ of $t\in\Top$ has $\lambda_{\tau,0}=u_1(\tau)-\frac{k-1}2=a_t$ (\cref{res:P3.S4.R03}~(S3); $u_1$ does not depend on the word, \cref{res:P3.S4.R01}~(c)), so the first sum is $\sum_{t\in\Top}\frac{a_t}k\log\Tu u$. The last terms are $8C_n^+c_Lfk^2\Lx$, and all other terms are products of non-negative numbers, so $8C_n^+$ may be replaced by $8C_n^+c_L\ge8C_n^+$.
+
+(b) For $x>\xF$ the size conditions of \cref{res:P3.S4.R05}~(a) hold at $\mathsf P_{x,i}$ (\cref{res:P3.S4.R09}~(F9)). As $\eps<\frac1{52}$, (Z1) and (Z3) give $n\le x^3$, $k\le x^5$; (Z8) gives $\abs\Top\ge1$; (Z17) gives $kS_c\le w_\flat(n)=b'/(xn)$ (\cref{res:P2.S4.R01a}), so $S_c\le b'$. Choose $x_0\ge x_1$ with $x^{14}\le\exp(x^{\eps/3})=\Xfl$ for $x\ge x_0$. Then, with $f=2n$, $x\ge2$, $\Xfl b'=a$ and $\Xfl\le b\le a$,
+\[
+fk(b'+S_c)\le4nkb'\le x^{14}b'\le\abs\Top a,\qquad fk^2\le2x^{13}\le\Xfl\le\abs\Top a,
+\]
+hence $fS_c\le\abs\Top a/k$. Moreover $m\le k$ (\cref{res:P2.S4.R01b}), and $\mathrm{La}=\log x+\Lx+\log\rd_E$ with non-negative terms; so $\Lx\le\mathrm{La}$, $\log k\le5\,\mathrm{La}$, $\log\frac{k\rd_E}2\le5\,\mathrm{La}$, $\log\Tu u\le C_Tm\,\mathrm{La}$, and $a_t\le2a$ by (W1). Insert these in (a). Lower bound: the five subtracted terms are at most $2C_T\abs\Top a\mathrm{La}\frac mk$, $5C\abs\Top a\mathrm{La}$, $5C\abs\Top a\mathrm{La}$, $CC_T\abs\Top a\mathrm{La}\frac mk$ and $C\abs\Top a\mathrm{La}$. Upper bound: $C\abs\Top a\log\frac{k\rd_E}2\le5C\abs\Top a\mathrm{La}$, $Cfk(b'+S_c)\log\frac{k\rd_E}2\le5C\abs\Top a\mathrm{La}$, $Cf(b'+S_c)\log\Tu u\le CC_Tfk(b'+S_c)\mathrm{La}\le CC_T\abs\Top a\mathrm{La}$ and $Cfk^2\Lx\le C\abs\Top a\mathrm{La}$. Both bounds hold with $C'=11C+2C_T+CC_T$.
+
+(c) Let $x_0'\ge x_0$ be such that $\log2+5\log x+2x^{1/4}\le x$ and $C'\le x$ for all $x\ge x_0'$, and let $x\ge x_0'$. As $\Top\subseteq A$ (\cref{res:P3.S4.R02}~(P1)), $\abs\Top\le n\le x^3$. By (Z7), $1\le\rd_E\le\frac12Q_S\sqrt{qd}$ and $\log q,\log d\le x^{\eps/5+\eps/100}\le x^{1/4}$; by \cref{res:P3.S4.R03}~(S13), $Q_S\le4nx^{\eps/100}\le4x^4$. Hence $\log\rd_E\le\log(2x^4)+x^{1/4}$, and with $\log x\ge0$, $\Lx=x^\eps\le x^{1/4}$ we get $0\le\mathrm{La}\le\log2+5\log x+2x^{1/4}\le x$. By (b), $\mumax(\Mu u)\le C'\abs\Top a\,\mathrm{La}\le C'x^3\cdot xb\cdot x\le x^6b$, and $x^6b\le x^Eb$ as $E\ge33$ and $x\ge1$.
+
+(d) By \cref{res:P6.S10.R16.L2} with $C_n=c_L=3$ there is $x_1>\xF$ such that (N1) to (N5), (W1), (W2) hold for $(b,3\Lx,b',S_c)$ at all $\mathsf P_{x,i}$ with $x\ge x_1$; enlarging $x_1$ to $\max(x_1,x_T)$, every word of these points also admits coordinates. This is (H) with $C_n=3$, $c_L=3$, and (a) gives $C=8\cdot3\cdot3=72$. The hypothesis of (b) holds with $\max(C_T,0)\ge0$ in place of $C_T$, since $m\Lx\ge0$; so (b) and (c) apply.
+\end{proof}
+
+\begin{remark}[The hypotheses of the formalization]\label{rem:P6S10b-ledger}
+The first Lean root of \cref{res:P6.S10.R16} states (a), and its second root states (c), under the hypotheses that eventually $b^{m/2}\le\Tu u$, $\log\Tu u\le C_{Tu}m\Lx$ and every word admits coordinates; by (d) the second of these hypotheses and the coordinates suffice. The formalization states the shape (b) under the counting clause of the level primes (\cref{res:P6.S10.R08}~(iii)), the bound $\abs{\ell_d}\le x^\eps$ and the existence of coordinates; the counting clause contains the bound $\log\Tu u\le Cm\Lx$, so this shape is again (d) with (b), and the bound for $\ell_d$ is not needed. This is the form in which Step~8 of the proof of \cref{res:P14.S7.R02} applies the theorem. In all cases the passage to (H) is \cref{res:P6.S10.R16.L2}.
+\end{remark}
+{\raggedright
+\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}nums\_wts\_of\_tuSize, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}nums\_wts\_of\_fam, Formalism.\allowbreak{}MainNotions.\allowbreak{}J.\allowbreak{}numsL\_wtsL\_fam, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}numsL\_of\_fam, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}nums\_of\_params, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}wts\_of\_params, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}lam\_off}
+}

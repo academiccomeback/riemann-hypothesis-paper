@@ -1,0 +1,360 @@
+% Part II, Section 3 (first half): Auxiliary prime pairs on windows.
+% Units P2.S3.R01 to P2.S3.R07 of blueprint/results_part2.jsonl, in file order (chunk P2_S3_a).
+\section{Auxiliary prime pairs on windows}
+
+The hosts of Part II contain two auxiliary primes $q\equiv3\ (8)$ and $d\equiv7\ (16)$ (see the table of principal symbols, \cref{res:P0.S2.R06}). This section produces them: a pair $(q,d)$ of primes of prescribed sizes, admissible on a window of scales, such that the twists by $(\frac{\cdot}{q})$ and $(\frac{\cdot}{d})$ of a given finite set of characters have no zero in a box near $\re s=1$, a small logarithmic derivative at $1$ and small normalised sums. The present results are the definition of admissible pairs and the analytic tools: an estimate for prime sums of Jacobi symbols with at most one exceptional modulus (\cref{res:P2.S3.R03}), a mean-square bound for twisted von Mangoldt sums over prime moduli (\cref{res:P2.S3.R04}), a maximal inequality that bounds the share of bad moduli (\cref{res:P2.S3.R05}), and the consequences of a zero-free box for $\LdL{\chi}$ and $\gch{\chi}$ (\cref{res:P2.S3.R06,res:P2.S3.R07}). They are combined in the selection stage \cref{res:P2.S3.R08} and in the existence of good pairs \cref{res:P2.S3.R09}, which feed the host supply (Theorem C, \cref{res:P2.S5.R09}).
+
+\emph{Conventions of this section.} Here $n$ is a summation variable over positive integers, $l$ denotes an integer, and $p$ always denotes a prime. For an integer $c$ and an odd integer $v\ge1$, $(\frac cv)$ is the Jacobi symbol (the Legendre symbol if $v$ is prime). It depends only on $c$ modulo $v$, is completely multiplicative in $c$ and in $v$, vanishes exactly when $\gcd(c,v)>1$, and otherwise equals $\pm1$; $(\frac{-1}{v})=(-1)^{(v-1)/2}$, $(\frac2v)=(-1)^{(v^2-1)/8}$, and for odd $c,v\ge1$ the reciprocity law $(\frac cv)=(-1)^{\frac{c-1}2\frac{v-1}2}(\frac vc)$ holds, both sides being $0$ when $\gcd(c,v)>1$ (Ireland--Rosen, \emph{A Classical Introduction to Modern Number Theory}, \S5.2). We write $\vartheta(X)=\sum_{p\le X}\log p$ and $\Psi(X)=\sum_{n\le X}\vM(n)$ (Chebyshev's functions; the letter $\psi$ is kept for characters), $\pi(X;M,v)$ for the number of primes $p\le X$ with $p\equiv v\ (M)$, and $\operatorname{li}X=\int_2^X dv/\log v$ for $X\ge2$. We have $\prod_{p\le l}p\le4^l$ for every integer $l\ge0$, and hence $\vartheta(X)\le X\log4$ for $X\ge0$ (proved in Steps~1 and~2 of the proof of \cref{res:P1.S4.R08}; cf.\ \cref{res:A.1.4}). For a triple $(U,m_0,a_0)$, $P(U,m_0,a_0)=\{q\text{ prime}:\ q\equiv a_0\ (m_0),\ U^{1/2}<q\le U\}$ is the set of \cref{res:P2.S2.R16}.
+
+% ------------------------------------------------------------------ P2.S3.R01
+\begin{definition}[Admissible pairs]\label{res:P2.S3.R01}\Origin{F}
+Let $\eps>0$ and $Y>1$, and put
+\[
+z=z(\eps,Y):=Y^{\eps/5},\qquad z'=z'(\eps,Y):=Y^{\eps/5}(\log Y)^2 .
+\]
+A pair $(q,d)$ of positive integers is \emph{admissible at $(\eps,Y)$} if
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $q$ is prime, $q\equiv3\pmod 8$ and $z/2<\log q\le z$;
+\item $d$ is prime, $d\equiv7\pmod{16}$ and $z'/2<\log d\le z'$;
+\item $q\mid d+1$, and $p\mid d+1$ for every odd prime $p\le z$.
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{UpperTheory.Top.WinPair, QH.Rows, QH.primePairSetFirst, QH.primeSetTwoBounds, Formalism.HermitianLattices.\allowbreak ZeroFreeRegionGL2.\allowbreak oddM}}
+
+% ------------------------------------------------------------------ P2.S3.R02
+\begin{lemma}[Elementary consequences]\label{res:P2.S3.R02}\Origin{F}
+For a real number $y$ and an integer $c\ge1$ put $m_0(y,c):=16\,c\prod_{3\le p\le y}p$ (the product is empty if $y<3$). For real numbers $y,y'$ and an odd prime $q$ put
+\[
+P_2(y,y';q):=\Big\{d\ \text{prime}:\ d\equiv7\ (16),\ \ q\!\!\prod_{3\le p\le y}\!\!p\ \Big|\ d+1,\ \ e^{y'/2}<d\le e^{y'}\Big\}.
+\]
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Let $(q,d)$ be admissible at $(\eps,Y)$ (\cref{res:P2.S3.R01}). Then: \textup{(i)} $q$ and $d$ are primes, $q\equiv3\ (8)$, $d\equiv7\ (16)$ and $(\frac{-d}{q})=1$; \textup{(ii)} $(\frac{-d}{p})=1$ for every odd prime $p\le z$; \textup{(iii)} for every odd integer $v\ge1$, $(\frac{-q}{v})=(\frac vq)$ and $(\frac{-d}{v})=(\frac vd)$; \textup{(iv)} if $z\ge4$, then $q\ne3$.
+\item Let $y,y'\in\R$ and let $q$ be an odd prime. There is an integer $a_0$ prime to $m_0(y,q)$, depending only on $m_0(y,q)$, such that $P_2(y,y';q)=P\big(e^{y'},m_0(y,q),a_0\big)$.
+\item For every real $y\ge0$ and every integer $c\ge1$: $\log m_0(y,c)\le\log16+\log c+y\log4$.
+\item Let $y>0$, $y'\ge2y$, $q\in P(e^{y},8,3)$ and $d\in P_2(y,y';q)$. Then $q$ and $d$ are primes, $q\equiv3\ (8)$, $y/2<\log q\le y$, $d\equiv7\ (16)$, $y'/2<\log d\le y'$, $q<d$, and every odd prime $p$ with $p\le y$ or $p=q$ divides $d+1$. In particular, if $\eps>0$, $Y>1$, $(\log Y)^2\ge2$ and, with $z=z(\eps,Y)$ and $z'=z'(\eps,Y)$ as in \cref{res:P2.S3.R01}, $q\in P(e^{z},8,3)$ and $d\in P_2(z,z';q)$, then $(q,d)$ is admissible at $(\eps,Y)$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{UpperTheory.Top.pairHyp, QH.exists\_coprime\_\allowbreak primePairSetSecond\_eq\_PPset, QH.log\_oddM, QH.rows\_of\_mem}}
+\begin{proof}
+(a) Part (i) except the last assertion is the definition. Since $q\mid d+1$ we have $-d\equiv1\pmod q$, hence $(\frac{-d}q)=(\frac1q)=1$; the same argument with $p\mid d+1$ gives (ii). For (iii) let $q_*\in\{q,d\}$; then $q_*\equiv3\pmod 4$, so $\frac{q_*-1}2$ is odd and reciprocity gives $(\frac{q_*}{v})=(-1)^{\frac{v-1}2}(\frac v{q_*})=(\frac{-1}v)(\frac v{q_*})$ for every odd $v\ge1$. Hence $(\frac{-q_*}v)=(\frac{-1}v)(\frac{q_*}v)=(\frac{-1}v)^2(\frac v{q_*})=(\frac v{q_*})$, both sides being $0$ if $q_*\mid v$. For (iv): if $q=3$, then $z/2<\log3<2$, so $z<4$.
+
+(b) Put $M:=q\prod_{3\le p\le y}p$, so that $m_0(y,q)=16M$; $M$ is odd. As $\gcd(16,M)=1$, the Chinese remainder theorem gives a unique integer $a_0\in\{0,\dots,16M-1\}$ with $a_0\equiv7\ (16)$ and $a_0\equiv-1\ (M)$, and then for every integer $d$: [$d\equiv7\ (16)$ and $M\mid d+1$] $\iff$ $d\equiv a_0\ (16M)$. The integer $a_0$ is odd, and $\gcd(a_0,M)$ divides $\gcd(a_0,a_0+1)=1$; so $a_0$ is prime to $16M$, and since $M=m_0(y,q)/16$, it depends only on $m_0(y,q)$. Both $P_2(y,y';q)$ and $P(e^{y'},16M,a_0)$ consist of the primes $d$ with $(e^{y'})^{1/2}=e^{y'/2}<d\le e^{y'}$ satisfying the two equivalent conditions above; hence they are equal.
+
+(c) Every factor of $\prod_{3\le p\le y}p$ is a prime $p\le\floor y$, so the product is at most $\prod_{p\le\floor y}p\le4^{\floor y}\le4^{y}$ (for $\floor y=0$ the product is empty). Taking logarithms in $m_0(y,c)=16\,c\prod_{3\le p\le y}p$ gives the claim.
+
+(d) By definition $q\in P(e^y,8,3)$ means that $q$ is prime, $q\equiv3\ (8)$ and $e^{y/2}<q\le e^{y}$, that is $y/2<\log q\le y$; and $d\in P_2(y,y';q)$ means that $d$ is prime, $d\equiv7\ (16)$, $y'/2<\log d\le y'$ and $q\prod_{3\le p\le y}p$ divides $d+1$. Every odd prime $p\le y$ divides the product, and $q$ divides $d+1$. Finally $q\le e^{y}\le e^{y'/2}<d$ because $y'\ge2y$. For the last sentence take $y=z>0$ and $y'=z'=z(\log Y)^2\ge2z$: the conclusion contains (i) and (ii) of \cref{res:P2.S3.R01}, and (iii) is the divisibility for $p=q$ (an odd prime, as $q\equiv3\ (8)$) and for the odd primes $p\le z$.
+\end{proof}
+
+% ------------------------------------------------------------------ P2.S3.R03
+\begin{lemma}[Prime sums of Jacobi symbols with one exceptional modulus]\label{res:P2.S3.R03}\Origin{F}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Let $\eps,A,B>0$. There is $Y_0=Y_0(\eps,A,B)$ \textup{(}given in \eqref{eq:R03-Y0}\textup{)} such that for every $Y\ge Y_0$ and every triple $(U,m_0,a_0)$ admitted at $(\eps,Y)$ \textup{(}\cref{res:P2.S2.R16}\textup{)}, with $P=P(U,m_0,a_0)$, there is an integer $n^*\ge0$ such that
+\[
+\Big|\sum_{q\in P}\Big(\frac qs\Big)\Big|\le Y^{-B}\abs P
+\]
+for every odd squarefree integer $s$ with $1<s\le Y^A$, $\gcd(s,m_0)=1$ and $s\ne n^*$.
+\item For integers $m_0\ge1$ and $M\ge1$ let $s_{m_0}(M)$ be the product of the primes $p$ that divide $M$ to an odd power and do not divide $m_0$. Then $s_{m_0}(M)$ is squarefree, divides $M$, is prime to $m_0$, and is odd if $m_0$ is even. If $8\mid m_0$ and $\gcd(a_0,m_0)=1$, there is $\epsilon_0\in\{1,-1\}$ such that $(\frac Mq)=\epsilon_0\,(\frac{q}{s_{m_0}(M)})$ for every prime $q\equiv a_0\ (m_0)$ with $q>M$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{QH.twistK, Formalism.HermitianLattices.Ext.\allowbreak LogarithmicIntegralBounds.\allowbreak twist\_one, Formalism.HermitianLattices.Ext.\allowbreak LogarithmicIntegralBounds.\allowbreak twist\_decomp, Formalism.HermitianLattices.Ext.\allowbreak LogarithmicIntegralBounds.\allowbreak jacobi\_class, Formalism.HermitianLattices.Ext.\allowbreak LogarithmicIntegralBounds.\allowbreak jacobi\_separate, Formalism.HermitianLattices.Ext.\allowbreak LogarithmicIntegralBounds.\allowbreak liX\_pow\_le, Formalism.HermitianLattices.Ext.\allowbreak LogarithmicIntegralBounds.\allowbreak page\_across, QH.final\_ineqK}}
+\begin{proof}
+\emph{(b)} The first sentence is immediate from the definition (a prime dividing $s_{m_0}(M)$ does not divide $m_0$, so it is not $2$ if $m_0$ is even). Let $8\mid m_0$, $\gcd(a_0,m_0)=1$, and let $q\equiv a_0\ (m_0)$ be a prime with $q>M$. Then $q$ is odd ($a_0$ is odd) and $q\ne p$ for every $p\mid M$, so all symbols below are $\pm1$. Writing $M=\prod_{p\mid M}p^{v_p}$,
+\begin{multline*}
+F(q):=\Big(\frac Mq\Big)\Big(\frac{q}{s_{m_0}(M)}\Big)=\prod_{\substack{p\mid M\\ p\mid m_0}}\Big(\frac pq\Big)^{v_p}\prod_{\substack{p\mid M,\ p\nmid m_0\\ v_p\ \mathrm{even}}}\Big(\frac pq\Big)^{v_p}\\
+\times\prod_{\substack{p\mid M,\ p\nmid m_0\\ v_p\ \mathrm{odd}}}\Big(\frac pq\Big)^{v_p-1}\Big(\frac pq\Big)\Big(\frac qp\Big).
+\end{multline*}
+The factors of the second product and the powers $(\frac pq)^{v_p-1}$ are $1$. If $p\nmid m_0$ then $p$ is odd and $(\frac pq)(\frac qp)=(-1)^{\frac{p-1}2\frac{q-1}2}$ depends only on $q$ modulo $4$. If $p\mid m_0$: for $p=2$, $(\frac2q)$ depends only on $q$ modulo $8$; for odd $p$, $(\frac pq)=(-1)^{\frac{p-1}2\frac{q-1}2}(\frac qp)$ depends only on $q$ modulo $4$ and modulo $p$. As $8\mid m_0$, every factor, hence $F(q)\in\{\pm1\}$, depends only on $q$ modulo $m_0$, so $F$ is constant on the primes in question. Let $\epsilon_0$ be this constant ($\epsilon_0:=1$ if there is no such prime). Since $(\frac q{s_{m_0}(M)})^2=1$, $(\frac Mq)=F(q)(\frac q{s_{m_0}(M)})=\epsilon_0(\frac q{s_{m_0}(M)})$.
+
+\emph{(a), constants.} Let $c_3>0$, $A_0$, $C_0$ be the constants of \cref{res:P2.S2.R15}, let $c_0>0$ be the constant of the Landau--Page statement across moduli in \cref{res:P2.S2.R01} (for $Z\ge3$, real non-principal characters $\chi_i$ modulo $M_i\le Z$ and zeros $L(\beta_i,\chi_i)=0$ with $1-c_0/\log Z<\beta_i<1$, $i=1,2$, one has $\chi_1(l)=\chi_2(l)$ for every integer $l$ prime to $M_1M_2$), and let $Y_{16}(\eps)$ be the threshold of \cref{res:P2.S2.R16}. Put $K_*:=\frac A4+\frac{(B+1)^2}{c_3}+5(B+1)$, $Q_A:=32(\abs{A_0}+1)$,
+\begin{multline*}
+L_0:=\max\Big\{2,\ \tfrac{8}{c_0}\big(\tfrac\eps5+2+B+\log128\big),\ \tfrac8{c_3}\big(B+\log Q_A\big),\\
+\log Q_A,\ 8\abs{C_0}\big(\log(6+A)+\tfrac\eps5+1\big)\Big\},
+\end{multline*}
+let $Y_2$ be such that $K_*(\log Y)^3\le Y^{\eps/6}$ for all $Y\ge Y_2$ (it exists since $(\log Y)^3=o(Y^{\eps/6})$), and
+\begin{equation}\label{eq:R03-Y0}
+Y_0(\eps,A,B):=\max\{Y_{16}(\eps),\ Y_2,\ e^{L_0}\}.
+\end{equation}
+Fix $Y\ge Y_0$ and $(U,m_0,a_0)$ admitted at $(\eps,Y)$; thus $m_0\ge8$, $8\mid m_0$, $\gcd(a_0,m_0)=1$, $\frac14(\log Y)^2\log m_0\le\log U$ and $Y^{\eps/6}\le\log U\le Y^{\eps/5}(\log Y)^2$ (in particular $U>1$). Write $L_Y:=\log Y\ge L_0\ge2$, $L_U:=\log U$, $\eta:=Y^{-B}=e^{-BL_Y}\in(0,1]$ and $Z:=m_0Y^A$, so that $\log Z=\log m_0+AL_Y$ and $Z\ge8$.
+
+\emph{Step 1: numerical inequalities.} (1.1) $L_U\ge Y^{\eps/6}\ge K_*L_Y^3$; in particular $L_U\ge5\cdot8=40$ and $U\ge4$. (1.2) $\log m_0\le4e^{\eps L_Y/5}$, from $\frac14L_Y^2\log m_0\le L_U\le e^{\eps L_Y/5}L_Y^2$. (1.3) $\log L_U\le\frac\eps5L_Y+2\log L_Y\le(\frac\eps5+2)L_Y$. (1.4) $L_Y^2\log Z\le8L_U$, since $L_Y^2\log m_0\le4L_U$ and $AL_Y^3\le4L_U$ by (1.1). Now let $M$ be an integer with $8\le M\le Z$, so that $2\le\log M\le\log Z$. Then:
+
+(N1) $C_0\log M\log(\log M+2)\le L_U$. Indeed, put $\Theta:=e^{(\eps/5+1)L_Y}$, so $\Theta\ge\max(e^{\eps L_Y/5},L_Y,1)$. By (1.2), $\log M+2\le4e^{\eps L_Y/5}+AL_Y+2\le(6+A)\Theta$, hence $0\le\log(\log M+2)\le\log(6+A)+(\frac\eps5+1)L_Y\le(\log(6+A)+\frac\eps5+1)L_Y$, and by the last entry of $L_0$, $\abs{C_0}\log(\log M+2)\le L_Y^2/8$. So $C_0\log M\log(\log M+2)\le L_Y^2\log Z/8\le L_U$ by (1.4).
+
+(N2) $16L_U\,e^{-c_0L_U/\log Z}\le\eta/8$. By (1.4) and the second entry of $L_0$, we have $c_0L_U/\log Z\ge c_0L_Y^2/8\ge(\frac\eps5+2+B)L_Y+\log128$, and by (1.3), $L_U\le e^{(\eps/5+2)L_Y}$. Hence $16L_U\,e^{-c_0L_U/\log Z}\le16e^{-BL_Y-\log128}=\eta/8$.
+
+(N3) $2\abs{A_0}\big(e^{-c_3L_U/\log M}+e^{-\sqrt{c_3L_U}}\big)\le\eta/8$. For $\tau\ge BL_Y+\log Q_A$ we have $2\abs{A_0}e^{-\tau}\le\frac{Q_A}{16}\,e^{-BL_Y}Q_A^{-1}=\eta/16$. Both exponents qualify: $c_3L_U/\log M\ge c_3L_Y^2/8\ge(B+\log Q_A)L_Y\ge BL_Y+\log Q_A$ by (1.4) and the third entry of $L_0$; and $c_3L_U\ge(B+1)^2L_Y^3\ge(B+1)^2L_Y^2$ by (1.1), so $\sqrt{c_3L_U}\ge(B+1)L_Y\ge BL_Y+\log Q_A$ by the fourth entry of $L_0$.
+
+(N4) $e^{-2L_U/5}\le\eta/4$: by (1.1), $L_U\ge5(B+1)L_Y^3\ge20(B+1)L_Y$, so $\frac25L_U\ge8(B+1)L_Y\ge BL_Y+2\ge BL_Y+\log4$.
+
+\emph{Step 2: two facts on Jacobi symbols.} (E) If $h>1$ is odd and squarefree and $M'\ge1$ is prime to $h$, there is $l\equiv1\ (M')$ with $(\frac lh)=-1$ (so $\gcd(l,h)=1$): take a prime $p\mid h$, write $h=ph'$, so $p\nmid M'h'$; choose a quadratic non-residue $c$ modulo $p$ and $l$ with $l\equiv c\ (p)$, $l\equiv1\ (M'h')$; then $(\frac lh)=(\frac cp)(\frac1{h'})=-1$. (S) If $s_1,s_2$ are odd, squarefree and prime to $m_0$, and $(\frac l{s_1})=(\frac l{s_2})$ for every $l\equiv1\ (m_0)$ prime to $s_1s_2$, then $s_1=s_2$. Indeed, suppose $s_1\nmid s_2$, let $g=\gcd(s_1,s_2)$ and $h=s_1/g>1$. Then $h$ is odd, squarefree, prime to $m_0$, and prime to $s_2$ (a prime dividing $h$ and $s_2$ divides $g$, and its square would divide $s_1=gh$). By (E) with $M'=m_0s_2$ there is $l\equiv1\ (m_0s_2)$ with $(\frac lh)=-1$. Then $(\frac l{s_2})=1$, $(\frac lg)=1$ as $g\mid s_2$, and $(\frac l{s_1})=(\frac lg)(\frac lh)=-1$; and $l$ is prime to $s_1s_2$. This contradicts the hypothesis; so $s_1\mid s_2$, and by symmetry $s_1=s_2$.
+
+\emph{Step 3: at most one exceptional modulus.} For every integer $M\ge1$ with $8\mid M$ fix once and for all an element $e(M)\in\{\mathrm{none}\}\cup\{(\chi_1,\beta_1)\}$ as in \cref{res:P2.S2.R15}. In what follows, \emph{the exceptional pair modulo $M$} means $e(M)$ when $e(M)\ne\mathrm{none}$; other pairs $(\chi,\beta)$ with the properties listed there are not used. Call $s$ \emph{bad} if $s$ is odd, squarefree, $1<s\le Y^A$, $\gcd(s,m_0)=1$, and, with $M_s:=m_0s$ (note $8\mid M_s$), $e(M_s)=(\chi_s,\beta_s)$ with $\beta_s>1-c_0/\log Z$ and $\chi_s(l)=(\frac ls)$ for every $l\equiv1\ (m_0)$ prime to $s$. If $s_1,s_2$ are bad, then $M_{s_i}\le m_0Y^A=Z$, $Z\ge3$, and by the properties of $e(M_{s_i})$ in \cref{res:P2.S2.R15} the $\chi_{s_i}$ are real and non-principal, $L(\beta_{s_i},\chi_{s_i})=0$ and $1-c_0/\log Z<\beta_{s_i}<1$; by \cref{res:P2.S2.R01}, $\chi_{s_1}(l)=\chi_{s_2}(l)$ for all $l$ prime to $M_{s_1}M_{s_2}$. Every $l\equiv1\ (m_0)$ prime to $s_1s_2$ is prime to $M_{s_1}M_{s_2}$, so $(\frac l{s_1})=(\frac l{s_2})$ for all such $l$, and $s_1=s_2$ by (S). Let $n^*$ be the bad integer if there is one, and $n^*:=0$ otherwise.
+
+\emph{Step 4: decomposition into residue classes.} Fix $s$ as in (a) with $s\ne n^*$; then $s$ is not bad. Put $M:=m_0s$, so $8\mid M$ and $8\le M\le Z$, and let $\mathcal V$ be the set of $v\in\{0,\dots,M-1\}$ with $v\equiv a_0\ (m_0)$ and $\gcd(v,s)=1$; every $v\in\mathcal V$ is prime to $M$. For $v\in\mathcal V$ every prime $p\le U$ with $p\equiv v\ (M)$ satisfies $p\equiv a_0\ (m_0)$, so $\pi_v:=\pi(U;M,v)=N_v+S_v$ with $N_v:=\#\{q\in P:\ q\equiv v\ (M)\}$ and $S_v:=\#\{p\le U^{1/2}:\ p\equiv v\ (M)\}$; hence $\sum_{v\in\mathcal V}N_v\le\abs P$ and $\sum_{v\in\mathcal V}S_v\le U^{1/2}$. If $q\in P$ and $q\bmod M\notin\mathcal V$, then $\gcd(q,s)>1$ and $(\frac qs)=0$; if $q\equiv v\ (M)$ with $v\in\mathcal V$, then $(\frac qs)=(\frac vs)$ as $s\mid M$. Therefore
+\begin{equation}\label{eq:R03-dec}
+\sum_{q\in P}\Big(\frac qs\Big)=\sum_{v\in\mathcal V}\Big(\frac vs\Big)N_v .
+\end{equation}
+By (N1), $U\ge2$ and $\gcd(v,M)=1$, \cref{res:P2.S2.R15} applies to $X=U$ and gives $\abs{\pi_v-\mathcal E_v}\le\alpha_1\mathcal E_v$ for $v\in\mathcal V$, where $\alpha_1:=A_0\big(e^{-c_3L_U/\log M}+e^{-\sqrt{c_3L_U}}\big)$, $\mathcal E_v:=\operatorname{li}U/\varphi(M)$ if $e(M)=\mathrm{none}$, and $\mathcal E_v:=(\operatorname{li}U-\chi_1(v)\operatorname{li}(U^{\beta_1}))/\varphi(M)$ if $e(M)=(\chi_1,\beta_1)$ ($\chi_1$ is real). Here \cref{res:P2.S2.R15} is applied with the fixed choice $e(M)$ of Step~3. By (N3), $2\abs{\alpha_1}\le\eta/8\le\frac12$. Then $\abs{\mathcal E_v}\le\pi_v+\abs{\alpha_1}\abs{\mathcal E_v}$ gives $\abs{\mathcal E_v}\le2\pi_v$, and $\abs{\pi_v-\mathcal E_v}\le2\abs{\alpha_1}\pi_v$. With \eqref{eq:R03-dec},
+\begin{gather*}
+\Big|\sum_{q\in P}\Big(\frac qs\Big)-\sum_{v\in\mathcal V}\Big(\frac vs\Big)\mathcal E_v\Big|\le\sum_{v\in\mathcal V}\big(\abs{\pi_v-\mathcal E_v}+S_v\big)\le2\abs{\alpha_1}\big(\abs P+U^{1/2}\big)+U^{1/2},\\
+\sum_{v\in\mathcal V}\abs{\mathcal E_v}\le2\big(\abs P+U^{1/2}\big).
+\end{gather*}
+
+\emph{Step 5: the main term.} Put $\varpi:=4L_U\,e^{-c_0L_U/\log Z}$; by (N2), $4\varpi\le\eta/8$, so $\varpi\le\frac12$. We show $\big|\sum_{v\in\mathcal V}(\frac vs)\mathcal E_v\big|\le2\varpi\sum_{v\in\mathcal V}\abs{\mathcal E_v}$. By (E) with $h=s$, $M'=m_0$ there is $l_0\equiv1\ (m_0)$ with $(\frac{l_0}s)=-1$; $l_0$ is prime to $M$, and $v\mapsto l_0v\bmod M$ is a permutation of $\mathcal V$ (it preserves the class modulo $m_0$ and coprimality to $s$, and is injective). Hence $\sum_{\mathcal V}(\frac vs)=\sum_{\mathcal V}(\frac{l_0v}s)=-\sum_{\mathcal V}(\frac vs)$, that is $\sum_{\mathcal V}(\frac vs)=0$. If $e(M)=\mathrm{none}$, $\mathcal E_v$ does not depend on $v$ and the main term vanishes. Otherwise $e(M)=(\chi_1,\beta_1)$ and $\sum_{\mathcal V}(\frac vs)\mathcal E_v=-\frac{\operatorname{li}(U^{\beta_1})}{\varphi(M)}\sum_{\mathcal V}(\frac vs)\chi_1(v)$. If $\chi_1(l_1)\ne(\frac{l_1}s)$ for some $l_1\equiv1\ (m_0)$ prime to $s$, then $c_1:=\chi_1(l_1)(\frac{l_1}s)\ne1$ (as $(\frac{l_1}s)=\pm1$), and the permutation $v\mapsto l_1v\bmod M$ of $\mathcal V$ gives $\sum_{\mathcal V}(\frac vs)\chi_1(v)=c_1\sum_{\mathcal V}(\frac vs)\chi_1(v)$, so the main term vanishes. In the remaining case $\chi_1$ agrees with $(\frac\cdot s)$ on the integers $l\equiv1\ (m_0)$ prime to $s$; since $M=M_s$, $e(M_s)=(\chi_1,\beta_1)$ and $s$ is not bad, $\beta_1\le1-c_0/\log Z$; and $\beta_1>1-1/(8\log M)\ge\frac{15}{16}$ by \cref{res:P2.S2.R15}, as $\log M\ge\log8\ge2$. For real $X\ge2$ we have $0\le\operatorname{li}X\le2(X-2)\le2X$ (as $1/\log v\le1/\log2<2$ for $v\ge2$), and for $U\ge4$, $\operatorname{li}U\ge(U-2)/\log U\ge U/(2L_U)$. As $U^{\beta_1}\ge U^{1/2}\ge2$,
+\[
+0\le\operatorname{li}(U^{\beta_1})\le2U^{\beta_1}\le2U\,e^{-c_0L_U/\log Z}=4L_U\,e^{-c_0L_U/\log Z}\cdot\frac U{2L_U}\le\varpi\operatorname{li}U .
+\]
+Hence $\mathcal E_v\ge(1-\varpi)\operatorname{li}U/\varphi(M)\ge\operatorname{li}U/(2\varphi(M))$ for all $v\in\mathcal V$, and
+\[
+\Big|\sum_{v\in\mathcal V}\Big(\frac vs\Big)\mathcal E_v\Big|\le\frac{\varpi\operatorname{li}U\,\abs{\mathcal V}}{\varphi(M)}\le2\varpi\sum_{v\in\mathcal V}\abs{\mathcal E_v} .
+\]
+
+\emph{Step 6: conclusion.} By Steps 4 and 5, $\big|\sum_{q\in P}(\frac qs)\big|\le(4\varpi+2\abs{\alpha_1})(\abs P+U^{1/2})+U^{1/2}$. As $Y\ge Y_{16}(\eps)$, \cref{res:P2.S2.R16} gives $\abs P\ge U^{9/10}$, so $U^{1/2}\le U^{-2/5}\abs P=e^{-2L_U/5}\abs P\le\frac\eta4\abs P$ by (N4). With $4\varpi+2\abs{\alpha_1}\le\frac\eta4$ and $\eta\le1$,
+\[
+\Big|\sum_{q\in P}\Big(\frac qs\Big)\Big|\le\frac\eta4\Big(1+\frac\eta4\Big)\abs P+\frac\eta4\abs P\le\eta\abs P=Y^{-B}\abs P. \qedhere
+\]
+\end{proof}
+
+% ------------------------------------------------------------------ P2.S3.R04
+\begin{lemma}[Mean square of twisted von Mangoldt sums over prime moduli]\label{res:P2.S3.R04}\Origin{F}
+For $Z\in\R$, $y>0$, an odd integer $q\ge1$ and a function $\kappa\colon\N\to\C$ put
+\[
+S_q(y;Z,\kappa):=\sum_{1\le n\le Z}\vM(n)\min\Big(1,\frac yn\Big)\kappa(n)\Big(\frac nq\Big).
+\]
+For a finite set $P$ of odd positive integers, $C\ge0$ and $I\subseteq(0,\infty)$, we say that \emph{$(P,Z)$ has mean square at most $C$ on $I$} if for every $y\in I$ and every $\kappa$ with $\abs{\kappa(n)}\le1$ for all $n$ \textup{(}no multiplicativity is assumed\textup{)}
+\[
+\sum_{q\in P}\abs{S_q(y;Z,\kappa)}^2\le C\,y\log y\,\abs P .
+\]
+Put $C_1:=3\log4+15$, $C_3:=18+34\log4$, $C_4:=3+4/\log2$ and $C_*:=C_3+25C_1^2+36+60C_1+C_4^2$. For $0<\eps\le1$ and $K\ge1$ there is $Y_0=Y_0(\eps,K)$ such that for every $Y\ge Y_0$, with $Z:=Y^{400K}$, and every triple $(U,m_0,a_0)$ admitted at $(\eps,Y)$ \textup{(}\cref{res:P2.S2.R16}\textup{)} such that every prime factor $p$ of $m_0$ satisfies $p\le Y^{\eps/5}$ or $p>Z$, the pair $(P(U,m_0,a_0),Z)$ has mean square at most $C_*$ on $[Y,Y^K]$.
+\end{lemma}
+{\raggedright\Lean{QH.meanSqK, QH.MeanSq, QH.S, QH.meanSq\_abs, Formalism.HermitianLattices.Ext.\allowbreak LogarithmicIntegralBounds.\allowbreak abs\_pair\_sum\_eq, Formalism.HermitianLattices.Ext.\allowbreak LogarithmicIntegralBounds.\allowbreak soutPart, Formalism.HermitianLattices.Ext.\allowbreak LogarithmicIntegralBounds.\allowbreak sP, Formalism.HermitianLattices.Ext.\allowbreak LogarithmicIntegralBounds.\allowbreak RR, QH.sPsq\_le, QH.RR\_le}}
+\begin{proof}
+\emph{Thresholds.} Let $Y_1$ and $Y_2$ be such that $1600K\log Y\le Y^{\eps/6}$ for $Y\ge Y_1$ and $400K\log Y\le Y^{1/2}$ for $Y\ge Y_2$ (they exist since $\log Y=o(Y^{\delta})$ for every $\delta>0$), let $Y_3:=Y_0(\eps,800K,K+1)$ be the threshold of \cref{res:P2.S3.R03}\,(a), and put $Y_0:=\max\{Y_1,Y_2,Y_3,3\}$. Fix $Y\ge Y_0$, a triple $(U,m_0,a_0)$ as in the statement, $P:=P(U,m_0,a_0)$, $N:=\floor Z$, $z:=Y^{\eps/5}$, $\eta:=Y^{-(K+1)}$, $y\in[Y,Y^K]$ and $\kappa$ with $\abs\kappa\le1$. The elements of $P$ are odd primes ($a_0$ is odd). Write $c(n):=\vM(n)\min(1,y/n)\ge0$; it vanishes unless $n$ is a prime power. Note $y\ge3$, $\log y\ge1$, $Z\ge3^{400}$, $N\ge1$.
+
+\emph{Step 1: the moduli are large.} Every $q\in P$ satisfies $q>N^2$: $q>U^{1/2}$ and $\log U\ge Y^{\eps/6}\ge1600K\log Y$, so $q>Y^{800K}=Z^2\ge N^2$.
+
+\emph{Step 2: expansion.} Expanding the square and using $\abs{\kappa(n)\overline{\kappa(n')}}\le1$ and that Jacobi symbols are real,
+\begin{align*}
+\sum_{q\in P}\abs{S_q(y;Z,\kappa)}^2&=\sum_{n,n'\le N}c(n)c(n')\kappa(n)\overline{\kappa(n')}\sum_{q\in P}\Big(\frac nq\Big)\Big(\frac{n'}q\Big)\\
+&\le\sum_{n,n'\le N}c(n)c(n')\Big|\sum_{q\in P}\Big(\frac{nn'}q\Big)\Big| .
+\end{align*}
+For $n,n'\le N$ every $q\in P$ satisfies $q>nn'$ (Step 1), $q\equiv a_0\ (m_0)$, $8\mid m_0$, $\gcd(a_0,m_0)=1$; by \cref{res:P2.S3.R03}\,(b) with $M=nn'$, $\big|\sum_{q\in P}(\frac{nn'}q)\big|=\big|\sum_{q\in P}(\frac q{s(n,n')})\big|$, where $s(n,n'):=s_{m_0}(nn')$.
+
+\emph{Step 3: the inner sums.} Always $\big|\sum_{q\in P}(\frac q{s'})\big|\le\abs P$. Let $s'=s(n,n')$ with $s'\ne1$ and $s'\ne n^*$, where $n^*$ is the integer of \cref{res:P2.S3.R03}\,(a) for $(\eps,800K,K+1)$, $Y$ and $(U,m_0,a_0)$. By \cref{res:P2.S3.R03}\,(b), $s'$ is odd ($m_0$ is even), squarefree and prime to $m_0$, and $1<s'\le nn'\le N^2\le Z^2=Y^{800K}$; so \cref{res:P2.S3.R03}\,(a) gives $\big|\sum_{q\in P}(\frac q{s'})\big|\le\eta\abs P$. Let $s_0:=n^*$ if $n^*\ge2$ and $s_0:=2$ otherwise; if $s'\notin\{1,s_0\}$ then $s'\notin\{1,n^*\}$ (for $n^*\le1$ use $s'\ge2$). For an integer $s'\ge1$ put $\Pi(s'):=\sum_{n,n'\le N,\ s(n,n')=s'}c(n)c(n')$. Then
+\begin{equation}\label{eq:R04-split}
+\sum_{q\in P}\abs{S_q(y;Z,\kappa)}^2\le\Big(\Pi(1)+\Pi(s_0)+\eta\Big(\sum_{n\le N}c(n)\Big)^2\Big)\abs P .
+\end{equation}
+
+\emph{Step 4: the values of $s(n,n')$.} For a prime $p$ put $\Sigma_p:=\sum_{\alpha\ge1,\ p^\alpha\le N}c(p^\alpha)$, let $\Sigma_{\max}:=\max_p\Sigma_p$, and let $\Sigma_*$ be the sum of $c(p^\alpha)$ over the prime powers $p^\alpha\le N$ ($\alpha\ge1$) with $\alpha$ even or $p\mid m_0$. For a prime power $p^\alpha$ put $\tau(p^\alpha):=p$ if $\alpha$ is odd and $p\nmid m_0$, and $\tau(p^\alpha):=1$ otherwise; thus $\Sigma_*$ is the sum of $c(n)$ over the prime powers $n\le N$ with $\tau(n)=1$. Only pairs of prime powers $n=p^\alpha$, $n'=p'^{\alpha'}$ contribute to $\Pi(s')$. If $p=p'$, then $s(n,n')=s_{m_0}(p^{\alpha+\alpha'})\in\{1,p\}$; if $p\ne p'$, then $s(n,n')=\tau(n)\tau(n')$, because $s_{m_0}$ is multiplicative on coprime arguments. Hence: pairs with $s(n,n')=1$ have either $p=p'$ or $\tau(n)=\tau(n')=1$, so $\Pi(1)\le\sum_{p\le N}\Sigma_p^2+\Sigma_*^2$. Let $s'\ge2$. If $s'$ is prime, pairs with $s(n,n')=s'$ have $p=p'=s'$, or $p\ne p'$ and $\{\tau(n),\tau(n')\}=\{1,s'\}$, so $\Pi(s')\le\Sigma_{s'}^2+2\Sigma_{s'}\Sigma_*$. If $s'$ is composite, $p=p'$ is impossible, and $p\ne p'$ forces $\tau(n),\tau(n')$ to be primes with product $s'$, so $s'=p_1p_2$ with distinct primes $p_1,p_2$ and $\{p,p'\}=\{p_1,p_2\}$; then $\Pi(s')\le2\Sigma_{p_1}\Sigma_{p_2}$. In all cases $\Pi(s')\le2\Sigma_{\max}^2+2\Sigma_{\max}\Sigma_*$ for $s'\ge2$.
+
+\emph{Step 5: elementary prime sums.} (5.1) $\Sigma_p\le3\log y$ for every prime $p$. If $p\le y$, let $\alpha_0=\floor{\log y/\log p}$; the terms $\alpha\le\alpha_0$ contribute at most $\alpha_0\log p\le\log y$, and since $p^{\alpha_0+1}>y$ the others contribute at most $\log p\sum_{\alpha>\alpha_0}y p^{-\alpha}\le\log p\cdot\frac{y}{p^{\alpha_0+1}}\cdot\frac p{p-1}\le2\log p$. If $p>y$, then $\Sigma_p\le y\log p\sum_{\alpha\ge1}p^{-\alpha}\le2y\log p/p\le2\log y$, as $v\mapsto\log v/v$ decreases on $[e,\infty)$ and $p>y\ge3$. So $\Sigma_{\max}\le3\log y$.
+
+(5.2) $\sum_{p\le N}\Sigma_p^2\le C_3\,y\log y$. There are at most $\sqrt y$ primes $p\le\sqrt y$, and $\Sigma_p^2\le9\log^2y\le18\sqrt y\log y$ (as $\log y\le2\sqrt y$): total $\le18y\log y$. For $\sqrt y<p\le y$, $\Sigma_p^2\le9\log^2y\le18\log y\log p$: total $\le18\log y\,\vartheta(y)\le18\log4\cdot y\log y$. For $p>y$, $\Sigma_p^2\le4y^2\log^2p/p^2$. Partial summation with $h_2(v)=\log v/v^2$, which satisfies $-h_2'(v)=(2\log v-1)/v^3\ge0$ for $v\ge3$, gives for $N>y$ (the sum is empty if $N\le y$)
+\begin{align*}
+\sum_{y<p\le N}\frac{\log^2p}{p^2}&=\vartheta(N)h_2(N)-\vartheta(y)h_2(y)+\int_y^N\vartheta(v)(-h_2'(v))\,dv\\
+&\le\log4\Big(\frac{\log y}y+\frac{2\log y+1}y\Big)\le4\log4\,\frac{\log y}y,
+\end{align*}
+using $\vartheta(v)\le v\log4$, $\log N/N\le\log y/y$, $\int_y^\infty(2\log v-1)v^{-2}dv=(2\log y+1)/y$ and $\log y\ge1$. Total $\le16\log4\cdot y\log y$. Summing, $C_3=18+34\log4$.
+
+(5.3) $\Sigma_*\le C_1(\sqrt y+z\log y)$. For a nonincreasing $g\ge0$ on the positive integers and $M'\ge1$, summation by parts and $\Psi(l)\le(\log4+4)l$ (\cref{res:P1.S4.R08}\,(i)) give
+\begin{align*}
+\sum_{l\le M'}\vM(l)g(l)&=\sum_{l<M'}\Psi(l)\big(g(l)-g(l+1)\big)+\Psi(M')g(M')\\
+&\le(\log4+4)\Big(\sum_{l<M'}l\big(g(l)-g(l+1)\big)+M'g(M')\Big)\\
+&=(\log4+4)\sum_{l\le M'}g(l).
+\end{align*}
+The prime powers $p^{2\beta}\le N$ are the squares $l^2$ of the prime powers $l=p^\beta\le\sqrt N$, and $c(l^2)=\vM(l)\min(1,y/l^2)$. Applying the bound above with $M'=\floor{\sqrt N}\ge1$ and $g(l)=\min(1,y/l^2)$, and using $\sum_{l\ge1}\min(1,y/l^2)\le\sqrt y+y\sum_{l\ge l_1}l^{-2}\le\sqrt y+2y/l_1\le3\sqrt y$, where $l_1=\floor{\sqrt y}+1>\sqrt y$, the even exponents contribute at most $3(\log4+4)\sqrt y$. A prime $p\mid m_0$ with $p\le N$ satisfies $p\le z$ (the alternative $p>Z\ge N$ is excluded); there are at most $z$ of them, and by (5.1) they contribute at most $3z\log y$. So $\Sigma_*\le3(\log4+4)\sqrt y+3z\log y\le C_1(\sqrt y+z\log y)$.
+
+(5.4) $\sum_{n\le N}c(n)\le y\sum_{n\le N}\vM(n)/n\le y(\log N+\log4+4)\le C_4\,y\log Z$, by \cref{res:P1.S4.R08}\,(ii) and $\log Z\ge\log2$.
+
+\emph{Step 6: conclusion.} As $\eps\le1$ and $Y\le y$, $z\le y^{1/5}$ and $z\log y\le y^{1/5}\cdot\frac{10}3y^{3/10}\le4\sqrt y$ (from $\log y^{3/10}\le y^{3/10}$); so $\Sigma_*\le5C_1\sqrt y$ and $\Sigma_*^2\le25C_1^2y\log y$. By (5.1), and using $\log y\le2\sqrt y$,
+\begin{gather*}
+2\Sigma_{\max}^2\le18\log^2y\le36y\log y,\\
+2\Sigma_{\max}\Sigma_*\le30C_1\sqrt y\log y\le60C_1y\le60C_1y\log y.
+\end{gather*} By (5.4), $400K\log Y\le Y^{1/2}$ and $y\le Y^K$,
+\[
+\eta\Big(\sum_{n\le N}c(n)\Big)^2\le Y^{-K-1}C_4^2y^2(400K\log Y)^2\le C_4^2\,y\cdot yY^{-K}\le C_4^2\,y\log y .
+\]
+Inserting these bounds, (5.2) and Step 4 into \eqref{eq:R04-split} gives $\sum_{q\in P}\abs{S_q(y;Z,\kappa)}^2\le C_*\,y\log y\,\abs P$.
+\end{proof}
+
+\begin{remark}\label{rem:R04-largesieve}
+The bound is not deduced from the large sieve (\cref{res:A.2.10}). The proof above follows the formalization and uses orthogonality in the modulus: after the square is expanded, the only arithmetic input is the cancellation, for each pair $(n,n')$, in the sum over the prime moduli $q\in P$ of $(\frac{nn'}q)$, which \cref{res:P2.S3.R03} provides for all but at most one value of $s_{m_0}(nn')\ne1$.
+\end{remark}
+
+% ------------------------------------------------------------------ P2.S3.R05
+\begin{lemma}[Maximal inequality in $y$ and the share of bad primes]\label{res:P2.S3.R05}\Origin{F}
+Let $S_q(y;Z,\kappa)$ and the mean-square property be as in \cref{res:P2.S3.R04}; let $P$ be a finite set of odd positive integers, $Z\in\R$, and let $\kappa$ be a function with $\abs{\kappa(n)}\le1$ for all $n$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \textup{(One block.)} Let $C\ge0$, $1\le Y\le Y'\le2Y$, and suppose that $(P,Z)$ has mean square at most $C$ on $[Y,Y']$. Then for every function $w\colon P\to[Y,Y']$,
+\[
+\sum_{q\in P}\abs{S_q(w(q);Z,\kappa)}^2\le4C\,Y\log(2Y)\,\abs P .
+\]
+\item \textup{(Markov on one block.)} Let moreover $\tau>0$, $Y\ge2$, and let $B\subseteq P$ be such that for every $q\in B$ there is $y\in[Y,Y']$ with $\abs{S_q(y;Z,\kappa)}>\frac12y^{1/2+\tau}$. Then $\abs B\le\frac{32C}{\tau}Y^{-\tau}\abs P$.
+\item \textup{(Share of bad moduli.)} Let $C\ge0$, $\tau>0$, $\eta>0$, and let $Y_0=Y_0(C,\tau,\eta)\ge2$ be any number with $\frac{32C}\tau Y_0^{-\tau}(1-2^{-\tau})^{-1}\le\eta$. For all $Y\ge Y_0$, all $X\in\R$, every finite set $P$ of odd positive integers, every $Z$ and every $\kappa$ with $\abs\kappa\le1$: if $(P,Z)$ has mean square at most $C$ on $[Y,X]$, then
+\[
+\#\Big\{q\in P:\ \abs{S_q(y;Z,\kappa)}>\tfrac12y^{1/2+\tau}\ \text{for some }y\in[Y,X]\Big\}\le\eta\,\abs P .
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{QH.bad\_share, QH.bs\_block, QH.bs\_markov, QH.bs\_normSq\_S\_le, QH.bs\_S\_sub\_S, QH.bs\_mul\_D\_eq\_S, QH.bs\_sum\_D\_le}}
+\begin{proof}
+For $q\in P$ and $v>0$ put $D_q(v):=\sum_{v<n\le Z}\vM(n)\kappa(n)(\frac nq)/n$, a step function of $v$. Since $\min(1,y_2/n)-\min(1,y_1/n)=\int_{y_1}^{y_2}n^{-1}\mathbf 1_{v<n}\,dv$ for $0<y_1\le y_2$, we have $S_q(y_2;Z,\kappa)-S_q(y_1;Z,\kappa)=\int_{y_1}^{y_2}D_q(v)\,dv$. For $n>v$, $\min(1,v/n)=v/n$; hence $vD_q(v)=S_q(v;Z,\kappa_v)$ with $\kappa_v(n):=\kappa(n)\mathbf 1_{n>v}$, which satisfies $\abs{\kappa_v}\le1$. Consequently, if $(P,Z)$ has mean square at most $C$ on a set containing $v\ge1$, then
+\begin{equation}\label{eq:R05-D}
+\sum_{q\in P}\abs{D_q(v)}^2=v^{-2}\sum_{q\in P}\abs{S_q(v;Z,\kappa_v)}^2\le\frac{C\log v}{v}\abs P .
+\end{equation}
+
+(a) Let $q\in P$ and $y\in[Y,Y']$. Then $\abs{S_q(y;Z,\kappa)}\le\abs{S_q(Y;Z,\kappa)}+\int_Y^y\abs{D_q}$, and by the Cauchy--Schwarz inequality, since $y-Y\le Y'-Y\le Y$,
+\[
+\Big(\int_Y^y\abs{D_q}\Big)^2\le(y-Y)\int_Y^y\abs{D_q}^2\le Y\int_Y^{Y'}\abs{D_q}^2 .
+\] Hence $\abs{S_q(y;Z,\kappa)}^2\le2\abs{S_q(Y;Z,\kappa)}^2+2Y\int_Y^{Y'}\abs{D_q(v)}^2dv$. Take $y=w(q)$ and sum over $q$; by the hypothesis at $y=Y$, by \eqref{eq:R05-D}, and since $\log v\le\log(2Y)$ and $1/v\le1/Y$ on $[Y,Y']$,
+\begin{align*}
+\sum_{q\in P}\abs{S_q(w(q);Z,\kappa)}^2&\le2CY\log Y\abs P+2Y\,(Y'-Y)\frac{C\log(2Y)}Y\abs P\\
+&\le4CY\log(2Y)\abs P .
+\end{align*}
+
+(b) Let $w(q)\in[Y,Y']$ be a point with $\abs{S_q(w(q);Z,\kappa)}>\frac12w(q)^{1/2+\tau}$ if $q\in B$, and $w(q):=Y$ if $q\in P\setminus B$. Each $q\in B$ contributes more than $\frac14Y^{1+2\tau}$ to the left side of (a). Since $Y\ge2$, $\log(2Y)\le2\log Y\le2Y^\tau/\tau$ (as $\tau\log Y=\log Y^\tau\le Y^\tau$). So $\frac14Y^{1+2\tau}\abs B\le4CY\log(2Y)\abs P\le\frac{8C}\tau Y^{1+\tau}\abs P$, which is the claim.
+
+(c) Let $Y\ge Y_0$ and let $\mathcal D$ be the set on the left. For $q\in\mathcal D$ choose $y_q\in[Y,X]$ with $\abs{S_q(y_q;Z,\kappa)}>\frac12y_q^{1/2+\tau}$ and the integer $h(q)\ge0$ with $2^{h(q)}Y\le y_q<2^{h(q)+1}Y$. For an integer $h\ge0$ let $\mathcal D_h:=\{q\in\mathcal D:\ h(q)=h\}$; if $\mathcal D_h\ne\emptyset$ then $2^hY\le X$, and every $q\in\mathcal D_h$ has its point $y_q$ in the block $[Y_h,Y_h']:=[2^hY,\min(2^{h+1}Y,X)]$, where $2\le Y_h\le Y_h'\le2Y_h$ and $(P,Z)$ has mean square at most $C$ on $[Y_h,Y_h']\subseteq[Y,X]$. By (b), $\abs{\mathcal D_h}\le\frac{32C}\tau(2^hY)^{-\tau}\abs P$. Summing over $h\ge0$,
+\[
+\abs{\mathcal D}\le\frac{32C}\tau Y^{-\tau}\abs P\sum_{h\ge0}2^{-h\tau}=\frac{32C}\tau Y^{-\tau}(1-2^{-\tau})^{-1}\abs P\le\eta\abs P,
+\]
+because the factor in front of $\abs P$ is non-increasing in $Y$ and is at most $\eta$ at $Y_0$.
+\end{proof}
+
+% ------------------------------------------------------------------ P2.S3.R06
+\begin{lemma}[Contour bound in a zero-free box]\label{res:P2.S3.R06}\Origin{F}
+For $Q\ge2$ let $\mathcal B_Q:=\{s\in\C:\ \re s>1-\tfrac1{400},\ \abs{\im s}\le Q\}$; a non-principal Dirichlet character $\chi$ \emph{has no zero in the box of height $Q$} if $L(s,\chi)\ne0$ for all $s\in\mathcal B_Q$ \textup{(}the notion is used only for non-principal $\chi$, for which $L(\cdot,\chi)$ is entire\textup{)}. There are absolute constants $C_{\mathrm{loc}}\ge1$ and $C_R\ge0$ \textup{(}fixed in the proof\textup{)} such that, with, for $\delta>0$,
+\[
+K_B(\delta):=3C_{\mathrm{loc}}\Big(1+\frac1\delta\Big)+\frac{10+C_R}{\log2},\qquad K_\delta:=11K_B(\delta)+12(1+C_R),
+\]
+the following holds for every non-principal Dirichlet character $\chi$ of modulus $N$ and every $Q\ge2$ with $N\le Q$ such that $\chi$ has no zero in the box of height $Q$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item For every $\delta>0$ and every $s$ with $\re s\ge1-\frac1{400}+\delta$ and $\abs{\im s}\le Q-1$: $\big|\frac{L'}L(s,\chi)\big|\le K_B(\delta)\log Q$.
+\item For every $\delta\in(0,\frac1{800}]$, $z\ge1$ and $0<\eta\le1$:
+\[
+\Big|\Sramp\chi(z+z\eta)-\Sramp\chi(z)+z\eta\LdL\chi\Big|\le K_\delta\log Q\Big(\eta\,z^{1-1/400+\delta}\log Q+\frac{z^2}Q\Big).
+\]
+\item \textup{(}No hypothesis on $\chi$.\textup{)} For every Dirichlet character $\chi$, $z\ge1$ and $h>0$:
+\[
+\Big|\Sramp\chi(z+h)-\Sramp\chi(z)-h\sum_{n\le z}\frac{\vM(n)\chi(n)}n\Big|\le\frac{h(h+1)\log(z+h)}z .
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.HermitianLattices.Ext.\allowbreak BoxTail.tail\_contour, Formalism.HermitianLattices.Ext.\allowbreak BoxTail.tail\_box\_negLD, Formalism.HermitianLattices.Ext.\allowbreak BoxTail.tail\_shift\_identity, Formalism.HermitianLattices.Ext.\allowbreak BoxTail.tc\_left\_int, Formalism.HermitianLattices.Ext.\allowbreak BoxTail.tail\_diff\_schi, Formalism.ZeroFreeDirichlet.l\_log\_deriv\_right}}
+\begin{proof}
+\emph{Classical inputs.} (L1) For $\re s=\sigma>1$ and every Dirichlet character $\chi$, $-\frac{L'}L(s,\chi)=\sum_n\vM(n)\chi(n)n^{-s}$, so $\abs{\frac{L'}L(s,\chi)}\le-\frac{\zeta'}\zeta(\sigma)$. The function $\sigma\mapsto-\frac{\zeta'}\zeta(\sigma)-\frac1{\sigma-1}$ is continuous on $(1,\infty)$, tends to $-\gamma$ as $\sigma\to1^+$ ($\zeta$ has a simple pole with residue $1$ and constant term $\gamma$ at $1$) and to $0$ as $\sigma\to\infty$; let $C_R\ge0$ be an upper bound for it. Thus $\abs{\frac{L'}L(s,\chi)}\le\frac1{\sigma-1}+C_R$ for $\sigma>1$.
+
+(L2) We use the zero count and the local formula for the logarithmic derivative of a primitive $L$-function (\cref{res:A.2.6}; Davenport, \emph{Multiplicative Number Theory}, Chapters~15 and~16), in the following form (taking $C_W\ge1$ to be the larger of the constants $C_W,C_W'$ of \cref{res:A.2.6}): for every primitive non-principal character $\chi'$ of conductor $N'$ and every $\tau\in\R$, the zeros $\rho$ of $L(\cdot,\chi')$ with $0<\re\rho<1$ and $\abs{\im\rho-\tau}\le1$, counted with multiplicity, number at most $C_W\log(N'(\abs\tau+2))$, and for every $s=\sigma+i\tau$ with $\frac12\le\sigma\le2$ and $L(s,\chi')\ne0$,
+\[
+\Big|\frac{L'}L(s,\chi')-\sum_{\rho:\ 0<\re\rho<1,\ \abs{\im\rho-\tau}<1}\frac1{s-\rho}\Big|\le C_W\log(N'(\abs\tau+2)),
+\]
+the sum running over zeros with multiplicity. Put $C_{\mathrm{loc}}:=C_W+3$. We claim: for every non-principal Dirichlet character $\chi$ modulo $N$ and every $\tau\in\R$, the multiset $\mathcal Z_\tau$ of zeros $\rho$ of $L(\cdot,\chi)$ with $0<\re\rho<1$ and $\abs{\im\rho-\tau}<1$ has at most $C_{\mathrm{loc}}\log(N(\abs\tau+2))$ elements, and for every $s=\sigma+i\tau$ with $\frac12\le\sigma\le2$ and $L(s,\chi)\ne0$,
+\[
+\Big|\frac{L'}L(s,\chi)-\sum_{\rho\in\mathcal Z_\tau}\frac1{s-\rho}\Big|\le C_{\mathrm{loc}}\log(N(\abs\tau+2)).
+\]
+Indeed, let $\chi^*$ be the primitive character inducing $\chi$, of conductor $N^*\mid N$; it is non-principal, as $\chi$ is. For $\re s>1$ the Euler products give $L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}(1-\chi^*(p)p^{-s})$, since $\chi(p)=\chi^*(p)$ for $p\nmid N$ and $\chi(p)=0$ for $p\mid N$; both sides are entire, so the identity holds on $\C$. A factor $1-\chi^*(p)p^{-s}$ can vanish only if $\abs{p^{-s}}=1$, that is $\re s=0$. Hence on $\re s>0$ the zeros of $L(\cdot,\chi)$ and of $L(\cdot,\chi^*)$ coincide with multiplicities, and for $\frac12\le\sigma\le2$ with $L(s,\chi)\ne0$,
+\[
+\frac{L'}L(s,\chi)=\frac{L'}L(s,\chi^*)+\sum_{p\mid N}\frac{\chi^*(p)p^{-s}\log p}{1-\chi^*(p)p^{-s}} ,
+\]
+where each term of the last sum has absolute value at most $\log p/(p^{\sigma}-1)\le\log p/(\sqrt2-1)\le\frac52\log p$. As the product of the primes dividing $N$ divides $N$, $\sum_{p\mid N}\log p\le\log N$. Since $N^*\le N$ and $\log N\le\log(N(\abs\tau+2))$, the claim follows from the form of \cref{res:A.2.6} above applied to $\chi'=\chi^*$, with $C_W+\frac52\le C_{\mathrm{loc}}$.
+
+\emph{(a)} Let $L_Q:=\log Q\ge\log2$ and $s=\sigma+i\tau$ as in (a). If $\sigma\ge\frac{11}{10}$, (L1) gives $\abs{\frac{L'}L(s,\chi)}\le10+C_R\le\frac{10+C_R}{\log2}L_Q$. Let $\sigma<\frac{11}{10}$; then $\frac12<1-\frac1{400}<\sigma<2$, and $L(s,\chi)\ne0$ since $s\in\mathcal B_Q$ (as $\delta>0$ and $\abs\tau\le Q-1$). As $N\le Q$ and $\abs\tau+2\le Q+1\le Q^2$, $\log(N(\abs\tau+2))\le3L_Q$. Every $\rho\in\mathcal Z_\tau$ satisfies $\abs{\im\rho}<\abs\tau+1\le Q$, hence $\re\rho\le1-\frac1{400}$ (otherwise $\rho\in\mathcal B_Q$, contrary to the hypothesis), and $\abs{s-\rho}\ge\sigma-\re\rho\ge\delta$. By (L2), $\abs{\frac{L'}L(s,\chi)}\le3C_{\mathrm{loc}}L_Q+3C_{\mathrm{loc}}L_Q/\delta$. In both cases the bound is at most $K_B(\delta)L_Q$.
+
+\emph{(b)} Fix $\delta\in(0,\frac1{800}]$ and put $\sigma_1:=1-\frac1{400}+\delta\in(\frac12,1-\frac1{800}]$, $\delta':=1-\sigma_1\ge\frac1{800}$, $T:=Q/2$ (so $T\le Q-1$), $L_Q:=\log Q$, and for $y\ge1$
+\[
+F_y(w):=-\frac{L'}L(w,\chi)\,\frac{y^w}{w(w-1)} .
+\]
+\emph{Perron.} For $y\ge1$, $\Sramp\chi(y)=\frac1{2\pi}\int_{\R}F_y(2+iv)\,dv$, the integral converging absolutely. Indeed, let $c>1$ and $X>0$, and put $J(X):=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}X^w\frac{dw}{w(w-1)}$, which converges absolutely since $\abs{X^w}=X^c$ and $\abs{w(w-1)}\ge\max(c(c-1),(\im w)^2)$ on $\re w=c$. We show $J(X)=(X-1)_+$. Let $R>c$ and $T'\ge1$. If $X\ge1$, apply the residue theorem to the positively oriented rectangle with vertices $c\pm iT'$, $-R\pm iT'$; it contains the poles $w=1$ and $w=0$ of $X^w/(w(w-1))$, with residues $X$ and $-1$. On its horizontal sides $\abs{X^w}\le X^c$ and $\abs{w(w-1)}\ge T'^2$, so each contributes at most $(c+R)X^c/T'^2$ in absolute value to the contour integral; on its left side $\abs{X^w}=X^{-R}\le1$ and $\abs{w(w-1)}\ge\abs w^2$, so it contributes at most $\int_{\R}dv/(R^2+v^2)=\pi/R$. Letting $T'\to\infty$ and then $R\to\infty$ gives $J(X)=X-1$. If $X<1$, use the rectangle with vertices $c\pm iT'$, $R\pm iT'$, which contains no pole: each horizontal side contributes at most $(R-c)X^c/T'^2$ to the contour integral, and the right side at most $X^R\int_{\R}dv/((R-1)^2+v^2)=\pi X^R/(R-1)$, which tends to $0$; so $J(X)=0$. On $\re w=2$ insert $-\frac{L'}L(w,\chi)=\sum_n\vM(n)\chi(n)n^{-w}$ and interchange sum and integral, which is justified by $\sum_n\vM(n)n^{-2}\int_{\R}y^2\abs{(2+iv)(1+iv)}^{-1}dv<\infty$; by the formula for $J$ with $c=2$ and $X=y/n$, the result is $\sum_n\vM(n)\chi(n)(y/n-1)_+=\Sramp\chi(y)$.
+
+\emph{Rectangle.} Let $\mathcal R:=[\sigma_1,2]\times[-T,T]$. Since $\chi$ is non-principal, $L(\cdot,\chi)$ is entire, and it has no zero on $\mathcal R\subseteq\mathcal B_Q$ (as $\sigma_1>1-\frac1{400}$, $T\le Q$); $w(w-1)$ vanishes on $\mathcal R$ only at $w=1$ ($\sigma_1>0$). So $F_y$ is meromorphic near $\mathcal R$ with a single pole in $\mathcal R$, at $w=1$, of residue $-\frac{L'}L(1,\chi)y$. The residue theorem on $\partial\mathcal R$, combined with the Perron formula, gives for $y\ge1$
+\begin{equation}\label{eq:R06-id}
+2\pi\Big(\Sramp\chi(y)+y\LdL\chi\Big)=I_\infty(y)+i\big(I_-(y)-I_+(y)\big)+I_0(y),
+\end{equation}
+where $I_\infty(y):=\int_{\abs v>T}F_y(2+iv)\,dv$, $I_\pm(y):=\int_{\sigma_1}^2F_y(\sigma\pm iT)\,d\sigma$ and $I_0(y):=\int_{-T}^TF_y(\sigma_1+iv)\,dv$. (The boundary integral equals $I_-(y)+i\int_{-T}^TF_y(2+iv)dv-I_+(y)-iI_0(y)=-2\pi i\frac{L'}L(1,\chi)y$; multiply by $-i$ and add $I_\infty(y)$.)
+
+\emph{Bounds.} Let $1\le y\le2z$. On $\re w=2$, $\abs{F_y(w)}\le(1+C_R)y^2/(\im w)^2$ by (L1) and $\abs{w(w-1)}\ge(\im w)^2$; hence $\abs{I_\infty(y)}\le4(1+C_R)z^2\cdot2/T=16(1+C_R)z^2/Q$. On the horizontal sides, (a) gives $\abs{\frac{L'}L}\le K_BL_Q$ (with $K_B=K_B(\delta)$), $\abs{y^w}\le y^2\le4z^2$ and $\abs{w(w-1)}\ge T^2$, so $\abs{I_\pm(y)}\le2K_BL_Q\cdot4z^2\cdot4Q^{-2}\le16K_BL_Qz^2/Q$. On the left side let $y_1:=z(1+\eta)\in[z,2z]$ and $w=\sigma_1+iv$, $\abs v\le T$. Since $\sigma_1<1$, $\abs{y_1^w-z^w}=\abs{w\int_z^{y_1}y'^{\,w-1}dy'}\le\abs wz^{\sigma_1-1}(y_1-z)=\abs w\eta z^{\sigma_1}$, and $\abs{w-1}\ge\max(\delta',\abs v)\ge\frac12(\delta'+\abs v)$; with (a),
+\begin{align*}
+\abs{I_0(y_1)-I_0(z)}&\le\int_{-T}^T\frac{2K_BL_Q\,\eta z^{\sigma_1}}{\delta'+\abs v}\,dv=4K_BL_Q\,\eta z^{\sigma_1}\log\Big(1+\frac T{\delta'}\Big)\\
+&\le40K_BL_Q^2\eta z^{\sigma_1},
+\end{align*}
+because $1+T/\delta'\le1+400Q\le Q^{10}$ for $Q\ge2$.
+
+\emph{Conclusion.} Since $y_1-z=z\eta$, subtracting \eqref{eq:R06-id} at $y=z$ from \eqref{eq:R06-id} at $y=y_1$ gives
+\begin{align*}
+2\pi\Big|\Sramp\chi(y_1)-\Sramp\chi(z)+z\eta\LdL\chi\Big|&\le\frac{32(1+C_R)z^2}Q+\frac{64K_BL_Qz^2}Q\\
+&\quad+40K_BL_Q^2\eta z^{\sigma_1}.
+\end{align*}
+Divide by $2\pi>6$ and use $1\le2L_Q$: the left side of (b) is at most $12(1+C_R)L_Qz^2/Q+11K_BL_Qz^2/Q+7K_BL_Q^2\eta z^{\sigma_1}\le K_\delta L_Q(\eta z^{\sigma_1}L_Q+z^2/Q)$.
+
+\emph{(c)} For $n\le z$ the coefficients of $\vM(n)\chi(n)$ in $\Sramp\chi(z+h)$ and $\Sramp\chi(z)$ differ by $h/n$; hence the left side is $\big|\sum_{z<n\le z+h}\vM(n)\chi(n)(\frac{z+h}n-1)\big|$. For $z<n\le z+h$, $0\le\frac{z+h}n-1=\frac{z+h-n}n\le\frac hz$, $\vM(n)\le\log(z+h)$ and $\abs{\chi(n)}\le1$, and there are at most $h+1$ such integers.
+\end{proof}
+
+% ------------------------------------------------------------------ P2.S3.R07
+\begin{proposition}[What a zero-free box gives]\label{res:P2.S3.R07}\Origin{F}
+Let $\chi$ be a non-principal Dirichlet character of modulus $N$ and $Q\ge2$ with $N\le Q$, such that $\chi$ has no zero in the box of height $Q$ \textup{(}\cref{res:P2.S3.R06}\textup{)}. For $Z>0$ put $T_Z(\chi):=-\LdL\chi-\sum_{n\le Z}\vM(n)\chi(n)/n$. Let $K_\delta$ be the constants of \cref{res:P2.S3.R06}.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Put $l_0:=20000$ and $C_a:=2K_{1/4000}+804$. If $\log Q\ge l_0$, then $\abs{\LdL\chi}\le1000\log\log Q+C_a$.
+\item Let $0<\eps<\frac1{52}$ and $A>0$, and put
+\[
+Y_0^{(b)}(\eps,A):=\max\big\{l_0^{6/\eps},\ e^{400000},\ \exp\big(13\max(0,1000\log A+C_a)\big)\big\}.
+\]
+If $Y\ge Y_0^{(b)}(\eps,A)$ and $Y^{\eps/6}\le\log Q\le AY^{\eps/5}(\log Y)^2$, then $\abs{\LdL\chi}\le4\log Y$.
+\item Let $0<\eps\le1$, $K\ge1$, $\delta:=\eps/(1600K)$, and let $Y_0^{(c)}(\eps,K)\ge3$ be such that $3K_\delta\le Y^{\eps/4}$, $3\cdot802\le Y^{\eps}$ and $K_\delta Y^{404K}\exp(-Y^{\eps/6})\le\frac13$ for all $Y\ge Y_0^{(c)}(\eps,K)$ \textup{(}it exists since $Y^{404K}\exp(-Y^{\eps/6})\to0$\textup{)}. If $Y\ge Y_0^{(c)}(\eps,K)$ and $Y^{\eps/6}\le\log Q\le Y^{\eps/4}$, then, with $Z:=Y^{400K}$, $Y^K\abs{T_Z(\chi)}\le Y^\eps$. If moreover $Y\ge Y_0^{(c)}(\eps,1)$, then $\abs{\LdL\chi}\le403\log Y$.
+\item For $0<y\le Z$: $\gch\chi(y)=-\sum_{n\le Z}\vM(n)\min(1,\frac yn)\chi(n)-y\,T_Z(\chi)$.
+\item Let $0<\eps\le\frac14$, $\tau>0$ and $K\ge1$, and put
+\[
+Y_0^{(e)}(\eps,K):=\max\big\{Y_0^{(c)}(\eps,1),\ Y_0^{(c)}(\eps,K),\ 16\big\}.
+\]
+Let $Y\ge Y_0^{(e)}(\eps,K)$, $Y^{\eps/6}\le\log Q\le Y^{\eps/4}$ and $Z:=Y^{400K}$. Let $q\ge1$ be odd and $\kappa\colon\N\to\C$ with $\chi(n)=\kappa(n)(\frac nq)$ for all $n\ge1$. If $\abs{S_q(y;Z,\kappa)}\le\frac12y^{1/2+\tau}$ for all $y\in[Y,Y^K]$ \textup{(}notation of \cref{res:P2.S3.R04}\textup{)}, then $\abs{\LdL\chi}\le403\log Y$ and $\abs{\gch\chi(y)}\le y^{1/2+\tau}$ for all $y\in[Y,Y^K]$.
+\item \textup{(}Mertens' bound; no hypothesis.\textup{)} For every real $y\ge1$: $\sum_{n\le y}\vM(n)/n\le\log y+2$.
+\end{enumerate}
+\end{proposition}
+{\raggedright\Lean{QH.kappa4\_loglog, QH.kappa4, QH.kappaC, QH.tailK, Formalism.HermitianLattices.\allowbreak ZeroFreeRegionGL2.\allowbreak finite\_splitting\_of\_group, QH.box\_of\_S, QH.GoodC, QH.Box, Deduction.mertens\_upper}}
+\begin{proof}
+Note $L(1,\chi)\ne0$ since $1\in\mathcal B_Q$, so $\LdL\chi$ and $T_Z(\chi)$ are defined.
+
+\emph{(f)} Let $N':=\floor y\ge1$. By Legendre's identity (\cref{res:P1.S4.R08}~(iii)),
+\[
+\log N'!=\sum_{n\le N'}\vM(n)\floor{N'/n},
+\]
+and since $N'/n\le\floor{N'/n}+1$, we get $N'\sum_{n\le N'}\vM(n)/n\le\log N'!+\Psi(N')$, and, as $\log$ is increasing,
+\[
+\log N'!\le\int_1^{N'}\log v\,dv+\log N'=N'\log N'-N'+1+\log N' .
+\]
+So it suffices that $\Psi(N')+1+\log N'\le3N'$. If $N'\ge25$, then
+\[
+\Psi(N')=\sum_{\alpha\ge1}\vartheta(N'^{1/\alpha})\le N'\log4+\frac{\log N'}{\log2}\,\vartheta(\sqrt{N'})\le N'\log4+2\sqrt{N'}\log N' ;
+\]
+with $s'=\sqrt{N'}\ge5$ and $\log s'\le\log4+\frac{s'}4-1$ we have $\log N'\le0.78+\frac{s'}2$, so
+\begin{align*}
+\Psi(N')+1+\log N'&\le1.39N'+2s'\Big(0.78+\frac{s'}2\Big)+1.78+\frac{s'}2\\
+&=2.39\,s'^2+2.06\,s'+1.78\le3s'^2,
+\end{align*}
+because $0.61s'^2-2.06s'-1.78$ increases for $s'\ge2$ and is positive at $s'=5$. If $N'\le24$: $\Psi(N')\le\log N'!$ (as $\vM(n)\le\log n$), so it suffices that $(N'+2)\log N'\le4N'-2$; for $N'\le2$ use $\log N'\le N'-1$, and for $3\le N'\le24$ use $\log N'\le\log16+\frac{N'}{16}-1\le1.78+\frac{N'}{16}$ and that $4N'-2-(N'+2)(1.78+\frac{N'}{16})=-\frac{N'^2}{16}+2.095N'-5.56$ is concave in $N'$ and positive at $N'=3$ and at $N'=24$. Hence $\sum_{n\le y}\vM(n)/n\le\log N'-1+3\le\log y+2$.
+
+\emph{(a)} Let $L_Q:=\log Q\ge l_0$. Since $l\mapsto l-1006\log l$ increases on $[1006,\infty)$ and is positive at $l_0$, $L_Q^{1006}\le e^{L_Q}=Q$. Put $z:=L_Q^{1000}\ge1$, $\eta:=L_Q^{-5}\in(0,1]$, $h:=z\eta$, $\sigma:=1-\frac1{400}+\frac1{4000}$, and $P_z:=\sum_{n\le z}\vM(n)\chi(n)/n$. Then $h\,T_z(\chi)=\big[\Sramp\chi(z+h)-\Sramp\chi(z)-hP_z\big]-\big[\Sramp\chi(z+h)-\Sramp\chi(z)+h\LdL\chi\big]$, so by \cref{res:P2.S3.R06}\,(b) with $\delta=\frac1{4000}$ and \cref{res:P2.S3.R06}\,(c),
+\begin{align*}
+\abs{T_z(\chi)}&\le K_{1/4000}L_Q^2z^{\sigma-1}+\frac{K_{1/4000}L_Qz}{\eta Q}+\Big(\eta+\frac1z\Big)\log(z+h)\\
+&=K_{1/4000}L_Q^{-1/4}+\frac{K_{1/4000}L_Q^{1006}}Q+\big(L_Q^{-5}+L_Q^{-1000}\big)\log(z+h)\\
+&\le K_{1/4000}+K_{1/4000}+2L_Q^{-5}\cdot1001L_Q\le2K_{1/4000}+802,
+\end{align*}
+since $z^{\sigma-1}=L_Q^{-9/4}$, $L_Q^{1006}\le Q$ and $\log(z+h)\le\log(2L_Q^{1000})\le1001L_Q$. By (f), $\abs{P_z}\le\sum_{n\le z}\vM(n)/n\le\log z+2=1000\log L_Q+2$, and $\abs{\LdL\chi}=\abs{T_z(\chi)+P_z}\le1000\log\log Q+C_a$.
+
+\emph{(b)} As $\log Q\ge Y^{\eps/6}\ge l_0$, (a) applies. From $\log Q\le AY^{\eps/5}(\log Y)^2$, $\log\log Q\le\log A+\frac\eps5\log Y+2\log\log Y$. Since $\log Y\ge400000$, and the function $l\mapsto\frac{l}{26000}-\log l$ increases on $[26000,\infty)$ and is positive at $l=400000$, we have $2000\log\log Y\le\frac1{13}\log Y$; also $1000\log A+C_a\le\frac1{13}\log Y$ by the choice of $Y_0^{(b)}$. Hence $\abs{\LdL\chi}\le(200\eps+\frac2{13})\log Y\le(\frac{200}{52}+\frac8{52})\log Y=4\log Y$.
+
+\emph{(c)} We have $\delta\in(0,\frac1{800}]$, $Q\ge e$ (as $\log Q\ge1$), and $\log Q\le Y^{\eps/4}\le Y\le Y^K$. Put $\eta:=Y^{-2K}\in(0,1]$, $h:=Z\eta=Y^{398K}$, $\sigma:=1-\frac1{400}+\delta$. As in (a), \cref{res:P2.S3.R06}\,(b),(c) give, after multiplication by $Y^K/h$,
+\[
+Y^K\abs{T_Z(\chi)}\le K_\delta(\log Q)^2Y^KZ^{\sigma-1}+\frac{K_\delta\log Q\,Y^KZ}{\eta Q}+Y^K\Big(\eta+\frac1Z\Big)\log(Z+h).
+\]
+Since $Z^{\sigma-1}=Y^{-K+\eps/4}$, the first term is $K_\delta(\log Q)^2Y^{\eps/4}\le K_\delta Y^{3\eps/4}\le\frac13Y^\eps$. As $Q\ge\exp(Y^{\eps/6})$ and $\log Q\le Y^K$, the second term is at most
+$K_\delta Y^{404K}\exp(-Y^{\eps/6})\le\frac13$. The third is at most $2Y^{-K}\log(2Y^{400K})\le2Y^{-K}\cdot401\log Y^K\le802\le\frac13Y^\eps$ (using $\log Y^K\le Y^K$). So $Y^K\abs{T_Z(\chi)}\le\frac23Y^\eps+\frac13\le Y^\eps$. For the last assertion take $K=1$: $Y\abs{T_{Y^{400}}(\chi)}\le Y^\eps\le Y$, so $\abs{T_{Y^{400}}(\chi)}\le1$, and by (f) $\abs{\LdL\chi}\le1+\sum_{n\le Y^{400}}\vM(n)/n\le3+400\log Y\le403\log Y$, as $\log Y\ge1$.
+
+\emph{(d)} For $n\le y$, $\min(1,y/n)=1$; for $y<n\le Z$, $\min(1,y/n)=y/n$. Hence
+\begin{align*}
+&-\sum_{n\le Z}\vM(n)\min\Big(1,\frac yn\Big)\chi(n)-yT_Z(\chi)\\
+&\qquad=-\sum_{n\le y}\vM(n)\chi(n)+y\sum_{n\le y}\frac{\vM(n)\chi(n)}n+y\LdL\chi\\
+&\qquad=\Sramp\chi(y)+y\LdL\chi=\gch\chi(y).
+\end{align*}
+
+\emph{(e)} The bound for $\abs{\LdL\chi}$ is (c). Let $y\in[Y,Y^K]$; then $y\le Z$, and $\vM(n)\min(1,\frac yn)\chi(n)=\vM(n)\min(1,\frac yn)\kappa(n)(\frac nq)$ for $n\ge1$, so (d) gives $\gch\chi(y)=-S_q(y;Z,\kappa)-yT_Z(\chi)$. By (c), $\abs{yT_Z(\chi)}\le Y^K\abs{T_Z(\chi)}\le Y^\eps$, and $2Y^\eps\le2Y^{1/4}\le Y^{1/2}\le y^{1/2+\tau}$ as $Y\ge16$. Hence $\abs{\gch\chi(y)}\le\frac12y^{1/2+\tau}+\frac12y^{1/2+\tau}$.
+\end{proof}

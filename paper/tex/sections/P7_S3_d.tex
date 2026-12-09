@@ -1,0 +1,226 @@
+% ------------------------------------------------------------------ P7.S3.R15
+\begin{proposition}[Three entry bounds (excess, capped, with operator)]\label{res:P7.S3.R15}\Origin{F}
+Let $p>2$ be a prime and let $K$ be a field with an ultrametric absolute value $\abs{\cdot}$ such that $\abs p=p^{-1}$. Let $\nu\ge1$ and $N_0,N_1,C\ge0$ be integers. For $s\in\Z/2\nu$ let $\bar s\in\{0,\dots,2\nu-1\}$ be its representative and $\pi(s)\in\{0,1\}$ the residue of $\bar s$ modulo $2$; since $2\nu$ is even, $\pi\colon\Z/2\nu\to\Z/2$ is a ring homomorphism. Write $[N]=\{0,\dots,N-1\}$. Let $z_{s,v,w}$ ($s\in\Z/2\nu$, $v\in[N_0]$, $w\in[N_1]$) be variables, and let the following data be given.
+\begin{enumerate}[label=\textup{(D\arabic*)}]
+\item Elements $\upsilon_s\in K$ ($s\in\Z/2\nu$) with $\abs{\upsilon_s}\le1$, and a power series $F\in K[[z]]$ in the class $\Gcls{p}{hh_S}$ of \cref{res:P7.S3.R04}, that is, there are power series $U_i$ \textup{(}$i\ge0$\textup{)} whose coefficients have absolute value $\le1$ with $[z^{\mathsf n}]F=\sum_{i=0}^{\abs{\mathsf n}}p^{-i}[z^{\mathsf n}](hh_S^iU_i)$ for all multi-indices $\mathsf n$, where
+\[
+hh_S=\sum_{s\in\Z/2\nu}\upsilon_s\sum_{v,w}\varsigma_{s,v,w}^{\,p}\,\varsigma_{s+1,v,w},\qquad \varsigma_{s,v,w}=\sum_{l\ge0}(-1)^l z_{s-2l,v,w}^{\,p^{2l}}
+\]
+is the series of \cref{res:P7.S3.R10}.
+\item A set $\Top\subseteq\Z/2\nu$ (the \emph{tops}); vectors $\xi_s\in K^{N_0}$ with $\abs{\xi_s(v)}\le1$; integers $e_{s,w}\ge0$ ($s\in\Z/2\nu$, $w\in[N_1]$) with $e_{s,w}=0$ for $s\notin\Top$.
+\item For $c=1,\dots,C$: an integer $l_c\ge0$, a letter $s_c\in\Z/2\nu$, a matrix $\Gamma_c\in K^{l_c\times N_0}$ with entries of absolute value $\le1$, and a map $I_c\colon[l_c]\to[N_1]$.
+\end{enumerate}
+Put $\ell_{s,w}=\sum_{v}\xi_s(v)z_{s,v,w}$, $M_c=\det\bigl(\sum_v\Gamma_c(i,v)\,z_{s_c,v,I_c(\mathsf k)}\bigr)_{i,\mathsf k\in[l_c]}$, and let $Q=\prod_{s,w}\ell_{s,w}^{\,e_{s,w}}\prod_{c=1}^CM_c$ be the \emph{entry operator}; $\langle Q,F\rangle=\sum_{\mathsf n}\mathsf n!\,[z^{\mathsf n}]Q\,[z^{\mathsf n}]F$ is the jet pairing of \cref{res:P7.S3.R11}. Put
+\[
+\mathrm{al}_s=\sum_we_{s,w},\quad \mathrm{cap}_s=\#\{c:s_c=s\},\quad \mathrm{ls}_s=\sum_{c:\,s_c=s}l_c,\quad \Sigma=\sum_{s}(\mathrm{al}_s+\mathrm{ls}_s),
+\]
+$\gamma_p=p/(p^2-1)$, $\rho_p=1/(p^2-1)$, let $\operatorname{lg}_p(N)$ be the number of digits of $N\in\N$ in base $p$ ($\operatorname{lg}_p(0)=0$), and
+\[
+\Lambda_{\Top}(\mathrm{al},\mathrm{ls})=\sum_{s\in\Z/2\nu}\bigl(N_1\operatorname{lg}_p(\mathrm{al}_s)+N_0N_1\operatorname{lg}_p(\mathrm{ls}_s)\bigr)+\sum_{s\in\Top}\operatorname{lg}_p(\mathrm{al}_s)^2 .
+\]
+For functions $\mathrm{al},\mathrm{cap}\colon\Z/2\nu\to[0,\infty)$ and $\Lambda\in\R$ define, with $\Top^{\mathrm{odd}}=\{s\in\Top:\pi(s)=1\}$, $\Top^{\mathrm{ev}}=\Top\setminus\Top^{\mathrm{odd}}$ and $D(s)=\{\overline{s'-s}:s'\in\Top,\ \pi(s')\ne\pi(s)\}$,
+\begin{align*}
+\mathcal G^{\mathrm{exc}}_{\Top}(\mathrm{al},\mathrm{cap};\Lambda)&=\sum_{s\in\Top}\ \sum_{i\ge0,\ 2i+1\notin D(s)}\pos{\mathrm{al}_s\,p^{-2i-1}-\mathrm{cap}_{s+2i+1}}-\Lambda,\\
+\mathcal G^{\mathrm{cap}}_{\Top}(\mathrm{al},\mathrm{cap};\Lambda)&=\gamma_p\sum_{s\in\Top}\mathrm{al}_s-\sum_{s\in\Top^{\mathrm{odd}}}\ \sum_{i\ge0}\min\bigl(\mathrm{al}_s\,p^{-2i-1},\mathrm{cap}_{s+2i+1}\bigr)-\Lambda
+\end{align*}
+\textup{(}the series converge: their terms lie in $[0,\mathrm{al}_sp^{-2i-1}]$\textup{)}. With $\Lambda=\Lambda_{\Top}(\mathrm{al},\mathrm{ls})$, $\mathcal G^{\mathrm{exc}}=\mathcal G^{\mathrm{exc}}_{\Top}(\mathrm{al},\mathrm{cap};\Lambda)$ and $\mathcal G^{\mathrm{cap}}=\mathcal G^{\mathrm{cap}}_{\Top}(\mathrm{al},\mathrm{cap};\Lambda)$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(excess bound)} $\abs{\langle Q,F\rangle}\le p^{-(\mathcal G^{\mathrm{exc}}+\rho_p\Sigma)}$;
+\item \textup{(capped bound)} $\abs{\langle Q,F\rangle}\le p^{-(\mathcal G^{\mathrm{cap}}-\sum_{s\in\Top^{\mathrm{ev}}}\mathrm{al}_s+\rho_p\Sigma)}$;
+\item \textup{(bound with operator)} for every $J\subseteq[N_1]$, with
+\[
+N_J=\sum_{\substack{(s,w):\ \pi(s)=0,\ w\notin J\\ \text{or }\pi(s)=1,\ w\in J}}e_{s,w}\;+\sum_{c:\ \pi(s_c)=1}\#\bigl(I_c([l_c])\cap J\bigr),
+\]
+one has $\abs{p^{N_J}\langle Q,F\rangle}\le p^{-(\mathcal G^{\mathrm{cap}}+\rho_p\Sigma)}$.
+\end{enumerate}
+\end{proposition}
+{\raggedright
+\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}entry\_a\_one, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}EntryExcessBound, Formalism.\allowbreak{}GrowthSums.\allowbreak{}gainG, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}hitsCapPos, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}ExcessGainBound, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}ChargeLemma, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}EntryCappedBound, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}entry\_a\_two, Formalism.\allowbreak{}GrowthSums.\allowbreak{}cappedGainSubLE; also Formalism.\allowbreak{}GrowthSums.\allowbreak{}excessGain, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}entryB, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}EntryB, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}BCore, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}dSet, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}oddT, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}entryExcessBound\_of, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}entryCappedBound\_of, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}EntryB\_of, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}excessGainBound, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}cyclicShiftLeast, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}cappedGainBound}
+}
+\begin{proof}
+\emph{The input from the jet valuation theorem.} The data satisfy the hypotheses of \cref{res:P7.S3.R14}. For $\mathsf E\ge0$ let $\mathcal P_{\mathsf E}$ be the set of tuples $\varphi=(s,i,i',v,w)$ with $s\in\Z/2\nu$, $i,i'\in[\mathsf E]$, $v\in[N_0]$, $w\in[N_1]$, with the two \emph{endpoints} $s_1(\varphi)=s-2i$, $s_2(\varphi)=s+1-2i'$, and let $\mathcal K_{\mathsf E}$ be the set of triples $\kappa=(s,i,w)$ with $s\in\Z/2\nu$, $i\in[\mathsf E]$, $w\in[N_1]$. For $\tau\in\Z/2\nu\times[N_1]$ put
+\begin{gather*}
+\mathsf d^A_\varphi(\tau)=p^{1+2i}[\tau=(s_1(\varphi),w)]+p^{2i'}[\tau=(s_2(\varphi),w)],\\
+\mathsf d^B_\kappa(\tau)=p^{2i+1}[\tau=(s,w)]\qquad(\varphi=(s,i,i',v,w),\ \kappa=(s,i,w)),
+\end{gather*}
+and let $\delta_\kappa=\delta\bigl(s+2i+1,(\xi_s(v)^{p^{2i+1}})_v,w\bigr)$ be the column direction of \cref{res:P7.S3.R11}~(f): its coordinate at $z_{s+2i+1,v,w}$ is $\xi_s(v)^{p^{2i+1}}$ ($v\in[N_0]$), all other coordinates being $0$. By \cref{res:P7.S3.R14}, either $\langle Q,F\rangle=0$, and then (a), (b), (c) hold because their right-hand sides are positive, or there are $\mathsf E\ge0$ and functions $\alpha\colon\mathcal P_{\mathsf E}\to\N$, $\beta\colon\mathcal K_{\mathsf E}\to\N$ such that
+\begin{enumerate}[label=\textup{(E\arabic*)}]
+\item $\alpha_\varphi\ne0$ implies $s_1(\varphi),s_2(\varphi)\in\Top$; $\beta_{(s,i,w)}\ne0$ implies $s\in\Top$;
+\item $\sum_\varphi\alpha_\varphi\mathsf d^A_\varphi(\tau)+\sum_\kappa\beta_\kappa\mathsf d^B_\kappa(\tau)\le e_\tau$ for every $\tau\in\Z/2\nu\times[N_1]$;
+\item the directional Hasse derivative $\partial^{[\beta]}_\delta\bigl(\prod_cM_c\bigr)$ of \cref{res:P7.S3.R11}~(c) is not zero;
+\item $\abs{\langle Q,F\rangle}\le p^{-(V+\rho_p\Sigma)}$, where $V=\gamma_p\sum_{s\in\Top}\mathrm{al}_s-\sum_\varphi\alpha_\varphi-\sum_\kappa\beta_\kappa-\Lambda_{\Top}(\mathrm{al},\mathrm{ls})$.
+\end{enumerate}
+We assume this second case. Since $p>1$, (E4) shows that (a), (b), (c) follow from
+\begin{equation}\label{eq:P7S3R15-goal}
+\mathcal G^{\mathrm{exc}}\le V,\qquad \mathcal G^{\mathrm{cap}}-\sum_{s\in\Top^{\mathrm{ev}}}\mathrm{al}_s\le V,\qquad \mathcal G^{\mathrm{cap}}\le V+N_J,
+\end{equation}
+the last because $\abs{p^{N_J}\langle Q,F\rangle}=p^{-N_J}\abs{\langle Q,F\rangle}$.
+
+\emph{Step 1: the counts $B_{\mathsf t,i}$.} For $\mathsf t\in\Z/2\nu$ and $i\ge0$ put $B_{\mathsf t,i}=\sum_{w}\beta_{(\mathsf t,i,w)}$ if $i<\mathsf E$ and $B_{\mathsf t,i}=0$ otherwise. By (E1), $\sum_{\mathsf t\in\Top}\sum_{i\ge0}B_{\mathsf t,i}=\sum_\kappa\beta_\kappa$. Two bounds hold for all $\mathsf t,i$.
+
+(i) $p^{2i+1}B_{\mathsf t,i}\le\mathrm{al}_{\mathsf t}$. Indeed, for $i<\mathsf E$, $\beta_{(\mathsf t,i,w)}p^{2i+1}=\beta_{(\mathsf t,i,w)}\mathsf d^B_{(\mathsf t,i,w)}(\mathsf t,w)\le\sum_\kappa\beta_\kappa\mathsf d^B_\kappa(\mathsf t,w)\le e_{\mathsf t,w}$ by (E2); summing over $w$ gives the claim.
+
+(ii) $B_{\mathsf t,i}\le\mathrm{cap}_{\mathsf t+2i+1}$. Indeed, for $i<\mathsf E$ the directions $\delta_{(\mathsf t,i,w)}$, $w\in[N_1]$, are column directions at the one letter $\mathsf t+2i+1$, all with the same coefficient vector $(\xi_{\mathsf t}(v)^{p^{2i+1}})_v$. If $B_{\mathsf t,i}=\sum_w\beta_{(\mathsf t,i,w)}$ exceeded $\mathrm{cap}_{\mathsf t+2i+1}=\#\{c:s_c=\mathsf t+2i+1\}$, the first assertion of \cref{res:P7.S3.R11}~(f2), applied to $S=\{(\mathsf t,i,w):w\in[N_1]\}$ and $s_0=\mathsf t+2i+1$, would give $\partial^{[\beta]}_\delta(\prod_cM_c)=0$, contradicting (E3).
+
+\emph{Step 2: proof of (a).} We attach to each $\varphi=(s,i,i',v,w)\in\mathcal P_{\mathsf E}$ a \emph{charged endpoint} $\mathsf t(\varphi)\in\{s_1(\varphi),s_2(\varphi)\}$, with other endpoint $\mathsf t'(\varphi)$, and the index $g(\varphi)=\bigl(\overline{\mathsf t'(\varphi)-\mathsf t(\varphi)}-1\bigr)/2$, such that
+\begin{equation}\label{eq:P7S3R15-charge}
+2g(\varphi)+1=\overline{\mathsf t'(\varphi)-\mathsf t(\varphi)}\ \text{ is odd},\qquad p^{2g(\varphi)+1}\le\mathsf d^A_\varphi(\mathsf t(\varphi),w).
+\end{equation}
+Such a choice exists. Recall that if $s'-s''=1+2y$ in $\Z/2\nu$ then $\pi(s')\ne\pi(s'')$ and $\overline{s'-s''}$ is odd, since $\pi$ is a ring homomorphism; in particular $\overline{s'-s''}\ge1$. Moreover, if $s''+h=s'$ with an integer $h\ge1$, then $\overline{s'-s''}\le h$, because $h\equiv\overline{s'-s''}$ modulo $2\nu$ and $0\le\overline{s'-s''}<2\nu$. If $i'\le i$, let $\mathsf t=s_1$, $\mathsf t'=s_2$: then $s_2-s_1=1+2(i-i')$, and $s_1+(1+2i-2i')=s_2$ with $1+2i-2i'\ge1$, so $\overline{s_2-s_1}\le1+2i$ is odd and $p^{\overline{s_2-s_1}}\le p^{1+2i}\le\mathsf d^A_\varphi(s_1,w)$. If $i'>i$, let $\mathsf t=s_2$, $\mathsf t'=s_1$: then $s_1-s_2=1+2(i'-i-1)$ and $s_2+(2i'-2i-1)=s_1$ with $2i'-2i-1\ge1$, so $\overline{s_1-s_2}\le 2i'$ is odd and $p^{\overline{s_1-s_2}}\le p^{2i'}\le\mathsf d^A_\varphi(s_2,w)$. In both cases \eqref{eq:P7S3R15-charge} holds, and $\pi(\mathsf t')\ne\pi(\mathsf t)$. Put $\mathrm{ch}_{\mathsf t,g}=\sum\{\alpha_\varphi:\ \mathsf t(\varphi)=\mathsf t,\ g(\varphi)=g\}$. Then:
+\begin{itemize}
+\item $\sum_{\mathsf t\in\Top}\sum_{g\ge0}\mathrm{ch}_{\mathsf t,g}=\sum_\varphi\alpha_\varphi$, since by (E1) $\mathsf t(\varphi)\in\Top$ whenever $\alpha_\varphi\ne0$;
+\item $\mathrm{ch}_{\mathsf t,g}=0$ unless $2g+1\in D(\mathsf t)$: if $\alpha_\varphi\ne0$ and $(\mathsf t(\varphi),g(\varphi))=(\mathsf t,g)$, then $\mathsf t'(\varphi)\in\Top$ by (E1), $\pi(\mathsf t'(\varphi))\ne\pi(\mathsf t)$ and $2g+1=\overline{\mathsf t'(\varphi)-\mathsf t}\in D(\mathsf t)$;
+\item $p^{2g+1}(\mathrm{ch}_{\mathsf t,g}+B_{\mathsf t,g})\le\mathrm{al}_{\mathsf t}$ for all $\mathsf t,g$. Indeed, with $w_\varphi$ the last coordinate of $\varphi$, \eqref{eq:P7S3R15-charge} gives
+\[
+p^{2g+1}\mathrm{ch}_{\mathsf t,g}\le\sum_{\varphi:\,(\mathsf t(\varphi),g(\varphi))=(\mathsf t,g)}\alpha_\varphi\mathsf d^A_\varphi(\mathsf t,w_\varphi)\le\sum_{w}\sum_\varphi\alpha_\varphi\mathsf d^A_\varphi(\mathsf t,w);
+\]
+as in Step 1(i), $p^{2g+1}B_{\mathsf t,g}\le\sum_w\sum_\kappa\beta_\kappa\mathsf d^B_\kappa(\mathsf t,w)$; adding and using (E2) for each $(\mathsf t,w)$ gives the bound $\sum_we_{\mathsf t,w}=\mathrm{al}_{\mathsf t}$.
+\end{itemize}
+Fix $\mathsf t\in\Top$ and $g\ge0$, and put $\vartheta_g=\mathrm{al}_{\mathsf t}p^{-2g-1}$. If $2g+1\in D(\mathsf t)$, the term of index $g$ of $\mathcal G^{\mathrm{exc}}$ is $0\le\vartheta_g-\mathrm{ch}_{\mathsf t,g}-B_{\mathsf t,g}$ by the third item. If $2g+1\notin D(\mathsf t)$, then $\mathrm{ch}_{\mathsf t,g}=0$, and $B_{\mathsf t,g}\le\min(\vartheta_g,\mathrm{cap}_{\mathsf t+2g+1})$ by Step 1, so $\pos{\vartheta_g-\mathrm{cap}_{\mathsf t+2g+1}}\le\vartheta_g-B_{\mathsf t,g}$, both $\vartheta_g-\mathrm{cap}_{\mathsf t+2g+1}$ and $0$ being $\le\vartheta_g-B_{\mathsf t,g}$. Summing over $g$ (all series converge absolutely, $\sum_g\vartheta_g=\gamma_p\mathrm{al}_{\mathsf t}$ because $\sum_{g\ge0}p^{-2g-1}=p^{-1}(1-p^{-2})^{-1}=\gamma_p$, and only finitely many $\mathrm{ch}_{\mathsf t,g},B_{\mathsf t,g}$ are non-zero):
+\[
+\sum_{g\ge0,\ 2g+1\notin D(\mathsf t)}\pos{\mathrm{al}_{\mathsf t}p^{-2g-1}-\mathrm{cap}_{\mathsf t+2g+1}}\le\gamma_p\mathrm{al}_{\mathsf t}-\sum_g\mathrm{ch}_{\mathsf t,g}-\sum_gB_{\mathsf t,g}.
+\]
+Summing over $\mathsf t\in\Top$, subtracting $\Lambda_{\Top}(\mathrm{al},\mathrm{ls})$ and using the first item and Step 1 gives $\mathcal G^{\mathrm{exc}}\le V$.
+
+\emph{Step 3: a payment inequality.} Let $P\subseteq\Z/2\nu\times[N_1]$ be a set such that every $\varphi$ with $\alpha_\varphi\ne0$ has $(s_1(\varphi),w_\varphi)\in P$ or $(s_2(\varphi),w_\varphi)\in P$. Then
+\begin{equation}\label{eq:P7S3R15-pay}
+\sum_\varphi\alpha_\varphi+\sum_{\kappa=(s,i,w):\ (s,w)\in P}\beta_\kappa\le\sum_{\tau\in P}e_\tau .
+\end{equation}
+Indeed, by (E2) the right-hand side is at least
+\[
+\sum_\varphi\alpha_\varphi\sum_{\tau\in P}\mathsf d^A_\varphi(\tau)+\sum_\kappa\beta_\kappa\sum_{\tau\in P}\mathsf d^B_\kappa(\tau);
+\]
+for $\alpha_\varphi\ne0$ the inner sum $\sum_{\tau\in P}\mathsf d^A_\varphi(\tau)$ contains the value of $\mathsf d^A_\varphi$ at an endpoint, which is at least a power of $p$, hence $\ge1$; and for $(s,w)\in P$, $\sum_{\tau\in P}\mathsf d^B_{(s,i,w)}(\tau)\ge p^{2i+1}\ge1$.
+
+Every $\varphi$ with $\alpha_\varphi\ne0$ has both endpoints in $\Top$ (E1) and $s_2(\varphi)-s_1(\varphi)=1+2(i-i')$, so its endpoints have different parities.
+
+\emph{Step 4: proof of (b).} Take $P=\Top^{\mathrm{ev}}\times[N_1]$; by the last remark one endpoint of every $\varphi$ with $\alpha_\varphi\ne0$ is an even top, so \eqref{eq:P7S3R15-pay} gives
+\[
+\sum_\varphi\alpha_\varphi+\sum_{\mathsf t\in\Top^{\mathrm{ev}}}\sum_iB_{\mathsf t,i}\le\sum_{\mathsf t\in\Top^{\mathrm{ev}}}\mathrm{al}_{\mathsf t} .
+\]
+For $\mathsf t\in\Top^{\mathrm{odd}}$, Step 1 gives $B_{\mathsf t,i}\le\min(\mathrm{al}_{\mathsf t}p^{-2i-1},\mathrm{cap}_{\mathsf t+2i+1})$, and the minima are $\ge0$, so $\sum_iB_{\mathsf t,i}\le\sum_{i\ge0}\min(\mathrm{al}_{\mathsf t}p^{-2i-1},\mathrm{cap}_{\mathsf t+2i+1})$. Hence
+\begin{align*}
+\mathcal G^{\mathrm{cap}}-\sum_{\mathsf t\in\Top^{\mathrm{ev}}}\mathrm{al}_{\mathsf t}
+&\le\gamma_p\sum_{\mathsf t\in\Top}\mathrm{al}_{\mathsf t}-\sum_{\mathsf t\in\Top^{\mathrm{odd}}}\sum_iB_{\mathsf t,i}-\Lambda-\Bigl(\sum_\varphi\alpha_\varphi+\sum_{\mathsf t\in\Top^{\mathrm{ev}}}\sum_iB_{\mathsf t,i}\Bigr)\\
+&=\gamma_p\sum_{\mathsf t\in\Top}\mathrm{al}_{\mathsf t}-\sum_\varphi\alpha_\varphi-\sum_\kappa\beta_\kappa-\Lambda=V,
+\end{align*}
+with $\Lambda=\Lambda_{\Top}(\mathrm{al},\mathrm{ls})$, by Step 1 and $\Top=\Top^{\mathrm{ev}}\sqcup\Top^{\mathrm{odd}}$.
+
+\emph{Step 5: proof of (c).} Let $J\subseteq[N_1]$ and $P=\{(\mathsf t,w):\pi(\mathsf t)=0,\ w\notin J\}\cup\{(\mathsf t,w):\pi(\mathsf t)=1,\ w\in J\}$. For $\varphi$ with $\alpha_\varphi\ne0$, the two endpoints have different parities and the same column $w_\varphi$: if $w_\varphi\in J$ the odd endpoint lies in $P$, otherwise the even one does. So \eqref{eq:P7S3R15-pay} gives $\sum_\varphi\alpha_\varphi+\sum_{(s,i,w):(s,w)\in P}\beta_{(s,i,w)}\le\sum_{\tau\in P}e_\tau$. Next,
+\begin{equation}\label{eq:P7S3R15-low}
+\sum_{\kappa=(s,i,w):\ \pi(s)=0,\ w\in J}\beta_\kappa\le\sum_{c:\ \pi(s_c)=1}\#\bigl(I_c([l_c])\cap J\bigr).
+\end{equation}
+Indeed, for $\kappa=(s,i,w)$ with $\pi(s)=0$ the direction $\delta_\kappa$ is a column direction at the letter $s+2i+1$, which is odd. Fix an odd letter $y$ and let $S_y$ be the set of $\kappa=(s,i,w)\in\mathcal K_{\mathsf E}$ with $\pi(s)=0$, $s+2i+1=y$ and $w\in J$. All directions $\delta_\kappa$, $\kappa\in S_y$, are column directions at the letter $y$ in columns belonging to $J$; if $\sum_{\kappa\in S_y}\beta_\kappa$ exceeded $\sum_{c:\,s_c=y}\#(I_c([l_c])\cap J)$, the second assertion of \cref{res:P7.S3.R11}~(f2), applied to $S=S_y$, $s_0=y$ and $J$, would give $\partial^{[\beta]}_\delta(\prod_cM_c)=0$, contradicting (E3). Summing over the odd letters $y$ gives \eqref{eq:P7S3R15-low}. Every $\kappa=(s,i,w)$ with $s\in\Top^{\mathrm{ev}}$ is counted either in \eqref{eq:P7S3R15-low} (if $w\in J$) or by $(s,w)\in P$ (if $w\notin J$); hence
+\[
+\sum_\varphi\alpha_\varphi+\sum_{\mathsf t\in\Top^{\mathrm{ev}}}\sum_iB_{\mathsf t,i}\le\sum_{\tau\in P}e_\tau+\sum_{c:\ \pi(s_c)=1}\#\bigl(I_c([l_c])\cap J\bigr)=N_J .
+\]
+As in Step 4, $\sum_{\mathsf t\in\Top^{\mathrm{odd}}}\sum_iB_{\mathsf t,i}\le\sum_{\mathsf t\in\Top^{\mathrm{odd}}}\sum_i\min(\mathrm{al}_{\mathsf t}p^{-2i-1},\mathrm{cap}_{\mathsf t+2i+1})$, so
+\begin{align*}
+\mathcal G^{\mathrm{cap}}&\le\gamma_p\sum_{\mathsf t\in\Top}\mathrm{al}_{\mathsf t}-\sum_\kappa\beta_\kappa+\sum_{\mathsf t\in\Top^{\mathrm{ev}}}\sum_iB_{\mathsf t,i}-\Lambda\\
+&\le\gamma_p\sum_{\mathsf t\in\Top}\mathrm{al}_{\mathsf t}-\sum_\kappa\beta_\kappa+N_J-\sum_\varphi\alpha_\varphi-\Lambda=V+N_J ,
+\end{align*}
+the first inequality by Step 1 ($\sum_{\mathsf t\in\Top^{\mathrm{odd}}}\sum_iB_{\mathsf t,i}=\sum_\kappa\beta_\kappa-\sum_{\mathsf t\in\Top^{\mathrm{ev}}}\sum_iB_{\mathsf t,i}$).
+This completes the proof of \eqref{eq:P7S3R15-goal}.
+\end{proof}
+
+% ------------------------------------------------------------------ P7.S3.R16
+\begin{theorem}[Kernel bounds for theta-type series]\label{res:P7.S3.R16}\Origin{F}
+Let $p$ be a prime number, and let the following data be given; $[N]=\{0,\dots,N-1\}$, and $\simeq$ is the relation of \cref{res:P7.S3.R03}(c) \textup{(}same constant term, and the exponential of the difference has all coefficients of absolute value $\le1$\textup{)}; a power series is \emph{integral} if all its coefficients have absolute value $\le1$.
+\begin{enumerate}[label=\textup{(K\arabic*)}]
+\item A field $K_0$ of characteristic $0$, complete for an ultrametric absolute value, with a ring endomorphism $\sigma$, such that $p>2$, $\abs p=p^{-1}$, $\abs y\in p^{\Z}$ for every $y\in K_0^\times$, and $\abs{\sigma(y)-y^p}\le p^{-1}$ whenever $\abs y\le1$; and $K_0$ contains a primitive $(p^2-1)$-th root of unity.
+\item With $\mathcal L(X)=\sum_{l\ge0}p^{-l}X^{p^{2l}}$: an integral $F\in K_0[[X_0,X_1]]$ with $F(0,0)=0$ and $\mathcal L(F(X_0,X_1))=\mathcal L(X_0)+\mathcal L(X_1)$.
+\item A power series $\beta\in K_0[[X_0,X_1]]$ such that \textup{(F1)} every monomial of $\beta$ with non-zero coefficient is divisible by $X_0X_1$, and in $K_0[[X_0,X_1,X_2]]$
+\begin{gather*}
+\beta(F(X_0,X_1),X_2)-\beta(X_0,X_2)-\beta(X_1,X_2)\simeq0,\\
+\beta(X_2,F(X_0,X_1))-\beta(X_2,X_0)-\beta(X_2,X_1)\simeq0;
+\end{gather*}
+\textup{(F2)} for every $\alpha\in K_0$ with $\abs\alpha\le1$ and $\sigma^2(\alpha)=\alpha$, and all $g,g'\in K_0[[X]]$ without constant term such that $\mathcal L(g(X))=\alpha\mathcal L(X)$ and $\mathcal L(g'(X))=\sigma(\alpha)\mathcal L(X)$, one has $\beta(g(X_0),X_1)\simeq\beta(X_0,g'(X_1))$.
+\item A field $K$ of characteristic $0$ with an ultrametric absolute value, an isometric ring homomorphism $\iota\colon K_0\to K$, and an element $\varpi\in K$ with $\varpi^{p^2-1}=p$.
+\item Integers $\nu\ge1$, $N_0,N_1\ge0$, and elements $\omega_{\mathsf r},\omega_{\mathsf r}^*\in K_0$ \textup{(}$\mathsf r\in[\nu]$\textup{)} with $\abs{\omega_{\mathsf r}},\abs{\omega^*_{\mathsf r}}\le1$, $\sigma^{2\nu}(\omega_{\mathsf r})=\omega_{\mathsf r}$, $\sigma^{2\nu}(\omega^*_{\mathsf r})=\omega^*_{\mathsf r}$, and
+\[
+\sum_{s\in[2\nu],\ s\text{ even}}\sigma^s(\omega_{\mathsf r}\omega^*_{\mathsf r'})=\delta_{\mathsf r\mathsf r'}\qquad\text{for all }\mathsf r,\mathsf r'\in[\nu].
+\]
+\item Power series $U_0,\Phi\in K[[X_{\mathsf r,v,w},Y_{\mathsf r,v,w}:\mathsf r\in[\nu],v\in[N_0],w\in[N_1]]]$ with $U_0$ integral, $\Phi(0)=0$ and $\Phi\simeq\sum_{\mathsf r,v,w}\beta^\iota(X_{\mathsf r,v,w},Y_{\mathsf r,v,w})$, where $\beta^\iota$ is $\beta$ with $\iota$ applied to its coefficients.
+\end{enumerate}
+Let $\mathcal L^{\circ-1}\in K[[X]]$ be the compositional inverse of $\mathcal L$ \textup{(}it exists since $\mathcal L(X)\equiv X$ modulo $X^2$\textup{)}. With $\bar s$, $\pi(s)$ and the variables $z_{s,v,w}$ as in \cref{res:P7.S3.R15}, put
+\begin{gather*}
+\Theta_Z=\bigl(e^{-\Phi}U_0\bigr)\bigl(X_{\mathsf r,v,w}=\mathcal L^{\circ-1}(\ell^X_{\mathsf r,v,w}),\ Y_{\mathsf r,v,w}=\mathcal L^{\circ-1}(\ell^Y_{\mathsf r,v,w})\bigr)\in K[[z]],\\ \text{where}\quad
+\ell^X_{\mathsf r,v,w}=\sum_{s:\,\pi(s)=0}\iota\bigl(\sigma^{\bar s}(\omega^*_{\mathsf r})\bigr)z_{s,v,w},\qquad \ell^Y_{\mathsf r,v,w}=\sum_{s:\,\pi(s)=1}\iota\bigl(\sigma^{\bar s}(\omega_{\mathsf r})\bigr)z_{s,v,w}.
+\end{gather*}
+\emph{Frame jets.} A \emph{frame} consists of finite sets $\mathcal C_s$ \textup{(}$s\in\Z/2\nu$\textup{)}, heights $h_{s,c}\in\{0,\dots,N_0\}$ and maps $I_{s,c}\colon[h_{s,c}]\to[N_1]$ \textup{(}$c\in\mathcal C_s$\textup{)}. With variables $\mathbf x_{s,i,v}$ \textup{(}$s\in\Z/2\nu$, $i,v\in[N_0]$\textup{)} put
+\begin{gather*}
+P_{h,I}=\prod_{s}\prod_{c\in\mathcal C_s}\det\Bigl(\sum_{v}\mathbf x_{s,i,v}\,z_{s,v,I_{s,c}(\mathsf k)}\Bigr)_{i,\mathsf k\in[h_{s,c}]}\in K[\mathbf x][z],\\
+\mathrm{FJ}_{h,I}(\Theta)=\sum_\kappa\kappa!\,[z^\kappa]P_{h,I}\cdot[z^\kappa]\Theta\in K[\mathbf x]\qquad(\Theta\in K[[z]];\ \text{a finite sum}).
+\end{gather*} For $\Top\subseteq\Z/2\nu$ let $\mathrm{al}_s=\#\{c\in\mathcal C_s:h_{s,c}=1\}$ if $s\in\Top$ and $\mathrm{al}_s=0$ otherwise, $\mathrm{cap}_s=\#\mathcal C_s-\mathrm{al}_s$, $\mathrm{ls}_s=\sum_{c\in\mathcal C_s}h_{s,c}-\mathrm{al}_s$, $\Lambda=\Lambda_{\Top}(\mathrm{al},\mathrm{ls})$, $\mathcal G^{\mathrm{exc}}=\mathcal G^{\mathrm{exc}}_{\Top}(\mathrm{al},\mathrm{cap};\Lambda)$, $\mathcal G^{\mathrm{cap}}=\mathcal G^{\mathrm{cap}}_{\Top}(\mathrm{al},\mathrm{cap};\Lambda)$ as in \cref{res:P7.S3.R15} \textup{(}with $\Top^{\mathrm{ev}}$, $\Top^{\mathrm{odd}}$ as there\textup{)}, and for $i\ge1$
+\begin{multline*}
+\mathsf N_i(h,I)=\sum_{s:\ \pi(s)=0}\ \sum_{c\in\mathcal C_s}\Bigl(\min(h_{s,c},i)-\#\bigl(I_{s,c}([h_{s,c}])\cap[i]\bigr)\Bigr)\\
++\sum_{s:\ \pi(s)=1}\ \sum_{c\in\mathcal C_s}\#\bigl(I_{s,c}([h_{s,c}])\cap[i]\bigr)
+\end{multline*}
+\textup{(}each bracket is $\ge0$, since $I_{s,c}([h_{s,c}])\cap[i]$ has at most $\min(h_{s,c},i)$ elements\textup{)}.
+
+Then for every $\Top\subseteq\Z/2\nu$, every frame $(h,I)$ and every monomial $\mathbf x^{\mathsf n}$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\abs{[\mathbf x^{\mathsf n}]\mathrm{FJ}_{h,I}(\Theta_Z)}\le p^{-\mathcal G^{\mathrm{exc}}}$;
+\item $\abs{[\mathbf x^{\mathsf n}]\mathrm{FJ}_{h,I}(\Theta_Z)}\le p^{-(\mathcal G^{\mathrm{cap}}-\sum_{s\in\Top^{\mathrm{ev}}}\mathrm{al}_s)}$;
+\item $\abs{p^{\mathsf N_i(h,I)}\,[\mathbf x^{\mathsf n}]\mathrm{FJ}_{h,I}(\Theta_Z)}\le p^{-\mathcal G^{\mathrm{cap}}}$ for every integer $i\ge1$.
+\end{enumerate}
+\end{theorem}
+{\raggedright
+\Lean{Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}kernelOfF, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}KernelOfF, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}OwOK, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}thetaInZ, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}kernel\_of\_f, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}kernel\_from\_k\_one\_k, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}kernel\_bounds\_generic, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}kernel\_bounds\_generic\_of\_uniform, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}kernel\_a\_one\_generic, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}kernel\_a\_two\_generic; also Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}TrDual, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}F1, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}F2, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}xOfZ, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}sumE, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}conjJ, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}KernelBoundsGeneric, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}kernel\_b\_generic, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}EGaussK.\allowbreak{}reduce, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}EGauss.\allowbreak{}struct, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}EGaussK.\allowbreak{}descend, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}generic\_elements\_exist, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}DeterminantJetScaling.\allowbreak{}frameJet\_scale, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}DeterminantJetScaling.\allowbreak{}deg\_eq, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}theta\_integer\_is\_theta\_log, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}omega\_integral\_criterion, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}betaHypOfF, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}teichmuller\_sigma, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}frameJet, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}alG, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}capG, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}lsG}
+}
+\begin{proof}
+Throughout, substitutions are of power series without constant term into power series; such substitutions are associative and compatible with sums and products, as recalled in the Conventions at the beginning of this section. Note that $\abs{p}_K=\abs{\iota(p)}=\abs p_{K_0}=p^{-1}$, that $\varpi\ne0$ because $p\ne0$ in $K$, and that $\abs\varpi=p^{-\rho_p}$ with $\rho_p=1/(p^2-1)$, because $\abs\varpi^{p^2-1}=p^{-1}$.
+
+\emph{Step 1: the hypothesis on $\beta$ used by the substitution theorem.} We show that $\beta$ has no monomial in $X_0$ alone or in $X_1$ alone, satisfies the two cocycle conditions of (F1), and that $\beta(\zeta X_0,X_1)\simeq\beta(X_0,\zeta^pX_1)$ for every $\zeta\in K_0$ with $\zeta^{p^2-1}=1$. Only the last statement needs proof. Let $N=p^2-1$; then $p\nmid N$, so $\abs N=1$ (from $1=c_1N+c_2p$ with integers $c_1,c_2$ and $\abs p<1$). Since $\abs\zeta^N=1$, $\abs\zeta=1$. The elements $\sigma(\zeta)$ and $\zeta^p$ are $N$-th roots of unity, and $\abs{\sigma(\zeta)-\zeta^p}\le p^{-1}<1$ by (K1). Two $N$-th roots of unity $\zeta_1\ne\zeta_2$ satisfy $\abs{\zeta_1-\zeta_2}=1$: from $0=(\zeta_1^N-\zeta_2^N)/(\zeta_1-\zeta_2)=\sum_{i<N}\zeta_1^i\zeta_2^{N-1-i}$ we get $N\zeta_2^{N-1}=-\sum_{i<N}(\zeta_1^i-\zeta_2^i)\zeta_2^{N-1-i}$, whose left side has absolute value $1$ while each $\abs{\zeta_1^i-\zeta_2^i}\le\abs{\zeta_1-\zeta_2}$ (by $\zeta_1^{i}-\zeta_2^{i}=\zeta_1(\zeta_1^{i-1}-\zeta_2^{i-1})+(\zeta_1-\zeta_2)\zeta_2^{i-1}$ and induction). Hence $\sigma(\zeta)=\zeta^p$ and $\sigma^2(\zeta)=\zeta^{p^2}=\zeta$. As $\zeta^{p^{2l}}=\zeta$ and $(\zeta^p)^{p^{2l}}=\zeta^p$ for all $l$, the series $g=\zeta X$, $g'=\zeta^pX$ satisfy $\mathcal L(g)=\zeta\mathcal L$ and $\mathcal L(g')=\sigma(\zeta)\mathcal L$; (F2) with $\alpha=\zeta$ gives $\beta(\zeta X_0,X_1)\simeq\beta(X_0,\zeta^pX_1)$.
+
+\emph{Step 2: the conjugate trace-dual families.} For $\mathsf r\in[\nu]$ and $s\in\Z/2\nu$ put $\omega_{\mathsf r}(s)=\iota(\sigma^{\bar s}(\omega_{\mathsf r}))$ and $\omega^*_{\mathsf r}(s)=\iota(\sigma^{\bar s}(\omega^*_{\mathsf r}))$. We show: (i) $\abs{\omega_{\mathsf r}(s)},\abs{\omega^*_{\mathsf r}(s)}\le1$; (ii) $\abs{\omega_{\mathsf r}(s+1)-\omega_{\mathsf r}(s)^p}\le p^{-1}$ and likewise for $\omega^*$; (iii) $\sum_{\mathsf r}\omega^*_{\mathsf r}(s')\omega_{\mathsf r}(s'')=\delta_{s's''}$ whenever $\pi(s')=\pi(s'')$. For (i): if $\abs y\le1$ then $\abs{\sigma(y)}\le\max(\abs{\sigma(y)-y^p},\abs y^p)\le1$; iterate and use that $\iota$ is isometric. For (ii): $\sigma^{\overline{s+1}}(\omega_{\mathsf r})=\sigma(\sigma^{\bar s}(\omega_{\mathsf r}))$, since either $\overline{s+1}=\bar s+1$, or $\bar s=2\nu-1$, $\overline{s+1}=0$ and $\sigma^{2\nu}(\omega_{\mathsf r})=\omega_{\mathsf r}$; now apply (K1) to $y=\sigma^{\bar s}(\omega_{\mathsf r})$, which has $\abs y\le1$ by (i), and the isometry $\iota$. For (iii): let $A$ be the square matrix with rows indexed by $(i,\mathsf r)\in\{0,1\}\times[\nu]$ and columns by $s\in[2\nu]$, with $A_{(0,\mathsf r),s}=\sigma^s(\omega^*_{\mathsf r})$ for $s$ even, $A_{(1,\mathsf r),s}=\sigma^s(\omega_{\mathsf r})$ for $s$ odd, and all other entries $0$; let $B$ have rows indexed by $s$ and columns by $(i,\mathsf r)$, with $B_{s,(0,\mathsf r)}=\sigma^s(\omega_{\mathsf r})$ for $s$ even, $B_{s,(1,\mathsf r)}=\sigma^s(\omega^*_{\mathsf r})$ for $s$ odd, and all other entries $0$. Since $\sigma$ is multiplicative, $(AB)_{(0,\mathsf r),(0,\mathsf r')}=\sum_{s\text{ even}}\sigma^s(\omega^*_{\mathsf r}\omega_{\mathsf r'})=\delta_{\mathsf r\mathsf r'}$ by (K5); $(AB)_{(1,\mathsf r),(1,\mathsf r')}=\sum_{s\text{ odd}}\sigma^s(\omega_{\mathsf r}\omega^*_{\mathsf r'})=\sigma\bigl(\sum_{s'\text{ even}}\sigma^{s'}(\omega_{\mathsf r}\omega^*_{\mathsf r'})\bigr)=\sigma(\delta_{\mathsf r\mathsf r'})=\delta_{\mathsf r\mathsf r'}$, writing the odd $s\in[2\nu]$ as $s=s'+1$ with $s'\in[2\nu]$ even; and the mixed blocks vanish by parity. So $AB=1$, hence $BA=1$ ($A,B$ are square matrices over a field), that is $\sum_{i,\mathsf r}B_{s,(i,\mathsf r)}A_{(i,\mathsf r),s'}=\delta_{ss'}$. For $s,s'$ even this reads $\sum_{\mathsf r}\sigma^s(\omega_{\mathsf r})\sigma^{s'}(\omega^*_{\mathsf r})=\delta_{ss'}$, and for $s,s'$ odd $\sum_{\mathsf r}\sigma^s(\omega^*_{\mathsf r})\sigma^{s'}(\omega_{\mathsf r})=\delta_{ss'}$; applying $\iota$ gives (iii).
+
+\emph{Step 3: logarithmic coordinates.} Let $\lambda(X)=\sum_{N\ge1}\varpi^{N-1}([X^N]\mathcal L)X^N$, so that $\mathcal L(\varpi X)=\varpi\lambda(X)$. By \cref{res:P7.S3.R01} there is $\mu\in K[[X]]$ with $\mu(0)=0$, integral coefficients, and $\lambda(\mu(X))=X$. In the notation of Step 2 the linear forms of the statement are $\ell^X_{\mathsf r,v,w}(z)=\sum_{\pi(s)=0}\omega^*_{\mathsf r}(s)z_{s,v,w}$ and $\ell^Y_{\mathsf r,v,w}(z)=\sum_{\pi(s)=1}\omega_{\mathsf r}(s)z_{s,v,w}$; let $\ell$ denote one of them. The series $G=\varpi\,\mu(\varpi^{-1}\ell(z))$ has no constant term and
+\[
+\mathcal L(G)=\varpi\,\lambda\bigl(\mu(\varpi^{-1}\ell(z))\bigr)=\varpi\cdot\varpi^{-1}\ell(z)=\ell(z),
+\]
+so $G=\mathcal L^{\circ-1}(\mathcal L(G))=\mathcal L^{\circ-1}(\ell(z))$. Hence $\Theta_Z(z)=(e^{-\Phi}U_0)\bigl(\varpi\mu(\varpi^{-1}\ell(z))\bigr)$, with $\ell$ running through the $\ell^X_{\mathsf r,v,w}$ (in the variable $X_{\mathsf r,v,w}$) and the $\ell^Y_{\mathsf r,v,w}$ (in $Y_{\mathsf r,v,w}$), and therefore
+\[
+\Theta^\flat(z):=\Theta_Z(\varpi z)=\bigl(e^{-\Phi}U_0\bigr)\bigl(X_{\mathsf r,v,w}=\varpi\mu(\ell^X_{\mathsf r,v,w}(z)),\ Y_{\mathsf r,v,w}=\varpi\mu(\ell^Y_{\mathsf r,v,w}(z))\bigr).
+\]
+
+\emph{Step 4: the substitution theorem.} By Step 1, $\beta$ satisfies the hypotheses of \cref{res:P7.S3.R10} together with (K1) and (K2); by its uniform form there is $c_\beta\in K_0$ with $\abs{c_\beta}\le1$ and $\sigma^2(c_\beta)=c_\beta$, depending only on $(F,\beta)$, such that for the data $(K,\iota,\nu,N_0,N_1)$, the families $\omega_{\mathsf r}(s),\omega^*_{\mathsf r}(s)$ (which satisfy the conditions of \cref{res:P7.S3.R10} by Step 2), $\varpi$, $\mu$, $U_0$ and $\Phi$ of (K4) to (K6) and Step 3, the series $\Theta^\flat$ lies in $\Gcls{p}{hh_S}$, with $hh_S$ formed as in \cref{res:P7.S3.R15} (D1) with $\upsilon_s=-\iota(\sigma(c_\beta))$ for $\pi(s)=0$ and $\upsilon_s=\iota(c_\beta)$ for $\pi(s)=1$. We have $\abs{\upsilon_s}\le1$, by the argument of Step 2 (i) applied to $c_\beta$.
+
+\emph{Step 5: reduction to an entry over a generic field.} Fix $\Top$ and a frame $(h,I)$. Let $K'=K(\mathbf y_{s,i,v}:s\in\Z/2\nu,\ i,v\in[N_0])$ be the field of rational functions in indeterminates $\mathbf y_{s,i,v}$, with the Gauss absolute value: $\abs P=\max_{\mathsf n}\abs{[\mathbf y^{\mathsf n}]P}$ for $P\in K[\mathbf y]$, and $\abs{P/P'}=\abs P/\abs{P'}$. This is a well-defined ultrametric absolute value. Indeed, it is ultrametric on $K[\mathbf y]$, and multiplicative: for $P,P'\ne0$ let $\mathsf n_0$ (resp.\ $\mathsf n'_0$) be the lexicographically least exponent at which $P$ (resp.\ $P'$) has a coefficient of absolute value $\abs P$ (resp.\ $\abs{P'}$); if $\mathsf n+\mathsf n'=\mathsf n_0+\mathsf n'_0$ and $(\mathsf n,\mathsf n')\ne(\mathsf n_0,\mathsf n'_0)$, then $\mathsf n<\mathsf n_0$ or $\mathsf n'<\mathsf n'_0$ lexicographically (the lexicographic order is total and compatible with addition), so $\abs{[\mathbf y^{\mathsf n}]P\cdot[\mathbf y^{\mathsf n'}]P'}<\abs P\abs{P'}$, and by the strict ultrametric inequality the coefficient of $\mathbf y^{\mathsf n_0+\mathsf n'_0}$ in $PP'$ has absolute value $\abs P\abs{P'}$, while $\abs{PP'}\le\abs P\abs{P'}$ is clear; multiplicativity makes $\abs{P/P'}$ independent of the representation and ultrametric on $K'$ (compare Bosch, G\"untzer, Remmert, \emph{Non-Archimedean Analysis}, Section~5.1). The inclusion $K\to K'$ is isometric and $\abs{\mathbf y_{s,i,v}}=1$. Regard $\Theta^\flat$ as an element $F'$ of $K'[[z]]$: the presentation of Step 4 holds in $K'[[z]]$ with the same integral $U_i$, so $F'\in\Gcls{p}{hh_S}$ over $K'$, and $\abs p_{K'}=p^{-1}$. Define entry data over $K'$ as in \cref{res:P7.S3.R15}: $\xi_s(v)=\mathbf y_{s,0,v}$; for $s\in\Top$ let $\mathcal C^{\mathrm{top}}_s=\{c\in\mathcal C_s:h_{s,c}=1\}$, and $\mathcal C^{\mathrm{top}}_s=\emptyset$ for $s\notin\Top$; $e_{s,w}=\#\{c\in\mathcal C^{\mathrm{top}}_s:I_{s,c}(0)=w\}$; and one minor for each pair $(s,c)$ with $c\in\mathcal C_s\setminus\mathcal C^{\mathrm{top}}_s$, with $l=h_{s,c}$, letter $s$, matrix $\Gamma(i,v)=\mathbf y_{s,i,v}$ and map $I_{s,c}$. All these entries have absolute value $\le1$, and $e_{s,w}=0$ for $s\notin\Top$. Let $Q$ be the entry operator and $P_{h,I}(\mathbf y)\in K'[z]$ the result of substituting $\mathbf x=\mathbf y$ in the coefficients of $P_{h,I}$. A factor of $P_{h,I}$ with $c\in\mathcal C^{\mathrm{top}}_s$ is the $1\times1$ determinant $\sum_v\mathbf x_{s,0,v}z_{s,v,I_{s,c}(0)}$, which becomes $\ell_{s,I_{s,c}(0)}$; grouping these factors by $w=I_{s,c}(0)$ and keeping the other factors gives $P_{h,I}(\mathbf y)=Q$. Substituting $\mathbf x=\mathbf y$ in $\mathrm{FJ}_{h,I}(\Theta^\flat)$ gives $\sum_\kappa\kappa![z^\kappa]P_{h,I}(\mathbf y)\,[z^\kappa]\Theta^\flat=\langle Q,F'\rangle$. Hence, for every $\mathsf n$,
+\begin{equation}\label{eq:P7S3R16-gauss}
+\abs{[\mathbf x^{\mathsf n}]\mathrm{FJ}_{h,I}(\Theta^\flat)}\le\max_{\mathsf n'}\abs{[\mathbf x^{\mathsf n'}]\mathrm{FJ}_{h,I}(\Theta^\flat)}=\abs{\mathrm{FJ}_{h,I}(\Theta^\flat)(\mathbf y)}=\abs{\langle Q,F'\rangle}.
+\end{equation}
+The counts of \cref{res:P7.S3.R15} for these data are those of the statement: $\sum_we_{s,w}=\#\mathcal C^{\mathrm{top}}_s=\mathrm{al}_s$; the number of minors at $s$ is $\#\mathcal C_s-\mathrm{al}_s=\mathrm{cap}_s$; their total size is $\sum_ch_{s,c}-\mathrm{al}_s=\mathrm{ls}_s$ (the top columns have height $1$); and $\Sigma=\sum_s(\mathrm{al}_s+\mathrm{ls}_s)=\sum_s\sum_{c\in\mathcal C_s}h_{s,c}=:H$. Finally, for $i\ge1$ and $J=[i]\cap[N_1]$, the integer $N_J$ of \cref{res:P7.S3.R15}(c) satisfies $N_J\le\mathsf N_i(h,I)$: compare column by column. A top column $c\in\mathcal C^{\mathrm{top}}_s$ with $w=I_{s,c}(0)$ contributes to $N_J$ the number $[w\notin J]=1-\#(\{w\}\cap[i])=\min(1,i)-\#(\{w\}\cap[i])$ if $\pi(s)=0$ (as $i\ge1$), and $[w\in J]=\#(\{w\}\cap[i])$ if $\pi(s)=1$, exactly its contribution to $\mathsf N_i$; a minor $(s,c)$ contributes $\#(I_{s,c}([h_{s,c}])\cap[i])$ if $\pi(s)=1$, as in $\mathsf N_i$, and $0$ if $\pi(s)=0$, which is at most its contribution to $\mathsf N_i$.
+
+\emph{Step 6: the entry bounds.} By \cref{res:P7.S3.R15}(a), (b), and (c) with $J=[i]\cap[N_1]$, applied over $K'$, together with \eqref{eq:P7S3R16-gauss}, $N_J\le\mathsf N_i(h,I)$ and $\abs p_{K}=p^{-1}<1$:
+\begin{align*}
+\abs{[\mathbf x^{\mathsf n}]\mathrm{FJ}_{h,I}(\Theta^\flat)}&\le p^{-(\mathcal G^{\mathrm{exc}}+\rho_pH)},\\
+\abs{[\mathbf x^{\mathsf n}]\mathrm{FJ}_{h,I}(\Theta^\flat)}&\le p^{-(\mathcal G^{\mathrm{cap}}-\sum_{s\in\Top^{\mathrm{ev}}}\mathrm{al}_s+\rho_pH)},\\
+\abs{p^{\mathsf N_i(h,I)}[\mathbf x^{\mathsf n}]\mathrm{FJ}_{h,I}(\Theta^\flat)}&=p^{-\mathsf N_i(h,I)}\abs{[\mathbf x^{\mathsf n}]\mathrm{FJ}_{h,I}(\Theta^\flat)}\le p^{-N_J}\abs{\langle Q,F'\rangle}\\
+&=\abs{p^{N_J}\langle Q,F'\rangle}\le p^{-(\mathcal G^{\mathrm{cap}}+\rho_pH)}.
+\end{align*}
+
+\emph{Step 7: removing the scaling.} Each entry $\sum_v\mathbf x_{s,i,v}z_{s,v,I(\mathsf k)}$ is homogeneous of degree $1$ in $z$, so each determinant in $P_{h,I}$ is homogeneous of degree $h_{s,c}$ in $z$, and $P_{h,I}$ is homogeneous of degree $H$. Since $[z^\kappa]\Theta^\flat=\varpi^{\abs\kappa}[z^\kappa]\Theta_Z$ and only $\kappa$ with $\abs\kappa=H$ occur, $\mathrm{FJ}_{h,I}(\Theta^\flat)=\varpi^H\,\mathrm{FJ}_{h,I}(\Theta_Z)$. As $\abs{\varpi^H}=p^{-\rho_pH}$, dividing the three bounds of Step 6 by $p^{-\rho_pH}$ gives (1), (2) and (3).
+\end{proof}
+
+% ------------------------------------------------------------------ P7.S3.R17
+\begin{lemma}[Minor-operator jets]\label{res:P7.S3.R17}\Origin{F}
+Let $p$ be a prime, $\C_p$ the completion of an algebraic closure of $\Q_p$, $\mathsf d\ge1$, $N_0,N_1\ge0$, and write $[N]=\{0,\dots,N-1\}$ as in \cref{res:P7.S3.R15}. For every letter $s\in\Z/\mathsf d$ let $\mathcal Y(s)$ be a Young diagram with at most $N_0$ rows; its columns are $c\in[\mathrm{rl}_s]$, where $\mathrm{rl}_s$ is the length of its first row, and column $c$ has height $\mathrm{cl}_s(c)\le N_0$. Let $z_{s,v,w}$ \textup{(}$v\in[N_0]$, $w\in[N_1]$\textup{)} and $\mathbf x_{s,i,v}$ \textup{(}$i\in\N$, $v\in[N_0]$\textup{)} be variables, and $\Theta\in\C_p[[z]]$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item An \emph{increasing column choice} is a family $I=(I_{s,c})$ of strictly increasing maps $I_{s,c}\colon[\mathrm{cl}_s(c)]\to[N_1]$. For such $I$ let
+\[
+G_I=\prod_s\prod_{c\in[\mathrm{rl}_s]}\det\Bigl(\sum_v\mathbf x_{s,i,v}\,z_{s,v,I_{s,c}(\mathsf k)}\Bigr)_{i,\mathsf k\in[\mathrm{cl}_s(c)]}\in\Z[\mathbf x,z],
+\]
+and for $G\in\Z[\mathbf x,z]$ let $G(\mathbf x,\partial)\Theta|_0=\sum_{(\mathsf n,\kappa)}[\mathbf x^{\mathsf n}z^\kappa]G\cdot\kappa!\,[z^\kappa]\Theta\cdot\mathbf x^{\mathsf n}\in\C_p[\mathbf x]$. For $B\in\R$, $\Theta$ \emph{has jet valuation $\ge B$ with respect to $\mathcal Y$} if $\abs{[\mathbf x^{\mathsf n}]\,G_I(\mathbf x,\partial)\Theta|_0}\le p^{-B}$ for every increasing column choice $I$ and every $\mathsf n$.
+\item Let $\vartheta\in\C_p$ with $\abs\vartheta=1$. If, for every family of maps $I_{s,c}\colon[\mathrm{cl}_s(c)]\to[N_1]$ \textup{(}not necessarily increasing\textup{)} and every $\mathsf n$, the frame jet of \cref{res:P7.S3.R16} \textup{(}defined in the same way for the letters $s\in\Z/\mathsf d$\textup{)} with $\mathcal C_s=[\mathrm{rl}_s]$ and heights $h_{s,c}=\mathrm{cl}_s(c)$ satisfies $\abs{[\mathbf x^{\mathsf n}]\mathrm{FJ}_{h,I}(\Theta(\vartheta z))}\le p^{-B}$, then $\Theta$ has jet valuation $\ge B$ with respect to $\mathcal Y$.
+\end{enumerate}
+\end{lemma}
+{\raggedright
+\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Bridge.\allowbreak{}OneLetterJetKernel.\allowbreak{}tieFrame, Formalism.\allowbreak{}MainNotions.\allowbreak{}OrbitPlaces.\allowbreak{}ConclusionW, Formalism.\allowbreak{}MainNotions.\allowbreak{}OrbitPlaces.\allowbreak{}WeightsFromStandardBasis, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}frameJet, CutKW.\allowbreak{}MinorProdSpanHasCompl; also Formalism.\allowbreak{}MainNotions.\allowbreak{}product\_zeroth\_first\_parts.\allowbreak{}KvalGe, Formalism.\allowbreak{}MainNotions.\allowbreak{}product\_zeroth\_first\_parts.\allowbreak{}Gxz, Formalism.\allowbreak{}MainNotions.\allowbreak{}product\_zeroth\_first\_parts.\allowbreak{}minorXZ, Formalism.\allowbreak{}MainNotions.\allowbreak{}product\_zeroth\_first\_parts.\allowbreak{}ColChoice, Formalism.\allowbreak{}MainNotions.\allowbreak{}product\_zeroth\_first\_parts.\allowbreak{}applyAt0, Formalism.\allowbreak{}MainNotions.\allowbreak{}product\_zeroth\_first\_parts.\allowbreak{}ExpansionCoeffValuationGe, Formalism.\allowbreak{}MainNotions.\allowbreak{}product\_zeroth\_first\_parts.\allowbreak{}nablaX, Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Bridge.\allowbreak{}OneLetterJetKernel.\allowbreak{}applyAt0\_eq\_jet, Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Bridge.\allowbreak{}OneLetterJetKernel.\allowbreak{}psi\_Gxz, Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Bridge.\allowbreak{}OneLetterJetKernel.\allowbreak{}jetPairPoly\_subst\_CX}
+}
+\begin{proof}
+Let $I$ be an increasing column choice. Its maps are in particular maps $[\mathrm{cl}_s(c)]\to[N_1]$, so the hypothesis of (b) applies to the frame $(h,I)$ with $\mathcal C_s=[\mathrm{rl}_s]$, $h_{s,c}=\mathrm{cl}_s(c)$. Each entry $\sum_v\mathbf x_{s,i,v}z_{s,v,I_{s,c}(\mathsf k)}$ is homogeneous of degree $1$ in $z$, so $P_{h,I}$ is homogeneous of degree $H=\sum_s\sum_c\mathrm{cl}_s(c)$ in $z$; as $[z^\kappa]\Theta(\vartheta z)=\vartheta^{\abs\kappa}[z^\kappa]\Theta$, we get $\mathrm{FJ}_{h,I}(\Theta(\vartheta z))=\vartheta^H\mathrm{FJ}_{h,I}(\Theta)$, and $\abs{\vartheta^H}=1$. Hence every coefficient of $\mathrm{FJ}_{h,I}(\Theta)$ has absolute value $\le p^{-B}$. Next, let $\mathrm{inc}$ be the injective map $(s,i,v)\mapsto(s,i,v)$ from $\Z/\mathsf d\times[N_0]\times[N_0]$ to $\Z/\mathsf d\times\N\times[N_0]$, and $\mathrm{inc}_*$ the corresponding renaming of the variables $\mathbf x$. Because $\mathrm{cl}_s(c)\le N_0$, only variables $\mathbf x_{s,i,v}$ with $i<N_0$ occur in $G_I$, and the image of $G_I$ in $\C_p[\mathbf x][z]$ is $\mathrm{inc}_*(P_{h,I})$ (the same determinants). For $G\in\C_p[\mathbf x][z]$ the operation $G\mapsto G(\mathbf x,\partial)\Theta|_0$ is the pairing $\sum_\kappa\kappa![z^\kappa]G\,[z^\kappa]\Theta$, which is $\C_p$-linear in the coefficients $[z^\kappa]G\in\C_p[\mathbf x]$; so it commutes with $\mathrm{inc}_*$, and $G_I(\mathbf x,\partial)\Theta|_0=\mathrm{inc}_*\bigl(\mathrm{FJ}_{h,I}(\Theta)\bigr)$. Since $\mathrm{inc}$ is injective, every coefficient of $\mathrm{inc}_*(P)$, for a polynomial $P$, is either a coefficient of $P$ or $0$, and $0\le p^{-B}$. Hence every coefficient of $G_I(\mathbf x,\partial)\Theta|_0$ has absolute value $\le p^{-B}$.
+\end{proof}
+
+\smallskip
+\noindent\emph{The expansion in products of minors.} For a family $J=(J_{s,c})$ of strictly increasing maps $J_{s,c}\colon[\mathrm{cl}_s(c)]\to[N_0]$ put $\nabla_J=\prod_s\prod_c\det(\mathbf x_{s,i,J_{s,c}(\mathsf k)})_{i,\mathsf k\in[\mathrm{cl}_s(c)]}$. The formalization also defines the property: for every increasing column choice $I$ there are $c_J\in\C_p$ with $\abs{c_J}\le p^{-B}$ and $G_I(\mathbf x,\partial)\Theta|_0=\sum_Jc_J\nabla_J$; and the statement that this property is equivalent to jet valuation $\ge B$. Neither is used in this section. The equivalence is stated and proved with \cref{res:P7.S6.R01}; the variant of it that assumes a complement of the span of the $\nabla_J$ is not used in this section either.

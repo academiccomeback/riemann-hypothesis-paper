@@ -1,0 +1,1386 @@
+% P7_S4_b.tex -- Part VII, section "Orbit bounds for theta steps", chunk 2 of 2:
+% units P7.S4.R09 (with lemmas P7.S4.R09.L1--L13) and P7.S4.R11 (with lemmas P7.S4.R11.L1--L9).
+% Body only.
+
+\medskip\noindent\textbf{Notation for the letter bounds.}
+
+We recall the objects of \cref{res:P7.S4.R01} and \cref{res:P7.S3.R17} in the form in which they are used below; the
+conventions of this section apply. The only differences of notation are: the ranks $N,N'$ and the diagrams $\lambda$ of
+\cref{res:P7.S4.R01} are written $N_0,N_1$ and $\nu$, the matrix indices run from $0$, and the places are written
+$z\in\mathcal Z$ with positions $z^{+e}$ instead of $\rho\in\Pl$ and $\rho^{(e)}$. Throughout, $p\ge5$ is a prime, and
+\[
+\rho_p=\frac1{p^2-1},\qquad \gamma_p=\frac p{p^2-1}=\frac1{p-1}-\rho_p .
+\]
+
+\smallskip\noindent\emph{Local data.} A \emph{local datum} $\mathsf D=(p,\mathsf n,N_0,N_1,\nu,\mathsf T,\Theta)$ consists of an
+even integer $\mathsf n\ge2$ (the number of \emph{letters}), integers
+$N_0<N_1$, a Young diagram $\nu(s)$ with at most $N_0$ rows for each letter $s\in\Z/\mathsf n$, a set
+$\mathsf T\subseteq\Z/\mathsf n$ of \emph{tops}, and a series $\Theta\in\C_p[[z_{s,\alpha,\alpha'}]]$ in the variables $z_{s,\alpha,\alpha'}$
+($s\in\Z/\mathsf n$, $0\le\alpha<N_0$, $0\le\alpha'<N_1$). For a diagram $\nu$ we write $\nu_1,\nu_2$ for the lengths of its first two
+rows, $\abs\nu$ for its number of cells and $\nu'_c$ for the length of its column $c<\nu_1$. The \emph{orbit logarithm} is
+the substitution $\mathbf L$ with components
+\begin{equation}\label{eq:P7S4b-L}
+\mathbf L_{s,\alpha,\alpha'}(Y)=\sum_{e\ge0}p^{-e}\,Y_{s-2e,\alpha,\alpha'}^{\,p^{2e}} .
+\end{equation}
+Following \cref{res:P7.S4.R01}, $\mathsf D$ is \emph{admissible} if there are $\upsilon_{\mathsf D}\in\C_p$ with
+$\abs{\upsilon_{\mathsf D}}=1$, a sign $\mathrm{sg}\in\{\pm1\}$, an integral series $U$ and a series
+$\beta\in\C_p[[y_s:s\in\Z/\mathsf n]]$ such that
+\begin{itemize}[leftmargin=2.6em]
+\item[(B0)] $\Theta(\upsilon_{\mathsf D}\,\mathbf L(Y))=U(Y)\cdot\exp\bigl(\mathrm{sg}\sum_{\alpha,\alpha'}\beta\bigl((\mathbf L_{s,\alpha,\alpha'}(Y))_{s}\bigr)\bigr)$;
+\item[(B1)] all coefficients of $\beta$ lie in $\breve{\Q}_p$;
+\item[(B2)] $\beta(\tau_\omega y)=\beta(y)$ for every $\omega\in\C_p$ with $\omega^{p^{\mathsf n}-1}=1$, where
+$(\tau_\omega y)_s=\omega^{p^{s}}y_s$ for $s$ even and $\omega^{-p^{s}}y_s$ for $s$ odd (letters are represented by
+$0\le s<\mathsf n$);
+\item[(B3)] every monomial $y^\kappa$ with non-zero coefficient in $\beta$ has degree $\ge1$ in the even letters, degree $\ge1$
+in the odd letters, and bidegree $\ne(1,1)$;
+\item[(B4)] the two series $\exp(\delta_1\beta)\circ\mathbf L$ and $\exp(\delta_2\beta)\circ\mathbf L$ in the doubled
+variables $(Y_{s,0},Y_{s,1})_{s}$ have coefficients in $\breve{\Q}_p$ of absolute value $\le1$ and constant term $1$, where
+$\delta_1\beta=\beta(y+y'_{\rm ev})-\beta(y)-\beta(y'_{\rm ev},y_{\rm odd})$ and
+$\delta_2\beta=\beta(y+y'_{\rm odd})-\beta(y)-\beta(y_{\rm ev},y'_{\rm odd})$ are the two coboundaries (with
+$y=(y_{s,0})$, $y'=(y_{s,1})$, $y'_{\rm ev}$ the vector equal to $y'$ at the even letters and to $0$ at the odd ones, and so on).
+\end{itemize}
+A \emph{one-letter datum} $\mathsf D^1=(p,N_0,N_1,\nu,\Theta)$ has a single diagram $\nu$ with at most $N_0$ rows and
+$\Theta\in\C_p[[z_{\alpha,\alpha'}]]$; its orbit logarithm is $\mathbf L_{\alpha,\alpha'}(Y)=\sum_{e\ge0}p^{-e}Y_{\alpha,\alpha'}^{p^{2e}}$. It is
+\emph{admissible} if there are units $\upsilon_0,\upsilon$, a sign $\mathrm{sg}$, an integral $U$ and
+$\beta\in\C_p[[y_0,y_1]]$ satisfying (B1)--(B4) for $\mathsf n=2$, with
+\[
+\Theta(\upsilon_0\mathbf L(Y))=U(Y)\exp\Bigl(\frac{\mathrm{sg}}2\sum_{\alpha,\alpha'}\beta\bigl(\mathbf L_{\alpha,\alpha'}(Y),\upsilon\mathbf L_{\alpha,\alpha'}(Y)\bigr)\Bigr).
+\]
+
+\smallskip\noindent\emph{Jets.} Following \cref{res:P7.S3.R17}, a \emph{column choice} $I$ for $\nu$ assigns to every letter $s$
+and column $c<\nu(s)_1$ a map $I_{s,c}\colon\{0,\dots,\nu(s)'_c-1\}\to\{0,\dots,N_1-1\}$; it is \emph{strictly increasing} if every
+$I_{s,c}$ is. Put
+\begin{gather*}
+P_I(\mathbf x,z)=\prod_{s}\prod_{c<\nu(s)_1}\det\Bigl[\sum_{\alpha<N_0}\mathbf x_{s,i,\alpha}\,z_{s,\alpha,I_{s,c}(k)}\Bigr]_{0\le i,k<\nu(s)'_c}\in\Z[\mathbf x,z],\\
+J_I(\Theta)=\sum_{\mu}P_{I,\mu}(\mathbf x)\,\mu!\,\Theta_\mu\in\C_p[\mathbf x],
+\end{gather*}
+where $\mu$ runs over the $z$-monomials, $P_{I,\mu}\in\Z[\mathbf x]$ is the coefficient of $z^\mu$ in $P_I$, $\Theta_\mu$ that of
+$\Theta$, and $\mu!=\prod_v\mu_v!$. We call $J_I(\Theta)$ the \emph{jet} of $\Theta$ along $I$; it is the polynomial
+$P_I(\mathbf x,\partial_z)\Theta|_{z=0}$. The series $\Theta$ has \emph{jet valuation $\ge B$} if every coefficient of $J_I(\Theta)$,
+for every strictly increasing column choice $I$, has absolute value $\le p^{-B}$. The jet only involves the coefficients $\Theta_\mu$
+with $\abs\mu=\sum_s\abs{\nu(s)}$, because $P_I$ is homogeneous of that degree in $z$.
+
+\smallskip\noindent\emph{The quantities of the letter bounds.} For a local datum put, for $s\in\Z/\mathsf n$,
+\begin{align*}
+\mathrm{cap}(s)&=\nu(s)_2\ (s\in\mathsf T),\quad \nu(s)_1\ (s\notin\mathsf T);\\
+D_\ell(s)&=\abs{\nu(s)}-\nu(s)_1\ (s\in\mathsf T),\quad \abs{\nu(s)}\ (s\notin\mathsf T);\\
+\mathrm{dtop}(s)&=\min\{e\ge1\text{ odd}:s+e\in\mathsf T\}\in\{1,3,\dots,\mathsf n-1\}\cup\{\infty\};\\
+W(s)&=\max\bigl(\{\mathrm{cap}(s-i):i\ge1\text{ odd},\ p^{i}\le\abs{\nu(s-i)}\}\cup\{0\}\bigr);\\
+\mathrm{top}(s)&=\sum_{\substack{e\text{ odd}\\ e<\mathrm{dtop}(s)}}\pos{\frac{\nu(s)_1}{p^e}-\mathrm{cap}(s+e)}
++\sum_{\substack{e\text{ odd}\\ e>\mathrm{dtop}(s)}}\frac{\nu(s)_1}{p^e},\\[2pt]
+\mathrm{base}(s)&=\sum_{\substack{e\text{ odd}\\ e\ne\mathrm{dtop}(s)}}\pos{\frac{\nu(s)_1-\nu(s)_2}{p^e}-\mathrm{cap}(s+e)} .
+\end{align*}
+The set defining $W(s)$ is finite ($p^i\le\max_s\abs{\nu(s)}$ bounds $i$), and the two series converge, their terms being
+bounded by $\nu(s)_1p^{-e}$. For any integer $\mathsf n\ge1$ (even or odd) and $D\colon\Z/\mathsf n\to\R_{\ge0}$, the
+\emph{letter-degree programme} of $D$ is the linear programme in the variables $\phi_{s,i}\ge0$ ($s\in\Z/\mathsf n$,
+$i\in O_{\mathsf n}=\{i\text{ odd}:1\le i<\mathsf n\}$)
+\begin{equation}\label{eq:P7S4b-flow}
+\text{maximise }\sum_{s,i}\phi_{s,i}\quad\text{subject to}\quad
+\sum_{i\in O_{\mathsf n}}p^i \phi_{s,i}+\sum_{i\in O_{\mathsf n}}\phi_{s-i,i}\le D(s)\quad(s\in\Z/\mathsf n);
+\end{equation}
+its feasible points are called \emph{flows}; it is feasible ($\phi=0$) and bounded ($p\sum\phi_{s,i}\le\sum_sD(s)$), so its
+maximum $\operatorname{mf}(D)$ exists (for even $\mathsf n$ this is also part of \cref{res:P7.S4.R09.L1}); and
+\[
+F(D)=\gamma_p\sum_sD(s)-\operatorname{mf}(D)\qquad\text{(the \emph{letter gain} of $D$).}
+\]
+The functions $\mathrm{top},\mathrm{base},W,D_\ell,F$ depend on $p$ and on the datum; when several data are present we
+indicate the datum as a subscript.
+
+\begin{lemma}[The letter-degree programme]\label{res:P7.S4.R09.L1}\Origin{F}
+Let $p\ge3$, $\mathsf n\ge2$ even and $D\colon\Z/\mathsf n\to\R_{\ge0}$. Let $\Sigma$ be the set of
+$\sigma\colon\Z/\mathsf n\to[0,1]$ with $p^i\sigma(s)+\sigma(s+i)\ge1$ for all $s$ and all $i\in O_{\mathsf n}$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The programme \eqref{eq:P7S4b-flow} has an optimal flow, and
+\[
+F(D)=\max_{\sigma\in\Sigma}\ \sum_sD(s)\bigl(\gamma_p-\sigma(s)\bigr),
+\]
+the maximum being attained. Every $\sigma\in\Sigma$ satisfies $p^i\sigma(s)+\sigma(s+i)\ge1$ for all odd $i\ge1$.
+\item If $\sigma\in\Sigma$ attains the maximum in \textup{(a)} and $E\colon\Z/\mathsf n\to\R_{\ge0}$, then
+$F(D)-\sum_sE(s)\pos{\sigma(s)-\gamma_p}\le F(D+E)\le F(D)+\gamma_p\sum_sE(s)$.
+\item If $\sigma\in\Sigma$ attains the maximum in \textup{(a)}, then $\sum_{s:\,\sigma(s)\ge2/p}D(s)\le\frac1p\sum_sD(s)$.
+\item Let $k\ge3$ be an integer, $w\colon\Z/\mathsf n\to\R_{>0}$, $\mathsf e\colon\Z/\mathsf n\to\R$ with
+$0\le\mathsf e(s)\le4w(s)$, $\mathsf T\subseteq\Z/\mathsf n$, and $D(s)=(k-1)w(s)+\mathsf e(s)$ for $s\notin\mathsf T$,
+$D(s)=(k-3)w(s)+\mathsf e(s)$ for $s\in\mathsf T$. Then
+\[
+F\bigl((k-1)w\bigr)-\frac{11}p\sum_sw(s)\le F\bigl((k-1)w\bigr)-2\gamma_p\sum_{s\in\mathsf T}w(s)-\frac8p\sum_sw(s)\le F(D).
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}OddLevelGainBounds.\allowbreak{}proposition\_\allowbreak{}six, Formalism.\allowbreak{}IncomingBounds.\allowbreak{}strongDuality,
+Formalism.\allowbreak{}IncomingBounds.\allowbreak{}lemmaFc\_\allowbreak{}of, Formalism.\allowbreak{}IncomingBounds.\allowbreak{}incomingBound\_\allowbreak{}of,
+Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}OddLevelGainBounds.\allowbreak{}two\_\allowbreak{}gamma\_\allowbreak{}le\_\allowbreak{}three\_\allowbreak{}div,
+Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}OddLevelGainBounds.\allowbreak{}inv\_\allowbreak{}le\_\allowbreak{}gamma,
+Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Bridge.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}lpF\_\allowbreak{}eq\_\allowbreak{}Fnum}\par}
+\begin{proof}
+(a) The feasible set of \eqref{eq:P7S4b-flow} contains $\phi=0$, and every flow satisfies
+$p\sum_{s,i}\phi_{s,i}\le\sum_s\sum_ip^i\phi_{s,i}\le\sum_sD(s)$, so the programme is feasible and bounded. Its dual is: minimise
+$\sum_sD(s)\sigma(s)$ over $\sigma\ge0$ with $p^i\sigma(s)+\sigma(s+i)\ge1$ for all $s$, $i\in O_{\mathsf n}$ (the variable
+$\phi_{s,i}$ occurs with coefficient $p^i$ in the constraint at $s$ and with coefficient $1$ in the constraint at $s+i$). By the
+duality theorem of linear programming (\cref{res:A.3.16}~(c), (b)) both optima
+are attained and equal (the formalization proves the duality for this programme directly, for every $\mathsf n\ge1$:
+\LeanRef{UpperTheory.\allowbreak{}exists\_\allowbreak{}maxFlow\_\allowbreak{}attained\_\allowbreak{}and\_\allowbreak{}isOptDual}). If $\sigma$ is dual feasible, so is $\min(\sigma,1)$: if $\sigma(s)\ge1$ then $p^i\cdot1\ge1$, if
+$\sigma(s+i)\ge1$ the constraint holds with the value $1$, and otherwise nothing changes; since $D\ge0$ this does not
+increase $\sum D\sigma$. Hence $\operatorname{mf}(D)=\min_{\sigma\in\Sigma}\sum_sD(s)\sigma(s)$ with the minimum attained on $\Sigma$, which
+is the formula for $F(D)$. For an odd $i\ge1$ let $i_0$ be its residue modulo $\mathsf n$ in $\{0,\dots,\mathsf n-1\}$;
+it is odd because $\mathsf n$ is even, so $i_0\in O_{\mathsf n}$, $i_0\le i$ and $s+i=s+i_0$ in $\Z/\mathsf n$; hence
+$p^i\sigma(s)+\sigma(s+i)\ge p^{i_0}\sigma(s)+\sigma(s+i_0)\ge1$.
+
+(b) By (a), $F(D+E)\ge\sum_s(D+E)(s)(\gamma_p-\sigma(s))=F(D)+\sum_sE(s)(\gamma_p-\sigma(s))\ge F(D)-\sum_sE(s)\pos{\sigma(s)-\gamma_p}$.
+If $\tau\in\Sigma$ attains the maximum for $D+E$, then by (a) for $D$ we get
+$F(D+E)=\sum_sD(s)(\gamma_p-\tau(s))+\sum_sE(s)(\gamma_p-\tau(s))\le F(D)+\gamma_p\sum_sE(s)$, since $\tau\ge0$.
+
+(c) Let $\phi$ be an optimal flow. By (a), $\sum_{s,i}\phi_{s,i}=\sum_sD(s)\sigma(s)$, and
+\begin{multline*}
+\sum_sD(s)\sigma(s)\ \ge\ \sum_s\sigma(s)\Bigl(\sum_ip^i\phi_{s,i}+\sum_i\phi_{s-i,i}\Bigr)\\
+=\sum_{s,i}\phi_{s,i}\bigl(p^i\sigma(s)+\sigma(s+i)\bigr)\ \ge\ \sum_{s,i}\phi_{s,i}.
+\end{multline*}
+Hence both inequalities are equalities: $\sigma(s)>0$ forces the constraint at $s$ to be tight, and $\phi_{s,i}>0$ forces
+$p^i\sigma(s)+\sigma(s+i)=1$. If $\sigma(s)\ge2/p$, then $p^i\sigma(s)\ge2$ for all $i\ge1$, so $\phi_{s,i}=0$ for all $i$, and
+the tight constraint reads $D(s)=\sum_i\phi_{s-i,i}$. Summing over these $s$,
+$\sum_{\sigma(s)\ge2/p}D(s)\le\sum_s\sum_i\phi_{s-i,i}=\sum_{s,i}\phi_{s,i}\le\frac1p\sum_sD(s)$ by the bound in (a).
+
+(d) Put $S=\sum_sw(s)$, $T=\sum_{s\in\mathsf T}w(s)$, $W_k=(k-1)w$ and $E'=2w\cdot\mathbf 1_{\mathsf T}$. Then $D\ge0$ (as
+$k\ge3$) and $D+E'=W_k+\mathsf e$. Let $\sigma_D,\sigma_W\in\Sigma$ attain the maximum for $D$, $W_k$. By (b),
+$F(W_k+\mathsf e)=F(D+E')\le F(D)+2\gamma_pT$ and $F(W_k)-\sum_s\mathsf e(s)\pos{\sigma_W(s)-\gamma_p}\le F(W_k+\mathsf e)$.
+We bound the middle sum termwise. As $\gamma_p\ge1/p$ (equivalent to $p^2\ge p^2-1$) and $\sigma_W\le1$: if
+$\sigma_W(s)\ge2/p$ the term is $\le\mathsf e(s)\le4w(s)$; otherwise $\pos{\sigma_W(s)-\gamma_p}\le2/p-1/p$ and the term is
+$\le4w(s)/p$. By (c) applied to $W_k$ and division by $k-1>0$, $\sum_{\sigma_W(s)\ge2/p}w(s)\le S/p$. Hence the sum is
+$\le4S/p+4S/p$, and $F(W_k)-8S/p-2\gamma_pT\le F(D)$, which is the second inequality. The first one is
+$2\gamma_pT\le3S/p$: $T\le S$ and $2\gamma_p=2p/(p^2-1)\le3/p$, which is equivalent to $p^2\ge3$.
+\end{proof}
+
+\begin{lemma}[Base terms are bounded by top terms]\label{res:P7.S4.R09.L2}\Origin{F}
+For every local datum and every letter $s$, $\mathrm{base}(s)\le\mathrm{top}(s)$.
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Bridge.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}base\_\allowbreak{}term\_\allowbreak{}le\_\allowbreak{}top\_\allowbreak{}term}\par}
+\begin{proof}
+Both are sums over odd $e$ of non-negative terms bounded by $\nu(s)_1p^{-e}$, so we compare termwise. For
+$e=\mathrm{dtop}(s)$ both terms vanish. For odd $e<\mathrm{dtop}(s)$ the base term is
+$\pos{(\nu_1-\nu_2)p^{-e}-\mathrm{cap}}\le\pos{\nu_1p^{-e}-\mathrm{cap}}$, the top term. For odd $e>\mathrm{dtop}(s)$ the
+base term is $\pos{(\nu_1-\nu_2)p^{-e}-\mathrm{cap}(s+e)}\le\nu_1p^{-e}$, because $\mathrm{cap}\ge0$, $\nu_2\ge0$ and
+$\nu_1p^{-e}\ge0$; the right side is the top term.
+\end{proof}
+
+\begin{lemma}[Normal form of an admissible expansion]\label{res:P7.S4.R09.L3}\Origin{F}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The orbit logarithm \eqref{eq:P7S4b-L} has a unique compositional inverse $\mathbf L^{-1}$ with zero constant terms:
+$\mathbf L\circ\mathbf L^{-1}=\mathrm{id}=\mathbf L^{-1}\circ\mathbf L$. The same holds for the one-letter logarithm.
+\item If a local datum satisfies \textup{(B0)} with $(\upsilon_{\mathsf D},\mathrm{sg},U,\beta)$ and $\beta$ has no constant
+term, then $\Theta(\upsilon_{\mathsf D}z)=U(\mathbf L^{-1}(z))\cdot\exp\bigl(\mathrm{sg}\sum_{\alpha,\alpha'}\beta((z_{s,\alpha,\alpha'})_s)\bigr)$.
+If a one-letter datum is admissible with $(\upsilon_0,\upsilon,\mathrm{sg},U,\beta)$, then
+$\Theta(\upsilon_0z)=U(\mathbf L^{-1}(z))\exp\bigl(\frac{\mathrm{sg}}2\sum_{\alpha,\alpha'}\beta(z_{\alpha,\alpha'},\upsilon z_{\alpha,\alpha'})\bigr)$.
+\item If $\beta$ satisfies \textup{(B1)--(B4)} for $\mathsf n$ letters, then $\beta$ has no constant term, and for every
+primitive $(p^{\mathsf n}-1)$-th root of unity $\zeta\in\C_p$ it satisfies the \emph{Gaussian hypotheses relative to
+$(\breve{\Q}_p,\zeta)$}: \textup{(G1)} the coefficients of $\beta$ lie in a subfield $K_0\subseteq\C_p$ with
+$\abs{K_0^\times}\subseteq p^{\Z}$; \textup{(G2)} $\beta\bigl((\zeta^{(-1)^sp^s}y_s)_s\bigr)=\beta$; \textup{(G3)} $=$\textup{(B3)};
+\textup{(G4)} $\exp(\delta_1\beta)\circ\mathbf L$ and $\exp(\delta_2\beta)\circ\mathbf L$ are integral with constant term $1$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Bridge.\allowbreak{}OneLetterJetKernel.\allowbreak{}kernel\_\allowbreak{}from\_\allowbreak{}twist\_\allowbreak{}holds,
+Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Bridge.\allowbreak{}OneLetterJetKernel.\allowbreak{}kernel\_\allowbreak{}twist\_\allowbreak{}one\_\allowbreak{}letter\_\allowbreak{}holds,
+Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Bridge.\allowbreak{}OneLetterJetKernel.\allowbreak{}tieB, Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Bridge.\allowbreak{}OneLetterJetKernel.\allowbreak{}tieB\_\allowbreak{}of,
+Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Bridge.\allowbreak{}OneLetterJetKernel.\allowbreak{}wfrac\_\allowbreak{}unram}\par}
+\begin{proof}
+(a) Write $\mathbf L=Y+H(Y)$, where $H$ (the terms $e\ge1$) has order $\ge p^2\ge2$. Define $\mathbf L^{-1}=X-H(\mathbf L^{-1})$
+degree by degree: the homogeneous part of degree $h$ of $H(\mathbf L^{-1})$ involves only the parts of $\mathbf L^{-1}$
+of degree $<h$, because $H$ has order $\ge2$. Then $\mathbf L\circ\mathbf L^{-1}=X$. Since $\mathbf L^{-1}=X+(\text{order}\ge2)$, the
+same construction gives $h$ with $\mathbf L^{-1}\circ h=X$, and associativity of substitution of series without constant
+term gives $\mathbf L=\mathbf L\circ(\mathbf L^{-1}\circ h)=(\mathbf L\circ\mathbf L^{-1})\circ h=h$, so
+$\mathbf L^{-1}\circ\mathbf L=X$. Uniqueness follows from the recursion.
+
+(b) Substitute $Y=\mathbf L^{-1}(z)$ in (B0); all substituted series have zero constant term, so the substitutions are
+defined and compose, and $\mathbf L(\mathbf L^{-1}(z))=z$ gives the first formula. The one-letter case is identical.
+
+(c) The monomial $y^0$ has bidegree $(0,0)$, so (B3) forces $\beta$ to have no constant term. (G1): $\breve{\Q}_p$ is a
+subfield of $\C_p$ with $\abs{\breve{\Q}_p^\times}=p^{\Z}$ (conventions of this section), and (B1) gives (G1) with
+$K_0=\breve{\Q}_p$. (G2): the coefficient of $y^\kappa$ in $\beta((\zeta^{(-1)^sp^s}y_s)_s)$ is
+$\beta_\kappa\prod_s\zeta^{(-1)^sp^s\kappa_s}$, which is the coefficient of $y^\kappa$ in $\beta(\tau_\zeta y)$; by (B2)
+applied to $\omega=\zeta$ it equals $\beta_\kappa$. (G4) is (B4) after the identification of the doubled variables
+$(y_s,y'_s)$ with $(Y_{s,0},Y_{s,1})$, under which the letter logarithm of the doubled variables is \eqref{eq:P7S4b-L}.
+\end{proof}
+
+\begin{lemma}[From jets of the twisted series to the jet valuation]\label{res:P7.S4.R09.L4}\Origin{F}
+Let $\Theta\in\C_p[[z_{s,\alpha,\alpha'}]]$, diagrams $\nu(s)$ as above, $B\in\R$ and $\upsilon\in\C_p$ with $\abs\upsilon=1$. If for
+every strictly increasing column choice $I$ every coefficient of $J_I(\Theta(\upsilon\,\cdot))$ has absolute value
+$\le p^{-B}$, then $\Theta$ has jet valuation $\ge B$. The same holds for one letter.
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Bridge.\allowbreak{}OneLetterJetKernel.\allowbreak{}tieFrame, Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Bridge.\allowbreak{}OneLetterJetKernel.\allowbreak{}tieFrameOne}\par}
+\begin{proof}
+Each determinant in $P_I$ is homogeneous in $z$ of degree $\nu(s)'_c$, so $P_I$ is homogeneous of degree
+$h=\sum_s\abs{\nu(s)}$. The coefficient of $z^\mu$ in $\Theta(\upsilon z)$ is $\upsilon^{\abs\mu}\Theta_\mu$, hence
+$J_I(\Theta(\upsilon\,\cdot))=\upsilon^hJ_I(\Theta)$, and $\abs{\upsilon^h}=1$. (This is the homogeneity step of the proof
+of \cref{res:P7.S3.R17}\,(b); here the hypothesis is needed only for strictly increasing $I$.)
+\end{proof}
+
+The analytic core of \cref{res:P7.S4.R09} consists of two statements, \cref{res:P7.S4.R09.L5} and \cref{res:P7.S4.R09.L6} below. They are stated for
+an auxiliary normal form:
+for $\beta$, an integral $U$ and $\mathrm{sg}\in\{\pm1\}$ put
+\begin{gather*}
+\Theta^*_{U,\mathrm{sg},\beta}(z)=U(\mathbf L^{-1}(z))\cdot\exp\Bigl(\mathrm{sg}\sum_{\alpha,\alpha'}\beta\bigl((z_{s,\alpha,\alpha'})_s\bigr)\Bigr),\\
+\Theta^{*,1}_{U,\mathrm{sg},\upsilon,\beta}(z)=U(\mathbf L^{-1}(z))\cdot\exp\Bigl(\frac{\mathrm{sg}}2\sum_{\alpha,\alpha'}\beta(z_{\alpha,\alpha'},\upsilon z_{\alpha,\alpha'})\Bigr).
+\end{gather*}
+For column data we allow any finite number $C_s$ of columns at the letter $s$ with heights $1\le h_{s,c}\le N_0$ and arbitrary
+maps $I_{s,c}\colon\{0,\dots,h_{s,c}-1\}\to\{0,\dots,N_1-1\}$; the jet $J_I$ is defined by the same formula (with
+$\nu(s)'_c$ replaced by $h_{s,c}$), and the quantities $\mathrm{cap},D_\ell,\mathrm{dtop},W,\mathrm{top}$ are computed with
+$\nu(s)_1:=C_s$, $\nu(s)_2:=\#\{c:h_{s,c}\ge2\}$ and $\abs{\nu(s)}:=\sum_ch_{s,c}$. For the columns of a Young diagram these are
+the row lengths $\nu(s)_1,\nu(s)_2$ and the size $\abs{\nu(s)}$ (the number of columns of length $\ge2$ is the length of the
+second row).
+
+\smallskip\noindent\emph{Valued fields and weights.} The proofs of \cref{res:P7.S4.R09.L5} and \cref{res:P7.S4.R09.L6}
+are given below, after \cref{res:P7.S4.R09.L13}. They rest on a calculus of weighted valuations
+(\cref{res:P7.S4.R09.L7} to \cref{res:P7.S4.R09.L11}) and on a reduction of the jets to a suitable frame
+(\cref{res:P7.S4.R09.L12}, \cref{res:P7.S4.R09.L13}), which we set up first. A \emph{valued field} is a field
+$\mathsf K$ of characteristic $0$ with an ultrametric absolute value such that $\abs p<1$. We put
+$v(c)=\log\abs c/\log\abs p$ for $c\in\mathsf K^\times$ and $v(0)=+\infty$. Then $v(p)=1$, $v(cc')=v(c)+v(c')$,
+$v(c+c')\ge\min(v(c),v(c'))$, and $\abs c\le\abs p^{\vartheta}$ if and only if $v(c)\ge\vartheta$; a prime $\ell\ne p$
+has $\abs\ell=1$ (otherwise $1=c_1\ell+c_2p$ with $c_1,c_2\in\Z$ would have absolute value $<1$), so $v(N)=v_p(N)$ for
+integers $N\ne0$; and $v=v_p$ if $\mathsf K=\C_p$. We write $\cO_{\mathsf K}=\{c:v(c)\ge0\}$; a series or a polynomial
+over $\mathsf K$ is \emph{integral} if its coefficients lie in $\cO_{\mathsf K}$. Formal power series over $\mathsf K$ in
+finitely many variables, substitutions of series without constant term and the exponential are used as in the conventions
+that precede \cref{res:P7.S3.R01}. For a finite set $\mathcal V$ we write $\xi=(\xi_v)_{v\in\mathcal V}$ for variables,
+$\mu\in\N^{\mathcal V}$ for exponents, $\abs\mu=\sum_v\mu_v$, $\mu!=\prod_v\mu_v!$, $\mathbf 1_v$ for the exponent of the
+monomial $\xi_v$, $\mu'\le\mu$ for the coordinatewise order, and $\langle\mu,\varrho\rangle=\sum_v\mu_v\varrho_v$ for
+$\varrho\in\R^{\mathcal V}$. For $\varrho\in\R^{\mathcal V}$ (the \emph{radii}) and $\vartheta\in\R$ let
+\[
+\mathcal W_\varrho(\vartheta)=\bigl\{f\in\mathsf K[[\xi]]:\ v([\xi^\mu]f)\ge\vartheta-\langle\mu,\varrho\rangle\ \text{for all }\mu\in\N^{\mathcal V}\bigr\},
+\]
+and for $\mu_0\in\N^{\mathcal V}$ let $\mathcal W_\varrho(\vartheta;\mu_0)$ be the set of $f$ satisfying these inequalities for the
+exponents $\mu\le\mu_0$. A real number in the place of $\varrho$ stands for the constant radii; thus $f\in\mathcal W_{\rho_p}(\vartheta)$
+means $v([\xi^\mu]f)\ge\vartheta-\rho_p\abs\mu$ for all $\mu$. Recall $\frac1{p-1}=\rho_p+\gamma_p$. In \cref{res:P7.S4.R09.L7} to \cref{res:P7.S4.R09.L13} the prime $p$ is arbitrary, unless the statement restricts it.
+
+The Gaussian hypotheses (G1)--(G4) of \cref{res:P7.S4.R09.L3}\,(c) are used for series $\beta\in\mathsf K[[y_s:s\in\Z/\mathsf n]]$
+over any valued field $\mathsf K$: then $K_0\subseteq\mathsf K$ is a subfield with $v(K_0^\times)\subseteq\Z$ and $\zeta\in\mathsf K$ is
+a primitive $(p^{\mathsf n}-1)$-th root of unity. Likewise $\Theta^*_{U,\mathrm{sg},\beta}$, $\Theta^{*,1}_{U,\mathrm{sg},\upsilon,\beta}$ and the
+jets $J_I$ are defined by the same formulas for series over $\mathsf K$. If $\mathsf K\supseteq\C_p$ is a valued field whose absolute value
+extends that of $\C_p$, a series over $\C_p$ that is integral, or satisfies (G1)--(G4) relative to $(K_0,\zeta)$, has the same property
+over $\mathsf K$, since these properties only involve absolute values of elements of $\C_p$ and identities between series over
+$\C_p$ (formalized as \LeanRef{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}admissibleTransfer}). Letters are represented by
+$0\le s<\mathsf n$, and the parity of a letter is that of its representative. An exponent $\kappa\in\N^{\Z/\mathsf n}$ is a
+\emph{bi-power} if $\kappa=p^{l_1}\mathbf 1_s+p^{l_2}\mathbf 1_{s'}$ with $s$ even, $s'$ odd, integers $l_1,l_2\ge0$ not both
+$0$, and $s+l_1=s'+l_2$ in $\Z/\mathsf n$. For a finite set $\mathcal V$, an exponent $\mu\in\N^{\mathcal V}$ is \emph{pure} if
+$\mu=p^{l_1}\mathbf 1_v+p^{l_2}\mathbf 1_{v'}$ for some $v,v'\in\mathcal V$ (possibly equal) and integers $l_1,l_2\ge0$.
+
+\begin{lemma}[Rules for weights]\label{res:P7.S4.R09.L7}\Origin{F}
+Let $\mathsf K$ be a valued field, $\mathcal V,\mathcal V'$ finite sets, $\varrho\in\R^{\mathcal V}$, $\varrho'\in\R^{\mathcal V'}$,
+$\vartheta,\vartheta_1,\vartheta_2\in\R$ and $\mu_0\in\N^{\mathcal V}$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\mathcal W_\varrho(\vartheta;\mu_0)$ is stable under addition and under multiplication by elements of $\cO_{\mathsf K}$;
+if $f_1\in\mathcal W_\varrho(\vartheta_1;\mu_0)$ and $f_2\in\mathcal W_\varrho(\vartheta_2;\mu_0)$, then
+$f_1f_2\in\mathcal W_\varrho(\vartheta_1+\vartheta_2;\mu_0)$; and
+$\mathcal W_\varrho(\vartheta;\mu_0)\subseteq\mathcal W_{\varrho''}(\vartheta'';\mu_0)$ whenever $\vartheta''\le\vartheta$ and
+$\varrho_\imath\le\varrho''_\imath$ for all $\imath\in\mathcal V$. The same holds for the classes $\mathcal W_\varrho(\vartheta)$.
+\item \emph{(Substitution.)} Let $f\in\mathcal W_\varrho(\vartheta)$ and let $\varphi=(\varphi_\imath)_{\imath\in\mathcal V}$ be series in the
+variables $\xi_{\imath'}$ \textup{(}$\imath'\in\mathcal V'$\textup{)} with $\varphi_\imath(0)=0$ and $\varphi_\imath\in\mathcal W_{\varrho'}(\varrho_\imath)$ for every $\imath$.
+Then $f(\varphi)\in\mathcal W_{\varrho'}(\vartheta)$.
+\item \emph{(Exponential.)} If $B\in\mathcal W_\varrho\bigl(\frac1{p-1};\mu_0\bigr)$ and $B(0)=0$, then $\exp B\in\mathcal W_\varrho(0;\mu_0)$; hence
+$\exp B\in\mathcal W_\varrho(0)$ if $B\in\mathcal W_\varrho\bigl(\frac1{p-1}\bigr)$ and $B(0)=0$.
+\item \emph{(Logarithm.)} If $D\in\mathsf K[[\xi]]$, $D(0)=0$ and $\exp D-1\in\mathcal W_\varrho\bigl(\frac1{p-1}\bigr)$, then
+$D\in\mathcal W_\varrho\bigl(\frac1{p-1}\bigr)$.
+\item \emph{(Factorials.)} If $\mu\in\N^{\mathcal V}$ and $\mathsf A\ge1$ is a real number with $\mu_\imath\le\mathsf A$ for all $\imath\in\mathcal V$, then
+$v(\mu!)\ge\frac{\abs\mu}{p-1}-\abs{\mathcal V}\,(\log_p\mathsf A+1)$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}substitution\_\allowbreak{}weight\_\allowbreak{}bound, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}SubstWt, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}multiplicative\_\allowbreak{}weight\_\allowbreak{}le, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}radical\_\allowbreak{}weight\_\allowbreak{}monotone, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}exponential\_\allowbreak{}weight\_\allowbreak{}le, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}logarithm\_\allowbreak{}weight\_\allowbreak{}induction, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}factValA, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}WtGe, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}WtGeLe}\par}
+\begin{proof}\sloppy
+(a) The first two assertions follow from the properties of $v$, a coefficient of $f_1f_2$ at $\mu\le\mu_0$ being a finite sum of
+products $[\xi^{\mu'}]f_1\cdot[\xi^{\mu''}]f_2$ with $\mu'+\mu''=\mu$; the third holds because
+$\langle\mu,\varrho\rangle\le\langle\mu,\varrho''\rangle$ (formalized as
+\LeanRef{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}multiplicative\_\allowbreak{}weight\_\allowbreak{}le} and
+\LeanRef{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}radical\_\allowbreak{}weight\_\allowbreak{}monotone}).
+(b) We have $[\xi^\mu]f(\varphi)=\sum_\kappa[\xi^\kappa]f\cdot[\xi^\mu]\varphi^\kappa$, a finite sum, and
+$\varphi^\kappa\in\mathcal W_{\varrho'}(\langle\kappa,\varrho\rangle)$ by (a), so every term has valuation at least
+$(\vartheta-\langle\kappa,\varrho\rangle)+(\langle\kappa,\varrho\rangle-\langle\mu,\varrho'\rangle)$ (formalized as
+\LeanRef{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}substitution\_\allowbreak{}weight\_\allowbreak{}bound}).
+(c) By (a) and $v_p(N!)\le\frac{N-1}{p-1}$ for $N\ge1$, every term $B^N/N!$ of the exponential lies in
+$\mathcal W_\varrho\bigl(\frac N{p-1}-v_p(N!);\mu_0\bigr)\subseteq\mathcal W_\varrho(0;\mu_0)$ (formalized as
+\LeanRef{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}exponential\_\allowbreak{}weight\_\allowbreak{}le}).
+(d) By induction on $\abs\mu$: $[\xi^\mu]D=[\xi^\mu](\exp D-1)-\sum_{N\ge2}[\xi^\mu](D^N/N!)$, where the coefficient of
+$D^N$ at $\mu$ involves, for $N\ge2$, only coefficients of $D$ of degree $<\abs\mu$ (as $D(0)=0$), which satisfy the bound by
+induction, so that this coefficient of $D^N/N!$ has valuation at least $\frac N{p-1}-v_p(N!)-\langle\mu,\varrho\rangle\ge\frac1{p-1}-\langle\mu,\varrho\rangle$
+(formalized as \LeanRef{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}logarithm\_\allowbreak{}weight\_\allowbreak{}induction}).
+(e) For an integer $1\le N\le\mathsf A$, \cref{res:P7.S3.R02}\,(a) gives $v_p(N!)\ge\frac N{p-1}-\log_pN-1\ge\frac N{p-1}-(\log_p\mathsf A+1)$,
+which also holds for $N=0$; summing over the coordinates of $\mu$ gives the claim (formalized, for an integer $\mathsf A$, as
+\LeanRef{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}factValA}; for real $\mathsf A$ apply it to $\floor{\mathsf A}$).
+\end{proof}
+
+\begin{lemma}[Inverse logarithms]\label{res:P7.S4.R09.L8}\Origin{F}
+Let $\mathcal V$ be a finite set, $\pi\colon\mathcal V\to\mathcal V$ a map, and $\mathbf L^\pi$ the substitution with components
+$\mathbf L^\pi_v(Y)=\sum_{e\ge0}p^{-e}\,Y_{\pi^e(v)}^{\,p^{2e}}$ \textup{(}$v\in\mathcal V$\textup{)}, where $\pi^e$ is the $e$-fold iterate.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $\mathsf K$ be a valued field and $g=(g_v)_{v\in\mathcal V}$ series in $\mathsf K[[\xi]]$ without constant term such that
+$\mathbf L^\pi_v(g)=\xi_v$ for all $v$. Then $g_v\in\mathcal W_{\rho_p}(\rho_p)$ for all $v$.
+\item Over every field of characteristic $0$, $\mathbf L^\pi$ has a unique compositional inverse $(\mathbf L^\pi)^{-1}$ with zero
+constant terms; it is a two-sided inverse.
+\end{enumerate}
+The orbit logarithm \eqref{eq:P7S4b-L} is $\mathbf L^\pi$ for $\pi(s,\alpha,\alpha')=(s-2,\alpha,\alpha')$; the logarithm of the doubled variables
+$(Y_{s,0},Y_{s,1})_s$ in \textup{(B4)} and \textup{(G4)} is $\mathbf L^\pi$ for $\mathcal V=\Z/\mathsf n\times\{0,1\}$ and $\pi(s,\iota)=(s-2,\iota)$; the one-letter logarithm is $\mathbf L^{\mathrm{id}}$.
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}generalized\_\allowbreak{}log\_\allowbreak{}weight, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}GenLogWeight, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}genLog, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}generalized\_\allowbreak{}log\_\allowbreak{}inverse, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}GenLogInverse, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}logarithm\_\allowbreak{}weight\_\allowbreak{}comparison, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}LemmaSt}\par}
+\begin{proof}\sloppy
+(a) The hypothesis reads $g_v=\xi_v-\sum_{e\ge1}p^{-e}g_{\pi^e(v)}^{\,p^{2e}}$. We prove $v([\xi^\mu]g_v)\ge\rho_p-\rho_p\abs\mu$ for all $v$ by
+induction on $\abs\mu$. For $\mu=0$ the coefficient vanishes. Let $\abs\mu\ge1$ and suppose the bound holds for all $v$ and all exponents
+of smaller degree. For $e\ge1$ the exponent $p^{2e}$ is at least $2$, and the $g_{v'}$ have no constant term; so the
+coefficient of $g_{\pi^e(v)}^{\,p^{2e}}$ at $\mu$ only involves coefficients of $g_{\pi^e(v)}$ of degree $<\abs\mu$, and by
+\cref{res:P7.S4.R09.L7}\,(a), applied to the truncation of $g_{\pi^e(v)}$ below degree $\abs\mu$, it has valuation at least
+$p^{2e}\rho_p-\rho_p\abs\mu$. Since $p^{2e}\rho_p-e=\rho_p+\bigl(\tfrac{p^{2e}-1}{p^2-1}-e\bigr)\ge\rho_p$ (the fraction is
+$1+p^2+\dots+p^{2(e-1)}\ge e$), every term $p^{-e}g_{\pi^e(v)}^{\,p^{2e}}$ contributes a valuation $\ge\rho_p-\rho_p\abs\mu$; so does
+$\xi_v$, whose only coefficient is at $\mu=\mathbf 1_v$.
+
+(b) The series $\mathbf L^\pi_v(Y)-Y_v$ has order $\ge p^2\ge2$, and the proof of \cref{res:P7.S4.R09.L3}\,(a) uses nothing else
+(formalized as \LeanRef{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}generalized\_\allowbreak{}log\_\allowbreak{}inverse}). The three identifications are read off
+the definitions.
+\end{proof}
+
+\begin{lemma}[Weights of a Gaussian]\label{res:P7.S4.R09.L9}\Origin{F}
+Let $\mathsf K$ be a valued field, $p$ an odd prime, $\mathsf n\ge2$ even, and let $\beta\in\mathsf K[[y_s:s\in\Z/\mathsf n]]$ satisfy the
+Gaussian hypotheses \textup{(G1)--(G4)} relative to some $(K_0,\zeta)$. Then
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\beta\in\mathcal W_{\rho_p}\bigl(\frac1{p-1}-1\bigr)$, that is, $v(\beta_\kappa)\ge\frac1{p-1}-1-\rho_p\abs\kappa$ for all $\kappa$;
+\item $v(\beta_\kappa)\ge\frac1{p-1}-\rho_p\abs\kappa$ for every $\kappa$ that is not a bi-power.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}lemmaS, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}LemmaS, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}BHyp, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}IsBiPower, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}lemmaS\_\allowbreak{}of, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}asmS\_\allowbreak{}diff, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}exponential\_\allowbreak{}derivative\_\allowbreak{}inverse, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}weightQuantization, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}binomial\_\allowbreak{}coefficient\_\allowbreak{}extraction}\par}
+\begin{proof}\sloppy
+For $\kappa\in\N^{\Z/\mathsf n}$ put $\mathrm{wt}(\kappa)=\sum_{0\le s<\mathsf n}(-1)^sp^s\kappa_s\in\Z$, and for a monomial
+$y^\kappa y'^{\kappa'}$ of the doubled variables $(y_s,y'_s)=(Y_{s,0},Y_{s,1})$ let its \emph{torus weight} be $\mathrm{wt}(\kappa+\kappa')$.
+
+\emph{Step 1: torus weights.} By (G3), $\beta(0)=0$. By (G2), $\beta_\kappa\zeta^{\mathrm{wt}(\kappa)}=\beta_\kappa$; as $\zeta$ is a
+primitive $(p^{\mathsf n}-1)$-th root of unity, $\beta_\kappa\ne0$ implies $(p^{\mathsf n}-1)\mid\mathrm{wt}(\kappa)$. Let
+$D\in\{\delta_1\beta,\delta_2\beta\}$; then $D(0)=0$. The series $D$ is a combination, with coefficients $\pm1$, of series obtained from $\beta$
+by replacing each $y_s$ by one of $y_s$, $y'_s$, $y_s+y'_s$, variables of the same letter. Hence the coefficients of $D$ lie in $K_0$ and every monomial of
+$D$ has torus weight divisible by $p^{\mathsf n}-1$; the series with these two properties form a ring containing $\Q$ and stable under summable sums, so $\exp D$
+has them too (formalized as \LeanRef{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}exponential\_\allowbreak{}derivative\_\allowbreak{}inverse}).
+
+\emph{Step 2: a first bound.} Let $\mathbf L$ be the logarithm of the doubled variables. By (G4), $E_D=(\exp D)\circ\mathbf L$ is integral
+with constant term $1$, so $E_D-1\in\mathcal W_{\rho_p}(\rho_p)$: its constant term vanishes, and $\rho_p-\rho_p\abs\mu\le0$ for
+$\mu\ne0$. By \cref{res:P7.S4.R09.L8}, $\mathbf L^{-1}$ exists and has components in $\mathcal W_{\rho_p}(\rho_p)$. Hence
+$\exp D-1=(E_D-1)\circ\mathbf L^{-1}\in\mathcal W_{\rho_p}(\rho_p)$ by \cref{res:P7.S4.R09.L7}\,(b).
+
+\emph{Step 3: quantisation.} Let $c\ne0$ be the coefficient of $\exp D-1$ at a monomial of degree $N$; then $N\ge1$, and its
+torus weight is divisible by $p^{\mathsf n}-1$ (Step~1). Since $p\equiv-1$ modulo $p+1$ and $\mathsf n$ is even, $p+1$ divides
+$p^{\mathsf n}-1$, and $(-1)^sp^s\equiv1$ modulo $p+1$; so the torus weight is congruent to $N$ modulo $p+1$, and $N=(p+1)N'$ with
+an integer $N'\ge1$. By Step~1 and (G1), $v(c)\in\Z$. By Step~2, $v(c)\ge\rho_p-\rho_pN=\rho_p-\frac{N'}{p-1}>-\frac{N'}{p-1}$. Thus
+$(p-1)v(c)>-N'$ is a strict inequality between integers, so $(p-1)v(c)\ge1-N'$, that is,
+$v(c)\ge\frac1{p-1}-\rho_pN$. Hence $\exp D-1\in\mathcal W_{\rho_p}\bigl(\frac1{p-1}\bigr)$.
+
+\emph{Step 4.} By \cref{res:P7.S4.R09.L7}\,(d), $\delta_1\beta$ and $\delta_2\beta$ lie in $\mathcal W_{\rho_p}\bigl(\frac1{p-1}\bigr)$.
+
+\emph{Step 5: extraction of the coefficients of $\beta$.} Let $\kappa,\kappa'\in\N^{\Z/\mathsf n}$ with $\kappa'\ne0$ supported on the even
+letters and $\kappa_s\ne0$ for some even $s$. Then
+\[
+[y^\kappa y'^{\kappa'}]\,\delta_1\beta=\beta_{\kappa+\kappa'}\prod_s\binom{\kappa_s+\kappa'_s}{\kappa_s}:
+\]
+the monomial does not occur in $\beta(y)$, as $\kappa'\ne0$, nor in $\beta(y'_{\rm ev},y_{\rm odd})$, as it contains an even variable $y_s$, and in
+$\beta(y+y'_{\rm ev})$ its coefficient is given by the binomial theorem. The same holds for $\delta_2\beta$ with the odd letters.
+
+Let $\theta$ be an exponent with $\beta_\theta\ne0$; by (G3) its support contains an even and an odd letter. Suppose there are an even
+letter $s$ and an integer $0\le\iota<\theta_s$ with $p\nmid\binom{\theta_s}{\iota}$ such that $\iota\ge1$ or $\theta_{s''}\ne0$ for a
+second even letter $s''$. With $\kappa'=(\theta_s-\iota)\mathbf 1_s$ and $\kappa=\theta-\kappa'$ the formula and Step~4 give
+$v(\beta_\theta)\ge\frac1{p-1}-\rho_p\abs\theta$. If no such pair $(s,\iota)$ exists, then $\theta$ has exactly one even letter $s$ in its
+support and $\theta_s=p^{l_1}$ is a power of $p$: with two even letters $\iota=0$ would do, and if $\theta_s$ is not a power of $p$,
+Lucas's congruence gives $0<\iota<\theta_s$ with $p\nmid\binom{\theta_s}\iota$ (formalized as
+\LeanRef{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}bnx\_\allowbreak{}side\_\allowbreak{}cases}). The same alternative holds on the odd side, with $\delta_2\beta$. Hence, if
+$v(\beta_\theta)<\frac1{p-1}-\rho_p\abs\theta$, then $\theta=p^{l_1}\mathbf 1_s+p^{l_2}\mathbf 1_{s'}$ with $s$ even and $s'$ odd; here
+$(l_1,l_2)\ne(0,0)$ by the bidegree condition of (G3), and $p^{\mathsf n}-1$ divides $\mathrm{wt}(\theta)=p^{s+l_1}-p^{s'+l_2}$ by Step~1,
+which forces $s+l_1\equiv s'+l_2$ modulo $\mathsf n$, because the powers $p^0,\dots,p^{\mathsf n-1}$ are pairwise incongruent modulo
+$p^{\mathsf n}-1$ and $p^{\mathsf n}\equiv1$ (formalized as \LeanRef{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}bnx\_\allowbreak{}torus\_\allowbreak{}cong}). So $\theta$ is a
+bi-power, which proves (ii). For (i) let $\theta$ be such a bi-power, and say $l_1\ge1$ (if $l_1=0$ then $l_2\ge1$ and one argues on the odd
+side). Take $\iota=p^{l_1-1}$: then $0<\iota<p^{l_1}$, and $\binom{p^{l_1}}{p^{l_1-1}}$ is not divisible by $p^2$ (Kummer's theorem: one
+carry; formalized as \LeanRef{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}bnx\_\allowbreak{}choose\_\allowbreak{}pow}). The formula and Step~4 give
+$v(\beta_\theta)+1\ge\frac1{p-1}-\rho_p\abs\theta$.
+\end{proof}
+
+For a valued field $\mathsf K$, integers $\mathsf n\ge1$ and $N_0,N_1\ge0$, a finite set $\mathcal V$ and a family
+$M=(M_{(s,\alpha,\alpha'),v})$ of elements of $\cO_{\mathsf K}$ ($s\in\Z/\mathsf n$, $\alpha<N_0$, $\alpha'<N_1$, $v\in\mathcal V$), put
+\[
+\mathrm{lin}^M_{s,\alpha,\alpha'}(\xi)=\sum_{v\in\mathcal V}M_{(s,\alpha,\alpha'),v}\,\xi_v,\qquad
+B_M(\xi)=\sum_{\alpha,\alpha'}\beta\bigl((\mathrm{lin}^M_{s,\alpha,\alpha'}(\xi))_{s\in\Z/\mathsf n}\bigr)
+\]
+for $\beta\in\mathsf K[[y_s:s\in\Z/\mathsf n]]$.
+Given a map $\operatorname{lt}\colon\mathcal V\to\Z/\mathsf n$ (the \emph{letter} of a variable), $M$ \emph{respects letters} if
+$M_{(s,\alpha,\alpha'),v}\ne0$ implies $\operatorname{lt}(v)=s$; for $\mu\in\N^{\mathcal V}$ we then write $\operatorname{lt}_*\mu\in\N^{\Z/\mathsf n}$ for the
+exponent with $(\operatorname{lt}_*\mu)_s=\sum_{\operatorname{lt}(v)=s}\mu_v$. Let $N_0\ge1$. A \emph{frame} over $\mathsf K$ is a family
+$\mathsf x=(\mathsf x_{s,i,\alpha})$ of elements of $\cO_{\mathsf K}$ ($s\in\Z/\mathsf n$, $0\le i,\alpha<N_0$); the \emph{frame variables} are
+$\xi_{s,i,\alpha'}$ ($i<N_0$, $\alpha'<N_1$), with $\operatorname{lt}(s,i,\alpha')=s$; the pair $(s,i)$ is the \emph{row} of the variable. The
+family $M^{\mathsf x}$ with $M^{\mathsf x}_{(s,\alpha,\alpha'),(s,i,\alpha')}=\mathsf x_{s,i,\alpha}$ and all other entries $0$ respects letters, and
+$\mathrm{lin}^{M^{\mathsf x}}_{s,\alpha,\alpha'}=\sum_i\mathsf x_{s,i,\alpha}\xi_{s,i,\alpha'}$; we write $B_{\mathsf x}=B_{M^{\mathsf x}}$.
+
+\begin{lemma}[Linear substitutions in a Gaussian]\label{res:P7.S4.R09.L10}\Origin{F}
+Let $\mathsf K$, $\mathsf n\ge1$, $N_0,N_1$, $\mathcal V$, $M$ and $\beta$ be as above, and $p$ a prime.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $\beta(0)=0$, $\beta\in\mathcal W_{\rho_p}\bigl(\frac1{p-1}-1\bigr)$, and $v(\beta_\kappa)\ge\frac1{p-1}-\rho_p\abs\kappa$ for every
+$\kappa$ that is not a bi-power, then $B_M\in\mathcal W_{\rho_p}\bigl(\frac1{p-1}-1\bigr)$, and
+$v([\xi^\mu]B_M)\ge\frac1{p-1}-\rho_p\abs\mu$ for every $\mu$ that is not pure.
+\item If $M$ respects letters, then $\abs{[\xi^\mu]B_M}\le\abs{\beta_{\operatorname{lt}_*\mu}}$ for every $\mu$.
+\item If $M$ respects letters and $\imath,\imath'\in\mathcal V$ have letters $s=\operatorname{lt}(\imath)\ne s'=\operatorname{lt}(\imath')$, then for all integers $h,h'\ge0$
+\[
+[\xi_\imath^{h}\xi_{\imath'}^{h'}]\,B_M=\beta_{h\mathbf 1_s+h'\mathbf 1_{s'}}\sum_{\alpha,\alpha'}M_{(s,\alpha,\alpha'),\imath}^{\,h}\,M_{(s',\alpha,\alpha'),\imath'}^{\,h'}.
+\]
+\item Let $N_0\ge1$, let $\mathsf x$ be a frame over $\mathsf K$, and assume $\beta\in\mathcal W_{\rho_p}\bigl(\frac1{p-1}-1\bigr)$. Let $s\ne s'$ be letters,
+$i<N_0$, $\alpha',\alpha''<N_1$, $l_1,l_2\ge0$, and $\mu=p^{l_1}\mathbf 1_{(s,0,\alpha')}+p^{l_2}\mathbf 1_{(s',i,\alpha'')}$. If $\alpha'\ne\alpha''$, then
+$[\xi^\mu]B_{\mathsf x}=0$. If $\alpha'=\alpha''$ and
+\begin{gather*}
+\Bigl\lvert\sum_{\alpha<N_0}\mathsf x_{s,0,\alpha}^{\,p^{l_1-l_2}}\,\mathsf x_{s',i,\alpha}\Bigr\rvert\le\abs p\quad\text{in the case }l_2\le l_1,\\
+\Bigl\lvert\sum_{\alpha<N_0}\mathsf x_{s,0,\alpha}\,\mathsf x_{s',i,\alpha}^{\,p^{l_2-l_1}}\Bigr\rvert\le\abs p\quad\text{in the case }l_2>l_1,
+\end{gather*}
+then $v([\xi^\mu]B_{\mathsf x})\ge\frac1{p-1}-\rho_p\abs\mu$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}pure\_\allowbreak{}cross\_\allowbreak{}term\_\allowbreak{}weight, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}PureCross, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}frob\_\allowbreak{}iter, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}jet\_\allowbreak{}collapse, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}frame\_\allowbreak{}pure\_\allowbreak{}formula, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}frame\_\allowbreak{}pure\_\allowbreak{}weight, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}FramePure, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}bSum, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}linSub, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}frameM, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}pureMon}\par}
+\begin{proof}\sloppy
+Write $\mathrm{lin}_s=\mathrm{lin}^M_{s,\alpha,\alpha'}$ for fixed $(\alpha,\alpha')$. We use the \emph{Frobenius congruence}: in a commutative ring $\mathcal B$,
+$(\sum_\iota c_\iota)^{p^l}-\sum_\iota c_\iota^{\,p^l}\in p\,\mathcal B$ for all $c_1,\dots,c_N\in\mathcal B$ and $l\ge0$, because $\mathcal B/p\mathcal B$ has
+characteristic $p$; it is applied to $\mathcal B=\cO_{\mathsf K}$ and to $\mathcal B=\cO_{\mathsf K}[\xi]$.
+
+(a) Each $\mathrm{lin}_s$ has integral coefficients and is homogeneous of degree $1$, so $\mathrm{lin}_s\in\mathcal W_{\rho_p}(\rho_p)$, and the first
+assertion follows from \cref{res:P7.S4.R09.L7}\,(a),(b). For the second, $[\xi^\mu]B_M=\sum_{\alpha,\alpha'}\sum_\kappa\beta_\kappa\,[\xi^\mu]\prod_s\mathrm{lin}_s^{\kappa_s}$,
+and $\prod_s\mathrm{lin}_s^{\kappa_s}\in\mathcal W_{\rho_p}(\rho_p\abs\kappa)$. If $\kappa$ is not a bi-power, the term of $\kappa$ has valuation at least
+$(\frac1{p-1}-\rho_p\abs\kappa)+(\rho_p\abs\kappa-\rho_p\abs\mu)$. Let $\kappa=p^{l_1}\mathbf 1_s+p^{l_2}\mathbf 1_{s'}$ be a bi-power. By the Frobenius congruence in $\cO_{\mathsf K}[\xi]$, the polynomial $\mathrm{lin}_s^{\,p^{l_1}}-P$ below has coefficients in $p\,\cO_{\mathsf K}$, and it
+is homogeneous of degree $p^{l_1}$; hence
+\[
+\mathrm{lin}_s^{\,p^{l_1}}-P\in\mathcal W_{\rho_p}(p^{l_1}\rho_p+1),\qquad P=\sum_vM_{(s,\alpha,\alpha'),v}^{\,p^{l_1}}\xi_v^{\,p^{l_1}},
+\]
+and the same for $\mathrm{lin}_{s'}^{\,p^{l_2}}$ with $P'=\sum_vM_{(s',\alpha,\alpha'),v}^{\,p^{l_2}}\xi_v^{\,p^{l_2}}$ (formalized as
+\LeanRef{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}frob\_\allowbreak{}iter}). Hence $\mathrm{lin}_s^{\,p^{l_1}}\mathrm{lin}_{s'}^{\,p^{l_2}}-PP'\in\mathcal W_{\rho_p}(\rho_p\abs\kappa+1)$
+by \cref{res:P7.S4.R09.L7}\,(a). All monomials of $PP'$ are pure. So, for $\mu$ not pure, the term of $\kappa$ has valuation at least
+$(\frac1{p-1}-1-\rho_p\abs\kappa)+(\rho_p\abs\kappa+1-\rho_p\abs\mu)$.
+
+(b) As $M$ respects letters, $\mathrm{lin}_s$ only involves variables of letter $s$, so $\prod_s\mathrm{lin}_s^{\kappa_s}$ is homogeneous of degree $\kappa_s$ in the
+variables of each letter $s$. Hence only $\kappa=\operatorname{lt}_*\mu$ contributes to $[\xi^\mu]B_M$, with a coefficient that is a sum of
+products of entries of $M$ with positive integer coefficients, an element of $\cO_{\mathsf K}$.
+
+(c) By (b) only $\kappa=h\mathbf 1_s+h'\mathbf 1_{s'}$ contributes. Since $\xi_{v'}$ does not occur in $\mathrm{lin}_s$ and $\xi_v$ does not occur in
+$\mathrm{lin}_{s'}$, the coefficient of $\xi_v^{h}\xi_{v'}^{h'}$ in $\mathrm{lin}_s^{h}\mathrm{lin}_{s'}^{h'}$ is
+$M_{(s,\alpha,\alpha'),v}^{h}M_{(s',\alpha,\alpha'),v'}^{h'}$.
+
+(d) By (c) and the definition of $M^{\mathsf x}$, with $\theta=p^{l_1}\mathbf 1_s+p^{l_2}\mathbf 1_{s'}$,
+\[
+[\xi^\mu]B_{\mathsf x}=\beta_\theta\cdot[\alpha'=\alpha'']\sum_{\alpha<N_0}\mathsf x_{s,0,\alpha}^{\,p^{l_1}}\,\mathsf x_{s',i,\alpha}^{\,p^{l_2}} .
+\]
+Let $\alpha'=\alpha''$ and $l_2\le l_1$, and put $c_\alpha=\mathsf x_{s,0,\alpha}^{\,p^{l_1-l_2}}\mathsf x_{s',i,\alpha}$. The sum is $\sum_\alpha c_\alpha^{\,p^{l_2}}$, which by the
+Frobenius congruence differs from $(\sum_\alpha c_\alpha)^{p^{l_2}}$ by an element of valuation $\ge1$; and
+$v\bigl((\sum_\alpha c_\alpha)^{p^{l_2}}\bigr)\ge v(\sum_\alpha c_\alpha)\ge1$ by hypothesis. So the sum has valuation $\ge1$, and
+$v([\xi^\mu]B_{\mathsf x})\ge(\frac1{p-1}-1-\rho_p\abs\theta)+1$, where $\abs\theta=\abs\mu$. The case $l_2>l_1$ is the same with
+$c_\alpha=\mathsf x_{s,0,\alpha}\mathsf x_{s',i,\alpha}^{\,p^{l_2-l_1}}$ and the exponent $p^{l_1}$.
+\end{proof}
+
+\begin{lemma}[Factorial bound with radii]\label{res:P7.S4.R09.L11}\Origin{F}
+Let $\mathsf K$ be a valued field, $p$ an odd prime, $\mathsf n\ge2$ even, $N_0,N_1\ge0$, and let $\beta\in\mathsf K[[y_s:s\in\Z/\mathsf n]]$ satisfy
+\textup{(G1)--(G4)} relative to some $(K_0,\zeta)$. Let $\mathcal V$ be a finite set with a map $\operatorname{lt}\colon\mathcal V\to\Z/\mathsf n$, $M$ a family as above
+with entries in $\cO_{\mathsf K}$ that respects letters, $U\in\mathsf K[[z_{s,\alpha,\alpha'}]]$ integral, $\mathrm{sg}\in\{\pm1\}$, and $\mathbf L^{-1}$ the inverse of the
+orbit logarithm. Let $\sigma\colon\mathcal V\to\R_{\ge0}$, $\mu\in\N^{\mathcal V}$, and let $\mathsf a'\ge1$ be an integer with $\mu_\imath\le\mathsf a'$ for all $\imath\in\mathcal V$.
+Assume that
+\[
+p^{l_1}\sigma_\imath+p^{l_2}\sigma_{\imath'}\ge1
+\]
+for all $\imath,\imath'\in\mathcal V$ and $l_1,l_2\ge0$ such that $\mu'=p^{l_1}\mathbf 1_\imath+p^{l_2}\mathbf 1_{\imath'}$ satisfies $\mu'\le\mu$ and
+$v([\xi^{\mu'}]B_M)<\frac1{p-1}-\rho_p\abs{\mu'}$. Then
+\begin{multline*}
+v\Bigl(\mu!\,[\xi^\mu]\Bigl(U\bigl(\mathbf L^{-1}(\mathrm{lin}^M(\xi))\bigr)\cdot\exp\bigl(\mathrm{sg}\,B_M(\xi)\bigr)\Bigr)\Bigr)\\
+\ge\ \sum_{\imath\in\mathcal V}\mu_\imath(\gamma_p-\sigma_\imath)-\abs{\mathcal V}\,(\log_p\mathsf a'+1),
+\end{multline*}
+where $U(\mathbf L^{-1}(\mathrm{lin}^M(\xi)))$ is $U\circ\mathbf L^{-1}$ with $z_{s,\alpha,\alpha'}$ replaced by $\mathrm{lin}^M_{s,\alpha,\alpha'}(\xi)$.
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}lemma\_\allowbreak{}R\_\allowbreak{}log\_\allowbreak{}loss, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}LemmaRA, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}lemmaRA\_\allowbreak{}of, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}LemmaR, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}MonoWtGe, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}mfact, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}entLog}\par}
+\begin{proof}
+Let $\varrho\in\R^{\mathcal V}$ be the radii $\varrho_v=\rho_p+\sigma_v$. By (G3), $\beta(0)=0$, hence $B_M(0)=0$. By
+\cref{res:P7.S4.R09.L9} and \cref{res:P7.S4.R09.L10}\,(a), $B_M\in\mathcal W_{\rho_p}(\frac1{p-1}-1)$, and
+$v([\xi^{\mu'}]B_M)\ge\frac1{p-1}-\rho_p\abs{\mu'}$ unless $\mu'$ is pure. We claim $\mathrm{sg}\,B_M\in\mathcal W_\varrho(\frac1{p-1};\mu)$. Let
+$\mu'\le\mu$. If $v([\xi^{\mu'}]B_M)\ge\frac1{p-1}-\rho_p\abs{\mu'}$, the required bound follows from
+$\rho_p\abs{\mu'}\le\langle\mu',\varrho\rangle$, as $\sigma\ge0$. Otherwise $\mu'=p^{l_1}\mathbf 1_v+p^{l_2}\mathbf 1_{v'}$ is pure, the hypothesis gives
+$\langle\mu',\varrho\rangle=\rho_p\abs{\mu'}+p^{l_1}\sigma_v+p^{l_2}\sigma_{v'}\ge\rho_p\abs{\mu'}+1$, and
+$v([\xi^{\mu'}]B_M)\ge\frac1{p-1}-1-\rho_p\abs{\mu'}\ge\frac1{p-1}-\langle\mu',\varrho\rangle$. By \cref{res:P7.S4.R09.L7}\,(c),
+$\exp(\mathrm{sg}\,B_M)\in\mathcal W_\varrho(0;\mu)$.
+
+The integral series $U$ lies in $\mathcal W_{\rho_p}(0)$, and the components of $\mathbf L^{-1}$ and the linear forms $\mathrm{lin}^M_{s,\alpha,\alpha'}$ lie in
+$\mathcal W_{\rho_p}(\rho_p)$ (\cref{res:P7.S4.R09.L8}\,(a) and integrality). Two applications of \cref{res:P7.S4.R09.L7}\,(b) give
+$U(\mathbf L^{-1}(\mathrm{lin}^M(\xi)))\in\mathcal W_{\rho_p}(0)\subseteq\mathcal W_\varrho(0)$. By \cref{res:P7.S4.R09.L7}\,(a) the product with
+$\exp(\mathrm{sg}\,B_M)$ lies in $\mathcal W_\varrho(0;\mu)$, so its coefficient at $\mu$ has valuation
+$\ge-\langle\mu,\varrho\rangle=-\sum_v\mu_v(\rho_p+\sigma_v)$. By \cref{res:P7.S4.R09.L7}\,(e),
+$v(\mu!)\ge\sum_v\frac{\mu_v}{p-1}-\abs{\mathcal V}(\log_p\mathsf a'+1)$. Adding the two bounds and using $\frac1{p-1}-\rho_p=\gamma_p$ gives the claim.
+\end{proof}
+
+\smallskip\noindent\emph{Frames, tops and labels.} Let $\mathsf n\ge2$ be even, $N_0\ge1$, $\mathsf T\subseteq\Z/\mathsf n$, and for every letter $s$ let
+$\nu(s)_2\le\nu(s)_1\le\abs{\nu(s)}$ be natural numbers (not necessarily the first two row lengths and the size of a diagram); the functions
+$\mathrm{cap}$, $D_\ell$, $\mathrm{dtop}$, $W$, $\mathrm{top}$ and the number $F(D_\ell)$ are formed with them by the formulas above. A row $(s,i)$ is a
+\emph{top row} if $s\in\mathsf T$ and $i=0$, and a frame variable is \emph{top} if its row is. For a frame $\mathsf x$ over a valued field $\mathsf K$,
+$\beta$, an integral $U$ and $\mathrm{sg}$ as in \cref{res:P7.S4.R09.L11}, put
+\[
+\Theta^{\mathsf x}(\xi)=\Theta^*_{U,\mathrm{sg},\beta}\Bigl(\bigl(\textstyle\sum_i\mathsf x_{s,i,\alpha}\,\xi_{s,i,\alpha'}\bigr)_{s,\alpha,\alpha'}\Bigr)
+=U\bigl(\mathbf L^{-1}(\mathrm{lin}^{M^{\mathsf x}}(\xi))\bigr)\cdot\exp\bigl(\mathrm{sg}\,B_{\mathsf x}(\xi)\bigr),
+\]
+a series in the frame variables. For column data $(C_s,h_{s,c},I_{s,c})$ let
+$Q_I(\xi)=\prod_s\prod_{c<C_s}\det\bigl[\xi_{s,i,I_{s,c}(i')}\bigr]_{0\le i,i'<h_{s,c}}\in\Z[\xi]$, and let
+$\langle P,F\rangle=\sum_\mu[\xi^\mu]P\cdot\mu!\cdot[\xi^\mu]F$ be the jet pairing of \cref{res:P7.S3.R11}\,(a). For every series $F\in\mathsf K[[z]]$ and every
+frame $\mathsf x$ over $\mathsf K$,
+\begin{equation}\label{eq:P7S4b-jeteval}
+\bigl(J_I(F)\bigr)(\mathsf x)=\bigl\langle Q_I,F^{\mathsf x}\bigr\rangle,\qquad
+F^{\mathsf x}(\xi)=F\Bigl(\bigl(\textstyle\sum_i\mathsf x_{s,i,\alpha}\,\xi_{s,i,\alpha'}\bigr)_{s,\alpha,\alpha'}\Bigr),
+\end{equation}
+where the left side is the value of the polynomial $J_I(F)\in\mathsf K[\mathbf x]$ at $\mathbf x=\mathsf x$: this value is
+$\langle P_I(\mathsf x,\cdot),F\rangle$, the polynomial $P_I(\mathsf x,z)$ is $Q_I$ with $\xi_{s,i,\alpha'}$ replaced by $\sum_\alpha\mathsf x_{s,i,\alpha}z_{s,\alpha,\alpha'}$,
+and \cref{res:P7.S3.R11}\,(b) applies to the matrix with entries $\mathsf x_{s,i,\alpha}$ at the positions $((s,i,\alpha'),(s,\alpha,\alpha'))$ and $0$ elsewhere
+(formalized as \LeanRef{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}frame\_\allowbreak{}jet\_\allowbreak{}evaluation}). A \emph{label} is a pair $(s_0,e)$ with $s_0\in\mathsf T$ and
+$e\in\Z$ odd; it is \emph{admissible at the letter $s$} if $s=s_0+e$, and $p^{e}\le\nu(s_0)_1$ in case $e>0$, and $p^{-e}\le\abs{\nu(s)}$ in case $e<0$.
+We write $\mathcal E(s)$ for the set of labels admissible at $s$; the letter $s=s_0+e$ is determined by the label, and
+$s_0\ne s$ because $e$ is odd and $\mathsf n$ is even.
+
+\begin{lemma}[One monomial at an adapted frame]\label{res:P7.S4.R09.L12}\Origin{F}
+Let $\mathsf K$ be a valued field, $p\ge3$ a prime, $\mathsf n\ge2$ even, $N_0\ge1$, $N_1\ge0$, $\beta$ a series satisfying \textup{(G1)--(G4)} relative to some
+$(K_0,\zeta)$, $U\in\mathsf K[[z_{s,\alpha,\alpha'}]]$ integral, $\mathrm{sg}\in\{\pm1\}$, $\mathsf x$ a frame over $\mathsf K$, $\mathsf T$ and
+$\nu(s)_2\le\nu(s)_1\le\abs{\nu(s)}$ as above, and $\mathsf a'\ge1$ an integer with $\abs{\nu(s)}\le\mathsf a'$ for all $s$. Let $\operatorname{lab}$ be a map
+from a set of rows to the set of pairs $(s_0,e)\in\Z/\mathsf n\times\Z$ \textup{(}a row in its domain is \emph{labelled}\textup{)}, and let $\mu$ be an exponent of the
+frame variables, such that:
+\begin{itemize}[leftmargin=3.2em]
+\item[\textup{(J1)}] $\sum_{\alpha'}\mu_{(s,0,\alpha')}=\nu(s)_1$ for every $s\in\mathsf T$;
+\item[\textup{(J2)}] for every letter $s$, the sum of the $\mu_\imath$ over the variables $\imath$ of letter $s$ that are not top equals $D_\ell(s)$;
+\item[\textup{(J3)}] if $\operatorname{lab}(s,i)=(s_0,e)$, then $(s,i)$ is not a top row and $(s_0,e)$ is a label admissible at $s$;
+\item[\textup{(J4)}] for every pair $(s_0,e)$, the sum of the $\mu_\imath$ over the variables $\imath$ whose row has the label $(s_0,e)$ is at most
+$\mathrm{cap}(s_0+e)$;
+\item[\textup{(J5)}] for every row $(s,i)$ that is not a top row and every label $(s_0,e)$ admissible at $s$ with $\operatorname{lab}(s,i)\ne(s_0,e)$
+\textup{(}in particular if $(s,i)$ is not labelled\textup{)}:
+$\abs{\sum_\alpha\mathsf x_{s_0,0,\alpha}^{\,p^{e}}\,\mathsf x_{s,i,\alpha}}\le\abs p$ if $e>0$, and
+$\abs{\sum_\alpha\mathsf x_{s_0,0,\alpha}\,\mathsf x_{s,i,\alpha}^{\,p^{-e}}}\le\abs p$ if $e<0$.
+\end{itemize}
+Then
+\[
+v\bigl(\mu!\,[\xi^\mu]\Theta^{\mathsf x}\bigr)\ \ge\ \sum_{s\in\mathsf T}\bigl(\mathrm{top}(s)-\gamma_pW(s)\bigr)+F(D_\ell)-\mathsf nN_0N_1(\log_p\mathsf a'+1).
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}thmAJetA, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}ThmAJetA, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}ThmAJetA\_\allowbreak{}of, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}theorem\_\allowbreak{}A\_\allowbreak{}one\_\allowbreak{}monomial\_\allowbreak{}log\_\allowbreak{}loss, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}rowRadiusAssembly, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}ThmAAssembly, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}rowRad, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}asmA\_\allowbreak{}top, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}dualRadiiInequalities, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}ThmARadii, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}jet\_\allowbreak{}bipower, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}capacity\_\allowbreak{}le\_\allowbreak{}reachCapacity, Formalism.\allowbreak{}IncomingBounds.\allowbreak{}lemmaFa}\par}
+\begin{proof}
+Let $\mathcal V$ be the set of frame variables, so $\abs{\mathcal V}=\mathsf nN_0N_1$. By (J1) and (J2), $\mu_v\le\nu(s)_1$ for a top variable and
+$\mu_v\le D_\ell(s)\le\abs{\nu(s)}$ for the other variables of letter $s$; so $\mu_v\le\mathsf a'$ for all $v$. Call a pure exponent $\mu'$ \emph{bad} if
+$v([\xi^{\mu'}]B_{\mathsf x})<\frac1{p-1}-\rho_p\abs{\mu'}$.
+
+\emph{Step 0: radii from the programme.} By \cref{res:P7.S4.R09.L1}\,(a) applied to $D=D_\ell\ge0$ there is $\sigma\colon\Z/\mathsf n\to[0,1]$ with
+\begin{equation}\label{eq:P7S4b-optdual}
+F(D_\ell)=\sum_sD_\ell(s)\bigl(\gamma_p-\sigma(s)\bigr),\qquad p^{e}\sigma(s)+\sigma(s+e)\ge1\ \ (\text{all }s,\ e\ge1\text{ odd}).
+\end{equation}
+
+\emph{Step 1: bad exponents.} Let $\mu'=p^{l_1}\mathbf 1_v+p^{l_2}\mathbf 1_{v'}$ be bad, and let $s,s'$ be the letters of $v,v'$. Then
+$s\ne s'$, $s+l_1=s'+l_2$ in $\Z/\mathsf n$, and $l_1+l_2$ is odd. Indeed, by \cref{res:P7.S4.R09.L10}\,(b),
+$\abs{[\xi^{\mu'}]B_{\mathsf x}}\le\abs{\beta_\theta}$ with $\theta=p^{l_1}\mathbf 1_s+p^{l_2}\mathbf 1_{s'}$, and $\abs\theta=\abs{\mu'}$; so
+$v(\beta_\theta)<\frac1{p-1}-\rho_p\abs\theta$, and $\theta$ is a bi-power by \cref{res:P7.S4.R09.L9}\,(ii). A bi-power has two letters of
+different parity in its support, with exponents $p^{l}$, $p^{l'}$ such that (even letter)$\,+\,l=\,$(odd letter)$\,+\,l'$; comparing with $\theta$ gives
+$s\ne s'$ and $s+l_1=s'+l_2$, and $l_1+l_2$ is odd because $s,s'$ have different parities and $\mathsf n$ is even.
+
+\emph{Step 2: the row radii.} Let $R$ be the finite set of the integers $e>0$ that occur in a label $\operatorname{lab}(s,i)=(s_0,e)$; its elements are odd by (J3).
+We shall choose in Step~4 numbers $\mathsf t(s)\ge0$ ($s\in\mathsf T$) with
+\begin{equation}\label{eq:P7S4b-topradius}
+\begin{gathered}
+\mathsf t(s)\ge p^{-\mathrm{dtop}(s)}\ \text{ if }\mathrm{dtop}(s)<\infty,\\
+\mathrm{top}(s)+\nu(s)_1\mathsf t(s)+\sum_{e\in R}\mathrm{cap}(s+e)\pos{1-p^{e}\mathsf t(s)}\le\gamma_p\,\nu(s)_1 .
+\end{gathered}
+\end{equation}
+Define $\sigma^{\mathrm r}\colon\mathcal V\to\R_{\ge0}$ as follows. For a top variable $v$ of letter $s$, $\sigma^{\mathrm r}_v=\mathsf t(s)$. For a variable $v$
+that is not top, of row $(s,i)$: $\sigma^{\mathrm r}_v=\sigma(s)$ if the row is not labelled; $\sigma^{\mathrm r}_v=\max\bigl(\sigma(s),1-p^{e}\mathsf t(s_0)\bigr)$ if
+$\operatorname{lab}(s,i)=(s_0,e)$ with $e>0$; and $\sigma^{\mathrm r}_v=\max\bigl(\sigma(s),p^{e}\bigr)$ if $\operatorname{lab}(s,i)=(s_0,e)$ with $e<0$.
+
+\emph{Step 3: the hypothesis of \cref{res:P7.S4.R09.L11} holds for $\sigma^{\mathrm r}$ and $\mu$.} Let $\mu'=p^{l_1}\mathbf 1_v+p^{l_2}\mathbf 1_{v'}\le\mu$ be
+bad, with letters $s,s'$ as in Step~1; we show $p^{l_1}\sigma^{\mathrm r}_v+p^{l_2}\sigma^{\mathrm r}_{v'}\ge1$. By symmetry there are three cases.
+
+(i) \emph{Neither variable is top.} Then $\sigma^{\mathrm r}_v\ge\sigma(s)$ and $\sigma^{\mathrm r}_{v'}\ge\sigma(s')$. If $l_1>l_2$, then
+$s'=s+(l_1-l_2)$ with $l_1-l_2$ odd, and \eqref{eq:P7S4b-optdual} gives
+$p^{l_1}\sigma(s)+p^{l_2}\sigma(s')=p^{l_2}\bigl(p^{l_1-l_2}\sigma(s)+\sigma(s')\bigr)\ge1$; the case $l_2>l_1$ is symmetric.
+
+(ii) \emph{Both variables are top.} Then $s,s'\in\mathsf T$. If $l_1>l_2$, then $s+(l_1-l_2)=s'\in\mathsf T$ with $l_1-l_2$ odd, so
+$\mathrm{dtop}(s)\le l_1-l_2$, $\mathsf t(s)\ge p^{-(l_1-l_2)}$ by \eqref{eq:P7S4b-topradius}, and $p^{l_1}\mathsf t(s)\ge p^{l_2}\ge1$; the case
+$l_2>l_1$ is symmetric.
+
+(iii) \emph{$v=(s_0,0,\alpha')$ is top and $v'=(s,i,\alpha'')$ is not} (so $s_0\in\mathsf T$ is the letter of $v$). Put $e=l_1-l_2$, an odd integer with
+$s=s_0+e$. Since $\beta\in\mathcal W_{\rho_p}(\frac1{p-1}-1)$ by \cref{res:P7.S4.R09.L9}\,(i) and $s_0\ne s$, \cref{res:P7.S4.R09.L10}\,(d) shows that
+badness of $\mu'$ forces $\alpha'=\alpha''$ and
+$\abs{\sum_\alpha\mathsf x_{s_0,0,\alpha}^{\,p^{e}}\mathsf x_{s,i,\alpha}}>\abs p$ if $e>0$, resp.
+$\abs{\sum_\alpha\mathsf x_{s_0,0,\alpha}\mathsf x_{s,i,\alpha}^{\,p^{-e}}}>\abs p$ if $e<0$. The label $(s_0,e)$ is admissible at $s$: if $e>0$, then
+$p^{e}\le p^{l_1}\le\mu_v\le\nu(s_0)_1$ by (J1), and if $e<0$, then $p^{-e}\le p^{l_2}\le\mu_{v'}\le D_\ell(s)\le\abs{\nu(s)}$ by (J2). Hence
+(J5) forces $\operatorname{lab}(s,i)=(s_0,e)$. If $e>0$, then $\sigma^{\mathrm r}_{v'}\ge1-p^{e}\mathsf t(s_0)$ and
+$p^{l_1}\mathsf t(s_0)+p^{l_2}\sigma^{\mathrm r}_{v'}\ge p^{l_2}\bigl(p^{e}\mathsf t(s_0)+1-p^{e}\mathsf t(s_0)\bigr)=p^{l_2}\ge1$. If $e<0$, then
+$\sigma^{\mathrm r}_{v'}\ge p^{e}$ and $p^{l_2}\sigma^{\mathrm r}_{v'}\ge p^{l_2+e}=p^{l_1}\ge1$.
+
+Since $M^{\mathsf x}$ is integral and respects letters, \cref{res:P7.S4.R09.L11} applies and gives
+\begin{equation}\label{eq:P7S4b-L11applied}
+v\bigl(\mu!\,[\xi^\mu]\Theta^{\mathsf x}\bigr)\ge\sum_{v\in\mathcal V}\mu_v\bigl(\gamma_p-\sigma^{\mathrm r}_v\bigr)-\mathsf nN_0N_1(\log_p\mathsf a'+1).
+\end{equation}
+
+\emph{Step 4: the sum, and the choice of $\mathsf t$.} For a pair $\mathfrak e'=(s_0,e)$ that occurs as a label put $\mathrm{cost}(\mathfrak e')=\pos{1-p^{e}\mathsf t(s_0)}$ if $e>0$ and
+$\mathrm{cost}(\mathfrak e')=p^{e}$ if $e<0$. Since $\sigma\ge0$, a variable $v$ of row $(s,i)$ that is not top has
+$\sigma^{\mathrm r}_v\le\sigma(s)+\mathrm{cost}(\operatorname{lab}(s,i))$, the cost of an unlabelled row being $0$. By (J1), (J2), \eqref{eq:P7S4b-optdual} and (J4),
+\[
+\sum_v\mu_v(\gamma_p-\sigma^{\mathrm r}_v)\ \ge\ \sum_{s\in\mathsf T}\nu(s)_1\bigl(\gamma_p-\mathsf t(s)\bigr)+F(D_\ell)-\sum_{\mathfrak e'=(s_0,e)}\mathrm{cap}(s_0+e)\,\mathrm{cost}(\mathfrak e'),
+\]
+the last sum running over the pairs that occur as labels. For the labels with $e<0$ and a given $s_0$: by (J3), $p^{-e}\le\abs{\nu(s_0+e)}$, so
+$\mathrm{cap}(s_0+e)\le W(s_0)$ by the definition of $W$ (with $i=-e$), and the integers $-e$ are odd and distinct; so these labels contribute at most
+$W(s_0)\sum_{i\ge1\text{ odd}}p^{-i}=\gamma_pW(s_0)$. The labels with $e>0$ contribute at most
+$\sum_{s_0\in\mathsf T}\sum_{e\in R}\mathrm{cap}(s_0+e)\pos{1-p^{e}\mathsf t(s_0)}$. With \eqref{eq:P7S4b-topradius} we get
+$\sum_v\mu_v(\gamma_p-\sigma^{\mathrm r}_v)\ge\sum_{s\in\mathsf T}(\mathrm{top}(s)-\gamma_pW(s))+F(D_\ell)$, and \eqref{eq:P7S4b-L11applied} gives the lemma.
+
+It remains to choose $\mathsf t(s)$ with \eqref{eq:P7S4b-topradius}, for a fixed $s\in\mathsf T$. Put $\nu_1=\nu(s)_1$, $c_e=\mathrm{cap}(s+e)\ge0$ and
+$\mathsf D=\mathrm{dtop}(s)$. All sums over $e$ run over odd $e\ge1$. We have $\gamma_p\nu_1=\sum_e\nu_1p^{-e}$, and by definition
+$\mathrm{top}(s)=\sum_e(\nu_1p^{-e}-\mathsf h_e)$ with $\mathsf h_e=\min(\nu_1p^{-e},c_e)$ for $e<\mathsf D$, $\mathsf h_{\mathsf D}=\nu_1p^{-\mathsf D}$, and
+$\mathsf h_e=0$ for $e>\mathsf D$. So \eqref{eq:P7S4b-topradius} asks for
+$\nu_1\mathsf t(s)+\sum_{e\in R}c_e\pos{1-p^{e}\mathsf t(s)}\le\sum_e\mathsf h_e$. Let $\mathsf E$ be the least odd $e<\mathsf D$ with
+$\nu_1p^{-e}\le c_e$ if there is one, and $\mathsf E=\mathsf D$ if there is none and $\mathsf D<\infty$; in these cases put $\mathsf t(s)=p^{-\mathsf E}$.
+Then $\mathsf t(s)\ge p^{-\mathsf D}$, $\nu_1\mathsf t(s)=\mathsf h_{\mathsf E}$, the terms with $e\ge\mathsf E$ of the sum over $R$ vanish, and for $e\in R$ with
+$e<\mathsf E$ we have $\nu_1p^{-e}>c_e$ by the choice of $\mathsf E$, so $c_e\pos{1-p^{e-\mathsf E}}\le c_e=\mathsf h_e$; the left side is therefore at most
+$\mathsf h_{\mathsf E}+\sum_{e<\mathsf E}\mathsf h_e$. In the remaining case $\mathsf D=\infty$ and $\nu_1p^{-e}>c_e$ for all odd $e$; put $\mathsf t(s)=0$: the
+left side is $\sum_{e\in R}c_e=\sum_{e\in R}\mathsf h_e$.
+\end{proof}
+
+\begin{lemma}[Frames with unimodular label pairings]\label{res:P7.S4.R09.L13}\Origin{F}
+Let $\mathsf K$, $p\ge3$, $\mathsf n\ge2$ even, $N_0\ge1$, $N_1\ge0$, $\beta$, $U$, $\mathrm{sg}$ be as in \cref{res:P7.S4.R09.L12}, let $\mathsf T\subseteq\Z/\mathsf n$, and
+let column data $(C_s,h_{s,c},I_{s,c})$ with $1\le h_{s,c}\le N_0$ be given; put $\nu(s)_1=C_s$, $\nu(s)_2=\#\{c:h_{s,c}\ge2\}$, $\abs{\nu(s)}=\sum_ch_{s,c}$, and
+let $\mathsf a'\ge1$ be an integer with $\abs{\nu(s)}\le\mathsf a'$ for all $s$. Let $\mathsf x$ be a frame over $\mathsf K$. Suppose that for every letter $s$
+there are an injective map $\iota_s$ from $\mathcal E(s)$ to the set of $i<N_0$ such that $(s,i)$ is not a top row, and vectors
+$\Lambda^{\mathfrak e'}=(\Lambda^{\mathfrak e'}_\alpha)_{\alpha<N_0}\in\cO_{\mathsf K}^{N_0}$ \textup{(}$\mathfrak e'\in\mathcal E(s)$\textup{)}, such that for $\mathfrak e'=(s_0,e)$
+\begin{gather*}
+\Lambda^{\mathfrak e'}_\alpha=\mathsf x_{s_0,0,\alpha}^{\,p^{e}}\ \ \text{if }e>0,\qquad \bigl(\Lambda^{\mathfrak e'}_\alpha\bigr)^{p^{-e}}=\mathsf x_{s_0,0,\alpha}\ \ \text{if }e<0,\\
+\Bigl\lvert\det\Bigl[\sum_{\alpha<N_0}\Lambda^{\mathfrak e'}_\alpha\,\mathsf x_{s,\iota_s(\mathfrak e''),\alpha}\Bigr]_{\mathfrak e',\mathfrak e''\in\mathcal E(s)}\Bigr\rvert=1 .
+\end{gather*}
+Then
+\[
+v\bigl(\langle Q_I,\Theta^{\mathsf x}\rangle\bigr)\ \ge\ \sum_{s\in\mathsf T}\bigl(\mathrm{top}(s)-\gamma_pW(s)\bigr)+F(D_\ell)-\mathsf nN_0N_1(\log_p\mathsf a'+1).
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}theorem\_\allowbreak{}A\_\allowbreak{}frame, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}ThmAFrame, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}thmAFrame\_\allowbreak{}of, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}frameA\_\allowbreak{}letter, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}thmAGen, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}ThmAGen, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}effMat, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}thmAOp, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}ThmAOp, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}rowOp, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}op\_\allowbreak{}prod\_\allowbreak{}shape, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}jetPair, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}minorProd, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}jet\_\allowbreak{}pair\_\allowbreak{}linearity}\par}
+\begin{proof}\sloppy
+The set $\mathcal E(s)$ is finite: an admissible label $(s_0,e)$ has $p^{\abs e}\le\mathsf a'$ and $s_0=s-e$. Write $\mathsf x_{s,i}=(\mathsf x_{s,i,\alpha})_\alpha$ for the rows of the
+frame and $\langle\Lambda,\mathsf y\rangle=\sum_\alpha\Lambda_\alpha\mathsf y_\alpha$.
+
+\emph{Step 1: row reduction.} Fix $s$ and let $\mathsf M=\bigl[\langle\Lambda^{\mathfrak e'},\mathsf x_{s,\iota_s(\mathfrak e'')}\rangle\bigr]_{\mathfrak e',\mathfrak e''}$. It
+has entries in $\cO_{\mathsf K}$ and $\abs{\det\mathsf M}=1$, so $\mathsf M^{-1}$ has entries in $\cO_{\mathsf K}$ (adjugate formula). Define a frame
+$\mathsf x^\circ$ by: $\mathsf x^\circ_{s,i}=\mathsf x_{s,i}$ if $(s,i)$ is a top row;
+$\mathsf x^\circ_{s,\iota_s(\mathfrak e'')}=\sum_{\mathfrak e'''}(\mathsf M^{-1})_{\mathfrak e''',\mathfrak e''}\,\mathsf x_{s,\iota_s(\mathfrak e''')}$; and
+$\mathsf x^\circ_{s,i}=\mathsf x_{s,i}-\sum_{\mathfrak e'}\langle\Lambda^{\mathfrak e'},\mathsf x_{s,i}\rangle\,\mathsf x^\circ_{s,\iota_s(\mathfrak e')}$ for the remaining rows. A direct
+computation gives $\langle\Lambda^{\mathfrak e'},\mathsf x^\circ_{s,\iota_s(\mathfrak e'')}\rangle=[\mathfrak e'=\mathfrak e'']$, hence
+\begin{equation}\label{eq:P7S4b-dual}
+\langle\Lambda^{\mathfrak e'},\mathsf x^\circ_{s,i}\rangle=0\qquad\bigl(\mathfrak e'\in\mathcal E(s);\ (s,i)\text{ not a top row},\ i\ne\iota_s(\mathfrak e')\bigr),
+\end{equation}
+and conversely $\mathsf x_{s,\iota_s(\mathfrak e'')}=\sum_{\mathfrak e'}\mathsf M_{\mathfrak e',\mathfrak e''}\,\mathsf x^\circ_{s,\iota_s(\mathfrak e')}$ and
+$\mathsf x_{s,i}=\mathsf x^\circ_{s,i}+\sum_{\mathfrak e'}\langle\Lambda^{\mathfrak e'},\mathsf x_{s,i}\rangle\,\mathsf x^\circ_{s,\iota_s(\mathfrak e')}$ for the remaining rows. Thus
+$\mathsf x_{s,i}=\sum_{i'}\Gamma_{s,i,i'}\mathsf x^\circ_{s,i'}$ with $\Gamma_{s,i,i'}\in\cO_{\mathsf K}$, where $\Gamma_{s,i,i'}=[i=i']$ if $(s,i)$ is a top row, and
+$\Gamma_{s,i,i'}=0$ if $(s,i')$ is a top row and $i'\ne i$ (formalized as
+\LeanRef{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}frameA\_\allowbreak{}letter}).
+
+\emph{Step 2: the reduced frame is adapted.} Put $\operatorname{lab}(s,\iota_s(\mathfrak e'))=\mathfrak e'$ for $\mathfrak e'\in\mathcal E(s)$; the other rows are not
+labelled. Then (J3) holds. For (J5), let $(s,i)$ be a row that is not top and $(s_0,e)\in\mathcal E(s)$ with $\operatorname{lab}(s,i)\ne(s_0,e)$, so
+$i\ne\iota_s(s_0,e)$; put $\Lambda=\Lambda^{(s_0,e)}$. The top row $(s_0,0)$ is unchanged, $\mathsf x^\circ_{s_0,0}=\mathsf x_{s_0,0}$. If $e>0$, then
+$\sum_\alpha(\mathsf x^\circ_{s_0,0,\alpha})^{p^{e}}\mathsf x^\circ_{s,i,\alpha}=\langle\Lambda,\mathsf x^\circ_{s,i}\rangle=0$ by \eqref{eq:P7S4b-dual}. If $e<0$, then
+$\sum_\alpha\mathsf x^\circ_{s_0,0,\alpha}(\mathsf x^\circ_{s,i,\alpha})^{p^{-e}}=\sum_\alpha(\Lambda_\alpha\mathsf x^\circ_{s,i,\alpha})^{p^{-e}}$, which by the Frobenius
+congruence (proof of \cref{res:P7.S4.R09.L10}) differs from $\langle\Lambda,\mathsf x^\circ_{s,i}\rangle^{p^{-e}}=0$ by an element of valuation $\ge1$.
+
+\emph{Step 3: change of frame.} By the definition of $\Theta^{\mathsf x}$ and Step~1, $\Theta^{\mathsf x}$ is $\Theta^{\mathsf x^\circ}$ with $\xi_{s,i',\alpha'}$ replaced by
+$\sum_i\Gamma_{s,i,i'}\xi_{s,i,\alpha'}$. By \cref{res:P7.S3.R11}\,(b),
+\[
+\langle Q_I,\Theta^{\mathsf x}\rangle=\langle Q_I^\Gamma,\Theta^{\mathsf x^\circ}\rangle,\quad
+Q_I^\Gamma=\prod_s\prod_{c<C_s}\det\Bigl[\sum_{i''<N_0}\Gamma_{s,i,i''}\,\xi_{s,i'',I_{s,c}(i')}\Bigr]_{0\le i,i'<h_{s,c}} ,
+\]
+a polynomial with coefficients in $\cO_{\mathsf K}$.
+
+\emph{Step 4: the support of $Q_I^\Gamma$.} Consider the factor of $(s,c)$, of size $h=h_{s,c}$. Expanding the determinant by multilinearity in its columns, it is
+the sum over the maps $\tau\colon\{0,\dots,h-1\}\to\{0,\dots,N_0-1\}$ of $\det[\Gamma_{s,i,\tau(i')}]_{i,i'}\prod_{i'}\xi_{s,\tau(i'),I_{s,c}(i')}$, and the determinant
+vanishes unless $\tau$ is injective. So each of its monomials has degree $h$, only involves variables of letter $s$, and has degree $\le1$ in the variables
+of each row. If $s\in\mathsf T$, the row $i=0$ of the matrix only involves the variables of the row $(s,0)$, and the other rows of the matrix do not involve
+them ($\Gamma_{s,0,i''}=[i''=0]$ and $\Gamma_{s,i,0}=0$ for $i\ne0$); so each monomial has degree exactly $1$ in the variables of the top row, and degree $0$ in
+the other rows if $h=1$. Multiplying over $c$ and $s$: every exponent $\mu$ in the support of $Q_I^\Gamma$ satisfies (J1) and (J2), and for every row
+$(s,i)$ that is not top the sum of the $\mu_v$ over the variables of this row is at most $\nu(s)_1$, and at most $\nu(s)_2$ if $s\in\mathsf T$; that is, at most
+$\mathrm{cap}(s)$. As $\iota_s$ is injective and a label determines its letter, at most one row carries a given label, and (J4) follows (formalized as
+\LeanRef{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}op\_\allowbreak{}prod\_\allowbreak{}shape}).
+
+\emph{Step 5.} By Steps~2 and~4, \cref{res:P7.S4.R09.L12} applies to the frame $\mathsf x^\circ$, the labelling $\operatorname{lab}$ and every $\mu$ in the support of
+$Q_I^\Gamma$ (note $\nu(s)_2\le\nu(s)_1\le\abs{\nu(s)}$ because $h_{s,c}\ge1$). Since
+$\langle Q_I^\Gamma,\Theta^{\mathsf x^\circ}\rangle=\sum_\mu[\xi^\mu]Q_I^\Gamma\cdot\mu!\,[\xi^\mu]\Theta^{\mathsf x^\circ}$ with integral $[\xi^\mu]Q_I^\Gamma$, the bound follows
+from Step~3.
+\end{proof}
+
+\begin{lemma}[Gaussian jet bound, several letters]\label{res:P7.S4.R09.L5}\Origin{F}
+Let $p\ge3$ be a prime, $\mathsf n\ge2$ even, $N_0\ge1$, $N_1\ge0$, and let $\beta\in\C_p[[y_s:s\in\Z/\mathsf n]]$ satisfy the Gaussian hypotheses
+\textup{(G1)--(G4)} relative to some $(K_0,\zeta)$, $\zeta$ a primitive $(p^{\mathsf n}-1)$-th root of unity. Let $U$ be integral,
+$\mathrm{sg}\in\{\pm1\}$, $\mathsf T\subseteq\Z/\mathsf n$, and let column data $(C_s,h_{s,c},I_{s,c})$ be given. Let $\mathsf a'\ge1$ be an
+integer with $\sum_ch_{s,c}\le\mathsf a'$ for all $s$ and $2\log_p\mathsf a'+2\le N_0-1$. Then every coefficient of
+$J_I(\Theta^*_{U,\mathrm{sg},\beta})$ has absolute value at most $p^{-X}$, where
+\[
+X=\sum_{s\in\mathsf T}\bigl(\mathrm{top}(s)-\gamma_pW(s)\bigr)+F(D_\ell)-\mathsf nN_0N_1(\log_p\mathsf a'+1).
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}thmAGauss, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}ThmAGauss}\par}
+\begin{proof}\sloppy
+The hypothesis on $\mathsf a'$ gives $N_0\ge3$, since $\log_p\mathsf a'\ge0$.
+
+\emph{Step 1: the generic frame.} Let $\mathsf K$ be the field of fractions of $\C_p[\mathbf x]$, $\mathbf x=(\mathbf x_{s,i,\alpha})$ ($s\in\Z/\mathsf n$,
+$0\le i,\alpha<N_0$), with the Gauss norm: $\abs P=\max_n\abs{[\mathbf x^n]P}$ for $P\in\C_p[\mathbf x]$. The Gauss norm is multiplicative (Gauss's lemma for
+ultrametric absolute values, \cref{res:A.8.15}~(a)), so it extends to an ultrametric absolute value on $\mathsf K$, which extends that of $\C_p$ (\cref{res:A.8.15}~(b)); thus $\mathsf K$ is a valued field,
+with $v=v_p$ on $\C_p$. A polynomial $P\in\Z[\mathbf x]$ whose reduction modulo $p$ is not $0$ has $\abs P=1$ (\cref{res:A.8.15}~(c); the formalization constructs $\mathsf K$ and proves these
+properties directly: \LeanRef{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}residuallyGenericExists}). The series $\beta$ and $U$ keep their properties over $\mathsf K$,
+and $\mathbf L^{-1}$ is the same series. Let $\mathsf M_0$ be an integer with $p^{\mathsf M_0}\ge\mathsf a'$, and let $\mathsf x^{\rm tw}$ be the frame over
+$\mathsf K$ with $\mathsf x^{\rm tw}_{s,0,\alpha}=\mathbf x_{s,0,\alpha}^{\,p^{\mathsf M_0}}$ for $s\in\mathsf T$ and $\mathsf x^{\rm tw}_{s,i,\alpha}=\mathbf x_{s,i,\alpha}$ for the rows that are not top.
+For $P=\sum_nP_n\mathbf x^n\in\C_p[\mathbf x]$ the element $P(\mathsf x^{\rm tw})$ is the polynomial $\sum_nP_n\mathbf x^{n'}$, where $n\mapsto n'$ multiplies the
+exponents of the top rows by $p^{\mathsf M_0}$ and is injective; so $\abs{P(\mathsf x^{\rm tw})}=\max_n\abs{P_n}$, and in particular $\abs{P_n}\le\abs{P(\mathsf x^{\rm tw})}$ for every $n$ (formalized as
+\LeanRef{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}gauss\_\allowbreak{}sum\_\allowbreak{}powers}). Applied to $P=J_I(\Theta^*_{U,\mathrm{sg},\beta})$ and combined with \eqref{eq:P7S4b-jeteval}, this
+reduces the lemma to
+\[
+v\bigl(\langle Q_I,\Theta^{\mathsf x^{\rm tw}}\rangle\bigr)\ge X .
+\]
+
+\emph{Step 2: labels.} Use $\nu(s)_1=C_s$, $\nu(s)_2=\#\{c:h_{s,c}\ge2\}$, $\abs{\nu(s)}=\sum_ch_{s,c}\le\mathsf a'$, as in the statement. A label
+$(s_0,e)\in\mathcal E(s)$ has $s_0=s-e$ and $p^{\abs e}\le\mathsf a'$ (because $\nu(s_0)_1\le\abs{\nu(s_0)}\le\mathsf a'$), so $\abs e\le\mathsf M_0$, and
+$\abs{\mathcal E(s)}$ is at most the number of odd integers $e$ with $1\le\abs e\le\log_p\mathsf a'$, which is $\le2\log_p\mathsf a'+1$ (formalized as
+\LeanRef{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}oddExponentCount}). By the hypothesis $2\log_p\mathsf a'+2\le N_0-1$ we get
+$\abs{\mathcal E(s)}\le N_0-1$. Choose an injective map $\iota_s\colon\mathcal E(s)\to\{1,\dots,N_0-1\}$; its values avoid the row $0$, hence the top row. For
+$\mathfrak e'=(s_0,e)\in\mathcal E(s)$ put $\Lambda^{\mathfrak e'}_\alpha=\mathbf x_{s_0,0,\alpha}^{\,p^{\mathsf M_0+e}}$ (note $\mathsf M_0+e\ge0$). Since
+$s_0\in\mathsf T$, $\mathsf x^{\rm tw}_{s_0,0,\alpha}=\mathbf x_{s_0,0,\alpha}^{\,p^{\mathsf M_0}}$; hence $\Lambda^{\mathfrak e'}_\alpha=(\mathsf x^{\rm tw}_{s_0,0,\alpha})^{p^{e}}$ if
+$e>0$ and $(\Lambda^{\mathfrak e'}_\alpha)^{p^{-e}}=\mathsf x^{\rm tw}_{s_0,0,\alpha}$ if $e<0$.
+
+\emph{Step 3: the label pairings are unimodular.} Fix $s$. The rows $\iota_s(\mathfrak e'')$ are not top, so
+\[
+\det\Bigl[\sum_\alpha\Lambda^{\mathfrak e'}_\alpha\,\mathsf x^{\rm tw}_{s,\iota_s(\mathfrak e''),\alpha}\Bigr]_{\mathfrak e',\mathfrak e''\in\mathcal E(s)}
+=\det\Bigl[\sum_\alpha\mathbf x_{s_0(\mathfrak e'),0,\alpha}^{\,p^{\mathsf M_0+e(\mathfrak e')}}\,\mathbf x_{s,\iota_s(\mathfrak e''),\alpha}\Bigr]_{\mathfrak e',\mathfrak e''}
+\]
+is a polynomial $P_s\in\Z[\mathbf x]$, where $\mathfrak e'=(s_0(\mathfrak e'),e(\mathfrak e'))$. The letters $s_0(\mathfrak e')$ differ from $s$. Substituting
+$\mathbf x_{s,i,\alpha}\mapsto[i=\alpha]$ for the letter $s$ turns $P_s$ into
+$\det\bigl[\mathbf x_{s_0(\mathfrak e'),0,\iota_s(\mathfrak e'')}^{\,p^{\mathsf M_0+e(\mathfrak e')}}\bigr]_{\mathfrak e',\mathfrak e''}$. In the Leibniz expansion of this
+determinant the monomial of the identity permutation, $\prod_{\mathfrak e'}\mathbf x_{s_0(\mathfrak e'),0,\iota_s(\mathfrak e')}^{\,p^{\mathsf M_0+e(\mathfrak e')}}$, is the
+monomial of no other permutation, because $\iota_s$ is injective and $\mathfrak e'\mapsto(s_0(\mathfrak e'),e(\mathfrak e'))$ is injective. So the determinant, and
+therefore $P_s$, is not $0$ modulo $p$, and $\abs{P_s}=1$ by Step~1 (formalized as \LeanRef{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}generic\_\allowbreak{}minor\_\allowbreak{}norm}).
+
+\emph{Step 4.} The entries of $\mathsf x^{\rm tw}$ and of the $\Lambda^{\mathfrak e'}$ are monomials in $\mathbf x$, of absolute value $1$. So
+\cref{res:P7.S4.R09.L13} applies to $\mathsf x^{\rm tw}$, $\iota_s$, $\Lambda^{\mathfrak e'}$, and gives the inequality of Step~1.
+\end{proof}
+
+\begin{lemma}[Gaussian jet bound, one letter]\label{res:P7.S4.R09.L6}\Origin{F}
+Let $p\ge3$ be a prime, $N_0,N_1,C\ge0$ integers, let $\beta\in\C_p[[y_0,y_1]]$ satisfy \textup{(G1)--(G4)} for $\mathsf n=2$ relative to some $(K_0,\zeta)$, let $\upsilon\in\C_p$ with $\abs\upsilon=1$, $U\in\C_p[[z_{\alpha,\alpha'}:0\le\alpha<N_0,\,0\le\alpha'<N_1]]$ integral,
+$\mathrm{sg}\in\{\pm1\}$, and let $h_c\in\{0,\dots,N_0\}$ and maps $I_c\colon\{0,\dots,h_c-1\}\to\{0,\dots,N_1-1\}$ ($c<C$) be given. Let $\mathsf a'\ge1$ be an integer with
+$\sum_ch_c\le\mathsf a'$. Then every coefficient of the jet $P_I(\mathbf x,\partial_z)\Theta^{*,1}_{U,\mathrm{sg},\upsilon,\beta}\big|_{z=0}\in\C_p[\mathbf x_{i,\alpha}:0\le i,\alpha<N_0]$, where $P_I(\mathbf x,z)=\prod_{c<C}\det\bigl[\sum_{\alpha<N_0}\mathbf x_{i,\alpha}\,z_{\alpha,I_c(k)}\bigr]_{0\le i,k<h_c}$, has absolute
+value at most $p^{-\rho_p\sum_ch_c+N_0N_1(\log_p\mathsf a'+1)}$.
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}oneLetterGauss, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}OneLetterGauss}\par}
+
+\begin{proof}\sloppy
+Here the variables are $z_{\alpha,\alpha'}$, the frame indeterminates are $\mathbf x_{i,\alpha}$ ($0\le i,\alpha<N_0$), the frame variables are $\xi_{i,\alpha'}$
+($i<N_0$, $\alpha'<N_1$), and $\mathbf L=\mathbf L^{\mathrm{id}}$ (\cref{res:P7.S4.R09.L8}). Let $\mathsf K$ be the field of fractions of $\C_p[\mathbf x]$ with
+the Gauss norm (\cref{res:A.8.15}), as in Step~1 of the proof of \cref{res:P7.S4.R09.L5}; $\beta$ and $U$ keep their properties over $\mathsf K$. Here the frame is $\mathbf x$
+itself, and $\abs{P(\mathbf x)}=\max_n\abs{[\mathbf x^n]P}$ for
+$P\in\C_p[\mathbf x]$. The identity \eqref{eq:P7S4b-jeteval} holds for one letter, with the same proof: $J_I(F)(\mathbf x)=\langle Q_I,F^{\mathbf x}\rangle$ with
+$Q_I=\prod_c\det[\xi_{i,I_c(i')}]_{0\le i,i'<h_c}$ and $F^{\mathbf x}(\xi)=F\bigl((\mathrm{lin}_{\alpha,\alpha'}(\xi))_{\alpha,\alpha'}\bigr)$,
+$\mathrm{lin}_{\alpha,\alpha'}=\sum_i\mathbf x_{i,\alpha}\xi_{i,\alpha'}$. The polynomial $Q_I$ has integer coefficients and is homogeneous of degree
+$H=\sum_ch_c$. So it suffices to prove, for every exponent $\mu$ with $\abs\mu=H$ and for $\Theta=\Theta^{*,1}_{U,\mathrm{sg},\upsilon,\beta}$,
+\begin{equation}\label{eq:P7S4b-oneletter}
+\begin{gathered}
+v\bigl(\mu!\,[\xi^\mu]\Theta^{\mathbf x}\bigr)\ \ge\ \rho_pH-N_0N_1(\log_p\mathsf a'+1),\\
+\Theta^{\mathbf x}=U\bigl(\mathbf L^{-1}(\mathrm{lin}(\xi))\bigr)\cdot\exp\Bigl(\frac{\mathrm{sg}}2\sum_{\alpha,\alpha'}\beta\bigl(\mathrm{lin}_{\alpha,\alpha'},\upsilon\,\mathrm{lin}_{\alpha,\alpha'}\bigr)\Bigr).
+\end{gathered}
+\end{equation}
+If $H=0$, then $\mu=0$ and $[\xi^0]\Theta^{\mathbf x}=U(0)$ has valuation $\ge0$. Let $H\ge1$. We use the constant radii $\gamma_p$ on the $N_0N_1$ frame
+variables and on the two variables $y_0,y_1$ of $\beta$.
+
+\emph{The Gaussian.} We claim $\beta\in\mathcal W_{\gamma_p}(\frac1{p-1})$. By \cref{res:P7.S4.R09.L9}\,(ii) (for $\mathsf n=2$) and $\rho_p\le\gamma_p$ this holds
+at the exponents that are not bi-powers. Let $\kappa=p^{l_1}\mathbf 1_0+p^{l_2}\mathbf 1_1$ be a bi-power; then $l_1\equiv1+l_2$ modulo $2$, so $l_1\ne l_2$ and
+$p^{l_1}+p^{l_2}\ge p+1$. As $\gamma_p-\rho_p=\frac1{p+1}$, we get $\gamma_p\abs\kappa\ge\rho_p\abs\kappa+1$, and
+\cref{res:P7.S4.R09.L9}\,(i) gives $v(\beta_\kappa)\ge\frac1{p-1}-1-\rho_p\abs\kappa\ge\frac1{p-1}-\gamma_p\abs\kappa$.
+
+\emph{The two factors.} The linear forms $\mathrm{lin}_{\alpha,\alpha'}$ and $\upsilon\,\mathrm{lin}_{\alpha,\alpha'}$ have coefficients of absolute value $\le1$, so they lie in
+$\mathcal W_{\gamma_p}(\gamma_p)\subseteq\mathcal W_{\gamma_p}(\rho_p)$. By \cref{res:P7.S4.R09.L7}\,(b),(a), and since $\abs{\mathrm{sg}/2}=1$ ($p$ is odd), the
+argument of the exponential lies in $\mathcal W_{\gamma_p}(\frac1{p-1})$; it has no constant term, because $\beta(0)=0$. By \cref{res:P7.S4.R09.L7}\,(c) the
+exponential lies in $\mathcal W_{\gamma_p}(0)$. As in the proof of \cref{res:P7.S4.R09.L11}, $U\circ\mathbf L^{-1}\in\mathcal W_{\rho_p}(0)$ by
+\cref{res:P7.S4.R09.L8}\,(a), and then $U(\mathbf L^{-1}(\mathrm{lin}(\xi)))\in\mathcal W_{\gamma_p}(0)$ by \cref{res:P7.S4.R09.L7}\,(b). Hence
+$\Theta^{\mathbf x}\in\mathcal W_{\gamma_p}(0)$ and $v([\xi^\mu]\Theta^{\mathbf x})\ge-\gamma_pH$.
+
+\emph{Conclusion.} By \cref{res:P7.S4.R09.L7}\,(e) with $\mathsf A=H$, $v(\mu!)\ge\frac H{p-1}-N_0N_1(\log_pH+1)$, and $\log_pH\le\log_p\mathsf a'$. Adding,
+$v(\mu!\,[\xi^\mu]\Theta^{\mathbf x})\ge(\frac1{p-1}-\gamma_p)H-N_0N_1(\log_p\mathsf a'+1)$, which is \eqref{eq:P7S4b-oneletter}.
+\end{proof}
+
+\begin{theorem}[Letter bounds for all conjugates (constants $11$ and $1$)]\label{res:P7.S4.R09}\Origin{F}
+\begin{enumerate}[label=\textup{(\Alph*)}]
+\item Let $\mathsf D=(p,\mathsf n,N_0,N_1,\nu,\mathsf T,\Theta)$ be an admissible local datum and $\mathsf a\in\R$ with
+$p\le\mathsf a$, $\abs{\nu(s)}\le\mathsf a$ for all $s$, and $2\log_p\mathsf a+2\le N_0-1$. Then $\Theta$ has jet valuation
+\[
+\ge\ \sum_{s\in\mathsf T}\bigl(\mathrm{top}(s)-\gamma_pW(s)\bigr)+F(D_\ell)-\mathsf nN_0N_1(\log_p\mathsf a+1).
+\]
+\item In the situation of \textup{(A)}, let $k\ge3$ be an integer, $w\colon\Z/\mathsf n\to\R_{>0}$ and
+$\mathsf e\colon\Z/\mathsf n\to\R$ with $0\le\mathsf e(s)\le4w(s)$, such that $D_\ell(s)=(k-1)w(s)+\mathsf e(s)$ for
+$s\notin\mathsf T$ and $D_\ell(s)=(k-3)w(s)+\mathsf e(s)$ for $s\in\mathsf T$. Then $\Theta$ has jet valuation
+\[
+\ge\ \sum_{s\in\mathsf T}\mathrm{base}(s)+F\bigl((k-1)w\bigr)-\frac{11}p\sum_{s}w(s)-\gamma_p\sum_{s\in\mathsf T}W(s)-\mathsf nN_0N_1(\log_p\mathsf a+1).
+\]
+\item Let $\mathsf D^1=(p,N_0,N_1,\nu,\Theta)$ be an admissible one-letter datum and $\mathsf a\in\R$ with $p\le\mathsf a$ and
+$\abs\nu\le\mathsf a$. Then $\Theta$ has jet valuation $\ge\rho_p\abs\nu-N_0N_1(\log_p\mathsf a+1)$.
+\end{enumerate}
+\end{theorem}
+{\raggedright
+\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Bridge.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}split\_\allowbreak{}bound\_\allowbreak{}eleven\_\allowbreak{}one,
+Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Bridge.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}thmA\_\allowbreak{}of,
+Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Bridge.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}corollary\_\allowbreak{}split\_\allowbreak{}eleven\_\allowbreak{}one,
+Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Bridge.\allowbreak{}OneLetterJetKernel.\allowbreak{}kernel\_\allowbreak{}from\_\allowbreak{}twist\_\allowbreak{}holds,
+Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Bridge.\allowbreak{}OneLetterJetKernel.\allowbreak{}kernel\_\allowbreak{}twist\_\allowbreak{}one\_\allowbreak{}letter\_\allowbreak{}holds,
+Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Bridge.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}thmOne\_\allowbreak{}of,
+Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Bridge.\allowbreak{}OneLetterJetKernel.\allowbreak{}tieB,
+Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Bridge.\allowbreak{}OneLetterJetKernel.\allowbreak{}tieFrameOne,
+Formalism.\allowbreak{}MainNotions.\allowbreak{}OrbitPlaces.\allowbreak{}OrbitLetterBoundsAll}
+}
+\begin{proof}
+(A) Let $(\upsilon_{\mathsf D},\mathrm{sg},U,\beta)$ witness admissibility. By \cref{res:P7.S4.R09.L3}\,(c), $\beta$ has no
+constant term and satisfies \textup{(G1)--(G4)} relative to $(\breve{\Q}_p,\zeta)$ for a primitive $(p^{\mathsf n}-1)$-th root of unity
+$\zeta$, which exists in $\C_p$ since $\C_p$ is algebraically closed. By \cref{res:P7.S4.R09.L3}\,(b),
+$\Theta(\upsilon_{\mathsf D}\,\cdot)=\Theta^*_{U,\mathrm{sg},\beta}$. Put $\mathsf a'=\floor{\mathsf a}$; then
+$\mathsf a'\ge p\ge1$, $\abs{\nu(s)}\le\mathsf a'$ (an integer bounded by $\mathsf a$), and $\log_p\mathsf a'\le\log_p\mathsf a$, so
+$2\log_p\mathsf a'+2\le N_0-1$. Let $I$ be a strictly increasing column choice and take as column data the columns of the diagrams:
+$C_s=\nu(s)_1$ and $h_{s,c}=\nu(s)'_c$, so that $1\le h_{s,c}\le\nu(s)'_0\le N_0$ and the quantities of
+\cref{res:P7.S4.R09.L5} are those of $\mathsf D$. \Cref{res:P7.S4.R09.L5} bounds every coefficient of
+$J_I(\Theta(\upsilon_{\mathsf D}\,\cdot))$ by $p^{-X}$ with $X$ computed at $\mathsf a'$; since
+$\mathsf nN_0N_1\ge0$ and $\log_p\mathsf a'\le\log_p\mathsf a$, $X$ is at least the bound claimed in (A), and
+\cref{res:P7.S4.R09.L4} gives the jet valuation.
+
+(B) By \cref{res:P7.S4.R09.L2}, $\sum_{\mathsf T}\mathrm{base}\le\sum_{\mathsf T}\mathrm{top}$; by
+\cref{res:P7.S4.R09.L1}\,(d) applied to $D=D_\ell$ (which is $\ge0$), $F((k-1)w)-\frac{11}p\sum_sw(s)\le F(D_\ell)$. Hence the bound
+in (B) is at most the bound in (A), and a series with jet valuation $\ge B$ has jet valuation $\ge B'$ for every $B'\le B$.
+
+(C) Let $(\upsilon_0,\upsilon,\mathrm{sg},U,\beta)$ witness admissibility. As in (A), $\beta$ satisfies
+\textup{(G1)--(G4)} for $\mathsf n=2$ relative to $(\breve{\Q}_p,\zeta)$, and $\Theta(\upsilon_0\,\cdot)=\Theta^{*,1}_{U,\mathrm{sg},\upsilon,\beta}$.
+For a strictly increasing column choice $I$ take $h_c=\nu'_c\le N_0$; then $\sum_ch_c=\abs\nu\le\floor{\mathsf a}=:\mathsf a'$ and
+$\mathsf a'\ge1$. \Cref{res:P7.S4.R09.L6} bounds the coefficients of $J_I(\Theta(\upsilon_0\,\cdot))$ by
+$p^{-\rho_p\abs\nu+N_0N_1(\log_p\mathsf a'+1)}\le p^{-(\rho_p\abs\nu-N_0N_1(\log_p\mathsf a+1))}$, and
+\cref{res:P7.S4.R09.L4} concludes.
+\end{proof}
+
+\begin{remark}
+\Cref{res:P7.S4.R09} is used in \cref{res:P7.S4.R11}\,(e) in the form ``(A), (B) with constant $C_6$ in front of
+$\sum_sw(s)/p$ and constant $C$ in front of $\mathsf nN_0N_1(\log_p\mathsf a+1)$, and (C) with constant $C$''; by the theorem
+this holds with $(C_6,C)=(11,1)$, and then for all $C_6\ge11$, $C\ge1$.
+\end{remark}
+
+% =====================================================================================================
+\medskip\noindent\textbf{Notation for the entry series of one lift.}
+
+From now on a point at scale $x$ (\cref{res:P3.S4.R02}) is fixed, together with entry data as described below, with the
+entry diagrams of \cref{res:P7.S4.R01}\,(7) and the shape conditions (Sh1)--(Sh10) of \cref{res:P7.S4.R05}. We use the
+prime classes, the Frobenius step $h_p\in A$, the orbit length $n_p$ and the partners of \cref{res:P7.S1.R01}, and the
+following conventions. The \emph{entry places} are the $f=2n$ elements $z=(\epsilon,t)$ of $\mathcal Z=\{0,1\}\times A$; $z$ is a
+\emph{top} if $\epsilon=0$ and $t\in\Top$. For a prime $p$ the \emph{position map} is
+$z^{+e}=(\epsilon\oplus[\,p\text{ signal and }e\text{ odd}\,],\ t+e\,h_p)$ ($e\in\N$, $\oplus$ the sum in $\{0,1\}=\Z/2$); it
+satisfies $z^{+0}=z$, $(z^{+e})^{+e'}=z^{+(e+e')}$, and its minimal period is $n_p$ ($n_p=2\operatorname{ord}(2h_p)$ for signal
+$p$, $\operatorname{ord}(h_p)$ otherwise). The \emph{orbit} of $z_0$ is $\{z_0^{+s}:s\in\Z/n_p\}$, and $s\mapsto z_0^{+s}$ is a
+bijection from $\Z/n_p$ onto it. A \emph{system of representatives} is a set $\mathcal R\subseteq\mathcal Z$ meeting every orbit
+exactly once. The \emph{kinds}: $\mathcal Z_A=\{(0,t)\}$ if $p$ is not signal and $\mathcal Z_A=\emptyset$ if it is;
+$\mathcal Z_{BC}=\mathcal Z\setminus\mathcal Z_A$. The canonical representatives $\mathcal R_p$ are the $(0,t_0)$, together with
+the $(1,t_0)$ when $p$ is not signal, $t_0$ running over the orbit representatives in $A$ of \cref{res:P7.S1.R01}.
+
+\emph{Entry data} consist of: for every word $u$, integer $i\ge0$ and entry place $z$, a Young diagram $\nu_{u,i}(z)$ with
+at most $N_i$ rows (ranks $N_i=k+i(t+1)$), the entry diagrams; the \emph{row condition}: for $i<m$ the row lengths of
+$\nu_{u,i}(z)$ of index $<N_i$ are the row lengths of the weight of lift $i+1$ at the place $\tau(z)$ of the Hodge type
+(\cref{res:P3.S4.R03}), the others being $0$; and, for every word $u$, twist index $\mu$ of the chain datum (base index $\mu_0$), finite place
+$\mathfrak w$ of $\LL$ with residue characteristic $p_{\mathfrak w}$, step $i$ and classes $L,L'$ of the levels $i,i+1$ of the chain
+of $(u,\mu)$, an \emph{entry series}
+$\Theta_{u,\mu,\mathfrak w,i,L,L'}\in\C_{p_{\mathfrak w}}[[z_{y,\alpha,\alpha'}:y\in\mathcal Z,\alpha<N_i,\alpha'<N_{i+1}]]$. Jets and jet
+valuations of such series are taken with respect to the diagrams $\nu_{u,i}(y)$, the letters being the entry places. The
+place $\mathfrak w$ is \emph{level-free} for $(u,\mu)$ if $p_{\mathfrak w}$ is not the level prime $T_u$, is not one of the level
+primes $g_0,g_1$, and does not lie in the finite set of primes $\mathsf Q(\mu)$ that the division datum attaches to $\mu$
+($\mathsf Q(\mu_0)=\emptyset$). For $z_0\in\mathcal Z$ the
+\emph{orbit datum} of a series $\Theta'\in\C_p[[z_{s,\alpha,\alpha'}:s\in\Z/n_p]]$ (when $p\ge5$ and $n_p\ge2$ is even) is the local datum
+$(p,n_p,N_i,N_{i+1},s\mapsto\nu_{u,i}(z_0^{+s}),\mathsf T(z_0),\Theta')$ with $\mathsf T(z_0)=\{s:z_0^{+s}\text{ a top}\}$; an
+\emph{orbit theta expansion} of $\Theta'$ with $(\upsilon,\mathrm{sg},\beta)$ is an identity (B0) for this datum with some
+integral $U$ (\cref{res:P7.S4.R01}). Given $\mathcal R$, a unit $\upsilon$, signs $\mathrm{sg}_{z_0}\in\{\pm1\}$ and series
+$\beta_{z_0}\in\C_p[[y_s:s\in\Z/n_p]]$ ($z_0\in\mathcal R$) satisfying (B1)--(B4) (\emph{admissible data} for $\mathcal R$), an
+\emph{all-orbit expansion} of $\Theta$ is an identity
+\begin{equation}\label{eq:P7S4b-allorb}
+\begin{gathered}
+\Theta(\upsilon\,\mathbf L(Y))=U(Y)\cdot\exp\Bigl(\sum_{z_0\in\mathcal R}\mathrm{sg}_{z_0}\sum_{\alpha,\alpha'}\beta_{z_0}\bigl((\mathbf L_{z_0^{+s},\alpha,\alpha'}(Y))_{s\in\Z/n_p}\bigr)\Bigr),\\
+\mathbf L_{y,\alpha,\alpha'}(Y)=\sum_{e\ge0}p^{-e}Y_{y^{-2e},\alpha,\alpha'}^{\,p^{2e}},
+\end{gathered}
+\end{equation}
+with $U$ integral, where $y^{-2e}=y^{+2e(n_p-1)}$ (\cref{res:P7.S4.R01}). When $n_p=1$ ($p$ not signal and $h_p=0$, for
+instance $p$ of inert class with $h_p=0$) every place is its own orbit, and a \emph{real-place expansion} of $\Theta$ is an
+identity
+\begin{equation}\label{eq:P7S4b-real}
+\begin{gathered}
+\Theta(\upsilon_0\,\mathbf L(Y))=U(Y)\cdot\exp\Bigl(\sum_{z\in\mathcal Z}\frac{\mathrm{sg}_z}2\sum_{\alpha,\alpha'}\beta_z\bigl(\mathbf L_{z,\alpha,\alpha'}(Y),\upsilon_z\mathbf L_{z,\alpha,\alpha'}(Y)\bigr)\Bigr),\\
+\mathbf L_{z,\alpha,\alpha'}(Y)=\sum_{e\ge0}p^{-e}Y_{z,\alpha,\alpha'}^{\,p^{2e}},
+\end{gathered}
+\end{equation}
+with units $\upsilon_0,\upsilon_z$, signs $\mathrm{sg}_z$, series $\beta_z\in\C_p[[y_0,y_1]]$ satisfying (B1)--(B4) for
+$\mathsf n=2$, and $U$ integral. The \emph{restriction} $\Theta|_{z_0}$ of $\Theta$ to the orbit of $z_0$ is the series in
+$z_{s,\alpha,\alpha'}$ ($s\in\Z/n_p$) whose coefficient of $z^\mu$ is the coefficient of $\Theta$ at the monomial obtained by renaming
+$z_{s,\alpha,\alpha'}\mapsto z_{z_0^{+s},\alpha,\alpha'}$; equivalently, $\Theta|_{z_0}$ is obtained by setting the variables off the orbit equal to
+$0$ and relabelling.
+
+\smallskip\noindent\emph{Numerical quantities.} We use the size parameters of the point: $a=xb$, $b$, the bound
+$X''=xn\Xfl$, and the size constants $\eta$ and $S_c$ of \cref{res:P7.S4.R05}, which enter the shape conditions through
+(Sh8): $\mathrm{cap}\le b+\eta+1+3S_c$; the weights $w_j(z)>0$ of
+lift $j$ at the place $z$ (indexed equivalently by the places $\tau$ of the Hodge type, $z\mapsto\tau(z)$ being a bijection),
+the largest rank $N_m$, the constants $K_1,K_2\ge0$ of the defect $\delta_p(t_0)=K_1n_pN_m^2\log_p(2a)+K_2N_v(t_0)\log_p^2(2a)$
+and the gain $g_0^{(j)}(t_0)$ of \cref{res:P7.S1.R03}, and error constants $c_6,c_{\rm dig}$. For $z_0\in\mathcal Z$, a lift
+$j=i+1$ and a prime $p$ put $g_0(z_0)=\max\bigl(g_0^{(j)}(t_0),0\bigr)$ if $z_0=(0,t_0)$ and $g_0(z_0)=0$ if $z_0=(1,t_0)$, and
+\begin{align*}
+F_{\rm orb}(j,z_0)&=F\bigl(((k-1)w_j(z_0^{+s}))_{s\in\Z/n_p}\bigr)\quad\text{(letter gain on }\Z/n_p\text{)};\\
+\mathrm{err}_F(j,z_0)&=\gamma_p\abs{\mathsf T(z_0)}(b+\eta+1+3S_c)+\frac{c_6}p\sum_{s}w_j(z_0^{+s})\\
+&\qquad+n_pN_{j-1}N_j\bigl(\log_p(4n_pN_ma)+1\bigr)\\
+&\qquad+K_1n_pN_m^2\log_p(2a)+K_2\abs{\mathsf T(z_0)}\log_p^2(2a);\\
+E_{\rm C}(j,p)&=c_{\rm dig}fN_m^2\log_pa+\rho_p\sum_\tau w_j(\tau);\\
+E_{\rm I}(j,p)&=\max\Bigl(0,\frac1{n_p}\sum_{z\in\mathcal Z_A}F_{\rm orb}(j,z)\Bigr)+\gamma_p\abs{\mathcal T_{BC}}(b+\eta+1+3S_c)\\
+&\qquad+\frac{c_6}p\sum_{z\in\mathcal Z_{BC}}w_j(z)+\abs{\mathcal Z_{BC}}N_{j-1}N_j\bigl(\log_p(4n_pN_ma)+1\bigr)\\
+&\qquad+K_1\abs{\mathcal Z_{BC}}N_m^2\log_p(2a)\\
+&\qquad+K_2\abs{\mathcal T_{BC}}\log_p^2(2a)+E_X(j,p),\\
+\mathrm{low}_{\rm Cs}(j,p)&=\frac1{n_p}\sum_{z\in\mathcal Z_{BC}}F_{\rm orb}(j,z)-\frac{k-1}{p^3}\sum_{z\in\mathcal Z_{BC}}w_j(z)\\
+&\qquad-\frac8p\sum_{z\in\mathcal Z_{BC}}w_j(z)-3fN_m^2\log_pa;\\
+c_t(u,j)&=\abs{\nu(0,t)}-[t\in\Top]\bigl(\nu(0,t)_1-\nu(0,t)_2\bigr)+[t\in\Top]\,\nu(1,t)_1,
+\end{align*}
+where $\nu=\nu_{u,j-1}$ in $c_t(u,j)$; $F_{\rm inert}(j,p)=\rho_p(k-1)\sum_\tau w_j(\tau)$ if $p$ is of inert class with $h_p=0$ and
+$F_{\rm inert}(j,p)=\frac1{n_p}\sum_{z\in\mathcal Z}F_{\rm orb}(j,z)$ otherwise; $E_X(j,p)=\frac{k-1}{p^3}\sum_{z\in\mathcal Z_{BC}}w_j(z)+c_6fN_m^2\log_pa$
+if $p$ is Cs and $E_X(j,p)=0$ otherwise; $\mathcal T_{BC}$ is the set of tops in $\mathcal Z_{BC}$; and ``Cs'' means: of inert
+class with $h_p\ne0$ and
+$\operatorname{ord}(h_p)$ odd. The constants $(C_6,C)$ and $(K_1,K_2,c_6,c_{\rm dig})$ are \emph{compatible} if
+$0\le C$, $C_6\le c_6$, $3C\le1+K_1$, $K_1,K_2\ge0$ and $3C\le c_{\rm dig}$.
+
+\smallskip\noindent\emph{Theta product form.} At a Cs prime $p$ ($n_p$ odd, the position map of period $n_p$), a series
+$\Theta$ in the variables $z_{y,\alpha,\alpha'}$ has a \emph{theta product form} if there are a subfield $K_0\subseteq\C_p$ with
+$\abs{K_0^\times}\subseteq p^{\Z}$, a primitive $(p^{2n_p}-1)$-th root of unity $\zeta$, a finite set $\mathcal R\subseteq\mathcal Z$,
+a unit $\upsilon$, signs $\mathrm{sg}_{z_0}$, series $\beta_{z_0}\in\C_p[[y_s:s\in\Z/2n_p]]$ satisfying \textup{(G1)--(G4)} of
+\cref{res:P7.S4.R09.L3} for $2n_p$ letters relative to $(K_0,\zeta)$, and an integral $U$ with
+\[
+\Theta(\upsilon\mathbf L(Y))=U(Y)\cdot\exp\Bigl(\sum_{z_0\in\mathcal R}\frac{\mathrm{sg}_{z_0}}2\sum_{\alpha,\alpha'}\beta_{z_0}\bigl((Y_{z_0^{+s},\alpha,\alpha'})_{s\in\Z/2n_p}\bigr)\Bigr)\circ\mathbf L,
+\]
+$\mathbf L$ as in \eqref{eq:P7S4b-allorb} (the letter $s\in\Z/2n_p$ is sent to $z_0^{+s}$, so each orbit is run through twice).
+
+\begin{lemma}[Jets of products over disjoint sets of letters]\label{res:P7.S4.R11.L1}\Origin{F}
+Let the letters be partitioned into blocks $\mathcal B_1,\dots,\mathcal B_q$, and let $\Theta_l$ be a series in the variables
+$z_{y,\alpha,\alpha'}$, $y\in\mathcal B_l$. If $\Theta_l$ has jet valuation $\ge\beta_l$ (for the diagrams of the letters of
+$\mathcal B_l$), then $\prod_l\Theta_l$ has jet valuation $\ge\sum_l\beta_l$.
+\end{lemma}
+{\raggedright\Lean{PI.\allowbreak{}OrbJet.\allowbreak{}AU.\allowbreak{}kval\_\allowbreak{}prod, PI.\allowbreak{}OrbJet.\allowbreak{}OJ.\allowbreak{}applyAt0\_\allowbreak{}prod, PI.\allowbreak{}OrbJet.\allowbreak{}OJ.\allowbreak{}norm\_\allowbreak{}coeff\_\allowbreak{}prod\_\allowbreak{}le}\par}
+\begin{proof}
+A column choice $I$ for all letters is the family of its restrictions $I^{(l)}$ to the blocks, and
+$P_I=\prod_lP_{I^{(l)}}$, where $P_{I^{(l)}}$ involves only the variables $\mathbf x_{y,i,\alpha}$, $z_{y,\alpha,\alpha'}$ with $y\in\mathcal B_l$. For
+series and polynomials in disjoint sets of variables, the coefficient of $z^{\mu}=\prod_lz^{\mu_l}$ in $\prod_l\Theta_l$ is
+$\prod_l(\Theta_l)_{\mu_l}$ and $\mu!=\prod_l\mu_l!$; hence $J_I(\prod_l\Theta_l)=\prod_lJ_{I^{(l)}}(\Theta_l)$, a product of
+polynomials in disjoint sets of $\mathbf x$-variables. Each coefficient of such a product is a product of coefficients of the
+factors, so its absolute value is $\le\prod_lp^{-\beta_l}$.
+\end{proof}
+
+\begin{lemma}[Orbits add]\label{res:P7.S4.R11.L2}\Origin{F}
+Let $u$ be a word and $0\le i<m$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $p\ge5$ with $n_p\ge2$ even, $\mathcal R$ a system of representatives, $(\upsilon,\mathrm{sg},\beta)$ admissible
+data for $\mathcal R$ (a unit, signs $\pm1$, and series satisfying \textup{(B1)--(B4)}), and $(\beta'_{z_0})_{z_0\in\mathcal R}$ real numbers such that, for every $z_0\in\mathcal R$, every series with an orbit
+theta expansion on the orbit datum of $z_0$ with $(\upsilon,\mathrm{sg}_{z_0},\beta_{z_0})$ has jet valuation
+$\ge\beta'_{z_0}$. Then every $\Theta$ with an all-orbit expansion \eqref{eq:P7S4b-allorb} has jet valuation
+$\ge\sum_{z_0\in\mathcal R}\beta'_{z_0}$.
+\item Let $p\ge5$ with $n_p=1$, and $(\beta'_z)_{z\in\mathcal Z}$ real numbers such that every series $\Theta'$ for which the
+one-letter datum $(p,N_i,N_{i+1},\nu_{u,i}(z),\Theta')$ is admissible has jet valuation $\ge\beta'_z$. Then every $\Theta$ with a
+real-place expansion \eqref{eq:P7S4b-real} has jet valuation $\ge\sum_z\beta'_z$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{PI.\allowbreak{}OrbAddUp, PI.\allowbreak{}OrbJet.\allowbreak{}AU.\allowbreak{}orbAddUp\_\allowbreak{}main, PI.\allowbreak{}OrbAddOne, PI.\allowbreak{}OrbJet.\allowbreak{}AO.\allowbreak{}orbitsAddAtConjugate,
+PI.\allowbreak{}OrbShared.\allowbreak{}Tri.\allowbreak{}vanish\_\allowbreak{}of\_\allowbreak{}subst, PI.\allowbreak{}OrbShared.\allowbreak{}Tri.\allowbreak{}subst\_\allowbreak{}sol, PI.\allowbreak{}OrbJet.\allowbreak{}AU.\allowbreak{}subst\_\allowbreak{}Pm}\par}
+\begin{proof}
+(a) The coefficient of the monomial $0$ of each $\beta_{z_0}$ vanishes by (B3). Since $\mathbf L_{y,\alpha,\alpha'}$ involves only the
+variables of the orbit of $y$, the substitution $\mathbf L$ maps the series in the variables of one orbit to series in the same
+variables, and the right side of \eqref{eq:P7S4b-allorb} is $U(Y)\prod_{z_0\in\mathcal R}E_{z_0}(Y)$ with
+\[
+E_{z_0}=\exp\Bigl(\mathrm{sg}_{z_0}\sum_{\alpha,\alpha'}\beta_{z_0}\bigl((Y_{z_0^{+s},\alpha,\alpha'})_s\bigr)\Bigr)\circ\mathbf L,
+\]
+a series in the variables of the orbit of $z_0$ (exponentials of series without constant term multiply). The substitution $Y\mapsto\upsilon\mathbf L(Y)$
+has linear part $\upsilon\cdot\mathrm{id}$, with $\upsilon\ne0$, and higher terms of order $\ge p^2$; as in
+\cref{res:P7.S4.R09.L3}\,(a) it is invertible, and it and its inverse map series of order $\ge h$ to series of order $\ge h$.
+
+For $z_0\in\mathcal R$ and a monomial $Y^\kappa$ in the variables of the orbit of $z_0$ (relabelled by $s\in\Z/n_p$), let
+$F_{z_0,\kappa}$ be the unique series with $F_{z_0,\kappa}(\upsilon\mathbf L(Y))=Y^\kappa\,E_{z_0}(Y)$. This is an orbit theta
+expansion of $F_{z_0,\kappa}$ on the orbit datum of $z_0$ with $(\upsilon,\mathrm{sg}_{z_0},\beta_{z_0})$ and integral factor
+$Y^\kappa$; hence $F_{z_0,\kappa}$ has jet valuation $\ge\beta'_{z_0}$. For a monomial $Y^\kappa=\prod_{z_0}Y^{\kappa_{z_0}}$ in all
+variables put $P_\kappa=\prod_{z_0\in\mathcal R}F_{z_0,\kappa_{z_0}}$ (with the orbit variables put back in place). By
+\cref{res:P7.S4.R11.L1}, $P_\kappa$ has jet valuation $\ge\sum_{z_0}\beta'_{z_0}$; and $P_\kappa(\upsilon\mathbf L(Y))=Y^\kappa
+\prod_{z_0}E_{z_0}(Y)$.
+
+Let $h$ exceed $\sum_y\abs{\nu_{u,i}(y)}$, the $z$-degree of every $P_I$, and put
+$\Theta'=\sum_{\abs\kappa<h}U_\kappa P_\kappa$ (a finite sum). Then
+\[
+(\Theta-\Theta')(\upsilon\mathbf L(Y))=\Bigl(U-\sum_{\abs\kappa<h}U_\kappa Y^\kappa\Bigr)\prod_{z_0}E_{z_0}(Y)
+\]
+has order $\ge h$, hence so has $\Theta-\Theta'$. The jets $J_I(\Theta)$ and $J_I(\Theta')$ involve only coefficients of degree $<h$, so
+they coincide, and $J_I(\Theta)=\sum_{\abs\kappa<h}U_\kappa J_I(P_\kappa)$. Since $\abs{U_\kappa}\le1$, the ultrametric
+inequality bounds every coefficient by $p^{-\sum_{z_0}\beta'_{z_0}}$.
+
+(b) Here every place is its own orbit and $\mathbf L$ acts place by place. The same argument applies with the blocks
+$\{z\}$,
+\[
+E_z=\exp\Bigl(\frac{\mathrm{sg}_z}2\sum_{\alpha,\alpha'}\beta_z(Y_{z,\alpha,\alpha'},\upsilon_zY_{z,\alpha,\alpha'})\Bigr)\circ\mathbf L
+\]
+and
+$F_{z,\kappa}(\upsilon_0\mathbf L(Y))=Y^\kappa E_z(Y)$: the one-letter datum of $F_{z,\kappa}$ is admissible with
+$(\upsilon_0,\upsilon_z,\mathrm{sg}_z,Y^\kappa,\beta_z)$, because $\beta_z$ satisfies (B1)--(B4) for $\mathsf n=2$.
+\end{proof}
+
+\begin{lemma}[Restriction to one orbit]\label{res:P7.S4.R11.L3}\Origin{F}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $u$ be a word, $i\ge0$, $p\ge5$ with $n_p\ge2$ even, $\mathcal R$ a system of representatives and
+$(\upsilon,\mathrm{sg},\beta)$ admissible data for $\mathcal R$. If $\Theta$ has an
+all-orbit expansion with $(\mathcal R,\upsilon,\mathrm{sg},\beta,U)$, then for every $z_0\in\mathcal R$ the restriction
+$\Theta|_{z_0}$ has an orbit theta expansion on the orbit datum of $z_0$ with $(\upsilon,\mathrm{sg}_{z_0},\beta_{z_0})$.
+\item If $p\ge5$, $n_p=1$ and $\Theta$ has a real-place expansion, then for every $z$ the one-letter datum
+$(p,N_i,N_{i+1},\nu_{u,i}(z),\Theta|_z)$ is admissible (for every word $u$ and every $i$).
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{PI.\allowbreak{}OrbRestr, PI.\allowbreak{}OrbJet.\allowbreak{}OrbW.\allowbreak{}orbitRestriction, PI.\allowbreak{}OrbJet.\allowbreak{}OrbW.\allowbreak{}restricted\_\allowbreak{}jet\_\allowbreak{}equation, PI.\allowbreak{}OrbRestrOne,
+PI.\allowbreak{}OrbJet.\allowbreak{}restricted\_\allowbreak{}single\_\allowbreak{}jet\_\allowbreak{}equation}\par}
+\begin{proof}
+(a) Let $\kappa_{z_0}$ be the ring homomorphism of power series that sets every variable off the orbit of $z_0$ equal to $0$;
+$\kappa_{z_0}\Theta$ is $\Theta|_{z_0}$ up to relabelling. Let $\phi$ be a substitution whose components $\phi_v$ have no
+constant term and involve only the variables of the orbit of $v$ (for instance $Y\mapsto\upsilon\mathbf L(Y)$ or
+$\mathbf L$). Then $\kappa_{z_0}(G\circ\phi)=(\kappa_{z_0}G)\circ\phi$ for every series $G$: after the off-orbit variables are
+set to $0$, every off-orbit component $\phi_v$ becomes $\phi_v(0)=0$. Applying $\kappa_{z_0}$ to \eqref{eq:P7S4b-allorb} gives
+$\Theta|_{z_0}(\upsilon\mathbf L(Y))=\kappa_{z_0}(U)\cdot E_{z_0}(Y)\cdot\prod_{z_1\ne z_0}\kappa_{z_0}(E_{z_1})$, and
+$\kappa_{z_0}(E_{z_1})=\exp(\mathrm{sg}_{z_1}\sum\beta_{z_1}(0))=1$ for $z_1\ne z_0$ because $\beta_{z_1}$ has no constant term. The
+series $\kappa_{z_0}(U)$ is integral (its coefficients are coefficients of $U$). This is the required orbit theta expansion.
+
+(b) The same argument with the block $\{z\}$ gives
+\[
+\Theta|_z(\upsilon_0\mathbf L(Y))=\kappa_z(U)\exp\Bigl(\frac{\mathrm{sg}_z}2\sum_{\alpha,\alpha'}\beta_z(\mathbf L_{\alpha,\alpha'},\upsilon_z\mathbf L_{\alpha,\alpha'})\Bigr),
+\]
+which together with (B1)--(B4) for $\beta_z$ is the admissibility of the one-letter datum.
+\end{proof}
+
+\begin{lemma}[Laplacian vanishing for products of minors]\label{res:P7.S4.R11.L4}\Origin{F}
+Let $H$ be a finite set and consider the letters $(\epsilon,t)\in\{0,1\}\times H$ with diagrams $\nu(\epsilon,t)$ (at most
+$N_0$ rows) and a strictly increasing column choice $I$. For $t\in H$ let
+$\Delta_t=\sum_{\alpha,\alpha'}\partial_{z_{(0,t),\alpha,\alpha'}}\partial_{z_{(1,t),\alpha,\alpha'}}$. Then $\Delta_t^{\,e}P_I=0$ for every
+integer
+\[
+e>\mathrm{cpr}_t:=\abs{\nu(0,t)}-\nu(0,t)_1+\min\bigl(\nu(0,t)_1,\nu(1,t)_1\bigr).
+\]
+\end{lemma}
+{\raggedright\Lean{PI.\allowbreak{}EntAtD.\allowbreak{}W.\allowbreak{}PLapZero, PI.\allowbreak{}EntAtD.\allowbreak{}W.\allowbreak{}lapZero\_\allowbreak{}of, PI.\allowbreak{}EntAtD.\allowbreak{}W.\allowbreak{}PMinorAff, PI.\allowbreak{}EntAtD.\allowbreak{}W.\allowbreak{}pMinorAff,
+PI.\allowbreak{}EntAtD.\allowbreak{}W.\allowbreak{}PSDegMul, PI.\allowbreak{}EntAtD.\allowbreak{}W.\allowbreak{}pSDegMul, PI.\allowbreak{}EntAtD.\allowbreak{}W.\allowbreak{}PLapForms, PI.\allowbreak{}EntAtD.\allowbreak{}W.\allowbreak{}pLapForms, PI.\allowbreak{}EntAtD.\allowbreak{}W.\allowbreak{}cPr}\par}
+\begin{proof}
+Fix $t$; write $z^{(\epsilon)}_{\alpha,\alpha'}=z_{(\epsilon,t),\alpha,\alpha'}$, $\mathbf x^{(\epsilon)}_{i,\alpha}=\mathbf x_{(\epsilon,t),i,\alpha}$,
+$Y^{(\epsilon)}_{i,c}=\sum_\alpha\mathbf x^{(\epsilon)}_{i,\alpha}z^{(\epsilon)}_{\alpha,c}$, $\lambda=\nu(0,t)$ and $\lambda'=\nu(1,t)$. Then
+$P_I=M_0\,g$, where $M_0$ is the product of the $\lambda_1$ minors of $Y^{(0)}$ at the letter $(0,t)$ and $g$ (the product of all
+other factors) does not involve $z^{(0)}$. For $\alpha'<N_1$ let $d_{\alpha'}=\sum_\alpha\mathbf x^{(0)}_{0,\alpha}\partial_{z^{(1)}_{\alpha,\alpha'}}$;
+the operators $d_{\alpha'}$, $\partial_{z^{(0)}_{\alpha,\alpha'}}$, $\partial_{z^{(1)}_{\alpha,\alpha'}}$ are commuting derivations of
+$\Z[\mathbf x,z]$ (the $\mathbf x$ are constants for them).
+
+\emph{Step 1: $g$ is killed by every product of more than $\lambda'_1$ operators $d_{\alpha'}$.} Let
+$\mathsf m=\det[Y^{(1)}_{i,I(k)}]_{i,k<h}$ be one of the $\lambda'_1$ minors at $(1,t)$. Since
+$d_{\alpha'}Y^{(1)}_{i,c}=\delta_{c,\alpha'}q_i$ with $q_i=\sum_\alpha\mathbf x^{(0)}_{0,\alpha}\mathbf x^{(1)}_{i,\alpha}$ free of $z$,
+multilinearity in the columns gives $d_{\alpha'}\mathsf m=\sum_{k:I(k)=\alpha'}\det(\text{column }k\text{ replaced by }(q_i)_i)$;
+applying $d_{\alpha''}$ either differentiates the $z$-free column $k$ (giving $0$) or replaces a second column by $(q_i)_i$
+(giving a determinant with two equal columns). Hence $d_{\alpha'}d_{\alpha''}\mathsf m=0$ for all $\alpha',\alpha''$. The remaining
+factors of $g$ do not involve $z^{(1)}$ and are killed by every $d_{\alpha'}$. By the Leibniz rule, a product of $e'$ operators
+$d_{\alpha'}$ applied to a product of $\lambda'_1$ minors and of factors killed by all $d_{\alpha'}$ is a sum of terms in which the
+$e'$ derivations are distributed among the factors; if $e'>\lambda'_1$, every term gives at least two derivations to one
+minor or at least one to another factor, so it vanishes.
+
+\emph{Step 2: counting.} Since the $\partial^{(0)}$ act only on $M_0$ and the $\partial^{(1)}$ only on $g$,
+\[
+\Delta_t^{\,e}(M_0g)=\sum_{v_1,\dots,v_e}\Bigl(\prod_\iota\partial_{z^{(0)}_{v_\iota}}M_0\Bigr)\Bigl(\prod_\iota\partial_{z^{(1)}_{v_\iota}}g\Bigr),
+\qquad v_\iota=(\alpha_\iota,\alpha'_\iota).
+\]
+Expanding the determinants, $M_0$ is a signed sum of products $\prod_{\kappa}Y^{(0)}_{i(\kappa),c(\kappa)}$ over the cells
+$\kappa$ of $\lambda$ (row $i(\kappa)$), the column index $c(\kappa)$ depending on the term. As
+$\partial_{z^{(0)}_{\alpha,\alpha'}}Y^{(0)}_{i,c}=\delta_{\alpha',c}\mathbf x^{(0)}_{i,\alpha}$, the derivative
+$\prod_\iota\partial_{z^{(0)}_{v_\iota}}$ of such a product is the sum, over injective maps $\varphi$ from $\{1,\dots,e\}$ to the
+cells with $c(\varphi(\iota))=\alpha'_\iota$, of $\prod_\iota\mathbf x^{(0)}_{i(\varphi(\iota)),\alpha_\iota}\prod_{\kappa\notin\varphi}Y^{(0)}_\kappa$.
+Fix a term and $\varphi$, and let $\mathcal J=\{\iota:i(\varphi(\iota))=0\}$. Summing over the $\alpha_\iota$ with $\iota\in\mathcal J$
+turns $\mathbf x^{(0)}_{0,\alpha_\iota}\partial_{z^{(1)}_{\alpha_\iota,\alpha'_\iota}}$ into $d_{\alpha'_\iota}$, so the contribution of
+$(\text{term},\varphi)$ is
+$\prod_{\kappa\notin\varphi}Y^{(0)}_\kappa\sum_{(\alpha_\iota)_{\iota\notin\mathcal J}}\prod_{\iota\notin\mathcal J}\mathbf x^{(0)}_{i(\varphi(\iota)),\alpha_\iota}\cdot
+\bigl(\prod_{\iota\notin\mathcal J}\partial_{z^{(1)}_{\alpha_\iota,\alpha'_\iota}}\bigr)\bigl(\prod_{\iota\in\mathcal J}d_{\alpha'_\iota}\bigr)g$.
+Injectivity of $\varphi$ gives $\abs{\mathcal J}\le\lambda_1$ (one cell of row $0$ per column) and
+$e-\abs{\mathcal J}\le\abs\lambda-\lambda_1$. If $e>\mathrm{cpr}_t$, then for every injective $\varphi$ we get
+$\abs{\mathcal J}\ge e-(\abs\lambda-\lambda_1)>\min(\lambda_1,\lambda'_1)$; together with $\abs{\mathcal J}\le\lambda_1$ this forces
+$\abs{\mathcal J}>\lambda'_1$, and the factor $(\prod_{\iota\in\mathcal J}d_{\alpha'_\iota})g$, hence also
+$(\prod_{\iota\notin\mathcal J}\partial_{z^{(1)}_{\alpha_\iota,\alpha'_\iota}})(\prod_{\iota\in\mathcal J}d_{\alpha'_\iota})g$, vanishes by Step 1.
+So $\Delta_t^{\,e}P_I=0$.
+\end{proof}
+
+\begin{lemma}[Entries at the places over $d$]\label{res:P7.S4.R11.L5}\Origin{F}
+Let $H$ be a finite set and let $\Theta\in\C_p[[z_{(\epsilon,t),\alpha,\alpha'}:(\epsilon,t)\in\{0,1\}\times H,\ \alpha<N_0,\
+\alpha'<N_1]]$ be of the form
+\[
+\Theta=\exp\Bigl(-\varsigma\sum_{t\in H}\varpi_t\sum_{\alpha,\alpha'}z_{(0,t),\alpha,\alpha'}\,z_{(1,t),\alpha,\alpha'}\Bigr)\cdot\sigma',
+\]
+where $\varsigma,\varpi_t\in\C_p$ with $\abs\varsigma\le p^{1/2}$, $\abs{\varpi_t}\le1$, and $\abs{\kappa!\,\sigma'_\kappa}\le1$ for all
+$\kappa$. Then, for any diagrams $\nu(\epsilon,t)$ with at most $N_0$ rows, $\Theta$ has jet valuation
+$\ge-\frac12\sum_t\mathrm{cpr}_t$. If moreover $N_0=N_i\ge2$ and $\nu(\epsilon,t)=\nu_{u,i}(\epsilon,t)$ are the entry diagrams
+of a point ($H=A$, $0\le i<m$), then $\mathrm{cpr}_t\le c_t(u,i+1)$, so $\Theta$ has jet valuation $\ge-\frac12\sum_tc_t(u,i+1)$.
+\end{lemma}
+{\raggedright\Lean{\_\allowbreak{}root\_\allowbreak{}.\allowbreak{}jet\_\allowbreak{}bound\_\allowbreak{}ramified\_\allowbreak{}prime, PI.\allowbreak{}EntAtD.\allowbreak{}W.\allowbreak{}entAtD\_\allowbreak{}of, PI.\allowbreak{}EntAtD.\allowbreak{}W.\allowbreak{}entAtD\_\allowbreak{}of\_\allowbreak{}core,
+PI.\allowbreak{}EntAtD.\allowbreak{}W.\allowbreak{}core\_\allowbreak{}of, PI.\allowbreak{}EntAtD.\allowbreak{}W.\allowbreak{}coreTerm\_\allowbreak{}le, PI.\allowbreak{}EntAtD.\allowbreak{}W.\allowbreak{}PExpand, PI.\allowbreak{}EntAtD.\allowbreak{}W.\allowbreak{}PBridge, PI.\allowbreak{}EntAtD.\allowbreak{}W.\allowbreak{}PExpCoeff,
+PI.\allowbreak{}EntAtD.\allowbreak{}W.\allowbreak{}PLapComm, PI.\allowbreak{}EntAtD.\allowbreak{}W.\allowbreak{}cPr\_\allowbreak{}le\_\allowbreak{}ctD}\par}
+\begin{proof}
+For a polynomial $P$ in $z$ with coefficients in $\C_p[\mathbf x]$ and a series $G$ put
+$\langle P,G\rangle=\sum_\mu P_\mu\,\mu!\,G_\mu$, so that $J_I(G)=\langle P_I,G\rangle$. Comparing coefficients,
+$\langle P,z_vG\rangle=\langle\partial_{z_v}P,G\rangle$: both equal $\sum_\mu(\mu_v+1)P_{\mu+\mathbf 1_v}\,\mu!\,G_\mu$, where
+$\mathbf 1_v$ is the exponent of the monomial $z_v$. With $Q_t=\sum_{\alpha,\alpha'}z_{(0,t),\alpha,\alpha'}z_{(1,t),\alpha,\alpha'}$ this gives
+$\langle P,Q_tG\rangle=\langle\Delta_tP,G\rangle$. Expanding the exponential,
+\[
+J_I(\Theta)=\sum_{\mathbf e\in\N^H}\prod_t(-\varsigma\varpi_t)^{e_t}\,\Bigl\langle\prod_t\frac{\Delta_t^{\,e_t}}{e_t!}P_I,\ \sigma'\Bigr\rangle,
+\]
+where only the finitely many $\mathbf e=(e_t)$ with $2\sum_te_t\le\deg_zP_I$ contribute, because $\langle P,G\rangle$ only involves
+the coefficients of $G$ of degree $\le\deg P$. By the multinomial formula for commuting operators,
+\[
+\frac{\Delta_t^{\,e}}{e!}=\sum_{\abs\theta=e}\ \prod_{\alpha,\alpha'}\frac{\partial_{z_{(0,t),\alpha,\alpha'}}^{\theta_{\alpha\alpha'}}}{\theta_{\alpha\alpha'}!}\,
+\partial_{z_{(1,t),\alpha,\alpha'}}^{\theta_{\alpha\alpha'}},
+\]
+and $\partial^c/c!$ (a Hasse derivative) maps $\Z[\mathbf x,z]$ to itself. Hence
+$R_{\mathbf e}=\prod_t\Delta_t^{e_t}/e_t!\cdot P_I\in\Z[\mathbf x,z]$, and every $\mathbf x$-coefficient of
+$\langle R_{\mathbf e},\sigma'\rangle$ is a finite sum of integers times numbers $\kappa!\sigma'_\kappa$, so it has absolute value
+$\le1$. By \cref{res:P7.S4.R11.L4} (the $\Delta_t$ commute), $R_{\mathbf e}=0$ unless $e_t\le\mathrm{cpr}_t$ for all $t$. The
+ultrametric inequality now bounds every coefficient of $J_I(\Theta)$ by $\max\prod_t\abs\varsigma^{e_t}\le p^{\frac12\sum_t\mathrm{cpr}_t}$.
+
+For entry diagrams, write $\lambda=\nu_{u,i}(0,t)$, $\lambda'=\nu_{u,i}(1,t)$. If $t\notin\Top$,
+$\mathrm{cpr}_t\le\abs\lambda-\lambda_1+\lambda_1=c_t(u,i+1)$. If $t\in\Top$,
+$\mathrm{cpr}_t\le\abs\lambda-\lambda_1+\lambda'_1\le\abs\lambda-\lambda_1+\lambda_2+\lambda'_1=c_t(u,i+1)$. (In the formalization
+$c_t$ is written with the row lengths $r<N_i$ of the weights at lift $i+1$; by the row condition of the entry data these are the
+row lengths of $\nu_{u,i}$, whose rows of index $\ge N_i$ are empty; $N_i\ge2$ is used for the first two rows.)
+\end{proof}
+
+\begin{lemma}[Numerical comparisons]\label{res:P7.S4.R11.L6}\Origin{F}
+Assume the shape conditions (Sh1)--(Sh10) of \cref{res:P7.S4.R05} and compatible constants. Let $u$ be a word, $0\le i<m$,
+$j=i+1$, and $p$ a prime with $5\le p\le X''$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $n_p\ge2$ is even, $z_0\in\mathcal R_p\cap\mathcal Z_{BC}$ and $\mathsf T,\nu,\mathrm{base},W$ refer to the orbit datum
+of $z_0$, then $g_0(z_0)\le\sum_{s\in\mathsf T}\mathrm{base}(s)$, $\sum_{s\in\mathsf T}W(s)\le\abs{\mathsf T}(b+\eta+1+3S_c)$, and
+\begin{multline*}
+C\,n_pN_iN_{j}\bigl(\log_p(a^2)+1\bigr)\\
+\le n_pN_iN_j\bigl(\log_p(4n_pN_ma)+1\bigr)+K_1n_pN_m^2\log_p(2a)+K_2\abs{\mathsf T}\log_p^2(2a).
+\end{multline*}
+\item If $p$ is of inert class with $h_p=0$, then $F_{\rm inert}(j,p)-E_{\rm C}(j,p)\le\rho_p\sum_z\abs{\nu_{u,i}(z)}-C\,fN_iN_j(\log_p(a^2)+1)$.
+\item If $p$ is Cs and $c_6\ge12$, then $F_{\rm inert}(j,p)-E_{\rm I}(j,p)\le\mathrm{low}_{\rm Cs}(j,p)$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{PI.\allowbreak{}OrbBoundFW.\allowbreak{}orbit\_\allowbreak{}place\_\allowbreak{}term\_\allowbreak{}le\_\allowbreak{}sum, PI.\allowbreak{}OrbBoundFW.\allowbreak{}sum\_\allowbreak{}Wc\_\allowbreak{}le, PI.\allowbreak{}OrbBoundFW.\allowbreak{}loss\_\allowbreak{}le,
+SumOrbCW.\allowbreak{}sumOrbC, UpperTheory.\allowbreak{}fInert\_\allowbreak{}sub\_\allowbreak{}eatI\_\allowbreak{}le\_\allowbreak{}orbit\_\allowbreak{}average\_\allowbreak{}sub\_\allowbreak{}errors}\par}
+\begin{proof}
+We use: $a>1$ and $p\le X''\le a$, so $L:=\log_pa\ge1$; $N_i\le N_j\le N_m$; $\log_p(a^2)=2L$; and $C(2L+1)\le3CL$ (as $C\ge0$,
+$L\ge1$).
+
+(a) \emph{First inequality.} The terms of $\mathrm{base}$ are $\ge0$, so the claim is clear if $z_0=(1,t_0)$, where
+$g_0(z_0)=0$. If $z_0=(0,t_0)$, then $z_0\in\mathcal Z_{BC}$ forces $p$ to be signal. For signal $p$ an odd step changes the
+first coordinate; tops have first coordinate $0$, so for a top position $s$ no $s+e$ with $e$ odd is a top, i.e.
+$\mathrm{dtop}(s)=\infty$, and no odd distance is excluded in the sense of \cref{res:P7.S1.R03} (an excluded distance $e$
+requires the partner at distance $e$ to be a top). Since $\delta_p(t_0)\ge0$ ($K_1,K_2\ge0$, and $\log_p(2a)>0$ as $a>1$),
+$g_0^{(j)}(t_0)\le\sum_{t}\sum_{e\text{ odd}}\pos{\mathrm{al}_t/p^e-\mathrm{cap}_j(t,e)}$, the sum running over the tops $t$
+whose representative is $t_0$, i.e. $t=t_0+2e'h_p$ for some integer $e'\ge0$ (the step of a signal prime is $2h_p$,
+\cref{res:P7.S1.R01}). Such a $t$ is $z_0^{+s}$ for exactly one even $s\in\Z/n_p$ ($n_p=2\operatorname{ord}(2h_p)$), the top
+positions of the orbit datum are exactly these $s$, and the partner of $t$ at distance $e$ is $z_0^{+(s+e)}$. By (Sh9) and (Sh10),
+$\mathrm{al}_t\le\nu(s)_1-\nu(s)_2$ and
+$\mathrm{cap}(s+e)\le\mathrm{fill}_j(z_0^{+(s+e)})-\kappa_j+c_G=\mathrm{cap}_j(t,e)$, so each term is
+$\le\pos{(\nu(s)_1-\nu(s)_2)/p^e-\mathrm{cap}(s+e)}$, a term of $\mathrm{base}(s)$; and $\mathrm{base}(s)\ge0$ gives the bound for
+$\max(g_0^{(j)}(t_0),0)$.
+
+\emph{Second inequality.} $W(s)$ is $0$ or a value of $\mathrm{cap}$, and (Sh8) bounds every $\mathrm{cap}$ by
+$b+\eta+1+3S_c$, which is therefore $\ge0$ (a value of $\mathrm{cap}$ is a row length).
+
+\emph{Third inequality.} $C\,n_pN_iN_j(2L+1)\le3C\,n_pN_iN_jL\le(1+K_1)n_pN_iN_jL\le n_pN_iN_j(\log_p(4n_pN_ma)+1)+K_1n_pN_m^2\log_p(2a)$,
+because $\log_p(4n_pN_ma)\ge L$, $\log_p(2a)\ge L$ and $N_iN_j\le N_m^2$; the $K_2$-term is $\ge0$.
+
+(b) Put $\Sigma_w=\sum_\tau w_j(\tau)=\sum_zw_j(z)\ge0$. (Sh2)--(Sh4) give $(k-1)w_j(z)\le\abs{\nu_{u,i}(z)}$ (for a top,
+$\abs\nu-\nu_1\ge(k-3)w_j$ and $\nu_1\ge2w_j$). Hence
+$F_{\rm inert}-E_{\rm C}=\rho_p(k-1)\Sigma_w-\rho_p\Sigma_w-c_{\rm dig}fN_m^2L\le\rho_p\sum_z\abs{\nu_{u,i}(z)}-c_{\rm dig}fN_m^2L$,
+and $C\,fN_iN_j(2L+1)\le3CfN_m^2L\le c_{\rm dig}fN_m^2L$.
+
+(c) A Cs prime is not signal, so $\mathcal Z_A=\{(0,t)\}$ and $\mathcal Z_{BC}=\{(1,t)\}$ contains no top:
+$\mathcal T_{BC}=\emptyset$. Since $h_p\ne0$, $F_{\rm inert}=\frac1{n_p}\sum_{\mathcal Z_A}F_{\rm orb}+\frac1{n_p}\sum_{\mathcal Z_{BC}}F_{\rm orb}$.
+In $E_{\rm I}$ the first term is $\ge\frac1{n_p}\sum_{\mathcal Z_A}F_{\rm orb}$, the terms with $\abs{\mathcal Z_{BC}}$ are $\ge0$
+($K_1\ge0$, $n_p,N_m\ge1$, $a>1$), $\frac{c_6}p\sum_{BC}w_j\ge\frac8p\sum_{BC}w_j$ and
+$E_X=\frac{k-1}{p^3}\sum_{BC}w_j+c_6fN_m^2L\ge\frac{k-1}{p^3}\sum_{BC}w_j+3fN_m^2L$, since $c_6\ge12$. Subtracting gives the claim.
+\end{proof}
+
+The next three lemmas give the two inputs of clause (h1) of \cref{res:P7.S4.R11}: radii for the entry places at a prime of inert class
+(\cref{res:P7.S4.R11.L8}, from the linear programme of \cref{res:P7.S4.R11.L7}) and a factorial bound for series with a theta product form
+(\cref{res:P7.S4.R11.L9}). They use the weights and the notation of \cref{res:P7.S4.R09.L7} to \cref{res:P7.S4.R09.L9}.
+
+\begin{lemma}[The letter-degree programme with all odd distances]\label{res:P7.S4.R11.L7}\Origin{F}
+Let $p\ge5$ and $\mathsf n\ge2$ be integers \textup{(}$\mathsf n$ even or odd; primality of $p$ is not needed\textup{)}, $\varkappa>0$ a real number, and
+$w,D\colon\Z/\mathsf n\to\R$ with $w(s)\ge0$ and $\varkappa w(s)\le D(s)\le\varkappa w(s)+4w(s)$ for all $s$. Then there is $\sigma\colon\Z/\mathsf n\to\R_{\ge0}$ such
+that $p^{i}\sigma(s)+\sigma(s+i)\ge1$ for all $s$ and all odd $i\ge1$, and
+\[
+F(\varkappa w)-\frac{\varkappa}{p^3}\sum_sw(s)-\frac8p\sum_sw(s)\ \le\ \sum_sD(s)\bigl(\gamma_p-\sigma(s)\bigr),
+\]
+where $F$ is the letter gain of the programme \eqref{eq:P7S4b-flow} on $\Z/\mathsf n$.
+\end{lemma}
+{\raggedright\Lean{UpperTheory.\allowbreak{}exists\_\allowbreak{}nonneg\_\allowbreak{}dual\_\allowbreak{}fnum\_\allowbreak{}sub\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}demand\_\allowbreak{}near\_\allowbreak{}mul, UpperTheory.\allowbreak{}exists\_\allowbreak{}maxFlow\_\allowbreak{}attained\_\allowbreak{}and\_\allowbreak{}isOptDual, UpperTheory.\allowbreak{}sum\_\allowbreak{}demand\_\allowbreak{}filter\_\allowbreak{}two\_\allowbreak{}div\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}isOptDual, Formalism.\allowbreak{}IncomingBounds.\allowbreak{}IsDualAll, Formalism.\allowbreak{}IncomingBounds.\allowbreak{}Fnum}\par}
+\begin{proof}\sloppy
+The proofs of the first two assertions of \cref{res:P7.S4.R09.L1}\,(a) (existence of an optimal flow and the formula for $F(D)$ as a maximum over $\Sigma$,
+attained, by the duality theorem of linear programming, \cref{res:A.3.16}) and of \cref{res:P7.S4.R09.L1}\,(c) do not use that $\mathsf n$ is even; they hold for every $\mathsf n\ge1$ (formalized as
+\LeanRef{UpperTheory.\allowbreak{}exists\_\allowbreak{}maxFlow\_\allowbreak{}attained\_\allowbreak{}and\_\allowbreak{}isOptDual} and \LeanRef{UpperTheory.\allowbreak{}sum\_\allowbreak{}demand\_\allowbreak{}filter\_\allowbreak{}two\_\allowbreak{}div\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}isOptDual}). Let
+$\sigma_0\in\Sigma$ attain the maximum for $\varkappa w\ge0$, so $F(\varkappa w)=\sum_s\varkappa w(s)(\gamma_p-\sigma_0(s))$, and put
+$\sigma(s)=\max(\sigma_0(s),p^{-3})$. For odd $i<\mathsf n$ the inequality $p^{i}\sigma(s)+\sigma(s+i)\ge1$ holds because it holds for $\sigma_0\le\sigma$. An odd
+$i\ge\mathsf n$ is at least $3$, and then $p^{i}\sigma(s)\ge p^{3}p^{-3}=1$. For the sum, write
+\begin{multline*}
+D(s)\bigl(\gamma_p-\sigma(s)\bigr)=\varkappa w(s)\bigl(\gamma_p-\sigma_0(s)\bigr)-\varkappa w(s)\bigl(\sigma(s)-\sigma_0(s)\bigr)\\
++\bigl(D(s)-\varkappa w(s)\bigr)\bigl(\gamma_p-\sigma(s)\bigr).
+\end{multline*}
+Here $0\le\sigma(s)-\sigma_0(s)\le p^{-3}$ and $0\le D(s)-\varkappa w(s)\le4w(s)$. If $\sigma_0(s)\ge2/p$, we use $\gamma_p-\sigma(s)\ge-1$ (as $\sigma\le1$): the
+last term is $\ge-4w(s)$. If $\sigma_0(s)<2/p$, then $\sigma(s)<2/p$ (as $p^{-3}<2/p$) and $\gamma_p-\sigma(s)>\frac1p-\frac2p$ (as $\gamma_p\ge1/p$): the last term
+is $\ge-4w(s)/p$. By \cref{res:P7.S4.R09.L1}\,(c) for $\varkappa w$ and division by $\varkappa$, $\sum_{\sigma_0(s)\ge2/p}w(s)\le\frac1p\sum_sw(s)$. Summing over
+$s$ gives $\sum_sD(s)(\gamma_p-\sigma(s))\ge F(\varkappa w)-\frac{\varkappa}{p^3}\sum_sw(s)-\frac4p\sum_sw(s)-\frac4p\sum_sw(s)$.
+\end{proof}
+
+\begin{lemma}[Radii at a prime of inert class]\label{res:P7.S4.R11.L8}\Origin{F}
+Assume the shape conditions \textup{(Sh1)--(Sh10)} of \cref{res:P7.S4.R05}. Let $p\ge5$ be a prime of inert class with $h_p\ne0$, $u$ a word, $0\le i<m$ and
+$j=i+1$. Then there is $\sigma\colon\mathcal Z\to\R_{\ge0}$ with $p^{e}\sigma(z)+\sigma(z^{+e})\ge1$ for all $z\in\mathcal Z$ and all odd $e\ge1$, such that
+\begin{multline*}
+\frac1{n_p}\sum_{z\in\mathcal Z_{BC}}F_{\rm orb}(j,z)-\frac{k-1}{p^3}\sum_{z\in\mathcal Z_{BC}}w_j(z)-\frac8p\sum_{z\in\mathcal Z_{BC}}w_j(z)\\
+\le\ \sum_{z\in\mathcal Z}\abs{\nu_{u,i}(z)}\bigl(\gamma_p-\sigma(z)\bigr).
+\end{multline*}
+\end{lemma}
+{\raggedright\Lean{UpperTheory.\allowbreak{}OrbitRadiiBounds.\allowbreak{}radii, UpperTheory.\allowbreak{}OrbitRadiiBounds.\allowbreak{}orbit, UpperTheory.\allowbreak{}OrbitRadiiBounds.\allowbreak{}lpF\_\allowbreak{}eq, UpperTheory.\allowbreak{}G2.\allowbreak{}IsRadii, Formalism.\allowbreak{}MainNotions.\allowbreak{}OrbitPlaces.\allowbreak{}sum\_\allowbreak{}orbBC, Formalism.\allowbreak{}MainNotions.\allowbreak{}OrbitPlaces.\allowbreak{}memA\_\allowbreak{}orb}\par}
+\begin{proof}\sloppy
+A prime of inert class is not signal, so $z^{+e}=(\epsilon,t+eh_p)$ for $z=(\epsilon,t)$, $n_p=\operatorname{ord}(h_p)\ge2$,
+$\mathcal Z_A=\{(0,t)\}$, $\mathcal Z_{BC}=\{(1,t)\}$; both sets are unions of orbits, and $\mathcal Z_{BC}$ contains no top. By (Sh6) and (Sh7), $k-1>0$. For
+every $z_0\in\mathcal R_p$ we define $\sigma_{z_0}\colon\Z/n_p\to\R_{\ge0}$ with $p^{e}\sigma_{z_0}(s)+\sigma_{z_0}(s+e)\ge1$ for all $s$ and odd $e\ge1$, as follows.
+If $z_0\in\mathcal Z_A$, let $\sigma_{z_0}$ be the constant $\frac1{p+1}$: then $p^{e}\frac1{p+1}+\frac1{p+1}\ge1$ for $e\ge1$, and
+$\gamma_p-\frac1{p+1}=\rho_p\ge0$, so $\sum_s\abs{\nu_{u,i}(z_0^{+s})}(\gamma_p-\sigma_{z_0}(s))\ge0$. If $z_0\in\mathcal Z_{BC}$, apply
+\cref{res:P7.S4.R11.L7} with $\mathsf n=n_p$, $\varkappa=k-1$, $w(s)=w_j(z_0^{+s})>0$ (Sh1) and $D(s)=\abs{\nu_{u,i}(z_0^{+s})}$, the hypothesis being (Sh2) at the
+places $z_0^{+s}$, which are not tops; it gives $\sigma_{z_0}$ with
+\[
+F_{\rm orb}(j,z_0)-\Bigl(\frac{k-1}{p^3}+\frac8p\Bigr)\sum_{s\in\Z/n_p}w_j(z_0^{+s})\ \le\ \sum_{s\in\Z/n_p}\abs{\nu_{u,i}(z_0^{+s})}\bigl(\gamma_p-\sigma_{z_0}(s)\bigr).
+\]
+Since $s\mapsto z_0^{+s}$ is a bijection from $\Z/n_p$ onto the orbit of $z_0$ and $\mathcal R_p$ is a system of representatives, $\sigma(z_0^{+s})=\sigma_{z_0}(s)$
+defines $\sigma\colon\mathcal Z\to\R_{\ge0}$, and $(z_0^{+s})^{+e}=z_0^{+(s+e)}$ gives $p^{e}\sigma(z)+\sigma(z^{+e})\ge1$. Summing the inequalities over
+$z_0\in\mathcal R_p$, the right sides add up to $\sum_{z\in\mathcal Z}\abs{\nu_{u,i}(z)}(\gamma_p-\sigma(z))$. On the left, the weights add up to
+$\sum_{z\in\mathcal Z_{BC}}w_j(z)$, and $\sum_{z_0\in\mathcal R_p\cap\mathcal Z_{BC}}F_{\rm orb}(j,z_0)=\frac1{n_p}\sum_{z\in\mathcal Z_{BC}}F_{\rm orb}(j,z)$, because
+each orbit has $n_p$ elements and $F_{\rm orb}(j,z^{+e})=F_{\rm orb}(j,z)$: the programme \eqref{eq:P7S4b-flow} and its value are unchanged under a cyclic
+shift of $\Z/n_p$ (formalized as \LeanRef{Formalism.\allowbreak{}BasicNotions.\allowbreak{}FOrb\_\allowbreak{}step}).
+\end{proof}
+
+\begin{lemma}[Factorial bound for a theta product form]\label{res:P7.S4.R11.L9}\Origin{F}
+Let $\mathsf K$ be a valued field, $p$ an odd prime, $\mathsf n_0\ge1$ an integer, $\mathcal Y$ and $\mathcal I$ finite sets, and $(y,e)\mapsto y^{+e}$ a map
+$\mathcal Y\times\N\to\mathcal Y$ with $y^{+0}=y$, $(y^{+e})^{+e'}=y^{+(e+e')}$ and $y^{+\mathsf n_0}=y$. Let $\Theta\in\mathsf K[[z_{y,\imath}:y\in\mathcal Y,\imath\in\mathcal I]]$
+have a \emph{theta product form}: there are a subfield $K_0\subseteq\mathsf K$ with $v(K_0^\times)\subseteq\Z$, a primitive $(p^{2\mathsf n_0}-1)$-th root of unity
+$\zeta\in\mathsf K$, a finite set $\mathcal R\subseteq\mathcal Y$, $\upsilon\in\mathsf K$ with $\abs\upsilon=1$, signs $\mathrm{sg}_r\in\{\pm1\}$ and series
+$\beta_r\in\mathsf K[[y_s:s\in\Z/2\mathsf n_0]]$ \textup{(}$r\in\mathcal R$\textup{)} satisfying \textup{(G1)--(G4)} for $2\mathsf n_0$ letters relative to $(K_0,\zeta)$, and an
+integral $U$, with
+\[
+\Theta(\upsilon\mathbf L(Y))=U(Y)\cdot\Bigl(\exp\Bigl(\sum_{r\in\mathcal R}\frac{\mathrm{sg}_r}2\sum_{\imath\in\mathcal I}\beta_r\bigl((Y_{r^{+s},\imath})_{s\in\Z/2\mathsf n_0}\bigr)\Bigr)\circ\mathbf L\Bigr),
+\]
+where $\mathbf L=\mathbf L^\pi$ for $\pi(y,\imath)=(y^{+2(\mathsf n_0-1)},\imath)$ \textup{(}\cref{res:P7.S4.R09.L8}\textup{)} and $s$ is represented by
+$0\le s<2\mathsf n_0$. \textup{(}For $\mathsf K=\C_p$, $\mathcal Y=\mathcal Z$ with the position map of a Cs prime $p$, $\mathsf n_0=n_p$ and $\mathcal I$ the set of pairs
+$(\alpha,\alpha')$, this is the theta product form defined above.\textup{)} Let $\sigma\colon\mathcal Y\to\R_{\ge0}$ with $p^{e}\sigma(y)+\sigma(y^{+e})\ge1$ for all
+$y$ and all odd $e\ge1$, let $\kappa$ be an exponent of the variables $z_{y,\imath}$, and $\mathsf A\ge1$ a real number with $\kappa_{(y,\imath)}\le\mathsf A$ for
+all $(y,\imath)$. Then
+\[
+v\bigl(\kappa!\,[z^\kappa]\Theta\bigr)\ \ge\ \sum_{(y,\imath)}\kappa_{(y,\imath)}\bigl(\gamma_p-\sigma(y)\bigr)-\abs{\mathcal Y}\,\abs{\mathcal I}\,(\log_p\mathsf A+1).
+\]
+\end{lemma}
+{\raggedright\Lean{UpperTheory.\allowbreak{}norm\_\allowbreak{}mfact\_\allowbreak{}mul\_\allowbreak{}coeff\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}B0S, UpperTheory.\allowbreak{}beS\_\allowbreak{}constantCoeff\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}and\_\allowbreak{}wtGe, UpperTheory.\allowbreak{}G2.\allowbreak{}HasThetaProductForm, UpperTheory.\allowbreak{}G2.\allowbreak{}ShapeS, UpperTheory.\allowbreak{}G2.\allowbreak{}beS, UpperTheory.\allowbreak{}G2.\allowbreak{}logS, UpperTheory.\allowbreak{}G2.\allowbreak{}IsRadii, UpperTheory.\allowbreak{}G2.\allowbreak{}IsPos}\par}
+\begin{proof}\sloppy
+Let $\varrho$ be the radii $\varrho_{(y,\imath)}=\rho_p+\sigma(y)$, and
+$B(z)=\sum_{r}\frac{\mathrm{sg}_r}2\sum_{\imath}\beta_r\bigl((z_{r^{+s},\imath})_{s}\bigr)$; $B(0)=0$ by (G3).
+
+\emph{Normal form.} By \cref{res:P7.S4.R09.L8}\,(b), $\mathbf L$ has an inverse. Substituting $Y=\mathbf L^{-1}(z)$ in the theta product form gives
+$\Theta(\upsilon z)=U(\mathbf L^{-1}(z))\cdot\exp B(z)$, and $[z^\kappa]\Theta(\upsilon z)=\upsilon^{\abs\kappa}[z^\kappa]\Theta$ with $\abs{\upsilon}=1$.
+
+\emph{The exponent.} Fix $r\in\mathcal R$ and let $\varrho^r$ be the radii $\varrho^r_s=\rho_p+\sigma(r^{+s})$ on $\Z/2\mathsf n_0$. We claim
+$\beta_r\in\mathcal W_{\varrho^r}(\frac1{p-1})$. At an exponent that is not a bi-power this follows from \cref{res:P7.S4.R09.L9}\,(ii) (for $2\mathsf n_0$
+letters), as $\sigma\ge0$. Let $\theta=p^{l_1}\mathbf 1_s+p^{l_2}\mathbf 1_{s'}$ be a bi-power: $s$ even, $s'$ odd, $s+l_1\equiv s'+l_2$ modulo $2\mathsf n_0$.
+Suppose $l_2\le l_1$ and put $e=l_1-l_2$. Then $s+e\equiv s'$ modulo $2\mathsf n_0$; so $e$ is odd, and $(r^{+s})^{+e}=r^{+(s+e)}=r^{+s'}$ by the periodicity
+of the position map. Hence $p^{e}\sigma(r^{+s})+\sigma(r^{+s'})\ge1$, and multiplying by $p^{l_2}\ge1$,
+$p^{l_1}\sigma(r^{+s})+p^{l_2}\sigma(r^{+s'})\ge1$; the case $l_1<l_2$ is symmetric. Therefore
+$\langle\theta,\varrho^r\rangle\ge\rho_p\abs\theta+1$, and \cref{res:P7.S4.R09.L9}\,(i) gives
+$v((\beta_r)_\theta)\ge\frac1{p-1}-1-\rho_p\abs\theta\ge\frac1{p-1}-\langle\theta,\varrho^r\rangle$. The variable $z_{r^{+s},\imath}$ lies in
+$\mathcal W_\varrho(\varrho^r_s)$; so $\beta_r((z_{r^{+s},\imath})_s)\in\mathcal W_\varrho(\frac1{p-1})$ by \cref{res:P7.S4.R09.L7}\,(b), and
+$B\in\mathcal W_\varrho(\frac1{p-1})$ by \cref{res:P7.S4.R09.L7}\,(a), since $\abs{\mathrm{sg}_r/2}=1$ ($p$ is odd).
+
+\emph{Conclusion.} By \cref{res:P7.S4.R09.L7}\,(c), $\exp B\in\mathcal W_\varrho(0)$. As in the proof of \cref{res:P7.S4.R09.L11},
+$U\circ\mathbf L^{-1}\in\mathcal W_{\rho_p}(0)\subseteq\mathcal W_\varrho(0)$ by \cref{res:P7.S4.R09.L8}\,(a) and \cref{res:P7.S4.R09.L7}\,(b),(a). So
+$v([z^\kappa]\Theta)\ge-\langle\kappa,\varrho\rangle$. By \cref{res:P7.S4.R09.L7}\,(e),
+$v(\kappa!)\ge\frac{\abs\kappa}{p-1}-\abs{\mathcal Y}\abs{\mathcal I}(\log_p\mathsf A+1)$. Adding and using $\frac1{p-1}-\rho_p=\gamma_p$ gives the claim.
+\end{proof}
+
+\begin{proposition}[Entries of one lift at a place: orbits add]\label{res:P7.S4.R11}\Origin{F}
+Fix a point with entry data, and constants $C_6,C$ and $(K_1,K_2,c_6,c_{\rm dig})$ that are compatible. Assume that the letter
+bounds of \cref{res:P7.S4.R09} hold with the constants $C_6$ (in front of $\sum_sw(s)/p$ in \textup{(B)}) and $C$ (in front of
+$\mathsf nN_0N_1(\log_p\mathsf a+1)$ in \textup{(A)}, \textup{(B)} and of $N_0N_1(\log_p\mathsf a+1)$ in \textup{(C)}), as they
+do for $(C_6,C)=(11,1)$; that the entry diagrams satisfy the shape conditions (Sh1)--(Sh10) of \cref{res:P7.S4.R05}; and that
+for every word $u$, twist index $\mu$, place $\mathfrak w$ level-free for $(u,\mu)$ with $p_{\mathfrak w}$ of the class ramified
+at $d$ (so $p_{\mathfrak w}=d$, \cref{res:P2.S5.R05}), step $0\le i<m$ and classes $L,L'$, the entry series
+$\Theta_{u,\mu,\mathfrak w,i,L,L'}$ has the form of \cref{res:P7.S4.R11.L5} (with $H=A$, $N_0=N_i$, $N_1=N_{i+1}$, $p=d$). Then, for every word $u$ and every step $0\le i<m$ (with $j=i+1$):
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{(orbits add)} the conclusion of \cref{res:P7.S4.R11.L2}\,\textup{(a)} holds for every $p\ge5$ with $n_p\ge2$ even;
+\item \emph{(orbits add at conjugate places)} the conclusion of \cref{res:P7.S4.R11.L2}\,\textup{(b)} holds for every $p\ge5$ with
+$n_p=1$;
+\item \emph{(restriction)} the conclusion of \cref{res:P7.S4.R11.L3}\,\textup{(a)} holds, and it holds for every $i\ge0$;
+\item \emph{(restriction at conjugate places)} the conclusion of \cref{res:P7.S4.R11.L3}\,\textup{(b)} holds, and it holds for every
+$i\ge0$;
+\item \emph{(orbit valuation bound)} for every prime $p\le X''$ with $p\ge5$ and $n_p\ge2$ even which is signal or of inert
+class with $h_p\ne0$, every $z_0\in\mathcal R_p\cap\mathcal Z_{BC}$, every unit $\upsilon$, sign $\mathrm{sg}$ and $\beta$
+satisfying \textup{(B1)--(B4)} on $\Z/n_p$: every series with an orbit theta expansion on the orbit datum of $z_0$ with
+$(\upsilon,\mathrm{sg},\beta)$ has jet valuation $\ge g_0(z_0)+F_{\rm orb}(j,z_0)-\mathrm{err}_F(j,z_0)$;
+\item \emph{(entries over $d$)} for every twist index $\mu$, every place $\mathfrak w$ level-free for $(u,\mu)$ with
+$p_{\mathfrak w}$ of the class ramified at $d$ and all classes $L,L'$, the entry series $\Theta_{u,\mu,\mathfrak w,i,L,L'}$ has jet valuation
+$\ge-\frac12\sum_{t\in A}c_t(u,j)$;
+\item \emph{(valuation sum bound)} for every prime $5\le p\le X''$ of inert class with $h_p=0$,
+\[
+F_{\rm inert}(j,p)-E_{\rm C}(j,p)\le\rho_p\sum_z\abs{\nu_{u,i}(z)}-C\,fN_iN_j(\log_p(a^2)+1);
+\]
+\item \emph{(Cs primes)} for every Cs prime $5\le p\le X''$: \textup{(h1)} every series $\Theta$ with a theta product form at
+$p$ has jet valuation $\ge\mathrm{low}_{\rm Cs}(j,p)$; \textup{(h2)} if $c_6\ge12$, then
+$F_{\rm inert}(j,p)-E_{\rm I}(j,p)\le\mathrm{low}_{\rm Cs}(j,p)$.
+\end{enumerate}
+\end{proposition}
+{\raggedright
+\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Lemmas.\allowbreak{}OrbitEntryBounds.\allowbreak{}orbit\_\allowbreak{}entry\_\allowbreak{}bounds\_\allowbreak{}hold,
+Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Lemmas.\allowbreak{}OrbitEntryBounds.\allowbreak{}orbit\_\allowbreak{}entry\_\allowbreak{}bounds\_\allowbreak{}of\_\allowbreak{}family,
+Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Lemmas.\allowbreak{}OrbitEntryBounds.\allowbreak{}entry\_\allowbreak{}divisor\_\allowbreak{}bound\_\allowbreak{}holds,
+Formalism.\allowbreak{}MainNotions.\allowbreak{}OrbitPlaces.\allowbreak{}Core, Formalism.\allowbreak{}MainNotions.\allowbreak{}OrbitPlaces.\allowbreak{}OrbitsAddLowerBound, PI.\allowbreak{}OrbJet.\allowbreak{}OrbitsAddLowerBound,
+Formalism.\allowbreak{}MainNotions.\allowbreak{}OrbitPlaces.\allowbreak{}OrbitRestriction, Formalism.\allowbreak{}MainNotions.\allowbreak{}OrbitPlaces.\allowbreak{}ValuationSumBound,
+Formalism.\allowbreak{}MainNotions.\allowbreak{}OrbitPlaces.\allowbreak{}OrbitSumBound, Formalism.\allowbreak{}MainNotions.\allowbreak{}OrbitPlaces.\allowbreak{}AdmK, PI.\allowbreak{}OrbBoundF,
+PI.\allowbreak{}OrbBoundFW.\allowbreak{}prvF\_\allowbreak{}of\_\allowbreak{}orbitLetterBounds, PI.\allowbreak{}SumOrbC, UpperTheory.\allowbreak{}kvalGe\_\allowbreak{}theta\_\allowbreak{}of\_\allowbreak{}shape,
+UpperTheory.\allowbreak{}kvalGe\_\allowbreak{}of\_\allowbreak{}norm\_\allowbreak{}mfact\_\allowbreak{}mul\_\allowbreak{}coeff\_\allowbreak{}le}
+}
+\begin{proof}
+(a)--(d) are \cref{res:P7.S4.R11.L2} and \cref{res:P7.S4.R11.L3} (the latter for every $i\ge0$); they use no hypothesis
+of the proposition.
+
+(e) Let $\Theta'$ have an orbit theta expansion on the orbit datum $\mathsf D_{z_0}$ of $z_0$ with $(\upsilon,\mathrm{sg},\beta)$;
+together with (B1)--(B4) this says that $\mathsf D_{z_0}$ is admissible. We apply \cref{res:P7.S4.R09}\,(B) (with the constants
+$C_6,C$) to $\mathsf D_{z_0}$ with $\mathsf a=a^2$, $k$ the rank of the point, $w(s)=w_j(z_0^{+s})$ and
+$\mathsf e(s)=\abs{\nu(s)}-(k-1)w(s)$ for $s\notin\mathsf T$, $\mathsf e(s)=\abs{\nu(s)}-\nu(s)_1-(k-3)w(s)$ for $s\in\mathsf T$.
+Its hypotheses hold: $p\le X''\le a\le a^2$; $\abs{\nu(s)}\le a^2$ and $0\le\mathsf e(s)\le4w(s)$, $w>0$ by the shape conditions;
+$2\log_p(a^2)+2\le2\log_5(a^2)+2\le k-1\le N_i-1$ by (Sh6) ($p\ge5$, $a^2\ge1$, $N_i\ge k$); $k\ge3$, since
+$k-1\ge2\log_5(a^2)+2\ge2$ by (Sh6) and $a>1$; and
+$D_\ell(s)=\abs{\nu(s)}$ or $\abs{\nu(s)}-\nu(s)_1$ equals $(k-1)w(s)+\mathsf e(s)$ or $(k-3)w(s)+\mathsf e(s)$ by the definition of
+$\mathsf e$. Hence $\Theta'$ has jet valuation
+\begin{multline*}
+\ge\sum_{s\in\mathsf T}\mathrm{base}(s)+F_{\rm orb}(j,z_0)-\frac{C_6}p\sum_sw(s)\\
+-\gamma_p\sum_{s\in\mathsf T}W(s)-C\,n_pN_iN_j(\log_p(a^2)+1).
+\end{multline*}
+By \cref{res:P7.S4.R11.L6}\,(a), $C_6\le c_6$, $\abs{\mathsf T}=\abs{\mathsf T(z_0)}$ and $\gamma_p\ge0$, this is
+$\ge g_0(z_0)+F_{\rm orb}(j,z_0)-\mathrm{err}_F(j,z_0)$.
+
+(f) is \cref{res:P7.S4.R11.L5} with $H=A$, $N_0=N_i\ge k\ge2$, $N_1=N_{i+1}$, $p=d$, applied to the form given by the
+hypothesis.
+
+(g) is \cref{res:P7.S4.R11.L6}\,(b), and (h2) is \cref{res:P7.S4.R11.L6}\,(c).
+
+(h1) Let $p$ be a Cs prime with $5\le p\le X''$ and $\Theta$ a series with a theta product form at $p$; put $L=\log_pa$,
+so $L\ge1$ since $p\le X''\le a$ by (Sh7).
+A Cs prime is of inert class with $h_p\ne0$; so by \cref{res:P7.S4.R11.L8} there
+is $\sigma\colon\mathcal Z\to\R_{\ge0}$ with $p^e\sigma(z)+\sigma(z^{+e})\ge1$ for all $z$ and all odd $e\ge1$ and
+\begin{multline*}
+\sum_{z\in\mathcal Z}\abs{\nu_{u,i}(z)}\bigl(\gamma_p-\sigma(z)\bigr)\\
+\ge\ \frac1{n_p}\sum_{z\in\mathcal Z_{BC}}F_{\rm orb}(j,z)-\frac{k-1}{p^3}\sum_{z\in\mathcal Z_{BC}}w_j(z)-\frac8p\sum_{z\in\mathcal Z_{BC}}w_j(z);
+\end{multline*}
+by \cref{res:P7.S4.R11.L9}, applied with $\mathsf K=\C_p$, the set $\mathcal Z$ with the position map of $p$ (of period $n_p$), the index set of
+the pairs $(\alpha,\alpha')$ ($\alpha<N_i$, $\alpha'<N_j$) and $\mathsf A=a^2\ge1$, every exponent $\kappa$ of a monomial in the variables
+$z_{y,\alpha,\alpha'}$ with all $\kappa_v\le a^2$ satisfies $\abs{\kappa!\,\Theta_\kappa}\le p^{-B(\kappa)}$, where
+$B(\kappa)=\sum_v\kappa_v\bigl(\gamma_p-\sigma(y_v)\bigr)-fN_iN_j\bigl(\log_p(a^2)+1\bigr)$, $y_v$ is the letter of the variable $v$
+and $fN_iN_j$ is the number of variables. Now let $I$ be a strictly increasing column choice. The polynomial $P_I$ is
+homogeneous of degree $\abs{\nu_{u,i}(y)}$ in the variables of each letter $y$, so the exponents $\mu$ occurring in
+$J_I(\Theta)=\sum_\mu P_{I,\mu}(\mathbf x)\,\mu!\,\Theta_\mu$ satisfy $\sum_{\alpha,\alpha'}\mu_{(y,\alpha,\alpha')}=\abs{\nu_{u,i}(y)}$ for
+every $y$; in particular $\mu_v\le a^2$ by (Sh5), and $\sum_v\mu_v(\gamma_p-\sigma(y_v))=\sum_y\abs{\nu_{u,i}(y)}(\gamma_p-\sigma(y))$.
+Every $\mathbf x$-coefficient of $J_I(\Theta)$ is a finite sum of integers times such numbers $\mu!\Theta_\mu$, so by the
+ultrametric inequality its absolute value is at most $p^{-B}$ with
+\[
+B=\sum_y\abs{\nu_{u,i}(y)}\bigl(\gamma_p-\sigma(y)\bigr)-fN_iN_j(2L+1)\ \ge\ \mathrm{low}_{\rm Cs}(j,p),
+\]
+by the inequality of \cref{res:P7.S4.R11.L8} and $fN_iN_j(2L+1)\le3fN_m^2L$ ($N_iN_j\le N_m^2$, $L\ge1$).
+\end{proof}
+
+\begin{remark}
+The bounds for the entries at places over primes of inert class with $n_p$ even or of signal class (jet valuation
+$\ge\sum_{z_0\in\mathcal R_p}\beta_I(z_0)$, with $\beta_I=g_0$ on kind A and $g_0+F_{\rm orb}-\mathrm{err}_F$ on kind BC) and at
+places over primes of inert class with $h_p=0$ are not part of \cref{res:P7.S4.R11}: they follow from (a), (c), (e), and from
+(b), (d), (g), together with the bound $\max(g_0,0)$ of \cref{res:P7.S4.R06} on kind A, in \cref{res:P7.S6.R02.L3}. In (h2) the formalization assumes, besides $c_6\ge12$, lower bounds for two further error
+constants; the proof given (\cref{res:P7.S4.R11.L6}\,(c)) does not need them.
+\end{remark}

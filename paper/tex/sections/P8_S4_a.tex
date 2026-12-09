@@ -1,0 +1,430 @@
+% P8_S4_a.tex -- Part VIII, Section 4 (chunk 1 of 7): The archimedean carrier.
+% Body only. Unit P8.S4.R12 of blueprint/results_part8.jsonl, with the definitions P8.S4.R12.D1--D3 and the
+% lemmas P8.S4.R12.L1--L10 written before it (the unit is marked "Split REQUIRED").
+
+\section{The archimedean carrier}
+
+This section proves the archimedean inputs of the near-orthogonality of the columns: the analysis on the real groups $\U(\mathsf r+\mathsf k,\mathsf r+1)$ which is summarised in the archimedean carrier, \cref{res:P8.S4.R07}. The present chunk contains its algebraic foundation. To an admissible parameter (two real strings $\alpha,\alpha'$, in the application the Capelli parameters of two representations of $\U(\mathsf k)$ in the sense of \cref{res:P8.S4.R12.D2}, and two positive numbers $\mathsf T,\mathsf T'$) and to an abstract commutative algebra of functions in radial coordinates with Euler operators, it attaches an explicit $2\times2$ matrix $\mathsf Q(y)$, polynomial in a spectral parameter $y$, whose entries are operators built from a connection $\nabla$, its adjoint $\nabla^*$, multiplication operators and Gelfand--Tsetlin type raising matrices $\mathsf S_l$ indexed by interlacing patterns. \Cref{res:P8.S4.R12} states that $\mathsf Q$ is Hermitian, satisfies the RTT relation of the Yangian of $\mathfrak{gl}_2$, has quantum determinant $\mathsf q(y)=-\mathsf T\mathsf T'\prod_\iota(y+\frac12+\alpha_\iota)(y+\frac12+\alpha'_\iota)$, and that its lower row has the shape required of the starting datum of a frame. This starting datum is used for the frames of words of the algebraic model in \cref{res:P8.S4.R16}; the frame theorem for these frames is \cref{res:P8.S4.R21.L19} (see \cref{res:P8.S4.R16.L4}).
+
+\medskip\noindent\emph{Conventions of this chunk.} Empty sums are $0$ and empty products are $1$. For $p,s\in\N$, $p\dot-s=\max(p-s,0)$. For $z\in\C$ we put $z^{-1}=0$ if $z=0$; this convention enters only the auxiliary elements $\mathsf x_p^{-1}(y)$ and $\mathsf e(y)$ of \cref{res:P8.S4.R12.D3} at points $y\notin\mathcal O$, where \cref{res:P8.S4.R12} asserts of them only commutation relations that hold whatever the convention. The rank and the number of radial coordinates are written $\mathsf k$ and $\mathsf r$ (sans-serif, as for the rank of a general unitary group, C.1), and the other objects of this chunk which would clash with letters of fixed meaning are sans-serif as well ($\mathsf T,\mathsf q,\mathsf a,\mathsf x,\mathsf t,\mathsf d,\mathsf m,\dots$); the letters $x,b,a,m,k,t,n,f,r,o,q,d,u,j$ in italic do not occur in this chunk. Spectral parameters are written $y,y'$. The formalization proves every statement below for an arbitrary differential datum (\cref{res:P8.S4.R12.D3}).
+
+% ======================================================================
+\subsection{Parameters, types and the scalar functions}
+
+\begin{definition}[Admissible parameters, types, scalar functions]\label{res:P8.S4.R12.D1}\Origin{F}
+A \emph{parameter} is a tuple $\mathsf P=(\mathsf k,\mathsf r,\mathsf T,\mathsf T',\alpha,\alpha')$ with $\mathsf k,\mathsf r\in\N$, $\mathsf T,\mathsf T'\in\R$ and $\alpha,\alpha'\colon\{1,2,\dots\}\to\R$. For $1\le i\le\mathsf k-1$ put
+\begin{gather*}
+\mathrm{lo}_i=\max(\alpha_{i+1},\alpha'_{i+1})+\tfrac12,\qquad \mathrm{hi}_i=\min(\alpha_i,\alpha'_i)-\tfrac12,\\
+\mathrm{wid}_i=\max\bigl(\floor{\mathrm{hi}_i-\mathrm{lo}_i},0\bigr).
+\end{gather*}
+The parameter is \emph{admissible} if $\mathsf k\ge1$, $\mathsf T>0$, $\mathsf T'>0$, $\alpha_\iota-\alpha_1\in\Z$ and $\alpha'_\iota-\alpha_1\in\Z$ for $1\le\iota\le\mathsf k$, and $\mathrm{lo}_i\le\mathrm{hi}_i$ for $1\le i\le\mathsf k-1$.
+
+The set of \emph{types} is $\mathcal I=\prod_{i=1}^{\mathsf k-1}\{0,1,\dots,\mathrm{wid}_i\}$; for $\pi\in\mathcal I$ and $1\le i\le\mathsf k-1$ put $\varrho_i(\pi)=\mathrm{lo}_i+\pi_i$. For $1\le l\le\mathsf k-1$, $\pi+e_l$ and $\pi-e_l$ denote the tuples obtained by adding $\pm1$ to the $l$-th coordinate; they may or may not lie in $\mathcal I$. We write $[\mathsf k-1]=\{1,\dots,\mathsf k-1\}$ and, when $\pi$ is fixed, $\varrho_i=\varrho_i(\pi)$. For $y\in\C$, $\pi\in\mathcal I$, $E\subseteq[\mathsf k-1]$ and $l\in[\mathsf k-1]$ define
+\begin{gather*}
+\mathsf x_\pi(y)=\prod_{i=1}^{\mathsf k-1}(y+\varrho_i(\pi)),\qquad \mathsf x_{\pi,\widehat E}(y)=\prod_{i\in[\mathsf k-1]\smallsetminus E}(y+\varrho_i(\pi)),\\
+\mathsf x_{\pi,\hat l}=\mathsf x_{\pi,\widehat{\{l\}}},\qquad
+\mathsf q(y)=-\mathsf T\mathsf T'\prod_{\iota=1}^{\mathsf k}\bigl(y+\tfrac12+\alpha_\iota\bigr)\bigl(y+\tfrac12+\alpha'_\iota\bigr),\\
+\mathsf a(\pi)=\tfrac12\sum_{\iota=1}^{\mathsf k}(\alpha_\iota+\alpha'_\iota)-\sum_{i=1}^{\mathsf k-1}\varrho_i(\pi),\\
+\mathsf N_l(\pi)=\begin{cases}\dfrac{-\mathsf q(-\varrho_l-1)}{\prod_{i\ne l}(\varrho_i-\varrho_l)(\varrho_i-\varrho_l-1)}&\text{if }\pi+e_l\in\mathcal I,\\[1ex] 0&\text{otherwise,}\end{cases}\\
+\mathsf N^{\downarrow}_l(\pi)=\begin{cases}\dfrac{-\mathsf q(-\varrho_l)}{\prod_{i\ne l}(\varrho_i-\varrho_l+1)(\varrho_i-\varrho_l)}&\text{if }\pi-e_l\in\mathcal I,\\[1ex] 0&\text{otherwise,}\end{cases}
+\end{gather*}
+the products running over $i\in[\mathsf k-1]\smallsetminus\{l\}$. Finally let $\mathsf w_\pi\in\C[Y]$ be the quotient of the Euclidean division of
+\[
+W_\pi(Y)=\mathsf q(Y)+\sum_{l=1}^{\mathsf k-1}\mathsf N_l(\pi)\,\mathsf x_{\pi,\hat l}(Y)\,\mathsf x_{\pi,\hat l}(Y+1)
+\]
+by the monic polynomial $\mathsf x_\pi(Y+1)$, and write $\mathsf w_\pi(y)$ for its value at $y$.
+\end{definition}
+{\raggedright\sloppy\Lean{Formalism.FourierDecayAlt.M.Par, Formalism.FourierDecayAlt.M.Par.OK, Formalism.FourierDecayAlt.M.Par.lo, Formalism.FourierDecayAlt.M.Par.hi, Formalism.FourierDecayAlt.M.Par.wid, Formalism.FourierDecayAlt.M.Ty, Formalism.FourierDecayAlt.M.rho, Formalism.FourierDecayAlt.M.Up, Formalism.FourierDecayAlt.M.xC, Formalism.FourierDecayAlt.M.xEx, Formalism.FourierDecayAlt.M.qC, Formalism.FourierDecayAlt.M.aC, Formalism.FourierDecayAlt.M.Nrm, Formalism.FourierDecayAlt.M.NrmDown, Formalism.FourierDecayAlt.M.wNum, Formalism.FourierDecayAlt.M.coordinatePolynomial, Formalism.FourierDecayAlt.M.wC}\par}
+
+\begin{remark}\label{rem:P8.S4.R12.Nconv}
+The formalization defines $\mathsf N_l(\pi)$ and $\mathsf N^\downarrow_l(\pi)$ by the displayed quotients for every $\pi$, with the value $0$ when the denominator vanishes. The two definitions agree for admissible $\mathsf P$: if $\pi+e_l\in\mathcal I$ the denominator of $\mathsf N_l(\pi)$ is positive, and otherwise its numerator vanishes (\cref{res:P8.S4.R12.L1}(b),(c)); the same holds for $\mathsf N^\downarrow_l$. In the formalization the coordinates of a type are indexed by $\{0,\dots,\mathsf k-2\}$, so that coordinate $i$ of the text is coordinate $i-1$ there.
+\end{remark}
+
+\begin{definition}[Capelli parameter]\label{res:P8.S4.R12.D2}\Origin{F}
+Let $\mathsf k,\mathsf r\in\N$, $\mathsf n=2\mathsf r+\mathsf k+1$, and index the standard basis $e_0,\dots,e_{\mathsf n-1}$ of $\C^{\mathsf n}$ from $0$. Let $H=H_{\mathsf k,\mathsf r}$ be the Hermitian $\mathsf n\times\mathsf n$ matrix with $H_{i,\mathsf n-1-i}=1$ for $i<\mathsf r$ and for $i>\mathsf r+\mathsf k$, $H_{ii}=1$ for $\mathsf r\le i<\mathsf r+\mathsf k$, $H_{\mathsf r+\mathsf k,\mathsf r+\mathsf k}=-1$, and all other entries $0$ (signature $(\mathsf r+\mathsf k,\mathsf r+1)$), and put $\langle v,w\rangle_H=w^*Hv$. Let $\mathsf V_{\mathrm b}=\{v\in\C^{\mathsf n}: v_i=0\text{ for }i<\mathsf r\text{ and for }i>\mathsf r+\mathsf k\}$. For $z\in\C^{\mathsf n}$, a \emph{frame of $z$} is a tuple $B=(B_1,\dots,B_{\mathsf k})$ of vectors of $\mathsf V_{\mathrm b}$ with $\langle B_\iota,B_{\iota'}\rangle_H=\delta_{\iota\iota'}$ and $\langle B_\iota,z\rangle_H=0$ for $1\le\iota,\iota'\le\mathsf k$.
+
+Let $\mathcal W$ be a complex normed space and $\varphi$ a map from $\mathrm{M}_{\mathsf n}(\C)$ to the bounded operators on $\mathcal W$. For $X\in \mathrm M_{\mathsf n}(\C)$ and $v\in\mathcal W$ let $\mathrm d\varphi(X)v$ be the derivative at $\theta=0$ of the map $\R\ni \theta\mapsto\varphi(\exp(\theta X))v$ (by the convention of the formalization, $0$ if this map is not differentiable at $0$), and for $Z\in\mathrm M_{\mathsf n}(\C)$ put $Z^\dagger=H^{-1}Z^*H$ and
+\[
+E_\varphi(Z)=\mathrm d\varphi\bigl(\tfrac12(Z-Z^\dagger)\bigr)+i\,\mathrm d\varphi\bigl(\tfrac1{2i}(Z+Z^\dagger)\bigr).
+\]
+For a frame $B$ let $E_{\iota\iota'}=B_\iota\langle\,\cdot\,,B_{\iota'}\rangle_H$ (the matrix with entries $(B_\iota)_p\langle e_s,B_{\iota'}\rangle_H$, $0\le p,s<\mathsf n$), and for $w\in\C$ define the \emph{Capelli operator} (a column determinant)
+\begin{multline*}
+C_{B}(w)=\sum_{\sigma\in\mathfrak S_{\mathsf k}}\operatorname{sgn}(\sigma)\,
+\bigl(E_\varphi(E_{\sigma(1)1})+w\,\delta_{\sigma(1)1}\bigr)\bigl(E_\varphi(E_{\sigma(2)2})+(w-1)\,\delta_{\sigma(2)2}\bigr)\\
+\cdots\bigl(E_\varphi(E_{\sigma(\mathsf k)\mathsf k})+(w-\mathsf k+1)\,\delta_{\sigma(\mathsf k)\mathsf k}\bigr),
+\end{multline*}
+the product being a composition of operators on $\mathcal W$ (the leftmost factor is applied last). Then $\varphi$ has \emph{Capelli parameter} $\alpha\colon\{1,2,\dots\}\to\R$ at $z$ if for every frame $B$ of $z$, every $w\in\C$ and every $v\in\mathcal W$
+\[
+C_B(w)v=\prod_{\iota=1}^{\mathsf k}\Bigl(w-\frac{\mathsf k}{2}+\frac12+\alpha_\iota\Bigr)v .
+\]
+\end{definition}
+{\raggedright\sloppy\Lean{Formalism.FourierDecayAlt.Q.CapParam, Formalism.FourierDecayAlt.Q.capRep, Formalism.FourierDecayAlt.Q.IsFrameOf, Formalism.FourierDecayAlt.Q.EcRep, Formalism.FourierDecayAlt.Q.dRep, Formalism.FourierDecayAlt.Q.unitB, Formalism.FourierDecayAlt.Q.qmF, Formalism.QuantumDeterminants.Hpk, Formalism.QuantumDeterminants.herm, Formalism.QuantumDeterminants.inWb, Formalism.QuantumDeterminants.hpart1, Formalism.QuantumDeterminants.hpart2}\par}
+
+\begin{remark}
+In the later results of this section the Capelli parameter is the datum which attaches the strings $\alpha,\alpha'$ of an admissible parameter to representations of the stabiliser in $\U(H)$ of $z$ and of the $e_i$, $i<\mathsf r$ or $i>\mathsf r+\mathsf k$ (a group isomorphic to $\U(\mathsf k)$ when $\langle z,z\rangle_H<0$, $z\in\mathsf V_{\mathrm b}$); it is one of the conditions of the notion of type used there. It plays no role in the proof of \cref{res:P8.S4.R12}, which is purely algebraic.
+\end{remark}
+{\raggedright\sloppy\Lean{Formalism.FourierDecayAlt.Q.IsType}\par}
+
+% ----------------------------------------------------------------------
+\begin{lemma}[Combinatorics of types]\label{res:P8.S4.R12.L1}\Origin{F}
+Let $\mathsf P$ be admissible, $\pi\in\mathcal I$ and $l,l'\in[\mathsf k-1]$; write $\varrho_i=\varrho_i(\pi)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\mathrm{wid}_i=\mathrm{hi}_i-\mathrm{lo}_i$; $\alpha_{i+1}+\frac12\le\varrho_i\le\alpha_i-\frac12$ and $\alpha'_{i+1}+\frac12\le\varrho_i\le\alpha'_i-\frac12$ for $i\in[\mathsf k-1]$; $\alpha$ and $\alpha'$ are non-increasing on $\{1,\dots,\mathsf k\}$; and $\varrho_l-\varrho_{l'}\ge1$ if $l<l'$.
+\item $\pi+e_l\notin\mathcal I$ if and only if $\varrho_l=\mathrm{hi}_l$, and then $\mathsf q(-\varrho_l-1)=0$; $\pi-e_l\notin\mathcal I$ if and only if $\varrho_l=\mathrm{lo}_l$, and then $\mathsf q(-\varrho_l)=0$.
+\item If $\pi+e_l\in\mathcal I$, then $\prod_{i\ne l}(\varrho_i-\varrho_l)(\varrho_i-\varrho_l-1)>0$, $\mathsf N_l(\pi)>0$ and $\mathsf N^\downarrow_l(\pi+e_l)=\mathsf N_l(\pi)$. In all cases
+\begin{gather*}
+\mathsf N_l(\pi)\prod_{i\ne l}(\varrho_i-\varrho_l)(\varrho_i-\varrho_l-1)=-\mathsf q(-\varrho_l-1),\\
+\mathsf N^\downarrow_l(\pi)\prod_{i\ne l}(\varrho_i-\varrho_l+1)(\varrho_i-\varrho_l)=-\mathsf q(-\varrho_l).
+\end{gather*}
+\item Let $l\ne l'$ with $\pi+e_l,\pi+e_{l'}\in\mathcal I$, and $\delta=\varrho_{l'}-\varrho_l$. Then $\abs\delta\ge2$, $\pi+e_l+e_{l'}\in\mathcal I$,
+\[
+\mathsf N_l(\pi+e_{l'})(\delta+1)=\mathsf N_l(\pi)(\delta-1),\qquad \mathsf N_{l'}(\pi+e_l)(\delta-1)=\mathsf N_{l'}(\pi)(\delta+1),
+\]
+and, with all square roots non-negative,
+\begin{gather*}
+\sqrt{\mathsf N_{l'}(\pi+e_l)\mathsf N_l(\pi)}\,(\delta-1)=\sqrt{\mathsf N_l(\pi+e_{l'})\mathsf N_{l'}(\pi)}\,(\delta+1),\\
+\sqrt{\mathsf N_l(\pi+e_{l'})\mathsf N_{l'}(\pi+e_l)}=\sqrt{\mathsf N_{l'}(\pi)\mathsf N_l(\pi)}.
+\end{gather*}
+\item If $l'\ne l$ and $\varrho_{l'}+1=\varrho_l$, then $l'=l+1$, $\alpha_{l+1}=\alpha'_{l+1}=\varrho_l-\frac12$, $(Y+\varrho_l)^2$ divides $\mathsf q(Y)$ in $\C[Y]$, and $\mathsf N_{l+1}(\pi)=\mathsf N^\downarrow_l(\pi)=0$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{Formalism.FourierDecayAlt.P.Mx4.wid\_eq, Formalism.FourierDecayAlt.P.Mx4.tyInterlaces, Formalism.FourierDecayAlt.P.Mx4.mono, Formalism.FourierDecayAlt.P.Mx4.ord, Formalism.FourierDecayAlt.P.Mx3.rho\_inj, Formalism.FourierDecayAlt.P.Mx4.top, Formalism.FourierDecayAlt.P.Mx4.bot, Formalism.FourierDecayAlt.P.Mx4.nrmFacts, Formalism.FourierDecayAlt.P.Mx4.nrm\_pos, Formalism.FourierDecayAlt.P.Mx4.nrm\_down, Formalism.FourierDecayAlt.P.Mx3.nrm\_key, Formalism.FourierDecayAlt.P.MAx1.D7.nrmDown\_key, Formalism.FourierDecayAlt.P.Mx4.gap, Formalism.FourierDecayAlt.P.Mx4.nrm\_shift, Formalism.FourierDecayAlt.P.Mx4.sq\_lemma, Formalism.FourierDecayAlt.P.Mx4.corner, Formalism.FourierDecayAlt.P.MAx1.D7.double\_root\_of\_adjacent\_rho}\par}
+\begin{proof}\sloppy
+(a) By the integrality conditions, $\mathrm{lo}_i-\alpha_1-\frac12$ and $\mathrm{hi}_i-\alpha_1+\frac12$ are integers, so $\mathrm{hi}_i-\mathrm{lo}_i$ is a non-negative integer and equals $\mathrm{wid}_i$ (formalized as \LeanRef{Formalism.FourierDecayAlt.P.Mx4.wid\_eq}). Hence $\mathrm{lo}_i\le\varrho_i\le\mathrm{hi}_i$, which is the interlacing; it gives $\alpha_{i+1}\le\varrho_i-\frac12\le\alpha_i-1$, so $\alpha$ (and likewise $\alpha'$) is non-increasing, and for $l<l'$ we get $\varrho_l\ge\alpha_{l+1}+\frac12\ge\alpha_{l'}+\frac12\ge\varrho_{l'}+1$.
+
+(b) Since $\mathcal I$ is a product of intervals, $\pi+e_l\in\mathcal I$ if and only if $\pi_l<\mathrm{wid}_l$, that is $\varrho_l<\mathrm{hi}_l$. If $\varrho_l=\mathrm{hi}_l=\min(\alpha_l,\alpha'_l)-\frac12$, the factor $-\varrho_l-1+\frac12+\alpha_l$ or the factor $-\varrho_l-1+\frac12+\alpha'_l$ of $\mathsf q(-\varrho_l-1)$ vanishes. The statement for $\pi-e_l$ is the same with $\mathrm{lo}_l=\max(\alpha_{l+1},\alpha'_{l+1})+\frac12$ and the factors of index $l+1$.
+
+(c) Assume $\pi+e_l\in\mathcal I$, so $\varrho_l+1\le\alpha_l-\frac12$ and $\varrho_l+1\le\alpha'_l-\frac12$. In $-\mathsf q(-\varrho_l-1)=\mathsf T\mathsf T'\prod_\iota(\alpha_\iota-\varrho_l-\frac12)(\alpha'_\iota-\varrho_l-\frac12)$ the two factors of index $\iota\le l$ are $\ge1$ by (a), and the two factors of index $\iota>l$ are $\le-1$ since $\alpha_\iota\le\alpha_{l+1}\le\varrho_l-\frac12$; so the numerator is positive. In the denominator, for $i<l$ both $\varrho_i-\varrho_l$ and $\varrho_i-\varrho_l-1$ are $\ge1$ (as $\varrho_i\ge\alpha_l+\frac12\ge\varrho_l+2$), and for $i>l$ both are $\le-1$ (as $\varrho_i\le\alpha_{l+1}-\frac12\le\varrho_l-1$). Hence $\mathsf N_l(\pi)>0$. Since $\varrho_l(\pi+e_l)=\varrho_l+1$ and the other $\varrho_i$ do not change, the quotient defining $\mathsf N^\downarrow_l(\pi+e_l)$ is literally the one defining $\mathsf N_l(\pi)$. The first displayed identity follows from the definition if $\pi+e_l\in\mathcal I$, and from (b) (both sides vanish) otherwise; the second is proved in the same way, the positivity of its denominator when $\pi-e_l\in\mathcal I$ being the positivity just shown for the type $\pi-e_l$.
+
+(d) Let $l'<l$. By (a), $\varrho_{l'}\ge\alpha_l+\frac12$, and $\pi+e_l\in\mathcal I$ gives $\varrho_l+1\le\alpha_l-\frac12$, so $\delta\ge2$; the case $l'>l$ gives $\delta\le-2$ in the same way, using $\pi+e_{l'}\in\mathcal I$. The type $\pi+e_l+e_{l'}$ lies in the product of intervals $\mathcal I$. Passing from $\pi$ to $\pi+e_{l'}$ changes only $\varrho_{l'}$, into $\varrho_{l'}+1$, so in the denominator of $\mathsf N_l$ the factor $(\delta)(\delta-1)$ becomes $(\delta+1)\delta$ and nothing else changes; both quotients are defined by the formula since $\pi+e_l,\pi+e_{l'}+e_l\in\mathcal I$, and $\delta\ne0$. This is the first identity; the second is the first with $l,l'$ exchanged (then $\delta$ becomes $-\delta$). For the square roots put $\theta=(\delta+1)/(\delta-1)>0$ (as $\abs\delta\ge2$). The two identities say $\mathsf N_l(\pi)=\theta\,\mathsf N_l(\pi+e_{l'})$ and $\mathsf N_{l'}(\pi+e_l)=\theta\,\mathsf N_{l'}(\pi)$; taking square roots of these non-negative numbers gives both claims (formalized as \LeanRef{Formalism.FourierDecayAlt.P.Mx4.sq\_lemma}).
+
+(e) By (a), $l'<l$ would give $\varrho_{l'}>\varrho_l$; so $l'>l$, and $\varrho_{l'}\le\varrho_{l+1}\le\alpha_{l+1}-\frac12\le\varrho_l-1$, with equality throughout. Hence $l'=l+1$ (otherwise $\varrho_{l'}\le\varrho_{l+1}-1$), $\alpha_{l+1}=\varrho_l-\frac12$, and the same argument with $\alpha'$ gives $\alpha'_{l+1}=\varrho_l-\frac12$. The two factors of index $l+1$ of $\mathsf q(Y)$ are then both $Y+\varrho_l$. Moreover $\varrho_l=\mathrm{lo}_l$ and $\varrho_{l+1}=\mathrm{hi}_{l+1}$, so $\pi-e_l,\pi+e_{l+1}\notin\mathcal I$ by (b), and $\mathsf N^\downarrow_l(\pi)=\mathsf N_{l+1}(\pi)=0$ by definition.
+\end{proof}
+
+% ----------------------------------------------------------------------
+\begin{lemma}[Exact division and partial fractions]\label{res:P8.S4.R12.L2}\Origin{F}
+Let $\mathsf P$ be admissible and $\pi\in\mathcal I$; write $\mathsf x=\mathsf x_\pi$, $\varrho_i=\varrho_i(\pi)$, $\mathsf N_l=\mathsf N_l(\pi)$, $\mathsf N^\downarrow_l=\mathsf N^\downarrow_l(\pi)$, $\mathsf a=\mathsf a(\pi)$, and for $y$ with $\mathsf x(y)\mathsf x(y+1)\ne0$ put $h(y)=\mathsf q(y)/(\mathsf x(y)\mathsf x(y+1))$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\mathsf x(Y+1)$ divides $W_\pi(Y)$; thus $\mathsf w_\pi(y)\mathsf x(y+1)=\mathsf q(y)+\sum_l\mathsf N_l\mathsf x_{\pi,\hat l}(y)\mathsf x_{\pi,\hat l}(y+1)$ for all $y\in\C$, and if $\mathsf x(y+1)\ne0$ then
+\[
+\mathsf w_\pi(y)=\frac{\mathsf q(y)}{\mathsf x(y+1)}+\sum_{l=1}^{\mathsf k-1}\frac{\mathsf N_l\,\mathsf x_{\pi,\hat l}(y)}{y+\varrho_l+1}.
+\]
+\item There is $c_\pi\in\C$ such that for all $y$ with $\mathsf x(y)\mathsf x(y+1)\ne0$
+\[
+h(y)=-\mathsf T\mathsf T'\bigl(y^2+(1+2\mathsf a)y\bigr)+c_\pi+\sum_{l=1}^{\mathsf k-1}\Bigl(\frac{\mathsf N_l}{y+\varrho_l+1}-\frac{\mathsf N^\downarrow_l}{y+\varrho_l}\Bigr).
+\]
+\item If $\mathsf x(y)\mathsf x(y+1)\mathsf x(y')\mathsf x(y'+1)\ne0$, then
+\begin{multline*}
+(y-y')\Bigl((y+y'+1+2\mathsf a)\mathsf T\mathsf T'\\
++\sum_{l}\Bigl(\frac{\mathsf N_l}{(y+\varrho_l+1)(y'+\varrho_l+1)}-\frac{\mathsf N^\downarrow_l}{(y+\varrho_l)(y'+\varrho_l)}\Bigr)\Bigr)
+=h(y')-h(y).
+\end{multline*}
+\item If $\mathsf x(y-1)\mathsf x(y)\mathsf x(y+1)\ne0$, then
+\begin{multline*}
+h(y-1)-h(y)=2(\mathsf a+y)\mathsf T\mathsf T'\\
++\sum_l\Bigl(\frac{\mathsf N_l}{(y+\varrho_l)(y+\varrho_l+1)}-\frac{\mathsf N^\downarrow_l}{(y+\varrho_l)(y+\varrho_l-1)}\Bigr).
+\end{multline*}
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{Formalism.FourierDecayAlt.P.Mx3.wExact, Formalism.FourierDecayAlt.P.MAx1.D5.wC\_id, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.WB.wC\_eq, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.WB.scalar\_partial\_fraction\_identity, Formalism.FourierDecayAlt.P.MAx1.D7.pf}\par}
+\begin{proof}\sloppy
+(a) The roots $-\varrho_l-1$ ($l\in[\mathsf k-1]$) of $\mathsf x(Y+1)$ are distinct by \cref{res:P8.S4.R12.L1}(a), so it suffices that each is a root of $W_\pi$. At $Y=-\varrho_l-1$ every summand of index $l'\ne l$ vanishes, because $\mathsf x_{\pi,\hat l'}(Y+1)$ contains the factor $Y+1+\varrho_l$; the summand of index $l$ equals $\mathsf N_l\prod_{i\ne l}(\varrho_i-\varrho_l-1)(\varrho_i-\varrho_l)=-\mathsf q(-\varrho_l-1)$ by \cref{res:P8.S4.R12.L1}(c). Hence $W_\pi(-\varrho_l-1)=0$. The last formula follows by dividing by $\mathsf x(y+1)$ and using $\mathsf x_{\pi,\hat l}(y+1)/\mathsf x(y+1)=1/(y+1+\varrho_l)$.
+
+(b) The denominator $\mathsf x(Y)\mathsf x(Y+1)=\prod_l(Y+\varrho_l)(Y+\varrho_l+1)$ is monic of degree $2\mathsf k-2$. Let $R(Y)=h(Y)-\sum_l\bigl(\mathsf N_l/(Y+\varrho_l+1)-\mathsf N^\downarrow_l/(Y+\varrho_l)\bigr)$, a rational function. We show that $R$ has no pole. Since the $\varrho_l$ are distinct, two roots of the denominator coincide only if $-\varrho_l-1=-\varrho_{l'}$ for some $l'\ne l$, that is $\varrho_{l'}=\varrho_l+1$; by \cref{res:P8.S4.R12.L1}(e) (with $l,l'$ exchanged) this forces $l=l'+1$, $(Y+\varrho_{l'})^2\mid\mathsf q(Y)$, $\mathsf N_l=0$ and $\mathsf N^\downarrow_{l'}=0$. At such a double root $y_0=-\varrho_{l'}$ the function $h$ is regular, and the two terms of the sum with a pole at $y_0$ have the coefficients $\mathsf N_l=0$ and $\mathsf N^\downarrow_{l'}=0$; so $R$ is regular at $y_0$. At a simple root $y_0$ the function $h$ has at most a simple pole with residue $\mathsf q(y_0)/D'(y_0)$, $D(Y)=\mathsf x(Y)\mathsf x(Y+1)$, and exactly one term of the sum has a pole at $y_0$. If $y_0=-\varrho_l$, then $D'(y_0)=\prod_{i\ne l}(\varrho_i-\varrho_l)\cdot\prod_i(\varrho_i-\varrho_l+1)=\prod_{i\ne l}(\varrho_i-\varrho_l)(\varrho_i-\varrho_l+1)\ne0$, and the residue of $h$ is $\mathsf q(-\varrho_l)/D'(y_0)=-\mathsf N^\downarrow_l$ by \cref{res:P8.S4.R12.L1}(c); it cancels against the term $-\mathsf N^\downarrow_l/(Y+\varrho_l)$. If $y_0=-\varrho_l-1$, then $D'(y_0)=\prod_i(\varrho_i-\varrho_l-1)\cdot\prod_{i\ne l}(\varrho_i-\varrho_l)=-\prod_{i\ne l}(\varrho_i-\varrho_l-1)(\varrho_i-\varrho_l)$ (the factor $i=l$ of the first product is $-1$), and the residue $\mathsf q(-\varrho_l-1)/D'(y_0)=\mathsf N_l$ cancels against $\mathsf N_l/(Y+\varrho_l+1)$. Hence $R$ is a polynomial. As $\abs Y\to\infty$ the sum is $O(\abs Y^{-1})$, and with $\mathsf q(Y)=-\mathsf T\mathsf T'(Y^{2\mathsf k}+s_1Y^{2\mathsf k-1}+\dots)$, $s_1=\sum_\iota(1+\alpha_\iota+\alpha'_\iota)$, and $D(Y)=Y^{2\mathsf k-2}+s_2Y^{2\mathsf k-3}+\dots$, $s_2=\sum_l(2\varrho_l+1)$,
+\begin{gather*}
+h(Y)=-\mathsf T\mathsf T'\bigl(Y^2+(s_1-s_2)Y\bigr)+O(1),\\
+s_1-s_2=\mathsf k+\sum_\iota(\alpha_\iota+\alpha'_\iota)-2\sum_l\varrho_l-(\mathsf k-1)=1+2\mathsf a .
+\end{gather*}
+So $R(Y)+\mathsf T\mathsf T'(Y^2+(1+2\mathsf a)Y)$ is a bounded polynomial, a constant $c_\pi$.
+
+(c) Subtract (b) at $y$ from (b) at $y'$: the constant cancels, $-\mathsf T\mathsf T'\bigl(y'^2-y^2+(1+2\mathsf a)(y'-y)\bigr)=(y-y')(y+y'+1+2\mathsf a)\mathsf T\mathsf T'$, and $\frac1{y'+\varrho+\epsilon}-\frac1{y+\varrho+\epsilon}=\frac{y-y'}{(y+\varrho+\epsilon)(y'+\varrho+\epsilon)}$ for $\epsilon\in\{0,1\}$. (d) is (c) for the pair $(y,y-1)$, after rewriting $y+(y-1)+1+2\mathsf a=2(y+\mathsf a)$, $(y-1)+\varrho_l+1=y+\varrho_l$ and $(y-1)+\varrho_l=y+\varrho_l-1$.
+\end{proof}
+
+\begin{remark}
+The formalization proves (b) twice, in the two forms (c) and (d) that are used, each time by Euclidean division and comparison of the two leading coefficients rather than by residues: for (c) via the polynomial $\mathsf w_\pi$ and its values at the points $-\varrho_l$, for (d) directly by an abstract partial-fraction lemma; the degenerate case of coinciding poles is \cref{res:P8.S4.R12.L1}(e) in both. The two routes are equivalent; the residue argument above proves both at once.
+\end{remark}
+{\raggedright\sloppy\Lean{Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.WB.quad, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.WB.model\_root, Formalism.FourierDecayAlt.P.MAx1.D7.pf\_abs}\par}
+
+% ======================================================================
+\subsection{The model algebra and the transfer matrix}
+
+\begin{definition}[Differential datum, model algebra, transfer matrix, start datum]\label{res:P8.S4.R12.D3}\Origin{F}
+Let $\mathsf P$ be a parameter.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A \emph{differential datum} for $(\mathsf r,\mathsf T\mathsf T')$ is a commutative $\C$-algebra $R$ with $2\mathsf r+2$ elements $c_1,\dots,c_{\mathsf r},\bar c_1,\dots,\bar c_{\mathsf r},\zeta,\bar\zeta$ (the \emph{coordinates}; $V$ denotes this family, indexed by $2\mathsf r+2$ symbols) and, for each coordinate $v\in V$, a $\C$-linear map $\vartheta_v\colon R\to R$ (the \emph{Euler operators}) such that: $\vartheta_v(gh)=\vartheta_v(g)h+g\vartheta_v(h)$ for $g,h\in R$; for coordinates $v,w$, $\vartheta_v(w)=w$ if $v$ and $w$ have the same index and $\vartheta_v(w)=0$ otherwise; $\vartheta_v\vartheta_w=\vartheta_w\vartheta_v$; every coordinate is a unit of $R$; $\Gamma:=\zeta\bar\zeta-\mathsf T\mathsf T'$ is a unit of $R$; and $R\ne0$.
+\item The \emph{algebra of adjoint pairs} is $\mathcal B=\End_\C(R)\times\End_\C(R)^{\mathrm{op}}$; its elements are written $[X\mid X']$, with product $[X\mid X'][Y\mid Y']=[XY\mid Y'X']$, unit $[1\mid1]$, $\C$-algebra structure $\lambda\mapsto[\lambda\mid\bar\lambda]$, and conjugate-linear anti-involution $[X\mid X']^*=[X'\mid X]$. For $g\in R$, $\hat g$ denotes multiplication by $g$. We use the elements
+\begin{gather*}
+\zeta=[\hat\zeta\mid\hat{\bar\zeta}],\quad \bar\zeta=[\hat{\bar\zeta}\mid\hat\zeta],\quad \Gamma=[\hat\Gamma\mid\hat\Gamma],\\
+\partial=[\widehat{\zeta^{-1}}\vartheta_\zeta\mid-\widehat{\bar\zeta^{-1}}\vartheta_{\bar\zeta}],\quad
+\bar\partial=[\widehat{\bar\zeta^{-1}}\vartheta_{\bar\zeta}\mid-\widehat{\zeta^{-1}}\vartheta_{\zeta}],
+\end{gather*}
+and $\zeta^{-1}=[\widehat{\zeta^{-1}}\mid\widehat{\bar\zeta^{-1}}]$, $\bar\zeta^{-1}$, $\Gamma^{-1}=[\widehat{\Gamma^{-1}}\mid\widehat{\Gamma^{-1}}]$, which are the inverses of $\zeta,\bar\zeta,\Gamma$ in $\mathcal B$.
+\item Let $\mathsf M$ be the algebra of $\mathcal I\times\mathcal I$ matrices over $\mathcal B$, with the involution $(M^*)_{\pi\pi'}=(M_{\pi'\pi})^*$. An element $\omega\in\mathcal B$ is identified with the scalar matrix $\omega\cdot1\in\mathsf M$; for $g\colon\mathcal I\to\C$, $\operatorname{diag}(g)$ is the diagonal matrix with entries $[g(\pi)\mid\overline{g(\pi)}]$. Put $\beta=\bar\zeta\Gamma^{-1}$, so that $\beta^*=\zeta\Gamma^{-1}$, and
+\begin{gather*}
+\nabla=\operatorname{diag}_\pi\bigl(\partial+\mathsf a(\pi)\,\beta\bigr),\qquad \nabla^*=\operatorname{diag}_\pi\bigl(-\bar\partial+\mathsf a(\pi)\,\beta^*\bigr),\\
+(\mathsf S_l)_{\pi'\pi}=\begin{cases}\sqrt{\max\bigl(\mathsf N_l(\pi),\,0\bigr)}&\pi'=\pi+e_l,\\0&\text{otherwise,}\end{cases}
+\end{gather*}
+($l\in[\mathsf k-1]$; $\operatorname{diag}_\pi(\omega_\pi)$ is the diagonal matrix with entries $\omega_\pi\in\mathcal B$; for non-admissible $\mathsf P$ we apply the convention of \cref{rem:P8.S4.R12.Nconv} so $\mathsf N_l(\pi)=0$ on a vanishing denominator). For $y\in\C$ and $E\subseteq[\mathsf k-1]$ let $\mathsf X(y)=\operatorname{diag}(\mathsf x_\pi(y))$, $\mathsf X_{\widehat E}(y)=\operatorname{diag}(\mathsf x_{\pi,\widehat E}(y))$, $\mathsf X_{\hat l}=\mathsf X_{\widehat{\{l\}}}$, $\mathsf W(y)=\operatorname{diag}(\mathsf w_\pi(y))$, and
+\[
+\mathsf l_0(y)=-\nabla-(y+\tfrac12)\beta,\qquad \mathsf m_0(y)=-\nabla^*-(y-\tfrac12)\beta^*.
+\]
+\item The \emph{transfer matrix} is $\mathsf Q(y)=\begin{pmatrix}\mathsf t_{11}(y)&\mathsf t_{12}(y)\\ \mathsf t_{21}(y)&\mathsf t_{22}(y)\end{pmatrix}$ with entries in $\mathsf M$:
+\begin{align*}
+\mathsf t_{22}(y)&=\Gamma\mathsf X(y),\\
+\mathsf t_{21}(y)&=\Gamma\mathsf X(y)\mathsf l_0(y)+\sum_{l}\mathsf S_l\mathsf X_{\hat l}(y),\\
+\mathsf t_{12}(y)&=\Gamma\mathsf X(y)\mathsf m_0(y)+\sum_{l}\mathsf X_{\hat l}(y)\mathsf S_l^*,\\
+\mathsf t_{11}(y)&=\Gamma^{-1}\mathsf W(y)+\Gamma\mathsf X(y)\mathsf m_0(y)\mathsf l_0(y)+\Gamma\mathsf m_0(y)\Gamma^{-1}\sum_l\mathsf S_l\mathsf X_{\hat l}(y)\\
+&\qquad+\Bigl(\sum_l\mathsf X_{\hat l}(y)\mathsf S_l^*\Bigr)\mathsf l_0(y)+\Gamma^{-1}\!\!\sum_{l\ne l'}\mathsf S_l^*\mathsf S_{l'}\mathsf X_{\widehat{\{l,l'\}}}(y),
+\end{align*}
+all sums over $l,l'\in[\mathsf k-1]$.
+\item The \emph{start datum of level} $p\in\N$ consists of $\epsilon_p=(-1)^{\mathsf k\dot-p}$, the matrix $\mathsf Q_p(y)=\epsilon_p\mathsf Q(y)$, the function $\mathsf q$, the elements $\mathsf x_p(y)=\epsilon_p\mathsf X(y)$ and $\mathsf x_p^{-1}(y)=\operatorname{diag}\bigl((\epsilon_p\mathsf x_\pi(y))^{-1}\bigr)$, the element
+\[
+\mathsf e(y)=\zeta\bar\zeta^{-1}\sum_{l}\operatorname{diag}\bigl((y+\varrho_l(\pi))^{-1}\bigr)\mathsf S_l ,
+\]
+and the set $\mathcal O=\{y\in\C:\mathsf x_\pi(y)\ne0\text{ for all }\pi\in\mathcal I\}$.
+\end{enumerate}
+\end{definition}
+{\raggedright\sloppy\Lean{Formalism.FourierDecayAlt.MA.DAlg, Formalism.FourierDecayAlt.MA.DAlg.Laws, Formalism.FourierDecayAlt.MA.DAlg.Pr, Formalism.FourierDecayAlt.MA.DAlg.dzP, Formalism.FourierDecayAlt.MA.A, Formalism.FourierDecayAlt.MA.kap, Formalism.FourierDecayAlt.MA.nabA, Formalism.FourierDecayAlt.MA.nabsA, Formalism.FourierDecayAlt.MA.SS, Formalism.FourierDecayAlt.MA.l0A, Formalism.FourierDecayAlt.MA.m0A, Formalism.FourierDecayAlt.MA.t11, Formalism.FourierDecayAlt.MA.t12, Formalism.FourierDecayAlt.MA.t21, Formalism.FourierDecayAlt.MA.t22, Formalism.FourierDecayAlt.MA.QQr, Formalism.FourierDecayAlt.MA.eeA, Formalism.FourierDecayAlt.MA.startM, Formalism.FourierDecayAlt.M.sgn, Formalism.FourierDecayAlt.M.x0}\par}
+
+\noindent For $y\in\mathcal O$ we also use
+\begin{gather*}
+\Xi(y)=\sum_l\operatorname{diag}\bigl((y+\varrho_l)^{-1}\bigr)\mathsf S_l,\qquad \Xi^\flat(y)=\sum_l\operatorname{diag}\bigl((y+\varrho_l)^{-1}\bigr)\mathsf S_l^*,\\
+\mathsf l(y)=\mathsf l_0(y)+\Gamma^{-1}\Xi(y),\qquad \mathsf m(y)=\mathsf m_0(y)+\Gamma^{-1}\Xi^\flat(y),
+\end{gather*}
+and $\mathsf d(y)=\mathsf q(y)\Gamma^{-1}\mathsf X(y+1)^{-1}$ for $y+1\in\mathcal O$. A point $y\in\C$ is \emph{good} if $y+\varrho_l(\pi)+s\ne0$ for all $\pi\in\mathcal I$, $l\in[\mathsf k-1]$ and $s\in\{-2,-1,0,1,2\}$; the set of points that are not good is finite, and $y\pm1,y\pm2\in\mathcal O$ when $y$ is good. For the $2\times2$ matrices over $\mathsf M$ we write $M^H$ for the conjugate transpose $(M^H)_{ij}=(M_{ji})^*$ and $M^T$ for the transpose, and $J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$.
+
+% ----------------------------------------------------------------------
+\begin{lemma}[Relations of the model algebra]\label{res:P8.S4.R12.L3}\Origin{F}
+Let $\mathsf P$ be admissible and let $R$ be a differential datum for $(\mathsf r,\mathsf T\mathsf T')$. In $\mathsf M$:
+\begin{enumerate}[label=\textup{(R\arabic*)}]
+\item $\zeta^{\pm1},\bar\zeta^{\pm1},\Gamma^{\pm1}$ commute pairwise and $\Gamma=\zeta\bar\zeta-\mathsf T\mathsf T'$; every $\operatorname{diag}(g)$ commutes with every scalar matrix $\omega\cdot1$ and with $\nabla$, $\nabla^*$; every scalar matrix commutes with every $\mathsf S_l$ and $\mathsf S_l^*$.
+\item $\nabla\zeta=\zeta\nabla+1$, $\nabla\bar\zeta=\bar\zeta\nabla$, $\nabla\Gamma=\Gamma\nabla+\bar\zeta$, $\nabla\Gamma^{-1}=\Gamma^{-1}\nabla-\bar\zeta\Gamma^{-2}$, $\nabla\zeta^{-1}=\zeta^{-1}\nabla-\zeta^{-2}$; and $\nabla^*\bar\zeta=\bar\zeta\nabla^*-1$, $\nabla^*\zeta=\zeta\nabla^*$, $\nabla^*\Gamma=\Gamma\nabla^*-\zeta$, $\nabla^*\Gamma^{-1}=\Gamma^{-1}\nabla^*+\zeta\Gamma^{-2}$. Consequently $\nabla\beta=\beta\nabla-\beta^2$, $\nabla^*\beta=\beta\nabla^*+\mathsf T\mathsf T'\Gamma^{-2}$, $\nabla\beta^*=\beta^*\nabla-\mathsf T\mathsf T'\Gamma^{-2}$, $\nabla^*\beta^*=\beta^*\nabla^*+(\beta^*)^2$.
+\item $\zeta^*=\bar\zeta$, $(\zeta^{-1})^*=\bar\zeta^{-1}$, $\Gamma^*=\Gamma$, $(\Gamma^{-1})^*=\Gamma^{-1}$, $(\nabla)^*=\nabla^*$, $\operatorname{diag}(g)^*=\operatorname{diag}(\bar g)$, and $\mathsf S_l^*$ is the transpose of $\mathsf S_l$.
+\item If $g_1,g_2\colon\mathcal I\to\C$ satisfy $g_2(\pi+e_l)=g_1(\pi)$ whenever $\pi,\pi+e_l\in\mathcal I$, then $\operatorname{diag}(g_2)\mathsf S_l=\mathsf S_l\operatorname{diag}(g_1)$ and $\mathsf S_l^*\operatorname{diag}(g_2)=\operatorname{diag}(g_1)\mathsf S_l^*$.
+\item $\mathsf S_l^*\mathsf S_l=\operatorname{diag}(\mathsf N_l)$ and $\mathsf S_l\mathsf S_l^*=\operatorname{diag}(\mathsf N^\downarrow_l)$; and for $l\ne l'$:
+$\mathsf S_{l'}\mathsf S_l\operatorname{diag}(\varrho_{l'}-\varrho_l-1)=\mathsf S_l\mathsf S_{l'}\operatorname{diag}(\varrho_{l'}-\varrho_l+1)$ and $\mathsf S_l^*\mathsf S_{l'}=\mathsf S_{l'}\mathsf S_l^*$.
+\item $\nabla\mathsf S_l=\mathsf S_l\nabla-\beta\mathsf S_l$ and $\nabla^*\mathsf S_l=\mathsf S_l\nabla^*-\beta^*\mathsf S_l$; hence $\nabla\mathsf S_l^*=\mathsf S_l^*\nabla+\beta\mathsf S_l^*$ and $\nabla^*\mathsf S_l^*=\mathsf S_l^*\nabla^*+\beta^*\mathsf S_l^*$.
+\item $\nabla^*\nabla-\nabla\nabla^*=\mathsf K\Gamma^{-2}$ with $\mathsf K=\operatorname{diag}\bigl(2\mathsf a(\pi)\mathsf T\mathsf T'\bigr)$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{Formalism.FourierDecayAlt.P.MAx1.levFns, Formalism.FourierDecayAlt.P.MAx1.levNab, Formalism.FourierDecayAlt.P.MAx1.levNabs, Formalism.FourierDecayAlt.P.MAx1.starGens, Formalism.FourierDecayAlt.P.MAx1.sSScalar, Formalism.FourierDecayAlt.P.MAx1.sSShift, Formalism.FourierDecayAlt.P.MAx1.sSNorm, Formalism.FourierDecayAlt.P.MAx1.sSComm, Formalism.FourierDecayAlt.P.MAx1.sSMixed, Formalism.FourierDecayAlt.P.MAx1.nabSS, Formalism.FourierDecayAlt.P.MAx1.curvature, Formalism.FourierDecayAlt.P.Mx4.r\_norm, Formalism.FourierDecayAlt.P.Mx4.r\_normDown, Formalism.FourierDecayAlt.P.Mx4.r\_comm, Formalism.FourierDecayAlt.P.Mx4.r\_mixed, Formalism.FourierDecayAlt.P.Mx4.aC\_up}\par}
+\begin{proof}\sloppy
+(R1)--(R3) are direct computations in $\mathcal B$ from the laws of a differential datum: multiplication operators commute; the entries of $\operatorname{diag}(g)$ and of $\mathsf S_l$ lie in the image $\{[\lambda\mid\bar\lambda]\}$ of $\C$, which is central in $\mathcal B$, and $\nabla,\nabla^*$ are diagonal; $\widehat{\zeta^{-1}}\vartheta_\zeta$ is a derivation with $\widehat{\zeta^{-1}}\vartheta_\zeta(\zeta)=1$ and $\widehat{\zeta^{-1}}\vartheta_\zeta(\bar\zeta)=0$, so $[\partial,\zeta]=1$, $[\partial,\bar\zeta]=0$, $[\partial,\Gamma]=\bar\zeta$, and the same in the second components (where the product is reversed); the term $\mathsf a(\pi)\beta$ of $\nabla$ commutes with all multiplication pairs; the consequences for $\beta,\beta^*$ use $\zeta\bar\zeta=\Gamma+\mathsf T\mathsf T'$ (formalized as \LeanRef{Formalism.FourierDecayAlt.P.MAx1.levFns}, \LeanRef{Formalism.FourierDecayAlt.P.MAx1.levNab}, \LeanRef{Formalism.FourierDecayAlt.P.MAx1.levNabs}, \LeanRef{Formalism.FourierDecayAlt.P.MAx1.starGens}). The first identity of (R4) is a comparison of the only non-zero entries, those at $(\pi+e_l,\pi)$ (formalized as \LeanRef{Formalism.FourierDecayAlt.P.MAx1.sSShift}); the second is the first one for $\bar g_1,\bar g_2$, to which $*$ is applied using (R3) (formalized as \LeanRef{Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.Ss\_shift}).
+
+(R5) The $(\pi_1,\pi_2)$ entry of $\mathsf S_l^*\mathsf S_l$ is $\sum_{\pi}(\mathsf S_l)_{\pi\pi_1}(\mathsf S_l)_{\pi\pi_2}$; a non-zero term needs $\pi=\pi_1+e_l=\pi_2+e_l$, so the matrix is diagonal with entry $\mathsf N_l(\pi_1)$ if $\pi_1+e_l\in\mathcal I$ and $0=\mathsf N_l(\pi_1)$ otherwise. Likewise $\mathsf S_l\mathsf S_l^*$ is diagonal with entry $\mathsf N_l(\pi_1-e_l)=\mathsf N^\downarrow_l(\pi_1)$ if $\pi_1-e_l\in\mathcal I$ (\cref{res:P8.S4.R12.L1}(c)) and $0=\mathsf N^\downarrow_l(\pi_1)$ otherwise. For $l\ne l'$, both sides of the first commutation relation have non-zero entries only at $(\pi+e_l+e_{l'},\pi)$ with $\pi+e_l+e_{l'}\in\mathcal I$, hence $\pi+e_l,\pi+e_{l'}\in\mathcal I$; these entries are $\sqrt{\mathsf N_{l'}(\pi+e_l)\mathsf N_l(\pi)}(\delta-1)$ and $\sqrt{\mathsf N_l(\pi+e_{l'})\mathsf N_{l'}(\pi)}(\delta+1)$, $\delta=\varrho_{l'}(\pi)-\varrho_l(\pi)$, which are equal by \cref{res:P8.S4.R12.L1}(d). Both sides of the second relation have non-zero entries only at $(\pi_3+e_{l'},\pi_3+e_l)$ with $\pi_3,\pi_3+e_l,\pi_3+e_{l'}\in\mathcal I$; they are $\sqrt{\mathsf N_l(\pi_3+e_{l'})\mathsf N_{l'}(\pi_3+e_l)}$ and $\sqrt{\mathsf N_{l'}(\pi_3)\mathsf N_l(\pi_3)}$, equal by \cref{res:P8.S4.R12.L1}(d).
+
+(R6) Since $\varrho_l(\pi+e_l)=\varrho_l(\pi)+1$, $\mathsf a(\pi+e_l)=\mathsf a(\pi)-1$; comparing the entries at $(\pi+e_l,\pi)$, the first relation reads $(\partial+(\mathsf a-1)\beta)\sqrt{\mathsf N}=\sqrt{\mathsf N}(\partial+\mathsf a\beta)-\beta\sqrt{\mathsf N}$, which holds since $\sqrt{\mathsf N}$ is a real scalar (formalized as \LeanRef{Formalism.FourierDecayAlt.P.MAx1.nabSS}); the second is the same with $\nabla^*$; the starred relations follow by (R3).
+
+(R7) Entrywise, $[-\bar\partial+\mathsf a\beta^*,\partial+\mathsf a\beta]=-[\bar\partial,\partial]+\mathsf a\bigl([\beta^*,\partial]-[\bar\partial,\beta]\bigr)+\mathsf a^2[\beta^*,\beta]$. Here $[\beta^*,\beta]=0$, and $[\bar\partial,\partial]=0$ because the Euler operators commute and $\vartheta_\zeta(\bar\zeta^{-1})=\vartheta_{\bar\zeta}(\zeta^{-1})=0$. By the Leibniz rule and $\zeta\bar\zeta=\Gamma+\mathsf T\mathsf T'$, $\zeta^{-1}\vartheta_\zeta(\zeta\Gamma^{-1})=\Gamma^{-1}-\Gamma^{-2}\zeta\bar\zeta=-\mathsf T\mathsf T'\Gamma^{-2}$ and likewise $\bar\zeta^{-1}\vartheta_{\bar\zeta}(\bar\zeta\Gamma^{-1})=-\mathsf T\mathsf T'\Gamma^{-2}$; so $[\partial,\beta^*]=-\mathsf T\mathsf T'\Gamma^{-2}=[\bar\partial,\beta]$ in both components, and the entry is $\mathsf a(\mathsf T\mathsf T'+\mathsf T\mathsf T')\Gamma^{-2}$ (formalized as \LeanRef{Formalism.FourierDecayAlt.P.MAx1.curvature}).
+\end{proof}
+
+% ----------------------------------------------------------------------
+\begin{lemma}[Hermitian symmetry]\label{res:P8.S4.R12.L4}\Origin{F}
+Let $\mathsf P$ be admissible and $R$ a differential datum. For all $y\in\C$: $\mathsf X(y)^*=\mathsf X(\bar y)$, $\mathsf W(y)^*=\mathsf W(\bar y)$, $\mathsf l_0(y)^*=\Gamma\mathsf m_0(\bar y)\Gamma^{-1}$, $\mathsf m_0(y)^*=\Gamma\mathsf l_0(\bar y)\Gamma^{-1}$, and
+\begin{gather*}
+\mathsf Q(y)^H=\mathsf Q(\bar y),\qquad\text{that is}\\
+\mathsf t_{22}(y)^*=\mathsf t_{22}(\bar y),\quad \mathsf t_{21}(y)^*=\mathsf t_{12}(\bar y),\quad \mathsf t_{11}(y)^*=\mathsf t_{11}(\bar y).
+\end{gather*}
+\end{lemma}
+{\raggedright\sloppy\Lean{Formalism.FourierDecayAlt.P.MAx1.qQHerm, Formalism.FourierDecayAlt.P.MAx1.D5.qQHerm, Formalism.FourierDecayAlt.P.MAx1.D5.star\_lowering\_constant, Formalism.FourierDecayAlt.P.MAx1.D5.star\_raising\_constant, Formalism.FourierDecayAlt.P.MAx1.D5.star\_wC, Formalism.FourierDecayAlt.P.MAx1.D5.star\_t21, Formalism.FourierDecayAlt.P.MAx1.D5.star\_t11}\par}
+\begin{proof}\sloppy
+$\mathsf x_\pi$ has real coefficients, and so has $\mathsf w_\pi$, being the quotient of two polynomials with real coefficients (formalized as \LeanRef{Formalism.FourierDecayAlt.P.MAx1.D5.star\_wC}); with (R3) this gives the first two identities. By (R3), $\mathsf l_0(y)^*=-\nabla^*-(\bar y+\frac12)\beta^*$, while by (R2) $\Gamma\nabla^*\Gamma^{-1}=\nabla^*+\zeta\Gamma^{-1}$, so $\Gamma\mathsf m_0(\bar y)\Gamma^{-1}=-\nabla^*-\beta^*-(\bar y-\frac12)\beta^*$, the same element; the identity for $\mathsf m_0^*$ follows by applying $*$ and replacing $y$ by $\bar y$. Now $\mathsf t_{22}(y)^*=\mathsf X(\bar y)\Gamma=\mathsf t_{22}(\bar y)$, and
+\[
+\mathsf t_{21}(y)^*=\mathsf l_0(y)^*\mathsf X(\bar y)\Gamma+\sum_l\mathsf X_{\hat l}(\bar y)\mathsf S_l^*=\Gamma\mathsf m_0(\bar y)\Gamma^{-1}\mathsf X(\bar y)\Gamma+\sum_l\mathsf X_{\hat l}(\bar y)\mathsf S_l^*=\mathsf t_{12}(\bar y),
+\]
+since $\mathsf X$ commutes with $\Gamma^{\pm1}$ and $\mathsf m_0$ (R1). In $\mathsf t_{11}(y)^*$ the five terms go to the five terms of $\mathsf t_{11}(\bar y)$: the third and the fourth are exchanged by the same computation, while the first, the second ($(\Gamma\mathsf X\mathsf m_0\mathsf l_0)^*=\Gamma\mathsf m_0(\bar y)\Gamma^{-1}\Gamma\mathsf l_0(\bar y)\Gamma^{-1}\mathsf X(\bar y)\Gamma=\Gamma\mathsf X(\bar y)\mathsf m_0(\bar y)\mathsf l_0(\bar y)$) and the fifth (exchange $l$ and $l'$; $\mathsf X_{\widehat{\{l,l'\}}}$ commutes with $\mathsf S_l^*,\mathsf S_{l'}$ by (R4)) go to themselves at $\bar y$ (formalized as \LeanRef{Formalism.FourierDecayAlt.P.MAx1.D5.star\_t11}).
+\end{proof}
+
+% ----------------------------------------------------------------------
+\begin{lemma}[Gauss normal form]\label{res:P8.S4.R12.L5}\Origin{F}
+Let $\mathsf P$ be admissible and $R$ a differential datum, and let $y\in\mathcal O$. Then
+\[
+\mathsf t_{21}(y)=\mathsf t_{22}(y)\mathsf l(y),\qquad \mathsf t_{12}(y)=\mathsf t_{22}(y)\mathsf m(y),
+\]
+and, if also $y+1\in\mathcal O$,
+\begin{gather*}
+\mathsf t_{11}(y)=\mathsf d(y)+\mathsf t_{22}(y)\mathsf m(y)\mathsf l(y),\qquad \mathsf m(y+1)=\mathsf l(\bar y)^*,\\
+\mathsf t_{12}(y)=\mathsf m(y+1)\mathsf t_{22}(y),\qquad \mathsf t_{11}(y)=\mathsf d(y)+\mathsf m(y+1)\mathsf t_{22}(y)\mathsf l(y).
+\end{gather*}
+\end{lemma}
+{\raggedright\sloppy\Lean{Formalism.FourierDecayAlt.P.MAx1.qQNormal, Formalism.FourierDecayAlt.P.MAx1.D5.qQNormal\_of, Formalism.FourierDecayAlt.P.MAx1.D5.lower\_left\_normal\_form, Formalism.FourierDecayAlt.P.MAx1.D5.upper\_right\_normal\_form, Formalism.FourierDecayAlt.P.MAx1.D5.upper\_left\_normal\_form, Formalism.FourierDecayAlt.P.MAx1.D5.upper\_sum\_mul\_inverse\_sum, Formalism.FourierDecayAlt.P.MAx1.D5.mA\_star, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.mt\_eq, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.nf11, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.nf12, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.nf21}\par}
+\begin{proof}\sloppy
+Since $\mathsf x_\pi(y)=(y+\varrho_l)\mathsf x_{\pi,\hat l}(y)$, $\mathsf X(y)\operatorname{diag}((y+\varrho_l)^{-1})=\mathsf X_{\hat l}(y)$; and $\mathsf x_{\pi,\hat l}$ does not depend on $\varrho_l$, so $\mathsf X_{\hat l}(y)$ commutes with $\mathsf S_l$ and $\mathsf S_l^*$ by (R4). Hence $\mathsf X(y)\Xi(y)=\sum_l\mathsf S_l\mathsf X_{\hat l}(y)$ and $\mathsf X(y)\Xi^\flat(y)=\sum_l\mathsf X_{\hat l}(y)\mathsf S_l^*$, and since $\mathsf X$ commutes with $\Gamma^{\pm1}$ the first two identities follow from the definitions.
+
+For the third, $\mathsf t_{22}\mathsf m\mathsf l=\mathsf t_{12}\mathsf l=(\Gamma\mathsf X\mathsf m_0+\sum_l\mathsf X_{\hat l}\mathsf S_l^*)(\mathsf l_0+\Gamma^{-1}\Xi)$ (at $y$). Expanding, $\Gamma\mathsf X\mathsf m_0\mathsf l_0$ and $(\sum_l\mathsf X_{\hat l}\mathsf S_l^*)\mathsf l_0$ are terms of $\mathsf t_{11}$; $\Gamma\mathsf X\mathsf m_0\Gamma^{-1}\Xi=\Gamma\mathsf m_0\Gamma^{-1}\mathsf X\Xi=\Gamma\mathsf m_0\Gamma^{-1}\sum_l\mathsf S_l\mathsf X_{\hat l}$ by (R1); and the remaining product is $\Gamma^{-1}\sum_{l,l'}\mathsf X_{\hat l}\mathsf S_l^*\operatorname{diag}((y+\varrho_{l'})^{-1})\mathsf S_{l'}$. For $l'=l$, (R4) and (R5) give $\mathsf X_{\hat l}\mathsf S_l^*\operatorname{diag}((y+\varrho_l)^{-1})\mathsf S_l=\operatorname{diag}\bigl(\mathsf N_l\mathsf x_{\pi,\hat l}(y)/(y+\varrho_l+1)\bigr)$; for $l'\ne l$, $\mathsf S_l^*$ commutes with $\operatorname{diag}((y+\varrho_{l'})^{-1})$ by (R4) and $\mathsf X_{\hat l}\operatorname{diag}((y+\varrho_{l'})^{-1})=\mathsf X_{\widehat{\{l,l'\}}}$ commutes with $\mathsf S_l^*\mathsf S_{l'}$, so the term is $\mathsf S_l^*\mathsf S_{l'}\mathsf X_{\widehat{\{l,l'\}}}$ (formalized as \LeanRef{Formalism.FourierDecayAlt.P.MAx1.D5.upper\_sum\_mul\_inverse\_sum}). By \cref{res:P8.S4.R12.L2}(a), $\Gamma^{-1}\mathsf W(y)=\mathsf d(y)+\Gamma^{-1}\operatorname{diag}\bigl(\sum_l\mathsf N_l\mathsf x_{\pi,\hat l}(y)/(y+\varrho_l+1)\bigr)$. Comparing with the definition of $\mathsf t_{11}$ gives $\mathsf t_{11}=\mathsf d+\mathsf t_{22}\mathsf m\mathsf l$.
+
+By (R3), $\mathsf l(\bar y)^*=\mathsf l_0(\bar y)^*+\Xi(\bar y)^*\Gamma^{-1}$ with $\mathsf l_0(\bar y)^*=-\nabla^*-(y+\frac12)\beta^*=\mathsf m_0(y+1)$ and $\Xi(\bar y)^*=\sum_l\mathsf S_l^*\operatorname{diag}((y+\varrho_l)^{-1})=\sum_l\operatorname{diag}((y+1+\varrho_l)^{-1})\mathsf S_l^*=\Xi^\flat(y+1)$ by (R4); scalars commute with $\Xi^\flat$, so $\mathsf l(\bar y)^*=\mathsf m(y+1)$. Since $\bar y\in\mathcal O$ ($\mathsf x_\pi$ has real coefficients), \cref{res:P8.S4.R12.L4} and the first identity at $\bar y$ give $\mathsf t_{12}(y)=\mathsf t_{21}(\bar y)^*=(\mathsf t_{22}(\bar y)\mathsf l(\bar y))^*=\mathsf m(y+1)\mathsf t_{22}(y)$. Hence $\mathsf t_{22}(y)\mathsf m(y)=\mathsf m(y+1)\mathsf t_{22}(y)$ and the last identity follows from the third.
+\end{proof}
+
+% ----------------------------------------------------------------------
+\begin{lemma}[Gauss form of the RTT relation]\label{res:P8.S4.R12.L6}\Origin{F}
+Let $B$ be a $\C$-algebra, $D\in\C\smallsetminus\{0,1,-1\}$, and let $\tau,\tau',\mathsf d,\mathsf d',\lambda,\lambda',\mu,\mu'\in B$ satisfy $\tau'\tau=\tau\tau'$, $\mathsf d'\mathsf d=\mathsf d\mathsf d'$, $\mathsf d'\tau=\tau\mathsf d'$, $\mathsf d\tau'=\tau'\mathsf d$, and (with $[g,h]=gh-hg$)
+\begin{align*}
+D[\tau,\lambda']&=-\tau(\lambda-\lambda'), & D[\tau',\lambda]&=-\tau'(\lambda-\lambda'), & D[\mathsf d,\lambda']&=\mathsf d(\lambda-\lambda'),\\
+D[\mathsf d',\lambda]&=\mathsf d'(\lambda-\lambda'), & D[\tau,\mu']&=(\mu-\mu')\tau, & D[\tau',\mu]&=(\mu-\mu')\tau',\\
+D[\mathsf d,\mu']&=-(\mu-\mu')\mathsf d, & D[\mathsf d',\mu]&=-(\mu-\mu')\mathsf d', & D[\lambda,\lambda']&=(\lambda-\lambda')^2,\\
+D[\mu,\mu']&=-(\mu-\mu')^2,
+\end{align*}
+\[
+D\,(\tau'\mu\lambda'\tau-\tau'\lambda'\mu\tau)=\mathsf d'\tau-\tau'\mathsf d,\qquad D\,(\tau \mu'\lambda\tau'-\tau \lambda\mu'\tau')=\tau\mathsf d'-\mathsf d\tau'.
+\]
+Let $T=\begin{pmatrix}\mathsf d+\mu\tau \lambda&\mu\tau\\ \tau \lambda&\tau\end{pmatrix}$ and let $T'$ be the same matrix with primed letters. Then for all $p_1,s_1,p_2,s_2\in\{1,2\}$
+\[
+D\,\bigl(T_{p_1s_1}T'_{p_2s_2}-T'_{p_2s_2}T_{p_1s_1}\bigr)=T_{p_2s_1}T'_{p_1s_2}-T'_{p_2s_1}T_{p_1s_2}.
+\]
+\end{lemma}
+{\raggedright\sloppy\Lean{Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.GA.gauss\_rtt}\par}
+\begin{proof}\sloppy
+Each hypothesis expresses a product with a primed letter on the left of an unprimed one (or conversely) through products in the opposite order, for instance $\lambda'\tau=\tau \lambda'+D^{-1}\tau(\lambda-\lambda')$; the two quadratic relations, combined with $D\pm1\ne0$, give $(D-1)\,\lambda'\lambda=(D+1)\,\lambda\lambda'-\lambda^2-\lambda'^2$ and $(D+1)\,\mu'\mu=(D-1)\,\mu\mu'+\mu^2+\mu'^2$. With these rewriting rules both sides of each of the sixteen identities are brought to the same expression. For example, for $(p_1,s_1,p_2,s_2)=(2,1,2,2)$ the identity reads $D(\tau \lambda\tau'-\tau'\tau \lambda)=\tau \lambda\tau'-\tau'\lambda'\tau$; the left side is $D\tau(\lambda\tau'-\tau'\lambda)=\tau\tau'(\lambda-\lambda')$ by the second relation, and the right side is $\tau(\tau'\lambda+D^{-1}\tau'(\lambda-\lambda'))-\tau'(\tau \lambda'+D^{-1}\tau(\lambda-\lambda'))=\tau\tau'(\lambda-\lambda')$ by the first two relations and $\tau\tau'=\tau'\tau$. The remaining fifteen cases are the same bookkeeping (formalized as \LeanRef{Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.GA.gauss\_rtt}).
+\end{proof}
+
+% ----------------------------------------------------------------------
+\begin{lemma}[Exchange relations of the Gauss coordinates]\label{res:P8.S4.R12.L7}\Origin{F}
+Let $\mathsf P$ be admissible and $R$ a differential datum. For good $y,y'\in\C$ put $\tau=\mathsf t_{22}(y)$, $\tau'=\mathsf t_{22}(y')$, $\mathsf d=\mathsf d(y)$, $\mathsf d'=\mathsf d(y')$, $\lambda=\mathsf l(y)$, $\lambda'=\mathsf l(y')$, $\mu=\mathsf m(y+1)$, $\mu'=\mathsf m(y'+1)$ and $D=y-y'$. Then $\tau,\tau',\mathsf d,\mathsf d'$ commute pairwise, and
+\begin{align*}
+&\text{(D1)}\ \ D[\tau,\lambda']=-\tau(\lambda-\lambda'), &&\text{(E1)}\ \ D[\tau,\mu']=(\mu-\mu')\tau,\\
+&\text{(D2)}\ \ D[\mathsf d,\lambda']=\mathsf d(\lambda-\lambda'), &&\text{(E2)}\ \ D[\mathsf d,\mu']=-(\mu-\mu')\mathsf d,\\
+&\text{(D3)}\ \ D[\lambda,\lambda']=(\lambda-\lambda')^2, &&\text{(E3)}\ \ D[\mu,\mu']=-(\mu-\mu')^2,
+\end{align*}
+\[
+\text{(D4)}\ \ D\,[\mu,\lambda']=\operatorname{diag}\bigl(h_\pi(y')-h_\pi(y)\bigr)\Gamma^{-2},
+\]
+with $h_\pi$ as in \cref{res:P8.S4.R12.L2}, and hence $D\,(\tau'\mu\lambda'\tau-\tau'\lambda'\mu\tau)=\mathsf d'\tau-\tau'\mathsf d$.
+\end{lemma}
+{\raggedright\sloppy\Lean{Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.lowering\_relation\_diagonal\_left, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.lowering\_relation\_diagonal\_right, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.commutator\_l\_sq, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.commutator\_t22\_m, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.commutator\_d\_m, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.raising\_relation\_self, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.relD4core, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.mixed\_relation\_diagonal\_four, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.L3.Lam1, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.L3.Lam2, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.L3.Lam3, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.L3.FF\_pair, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.L4.Lam4}\par}
+\begin{proof}\sloppy
+The diagonal elements $\tau,\tau',\mathsf d,\mathsf d'$ are products of $\Gamma^{\pm1}$ and of matrices $\operatorname{diag}(g)$, which commute by (R1). Write $\Xi_y=\Xi(y)$, $\Xi_{y'}=\Xi(y')$ and $\Xi^\natural_y=\Xi^\flat(y+1)$, $\Xi^\natural_{y'}=\Xi^\flat(y'+1)$, so that $\lambda=-\nabla-(y+\frac12)\beta+\Gamma^{-1}\Xi_y$ and $\mu=-\nabla^*-(y+\frac12)\beta^*+\Gamma^{-1}\Xi^\natural_y$. In this proof the letters $l,l'$ denote indices in $[\mathsf k-1]$. We first prove four identities for the sums $\Xi$.
+
+($\Xi$1) $D[\mathsf X(y),\Xi_{y'}]=-\mathsf X(y)(\Xi_y-\Xi_{y'})$. By (R4), $\mathsf S_l\mathsf X(y)=\operatorname{diag}(g)\mathsf S_l$ with $g(\pi)=(y+\varrho_l(\pi)-1)\mathsf x_{\pi,\hat l}(y)$ (the value of $\mathsf x_{\pi-e_l}(y)$), so the term of index $l$ of $[\mathsf X(y),\Xi_{y'}]$ is $\operatorname{diag}\bigl(\mathsf x_{\pi,\hat l}(y)(y'+\varrho_l)^{-1}\bigr)\mathsf S_l$, and $(y-y')\mathsf x_{\pi,\hat l}(y)/(y'+\varrho_l)=-\mathsf x_\pi(y)\bigl(\frac1{y+\varrho_l}-\frac1{y'+\varrho_l}\bigr)$.
+
+($\Xi$2) $D[\mathsf X(y+1)^{-1},\Xi_{y'}]=\mathsf X(y+1)^{-1}(\Xi_y-\Xi_{y'})$, by the same computation with $\mathsf x_\pi(y+1)^{-1}$ in place of $\mathsf x_\pi(y)$.
+
+($\Xi$3) $D[\Xi_y,\Xi_{y'}]=(\Xi_y-\Xi_{y'})^2$. For $w\in\C$ put $\xi_l(w)=\operatorname{diag}((w+\varrho_l)^{-1})\mathsf S_l$, so that $\Xi(w)=\sum_l\xi_l(w)$. By (R4), $\xi_l(w)\xi_{l'}(w')=\operatorname{diag}\bigl((w+\varrho_l)^{-1}(w'+\varrho_{l'}-\delta_{ll'})^{-1}\bigr)\mathsf S_l\mathsf S_{l'}$ for $w,w'\in\C$. Hence $F_{ll'}:=D(\xi_l(y)\xi_{l'}(y')-\xi_l(y')\xi_{l'}(y))-(\xi_l(y)-\xi_l(y'))(\xi_{l'}(y)-\xi_{l'}(y'))$ equals $\operatorname{diag}(e_{ll'})\mathsf S_l\mathsf S_{l'}$ for an explicit rational function $e_{ll'}$ of $y,y',\varrho_l,\varrho_{l'}$. A direct computation gives $e_{ll}=0$ and, for $l\ne l'$, $e_{ll'}=\kappa\,(\varrho_{l'}-\varrho_l+1)$, $e_{l'l}=-\kappa\,(\varrho_{l'}-\varrho_l-1)$ with $\kappa=-(y-y')^2\prod_{w\in\{y,y'\},\,i\in\{l,l'\}}(w+\varrho_i)^{-1}$. By (R4) and (R5), $\operatorname{diag}(\varrho_{l'}-\varrho_l-1)\mathsf S_{l'}\mathsf S_l=\operatorname{diag}(\varrho_{l'}-\varrho_l+1)\mathsf S_l\mathsf S_{l'}$, so $F_{ll'}+F_{l'l}=0$ for all $l,l'$; summing over $l,l'$ gives ($\Xi$3) (formalized as \LeanRef{Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.L3.FF\_pair}).
+
+($\Xi$4) $[\Xi^\natural_y,\Xi_{y'}]=\operatorname{diag}\bigl(\sum_l\bigl(\frac{\mathsf N_l}{(y+\varrho_l+1)(y'+\varrho_l+1)}-\frac{\mathsf N^\downarrow_l}{(y+\varrho_l)(y'+\varrho_l)}\bigr)\bigr)$. Here $\Xi^\natural_y=\sum_l\mathsf S_l^*\operatorname{diag}((y+\varrho_l)^{-1})$ by (R4). For $l\ne l'$ the products $\mathsf S_l^*\operatorname{diag}(\cdot)\operatorname{diag}(\cdot)\mathsf S_{l'}$ and $\operatorname{diag}(\cdot)\mathsf S_{l'}\mathsf S_l^*\operatorname{diag}(\cdot)$ coincide by (R4) and $\mathsf S_l^*\mathsf S_{l'}=\mathsf S_{l'}\mathsf S_l^*$ (R5); for $l=l'$, (R4) and (R5) give $\operatorname{diag}\bigl(\mathsf N_l(y+\varrho_l+1)^{-1}(y'+\varrho_l+1)^{-1}\bigr)$ and $\operatorname{diag}\bigl(\mathsf N^\downarrow_l(y'+\varrho_l)^{-1}(y+\varrho_l)^{-1}\bigr)$ (formalized as \LeanRef{Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.L4.Lam4}).
+
+Now the relations. Note $\lambda-\lambda'=-D\beta+\Gamma^{-1}(\Xi_y-\Xi_{y'})$ and $\mu-\mu'=-D\beta^*+\Gamma^{-1}(\Xi^\natural_y-\Xi^\natural_{y'})$; by (R1) and (R6), for $w\in\{y,y'\}$, $\Xi_w,\Xi^\natural_w$ commute with $\Gamma^{\pm1},\beta,\beta^*$ and $[\nabla,\Xi_w]=-\beta\Xi_w$, $[\nabla,\Xi^\natural_w]=\beta\Xi^\natural_w$, $[\nabla^*,\Xi_w]=-\beta^*\Xi_w$.
+
+(D1) $\mathsf X(y)$ commutes with $\nabla,\beta,\Gamma^{\pm1}$, and $[\Gamma,-\nabla]=\bar\zeta$ by (R2). Hence $[\tau,-\nabla]=\mathsf X(y)\bar\zeta=\tau\beta$, $[\tau,-(y'+\frac12)\beta]=0$, and $[\tau,\Gamma^{-1}\Xi_{y'}]=[\mathsf X(y),\Xi_{y'}]$ because $\Gamma$ commutes with $\mathsf X(y)$ and $\Xi_{y'}$. By ($\Xi$1), $D[\tau,\lambda']=D\tau\beta-\mathsf X(y)(\Xi_y-\Xi_{y'})=-\tau\bigl(-D\beta+\Gamma^{-1}(\Xi_y-\Xi_{y'})\bigr)=-\tau(\lambda-\lambda')$.
+
+(D2) $[\Gamma^{-1},-\nabla]=-\bar\zeta\Gamma^{-2}=-\Gamma^{-1}\beta$ by (R2), so $D[\mathsf d,-\nabla]=-D\,\mathsf d\beta$, and $D[\mathsf d,\Gamma^{-1}\Xi_{y'}]=\mathsf q(y)\Gamma^{-2}D[\mathsf X(y+1)^{-1},\Xi_{y'}]=\mathsf d\,\Gamma^{-1}(\Xi_y-\Xi_{y'})$ by ($\Xi$2). Adding, $D[\mathsf d,\lambda']=\mathsf d(\lambda-\lambda')$.
+
+(D3) Using $[\nabla,\beta]=-\beta^2$, $[\nabla,\Gamma^{-1}]=-\beta\Gamma^{-1}$ (R2), $[\nabla,\Xi_w]=-\beta\Xi_w$ and the commutations just listed, $[\lambda,\lambda']=(y-y')\beta^2+2\beta\Gamma^{-1}(\Xi_{y'}-\Xi_y)+\Gamma^{-2}[\Xi_y,\Xi_{y'}]$. Multiplying by $D=y-y'$ and using ($\Xi$3), $D[\lambda,\lambda']=D^2\beta^2-2D\beta\Gamma^{-1}(\Xi_y-\Xi_{y'})+\Gamma^{-2}(\Xi_y-\Xi_{y'})^2=(\lambda-\lambda')^2$, all factors commuting (the passage from ($\Xi$3) and these commutation relations to (D3) is formalized as \LeanRef{Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.raising\_pair\_relation}).
+
+(E1), (E2), (E3) For $w\in\{y,y'\}$: by \cref{res:P8.S4.R12.L5}, $\mathsf m(w+1)=\mathsf l(\bar w)^*$; by \cref{res:P8.S4.R12.L4}, $\mathsf t_{22}(\bar w)^*=\mathsf t_{22}(w)$; and $\mathsf d(\bar w)^*=\mathsf d(w)$ since $\mathsf q$ and $\mathsf x_\pi$ have real coefficients. The points $\bar y,\bar y'$ are good. Applying the conjugate-linear anti-involution $*$ to (D1), (D2), (D3) for the pair $(\bar y,\bar y')$, whose difference $\bar D$ is conjugated back to $D$, gives (E1), (E2), (E3) (formalized as \LeanRef{Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.commutator\_t22\_m}, \LeanRef{Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.commutator\_d\_m}, \LeanRef{Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.raising\_relation\_self}).
+
+(D4) The relations (R2), (R6), (R7), $\nabla^*\beta=\beta\nabla^*+\mathsf T\mathsf T'\Gamma^{-2}$, $\nabla\beta^*=\beta^*\nabla-\mathsf T\mathsf T'\Gamma^{-2}$, $[\nabla,\Xi^\natural_y]=\beta\Xi^\natural_y$ and $[\nabla^*,\Xi_{y'}]=-\beta^*\Xi_{y'}$ give
+\[
+[\mu,\lambda']=\mathsf K\Gamma^{-2}+\bigl((y+\tfrac12)+(y'+\tfrac12)\bigr)\mathsf T\mathsf T'\Gamma^{-2}+\Gamma^{-2}[\Xi^\natural_y,\Xi_{y'}]
+\]
+(the cross terms between $\nabla,\nabla^*$ and $\Gamma^{-1}\Xi^\natural_y,\Gamma^{-1}\Xi_{y'}$ cancel; formalized as \LeanRef{Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.commutator\_identity\_four}). By ($\Xi$4) this is $\Gamma^{-2}\operatorname{diag}\bigl((y+y'+1+2\mathsf a)\mathsf T\mathsf T'+\Sigma_\pi\bigr)$, $\Sigma_\pi$ the sum over $l$ displayed in ($\Xi$4), and \cref{res:P8.S4.R12.L2}(c) (applicable since $y,y'$ are good) turns $D$ times it into $\operatorname{diag}(h_\pi(y')-h_\pi(y))\Gamma^{-2}$. Finally $\tau'\,D[\mu,\lambda']\,\tau=\Gamma\mathsf X(y')\operatorname{diag}(h(y')-h(y))\Gamma^{-2}\Gamma\mathsf X(y)=\operatorname{diag}\bigl(\mathsf x(y')\mathsf x(y)(h(y')-h(y))\bigr)=\operatorname{diag}\bigl(\mathsf q(y')\mathsf x(y)/\mathsf x(y'+1)-\mathsf q(y)\mathsf x(y')/\mathsf x(y+1)\bigr)$, which is $\mathsf d'\tau-\tau'\mathsf d$.
+\end{proof}
+
+% ----------------------------------------------------------------------
+\begin{lemma}[Polynomial extension]\label{res:P8.S4.R12.L8}\Origin{F}
+Let $B$ be a $\C$-algebra. Call $F\colon\C\to B$ \emph{polynomial} if there are $F_0,\dots,F_N\in B$ with $F(y)=\sum_{s=0}^NF_sy^s$ for all $y$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Sums and products of polynomial maps, constant maps, the maps $y\mapsto F(y+1)$ for polynomial $F$, and $y\mapsto p(y)\cdot1$ for $p\in\C[Y]$, are polynomial. The entries of $\mathsf Q$ are polynomial maps $\C\to\mathsf M$.
+\item If $F$ is polynomial and $F(y)=0$ for all $y$ outside a finite set, then $F=0$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.PC.IsPoly, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.PC.isPoly\_QQr, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.PC.IsPoly.eq\_zero, Formalism.FourierDecayAlt.P.MAx1.D7.IsPoly.ext}\par}
+\begin{proof}\sloppy
+(a) The scalar $y$ is central, so products of polynomial maps are polynomial; $\operatorname{diag}(\pi\mapsto p_\pi(y))=\sum_\pi p_\pi(y)\,\mathbf 1_\pi$ with the diagonal idempotents $\mathbf 1_\pi$; the entries of $\mathsf Q$ are sums of products of constants and of such diagonal matrices with $p_\pi\in\{\mathsf x_\pi,\mathsf x_{\pi,\widehat E},\mathsf w_\pi\}$ and of $\mathsf l_0,\mathsf m_0$, which are affine in $y$ (formalized as \LeanRef{Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.PC.isPoly\_QQr}). (b) For every $\C$-linear form $\phi$ on $B$, $\phi\circ F$ is a complex polynomial with infinitely many zeros, hence $0$; since $B$ is a vector space over $\C$, linear forms separate its points (extend a basis containing a given non-zero vector), so $F(y)=0$ for every $y$.
+\end{proof}
+
+% ----------------------------------------------------------------------
+\begin{lemma}[RTT relation of the transfer matrix]\label{res:P8.S4.R12.L9}\Origin{F}
+Let $\mathsf P$ be admissible and $R$ a differential datum. For all $y,y'\in\C$ and $p_1,s_1,p_2,s_2\in\{1,2\}$
+\begin{multline*}
+(y-y')\bigl(\mathsf Q_{p_1s_1}(y)\mathsf Q_{p_2s_2}(y')-\mathsf Q_{p_2s_2}(y')\mathsf Q_{p_1s_1}(y)\bigr)\\
+=\mathsf Q_{p_2s_1}(y)\mathsf Q_{p_1s_2}(y')-\mathsf Q_{p_2s_1}(y')\mathsf Q_{p_1s_2}(y).
+\end{multline*}
+Equivalently, with $\mathsf Q^{(1)}(y)=\mathsf Q(y)\otimes1$, $\mathsf Q^{(2)}(y)=1\otimes\mathsf Q(y)$ and the flip $\mathsf P_{12}$ of $\C^2\otimes\C^2$ (matrices over $\mathsf M$ indexed by $\{1,2\}^2$), for all $y,y'\in\C$
+\[
+\bigl((y'-y)1-\mathsf P_{12}\bigr)\mathsf Q^{(1)}(y')\mathsf Q^{(2)}(y)=\mathsf Q^{(2)}(y)\mathsf Q^{(1)}(y')\bigl((y'-y)1-\mathsf P_{12}\bigr).
+\]
+\end{lemma}
+{\raggedright\sloppy\Lean{Formalism.FourierDecayAlt.P.MAx1.qQRTT, Formalism.FourierDecayAlt.P.MAx1.qQRTTEntries, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.generic, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.entries\_of, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.PC.entries\_of\_generic, Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.PC.ofEntries}\par}
+\begin{proof}\sloppy
+Let first $y,y'$ be good with $y-y'\notin\{0,1,-1\}$. By \cref{res:P8.S4.R12.L5} (good points and their successors lie in $\mathcal O$), $\mathsf Q(y)=\begin{pmatrix}\mathsf d+\mu\tau \lambda&\mu\tau\\ \tau \lambda&\tau\end{pmatrix}$ in the letters of \cref{res:P8.S4.R12.L7}, and $\mathsf Q(y')$ is the same matrix in the primed letters. The hypotheses of \cref{res:P8.S4.R12.L6} with $D=y-y'$ are the relations of \cref{res:P8.S4.R12.L7} for the pair $(y,y')$ and, for those with the primes on the other side, the same relations for the pair $(y',y)$ multiplied by $-1$. So the identity holds at $(y,y')$. For fixed good $y'$, the difference of the two sides is a polynomial map of $y$ (\cref{res:P8.S4.R12.L8}(a)) vanishing outside the finite set of non-good points and $\{y',y'\pm1\}$, hence identically zero by \cref{res:P8.S4.R12.L8}(b); for fixed $y$ it is then a polynomial map of $y'$ vanishing at all good $y'$, hence zero. Finally, multiplying out, the entry $((p_1,p_2),(s_1,s_2))$ of the matrix identity for the pair $(y,y')$ is, after rearrangement, the entrywise identity for the pair $(y',y)$ (the two spectral parameters are exchanged); as both forms are asserted for all $y,y'$, they are equivalent (formalized as \LeanRef{Formalism.FourierDecayAlt.P.MAx1.ModelAlgebraRelations.PC.ofEntries}).
+\end{proof}
+
+% ----------------------------------------------------------------------
+\begin{lemma}[Quantum determinant]\label{res:P8.S4.R12.L10}\Origin{F}
+Let $\mathsf P$ be admissible and $R$ a differential datum. For all $y\in\C$
+\[
+\mathsf Q(y+1)^TJ\,\mathsf Q(y)=\mathsf q(y)J,\qquad \mathsf Q(y)J\,\mathsf Q(y+1)^T=\mathsf q(y)J .
+\]
+\end{lemma}
+{\raggedright\sloppy\Lean{Formalism.FourierDecayAlt.P.MAx1.qQDet, Formalism.FourierDecayAlt.P.MAx1.D7.qQDet\_of, Formalism.FourierDecayAlt.P.MAx1.D7.det8, Formalism.FourierDecayAlt.P.MAx1.D7.det\_eight\_at\_good\_point, Formalism.FourierDecayAlt.P.MAx1.D7.det\_abs, Formalism.FourierDecayAlt.P.MAx1.D7.isSymplectic\_of\_eight\_relations, Formalism.FourierDecayAlt.P.MAx1.D7.l\_mul\_t22\_shift, Formalism.FourierDecayAlt.P.MAx1.D7.modY1', Formalism.FourierDecayAlt.P.MAx1.D7.raising\_lowering\_commutator\_alt, Formalism.FourierDecayAlt.P.MAx1.D7.UmUl}\par}
+\begin{proof}\sloppy
+Write $\mathsf t_{ps}=\mathsf t_{ps}(y)$ and $\mathsf t^+_{ps}=\mathsf t_{ps}(y+1)$ for $p,s\in\{1,2\}$. Multiplying out, the two identities are equivalent to the eight relations
+\begin{gather*}
+\mathsf t^+_{11}\mathsf t_{21}-\mathsf t^+_{21}\mathsf t_{11}=0,\quad \mathsf t^+_{11}\mathsf t_{22}-\mathsf t^+_{21}\mathsf t_{12}=\mathsf q,\quad \mathsf t^+_{12}\mathsf t_{21}-\mathsf t^+_{22}\mathsf t_{11}=-\mathsf q,\\
+\mathsf t^+_{12}\mathsf t_{22}-\mathsf t^+_{22}\mathsf t_{12}=0,\quad \mathsf t_{11}\mathsf t^+_{12}-\mathsf t_{12}\mathsf t^+_{11}=0,\quad \mathsf t_{11}\mathsf t^+_{22}-\mathsf t_{12}\mathsf t^+_{21}=\mathsf q,\\
+\mathsf t_{21}\mathsf t^+_{12}-\mathsf t_{22}\mathsf t^+_{11}=-\mathsf q,\quad \mathsf t_{21}\mathsf t^+_{22}-\mathsf t_{22}\mathsf t^+_{21}=0,
+\end{gather*}
+$\mathsf q=\mathsf q(y)$ (formalized as \LeanRef{Formalism.FourierDecayAlt.P.MAx1.D7.isSymplectic\_of\_eight\_relations}). Each side of each relation is a polynomial map of $y$ (\cref{res:P8.S4.R12.L8}(a)), so by \cref{res:P8.S4.R12.L8}(b) it suffices to prove them for $y$ with $y,y+1,y+2\in\mathcal O$, which excludes finitely many points.
+
+For such $y$ put $\tau_s=\mathsf t_{22}(y+s)$, $\iota_s=\tau_s^{-1}=\Gamma^{-1}\mathsf X(y+s)^{-1}$ ($s=0,1,2$), $\lambda_s=\mathsf l(y+s)$, $\mu_s=\mathsf m(y+s)$, $\mathsf q_s=\mathsf q(y+s)$ ($s=0,1$). The $\tau_s$ and $\iota_s$ commute with each other (R1). By \cref{res:P8.S4.R12.L5}, $\mathsf t_{11}=\mathsf q_0\iota_1+\tau_0\mu_0\lambda_0$, $\mathsf t_{12}=\tau_0\mu_0$, $\mathsf t_{21}=\tau_0\lambda_0$, $\mathsf t_{22}=\tau_0$, and the same for $\mathsf t^+_{ps}$ with all indices raised by one. We need three relations.
+
+(Y1) $\lambda_0\tau_1=\tau_1\lambda_1$. By (R2), $\mathsf l_0(y)\Gamma=-\Gamma\nabla-\bar\zeta-(y+\frac12)\bar\zeta=\Gamma\mathsf l_0(y+1)$; by (R4), each term of $\Xi(y)$ satisfies $\operatorname{diag}((y+\varrho_l)^{-1})\mathsf S_l\mathsf X(y+1)=\operatorname{diag}\bigl(\mathsf x_{\pi,\hat l}(y+1)\bigr)\mathsf S_l=\mathsf X(y+1)\operatorname{diag}((y+1+\varrho_l)^{-1})\mathsf S_l$, so $\Xi(y)\mathsf X(y+1)=\mathsf X(y+1)\Xi(y+1)$; with (R1) this gives (Y1) (formalized as \LeanRef{Formalism.FourierDecayAlt.P.MAx1.D7.l\_mul\_t22\_shift}).
+
+(Y1$'$) $\mu_1\tau_0=\tau_0\mu_0$. This is \cref{res:P8.S4.R12.L5} ($\mathsf t_{22}(y)\mathsf m(y)=\mathsf m(y+1)\mathsf t_{22}(y)$).
+
+(Y3) $\mu_1\lambda_1-\lambda_1\mu_1=\mathsf q_0\iota_0\iota_1-\mathsf q_1\iota_1\iota_2$. Put $z=y+1$. By (R2) and (R6), $\mathsf m_0(z)$ commutes with $\Gamma^{-1}\Xi(z)$ and $\mathsf l_0(z)$ with $\Gamma^{-1}\Xi^\flat(z)$ (for instance $[\nabla^*,\Gamma^{-1}\mathsf S_l]=\zeta\Gamma^{-2}\mathsf S_l-\Gamma^{-1}\beta^*\mathsf S_l=0$), so
+\[
+[\mathsf m(z),\mathsf l(z)]=[\mathsf m_0(z),\mathsf l_0(z)]+\Gamma^{-2}[\Xi^\flat(z),\Xi(z)].
+\]
+As in (D4) of \cref{res:P8.S4.R12.L7}, $[\mathsf m_0(z),\mathsf l_0(z)]=\mathsf K\Gamma^{-2}+2z\,\mathsf T\mathsf T'\Gamma^{-2}$ (formalized as \LeanRef{Formalism.FourierDecayAlt.P.MAx1.D7.absC}), and as in ($\Xi$4), $[\Xi^\flat(z),\Xi(z)]=\operatorname{diag}\bigl(\sum_l\bigl(\frac{\mathsf N_l}{(z+\varrho_l)(z+\varrho_l+1)}-\frac{\mathsf N^\downarrow_l}{(z+\varrho_l)(z+\varrho_l-1)}\bigr)\bigr)$ (formalized as \LeanRef{Formalism.FourierDecayAlt.P.MAx1.D7.UmUl}). By \cref{res:P8.S4.R12.L2}(d) at $z$ (note $z-1,z,z+1\in\mathcal O$) the commutator $[\mathsf m(z),\mathsf l(z)]$ is $\Gamma^{-2}\operatorname{diag}(h_\pi(z-1)-h_\pi(z))$, which is $\mathsf q(z-1)\iota_0\iota_1-\mathsf q(z)\iota_1\iota_2$.
+
+Now the eight relations follow from $\tau_s\iota_s=\iota_s\tau_s=1$, (Y1), (Y1$'$), (Y3) and the commutation of the $\tau_s,\iota_s$. For instance, using (Y1$'$), (Y3) and $\tau_1\iota_0\iota_1=\iota_0$, $\tau_1\iota_1\iota_2=\iota_2$:
+\begin{align*}
+\mathsf t^+_{11}\mathsf t_{22}-\mathsf t^+_{21}\mathsf t_{12}&=(\mathsf q_1\iota_2+\tau_1\mu_1\lambda_1)\tau_0-\tau_1\lambda_1\tau_0\mu_0=\mathsf q_1\iota_2\tau_0+\tau_1(\mu_1\lambda_1-\lambda_1\mu_1)\tau_0\\
+&=\mathsf q_1\iota_2\tau_0+\mathsf q_0\iota_0\tau_0-\mathsf q_1\iota_2\tau_0=\mathsf q_0 .
+\end{align*}
+The other seven are obtained in the same way (formalized as \LeanRef{Formalism.FourierDecayAlt.P.MAx1.D7.det\_abs}).
+\end{proof}
+
+% ======================================================================
+\subsection{The start datum}
+
+\begin{theorem}[Capelli-type radial operators: transfer matrix, RTT relation, quantum determinant]\label{res:P8.S4.R12}\Origin{F}
+Let $\mathsf P=(\mathsf k,\mathsf r,\mathsf T,\mathsf T',\alpha,\alpha')$ be an admissible parameter (\cref{res:P8.S4.R12.D1}), let $R$ be a differential datum for $(\mathsf r,\mathsf T\mathsf T')$, and let $p\in\N$; use the notation of \cref{res:P8.S4.R12.D3}. Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Hermitian)} $\mathsf Q_p(y)^H=\mathsf Q_p(y)$ for every $y\in\R$.
+\item \textup{(RTT)} For all $y,y'\in\C$ (notation of \cref{res:P8.S4.R12.L9})
+\[
+\bigl((y'-y)1-\mathsf P_{12}\bigr)\mathsf Q_p^{(1)}(y')\mathsf Q_p^{(2)}(y)=\mathsf Q_p^{(2)}(y)\mathsf Q_p^{(1)}(y')\bigl((y'-y)1-\mathsf P_{12}\bigr).
+\]
+\item \textup{(Quantum determinant)} For all $y\in\C$, $\mathsf Q_p(y+1)^TJ\mathsf Q_p(y)=\mathsf q(y)J$ and $\mathsf Q_p(y)J\mathsf Q_p(y+1)^T=\mathsf q(y)J$; and $\mathsf q(y)\in\R$ for $y\in\R$.
+\item \textup{(Lower-left entries)} $(\mathsf Q_p(y))_{21}$ and $(\mathsf Q_p(y'))_{21}$ commute for all $y,y'\in\C$.
+\item \textup{(Coordinate)} For $y\in\mathcal O$, $\mathsf x_p(y)\mathsf x_p^{-1}(y)=\mathsf x_p^{-1}(y)\mathsf x_p(y)=1$. For all $y,y'\in\C$, $\mathsf x_p(y)$ commutes with $\mathsf x_p(y')$, with $\zeta^{\pm1},\bar\zeta^{\pm1},\Gamma^{\pm1}$ and with $\nabla$; $\mathsf x_p(y)^*=\mathsf x_p(y)$ for $y\in\R$; and $\mathsf e(y)$ commutes with $\zeta^{\pm1},\bar\zeta^{\pm1},\Gamma^{\pm1}$.
+\item \textup{(Frame relations)} For all $y\in\C$, $(\mathsf Q_p(y))_{22}=\Gamma\,\mathsf x_p(y)$, and for $y\in\mathcal O$
+\[
+(\mathsf Q_p(y))_{21}=\Gamma\,\mathsf x_p(y)\bigl(\mathsf l_0(y)+\bar\zeta\zeta^{-1}\Gamma^{-1}\mathsf e(y)\bigr).
+\]
+\end{enumerate}
+\end{theorem}
+{\raggedright\sloppy\Lean{Formalism.FourierDecayAlt.P.start\_admissible, Formalism.FourierDecayAlt.MA.StartOKD, Formalism.FourierDecayAlt.Fr.IsLevelStart, Formalism.FourierDecayAlt.Wd.IsStart, Formalism.FourierDecayAlt.W.IsRTT, Formalism.FourierDecayAlt.W.IsDet, Formalism.FourierDecayAlt.MA.IsModelLevel, Formalism.FourierDecayAlt.R.LevelData, Formalism.FourierDecayAlt.P.MAx1.startOK, Formalism.FourierDecayAlt.P.MAx1.startIsStart, Formalism.FourierDecayAlt.P.MAx1.startIsStartAssemble, Formalism.FourierDecayAlt.P.MAx1.WeylSymmetry.startOK\_of, Formalism.FourierDecayAlt.P.MAx1.WeylSymmetry.isStart\_smul, Formalism.FourierDecayAlt.P.MAx1.lower\_left\_commute, Formalism.FourierDecayAlt.P.MAx1.D7.lower\_left\_commute\_of\_laws, Formalism.FourierDecayAlt.Q.CapParam}\par}
+\begin{proof}\sloppy
+Since $\epsilon_p\in\{\pm1\}$ is real with $\epsilon_p^2=1$, the relations (a)--(c) for $\mathsf Q_p=\epsilon_p\mathsf Q$ are equivalent to the same relations for $\mathsf Q$ (in (b) both sides are multiplied by $\epsilon_p^2$, in (c) by $\epsilon_p^2$, in (a) $\bar\epsilon_p=\epsilon_p$; formalized as \LeanRef{Formalism.FourierDecayAlt.P.MAx1.WeylSymmetry.isStart\_smul}).
+
+(a) By \cref{res:P8.S4.R12.L4}, $\mathsf Q(y)^H=\mathsf Q(\bar y)=\mathsf Q(y)$ for real $y$.
+
+(b) This is the matrix form of \cref{res:P8.S4.R12.L9}.
+
+(c) The first part is \cref{res:P8.S4.R12.L10}; $\mathsf q$ has real coefficients.
+
+(d) Since $(\mathsf Q_p(y))_{21}=\epsilon_p\mathsf t_{21}(y)$, it suffices to treat $\mathsf t_{21}$. Taking the indices $(p_1,s_1,p_2,s_2)=(2,1,2,1)$ in \cref{res:P8.S4.R12.L9} gives $(y-y')[\mathsf t_{21}(y),\mathsf t_{21}(y')]=\mathsf t_{21}(y)\mathsf t_{21}(y')-\mathsf t_{21}(y')\mathsf t_{21}(y)$, so $(y-y'-1)[\mathsf t_{21}(y),\mathsf t_{21}(y')]=0$. For fixed $y'$ the commutator is a polynomial map of $y$ (\cref{res:P8.S4.R12.L8}(a)) vanishing for $y\ne y'+1$, hence identically zero by \cref{res:P8.S4.R12.L8}(b). The formalization verifies (d) directly from the relations of \cref{res:P8.S4.R12.L3}, by splitting $\mathsf t_{21}$ into $\Gamma\mathsf X\mathsf l_0$ and $\sum_l\mathsf S_l\mathsf X_{\hat l}$; the argument above is an equivalent shortcut.
+
+(e) $\mathsf x_p(y)$ and $\mathsf x_p^{-1}(y)$ are diagonal with entries $\epsilon_p\mathsf x_\pi(y)$ and its inverse, which is a genuine inverse for $y\in\mathcal O$. The commutations are (R1) ($\nabla$ is diagonal and its entries commute with scalars of $\mathcal B$), and $\mathsf x_p(y)^*=\operatorname{diag}(\overline{\epsilon_p\mathsf x_\pi(y)})=\mathsf x_p(y)$ for real $y$ by (R3). The element $\mathsf e(y)$ is a product of $\zeta$, $\bar\zeta^{-1}$ and of $\sum_l\operatorname{diag}(\cdot)\mathsf S_l$, each of which commutes with the scalar matrices $\zeta^{\pm1},\bar\zeta^{\pm1},\Gamma^{\pm1}$ by (R1).
+
+(f) $(\mathsf Q_p(y))_{22}=\epsilon_p\Gamma\mathsf X(y)=\Gamma\mathsf x_p(y)$. For $y\in\mathcal O$, $\bar\zeta\zeta^{-1}\Gamma^{-1}\mathsf e(y)=\Gamma^{-1}\Xi(y)$ by (R1), so the right side is $\epsilon_p\Gamma\mathsf X(y)\mathsf l(y)=\epsilon_p\mathsf t_{21}(y)$ by \cref{res:P8.S4.R12.L5}.
+\end{proof}
+
+\begin{remark}[The formal statement]
+The formalization states the theorem for every admissible parameter, every differential datum, every level $p\in\N$ and every \emph{level datum} $L$ over $\mathsf M$ which is the model level. A level datum is a family of elements of $\mathsf M$ subject to relation axioms: $\zeta^{\pm1},\bar\zeta^{\pm1},\Gamma^{\pm1},\nabla,\nabla^*$, a number (here $\mathsf T\mathsf T'$), the multiplication pairs $[\hat c_i\mid\hat{\bar c}_i]$, $[\hat{\bar c}_i\mid\hat c_i]$ and their inverses, and the Euler pairs $[\vartheta_{c_i}\mid-\vartheta_{\bar c_i}]$, $[\vartheta_{\bar c_i}\mid-\vartheta_{c_i}]$ ($1\le i\le\mathsf r$); the model level is the one whose members are these elements of $\mathsf M$ (\cref{res:P8.S4.R12.D3}). The conclusion is that the start datum of level $p$ is a \emph{level start} for $L$. The members of $L$ which enter this conclusion are $\zeta^{\pm1},\bar\zeta^{\pm1},\Gamma^{\pm1},\nabla$ and the element $-\nabla-(y+\frac12)\bar\zeta\Gamma^{-1}=\mathsf l_0(y)$, and the conclusion consists of (a)--(c) (with the RTT relation in the matrix form (b) and the two identities (c)) and of (d), (e), (f). Hence the theorem implies the formal statement for every model level; since a model level exists (this is formalized as well), the two statements are equivalent. The relations (b) and (c) are those of the Yangian $Y(\mathfrak{gl}_2)$ and of its quantum determinant in the RTT presentation (Molev, \emph{Yangians and classical Lie algebras}, Amer.\ Math.\ Soc.\ 2007, Chapter~1). We know no reference for the specific matrix $\mathsf Q$. The same statement for the concrete model in which $R$ is a ring of Hahn series in the coordinates is formalized separately, by the same route.
+\end{remark}
+{\raggedright\sloppy\Lean{Formalism.FourierDecayAlt.R.LevelData, Formalism.FourierDecayAlt.MA.IsModelLevel, Formalism.FourierDecayAlt.Fr.IsLevelStart, Formalism.FourierDecayAlt.Wd.IsStart, Formalism.FourierDecayAlt.P.MAx1.levelExists, Formalism.FourierDecayAlt.P.transfer\_rtt\_entries, Formalism.FourierDecayAlt.P.Mx6.entries\_of}\par}

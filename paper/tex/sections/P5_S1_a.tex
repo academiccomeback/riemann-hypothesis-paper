@@ -1,0 +1,645 @@
+% P5_S1_a.tex -- Part V, Section 1 (chunk 1 of 2): CM periods: the Chowla--Selberg formula in the form used.
+% Body only (no \documentclass, no \begin{document}).
+% Units P5.S1.R01 to P5.S1.R16 of blueprint/results_part5.jsonl, in file order.
+
+\section{CM periods: the Chowla--Selberg formula in the form used}
+
+This section establishes the Chowla--Selberg formula for an imaginary quadratic field and deduces the formula for the mean log-area of the Galois conjugates of a unit-discriminant complex-multiplication lattice. First (\cref{res:P5.S1.R01}--\cref{res:P5.S1.R05}), the factorisation $\zeta_\Kd=\zeta\cdot L(\cdot,\chi)$ and the expansion of $\zeta_\Kd$ into real Eisenstein series are combined with Kronecker's first limit formula to compute $\frac1h\sum_C\ell(L_C)$ for ideal-class lattices. Next (\cref{res:P5.S1.R06}--\cref{res:P5.S1.R13}), we introduce the curve-ideal lattices $\Lambda_{\mathfrak{c},\delta}$ attached to a point, define their Galois conjugates $\Lambda^\rho$ through the Weierstrass uniformisation dictionary, construct integral unit-discriminant Weierstrass models over a number field for all ideal classes using integrality of singular moduli, attach principally polarised elliptic curves over the ring of integers with compatible Lie bases, and prove descent and integrality of isogeny multipliers. Finally (\cref{res:P5.S1.R14}--\cref{res:P5.S1.R16}), a double-counting argument over ideal classes and Galois embeddings identifies the Galois-conjugate mean with the class-group mean, yielding the closed formula for $\frac{1}{[M:\Q]}\sum_{\rho:M\to\C}\log(\operatorname{area}(\Lambda^\rho)/\pi)$. These results feed into the Arakelov degree of the period lines in the second half of this section and into the kernel and height bounds of Parts~VI, VII, IX, XIII, and~XIV.
+
+\medskip\noindent\emph{Conventions.} Throughout this section, $\mathbb{H}=\{\tau\in\C:\im\tau>0\}$ denotes the upper half-plane; for $\tau\in\mathbb{H}$ with $q_\tau=e^{2\pi i\tau}$, we write $\eta(\tau)=e^{\pi i\tau/12}\prod_{l=1}^{\infty}(1-q_\tau^l)$ for the Dedekind eta function and set $\Delta_{\mathrm{mod}}(\tau)=(2\pi)^{12}\eta(\tau)^{24}$ for the modular discriminant. Unless stated otherwise, a \emph{lattice} $L\subset\C$ means a full discrete $\Z$-submodule $L=\Z\omega_1+\Z\omega_2$ with $\omega_1,\omega_2\in\C$ linearly independent over~$\R$; two lattices $L,L'\subset\C$ are \emph{homothetic} if $L'=cL$ for some $c\in\C^\times$. For a Weierstrass equation $W=(a_1,a_2,a_3,a_4,a_6)$ over a commutative ring~$R$, namely
+\[
+Y^2 Z+a_1 XYZ+a_3 YZ^2 = X^3+a_2 X^2 Z+a_4 XZ^2+a_6 Z^3,
+\]
+we use the standard invariants $b_2=a_1^2+4a_2$, $b_4=2a_4+a_1a_3$, $b_6=a_3^2+4a_6$, $b_8=a_1^2a_6+4a_2a_6-a_1a_3a_4+a_2a_3^2-a_4^2$, $c_4=b_2^2-24b_4$, $c_6=-b_2^3+36b_2b_4-216b_6$, discriminant $\Delta(W)=-b_2^2b_8-8b_4^3-27b_6^2+9b_2b_4b_6$, and (when $\Delta(W)\in R^\times$) $j$-invariant $j(W)=c_4(W)^3\Delta(W)^{-1}$; they satisfy $c_4^3-c_6^2=1728\Delta$. Whenever $\Delta(W)\in R^\times$ we speak of~$W$ as an \emph{elliptic Weierstrass curve} over~$R$. For a nonzero fractional ideal~$\mathfrak{a}$ of the ring of integers~$\cO_K$ of a number field~$K$, $\mathrm{N}\mathfrak{a}$ denotes its absolute norm, extended multiplicatively from integral ideals.
+
+\subsection*{\emph{Kronecker's limit formula and Chowla--Selberg}}
+
+%---------------------------------------------------------------------
+\begin{definition}[Kronecker character, class points, and lattice log-period]\label{res:P5.S1.R01}\Origin{F}
+Let $\Kd$ be an imaginary quadratic field ($[\Kd:\Q]=2$ with $\operatorname{disc}\Kd=-d$ for an integer $d\ge 1$).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item A Dirichlet character $\chi$ modulo~$d$ is a \emph{Kronecker character} for~$-d$ if $\chi(N_0)=\bigl(\tfrac{-d}{N_0}\bigr)$ (the Jacobi symbol) for every odd positive integer $N_0\in\N$.
+\item Let $\sigma:\Kd\to\C$ be a field embedding and $C\in\mathrm{Cl}(\cO_\Kd)$ an ideal class. A point $\tau\in\mathbb{H}$ is a \emph{class point} for~$(\sigma,C)$ if there exist an invertible fractional ideal $\mathfrak{a}$ of~$\cO_\Kd$ in the class~$C$ and $\omega\in\C$ such that
+\[
+\sigma(\mathfrak{a}) = \omega(\Z\tau+\Z).
+\]
+\textup{(}Necessarily $\omega\ne 0$ because $\mathfrak{a}\ne 0$.\textup{)}
+\item For a lattice $L=\Z\omega_1+\Z\omega_2\subset\C$ ($\omega_1,\omega_2\in\C$ linearly independent over~$\R$) with covolume $\covol(L)=\abs{\im(\omega_1\overline{\omega_2})}>0$, Eisenstein sums $G_{2l}(L)=\sum_{w\in L\setminus\{0\}} w^{-2l}$ ($l\ge 2$), $g_2(L)=60G_4(L)$, and $g_3(L)=140G_6(L)$, the \emph{lattice log-period} of~$L$ is
+\[
+\ell(L) = \log\frac{\covol(L)}{\pi}+\frac{1}{6}\log\abs{g_2(L)^3-27g_3(L)^2}.
+\]
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}IsKroneckerChar, GlobalTheory.\allowbreak{}IsIdealClassPoint, GlobalTheory.\allowbreak{}latticeLogPeriod, GlobalTheory.\allowbreak{}exists\_\allowbreak{}isIdealClassPoint, GlobalTheory.\allowbreak{}exists\_\allowbreak{}lattice\_\allowbreak{}eq\_\allowbreak{}mul\_\allowbreak{}tau}\par}
+
+\begin{remark}[Existence of class points]\label{res:P5.S1.R01.rem}
+If $L=\Z\omega_1+\Z\omega_2\subset\C$ is any lattice with $\omega_1,\omega_2$ linearly independent over~$\R$, then $\omega_2\ne 0$ and $\im(\omega_1/\omega_2)\ne 0$. Setting $\omega=\omega_2$ and taking $\tau=\omega_1/\omega_2$ if $\im(\omega_1/\omega_2)>0$ and $\tau=-\omega_1/\omega_2$ if $\im(\omega_1/\omega_2)<0$ gives $\omega\ne 0$, $\tau\in\mathbb{H}$, and $L=\omega(\Z\tau+\Z)$. In particular, for any imaginary quadratic field~$\Kd$ ($\operatorname{disc}\Kd=-d<0$), embedding $\sigma:\Kd\to\C$, and ideal class $C\in\mathrm{Cl}(\cO_\Kd)$, $\sigma$ is non-real (as $\Kd$ has negative discriminant and hence admits no real embedding); choosing a representative fractional ideal $\mathfrak{a}\in C$ and a $\Z$-basis $(v_1,v_2)$ of~$\mathfrak{a}$ yields a lattice $L=\sigma(\mathfrak{a})=\Z\sigma(v_1)+\Z\sigma(v_2)$ (with $\sigma(v_1),\sigma(v_2)$ $\R$-linearly independent), and hence a class point $\tau\in\mathbb{H}$ for~$(\sigma,C)$ exists. Furthermore $g_2(L)^3-27g_3(L)^2\ne 0$ for every lattice~$L$ (see \cref{res:P5.S1.R08}~(i)), so $\ell(L)$ is finite.
+\end{remark}
+
+%---------------------------------------------------------------------
+\begin{proposition}[$\zeta_\Kd=\zeta\cdot L(\cdot,\chi)$]\label{res:P5.S1.R02}\Origin{F}
+Let $\Kd$ be a quadratic number field with $\operatorname{disc}\Kd=-d$ for an integer $d\ge 1$, and let $\chi$ be a Kronecker character modulo~$d$ \textup{(\cref{res:P5.S1.R01})}.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item For every integer $N\ge 1$, the number $r_\Kd(N)=\#\{I\subseteq\cO_\Kd:\mathrm{N}I=N\}$ of integral ideals of norm~$N$ satisfies
+\[
+r_\Kd(N) = \sum_{e\mid N}\chi(e).
+\]
+\item For every $s\in\C$ with $\re s>1$,
+\[
+\zeta_\Kd(s) = \zeta(s)\,L(s,\chi).
+\]
+\end{enumerate}
+\end{proposition}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}dedekindZeta\_\allowbreak{}eq\_\allowbreak{}mul\_\allowbreak{}LFunction, GlobalTheory.\allowbreak{}QuadraticZeta.\allowbreak{}idealCount\_\allowbreak{}eq\_\allowbreak{}sum, GlobalTheory.\allowbreak{}QuadraticZeta.\allowbreak{}idealCount\_\allowbreak{}prime\_\allowbreak{}mul, GlobalTheory.\allowbreak{}QuadraticZeta.\allowbreak{}roots\_\allowbreak{}cases, GlobalTheory.\allowbreak{}QuadraticZeta.\allowbreak{}eq\_\allowbreak{}ker\_\allowbreak{}or}\par}
+
+\begin{proof}
+Since $\operatorname{disc}\Kd=-d<0$ and every discriminant of a quadratic field is congruent to $0$ or $1$ modulo~$4$, we have $d\equiv 0$ or $3\pmod 4$ (so $d\not\equiv 1\pmod 4$). We first show that for every prime~$p$, $\chi(p)$ agrees with the Kronecker symbol $\kappa_p:=\bigl(\tfrac{-d}{p}\bigr)_{\mathrm{Kr}}$ at~$p$ (where $\kappa_p=\bigl(\tfrac{-d}{p}\bigr)$ for odd~$p$, while $\kappa_2=0$ if $2\mid d$ and $\kappa_2=(-1)^{(d^2-1)/8}$ if $2\nmid d$). For odd primes $p$, this holds by definition of a Kronecker character. For $p=2$, if $d$ is even then $2\mid d$, so $\chi(2)=0=\kappa_2$; if $d$ is odd then $d\equiv 3\pmod 4$, $d+2$ is odd, and periodicity and properties of the Jacobi symbol give
+\[
+\begin{aligned}
+\chi(2) = \chi(d+2) &= \Bigl(\frac{-d}{d+2}\Bigr) = \Bigl(\frac{2}{d+2}\Bigr) \\
+&= (-1)^{((d+2)^2-1)/8} = (-1)^{(d^2-1)/8} = \kappa_2,
+\end{aligned}
+\]
+since $(d+2)^2-1=d^2-1+4(d+1)\equiv d^2-1\pmod{16}$ when $d\equiv 3\pmod 4$.
+
+Next choose an integral basis $(e_0,e_1)$ of $\cO_\Kd$ with $e_0=1$: starting from any $\Z$-basis $(v_0,v_1)$ of $\cO_\Kd$ and writing $1=x_0v_0+y_0v_1$, primitivity of~$1$ forces $\gcd(x_0,y_0)=1$, so choosing $\alpha_0,\beta_0\in\Z$ with $\alpha_0 x_0+\beta_0 y_0=1$ gives a change of basis of determinant~$1$ sending $v_0,v_1$ to $e_0=1$ and $e_1=-\beta_0 v_0+\alpha_0 v_1$. Writing $e_1^2=T_0 e_1-N_0$ with $T_0,N_0\in\Z$, computing the discriminant of the basis $(1,e_1)$ gives $-d=\operatorname{disc}\Kd=T_0^2-4N_0$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}QuadraticZeta.\allowbreak{}discr\_\allowbreak{}eq}). For every prime~$p$, checking modulo~$8$ for $p=2$ and completing the square $(2\beta-T_0)^2\equiv T_0^2-4N_0\pmod p$ for odd~$p$ gives the trichotomy:
+\begin{itemize}[leftmargin=2em]
+\item either $\kappa_p=-1$ and $\beta^2\ne T_0\beta-N_0$ for all $\beta\in\F_p$;
+\item or $\kappa_p=0$ and there is a unique root $\beta=\beta'\in\F_p$ of $\beta^2=T_0\beta-N_0$;
+\item or $\kappa_p=1$ and there are distinct $\beta,\beta'\in\F_p$ with $\beta+\beta'=T_0$ and $\beta\beta'=N_0$.
+\end{itemize}
+Whenever $\beta\in\F_p$ solves $\beta^2=T_0\beta-N_0$, the $\Z$-linear map $1\mapsto 1$, $e_1\mapsto\beta$ is a surjective ring homomorphism $\varphi_\beta:\cO_\Kd\to\F_p$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}QuadraticZeta.\allowbreak{}exists\_\allowbreak{}ringHom}, surjectivity being immediate from $\varphi_\beta(1)=1$), whose kernel is a maximal ideal of norm $\#\F_p=p$. Moreover, if $\mathfrak{P}\subset\cO_\Kd$ is any maximal ideal lying over~$p$ (so $\mathfrak{P}\cap\Z=p\Z$) and $\varphi,\varphi':\cO_\Kd\to\F_p$ satisfy $\varphi(e_1)+\varphi'(e_1)=T_0$ and $\varphi(e_1)\varphi'(e_1)=N_0$, choose integer lifts $c_0,c_0'\in\Z$ of $\varphi(e_1),\varphi'(e_1)\in\F_p$; then $c_0+c_0'-T_0$ and $c_0c_0'-N_0$ are divisible by~$p$, so
+\[
+(e_1-c_0)(e_1-c_0') = (T_0-c_0-c_0')e_1 + (c_0c_0'-N_0) \in p\cO_\Kd \subseteq \mathfrak{P}.
+\]
+Since $\mathfrak{P}$ is prime, $e_1-c_0\in\mathfrak{P}$ or $e_1-c_0'\in\mathfrak{P}$. If $e_1-c_0\in\mathfrak{P}$, then any $x_0+y_0e_1\in\ker\varphi$ ($x_0,y_0\in\Z$) satisfies $p\mid(x_0+y_0c_0)$ and hence $x_0+y_0e_1=(x_0+y_0c_0)+y_0(e_1-c_0)\in\mathfrak{P}$, so $\ker\varphi\subseteq\mathfrak{P}$ and maximality of $\ker\varphi$ forces $\mathfrak{P}=\ker\varphi$; similarly $e_1-c_0'\in\mathfrak{P}$ forces $\mathfrak{P}=\ker\varphi'$.
+
+Now let $N\ge 1$ and $p$ be prime. Every integral ideal $I$ of norm $pN$ has $p\mid\mathrm{N}I$, so by unique factorisation in the Dedekind domain $\cO_\Kd$ and multiplicativity of norms, $I$ is divisible by some maximal ideal $\mathfrak{P}$ over~$p$; moreover, divisibility by a nonzero ideal~$J$ puts ideals $I$ of norm~$pN$ divisible by~$J$ in bijection with ideals of norm~$pN/\mathrm{N}J$ (empty if $\mathrm{N}J\nmid pN$). Counting by the three cases of the trichotomy:
+\begin{itemize}[leftmargin=2em]
+\item if $\kappa_p=-1$, then every maximal ideal $\mathfrak{P}$ over~$p$ equals $p\cO_\Kd$: indeed, for any $x_0+y_0e_1\in\mathfrak{P}$ ($x_0,y_0\in\Z$), we have $(x_0+y_0e_1)(x_0+y_0(T_0-e_1))=x_0^2+T_0x_0y_0+N_0y_0^2\in\mathfrak{P}\cap\Z=p\Z$, so $p\mid y_0$ (otherwise $\beta=-x_0/y_0\in\F_p$ would solve $\beta^2=T_0\beta-N_0$) and hence $p\mid x_0$, giving $\mathfrak{P}\subseteq p\cO_\Kd\subseteq\mathfrak{P}$; since $\mathrm{N}(p\cO_\Kd)=\abs{\mathrm{N}_{\Kd/\Q}(p)}=p^2$, this gives $r_\Kd(pN)=\mathbf{1}_{p\mid N}\,r_\Kd(N/p)$;
+\item if $\kappa_p=0$, every maximal ideal over~$p$ equals $\ker\varphi_\beta$ of norm~$p$, so $r_\Kd(pN)=r_\Kd(N)$;
+\item if $\kappa_p=1$, every ideal of norm~$pN$ is divisible by $\ker\varphi_\beta$ or $\ker\varphi_{\beta'}$, which are distinct maximal ideals of norm~$p$ (lifting $\beta$ to $c_0\in\Z$ gives $e_1-c_0\in\ker\varphi_\beta\setminus\ker\varphi_{\beta'}$ since $\beta\ne\beta'$), hence coprime with product of norm~$p^2$; inclusion--exclusion therefore gives $r_\Kd(pN)=2r_\Kd(N)-\mathbf{1}_{p\mid N}\,r_\Kd(N/p)$.
+\end{itemize}
+In all three cases, since $\chi(p)=\kappa_p$,
+\[
+r_\Kd(pN) = \bigl(1+\chi(p)\bigr)\,r_\Kd(N) - \chi(p)\,\mathbf{1}_{p\mid N}\,r_\Kd(N/p).
+\]
+On the other hand, writing $g(N)=\sum_{e\mid N}\chi(e)$, multiplicativity of $\chi$ gives $g(1)=1=r_\Kd(1)$ and, splitting the divisors $e\mid pN$ according to $p$-adic valuation, $g(pN)=(1+\chi(p))g(N)-\chi(p)\mathbf{1}_{p\mid N}g(N/p)$. Strong induction on~$N\ge 1$ yields $r_\Kd(N)=\sum_{e\mid N}\chi(e)$ for all $N\ge 1$, proving~(i).
+
+For~(ii), when $\re s>1$ both Dirichlet series $\zeta(s)=\sum_{N=1}^\infty N^{-s}$ and $L(s,\chi)=\sum_{N=1}^\infty \chi(N)N^{-s}$ converge absolutely. Multiplying them by Dirichlet convolution gives
+\[
+\zeta(s)\,L(s,\chi) = \sum_{N=1}^{\infty}\Bigl(\sum_{e\mid N}\chi(e)\Bigr)N^{-s} = \sum_{N=1}^{\infty}r_\Kd(N)N^{-s} = \zeta_\Kd(s). \qedhere
+\]
+\end{proof}
+
+%---------------------------------------------------------------------
+\begin{lemma}[Dedekind zeta as a sum of real Eisenstein series]\label{res:P5.S1.R03}\Origin{F}
+Let $\Kd$ be an imaginary quadratic field with $\operatorname{disc}\Kd=-d$ for an integer $d>4$, let $\sigma:\Kd\to\C$ be a field embedding, and for each ideal class $C\in\mathrm{Cl}(\cO_\Kd)$ let $\tau_C\in\mathbb{H}$ be a class point for~$(\sigma,C)$ \textup{(\cref{res:P5.S1.R01})}. Then for every real $s>1$,
+\begin{gather*}
+\zeta_\Kd(s) = \frac{1}{2}\Bigl(\frac{2}{\sqrt{d}}\Bigr)^{\!s}\sum_{C\in\mathrm{Cl}(\cO_\Kd)} E(\tau_C,s), \\
+E(\tau,s) = \sum_{(n_1,n_2)\in\Z^2\setminus\{(0,0)\}}\frac{(\im\tau)^s}{\abs{n_1\tau+n_2}^{2s}}.
+\end{gather*}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}dedekindZeta\_\allowbreak{}eq\_\allowbreak{}sum\_\allowbreak{}realEisenstein, GlobalTheory.\allowbreak{}QuadraticZeta.\allowbreak{}hasSum\_\allowbreak{}ideal\_\allowbreak{}of\_\allowbreak{}image, GlobalTheory.\allowbreak{}QuadraticZeta.\allowbreak{}absNorm\_\allowbreak{}eq\_\allowbreak{}of\_\allowbreak{}image}\par}
+
+\begin{proof}
+Let $(1,e_1)$ be an integral basis of $\cO_\Kd$ with $e_1^2=T_0 e_1-N_0$ ($T_0,N_0\in\Z$) and $T_0^2-4N_0=-d$, as in the proof of \cref{res:P5.S1.R02}. Taking real and imaginary parts of $\sigma(e_1)^2=T_0\sigma(e_1)-N_0$ gives $\im\sigma(e_1)\ne 0$, $2\re\sigma(e_1)=T_0$, and $4(\im\sigma(e_1))^2=d$. Consequently, for any $y=x_0+y_0e_1\in\Kd$ ($x_0,y_0\in\Q$),
+\[
+\mathrm{N}_{\Kd/\Q}(y) = \Bigl(x_0+\frac{T_0}{2}y_0\Bigr)^2+\frac{d}{4}y_0^2 = \abs{\sigma(y)}^2.
+\]
+If $\epsilon_0\in\cO_\Kd^\times$ is written $\epsilon_0=x_0+y_0e_1$ with $x_0,y_0\in\Z$, then $1=\abs{\mathrm{N}_{\Kd/\Q}(\epsilon_0)}$ gives $(2x_0+T_0y_0)^2+d\,y_0^2=4$; since $d>4$, we must have $y_0=0$ and hence $x_0=\pm 1$, so $\cO_\Kd^\times=\{\pm 1\}$.
+
+For any invertible fractional ideal $\mathfrak{a}$ of~$\cO_\Kd$ with $\sigma(\mathfrak{a})=\omega(\Z\tau+\Z)$ ($\omega\in\C^\times$, $\tau\in\mathbb{H}$), injectivity of~$\sigma$ yields a unique $\Z$-basis $(v_0,v_1)$ of~$\mathfrak{a}$ with $\sigma(v_0)=\omega\tau$ and $\sigma(v_1)=\omega$. Since $\sigma(v_1)\overline{\sigma(v_0)}=\abs{\omega}^2\overline{\tau}$, its imaginary part has absolute value $\abs{\omega}^2\im\tau$, while $\abs{\im(\sigma(1)\overline{\sigma(e_1)})}=\abs{\im\sigma(e_1)}=\sqrt{d}/2$. Expressing $\abs{\im(\sigma(v_1)\overline{\sigma(v_0)})}$ via the $\Q$-change-of-basis determinant between $(1,e_1)$ and $(v_0,v_1)$ (whose absolute value equals $\mathrm{N}\mathfrak{a}$: writing $\mathfrak{a}=m_0^{-1}I_0$ with $m_0\in\Z_{\ge 1}$ and integral $I_0\subseteq\cO_\Kd$, we have $[\cO_\Kd:I_0]=\mathrm{N}I_0$ and scaling by $m_0^{-1}$ divides the determinant by $m_0^2=\mathrm{N}(m_0\cO_\Kd)$) shows
+\[
+\mathrm{N}\mathfrak{a}\,\frac{\sqrt{d}}{2} = \abs{\im(\sigma(v_1)\overline{\sigma(v_0)})} = \abs{\omega}^2\im\tau,
+\]
+so $\mathrm{N}\mathfrak{a}=2\abs{\omega}^2\im(\tau)/\sqrt{d}$.
+
+Fix an ideal class $C\in\mathrm{Cl}(\cO_\Kd)$, and choose $\mathfrak{a}_C\in C$ and $\omega_C\in\C^\times$ such that $\sigma(\mathfrak{a}_C)=\omega_C(\Z\tau_C+\Z)$. Every $y\in\mathfrak{a}_C\setminus\{0\}$ determines a nonzero integral ideal $I=y\mathfrak{a}_C^{-1}\subseteq\cO_\Kd$ such that $I\mathfrak{a}_C=(y)$ is principal (so $[I]=C^{-1}$ in $\mathrm{Cl}(\cO_\Kd)$), with norm $\mathrm{N}I = \abs{\sigma(y)}^2/\mathrm{N}\mathfrak{a}_C$. Conversely, every nonzero integral ideal $I\subseteq\cO_\Kd$ with $[I]=C^{-1}$ has $I\mathfrak{a}_C=(y)$ principal with $y\in I\mathfrak{a}_C\subseteq\mathfrak{a}_C\setminus\{0\}$; because $\cO_\Kd^\times=\{\pm 1\}$, the elements of $\mathfrak{a}_C\setminus\{0\}$ generating a given such~$I$ are precisely $\{y,-y\}$ (distinct since $y\ne 0$). Writing $\sigma(y)=\omega_C(n_1\tau_C+n_2)$ as $(n_1,n_2)$ ranges over $\Z^2\setminus\{(0,0)\}$ and substituting $\mathrm{N}\mathfrak{a}_C=2\abs{\omega_C}^2\im(\tau_C)/\sqrt{d}$, we obtain for every real $s>1$ (since $\abs{n_1\tau_C+n_2}\ge c(\tau_C)\max(\abs{n_1},\abs{n_2})$ for a constant $c(\tau_C)>0$, so $E(\tau_C,s)$ converges absolutely for $s>1$)
+\[
+\begin{aligned}
+2\sum_{\substack{0\ne I\subseteq\cO_\Kd \\ [I]=C^{-1}}} (\mathrm{N}I)^{-s}
+&= \sum_{(n_1,n_2)\in\Z^2\setminus\{(0,0)\}}\Bigl(\frac{\abs{\omega_C}^2\abs{n_1\tau_C+n_2}^2}{2\abs{\omega_C}^2\im(\tau_C)/\sqrt{d}}\Bigr)^{\!-s} \\
+&= \Bigl(\frac{2}{\sqrt{d}}\Bigr)^{\!s} E(\tau_C,s).
+\end{aligned}
+\]
+Summing over $C\in\mathrm{Cl}(\cO_\Kd)$ partitions all nonzero integral ideals $I\subseteq\cO_\Kd$ according to $[I]^{-1}=C$, so dividing by~$2$ gives $\zeta_\Kd(s)=\sum_{0\ne I\subseteq\cO_\Kd}(\mathrm{N}I)^{-s}=\frac{1}{2}(2/\sqrt{d})^s\sum_{C}E(\tau_C,s)$.
+\end{proof}
+
+%---------------------------------------------------------------------
+\begin{proposition}[Kronecker's first limit formula]\label{res:P5.S1.R04}\Origin{C}
+For every $\tau\in\mathbb{H}$ with $y=\im\tau>0$,
+\[
+\lim_{s\to 1^+}\Bigl(E(\tau,s)-\frac{\pi}{s-1}\Bigr) = 2\pi(\gamma-\log 2)-\pi\log y-2\pi\log\abs{\eta(\tau)}^2,
+\]
+where $\gamma$ is Euler's constant and $E(\tau,s)=\sum_{(n_1,n_2)\in\Z^2\setminus\{(0,0)\}} y^s\abs{n_1\tau+n_2}^{-2s}$.
+\end{proposition}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}tendsto\_\allowbreak{}realEisenstein\_\allowbreak{}sub\_\allowbreak{}pole, GlobalTheory.\allowbreak{}KroneckerLimit.\allowbreak{}rowSum\_\allowbreak{}bound, GlobalTheory.\allowbreak{}KroneckerLimit.\allowbreak{}rowSum\_\allowbreak{}one, GlobalTheory.\allowbreak{}WpFam.\allowbreak{}hasSum\_\allowbreak{}lambert, GlobalTheory.\allowbreak{}KroneckerLimit.\allowbreak{}tendsto\_\allowbreak{}zeta\_\allowbreak{}two\_\allowbreak{}mul\_\allowbreak{}sub\_\allowbreak{}one, GlobalTheory.\allowbreak{}KroneckerLimit.\allowbreak{}tendsto\_\allowbreak{}integral\_\allowbreak{}part, GlobalTheory.\allowbreak{}KroneckerLimit.\allowbreak{}tendsto\_\allowbreak{}zero\_\allowbreak{}row, GlobalTheory.\allowbreak{}KroneckerLimit.\allowbreak{}tendsto\_\allowbreak{}tsum\_\allowbreak{}rowError, GlobalTheory.\allowbreak{}KroneckerLimit.\allowbreak{}tsum\_\allowbreak{}rowError\_\allowbreak{}one, GlobalTheory.\allowbreak{}KroneckerLimit.\allowbreak{}hasSum\_\allowbreak{}rows}\par}
+
+\begin{proof}
+This is Kronecker's first limit formula (\cref{res:A.8.1}~(i); Lang, \emph{Elliptic Functions}, Chapter~20, \S4, Theorem~1; Siegel, \emph{Advanced Analytic Number Theory}, Chapter~1, \S1): since $\abs{\eta(\tau)}^2=e^{-\pi y/6}\prod_{l=1}^\infty\abs{1-q_\tau^l}^2$, splitting $\log(\sqrt{y}\abs{\eta(\tau)}^2)$ gives
+\[
+-2\pi\log\bigl(\sqrt{y}\,\abs{\eta(\tau)}^2\bigr) = -\pi\log y - 2\pi\log\abs{\eta(\tau)}^2,
+\]
+matching Lang's constant term $2\pi(\gamma-\log 2-\log(\sqrt{y}\,\abs{\eta(\tau)}^2))$.
+\end{proof}
+
+\begin{remark}\label{res:P5.S1.R04.rem}
+The formalization establishes \cref{res:P5.S1.R04} by an elementary real-variable argument without functional equations: splitting $E(\tau,s)$ into the $n_1=0$ row and the symmetric pairs $\pm n_1\ge 1$, comparing each row $n_1\ge 1$ with the Euler beta integral $\int_\R\bigl((n_1\re\tau+v)^2+(n_1 y)^2\bigr)^{-s}\,dv=\mathrm{B}(s-\tfrac12,\tfrac12)(n_1 y)^{1-2s}$, passing to the limit $s\to 1^+$ by dominated convergence on the remainder series, and evaluating the $s=1$ series via partial fractions and the Lambert expansion of $\log\abs{\eta(\tau)}^2$.
+\end{remark}
+
+%---------------------------------------------------------------------
+\begin{lemma}[Class number formula and Chowla--Selberg]\label{res:P5.S1.R05}\Origin{R}
+Let $\Kd$ be an imaginary quadratic field with $\operatorname{disc}\Kd=-d$ for an integer $d>4$, let $h=\#\mathrm{Cl}(\cO_\Kd)$ be its class number, let $\chi$ be a Kronecker character modulo~$d$, and let $\sigma:\Kd\to\C$ be a field embedding.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $L(1,\chi)=\dfrac{\pi h}{\sqrt{d}}$ (in particular $L(1,\chi)\ne 0$).
+\item For any choice of class points $\tau_C\in\mathbb{H}$ for~$(\sigma,C)$ ($C\in\mathrm{Cl}(\cO_\Kd)$),
+\[
+\frac{1}{h}\sum_{C\in\mathrm{Cl}(\cO_\Kd)}\log\bigl(4\pi\im(\tau_C)\,\abs{\eta(\tau_C)}^4\bigr) = \gamma+\log\frac{2\pi}{\sqrt{d}}-\frac{L'}{L}(1,\chi).
+\]
+\item For any choice of invertible fractional ideals $\mathfrak{a}_C\in C$ and lattices $L_C=\sigma(\mathfrak{a}_C)$ ($C\in\mathrm{Cl}(\cO_\Kd)$),
+\[
+\frac{1}{h}\sum_{C\in\mathrm{Cl}(\cO_\Kd)}\ell(L_C) = \gamma+\log\frac{2\pi}{\sqrt{d}}-\frac{L'}{L}(1,\chi),
+\]
+and
+\begin{multline*}
+\frac{1}{h}\sum_{C\in\mathrm{Cl}(\cO_\Kd)}\log\bigl((\mathrm{N}\mathfrak{a}_C)^6\abs{g_2(L_C)^3-27g_3(L_C)^2}\bigr) \\
+= 12\log(2\pi)-6\log d+6\gamma-6\,\frac{L'}{L}(1,\chi).
+\end{multline*}
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}LFunction\_\allowbreak{}one\_\allowbreak{}and\_\allowbreak{}mean\_\allowbreak{}log\_\allowbreak{}eta, GlobalTheory.\allowbreak{}chowla\_\allowbreak{}selberg\_\allowbreak{}eta, GlobalTheory.\allowbreak{}chowla\_\allowbreak{}selberg\_\allowbreak{}lattice, GlobalTheory.\allowbreak{}chowla\_\allowbreak{}selberg\_\allowbreak{}discriminant, GlobalTheory.\allowbreak{}QuadraticZeta.\allowbreak{}compare\_\allowbreak{}expansions, GlobalTheory.\allowbreak{}latticeLogPeriod\_\allowbreak{}eq}\par}
+
+\begin{proof}
+This is the classical class number formula of Dirichlet together with the Chowla--Selberg formula (\cref{res:A.8.1}~(ii); Lerch, \emph{Sur quelques formules relatives au nombre des classes}, Bull.\ Sci.\ Math.\ (2) 21 (1897), 290--304; Chowla and Selberg, \emph{On Epstein's zeta-function}, J.\ reine angew.\ Math.\ 227 (1967), 86--110), derived from \cref{res:P5.S1.R02}, \cref{res:P5.S1.R03}, and \cref{res:P5.S1.R04} by comparing Laurent expansions at $s=1$ as follows.
+
+First, $\chi$ is non-principal: noting $-d\equiv 1$ or $0\pmod 4$ with $d\ge 5$, taking $4d-1\equiv -1\pmod d$ (an odd positive integer) gives
+\[
+\begin{aligned}
+\chi(-1) = \chi(4d-1) &= \Bigl(\frac{-d}{4d-1}\Bigr) = \Bigl(\frac{4}{4d-1}\Bigr)\Bigl(\frac{-d}{4d-1}\Bigr) \\
+&= \Bigl(\frac{-4d}{4d-1}\Bigr) = \Bigl(\frac{-1}{4d-1}\Bigr) = -1,
+\end{aligned}
+\]
+since $4d-1\equiv 3\pmod 4$; hence $\chi\ne 1$, so $L(s,\chi)$ is holomorphic at $s=1$. Put $c_d=2/\sqrt{d}>0$ and $A(s)=\sum_{C\in\mathrm{Cl}(\cO_\Kd)}E(\tau_C,s)$ for real $s>1$. By \cref{res:P5.S1.R02} and \cref{res:P5.S1.R03},
+\[
+\zeta(s)\,L(s,\chi) = \frac{c_d^s}{2}\,A(s) \qquad(s>1).
+\]
+By \cref{res:P5.S1.R04} summed over the $h$ classes $C$, as $s\to 1^+$ we have
+\[
+A(s)-\frac{h\pi}{s-1} \longrightarrow C_0 := 2\pi h(\gamma-\log 2)-\pi\sum_{C\in\mathrm{Cl}(\cO_\Kd)}\log\bigl(\im(\tau_C)\,\abs{\eta(\tau_C)}^4\bigr).
+\]
+Since $\zeta(s)-\frac{1}{s-1}\to\gamma$ as $s\to 1^+$ and $L(s,\chi)$ is differentiable at~$s=1$, multiplying $\zeta(s)L(s,\chi)=\frac{c_d^s}{2}A(s)$ by $(s-1)$ and letting $s\to 1^+$ gives $L(1,\chi)=\frac{c_d}{2}h\pi=\frac{\pi h}{\sqrt{d}}$, which is~(i). Subtracting $\frac{L(1,\chi)}{s-1}=\frac{c_d}{2}\frac{h\pi}{s-1}$ from both sides gives
+\begin{multline*}
+\Bigl(\zeta(s)-\frac{1}{s-1}\Bigr)L(s,\chi)+\frac{L(s,\chi)-L(1,\chi)}{s-1} \\
+= \frac{c_d^s}{2}\Bigl(A(s)-\frac{h\pi}{s-1}\Bigr)+h\pi\,\frac{c_d^s/2-c_d/2}{s-1};
+\end{multline*}
+letting $s\to 1^+$ and using $\frac{d}{ds}(c_d^s/2)\big|_{s=1}=\frac{c_d}{2}\log c_d$ yields
+\[
+\gamma L(1,\chi)+L'(1,\chi) = \frac{c_d}{2}\bigl(C_0+h\pi\log c_d\bigr).
+\]
+Dividing by $L(1,\chi)=\frac{\pi h}{\sqrt{d}}=\frac{c_d}{2}h\pi$ gives
+\[
+\gamma+\frac{L'}{L}(1,\chi) = 2(\gamma-\log 2)-\frac{1}{h}\sum_{C}\log\bigl(\im(\tau_C)\,\abs{\eta(\tau_C)}^4\bigr)+\log\frac{2}{\sqrt{d}},
+\]
+so $\frac{1}{h}\sum_C\log\bigl(\im(\tau_C)\abs{\eta(\tau_C)}^4\bigr)=\gamma-\log(2\sqrt{d})-\frac{L'}{L}(1,\chi)$. Adding $\log(4\pi)$ to both sides and using $\log(4\pi)-\log(2\sqrt{d})=\log(2\pi/\sqrt{d})$ proves~(ii).
+
+For~(iii), let $L_C=\sigma(\mathfrak{a}_C)$ with $\mathfrak{a}_C\in C$. By \cref{res:P5.S1.R01.rem}, for each~$C$ there exist $\omega_C\in\C^\times$ and a class point $\tau_C\in\mathbb{H}$ for~$(\sigma,C)$ with $L_C=\omega_C(\Z\tau_C+\Z)$. Then $\covol(L_C)=\abs{\omega_C}^2\im(\tau_C)$, and by the classical modular expression for the discriminant of $\Z\tau_C+\Z$ (with $\Delta_{\mathrm{mod}}(\tau_C)=(2\pi)^{12}\eta(\tau_C)^{24}$) and homogeneity of degree~$-12$, we have
+\[
+g_2(L_C)^3-27g_3(L_C)^2 = \omega_C^{-12}\Delta_{\mathrm{mod}}(\tau_C) = \Bigl(\frac{2\pi}{\omega_C}\Bigr)^{\!12}\eta(\tau_C)^{24}\ne 0.
+\]
+Taking $\log\abs{g_2(L_C)^3-27g_3(L_C)^2}$ cancels $\abs{\omega_C}$ inside $\ell(L_C)$:
+\[
+\begin{aligned}
+\ell(L_C) &= \log\frac{\abs{\omega_C}^2\im(\tau_C)}{\pi}+\frac{1}{6}\bigl(12\log(2\pi)-12\log\abs{\omega_C}+24\log\abs{\eta(\tau_C)}\bigr) \\
+&= \log\bigl(4\pi\im(\tau_C)\,\abs{\eta(\tau_C)}^4\bigr).
+\end{aligned}
+\]
+Averaging over $C$ and applying~(ii) yields the first identity of~(iii). Finally, as shown in the proof of \cref{res:P5.S1.R03}, $\mathrm{N}\mathfrak{a}_C=2\abs{\omega_C}^2\im(\tau_C)/\sqrt{d}=2\covol(L_C)/\sqrt{d}$, so
+\[
+\log\bigl((\mathrm{N}\mathfrak{a}_C)^6\abs{g_2(L_C)^3-27g_3(L_C)^2}\bigr) = 6\log\frac{2\pi}{\sqrt{d}}+6\,\ell(L_C).
+\]
+Averaging over $C$ and substituting the first identity gives $6\log(2\pi/\sqrt{d})+6\bigl(\gamma+\log(2\pi/\sqrt{d})-\frac{L'}{L}(1,\chi)\bigr)=12\log(2\pi)-6\log d+6\gamma-6\frac{L'}{L}(1,\chi)$.
+\end{proof}
+
+\subsection*{\emph{CM lattices, singular moduli, and unit-discriminant models}}
+
+%---------------------------------------------------------------------
+\begin{definition}[Lattice invariants and the lattice $\Lambda_{\mathfrak{c},\delta}$]\label{res:P5.S1.R06}\Origin{F}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item For an arbitrary additive subgroup $\Lambda\subseteq\C$, put $G_{2l}(\Lambda)=\sum_{w\in\Lambda\setminus\{0\}} w^{-2l}$ ($l\in\N$, with the convention that a non-summable series has value~$0$),
+\[
+g_2(\Lambda) = 60\,G_4(\Lambda),\qquad g_3(\Lambda) = 140\,G_6(\Lambda),\qquad \Delta(\Lambda) = g_2(\Lambda)^3-27\,g_3(\Lambda)^2,
+\]
+and $\operatorname{area}(\Lambda)=\inf\bigl\{\abs{\im(\overline{w_1}\,w_2)}:w_1,w_2\in\Lambda,\ \abs{\im(\overline{w_1}\,w_2)}>0\bigr\}$ (with $\inf\emptyset=0$).
+\item Let $\mathsf P$ be a point \textup{(\cref{res:P3.S4.R02})} with host field $E$, quadratic subfield $\Kd=\Q(\sqrt{-d})\subset E$ ($d$ a prime with $d\equiv 7\pmod{16}$), and distinguished embedding $\phi_0:E\to\C$. An ideal $\mathfrak{c}\subseteq\cO_\Kd$ is a \emph{curve ideal} if $\mathfrak{c}\ne(0)$ and $\gcd(\mathrm{N}\mathfrak{c},2d)=1$. For any ideal $\mathfrak{c}\subseteq\cO_\Kd$ and any $\delta\in\C$, set
+\[
+\Lambda_{\mathfrak{c},\delta} = \delta\,\phi_0(\mathfrak{c}) = \{\delta\,\phi_0(c):c\in\mathfrak{c}\}\subseteq\C.
+\]
+\textup{(}When $\mathfrak{c}$ is a curve ideal and $\delta^{12}=\Delta(\phi_0(\mathfrak{c}))$, $\delta$ is called a \emph{twelfth root} for~$\mathfrak{c}$ and the formalization refers to the pair $(\mathfrak{c},\delta)$ as satisfying the curve-lattice condition.\textup{)}
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}TaylorLogMetric.\allowbreak{}eisG, Formalism.\allowbreak{}MainNotions.\allowbreak{}TaylorLogMetric.\allowbreak{}g2, Formalism.\allowbreak{}MainNotions.\allowbreak{}TaylorLogMetric.\allowbreak{}g3, Formalism.\allowbreak{}MainNotions.\allowbreak{}TaylorLogMetric.\allowbreak{}discr, Formalism.\allowbreak{}MainNotions.\allowbreak{}TaylorLogMetric.\allowbreak{}area, Formalism.\allowbreak{}MainNotions.\allowbreak{}TaylorLogMetric.\allowbreak{}lamOf, Formalism.\allowbreak{}MainNotions.\allowbreak{}TaylorLogMetric.\allowbreak{}IsCurveIdeal}\par}
+
+%---------------------------------------------------------------------
+\begin{lemma}[Properties of $\Lambda_{\mathfrak{c},\delta}$]\label{res:P5.S1.R07}\Origin{F}
+Let $\mathsf P$ be a point \textup{(\cref{res:P3.S4.R02})} with host field~$E$, $\Kd=\Q(\sqrt{-d})\subset E$, and distinguished embedding $\phi_0:E\to\C$. Let $\mathfrak{c}\subseteq\cO_\Kd$ be a curve ideal \textup{(\cref{res:P5.S1.R06})} and let $\delta\in\C$ satisfy $\delta^{12}=\Delta(\phi_0(\mathfrak{c}))$. Then $\Lambda=\Lambda_{\mathfrak{c},\delta}$ satisfies:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $\Lambda$ is a full $\Z$-lattice in~$\C$: there exist $\R$-linearly independent $w_1,w_2\in\C$ such that $\Lambda=\Z w_1+\Z w_2$;
+\item $\delta\ne 0$;
+\item $\Delta(\Lambda)=1$;
+\item $\operatorname{area}(\Lambda)=\abs{\delta}^2\,\mathrm{N}\mathfrak{c}\,\dfrac{\sqrt{d}}{2}$ \textup{(}in particular $\operatorname{area}(\Lambda)>0$\textup{)};
+\item $\phi_0(\cO_\Kd)\,\Lambda\subseteq\Lambda$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}CurveLattice.\allowbreak{}lattice\_\allowbreak{}of\_\allowbreak{}curve}\par}
+
+\begin{proof}
+By the host axioms of~$\mathsf P$ (\cref{res:P2.S1.R05}, \cref{res:P2.S1.R07}, \cref{res:P3.S4.R02}), $d$ is a prime with $d\equiv 7\pmod{16}$, so $d\ge 7>4$ is squarefree with $d\equiv 3\pmod 4$, $[\Kd:\Q]=2$, $\operatorname{disc}\Kd=-d$, and the restriction $\sigma=\phi_0|_\Kd:\Kd\to\C$ is non-real. Applying \cref{res:P5.S1.R01.rem} and \cref{res:P5.S1.R03} to the nonzero integral ideal $\mathfrak{c}\subseteq\cO_\Kd$ produces $\omega\in\C^\times$ and $\tau\in\mathbb{H}$ such that $\phi_0(\mathfrak{c})=\omega(\Z\tau+\Z)$ and $\mathrm{N}\mathfrak{c}=2\abs{\omega}^2\im(\tau)/\sqrt{d}$. Since $\omega\ne 0$ and $\Delta_{\mathrm{mod}}(\tau)=(2\pi)^{12}\eta(\tau)^{24}\ne 0$ for $\tau\in\mathbb{H}$, we have
+\[
+\Delta(\phi_0(\mathfrak{c})) = \omega^{-12}\Delta_{\mathrm{mod}}(\tau) = \Bigl(\frac{2\pi}{\omega}\Bigr)^{\!12}\eta(\tau)^{24}\ne 0.
+\]
+As $\delta^{12}=\Delta(\phi_0(\mathfrak{c}))$, it follows that $\delta\ne 0$, proving~(ii).
+
+Because $\delta\omega\ne 0$ and $\tau\in\mathbb{H}$, the elements $w_1=\delta\omega\tau$ and $w_2=\delta\omega$ are $\R$-linearly independent in~$\C$ and generate $\Lambda=\delta\,\phi_0(\mathfrak{c})=(\delta\omega)(\Z\tau+\Z)$, proving~(i). By homogeneity of degree~$-12$,
+\[
+\Delta(\Lambda) = (\delta\omega)^{-12}\Delta_{\mathrm{mod}}(\tau) = \delta^{-12}\Delta(\phi_0(\mathfrak{c})) = 1,
+\]
+proving~(iii). Moreover, every $w_1',w_2'\in\Lambda$ have the form $\delta\omega(n_1\tau+n_2)$ and $\delta\omega(n_1'\tau+n_2')$ with $n_1,n_2,n_1',n_2'\in\Z$, so
+\[
+\abs{\im(\overline{w_1'}\,w_2')} = \abs{\delta\omega}^2\im(\tau)\,\abs{n_1n_2'-n_2n_1'}.
+\]
+The positive infimum is attained at $\abs{n_1n_2'-n_2n_1'}=1$, giving $\operatorname{area}(\Lambda)=\abs{\delta}^2\abs{\omega}^2\im(\tau)=\abs{\delta}^2\,\mathrm{N}\mathfrak{c}\,\sqrt{d}/2$, which is~(iv). Finally, if $\alpha\in\cO_\Kd$ and $w=\delta\phi_0(c)\in\Lambda$ with $c\in\mathfrak{c}$, then $\phi_0(\alpha)w=\delta\phi_0(\alpha c)\in\Lambda$ because $\alpha c\in\mathfrak{c}$, proving~(v).
+\end{proof}
+
+%---------------------------------------------------------------------
+\begin{lemma}[Lattices and their invariants]\label{res:P5.S1.R08}\Origin{F}
+Let $L=\Z\omega_1+\Z\omega_2\subset\C$ be a lattice \textup{(}$\omega_1,\omega_2\in\C$ linearly independent over~$\R$\textup{)} with invariants $g_2(L)$, $g_3(L)$, $\Delta(L)$, and $\operatorname{area}(L)$ as in \cref{res:P5.S1.R06}, and write $j(L)=1728\,g_2(L)^3/\Delta(L)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item One has $\Delta(L)\ne 0$, $\operatorname{area}(L)=\abs{\im(\omega_1\overline{\omega_2})}>0$, and for every $z\in\C\setminus L$ the Weierstrass series
+\[
+\wp_L(z) = z^{-2}+\sum_{w\in L\setminus\{0\}}\bigl((z-w)^{-2}-w^{-2}\bigr),\qquad \wp'_L(z) = -2\sum_{w\in L}(z-w)^{-3}
+\]
+converge absolutely to the Weierstrass $\wp$-function and its derivative for~$L$. Moreover, $L$ is uniquely determined among all additive subgroups $\Lambda'\subseteq\C$ by $(g_2(L),g_3(L))$: if $\Lambda'\subseteq\C$ satisfies $g_2(\Lambda')=g_2(L)$ and $g_3(\Lambda')=g_3(L)$, then $\Lambda'=L$.
+\item For every $(A_0,B_0)\in\C^2$ with $A_0^3-27B_0^2\ne 0$, there exists a lattice $L'\subset\C$ with $g_2(L')=A_0$ and $g_3(L')=B_0$.
+\item Two lattices $L,L'\subset\C$ have $j(L)=j(L')$ if and only if they are homothetic \textup{(}$L'=cL$ for some $c\in\C^\times$\textup{)}.
+\item The quantity $\operatorname{area}(L)^6\abs{\Delta(L)}$ is a homothety invariant: for every $c\in\C^\times$,
+\[
+\operatorname{area}(cL)^6\abs{\Delta(cL)} = \operatorname{area}(L)^6\abs{\Delta(L)}.
+\]
+\end{enumerate}
+Consequently, for any subgroup $\Lambda\subseteq\C$ with $\Delta(\Lambda)\ne 0$, any subfield $M\subseteq\C$ containing $g_2(\Lambda)$ and $g_3(\Lambda)$, and any field embedding $\rho:M\to\C$, there exists a unique additive subgroup (in fact, lattice) $\Lambda^\rho\subset\C$ such that $g_2(\Lambda^\rho)=\rho(g_2(\Lambda))$ and $g_3(\Lambda^\rho)=\rho(g_3(\Lambda))$; furthermore $\operatorname{area}(\Lambda^\rho)>0$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}latticeInvariants\_\allowbreak{}periodPair\_\allowbreak{}dictionary, GlobalTheory.\allowbreak{}exists\_\allowbreak{}isHomothetic\_\allowbreak{}of\_\allowbreak{}j\_\allowbreak{}eq, GlobalTheory.\allowbreak{}IsHomothetic.\allowbreak{}latticeNormDisc\_\allowbreak{}eq, Formalism.\allowbreak{}MainNotions.\allowbreak{}TaylorLogMetric.\allowbreak{}lamConj, GlobalTheory.\allowbreak{}Glob.\allowbreak{}area\_\allowbreak{}lamConj\_\allowbreak{}pos}\par}
+
+\begin{proof}
+\emph{(i).} Writing $L=\omega(\Z\tau+\Z)$ with $\omega\in\C^\times$ and $\tau\in\mathbb{H}$ (\cref{res:P5.S1.R01.rem}), $\Delta(L)=\omega^{-12}\Delta_{\mathrm{mod}}(\tau)=(2\pi/\omega)^{12}\eta(\tau)^{24}\ne 0$ (also \cref{res:A.8.9}~(c)). Every pair of elements of $L$ is $(n_1\omega_1+n_2\omega_2,p_1\omega_1+p_2\omega_2)$ ($n_1,n_2,p_1,p_2\in\Z$), whose $\im(\overline{w_1}w_2)$ equals $(n_2p_1-n_1p_2)\im(\omega_1\overline{\omega_2})$, so
+\[
+\operatorname{area}(L) = \abs{\im(\omega_1\overline{\omega_2})} > 0
+\]
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}LatticeInvariants.\allowbreak{}area\_\allowbreak{}eq}). For $z\in\C\setminus L$, the terms $(z-w)^{-2}-w^{-2}=O(\abs{w}^{-3})$ and $(z-w)^{-3}=O(\abs{w}^{-3})$ give absolute convergence on compact subsets of $\C\setminus L$, so the series define the Weierstrass $\wp$-function $\wp_L$ and its derivative $\wp'_L$, satisfying $\wp'_L{}^2=4\wp_L^3-g_2(L)\wp_L-g_3(L)$ and $\wp''_L=6\wp_L^2-\tfrac{1}{2}g_2(L)$ (\cref{res:A.8.9}~(a),~(c)).
+
+For uniqueness, suppose first that $L'\subset\C$ is another lattice with $g_2(L)=g_2(L')$ and $g_3(L)=g_3(L')$. Put $z_0=\omega_1/2\notin L$. Since $\wp_{L'}:\C\setminus L'\to\C$ is a non-constant elliptic function, it is surjective (if $\wp_{L'}$ omitted $c_1\in\C$, then $(\wp_{L'}-c_1)^{-1}$ would be a holomorphic elliptic function, hence constant by \cref{res:A.8.9}~(f), contradiction). Pick $w_1\in\C\setminus L'$ with $\wp_{L'}(w_1)=\wp_L(z_0)$; then $\wp'_{L'}(w_1)^2=4\wp_{L'}(w_1)^3-g_2(L')\wp_{L'}(w_1)-g_3(L')=\wp'_L(z_0)^2$, so $\wp'_{L'}(w_1)=\pm\wp'_L(z_0)$. Since $\wp_{L'}$ is even and $\wp'_{L'}$ is odd, choosing $w_0\in\{w_1,-w_1\}\subset\C\setminus L'$ gives $w_0=z_0+c_0\notin L'$ with $\wp_{L'}(w_0)=\wp_L(z_0)$ and $\wp'_{L'}(w_0)=\wp'_L(z_0)$. Both $z\mapsto\wp_L(z)$ and $z\mapsto\wp_{L'}(z+c_0)$ solve the holomorphic ODE $F''=6F^2-\tfrac{1}{2}g_2(L)$ with the same initial values $(F(z_0),F'(z_0))$, so all Taylor coefficients at $z_0$ agree recursively; hence the two functions agree near $z_0$ and therefore on $\C\setminus(L\cup(L'-c_0))$ (which is open and connected since $L\cup(L'-c_0)$ is discrete and countable) by analytic continuation. Comparing poles gives $L\subseteq L'-c_0$ (if $l\in L$ had $l+c_0\notin L'$, then $\wp_{L'}(z+c_0)$ would stay bounded as $z\to l$ while $\abs{\wp_L(z)}\to\infty$); since $0\in L$, we have $c_0\in L'$, so $L\subseteq L'$, and reversing roles yields $L'=L$. Now let $\Lambda'\subseteq\C$ be an arbitrary additive subgroup with $g_2(\Lambda')=g_2(L)$ and $g_3(\Lambda')=g_3(L)$. Then $\Delta(\Lambda')=\Delta(L)\ne 0$, so $\Lambda'\ne\{0\}$ and either $G_4(\Lambda')\ne 0$ or $G_6(\Lambda')\ne 0$; either condition forces $\sum_{w\in\Lambda'\setminus\{0\}}w^{-2l}$ ($l=2$ or $3$) to converge, hence only finitely many elements of $\Lambda'$ lie in the open unit disc, so $\Lambda'$ is discrete in~$\C$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}LatticeInvariants.\allowbreak{}discrete\_\allowbreak{}of\_\allowbreak{}eisG\_\allowbreak{}ne\_\allowbreak{}zero}). A discrete additive subgroup of~$\C$ cannot have $\Z$-rank $\le 1$, for if $\Lambda'=\Z w_0$ ($w_0\ne 0$) then $G_4(\Lambda')=2\zeta(4)w_0^{-4}=\tfrac{\pi^4}{45}w_0^{-4}$ and $G_6(\Lambda')=2\zeta(6)w_0^{-6}=\tfrac{2\pi^6}{945}w_0^{-6}$, which yields $g_2(\Lambda')=\tfrac{4\pi^4}{3}w_0^{-4}$, $g_3(\Lambda')=\tfrac{8\pi^6}{27}w_0^{-6}$, and hence $\Delta(\Lambda')=0$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}LatticeInvariants.\allowbreak{}discr\_\allowbreak{}of\_\allowbreak{}cyclic}), contradicting $\Delta(\Lambda')\ne 0$. Thus $\Lambda'$ has $\Z$-rank~$2$ spanning $\C$ over~$\R$, so $\Lambda'$ is a lattice and therefore $\Lambda'=L$.
+
+\emph{(ii).} Let $E_4$ be the weight-$4$ normalised Eisenstein series (constant term~$1$, so $12\,g_2(\Z\tau+\Z)=(2\pi)^4 E_4(\tau)$) and set $\Delta_0(\tau):=\eta(\tau)^{24}=(2\pi)^{-12}\Delta_{\mathrm{mod}}(\tau)$ for the weight-$12$ normalised cusp form (holomorphic and nowhere vanishing on~$\mathbb{H}$, with $\Delta_0(\tau)\to 0$ as $\im\tau\to\infty$). Then the modular $j$-function $j_{\mathrm{mod}}(\tau):=E_4(\tau)^3/\Delta_0(\tau)$ equals $j(\Z\tau+\Z)=1728\,g_2(\Z\tau+\Z)^3/\Delta_{\mathrm{mod}}(\tau)$. We verify surjectivity of $j_{\mathrm{mod}}$ on~$\mathbb{H}$: if $c\in\C$ were omitted by $j_{\mathrm{mod}}$, then $h_0(\tau):=1/(E_4(\tau)^3-c\,\Delta_0(\tau))$ would be holomorphic on~$\mathbb{H}$ of weight~$-12$ for $\mathrm{SL}_2(\Z)$ tending to~$1$ as $\im\tau\to\infty$. The product $F:=\Delta_0 h_0$ would then be holomorphic on~$\mathbb{H}$, $\mathrm{SL}_2(\Z)$-invariant, nowhere vanishing, and tend to~$0$ as $\im\tau\to\infty$. Choosing $Y_0>1$ so that $\abs{F(\tau)}<\abs{F(i)}$ whenever $\im\tau>Y_0$, the supremum of $\abs{F}$ on the closed fundamental domain $\{\tau\in\mathbb{H}:\abs{\tau}\ge 1,\ \abs{\re\tau}\le\tfrac12\}$ is attained on the compact subset $\{\im\tau\le Y_0\}$, hence gives a global maximum of $\abs{F}$ on~$\mathbb{H}$ by $\mathrm{SL}_2(\Z)$-invariance. By the maximum modulus principle, $F$ is constant and therefore identically~$0$, contradicting $F(i)\ne 0$. Given $(A_0,B_0)$ with $A_0^3-27B_0^2\ne 0$, choose $\tau\in\mathbb{H}$ with $j_{\mathrm{mod}}(\tau)=1728 A_0^3/(A_0^3-27B_0^2)$, and set $L_0=\Z\tau+\Z$. Then $j(L_0)=j_{\mathrm{mod}}(\tau)=1728 A_0^3/(A_0^3-27B_0^2)$, so $A_0^3\Delta(L_0)=g_2(L_0)^3(A_0^3-27B_0^2)$. Solving this relation over~$\C$ produces $\lambda\in\C^\times$ with $A_0=\lambda^2 g_2(L_0)$ and $B_0=\lambda^3 g_3(L_0)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}exists\_\allowbreak{}scale\_\allowbreak{}of\_\allowbreak{}j\_\allowbreak{}eq}). Picking $c\in\C^\times$ with $c^{-2}=\lambda$ gives $g_2(cL_0)=c^{-4}g_2(L_0)=A_0$ and $g_3(cL_0)=c^{-6}g_3(L_0)=B_0$.
+
+\emph{(iii).} If $L'=cL$ ($c\in\C^\times$), then $g_2(L')=c^{-4}g_2(L)$ and $g_3(L')=c^{-6}g_3(L)$, so $\Delta(L')=c^{-12}\Delta(L)$ and $j(L')=j(L)$. Conversely, if $j(L)=j(L')$, then $g_2(L)^3\Delta(L')=g_2(L')^3\Delta(L)$; by \LeanRef{GlobalTheory.\allowbreak{}exists\_\allowbreak{}scale\_\allowbreak{}of\_\allowbreak{}j\_\allowbreak{}eq}, there exists $\lambda\in\C^\times$ with $g_2(L')=\lambda^2 g_2(L)$ and $g_3(L')=\lambda^3 g_3(L)$, and choosing $c\in\C^\times$ with $c^{-2}=\lambda$ makes $cL$ and $L'$ have the same $(g_2,g_3)$, whence $L'=cL$ by~(i).
+
+\emph{(iv).} For $c\in\C^\times$, $\operatorname{area}(cL)=\abs{c}^2\operatorname{area}(L)$ and $\Delta(cL)=c^{-12}\Delta(L)$, so $\operatorname{area}(cL)^6\abs{\Delta(cL)}=\abs{c}^{12}\operatorname{area}(L)^6\abs{c}^{-12}\abs{\Delta(L)}=\operatorname{area}(L)^6\abs{\Delta(L)}$.
+
+Finally, if $\Delta(\Lambda)\ne 0$ and $g_2(\Lambda),g_3(\Lambda)\in M$, then $\rho(g_2(\Lambda))^3-27\rho(g_3(\Lambda))^2=\rho(\Delta(\Lambda))\ne 0$ because $\rho$ is a field homomorphism. Applying~(ii) and~(i) gives a lattice $\Lambda^\rho\subset\C$, unique among all additive subgroups of~$\C$, with $g_2(\Lambda^\rho)=\rho(g_2(\Lambda))$ and $g_3(\Lambda^\rho)=\rho(g_3(\Lambda))$, and $\operatorname{area}(\Lambda^\rho)>0$ by~(i).
+\end{proof}
+
+%---------------------------------------------------------------------
+\begin{lemma}[Lattices with complex multiplication by $\cO_\Kd$]\label{res:P5.S1.R09}\Origin{F}
+Let $\Kd$ be a quadratic number field ($[\Kd:\Q]=2$) and let $\sigma:\Kd\to\C$ be a non-real embedding.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item If $L\subset\C$ is a lattice such that $\sigma(\cO_\Kd)L\subseteq L$, then there exist a nonzero ideal $\mathfrak{a}\subseteq\cO_\Kd$ and $c\in\C^\times$ such that $L=c\,\sigma(\mathfrak{a})$.
+\item Let $L,L'\subset\C$ be lattices with $\sigma(\cO_\Kd)L\subseteq L$, let $\mathfrak{b}\subseteq\cO_\Kd$ be a nonzero ideal, and let $\beta\in\C^\times$ satisfy
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $\beta\,\sigma(\xi)\,z\in L'$ for every $\xi\in\Kd$ with $\xi\mathfrak{b}\subseteq\cO_\Kd$ and every $z\in L$, and
+\item $\beta^{-1}\sigma(y)\,z'\in L$ for every $y\in\mathfrak{b}$ and every $z'\in L'$.
+\end{enumerate}
+Then $L'=\{z'\in\C:\beta^{-1}\sigma(y)z'\in L\ \text{for all }y\in\mathfrak{b}\}=\beta\,\sigma(\mathfrak{b}^{-1})L$, where $\sigma(\mathfrak{b}^{-1})L$ denotes the additive subgroup of~$\C$ generated by the products $\sigma(\xi)z$ with $\xi\in\Kd$, $\xi\mathfrak{b}\subseteq\cO_\Kd$, and $z\in L$; moreover
+\[
+\operatorname{area}(L')\,\mathrm{N}\mathfrak{b} = \abs{\beta}^2\operatorname{area}(L).
+\]
+\item Moreover, in the setting of~\textup{(ii)}, if $L=c\,\sigma(\mathfrak{a})$ and $P=\sigma(\mathfrak{d})$ for nonzero ideals $\mathfrak{a},\mathfrak{d}\subseteq\cO_\Kd$ satisfying $[\mathfrak{d}][\mathfrak{b}]=[\mathfrak{a}]$ in $\mathrm{Cl}(\cO_\Kd)$, then $L'$ is homothetic to~$P$.
+\item Every field embedding $\Kd\to\C$ equals either $\sigma$ or $\overline{\sigma}$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}lattice\_\allowbreak{}cm\_\allowbreak{}eq\_\allowbreak{}ideal\_\allowbreak{}and\_\allowbreak{}covolume, GlobalTheory.\allowbreak{}exists\_\allowbreak{}isHomothetic\_\allowbreak{}of\_\allowbreak{}mk0\_\allowbreak{}eq, GlobalTheory.\allowbreak{}embedding\_\allowbreak{}eq\_\allowbreak{}or\_\allowbreak{}eq\_\allowbreak{}conjugate}\par}
+
+\begin{proof}
+\emph{(i).} Write $L=\Z\omega_1+\Z\omega_2$ with $\omega_1,\omega_2\in\C$ linearly independent over~$\R$. Since $\sigma$ is not real and $\cO_\Kd$ spans $\Kd$ over~$\Q$, there exists $\theta_0\in\cO_\Kd$ with $\im\sigma(\theta_0)\ne 0$. Because $\sigma(\theta_0)\omega_1\in L$, we have $\sigma(\theta_0)\omega_1=c_1\omega_1+c_2\omega_2$ for some $c_1,c_2\in\Z$; here $c_2\ne 0$, for otherwise $\sigma(\theta_0)=c_1\in\R$. Putting $\theta=(\theta_0-c_1)/c_2\in\Kd$ gives $\sigma(\theta)\omega_1=\omega_2$. Moreover, for every $\alpha\in\cO_\Kd$ and $p_1,p_2\in\Z$, $\sigma(\alpha)(p_1\omega_1+p_2\omega_2)\in L$ gives $s_1,s_2\in\Z$ with $\sigma(\alpha(p_1+p_2\theta))\omega_1=\sigma(s_1+s_2\theta)\omega_1$, hence $\alpha(p_1+p_2\theta)=s_1+s_2\theta$. Choose $\eta_1,\eta_2\in\cO_\Kd$ with $\eta_2\ne 0$ and $\theta=\eta_1/\eta_2$, and define
+\[
+\mathfrak{a} = \{\xi\in\cO_\Kd : \exists p_1,p_2\in\Z,\ \xi=\eta_2(p_1+p_2\theta)\}.
+\]
+The closure property $\alpha(p_1+p_2\theta)=s_1+s_2\theta$ makes $\mathfrak{a}$ an ideal of~$\cO_\Kd$; it is nonzero since $\eta_2\in\mathfrak{a}$. Setting $c=\omega_1/\sigma(\eta_2)\in\C^\times$, any $p_1\omega_1+p_2\omega_2=c\,\sigma(\eta_2 p_1+\eta_1 p_2)$ with $\eta_2 p_1+\eta_1 p_2\in\mathfrak{a}$, and conversely $c\,\sigma(\eta_2(p_1+p_2\theta))=p_1\omega_1+p_2\omega_2\in L$, so $L=c\,\sigma(\mathfrak{a})$.
+
+\emph{(ii).} Let $z'\in\C$. By hypothesis~(b), $z'\in L'$ implies $\beta^{-1}\sigma(y)z'\in L$ for all $y\in\mathfrak{b}$. Conversely, suppose $\beta^{-1}\sigma(y)z'\in L$ for all $y\in\mathfrak{b}$. Since $\mathfrak{b}$ is a nonzero ideal in the Dedekind domain $\cO_\Kd$, $1\in\mathfrak{b}^{-1}\mathfrak{b}$, so $1=\sum_l \xi_l y_l$ with $\xi_l\in\Kd$ satisfying $\xi_l\mathfrak{b}\subseteq\cO_\Kd$ and $y_l\in\mathfrak{b}$. Writing $z'=\sum_l \beta\sigma(\xi_l)(\beta^{-1}\sigma(y_l)z')$ shows that $z'\in\beta\,\sigma(\mathfrak{b}^{-1})L$, and hypothesis~(a) shows that $\beta\,\sigma(\mathfrak{b}^{-1})L\subseteq L'$. Combining these inclusions gives $L'=\{z'\in\C:\beta^{-1}\sigma(y)z'\in L\ \forall y\in\mathfrak{b}\}=\beta\,\sigma(\mathfrak{b}^{-1})L$.
+
+Write $L=c\,\sigma(\mathfrak{a})$ by~(i), and regard $\mathfrak{a},\mathfrak{b}$ as fractional ideals of~$\cO_\Kd$. Then $L'=(\beta c)\,\sigma(\mathfrak{b}^{-1}\mathfrak{a})$: indeed, any element of $\mathfrak{b}^{-1}\mathfrak{a}$ is a finite sum $\sum_l \xi_l \alpha_l$ ($\xi_l\mathfrak{b}\subseteq\cO_\Kd$, $\alpha_l\in\mathfrak{a}$), so $\beta c\,\sigma(\xi_l \alpha_l)=\beta\sigma(\xi_l)(c\sigma(\alpha_l))\in L'$ by~(a); conversely, writing $1=\sum_l \xi_l y_l$ ($\xi_l\in\mathfrak{b}^{-1}$, $y_l\in\mathfrak{b}$) gives for any $z'\in L'$ that $\beta^{-1}\sigma(y_l)z'=c\,\sigma(\alpha_l)$ ($\alpha_l\in\mathfrak{a}$), so $z'=(\beta c)\,\sigma(\sum_l \xi_l \alpha_l)\in(\beta c)\,\sigma(\mathfrak{b}^{-1}\mathfrak{a})$. Now for any nonzero fractional ideal $I$ of $\cO_\Kd$ and $c'\in\C^\times$ with $L_1=c'\,\sigma(I)$ a lattice, expressing a $\Z$-basis $(v_0',v_1')$ of~$I$ with $(c'\sigma(v_0'),c'\sigma(v_1'))$ a $\Z$-basis of~$L_1$ in terms of a $\Z$-basis $(\beta_0,\beta_1)$ of $\cO_\Kd$ (whose change-of-basis determinant has absolute value $\mathrm{N}I$, by writing $I=m_0^{-1}I_0$ as in the proof of \cref{res:P5.S1.R03}) gives by \cref{res:P5.S1.R08}~(i)
+\[
+\operatorname{area}(L_1) = \abs{c'}^2\,\mathrm{N}I\,\abs{\im(\sigma(\beta_0)\overline{\sigma(\beta_1)})}.
+\]
+Applying this to $(L,\mathfrak{a},c)$ and $(L',\mathfrak{b}^{-1}\mathfrak{a},\beta c)$ and using $\mathrm{N}(\mathfrak{b}^{-1}\mathfrak{a})=(\mathrm{N}\mathfrak{b})^{-1}\mathrm{N}\mathfrak{a}$ yields $\operatorname{area}(L')\,\mathrm{N}\mathfrak{b}=\abs{\beta}^2\operatorname{area}(L)$.
+
+\emph{(iii).} Since $[\mathfrak{d}][\mathfrak{b}]=[\mathfrak{a}]$ in $\mathrm{Cl}(\cO_\Kd)$, there exists $\lambda_0\in\Kd^\times$ with $\mathfrak{a}=\lambda_0\,\mathfrak{d}\mathfrak{b}$ as fractional ideals, so $\mathfrak{b}^{-1}\mathfrak{a}=\lambda_0\,\mathfrak{d}$. As $L'=c\beta\,\sigma(\mathfrak{b}^{-1}\mathfrak{a})=(c\beta\sigma(\lambda_0))\,\sigma(\mathfrak{d})=\kappa P$ with $\kappa=c\beta\sigma(\lambda_0)\in\C^\times$, $L'$ is homothetic to~$P$.
+
+\emph{(iv).} Since $\sigma$ is non-real, $\sigma\ne\overline{\sigma}$. Because $\Kd$ has exactly $[\Kd:\Q]=2$ field embeddings into~$\C$, $\{\sigma,\overline{\sigma}\}$ exhausts them all.
+\end{proof}
+
+%---------------------------------------------------------------------
+\begin{proposition}[Singular moduli are algebraic integers]\label{res:P5.S1.R10}\Origin{C}
+Let $\Kd$ be a quadratic number field ($[\Kd:\Q]=2$) and $\sigma:\Kd\to\C$ a non-real embedding. The set of $j$-invariants
+\[
+S_\Kd = \bigl\{j(L) : L\subset\C\ \text{is a lattice with }\sigma(\cO_\Kd)L\subseteq L\bigr\}
+\]
+is finite, and every $j_0\in S_\Kd$ is an algebraic integer.
+\end{proposition}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}CMCurves.\allowbreak{}finite\_\allowbreak{}latticeJ, GlobalTheory.\allowbreak{}CMCurves.\allowbreak{}isIntegral\_\allowbreak{}latticeJ, GlobalTheory.\allowbreak{}isIntegral\_\allowbreak{}modularJ\_\allowbreak{}of\_\allowbreak{}ringOfIntegers}\par}
+
+\begin{proof}
+This is a standard result of the theory of complex multiplication (\cref{res:A.4.5}~(b),~(d); Silverman, \emph{Advanced Topics in the Arithmetic of Elliptic Curves}, Chapter~II, Proposition~II.1.2 and Theorem~II.6.1): by \cref{res:P5.S1.R09}~(i) and \cref{res:P5.S1.R08}~(iii), every lattice $L$ with $\sigma(\cO_\Kd)L\subseteq L$ is homothetic to $\sigma(\mathfrak{a})$ for some nonzero ideal $\mathfrak{a}\subseteq\cO_\Kd$, so $S_\Kd=\{j(\sigma(\mathfrak{a})):0\ne\mathfrak{a}\subseteq\cO_\Kd\}$ is finite of cardinality at most $\#\mathrm{Cl}(\cO_\Kd)$ (in fact equal to $\#\mathrm{Cl}(\cO_\Kd)$ by \cref{res:A.4.5}~(b)), and by \cref{res:A.4.5}~(d) (Theorem~II.6.1 of Silverman \emph{loc.\ cit.}), the $j$-invariant of any elliptic curve over~$\C$ with complex multiplication is an algebraic integer.
+\end{proof}
+
+\begin{remark}\label{res:P5.S1.R10.rem}
+The formalization proves finiteness directly from \cref{res:P5.S1.R09}~(i) and \cref{res:P5.S1.R08}~(iii) (the map $[L]_{\mathrm{hom}}\mapsto[\mathfrak{a}]\in\mathrm{Cl}(\cO_\Kd)$ is injective and $\mathrm{Cl}(\cO_\Kd)$ is finite), and establishes integrality of $j(\tau)$ ($\tau\in\mathbb{H}$ quadratic, $\sigma(\cO_\Kd)(\Z\tau+\Z)\subseteq\Z\tau+\Z$) from the integral $q$-expansion of~$j$ by taking the product of $j(\tau)-j(A\tau)$ over $\mathrm{SL}_2(\Z)$-coset representatives $A\in M_2(\Z)$ of a fixed non-square determinant $D_0>0$, chosen so that one integer matrix of determinant~$D_0$ stabilises~$\tau$.
+\end{remark}
+
+%---------------------------------------------------------------------
+\begin{proposition}[Unit-discriminant models for all ideal classes]\label{res:P5.S1.R11}\Origin{F}
+Let $\Kd$ be a quadratic number field ($[\Kd:\Q]=2$) and let $\sigma:\Kd\to\C$ be a non-real embedding. There exists a number field $\Bbbk\subset\C$ containing $\sigma(\Kd)$ such that, for every invertible fractional ideal $I$ of~$\cO_\Kd$, there exists a Weierstrass equation $W_I$ with coefficients in~$\cO_\Bbbk$ and $\Delta(W_I)\in\cO_\Bbbk^\times$ (in fact $\Delta(W_I)=1$) with the following property: for every lattice $L'\subset\C$ satisfying $c_4(W_I)=12\,g_2(L')$ and $\Delta(W_I)=g_2(L')^3-27\,g_3(L')^2$, there exists $c\in\C^\times$ such that $L'=c\,\sigma(I)$ (and at least one such lattice $L'$ exists).
+\end{proposition}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}CMData.\allowbreak{}exists\_\allowbreak{}field, GlobalTheory.\allowbreak{}exists\_\allowbreak{}field\_\allowbreak{}cm\_\allowbreak{}curves\_\allowbreak{}unit\_\allowbreak{}discriminant, GlobalTheory.\allowbreak{}CMCurves.\allowbreak{}exists\_\allowbreak{}integral\_\allowbreak{}curve, GlobalTheory.\allowbreak{}exists\_\allowbreak{}finite\_\allowbreak{}model\_\allowbreak{}ringOfIntegers, GlobalTheory.\allowbreak{}CMData.\allowbreak{}exists\_\allowbreak{}mul\_\allowbreak{}of\_\allowbreak{}invariants}\par}
+
+\begin{proof}
+We proceed in four steps.
+
+\emph{Step 1: Integral unit-discriminant models over $12$-torsion fields.} Let $F_0$ be a number field and let $W$ be an elliptic Weierstrass curve over~$F_0$ such that $j(W)\in\cO_{F_0}$ and every $12$-torsion point of $W(\overline{F_0})$ has coordinates in~$F_0$. We show that some Weierstrass change of variables $(u_W,r_W,s_W,t_W)$ over~$F_0$ transforms $W$ to a Weierstrass equation $W_0$ over $\cO_{F_0}$ with $\Delta(W_0)=1$.
+
+First, using the $4$-torsion and $3$-torsion over~$F_0$, coordinate changes with scaling parameter~$1$ over~$F_0$ transform $W$ respectively to a split $2$-torsion model $W_2=(0,-(P+Q),0,PQ,0)$ with $P,Q,c_1,c_2\in F_0$ satisfying $c_1^2=P$ and $c_2^2=PQ(P-Q)$ and to a Deuring flex model $W_3=(A_0,0,B_0,0,0)$ with $A_0,B_0,\delta_3\in F_0$ satisfying $\delta_3^3=A_0^3-27B_0$. Specifically:
+\begin{itemize}[leftmargin=2em]
+\item Completing the square kills $a_1,a_3$, and translating an $F_0$-rational $2$-torsion point to $(0,0)$ puts $W$ in split $2$-torsion form $W_2=(0,-(P+Q),0,PQ,0)$, i.e.\ $Y^2=X(X-P)(X-Q)$ with $P,Q\in F_0$ distinct and nonzero (since $\Delta(W_2)=16P^2Q^2(P-Q)^2\ne 0$). Picking $\alpha,\beta\in\overline{F_0}$ with $\alpha^2=-P$ and $\beta^2=-Q$, the point $R_0=(\alpha\beta,\alpha\beta(\alpha+\beta))=(p_0,q_0)$ lies on $W_2(\overline{F_0})$ with $q_0\ne 0$ (as $P\ne Q$), and its tangent line $Y=(\alpha+\beta)X$ meets $W_2$ again at the $2$-torsion point $(0,0)$; hence $4R_0=O$, so $p_0,q_0\in F_0$ by $4$-torsion rationality and $(p_0-P)p_0/q_0=\alpha\in F_0$, showing $-P$ is a square in~$F_0$. By symmetry $-Q$ is a square in~$F_0$, and translating $(P,0)$ to $(0,0)$ via $(1,P,0,0)$ yields the split model with parameters $(-P,Q-P)$, showing that $P$ and $P-Q$ are also squares in~$F_0$; thus $P=c_1^2$ and $PQ(P-Q)=(-P)(-Q)(P-Q)=c_2^2$ for some $c_1,c_2\in F_0$ \textup{(}coordinate changes formalized as \LeanRef{GlobalTheory.\allowbreak{}HasRationalTorsion.\allowbreak{}exists\_\allowbreak{}splitCurve\_\allowbreak{}sq}\textup{)}.
+\item Choosing an $F_0$-rational $3$-torsion point $(x_0,y_0)$ (a root of the $3$-division polynomial $\Psi_3$), translating it to $(0,0)$ and shearing by its tangent slope $l_0\in F_0$ (which satisfies the flex condition $l_0^2+a_1l_0-a_2=3x_0$) transforms $W$ to the Deuring flex form $W_3=(A_0,0,B_0,0,0)$, i.e.\ $Y^2+A_0XY+B_0Y=X^3$ with $B_0\ne 0$ (since $\Delta(W_3)=B_0^3(A_0^3-27B_0)\ne 0$). Its $3$-division polynomial factors as $\Psi_3(X)=X(3X^3+A_0^2X^2+3A_0B_0X+3B_0^2)$; picking a $3$-torsion point with $X$-coordinate $z_0\in F_0$ solving the cubic factor (necessarily $z_0\ne 0$ since $3B_0^2\ne 0$) gives $\delta_3:=A_0+3B_0/z_0\in F_0$ with $\delta_3^3-(A_0^3-27B_0)=(9B_0/z_0^3)(3z_0^3+A_0^2z_0^2+3A_0B_0z_0+3B_0^2)=0$ \textup{(}coordinate changes formalized as \LeanRef{GlobalTheory.\allowbreak{}HasRationalTorsion.\allowbreak{}exists\_\allowbreak{}deuringCurve}\textup{)}.
+\end{itemize}
+Hence
+\begin{gather*}
+\Delta(W) = \Delta(W_2) = 16P^2Q^2(P-Q)^2 = 16c_2^4 = (2c_2)^4,\\
+\Delta(W) = \Delta(W_3) = B_0^3(A_0^3-27B_0) = (B_0\delta_3)^3
+\end{gather*}
+are a fourth power and a cube in~$F_0$; here $c_2\ne 0$ (as $16c_2^4=\Delta(W)\ne 0$), so $\delta_0=B_0\delta_3/(2c_2)\in F_0^\times$ is well defined and satisfies $\delta_0^{12}=\Delta(W)$ \textup{(}formalized as \LeanRef{GlobalTheory.\allowbreak{}HasRationalTorsion.\allowbreak{}exists\_\allowbreak{}pow\_\allowbreak{}twelve\_\allowbreak{}eq\_\allowbreak{}$\Delta$}\textup{)}. Scaling $W$ by $(\delta_0,0,0,0)$ is an $F_0$-isomorphism (preserving $j(W)\in\cO_{F_0}$ and $F_0$-rationality of $12$-torsion), so we may assume $\Delta(W)=1$ (taking new $W_2,W_3$ over~$F_0$).
+
+Write $S_0=\cO_{F_0}\subset F_0$. Since $\Delta(W)=1$ and $j(W)\in S_0$, we have $c_4(W)^3=j(W)\in S_0$ and $c_6(W)^2=c_4(W)^3-1728\in S_0$; as $\cO_{F_0}$ is integrally closed in~$F_0$, $c_4:=c_4(W)\in S_0$ and $c_6:=c_6(W)\in S_0$. On~$W_2$, $c_4=16(P^2-PQ+Q^2)=16(P+Q)^2-48PQ$ and $1=\Delta(W_2)=16P^2Q^2(P-Q)^2=P^2Q^2\bigl(16(P+Q)^2-64PQ\bigr)=P^2Q^2(c_4-16PQ)$, which yield the monic integral equations
+\begin{align*}
+(16PQ)^3 - c_4(16PQ)^2 + 256 &= 0,\\
+\bigl(4(P+Q)\bigr)^2 - \bigl(c_4+3\cdot(16PQ)\bigr) &= 0,
+\end{align*}
+so $16PQ\in S_0$ and $4(P+Q)\in S_0$. On~$W_3$, $c_4=A_0(A_0^3-24B_0)$, $c_6=-A_0^6+36A_0^3B_0-216B_0^2$, and $1=\Delta(W_3)=B_0^3(A_0^3-27B_0)$, which yield the monic equations
+\begin{align*}
+(A_0^2)^4 - 6c_4(A_0^2)^2 - 8c_6(A_0^2) - 3c_4^2 &= 0,\\
+(27B_0)^4 - A_0^3(27B_0)^3 + 19683 &= 0,
+\end{align*}
+whence $A_0^2\in S_0$, $A_0\in S_0$, and $27B_0\in S_0$. Write $(1,r_W,s_W,t_W)$ for the change of variables of scaling parameter~$1$ carrying $W_2$ to~$W_3$. Equating $a_1,a_2,a_3$ of $(1,r_W,s_W,t_W)\cdot W_2=W_3$ gives $2s_W=A_0$, $-(P+Q)+3r_W-s_W^2=0$, and $2t_W=B_0$. Setting $U_W:=t_W-4r_Ws_W$, we deduce $12r_W=4(P+Q)+A_0^2\in S_0$ and
+\[
+54U_W = 27(2t_W) - 108r_W(2s_W) = 27B_0 - 9A_0(12r_W) \in S_0.
+\]
+Define $W'=(1,-4r_W,0,-28U_W)\cdot W_3=(1,-3r_W,s_W,-27U_W)\cdot W_2$. In the $W_3$-presentation, the coefficients $A_0$ and $B_0$ of $W_3$ together with the parameters $-4r_W$ and $-28U_W$ lie in $S_0[1/3]$, because $A_0$, $27B_0$, $3(-4r_W)=-12r_W$, and $27(-28U_W)=-14(54U_W)$ all belong to~$S_0$; hence every coefficient of~$W'$ lies in $S_0[1/3]$. In the $W_2$-presentation, the coefficients $-(P+Q)$ and $PQ$ of $W_2$ together with the parameters $-3r_W$, $s_W$, and $-27U_W$ lie in $S_0[1/2]$, because $4(P+Q)$, $16PQ$, $4(-3r_W)=-12r_W$, $2s_W=A_0$, and $2(-27U_W)=-54U_W$ all belong to~$S_0$; hence every coefficient of~$W'$ lies in $S_0[1/2]$. Because $\gcd(2,3)=1$, we have $S_0[1/2]\cap S_0[1/3]=S_0$, so $W'$ has coefficients in~$\cO_{F_0}$ and $\Delta(W')=\Delta(W_3)=1$.
+
+\emph{Step 2: Curves of unit discriminant for any algebraic integer $j_0$.} Let $j_0\in\C$ be an algebraic integer, and consider the standard Weierstrass curve $W_{j_0}$ over $K_0=\Q(j_0)$ (for $j_0\ne 0,1728$ given by $Y^2+XY=X^3-\tfrac{36}{j_0-1728}X-\tfrac{1}{j_0-1728}$, and $(0,0,0,0,1)$ or $(0,0,0,1,0)$ for $j_0=0,1728$), which satisfies $\Delta(W_{j_0})\ne 0$ and $j(W_{j_0})=j_0$. Because the $12$-torsion subgroup of $W_{j_0}(\overline{\Q})$ is finite ($12$-torsion reduces via division polynomials to finitely many roots), adjoining the coordinates of all $12$-torsion points of $W_{j_0}(\overline{\Q})$ to $K_0$ yields a number field $M_1\supseteq K_0$ to which Step~1 applies. Embedding $M_1$ into~$\C$ over~$K_0$ produces a Weierstrass equation $E_{j_0}$ over~$\C$ whose coefficients $a_i(E_{j_0})$ are algebraic integers, with $\Delta(E_{j_0})=1$ and $c_4(E_{j_0})^3=j_0$.
+
+\emph{Step 3: Uniform number field $\Bbbk$.} By \cref{res:P5.S1.R10}, the set $S_\Kd=\{j(L):L\subset\C\ \text{lattice with }\sigma(\cO_\Kd)L\subseteq L\}$ is finite and consists of algebraic integers. Applying Step~2 to each $j_0\in S_\Kd$ yields $E_{j_0}$. Let $\Bbbk\subset\C$ be the subfield generated over~$\Q$ by $\sigma(\Kd)$ together with $\{a_1(E_{j_0}),a_2(E_{j_0}),a_3(E_{j_0}),a_4(E_{j_0}),a_6(E_{j_0}) : j_0\in S_\Kd\}$. Because $S_\Kd$ is finite and each generator is algebraic over~$\Q$, $\Bbbk$ is a number field containing $\sigma(\Kd)$, and for each $j_0\in S_\Kd$ the curve $E_{j_0}$ is defined over $\cO_\Bbbk$ with $\Delta(E_{j_0})=1\in\cO_\Bbbk^\times$.
+
+\emph{Step 4: Matching each fractional ideal $I$.} Let $I$ be an invertible fractional ideal of~$\cO_\Kd$. Since $I$ has a $\Z$-basis $(v_0,v_1)$ of rank~$2$ and $\sigma:\Kd\to\C$ is non-real, $\sigma(v_0)$ and $\sigma(v_1)$ are $\R$-linearly independent in~$\C$, so $L_I:=\sigma(I)$ is a lattice in~$\C$. Because $\cO_\Kd I\subseteq I$, $\sigma(\cO_\Kd)L_I\subseteq L_I$, so $j(L_I)\in S_\Kd$. Take $W_I=E_{j(L_I)}$ over $\cO_\Bbbk$; then $\Delta(W_I)=1\in\cO_\Bbbk^\times$ and $c_4(W_I)^3=j(L_I)=1728\,g_2(L_I)^3/\Delta(L_I)$. By \cref{res:P5.S1.R08}~(ii) there exists a lattice $L'\subset\C$ with $g_2(L')=\tfrac{1}{12}c_4(W_I)$ and $g_3(L')=\tfrac{1}{216}c_6(W_I)$, so $\Delta(L')=(c_4^3-c_6^2)/1728=\Delta(W_I)=1$. Moreover, for any lattice $L'\subset\C$ satisfying $c_4(W_I)=12g_2(L')$ and $\Delta(W_I)=\Delta(L')$, we have $j(L')=1728g_2(L')^3/\Delta(L')=c_4(W_I)^3/\Delta(W_I)=j(L_I)$, so by \cref{res:P5.S1.R08}~(iii) $L'=c L_I=c\,\sigma(I)$ for some $c\in\C^\times$.
+\end{proof}
+
+%---------------------------------------------------------------------
+\begin{proposition}[From a unit-discriminant Weierstrass equation to a polarised abelian scheme]\label{res:P5.S1.R12}\Origin{R}
+Let $R$ be a commutative ring and $W=(a_1,a_2,a_3,a_4,a_6)$ a Weierstrass equation over~$R$ with $\Delta(W)\in R^\times$. Put $S=\operatorname{Spec} R$. Then there exist:
+\begin{itemize}[leftmargin=2em]
+\item a principally polarised abelian scheme $P=(A/S,\mathcal{L})$ of relative dimension $g=1$ over~$S$ (meaning an abelian scheme $A\to S$ of smooth relative dimension~$1$ equipped with a rigidified, symmetric, relatively ample line bundle $\mathcal{L}$ on~$A$ whose associated homomorphism $A\to A^\vee$ has trivial kernel),
+\item an $R$-basis $v\in\Lie(A/S)$ (i.e.\ a tangent vector $v:\operatorname{Spec}(R[T]/(T^2))\to A$ over~$S$ such that every $R$-tangent vector of~$A/S$ is a unique $R$-multiple of~$v$), and
+\item for every ring homomorphism $s:R\to\C$, a lattice $L_s\subset\C$,
+\end{itemize}
+satisfying the following three properties:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item \emph{Base-change compatibility.} For every ring homomorphism $\rho':R\to R'$, every polarised pullback $(P',\phi',v')$ over $S'=\operatorname{Spec} R'$ (that is, a principally polarised abelian scheme $P'=(A'/S',\mathcal{L}')$ of relative dimension~$1$ with a Cartesian morphism of group schemes $\phi':A'\to A$ over $S'\to S$ and an isomorphism $(\phi')^*\mathcal{L}\cong\mathcal{L}'$, together with the pulled-back tangent vector $v'\in\Lie(A'/S')$ satisfying $\phi'\circ v'=v\circ\operatorname{Spec}(\rho'[T]/(T^2))$) has $v'$ as an $R'$-basis of $\Lie(A'/S')$.
+\item \emph{Complex uniformisation and invariants.} For every ring homomorphism $s:R\to\C$,
+\begin{gather*}
+s(c_4(W)) = 12\,g_2(L_s),\qquad s(c_6(W)) = 216\,g_3(L_s),\\
+s(\Delta(W)) = g_2(L_s)^3-27\,g_3(L_s)^2,
+\end{gather*}
+and for every polarised pullback $(P',\phi',v')$ of $(P,v)$ over $\operatorname{Spec}\C$ along~$s$, every holomorphic uniformisation $\mathrm{ex}:\C\to A'(\C)$ with discrete full-rank lattice kernel $\Lambda'\subset\C$ and analytic trivialisations of $\mathcal{L}'$ (making $A'(\C)\cong\C/\Lambda'$ holomorphically) under which $d(\mathrm{ex})_0(w')=v'$ for some $w'\in\C$ satisfies $w'\ne 0$ and $\Lambda'=w'\,L_s$.
+\item \emph{Complex Appell--Humbert uniformisation and abelian-scheme laws.} More generally, for every principally polarised abelian scheme $P'=(A'/\operatorname{Spec}\C,\mathcal{L}')$ of relative dimension~$g$ over~$\C$ and every rigidification of $\mathcal{L}'$ at the zero section, there exists a holomorphic uniformisation $\mathrm{ex}:\C^g/\Lambda'\xrightarrow{\sim} A'(\C)$ with analytic trivialisations of $\mathcal{L}'$ compatible with the rigidification and carrying an Appell--Humbert datum $(H,\chi_{\Lambda'})$ (a positive-definite Hermitian matrix $H$ on~$\C^g$ whose imaginary part $\im H:\Lambda'\times\Lambda'\to\Z$ is a unimodular symplectic alternating form inducing $\Lambda'\xrightarrow{\sim}\Hom_\Z(\Lambda',\Z)$ and compatible with the Weil pairing, and a semicharacter $\chi_{\Lambda'}:\Lambda'\to\mathrm{U}(1)$ giving the automorphy factors of the analytic trivialisations of~$\mathcal{L}'$ and identifying global sections of $(\mathcal{L}')^{\otimes N}$ for every $N\in\N$ with theta functions of type $(NH,\chi_{\Lambda'}^N)$) such that $d(\mathrm{ex})_0:\C^g\xrightarrow{\sim}\Lie(A'/\C)$ is an isomorphism and every group endomorphism $h:A'\to A'$ lifts to a $\C$-linear map $F$ on~$\C^g$ satisfying $\mathrm{ex}\circ F=h\circ\mathrm{ex}$. In addition, arbitrary base changes of principally polarised abelian schemes exist, and \emph{rigidity} holds: over an arbitrary base scheme, every morphism of abelian schemes that carries the identity section to the identity section is a homomorphism of group schemes.
+\end{enumerate}
+\end{proposition}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}ellipticCurve\_\allowbreak{}polarised\_\allowbreak{}lattice\_\allowbreak{}family, GlobalTheory.\allowbreak{}T.\allowbreak{}thetaUniformisation\_\allowbreak{}complexAbelianVariety, GlobalTheory.\allowbreak{}T.\allowbreak{}abelianScheme\_\allowbreak{}laws\_\allowbreak{}unconditional, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}Out.\allowbreak{}PolAV, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}Geo.\allowbreak{}Tor.\allowbreak{}IsLieBasis, GlobalTheory.\allowbreak{}IsPolFibre, GlobalTheory.\allowbreak{}IsVecOver, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}Geo.\allowbreak{}Tor.\allowbreak{}HolUnif}\par}
+
+\begin{proof}
+This reduces to the general theory of abelian schemes (\cref{res:A.9.7}, \cref{res:A.9.26}; Mumford, \emph{Abelian Varieties}, \S\S4, 6, 13; Mumford--Fogarty--Kirwan, \emph{Geometric Invariant Theory}, Chapter~6, \S1; Faltings--Chai, \emph{Degeneration of Abelian Varieties}, Chapter~I, \S1), complex theta uniformisation and Appell--Humbert theory (\cref{res:A.9.28}~(c); Mumford, \emph{loc.\ cit.}, \S\S2--3, 23--24), and the algebraic and complex-analytic theory of Weierstrass elliptic curves (Katz--Mazur, \emph{Arithmetic Moduli of Elliptic Curves}, Chapter~2, \S\S2.1--2.2; Silverman, \emph{The Arithmetic of Elliptic Curves}, Chapter~III, Proposition~1.4, and Chapter~VI, Proposition~5.2 and Theorem~5.3) as follows.
+
+First, part~(iii) is the classical complex uniformisation and Appell--Humbert theory for principally polarised complex abelian varieties (\cref{res:A.9.28}~(c); Mumford, \emph{loc.\ cit.}, \S\S2--3, 23--24: existence of a holomorphic uniformisation compatible with the rigidification and carrying a positive-definite Appell--Humbert datum $(H,\chi_{\Lambda'})$, unimodular symplectic pairing $\im H$ matching the Weil pairing, bijection between global sections of $(\mathcal{L}')^{\otimes N}$ and theta functions, $\C$-linear tangent identification, and lifting of endomorphisms) together with base-change functoriality and rigidity of abelian schemes (\cref{res:A.9.26}~(b); Mumford--Fogarty--Kirwan, \emph{loc.\ cit.}, Chapter~6, \S1; Faltings--Chai, Chapter~I, \S1).
+
+For parts~(i) and~(ii), let $A\subset\mathbb{P}^2_S$ be the closed subscheme defined by the homogeneous Weierstrass equation $Y^2Z+a_1XYZ+a_3YZ^2=X^3+a_2X^2Z+a_4XZ^2+a_6Z^3$, with zero section $0_E=[0:1:0]$. Since $\Delta(W)\in R^\times$, $A\to S$ is smooth and proper of relative dimension~$1$ with connected geometric fibres (Katz--Mazur, \emph{loc.\ cit.}, \S2.2) and carries a unique commutative group-scheme structure with identity $0_E$ extending the chord-and-tangent law (Silverman, Chapter~III, Theorem~2.3; Katz--Mazur, \S2.1), making $A/S$ an abelian scheme of relative dimension~$1$. Let $\mathcal{L}=\cO_A(0_E)$ be the line bundle of the zero section, which is globally rigidified at~$0_E$ (since $0_E^*\mathcal{L}\cong\Lie(A/S)$ is trivialised by the basis~$v$ below) and symmetric ($[-1]^*\mathcal{L}\cong\mathcal{L}$ since $[-1]^*0_E=0_E$). On each geometric fibre, $\mathcal{L}$ has degree~$1>0$, so $\mathcal{L}$ is relatively ample; moreover, by the theorem of the cube and autoduality of elliptic curves (\cref{res:A.9.7}~(a); Katz--Mazur, Theorem~2.1.2; Mumford, \S13), the induced homomorphism $\lambda_{\mathcal{L}}:A\to A^\vee$ is an isomorphism, so its kernel is trivial and $P=(A/S,\mathcal{L})$ is principally polarised.
+
+At the zero section $0_E=[0:1:0]$, the affine chart $Y=1$ has coordinates $(X_0,Z_0)=(X/Y,Z/Y)$ satisfying
+\[
+F_0(X_0,Z_0) := Z_0+a_1X_0Z_0+a_3Z_0^2-X_0^3-a_2X_0^2Z_0-a_4X_0Z_0^2-a_6Z_0^3 = 0,
+\]
+so $(\partial F_0/\partial Z_0)|_{0_E}=1$ and $(\partial F_0/\partial X_0)|_{0_E}=0$; hence $dZ_0|_{0_E}=0$ and $\Omega^1_{A/S}|_{0_E}$ is free of rank~$1$ over~$R$ generated by $dX_0|_{0_E}$ (equivalently, the invariant differential $\omega_W=d(X/Z)/(2(Y/Z)+a_1(X/Z)+a_3)=-d(Y/Z)/(a_1(Y/Z)-3(X/Z)^2-2a_2(X/Z)-a_4)=dZ_0/(\partial F_0/\partial X_0)=-dX_0/(\partial F_0/\partial Z_0)$ restricts to $-dX_0|_{0_E}$ over any commutative ring~$R$, without inverting~$2$). The dual tangent vector $v:\operatorname{Spec}(R[T]/(T^2))\to A$, given in homogeneous coordinates by $[T:-1:0]$ (i.e.\ $X_0=-T, Z_0=0$), is therefore an $R$-basis of $\Lie(A/S)$. Since $W$, $\mathcal{L}=\cO_A(0_E)$, and $[T:-1:0]$ are defined by universal formulas commuting with arbitrary base change $\rho':R\to R'$, and every polarised pullback $(P',\phi',v')$ along~$\rho'$ is canonically isomorphic over~$S'$ (by the Cartesian property of~$\phi'$) to the base change of~$(A,v)$ carrying $v'$ to $[T:-1:0]$, property~(i) holds.
+
+Finally, for any $s:R\to\C$, the base-changed Weierstrass equation $s(W)$ over~$\C$ has $\Delta(s(W))=s(\Delta(W))\ne 0$. By \cref{res:P5.S1.R08}~(ii) (or Silverman, Chapter~VI, Theorem~5.3), there is a lattice $L_s\subset\C$ with $12g_2(L_s)=s(c_4(W))$, $216g_3(L_s)=s(c_6(W))$, and $g_2(L_s)^3-27g_3(L_s)^2=s(\Delta(W))$, and the complex uniformisation $\Phi_s:\C/L_s\xrightarrow{\sim} A_s(\C)$ given away from~$L_s$ by $z \longmapsto \bigl(\wp_{L_s}(z)-\tfrac{s(b_2)}{12},\ \tfrac{1}{2}\bigl(\wp'_{L_s}(z)-s(a_1)(\wp_{L_s}(z)-\tfrac{s(b_2)}{12})-s(a_3)\bigr)\bigr)$ is an isomorphism of complex Lie groups carrying $d/dz|_0$ to the invariant tangent vector $v_s$ (Silverman, Chapter~VI, Proposition~5.2: near $z=0$, $X/Z=z^{-2}+O(1)$ and $Y/Z=-z^{-3}+O(z^{-2})$, so $-X_0=-X/Y=z+O(z^2)$). Given any polarised pullback $(P',\phi',v')$ along~$s$ (giving an isomorphism $A'\xrightarrow{\sim} A_s$ identifying $v'$ with $v_s$) and any holomorphic uniformisation $\mathrm{ex}:\C/\Lambda'\xrightarrow{\sim} A'(\C)\cong A_s(\C)$ with $d(\mathrm{ex})_0(w')=v_s$, we have $w'\ne 0$ (since $v_s\ne 0$ is a $\C$-basis of $\Lie(A_s/\C)$), so the $\C$-linear map $d(\mathrm{ex})_0:\C\to\Lie(A_s/\C)$ is an isomorphism and hence $\mathrm{ex}$ is a biholomorphism with $d(\mathrm{ex}^{-1}\circ\Phi_s)_0(1)=d(\mathrm{ex})_0^{-1}(v_s)=w'$; lifting the holomorphic group isomorphism $\mathrm{ex}^{-1}\circ\Phi_s:\C/L_s\xrightarrow{\sim}\C/\Lambda'$ to the universal cover $\C\to\C$ fixing~$0$ therefore gives the $\C$-linear automorphism $z\mapsto w'z$ mapping the kernel $L_s$ bijectively onto~$\Lambda'$, whence $\Lambda'=w'L_s$, proving~(ii).
+\end{proof}
+
+%---------------------------------------------------------------------
+\begin{proposition}[Homomorphisms of CM curves: field of definition and integrality]\label{res:P5.S1.R13}\Origin{R}
+Let $R$ be a commutative ring with a homomorphism $\rho:R\to\Bbbk$ into a number field $\Bbbk\subset\C$, and let $(P_1,v_1,(L_{1,s}))$ and $(P_2,v_2,(L_{2,s}))$ be data attached to unit-discriminant Weierstrass equations over~$R$ as in \cref{res:P5.S1.R12}. Put $s_0=\iota_\Bbbk\circ\rho:R\to\C$, where $\iota_\Bbbk:\Bbbk\hookrightarrow\C$ is the inclusion.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item There exists a number field $N\subset\C$ containing~$\Bbbk$ such that, for every $\alpha\in\C$ satisfying $\alpha\,L_{1,s_0}\subseteq L_{2,s_0}$, we have $\alpha\in N$ and there exists a homomorphism $\phi_N:P_{1,N}\to P_{2,N}$ of group schemes over $\operatorname{Spec} N$ \textup{(}between the base changes along $R\xrightarrow{\rho}\Bbbk\hookrightarrow N$\textup{)} whose derivative on $\Lie$ sends the pulled-back basis $v_{1,N}$ to $\alpha\,v_{2,N}$.
+\item Specialise to $R=\cO_\Bbbk$ with $\rho:\cO_\Bbbk\hookrightarrow\Bbbk$ the natural inclusion. If $N\subset\C$ is a number field containing~$\Bbbk$ and $\alpha\in N$ admits a homomorphism $\phi_N:P_{1,N}\to P_{2,N}$ over $\operatorname{Spec} N$ sending $v_{1,N}$ to $\alpha\,v_{2,N}$ on $\Lie$, then $\alpha$ is an algebraic integer ($\alpha\in\cO_N$) and for every field embedding $s:N\to\C$,
+\[
+s(\alpha)\,L_{1,s|_{\cO_\Bbbk}} \subseteq L_{2,s|_{\cO_\Bbbk}}.
+\]
+\end{enumerate}
+\end{proposition}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}CommonField.\allowbreak{}exists\_\allowbreak{}field, GlobalTheory.\allowbreak{}CommonField.\allowbreak{}DefinedOver, GlobalTheory.\allowbreak{}PeriodMean.\allowbreak{}integral\_\allowbreak{}and\_\allowbreak{}conj, GlobalTheory.\allowbreak{}T.\allowbreak{}isIntegral\_\allowbreak{}derivative\_\allowbreak{}curve\_\allowbreak{}hom\_\allowbreak{}good\_\allowbreak{}reduction, GlobalTheory.\allowbreak{}T.\allowbreak{}semiAbelian\_\allowbreak{}hom\_\allowbreak{}extension\_\allowbreak{}dvr}\par}
+
+\begin{proof}
+This reduces to the theory of homomorphisms of abelian varieties and abelian schemes (\cref{res:A.9.7}, Faltings--Chai, \emph{Degeneration of Abelian Varieties}, Chapter~I, Proposition~2.7; \cref{res:A.9.2}, Serre GAGA; and Silverman, \emph{The Arithmetic of Elliptic Curves}, Chapter~VI, Theorem~5.3 / \emph{Advanced Topics}, \cref{res:A.4.5}) as follows.
+
+\emph{(i).} Write $\Lambda(L_{1,s_0},L_{2,s_0})=\{\alpha\in\C:\alpha L_{1,s_0}\subseteq L_{2,s_0}\}$. Fixing a nonzero period $\omega_1\in L_{1,s_0}$, the map $\alpha\mapsto\alpha\omega_1$ embeds $\Lambda(L_{1,s_0},L_{2,s_0})$ into the rank-$2$ free $\Z$-module $L_{2,s_0}$, so $\Lambda(L_{1,s_0},L_{2,s_0})$ is a finitely generated $\Z$-module (say with finite generating set~$G$).
+
+Fix $\beta\in G$. Since $\beta L_{1,s_0}\subseteq L_{2,s_0}$, multiplication by $\beta$ induces a complex analytic homomorphism $\C/L_{1,s_0}\to\C/L_{2,s_0}$ with derivative~$\beta$ at~$0$; via the uniformisations of \cref{res:P5.S1.R12}~(ii) and GAGA / the Weierstrass $\wp$-uniformisation (\cref{res:A.9.2}~(d); Silverman, Chapter~VI, Corollary~5.1.1 and Theorem~5.3), this descends to an algebraic homomorphism $\phi_\C:P_{1,\C}\to P_{2,\C}$ of elliptic curves over~$\C$ whose map on Lie algebras sends $v_{1,\C}$ to $\beta\,v_{2,\C}$. Because $P_{1,\C}$ and $P_{2,\C}$ are defined over~$\Bbbk$ and any morphism of finite-type schemes over~$\C$ uses finitely many coefficients, $\phi_\C$ spreads out to a group-scheme homomorphism $\phi_{R_0}:P_{1,R_0}\to P_{2,R_0}$ over a finitely generated $\Bbbk$-subalgebra $R_0\subset\C$ (enlarging $R_0$ if necessary so that $\beta\in R_0$; indeed, since $v_{2,R_0}$ is an $R_0$-basis of $\Lie(P_{2,R_0}/R_0)$ by \cref{res:P5.S1.R12}~(i), $(d\phi_{R_0})_0(v_{1,R_0})=\beta_0\,v_{2,R_0}$ for a unique $\beta_0\in R_0$, and base change to~$\C$ gives $\beta_0=\beta\in R_0$). For every $\Bbbk$-algebra homomorphism $\sigma:R_0\to\C$, base change along~$\sigma$ produces a group-scheme homomorphism $\phi_\sigma:P_{1,\C}\to P_{2,\C}$ whose Lie derivative sends $v_{1,\C}$ to $\sigma(\beta)\,v_{2,\C}$, so $\sigma(\beta)$ belongs to the countable set $S_\C:=\Lambda(L_{1,s_0},L_{2,s_0})$ (a homomorphism $P_{1,\C}\to P_{2,\C}$ sending $v_{1,\C}$ to $\lambda\,v_{2,\C}$ satisfies $\lambda L_{1,s_0}\subseteq L_{2,s_0}$, by the lifting argument of the proof of~(ii) below, which uses only \cref{res:P5.S1.R12}~(ii),~(iii) and applies verbatim at~$s_0$). We claim that $\beta$ is algebraic over~$\Bbbk$: if $\beta$ were transcendental over~$\Bbbk$, then for every $z\in\C\setminus\Qbar$ (hence transcendental over~$\Bbbk$) the $\Bbbk$-field isomorphism $\Bbbk(\beta)\xrightarrow{\sim}\Bbbk(z)$ ($\beta\mapsto z$) would extend via Hilbert's Nullstellensatz to a $\Bbbk$-algebra homomorphism $\sigma:R_0\to\C$ (passing to a maximal ideal of the finitely generated $\Bbbk(\beta)$-subalgebra $\Bbbk(\beta)\cdot R_0\subset\C$ and embedding its finite residue field over $\Bbbk(\beta)\xrightarrow{\sim}\Bbbk(z)$ into~$\C$), forcing $z=\sigma(\beta)\in S_\C$ for all $z\in\C\setminus\Qbar$, which contradicts the uncountability of~$\C$ since $S_\C\cup\Qbar$ is countable. Thus $\Bbbk(\beta)\subset\C$ is a finite extension of~$\Bbbk$. Choosing a maximal ideal $\mathfrak{m}$ of the finitely generated $\Bbbk(\beta)$-subalgebra $A_1=\Bbbk(\beta)\cdot R_0\subset\C$ and embedding the finite extension $A_1/\mathfrak{m}$ of $\Bbbk(\beta)$ into~$\C$ over $\Bbbk(\beta)$ yields a finite extension $K_\beta\subset\C$ of $\Bbbk(\beta)$ (hence of~$\Bbbk$) and a $\Bbbk$-algebra homomorphism $\sigma_0:R_0\to K_\beta$ fixing~$\beta$; base-changing $\phi_{R_0}$ along $\sigma_0$ gives a homomorphism $\phi_{K_\beta}:P_{1,K_\beta}\to P_{2,K_\beta}$ with $(d\phi_{K_\beta})_0(v_{1,K_\beta})=\sigma_0(\beta)\,v_{2,K_\beta}=\beta\,v_{2,K_\beta}$.
+
+Now define $N=\Bbbk\prod_{\beta\in G} K_\beta\subset\C$, the compositum of~$\Bbbk$ and the finite extensions~$K_\beta$ ($\beta\in G$); since $G$ is finite, $N$ is a number field containing~$\Bbbk$. Each generator $\beta\in G$ belongs to~$N$ and is realised on $\Lie$ by the base change of $\phi_{K_\beta}$ to~$N$. Because $\Hom(P_{1,N},P_{2,N})$ is an abelian group and $\phi\mapsto(d\phi)_0$ is additive, the set of $\lambda\in N$ realised by homomorphisms $P_{1,N}\to P_{2,N}$ is an additive subgroup containing~$G$, hence contains all of $\Lambda(L_{1,s_0},L_{2,s_0})$.
+
+\emph{(ii).} Let $\alpha\in N$ be realised by $\phi_N:P_{1,N}\to P_{2,N}$ sending $v_{1,N}$ to $\alpha\,v_{2,N}$. For any embedding $s:N\to\C$, base change along $s:N\to\C$ gives a homomorphism $\phi_s:P_{1,s|_{\cO_\Bbbk},\C}\to P_{2,s|_{\cO_\Bbbk},\C}$ sending $v_{1,s|_{\cO_\Bbbk},\C}$ to $s(\alpha)\,v_{2,s|_{\cO_\Bbbk},\C}$. Choosing holomorphic uniformisations $\mathrm{ex}_1:\C/\Lambda'_1\xrightarrow{\sim} P_{1,s|_{\cO_\Bbbk},\C}(\C)$ and $\mathrm{ex}_2:\C/\Lambda'_2\xrightarrow{\sim} P_{2,s|_{\cO_\Bbbk},\C}(\C)$ with $d(\mathrm{ex}_1)_0(w'_1)=v_{1,s|_{\cO_\Bbbk},\C}$ and $d(\mathrm{ex}_2)_0(w'_2)=v_{2,s|_{\cO_\Bbbk},\C}$ (\cref{res:P5.S1.R12}~(ii)--(iii)), we have $w'_1,w'_2\in\C^\times$, $\Lambda'_1=w'_1 L_{1,s|_{\cO_\Bbbk}}$, and $\Lambda'_2=w'_2 L_{2,s|_{\cO_\Bbbk}}$; lifting $\phi_s$ to a $\C$-linear map $F:\C\to\C$ satisfying $F(\Lambda'_1)\subseteq\Lambda'_2$ gives $d(\mathrm{ex}_2)_0(F(w'_1))=(d\phi_s)_0(v_{1,s|_{\cO_\Bbbk},\C})=s(\alpha)\,v_{2,s|_{\cO_\Bbbk},\C}=d(\mathrm{ex}_2)_0(s(\alpha)w'_2)$, so $F(w'_1)=s(\alpha)w'_2$ and hence $s(\alpha)z\,w'_2=F(z\,w'_1)\in\Lambda'_2=w'_2 L_{2,s|_{\cO_\Bbbk}}$ for all $z\in L_{1,s|_{\cO_\Bbbk}}$, yielding $s(\alpha)\,L_{1,s|_{\cO_\Bbbk}}\subseteq L_{2,s|_{\cO_\Bbbk}}$.
+
+Finally, to prove $\alpha\in\cO_N$, fix any height-$1$ prime ideal $\fp\subset\cO_N$ and let $T=(\cO_N)_{(\fp)}\subset N$ be the localisation of~$\cO_N$ at~$\fp$, a discrete valuation ring with fraction field~$N$. By \cref{res:P5.S1.R12}~(i), the base changes $(P_{1,T},v_{1,T})$ and $(P_{2,T},v_{2,T})$ along $\cO_\Bbbk\to T$ are abelian schemes over $\operatorname{Spec} T$ with $T$-bases $v_{1,T},v_{2,T}$ of their Lie algebras, whose generic fibres over~$N$ are $(P_{1,N},v_{1,N})$ and $(P_{2,N},v_{2,N})$. By the extension property for homomorphisms of semi-abelian schemes over a discrete valuation ring (\cref{res:A.9.7}~(e); Faltings--Chai, \emph{loc.\ cit.}, Chapter~I, Proposition~2.7), $\phi_N:P_{1,N}\to P_{2,N}$ extends uniquely to a homomorphism $\Phi_T:P_{1,T}\to P_{2,T}$ over $\operatorname{Spec} T$. Because $v_{2,T}$ is a $T$-basis of $\Lie(P_{2,T}/T)$, $(d\Phi_T)_0(v_{1,T})=\alpha_T\,v_{2,T}$ for some $\alpha_T\in T$; base change to~$N$ yields $\alpha=\alpha_T\in T$. Since $\fp$ was arbitrary and $\cO_N=\bigcap_{\fp}(\cO_N)_{(\fp)}$, we conclude that $\alpha\in\cO_N$, so $\alpha$ is an algebraic integer.
+\end{proof}
+
+\subsection*{\emph{The mean log period}}
+
+%---------------------------------------------------------------------
+\begin{lemma}[Product formula for ideal generators]\label{res:P5.S1.R14}\Origin{F}
+Let $\Kd\subseteq M$ be number fields, $\mathfrak{b}\subseteq\cO_\Kd$ a nonzero ideal, and $\beta\in M^\times$. Suppose that $\beta\xi$ is an algebraic integer for every $\xi\in\Kd$ with $\xi\mathfrak{b}\subseteq\cO_\Kd$, and that $\beta^{-1}y$ is an algebraic integer for every $y\in\mathfrak{b}$. Then
+\[
+\sum_{s:M\to\C}\log\abs{s(\beta)} = [M:\Kd]\,\log\mathrm{N}\mathfrak{b}.
+\]
+In particular, taking $\Kd=M$ and $\mathfrak{b}=\cO_M$, every unit $\delta_0\in\cO_M^\times$ satisfies $\sum_{s:M\to\C}\log\abs{s(\delta_0)}=0$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}sum\_\allowbreak{}log\_\allowbreak{}norm\_\allowbreak{}embedding\_\allowbreak{}eq\_\allowbreak{}finrank\_\allowbreak{}mul\_\allowbreak{}log\_\allowbreak{}absNorm, GlobalTheory.\allowbreak{}PeriodMean.\allowbreak{}sum\_\allowbreak{}log\_\allowbreak{}norm\_\allowbreak{}unit}\par}
+
+\begin{proof}
+Taking $\xi=1$ (as $1\cdot\mathfrak{b}\subseteq\cO_\Kd$) shows that $\beta\in\cO_M$. We claim that $\beta\cO_M=\mathfrak{b}\cO_M$ as ideals of~$\cO_M$. First, in the fractional ideal group of the Dedekind domain $\cO_\Kd$ we have $\mathfrak{b}\,\mathfrak{b}^{-1}=\cO_\Kd$, so $1=\sum_{l}\eta_l\xi_l$ for finitely many $\eta_l\in\mathfrak{b}$ and $\xi_l\in\Kd$ with $\xi_l\mathfrak{b}\subseteq\cO_\Kd$. Each $\beta\xi_l$ lies in $M$ and is an algebraic integer by hypothesis, hence belongs to~$\cO_M$; thus $\beta=\sum_l \eta_l(\beta\xi_l)\in\mathfrak{b}\cO_M$, giving $\beta\cO_M\subseteq\mathfrak{b}\cO_M$. Conversely, for every $y\in\mathfrak{b}$, $\beta^{-1}y\in M$ is an algebraic integer, hence lies in~$\cO_M$, so $y=\beta(\beta^{-1}y)\in\beta\cO_M$, giving $\mathfrak{b}\cO_M\subseteq\beta\cO_M$.
+
+Taking absolute norms of ideals in~$\cO_M$ gives
+\[
+\abs{\mathrm{N}_{M/\Q}(\beta)} = \mathrm{N}(\beta\cO_M) = \mathrm{N}(\mathfrak{b}\cO_M) = (\mathrm{N}\mathfrak{b})^{[M:\Kd]}.
+\]
+On the other hand, $\abs{\mathrm{N}_{M/\Q}(\beta)}=\prod_{s:M\to\C}\abs{s(\beta)}$, and each factor $\abs{s(\beta)}$ is positive because $\beta\ne 0$. Taking logarithms yields $\sum_{s:M\to\C}\log\abs{s(\beta)}=[M:\Kd]\log\mathrm{N}\mathfrak{b}$. Specialising to $\Kd=M$, $\mathfrak{b}=\cO_M$ ($\mathrm{N}\cO_M=1$), and $\beta=\delta_0\in\cO_M^\times$ gives $\sum_{s:M\to\C}\log\abs{s(\delta_0)}=0$.
+\end{proof}
+
+%---------------------------------------------------------------------
+\begin{proposition}[The mean over conjugates equals the mean over the class group]\label{res:P5.S1.R15}\Origin{F}
+Let $\Kd\subseteq M$ be number fields with $[\Kd:\Q]=2$, let $\sigma_0:\Kd\to\C$ be a non-real embedding, and for every ideal class $C\in\mathrm{Cl}(\cO_\Kd)$ (of order $h=\#\mathrm{Cl}(\cO_\Kd)$) let $\mathfrak{b}_C\subseteq\cO_\Kd$ be a nonzero integral ideal in~$C$ and $\Lambda_C=\sigma_0(\mathfrak{b}_C)\subset\C$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item For any lattice $L\subset\C$, its complex conjugate $\overline{L}=\{\overline{z}:z\in L\}$ is a lattice satisfying $\operatorname{area}(\overline{L})=\operatorname{area}(L)$, $\Delta(\overline{L})=\overline{\Delta(L)}$, and hence $\operatorname{area}(\overline{L})^6\abs{\Delta(\overline{L})}=\operatorname{area}(L)^6\abs{\Delta(L)}$.
+\item Suppose given, for each embedding $s:M\to\C$, a lattice $L_{0,s}\subset\C$, and for each ideal class $C\in\mathrm{Cl}(\cO_\Kd)$, lattices $(L_{C,s})_{s:M\to\C}$, a unit $\delta_C\in\cO_M^\times$, and an element $\beta_C\in M^\times$ such that:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $s(\alpha)\,L_{0,s}\subseteq L_{0,s}$ for every $\alpha\in\cO_\Kd$ and $s:M\to\C$;
+\item $\Delta(L_{C,s})=s(\delta_C)$ for every $C\in\mathrm{Cl}(\cO_\Kd)$ and $s:M\to\C$;
+\item for every $C\in\mathrm{Cl}(\cO_\Kd)$ and every $\xi\in\Kd$ with $\xi\mathfrak{b}_C\subseteq\cO_\Kd$, $\beta_C\xi$ is an algebraic integer and $s(\beta_C\xi)\,L_{0,s}\subseteq L_{C,s}$ for all $s:M\to\C$;
+\item for every $C\in\mathrm{Cl}(\cO_\Kd)$ and every $y\in\mathfrak{b}_C$, $\beta_C^{-1}y$ is an algebraic integer and $s(\beta_C^{-1}y)\,L_{C,s}\subseteq L_{0,s}$ for all $s:M\to\C$.
+\end{enumerate}
+Then
+\[
+\frac{1}{[M:\Q]}\sum_{s:M\to\C}\log\operatorname{area}(L_{0,s}) = \frac{1}{6h}\sum_{C\in\mathrm{Cl}(\cO_\Kd)}\log\bigl(\operatorname{area}(\Lambda_C)^6\abs{\Delta(\Lambda_C)}\bigr).
+\]
+\end{enumerate}
+\end{proposition}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}mean\_\allowbreak{}log\_\allowbreak{}covolume\_\allowbreak{}eq\_\allowbreak{}mean\_\allowbreak{}classGroup, GlobalTheory.\allowbreak{}latticeNormDisc\_\allowbreak{}conjPeriods}\par}
+
+\begin{proof}
+\emph{(a).} If $L=\Z\omega_1+\Z\omega_2$, then $\overline{\omega_1},\overline{\omega_2}$ are $\R$-linearly independent and span $\overline{L}$, with $\operatorname{area}(\overline{L})=\abs{\im(\overline{\omega_1}\,\omega_2)}=\abs{-\im(\omega_1\overline{\omega_2})}=\operatorname{area}(L)$ by \cref{res:P5.S1.R08}~(i). Moreover $G_{2l}(\overline{L})=\sum_{w\in L\setminus\{0\}}\overline{w}^{-2l}=\overline{G_{2l}(L)}$ ($l\ge 2$), so $g_2(\overline{L})=\overline{g_2(L)}$, $g_3(\overline{L})=\overline{g_3(L)}$, and $\Delta(\overline{L})=\overline{\Delta(L)}$. Hence $\operatorname{area}(\overline{L})^6\abs{\Delta(\overline{L})}=\operatorname{area}(L)^6\abs{\Delta(L)}$.
+
+\emph{(b).} Note first that for every embedding $s:M\to\C$, its restriction $\sigma_s:=s|_\Kd:\Kd\to\C$ equals either $\sigma_0$ or $\overline{\sigma_0}$ by \cref{res:P5.S1.R09}~(iv), so $\sigma_s$ is non-real. Consider the double sum
+\[
+\mathcal{S} = \sum_{C\in\mathrm{Cl}(\cO_\Kd)}\sum_{s:M\to\C}\log\bigl(\operatorname{area}(L_{C,s})^6\abs{\Delta(L_{C,s})}\bigr).
+\]
+Fix $C\in\mathrm{Cl}(\cO_\Kd)$ and $s:M\to\C$. By~(1), (3), (4), and \cref{res:P5.S1.R09}~(ii) applied to $\sigma_s$, $L_{0,s}$, $L_{C,s}$, $\mathfrak{b}_C$, and $s(\beta_C)\ne 0$, we obtain
+\begin{equation}\label{eq:P5S1R15-lat}
+L_{C,s} = \bigl\{z'\in\C : s(\beta_C)^{-1}\sigma_s(y)z'\in L_{0,s}\ \text{for all }y\in\mathfrak{b}_C\bigr\}
+\end{equation}
+and $\operatorname{area}(L_{C,s})\,\mathrm{N}\mathfrak{b}_C = \abs{s(\beta_C)}^2\operatorname{area}(L_{0,s})$.
+
+\emph{Sum over~$s$ first.} Taking logarithms and using $\Delta(L_{C,s})=s(\delta_C)$ from~(2) gives
+\[
+\begin{aligned}
+\log\bigl(\operatorname{area}(L_{C,s})^6\abs{\Delta(L_{C,s})}\bigr)
+&= 6\log\operatorname{area}(L_{0,s}) + 12\log\abs{s(\beta_C)} \\
+&\quad - 6\log\mathrm{N}\mathfrak{b}_C + \log\abs{s(\delta_C)}.
+\end{aligned}
+\]
+Summing over the $[M:\Q]=2[M:\Kd]$ embeddings $s:M\to\C$, \cref{res:P5.S1.R14} applied to $(\mathfrak{b}_C,\beta_C)$ and to $\delta_C\in\cO_M^\times$ yields $\sum_s\log\abs{s(\beta_C)}=[M:\Kd]\log\mathrm{N}\mathfrak{b}_C$ and $\sum_s\log\abs{s(\delta_C)}=0$. Therefore $12\sum_s\log\abs{s(\beta_C)}-6[M:\Q]\log\mathrm{N}\mathfrak{b}_C=0$, and
+\[
+\sum_{s:M\to\C}\log\bigl(\operatorname{area}(L_{C,s})^6\abs{\Delta(L_{C,s})}\bigr) = 6\sum_{s:M\to\C}\log\operatorname{area}(L_{0,s})
+\]
+for every~$C$. Summing over the $h$ classes gives
+\begin{equation}\label{eq:P5S1R15-sumA}
+\mathcal{S} = 6h\sum_{s:M\to\C}\log\operatorname{area}(L_{0,s}).
+\end{equation}
+
+\emph{Sum over~$C$ first.} Fix $s:M\to\C$. By~(1) and \cref{res:P5.S1.R09}~(i) applied to $\sigma_s$ and $L_{0,s}$, there exist a nonzero integral ideal $\mathfrak{a}_s\subseteq\cO_\Kd$ and $c_s\in\C^\times$ such that $L_{0,s}=c_s\,\sigma_s(\mathfrak{a}_s)$. For $C\in\mathrm{Cl}(\cO_\Kd)$ put $\kappa(C)=[\mathfrak{a}_s]\cdot C^{-1}\in\mathrm{Cl}(\cO_\Kd)$, so $C\mapsto\kappa(C)$ is a bijection of $\mathrm{Cl}(\cO_\Kd)$ onto itself with $[\mathfrak{b}_{\kappa(C)}][\mathfrak{b}_C]=[\mathfrak{a}_s]$.
+\begin{itemize}[leftmargin=2em]
+\item If $\sigma_s=\sigma_0$, then $L_{C,s}$ is homothetic to $\Lambda_{\kappa(C)}=\sigma_0(\mathfrak{b}_{\kappa(C)})$ by \eqref{eq:P5S1R15-lat} and \cref{res:P5.S1.R09}~(iii).
+\item If $\sigma_s=\overline{\sigma_0}$, then $\overline{\Lambda_{\kappa(C)}}=\overline{\sigma_0}(\mathfrak{b}_{\kappa(C)})$, so $L_{C,s}$ is homothetic to $\overline{\Lambda_{\kappa(C)}}$ by \eqref{eq:P5S1R15-lat} and \cref{res:P5.S1.R09}~(iii).
+\end{itemize}
+In either case, \cref{res:P5.S1.R08}~(iv) and part~(a) give
+\[
+\operatorname{area}(L_{C,s})^6\abs{\Delta(L_{C,s})} = \operatorname{area}(\Lambda_{\kappa(C)})^6\abs{\Delta(\Lambda_{\kappa(C)})}.
+\]
+Reindexing by the bijection $C\mapsto\kappa(C)$ gives $\sum_C\log\bigl(\operatorname{area}(L_{C,s})^6\abs{\Delta(L_{C,s})}\bigr)=\sum_{C'}\log\bigl(\operatorname{area}(\Lambda_{C'})^6\abs{\Delta(\Lambda_{C'})}\bigr)$ for every~$s$, whence summing over the $[M:\Q]$ embeddings $s$ yields
+\begin{equation}\label{eq:P5S1R15-sumB}
+\mathcal{S} = [M:\Q]\sum_{C'\in\mathrm{Cl}(\cO_\Kd)}\log\bigl(\operatorname{area}(\Lambda_{C'})^6\abs{\Delta(\Lambda_{C'})}\bigr).
+\end{equation}
+Equating \eqref{eq:P5S1R15-sumA} and \eqref{eq:P5S1R15-sumB} and dividing by $6h[M:\Q]$ completes the proof.
+\end{proof}
+
+%---------------------------------------------------------------------
+\begin{theorem}[Mean log area of the conjugates of a unit-discriminant CM lattice]\label{res:P5.S1.R16}\Origin{F}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{General form.} Let $\Kd$ be an imaginary quadratic field with $\operatorname{disc}\Kd=-d$ for an integer $d>4$, let $\chi$ be a Kronecker character modulo~$d$ \textup{(\cref{res:P5.S1.R01})}, let $\sigma:\Kd\to\C$ be a non-real embedding, and let $I$ be an invertible fractional ideal of~$\cO_\Kd$. Suppose $\Lambda=\delta\,\sigma(I)\subset\C$ ($\delta\in\C^\times$) is a lattice with $\Delta(\Lambda)=1$, and let $M\subset\C$ be a number field containing $g_2(\Lambda)$ and $g_3(\Lambda)$. Then
+\[
+\frac{1}{[M:\Q]}\sum_{\rho:M\to\C}\log\frac{\operatorname{area}(\Lambda^\rho)}{\pi} = \gamma+\log\frac{2\pi}{\sqrt{d}}-\re\frac{L'}{L}(1,\chi),
+\]
+where $\Lambda^\rho$ is the conjugate lattice of \cref{res:P5.S1.R08}.
+\item \emph{Point specialisation.} Let $\mathsf P$ be a point \textup{(\cref{res:P3.S4.R02})} with host field~$E$, $\Kd=\Q(\sqrt{-d})\subset E$ ($d$ a prime with $d\equiv 7\pmod{16}$), distinguished embedding $\phi_0:E\to\C$, and quadratic character $\chid=\bigl(\tfrac{\cdot}{d}\bigr)$ modulo~$d$. Let $\mathfrak{c}\subseteq\cO_\Kd$ be a curve ideal \textup{(\cref{res:P5.S1.R06})} and $\delta\in\C$ satisfy $\delta^{12}=\Delta(\phi_0(\mathfrak{c}))$. For any number field $M\subset\C$ containing $g_2(\Lambda_{\mathfrak{c},\delta})$ and $g_3(\Lambda_{\mathfrak{c},\delta})$,
+\[
+\frac{1}{[M:\Q]}\sum_{\rho:M\to\C}\log\frac{\operatorname{area}(\Lambda_{\mathfrak{c},\delta}^\rho)}{\pi} = \gamma+\log\frac{2\pi}{\sqrt{d}}-\re\frac{L'}{L}(1,\chid).
+\]
+\end{enumerate}
+\end{theorem}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}PeriodMean.\allowbreak{}mean\_\allowbreak{}log\_\allowbreak{}area, GlobalTheory.\allowbreak{}PeriodMean.\allowbreak{}mean\_\allowbreak{}log\_\allowbreak{}period, GlobalTheory.\allowbreak{}PeriodMean.\allowbreak{}exists\_\allowbreak{}family, GlobalTheory.\allowbreak{}log\_\allowbreak{}pi\_\allowbreak{}sub\_\allowbreak{}mean\_\allowbreak{}log\_\allowbreak{}latticeNormDisc, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}FreeQuotientRank.\allowbreak{}sum\_\allowbreak{}embeddings\_\allowbreak{}restrict}\par}
+
+\begin{proof}
+We first prove~(a) in three steps, and then deduce~(b). Choose a nonzero integral ideal $\mathfrak{b}_C\in C$ for every $C\in\mathrm{Cl}(\cO_\Kd)$, put $\Lambda_C=\sigma(\mathfrak{b}_C)\subset\C$ (a lattice since $\sigma$ is non-real), and choose a class point $\tau_C\in\mathbb{H}$ for $(\sigma,C)$ (\cref{res:P5.S1.R01.rem}). Put $h=\#\mathrm{Cl}(\cO_\Kd)$.
+
+\emph{Step 1: Construction of a common family.} By \cref{res:P5.S1.R11}, there exists a number field $\Bbbk\subset\C$ containing $\sigma(\Kd)$ such that, for every invertible fractional ideal $I'$ of~$\cO_\Kd$, there is a Weierstrass equation $W_{I'}$ over $\cO_\Bbbk$ with $\Delta(W_{I'})\in\cO_\Bbbk^\times$ whose invariants force any matching complex lattice to be homothetic to $\sigma(I')$. By \cref{res:P5.S1.R12} applied to $W_{I'}$ over $R=\cO_\Bbbk$, we obtain a polarised elliptic curve $(P_{I'},v_{I'},L'_{I',s})$ over $\operatorname{Spec}\cO_\Bbbk$; at the natural inclusion $s_0:\cO_\Bbbk\hookrightarrow\C$, $c_4(W_{I'})=12\,g_2(L'_{I',s_0})$ and $\Delta(W_{I'})=g_2(L'_{I',s_0})^3-27\,g_3(L'_{I',s_0})^2$, so by \cref{res:P5.S1.R11} there exists $c_{I'}\in\C^\times$ with $L'_{I',s_0}=c_{I'}\,\sigma(I')$.
+
+Define $J_C=\mathfrak{b}_C^{-1}I$ for each $C\in\mathrm{Cl}(\cO_\Kd)$. Applying \cref{res:P5.S1.R13}~(i) over $R=\cO_\Bbbk$ to $(P_I,P_I)$, to $(P_I,P_{J_C})$, and to $(P_{J_C},P_I)$ for every $C\in\mathrm{Cl}(\cO_\Kd)$, and taking the compositum in~$\C$ of~$M$ together with the resulting finitely many number fields over~$\Bbbk$, yields a single number field $N\subset\C$ containing both $M$ and~$\Bbbk$ such that all multipliers between $L'_{I,s_0}$ and $L'_{J_C,s_0}$ lie in~$N$ and come from homomorphisms over~$N$. Identifying $\Kd$ with its image $\sigma(\Kd)\subseteq\Bbbk\subseteq N$ via~$\sigma$, write $L_{0,s}:=L'_{I,s|_{\cO_\Bbbk}}$ and $L_{C,s}:=L'_{J_C,s|_{\cO_\Bbbk}}$ for each $s:N\to\C$, and set $\beta_C=c_{J_C}/c_I\in\C^\times$. We verify the hypotheses of \cref{res:P5.S1.R15}~(b) for $(L_{0,s},L_{C,s},\delta_C:=\Delta(W_{J_C})\in\cO_N^\times,\beta_C)$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item For every $\alpha\in\cO_\Kd$, $\alpha I\subseteq I$, so $\sigma(\alpha)L'_{I,s_0}=c_I\sigma(\alpha I)\subseteq L'_{I,s_0}$; hence $\sigma(\alpha)\in N$ comes from an endomorphism of $P_{I,N}$, and by \cref{res:P5.S1.R13}~(ii), $s(\alpha)L_{0,s}\subseteq L_{0,s}$ for every $s:N\to\C$.
+\item For every $C$ and $s$, $\Delta(L_{C,s})=s(\Delta(W_{J_C}))=s(\delta_C)$ by \cref{res:P5.S1.R12}~(ii).
+\item If $\xi\in\Kd$ satisfies $\xi\mathfrak{b}_C\subseteq\cO_\Kd$, then $\xi I\subseteq \mathfrak{b}_C^{-1}I=J_C$, so $\beta_C\sigma(\xi)L'_{I,s_0}=c_{J_C}\sigma(\xi I)\subseteq L'_{J_C,s_0}$; by \cref{res:P5.S1.R13}, $\beta_C\xi\in\cO_N$ and $s(\beta_C\xi)L_{0,s}\subseteq L_{C,s}$ for every $s:N\to\C$ (taking $\xi=1$ also shows $\beta_C\in N^\times$).
+\item If $y\in\mathfrak{b}_C$, then $y J_C\subseteq I$, so $\beta_C^{-1}\sigma(y)L'_{J_C,s_0}=c_I\sigma(yJ_C)\subseteq L'_{I,s_0}$; by \cref{res:P5.S1.R13}, $\beta_C^{-1}y\in\cO_N$ and $s(\beta_C^{-1}y)L_{C,s}\subseteq L_{0,s}$ for every $s:N\to\C$.
+\end{enumerate}
+Applying \cref{res:P5.S1.R15}~(b) yields
+\begin{equation}\label{eq:P5S1R16-meanN}
+\frac{1}{[N:\Q]}\sum_{s:N\to\C}\log\operatorname{area}(L_{0,s}) = \frac{1}{6h}\sum_{C\in\mathrm{Cl}(\cO_\Kd)}\log\bigl(\operatorname{area}(\Lambda_C)^6\abs{\Delta(\Lambda_C)}\bigr).
+\end{equation}
+
+\emph{Step 2: Comparison between $\Lambda^\rho$ on~$M$ and $L_{0,s}$ on~$N$.} Write $A_0=g_2(\Lambda)\in M$, $B_0=g_3(\Lambda)\in M$, and $c_4=c_4(W_I)\in\cO_N$, $\Delta_I=\Delta(W_I)\in\cO_N^\times$. Because $\Delta(\Lambda)=1$, we have $A_0^3-27B_0^2=1$ in~$M$, and for every $\rho:M\to\C$, $\Delta(\Lambda^\rho)=\rho(A_0)^3-27\rho(B_0)^2=1\ne 0$. Since $L_{0,\iota_N}=c_I\,\sigma(I)=(c_I/\delta)\Lambda$ is homothetic to~$\Lambda$ (where $\iota_N:N\hookrightarrow\C$ is the inclusion), \cref{res:P5.S1.R08}~(iii) gives $j(L_{0,\iota_N})=j(\Lambda)$; since $\iota_N(c_4)=12\,g_2(L_{0,\iota_N})$ and $\iota_N(\Delta_I)=\Delta(L_{0,\iota_N})$ while $j(\Lambda)=1728\,A_0^3$, we have
+\[
+c_4^3 = 1728\,A_0^3\,\Delta_I \qquad\text{in }N.
+\]
+Hence, for every embedding $s:N\to\C$ with restriction $\rho=s|_M:M\to\C$, we have $12\,g_2(L_{0,s})=s(c_4)$ and $\Delta(L_{0,s})=s(\Delta_I)\ne 0$ (since $\Delta_I\in\cO_N^\times$), so applying~$s$ gives $1728\,g_2(L_{0,s})^3=1728\,s(A_0)^3\Delta(L_{0,s})$ and therefore $j(L_{0,s})=1728\,s(A_0)^3=j(\Lambda^\rho)$. By \cref{res:P5.S1.R08}~(iii) and~(iv), $L_{0,s}$ and $\Lambda^\rho$ are homothetic, so
+\[
+\begin{aligned}
+\operatorname{area}(\Lambda^{s|_M})^6 &= \operatorname{area}(\Lambda^{s|_M})^6\abs{\Delta(\Lambda^{s|_M})} \\
+&= \operatorname{area}(L_{0,s})^6\abs{\Delta(L_{0,s})} = \operatorname{area}(L_{0,s})^6\abs{s(\Delta_I)}.
+\end{aligned}
+\]
+Taking logarithms gives $6\log\operatorname{area}(\Lambda^{s|_M})=6\log\operatorname{area}(L_{0,s})+\log\abs{s(\Delta_I)}$. Summing over all $s:N\to\C$: every $\rho:M\to\C$ has $[N:M]$ extensions to $N\to\C$, so $\sum_{s:N\to\C}\log\operatorname{area}(\Lambda^{s|_M})=[N:M]\sum_{\rho:M\to\C}\log\operatorname{area}(\Lambda^\rho)$, while $\sum_{s:N\to\C}\log\abs{s(\Delta_I)}=0$ by \cref{res:P5.S1.R14} since $\Delta_I\in\cO_N^\times$. Because $[N:\Q]=[N:M][M:\Q]$, dividing by $6[N:\Q]$ gives
+\begin{equation}\label{eq:P5S1R16-MN}
+\frac{1}{[M:\Q]}\sum_{\rho:M\to\C}\log\operatorname{area}(\Lambda^\rho) = \frac{1}{[N:\Q]}\sum_{s:N\to\C}\log\operatorname{area}(L_{0,s}).
+\end{equation}
+
+\emph{Step 3: Evaluation of the class-group mean.} For each $C\in\mathrm{Cl}(\cO_\Kd)$, since $\tau_C$ is a class point for $(\sigma,C)$, writing $\mathfrak{b}_C$ in terms of the representative $\mathfrak{a}_C\in C$ (with $\sigma(\mathfrak{a}_C)=\omega(\Z\tau_C+\Z)$) via an element $\xi_0\in\Kd^\times$ with $\mathfrak{b}_C=\xi_0\mathfrak{a}_C$ shows $\Lambda_C=\sigma(\mathfrak{b}_C)=\omega_C'(\Z\tau_C+\Z)$ with $\omega_C'=\sigma(\xi_0)\omega\in\C^\times$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}IsIdealClassPoint.\allowbreak{}exists\_\allowbreak{}lattice\_\allowbreak{}eq}). By the scaling computation at the end of \cref{res:P5.S1.R05},
+\[
+\operatorname{area}(\Lambda_C)^6\abs{\Delta(\Lambda_C)} = \bigl(4\pi^2\im(\tau_C)\,\abs{\eta(\tau_C)}^4\bigr)^{\!6},
+\]
+so
+\[
+\frac{1}{6}\log\bigl(\operatorname{area}(\Lambda_C)^6\abs{\Delta(\Lambda_C)}\bigr) - \log\pi = \log\bigl(4\pi\im(\tau_C)\,\abs{\eta(\tau_C)}^4\bigr).
+\]
+Averaging over $C\in\mathrm{Cl}(\cO_\Kd)$, combining with \eqref{eq:P5S1R16-meanN} and \eqref{eq:P5S1R16-MN}, and applying \cref{res:P5.S1.R05}~(ii) (taking real parts, noting that all terms on the left are real) gives
+\[
+\begin{aligned}
+\frac{1}{[M:\Q]}\sum_{\rho:M\to\C}\log\frac{\operatorname{area}(\Lambda^\rho)}{\pi}
+&= \frac{1}{6h}\sum_{C\in\mathrm{Cl}(\cO_\Kd)}\log\bigl(\operatorname{area}(\Lambda_C)^6\abs{\Delta(\Lambda_C)}\bigr) - \log\pi \\
+&= \frac{1}{h}\sum_{C\in\mathrm{Cl}(\cO_\Kd)}\log\bigl(4\pi\im(\tau_C)\,\abs{\eta(\tau_C)}^4\bigr) \\
+&= \gamma+\log\frac{2\pi}{\sqrt{d}}-\re\frac{L'}{L}(1,\chi),
+\end{aligned}
+\]
+proving~(a).
+
+\emph{Step 4: Proof of~(b).} Let $\mathsf P$, $\mathfrak{c}$, $\delta$, $M$ be as in~(b). By the proof of \cref{res:P5.S1.R07}, $d\ge 7>4$ is prime with $d\equiv 3\pmod 4$, $[\Kd:\Q]=2$, $\operatorname{disc}\Kd=-d$, $\sigma:=\phi_0|_\Kd:\Kd\to\C$ is non-real, $\delta\ne 0$, $\Lambda=\Lambda_{\mathfrak{c},\delta}=\delta\,\sigma(\mathfrak{c})$ is a lattice with $\Delta(\Lambda)=1$, and $g_2(\Lambda),g_3(\Lambda)\in M$. Moreover, $\chid=\bigl(\tfrac{\cdot}{d}\bigr)$ is a Kronecker character modulo~$d$: for every odd positive integer $N_0\in\N$, quadratic reciprocity gives
+\[
+\begin{aligned}
+\Bigl(\frac{-d}{N_0}\Bigr) &= \Bigl(\frac{-1}{N_0}\Bigr)\Bigl(\frac{d}{N_0}\Bigr) \\
+&= (-1)^{(N_0-1)/2}\cdot(-1)^{\frac{d-1}{2}\frac{N_0-1}{2}}\Bigl(\frac{N_0}{d}\Bigr) = \Bigl(\frac{N_0}{d}\Bigr) = \chid(N_0)
+\end{aligned}
+\]
+since $(d-1)/2$ is odd. Because $\cO_\Kd$ is a Dedekind domain and $\mathfrak{c}\ne(0)$, $\mathfrak{c}$ is an invertible fractional ideal of~$\cO_\Kd$; applying~(a) to $\Lambda=\delta\,\sigma(\mathfrak{c})$ gives~(b).
+\end{proof}

@@ -1,0 +1,313 @@
+{
+  "batch": "Stage E complete (7 Dec 2026)",
+  "modified_tex_files": [
+    "P10_S1",
+    "P10_S2",
+    "P10_S3_a",
+    "P10_S3_b",
+    "P10_S8_b",
+    "P12_S2_f",
+    "P12_S8_g",
+    "P13_S4_g",
+    "P14_S3_a",
+    "P15_S1",
+    "P15_S10",
+    "P15_S11",
+    "P15_S12",
+    "P15_S2",
+    "P15_S3",
+    "P15_S4",
+    "P15_S5",
+    "P15_S6",
+    "P15_S7",
+    "P15_S8",
+    "P15_S9",
+    "P2_S2_a",
+    "P2_S2_c",
+    "P4_S2",
+    "P5_S1_a",
+    "P5_S2_a",
+    "P6_S3",
+    "P6_S9_a",
+    "P7_S5_a",
+    "P7_S5_b",
+    "P7_S7_c",
+    "P9_S4_a",
+    "P9_S4_b"
+  ],
+  "jobs": [
+    {
+      "id": "A1_A2",
+      "kind": "appxA",
+      "batch": "Stage E complete (7 Dec 2026)",
+      "ok": true,
+      "expected_reports": [
+        "citations_A1_A2_pass2.md"
+      ],
+      "total_rows": 56,
+      "verified": 49,
+      "partly": 4,
+      "wrong": 3,
+      "not_found": 0,
+      "na": 0,
+      "files_edited": [
+        "E:/Riemann Hypothesis/paper/tex/sections/P15_S1.tex",
+        "E:/Riemann Hypothesis/paper/tex/sections/P15_S2.tex"
+      ],
+      "notes": "Upgraded 22 PARTLY rows, resolved Pass 1 WRONG #33 (Montgomery Topics Thm 12.2), and verified Stage D row #56 (Rudin PMA Thm 9.24). Caught and fixed 3 WRONG citations in P15_S2 (#31 Thm 4, #38 Bombieri Thm 16, #52 MV 1973). 0 bytes changed in P15_S1 lines 1-187; both compiled cleanly."
+    },
+    {
+      "id": "A3_A7_A8",
+      "kind": "appxA",
+      "batch": "Stage E complete (7 Dec 2026)",
+      "ok": true,
+      "expected_reports": [
+        "citations_A3_A7_A8_pass2.md"
+      ],
+      "total_rows": 121,
+      "verified": 66,
+      "partly": 46,
+      "wrong": 8,
+      "not_found": 0,
+      "na": 1,
+      "files_edited": [
+        "E:/Riemann Hypothesis/paper/tex/sections/P15_S3.tex",
+        "E:/Riemann Hypothesis/paper/tex/sections/P15_S7.tex",
+        "E:/Riemann Hypothesis/paper/tex/sections/P15_S8.tex"
+      ],
+      "notes": "Pass 2 raised VERIFIED from 15 to 66 (+51), caught and fixed 8 WRONG citations (Rows 9, 20, 25, 32, 33, 84, 91, 110) via primary Numdam/GDZ PDFs and DNB/CUP TOCs, marked Stage D Row 90 N/A, filled 4 verified chapter placeholders, cleaned 3 raw non-ASCII bytes, and built all 3 sections cleanly."
+    },
+    {
+      "id": "A4",
+      "kind": "appxA",
+      "batch": "Stage E complete (7 Dec 2026)",
+      "ok": true,
+      "expected_reports": [
+        "citations_A4_pass2.md"
+      ],
+      "total_rows": 125,
+      "verified": 104,
+      "partly": 18,
+      "wrong": 3,
+      "not_found": 0,
+      "na": 0,
+      "files_edited": [
+        "E:/Riemann Hypothesis/paper/tex/sections/P15_S4.tex"
+      ],
+      "notes": "Upgraded 65 rows PARTLY->VERIFIED; corrected 3 WRONG citations in P15_S4.tex (Lang Ch. XV §5->§4, Neukirch Thm V.1.10 global KW, Serre Ch. IV App. three-squares); removed 27 verified to-verify markers; 18 PARTLY remain (mostly Cassels-Frohlich sections). P15_S4_stE compiled cleanly (23 pp., 0 undefined control sequences, 0 multiply defined labels, 0 missing chars)."
+    },
+    {
+      "id": "A5_A12",
+      "kind": "appxA",
+      "batch": "Stage E complete (7 Dec 2026)",
+      "ok": true,
+      "expected_reports": [
+        "citations_A5_A12_pass2.md"
+      ],
+      "total_rows": 142,
+      "verified": 74,
+      "partly": 60,
+      "wrong": 8,
+      "not_found": 0,
+      "na": 0,
+      "files_edited": [
+        "E:/Riemann Hypothesis/paper/tex/sections/P15_S5.tex",
+        "E:/Riemann Hypothesis/paper/tex/sections/P15_S12.tex"
+      ],
+      "notes": "Audited all 142 rows (32 formerly unchecked + 10 new Stage D); upgraded 39 PARTLY to VERIFIED using decoded primary PDFs (Kudla 1996, Rallis 1984, Langlands LNM 544), 26 ar5iv HTMLs, Numdam, and DOIs; fixed all 8 WRONG citations in P15_S5.tex and removed/narrowed verified markers in both files. Both compiled cleanly."
+    },
+    {
+      "id": "A6_A11",
+      "kind": "appxA",
+      "batch": "Stage E complete (7 Dec 2026)",
+      "ok": true,
+      "expected_reports": [
+        "citations_A6_A11_pass2.md"
+      ],
+      "total_rows": 141,
+      "verified": 119,
+      "partly": 18,
+      "wrong": 3,
+      "not_found": 1,
+      "na": 0,
+      "files_edited": [
+        "E:/Riemann Hypothesis/paper/tex/sections/P15_S6.tex",
+        "E:/Riemann Hypothesis/paper/tex/sections/P15_S11.tex"
+      ],
+      "notes": "Upgraded 43 PARTLY rows to VERIFIED and verified all 4 new Stage D A.6.27 citations (P15_S11 is 100% verified). Caught and fixed 3 WRONG references (Harish-Chandra LNM 62 §2/Thm.2 -> §§3–4; Hörmander Cor.18.1.32 -> Vol.I Cor.8.3.2 / Vol.III Ch.XVIII §18.1; Sinnott §2 -> §3 Props.3.1–3.2). Both sections compile cleanly."
+    },
+    {
+      "id": "A9_A10",
+      "kind": "appxA",
+      "batch": "Stage E complete (7 Dec 2026)",
+      "ok": true,
+      "expected_reports": [
+        "citations_A9_A10_pass2.md"
+      ],
+      "total_rows": 157,
+      "verified": 52,
+      "partly": 97,
+      "wrong": 8,
+      "not_found": 0,
+      "na": 0,
+      "files_edited": [
+        "E:/Riemann Hypothesis/paper/tex/sections/P15_S9.tex",
+        "E:/Riemann Hypothesis/paper/tex/sections/P15_S10.tex"
+      ],
+      "notes": "Audited all 157 citations (150 Pass 1 + 7 Stage D); eliminated all 62 UNCHECKED and 2 NOT FOUND rows, upgraded 31 rows to VERIFIED via Numdam/ar5iv/J-STAGE, fixed 8 WRONG citations and removed 4 verified markers across P15_S9.tex and P15_S10.tex. Both rebuilt cleanly (0 undef CS, 0 mult labels, 0 missing chars)."
+    },
+    {
+      "id": "P2_P3",
+      "kind": "parts",
+      "batch": "Stage E complete (7 Dec 2026)",
+      "ok": true,
+      "expected_reports": [
+        "citations_P2.md",
+        "citations_P3.md"
+      ],
+      "total_rows": 86,
+      "verified": 36,
+      "partly": 37,
+      "wrong": 2,
+      "not_found": 0,
+      "na": 11,
+      "files_edited": [
+        "E:/Riemann Hypothesis/paper/tex/sections/P2_S2_a.tex",
+        "E:/Riemann Hypothesis/paper/tex/sections/P2_S2_c.tex"
+      ],
+      "notes": "Audited 86 citations across Parts 2 (61 rows) and 3 (25 rows). Fixed 2 WRONG citations: P2_S2_a l.151 Montgomery Ten Lectures Ch. 5 Thm 2 -> Thm 4 (p. 94) and P2_S2_c l.263 Stein-Shakarchi Ch. 5 §§3--4 -> §3 (§4 is Heisenberg uncertainty). Both sections built cleanly (0 undef CS/mult labels/missing chars). Flagged P15_S2 res:A.2.3."
+    },
+    {
+      "id": "P4_P5",
+      "kind": "parts",
+      "batch": "Stage E complete (7 Dec 2026)",
+      "ok": true,
+      "expected_reports": [
+        "citations_P4.md",
+        "citations_P5.md"
+      ],
+      "total_rows": 79,
+      "verified": 51,
+      "partly": 23,
+      "wrong": 3,
+      "not_found": 0,
+      "na": 2,
+      "files_edited": [
+        "E:/Riemann Hypothesis/paper/tex/sections/P4_S2.tex",
+        "E:/Riemann Hypothesis/paper/tex/sections/P5_S1_a.tex",
+        "E:/Riemann Hypothesis/paper/tex/sections/P5_S2_a.tex"
+      ],
+      "notes": "Audited all 18 files of Parts 4-5 (79 citation rows). Fixed 3 WRONG citations: Siegel Ch. 1 S4->S1 (P5_S1_a l.140), Katz-Mazur Prop. 2.1.2->S2.2 (P5_S1_a l.443), Borel Ann. Math. 77->Publ. Math. IHES 16 (P5_S2_a l.314); removed 2 verified to-verify markers (P4_S2 l.40, l.62). All 3 edited files compile cleanly (0 undef CS, 0 mult labels, 0 missing chars)."
+    },
+    {
+      "id": "P6",
+      "kind": "parts",
+      "batch": "Stage E complete (7 Dec 2026)",
+      "ok": true,
+      "expected_reports": [
+        "citations_P6.md"
+      ],
+      "total_rows": 73,
+      "verified": 53,
+      "partly": 9,
+      "wrong": 2,
+      "not_found": 0,
+      "na": 9,
+      "files_edited": [
+        "E:/Riemann Hypothesis/paper/tex/sections/P6_S3.tex",
+        "E:/Riemann Hypothesis/paper/tex/sections/P6_S9_a.tex"
+      ],
+      "notes": "Audited all 28 Part VI TeX files (73 rows; 84/84 Appendix A labels valid). Fixed 2 WRONG citations: dangling Paul loc. cit. (P6_S3 l.187) replaced with Paul JFA 1998 and PAMS 2000; Bourbaki Ch. VII §4 no. 3 (P6_S9_a l.389) corrected to no. 10 per D-NB TOC. Both rebuilt cleanly (0 undef CS, 0 mult labels, 0 missing chars)."
+    },
+    {
+      "id": "P7_P8",
+      "kind": "parts",
+      "batch": "Stage E complete (7 Dec 2026)",
+      "ok": true,
+      "expected_reports": [
+        "citations_P7.md",
+        "citations_P8.md"
+      ],
+      "total_rows": 123,
+      "verified": 105,
+      "partly": 4,
+      "wrong": 2,
+      "not_found": 0,
+      "na": 12,
+      "files_edited": [
+        "E:/Riemann Hypothesis/paper/tex/sections/P7_S5_a.tex",
+        "E:/Riemann Hypothesis/paper/tex/sections/P7_S5_b.tex",
+        "E:/Riemann Hypothesis/paper/tex/sections/P7_S7_c.tex"
+      ],
+      "notes": "Audited all 54 section files (P7: 71 rows, P8: 52 rows; 0 missing res:A.* labels). Fixed 2 WRONG Silverman pointers (P7_S5_a l.124 Algorithm III.2.3(d); P7_S5_b l.71 Ch. VI, Exercise 6.4) and removed 2 verified (ref to verify) markers in P7_S7_c l.24; all 3 edited files compiled with 0 undef CS, 0 mult labels, 0 missing chars."
+    },
+    {
+      "id": "P9",
+      "kind": "parts",
+      "batch": "Stage E complete (7 Dec 2026)",
+      "ok": true,
+      "expected_reports": [
+        "citations_P9.md"
+      ],
+      "total_rows": 62,
+      "verified": 42,
+      "partly": 16,
+      "wrong": 4,
+      "not_found": 0,
+      "na": 0,
+      "files_edited": [
+        "E:/Riemann Hypothesis/paper/tex/sections/P9_S4_a.tex",
+        "E:/Riemann Hypothesis/paper/tex/sections/P9_S4_b.tex"
+      ],
+      "notes": "Audited 62 citations across 35 Part 9 files. Fixed 4 WRONG Faltings--Chai Ch. III refs in P9_S4_a (ll.103, 105) and P9_S4_b (l.760) via Lan's open PDF and deleted 4 verified markers in P9_S4_b; both rebuilt cleanly. Flagged Hormander Thm. 2.2.8, Kleiman III.2 Thm. 1, and two res:A.4.3 strong-approximation pointers."
+    },
+    {
+      "id": "P10_P11",
+      "kind": "parts",
+      "batch": "Stage E complete (7 Dec 2026)",
+      "ok": true,
+      "expected_reports": [
+        "citations_P10.md",
+        "citations_P11.md"
+      ],
+      "total_rows": 92,
+      "verified": 43,
+      "partly": 35,
+      "wrong": 7,
+      "not_found": 0,
+      "na": 7,
+      "files_edited": [
+        "E:/Riemann Hypothesis/paper/tex/sections/P10_S1.tex",
+        "E:/Riemann Hypothesis/paper/tex/sections/P10_S2.tex",
+        "E:/Riemann Hypothesis/paper/tex/sections/P10_S3_a.tex",
+        "E:/Riemann Hypothesis/paper/tex/sections/P10_S3_b.tex",
+        "E:/Riemann Hypothesis/paper/tex/sections/P10_S8_b.tex"
+      ],
+      "notes": "Audited 44 files across Parts 10-11 (all 86 Appendix A pointers valid). Fixed 7 WRONG citations in P10_S1, P10_S3_a, P10_S3_b (Rodier 1982; EGA II Thm 5.5.3; Oda S3/Cor 5.11; EGA IV_3 Thm 8.11.1; EGA IV_4 Thm 17.12.1) and removed verified markers in P10_S1, P10_S2, P10_S8_b (kept Labesse 2011). All 5 edited sections compiled cleanly."
+    },
+    {
+      "id": "P12_P13_P14",
+      "kind": "parts",
+      "batch": "Stage E complete (7 Dec 2026)",
+      "ok": true,
+      "expected_reports": [
+        "citations_P12.md",
+        "citations_P13.md",
+        "citations_P14.md"
+      ],
+      "total_rows": 119,
+      "verified": 37,
+      "partly": 74,
+      "wrong": 2,
+      "not_found": 0,
+      "na": 6,
+      "files_edited": [
+        "E:/Riemann Hypothesis/paper/tex/sections/P12_S2_f.tex",
+        "E:/Riemann Hypothesis/paper/tex/sections/P12_S8_g.tex",
+        "E:/Riemann Hypothesis/paper/tex/sections/P13_S4_g.tex",
+        "E:/Riemann Hypothesis/paper/tex/sections/P14_S3_a.tex"
+      ],
+      "notes": "Audited 79 files (1522 res:A.* labels, 0 broken). Fixed 2 WRONG refs: Berger 2004 Prop. III.4.1--III.4.4 -> Def. III.4.1, Prop. III.4.2, Thm. III.4.4, Cor. III.4.5 (P13_S4_g, from official PDF); Neukirch I.(9.4) -> Ch. I, §§8--9 (P14_S3_a). Removed/narrowed verified 'to verify' markers in P12_S2_f and P12_S8_g. All 4 edited files compiled cleanly."
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+% macros.tex -- global notation of the paper (definitions only).
+% Requires: amsmath, amssymb, amsthm, mathtools.
+% Source of truth for the meaning of each symbol: blueprint/blueprint.md, section CONVENTIONS (C.2).
+% Rule: one letter, one meaning. Letters with fixed meaning that must never be reused:
+%   x (scale), \varepsilon, b, a, m, k, t, n, f, r, o, q, d, u, u_0, j.
+
+% ---------------------------------------------------------------- general
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Zl}{\mathbb{Z}_{\ell}}
+\newcommand{\Ql}{\mathbb{Q}_{\ell}}
+\newcommand{\Qlbar}{\overline{\mathbb{Q}}_{\ell}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\pos}[1]{\bigl(#1\bigr)_{+}}          % positive part max(.,0)
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\GSp}{\mathrm{GSp}}
+\newcommand{\Lean}[1]{\par\noindent\textsc{Lean.}\ {\small\ttfamily #1}\par}   % "Lean" line after a numbered result
+\newcommand{\LeanRef}[1]{{\small\ttfamily #1}}   % inline pointer, inside a proof, to the Lean declaration that proves a routine verification: "(formalized as \LeanRef{...})"; level-of-detail rule of 2026-11-23
+
+% ---------------------------------------------------------------- Part I: characters, detector, windows
+\newcommand{\vM}{\Lambda}                         % von Mangoldt function (always with an argument)
+\newcommand{\Lev}{\Lambda_{\psi}}                 % cyclic level of \psi: primitive characters inducing its powers
+\newcommand{\ord}{o}                              % order of \psi
+\newcommand{\cond}{N_{\psi}}                      % conductor of \psi
+\newcommand{\Sramp}[1]{S_{#1}}                    % ramp sum S_\chi(y) = \sum_{n\le y}\Lambda(n)\chi(n)(y/n-1)
+\newcommand{\gch}[1]{g_{#1}}                      % normalised sum g_\chi(y) = S_\chi(y) + y L'/L(1,\chi)
+\newcommand{\Gz}{G_{\zeta}}                       % G_\zeta(y) = S_1(y) - y\log y + (1+\gamma) y
+\newcommand{\Gdet}{G_{\psi}}                      % the detector
+\newcommand{\LdL}[1]{\frac{L'}{L}(1,#1)}          % logarithmic derivative at 1
+
+% ---------------------------------------------------------------- scales and sizes
+\newcommand{\Lx}{L_{x}}                           % x^\varepsilon          (census: L)
+\newcommand{\Xfl}{X_{\flat}}                      % \exp(x^{\varepsilon/3}) (census: X')
+\newcommand{\dOne}{\delta_{1}}                    % x^{-\varepsilon/8}
+\newcommand{\pzero}{p_{0}}                        % p_0(k) = k^2 x^{26}
+\newcommand{\pg}{\nu}                             % page exponent, 2^\nu \asymp x^{2+8\varepsilon} (census: e)
+\newcommand{\Brk}{\mathfrak{B}}                   % the bracket
+\newcommand{\err}{\mathrm{err}}                   % f m b x^\varepsilon \log\log x (Part IX)
+
+% ---------------------------------------------------------------- hosts
+\newcommand{\Kd}{K}                               % K = Q(\sqrt{-d})
+\newcommand{\Ep}{E^{+}}                           % maximal totally real subfield of the host field E
+\newcommand{\rd}{\mathrm{rd}}                     % root discriminant, \rd_E
+\newcommand{\Azero}{A_{0}}                        % subgroup of A of index o
+\newcommand{\Pl}{\Phi}                            % the half of the group fixing K ("places")
+\newcommand{\pl}[1]{\rho_{#1}}                    % place map \rho_t
+\newcommand{\Top}{\mathcal{T}}                    % top set          (census: TT)
+\newcommand{\Thick}{\mathcal{T}_{2}}              % thick set        (census: T_2)
+\newcommand{\ASK}{\mathcal{A}}                    % inert-prime count \mathcal A(a,t,w)   (census: ASK)
+\newcommand{\MAIN}{\mathcal{M}}                   % its main term \mathcal M(a,w)          (census: MAIN)
+\newcommand{\gap}{\operatorname{gap}}             % gap(u)
+\newcommand{\chid}{\chi_{-d}}                     % quadratic character of K
+
+% ---------------------------------------------------------------- points, families, lattices
+\newcommand{\LL}{\mathbb{L}}                      % coefficient field of the lattices (census: LL)
+\newcommand{\OL}{\mathcal{O}_{\mathbb{L}}}
+\newcommand{\Fam}{\mathfrak{F}}                   % a family
+\newcommand{\Win}{W}                              % window set of a family
+\newcommand{\Scales}{\mathcal{S}}                 % scales of the host supply
+\newcommand{\cls}{\mathcal{C}}                    % a class of families
+\newcommand{\clsA}{\mathfrak{A}}                 % the class of families of the record (census and Lean: \mathcal A; in the paper \mathcal A is the inert count)
+\newcommand{\Des}{\mathcal{D}_{3}}                % designs with C_0 = 3
+\newcommand{\Mu}[1]{M_{#1}}                       % bottom lattice M_u
+\newcommand{\Nzero}[1]{N^{0}_{#1}}                % column lattice N^0_u
+\newcommand{\Nu}[1]{N_{#1}}                       % divided column lattice N_u = I_u N^0_u
+\newcommand{\Mram}[1]{M^{\mathrm{ram}}_{#1}}      % ramified part
+\newcommand{\Rrow}{R}                             % glued row lattice
+\newcommand{\Rdual}{R^{\vee}}
+\newcommand{\Bu}[1]{B_{#1}}                       % divided period map B_u : N_u -> R^\vee
+\newcommand{\hu}[1]{h_{#1}}                       % explicit height bound h_u
+\newcommand{\Tu}[1]{T_{#1}}                       % level prime of the bottom lattice
+\newcommand{\slope}{\mu}                          % normalised slope
+\newcommand{\mumax}{\mu_{\max}}
+\newcommand{\mumin}{\mu_{\min}}
+\newcommand{\lcv}{\operatorname{lcv}}             % normalised log-covolume, lcv = - rk * \mu
+\newcommand{\hgt}{h}                              % height of a linear map, h(\varphi)
+% the ledger (explicit functions of the prime-by-prime data)
+\newcommand{\Ga}{\mathrm{Ga}}                     % gain
+\newcommand{\Fo}{F_{o}}                           % forced divisibility
+\newcommand{\Ee}{\mathrm{Ee}}                     % error
+\newcommand{\Lo}{\mathrm{Lo}}                     % loss
+\newcommand{\io}{\mathrm{io}}                     % index
+\newcommand{\gain}{\mathrm{gain}}
+
+% ---------------------------------------------------------------- theta chain
+\newcommand{\Xdef}[1]{X_{#1}}                     % definite chain, rank k + j(t+1)
+\newcommand{\Yind}[1]{Y_{#1}}                     % indefinite chain, rank r + jt
+\newcommand{\Xlast}{X'}                           % last space of the indefinite chain
+\newcommand{\Vj}[1]{V_{#1}}
+\newcommand{\Wj}[1]{W_{#1}}
+\newcommand{\sig}[2]{(#1,#2)}                     % signature (s^+, s^-)
+\newcommand{\Weil}{\omega}                        % Weil representation
+\newcommand{\Om}{\Omega}                          % CM period: \log\Omega = \gamma + \log(2\pi/\rd_E) - \re L'/L(1,\chi_{-d})
+
+% ---------------------------------------------------------------- Gram operators (Part VIII)
+\newcommand{\Kuu}[2]{K(#1,#2)}                    % Gram block
+\newcommand{\Pu}[1]{P_{#1}}                       % Bessel--Poincare map
+\newcommand{\du}[1]{d_{#1}}                       % dimension of a column space
+\newcommand{\Dstar}{D^{*}}
+\newcommand{\Dall}{D_{\mathrm{all}}}
+\newcommand{\HS}{\mathrm{HS}}                     % Hilbert--Schmidt norm subscript
+
+% ---------------------------------------------------------------- Galois side (Parts X to XII)
+% The letter Sha is taken from the AMS Cyrillic font wncyr (the earlier definition by a literal Cyrillic character printed nothing: the text font has no such glyph).
+\DeclareFontFamily{U}{wncy}{}
+\DeclareFontShape{U}{wncy}{m}{n}{<->wncyr10}{}
+\DeclareSymbolFont{mcy}{U}{wncy}{m}{n}
+\DeclareMathSymbol{\ShaSym}{\mathord}{mcy}{"58}
+\newcommand{\Sha}{\ensuremath{\ShaSym}}
+\newcommand{\ShaOne}[2]{\Sha^{1}_{\ell}(#1,#2)}   % \Sha^1(O_E[1/\ell], Q_\ell/Z_\ell(-i))
+\newcommand{\VE}[1]{V_{E}(#1)}                    % the Sha sum V_E(t)
+\newcommand{\etaj}[2]{\eta_{#1}(#2)}              % congruence length \eta_j(w)
+\newcommand{\dZ}[1]{d_{Z_{0}}(#1)}                % theta rank
+\newcommand{\rc}{\mathrm{rc}}                     % an admissible local map
+\newcommand{\rec}{\mathrm{rec}}                   % the local Langlands correspondence (Appendix A only)
+\newcommand{\WD}{\mathrm{WD}}                     % Weil--Deligne class
+\newcommand{\Hf}{H^{1}_{f}}                       % Bloch--Kato finite part
+\newcommand{\Gcls}[2]{\mathcal{C}(#1,#2)}         % Gaussian class of power series \mathcal C(p,hh)
+
+% ---------------------------------------------------------------- constants of the tied package
+\newcommand{\eD}{e_{D}}
+\newcommand{\eL}{e_{L}}
+\newcommand{\Ktie}{K_{\mathrm{tie}}}
+\newcommand{\cHH}{c_{HH}}
+\newcommand{\eK}{e_{K}}
+\newcommand{\CH}{C_{H}}
+\newcommand{\Cabs}{C_{\mathrm{abs}}}
+
+% ---------------------------------------------------------------- second pass of the blueprint (review responses)
+\newcommand{\xF}{x_{\mathfrak{F}}}                      % threshold of a family: points exist for x > x_F (C.3 (c))
+\newcommand{\cpsi}{c(\psi)}                             % |A| = c(psi) 2^nu for the host fields of psi (Theorem C)
+\newcommand{\ezero}{e_{0}(\psi)}                        % host fields exist for nu >= e_0(psi)
+\newcommand{\Kopsi}{K_{o}(\psi)}                        % sum over xi in Lambda_psi of |L'/L(1,xi)|; enters the threshold of Theorem B
+\newcommand{\Czero}{C_{0}}                              % constant of the designs (= 3)
+\newcommand{\HT}{\mathrm{HT}}                           % multiset of Hodge-Tate weights HT_tau
+\newcommand{\wt}{\mathrm{wt}}                           % the integer with HT_{tau c} = wt - HT_tau (Theorem G)
+\newcommand{\LDIV}{L_{\mathrm{DIV}}}                    % division link
+\newcommand{\LGLOB}{L_{\mathrm{GLOB}}}                  % global link
+\newcommand{\LIRR}{L_{\mathrm{IRR}}}                    % irreducibility link
+\newcommand{\LG}{L_{G}}                                 % gain link
+\newcommand{\LS}{L_{S}}                                 % near-orthogonality link
+\newcommand{\LN}{L_{N}}                                 % congruence-length link
+\newcommand{\Lmu}{L_{\mu}}                              % slope-shift link (derived inside the Master Theorem)
+\newcommand{\Origin}[1]{\textup{[#1]}}          % origin mark of a numbered result: F (follows the formalization), C (cited), R (reduction written for the exposition, not formalized)

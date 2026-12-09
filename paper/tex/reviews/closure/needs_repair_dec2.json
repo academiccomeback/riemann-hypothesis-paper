@@ -1,0 +1,578 @@
+[
+ {
+  "source": "audit:FA5_02",
+  "file_key": "P5_S3",
+  "unit": "P5.S3.R05.L2",
+  "issue": "Part (i) now holds for every splitting, as in exists_locReps; the hypothesis h(w0,w0)=alpha in O_F minus {0} was moved to (ii). The proof of (i) still uses alpha and v_p(alpha). It must add two cases: if no p-localised lattice in the local genus contains w0, the system is empty; otherwise alpha lies in O_{F,(p)} minus {0}. A Ledger remark (rem:P5.S3.R05.L2.ledger) records this."
+ },
+ {
+  "source": "referee2:P11_S5_b",
+  "file_key": "P11_S5_b",
+  "unit": "res:P11.S5.R04.L3",
+  "issue": "Split (G2) (needs the type/sign dictionary JumpShapeAt.embU_iff and the shape lemma JumpShapeAt.shape from (SJ_eps)) and split (G5) (needs the unfolded second conclusion of the sum of representations in (U1)) are used without proof; Ledger rem:P11S5R04-ledger restored."
+ },
+ {
+  "source": "referee2:P9_S7_d",
+  "file_key": "P9_S7_d",
+  "unit": "res:P9.S7.R15.L8",
+  "issue": "Proof is an outline: Hodge lattice freeness (germ_system_height_free ~530 decls), degree 0 of det(H_sigma) on special-fibre curves (hodge_lattice_dvr_degree/valuation_bounded_frame ~70), uniform CM-type constant and DVR comparison (cm_type_valuation_embedding ~250; value_at_point ~380) are pointers only. Ledger res:P9.S7.R15.L8.Rem added."
+ },
+ {
+  "source": "referee2:P9_S7_d",
+  "file_key": "P9_S7_d",
+  "unit": "res:P9.S7.R15.L7",
+  "issue": "Boundary extension now written (log growth + Riemann extension, GAGA, descent), but it rests on the boundary Hodge-Gram estimate GlobalTheory.T.hodge_gram_bound_near_boundary (~25 decls own), not proved on the page; Ledger res:P9.S7.R15.L7.Rem (same item as res:P9.S6.R11.Rem(ii))."
+ },
+ {
+  "source": "audit:FA9_02",
+  "file_key": "P9_S2_e",
+  "unit": "res:P9.S2.R21.L2",
+  "issue": "Statement (iii) corrected from boundary J'=(1) to the J' not contained in p_{y_add} given by the resolution theorem (P9.S1.R14(ii), Lean ResExistsStatement). Step 3 of the proof still builds the datum with (1); it must take J' from R14(ii) and run the Zariski-density argument over the lifts of X_add(C)^cone minus V(J') (dense since J' is not contained in p_{y_add}). A Ledger remark rem:P9.S2.R21.L2.ledger was added after the proof."
+ },
+ {
+  "source": "referee2:P9_S8_d",
+  "file_key": "P9_S8_d",
+  "unit": "res:P9.S8.R06c.L7",
+  "issue": "L15(ii)-(iii) assume single-column germ statements (GermExSt, JetsSt, PullGermSt, GermValSt, EigGermSt, TwistBCSpan, VRatioGt, UU). The formalization derives them from the laws via JetRoad.jetRoad and seven further lemmas (cones 176-1,731). None of this is on the page."
+ },
+ {
+  "source": "referee2:P9_S8_d",
+  "file_key": "P9_S8_d",
+  "unit": "res:P9.S8.R06c.L11",
+  "issue": "(iv) has three links: univSt_holds 354, linkLaw 140, exists_pow_le_of_isMapOf 1,838. (v) is the induction regular_of_reach (6,048) with four links (605-5,349). None is proved on the page."
+ },
+ {
+  "source": "referee2:P9_S8_d",
+  "file_key": "P9_S8_d",
+  "unit": "res:P9.S8.R06c.L12",
+  "issue": "(iii) splitKer_of_allRat (2,770, four links) and (iv) exists_trUnit (5,586, three links) are only stated as chains of pointers."
+ },
+ {
+  "source": "referee2:P9_S8_d",
+  "file_key": "P9_S8_d",
+  "unit": "res:P9.S8.R06c.L13",
+  "issue": "(i) The Raynaud torus extension (TorusModel.exists_model 591; main 810) is a one-sentence pointer."
+ },
+ {
+  "source": "referee2:P9_S8_d",
+  "file_key": "P9_S8_d",
+  "unit": "res:P9.S8.R06c.L16",
+  "issue": "These are one-sentence pointers: (i) nonempty_tateIso_of_intChart 4,655; (ii) exists_powData 5,423; (iii) ChartLink.link 1,277; first part of (iv) boxTup_of_columns 1,072; (v) transfer_columns 2,281."
+ },
+ {
+  "source": "referee2:P9_S8_d",
+  "file_key": "P9_S8_d",
+  "unit": "res:P9.S8.R06c.L17",
+  "issue": "(i) The six links (exists_frMap 802, ColumnSplit.main 5,658, oneColumn_translate 5,560, frame1St_holds/GermBasic.main, harmonic_value_of_tied_sections 1,889, alphaForm_at_point/evI_eq_thExpr_ext 6,570) are stated but not proved."
+ },
+ {
+  "source": "referee2:P9_S8_d",
+  "file_key": "P9_S8_d",
+  "unit": "res:P9.S8.R06c",
+  "issue": "(c) The copy-generator decomposition (GeneratorsAtPoint.main 4,765 inside pointStatements_on_copies_hold 7,293) is cited, not proved."
+ },
+ {
+  "source": "audit:FA9_03",
+  "file_key": "P9_S4_b",
+  "unit": "res:P9.S4.R09.L4",
+  "issue": "Quantifier corrected from 'for sufficiently large j' to 'for every j_0 there exist j >= j_0' (Lean: forall j0 exists j >= j0). The printed proof never mentions j_0 and must apply the Fourier-system theorem with max(j_0,j_1,j_2,1). A Ledger remark was added after the proof."
+ },
+ {
+  "source": "referee2:P11_S5_c",
+  "file_key": "P11_S5_c",
+  "unit": "res:P11.S5.R07b.L4",
+  "issue": "Coefficient-ring duties (d3),(d4): construction of idempotent choice data with good congruence objects from the Hida-type data of (GP14) (GlobalTheory.ConsExists.consExist ~62) and transport to arbitrary Hecke-Galois families (pointObjects_transport_along_conjugation_over_fraction_field ~23, complement_of_characters_unique_up_to_conj ~8); ~95 decls, nowhere in the paper; Ledger res:P11.S5.R07b.ledger restored."
+ },
+ {
+  "source": "audit:FA4_02",
+  "file_key": "P4_S7_a",
+  "unit": "P4.S7.R08.L4",
+  "issue": "Part (a) now states the UnipEx clauses of the first root (unipEx_of): closed, unimodular N(H) and N(H'); compact representatives; a measure-1 fundamental domain; action on v_- and w_-; continuous homomorphic Levi maps m_H and m_H'; an idele with |t|>1. The proof covers none of these beyond a passing cocompactness remark, and does not treat the skew-hermitian W case. Ledger remark rem:P4.S7.R08.L4.ledger added after the proof."
+ },
+ {
+  "source": "referee2:P12_S8_b",
+  "file_key": "P12_S8_b",
+  "unit": "res:P12.S8.R18.L6",
+  "issue": "layer (2), construction of the patched ring, modules and point data (rrEx, rmapsEx, piKer, ooPair, ooPt, nonssT in core), is an outline"
+ },
+ {
+  "source": "referee2:P12_S8_b",
+  "file_key": "P12_S8_b",
+  "unit": "res:P12.S8.R18.L15",
+  "issue": "steps (1)-(2): single-place C-type detecting N=0 and the inertial characters (nonzero_types_of_literal_automorphy) and its stability under Aut(C/O) (typeConj_alt) not on the page"
+ },
+ {
+  "source": "referee2:P12_S8_b",
+  "file_key": "P12_S8_b",
+  "unit": "res:P12.S8.R18.L16",
+  "issue": "(a) density of good points and gluing of the Hecke determinant are outlined; (b) the Frobenius-eigenvalue inequality is not addressed; (c) twisting argument is an outline"
+ },
+ {
+  "source": "referee2:P12_S8_b",
+  "file_key": "P12_S8_b",
+  "unit": "res:P12.S8.R18.L17",
+  "issue": "both proofs (local Langlands computation; operator level module) are outlines; conclusion of (b) summarises OpMod/OpRel"
+ },
+ {
+  "source": "referee2:P12_S8_b",
+  "file_key": "P12_S8_b",
+  "unit": "res:P12.S8.R18.L10",
+  "issue": "(b) multiplicity constant: trace-formula outline only; Labesse cited as counterpart, not checked"
+ },
+ {
+  "source": "referee2:P12_S8_b",
+  "file_key": "P12_S8_b",
+  "unit": "res:P12.S8.R18.L18",
+  "issue": "all four proofs are outlines (dense_threshold_order_one, countE'_alt, locE/resEq2_alt, numJE_alt)"
+ },
+ {
+  "source": "referee2:P12_S8_h",
+  "file_key": "P12_S8_h",
+  "unit": "res:P12.S8.R40.L21",
+  "issue": "Step (1)(i) majorisation (sum of k largest entries of nu-rho_V bounded) not on the page: LemmaHG.step1, about 17 decls; Ledger R3"
+ },
+ {
+  "source": "referee2:P12_S8_h",
+  "file_key": "P12_S8_h",
+  "unit": "res:P12.S8.R40.L22",
+  "issue": "top-type facts (n2_top_real, highest_term_lemma_real), model existence (real_model_exists 291) and cone statements stated without proof, about 449 decls; Ledger R2(1)"
+ },
+ {
+  "source": "referee2:P12_S8_h",
+  "file_key": "P12_S8_h",
+  "unit": "res:P12.S8.R40.L23",
+  "issue": "Steps 1-2 (Koszul injectivity, Harish-Chandra decomposition, unipotent action, Capelli transport) and Step-3 inputs described informally, about 809 decls; Ledger R2(2)"
+ },
+ {
+  "source": "audit:FA9_01",
+  "file_key": "P9_S2_b",
+  "unit": "res:P9.S2.R07.L2",
+  "issue": "The false parenthetical 'forcing D>=1' was removed, so D=0 is now allowed, as in Lean TopPullFS. The proof cites R06.L2(i), which is stated only for Z-linearly independent x and D>=1, and R07.L2 assumes neither. The proof must supply basepoint-freeness, surjectivity, generic fibre degree and r=deg(X_Q) in that generality, including D=0. A Ledger remark (rem:P9.S2.R07.L2.ledger) was added after the proof."
+ },
+ {
+  "source": "referee2:P4_S3_b",
+  "file_key": "P4_S3_b",
+  "unit": "res:P4.S3.R14",
+  "issue": "Unconditional theorem rests on Ledger items (A)-(C): sphBound (~433), fjEis (~288), thTotal, rSec, resMu; jPos_of_idemEx (~390), wMaj, latBound; muCell (~261), eisMeas (~205), ColumnSplitting.main (~181), QKAvg.qk (~123), nullSing, partFT, fixTh and smaller inputs"
+ },
+ {
+  "source": "audit:FA9_04a",
+  "file_key": "P9_S6_c",
+  "unit": "res:P9.S6.R11.L3",
+  "issue": "An extra hypothesis was removed: that the bundles x_1(r) represent the Hodge metric on the root lines; Lean (root_model_flag_height, Flag.RootLines) has no such hypothesis. The printed Archimedean step still invokes that representation property, and it compares the h-metrised bundle B with Hodge Gram determinants. It must instead bound the log ratio between ||.||_{x_1(r)} and the quotient of consecutive h-Gram determinants along the flag; both are continuous and positive on the compact set X_M(C) (flag_line_degree_formula, hermitian_line_metric_bound). A Ledger remark has been added after the proof."
+ },
+ {
+  "source": "audit:FA10_04",
+  "file_key": "P10_S8_c",
+  "unit": "P10.S8.R17.L2",
+  "issue": "The statement now says P is a strong cuspidal lift of pi, as the Lean root's IsLift says. The proof must record that each prime-degree step of M_0/E and M/M_0 is the strong base change of A.12.1(a), and that strong cuspidal lifts compose along the tower. The archive does this in exists_cuspidal_charLift_of_solvable_cmExtension. A Ledger remark is added."
+ },
+ {
+  "source": "audit:FA10_04",
+  "file_key": "P10_S8_c",
+  "unit": "P10.S8.R19.L4",
+  "issue": "The hypothesis now asks only for almost-everywhere Satake matching (Lean WeakBC). Step 1 of the proof uses local matching at split steps and Galois invariance at inert steps, and these must now be derived. The archive does this in InertialTypesAlt.stableOf, via Sph.weakStable and splitStrong_holds. A Ledger remark is added."
+ },
+ {
+  "source": "audit:FA9_04b",
+  "file_key": "P9_S7_a",
+  "unit": "res:P9.S7.R06.L4",
+  "issue": "Statement completed with the root's flag-system clause (Re_cov admits square systems at every (tau,a) with b<p or p<=a; StTie/PB.FlagSys). The proof does not derive it; it is L5 (flag_cover_realisation_pullback) applied to (M,BM,FA,Cv,Re_cov) at cut p. Ledger remark rem:P9.S7.R06.L4.ledger added."
+ },
+ {
+  "source": "audit:FA9_04b",
+  "file_key": "P9_S7_a",
+  "unit": "res:P9.S7.R06.L10",
+  "issue": "Part (i) now states the root's clauses used by the proof of L5: the map e: RW.X -> Q.SW.X of degree 1, injectivity of (q0,q1), lift compatibility, and the shear norm identity. The printed proof of (i) does not verify them. Ledger remark rem:P9.S7.R06.L10.ledger added."
+ },
+ {
+  "source": "audit:FA9_04c",
+  "file_key": "P9_S7_c",
+  "unit": "res:P9.S7.R13.L14",
+  "issue": "New clause (i) states the first Lean root (SegreFlagClosureCut: the hyperplane-cut identity on flag-closure points). The proof treats it only inside the induction step, with forms it chooses itself. It must prove (i) for the given vertical divisors (f_1,g_1), (f_2,g_2): apply L1, show the vertical contributions vanish, and identify the horizontal one (none when k=0)."
+ },
+ {
+  "source": "audit:FA9_04c",
+  "file_key": "P9_S7_c",
+  "unit": "res:P9.S7.R13.L16",
+  "issue": "(i) now has Lean's generality (G need only have finite free p-torsion) and Lean's clauses (separation, bijection, pN=0). The proof must read A_G as the coordinate ring of G[p] and derive pN=0."
+ },
+ {
+  "source": "audit:FA9_04c",
+  "file_key": "P9_S7_c",
+  "unit": "res:P9.S7.R13.L7",
+  "issue": "(ii) now takes A to be a direct factor j*A_0 of the abelian scheme's p-torsion Hopf order, as Lean's IsAbFactor does and as L8 uses it. The proof checks subquotient generation only for A_0 itself. It must transfer the property to j*A_0, through K' = j(K) + ker r; the Ledger writes out the argument."
+ },
+ {
+  "source": "audit:C2P7_a",
+  "file_key": "P7_S5_d",
+  "unit": "res:P7.S5.R13.L2",
+  "issue": "Proof cites the deleted Ledger res:P7.S5.R11.LG (now an undefined reference) and says (Hyp) => (Hyp*) remains open. That step is proved as res:P7.S5.R11.L16 (reading_is_kernel), so the sentence must cite it. No mathematical gap. Ledger remark res:P7.S5.R13.L2.ledger added after the proof."
+ },
+ {
+  "source": "audit:FA12_05",
+  "file_key": "P12_S8_l",
+  "unit": "P12.S8.R08c.L4",
+  "issue": "Property G in (b) was corrected to Lean's BPrime_s: the cyclotomic twist of rho is CSD automorphic with window unlinkedness, and there is no weight (i,0,-i) or level-N clause. Rigidity and characteristic-0 point were also made precise. The proof of (b)(i) must say that R08 supplies exactly the corrected G. The parenthetical 'weight (1,0,-1), level dividing N' in the proof of R08c must be dropped. A Ledger remark follows the proof."
+ },
+ {
+  "source": "audit:FA10_02",
+  "file_key": "P10_S5_b",
+  "unit": "P10.S5.R08.L5",
+  "issue": "Scope Sc dropped to match TrFEt. The proof still cites R08.L1 (needs a = m = 1) for smoothness and separatedness of T.Z(Q). The general case should cite G3.powSm_holds as trFEt_of does. Ledger added."
+ },
+ {
+  "source": "audit:FA10_02",
+  "file_key": "P10_S5_d",
+  "unit": "P10.S5.R16.L2",
+  "issue": "Statement now says the dictionary holds for every adelic frame, as Dict does. The proof derives it for the constructed frame and must say it uses only the frame axioms (j, a_w, lattice coordinates). Ledger added."
+ },
+ {
+  "source": "audit:FA15_02",
+  "file_key": "P15_S9",
+  "unit": "A.9.6",
+  "issue": "Statement (c)(iii) corrected to the first Lean root (no fibre-nefness; small-generation includes deg(A^D X_Q)>0). The printed proof cites literature stated for fibre-nef bundles; it still has to cover the two upper bounds of (c)(iii) without fibre-nefness, e.g. via P9.S2.R21 and P9.S2.R22. Ledger remark rem:A.9.6.ledger added."
+ },
+ {
+  "source": "audit:FA15_02",
+  "file_key": "P15_S12",
+  "unit": "A.12.6",
+  "issue": "The GL_t law was corrected from generalised Steinberg to the characters chi∘det (Laws.det), and Art_w and the epsilon family are now existential with rec_w (IsRec). The comparison paragraph in the proof still refers to 'the GL_t generalised Steinberg law' and must be rechecked. Ledger remark rem:A.12.6.ledger added."
+ },
+ {
+  "source": "audit:C2P7_b",
+  "file_key": "P7_S5_e",
+  "unit": "res:P7.S5.R19.L13",
+  "issue": "Chain-chart input now defined by the fields of Port.JIn and (b) generalised to any tied kernel entry; the proof of (a) must still supply the chi_D-values-in-sigma_0(L) component (from Step 1 of L2), step rationality and seam algebraicity. Ledger res:P7.S5.R19.L13.ledger."
+ },
+ {
+  "source": "audit:C2P7_b",
+  "file_key": "P7_S5_e",
+  "unit": "res:P7.S5.R19.L15",
+  "issue": "(b) now assumes only (Dict) as in Lean; proof uses (Pair) and (Pos), to be justified by (a) and by L6 (2). Ledger res:P7.S5.R19.L15.ledger."
+ },
+ {
+  "source": "audit:C2P7_b",
+  "file_key": "P7_S5_e",
+  "unit": "res:P7.S5.R19.L17",
+  "issue": "Now assumes only (Dict) as in Lean; proof uses (Pos) for z_1, z_2, to be justified by L6 (2). Ledger res:P7.S5.R19.L17.ledger."
+ },
+ {
+  "source": "audit:FA15_01",
+  "file_key": "P15_S2",
+  "unit": "res:A.2.7",
+  "issue": "Statement now includes the Lean clause 1-beta_1 >= c_S/(M^2 log M) (from PrimesRel). The proof only cites Gallagher, which does not contain it. It still has to derive it, e.g. from A.2.1(b) applied to the primitive character inducing chi_1. A Ledger remark (rem:A.2.7.ledger) has been added."
+ },
+ {
+  "source": "audit:FA9_06",
+  "file_key": "P9_S8_f",
+  "unit": "res:P9.S8.R16.L2",
+  "issue": "Ledger: the proof of (a) still ends with 'when m p < k', a hypothesis that has now been removed from the statement. The repaired proof must say that the summation needs only: p odd, unramified in E, inert in K, M >= 1. It must also say that the lower end of the summed depth interval is a natural number A."
+ },
+ {
+  "source": "audit:C2P7_d",
+  "file_key": "P7_S7_g",
+  "unit": "res:P7.S7.R13.L29",
+  "issue": "The corrected statement uses Lambda_{g,c} = g diag(c^{-1},1,...,1)O^k (Lean lb_D/famD). The proof of (a) still computes with h = g diag(c,1,...,1), which gives c^{-2c_cl} z0, not c^{2c_cl} z0. Redo it with h = g diag(c^{-1},1,...,1); a Ledger remark was added after the proof."
+ },
+ {
+  "source": "audit:C2P7_d",
+  "file_key": "P7_S7_g",
+  "unit": "res:P7.S7.R13.L12",
+  "issue": "Statement exact, but the proof says G_y diag(c,1,...,1)O^k at c=1,w,w^2 are the source, edge and target lattices. As written this is false: the edge lattice is G_y diag(w^{-1},...)O^k (cc_edge uses famD = diag(c^{-1},...)). The specialisations must be redone with the corrected family of L29(c); a Ledger remark was added after the proof."
+ },
+ {
+  "source": "audit:FA10_03",
+  "file_key": "P10_S7_c",
+  "unit": "P10.S7.R11.L6",
+  "issue": "Statement now includes the first root closed_of_cover (de Rham + HT jumps + crystalline from semistable cover models alone, no frames/linking/de Rham/N). The proof covers only the frame-conditioned HT equality; the frames must come from L5(i) with L3/L4, and de Rham/crystalline from L5(ii)-(iii)."
+ },
+ {
+  "source": "audit:FA10_03",
+  "file_key": "P10_S8_a",
+  "unit": "P10.S8.R08.L5",
+  "issue": "Added general NonVan_k form (any matched pair, no Gram or weight hypotheses). Step 5 of the proof takes (V,i,j) from L3(b)(i); it must take them from the matched-pair hypothesis, with injectivity by Schur."
+ },
+ {
+  "source": "audit:FA10_03",
+  "file_key": "P10_S8_b",
+  "unit": "P10.S8.R11a",
+  "issue": "(c) now assumes only (a)(i), as CBCc does. The cited A.12.1(b) as printed covers only weak lifts with (a)(i)-(iii), so the weaker-hypothesis case is not yet justified."
+ },
+ {
+  "source": "audit:C2P8_b",
+  "file_key": "P8_S5_b",
+  "unit": "P8.S5.R24",
+  "issue": "Part (i) no longer assumes (MD), in agreement with ncTieC_of_closed. Steps 1 and 5 still invoke (MD) as an assumption. They must derive the eight mass-datum conditions from the hypotheses of (i), as the formalization does in ncTie0All_of with pos_bCF, inMass_bCF, inMasses_bCF, inLevelS_bCF, inOrdinary_bCF, inTyped_bCF, inVolumes_bCF and volHa'_eq. Ledger rem:P8.S5.R24.MD.ledger added."
+ },
+ {
+  "source": "audit:C2P11_a",
+  "file_key": "P11_S2_c",
+  "unit": "P11.S2.R14.L25",
+  "issue": "Proof of (c) asserts G_{K_alpha}-stability of Theta(M), Theta(L) and G-stability of Theta(M_{A[1/E]}); Lean (StableFix.main, exists_galDesc_and_stable) proves only stability of the OA-spans MA, LA (LA G-stable). Statement corrected; Ledger rem:P11.S2.R14.L25.ledger added."
+ },
+ {
+  "source": "audit:C2P11_a",
+  "file_key": "P11_S2_b",
+  "unit": "P11.S2.R07.L15",
+  "issue": "Statement (ii) now ends with the per-letter bound q^{h_i}N_i(L_k) in A.phi_i(N_{i-1}(L_k)) (FinalLat.p5h), replacing an undefined cut-vector clause; the printed proof does not prove it. Ledger rem:P11.S2.R07.L15.ledger added."
+ },
+ {
+  "source": "audit:C2P11_a",
+  "file_key": "P11_S2_b",
+  "unit": "P11.S2.R07.L11",
+  "issue": "Outside the batch, not edited: its proof uses that xi_1 in Z_1 satisfies [D(F)omega_1]=F_*[omega_1], formerly hidden in the undefined phrase 'compatible with F' of L10's conclusion (now removed to match Lean's Zf C_1); it must be justified, e.g. by (W5) naturality for M-letter-bounded arc cocycles."
+ },
+ {
+  "source": "audit:C2P8_c",
+  "file_key": "P8_S6_a",
+  "unit": "res:P8.S6.R05.L12",
+  "issue": "Statement (a) completed to Lean NFFull: proof does not establish the V0 clauses (radical of h on V0 is I, dim V0 = r_S+j+1, orthogonality characterisations in X(F_u), X(F'_t), and the congruences mod X to vectors orthogonal to V0). Ledger rem:P8.S6.R05.L12.ledger added."
+ },
+ {
+  "source": "audit:C2P8_c",
+  "file_key": "P8_S6_a",
+  "unit": "res:P8.S6.R05.L14",
+  "issue": "Statement completed to Lean IsFrameOf/IsNormal0 as (Fr1)-(Fr5): proof sketch does not cover Phi_tau semilinear isometric spanning, z_tau in W_b with T>0, the g_tau-images of the N_F' frame and z_{N_F'}, g_tau z_tau = c z_tau, g_tau e*_a = c e*_a, the conditions on g_tau^{+-1} e_a for a<j_N, det Z != 0 and equal norms in beta-blocks. Ledger rem:P8.S6.R05.L14.ledger added."
+ },
+ {
+  "source": "audit:C2P13_a",
+  "file_key": "P13_S2_b",
+  "unit": "res:P13.S2.R12.L1",
+  "issue": "Added the clause sum beta_i = lambda_1 - lambda_N - D_0 of interlaceIdentities to (i). The proof does not treat it yet; a one-line telescoping step is needed (Ledger rem:P13.S2.R12.L1.ledger)."
+ },
+ {
+  "source": "audit:C2P13_a",
+  "file_key": "P13_S2_b",
+  "unit": "res:P13.S2.R03",
+  "issue": "The final assertion now matches rowsU_of_colPins_alt, without the extra hypotheses (K4),(K5). Step 7 of the proof still assumes (K4),(K5) at the bundle; the passage from the bundle records to (K4),(K5) is open (Ledger res:P13.S2.R03.rem (2))."
+ },
+ {
+  "source": "audit:C2P13_a",
+  "file_key": "P13_S3_a",
+  "unit": "res:P13.S3.R06.C1",
+  "issue": "Type separation, stable and in-block are no longer standing hypotheses. The proof of the first assertion of (c) cites R06(c) inside the setting of R06(b), where D_j=D comes from L3(a), which needs them. It should apply the arithmetic directly (Ledger rem:P13.S3.R06.C1.ledger)."
+ },
+ {
+  "source": "audit:C2P7_c",
+  "file_key": "P7_S7_b",
+  "unit": "res:P7.S7.R38.L19",
+  "issue": "The restricted-index projectors (any excluded index rho) and the mixed commutation were added to match HypP. The proofs give (i), (ii) and the commutation only for the full index set, and (iii) only for rho = r-1. Ledger added."
+ },
+ {
+  "source": "audit:C2P7_c",
+  "file_key": "P7_S7_e",
+  "unit": "res:P7.S7.R40.L34",
+  "issue": "The hypothesis T(Rk) was removed from (c), matching closed_extendedAllConclusions, which proves Rk internally (restRk). The proof of (c) still uses Rk, and Rk is not proved on the page. Ledger added."
+ },
+ {
+  "source": "audit:C2P7_c",
+  "file_key": "P7_S7_f",
+  "unit": "res:P7.S7.R33.L32",
+  "issue": "C_F and the L30(i) realisability threshold were changed to 1+2C'_La+2C_D+C_sz (from hypII_at). Step 2 of the proof still cites the old condition C >= max(C_sz, C'_La, C_D+1). Ledger added."
+ },
+ {
+  "source": "audit:C2P8_a",
+  "file_key": "P8_S4_c",
+  "unit": "res:P8.S4.R21.L22",
+  "issue": "Added a.e.-strong-measurability clause (first conjunct of JF.JDom); proof does not address it. Ledger rem:P8.S4.R21.L22.ledger."
+ },
+ {
+  "source": "audit:C2P8_a",
+  "file_key": "P8_S4_c",
+  "unit": "res:P8.S4.R21.L16",
+  "issue": "Added clause (c) step density (StepDens conjunct of HerC.StepFormCptAll); proof does not prove it, must cite/reproduce (T4) of proof of R21. Ledger rem:P8.S4.R21.L16.ledger."
+ },
+ {
+  "source": "audit:C2P8_a",
+  "file_key": "P8_S4_d",
+  "unit": "res:P8.S4.R27.L12",
+  "issue": "Added PairingAdjointness clause (stable open U) to (b); proof must record that it follows from L14(iii),(d) as in Step 3. Noted in rem:P8.S4.R27.L12.ledger."
+ },
+ {
+  "source": "audit:C2P8_a",
+  "file_key": "P8_S4_f",
+  "unit": "res:P8.S4.R07.L18",
+  "issue": "Added to (i) that truncations eta_n F are smooth, bounded-support, vanish near {G=0} (CptCoef conjunct of KB.FormLimit, Lean PBE.cutCpt); proof does not address it. Ledger rem:P8.S4.R07.L18.ledger."
+ },
+ {
+  "source": "audit:C2P13_c",
+  "file_key": "P13_S4_e",
+  "unit": "res:P13.S4.R04.L4",
+  "issue": "Statement corrected to the Lean one (ClassSumsSpan): cusp forms over the coefficient field F_O of O lie in the F_O-span of the class sums, not 'over C'. The printed proof argues with C-spans of dictionary evaluations and still has to show the coefficients can be taken in F_O. Ledger remark res:P13.S4.R04.L4.ledger added."
+ },
+ {
+  "source": "audit:C2P13_c",
+  "file_key": "P13_S4_i",
+  "unit": "res:P13.S4.R10a.L3",
+  "issue": "After correcting res:P13.S4.R10a.L11(b) (Lean: c_m depends on l and s*z, z trivial above l), the third step of the proof of L3 gets c_m depending on (l,s,z_2). The proof must take the maximum over the finite set Z of L10(b), which is independent of C. Recorded in rem:P13S4i-ledger-L3."
+ },
+ {
+  "source": "audit:C2P14_d",
+  "file_key": "P14_S4_c",
+  "unit": "res:P14.S4.R14d.L6",
+  "issue": "The statement now matches its first root rowLevelMatchAt_of_conjLevel: it adds hypotheses (e) and (Cj) and concludes the whole matching (Mt). The printed proof shows only clause (B). Clauses (A) (from (Cj)) and (C) (from (e) and the pin (d)) still have to be proved here; the arguments are already in the proof of the second statement of R14d.L1. A Ledger remark res:P14.S4.R14d.L6.ledger was added after the proof."
+ },
+ {
+  "source": "audit:C2P13_b",
+  "file_key": "P13_S4_b",
+  "unit": "res:P13.S4.R23.L8",
+  "issue": "Case j=m chains L24(c) (archimedean theta data at level 1, as in Lean thetaArchimedeanData_definiteModels_nonempty) into L25, which assumes level c1(7,T,c)=0 at j=m; Lean uses SharesDefinite.sharesDef / exists_anFacts_definite instead. Ledger rem:P13.S4.R23.L8.ledger.jm added."
+ },
+ {
+  "source": "audit:C2P13_b",
+  "file_key": "P13_S4_b",
+  "unit": "res:P13.S4.R23.L20",
+  "issue": "Proof of (a) says nu_W=e(l)nu^re_W and nu^re_W<=deg w/(p-1), using the Lean quantity nuWt=nu_W/e(l) under the name nu^re_W, which (O10) defines as nu_W; must be restated for the corrected statement and cite 0<=nuWt for the lower bound. Ledger rem:P13.S4.R23.L20.ledger added."
+ },
+ {
+  "source": "audit:C2P14_e",
+  "file_key": "P14_S4_g",
+  "unit": "res:P14.S4.W20.L3",
+  "issue": "Hypothesis is now Lean's two-sided formal-degree bound (MidVolumeChain, eps_0 <= 1/2), not Harish-Chandra's equality. Step 1 must carry the factor (1-eps_0)^{1/k} >= 2^{-1/k} and Step 2's constant c_1 must absorb it. The root's lower bound for T_crit is now the first conclusion (Ledger added)."
+ },
+ {
+  "source": "audit:C2P14_e",
+  "file_key": "P14_S4_g",
+  "unit": "res:P14.S4.W20.L4",
+  "issue": "Statement now has arbitrary C_0 and g and drops C'_F >= 40 (as tFrame_of_ranks). The proof is written for C_0=3, g=g_F: for general constants x_0 must also force C_w L_x <= m-1 and k >= max(C_0,1)e^8, and 3 must become C_0 in D*/du <= C_0 Gamma^2 and in the final contradiction (Ledger added)."
+ },
+ {
+  "source": "audit:C2P14_e",
+  "file_key": "P14_S7_b",
+  "unit": "res:P14.S7.R07d.L2",
+  "issue": "x_num now uses 272+2c_e (Lean arithAt_rec). The proof uses Fo <= 320 Psi^9 b from P13.S6.R04.L2(b), which reaches only 336+2c_e; it must use Fo <= 256 Psi^9 b (Lean fo_le_pol). The sentence on these constants in the out-of-scope remark res:P14.S7.R07d.Ledger must also be updated (Ledger added)."
+ },
+ {
+  "source": "audit:C2P11_b",
+  "file_key": "P11_S2_e",
+  "unit": "res:P11.S2.R25.L12",
+  "issue": "Proof takes N_c ⊆ L_c from (S3) of R25.L6, which assumes (A8) and (E); neither is a hypothesis of L12 (Lean modelflink_pf does not need them)."
+ },
+ {
+  "source": "audit:C2P11_b",
+  "file_key": "P11_S2_e",
+  "unit": "res:P11.S2.R25.L15",
+  "issue": "Proof uses (S1) and (S6) of R25.L6, which assume (E); (E) is not a hypothesis of L15 (Lean down_of_models does not need it)."
+ },
+ {
+  "source": "audit:C2P11_b",
+  "file_key": "P11_S2_e",
+  "unit": "res:P11.S2.R25.L8",
+  "issue": "Proof applies R25.L10/L12/L13/L15 (need (A5), and (A8) for L15) and (S3)-(S5) (need (A8),(E)), and falsely says the hypotheses of R25.L9 include (A5); L8 assumes only (A1)-(A4),(A7),(dR),(Di), as Lean univlink_pf does."
+ },
+ {
+  "source": "audit:C2P11_b",
+  "file_key": "P11_S4_a",
+  "unit": "res:P11.S4.R10.L17",
+  "issue": "Statement corrected (H' removed; family must avoid V and carry the admissible family's characters); proof still picks Frobenius in L∩H' and mod U ≤ L'∩H', and must record that the new place P_0 carries the admissible character φ_{P_0}."
+ },
+ {
+  "source": "audit:C2P14_b",
+  "file_key": "P14_S2_k",
+  "unit": "res:P14.S2.R31e.L6",
+  "issue": "Statement (a) now assumes the extremal condition (IoExt) instead of orthonormal V_j-frames, as the Lean root ties_at does. The proof of (a) still derives IoExt from the frames, (E) and the weak characterisation, and should use the assumed condition directly. Ledger rem:P14.S2.R31e.L6.ledger added."
+ },
+ {
+  "source": "audit:FA12_04",
+  "file_key": "P12_S8_e",
+  "unit": "res:P12.S8.R26.L1",
+  "issue": "Statement now includes the Dat.Ax fields left out before (F countable, two real places, |chi|=1, hf>0). The proof does not record them; see the Ledger remark."
+ },
+ {
+  "source": "audit:FA12_04",
+  "file_key": "P12_S8_f",
+  "unit": "res:P12.S8.R32.L7",
+  "issue": "The sandwich-datum definition (R32.D2) now requires v(Delta) to be even off S_G. The proof of (a)/(b) must note that the data it constructs satisfy this; it follows from L2(d). See the Ledger remark."
+ },
+ {
+  "source": "audit:FA12_04",
+  "file_key": "P12_S8_h",
+  "unit": "res:P12.S8.R40.L2",
+  "issue": "Restored the PR clause: sigma is attached to a regular algebraic cusp form that is spherical or plain toral at every finite place. The proof does not establish it; see the Ledger remark."
+ },
+ {
+  "source": "audit:FA9_05",
+  "file_key": "P9_S8_a",
+  "unit": "res:P9.S8.R06",
+  "issue": "Step 2(i) credits goodness of Y alone with the component and uniformisation laws, good reduction of l_2, q_j=m-j, p_j+q_j=r, |Psi|=f and the rd_E / Re L'/L agreement. Lean derives these from goodness together with the chain-core laws (good_datum_parameters needs LawsJ T, and DeepStR quantifies only over cores with LawsJ). The statement now assumes the core laws; the proof step must invoke them. A Ledger remark res:P9.S8.R06.Ledger was added."
+ },
+ {
+  "source": "audit:FA12_03",
+  "file_key": "P12_S8_b",
+  "unit": "res:P12.S8.R18.L2",
+  "issue": "Detection clause of (a) replaced by Lean's Detects (paired dual cocycles of the first-order deformation rho_1 from kappa; vanishing eta-trace pairings at sigma_j force t^s z to be a coboundary). The printed proof argues a different 'locally cobounding kappa-combination' detection; Ledger remark added after the proof."
+ },
+ {
+  "source": "audit:FA12_03",
+  "file_key": "P12_S8_b",
+  "unit": "res:P12.S8.R18.D4",
+  "issue": "Definition corrected: the point theorem (b)(iii) now requires Wit_A(iota,rho_x) (Lean IsAutCsdA), and chibar_cyc is defined as the l-adic cyclotomic character. Outside this batch, the restated point theorem in P12.S8.R18.L9 and the proof of P12.S8.R18 should be rechecked so that they supply or carry Wit_A."
+ },
+ {
+  "source": "audit:FA4_01",
+  "file_key": "P4_S3_a",
+  "unit": "P4.S3.R10.L3",
+  "issue": "The proof of (a) (parabolic commutation) uses the old covariance rule rho(w x^{-1}) through wp=gw'. The corrected R01(a)(ii) rule is rho(w x^T) on Schwartz-Bruhat functions, so the proof needs w' = g^{-1} w (p^T)^{-1} and omega(p) rho(w (p^T)^{-1}) = rho(w) omega(p) (Lean Box.dbl_comm: w = g w' p^T). A Ledger remark was added; the proof was not rewritten."
+ },
+ {
+  "source": "audit:W2D13_a",
+  "file_key": "P14_S2_l",
+  "unit": "res:P14.S2.R31i.L5",
+  "issue": "Item (i) now includes the first conjunct of its Lean root (standardness passes to a copy of a realisation datum on another completion with the same X_g, trace datum and carried real datum and core). The proof of (i) covers only transitivity of extension; see rem:P14.S2.R31i.L5.ledger (Lean std_copy_and_ext_trans)."
+ },
+ {
+  "source": "audit:W2D13_a",
+  "file_key": "P14_S7_b",
+  "unit": "res:P14.S7.R07d.L3",
+  "issue": "Removed the redundant hypothesis in (b) that floor(e_w sg(u,w))=0 outside a finite set. The proof of (b) must now supply this (DP5) clause from (S4) of res:P3.S4.R03 (sg vanishes outside the finite support S); see rem:P14.S7.R07d.L3.ledger (Lean sgRec_fin)."
+ },
+ {
+  "source": "audit:W2D3_a",
+  "file_key": "P4_S6_a",
+  "unit": "res:P4.S6.R04.L6",
+  "issue": "Hypotheses weakened to Lean's RealData.Hyp (2p+a'<a, 2(p+q)<a'); the proof still cites the old stronger inequalities for positivity of m_D-2c and n_D+2c in the off-block cases. Ledger res:P4.S6.R04.L6.ledger added."
+ },
+ {
+  "source": "audit:W2D3_a",
+  "file_key": "P4_S3_a",
+  "unit": "res:P4.S3.R11d",
+  "issue": "Trailing clause of (b) rewritten to TwDat/xiTw (Q(w) not above l_w; xi_w unramified above l_w; twist away from S avoiding p_de, p'_de and norms of Q(w)). Proof Step 4 does not treat psi_w. Ledger res:P4.S3.R11d.ledger added."
+ },
+ {
+  "source": "audit:W2D10_a",
+  "file_key": "P11_S5_c",
+  "unit": "res:P11.S5.R07.L5",
+  "issue": "Hypothesis corrected to (G1),(G2a),(G3'),(G4),(G5),(G6) per GaloisFamilyConditions'; the proof's appeal to step (15) of res:P11.S5.R07.steps (which says '(G1)-(G4) hold for r', ill-formed for (G3)) must be re-read with these conditions. Ledger res:P11.S5.R07.L5.ledger2 added."
+ },
+ {
+  "source": "audit:W2D10_a",
+  "file_key": "P11_S2_b",
+  "unit": "res:P11.S2.R07.L12",
+  "issue": "Proof supplies L16's D_cris=D_dR hypothesis via L18(ii), but L16 now also requires each tau-part of D_dR(V) to have dimension dim_LL V (DdREqDcris), which L18(ii) as printed omits (Lean proves it in record_caseA). Ledger res:P11.S2.R07.L12.ledger added."
+ },
+ {
+  "source": "audit:W2D7_a",
+  "file_key": "P7_S7_f",
+  "unit": "res:P7.S7.R33.L25",
+  "issue": "Sy is now Lean's key-product monoid (SyS), and clause (ii)(c), closure under multiplication (SyS_mul), was added. Ledger after L25: (ii)(c) still needs a proof, and the proof of res:P7.S7.R33.L15 must take multiplicative closure and homogeneity from (ii)(c), not from its witness F_1, F_2 argument, which relies on a realisation property."
+ },
+ {
+  "source": "audit:W2D12_a",
+  "file_key": "P12_S8_b",
+  "unit": "P12.S8.R18.D4",
+  "issue": "Corrected (b)(v) now asks that every irreducible rho_x (continuous or not) be automorphic conjugate self-dual, with Wit_A only for continuous ones (IsAutCsdA / AutOffN). The consumer P12.S8.R18.L16(b), outside this batch and not edited, must also cover irreducible rho that are not continuous (e.g. by Brauer-Nesbitt conjugacy)."
+ },
+ {
+  "source": "audit:W2D8_a",
+  "file_key": "P9_S8_b",
+  "unit": "P9.S8.R06a.L1",
+  "issue": "Proof of (a) must construct the corrected D1 (c)(iv)-(v) data (u with Appell-Humbert, rigidification and psi compatibilities, ex_0 torus-value formula, section-theta bijection SecFn) as ArcModel.nonempty_gtAn does; it argues torus shift and Riemann-bilinear law, now consequences."
+ },
+ {
+  "source": "audit:W2D8_a",
+  "file_key": "P9_S4_b",
+  "unit": "P9.S4.R11.L1",
+  "issue": "Proof (line 78) and rem:P9.S4.R11.ledger item (2) still call the L6 system a W_8-theta Fourier system with W_8-linearisations; Lean (and corrected L6) use weight matrix W=(1)."
+ }
+]

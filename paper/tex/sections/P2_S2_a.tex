@@ -1,0 +1,521 @@
+% P2_S2_a.tex -- Part II, Section 2 (chunk 1 of 3): units P2.S2.R01 to P2.S2.R16 of blueprint/results_part2.jsonl, in file order.
+% Body only.
+\section{Prime number theory in the form used}
+\begingroup\setlength{\emergencystretch}{3em}%
+
+This section collects the facts about zeros of Dirichlet $L$-functions and about primes in arithmetic progressions that are used in Part~II: the zero-free region with the Landau--Page phenomenon, Siegel's theorem, Tur\'an's power-sum inequality, zero-density estimates, the Deuring--Heilbronn repulsion, explicit formulas, the prime number theorem for one modulus with conductor uniformity, and the prime number theorem for progressions with relative error and one exceptional character. This first part of the section ends with the lower bound for the number of primes in the progressions from which the auxiliary primes are selected (\cref{res:P2.S2.R16}), the form used in Section~3. Most results are classical. They are stated in the form in which the formalization uses them and deduced from published theorems (origins C and R); the archive's own proofs of classical theorems are not reproduced. Every constant called \emph{absolute} in this section is a number of level~0 in the hierarchy of parameters: it is chosen before every parameter of the proof and depends on nothing.
+
+\emph{Conventions.} Dirichlet characters, conductors, the primitive character $\chi^*$ inducing $\chi$, and $L(s,\chi)$ are as in \cref{res:P1.S1.R02}; in particular ``$L(s,\chi)=0$'' is asserted only where $L(\cdot,\chi)$ is holomorphic, so $s=1$ is never a zero of $L(\cdot,\chi)$ for principal $\chi$. A \emph{zero of $L(s,\chi)$} is such a point. We write $\delta_\chi=1$ if $\chi$ is principal and $\delta_\chi=0$ otherwise; $\chi$ is \emph{real} if $\chi^2$ is principal, that is, if $\chi$ takes values in $\{0,1,-1\}$. We write $s=\sigma+i\tau$ for a complex variable and $\rho=\beta+i\gamma$ for a zero; $\operatorname{ord}_\rho L(\cdot,\chi)$ is the order of vanishing; $\Sigma^*_{\chi\bmod N}$ is a sum over primitive characters modulo $N$. Moduli are denoted $N$, $N'$, $N^*$, $M$, $M_i$. For a Dirichlet character $\chi$ and $\sigma>0$, $T>0$ let
+\[
+\mathcal N(\sigma,T,\chi)=\sum_{\rho:\ \beta\ge\sigma,\ \abs\gamma\le T}\operatorname{ord}_\rho L(\cdot,\chi).
+\]
+The von Mangoldt function is $\vM$; for real $y$ we put $\psi(y,\chi)=\sum_{1\le l\le y}\vM(l)\chi(l)$ and $\psi_0(y,\chi)=\psi(y,\chi)-\delta_\chi y$ (the two-argument symbol $\psi(\cdot,\cdot)$ is Chebyshev's function and has nothing to do with the character $\psi$ of the Introduction); $\Sramp{\chi}(y)$ is the ramp sum of \cref{res:P1.S2.R01}; $\pi(X;N,l_0)$ is the number of primes $p\le X$ with $p\equiv l_0\pmod N$; and $\operatorname{li}X=\int_2^X dv/\log v$ for $X\ge2$. We use the following consequence of the factorisation $L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}(1-\chi^*(p)p^{-s})$ for $\chi$ modulo $N$ (\cref{res:P1.S1.R04}): since each factor $1-\chi^*(p)p^{-s}$ is holomorphic and non-zero in $\re s>0$ (\cref{res:P1.S1.R03}),
+\begin{equation}\label{eq:P2S2a-F0}
+\text{the zeros of }L(s,\chi)\text{ in }\re s>0\text{ are those of }L(s,\chi^*),\text{ with orders.}
+\end{equation}
+Finally $L(s,\chi)\ne0$ for $\re s\ge1$ (\cref{res:A.1.2}).
+
+% ------------------------------------------------------------------ P2.S2.R01
+\begin{theorem}[Zero-free region with at most one exceptional zero; Landau--Page across moduli]\label{res:P2.S2.R01}\Origin{C}
+There is an absolute constant $c_\star\in(0,\tfrac12]$ with the following properties. For an integer $N\ge1$ put $\mathcal R_N=\{s\in\C:\ \re s\ge1-c_\star/\log(N(\abs{\im s}+2))\}$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Let $N\ge1$, let $\chi$ be a character modulo $N$ and let $s\in\mathcal R_N$ be a zero of $L(s,\chi)$. Then $\chi$ is real and non-principal, $s$ is real, $s$ is a simple zero of $L(\cdot,\chi)$, and $(\chi,s)$ is the only pair $(\chi',s')$ of a character $\chi'$ modulo $N$ and a zero $s'\in\mathcal R_N$ of $L(s,\chi')$. In particular: every zero $s$ of $L(s,\chi)$ with $\chi$ principal, or with $\chi^2\ne1$, or with $\im s\ne0$, satisfies $\re s<1-c_\star/\log(N(\abs{\im s}+2))$; and if $\chi,\chi'$ are real non-principal characters modulo $N$ with real zeros $\beta,\beta'\ge1-c_\star/\log(2N)$, then $\chi=\chi'$, $\beta=\beta'$ and $L'(\beta,\chi)\ne0$.
+\item \emph{(Landau--Page across moduli.)} Put $c_0=c_\star/3$. Let $Z\ge3$, let $M_1,M_2\le Z$ be positive integers, and for $i=1,2$ let $\chi_i$ be a real non-principal character modulo $M_i$ and $\beta_i\in(1-c_0/\log Z,1)$ a zero of $L(s,\chi_i)$. Then $\chi_1(l)=\chi_2(l)$ for every integer $l$ coprime to $M_1M_2$.
+\item There is an absolute constant $c_g\in(0,1]$ such that for every $N\ge1$, every character $\chi$ modulo $N$ and every zero $\rho$ of $L(s,\chi)$ with $\abs{\im\rho}\le1$: $1-\re\rho\ge c_g/(N^2\log(3N))$.
+\item There is an absolute constant $c_e\in(0,\tfrac18]$ such that for every $c_1\in(0,c_e]$ there is $c>0$, depending only on $c_1$, with the following property. For $M\ge3$ call a pair $(\chi,\beta)$ of a character $\chi$ modulo $M$ and a real number $\beta$ \emph{$c_1$-exceptional} if $\chi^2=1$, $1-c_1/\log M<\beta<1$ and $L(\beta,\chi^*)=0$. Then: \textup{(i)} there is at most one $c_1$-exceptional pair of modulus $M$; \textup{(ii)} for such a pair, $\chi\ne1$, $\beta\ge\frac78$, $\beta$ is a simple zero of $L(\cdot,\chi)$ and $1-\beta\ge c/(M^2\log M)$; \textup{(iii)} every zero $\rho$ of $L(s,\chi)$, $\chi$ modulo $M$, with $\re\rho<1$ either is real with $(\chi,\rho)$ $c_1$-exceptional, or satisfies $\re\rho\le1-c/\log(M(\abs{\im\rho}+2))$.
+\end{enumerate}
+\end{theorem}
+{\raggedright\Lean{Formalism.ZeroFreeDirichlet.zFRDirichlet, Formalism.ZeroFreeDirichlet.ZFRDirichlet, Formalism.ZeroFreeDirichlet.InRegion, Formalism.ZeroFreeDirichlet.IsLZero, Formalism.HermitianLattices.Ext.LogarithmicIntegralBounds.page\_across, GlobalTheory.ExceptionalPair.main, GlobalTheory.Lin.IsExc, GlobalTheory.ZeroFreePrincipal.zero\_free, GlobalTheory.ZeroFreeComplex.zero\_free\_region, GlobalTheory.RealZeroNearOne.main, GlobalTheory.T.exists\_dirichletLFunction\_zero\_gap\_near\_one}}
+
+\begin{proof}
+We use two classical statements (\cref{res:A.2.1}; Davenport, \emph{Multiplicative Number Theory}, Chapter~14; Montgomery and Vaughan, \S11.2). (LP) There is an absolute $c_{LP}>0$ such that for every $N\ge1$ the zeros of the functions $L(s,\chi)$, $\chi$ modulo $N$, in the open region $\sigma>1-c_{LP}/\log(N(\abs\tau+2))$, counted with multiplicity and summed over $\chi$, number at most one; such a zero is real and belongs to a real non-principal $\chi$. (EZ) There is an absolute $c_{EZ}\in(0,1]$ such that every real zero $\beta<1$ of $L(s,\chi)$, $\chi$ real, primitive and non-principal modulo $N$, satisfies $1-\beta\ge c_{EZ}N^{-1/2}\log^{-2}N$. Put $c_\star=\min(c_{LP}/2,\frac12)$.
+
+(a) Since $\log(N(\abs\tau+2))\ge\log2>0$, $\mathcal R_N$ lies in the open region of (LP). So a zero in $\mathcal R_N$ is the unique zero, counted with multiplicity, of all $L(s,\chi')$, $\chi'$ modulo $N$, in that region; hence it is simple, real, and belongs to a real non-principal $\chi$, and no other pair exists. The particular cases are restatements (for real $s=\beta$ the condition $s\in\mathcal R_N$ reads $\beta\ge1-c_\star/\log(2N)$).
+
+(b) Let $N=M_1M_2$, so $1\le N\le Z^2$, and since $Z\ge3$, $2N\le2Z^2\le Z^3$, whence $\log(2N)\le3\log Z$ and $c_\star/\log(2N)\ge c_0/\log Z$. Thus $1-c_\star/\log(2N)<\beta_i$, that is, $\beta_i\in\mathcal R_N$. Let $\chi_i'$ be the character modulo $N$ induced by $\chi_i$ ($\chi_i'(l)=\chi_i(l)$ for $l$ coprime to $N$, and $\chi_i'(l)=0$ otherwise). The primitive character $\chi_i^*\ne1$ inducing $\chi_i$ also induces $\chi_i'$; in particular $\chi_i'$ is non-principal. Since $\beta_i>1-c_0/\log3>0$, \eqref{eq:P2S2a-F0} applied to $\chi_i$ shows that $\beta_i$ is a zero of $L(s,\chi_i^*)$, and \eqref{eq:P2S2a-F0} applied to $\chi_i'$ then shows that $\beta_i$ is a zero of $L(s,\chi_i')$. By (a), $\chi_1'=\chi_2'$. For $l$ coprime to $N$ this reads $\chi_1(l)=\chi_1'(l)=\chi_2'(l)=\chi_2(l)$.
+
+(c) Put $c_g=\min(c_\star,c_{EZ})$. Let $\rho$ be a zero with $\abs{\im\rho}\le1$. If $\re\rho\le0$ then $1-\re\rho\ge1\ge c_g/(N^2\log3N)$. If $\re\rho>0$ and $\rho\notin\mathcal R_N$, then $1-\re\rho>c_\star/\log(N(\abs{\im\rho}+2))\ge c_\star/\log(3N)\ge c_g/(N^2\log3N)$. If $\rho\in\mathcal R_N$, then by (a) $\rho=\beta$ is real and $\chi$ is real and non-principal; $\beta\ge1-c_\star/\log2\ge1-\frac{1}{2\log2}>0$, so by \eqref{eq:P2S2a-F0} $\beta$ is a zero of $L(s,\chi^*)$. The character $\chi^*$ is real, primitive and non-principal, so its conductor $N^*$ satisfies $3\le N^*\le N$ (there is no non-principal character of conductor $1$ or $2$). By (EZ), $1-\beta\ge c_{EZ}N^{*-1/2}\log^{-2}N^*\ge c_{EZ}N^{-1/2}\log^{-2}(3N)$, and $N^{-1/2}\log^{-2}(3N)\ge N^{-2}\log^{-1}(3N)$ because $N^{3/2}\ge\log(3N)$ for $N\ge3$.
+
+(d) Put $c_e=\min(c_\star/2,\frac18)$, let $c_1\in(0,c_e]$ and put $c=\min(c_\star,c_1,c_g/2)$. Let $(\chi,\beta)$ be $c_1$-exceptional. As $\log3>1$, $\beta>1-c_1/\log M>\frac78>0$; by \eqref{eq:P2S2a-F0}, $\beta$ is a zero of $L(s,\chi)$. Since $\log(2M)\le2\log M$, $1-\beta<c_1/\log M\le c_\star/\log(2M)$, so $\beta\in\mathcal R_M$. Now (a) gives (i), and $\chi\ne1$ and simplicity in (ii); by (c) and $\log(3M)\le2\log M$ (as $M\ge3$), $1-\beta\ge c_g/(M^2\log3M)\ge c/(M^2\log M)$. (iii) Let $\rho$ be a zero with $\re\rho<1$ and $\re\rho>1-c/\log(M(\abs{\im\rho}+2))$. Then $\rho\in\mathcal R_M$, so by (a) $\rho=\beta$ is real and $\chi$ real; moreover $1-\beta<c/\log(2M)\le c_1/\log M$ and $\beta>0$, so $L(\beta,\chi^*)=0$ by \eqref{eq:P2S2a-F0}. Hence $(\chi,\beta)$ is $c_1$-exceptional.
+\end{proof}
+
+\begin{remark}
+The formalization states the zero-free region for all characters modulo $N$, including imprimitive ones, with the closed region $\mathcal R_N$, and asserts in (d)(ii) only the lower bound $c/(M^2\log M)$, weaker than (EZ). The proof above derives these forms from the published ones; (b) follows the formal proof.
+\end{remark}
+
+% ------------------------------------------------------------------ P2.S2.R02
+\begin{theorem}[Siegel's theorem]\label{res:P2.S2.R02}\Origin{C}
+For every $\delta>0$ there is $c(\delta)>0$, depending only on $\delta$, such that for every $N\ge1$ and every real non-principal character $\chi$ modulo $N$:
+\textup{(a)} $\abs{L(1,\chi)}\ge c(\delta)N^{-\delta}$; \textup{(b)} every real zero $\beta$ of $L(s,\chi)$ satisfies $\beta\le1-c(\delta)N^{-\delta}$.
+\end{theorem}
+{\raggedright\Lean{Formalism.ZeroFreeDirichlet.siegelLower, Formalism.ZeroFreeDirichlet.SiegelLower, Formalism.ZeroFreeDirichlet.ExcBound, Formalism.ZeroFreeDirichlet.excBound}}
+
+\begin{proof}
+Siegel's theorem (\cref{res:A.2.2}; Davenport, Chapter~21) states: for every $\delta>0$ there is $C(\delta)>0$ such that for every real primitive non-principal $\chi$ modulo $N$, $L(1,\chi)>C(\delta)N^{-\delta}$, and every real zero $\beta<1$ of $L(s,\chi)$ satisfies $\beta<1-C(\delta)N^{-\delta}$. We also use the elementary bound
+\begin{equation}\label{eq:P2S2a-phi}
+\varphi(N)\ge c'(\delta)N^{1-\delta}\qquad(N\ge1),\qquad c'(\delta)=2^{-2^{1/\delta}}\in(0,1].
+\end{equation}
+Indeed, $N^\delta\varphi(N)/N=\prod_{p^l\parallel N}p^{l\delta}(1-1/p)$. Each factor is at least $p^\delta(1-1/p)$, which is $\ge\frac12$ for every $p$ and $\ge1$ if $p\ge2^{1/\delta}$ (then $p^\delta\ge2$); the primes $p<2^{1/\delta}$ number fewer than $2^{1/\delta}$, so the product is at least $2^{-2^{1/\delta}}$. Put $c(\delta)=\min\bigl(1,C(\delta),C(\delta/2)c'(\delta/2)\bigr)$. Let $\chi$ be real non-principal modulo $N$ with conductor $N^*\le N$.
+
+(a) By \cref{res:P1.S1.R04} at $s=1$ (admissible since $\chi^*\ne1$), $L(1,\chi)=L(1,\chi^*)\prod_{p\mid N}(1-\chi^*(p)/p)$. Each factor is at least $1-1/p>0$, as $\chi^*(p)\in\{0,1,-1\}$; so by \eqref{eq:P2S2a-phi} $\abs{L(1,\chi)}\ge C(\delta/2)N^{*-\delta/2}\varphi(N)/N\ge C(\delta/2)c'(\delta/2)N^{-\delta}$.
+
+(b) Let $\beta$ be a real zero. Since $L(s,\chi)\ne0$ for $\re s\ge1$, $\beta<1$. If $\beta\le0$, then $\beta\le1-c(\delta)N^{-\delta}$ because $c(\delta)\le1$. If $0<\beta<1$, $\beta$ is a zero of $L(s,\chi^*)$ by \eqref{eq:P2S2a-F0}, so $\beta<1-C(\delta)N^{*-\delta}\le1-c(\delta)N^{-\delta}$.
+\end{proof}
+
+\noindent In this section (b) is used with $\delta=1$ only.
+
+% ------------------------------------------------------------------ P2.S2.R03
+\begin{lemma}[A point of a segment far from $N$ given points]\label{res:P2.S2.R03}\Origin{F}
+Let $N\ge0$ be an integer, $y_1,\dots,y_N\in\R$, $\alpha_0\in\R$ and $\delta>0$. There is $v\in[\alpha_0,\alpha_0+\delta]$ with $\prod_{i=1}^N\abs{v-y_i}\ge(\delta/(2e))^N$.
+\end{lemma}
+\Lean{GlobalTheory.exists\_prod\_abs\_sub\_ge\_on\_segment}
+
+\begin{proof}
+For $N=0$ take $v=\alpha_0$: both sides equal $1$. Let $N\ge1$, put $\mu=\delta/(2e)$, and suppose that $\prod_i\abs{v-y_i}<\mu^N$ for every $v\in[\alpha_0,\alpha_0+\delta]$. Let $P(\tau)=\prod_{i=1}^N\bigl(e\tau+(\alpha_0+\delta/2-y_i)/\mu\bigr)$, a real polynomial of degree $N$ with leading coefficient $e^N$. For $\tau\in[-1,1]$ the point $v=\alpha_0+\frac\delta2+\frac\delta2\tau$ lies in $[\alpha_0,\alpha_0+\delta]$, and since $e\mu=\delta/2$ each factor of $P(\tau)$ equals $(v-y_i)/\mu$; hence $\abs{P(\tau)}=\mu^{-N}\prod_i\abs{v-y_i}<1$. We show below (Chebyshev's bound) that a real polynomial $Q$ of degree at most $N\ge1$ with $\abs{Q}\le1$ on $[-1,1]$ has coefficient of $\tau^N$ of absolute value at most $2^{N-1}$. Applied to $Q=P$ this gives $e^N\le2^{N-1}<e^N$, a contradiction.
+
+\emph{Chebyshev's bound.} Let $T_0=1$, $T_1=\tau$ and $T_{l+1}=2\tau T_l-T_{l-1}$ for $l\ge1$. By induction $T_l$ is a real polynomial of degree $l$ with coefficient $2^{l-1}$ of $\tau^l$ for $l\ge1$, and $T_l(\cos\theta)=\cos l\theta$ (as $\cos(l+1)\theta+\cos(l-1)\theta=2\cos\theta\cos l\theta$). Let $\tau_h=\cos(h\pi/N)$ for $0\le h\le N$; these are $N+1$ points with $\tau_0>\tau_1>\dots>\tau_N$, and $T_N(\tau_h)=(-1)^h$. Put $w_h=\prod_{i\ne h}(\tau_h-\tau_i)$; exactly $h$ factors are negative, so $w_h$ has the sign $(-1)^h$. By Lagrange interpolation at these points, every real polynomial $Q$ of degree at most $N$ has coefficient of $\tau^N$ equal to $\sum_{h=0}^NQ(\tau_h)/w_h$. For $Q=T_N$ this gives $2^{N-1}=\sum_h(-1)^h/w_h=\sum_h1/\abs{w_h}$. Hence for $\abs Q\le1$ on $[-1,1]$ the coefficient of $\tau^N$ is at most $\sum_h\abs{Q(\tau_h)}/\abs{w_h}\le\sum_h1/\abs{w_h}=2^{N-1}$ in absolute value.
+\end{proof}
+
+\noindent This lemma is used only inside the archive's own proof of Tur\'an's power-sum inequality, which is not reproduced; it is printed for completeness.
+
+% ------------------------------------------------------------------ P2.S2.R11
+\begin{theorem}[Zero-density box (Halász--Montgomery form)]\label{res:P2.S2.R11}\Origin{R}
+There is an absolute constant $C\ge0$ with the following two properties.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{(Zero-density box.)} For every real $Q\ge3$ and every finite set $S$ of primitive Dirichlet characters such that each $\chi\in S$ has conductor at most $Q$ and $L(s,\chi)$ has a zero $s$ with $\re s>1-\frac1{400}$ and $\abs{\im s}\le Q$: $\abs S\le CQ^{1/4}$. (Characters of different moduli are different elements of $S$; the character modulo $1$ is admitted, with $L(s,1)=\zeta(s)$.)
+\item \emph{(Bad primes.)} For all real $Q\ge3$ and $F$ and every finite set $\mathcal B$ of primes such that for every $p\in\mathcal B$ we have $p>F$ and there are an integer $h$ with $1\le h\le F$ and $hp\le Q$ and a primitive character modulo $hp$ whose $L$-function has a zero $s$ with $\re s>1-\frac1{400}$, $\abs{\im s}\le Q$: $\abs{\mathcal B}\le CQ^{1/4}$.
+\end{enumerate}
+\end{theorem}
+{\raggedright\Lean{QH.count\_bad, Formalism.HermitianLattices.Ext.PrimitiveCharacterCasts.ZeroDensityBox, Formalism.HermitianLattices.Ext.PrimitiveCharacterCasts.ZD.zero\_density\_box, Formalism.HermitianLattices.ZeroFreeRegionGL2.ZeroFreeBox, QH.count\_bad\_core, Formalism.FX.divisor\_weight\_bound}}
+
+\begin{proof}
+(a) We use the large-sieve density theorem (\cref{res:A.2.4}; Montgomery, \emph{Topics in Multiplicative Number Theory}, Theorem~12.2) in the form: there are absolute constants $B_M\ge1$, $C_M\ge1$ such that for all $Q'\ge1$, $T\ge2$ and $\frac45\le\sigma\le1$,
+\begin{equation}\label{eq:P2S2a-Mont}
+\sum_{N\le Q'}\ \sideset{}{^*}\sum_{\chi\bmod N}\mathcal N(\sigma,T,\chi)\le C_M\,(Q'^2T)^{3(1-\sigma)}\log^{B_M}(Q'T).
+\end{equation}
+(The theorem is proved there with the exponent $3(1-\sigma)/(2-\sigma)$ in place of $3(1-\sigma)$, and $3(1-\sigma)/(2-\sigma)\le3(1-\sigma)$ for $\sigma\le1$; below, any exponent $A'(1-\sigma)$ with $A'<\frac{100}3$ would do.) Let $S$ be as in (a) and $\sigma_0=1-\frac1{400}$. For $\chi\in S$ let $s$ be a zero with $\re s>\sigma_0$, $\abs{\im s}\le Q$; then $\re s<1$, so $\mathcal N(\sigma_0,Q,\chi)\ge1$. Since a primitive character determines its modulus, \eqref{eq:P2S2a-Mont} with $Q'=T=Q$ gives $\abs S\le C_MQ^{9/400}(2\log Q)^{B_M}$. With $\log Q\le\frac{400B_M}{91}Q^{91/(400B_M)}$ (from $\log w\le w$ applied to $w=Q^{91/(400B_M)}$) this is at most $CQ^{1/4}$ with $C=C_M(800B_M/91)^{B_M}$.
+
+(b) For each $p\in\mathcal B$ choose $h_p$ and a primitive character $\chi_p$ modulo $h_pp$ as in the hypothesis. The map $p\mapsto\chi_p$ is injective: if $\chi_p=\chi_{p'}$ then their moduli agree, $h_pp=h_{p'}p'$; so $p\mid h_{p'}p'$, and $p\mid h_{p'}$ is impossible because $1\le h_{p'}\le F<p$; hence $p\mid p'$ and $p=p'$. The image is a set $S$ as in (a) (conductor $h_pp\le Q$), so $\abs{\mathcal B}=\abs S\le CQ^{1/4}$.
+\end{proof}
+
+\begin{remark}
+The formal proof of (a) is a direct Hal\'asz--Montgomery argument (a mollifier of length $\lceil Q\rceil^4$, a dyadic block of the mollified series that is large at a zero, and a duality bound for the blocks, using a divisor bound); it is not reproduced. (b) follows the formal proof. At $s=1$ for the character modulo $1$ the library assigns $\zeta$ a non-zero conventional value, so no zero is counted there in either reading.
+\end{remark}
+
+% ------------------------------------------------------------------ P2.S2.R08
+\begin{theorem}[Zero-density estimate for a single modulus (log-free)]\label{res:P2.S2.R08}\Origin{R}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item There are absolute constants $A_d\ge1$, $B_d\ge0$, $C_d\ge1$ such that for all integers $M\ge3$ and reals $T\ge2$, $\sigma\ge\frac12$, and every finite set $S$ of pairs $(\chi,\rho)$ of a character $\chi$ modulo $M$ and a zero $\rho$ of $L(s,\chi)$ with $\re\rho\ge\sigma$ and $\abs{\im\rho}\le T$, such that $\abs{\im\rho-\im\rho'}\ge1$ whenever $(\chi,\rho)\ne(\chi,\rho')$ both lie in $S$:
+\[
+\abs S\le C_d\,(MT)^{A_d(1-\sigma)}\log^{B_d}(MT).
+\]
+\item There are absolute constants $A,C>0$ and $\eta\in(0,\frac12]$ such that for all integers $N\ge1$ and reals $T\ge2$, $1-\eta\le\sigma\le1$:
+\[
+\sum_{\chi\bmod N}\ \sum_{\rho:\ \sigma\le\beta<1,\ \abs\gamma\le T}\operatorname{ord}_\rho L(\cdot,\chi)\le C\,(NT)^{A(1-\sigma)}.
+\]
+\end{enumerate}
+\end{theorem}
+{\raggedright\Lean{Formalism.HermitianLattices.Ext.PrimesInProgressions.Dens.log\_density\_bound, Formalism.HermitianLattices.Ext.PrimesInProgressions.LogDensityM, GlobalTheory.Lin.LogFree.zero\_density, GlobalTheory.Lin.LogFree.count\_param, GlobalTheory.Lin.LogFree.count\_le, GlobalTheory.Lin.LogFree.principal\_height, GlobalTheory.mertens\_first\_vonMangoldt}}
+
+\begin{proof}
+Besides \eqref{eq:P2S2a-Mont} we use two classical facts. (W) There is an absolute $C_W\ge1$ such that for every primitive $\chi$ modulo $N$ and every $\tau\in\R$ the zeros $\rho$ of $L(s,\chi)$ with $0<\beta<1$ and $\abs{\gamma-\tau}\le1$, counted with multiplicity, number at most $C_W\log(N(\abs\tau+2))$ (\cref{res:A.2.6}; Davenport, Chapters~15 and~16). (G6) Gallagher's log-free density estimate (\cref{res:A.2.4}; Gallagher, Invent.\ Math.\ 11 (1970), Theorem~6): there are absolute $A_G,C_G,\eta_G>0$ with $\sum_{N\le T}\Sigma^*_{\chi\bmod N}\mathcal N(\sigma,T,\chi)\le C_GT^{A_G(1-\sigma)}$ for $T\ge2$ and $1-\eta_G\le\sigma\le1$.
+
+By \eqref{eq:P2S2a-F0}, for $\sigma>0$ we have $\mathcal N(\sigma,T,\chi)=\mathcal N(\sigma,T,\chi^*)$, and $\chi\mapsto\chi^*$ is a bijection from the characters modulo $N$ onto the primitive characters of conductor dividing $N$. Hence
+\begin{equation}\label{eq:P2S2a-sum}
+\sum_{\chi\bmod N}\mathcal N(\sigma,T,\chi)\le\sum_{N'\le N}\ \sideset{}{^*}\sum_{\chi\bmod N'}\mathcal N(\sigma,T,\chi)\qquad(\sigma>0).
+\end{equation}
+
+(a) If $\sigma>1$ then $S=\emptyset$. Let $\frac12\le\sigma\le1$. Distinct elements of $S$ with the same $\chi$ have distinct $\rho$, and all zeros have $\beta<1$; so $\abs S\le\sum_{\chi\bmod M}\mathcal N(\sigma,T,\chi)$ (the separation is not needed). If $\sigma\ge\frac45$, \eqref{eq:P2S2a-sum} and \eqref{eq:P2S2a-Mont} with $Q'=M$ give
+\[
+\abs S\le C_M(M^2T)^{3(1-\sigma)}\log^{B_M}(MT)\le C_M(MT)^{6(1-\sigma)}\log^{B_M}(MT).
+\]
+If $\frac12\le\sigma<\frac45$, cover $[-T,T]$ by $\lceil T\rceil+1\le2T$ intervals of length $2$; by (W) each primitive $\chi^*$ of conductor $\le M$ has at most $2TC_W\log(M(T+2))\le4C_WT\log(MT)$ zeros with $0<\beta<1$, $\abs\gamma\le T$ (as $M(T+2)\le(MT)^2$). Summing over the at most $M$ characters, $\abs S\le4C_W(MT)\log(MT)\le4C_W(MT)^{10(1-\sigma)}\log(MT)$, since $10(1-\sigma)>2$. So (a) holds with $A_d=10$, $B_d=\max(B_M,1)$, $C_d=\max(C_M,4C_W)$.
+
+(b) Put $\eta=\min(\eta_G,\frac12)$, $A=A_G$, $C=C_G$. For $1-\eta\le\sigma\le1$ we have $\sigma\ge\frac12>0$, so \eqref{eq:P2S2a-sum} applies, and $\sigma\ge1-\eta_G$, so (G6) applies. Let $Q=\max(N,T)\ge2$, so $Q\le NT$. By \eqref{eq:P2S2a-sum} and (G6) at height $Q$, the left side is at most $\sum_{N'\le Q}\Sigma^*_{\chi\bmod N'}\mathcal N(\sigma,Q,\chi)\le C_GQ^{A_G(1-\sigma)}\le C(NT)^{A(1-\sigma)}$.
+\end{proof}
+
+\begin{remark}
+The formal proof of the log-free estimate (b) detects zeros by Tur\'an's power-sum inequality applied to high derivatives of $L'/L$, and uses a hybrid mean value for prime sums, a counting lemma, the fact that the $L$-functions of principal characters have no zeros with $1-\eta\le\beta<1$ and $\abs\gamma<3$, and Mertens' estimate $\abs{\sum_{l\le y}\vM(l)/l-\log y}\le C$; these internal steps are not reproduced.
+\end{remark}
+
+% ------------------------------------------------------------------ P2.S2.R05
+\begin{theorem}[Tur\'an's power-sum inequality]\label{res:P2.S2.R05}\Origin{R}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Let $N\ge1$ and $M\ge0$ be integers and let $z_1,\dots,z_N\in\C$ satisfy $\max_i\abs{z_i}=1$. There is an integer $l$ with $M+1\le l\le M+N$ and $\bigl|\sum_{i=1}^Nz_i^{\,l}\bigr|\ge\bigl(N/(1600(M+N))\bigr)^N$.
+\item Let $N\ge1$ and $M\ge0$ be integers, $z_1,\dots,z_N\in\C$ and $1\le i_0\le N$. There is an integer $l$ with $M+1\le l\le M+N$ and $\bigl|\sum_{i=1}^Nz_i^{\,l}\bigr|\ge\bigl(N/(16e^2(M+N))\bigr)^N\abs{z_{i_0}}^{\,l}$.
+\end{enumerate}
+\end{theorem}
+{\raggedright\Lean{Formalism.HermitianLattices.Ext.PrimesInProgressions.turan\_power\_sum\_bound, Formalism.HermitianLattices.Ext.PrimesInProgressions.DHTuran2, Formalism.HermitianLattices.Ext.PrimesInProgressions.T2.turan2Main, GlobalTheory.T.turan\_second\_main\_theorem\_power\_sums\_unit\_coefficients, GlobalTheory.powerSum\_second\_main, GlobalTheory.PowerSumSecond.core}}
+
+\begin{proof}
+Tur\'an's second main theorem in the form of S\'os and Tur\'an (\cref{res:A.2.3}; Montgomery, \emph{Ten Lectures}, Chapter~5, Theorem~4) states: if $w_1,\dots,w_N,z_1,\dots,z_N\in\C$ and $1=\abs{z_1}\ge\abs{z_2}\ge\dots\ge\abs{z_N}$, then for every integer $M\ge0$ there is an integer $l\in[M+1,M+N]$ with
+\[
+\Bigl|\sum_iw_iz_i^l\Bigr|\ge2\Bigl(\frac N{8e(M+N)}\Bigr)^N\min_{1\le h\le N}\abs{w_1+\dots+w_h}.
+\]
+
+(a) Reorder the $z_i$ by decreasing modulus (the power sums do not change) and take all $w_i=1$, so that $\min_h\abs{w_1+\dots+w_h}=1$. Since $8e<1600$, $2(N/(8e(M+N)))^N\ge(N/(1600(M+N)))^N$.
+
+(b) If all $z_i=0$, any $l\ge M+1\ge1$ works, both sides being $0$. Otherwise let $R=\max_i\abs{z_i}>0$ and $\tilde z_i=z_i/R$. By (a) in the form just proved with $8e$ in place of $1600$, there is $l\in[M+1,M+N]$ with $\abs{\sum_iz_i^l}=R^l\abs{\sum_i\tilde z_i^{\,l}}\ge R^l(N/(8e(M+N)))^N\ge(N/(16e^2(M+N)))^N\abs{z_{i_0}}^l$, as $8e\le16e^2$ and $\abs{z_{i_0}}\le R$.
+\end{proof}
+
+\noindent Both forms are used only inside the archive's own proofs of the repulsion and log-free density estimates, which are not reproduced; so are the archive's proofs of the two forms (by \cref{res:P2.S2.R03} and an interpolation lemma).
+
+% ------------------------------------------------------------------ P2.S2.R07
+\begin{theorem}[Deuring--Heilbronn repulsion (lossy form)]\label{res:P2.S2.R07}\Origin{R}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item There are absolute constants $c_0,c_1,c_2>0$ and an integer $B\ge0$ with the following property. Let $M\ge3$ be an integer, $T\ge2$, $\chi_1$ a real non-principal character modulo $M$ and $\beta_1$ a zero of $L(s,\chi_1)$ with $1-c_1/\log(MT)<\beta_1<1$. Let $\chi$ be a character modulo $M$ and $\rho$ a zero of $L(s,\chi)$ with $\re\rho\ge1-c_0$, $\abs{\im\rho}\le T$ and $(\chi,\rho)\ne(\chi_1,\beta_1)$. Then
+\[
+1-\re\rho\ \ge\ c_2\,\frac{\log\bigl(c_1/((1-\beta_1)\log^B(MT))\bigr)}{\log(MT)}.
+\]
+\item There is an absolute constant $c>0$ with the following property. Let $N\ge1$, $\chi_1$ a real non-principal character modulo $N$, $\beta\in[\frac12,1)$ a zero of $L(s,\chi_1)$, $\chi$ a character modulo $N$ and $\rho$ a zero of $L(s,\chi)$ with $\frac12\le\re\rho<1$, such that $\chi\ne\chi_1$, or $\rho\ne\beta$, or $\operatorname{ord}_\beta L(\cdot,\chi_1)\ge2$. Then for every real $\lambda\ge\log(N(\abs{\im\rho}+2))$: $1-\re\rho\ge c\log\bigl(c/((1-\beta)\lambda)\bigr)/\lambda$.
+\end{enumerate}
+\end{theorem}
+{\raggedright\Lean{Formalism.HermitianLattices.Ext.PrimesInProgressions.deuring\_heilbronn\_lossy, Formalism.HermitianLattices.Ext.PrimesInProgressions.DeuringHeilbronnMB, Formalism.HermitianLattices.Ext.PrimesInProgressions.deuring\_heilbronn\_finish\_turan, Formalism.HermitianLattices.Ext.PrimesInProgressions.deuring\_heilbronn\_local, Formalism.HermitianLattices.Ext.PrimesInProgressions.deuring\_heilbronn\_hypergeometric, Formalism.HermitianLattices.Ext.PrimesInProgressions.deuring\_heilbronn\_prime\_sum, Formalism.HermitianLattices.Ext.PrimesInProgressions.deuring\_heilbronn\_inequality, GlobalTheory.Lin.Repulsion.repulsion, GlobalTheory.Lin.Repulsion.power\_step, GlobalTheory.Lin.Repulsion.der\_pos}}
+
+\begin{proof}
+We use the Deuring--Heilbronn phenomenon in Linnik's form (\cref{res:A.2.5}), for an exceptional zero and zeros up to a height $T$: (DH) there are absolute constants $c_{DH}\in(0,1]$ and $c'>0$ such that for every $N\ge1$, every $T\ge2$, every real non-principal $\chi_1$ modulo $N$ and every real zero $\beta_1$ of $L(s,\chi_1)$ with $1-c'/\log(NT)<\beta_1<1$ the following holds. Let $\rho=\beta'+i\gamma$, with $\frac12\le\beta'<1$ and $\abs\gamma\le T$, be a zero of $\prod_{\chi\bmod N}L(s,\chi)$ other than $\beta_1$ counted once, that is, either $\rho\ne\beta_1$, or $\rho=\beta_1$ and $\sum_\chi\operatorname{ord}_{\beta_1}L(\cdot,\chi)\ge2$. Then
+\[
+1-\beta'\ge c_{DH}\log\bigl(c_{DH}/((1-\beta_1)\log(NT))\bigr)/\log(NT).
+\]
+Replacing $c_{DH}$ by a smaller positive constant $c$ keeps (DH) true: with $\alpha=(1-\beta_1)\log(NT)$, either $c\log(c/\alpha)\le0<1-\beta'$, or $c>\alpha$ and then $0<c\log(c/\alpha)\le c_{DH}\log(c_{DH}/\alpha)$, as $v\mapsto v\log(v/\alpha)$ is increasing for $v\ge\alpha/e$. We therefore assume $c_{DH}\le c'$. For $L>0$ put $h(L)=c_{DH}\log\bigl(c_{DH}/((1-\beta_1)L)\bigr)/L$.
+
+\emph{Local form.} Let $N\ge1$, $\chi_1$ real non-principal modulo $N$, $\beta_1\in[\frac12,1)$ any real zero of $L(s,\chi_1)$, and $\rho=\beta'+i\gamma$ with $\frac12\le\beta'<1$ a zero of $\prod_{\chi\bmod N}L(s,\chi)$ other than $\beta_1$ counted once. Then, with $\mathcal L_0=\log(N(\abs\gamma+2))$,
+\begin{equation}\label{eq:P2S2a-DH}
+1-\beta'\ge h(\mathcal L_0).
+\end{equation}
+Indeed, if $(1-\beta_1)\mathcal L_0\ge c_{DH}$ then $h(\mathcal L_0)\le0<1-\beta'$. Otherwise $1-\beta_1<c_{DH}/\mathcal L_0\le c'/\log(NT)$ with $T=\abs\gamma+2\ge2$, so (DH) applies with this $T$ and gives $1-\beta'\ge h(\log(NT))=h(\mathcal L_0)$.
+
+\emph{Monotonicity.} If $0<L_0\le L$ and $h(L)>0$, then $h(L_0)\ge h(L)$: indeed $g(L)=\log(c_{DH}/((1-\beta_1)L))$ is decreasing, so $g(L_0)\ge g(L)>0$ and $h(L_0)=c_{DH}g(L_0)/L_0\ge c_{DH}g(L)/L=h(L)$. Since $1-\beta'>0$, \eqref{eq:P2S2a-DH} therefore holds with any $L\ge\mathcal L_0$ in place of $\mathcal L_0$.
+
+(b) Put $c=c_{DH}$. The hypotheses say exactly that $\rho$ is a zero of the product other than $\beta$ counted once (if $\chi\ne\chi_1$ and $\rho=\beta$, the product vanishes at $\beta$ to order at least $2$). Apply \eqref{eq:P2S2a-DH}, with $\beta$ in place of $\beta_1$, with $L=\lambda$.
+
+(a) Put $c_0=\frac12$, $c_1=c_2=c_{DH}/2$, $B=1$. Then $\beta_1>1-c_1/\log6>\frac12$. Since $\rho$ is a zero, $\re\rho<1$; if $\chi\ne\chi_1$ then $\rho$ is a zero of the product other than $\beta_1$ counted once, and if $\chi=\chi_1$ then $\rho\ne\beta_1$. Since $MT\ge6$, $\mathcal L_0\le\log(M(T+2))\le\log(2MT)\le2\log(MT)=:L$. By \eqref{eq:P2S2a-DH} with this $L$, $1-\re\rho\ge c_{DH}\log\bigl(c_{DH}/(2(1-\beta_1)\log(MT))\bigr)/(2\log(MT))$, which is the assertion.
+\end{proof}
+
+\begin{remark}
+The loss $\log^B$ of the formal statement (a) is not present in the published form; the formal proofs (by Tur\'an's inequality in the form \cref{res:P2.S2.R05}~(a), a positivity argument for the Dirichlet series of the high derivatives of $-\log\bigl(\zeta(s)L(s,\chi_1)L(s,\chi)L(s,\chi\chi_1)\bigr)$, and the zero-density and Siegel bounds) are not reproduced.
+\end{remark}
+
+% ------------------------------------------------------------------ P2.S2.R12
+\begin{proposition}[Smoothed explicit formula and differencing]\label{res:P2.S2.R12}\Origin{R}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item For every $\kappa\in(0,\frac1{20}]$ there is $C\ge1$ such that for every integer $M\ge3$, every character $\chi$ modulo $M$ and every $T\ge2$ there are a finite set $Z$ of zeros of $L(s,\chi)$ and a constant $K\in\C$ with the following properties, where $\mathfrak m(\rho)=\operatorname{ord}_\rho L(\cdot,\chi)$: every $\rho\in Z$ has $\re\rho>1-\kappa$ and $\abs{\im\rho}\le T+1$; every zero with $\re\rho\ge1-\kappa/2$ and $\abs{\im\rho}\le T$ lies in $Z$; $\sum_{\rho\in Z,\ \abs{\im\rho-\tau}\le1}\mathfrak m(\rho)\le C\log(M(\abs\tau+2))$ for every $\tau\in\R$; and for every $y\ge2$
+\begin{multline*}
+\Bigl|\frac{\Sramp{\chi}(y)}y-K-\delta_\chi(\log y-1)+\sum_{\rho\in Z}\mathfrak m(\rho)\frac{y^{\rho-1}}{\rho(\rho-1)}\Bigr|\\
+\le C\Bigl((MT)^{C}y^{-\kappa/2}+\frac{\log y\,\log^2(MT)}T\Bigr).
+\end{multline*}
+\item \emph{(Differencing.)} Let $M\ge1$, $\chi$ a character modulo $M$, $Z$ a finite set of complex numbers with $\frac12\le\re\rho<1$ for $\rho\in Z$, $\mathfrak m\colon Z\to\Z_{\ge0}$, $K\in\C$, $E\in\R$, $y\ge2$ and $0<\delta\le\frac12$. If for $y'\in\{y,(1+\delta)y\}$
+\[
+\Bigl|\frac{\Sramp{\chi}(y')}{y'}-K-\delta_\chi(\log y'-1)+\sum_{\rho\in Z}\mathfrak m(\rho)\frac{y'^{\,\rho-1}}{\rho(\rho-1)}\Bigr|\le E,
+\]
+then
+\[
+\Bigl|\psi(y,\chi)-\delta_\chi y+\sum_{\rho\in Z}\mathfrak m(\rho)\frac{y^\rho}\rho\Bigr|\le\frac{4yE}\delta+20\,\delta y\sum_{\rho\in Z}\mathfrak m(\rho)y^{\re\rho-1}+4(\delta y+1)\log(2y).
+\]
+\item \emph{(The zero sum.)} For $M\ge3$ call a pair $(\chi_1,\beta_1)$ an \emph{exceptional pair of modulus $M$} if $\chi_1$ is a real non-principal character modulo $M$ and $\beta_1$ a zero of $L(s,\chi_1)$ with $1-1/(8\log M)<\beta_1<1$, and \emph{strong} if moreover $\beta_1\ge1-c_Z/\log(2M)$, where $c_Z=\min(c_\star,\frac1{20})$ with $c_\star$ of \cref{res:P2.S2.R01}; by \cref{res:P2.S2.R01}~(a) there is at most one strong pair. Let $e(M)$ be the strong pair if it exists; otherwise an exceptional pair if one exists (any choice); otherwise $e(M)=\mathrm{none}$. Put $\eta(M)=\min(1,(1-\beta_1)\log M)$ if $e(M)=(\chi_1,\beta_1)$ and $\eta(M)=1$ if $e(M)=\mathrm{none}$; and for $\chi$ modulo $M$ and $\rho\in\C$ let $\mathbf{1}_M(\chi,\rho)=1$ if $e(M)=(\chi,\rho)$, and $\mathbf{1}_M(\chi,\rho)=0$ otherwise.
+
+Let $\kappa=\min(c_0,\frac1{20})$ with $c_0$ of \cref{res:P2.S2.R07}~(a). For all reals $C_1$ and $A_1\ge1$ there are $c>0$, $A$, $C_0$ with the following property. Let $M\ge1$ be an integer with $8\mid M$, and for each character $\chi$ modulo $M$ let $Z(\chi)$ be a finite set of zeros $\rho$ of $L(s,\chi)$ with $\re\rho>1-\kappa$ and $\abs{\im\rho}\le M^{A_1}+1$, and $\mathfrak m(\chi,\cdot)\colon Z(\chi)\to\Z_{\ge1}$ with $\mathfrak m(\chi,\rho)=1$ whenever $L'(\rho,\chi)\ne0$ and $\sum_{\rho\in Z(\chi),\ \abs{\im\rho-\tau}\le1}\mathfrak m(\chi,\rho)\le C_1\log(M(\abs\tau+2))$ for all $\tau\in\R$. Then for every $y\ge2$ with $\log y\ge C_0\log M\log(\log M+2)$
+\[
+\sum_{\chi\bmod M}\ \sum_{\rho\in Z(\chi)}\bigl(\mathfrak m(\chi,\rho)-\mathbf{1}_M(\chi,\rho)\bigr)\,y^{\re\rho-1}\le A\,\eta(M)\,\exp\bigl(-c\log y/\log M\bigr).
+\]
+\end{enumerate}
+\end{proposition}
+{\raggedright\Lean{Formalism.HermitianLattices.Ext.PrimesInProgressions.smoothed\_explicit\_formula, Formalism.HermitianLattices.Ext.PrimesInProgressions.ExplicitS, Formalism.HermitianLattices.Ext.PrimesInProgressions.SharpenS, Formalism.HermitianLattices.Ext.PrimesInProgressions.differenced\_explicit\_formula, Formalism.HermitianLattices.Ext.PrimesInProgressions.ZeroSumOfB, Formalism.HermitianLattices.Ext.PrimesInProgressions.zero\_sum\_bound\_lossy, Formalism.HermitianLattices.Ext.PrimesInProgressions.ZeroSum, Formalism.HermitianLattices.Ext.PrimesInProgressions.eOf, Formalism.HermitianLattices.Ext.PrimesInProgressions.etaOf, Formalism.HermitianLattices.Ext.PrimesInProgressions.excW, Formalism.HermitianLattices.Ext.LogarithmicIntegralBounds.IsExcPair}}
+
+\begin{proof}
+(a) Besides (W) of the proof of \cref{res:P2.S2.R08} we use the local formula for the logarithmic derivative (\cref{res:A.2.6}; Davenport, Chapters~15 and~16): there is an absolute $C_W'\ge1$ such that for every primitive $\chi$ modulo $N$ and every $s$ with $\frac12\le\sigma\le2$,
+\begin{equation}\label{eq:P2S2a-loc}
+\Bigl|\frac{L'}L(s,\chi)+\frac{\delta_\chi}{s-1}-\sum_{\rho:\ 0<\beta<1,\ \abs{\tau-\gamma}<1}\frac1{s-\rho}\Bigr|\le C_W'\log(N(\abs\tau+2)),
+\end{equation}
+the sum running over zeros with multiplicity (for $\chi=1$ and $\abs\tau\le2$ the sum is empty and the left side is a continuous function on a compact set, as $\zeta$ has no zeros with $\abs\gamma<14$).
+
+Fix $\kappa$, $M$, $\chi$, $T$, and write $F(s)=-\frac{L'}L(s,\chi)$. For $\re s\ge\frac12$, by \cref{res:P1.S1.R04},
+\begin{equation}\label{eq:P2S2a-imp}
+\Bigl|F(s)+\frac{L'}L(s,\chi^*)\Bigr|=\Bigl|\sum_{p\mid M}\frac{\chi^*(p)\log p\,p^{-s}}{1-\chi^*(p)p^{-s}}\Bigr|\le\sum_{p\mid M}\frac{\log p}{\sqrt p-1}\le3\log M .
+\end{equation}
+For $\sigma>1$, $\abs{F(s)}\le\sum_l\vM(l)l^{-\sigma}=-\frac{\zeta'}\zeta(\sigma)\le\frac1{\sigma-1}+C_\zeta$ for $1<\sigma\le3$, with an absolute $C_\zeta\ge0$ (the function $-\frac{\zeta'}{\zeta}(s)-\frac1{s-1}$ is holomorphic near $[1,3]$). Constants $C',C'',\dots$ below depend only on $\kappa$. Let $\mathcal Z$ be the multiset of zeros of $L(s,\chi^*)$ with $0<\beta<1$; by \eqref{eq:P2S2a-F0} its part with $\beta>0$ is the multiset of zeros of $L(s,\chi)$ with $\re s>0$.
+
+\emph{Choice of a contour.} By (W), the number $N_1$ of $\rho\in\mathcal Z$ with $\beta\ge1-\kappa$ and $\abs\gamma\le T+2$ is at most $(T+3)C_W\log(M(T+4))$, and the number $N_2$ of $\rho\in\mathcal Z$ with $T-\frac12\le\abs\gamma\le T+2$ is at most $6C_W\log(M(T+4))$. Dividing $[1-\frac34\kappa,1-\frac12\kappa]$ into $N_1+1$ intervals of length $\kappa/(4(N_1+1))$, one contains no real part of these $N_1$ zeros; let $\sigma_1$ be its midpoint. Then $\abs{\sigma_1-\beta}\ge g_1:=\kappa/(8(N_1+1))$ for these zeros, and $\abs{\sigma_1-\beta}\ge\kappa/4\ge g_1$ for the zeros with $\beta<1-\kappa$. In the same way choose $T'\in[T+\frac12,T+1]$ with $\abs{T'-\abs\gamma}\ge g_2:=1/(4(N_2+1))$ for all $\rho\in\mathcal Z$. Since $\log(M(T+4))\le2\log(MT)$, $1/g_1\le C'(MT)^2$ and $1/g_2\le C'\log(MT)$.
+
+\emph{Bounds for $F$ on the contour.} On $s=\sigma_1+i\tau$, $\abs\tau\le T'$: by \eqref{eq:P2S2a-loc}, \eqref{eq:P2S2a-imp}, (W) and $\abs{s-1}\ge\kappa/2$, $\abs{F(s)}\le2C_W\log(M(T+3))/g_1+2/\kappa+C_W'\log(M(T+3))+3\log M\le C''(MT)^3$. On $s=\sigma\pm iT'$ with $\sigma_1\le\sigma\le2$: each zero in \eqref{eq:P2S2a-loc} has $\abs{s-\rho}\ge\abs{T'-\abs\gamma}\ge g_2$, there are at most $2C_W\log(M(T+3))$ of them, and $\abs{s-1}\ge1$; so $\abs{F(s)}\le C''\log^2(MT)$; for $\sigma\ge2$, $\abs{F(s)}\le-\frac{\zeta'}\zeta(2)<1$.
+
+\emph{The integral.} Let $y\ge2$ and $c_y=1+1/\log y$. For $w>0$ and $c'>1$, $\frac1{2\pi i}\int_{(c')}w^s\,\frac{ds}{s(s-1)}=\max(w-1,0)$ (shift the line to $-\infty$ if $w\ge1$, picking up the residues $w$ at $1$ and $-1$ at $0$, and to $+\infty$ if $w<1$; the integrand is $O(\max(w^{c'},w^{\re s})\abs s^{-2})$). Since $\sum_l\vM(l)l^{-c_y}\int\abs{y^s}\abs{s(s-1)}^{-1}\abs{ds}<\infty$, we may interchange sum and integral:
+\[
+\Sramp{\chi}(y)=\sum_{l\ge1}\vM(l)\chi(l)\max(y/l-1,0)=\frac1{2\pi i}\int_{(c_y)}F(s)\frac{y^s}{s(s-1)}\,ds.
+\]
+Apply the residue theorem to the rectangle with vertices $\sigma_1\pm iT'$, $c_y\pm iT'$; no pole lies on its boundary. Inside, the poles are the zeros $\rho$ of $L(s,\chi)$ with $\sigma_1<\beta<1$, $\abs\gamma<T'$, with residue $-\mathfrak m(\rho)y^\rho/(\rho(\rho-1))$, and $s=1$. If $\chi$ is principal, $F(s)=\frac1{s-1}+\alpha_\chi+O(s-1)$ and the residue at $1$ is $\frac{d}{ds}\frac{y^s}s\big|_{s=1}+\alpha_\chi y=y(\log y-1)+\alpha_\chi y$; if not, it is $F(1)y$. Put $Z$ = the set of these zeros and $K=\alpha_\chi$, respectively $K=F(1)$. Then $\Sramp{\chi}(y)/y-K-\delta_\chi(\log y-1)+\sum_{\rho\in Z}\mathfrak m(\rho)y^{\rho-1}/(\rho(\rho-1))=y^{-1}(I_1+I_2+I_3)$, where $I_1$, $-I_2$ and $-I_3$ are $\frac1{2\pi i}$ times the integrals of $F(s)y^s/(s(s-1))$ over the tails $\re s=c_y$, $\abs{\im s}>T'$ (upwards), over the horizontal sides and over the left side, respectively, the latter two with the positive orientation of the boundary of the rectangle. Using $\abs{s(s-1)}\ge\tau^2$, $\abs{y^s}\le ey$ for $\re s\le c_y\le3$, and $\abs{s(s-1)}\ge\max(\frac\kappa2,\abs\tau)\max(\frac12,\abs\tau)$ on the left side:
+\[
+\frac{\abs{I_1}}y\le\frac{e(\log y+C_\zeta)}{\pi T'},\qquad\frac{\abs{I_2}}y\le\frac{3eC''\log^2(MT)}{T'^2},
+\]
+\[
+\frac{\abs{I_3}}y\le C''(MT)^3y^{\sigma_1-1}\Bigl(\frac8\kappa+2\Bigr),
+\]
+and $y^{\sigma_1-1}\le y^{-\kappa/2}$. Since $T'\ge T\ge2$, $\log y\ge\log2$ and $\log(MT)\ge\log6>1$, this gives the inequality of (a) with any $C\ge\max\bigl(3,\ (1+C_\zeta/\log2)+3eC''+C''(8/\kappa+2)\bigr)$. The properties of $Z$: $\sigma_1\ge1-\frac34\kappa>1-\kappa$ and $T'\le T+1$; a zero with $\beta\ge1-\kappa/2$ and $\abs\gamma\le T$ has $\beta>\sigma_1$ (as $\sigma_1\le1-\kappa/2$ and $\sigma_1\ne\beta$) and $\abs\gamma<T'$; and by \eqref{eq:P2S2a-F0}, (W) for $\chi^*$ at $\tau$ and $\log(M^*(\abs\tau+2))\le\log(M(\abs\tau+2))$, $M^*$ the conductor, the window sum is at most $C_W\log(M(\abs\tau+2))$. So (a) holds with $C=\max\bigl(3,\ C_W,\ (1+C_\zeta/\log2)+3eC''+C''(8/\kappa+2)\bigr)$.
+
+(b) Put $y_2=(1+\delta)y$, $\ell=\log(1+\delta)$, and $c_\delta=y(1+\delta)/\delta$, so that $c_\delta(1/y-1/y_2)=1$ and $c_\delta\le\frac32y/\delta$. For $y'\ge1$, $\Sramp{\chi}(y')/y'=\int_1^{y'}\psi(v,\chi)v^{-2}dv$ (both sides equal $\sum_{l\le y'}\vM(l)\chi(l)(1/l-1/y')$). Hence
+\[
+\psi(y,\chi)-c_\delta\Bigl(\frac{\Sramp{\chi}(y_2)}{y_2}-\frac{\Sramp{\chi}(y)}y\Bigr)=c_\delta\int_y^{y_2}\frac{\psi(y,\chi)-\psi(v,\chi)}{v^2}dv,
+\]
+of absolute value at most $(\delta y+1)\log(2y)$, because $\abs{\psi(v,\chi)-\psi(y,\chi)}\le\sum_{y<l\le v}\vM(l)\le(\delta y+1)\log(2y)$ for $y\le v\le y_2\le2y$. Writing $e_{y'}$ for the expression bounded by $E$ in the hypothesis, $c_\delta(\Sramp{\chi}(y_2)/y_2-\Sramp{\chi}(y)/y)=c_\delta(e_{y_2}-e_y)+\delta_\chi c_\delta\ell-\sum_{\rho}\mathfrak m(\rho)c_\delta(y_2^{\rho-1}-y^{\rho-1})/(\rho(\rho-1))$, so
+\begin{multline*}
+\psi(y,\chi)-\delta_\chi y+\sum_\rho\mathfrak m(\rho)\frac{y^\rho}\rho=\Bigl[\psi(y,\chi)-c_\delta\Bigl(\frac{\Sramp{\chi}(y_2)}{y_2}-\frac{\Sramp{\chi}(y)}y\Bigr)\Bigr]\\
++c_\delta(e_{y_2}-e_y)+\delta_\chi(c_\delta\ell-y)-\sum_\rho\mathfrak m(\rho)T_\rho,
+\end{multline*}
+with $T_\rho=c_\delta(y_2^{\rho-1}-y^{\rho-1})/(\rho(\rho-1))-y^\rho/\rho=\frac{y^{\rho-1}}\rho\bigl(c_\delta\int_0^\ell(e^{(\rho-1)v}-1)dv+(c_\delta\ell-y)\bigr)$. From $\delta-\delta^2/2\le\ell\le\delta$ we get $0\le c_\delta\ell-y\le\delta y$. Since $\re(\rho-1)<0$, $\abs{e^{(\rho-1)v}-1}\le\abs{\rho-1}v$ for $v\ge0$; and $\re\rho\ge\frac12$ gives $\abs{\rho-1}\le\abs\rho$ and $\abs\rho\ge\frac12$. Hence $\abs{T_\rho}\le y^{\re\rho-1}\bigl(c_\delta\ell^2/2+2\delta y\bigr)\le3\delta y\,y^{\re\rho-1}$. Collecting, and using $\delta y\le(\delta y+1)\log(2y)$, the left side of (b) is at most $2(\delta y+1)\log(2y)+3yE/\delta+3\delta y\sum_\rho\mathfrak m(\rho)y^{\re\rho-1}$.
+
+(c) Let $c_0,c_1,c_2,B$ be the constants of \cref{res:P2.S2.R07}~(a) and $A_d,B_d,C_d$ those of \cref{res:P2.S2.R08}~(a). Enlarging $C_1$ weakens the hypothesis, so we may assume $C_1\ge1$. Fix $M$, $Z$, $\mathfrak m$, $y$ as in (c), and put $T=M^{A_1}+1$ and $\ell=\log(MT)$; as $M\ge8$, $9\le T\le M^{A_1+1}$ and $\log M\le\ell\le(A_1+2)\log M\le(A_1+2)(\log M+2)$.
+
+\emph{Step 1: weighted density.} For $\frac12\le\sigma\le1$ let
+\[
+\mathcal N_{\mathfrak m}(\sigma)=\sum_{\chi\bmod M}\ \sum_{\rho\in Z(\chi),\ \re\rho\ge\sigma}\mathfrak m(\chi,\rho).
+\]
+Let $S'$ be a maximal subset of the set of pairs $(\chi,\rho)$ with $\rho\in Z(\chi)$ and $\re\rho\ge\sigma$ in which distinct pairs with the same $\chi$ have ordinates at distance $\ge1$. By maximality every pair $(\chi,\rho)$ of the larger set has a $(\chi,\rho')\in S'$ with $\abs{\im\rho-\im\rho'}<1$; by the window hypothesis at $\tau=\im\rho'$ and $\log(M(T+2))\le2\ell$, and by \cref{res:P2.S2.R08}~(a) applied to $S'$,
+\[
+\mathcal N_{\mathfrak m}(\sigma)\le2C_1\ell\,\abs{S'}\le2C_1C_d\,(MT)^{A_d(1-\sigma)}\ell^{B_d+1}.
+\]
+\emph{Step 2: summation.} Let $P$ be the set of all pairs $(\chi,\rho)$, $\rho\in Z(\chi)$, except $e(M)$ when $e(M)$ is strong. If $e(M)$ is strong and lies in $Z(\chi_1)$, its zero is simple by \cref{res:P2.S2.R01}~(a), so its weight is $\mathfrak m-\mathbf 1_M=0$; all other weights satisfy $0\le\mathfrak m-\mathbf 1_M\le\mathfrak m$. Hence the left side of (c) is at most $\Sigma_P:=\sum_{(\chi,\rho)\in P}\mathfrak m(\chi,\rho)y^{\re\rho-1}$. Suppose that $\lambda>0$ is such that $1-\re\rho\ge\lambda$ for all $(\chi,\rho)\in P$, and that $\log y\ge2A_d\ell$. If $P\ne\emptyset$ then $\lambda<\kappa$, and writing $y^{\beta-1}=y^{-\kappa}+\int_{1-\kappa}^\beta y^{\sigma-1}\log y\,d\sigma$,
+\begin{align*}
+\Sigma_P&\le y^{-\kappa}\mathcal N_{\mathfrak m}(1-\kappa)+\int_{1-\kappa}^{1-\lambda}y^{\sigma-1}\log y\,\mathcal N_{\mathfrak m}(\sigma)\,d\sigma\\
+&\le2C_1C_d\ell^{B_d+1}\Bigl(e^{-\kappa\log y/2}+\int_\lambda^\infty\log y\,e^{-v\log y/2}dv\Bigr),
+\end{align*}
+because $(MT)^{A_d(1-\sigma)}y^{\sigma-1}\le e^{-(1-\sigma)\log y/2}$. Thus
+\begin{equation}\label{eq:P2S2a-SP}
+\Sigma_P\le6C_1C_d\,\ell^{B_d+1}e^{-\lambda\log y/2}.
+\end{equation}
+\emph{Step 3: the zero-free region.} Every $(\chi,\rho)\in P$ satisfies $1-\re\rho\ge\lambda_Z:=c_Z/(2\ell)$. Indeed, if $1-\re\rho<c_Z/\log(M(\abs{\im\rho}+2))$, then $\rho\in\mathcal R_M$ (as $c_Z\le c_\star$), so by \cref{res:P2.S2.R01}~(a) $\rho=\beta$ is real, $\chi$ is real and non-principal, and $1-\beta<c_Z/\log(2M)<1/(8\log M)$: then $(\chi,\beta)$ is a strong exceptional pair, hence equal to $e(M)$, and is not in $P$. Otherwise $1-\re\rho\ge c_Z/\log(M(T+2))\ge c_Z/(2\ell)$.
+
+\emph{Step 4: constants.} Put $c=c_Z/(16(A_1+2))$, $\eta^*=\min(1,c_1/(A_1+2),c_Z/2)$, $D=B_d+1+B$,
+\begin{gather*}
+C_0=\max\Bigl(2A_d(A_1+2),\ \frac{16(A_1+2)D}{c_Z},\ \frac{4(A_1+2)}{c_2}\Bigr),\\
+A=\frac{6C_1C_d(A_1+2)^{D}}{\min(\eta^*,c_1)}.
+\end{gather*}
+Since $\log(\log M+2)\ge\log4>1$, the condition on $y$ gives $\log y\ge C_0\log M\ge2A_d\ell$, so \eqref{eq:P2S2a-SP} is available, and $\lambda_Z\log y/8=c_Z\log y/(16\ell)\ge c\log y/\log M$ and $\lambda_Z\log y/8\ge D\log(\log M+2)$.
+
+\emph{Case $\eta(M)\ge\eta^*$.} By \eqref{eq:P2S2a-SP} with $\lambda=\lambda_Z$ and $\ell\le(A_1+2)(\log M+2)$,
+\begin{align*}
+\Sigma_P&\le6C_1C_d(A_1+2)^{B_d+1}(\log M+2)^{B_d+1}e^{-\lambda_Z\log y/8}\,e^{-\lambda_Z\log y/8}\\
+&\le6C_1C_d(A_1+2)^{D}e^{-c\log y/\log M}\le A\,\eta(M)\,e^{-c\log y/\log M}.
+\end{align*}
+
+\emph{Case $\eta(M)<\eta^*$.} Then $e(M)=(\chi_1,\beta_1)$ and $1-\beta_1=\eta(M)/\log M<\eta^*/\log M$. Hence $1-\beta_1<c_1/((A_1+2)\log M)\le c_1/\ell$, and $1-\beta_1<c_Z/(2\log M)\le c_Z/\log(2M)$, so $e(M)$ is strong and $P$ excludes it. Every $(\chi,\rho)\in P$ has $\re\rho>1-\kappa\ge1-c_0$, $\abs{\im\rho}\le T$, $(\chi,\rho)\ne(\chi_1,\beta_1)$; by \cref{res:P2.S2.R07}~(a), $1-\re\rho\ge\lambda_{DH}:=c_2\log(1/\omega_0)/\ell$ with $\omega_0=(1-\beta_1)\ell^B/c_1$. Apply \eqref{eq:P2S2a-SP} with $\lambda=\max(\lambda_Z,\lambda_{DH})$, so $e^{-\lambda\log y/2}\le e^{-\lambda_Z\log y/4}e^{-\max(\lambda_{DH},0)\log y/4}$. Put $w=c_2\log y/(4\ell)\ge c_2C_0\log(\log M+2)/(4(A_1+2))\ge1$. If $\omega_0\le1$ then $e^{-\lambda_{DH}\log y/4}=\omega_0^{\,w}\le \omega_0$; if $\omega_0>1$ then $e^{-\max(\lambda_{DH},0)\log y/4}=1<\omega_0$. In both cases the factor is at most $\omega_0=\eta(M)\ell^B/(c_1\log M)\le\eta(M)(A_1+2)^B(\log M+2)^B/c_1$. Hence
+\begin{align*}
+\Sigma_P&\le\frac{6C_1C_d(A_1+2)^{D}}{c_1}\,\eta(M)(\log M+2)^{D}e^{-\lambda_Z\log y/4}\\
+&\le A\,\eta(M)\,e^{-c\log y/\log M},
+\end{align*}
+using $(\log M+2)^De^{-\lambda_Z\log y/8}\le1$ and $e^{-\lambda_Z\log y/8}\le e^{-c\log y/\log M}$.
+\end{proof}
+
+\begin{remark}
+In the formalization (c) is stated as an implication, taking the density bound and the repulsion as hypotheses, while (b) is a self-contained statement proved directly. The three parts are used, here as in the formalization, only in the proof of the prime number theorem for progressions with relative error (\cref{res:P2.S2.R15}, in the range of its Step~1 where $\log M$ is large compared with $\sqrt{\log y}$). Part (a) is proved here by the classical contour argument with the kernel $1/(s(s-1))$; the formal proof chooses $\sigma_1$, $T'$ by similar gap conditions. Part (c) is proved here by the classical argument of Gallagher from \cref{res:P2.S2.R07}~(a) and \cref{res:P2.S2.R08}~(a); the formal proof of (c) uses the same two inputs and was read at statement level only. In (a) the formal statement only requires a weight $\mathfrak m\ge1$ equal to $1$ at simple zeros; the order of vanishing is such a weight.
+\end{remark}
+
+% ------------------------------------------------------------------ P2.S2.R13
+\begin{proposition}[Truncated explicit formula; zeros in unit windows]\label{res:P2.S2.R13}\Origin{R}
+There is an absolute constant $C\ge1$ with the following properties. For a primitive character $\chi$ modulo $N$ write $\mathcal Z(\chi)$ for the multiset of zeros $\rho$ of $L(s,\chi)$ with $0<\beta<1$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item For every primitive $\chi$ modulo $N$ and all $2\le T\le y$, the set of $\rho\in\mathcal Z(\chi)$ with $\abs\gamma<T$ is finite and
+\[
+\Bigl|\psi_0(y,\chi)+\sum_{\rho\in\mathcal Z(\chi),\ \abs\gamma<T}\frac{y^\rho}\rho\Bigr|\le C\Bigl(\frac{y\log^2(NyT)}T+\log(Ny)+\sum_{\rho\in\mathcal Z(\chi),\ \abs\gamma<1}\frac1{\abs\rho}\Bigr);
+\]
+the same holds with $\abs\gamma\le T$ in place of $\abs\gamma<T$ in the sum on the left.
+\item For every primitive $\chi$ modulo $N$ and every $\tau\in\R$, the number of $\rho\in\mathcal Z(\chi)$ with $\abs{\gamma-\tau}\le1$ is at most $C\log(N(\abs\tau+2))$.
+\item For every $N\ge1$, every character $\chi$ modulo $N$ and all $2\le T\le y$, the set of zeros of $L(s,\chi)$ with $\frac12\le\beta<1$, $\abs\gamma\le T$ is finite and
+\[
+\Bigl|\psi_0(y,\chi)+\sum_{\rho:\ \frac12\le\beta<1,\ \abs\gamma\le T}\operatorname{ord}_\rho L(\cdot,\chi)\frac{y^\rho}\rho\Bigr|\le C\Bigl(\frac yT+\sqrt y\,N^3\Bigr)\log^2(NyT).
+\]
+\end{enumerate}
+\end{proposition}
+{\raggedright\Lean{explicitFormula\_closed, PI.ExplicitFormula, PI.ExplicitFormulaWith, PI.ZerosWindow, PI.ZerosWindowWith, zerosWindow\_closed, explicitFormula\_of, PI.EF.explicitFormula\_main, GlobalTheory.ExplicitFormulaRight.explicit\_formula\_right, GlobalTheory.T.norm\_psi0\_add\_zsum\_le}}
+
+\begin{proof}
+(b) is (W) of the proof of \cref{res:P2.S2.R08}. For (a) we use the explicit formula (\cref{res:A.2.6}; Davenport, Chapter~17 for $N=1$ and Chapter~19 for $N>1$): for primitive $\chi$ modulo $N$, $y\ge2$ and $T\ge2$,
+\[
+\psi^\natural(y,\chi)=\delta_\chi y-\sum_{\rho\in\mathcal Z(\chi),\ \abs\gamma<T}\frac{y^\rho}\rho+\mathcal E_\chi(y)+R(y,T),
+\]
+\[
+\abs{R(y,T)}\le C_D\Bigl(\frac{y\log^2(NyT)}T+\log y\Bigr),
+\]
+where $\psi^\natural(y,\chi)$ is Davenport's normalised function, equal to $\psi(y,\chi)$ except that for a prime power $y$ the term $\vM(y)\chi(y)$ is counted with weight $\frac12$, so that $\abs{\psi(y,\chi)-\psi^\natural(y,\chi)}\le\frac12\log y$; where $\mathcal E_\chi(y)=-\log2\pi-\frac12\log(1-y^{-2})$ if $N=1$, and $\mathcal E_\chi(y)=-(1-\kappa_\chi)\log y-B(\chi)+\sum_{l\ge1}y^{\kappa_\chi-2l}/(2l-\kappa_\chi)$ if $N>1$ (with $\kappa_\chi\in\{0,1\}$ the parity of $\chi$); and $\abs{B(\chi)}\le C_D\log N+\sum_{\rho\in\mathcal Z(\chi),\abs\gamma<1}1/\abs\rho$ (Davenport, Chapter~19). For $y\ge2$, $\abs{\mathcal E_\chi(y)}\le\log y+\abs{B(\chi)}+2$ if $N>1$ and $\abs{\mathcal E_\chi(y)}\le3$ if $N=1$. The difference $\abs{\psi-\psi^\natural}\le\frac12\log y$ is absorbed by the term $\log y$ of the error. Since $\log(Ny)\ge\log2$, (a) follows with $C\ge C_D+2+3/\log2$; finiteness follows from (b). The zeros with $\abs\gamma=T$ number at most $2C\log(N(T+2))$ by (b) and contribute at most $y/T$ each; this gives the variant with $\abs\gamma\le T$ after enlarging $C$.
+
+(c) Let $\chi^*$ modulo $N^*\mid N$ be primitive inducing $\chi$. By \eqref{eq:P2S2a-F0} the zeros of $L(s,\chi)$ with $\frac12\le\beta<1$ are those of $L(s,\chi^*)$ with the same orders, and $\delta_\chi=\delta_{\chi^*}$. Further $\abs{\psi(y,\chi)-\psi(y,\chi^*)}\le\sum_{p\mid N}\sum_{l\ge1,\ p^l\le y}\log p\le\omega(N)\log y\le2\log N\log y$, $\omega(N)$ the number of prime factors of $N$. Apply (a) to $\chi^*$ with $\abs\gamma\le T$. The zeros of $L(s,\chi^*)$ with $0<\beta<\frac12$, $\abs\gamma\le T$ are removed from the sum at a cost of at most $\sqrt y\sum_{\abs\gamma\le T}1/\abs\rho$. The zeros with $l\le\abs\gamma<l+1$, $1\le l\le T$, lie in the two windows $\abs{\gamma\mp l}\le1$, so by (b) and $1/\abs\rho\le1/l$, $\sum_{1\le\abs\gamma\le T}1/\abs\rho\le2C\log(N(T+2))(1+\log T)\le10C\log^2(NT)$. For $\abs\gamma<1$: by the functional equation (\cref{res:A.1.1}) $1-\rho$ is a zero of $L(s,\overline{\chi^*})$ with $\abs{\im(1-\rho)}<1$, so \cref{res:P2.S2.R01}~(c) gives $\beta=1-\re(1-\rho)\ge c_g/(N^2\log3N)$, hence $1/\abs\rho\le N^2\log(3N)/c_g$; with (b) at $\tau=0$, $\sum_{\abs\gamma<1}1/\abs\rho\le CN^2\log^2(3N)/c_g$. The same bound controls the last term of (a) for $\chi^*$. Collecting, and using $N^2\log^2(3N)\le N^3\log^2(NyT)$ and $\log(Ny)\le\log^2(NyT)$ (as $NyT\ge4N$), the bound of (c) follows with a larger absolute $C$.
+\end{proof}
+
+% ------------------------------------------------------------------ P2.S2.R14
+\begin{proposition}[$\psi(y,\chi)$ with conductor uniformity, no exceptional zero]\label{res:P2.S2.R14}\Origin{R}
+For every $c_0>0$ there are $C,c>0$ with the following property. Let $\chi$ be a primitive character modulo $N$ and $\lambda\ge\max(1,\log N)$, and suppose that, if $\chi$ is real and non-principal, $L(\beta,\chi)\ne0$ for all real $\beta\in(1-c_0,1)$. Then for every $y\ge e$
+\[
+\abs{\psi_0(y,\chi)}\le C\,y\,(\log y+\lambda)^2\exp\Bigl(-\frac{c\log y}{\lambda+\sqrt{\log y}}\Bigr).
+\]
+\end{proposition}
+\Lean{QH.psi\_thin, QH.NoExc}
+
+\begin{proof}
+Let $c_1=\min(c_\star,c_0)$ with $c_\star$ of \cref{res:P2.S2.R01}, $C_E$ the constant of \cref{res:P2.S2.R13}, and $c=\min(c_1/3,1)$.
+
+\emph{Step 1.} Every zero $\rho$ of $L(s,\chi)$ with $\beta<1$ satisfies $\beta\le1-c_1/(\lambda+\log(\abs\gamma+3))$. Otherwise, since $\log N+\log(\abs\gamma+2)\le\lambda+\log(\abs\gamma+3)$, $\rho\in\mathcal R_N$, so by \cref{res:P2.S2.R01}~(a) $\rho=\beta$ is real and $\chi$ is real and non-principal; and $1-\beta<c_1/(\lambda+\log3)\le c_0$, contradicting the hypothesis.
+
+\emph{Step 2.} Every $\rho\in\mathcal Z(\chi)$ with $\abs\gamma\le2$ has $\beta\ge c_1/(3\lambda)$. By the functional equation (\cref{res:A.1.1}), $1-\rho$ is a zero of $L(s,\bar\chi)$; $\bar\chi$ is primitive modulo $N$ and satisfies the hypothesis (if $\bar\chi$ is real then $\bar\chi=\chi$). Step~1 for $\bar\chi$ gives $1-\beta\le1-c_1/(\lambda+\log5)$, and $\lambda+\log5\le3\lambda$.
+
+\emph{Step 3.} For $T\ge1$, $\sum_{\rho\in\mathcal Z(\chi),\abs\gamma<T}1/\abs\rho\le C_2(\lambda+\log T)^2$ with $C_2=6C_E(3/c_1+1)$. Group the zeros by $l=\lfloor\abs\gamma\rfloor\in\{0,\dots,\lfloor T\rfloor\}$; those with a given $l$ lie in the two windows $\abs{\gamma\mp l}\le1$, so by \cref{res:P2.S2.R13}~(b) number at most $2C_E\log(N(T+2))\le2C_E(\lambda+\log(T+2))\le6C_E(\lambda+\log T)$. For $l=0$, $1/\abs\rho\le1/\beta\le3\lambda/c_1$ by Step~2; for $l\ge1$, $1/\abs\rho\le1/l$. Since $3\lambda/c_1+\sum_{l=1}^{\lfloor T\rfloor}1/l\le3\lambda/c_1+1+\log T\le(3/c_1+1)(\lambda+\log T)$, the claim follows.
+
+\emph{Step 4.} Let $v=\log y\ge1$, $w=\sqrt v$, $T=e^w$; then $2\le T\le y$ and $\log T=w\le v$. Put $\Phi=\exp(-cv/(\lambda+w))$; note $cv/(\lambda+w)\le w$ and $\le v$, so $1/T\le\Phi$ and $y\Phi\ge1$. By Step~1, for $\abs\gamma<T$: $\beta-1\le-c_1/(\lambda+w+2)\le-c_1/(3(\lambda+w))$, so $y^{\beta-1}\le\Phi$. By \cref{res:P2.S2.R13}~(a) and Step~3,
+\begin{align*}
+\abs{\psi_0(y,\chi)}&\le y\Phi\,C_2(\lambda+w)^2+C_E\Bigl(\frac{y(2(\lambda+v))^2}{T}+(\lambda+v)+C_2\lambda^2\Bigr)\\
+&\le\bigl(C_E(5+C_2)+C_2\bigr)y(v+\lambda)^2\Phi,
+\end{align*}
+using $\log(NyT)\le\lambda+v+w\le2(\lambda+v)$, $1/T\le\Phi$, $y\Phi\ge1$ and $(\lambda+v)\le(\lambda+v)^2$.
+\end{proof}
+
+\begin{remark}
+The proof above is not a reduction to a cited theorem: it follows the formal proof step by step, from \cref{res:P2.S2.R01}~(a) and \cref{res:P2.S2.R13}, with the same choice $T=e^{\sqrt{\log y}}$ and a final constant of the same form $C_E(5+C_2)+C_2$; only the constant $C_2$ of Step~3 differs slightly from the formal one.
+\end{remark}
+
+% ------------------------------------------------------------------ P2.S2.R15
+\begin{theorem}[Primes in progressions with relative error, one exceptional character]\label{res:P2.S2.R15}\Origin{R}
+There are absolute constants $c_3>0$, $A_0$ and $C_0\ge16$ such that for every integer $M\ge1$ with $8\mid M$ there is $e\in\{\mathrm{none}\}\cup\{(\chi_1,\beta_1)\}$ with the following properties: if $e=(\chi_1,\beta_1)$ then $\chi_1$ is a real non-principal character modulo $M$ and $\beta_1$ a zero of $L(s,\chi_1)$ with $1-1/(8\log M)<\beta_1<1$; if $e=\mathrm{none}$ there is no such pair; and for every real $X\ge2$ with $\log X\ge C_0\log M\log(\log M+2)$ and every integer $l_0$ coprime to $M$,
+\[
+\bigl|\pi(X;M,l_0)-E\bigr|\le A_0\Bigl(\exp\bigl(-c_3\log X/\log M\bigr)+\exp\bigl(-\sqrt{c_3\log X}\bigr)\Bigr)E,
+\]
+where $E=(\operatorname{li}X-\chi_1(l_0)\operatorname{li}(X^{\beta_1}))/\varphi(M)$ if $e=(\chi_1,\beta_1)$ and $E=\operatorname{li}X/\varphi(M)$ if $e=\mathrm{none}$. \textup{(}Here $X^{\beta_1}\ge2$, so that $\operatorname{li}(X^{\beta_1})$ is defined: as $\log M\ge\log8>2$, $\log(\log M+2)>1$ and $C_0\ge16$, we have $\log X\ge32$; and $\beta_1>1-1/(8\log 8)>\frac12$, so $X^{\beta_1}\ge X^{1/2}\ge2$.\textup{)}
+\end{theorem}
+{\raggedright\Lean{Formalism.HermitianLattices.Ext.PrimesInProgressions.pnt\_progressions\_relative\_weak\_holds, Formalism.HermitianLattices.Ext.LogarithmicIntegralBounds.PNTAPRelW, Formalism.HermitianLattices.Ext.LogarithmicIntegralBounds.mainAP, Formalism.HermitianLattices.Ext.LogarithmicIntegralBounds.piAP, Formalism.HermitianLattices.Ext.LogarithmicIntegralBounds.liX, Formalism.HermitianLattices.Ext.PrimesInProgressions.prime\_count\_of\_psi, Formalism.HermitianLattices.Ext.PrimesInProgressions.glue\_ranges, Formalism.HermitianLattices.Ext.PrimesInProgressions.psi\_relative\_near\_range, Formalism.HermitianLattices.Ext.PrimesInProgressions.psi\_relative\_far\_range, Formalism.HermitianLattices.Ext.PrimesInProgressions.PsiRel, Formalism.HermitianLattices.Ext.PrimesInProgressions.PsiRelA, Formalism.HermitianLattices.Ext.PrimesInProgressions.PsiRelBOf, GlobalTheory.Lin.PrimesRel}}
+
+\begin{proof}
+Throughout, $M$ is an integer with $8\mid M$; so $\log M>2$ and $\log(\log M+2)>1$. Let $c_Z$, $e(M)$, $\eta(M)$ and $\mathbf 1_M$ be as in \cref{res:P2.S2.R12}~(c), and take $e=e(M)$. The two conditions on $e$ hold by definition, since $e(M)$ is an exceptional pair whenever one exists. If $e(M)=(\chi_1,\beta_1)$ then $\beta_1>1-1/(8\log M)>\frac{15}{16}$. For $\chi$ modulo $M$ let $\iota_\chi=1$ if $e(M)=(\chi,\beta_1)$ for some $\beta_1$, and $\iota_\chi=0$ otherwise; so $\sum_\chi\iota_\chi\le1$.
+
+\emph{Two facts on $e(M)$.} (E1) If $e(M)=(\chi_1,\beta_1)$, then $1-\beta_1\ge c(1)/M$ by \cref{res:P2.S2.R02}~(b) with $\delta=1$, so $(1-\beta_1)\log M\ge2c(1)/M$. Hence in all cases $\eta(M)\ge c_\eta/M$ with $c_\eta=\min(1,c(1))$.
+(E2) Let $\mathcal R'_M=\{s:\ \re s\ge1-c_Z/\log(M(\abs{\im s}+2))\}$. If $\rho\in\mathcal R'_M$ is a zero of $L(s,\chi)$, $\chi$ modulo $M$, then $e(M)$ is strong, $e(M)=(\chi,\rho)$, and $\rho$ is a simple zero. Indeed $\mathcal R'_M\subset\mathcal R_M$ as $c_Z\le c_\star$, so by \cref{res:P2.S2.R01}~(a) $\chi$ is real and non-principal and $\rho=\beta$ is real and simple; $\beta<1$ by \cref{res:A.1.2}, and $\beta\ge1-c_Z/\log(2M)>1-1/(8\log M)$ because $c_Z\le\frac1{20}$ and $8\log M<20\log(2M)$. So $(\chi,\beta)$ is a strong exceptional pair, and it is $e(M)$ by the definition of $e(M)$ and the uniqueness of the strong pair.
+
+\emph{Step 1 (the $\psi$-form).} We show: there are absolute constants $c_4\in(0,1]$, $A_4\ge0$ and $C_4\ge8$ such that for every $M$ with $8\mid M$ and every $y\ge2$ with $\log y\ge C_4\log M\log(\log M+2)$,
+\begin{equation}\label{eq:P2S2a-psirel}
+\sum_{\chi\bmod M}\Bigl|\psi_0(y,\chi)+\frac{\iota_\chi y^{\beta_1}}{\beta_1}\Bigr|\le A_4\,y\,\eta(M)\bigl(e^{-c_4\log y/\log M}+e^{-c_4\sqrt{\log y}}\bigr).
+\end{equation}
+Put $c_A=c_Z/16$ and $w=\sqrt{\log y}$. The ranges $\log M\le c_Aw$ and $\log M>c_Aw$ are treated separately.
+
+\emph{Step 1a: the range $\log M\le c_Aw$, with $w\ge4$.} Let $C_E$ be the constant of \cref{res:P2.S2.R13} and $T=e^w$, so $2\le T\le e^{w^2}=y$. Fix $\chi$ modulo $M$. By \cref{res:P2.S2.R13}~(c),
+\begin{align*}
+\Bigl|\psi_0(y,\chi)+\sum_{\rho:\ \frac12\le\beta<1,\ \abs\gamma\le T}\operatorname{ord}_\rho L(\cdot,\chi)\frac{y^\rho}\rho\Bigr|&\le C_E\Bigl(\frac yT+\sqrt y\,M^3\Bigr)\log^2(MyT)\\
+&\le8C_Ew^4ye^{-w},
+\end{align*}
+since $\log(MyT)\le c_Aw+w^2+w\le2w^2$, $y/T=ye^{-w}$, and $\sqrt y\,M^3\le ye^{-w^2/2+3c_Aw}\le ye^{-w}$ (as $w\ge4\ge2+6c_A$). By (E2), the sum contains a zero in $\mathcal R'_M$ if and only if $e(M)=(\chi_1,\beta_1)$ is strong and $\chi=\chi_1$ (a strong $\beta_1$ lies in $\mathcal R'_M$, has $\beta_1\ge\frac12$ and ordinate $0$); this zero is then $\beta_1$, of order $1$, and its term is $y^{\beta_1}/\beta_1=\iota_\chi y^{\beta_1}/\beta_1$. Every other zero $\rho$ of the sum satisfies $\beta<1-c_Z/\log(M(T+2))\le1-c_Z/(2w)$, as $\log(M(T+2))\le c_Aw+w+1\le2w$; so $\abs{y^\rho}\le ye^{-c_Zw/2}$. These other zeros are zeros of $L(s,\chi^*)$ with the same orders, by \eqref{eq:P2S2a-F0}, where $\chi^*$ has conductor at most $M$. Group them by $l=\lfloor\abs\gamma\rfloor\in\{0,\dots,\lfloor T\rfloor\}$: those with a given $l$ lie in the two windows $\abs{\gamma\mp l}\le1$, so by \cref{res:P2.S2.R13}~(b) they number, with multiplicity, at most $2C_E\log(M(T+2))\le4C_Ew$. Moreover $1/\abs\rho\le1/\beta\le2$, and $1/\abs\rho\le1/l$ if $l\ge1$. Hence the other zeros contribute at most $4C_Ew(3+\log T)\,ye^{-c_Zw/2}\le8C_Ew^2ye^{-c_Zw/2}$ to the sum. Finally, if $e(M)=(\chi_1,\beta_1)$ is not strong, then $1-\beta_1>c_Z/\log(2M)\ge c_Z/(2c_Aw)=8/w$, so $\iota_\chi y^{\beta_1}/\beta_1\le2ye^{-(1-\beta_1)w^2}\le2ye^{-w}$. In all cases, therefore,
+\begin{align*}
+\Bigl|\psi_0(y,\chi)+\frac{\iota_\chi y^{\beta_1}}{\beta_1}\Bigr|&\le8C_Ew^4ye^{-w}+8C_Ew^2ye^{-c_Zw/2}+2ye^{-w}\\
+&\le(16C_E+2)\,w^4ye^{-c_Zw/2}.
+\end{align*}
+There are $\varphi(M)\le M$ characters. By (E1), $M\le M^2\eta(M)/c_\eta\le e^{2c_Aw}\eta(M)/c_\eta=e^{c_Zw/8}\eta(M)/c_\eta$; and $w^4\le(32/(ec_Z))^4e^{c_Zw/8}$, because $v^4e^{-\alpha v}\le(4/(e\alpha))^4$ for $v,\alpha>0$. Hence the left side of \eqref{eq:P2S2a-psirel} is at most
+\[
+A_a\,y\,\eta(M)\,e^{-c_Zw/4},\qquad A_a=(16C_E+2)\Bigl(\frac{32}{ec_Z}\Bigr)^4\frac1{c_\eta}.
+\]
+
+\emph{Step 1b: the range $\log M>c_Aw$.} Let $\kappa=\min(c_0,\frac1{20})$ with $c_0$ of \cref{res:P2.S2.R07}~(a), let $C_a\ge1$ be the constant of \cref{res:P2.S2.R12}~(a) for this $\kappa$, and let $c_z>0$, $A_z$, $C_z$ be the constants of \cref{res:P2.S2.R12}~(c) for $C_1=C_a$ and $A_1=12$; enlarging $A_z$ we may assume $A_z\ge0$. Put
+\begin{gather*}
+T=M^{12},\qquad\delta=M^{-5}\in(0,\tfrac12],\qquad C_n=5+\frac{26C_a+20}\kappa,\\
+D=1+c_A^{-2},\qquad B=4C_a+676C_aD+8D+22,
+\end{gather*}
+and suppose $\log y\ge\max(C_z,C_n)\log M\log(\log M+2)$. For each $\chi$ modulo $M$ let $Z(\chi)$ and $K(\chi)$ be given by \cref{res:P2.S2.R12}~(a) for $\kappa$, $M$, $\chi$ and this $T$, and let $\mathfrak m(\chi,\rho)=\operatorname{ord}_\rho L(\cdot,\chi)$. The elements of $Z(\chi)$ are zeros of $L(s,\chi)$ with $1-\kappa<\re\rho<1$ (\cref{res:A.1.2}) and $\abs{\im\rho}\le M^{12}+1$; $\mathfrak m\ge1$, with $\mathfrak m=1$ at simple zeros; and the window bound of \cref{res:P2.S2.R12}~(a) is the window hypothesis of \cref{res:P2.S2.R12}~(c) with $C_1=C_a$. So \cref{res:P2.S2.R12}~(c) gives
+\begin{gather*}
+\sum_{\chi\bmod M}W(\chi)\le A_z\,\eta(M)\,e^{-c_z\log y/\log M},\\
+W(\chi)=\sum_{\rho\in Z(\chi)}\bigl(\mathfrak m(\chi,\rho)-\mathbf 1_M(\chi,\rho)\bigr)y^{\re\rho-1},
+\end{gather*}
+and $W(\chi)\ge0$ because $\mathfrak m\ge1\ge\mathbf 1_M$. For $y'\in\{y,(1+\delta)y\}\subset[y,2y]$ the right side of the inequality of \cref{res:P2.S2.R12}~(a) at $y'$ is at most
+\[
+E_b=C_a\Bigl((MT)^{C_a}y^{-\kappa/2}+\frac{\log(2y)\log^2(MT)}T\Bigr).
+\]
+So \cref{res:P2.S2.R12}~(b) applies, with $E=E_b$ (on $Z(\chi)$ we have $\frac12\le1-\kappa<\re\rho<1$), and gives
+\begin{multline*}
+\Bigl|\psi(y,\chi)-\delta_\chi y+\sum_{\rho\in Z(\chi)}\mathfrak m(\chi,\rho)\frac{y^\rho}\rho\Bigr|\\
+\le\frac{4yE_b}\delta+20\,\delta y\sum_{\rho\in Z(\chi)}\mathfrak m(\chi,\rho)y^{\re\rho-1}+4(\delta y+1)\log(2y).
+\end{multline*}
+Now
+\begin{multline*}
+\psi_0(y,\chi)+\frac{\iota_\chi y^{\beta_1}}{\beta_1}=\Bigl[\psi(y,\chi)-\delta_\chi y+\sum_{\rho\in Z(\chi)}\mathfrak m\,\frac{y^\rho}\rho\Bigr]-\sum_{\rho\in Z(\chi)}(\mathfrak m-\mathbf 1_M)\frac{y^\rho}\rho\\
++\Bigl[\frac{\iota_\chi y^{\beta_1}}{\beta_1}-\sum_{\rho\in Z(\chi)}\mathbf 1_M(\chi,\rho)\frac{y^\rho}\rho\Bigr].
+\end{multline*}
+Since $\abs\rho\ge\re\rho\ge\frac12$ on $Z(\chi)$, the middle term has absolute value at most $2yW(\chi)$. The last bracket vanishes unless $\iota_\chi=1$ and $\beta_1\notin Z(\chi)$; in that case $\beta_1<1-\kappa/2$, because $Z(\chi)$ contains every zero with real part $\ge1-\kappa/2$ and $\abs{\im\rho}\le T$, and the bracket is $y^{\beta_1}/\beta_1\le2y\cdot y^{-\kappa/2}$. Also $\sum_{Z(\chi)}\mathfrak m\,y^{\re\rho-1}=W(\chi)+\sum_{Z(\chi)}\mathbf 1_M\,y^{\re\rho-1}\le W(\chi)+\iota_\chi$, and $\delta\le1$. Hence
+\begin{multline*}
+\Bigl|\psi_0(y,\chi)+\frac{\iota_\chi y^{\beta_1}}{\beta_1}\Bigr|\le\frac{4yE_b}\delta+4(\delta y+1)\log(2y)+22\,yW(\chi)\\
++\iota_\chi\bigl(20\delta y+2y\cdot y^{-\kappa/2}\bigr),
+\end{multline*}
+and summing over the at most $M$ characters, with $\sum_\chi\iota_\chi\le1$,
+\begin{multline*}
+\sum_{\chi\bmod M}\Bigl|\psi_0(y,\chi)+\frac{\iota_\chi y^{\beta_1}}{\beta_1}\Bigr|\le M\Bigl(\frac{4yE_b}\delta+4(\delta y+1)\log(2y)\Bigr)+20\delta y+2y\cdot y^{-\kappa/2}\\
++22A_z\,y\,\eta(M)\,e^{-c_z\log y/\log M}.
+\end{multline*}
+We bound the first three terms. As $\log(\log M+2)\ge1$, $\log y\ge C_n\log M$; hence $y\ge M^5$ and $\frac\kappa2\log y\ge(13C_a+10)\log M$, so that $(MT)^{C_a}y^{-\kappa/2}=M^{13C_a}y^{-\kappa/2}\le M^{-10}$ and $y^{-\kappa/2}\le M^{-2}$. As $c_Aw<\log M$, $\log y<\log^2M/c_A^2\le M^2/c_A^2$, so $\log(2y)\le DM^2$; and $\log(MT)=13\log M\le13M$. Therefore
+\[
+\frac{4MyE_b}\delta\le4C_ayM^6\bigl(M^{-10}+DM^2\cdot169M^2\cdot M^{-12}\bigr)\le4C_a(1+169D)\,yM^{-2},
+\]
+$4M(\delta y+1)\log(2y)\le4DM^3(M^{-5}y+1)\le8D\,yM^{-2}$ (as $M^5\le y$), and $20\delta y+2y\cdot y^{-\kappa/2}\le22\,yM^{-2}$; the three terms add up to at most $B\,yM^{-2}$. Finally $M^{-1}\le\eta(M)/c_\eta$ by (E1), and $M^{-1}=e^{-\log M}\le e^{-c_A^2\log y/\log M}$ because $c_A^2\log y<\log^2M$. So in this range the left side of \eqref{eq:P2S2a-psirel} is at most
+\[
+A_b\,y\,\eta(M)\,e^{-c_b\log y/\log M},\qquad c_b=\min(c_z,c_A^2),\quad A_b=22A_z+B/c_\eta.
+\]
+
+\emph{Step 1c: end of Step 1.} Put $c_4=\min(c_Z/4,c_b)\le1$, $A_4=A_a+A_b$ and $C_4=\max(8,C_z,C_n)$. If $\log y\ge C_4\log M\log(\log M+2)$, then $w^2=\log y\ge2C_4\ge16$; so Step~1a applies if $\log M\le c_Aw$, Step~1b applies if $\log M>c_Aw$, and \eqref{eq:P2S2a-psirel} follows in both cases.
+
+\emph{Step 2 (from $\psi$ to $\pi$).} Let $l_0$ be coprime to $M$ and put
+\[
+\vartheta(v)=\sum_{p\le v,\ p\equiv l_0\ (M)}\log p,\qquad\psi(v;M,l_0)=\sum_{l\le v,\ l\equiv l_0\ (M)}\vM(l).
+\]
+By orthogonality, $\psi(v;M,l_0)=\varphi(M)^{-1}\sum_{\chi}\bar\chi(l_0)\psi(v,\chi)$; since $\chi_1$ is real when $e(M)=(\chi_1,\beta_1)$, so that $\bar\chi_1(l_0)=\chi_1(l_0)=\pm1$, \eqref{eq:P2S2a-psirel} gives, with $F(v)=(v-\iota\chi_1(l_0)v^{\beta_1}/\beta_1)/\varphi(M)$ ($\iota=1$ if $e(M)\ne\mathrm{none}$, $\iota=0$ otherwise),
+\[
+\abs{\psi(v;M,l_0)-F(v)}\le\frac{A_4v\,\eta(M)E_4(v)}{\varphi(M)},\qquad E_4(v)=e^{-c_4\frac{\log v}{\log M}}+e^{-c_4\sqrt{\log v}},
+\]
+whenever $v\ge2$ and $\log v\ge C_4\log M\log(\log M+2)$. Also $0\le\psi(v;M,l_0)-\vartheta(v)\le\sum_{l\ge2}\sum_{p^l\le v}\log p\le3\sqrt v\log v$ for $v\ge2$ (at most $\sqrt v+v^{1/3}\log v/\log2$ prime powers $p^l\le v$ with $l\ge2$, each with $\log p\le\frac12\log v$, and $\log v\le\frac6ev^{1/6}$).
+
+Let $C_0=\max\bigl(2C_4,16,8\log(480/(ec_\eta))\bigr)$, and let $X\ge2$ with $\log X\ge C_0\log M\log(\log M+2)$. Then $\log X\ge2C_0\ge32$ and $\log X\ge16\log M$, so $\sqrt X\ge4$, $M^2\le X^{1/8}$ and $X^{1/16}\ge e^{C_0/8}\ge480/(ec_\eta)$. For $v\in[\sqrt X,X]$ we have $v\ge2$, $\log v\ge\frac12\log X\ge C_4\log M\log(\log M+2)$ and, as $\sqrt{\log v}\ge\frac12\sqrt{\log X}$,
+\[
+E_4(v)\le E_5:=e^{-(c_4/2)\log X/\log M}+e^{-(c_4/2)\sqrt{\log X}}.
+\]
+Put $h=F'$, so $0\le h(v)=(1-\iota\chi_1(l_0)v^{\beta_1-1})/\varphi(M)\le2/\varphi(M)$, and $D_\vartheta=\vartheta-F$; then $\abs{D_\vartheta(v)}\le A_4v\eta(M)E_5/\varphi(M)+3\sqrt v\log v$ on $[\sqrt X,X]$. Since $\beta_1>\frac12$, $2^{1/\beta_1}\le4\le\sqrt X$, and the substitution $z=v^{\beta_1}$ gives $\operatorname{li}(X^{\beta_1})=\int_{2^{1/\beta_1}}^Xv^{\beta_1-1}dv/\log v$; hence $E=\int_{\sqrt X}^Xh(v)\,dv/\log v+E'$ with $0\le E'\le(2/\varphi(M))\int_2^{\sqrt X}dv/\log2\le3\sqrt X$. By partial summation,
+\[
+\pi(X;M,l_0)-\int_{\sqrt X}^X\frac{h(v)\,dv}{\log v}=\pi(\sqrt X;M,l_0)+\Bigl[\frac{D_\vartheta(v)}{\log v}\Bigr]_{\sqrt X}^{X}+\int_{\sqrt X}^X\frac{D_\vartheta(v)\,dv}{v\log^2v}.
+\]
+Using $\int_{\sqrt X}^Xdv/\log^2v\le4X/\log^2X\le X/\log X$ and $\int_{\sqrt X}^X3\,dv/(\sqrt v\log v)\le12\sqrt X/\log X$ (here $\log X\ge4$), we obtain
+\[
+\abs{\pi(X;M,l_0)-E}\le3A_4\eta(M)E_5\frac{X}{\varphi(M)\log X}+15\sqrt X.
+\]
+\emph{Lower bound for $E$.} If $e(M)=\mathrm{none}$, $E\ge(X-2)/(\varphi(M)\log X)\ge X/(2\varphi(M)\log X)$, and $\eta(M)=1$. Otherwise $X^{\beta_1}\ge2$, $\operatorname{li}(X^{\beta_1})\ge0$ and $\operatorname{li}X-\operatorname{li}(X^{\beta_1})\ge(X-X^{\beta_1})/\log X$ (the integrand is $\ge1/\log X$); with $w_1=(1-\beta_1)\log X\ge(1-\beta_1)\log M$ and $1-e^{-w_1}\ge\frac12\min(w_1,1)$, $X-X^{\beta_1}\ge\frac12X\eta(M)$. In both cases $E\ge\eta(M)X/(2\varphi(M)\log X)$. Hence the first error term is at most $6A_4E_5E$. For the second, $E_5E\ge c_\eta X^{3/4}/(2M^2\log X)$, since $\eta(M)\ge c_\eta/M$, $\varphi(M)\le M$ and $e^{-(c_4/2)\log X/\log M}\ge X^{-1/4}$ (as $c_4\le1$ and $\log M\ge2$); as $M^2\le X^{1/8}$ and $\log X\le\frac{16}eX^{1/16}$, $E_5E\ge(ec_\eta/32)X^{9/16}$, so $15\sqrt X\le E_5E$ because $X^{1/16}\ge480/(ec_\eta)$. Thus $\abs{\pi(X;M,l_0)-E}\le(6A_4+1)E_5E$. With $c_3=c_4^2/4$ we have $(c_4/2)\log X/\log M\ge c_3\log X/\log M$ and $(c_4/2)\sqrt{\log X}=\sqrt{c_3\log X}$, so the theorem holds with $A_0=6A_4+1$ and this $C_0$.
+\end{proof}
+
+\begin{remark}
+The proof follows the route of the formalization: Step~1 is the formal $\psi$-form, proved by the same splitting into a range $\log M\le c_A\sqrt{\log y}$ and its complement (with a different value of $c_A$); Step~1b follows the formal proof of the second range, with the same choices $T=M^{12}$, $\delta=M^{-5}$ and $A_1=12$; and the two ranges are glued as in Step~1c. In the first range the formalization uses a bound for $\psi(y,\chi)$ with the exceptional zero for a single character of modulus at most $\exp(c\sqrt{\log y})$, proved in the archive by its own method; here this bound is derived in Step~1a from \cref{res:P2.S2.R13} and \cref{res:P2.S2.R01}~(a). The passage from $\psi$ to $\pi$ in Step~2 is written for this exposition. The pair $e$ is chosen by the same rule as in the formalization. The theorem is a form of Gallagher's prime number theorem with an exceptional character (\cref{res:A.2.7}), which is not used in the proof.
+\end{remark}
+
+% ------------------------------------------------------------------ P2.S2.R16
+\begin{lemma}[Many primes in an admitted progression]\label{res:P2.S2.R16}\Origin{F}
+For $\varepsilon>0$, $Y>0$ and $U>0$ call $(U,m_0,a_0)$ \emph{admitted at $(\varepsilon,Y)$} if $m_0$ and $a_0$ are integers with $m_0>0$, $8\mid m_0$, $\gcd(a_0,m_0)=1$, and
+\[
+\tfrac14\log^2Y\,\log m_0\le\log U,\qquad Y^{\varepsilon/6}\le\log U\le Y^{\varepsilon/5}\log^2Y .
+\]
+Let $P(U,m_0,a_0)=\{p\ \text{prime}:\ p\equiv a_0\pmod{m_0},\ U^{1/2}<p\le U\}$. For every $\varepsilon>0$ there is $Y_0(\varepsilon)$ such that $\abs{P(U,m_0,a_0)}\ge U^{9/10}$ whenever $Y\ge Y_0(\varepsilon)$ and $(U,m_0,a_0)$ is admitted at $(\varepsilon,Y)$. The condition $Y^{\varepsilon/6}\le\log U$ is not needed for this conclusion.
+\end{lemma}
+{\raggedright\Lean{Formalism.HermitianLattices.Ext.LogarithmicIntegralBounds.count\_a, QH.admitted, Formalism.HermitianLattices.ZeroFreeRegionGL2.PPset, Formalism.HermitianLattices.Ext.LogarithmicIntegralBounds.count\_pos, Formalism.HermitianLattices.Ext.LogarithmicIntegralBounds.mainAP\_lower, Formalism.HermitianLattices.Ext.LogarithmicIntegralBounds.size\_ineq, Formalism.HermitianLattices.Ext.LogarithmicIntegralBounds.err\_le\_half, Formalism.HermitianLattices.Ext.LogarithmicIntegralBounds.range\_ok, Formalism.HermitianLattices.Ext.LogarithmicIntegralBounds.piAP\_le\_card\_PPset\_add, Formalism.HermitianLattices.Ext.LogarithmicIntegralBounds.liX\_sub\_ge}}
+
+\begin{proof}
+Let $c_3,A_0,C_0$ be the constants of \cref{res:P2.S2.R15}, $c(1)$ that of \cref{res:P2.S2.R02} with $\delta=1$, and $c=\min(c(1),1)$. Put $K=\log(4(\abs{A_0}+1))\ge0$ and
+\[
+Y_0(\varepsilon)=\exp\Bigl(320+4\abs{C_0}(5+\varepsilon/5)+4K/c_3+4K^2/c_3+\abs{\log(320/c)}\Bigr).
+\]
+Let $Y\ge Y_0$ and $(U,m_0,a_0)$ admitted. Write $L=\log Y$, $\Lambda_0=\log m_0$ and $\mathcal U=\log U$. Then $L\ge320$, $L$ dominates each of the five summands, and $\Lambda_0\ge\log8\ge2$ (as $8\mid m_0$).
+
+\emph{Sizes.} From $L\ge320$, $L^2\ge320L$, so $\mathcal U\ge\frac14L^2\Lambda_0\ge\frac14L^2\ge80L\ge80$ and $\mathcal U\ge80\Lambda_0$. In particular $U\ge2$ and $U>1$.
+
+\emph{Range of \cref{res:P2.S2.R15}.} From $\frac14L^2\Lambda_0\le\mathcal U\le Y^{\varepsilon/5}L^2$ we get $\Lambda_0\le4Y^{\varepsilon/5}$, so $\log(\Lambda_0+2)\le\log(6Y^{\varepsilon/5})\le5+\frac\varepsilon5L\le L(5+\frac\varepsilon5)$. Hence $\abs{C_0}\log(\Lambda_0+2)\le L^2/4$ because $4\abs{C_0}(5+\varepsilon/5)\le L$, and $C_0\Lambda_0\log(\Lambda_0+2)\le\frac14L^2\Lambda_0\le\mathcal U$. So \cref{res:P2.S2.R15} applies to $X=U$, $M=m_0$, $l_0=a_0$: with its pair $e$ and main term $E$, $\abs{\pi(U;m_0,a_0)-E}\le A_0(e^{-c_3\mathcal U/\Lambda_0}+e^{-\sqrt{c_3\mathcal U}})E$.
+
+\emph{The error is at most $E/2$.} We have $K\le c_3L/4\le c_3L^2/4$ and $K^2\le c_3L/4\le c_3L^2/4$. Since $\mathcal U/\Lambda_0\ge L^2/4$ and $\mathcal U\ge L^2/4$, both $c_3\mathcal U/\Lambda_0$ and $\sqrt{c_3\mathcal U}$ are at least $K$, so $\abs{A_0}(e^{-c_3\mathcal U/\Lambda_0}+e^{-\sqrt{c_3\mathcal U}})\le2\abs{A_0}/(4(\abs{A_0}+1))\le\frac12$. Hence $\pi(U;m_0,a_0)\ge\frac12E$ once $E\ge0$ is known.
+
+\emph{Lower bound for $E$.} We show $E\ge cU/(2\mathcal Um_0^2)$. Since $\varphi(m_0)\le m_0$ it suffices to show that the numerator of $E$ is at least $cU/(2m_0\mathcal U)$. If $e=\mathrm{none}$: $\operatorname{li}U\ge(U-2)/\mathcal U$ and $cU/(2m_0)\le U-2$. If $e=(\chi_1,\beta_1)$: $\beta_1>1-1/(8\log m_0)\ge\frac78$, so $\beta_1\mathcal U\ge\log2$ and $U^{\beta_1}\ge2$; by \cref{res:P2.S2.R02}~(b) with $\delta=1$, $\beta_1\le1-c/m_0$, so (as $\mathcal U\ge1$) $U^{\beta_1}\le Ue^{-c/m_0}\le U(1-c/(2m_0))$, using $e^{-w}\le1-w/2$ for $0\le w\le1$ (convexity of $\exp$ and $e^{-1}\le\frac12$). Since $\chi_1(a_0)\le1$, $\operatorname{li}(U^{\beta_1})\ge0$ and $\operatorname{li}U-\operatorname{li}(U^{\beta_1})\ge(U-U^{\beta_1})/\mathcal U$, the numerator is at least $(U-U^{\beta_1})/\mathcal U\ge cU/(2m_0\mathcal U)$.
+
+\emph{Size comparison.} We show $cU/(2\mathcal Um_0^2)\ge4U^{9/10}$. Write
+\[
+U=e^{9\mathcal U/10}\,e^{\mathcal U/20}\,e^{\mathcal U/40}\,e^{\mathcal U/40}.
+\]
+Since $\mathcal U\ge80\Lambda_0$, $m_0^2=e^{2\Lambda_0}\le e^{\mathcal U/40}$; since $\mathcal U\le40e^{\mathcal U/40}$; and since $\log(320/c)\le L\le\mathcal U/20$ (as $\mathcal U\ge20L$), $ce^{\mathcal U/20}\ge320$. Hence $cU/(2\mathcal Um_0^2)\ge ce^{\mathcal U/20}e^{9\mathcal U/10}/80\ge4e^{9\mathcal U/10}=4U^{9/10}$.
+
+\emph{Conclusion.} The primes $p\le U$ with $p\equiv a_0\pmod{m_0}$ and $p\le U^{1/2}$ number at most $U^{1/2}$, so $\abs{P(U,m_0,a_0)}\ge\pi(U;m_0,a_0)-U^{1/2}\ge\frac12E-U^{1/2}\ge2U^{9/10}-U^{9/10}=U^{9/10}$, using $U\ge1$.
+\end{proof}
+
+\begin{remark}
+In the formalization $U$ is an arbitrary real number; for $U\le0$ the library's conventions make the conclusion trivial, and the hypotheses force $\log U>0$ in any case. The lower bound for $E$ uses Siegel's theorem only through the bound $1-\beta_1\ge c/m_0$.
+\end{remark}
+\endgroup

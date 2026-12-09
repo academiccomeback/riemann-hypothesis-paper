@@ -1,0 +1,573 @@
+% P5_S2_a.tex -- Part V, Section 2 (chunk 1 of 2):
+% Fock norms, hook products, integral Weyl modules, branching.
+% Body only. Units P5.S2.R01 to P5.S2.R15 of blueprint/results_part5.jsonl, in file order
+% (R01, R02, R03, R04, R05, R06, R07, R08, R08a, R09, R10, R11, R12, R13, R14, R15).
+
+\section{Fock norms, hook products, integral Weyl modules, branching}
+\begingroup\setlength{\emergencystretch}{3em}
+
+This section establishes the polynomial Fock-norm computations, combinatorial row bounds, integral Weyl duality, and polynomial branching models used across the divisor height estimates of Parts~XIII and~XIV and the branching arguments in the second half of this section. We define the Fock form, polarisation operators, hook products, and minor products (\cref{res:P5.S2.R01}), record basic adjointness and multiplicativity properties of the Fock form (\cref{res:P5.S2.R02}), state Capelli's identity (\cref{res:P5.S2.R03}), deduce a norm recursion for highest-weight vectors (\cref{res:P5.S2.R04}), and compute the Fock norms of corner-minor products and place-wise minor products in terms of hook products and their Frobenius log-Gamma form (\cref{res:P5.S2.R05,res:P5.S2.R06}). We next bound row-factorial sums against hook products (\cref{res:P5.S2.R07}) and against the entropy function $\varphi(y)=y\log y-y$ (\cref{res:P5.S2.R08}), record the finiteness and positivity of lattice masses (\cref{res:P5.S2.R08a}), and assemble the lift-by-lift comparison for the shifted row parameters of a point (\cref{res:P5.S2.R09}). We then introduce integral Weyl and dual Weyl modules and the standard slope $\mu_{\mathrm{std}}$ (\cref{res:P5.S2.R10}), state standard monomial theory (\cref{res:P5.S2.R11}), prove integral Fock-form duality between $\Delta_{\Z}$ and $\nabla_{\Z}$ (\cref{res:P5.S2.R12}), bound the hook-normalisation constant $c_{\nu}$ (\cref{res:P5.S2.R13}), and prove the lower bound on $\mu_{\mathrm{std}}$ (\cref{res:P5.S2.R14}). Finally, we set up the polynomial models, normalised Fock inner product, and group embeddings needed for branching (\cref{res:P5.S2.R15}).
+
+\medskip\noindent\emph{Conventions.} Throughout, $\N=\{0,1,2,\dots\}$, empty sums equal $0$, empty products equal $1$, and $0!=1$. For a statement $\mathcal P$, $[\mathcal P]$ denotes $1$ if $\mathcal P$ holds and $0$ otherwise. Indices of vectors, partitions, rows, and columns run from $1$ unless explicitly shifted (the formalization counts from $0$, and every formula below is written in $1$-based form). We put $\varphi(y)=y\log y-y$ for $y>0$ and $\varphi(0)=0$, consistent with the formalization's convention $\log 0=0$; thus $\varphi$ is continuous on $[0,\infty)$. In accordance with the formalization's Fock-space definitions, the complex Fock pairing $\langle P,Q\rangle_{\mathrm{Fock}}$ is $\C$-linear in the first argument and conjugate-linear in the second argument (the opposite convention from the inner products of Part~III).
+
+%=====================================================================
+\subsection*{Fock norms and Capelli}
+
+\begin{definition}[Fock form, polarisation operators, hook product]\label{res:P5.S2.R01}\Origin{F}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{Fock form.} Let $R$ be a commutative ring equipped with a ring involution $c\mapsto\bar c$, and let $\Sigma$ be a set. For a finitely supported multi-index $\gamma\in\N^{\Sigma}$ put $\gamma!=\prod_{v\in\Sigma}\gamma(v)!$. The \emph{Fock form} on $R[z_v:v\in\Sigma]$ is
+\[
+\langle P,Q\rangle_{\mathrm{Fock}}=\sum_{\gamma\in\N^{\Sigma}}P_\gamma\,\overline{Q_\gamma}\,\gamma!\in R,
+\]
+where $P_\gamma,Q_\gamma\in R$ denote the coefficients of $z^\gamma=\prod_{v\in\Sigma}z_v^{\gamma(v)}$ in $P$ and $Q$. When $R=\C$ with complex conjugation, $\langle\cdot,\cdot\rangle_{\mathrm{Fock}}$ is $\C$-linear in the first variable and conjugate-linear in the second.
+\item \emph{Polarisation operators.} Let $A$ be a commutative $\C$-algebra, $\mathsf N\in\N$, $(X_{\alpha\beta})_{1\le\alpha,\beta\le\mathsf N}$ elements of $A$, and $(\partial_{\alpha\beta})_{1\le\alpha,\beta\le\mathsf N}$ $\C$-derivations of $A$. For $1\le\alpha,\beta\le\mathsf N$, the \emph{polarisation operator} is the $\C$-derivation
+\[
+E_{\alpha\beta}=\sum_{\gamma=1}^{\mathsf N}X_{\gamma\alpha}\,\partial_{\gamma\beta}\colon A\to A.
+\]
+In the polynomial ring $\C[z_{\alpha\beta}:1\le\alpha,\beta\le\mathsf N]$, we take $X_{\alpha\beta}=z_{\alpha\beta}$ and $\partial_{\alpha\beta}=\partial/\partial z_{\alpha\beta}$.
+\item \emph{Young diagrams and hook products.} A \emph{Young diagram} $\mu$ is a finite subset of $\N_{\ge1}^2$ closed downwards in both coordinates: if $(i,l)\in\mu$ and $1\le i'\le i$, $1\le l'\le l$, then $(i',l')\in\mu$. Its $i$-th row length is $\mu_i=\abs{\{l\ge1:(i,l)\in\mu\}}$ and its $l$-th column length is $\mu'_l=\abs{\{i\ge1:(i,l)\in\mu\}}$. The \emph{hook product} of $\mu$ is
+\[
+H(\mu)=\prod_{(i,l)\in\mu}\bigl((\mu_i-l)+(\mu'_l-i)+1\bigr)\in\N_{\ge1}.
+\]
+For a tuple $\alpha=(\alpha_1,\dots,\alpha_\ell)\in\N^\ell$ ($\ell\in\N$), let $\widetilde\alpha=(\widetilde\alpha_1,\dots,\widetilde\alpha_\ell)$ be $\alpha$ sorted in non-increasing order, and set $\mu_\alpha=\{(i,l)\in\N_{\ge1}^2:1\le i\le\ell,\ 1\le l\le\widetilde\alpha_i\}$ and $H(\alpha)=H(\mu_\alpha)$. (When $\alpha$ is already non-increasing, $\widetilde\alpha=\alpha$; in particular $H(())=1$ and $H((0,\dots,0))=1$.)
+\item \emph{Corner minors and minor products.} Let $\Sigma$ be a set, $\ell\in\N$, and $(v_{\gamma,\beta})_{1\le\gamma,\beta\le\ell}$ a matrix of elements of $\Sigma$. For $1\le s\le\ell$ define the leading principal minor $\Delta_s(v)=\det(z_{v_{\gamma,\beta}})_{1\le\gamma,\beta\le s}\in\C[z_w:w\in\Sigma]$, and for $\alpha=(\alpha_1,\dots,\alpha_\ell)\in\N^\ell$ define
+\[
+\delta_\alpha(v)=\prod_{s=1}^\ell \Delta_s(v)^{\pos{\alpha_s-\alpha_{s+1}}}\qquad(\alpha_{\ell+1}:=0).
+\]
+For a rectangular matrix of indeterminates $(z_{\gamma,\beta})_{1\le\gamma\le\mathsf N,\,1\le\beta\le\ell}$ with $\ell\le\mathsf N$, the $s$-th \emph{top-left minor} and \emph{bottom-left minor} ($1\le s\le\ell$) are
+\[
+\Delta^+_s=\det(z_{\gamma,\beta})_{1\le\gamma,\beta\le s},\qquad \Delta^{\mathrm{bot}}_s=\det(z_{\mathsf N-s+\gamma,\beta})_{1\le\gamma,\beta\le s},
+\]
+with associated products $\delta^{\mathrm{top}}_\alpha=\prod_{s=1}^\ell(\Delta^+_s)^{\pos{\alpha_s-\alpha_{s+1}}}$ and $\delta^{\mathrm{bot}}_\alpha=\prod_{s=1}^\ell(\Delta^{\mathrm{bot}}_s)^{\pos{\alpha_s-\alpha_{s+1}}}$.
+\item \emph{Place-wise minor products.} Let $\mathcal T_0$ be a finite set and $\mathsf M,\mathsf N\in\N$. Consider $\C[z_{\tau,\gamma,\beta}]_{(\tau,\gamma,\beta)\in\mathcal T_0\times\{1,\dots,\mathsf M\}\times\{1,\dots,\mathsf N\}}$. For $\tau\in\mathcal T_0$, $\mathsf p\in\N$, and $s\in\N$, set
+\begin{align*}
+M^+_\tau(s)&=\begin{cases}1&\text{if }s=0,\\ \det(z_{\tau,\beta,\gamma})_{1\le\gamma,\beta\le s}&\text{if }1\le s\le\min(\mathsf M,\mathsf N),\\ 0&\text{otherwise,}\end{cases}\\
+M^-_\tau(\mathsf p,s)&=\begin{cases}1&\text{if }s=0,\\ \det(z_{\tau,\mathsf p+\beta,\mathsf N-s+\gamma})_{1\le\gamma,\beta\le s}&\text{if }1\le s\le\mathsf N\text{ and }\mathsf p+s\le\mathsf M,\\ 0&\text{otherwise.}\end{cases}
+\end{align*}
+Given $\mathsf p,\mathsf q\colon\mathcal T_0\to\N$ and $\alpha^+,\alpha^-\colon\mathcal T_0\to(\N_{\ge1}\to\N)$, define
+\begin{multline*}
+\delta_{\mathcal T_0}(\mathsf p,\mathsf q,\alpha^+,\alpha^-)=\prod_{\tau\in\mathcal T_0}\Biggl[\Bigl(\prod_{s=1}^{\mathsf p(\tau)}M^+_\tau(s)^{\pos{\alpha^+_\tau(s)-[s<\mathsf p(\tau)]\,\alpha^+_\tau(s+1)}}\Bigr)\\
+\cdot\Bigl(\prod_{s=1}^{\mathsf q(\tau)}M^-_\tau(\mathsf p(\tau),s)^{\pos{\alpha^-_\tau(s)-[s<\mathsf q(\tau)]\,\alpha^-_\tau(s+1)}}\Bigr)\Biggr],
+\end{multline*}
+so that the boundary factors $s=\mathsf p(\tau)$ and $s=\mathsf q(\tau)$ carry exponents $\alpha^+_\tau(\mathsf p(\tau))$ and $\alpha^-_\tau(\mathsf q(\tau))$, respectively.
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{Formalism.\allowbreak{}E.\allowbreak{}fock, Formalism.\allowbreak{}A.\allowbreak{}mfact, GlobalTheory.\allowbreak{}MinorNorm.\allowbreak{}pol, GlobalTheory.\allowbreak{}MinorNorm.\allowbreak{}minor, GlobalTheory.\allowbreak{}MinorNorm.\allowbreak{}del, GlobalTheory.\allowbreak{}IndefiniteRowSideFullHecke.\allowbreak{}CornerMinors.\allowbreak{}topMinor, GlobalTheory.\allowbreak{}IndefiniteRowSideFullHecke.\allowbreak{}CornerMinors.\allowbreak{}bottomMinor, GlobalTheory.\allowbreak{}IndefiniteRowSideFullHecke.\allowbreak{}CornerMinors.\allowbreak{}delTop, GlobalTheory.\allowbreak{}IndefiniteRowSideFullHecke.\allowbreak{}CornerMinors.\allowbreak{}delBottom, Formalism.\allowbreak{}LatticeIndexTer.\allowbreak{}hookProd, GlobalTheory.\allowbreak{}IndefiniteRowSideFullHecke.\allowbreak{}TwistedLevelValues.\allowbreak{}hookOf, Formalism.\allowbreak{}IndefR.\allowbreak{}Datum.\allowbreak{}minorPlus, Formalism.\allowbreak{}IndefR.\allowbreak{}Datum.\allowbreak{}minorMinus, Formalism.\allowbreak{}IndefR.\allowbreak{}Datum.\allowbreak{}deltaAt, Formalism.\allowbreak{}IndefR.\allowbreak{}Datum.\allowbreak{}delta}\par}
+
+%=====================================================================
+\begin{lemma}[Elementary properties of the Fock form]\label{res:P5.S2.R02}\Origin{F}
+Let $\Sigma,\Sigma_1,\Sigma_2$ be sets, working over $\C$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item For every $v\in\Sigma$ and $P,Q\in\C[z_w:w\in\Sigma]$, $\langle z_v P,Q\rangle_{\mathrm{Fock}}=\langle P,\partial_v Q\rangle_{\mathrm{Fock}}$. Iterating, for any $\mathsf s\in\N$ and $v_1,\dots,v_{\mathsf s}\in\Sigma$,
+\[
+\Bigl\langle\Bigl(\prod_{i=1}^{\mathsf s}z_{v_i}\Bigr)P,\,Q\Bigr\rangle_{\mathrm{Fock}}=\langle P,\,\partial_{v_1}\cdots\partial_{v_{\mathsf s}}Q\rangle_{\mathrm{Fock}}.
+\]
+\item Let $\iota_1\colon\Sigma_1\to\Sigma$ and $\iota_2\colon\Sigma_2\to\Sigma$ be injective maps with disjoint images ($\iota_1(w_1)\ne\iota_2(w_2)$ for all $w_1,w_2$), inducing algebra homomorphisms $\tilde\iota_1\colon\C[z_w:w\in\Sigma_1]\to\C[z_w:w\in\Sigma]$ and $\tilde\iota_2\colon\C[z_w:w\in\Sigma_2]\to\C[z_w:w\in\Sigma]$. Then for all $P,P'\in\C[z_w:w\in\Sigma_1]$ and $Q,Q'\in\C[z_w:w\in\Sigma_2]$,
+\[
+\bigl\langle\tilde\iota_1(P)\,\tilde\iota_2(Q),\ \tilde\iota_1(P')\,\tilde\iota_2(Q')\bigr\rangle_{\mathrm{Fock}}=\langle P,P'\rangle_{\mathrm{Fock}}\,\langle Q,Q'\rangle_{\mathrm{Fock}}.
+\]
+In particular, $\langle\tilde\iota_1(P),\tilde\iota_1(P')\rangle_{\mathrm{Fock}}=\langle P,P'\rangle_{\mathrm{Fock}}$, and if $I$ is a finite set, $(A_i)_{i\in I}$ are pairwise disjoint subsets of $\Sigma$, and $P_i,Q_i\in\C[z_w:w\in\Sigma]$ depend only on variables in $A_i$, then $\langle\prod_{i\in I}P_i,\prod_{i\in I}Q_i\rangle_{\mathrm{Fock}}=\prod_{i\in I}\langle P_i,Q_i\rangle_{\mathrm{Fock}}$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}MinorNorm.\allowbreak{}fock\_\allowbreak{}X\_\allowbreak{}mul, GlobalTheory.\allowbreak{}MinorNorm.\allowbreak{}fock\_\allowbreak{}prod\_\allowbreak{}mul, GlobalTheory.\allowbreak{}JointHarm.\allowbreak{}fock\_\allowbreak{}rename\_\allowbreak{}mul, GlobalTheory.\allowbreak{}LowRowFock.\allowbreak{}fock\_\allowbreak{}prod\_\allowbreak{}of\_\allowbreak{}supported}\par}
+\begin{proof}
+(i) The Fock form is additive and $\C$-linear in its first argument and additive in its second argument, so it suffices to check $P=c\,z^\gamma$ ($c\in\C$, $\gamma\in\N^{\Sigma}$). Let $\mathbf 1_v\in\N^{\Sigma}$ be the basis vector at $v$. Then $z_v P=c\,z^{\gamma+\mathbf 1_v}$, $(\gamma+\mathbf 1_v)!=(\gamma(v)+1)\,\gamma!$, and $(\partial_v Q)_\gamma=(\gamma(v)+1)\,Q_{\gamma+\mathbf 1_v}$ since $\partial_v(z^\beta)=\beta(v)\,z^{\beta-\mathbf 1_v}$ if $\beta(v)\ge1$ and $0$ if $\beta(v)=0$. Hence
+\[
+\langle z_v P,Q\rangle_{\mathrm{Fock}}=c\,\overline{Q_{\gamma+\mathbf 1_v}}\,(\gamma(v)+1)\,\gamma!=c\,\overline{(\partial_v Q)_\gamma}\,\gamma!=\langle P,\partial_v Q\rangle_{\mathrm{Fock}}.
+\]
+The iterated formula follows immediately by induction on $\mathsf s$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}MinorNorm.\allowbreak{}fock\_\allowbreak{}prod\_\allowbreak{}mul}).
+
+(ii) By sesquilinearity in $(P,P',Q,Q')$, it suffices to check monomials $P=z^\gamma$, $P'=z^{\gamma'}$ ($\gamma,\gamma'\in\N^{\Sigma_1}$) and $Q=z^\eta$, $Q'=z^{\eta'}$ ($\eta,\eta'\in\N^{\Sigma_2}$). Because $\iota_1,\iota_2$ are injective with disjoint images, the pushforward multi-index $\iota_{1*}(\gamma)+\iota_{2*}(\eta)$ determines $(\gamma,\eta)$ uniquely and satisfies $(\iota_{1*}(\gamma)+\iota_{2*}(\eta))!=\gamma!\,\eta!$; hence both sides equal $\gamma!\,\eta!$ when $(\gamma,\eta)=(\gamma',\eta')$ and $0$ otherwise. Setting $\Sigma_2=\emptyset$ (so $Q=Q'=1$, $\langle 1,1\rangle_{\mathrm{Fock}}=1$) gives invariance under injective renaming. Finally, if $P_i,Q_i$ lie in the subalgebras generated by $\{z_v:v\in A_i\}$ with $(A_i)_{i\in I}$ pairwise disjoint, induction on $\abs I$ reduces each step to multiplying a polynomial supported in $A_{i_0}$ by a product supported in $\bigcup_{i\ne i_0}A_i$, yielding the product formula (formalized as \LeanRef{GlobalTheory.\allowbreak{}LowRowFock.\allowbreak{}fock\_\allowbreak{}prod\_\allowbreak{}of\_\allowbreak{}supported}).
+\end{proof}
+
+%=====================================================================
+\begin{proposition}[Capelli's identity]\label{res:P5.S2.R03}\Origin{C}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{Full operator identity.} In the ring of differential operators on $\Q[X_{\alpha\beta}:1\le\alpha,\beta\le\mathsf N]$ ($\mathsf N\in\N$), let $\mathcal E_{\alpha\beta}=\sum_{\gamma=1}^{\mathsf N}X_{\alpha\gamma}\,\partial_{\beta\gamma}$ and $\det(\partial)=\sum_{\sigma\in S_{\mathsf N}}\operatorname{sgn}(\sigma)\prod_{s=1}^{\mathsf N}\partial_{\sigma(s),s}$. Then
+\[
+\det(X)\,\det(\partial)=\sum_{\sigma\in S_{\mathsf N}}\operatorname{sgn}(\sigma)\prod_{s=1}^{\mathsf N}\Bigl(\mathcal E_{\sigma(s),s}+(\mathsf N-s)\,\delta_{\sigma(s),s}\Bigr),
+\]
+where the factors in the column-determinant product on the right are ordered from $s=1$ on the left to $s=\mathsf N$ on the right.
+\item \emph{Highest-weight form.} Let $\mathsf N\in\N$, let $A$ be a commutative $\C$-algebra, let $(X_{\gamma\beta})_{1\le\gamma,\beta\le\mathsf N}$ be elements of $A$, and let $(\partial_{\gamma\beta})_{1\le\gamma,\beta\le\mathsf N}$ be $\C$-derivations of $A$ satisfying $\partial_{\gamma\beta}(X_{\mu\kappa})=\delta_{\gamma,\mu}\delta_{\beta,\kappa}$ for $1\le\gamma,\beta,\mu,\kappa\le\mathsf N$, with polarisation operators $E_{il}=\sum_{\gamma=1}^{\mathsf N}X_{\gamma i}\,\partial_{\gamma l}$ \textup{(\cref{res:P5.S2.R01}~(b))}. Suppose $P\in A$ satisfies $E_{il}P=0$ for $1\le i<l\le\mathsf N$ and $E_{ll}P=\alpha_l P$ for $1\le l\le\mathsf N$ ($\alpha_l\in\N$). Put $\varepsilon(\rho)=\det(\delta_{\rho(\gamma),\beta})_{1\le\gamma,\beta\le\mathsf N}\in\{0,\pm1\}$ for $\rho\colon\{1,\dots,\mathsf N\}\to\{1,\dots,\mathsf N\}$ (equal to $\operatorname{sgn}(\rho)$ if $\rho\in S_{\mathsf N}$ and $0$ otherwise). Then
+\[
+\det(X)\sum_{\rho\colon\{1,\dots,\mathsf N\}\to\{1,\dots,\mathsf N\}}\varepsilon(\rho)\,\partial_{\rho(1),1}\cdots\partial_{\rho(\mathsf N),\mathsf N}P=\Bigl(\prod_{s=1}^{\mathsf N}(\alpha_s+\mathsf N-s)\Bigr)P,
+\]
+equivalently with the sum restricted to $\sigma\in S_{\mathsf N}$ and $\varepsilon(\sigma)=\operatorname{sgn}(\sigma)$. In particular, this applies to $A=\C[z_w:w\in\Sigma]$, $X_{\gamma\beta}=z_{v_{\gamma,\beta}}$, and $\partial_{\gamma\beta}=\partial/\partial z_{v_{\gamma,\beta}}$ for any injective family $(v_{\gamma,\beta})_{1\le\gamma,\beta\le\mathsf N}$ in a set $\Sigma$.
+\end{enumerate}
+\end{proposition}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}MinorNorm.\allowbreak{}capelli\_\allowbreak{}hw, GlobalTheory.\allowbreak{}MinorNorm.\allowbreak{}capelli\_\allowbreak{}step, GlobalTheory.\allowbreak{}MinorNorm.\allowbreak{}sum\_\allowbreak{}pol\_\allowbreak{}det, PI.\allowbreak{}HookSteps.\allowbreak{}Cap.\allowbreak{}capelli\_\allowbreak{}determinant\_\allowbreak{}identity, PI.\allowbreak{}HookSteps.\allowbreak{}DetDetId}\par}
+\begin{proof}
+Part~(a) is immediate for $\mathsf N=0$ (both sides equal the identity operator); for $\mathsf N\ge1$, the right-hand side is the evaluation $C(\mathsf N-1)$ of the Capelli quantum determinant of \cref{res:A.6.7}~(a) under the $\mathfrak{gl}_{\mathsf N}$-representation $E_{\alpha\beta}\mapsto\mathcal E_{\alpha\beta}$, and its equality with $\det(X)\det(\partial)$ is Capelli's classical identity (Capelli~1887; Weyl, \emph{The Classical Groups}, Ch.~II, \S4; Howe--Umeda, \emph{Math.\ Ann.}~290 (1991), Thm.~2.1).
+
+For (b), note first that $\varepsilon(\rho)=0$ unless $\rho$ is a bijection, in which case $(\delta_{\rho(\gamma),\beta})$ is the inverse permutation matrix and $\varepsilon(\rho)=\operatorname{sgn}(\rho)$; also $E_{\alpha\beta}(X_{\delta\epsilon})=\sum_{\gamma=1}^{\mathsf N}X_{\gamma\alpha}\delta_{\gamma,\delta}\delta_{\beta,\epsilon}=\delta_{\beta,\epsilon}X_{\delta\alpha}$. We next verify that for any $0\le\ell<\mathsf N$, $\rho_1,\dots,\rho_\ell\in\{1,\dots,\mathsf N\}$, $I_1,\dots,I_{\ell+1}\in\{1,\dots,\mathsf N\}$, and $c\in\{1,\dots,\mathsf N\}$, setting $M^{(s)}(\rho,I)=\det(X_{\rho_u,I_v})_{1\le u\le\ell,\ 1\le v\le\ell+1,\ v\ne s}$, one has
+\[
+\sum_{s=1}^{\ell+1}(-1)^{s-1}E_{I_s,c}\bigl(M^{(s)}(\rho,I)\bigr)=-\ell\sum_{s=1}^{\ell+1}(-1)^{s-1}[I_s=c]\,M^{(s)}(\rho,I).
+\]
+Indeed, let $D_0$ be the $(\ell+1)\times(\ell+1)$ determinant with top row $([I_v=c])_{1\le v\le\ell+1}$ and remaining rows $(X_{\rho_u,I_v})_{1\le u\le\ell,\ 1\le v\le\ell+1}$, so its top-row Laplace expansion is the sum on the right-hand side without $-\ell$. Differentiating $M^{(s)}(\rho,I)$ row by row with the Leibniz rule gives $\sum_{u=1}^\ell\det(M^{(s)}_{u\leftarrow})$ where row $u$ has been replaced by $(E_{I_s,c}X_{\rho_u,I_v})_{v\ne s}=X_{\rho_u,I_s}([I_v=c])_{v\ne s}$; pulling out $X_{\rho_u,I_s}$ and summing $(-1)^{s-1}$ over $s$ yields the top-row expansion of the $(\ell+1)\times(\ell+1)$ matrix having top row $(X_{\rho_u,I_v})$, row $u$ equal to $([I_v=c])$, and rows $u'\ne u$ equal to $(X_{\rho_{u'},I_v})$. Swapping the top row with the $([I_v=c])$-row turns this matrix into $D_0$, so each $u=1,\dots,\ell$ contributes $-D_0$, proving the identity.
+
+We now show by induction on $0\le\ell\le\mathsf N$ that for $J_t=\mathsf N-\ell+t$ ($1\le t\le\ell$) and any $I_1,\dots,I_\ell\in\{1,\dots,\mathsf N\}$,
+\begin{multline*}
+\sum_{\rho\in\{1,\dots,\mathsf N\}^\ell}\det(X_{\rho_u,I_v})_{1\le u,v\le\ell}\,\partial_{\rho_1,J_1}\cdots\partial_{\rho_\ell,J_\ell}P\\
+=\Bigl(\prod_{t=1}^\ell(\alpha_{J_t}+\mathsf N-J_t)\Bigr)\det(\delta_{I_v,J_u})_{1\le u,v\le\ell}\,P.
+\end{multline*}
+For $\ell=0$ both sides equal $P$. Assume the claim holds for $\ell<\mathsf N$ and consider $\ell+1$, writing $j_0=J_1=\mathsf N-\ell$ and $J'=(J_2,\dots,J_{\ell+1})$. Expanding $\det(X_{\rho_u,I_v})_{1\le u,v\le\ell+1}$ along its top row ($u=1$) and summing over $\rho_1$ inside $Q(\rho'):=\partial_{\rho_2,J_2}\cdots\partial_{\rho_{\ell+1},J_{\ell+1}}P$ ($\rho'=(\rho_2,\dots,\rho_{\ell+1})$) expresses the left-hand side as $\sum_{\rho'}\sum_{s=1}^{\ell+1}(-1)^{s-1}M^{(s)}(\rho',I)E_{I_s,j_0}Q(\rho')$. By the derivation Leibniz rule and the preceding lemma,
+\begin{multline*}
+\sum_{s=1}^{\ell+1}(-1)^{s-1}M^{(s)}E_{I_s,j_0}Q\\
+=\sum_{s=1}^{\ell+1}(-1)^{s-1}E_{I_s,j_0}(M^{(s)}Q)+\ell\sum_{s=1}^{\ell+1}(-1)^{s-1}[I_s=j_0]\,M^{(s)}Q.
+\end{multline*}
+Summing over $\rho'$ and applying the inductive hypothesis $\sum_{\rho'}M^{(s)}(\rho',I)Q(\rho')=c_{\mathrm{ih}}\det(\delta_{I_{\ne s},J'})P$, where $c_{\mathrm{ih}}=\prod_{t=2}^{\ell+1}(\alpha_{J_t}+\mathsf N-J_t)\in\N$ (noting $E_{I_s,j_0}$ is $\C$-linear and kills integer multiples of $1_A$), turns this into
+\[
+c_{\mathrm{ih}}\sum_{s=1}^{\ell+1}(-1)^{s-1}\det(\delta_{I_{\ne s},J'})\bigl(E_{I_s,j_0}P+\ell[I_s=j_0]P\bigr).
+\]
+By hypothesis, $E_{I_s,j_0}P=0$ if $I_s<j_0$ and $E_{j_0,j_0}P=\alpha_{j_0}P$, while if $I_s>j_0$ then $I_s=J'_{u_0}$ for a unique $1\le u_0\le\ell$, so $E_{I_s,j_0}P=\sum_{u=1}^\ell\delta_{I_s,J'_u}E_{J'_u,j_0}P$. For each $u$, the coefficient of $c_{\mathrm{ih}}E_{J'_u,j_0}P$ is $\sum_{s=1}^{\ell+1}(-1)^{s-1}\delta_{I_s,J'_u}\det(\delta_{I_{\ne s},J'})=0$ (determinant with two equal rows). Only $I_s=j_0$ survives, giving $(\alpha_{j_0}+\ell)c_{\mathrm{ih}}\det(\delta_{I_v,J_u})P$; since $\ell=\mathsf N-j_0$, the induction closes.
+
+Setting $\ell=\mathsf N$ and $I_s=J_s=s$ ($1\le s\le\mathsf N$) yields $\det(\delta_{s,u})=1$, and $(X_{\rho(u),v})=(\delta_{\rho(u),\gamma})(X_{\gamma,v})$ gives $\det(X_{\rho(u),v})=\varepsilon(\rho)\det(X)$, completing the proof. (For $A=\C[z_w:w\in\Sigma]$ with commuting partial derivatives, (b) also follows by tensoring (a), transposing $X_{\alpha\beta}\leftrightarrow X_{\beta\alpha}$, and letting $\prod_{s=1}^{\mathsf N}(E_{\sigma(s),s}+(\mathsf N-s)\delta_{\sigma(s),s})$ act on $P$.)
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Norm recursion for highest-weight vectors]\label{res:P5.S2.R04}\Origin{F}
+Let $\Sigma$ be a set, $\mathsf N\in\N$, and $(v_{\gamma,\beta})_{1\le\gamma,\beta\le\mathsf N}$ an injective family in $\Sigma$; write $X=(z_{v_{\gamma,\beta}})_{1\le\gamma,\beta\le\mathsf N}$ and $E_{il}=\sum_{\gamma=1}^{\mathsf N}z_{v_{\gamma,i}}\,\partial_{v_{\gamma,l}}$ ($1\le i,l\le\mathsf N$) on $\C[z_w:w\in\Sigma]$. Let $P,P'\in\C[z_w:w\in\Sigma]$ with $P=\det(X)P'$. If there exist $\alpha_1,\dots,\alpha_{\mathsf N}\in\N$ such that $E_{il}P=0$ for $1\le i<l\le\mathsf N$ and $E_{ll}P=\alpha_l P$ for $1\le l\le\mathsf N$, then
+\[
+\langle P,P\rangle_{\mathrm{Fock}}=\Bigl(\prod_{s=1}^{\mathsf N}(\alpha_s+\mathsf N-s)\Bigr)\langle P',P'\rangle_{\mathrm{Fock}}.
+\]
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}MinorNorm.\allowbreak{}fock\_\allowbreak{}det\_\allowbreak{}mul, GlobalTheory.\allowbreak{}MinorNorm.\allowbreak{}det\_\allowbreak{}X\_\allowbreak{}ne\_\allowbreak{}zero}\par}
+\begin{proof}
+Evaluating $\det(X)$ at the point where $z_{v_{\gamma,\gamma}}=1$ for $1\le\gamma\le\mathsf N$ and all other variables vanish gives $\det(I_{\mathsf N})=1\ne0$ (since $v$ is injective), so $\det(X)\ne0$ in the integral domain $\C[z_w:w\in\Sigma]$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}MinorNorm.\allowbreak{}det\_\allowbreak{}X\_\allowbreak{}ne\_\allowbreak{}zero}). Write $D=\sum_{\sigma\in S_{\mathsf N}}\operatorname{sgn}(\sigma)\,\partial_{v_{\sigma(1),1}}\cdots\partial_{v_{\sigma(\mathsf N),\mathsf N}}$. By \cref{res:P5.S2.R03}~(b),
+\[
+\det(X)\,D(P)=\Bigl(\prod_{s=1}^{\mathsf N}(\alpha_s+\mathsf N-s)\Bigr)P=\det(X)\Bigl(\prod_{s=1}^{\mathsf N}(\alpha_s+\mathsf N-s)\Bigr)P'.
+\]
+Cancelling the non-zero factor $\det(X)$ yields $D(P)=\bigl(\prod_{s=1}^{\mathsf N}(\alpha_s+\mathsf N-s)\bigr)P'$. Expanding $\det(X)$ and writing $P=\sum_{\sigma\in S_{\mathsf N}}\operatorname{sgn}(\sigma)\bigl(\prod_{s=1}^{\mathsf N}z_{v_{\sigma(s),s}}\bigr)P'$, \cref{res:P5.S2.R02}~(i) and sesquilinearity give
+\begin{align*}
+\langle P,P\rangle_{\mathrm{Fock}}&=\sum_{\sigma\in S_{\mathsf N}}\operatorname{sgn}(\sigma)\Bigl\langle\Bigl(\prod_{s=1}^{\mathsf N}z_{v_{\sigma(s),s}}\Bigr)P',\,P\Bigr\rangle_{\mathrm{Fock}}\\
+&=\langle P',D(P)\rangle_{\mathrm{Fock}}=\Bigl(\prod_{s=1}^{\mathsf N}(\alpha_s+\mathsf N-s)\Bigr)\langle P',P'\rangle_{\mathrm{Fock}},
+\end{align*}
+since $\prod_{s=1}^{\mathsf N}(\alpha_s+\mathsf N-s)$ is real.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Frobenius hook-product identity]\label{res:P5.S2.R05.L1}\Origin{F}
+Let $\ell\in\N$ and let $\alpha=(\alpha_1,\dots,\alpha_\ell)\in\N^\ell$ be non-increasing ($\alpha_1\ge\dots\ge\alpha_\ell$). Then
+\[
+H(\alpha)\prod_{1\le i<l\le\ell}(\alpha_i-\alpha_l+l-i)=\prod_{i=1}^\ell(\alpha_i+\ell-i)!.
+\]
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}LiftSizeCompare.\allowbreak{}hookProd\_\allowbreak{}mul, Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}HookProducts.\allowbreak{}hookProd\_\allowbreak{}mul\_\allowbreak{}prod}\par}
+\begin{proof}
+We proceed by induction on $\ell$ and, for fixed $\ell$, by induction on $\alpha_\ell$. For $\ell=0$ both sides equal $1$. For $\ell\ge1$: if $\alpha_\ell=0$, the Young diagram $\mu_\alpha$ has the same cells as $\mu_{\alpha'}$ for $\alpha'=(\alpha_1,\dots,\alpha_{\ell-1})$, so $H(\alpha)=H(\alpha')$; meanwhile the terms with $l=\ell$ in $\prod_{1\le i<l\le\ell}(\alpha_i-\alpha_l+l-i)$ are $\prod_{i=1}^{\ell-1}(\alpha_i+\ell-i)$, and multiplying these into $\prod_{i=1}^{\ell-1}(\alpha_i+\ell-1-i)!$ gives $\prod_{i=1}^{\ell}(\alpha_i+\ell-i)!$ (since $(\alpha_\ell+0)!=1$).
+
+If $\alpha_\ell\ge1$, put $\beta_i=\alpha_i-1\ge0$ ($1\le i\le\ell$). Then $\alpha_i-\alpha_l+l-i=\beta_i-\beta_l+l-i$, so the denominator product is unchanged, while $\prod_{i=1}^\ell(\alpha_i+\ell-i)!=\bigl(\prod_{i=1}^\ell(\alpha_i+\ell-i)\bigr)\prod_{i=1}^\ell(\beta_i+\ell-i)!$. In $\mu_\alpha$, column~$1$ has length $\alpha'_1=\ell$, so its cells $(i,1)$ ($1\le i\le\ell$) have hook lengths $(\alpha_i-1)+(\ell-i)+1=\alpha_i+\ell-i$; the remaining cells $(i,c)$ ($c\ge2$) correspond via $(i,c)\mapsto(i,c-1)$ to the cells of $\mu_\beta$ with the same arm and leg lengths. Thus $H(\alpha)=\bigl(\prod_{i=1}^\ell(\alpha_i+\ell-i)\bigr)H(\beta)$, closing the induction.
+\end{proof}
+
+%=====================================================================
+\begin{theorem}[Fock norm of a product of corner minors]\label{res:P5.S2.R05}\Origin{F}
+Let $\Sigma$ be a set and $\ell\in\N$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item For any injective family $(v_{\gamma,\beta})_{1\le\gamma,\beta\le\ell}$ in $\Sigma$ and any non-increasing $\alpha=(\alpha_1,\dots,\alpha_\ell)\in\N^\ell$,
+\[
+\langle\delta_\alpha(v),\delta_\alpha(v)\rangle_{\mathrm{Fock}}=H(\alpha).
+\]
+\item For an $\mathsf N\times\ell$ matrix of indeterminates with $\ell\le\mathsf N$ and any non-increasing $\alpha=(\alpha_1,\dots,\alpha_\ell)\in\N^\ell$,
+\[
+\langle\delta^{\mathrm{top}}_\alpha,\delta^{\mathrm{top}}_\alpha\rangle_{\mathrm{Fock}}=\langle\delta^{\mathrm{bot}}_\alpha,\delta^{\mathrm{bot}}_\alpha\rangle_{\mathrm{Fock}}=H(\alpha).
+\]
+\end{enumerate}
+\end{theorem}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}MinorNorm.\allowbreak{}hookNorm, GlobalTheory.\allowbreak{}MinorNorm.\allowbreak{}hookNormBottom, GlobalTheory.\allowbreak{}MinorNorm.\allowbreak{}fock\_\allowbreak{}del, GlobalTheory.\allowbreak{}MinorNorm.\allowbreak{}partition\_\allowbreak{}induction, GlobalTheory.\allowbreak{}MinorNorm.\allowbreak{}del\_\allowbreak{}addCol, GlobalTheory.\allowbreak{}MinorNorm.\allowbreak{}pol\_\allowbreak{}del, GlobalTheory.\allowbreak{}MinorNorm.\allowbreak{}hookProd\_\allowbreak{}addCol}\par}
+\begin{proof}
+(a) Write $H'(\alpha)=\prod_{i=1}^\ell(\alpha_i+\ell-i)!\big/\prod_{1\le i<l\le\ell}(\alpha_i-\alpha_l+l-i)\in\Q_{>0}$; by \cref{res:P5.S2.R05.L1}, $H'(\alpha)=H(\alpha)$ for every non-increasing $\alpha\in\N^\ell$. For $\alpha\in\N^\ell$ and $1\le K\le\ell$ write $\alpha+\mathbf 1_{\le K}$ for the tuple $(\alpha_i+[i\le K])_{1\le i\le\ell}$. Every non-increasing $\alpha\ne0$ equals $\beta+\mathbf 1_{\le K}$ where $K=\max\{i:\alpha_i\ne0\}$ and $\beta_i=\max(\alpha_i-1,0)$ satisfies $\beta$ non-increasing and $\beta_i=0$ for $i>K$, with $\sum_i\beta_i<\sum_i\alpha_i$; thus by strong induction on $\sum_{i=1}^\ell\alpha_i$, it suffices to check $\alpha=0$ and the inductive step $\alpha\mapsto\alpha+\mathbf 1_{\le K}$ when $\alpha_i=0$ for $i>K$. For $\alpha=0$, $\delta_0(v)=1$, $H'(0)=1$, and $\langle 1,1\rangle_{\mathrm{Fock}}=1$.
+
+Suppose now $\alpha\in\N^\ell$ is non-increasing, $1\le K\le\ell$, and $\alpha_i=0$ for $i>K$; set $\tilde\alpha=\alpha+\mathbf 1_{\le K}$, which is again non-increasing.
+First, comparing exponents at each $s\in\{1,\dots,\ell\}$ gives $\tilde\alpha_s-\tilde\alpha_{s+1}=(\alpha_s-\alpha_{s+1})+\delta_{s,K}$, so $\delta_{\tilde\alpha}(v)=\Delta_K(v)\,\delta_\alpha(v)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}MinorNorm.\allowbreak{}del\_\allowbreak{}addCol}).
+Second, because $\tilde\alpha_i=\alpha_i=0$ for $i>K$, every exponent $\pos{\tilde\alpha_s-\tilde\alpha_{s+1}}$ with $s>K$ vanishes, so $\delta_{\tilde\alpha}(v)=\prod_{s=1}^K \Delta_s(v)^{\pos{\tilde\alpha_s-\tilde\alpha_{s+1}}}$. Let $E^{(K)}_{\gamma,\beta}=\sum_{\epsilon=1}^K z_{v_{\epsilon,\gamma}}\partial_{v_{\epsilon,\beta}}$ be the polarisation operators on the top-left $K\times K$ block. For $1\le\gamma\le\beta\le K$ and $1\le s\le K$, differentiating $\Delta_s(v)$ column-wise gives $E^{(K)}_{\gamma,\beta}\Delta_s(v)=[s\ge\beta,\ \gamma=\beta]\,\Delta_s(v)$: indeed, $E^{(K)}_{\gamma,\beta}(z_{v_{\epsilon,c}})=\delta_{c,\beta}\,z_{v_{\epsilon,\gamma}}$ for every $\epsilon\le K$ (and in $\Delta_s(v)$ every row index satisfies $\epsilon\le s\le K$); if $s<\beta$ column $\beta$ is absent, if $s\ge\beta$ and $\gamma<\beta$ the derivation replaces column $\beta$ of $\Delta_s(v)$ by column $\gamma$ (yielding a determinant with two equal columns), and if $\gamma=\beta$ and $s\ge\beta$ it acts as the identity on column $\beta$. Applying the Leibniz rule over the factors $1\le s\le K$ yields $E^{(K)}_{\gamma,\beta}\delta_{\tilde\alpha}(v)=\delta_{\gamma,\beta}\tilde\alpha_\beta\,\delta_{\tilde\alpha}(v)$ for all $1\le\gamma\le\beta\le K$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}MinorNorm.\allowbreak{}pol\_\allowbreak{}del}).
+Applying \cref{res:P5.S2.R04} to the top-left $K\times K$ block and $P=\delta_{\tilde\alpha}(v)=\Delta_K(v)\delta_\alpha(v)$ gives
+\[
+\langle\delta_{\tilde\alpha}(v),\delta_{\tilde\alpha}(v)\rangle_{\mathrm{Fock}}=\Bigl(\prod_{i=1}^K(\tilde\alpha_i+K-i)\Bigr)\langle\delta_\alpha(v),\delta_\alpha(v)\rangle_{\mathrm{Fock}}.
+\]
+Third, we verify $H'(\tilde\alpha)=\bigl(\prod_{i=1}^K(\tilde\alpha_i+K-i)\bigr)H'(\alpha)$: for $i>K$ one has $\tilde\alpha_l=\alpha_l$ for all $l\ge i$, so both numerator and denominator factors at $i$ are unchanged; for $i\le K$, $\tilde\alpha_i-\tilde\alpha_l+l-i$ equals $\alpha_i-\alpha_l+l-i$ when $i<l\le K$ and $(\alpha_i-i+l)+1$ when $K<l\le\ell$ (as $\alpha_l=\tilde\alpha_l=0$), while $(\tilde\alpha_i+\ell-i)!=(\alpha_i+\ell-i+1)!$, so the ratio of the $i$-th factors equals
+\[
+(\alpha_i+\ell-i+1)\prod_{l=K+1}^\ell\frac{\alpha_i-i+l}{\alpha_i-i+l+1}=\alpha_i-i+K+1=\tilde\alpha_i+K-i.
+\]
+Multiplying over $i=1,\dots,K$ completes the induction.
+
+(b) For $\delta^{\mathrm{top}}_\alpha$ take $v_{\gamma,\beta}=(\gamma,\beta)$ ($1\le\gamma,\beta\le\ell$), which is injective because $\ell\le\mathsf N$. For $\delta^{\mathrm{bot}}_\alpha$ take $v_{\gamma,\beta}=(\mathsf N+1-\gamma,\beta)$ ($1\le\gamma,\beta\le\ell$); reversing the rows $1,\dots,s$ via the involution $\tau_s(\gamma)=s+1-\gamma$ on $\{1,\dots,s\}$ multiplies $\Delta_s(v)$ by $\epsilon_s:=\operatorname{sgn}(\tau_s)\in\{\pm1\}$, so $\Delta^{\mathrm{bot}}_s=\epsilon_s\Delta_s(v)$, hence $\delta^{\mathrm{bot}}_\alpha=\pm\delta_\alpha(v)$ and $\langle\delta^{\mathrm{bot}}_\alpha,\delta^{\mathrm{bot}}_\alpha\rangle_{\mathrm{Fock}}=\langle\delta_\alpha(v),\delta_\alpha(v)\rangle_{\mathrm{Fock}}=H(\alpha)$.
+\end{proof}
+
+%=====================================================================
+\begin{corollary}[Minor products at all places; Frobenius form]\label{res:P5.S2.R06}\Origin{F}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Let $\mathcal T_0$ be a finite set, $\mathsf M,\mathsf N\in\N$, $\mathsf p,\mathsf q\colon\mathcal T_0\to\N$ with $\mathsf p(\tau)+\mathsf q(\tau)\le\mathsf M$ and $\mathsf p(\tau),\mathsf q(\tau)\le\mathsf N$ for every $\tau\in\mathcal T_0$, and $\alpha^+,\alpha^-\colon\mathcal T_0\to(\N_{\ge1}\to\N)$ sequences whose restrictions to $\{1,\dots,\mathsf p(\tau)\}$ and $\{1,\dots,\mathsf q(\tau)\}$ are non-increasing. Then, with the notation of \cref{res:P5.S2.R01}~(e),
+\begin{multline*}
+\bigl\langle\delta_{\mathcal T_0}(\mathsf p,\mathsf q,\alpha^+,\alpha^-),\ \delta_{\mathcal T_0}(\mathsf p,\mathsf q,\alpha^+,\alpha^-)\bigr\rangle_{\mathrm{Fock}}\\
+=\prod_{\tau\in\mathcal T_0}H\bigl(\alpha^+_\tau|_{\{1,\dots,\mathsf p(\tau)\}}\bigr)\,H\bigl(\alpha^-_\tau|_{\{1,\dots,\mathsf q(\tau)\}}\bigr).
+\end{multline*}
+\item For every $\ell\in\N$ and non-increasing $\alpha=(\alpha_1,\dots,\alpha_\ell)\in\N^\ell$, $H(\alpha)>0$,
+\[
+H(\alpha)\prod_{1\le i<l\le\ell}(\alpha_i-\alpha_l+l-i)=\prod_{i=1}^\ell(\alpha_i+\ell-i)!,
+\]
+and
+\[
+\log H(\alpha)=\sum_{i=1}^\ell\log\Gamma(\alpha_i+\ell-i+1)-\sum_{1\le i<l\le\ell}\log(\alpha_i-\alpha_l+l-i).
+\]
+\end{enumerate}
+\end{corollary}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}fockForm\_\allowbreak{}minorProduct\_\allowbreak{}eq\_\allowbreak{}prod\_\allowbreak{}hookProducts, GlobalTheory.\allowbreak{}LowRowFock.\allowbreak{}fock\_\allowbreak{}delta, GlobalTheory.\allowbreak{}LowRowFock.\allowbreak{}fock\_\allowbreak{}deltaAt, GlobalTheory.\allowbreak{}HookDiagram.\allowbreak{}hookOf\_\allowbreak{}pos\_\allowbreak{}log, Formalism.\allowbreak{}BasicNotions.\allowbreak{}DV.\allowbreak{}logHook}\par}
+\begin{proof}
+(a) For each $\tau\in\mathcal T_0$ consider the injective variable renamings $\iota^+_\tau(\gamma,\beta)=(\tau,\beta,\gamma)$ on $\{1,\dots,\mathsf N\}\times\{1,\dots,\mathsf p(\tau)\}$ and $\iota^-_\tau(\gamma,\beta)=(\tau,\mathsf p(\tau)+\beta,\gamma)$ on $\{1,\dots,\mathsf N\}\times\{1,\dots,\mathsf q(\tau)\}$. Because $\beta\le\mathsf p(\tau)$ in $\iota^+_\tau$ and $\mathsf p(\tau)+\beta>\mathsf p(\tau)$ in $\iota^-_\tau$, the images of $\iota^+_\tau$ and $\iota^-_\tau$ are disjoint and both lie in the variable block with first coordinate $\tau$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}LowRowFock.\allowbreak{}embTop\_\allowbreak{}ne\_\allowbreak{}embBot}). Under these renamings, $M^+_\tau(s)$ is the image of the $\mathsf N\times\mathsf p(\tau)$ top-left minor $\Delta^+_s$, and $M^-_\tau(\mathsf p(\tau),s)$ is the image of the $\mathsf N\times\mathsf q(\tau)$ bottom-left minor $\Delta^{\mathrm{bot}}_s$, so the $\tau$-factor $\delta^{\mathrm{loc}}_\tau$ of $\delta_{\mathcal T_0}$ equals $\tilde\iota^+_\tau(\delta^{\mathrm{top}}_{\alpha^+_\tau|_{\{1,\dots,\mathsf p(\tau)\}}})\,\tilde\iota^-_\tau(\delta^{\mathrm{bot}}_{\alpha^-_\tau|_{\{1,\dots,\mathsf q(\tau)\}}})$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}LowRowFock.\allowbreak{}deltaAt\_\allowbreak{}eq}). Applying \cref{res:P5.S2.R02}~(ii) across the pairwise disjoint place blocks $\tau\in\mathcal T_0$, then again to $\iota^+_\tau,\iota^-_\tau$, and finally \cref{res:P5.S2.R05}~(b) yields the product formula.
+
+(b) The polynomial identity is \cref{res:P5.S2.R05.L1}. Since $\alpha$ is non-increasing, $\alpha_i-\alpha_l+l-i\ge l-i\ge1$ for $1\le i<l\le\ell$, and $(\alpha_i+\ell-i)!\ge1$, so $H(\alpha)>0$. Taking logarithms and using $\Gamma(c+1)=c!$ for $c\in\N$ gives the logarithmic formula.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Factorials against hooks]\label{res:P5.S2.R07}\Origin{F}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item For every Young diagram $\mu$ with row lengths $\mu_1\ge\dots\ge\mu_\ell\ge1$ ($\ell=\mu'_1$),
+\[
+\sum_{i=1}^\ell\log(\mu_i!)\le\log H(\mu).
+\]
+\item For every $\ell\in\N$ and every non-increasing tuple $\alpha=(\alpha_1,\dots,\alpha_\ell)\in\N^\ell$ with $\alpha_i\ge1$ for all $1\le i\le\ell$,
+\[
+\sum_{i=1}^\ell\log(\alpha_i!)\le\log H(\alpha)=\sum_{i=1}^\ell\log\Gamma(\alpha_i+\ell-i+1)-\sum_{1\le i<l\le\ell}\log(\alpha_i-\alpha_l+l-i).
+\]
+In particular, at a point $\mathsf P$ (\cref{res:P3.S4.R02}) with ranks $(k,m,t)$, $r=k+m-1$, $n_V=r+t$ (\cref{res:P2.S4.R01b}), and integral Harish-Chandra parameters $P(\rho)=(\mathbf u(\rho),\mathbf v(\rho),\mathbf b(\rho),\mathbf e(\rho))$ (\cref{res:P3.S4.R01}), if for some $1\le j\le m$ and $\rho\in\Pl$ the shifted parameters $\alpha_i=\varsigma^{\mathrm{hook}}_{\rho,i}+e_j(\rho)-\tfrac12(n_V+1-2i)-\tfrac12((k-1+j)-(m-j))$ ($1\le i\le k-1+j$, where $\varsigma^{\mathrm{hook}}_{\rho,i}=v_i(\rho)$ for $i\le k-1$ and $-b_{i-(k-1)}(\rho)$ for $k\le i\le r$) are non-increasing integers $\ge1$, then $\sum_{i=1}^{k-1+j}\log(\alpha_i!)\le\operatorname{logHook}_{k-1+j}(\alpha)$ (the right-hand side above with $\ell=k-1+j$).
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}DivisionValues.\allowbreak{}young\_\allowbreak{}diagram\_\allowbreak{}hook, Formalism.\allowbreak{}DivisionValues.\allowbreak{}RowsHook, Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}HookProducts.\allowbreak{}hookProd\_\allowbreak{}mul\_\allowbreak{}prod, Formalism.\allowbreak{}L2.\allowbreak{}DIV.\allowbreak{}NumDatum.\allowbreak{}hookLower\_\allowbreak{}of, Formalism.\allowbreak{}L2.\allowbreak{}DIV.\allowbreak{}NumTieH.\allowbreak{}logHook\_\allowbreak{}eq, Formalism.\allowbreak{}BasicNotions.\allowbreak{}DV.\allowbreak{}logHook}\par}
+\begin{proof}
+(a) If $(i,l)\in\mu$, then $\mu'_l\ge i$, so $(\mu_i-l)+(\mu'_l-i)+1\ge\mu_i-l+1\ge1$. Since $\mu=\{(i,l):1\le i\le\ell,\ 1\le l\le\mu_i\}$ and $\prod_{l=1}^{\mu_i}(\mu_i-l+1)=\mu_i!$, multiplying over $(i,l)\in\mu$ gives
+\[
+\prod_{i=1}^\ell\mu_i!=\prod_{(i,l)\in\mu}(\mu_i-l+1)\le\prod_{(i,l)\in\mu}\bigl((\mu_i-l)+(\mu'_l-i)+1\bigr)=H(\mu).
+\]
+Both sides are positive integers, so taking logarithms yields $\sum_{i=1}^\ell\log(\mu_i!)\le\log H(\mu)$.
+
+(b) When $\alpha_1\ge\dots\ge\alpha_\ell\ge1$, the Young diagram $\mu_\alpha$ has row lengths $\alpha_1,\dots,\alpha_\ell$, so combining (a) with \cref{res:P5.S2.R06}~(b) gives both the inequality and the log-Gamma formula; the specialisation to $\alpha_i$ follows immediately.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Row comparison: $\varphi$ against factorials]\label{res:P5.S2.R08}\Origin{F}
+Let $\mathsf n,\mathsf w\in\N$, $S,\mathrm{Bl},\mathrm{sh},A,L_A,F\in\R$ with $L_A=\log A\ge1$, $\mathsf w+S\le A$, $\mathrm{Bl}\le A$, and let $\nu,\mathfrak a$ be finite multisets of non-negative integers with $\sum_{y\in\mathfrak a}\log(y!)\le F$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{Off-top configuration.} Suppose there exist tuples $c=(c_1,\dots,c_{\mathsf n+1})\in\N^{\mathsf n+1}$, $c'=(c'_1,\dots,c'_{\mathsf n})\in\N^{\mathsf n}$, and $y'=(y'_1,\dots,y'_{\mathsf n})\in\N^{\mathsf n}$ together with finite multisets $\mathrm{blk},\mathrm{sm}$ of non-negative integers such that:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item $0\le c_i\le S$ for $1\le i\le\mathsf n+1$, and $c_{i+1}\le c'_i\le c_i$ for $1\le i\le\mathsf n$ \textup{(interlacing in $[0,S]$)};
+\item $\abs{y'_i-(\mathsf w+c'_i)}\le\mathrm{sh}$ for $1\le i\le\mathsf n$;
+\item $\sum_{y\in\mathrm{blk}}y\le\mathrm{Bl}$;
+\item $\nu=\{\!\{\mathsf w+c_i:1\le i\le\mathsf n+1\}\!\}+\mathrm{blk}$ and $\mathfrak a=\{\!\{y'_i:1\le i\le\mathsf n\}\!\}+\mathrm{sm}$ as multisets.
+\end{enumerate}
+Then
+\begin{gather*}
+\sum_{y\in\nu}\varphi(y)-F\le(\mathsf w+2S+\mathsf n\,\mathrm{sh}+\mathrm{Bl})\,L_A,\\
+0\le\sum_{y\in\nu}y-(\mathsf n+1)\mathsf w\le(\mathsf n+1)S+\mathrm{Bl}.
+\end{gather*}
+\item \emph{Top configuration.} Let $\mathsf a_{\mathrm{top}}\in\N$ satisfy $\mathsf a_{\mathrm{top}}+\mathsf w\le A$, and suppose there exist tuples $c'=(c'_1,\dots,c'_{\mathsf n+1})\in\N^{\mathsf n+1}$, $c=(c_1,\dots,c_{\mathsf n})\in\N^{\mathsf n}$, and $y'=(y'_1,\dots,y'_{\mathsf n+1})\in\N^{\mathsf n+1}$, an integer $y_0\in\N$ with $y_0\le\mathsf w$, and finite multisets $\mathrm{blk},\mathrm{sm}$ of non-negative integers such that:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item $0\le c'_i\le S$ for $1\le i\le\mathsf n+1$, and $c'_{i+1}\le c_i\le c'_i$ for $1\le i\le\mathsf n$;
+\item $\abs{y'_i-(\mathsf w+c'_i)}\le\mathrm{sh}$ for $1\le i\le\mathsf n+1$;
+\item $\sum_{y\in\mathrm{blk}}y\le\mathrm{Bl}$;
+\item $\nu=\{\!\{\mathsf a_{\mathrm{top}}+\mathsf w,\ y_0\}\!\}+\{\!\{\mathsf w+c_i:1\le i\le\mathsf n\}\!\}+\mathrm{blk}$ and $\mathfrak a=\{\!\{y'_i:1\le i\le\mathsf n+1\}\!\}+\mathrm{sm}$ as multisets.
+\end{enumerate}
+Then
+\begin{gather*}
+\sum_{y\in\nu}\varphi(y)-F\le\varphi(\mathsf a_{\mathrm{top}})+(2\mathsf w+S+\mathsf n\,\mathrm{sh}+\mathrm{Bl})\,L_A+1,\\
+-\mathsf w\le\sum_{y\in\nu}y-(\mathsf a_{\mathrm{top}}+(\mathsf n+2)\mathsf w)\le\mathsf n S+\mathrm{Bl}.
+\end{gather*}
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}DivisionValues.\allowbreak{}young\_\allowbreak{}diagram\_\allowbreak{}factorial, Formalism.\allowbreak{}DivisionValues.\allowbreak{}young\_\allowbreak{}diagram\_\allowbreak{}period, Formalism.\allowbreak{}DivisionValues.\allowbreak{}RowsFactorial, Formalism.\allowbreak{}DivisionValues.\allowbreak{}RowsPeriod, Formalism.\allowbreak{}DivisionValues.\allowbreak{}IsRowsOff, Formalism.\allowbreak{}DivisionValues.\allowbreak{}IsRowsTop, Formalism.\allowbreak{}DivisionValues.\allowbreak{}W8.\allowbreak{}pair\_\allowbreak{}abs, Formalism.\allowbreak{}LatticeIndexTer.\allowbreak{}Interlaced, Formalism.\allowbreak{}LatticeIndexTer.\allowbreak{}ph}\par}
+\begin{proof}
+We first record five elementary inequalities (note $L_A=\log A\ge1$, so $A\ge e>1$).
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item For $y\in\N$ with $y\le A$: $\log y\le L_A$ (trivial at $y=0$ since $\log 0=0\le 1\le L_A$) and $\varphi(y)=y(\log y-1)\le yL_A$.
+\item For reals $y_1>0$, $y_2\ge0$: $\varphi(y_1)-\varphi(y_2)\le(y_1-y_2)\log y_1$. Indeed, $\varphi(y_1)-\varphi(y_2)-(y_1-y_2)\log y_1=y_2\log(y_1/y_2)-(y_1-y_2)\le0$ using $\log(y_1/y_2)\le y_1/y_2-1$ when $y_2>0$, and $-y_1\le0$ when $y_2=0$. In particular, for $y,y'\in\N$ with $\log y\le L_A$ and $\abs{y-y'}\le\eta_0\in\R$ (so $\eta_0\ge0$): $\varphi(y)-\varphi(y')\le\eta_0 L_A$ (if $y=0$, $\log y'\ge0$ gives $\varphi(0)-\varphi(y')=y'-y'\log y'\le y'=\abs{0-y'}\le\eta_0\le\eta_0 L_A$ since $L_A\ge1$; if $y\ge1$, $\log y\ge0$, so $\varphi(y)-\varphi(y')\le(y-y')\log y\le\eta_0\log y\le\eta_0 L_A$, formalized as \LeanRef{Formalism.\allowbreak{}DivisionValues.\allowbreak{}W8.\allowbreak{}pair\_\allowbreak{}abs}).
+\item For $y\in\N$: $\varphi(y)\le\log(y!)$ (at $y=0$, $0\le0$; for $y\ge1$, $y^y/y!\le e^y$, so taking logarithms yields $y\log y-\log(y!)\le y$). Also $-\varphi(y)\le1$: at $y=0$, $-\varphi(0)=0\le1$; for $y\ge1$, $1-1/y\le\log y$, so $-\varphi(y)=y(1-\log y)\le1$.
+\item For a finite multiset $\mathrm{blk}\subseteq\N$ with $\sum_{y\in\mathrm{blk}}y\le\mathrm{Bl}\le A$, every $y\in\mathrm{blk}$ satisfies $y\le A$, so $\sum_{y\in\mathrm{blk}}\varphi(y)\le\sum_{y\in\mathrm{blk}}yL_A\le\mathrm{Bl}\,L_A$.
+\item Under the interlacing condition of (a)~(i), $\sum_{i=1}^{\mathsf n}(c_i-c'_i)\le\sum_{i=1}^{\mathsf n}(c_i-c_{i+1})=c_1-c_{\mathsf n+1}\le S$; under (b)~(i), $\sum_{i=1}^{\mathsf n}(c_i-c'_{i+1})\le\sum_{i=1}^{\mathsf n}(c'_i-c'_{i+1})=c'_1-c'_{\mathsf n+1}\le S$.
+\end{enumerate}
+
+\emph{Proof of (a).} By (3) and the non-negativity of $\log(y!)$ for $y\in\mathrm{sm}$, $\sum_{i=1}^{\mathsf n}\varphi(y'_i)\le\sum_{i=1}^{\mathsf n}\log(y'_i!)\le F$. For $1\le i\le\mathsf n$, $\mathsf w+c_i\le\mathsf w+S\le A$, so (1) gives $\log(\mathsf w+c_i)\le L_A$, and (i)--(ii) give $\abs{(\mathsf w+c_i)-y'_i}\le(c_i-c'_i)+\mathrm{sh}$; by (2),
+\[
+\varphi(\mathsf w+c_i)-\varphi(y'_i)\le\bigl((c_i-c'_i)+\mathrm{sh}\bigr)L_A.
+\]
+Summing over $1\le i\le\mathsf n$ and using (5) yields $\sum_{i=1}^{\mathsf n}\varphi(\mathsf w+c_i)-F\le(S+\mathsf n\,\mathrm{sh})L_A$. For $i=\mathsf n+1$, (1) gives $\varphi(\mathsf w+c_{\mathsf n+1})\le(\mathsf w+S)L_A$, and (4) gives $\sum_{y\in\mathrm{blk}}\varphi(y)\le\mathrm{Bl}\,L_A$. Adding these three bounds proves the first inequality in (a). For the second, $\sum_{y\in\nu}y-(\mathsf n+1)\mathsf w=\sum_{i=1}^{\mathsf n+1}c_i+\sum_{y\in\mathrm{blk}}y$, which lies in $[0,(\mathsf n+1)S+\mathrm{Bl}]$ by $0\le c_i\le S$ and (iii).
+
+\emph{Proof of (b).} Again $\sum_{i=1}^{\mathsf n+1}\varphi(y'_i)\le F$. By (i), $0\le c_i\le c'_i\le S$, so $\mathsf w+c_i\le A$; for $1\le i\le\mathsf n$, pairing $\mathsf w+c_i$ with $y'_{i+1}$ using $c'_{i+1}\le c_i$ and $\abs{(\mathsf w+c_i)-y'_{i+1}}\le(c_i-c'_{i+1})+\mathrm{sh}$ gives via (2) and (5)
+\[
+\sum_{i=1}^{\mathsf n}\bigl(\varphi(\mathsf w+c_i)-\varphi(y'_{i+1})\bigr)\le(S+\mathsf n\,\mathrm{sh})L_A.
+\]
+For the remaining terms $(\mathsf a_{\mathrm{top}}+\mathsf w)$, $y_0$, $y'_1$, and $\mathrm{blk}$: by (2) with $\abs{(\mathsf a_{\mathrm{top}}+\mathsf w)-\mathsf a_{\mathrm{top}}}=\mathsf w$ and $\mathsf a_{\mathrm{top}}+\mathsf w\le A$, $\varphi(\mathsf a_{\mathrm{top}}+\mathsf w)-\varphi(\mathsf a_{\mathrm{top}})\le\mathsf w L_A$; by (1) and $y_0\le\mathsf w\le\mathsf w+S\le A$ (since $0\le c'_1\le S$ gives $S\ge0$), $\varphi(y_0)\le y_0 L_A\le\mathsf w L_A$; by (3), $-\varphi(y'_1)\le 1$; and by (4), $\sum_{y\in\mathrm{blk}}\varphi(y)\le\mathrm{Bl}\,L_A$. Adding all contributions proves the first inequality in (b). For the second, $\sum_{y\in\nu}y-(\mathsf a_{\mathrm{top}}+(\mathsf n+2)\mathsf w)=(y_0-\mathsf w)+\sum_{i=1}^{\mathsf n}c_i+\sum_{y\in\mathrm{blk}}y$, which lies in $[-\mathsf w,\ \mathsf n S+\mathrm{Bl}]$ because $0\le y_0\le\mathsf w$, $0\le c_i\le S$, and $\sum_{y\in\mathrm{blk}}y\le\mathrm{Bl}$.
+\end{proof}
+
+%=====================================================================
+\subsection*{Siegel's mass formula for hermitian lattices}
+
+\begin{proposition}[Finiteness of class sets; mass is well defined and positive]\label{res:P5.S2.R08a}\Origin{C}
+Let $\mathbb K$ be a number field with a ring involution $c\mapsto\bar c$, $V$ a finite-dimensional $\mathbb K$-vector space, and $h\colon V\times V\to\mathbb K$ a hermitian form ($h(\lambda\xi,\eta)=\bar\lambda h(\xi,\eta)$, $h(\xi,\lambda\eta)=\lambda h(\xi,\eta)$, $h(\eta,\xi)=\overline{h(\xi,\eta)}$) which is totally positive definite in the sense that $\operatorname{Tr}_{\mathbb K/\Q}(h(\xi,\xi))>0$ for all $\xi\in V\setminus\{0\}$. Let $\operatorname{Isom}(h)$ be the group of $\mathbb K$-linear automorphisms of $V$ preserving $h$; for a maximal ideal $\fp$ of $\cO_{\mathbb K}$, let $S_{\fp}$ be the multiplicative submonoid generated by $\{\zeta\in\cO_{\mathbb K}:\zeta\notin\fp\text{ and whenever }c\in\cO_{\mathbb K}\text{ equals }\bar\zeta\text{ in }\mathbb K,\ c\notin\fp\}$, and for an $\cO_{\mathbb K}$-submodule $M\subseteq V$ write $M_{\fp}^\ast=\{\xi\in V:\zeta\xi\in M\text{ for some }\zeta\in S_{\fp}\}$. Let $L\subseteq V$ be an $\cO_{\mathbb K}$-lattice (a finitely generated $\cO_{\mathbb K}$-submodule spanning $V$ over $\mathbb K$), and let $\mathrm{genus}(h,L)$ be the set of $\cO_{\mathbb K}$-lattices $M\subseteq V$ such that for every maximal ideal $\fp$ of $\cO_{\mathbb K}$ there exists $g\in\operatorname{Isom}(h)$ with $g(L_{\fp}^\ast)=M_{\fp}^\ast$.
+
+Then there exists a finite subset $\mathcal S_0\subseteq\mathrm{genus}(h,L)$ containing a unique $\operatorname{Isom}(h)$-orbit representative for every $M\in\mathrm{genus}(h,L)$. Moreover, for every such finite representative set $\mathcal S_0$,
+\[
+\mathrm{mass}(h,L)=\sum_{M\in\mathcal S_0}\abs{\operatorname{Aut}_h(M)}^{-1}
+\]
+does not depend on the choice of $\mathcal S_0$ (here $\operatorname{Aut}_h(M)=\{g\in\operatorname{Isom}(h):g(M)=M\}$ is finite), and $0<\mathrm{mass}(h,L)<\infty$.
+\end{proposition}
+{\raggedright\Lean{Formalism.\allowbreak{}HermitianLatticesTheory.\allowbreak{}MassBasic, Formalism.\allowbreak{}HermitianLattices.\allowbreak{}Ext.\allowbreak{}L3.\allowbreak{}StabilizerLattices.\allowbreak{}exists\_\allowbreak{}classReps, Formalism.\allowbreak{}HermitianLattices.\allowbreak{}Ext.\allowbreak{}L3.\allowbreak{}RankOne.\allowbreak{}mass\_\allowbreak{}eq\_\allowbreak{}sum, Formalism.\allowbreak{}HermitianLatticesTheory.\allowbreak{}shortVectors, Formalism.\allowbreak{}HermitianLatticesTheory.\allowbreak{}classSetFinite\_\allowbreak{}core}\par}
+\begin{proof}
+Let $\mathbb K^+=\{c\in\mathbb K:\bar c=c\}$ be the fixed subfield of the involution, and let $G\le\GL(V_\Q)$ be the $\Q$-algebraic subgroup of $\mathbb K$-linear automorphisms of $V$ preserving $h$ (equivalently $\operatorname{Res}_{\mathbb K^+/\Q}\U(h)$, with $G(\Q)=\operatorname{Isom}(h)$). Let $U=\{w\in G(\A_{\Q,\mathrm{fin}}):w(\widehat L)=\widehat L\}$ be the open compact stabiliser of $\widehat L=L\otimes_\Z\widehat\Z$. For each rational prime $p$, the primes $\fp\mid p$ of $\cO_{\mathbb K}$ partition into involution-orbits $\{\fp,\bar\fp\}$ corresponding to the primes $\mathfrak P\mid p$ of $\cO_{\mathbb K^+}$, giving an $h$-orthogonal decomposition $V\otimes_\Q\Q_p\cong\bigoplus_{\mathfrak P\mid p}V_{\mathfrak P}$ and $G(\Q_p)\cong\prod_{\mathfrak P\mid p}G_{\mathfrak P}(\Q_p)$. For any $M\in\mathrm{genus}(h,L)$, since $M_\fp^\ast$ is the localisation of $M$ at $\cO_{\mathbb K}\setminus(\fp\cup\bar\fp)$, the witnessing isometries $g_\fp\in G(\Q)$ assemble at each $p$ to an element $g_p\in G(\Q_p)$ with $g_p(L\otimes_\Z\Z_p)=M\otimes_\Z\Z_p$ (with $g_p\in U_p$ for almost all $p$, since $M$ and $L$ agree locally at all but finitely many primes). If $(g_p)_p$ and $(g'_p)_p$ lie in the same double coset $G(\Q)\backslash G(\A_{\Q,\mathrm{fin}})/U$, say $g'=\gamma g w$ with $\gamma\in G(\Q)$ and $w\in U$, then $M'\otimes_\Z\Z_p=(\gamma M)\otimes_\Z\Z_p$ for all $p$, whence $M'=\gamma(M)$. Thus $\operatorname{Isom}(h)\backslash\mathrm{genus}(h,L)$ injects into $G(\Q)\backslash G(\A_{\Q,\mathrm{fin}})/U$, which is finite by Borel's finiteness theorem (\cref{res:A.4.4}~(c); Borel, \emph{Publ.\ Math.\ IH\'ES}~16 (1963), Thm.~5.1); hence a finite representative set $\mathcal S_0$ exists.
+
+Since $c\mapsto\bar c$ is a field automorphism of $\mathbb K$, $\operatorname{Tr}_{\mathbb K/\Q}(\bar c)=\operatorname{Tr}_{\mathbb K/\Q}(c)$, so $B_Q(\xi,\eta)=\operatorname{Tr}_{\mathbb K/\Q}(h(\xi,\eta))$ is a symmetric $\Q$-bilinear form on $V_\Q$ with quadratic form $Q(\xi)=\operatorname{Tr}_{\mathbb K/\Q}(h(\xi,\xi))>0$ for all $\xi\in V\setminus\{0\}$. By density of $V_\Q$ in $V_\Q\otimes_\Q\R$, $Q_\R\ge0$; if $Q_\R$ vanished at a non-zero real vector, that vector would lie in the radical $\ker(B_Q)\otimes_\Q\R$, forcing a non-zero $\xi\in V_\Q$ with $Q(\xi)=0$, a contradiction. Thus $Q_\R$ is positive definite on $V_\Q\otimes_\Q\R$, so each lattice $M\in\mathrm{genus}(h,L)$ is discrete in $V_\Q\otimes_\Q\R$ and every $\operatorname{Aut}_h(M)$ permutes the finite sets $\{\eta\in M:Q(\eta)=Q(\xi_i)\}$ for a $\Z$-basis $(\xi_i)$ of $M$, giving $1\le\abs{\operatorname{Aut}_h(M)}<\infty$. If $M'=g(M)$ ($g\in\operatorname{Isom}(h)$), conjugation yields $\operatorname{Aut}_h(M')=g\operatorname{Aut}_h(M)g^{-1}\cong\operatorname{Aut}_h(M)$, so $\mathrm{mass}(h,L)$ does not depend on $\mathcal S_0$. Finally, $L\in\mathrm{genus}(h,L)$ has a representative in $\mathcal S_0$, giving $0<\abs{\operatorname{Aut}_h(L)}^{-1}\le\mathrm{mass}(h,L)<\infty$.
+\end{proof}
+
+%=====================================================================
+\subsection*{Fock norms and Capelli \textup{(continued)}}
+
+\begin{proposition}[Lift-by-lift comparison of $\sum\varphi(\nu)$ with $\log H$]\label{res:P5.S2.R09}\Origin{F}
+Let $J$ and $\mathrm{Pl}$ be finite sets, $\mathcal T\subseteq\mathrm{Pl}$ a subset, and $\mathsf n,t\in\N$. Let $a,\rd,L_A,k,N,S,S_c,\eta,\mathsf m,b',C_1,C_0\in\R$ satisfy
+\begin{gather*}
+L_A=\log(a\,\rd)\ge1,\quad k=\mathsf n+2,\quad \mathsf m\ge0,\quad k+\mathsf m(t+1)\le N,\\
+b'\ge0,\quad S\ge0,\quad C_1\ge2,\quad 2S_c\le C_1 S,\\
+C_1+1\le C_0,\quad 0\le\mathsf m(t+1)\eta\le a\,\rd.
+\end{gather*}
+Suppose we are given:
+\begin{itemize}[leftmargin=2em]
+\item integers $\mathsf j(j), s_j\in\N$ ($j\in J$) with $1\le\mathsf j(j)\le\mathsf m$ and $s_j=\bigl(k+(2\mathsf j(j)-1)(t+1)\bigr)/2$;
+\item integers $\mathsf a_{\mathrm{top}}(\rho),\mathsf b_{\mathrm{top}}(\rho)\in\N$ ($\rho\in\mathrm{Pl}$) and $w_{j,\rho}\in\N$ ($j\in J,\ \rho\in\mathrm{Pl}$) satisfying $s_j\le w_{j,\rho}$ and $w_{j,\rho}+S_c\le a\,\rd$ for all $j\in J$ and all $\rho\in\mathrm{Pl}$, and $\mathsf a_{\mathrm{top}}(\rho)+w_{j,\rho}\le a\,\rd$ for all $j\in J$ and all $\rho\in\mathcal T$;
+\item real tuples $u_\rho=(u_{\rho,1},\dots,u_{\rho,\mathsf n+2})\in\R^{\mathsf n+2}$ and $v_\rho=(v_{\rho,1},\dots,v_{\rho,\mathsf n+1})\in\R^{\mathsf n+1}$ ($\rho\in\mathrm{Pl}$) satisfying the interlacing condition $v_{\rho,i}<u_{\rho,i}$ and $u_{\rho,i+1}<v_{\rho,i}$ for $1\le i\le\mathsf n+1$, together with the boundary conditions:
+\begin{itemize}[leftmargin=1.5em]
+\item for $\rho\notin\mathcal T$: $u_{\rho,\mathsf n+2}+(k-1)/2\ge0$ and $u_{\rho,1}-(k-1)/2\le S_c$;
+\item for $\rho\in\mathcal T$: $u_{\rho,1}=\mathsf a_{\mathrm{top}}(\rho)+(k-1)/2$, $u_{\rho,\mathsf n+2}=-\mathsf b_{\mathrm{top}}(\rho)-(k-1)/2$, $v_{\rho,\mathsf n+1}+(k-2)/2\ge0$, and $v_{\rho,1}-(k-2)/2\le S_c$;
+\end{itemize}
+\item non-negative integer tuples $\nu^{\mathrm{row}}_{j,\rho}=(\nu^{\mathrm{row}}_{j,\rho,1},\dots,\nu^{\mathrm{row}}_{j,\rho,\mathsf n+2})\in\N^{\mathsf n+2}$ and $\mathfrak a^{\mathrm{row}}_{j,\rho}=(\mathfrak a^{\mathrm{row}}_{j,\rho,1},\dots,\mathfrak a^{\mathrm{row}}_{j,\rho,\mathsf n+1})\in\N^{\mathsf n+1}$, finite multisets $\mathrm{blk}_{j,\rho},\mathrm{sm}_{j,\rho}\subseteq\N$ with $\sum_{y\in\mathrm{blk}_{j,\rho}}y\le\mathsf m(t+1)\eta$, and real numbers $F_{j,\rho}$ ($j\in J$, $\rho\in\mathrm{Pl}$) such that, setting $\nu_{j,\rho}=\{\!\{\nu^{\mathrm{row}}_{j,\rho,i}:1\le i\le\mathsf n+2\}\!\}+\mathrm{blk}_{j,\rho}$ and $\mathfrak a_{j,\rho}=\{\!\{\mathfrak a^{\mathrm{row}}_{j,\rho,i}:1\le i\le\mathsf n+1\}\!\}+\mathrm{sm}_{j,\rho}$, one has $\sum_{y\in\mathfrak a_{j,\rho}}\log(y!)\le F_{j,\rho}$ and
+\begin{align*}
+\nu^{\mathrm{row}}_{j,\rho,i}&=(u_{\rho,i}+w_{j,\rho})-\frac{2k+(2\mathsf j(j)-1)(t+1)+1-2i}{2}\qquad(1\le i\le\mathsf n+2),\\
+\mathfrak a^{\mathrm{row}}_{j,\rho,i}&=(v_{\rho,i}+w_{j,\rho})-\frac{(k-1+\mathsf m)+t+1-2i}{2}\\
+&\qquad-\frac{(k-1+\mathsf j(j))-(\mathsf m-\mathsf j(j))}{2}\qquad(1\le i\le\mathsf n+1),
+\end{align*}
+where $2k+(2\mathsf j(j)-1)(t+1)=\bigl(k+(\mathsf j(j)-1)(t+1)\bigr)+\bigl(k+\mathsf j(j)(t+1)\bigr)$. (When $\mathfrak a_{j,\rho}$ consists of the row lengths of a Young diagram with hook product $H_{j,\rho}$, \cref{res:P5.S2.R07} permits taking $F_{j,\rho}=\log H_{j,\rho}$.)
+\end{itemize}
+Then there exist $e_{E,j,\rho},\delta_{j,\rho}\in\R$ ($j\in J$, $\rho\in\mathrm{Pl}$) such that for all $j\in J$ and $\rho\in\mathrm{Pl}$,
+\begin{gather*}
+\sum_{y\in\nu_{j,\rho}}\varphi(y)-F_{j,\rho}\le[\rho\in\mathcal T]\,\varphi\bigl(\mathsf a_{\mathrm{top}}(\rho)\bigr)+e_{E,j,\rho},\\
+\sum_{y\in\nu_{j,\rho}}y=[\rho\in\mathcal T]\,\mathsf a_{\mathrm{top}}(\rho)+k\,w_{j,\rho}+\delta_{j,\rho},\\
+e_{E,j,\rho}\le C_0\bigl(w_{j,\rho}+S+N^2+\mathsf m(t+1)\eta\bigr)L_A,\\
+\abs{\delta_{j,\rho}}\le C_0\bigl(w_{j,\rho}+k(N+S)+\mathsf m(t+1)\eta+[\rho\in\mathcal T]\,k\,b'\bigr).
+\end{gather*}
+\end{proposition}
+{\raggedright\Lean{Formalism.\allowbreak{}DivisionValues.\allowbreak{}rowsStepEOrigin, Formalism.\allowbreak{}DivisionValues.\allowbreak{}young\_\allowbreak{}diagram\_\allowbreak{}step\_\allowbreak{}origin, Formalism.\allowbreak{}DivisionValues.\allowbreak{}RowsStepEOrigin, Formalism.\allowbreak{}DivisionValues.\allowbreak{}young\_\allowbreak{}diagram\_\allowbreak{}step, Formalism.\allowbreak{}DivisionValues.\allowbreak{}young\_\allowbreak{}diagram\_\allowbreak{}step\_\allowbreak{}shift, Formalism.\allowbreak{}DivisionValues.\allowbreak{}RowsStepE, Formalism.\allowbreak{}DivisionValues.\allowbreak{}RowsOriginOff, Formalism.\allowbreak{}DivisionValues.\allowbreak{}RowsOriginTop, Formalism.\allowbreak{}DivisionValues.\allowbreak{}originRow, Formalism.\allowbreak{}DivisionValues.\allowbreak{}originBig}\par}
+\begin{proof}
+We proceed in three steps: first establish the direct row-step bound, then shift the base weight by $s_j$, and finally reduce the given origin-indexed parameters to a shifted row configuration.
+
+\emph{Step 1: The unshifted step.} Suppose $C'_0\ge2$, $c_{\mathrm{sh}}\ge0$ with $c_{\mathrm{sh}}+1\le C'_0$, $k=\mathsf n+2\le N$, $2S_c\le C'_0 S$, $L_A=\log(a\,\rd)\ge1$, and for each $(j,\rho)$ we have $\mathsf w'_{j,\rho}\in\N$ with $\mathsf w'_{j,\rho}+S_c\le a\,\rd$, $\mathrm{Bl}=\mathsf m(t+1)\eta\le a\,\rd$, $\mathsf a_{\mathrm{top}}(\rho)+\mathsf w'_{j,\rho}\le a\,\rd$ ($\rho\in\mathcal T$), $\sum_{y\in\mathfrak a_{j,\rho}}\log(y!)\le F_{j,\rho}$, an off-top configuration of size $\mathsf n+1$ with parameters $(\mathsf w'_{j,\rho},S_c,\mathrm{Bl},c_{\mathrm{sh}}N)$ when $\rho\notin\mathcal T$, and a top configuration of size $\mathsf n$ with parameters $(\mathsf a_{\mathrm{top}}(\rho),\mathsf w'_{j,\rho},S_c,\mathrm{Bl},c_{\mathrm{sh}}N)$ when $\rho\in\mathcal T$. Put $e'_{E,j,\rho}=\sum_{y\in\nu_{j,\rho}}\varphi(y)-F_{j,\rho}-[\rho\in\mathcal T]\varphi(\mathsf a_{\mathrm{top}}(\rho))$ and $\delta'_{j,\rho}=\sum_{y\in\nu_{j,\rho}}y-[\rho\in\mathcal T]\mathsf a_{\mathrm{top}}(\rho)-k\,\mathsf w'_{j,\rho}$. Interlacing ($0\le c_i\le S_c$) implies $0\le S_c$, and $\mathrm{blk}_{j,\rho}\subseteq\N$ with $\sum_{y\in\mathrm{blk}_{j,\rho}}y\le\mathrm{Bl}$ implies $0\le\mathrm{Bl}$.
+
+For $\rho\in\mathcal T$, \cref{res:P5.S2.R08}~(b) with $\mathrm{sh}=c_{\mathrm{sh}}N$ and $A=a\,\rd$ gives
+\[
+e'_{E,j,\rho}\le\bigl(2\mathsf w'_{j,\rho}+S_c+\mathsf n(c_{\mathrm{sh}}N)+\mathrm{Bl}\bigr)L_A+1,\qquad -\mathsf w'_{j,\rho}\le\delta'_{j,\rho}\le\mathsf n S_c+\mathrm{Bl}.
+\]
+Since $\mathsf n\le k\le N$ and $N\ge2$ (so $N^2L_A\ge1$), we have $\mathsf n(c_{\mathrm{sh}}N)\le c_{\mathrm{sh}}N^2$ and $2\mathsf w'_{j,\rho}+S_c+\mathsf n c_{\mathrm{sh}}N+\mathrm{Bl}+N^2\le C'_0(\mathsf w'_{j,\rho}+S+N^2+\mathrm{Bl})$ using $2\le C'_0$, $c_{\mathrm{sh}}+1\le C'_0$, $2S_c\le C'_0 S$ (in particular $S_c\le C'_0 S$), and $1\le C'_0$; multiplying by $L_A\ge1$ gives $e'_{E,j,\rho}\le C'_0(\mathsf w'_{j,\rho}+S+N^2+\mathrm{Bl})L_A$. Likewise, using $\mathsf n\le k$ and $0\le S_c\le C'_0 S/2$, $-\mathsf w'_{j,\rho}\le\delta'_{j,\rho}\le k S_c+\mathrm{Bl}$ yields $\abs{\delta'_{j,\rho}}\le C'_0(\mathsf w'_{j,\rho}+k(N+S)+\mathrm{Bl}+[\rho\in\mathcal T]k\,b')$.
+For $\rho\notin\mathcal T$, \cref{res:P5.S2.R08}~(a) with $\mathsf n+1$ in place of $\mathsf n$ (so $\mathsf n+1\le k$ and $(\mathsf n+1)+1=k$) gives
+\[
+e'_{E,j,\rho}\le\bigl(\mathsf w'_{j,\rho}+2S_c+(\mathsf n+1)c_{\mathrm{sh}}N+\mathrm{Bl}\bigr)L_A,\qquad 0\le\delta'_{j,\rho}\le k S_c+\mathrm{Bl},
+\]
+and the same elementary inequalities ($2S_c\le C'_0 S$, $(\mathsf n+1)c_{\mathrm{sh}}N\le c_{\mathrm{sh}}N^2\le C'_0 N^2$, $1\le C'_0$) yield both target bounds for $(e'_{E,j,\rho},\delta'_{j,\rho})$ (formalized as \LeanRef{Formalism.\allowbreak{}DivisionValues.\allowbreak{}W8.\allowbreak{}arith\_\allowbreak{}fact\_\allowbreak{}top}, \LeanRef{Formalism.\allowbreak{}DivisionValues.\allowbreak{}W8.\allowbreak{}arith\_\allowbreak{}fact\_\allowbreak{}off}, and \LeanRef{Formalism.\allowbreak{}DivisionValues.\allowbreak{}W8.\allowbreak{}arith\_\allowbreak{}per}).
+
+\emph{Step 2: Shifting the base weight.} Put $w^{\mathrm{red}}_{j,\rho}=w_{j,\rho}-s_j\in\N$ (as $s_j\le w_{j,\rho}$). Since $1\le\mathsf j(j)\le\mathsf m$, $k+\mathsf m(t+1)\le N$, and $t\ge0$, we have
+\[
+0\le w_{j,\rho}-w^{\mathrm{red}}_{j,\rho}=s_j=\frac{k+(2\mathsf j(j)-1)(t+1)}{2}\le k+\mathsf m(t+1)\le N,
+\]
+and $T_j:=(\mathsf j(j)-1)t\le\mathsf m t\le N$ (as $t\in\N$). Apply Step~1 with $\mathsf w'_{j,\rho}=w^{\mathrm{red}}_{j,\rho}\le w_{j,\rho}$, $c_{\mathrm{sh}}=1$, and $C'_0=C_1\ge2$ (note $c_{\mathrm{sh}}+1=2\le C_1$ and $C_1+1\le C_0$). Setting $e_{E,j,\rho}=e'_{E,j,\rho}$ and $\delta_{j,\rho}=\delta'_{j,\rho}-k(w_{j,\rho}-w^{\mathrm{red}}_{j,\rho})$, we obtain $\sum_{y\in\nu_{j,\rho}}y=[\rho\in\mathcal T]\mathsf a_{\mathrm{top}}(\rho)+k\,w_{j,\rho}+\delta_{j,\rho}$, $e_{E,j,\rho}\le C_1(w^{\mathrm{red}}_{j,\rho}+S+N^2+\mathrm{Bl})L_A\le C_0(w_{j,\rho}+S+N^2+\mathrm{Bl})L_A$, and
+\begin{align*}
+\abs{\delta_{j,\rho}}&\le\abs{\delta'_{j,\rho}}+k(w_{j,\rho}-w^{\mathrm{red}}_{j,\rho})\\
+&\le C_1\bigl(w_{j,\rho}+k(N+S)+\mathrm{Bl}+[\rho\in\mathcal T]k\,b'\bigr)+k N\\
+&\le C_0\bigl(w_{j,\rho}+k(N+S)+\mathrm{Bl}+[\rho\in\mathcal T]k\,b'\bigr)
+\end{align*}
+because $k N\le w_{j,\rho}+k(N+S)+\mathrm{Bl}+[\rho\in\mathcal T]k\,b'$ and $C_1+1\le C_0$.
+
+\emph{Step 3: Identifying the shifted origin configuration.} It remains to verify that for every $(j,\rho)$ the pair $(\nu_{j,\rho},\mathfrak a_{j,\rho})$ satisfies the hypotheses of Step~2 at $\mathsf w'_{j,\rho}=w^{\mathrm{red}}_{j,\rho}$, $c_{\mathrm{sh}}=1$, and $\mathrm{sh}=N\ge T_j$. Substituting $w_{j,\rho}=w^{\mathrm{red}}_{j,\rho}+s_j$ with $s_j=\tfrac12(k+(2\mathsf j(j)-1)(t+1))$ and cancelling all $\mathsf j(j)$ and $t$ terms in $\nu^{\mathrm{row}}$ and $\mathfrak a^{\mathrm{row}}$ (formalized as \LeanRef{Formalism.\allowbreak{}DivisionValues.\allowbreak{}RowsOrigin.\allowbreak{}origin\_\allowbreak{}rewrite}) gives
+\begin{gather*}
+\nu^{\mathrm{row}}_{j,\rho,i}=w^{\mathrm{red}}_{j,\rho}+u_{\rho,i}-\frac{k+1-2i}{2}\qquad(1\le i\le\mathsf n+2),\\
+\mathfrak a^{\mathrm{row}}_{j,\rho,i}=w^{\mathrm{red}}_{j,\rho}+v_{\rho,i}-\frac{k-2i}{2}+T_j\qquad(1\le i\le\mathsf n+1),
+\end{gather*}
+with $T_j=(\mathsf j(j)-1)t\in\N$ as in Step~2 ($0\le T_j\le N$). Because $\nu^{\mathrm{row}}_{j,\rho,i}$ and $\mathfrak a^{\mathrm{row}}_{j,\rho,i}$ are integers and $\frac{k+1-2i}{2}=\frac{k-2i}{2}+\frac12$, the strict interlacing $v_{\rho,i}<u_{\rho,i}$ and $u_{\rho,i+1}<v_{\rho,i}$ implies $\mathfrak a^{\mathrm{row}}_{j,\rho,i}<\nu^{\mathrm{row}}_{j,\rho,i}+T_j+1$ and $\nu^{\mathrm{row}}_{j,\rho,i+1}+T_j<\mathfrak a^{\mathrm{row}}_{j,\rho,i}+1$, hence the integer inequalities
+\[
+\nu^{\mathrm{row}}_{j,\rho,i+1}+T_j\le\mathfrak a^{\mathrm{row}}_{j,\rho,i}\le\nu^{\mathrm{row}}_{j,\rho,i}+T_j\qquad(1\le i\le\mathsf n+1).
+\]
+In particular both $\nu^{\mathrm{row}}_{j,\rho}$ and $\mathfrak a^{\mathrm{row}}_{j,\rho}$ are non-increasing.
+\begin{itemize}[leftmargin=1.5em]
+\item If $\rho\notin\mathcal T$, the boundary conditions give $\nu^{\mathrm{row}}_{j,\rho,\mathsf n+2}=w^{\mathrm{red}}_{j,\rho}+u_{\rho,\mathsf n+2}+(k-1)/2\ge w^{\mathrm{red}}_{j,\rho}$ and $\nu^{\mathrm{row}}_{j,\rho,1}=w^{\mathrm{red}}_{j,\rho}+u_{\rho,1}-(k-1)/2\le w^{\mathrm{red}}_{j,\rho}+S_c$. Setting $c_i=\nu^{\mathrm{row}}_{j,\rho,i}-w^{\mathrm{red}}_{j,\rho}\in\N$ ($1\le i\le\mathsf n+2$), $c'_i=\mathfrak a^{\mathrm{row}}_{j,\rho,i}-(w^{\mathrm{red}}_{j,\rho}+T_j)\in\N$ ($1\le i\le\mathsf n+1$), and $y'_i=\mathfrak a^{\mathrm{row}}_{j,\rho,i}$ produces an off-top configuration of size $\mathsf n+1$ as in \cref{res:P5.S2.R08}~(a) with $0\le c_i\le S_c$, $c_{i+1}\le c'_i\le c_i$, and $\abs{y'_i-(w^{\mathrm{red}}_{j,\rho}+c'_i)}=T_j\le N$.
+\item If $\rho\in\mathcal T$, the top boundary conditions give $\nu^{\mathrm{row}}_{j,\rho,1}=\mathsf a_{\mathrm{top}}(\rho)+w^{\mathrm{red}}_{j,\rho}$, $y_0:=\nu^{\mathrm{row}}_{j,\rho,\mathsf n+2}=w^{\mathrm{red}}_{j,\rho}-\mathsf b_{\mathrm{top}}(\rho)\le w^{\mathrm{red}}_{j,\rho}$, $\mathfrak a^{\mathrm{row}}_{j,\rho,\mathsf n+1}\ge w^{\mathrm{red}}_{j,\rho}+T_j$, and $\mathfrak a^{\mathrm{row}}_{j,\rho,1}\le w^{\mathrm{red}}_{j,\rho}+T_j+S_c$. Setting $c_i=\nu^{\mathrm{row}}_{j,\rho,i+1}-w^{\mathrm{red}}_{j,\rho}\in\N$ ($1\le i\le\mathsf n$), $c'_i=\mathfrak a^{\mathrm{row}}_{j,\rho,i}-(w^{\mathrm{red}}_{j,\rho}+T_j)\in\N$ ($1\le i\le\mathsf n+1$), and $y'_i=\mathfrak a^{\mathrm{row}}_{j,\rho,i}$ produces a top configuration of size $\mathsf n$ as in \cref{res:P5.S2.R08}~(b) with $0\le c'_i\le S_c$, $c'_{i+1}\le c_i\le c'_i$, $y_0\le w^{\mathrm{red}}_{j,\rho}$, and $\abs{y'_i-(w^{\mathrm{red}}_{j,\rho}+c'_i)}=T_j\le N$.
+\end{itemize}
+Step~2 therefore applies and yields the result.
+\end{proof}
+
+%=====================================================================
+\subsection*{Integral Weyl modules}
+
+\begin{definition}[Weyl and dual Weyl modules, normalised Fock form, standard slope]\label{res:P5.S2.R10}\Origin{F}
+Let $R$ be a commutative ring and $\mathsf r,\mathsf n\in\N$, working in the polynomial ring $R[Z_{\alpha,\beta}:1\le\alpha\le\mathsf r,\ 1\le\beta\le\mathsf n]$. Let $\nu=(\nu_1,\dots,\nu_{\mathsf n})\in\N^{\mathsf n}$ be a column-degree tuple.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{Dual Weyl module $\nabla_R(\mathsf r\times\mathsf n;\nu)$.} For $1\le l<s\le\mathsf n$, consider the $R$-algebra homomorphism $\mathrm{coladd}_{l,s}\colon R[Z_{\alpha,\beta}]\to R[Z_{\alpha,\beta}][T]$ substituting $Z_{\alpha,s}\mapsto Z_{\alpha,s}+T\,Z_{\alpha,l}$ for all $\alpha$ and fixing $Z_{\alpha,\beta}$ for $\beta\ne s$. The \emph{dual Weyl module} $\nabla_R(\mathsf r\times\mathsf n;\nu)$ is the $R$-submodule of polynomials $P\in R[Z_{\alpha,\beta}]$ that are homogeneous of degree $\nu_\beta$ in the variables $\{Z_{\alpha,\beta}:1\le\alpha\le\mathsf r\}$ of each column $\beta$, and satisfy $\mathrm{coladd}_{l,s}(P)=P$ (viewed in $R[Z_{\alpha,\beta}][T]$) for all $1\le l<s\le\mathsf n$. When $\mathsf r=\mathsf n=N$, we abbreviate $\nabla_R(\nu)=\nabla_R(N\times N;\nu)$.
+\item \emph{Divided power operators and Weyl module $\Delta_R(\mathsf r\times\mathsf n;\nu)$.} For $1\le\alpha,\beta\le\mathsf r$, let $\mathrm{rowgen}_{\alpha,\beta}\colon R[Z_{\gamma,s}]\to R[Z_{\gamma,s}][T]$ be the $R$-algebra homomorphism sending $Z_{\beta,s}\mapsto Z_{\beta,s}+T\,Z_{\alpha,s}$ and fixing $Z_{\gamma,s}$ for $\gamma\ne\beta$. For $c\in\N$, define the $R$-linear operator $E_{\alpha,\beta}^{(c)}\colon R[Z_{\gamma,s}]\to R[Z_{\gamma,s}]$ by taking the coefficient of $T^c$ in $\mathrm{rowgen}_{\alpha,\beta}(P)$. Suppose $\mathsf n\le\mathsf r$. Writing $\Delta_s=\det(Z_{\gamma,\epsilon})_{1\le\gamma,\epsilon\le s}$ for the $s$-th leading principal minor ($1\le s\le\mathsf n$), the \emph{highest-weight vector} is
+\[
+\mathrm{hw}_\nu=\prod_{s=1}^{\mathsf n}\Delta_s^{\pos{\nu_s-\nu_{s+1}}}\qquad(\nu_{\mathsf n+1}:=0).
+\]
+For a finite word $w=\bigl((\alpha_1,\beta_1,c_1),\dots,(\alpha_h,\beta_h,c_h)\bigr)$ write $w\cdot P=E_{\alpha_1,\beta_1}^{(c_1)}\cdots E_{\alpha_h,\beta_h}^{(c_h)}P$. The \emph{Weyl module} $\Delta_R(\mathsf r\times\mathsf n;\nu)$ is the $R$-span of $\{w\cdot\mathrm{hw}_\nu:\ w\text{ a word}\}$; when $\mathsf r=\mathsf n=N$, we write $\Delta_R(\nu)=\Delta_R(N\times N;\nu)$.
+\item \emph{Normalised Fock form, $c_\nu$, and standard slope.} On $\Q[Z_{\alpha,\beta}:1\le\alpha,\beta\le N]$ ($\mathsf r=\mathsf n=N$), let $\langle\cdot,\cdot\rangle_{\mathrm{Fock}}$ be the rational Fock form of \cref{res:P5.S2.R01}~(a) with trivial involution ($\langle P,Q\rangle_{\mathrm{Fock}}=\sum_{\gamma}P_\gamma Q_\gamma\,\gamma!\in\Q$). For $\nu\in\N^N$ ($N\ge0$), evaluating $\mathrm{hw}_\nu$ at the identity matrix $I_N$ gives $\mathrm{hw}_\nu(I_N)=1\ne0$, so $\mathrm{hw}_\nu\ne0$ and $\langle\mathrm{hw}_\nu,\mathrm{hw}_\nu\rangle_{\mathrm{Fock}}>0$; we define
+\[
+c_\nu=\frac{\langle\mathrm{hw}_\nu,\mathrm{hw}_\nu\rangle_{\mathrm{Fock}}}{\prod_{l=1}^N\nu_l!}\in\R.
+\]
+For a finite $\Z$-basis $e=(e_1,\dots,e_{\mathsf r_1})$ of $\Delta_\Z(\nu)$, its \emph{normalised Gram matrix} is $G(e)=\bigl(\langle e_i,e_l\rangle_{\mathrm{Fock}}/\langle\mathrm{hw}_\nu,\mathrm{hw}_\nu\rangle_{\mathrm{Fock}}\bigr)_{1\le i,l\le\mathsf r_1}\in M_{\mathsf r_1}(\Q)$ (after embedding $\Z[Z_{\alpha,\beta}]\hookrightarrow\Q[Z_{\alpha,\beta}]$). A real number $\mu$ is a \emph{standard slope} of $\nu$, written $\mu=\mu_{\mathrm{std}}(\nu)$, if there exist an integer $\mathsf r_1>0$ and a $\Z$-basis $e=(e_1,\dots,e_{\mathsf r_1})$ of $\Delta_\Z(\nu)$ such that $\mu=-\frac{1}{\mathsf r_1}\log\det G(e)$.
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{Formalism.\allowbreak{}GradedWeylDivisibility.\allowbreak{}weyl, Formalism.\allowbreak{}GradedWeylDivisibility.\allowbreak{}dualWeyl, Formalism.\allowbreak{}GradedWeylDivisibility.\allowbreak{}hw, Formalism.\allowbreak{}GradedWeylDivisibility.\allowbreak{}rowDiv, Formalism.\allowbreak{}GradedWeylDivisibility.\allowbreak{}applyWord, Formalism.\allowbreak{}GradedWeylDivisibility.\allowbreak{}colAddGen, Formalism.\allowbreak{}GradedWeylDivisibility.\allowbreak{}fockQ, PI.\allowbreak{}stdGram, PI.\allowbreak{}MuStd, PI.\allowbreak{}cNu}\par}
+
+%=====================================================================
+\begin{proposition}[Standard monomial theory for $\nabla_\Z$]\label{res:P5.S2.R11}\Origin{C}
+Let $\mathsf r,\mathsf n\in\N$ and $\nu\in\N^{\mathsf n}$. Equip $\N^{\{1,\dots,\mathsf r\}\times\{1,\dots,\mathsf n\}}$ with the \emph{column-lexicographic monomial order} $<_{\mathrm{col\text{-}lex}}$, in which $\gamma<_{\mathrm{col\text{-}lex}}\gamma'$ if and only if $\gamma(\alpha,\beta)<\gamma'(\alpha,\beta)$ at the first pair $(\beta,\alpha)$ (comparing columns $\beta=1,\dots,\mathsf n$ in order, and within each column rows $\alpha=1,\dots,\mathsf r$ from top to bottom) where $\gamma$ and $\gamma'$ differ. Over any commutative ring $R$, for $0\le s\le\mathsf n$ and a strictly increasing tuple $I=(I_1<\dots<I_s)$ in $\{1,\dots,\mathsf r\}$, put $\Delta_{I}=\det(Z_{I_\gamma,\epsilon})_{1\le\gamma,\epsilon\le s}\in R[Z_{\alpha,\beta}]$ ($\Delta_\emptyset:=1$), and for a tuple of column heights $(s_1,\dots,s_K)$ ($0\le s_h\le\mathsf n$) and strictly increasing tuples $I^{(h)}$ ($1\le h\le K$) with $\abs{\{h:s_h\ge\beta\}}=\nu_\beta$ for every $1\le\beta\le\mathsf n$, define the bideterminant $\prod_{h=1}^K\Delta_{I^{(h)}}$. Call $\gamma\in\N^{\{1,\dots,\mathsf r\}\times\{1,\dots,\mathsf n\}}$ \emph{interlaced} of column multidegree $\nu$ if $\sum_{\alpha=1}^{\mathsf r}\gamma(\alpha,\beta)=\nu_\beta$ ($1\le\beta\le\mathsf n$) and $\sum_{c=1}^{\alpha}\gamma(c,\beta+1)\le\sum_{c=1}^{\alpha-1}\gamma(c,\beta)$ for all $1\le\alpha\le\mathsf r$ and $1\le\beta<\mathsf n$ (equivalently, $\nu$ is non-increasing and, for each column $\beta$, listing every row index $\alpha\in\{1,\dots,\mathsf r\}$ with multiplicity $\gamma(\alpha,\beta)$ in non-decreasing order gives a tuple $x^{(\beta)}_1\le\dots\le x^{(\beta)}_{\nu_\beta}$ satisfying $x^{(\beta)}_q<x^{(\beta+1)}_q$ for all $1\le q\le\nu_{\beta+1}$ and $1\le\beta<\mathsf n$; taking the conjugate column heights $s_h=\abs{\{\beta:\nu_\beta\ge h\}}$ for $1\le h\le K$, where $K=\nu_1$ if $\mathsf n>0$ and $K=0$ if $\mathsf n=0$, so $s_1\ge\dots\ge s_K\ge1$, and setting $I^{(h)}=(x^{(1)}_h,\dots,x^{(s_h)}_h)$ produces the unique \emph{semistandard bideterminant} $b_\gamma=\prod_{h=1}^K\Delta_{I^{(h)}}$ corresponding to the semistandard Young tableau with columns $I^{(1)},\dots,I^{(K)}$ of heights $s_1,\dots,s_K$ and row lengths $\nu_1,\dots,\nu_{\mathsf n}$: strictly increasing down each column $I^{(h)}_1<\dots<I^{(h)}_{s_h}$ and weakly increasing across each row $I^{(1)}_\beta\le\dots\le I^{(\nu_\beta)}_\beta$).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Over any integral domain $R$, every non-zero $P\in\nabla_R(\mathsf r\times\mathsf n;\nu)$ has column-lexicographic leading exponent interlaced of column multidegree $\nu$. Moreover, the finite set of canonical semistandard bideterminants $(b_\gamma)$ indexed by all interlaced multi-indices $\gamma$ of column multidegree $\nu$ forms an $R$-basis of $\nabla_R(\mathsf r\times\mathsf n;\nu)$ which is triangular with respect to $<_{\mathrm{col\text{-}lex}}$ ($\operatorname{deg}_{\mathrm{col\text{-}lex}}(b_\gamma)=\gamma$ with leading coefficient $1$), with each $b_\gamma$ homogeneous of row multidegree $\bigl(\sum_{\beta=1}^{\mathsf n}\gamma(\alpha,\beta)\bigr)_{1\le\alpha\le\mathsf r}$. In particular $\nabla_\Z(\mathsf r\times\mathsf n;\nu)$ is a free $\Z$-module of finite rank.
+\item For any homomorphism $\phi\colon R\to S$ of commutative rings, the induced coefficientwise map satisfies $\phi(\nabla_R(\mathsf r\times\mathsf n;\nu))\subseteq\nabla_S(\mathsf r\times\mathsf n;\nu)$, and a polynomial $P\in\Z[Z_{\alpha,\beta}]$ lies in $\nabla_\Z(\mathsf r\times\mathsf n;\nu)$ if and only if its image in $\Q[Z_{\alpha,\beta}]$ lies in $\nabla_\Q(\mathsf r\times\mathsf n;\nu)$.
+\item If $\mathsf n\le\mathsf r$ and $\nu$ is non-increasing, then $\Delta_R(\mathsf r\times\mathsf n;\nu)\subseteq\nabla_R(\mathsf r\times\mathsf n;\nu)$ for every commutative ring $R$, and over $\Q$ one has $\Delta_\Q(\mathsf r\times\mathsf n;\nu)=\nabla_\Q(\mathsf r\times\mathsf n;\nu)=\Q\cdot\Delta_\Z(\mathsf r\times\mathsf n;\nu)$.
+\end{enumerate}
+\end{proposition}
+{\raggedright\Lean{Formalism.\allowbreak{}GradedWeylDivisibility.\allowbreak{}leadInterlaced, Formalism.\allowbreak{}GradedWeylDivisibility.\allowbreak{}sSBasis, Formalism.\allowbreak{}L2.\allowbreak{}DIV.\allowbreak{}we\_\allowbreak{}nabla\_\allowbreak{}fg, Formalism.\allowbreak{}GradedWeylDivisibility.\allowbreak{}sSIdxFinite, Formalism.\allowbreak{}GradedWeylDivisibility.\allowbreak{}weylEqNablaQ, Formalism.\allowbreak{}L2.\allowbreak{}DIV.\allowbreak{}we\_\allowbreak{}span\_\allowbreak{}weyl, Formalism.\allowbreak{}GradedWeylDivisibility.\allowbreak{}weylLeDual, Formalism.\allowbreak{}GradedWeylDivisibility.\allowbreak{}dualWeylIntRat, Formalism.\allowbreak{}GradedWeylDivisibility.\allowbreak{}dualWeylMap}\par}
+\begin{proof}
+For~(a), the set of interlaced multi-indices $\gamma$ of column multidegree $\nu$ is finite because $0\le\gamma(\alpha,\beta)\le\nu_\beta$ for all $\alpha,\beta$. By standard monomial theory for $\GL_{\mathsf r}$ (\cref{res:A.8.5}~(i); De Concini--Eisenbud--Procesi, \emph{Invent.\ Math.}~56 (1980), Thm.~3.1 and~\S5; Akin--Buchsbaum--Weyman, \emph{Adv.\ Math.}~44 (1982), Thm.~II.2.16), over an integral domain $R$, $\nabla_R(\mathsf r\times\mathsf n;\nu)$ has an $R$-basis indexed by the interlaced multi-indices $\gamma$ whose elements have pairwise distinct column-lexicographic leading terms $1\cdot Z^\gamma$; hence the leading exponent of any non-zero $P\in\nabla_R(\mathsf r\times\mathsf n;\nu)$ is the $<_{\mathrm{col\text{-}lex}}$-maximum $\gamma$ appearing with non-zero coefficient and is therefore interlaced of column multidegree $\nu$. Moreover, each canonical semistandard bideterminant $b_\gamma=\prod_{h=1}^K\Delta_{I^{(h)}}$ lies in $\nabla_R(\mathsf r\times\mathsf n;\nu)$ (each minor $\Delta_{I^{(h)}}$ has column degree $1$ in columns $1,\dots,s_h$, degree $0$ in columns $>s_h$, and is invariant under every $\mathrm{coladd}_{l,s'}$ for $l<s'$), is homogeneous of row multidegree $\bigl(\sum_{\beta=1}^{\mathsf n}\gamma(\alpha,\beta)\bigr)_{1\le\alpha\le\mathsf r}$ (each $\Delta_{I^{(h)}}$ uses rows $I^{(h)}_1,\dots,I^{(h)}_{s_h}$ once each), and has $<_{\mathrm{col\text{-}lex}}$-leading term $1\cdot Z^\gamma$ (for any strictly increasing $I=(I_1<\dots<I_s)$ and $\sigma\in S_s\setminus\{\mathrm{id}\}$, at the least $\epsilon$ with $\sigma(\epsilon)\ne\epsilon$ one has $I_{\sigma(\epsilon)}>I_\epsilon$, so the diagonal monomial $\prod_{\epsilon=1}^s Z_{I_\epsilon,\epsilon}$ strictly dominates the $\sigma$-monomial at position $(\epsilon,I_\epsilon)$). Thus $(b_\gamma)$ is $R$-linearly independent, and subtracting $\operatorname{lc}(P)\,b_{\operatorname{deg}_{\mathrm{col\text{-}lex}}(P)}$ strictly lowers the leading exponent inside the finite set of monomials of column multidegree $\nu$, so $(b_\gamma)$ spans $\nabla_R(\mathsf r\times\mathsf n;\nu)$ over $R$.
+
+For~(b), every homomorphism $\phi\colon R\to S$ of commutative rings preserves column homogeneity and commutes with the integer-defined substitutions $\mathrm{coladd}_{l,s}$, so $\phi(\nabla_R)\subseteq\nabla_S$; since $\Z\hookrightarrow\Q$ (hence $\Z[Z_{\alpha,\beta}]\hookrightarrow\Q[Z_{\alpha,\beta}]$ and $\Z[Z_{\alpha,\beta}][T]\hookrightarrow\Q[Z_{\alpha,\beta}][T]$) is injective, both column homogeneity and the equations $\mathrm{coladd}_{l,s}(P)=P$ are reflected from $\Q$ to $\Z$, yielding $\nabla_\Z=\Z[Z_{\alpha,\beta}]\cap\nabla_\Q$.
+
+For~(c), each leading principal minor $\Delta_s$ ($1\le s\le\mathsf n$) has column degrees $(1,\dots,1,0,\dots,0)$ and is invariant under every $\mathrm{coladd}_{l,s'}$ ($l<s'$); since $\nu$ is non-increasing, $\pos{\nu_s-\nu_{s+1}}=\nu_s-\nu_{s+1}$ and the column degree of $\mathrm{hw}_\nu$ in column $\beta$ telescopes to $\sum_{s=\beta}^{\mathsf n}(\nu_s-\nu_{s+1})=\nu_\beta$, so $\mathrm{hw}_\nu\in\nabla_R(\mathsf r\times\mathsf n;\nu)$. Moreover each row substitution $\mathrm{rowgen}_{\alpha,\beta}$ preserves column homogeneity and commutes with $\mathrm{coladd}_{l,s'}$, so every $E_{\alpha,\beta}^{(c)}$ preserves $\nabla_R(\mathsf r\times\mathsf n;\nu)$ and hence $\Delta_R(\mathsf r\times\mathsf n;\nu)\subseteq\nabla_R(\mathsf r\times\mathsf n;\nu)$. Because $\mathrm{hw}_\nu$ and $E_{\alpha,\beta}^{(c)}$ have integer coefficients, $\Delta_\Q(\mathsf r\times\mathsf n;\nu)=\Q\cdot\Delta_\Z(\mathsf r\times\mathsf n;\nu)$. Finally, $\Delta_\Q(\mathsf r\times\mathsf n;\nu)$ is non-zero (evaluating at $E_0=(\delta_{\alpha,\beta})_{1\le\alpha\le\mathsf r,\,1\le\beta\le\mathsf n}$ gives $\mathrm{hw}_\nu(E_0)=1\ne0$) and is closed under the $\mathfrak{gl}_{\mathsf r,\Q}$-derivations $E_{\alpha,\beta}^{(1)}$; in characteristic~$0$, $\nabla_\Q(\mathsf r\times\mathsf n;\nu)$ is an irreducible $\mathfrak{gl}_{\mathsf r,\Q}$-module (equivalently, $\GL_{\mathsf r,\Q}$-module; trivially $1$-dimensional when $\mathsf r=\mathsf n=0$) (Akin--Buchsbaum--Weyman, \emph{Adv.\ Math.}~44 (1982), \S V.1; Jantzen, \emph{Representations of Algebraic Groups}, II.2, II.8), so $\Delta_\Q(\mathsf r\times\mathsf n;\nu)=\nabla_\Q(\mathsf r\times\mathsf n;\nu)$.
+\end{proof}
+
+%=====================================================================
+\begin{theorem}[Duality of $\Delta_\Z$ and $\nabla_\Z$ under the Fock form]\label{res:P5.S2.R12}\Origin{R}
+Let $\mathsf n\le\mathsf r$ and let $\nu\in\N^{\mathsf n}$ be non-increasing; write $c_0=\langle\mathrm{hw}_\nu,\mathrm{hw}_\nu\rangle_{\mathrm{Fock}}\in\Q_{>0}$. Identify $\Z[Z_{\alpha,\beta}]\subseteq\Q[Z_{\alpha,\beta}]$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Under the normalised Fock form $B(P,Q)=\langle P,Q\rangle_{\mathrm{Fock}}/c_0$ on $\nabla_\Q(\mathsf r\times\mathsf n;\nu)$, $\Delta_\Z(\mathsf r\times\mathsf n;\nu)$ and $\nabla_\Z(\mathsf r\times\mathsf n;\nu)$ are mutually dual $\Z$-lattices:
+\begin{align*}
+\nabla_\Z(\mathsf r\times\mathsf n;\nu)&=\bigl\{P\in\nabla_\Q(\mathsf r\times\mathsf n;\nu):B(P,Q)\in\Z\text{ for all }Q\in\Delta_\Z(\mathsf r\times\mathsf n;\nu)\bigr\},\\
+\Delta_\Z(\mathsf r\times\mathsf n;\nu)&=\bigl\{Q\in\nabla_\Q(\mathsf r\times\mathsf n;\nu):B(Q,P)\in\Z\text{ for all }P\in\nabla_\Z(\mathsf r\times\mathsf n;\nu)\bigr\}.
+\end{align*}
+\item When $\mathsf r=\mathsf n=N$, for any $\Z$-bases $e=(e_1,\dots,e_{\mathsf r_1})$ of $\Delta_\Z(\nu)$ and $e'=(e'_1,\dots,e'_{\mathsf r_2})$ of $\nabla_\Z(\nu)$, we have $\mathsf r_1=\mathsf r_2$, and the normalised Gram matrices $G(e)=\bigl(B(e_i,e_l)\bigr)$ and $G(e')=\bigl(B(e'_i,e'_l)\bigr)$ satisfy $\det G(e)\,\det G(e')=1$.
+\end{enumerate}
+\end{theorem}
+{\raggedright\Lean{Formalism.\allowbreak{}L2.\allowbreak{}DIV.\allowbreak{}weyl\_\allowbreak{}eq\_\allowbreak{}dual\_\allowbreak{}nabla\_\allowbreak{}holds, Formalism.\allowbreak{}GradedWeylDivisibility.\allowbreak{}WeylEqDualNabla, PI.\allowbreak{}SlopeSteps.\allowbreak{}gram\_\allowbreak{}matrix\_\allowbreak{}duality, PI.\allowbreak{}SlopeSteps.\allowbreak{}GramDual, Formalism.\allowbreak{}L2.\allowbreak{}DIV.\allowbreak{}we\_\allowbreak{}fock\_\allowbreak{}word, Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LR.\allowbreak{}coefficient\_\allowbreak{}word, Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LR.\allowbreak{}lower\_\allowbreak{}triangular\_\allowbreak{}integral, Formalism.\allowbreak{}HermitianLatticesTheory.\allowbreak{}dualLattice}\par}
+\begin{proof}
+(a) \emph{Reduction of $\nabla_\Z=\Delta_\Z^\vee$ to \cref{res:A.8.5}.} Notice first that $c_0=\langle\mathrm{hw}_\nu,\mathrm{hw}_\nu\rangle_{\mathrm{Fock}}>0$ because evaluating $\mathrm{hw}_\nu$ at the $\mathsf r\times\mathsf n$ matrix $E_0=(\delta_{\alpha,\beta})_{1\le\alpha\le\mathsf r,\,1\le\beta\le\mathsf n}$ gives $\mathrm{hw}_\nu(E_0)=1\ne0$ (formalized as \LeanRef{Formalism.\allowbreak{}GradedWeylDivisibility.\allowbreak{}hwNe} and \LeanRef{Formalism.\allowbreak{}GradedWeylDivisibility.\allowbreak{}fockQPos}), so $B$ is a symmetric, positive definite, hence non-degenerate $\Q$-bilinear form on the finite-dimensional $\Q$-vector space $V=\nabla_\Q(\mathsf r\times\mathsf n;\nu)=\Delta_\Q(\mathsf r\times\mathsf n;\nu)$ (\cref{res:P5.S2.R11}~(a),~(c)), normalised by $B(\mathrm{hw}_\nu,\mathrm{hw}_\nu)=1$. Moreover, the divided-power operators $E_{\alpha,\beta}^{(c)}$ and $E_{\beta,\alpha}^{(c)}$ are adjoint with respect to $\langle\cdot,\cdot\rangle_{\mathrm{Fock}}$ (formalized as \LeanRef{Formalism.\allowbreak{}GradedWeylDivisibility.\allowbreak{}fockQRowDivAdj}), so $B$ is contravariant. By integral contravariant duality for the normalised Fock form (\cref{res:A.8.5}~(ii); Jantzen, \emph{Representations of Algebraic Groups}, II.8), $B$ pairs $\Delta_\Z\times\nabla_\Z$ into $\Z$ and identifies $\nabla_\Z(\mathsf r\times\mathsf n;\nu)$ with $\Delta_\Z(\mathsf r\times\mathsf n;\nu)^\vee$:
+\begin{multline*}
+\nabla_\Z(\mathsf r\times\mathsf n;\nu)=\Delta_\Z(\mathsf r\times\mathsf n;\nu)^\vee\\
+:=\{P\in V:B(P,Q)\in\Z\text{ for all }Q\in\Delta_\Z(\mathsf r\times\mathsf n;\nu)\}.
+\end{multline*}
+
+\emph{Biduality: $\Delta_\Z=\nabla_\Z^\vee$.} Let $L=\Delta_\Z(\mathsf r\times\mathsf n;\nu)\subseteq V$. By \cref{res:P5.S2.R11}~(a),~(c), $L$ is a $\Z$-submodule of the free finite-rank $\Z$-module $\nabla_\Z(\mathsf r\times\mathsf n;\nu)$ and spans $V$ over $\Q$; since $\Z$ is a principal ideal domain, $L$ is a free $\Z$-module of rank $\mathsf r_0=\dim_\Q V$ (a full $\Z$-lattice in $V$). By symmetry of $B$, $L\subseteq(L^\vee)^\vee$. Conversely, let $(y_1,\dots,y_{\mathsf r_0})$ be a $\Z$-basis of $L$ (hence a $\Q$-basis of $V$), and let $(\omega_1,\dots,\omega_{\mathsf r_0})$ be the $B$-dual $\Q$-basis of $V$ ($B(\omega_i,y_l)=\delta_{i,l}$), which exists because $B$ is non-degenerate. Each $\omega_i$ pairs integrally with every $y_l$, so $\omega_i\in L^\vee$; hence every $\xi\in(L^\vee)^\vee$ satisfies $\xi=\sum_{i=1}^{\mathsf r_0}B(\omega_i,\xi)\,y_i\in\sum_{i=1}^{\mathsf r_0}\Z y_i=L$ (the formalization proves this biduality for full lattices over an arbitrary Dedekind domain by the same argument, with a basis of the ambient space contained in the lattice, its dual basis and a common denominator: \LeanRef{Formalism.\allowbreak{}HermitianLatticesTheory.\allowbreak{}dualLattice}). Therefore
+\[
+\nabla_\Z(\mathsf r\times\mathsf n;\nu)^\vee=(L^\vee)^\vee=L=\Delta_\Z(\mathsf r\times\mathsf n;\nu).
+\]
+(Rather than reducing to \cref{res:A.8.5}, the formalization establishes $\nabla_\Z=\Delta_\Z^\vee$ directly by integer-coefficient divided-power extractions in column-lexicographic order, and then invokes biduality for full $\Z$-lattices; this direct argument is written out, over any domain whose fraction field has characteristic~$0$, in \cref{res:P7.S7.R40.L20}~(d)--(f), whose part~(f) with ${\mathsf O}=\Z$ is the identity $\nabla_\Z=\Delta_\Z^\vee$.)
+
+(b) Let $\mathsf r_1,\mathsf r_2$, $e=(e_1,\dots,e_{\mathsf r_1})$, $e'=(e'_1,\dots,e'_{\mathsf r_2})$ be as stated, with $V=\nabla_\Q(\nu)$ and $B$ as in (a). Write $G'=G(e')=(B(e'_i,e'_s))_{1\le i,s\le\mathsf r_2}$. Since $B$ is positive definite on $V$ and $(e'_1,\dots,e'_{\mathsf r_2})$ is $\Q$-linearly independent (clearing denominators turns any $\Q$-linear relation into a $\Z$-linear relation), $G'$ is invertible over $\Q$ (if $G'v=0$ then $B(y,y)=0$ for $y=\sum_s v_s e'_s$, whence $y=0$ and $v=0$). Define $\tilde e_l=\sum_{s=1}^{\mathsf r_2}(G'^{-1})_{ls}\,e'_s\in V$ ($1\le l\le\mathsf r_2$), so $B(\tilde e_l,e'_s)=\delta_{l,s}$. For any $P=\sum_{s=1}^{\mathsf r_2}c_s e'_s\in\nabla_\Z(\nu)$ ($c_s\in\Z$), we have $B(\tilde e_l,P)=c_l\in\Z$; by (a), $\tilde e_l\in\Delta_\Z(\nu)$, so there exists an integer matrix $N_{\mathrm{int}}\in M_{\mathsf r_2\times\mathsf r_1}(\Z)$ with $\tilde e_l=\sum_{i=1}^{\mathsf r_1}(N_{\mathrm{int}})_{li}\,e_i$. Meanwhile, by (a), $M=(B(e_i,e'_s))_{1\le i\le\mathsf r_1,\,1\le s\le\mathsf r_2}$ has integer entries, and since $\Delta_\Z(\nu)\subseteq\nabla_\Z(\nu)$ (\cref{res:P5.S2.R11}~(c)), each $e_i$ lies in $\operatorname{span}_\Q(e')$, whence $e_i=\sum_{l=1}^{\mathsf r_2}M_{il}\tilde e_l$ because both sides lie in $\operatorname{span}_\Q(e')$ and have the same $B(\cdot,e'_s)$-pairings. Pairing $\tilde e_l$ with $e'_s$ gives $N_{\mathrm{int}}M=I_{\mathsf r_2}$, and expanding $e_i=\sum_{l,h}M_{il}(N_{\mathrm{int}})_{lh}e_h$ in the basis $e$ gives $M N_{\mathrm{int}}=I_{\mathsf r_1}$. Hence $\mathsf r_1=\operatorname{rk}(I_{\mathsf r_1})\le\mathsf r_2=\operatorname{rk}(I_{\mathsf r_2})\le\mathsf r_1$, so $\mathsf r_1=\mathsf r_2$, and $\det(M)\det(N_{\mathrm{int}})=1$ in $\Z$ forces $\det(M)^2=1$. Finally,
+\begin{align*}
+G(e)_{ih}=B(e_i,e_h)&=\sum_{l=1}^{\mathsf r_1}M_{il}\,B(\tilde e_l,e_h)\\
+&=\sum_{l,s=1}^{\mathsf r_1}M_{il}\,(G'^{-1})_{ls}\,B(e'_s,e_h)\\
+&=\sum_{l,s=1}^{\mathsf r_1}M_{il}\,(G'^{-1})_{ls}\,M_{hs}=\bigl(M\,G'^{-1}M^{\mathsf T}\bigr)_{ih}
+\end{align*}
+(since $G'$ and hence $G'^{-1}$ are symmetric and $B(e'_s,e_h)=B(e_h,e'_s)=M_{hs}$), so $\det G(e)=(\det M)^2\det(G')^{-1}=\det G(e')^{-1}$, i.e.\ $\det G(e)\,\det G(e')=1$.
+\end{proof}
+
+%=====================================================================
+\begin{proposition}[Bounds for $c_\nu$]\label{res:P5.S2.R13}\Origin{F}
+Let $N\ge1$ and let $\nu=(\nu_1,\dots,\nu_N)\in\N^N$ be non-increasing. Then
+\[
+1\le c_\nu\le(\nu_1+N)^{N(N-1)/2},
+\]
+and consequently $\log c_\nu\le N^2\log(\nu_1+N)$.
+\end{proposition}
+{\raggedright\Lean{hook\_\allowbreak{}length\_\allowbreak{}bound, PI.\allowbreak{}HookBound, PI.\allowbreak{}HookSteps.\allowbreak{}hookBound\_\allowbreak{}of, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}hookBound\_\allowbreak{}holds, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}log\_\allowbreak{}hookConst\_\allowbreak{}le\_\allowbreak{}sq\_\allowbreak{}mul\_\allowbreak{}log}\par}
+\begin{proof}
+Let $\mathrm{diag}\colon\Q[Z_{\alpha,\beta}]_{1\le\alpha,\beta\le N}\to\Q[Z_{\alpha,\beta}]_{1\le\alpha,\beta\le N}$ be the $\Q$-algebra homomorphism sending $Z_{\alpha,\beta}$ to $Z_{\alpha,\alpha}$ if $\alpha=\beta$ and to $0$ if $\alpha\ne\beta$; on monomials, $\mathrm{diag}(Z^\gamma)$ equals $Z^\gamma$ if $\gamma$ is supported on the diagonal $\{(\alpha,\alpha)\}$ and $0$ otherwise. For each leading principal minor $\Delta_s$, $\mathrm{diag}(\Delta_s)=Z_{1,1}\cdots Z_{s,s}$, so (noting $\pos{\nu_s-\nu_{s+1}}=\nu_s-\nu_{s+1}$ since $\nu$ is non-increasing) $\mathrm{diag}(\mathrm{hw}_\nu)=\prod_{s=1}^N(Z_{1,1}\cdots Z_{s,s})^{\nu_s-\nu_{s+1}}=\prod_{\alpha=1}^N Z_{\alpha,\alpha}^{\nu_\alpha}=Z^{\gamma_0}$, where $\gamma_0(\alpha,\beta)=\delta_{\alpha,\beta}\,\nu_\alpha$ (using $\nu_{N+1}=0$ and the telescoping sum $\sum_{s=\alpha}^N(\nu_s-\nu_{s+1})=\nu_\alpha$). Thus the coefficient of $Z^{\gamma_0}$ in $\mathrm{hw}_\nu$ equals $1$, and $\gamma_0!=\prod_{l=1}^N\nu_l!$; keeping only the $\gamma_0$-term in $\langle\mathrm{hw}_\nu,\mathrm{hw}_\nu\rangle_{\mathrm{Fock}}$ gives $\langle\mathrm{hw}_\nu,\mathrm{hw}_\nu\rangle_{\mathrm{Fock}}\ge\prod_{l=1}^N\nu_l!$, i.e.\ $c_\nu\ge1$.
+
+For the upper bound, over $\Q$ the Fock form coincides with the complex Fock form on integer/rational polynomials, so \cref{res:P5.S2.R05}~(b) and \cref{res:P5.S2.R05.L1} give
+\[
+\langle\mathrm{hw}_\nu,\mathrm{hw}_\nu\rangle_{\mathrm{Fock}}\prod_{1\le i<l\le N}(\nu_i-\nu_l+l-i)=\prod_{i=1}^N(\nu_i+N-i)!.
+\]
+For every $1\le i<l\le N$, $\nu_i-\nu_l+l-i\ge l-i\ge1$ since $\nu$ is non-increasing; hence $\langle\mathrm{hw}_\nu,\mathrm{hw}_\nu\rangle_{\mathrm{Fock}}\le\prod_{i=1}^N(\nu_i+N-i)!$. Moreover, for each $1\le i\le N$, writing $B_0=\nu_1+N$ we have $\nu_i+h\le B_0$ for all $1\le h\le N-i$, so $(\nu_i+N-i)!\le\nu_i!\,(\nu_1+N)^{N-i}$. Since $\sum_{i=1}^N(N-i)=N(N-1)/2$, multiplying over $i=1,\dots,N$ yields
+\[
+\langle\mathrm{hw}_\nu,\mathrm{hw}_\nu\rangle_{\mathrm{Fock}}\le\Bigl(\prod_{i=1}^N\nu_i!\Bigr)(\nu_1+N)^{N(N-1)/2},
+\]
+and dividing by $\prod_{i=1}^N\nu_i!$ gives $c_\nu\le(\nu_1+N)^{N(N-1)/2}$. Finally, since $N\ge1$ and $\nu_1\ge0$, $\nu_1+N\ge1$ and $N(N-1)/2\le N^2$, so taking logarithms yields $\log c_\nu\le N^2\log(\nu_1+N)$.
+\end{proof}
+
+%=====================================================================
+\begin{proposition}[Lower bound for the standard slope]\label{res:P5.S2.R14}\Origin{F}
+Let $N\in\N$ and let $\nu=(\nu_1,\dots,\nu_N)\in\N^N$ be non-increasing. For every value $\mu=\mu_{\mathrm{std}}(\nu)$ of the standard slope (\cref{res:P5.S2.R10}~(c)),
+\[
+\mu_{\mathrm{std}}(\nu)\ge-\Bigl(\Bigl(\sum_{l=1}^N\nu_l\Bigr)\log N+\log c_\nu\Bigr),
+\]
+where for $N=0$ the sum $\sum_{l=1}^N\nu_l$ is empty and the product $\bigl(\sum_{l=1}^N\nu_l\bigr)\log N$ is read as~$0$ \textup{(}so that the bound is then $\mu_{\mathrm{std}}(\nu)\ge-\log c_\nu$\textup{)}.
+\end{proposition}
+{\raggedright\Lean{standard\_\allowbreak{}slope\_\allowbreak{}lower, PI.\allowbreak{}StdSlopeLow, PI.\allowbreak{}SlopeSteps.\allowbreak{}stdSlopeLow\_\allowbreak{}of, PI.\allowbreak{}SlopeSteps.\allowbreak{}nabla\_\allowbreak{}gram\_\allowbreak{}lower\_\allowbreak{}bound, PI.\allowbreak{}SlopeSteps.\allowbreak{}MonoFactLow, PI.\allowbreak{}SlopeSteps.\allowbreak{}nabla\_\allowbreak{}operator\_\allowbreak{}basis}\par}
+\begin{proof}
+Let $e=(e_1,\dots,e_{\mathsf r_1})$ ($\mathsf r_1>0$) be a $\Z$-basis of $\Delta_\Z(\nu)$ with $\mu=-\frac{1}{\mathsf r_1}\log\det G(e)$. By \cref{res:P5.S2.R11}~(a), $\nabla_\Z(\nu)$ is a free $\Z$-module of finite rank, so it admits a $\Z$-basis $e'=(e'_1,\dots,e'_{\mathsf r_2})$ (formalized as \LeanRef{PI.\allowbreak{}SlopeSteps.\allowbreak{}nabla\_\allowbreak{}operator\_\allowbreak{}basis}); by \cref{res:P5.S2.R12}~(b), $\mathsf r_2=\mathsf r_1$ and $\det G(e)\,\det G(e')=1$. Write $\abs{\nu}=\sum_{s=1}^N\nu_s$, $c_0=\langle\mathrm{hw}_\nu,\mathrm{hw}_\nu\rangle_{\mathrm{Fock}}>0$, and
+\[
+A=\frac{\prod_{s=1}^N\nu_s!}{N^{\abs{\nu}}c_0}\in\Q_{>0}
+\]
+(note when $N=0$, $\abs{\nu}=0$ and $0^0=1$). We claim that $\det G(e')\ge A^{\mathsf r_1}$.
+
+Let $S\subseteq\N^{\{1,\dots,N\}^2}$ be the finite union of the monomial supports of $e'_1,\dots,e'_{\mathsf r_1}$, let $V_{\Z}\in M_{\abs S\times\mathsf r_1}(\Z)$ be the integer matrix with entries $(V_{\Z})_{\gamma,i}=\operatorname{coeff}_{\gamma}(e'_i)$, let $V\in M_{\abs S\times\mathsf r_1}(\Q)$ be its image in $\Q$, and let $\omega_\gamma=\gamma!/c_0\in\Q_{>0}$ for $\gamma\in S$. By definition of $G(e')$ and $\langle\cdot,\cdot\rangle_{\mathrm{Fock}}$,
+\[
+G(e')=V^{\mathsf T}\operatorname{diag}(\omega)\,V.
+\]
+For every $\gamma\in S$, $\gamma$ lies in the support of some $e'_i\in\nabla_\Z(\nu)$, so each column sum satisfies $\sum_{\alpha=1}^N\gamma(\alpha,s)=\nu_s$ ($1\le s\le N$). By the multinomial expansion $N^{\nu_s}=(1+\dots+1)^{\nu_s}\ge\nu_s!/\prod_{\alpha=1}^N\gamma(\alpha,s)!$ applied to each column $s$ and multiplied over $s=1,\dots,N$ (formalized as \LeanRef{PI.\allowbreak{}SlopeSteps.\allowbreak{}monomial\_\allowbreak{}factorization\_\allowbreak{}lower}), we obtain $\prod_{s=1}^N\nu_s!\le N^{\abs{\nu}}\gamma!$, hence $\omega_\gamma\ge A$ for every $\gamma\in S$.
+
+By the Cauchy--Binet formula (expressed in unordered tuple form by expanding $\det(V^{\mathsf T}\operatorname{diag}(\omega)V)$ and summing over $\tau\in S_{\mathsf r_1}$, formalized as \LeanRef{PI.\allowbreak{}SlopeSteps.\allowbreak{}factorial\_\allowbreak{}mul\_\allowbreak{}det\_\allowbreak{}sq}),
+\[
+\mathsf r_1!\,\det\bigl(V^{\mathsf T}\operatorname{diag}(\omega)V\bigr)=\sum_{\phi\colon\{1,\dots,\mathsf r_1\}\to S}\Bigl(\prod_{i=1}^{\mathsf r_1}\omega_{\phi(i)}\Bigr)\bigl(\det V_{\phi,\cdot}\bigr)^2,
+\]
+and taking $\omega\equiv 1$ gives $\mathsf r_1!\,\det(V^{\mathsf T}V)=\sum_{\phi}(\det V_{\phi,\cdot})^2\ge0$. If $\det(V^{\mathsf T}V)=0$, then $V^{\mathsf T}V v=0$ for some $v\in\Q^{\mathsf r_1}\setminus\{0\}$, whence $v^{\mathsf T}V^{\mathsf T}Vv=\sum_{\gamma\in S}(Vv)_\gamma^2=0$, forcing $Vv=0$ and $\sum_{i=1}^{\mathsf r_1}v_i e'_i=0$ in $\Q[Z_{\alpha,\beta}]$, contradicting the $\Q$-linear independence of a $\Z$-basis. Since $V_{\Z}^{\mathsf T}V_{\Z}$ is an integer matrix with positive determinant, $\det(V^{\mathsf T}V)\ge1$. Because $\omega_\gamma\ge A\ge0$ for all $\gamma\in S$, each summand satisfies $(\prod_i \omega_{\phi(i)})(\det V_{\phi,\cdot})^2\ge A^{\mathsf r_1}(\det V_{\phi,\cdot})^2$, so
+\[
+\mathsf r_1!\,\det G(e')\ge A^{\mathsf r_1}\,\mathsf r_1!\,\det(V^{\mathsf T}V)\ge\mathsf r_1!\,A^{\mathsf r_1},
+\]
+which proves $\det G(e')\ge A^{\mathsf r_1}>0$. By \cref{res:P5.S2.R12}~(b), $0<\det G(e)=\det G(e')^{-1}\le A^{-\mathsf r_1}$, and taking logarithms yields
+\[
+\mu_{\mathrm{std}}(\nu)=-\frac{1}{\mathsf r_1}\log\det G(e)\ge\log A=-\bigl(\abs{\nu}\log N+\log c_\nu\bigr),
+\]
+using $\log A=\log\bigl(\prod_{s=1}^N\nu_s!/c_0\bigr)-\abs{\nu}\log N=-\log c_\nu-\abs{\nu}\log N$ (including at $N=0$, where $\abs{\nu}=0$ and $0\log 0=0$ under the convention $\log 0=0$).
+\end{proof}
+
+%=====================================================================
+\subsection*{Branching and its integral refinement}
+
+\begin{definition}[Polynomial models, lattices, Fock form, and branching embeddings]\label{res:P5.S2.R15}\Origin{F}
+Let $N\in\N$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{Dominant weights and spread.} A \emph{dominant weight} of length $N$ is a non-increasing tuple $\lambda=(\lambda_1\ge\dots\ge\lambda_N)\in\Z^N$. Its \emph{determinant shift} is $\operatorname{ds}(\lambda)=\lambda_N$ if $N>0$ (and $0$ if $N=0$), its \emph{non-negative reduction} is $\lambda^\circ=(\lambda_1-\operatorname{ds}(\lambda),\dots,\lambda_N-\operatorname{ds}(\lambda))\in\N^N$ (a non-increasing tuple with $\lambda^\circ_N=0$ when $N>0$), and its \emph{spread} is $\operatorname{spread}(\lambda)=\lambda_1-\lambda_N+N$ if $N>0$ (and $0$ if $N=0$).
+\item \emph{Polynomial Weyl and dual Weyl models and extremal vector.} For a commutative ring $R$ and a dominant weight $\lambda\in\Z^N$, define in $R[X_{\alpha,\beta}:1\le\alpha,\beta\le N]$ (\cref{res:P5.S2.R10})
+\begin{gather*}
+\nabla_R(N;\lambda)=\nabla_R(N\times N;\lambda^\circ),\qquad \Delta_R(N;\lambda)=\Delta_R(N\times N;\lambda^\circ),\\
+\mathrm{hw}_\lambda=\mathrm{hw}_{\lambda^\circ}.
+\end{gather*}
+\item \emph{Actions of $\GL_N(R)$.} For $g\in M_N(R)$ let $P\mapsto P(gX)$ denote the $R$-algebra endomorphism of $R[X_{\alpha,\beta}]$ substituting $X_{\alpha,\beta}\mapsto\sum_{\gamma=1}^N g_{\alpha,\gamma}X_{\gamma,\beta}$ for all $1\le\alpha,\beta\le N$. For $g\in\GL_N(R)$ and $P\in R[X_{\alpha,\beta}]$, define the left action
+\[
+(g\cdot_\lambda P)(X)=(\det g)^{\operatorname{ds}(\lambda)}\,P(g^{\mathsf T}X)
+\]
+and its contragredient partner $(g\star_\lambda P)(X)=(\det g)^{-\operatorname{ds}(\lambda)}\,P(g^{-1}X)=((g^{-\mathsf T})\cdot_\lambda P)(X)$. Restricting $g\cdot_\lambda$ to $\nabla_R(N;\lambda)$ defines a linear representation $\mathrm{sqRep}_R(N;\lambda)$ of $\GL_N(R)$ on $\nabla_R(N;\lambda)$ (justified in \cref{res:P5.S2.R15.rem}).
+\item \emph{Normalised Fock inner product.} On $\C[X_{\alpha,\beta}:1\le\alpha,\beta\le N]$, let $\langle P,Q\rangle_{\mathrm{Fock}}=\sum_{\gamma}P_\gamma\overline{Q_\gamma}\,\gamma!$ (\cref{res:P5.S2.R01}~(a); $\langle\mathrm{hw}_\lambda,\mathrm{hw}_\lambda\rangle_{\mathrm{Fock}}>0$). The \emph{normalised Fock form} for $\lambda$ is
+\[
+\langle P,Q\rangle_\lambda=\frac{\langle P,Q\rangle_{\mathrm{Fock}}}{\langle\mathrm{hw}_\lambda,\mathrm{hw}_\lambda\rangle_{\mathrm{Fock}}},
+\]
+so $\langle\mathrm{hw}_\lambda,\mathrm{hw}_\lambda\rangle_\lambda=1$; moreover, $\langle\cdot,\cdot\rangle_\lambda$ is $\U(N)$-invariant with respect to $\star_\lambda$ (see \cref{res:P5.S2.R15.rem}).
+\item \emph{Embeddings, restrictions, and interlacing.} Let $\mathsf n\in\N$ with $\mathsf n+1=N$. Write $\iota_{\U(\mathsf n)}\colon\U(\mathsf n)\hookrightarrow\GL_{\mathsf n}(\C)$ for the unitary inclusion, and for any commutative ring $R$ define the group homomorphisms
+\begin{align*}
+\mathrm{emb}_{\GL}\colon\GL_{\mathsf n}(R)&\to\GL_N(R),& g&\mapsto\begin{pmatrix}g&0\\0&1\end{pmatrix},\\
+\delta_{\mathrm{last}}\colon R^\times&\to\GL_N(R),& \zeta&\mapsto\operatorname{diag}(1,\dots,1,\zeta).
+\end{align*}
+Given a group $H$, a homomorphism $\iota\colon H\to\GL_{\mathsf n}(\C)$, a dominant weight $\mu$ of length $\mathsf n$, and a dominant weight $\lambda$ of length $N$, the \emph{small representation} $\pi_{\mathrm{small}}(\mu)$ is the $H$-representation $\mathrm{sqRep}_\C(\mathsf n;\mu)\circ\iota$ on $\nabla_\C(\mathsf n;\mu)$, and the \emph{restricted representation} $\pi_{\mathrm{res}}(\lambda)$ is $\mathrm{sqRep}_\C(N;\lambda)\circ(\mathrm{emb}_{\GL}\circ\iota)$ on $\nabla_\C(N;\lambda)$. We say that $\mu$ \emph{interlaces} $\lambda$ if
+\[
+\lambda_i\ge\mu_i\ge\lambda_{i+1}\qquad\text{for all }1\le i\le\mathsf n.
+\]
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}Branching.\allowbreak{}sqRep, Formalism.\allowbreak{}MainNotions.\allowbreak{}PrimeDegreeVariant.\allowbreak{}embGL, PI.\allowbreak{}lastGL, Formalism.\allowbreak{}MainNotions.\allowbreak{}PrimeDegreeVariant.\allowbreak{}lastGL, Formalism.\allowbreak{}MainNotions.\allowbreak{}PrimeDegreeVariant.\allowbreak{}Interlace, GlobalTheory.\allowbreak{}Branching.\allowbreak{}smallRep, GlobalTheory.\allowbreak{}Branching.\allowbreak{}resRep, Formalism.\allowbreak{}BasicNotions.\allowbreak{}DomWeight, Formalism.\allowbreak{}BasicNotions.\allowbreak{}DomWeight.\allowbreak{}spread, Formalism.\allowbreak{}BasicNotions.\allowbreak{}DomWeight.\allowbreak{}detShift, Formalism.\allowbreak{}BasicNotions.\allowbreak{}DomWeight.\allowbreak{}natW, Formalism.\allowbreak{}BasicNotions.\allowbreak{}nablaSq, Formalism.\allowbreak{}BasicNotions.\allowbreak{}delSq, Formalism.\allowbreak{}BasicNotions.\allowbreak{}extremal, Formalism.\allowbreak{}BasicNotions.\allowbreak{}sqAct, Formalism.\allowbreak{}BasicNotions.\allowbreak{}roundAct, Formalism.\allowbreak{}BasicNotions.\allowbreak{}normFock, GlobalTheory.\allowbreak{}Branching.\allowbreak{}unitaryIncl}\par}
+
+\begin{remark}[Well-definedness and unitary invariance]\label{res:P5.S2.R15.rem}
+For $g,h\in\GL_N(R)$, substituting $X\mapsto g^{\mathsf T}X$ into $P(h^{\mathsf T}X)$ yields $P(h^{\mathsf T}g^{\mathsf T}X)=P((gh)^{\mathsf T}X)$, and likewise substituting $X\mapsto g^{-1}X$ into $P(h^{-1}X)$ yields $P(h^{-1}g^{-1}X)=P((gh)^{-1}X)$; combined with $\det(gh)=\det(g)\det(h)$ and $I_N X=X$, both $\cdot_\lambda$ and $\star_\lambda$ are left actions of $\GL_N(R)$ by $R$-linear automorphisms (formalized as \LeanRef{Formalism.\allowbreak{}BasicNotions.\allowbreak{}factSqActMul}). Row substitution $P\mapsto P(g^{\mathsf T}X)$ preserves column homogeneity and commutes with column additions $\mathrm{coladd}_{l,s}$ on the right, so $g\cdot_\lambda$ preserves $\nabla_R(N;\lambda)$. To see that $g\cdot_\lambda$ also preserves $\Delta_R(N;\lambda)$, for $P\in\Delta_R(N;\lambda)$ consider the conductor ideal $J=\{c\in R:c\,P(g^{\mathsf T}X)\in\Delta_R(N;\lambda)\}\subseteq R$. If $J\ne R$, choose a maximal ideal $\mathfrak m\supseteq J$ and pass to the local ring $R_{\mathfrak m}$; because $\mathrm{hw}_\lambda$, $\mathrm{rowgen}_{\alpha,\beta}$, and row substitution commute with $R\to R_{\mathfrak m}$, membership of the image of $P(g^{\mathsf T}X)$ in $\Delta_{R_{\mathfrak m}}(N;\lambda)$ yields $s\in R\setminus\mathfrak m$ with $s\,P(g^{\mathsf T}X)\in\Delta_R(N;\lambda)$ (clearing denominators in a finite $R_{\mathfrak m}$-combination of generators $w\cdot\mathrm{hw}_\lambda$ and annihilating the kernel of $R[X]\to R_{\mathfrak m}[X]$ on the finitely many coefficients of the difference), contradicting $J\subseteq\mathfrak m$. Thus it suffices to work over a local ring $R_{\mathfrak m}$. Over a local ring, Gaussian elimination factors every matrix $M\in\GL_N(R_{\mathfrak m})$ into elementary transvections $I_N+c\,e_{\beta,\alpha}$ ($\alpha\ne\beta$, $c\in R_{\mathfrak m}$) and elementary diagonal matrices $I_N+(\zeta-1)e_{\alpha,\alpha}$ ($\zeta\in R_{\mathfrak m}^\times$): once columns $1,\dots,\gamma-1$ are standard basis vectors, the identity $(M^{-1}M)_{\gamma,\gamma}=1$ (with $(M^{-1})_{\gamma,i}=0$ for $i<\gamma$) forces a unit entry $M_{i,\gamma}$ for some $i\ge\gamma$ since non-units form the maximal ideal of $R_{\mathfrak m}$; adding row $i$ to row $\gamma$ if $M_{\gamma,\gamma}$ is not already a unit makes the $(\gamma,\gamma)$-entry a unit (as a non-unit plus a unit in a local ring is a unit) without altering columns $1,\dots,\gamma-1$, after which scaling row $\gamma$ to make the $(\gamma,\gamma)$-entry $1$ and clearing the remaining entries of column $\gamma$ completes column $\gamma$. For every $1\le\alpha,\beta\le N$ and $c\in R_{\mathfrak m}$ (covering both $\alpha\ne\beta$ and $\alpha=\beta$ with $c=\zeta-1$), row substitution by $I_N+c\,e_{\beta,\alpha}$ acts on $R_{\mathfrak m}[X]$ as evaluation at $T=c$ of $\mathrm{rowgen}_{\alpha,\beta}(Q)=\sum_{l\ge0}T^l E_{\alpha,\beta}^{(l)}(Q)$, which preserves $\Delta_{R_{\mathfrak m}}(N;\lambda)$ by definition; since row substitution reverses matrix products, stability under these elementary factors implies stability under every matrix in $\GL_N(R_{\mathfrak m})$. Combined with the scalar twist $(\det g)^{\operatorname{ds}(\lambda)}$, $g\cdot_\lambda$ preserves both $\nabla_R(N;\lambda)$ and $\Delta_R(N;\lambda)$ (formalized as \LeanRef{Formalism.\allowbreak{}BasicNotions.\allowbreak{}factSqStable}). Likewise, $\mathrm{hw}_\lambda(I_N)=1\ne0$ ensures $\langle\mathrm{hw}_\lambda,\mathrm{hw}_\lambda\rangle_{\mathrm{Fock}}>0$ and $\langle\mathrm{hw}_\lambda,\mathrm{hw}_\lambda\rangle_\lambda=1$ (formalized as \LeanRef{Formalism.\allowbreak{}BasicNotions.\allowbreak{}bridge\_\allowbreak{}normFock\_\allowbreak{}extremal\_\allowbreak{}holds}). Finally, for any $A\in M_N(\C)$, induction on polynomial degree using \cref{res:P5.S2.R02}~(i) and the chain rule gives the adjointness $\langle P(AX),Q\rangle_{\mathrm{Fock}}=\langle P,Q(A^\ast X)\rangle_{\mathrm{Fock}}$; hence for $g\in\U(N)$ (where $\abs{\det g}=1$ and $(g^{-1})^\ast=g$), substituting $A=g^{-1}$ yields $\langle P(g^{-1}X),Q(g^{-1}X)\rangle_{\mathrm{Fock}}=\langle P,Q(g^{-1}(g^{-1})^\ast X)\rangle_{\mathrm{Fock}}=\langle P,Q\rangle_{\mathrm{Fock}}$ and thus $\langle g\star_\lambda P,\ g\star_\lambda Q\rangle_\lambda=\langle P,Q\rangle_\lambda$ (formalized as \LeanRef{Formalism.\allowbreak{}BasicNotions.\allowbreak{}factNormFockUnitary}).
+\end{remark}
+
+\endgroup

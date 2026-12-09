@@ -1,0 +1,1627 @@
+% P7_S7_d.tex -- chunk 4 of section 7 (Local lattice theory at an inert prime): unit P7.S7.R21.
+% Body only.  The unit is preceded by the lemmas of its split (labels res:P7.S7.R21.L1 to L18).
+
+\medskip
+\noindent\textbf{Local Theorem A: integrality from the Fock metric, in the mean.}
+The statement of \cref{res:P7.S7.R21} below involves a fair amount of combinatorial data (segments of the local
+top set, blocks, digit tables, block lattices of polynomials). They are introduced in
+\cref{res:P7.S7.R21.L1,res:P7.S7.R21.L2,res:P7.S7.R21.L3,res:P7.S7.R21.L4,res:P7.S7.R21.L5}. The proof is then
+organised as follows. \Cref{res:P7.S7.R21.L6,res:P7.S7.R21.L7,res:P7.S7.R21.L8,res:P7.S7.R21.L9,res:P7.S7.R21.L10}
+reduce the mean bound to a statement about individual blocks (a good sublattice of controlled corank in every
+block lattice) together with a counting inequality on digit classes.
+\Cref{res:P7.S7.R21.L11,res:P7.S7.R21.L12,res:P7.S7.R21.L13,res:P7.S7.R21.L14,res:P7.S7.R21.L15,res:P7.S7.R21.L16,res:P7.S7.R21.L18}
+reduce that statement in turn to four bounds on the \emph{level lattices} of a block, collected in
+\cref{res:P7.S7.R21.L17}. The four level bounds are the deep input. They are proved in \cref{res:P7.S7.R21.L17}
+from the harmonic analysis of one tie (\cref{res:P7.S7.R21.L19,res:P7.S7.R21.L20}), the structure of the level
+lattices of a block (\cref{res:P7.S7.R21.L21}), the passage between $\Z_p$ and $\cO$ (\cref{res:P7.S7.R21.L22}), two
+lattice lemmas (\cref{res:P7.S7.R21.L23}), a window bound for the last tie (\cref{res:P7.S7.R21.L24}) and the
+mean-value theorem MV7 (\cref{res:P7.S7.R38}).
+
+Throughout, $\log_p y:=\log y/\log p$ for $y>0$, and $\floor{\cdot}$ is the integer part. Under the window
+hypotheses (W) of \cref{res:P7.S7.R21.L2} every logarithm below is taken of a number $\ge1$ ($a\ge1$ and $NY\ge1$, see
+\cref{res:P7.S7.R21.L11}); where a logarithm or the quotients $a/(kY)$, $2(b_h-b_l)/b'$, $a/b'$ occur outside (W), they are read with the
+convention of the formalization: $\log0=\log_p0:=0$, $\log y:=\log\abs y$ for $y<0$, and $u/0:=0$. For a finite set $F$ we
+write $\abs F$ for its cardinality. A sum or a product over an empty set is $0$, respectively $1$. Natural-number
+subtraction is truncated: for $x,y\in\N$ we write $x\dot- y:=\max(x-y,0)$; every such subtraction below is exact
+on the objects to which it is applied, except where the contrary is stated. A quotient $u/0$ of real numbers is
+read as $0$ only where this is said explicitly (\cref{res:P7.S7.R21.L1,res:P7.S7.R21.L9,res:P7.S7.R21.L10}).
+Several letters which have a fixed meaning elsewhere in the paper are used, from here to the end of the proof of
+\cref{res:P7.S7.R21}, with the local meanings given in
+\cref{res:P7.S7.R21.L1,res:P7.S7.R21.L2,res:P7.S7.R21.L3,res:P7.S7.R21.L4,res:P7.S7.R21.L5} and in the statements which
+introduce them; among them are $b$ (a block), $j$ and $j_+$ (the components of a level), $\xi_c$ (variables of the
+block ring), $q$, $u$, $x$ and $f$.
+
+% ---------------------------------------------------------------------------------------------------------
+\begin{definition}[Local segment instances]\label{res:P7.S7.R21.L1}\Origin{F}
+A \emph{local segment instance} $X$ consists of the following data.
+\begin{enumerate}[label=(\roman*)]
+\item Natural numbers $p$, $n'$, $k\ge 2$, $a$, $N_1$, $G'$, $c$; a subset $\Top_{\mathrm{loc}}\subseteq\Z/n'\Z$ (we
+represent residues by their representatives in $\{0,\dots,n'-1\}$ and call a residue \emph{even} or \emph{odd}
+according to this representative); two maps $\theta\mapsto a_\theta$, $\theta\mapsto b_\theta$ from $\Z/n'\Z$ to
+$\N$ (the \emph{top weights}); real numbers $b'$, $Y$, $\bar Y$, $b_l$, $b_h$, $c_{\mathrm{cl}}$, $D_{\mathrm{LP}}$,
+$c_\star$.
+\item An unramified quadratic setting $(p,n',W,\operatorname{Frac}W,\cO,K_f,\iota,\sigma,\iota_0,w)$ in the sense of
+\cref{res:P7.S7.R01}~(a) (written there with $\mathsf W,\mathsf Q,\mathsf O,\mathsf K,\varpi$): $p$ is a prime, $p\ge5$,
+$n'\ge2$ is even; $W$ is a discrete valuation ring, separated and complete for the $p$-adic topology, with uniformiser $p$
+and $\abs{W/pW}=p^{n'}$; $\sigma$ is a ring automorphism of $\operatorname{Frac}W$ with $\sigma(x)\in x^p+pW$ for $x\in W$
+and $\sigma^{n'}=\mathrm{id}$; $\iota_0\colon W\to\cO$ makes the discrete valuation ring $\cO$ a finitely generated
+$W$-module, $\cO$ is complete, $w\in\cO$ is a uniformiser with $w^2=p$, $\abs{\cO/w\cO}=p^{2n'}$, every integer is a
+square in $\cO$; $K_f$ is a field of fractions of $\cO$ and $\iota\colon\operatorname{Frac}W\to K_f$ extends
+$\iota_0$. We write $K:=K_f=\operatorname{Frac}\cO$ and $v\colon K\to\Q\cup\{\infty\}$ for the valuation of $K$
+normalised by $v(p)=1$ (so $v(w)=\tfrac12$).
+\item A \emph{segment index} $\beta_0$ (see (iv)), and real numbers $y_a$, $y_b$ (window extensions) and
+$\varrho$ (the \emph{margin}).
+\end{enumerate}
+\emph{Derived quantities.} $N:=\abs{\Top_{\mathrm{loc}}}$, $Q:=p^{G'}$, and, for real constants $C_0$, $C_{de}$,
+$C_{E1}$, $C_{E2}$:
+\[
+\Lambda:=C_0N_1^2\log a,\qquad \mathrm{de}:=\frac{C_{de}N_1\Lambda}{k}+\frac{2(b_h-b_l)}{b'},\qquad
+J_0:=\frac{\Lambda b'}{k},
+\]
+\[
+E_0:=C_{E1}\Bigl(\frac a{p^2}+\frac{b'}p+\frac{\Lambda N_1a}{pk}+\frac{\Lambda b'}k\Bigr)+C_{E2}\,k^2N_1Q^2c,
+\]
+\begin{gather*}
+\mathrm{lg}:=\log_p(8a+k-1)+1,\qquad \kappa_1:=(k-1)^2\,\mathrm{lg},\qquad \kappa_0:=2Nk\log_pa,\\
+D(C):=C\,Y^2N_1^2k^2\,\mathrm{lg}+2\kappa_0\quad(C\in\R).
+\end{gather*}
+(As above, if $b'=0$ the quotient $2(b_h-b_l)/b'$ in $\mathrm{de}$ and $a/b'$ in $s^\flat$ below are read as $0$; under (W5) below, $b'>0$.)
+\begin{enumerate}[label=(\roman*),start=4]
+\item \emph{Segments.} Let $\theta_0<\theta_1<\dots<\theta_{\mathsf S-1}$ be the even elements of
+$\Top_{\mathrm{loc}}$, indices of the $\theta_\beta$ being read modulo $\mathsf S$. For $x,y\in\Z/n'\Z$ let
+$\operatorname{cd}(x,y)\in\{0,\dots,n'-1\}$ be the representative of $y-x$. The \emph{gap} of segment $\beta$ is
+$G_\beta:=\operatorname{cd}(\theta_\beta,\theta_{\beta+1})$ if this is non-zero and $G_\beta:=n'$ otherwise. Let
+$e_{\beta,0}<\dots<e_{\beta,s_\beta-1}$ be the distinct values $\operatorname{cd}(\theta_\beta,\theta)$ for odd
+$\theta\in\Top_{\mathrm{loc}}$ with $0<\operatorname{cd}(\theta_\beta,\theta)<G_\beta$, and
+$\pi_{\beta,i}:=\theta_\beta+e_{\beta,i}$ (the \emph{positions} of segment $\beta$); $s_\beta$ is the
+\emph{length} of segment $\beta$. The positions of a segment are pairwise distinct and different from
+$\theta_{\beta+1}$: $\pi_{\beta,i}$ is the odd element $\theta$ of $\Top_{\mathrm{loc}}$ with
+$\operatorname{cd}(\theta_\beta,\theta)=e_{\beta,i}$, distinct $e_{\beta,i}$ give distinct $\theta$, and
+$\theta_{\beta+1}$ is even. The segment index $\beta_0$ of (iii) is one of $0,\dots,\mathsf S-1$.
+\item \emph{The segment datum of $X$} (for constants $C_0,C_{E1},C_{E2}$). Write $s:=s_{\beta_0}$,
+$e_i:=e_{\beta_0,i}$, $\pi_i:=\pi_{\beta_0,i}$, $G:=G_{\beta_0}$. Put
+$s^\flat:=\#\{i<s:\ p^{e_i}<a/b'\}$ (these are the indices $i<s^\flat$), $t_{\rm seg}:=s-s^\flat$,
+$P_i:=p^{G-e_i}$, $Q_{\beta_0}:=p^{G}$, $b^{\rm top}_i:=b_{\pi_i}$ ($i<s$), $b^+:=b_{\theta_{\beta_0+1}}$, and
+\[
+A_0:=\Bigl\lfloor\frac{a-E_0}{Q_{\beta_0}}\Bigr\rfloor\in\Z .
+\]
+For $0\le l<t_{\rm seg}$ put $u_l:=s^\flat+l$ (the \emph{tie positions}).
+\item \emph{The window.} $\mathcal W:=\{\alpha\in\Z:\ a\le\alpha\le\max(0,\floor{a+a/(kY)+y_a})\}$ (with $a/(kY):=0$ if $Y=0$,
+as said above; when $a=0$ and $a+a/(kY)+y_a<0$, $\mathcal W=\{0\}$, matching the formalization's natural-number floor; every statement below that involves $\mathcal W$ either assumes (HI), under which $Y\ge1$, $a\ge1$ and $y_a\ge0$, or holds with this convention). Elements $\alpha\in\mathcal W^s$
+are the \emph{top inputs} and $\alpha_+\in\mathcal W$ the \emph{last input} of the segment.
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{Formalism.MainNotions.flipOneThree.Inst, Formalism.MainNotions.ColumnSystems.Loc,
+Formalism.MainNotions.ColumnSystems.Loc.La, Formalism.MainNotions.ColumnSystems.Loc.de,
+Formalism.MainNotions.ColumnSystems.Loc.E0, Formalism.MainNotions.ColumnSystems.Loc.J0,
+Formalism.MainNotions.ColumnSystems.Loc.seg, Formalism.MainNotions.G.lambdaScale, Formalism.MainNotions.G.errorTermBound,
+Formalism.MainNotions.flipOneThree.lgA, Formalism.MainNotions.flipOneThree.kappaOneExponent,
+Formalism.MainNotions.flipOneThree.kappaZeroExponent, Formalism.MainNotions.flipOneThree.depthD,
+Formalism.MainNotions.G.numSeg, Formalism.MainNotions.G.segStart, Formalism.MainNotions.G.segNext,
+Formalism.MainNotions.G.segG, Formalism.MainNotions.G.segDists, Formalism.MainNotions.G.segS,
+Formalism.MainNotions.G.segPos, Formalism.MainNotions.G.segData, Formalism.MainNotions.G.SegData,
+Formalism.MainNotions.G.SegData.P, Formalism.MainNotions.G.SegData.A0, Formalism.MainNotions.G.SegData.t,
+Formalism.MainNotions.G.uTop, Formalism.MainNotions.flipOneThree.Inst.winA,
+Formalism.MainNotions.G.UnramifiedQuadraticSetting, Formalism.MainNotions.G.vK}\par}
+
+\begin{remark}
+The formalization stores the integer $k-1$ rather than $k$ (it is also the number of columns of the polynomial
+variables below), and the segment data are those of the segment
+$\beta_0$ only. The quantities $\Lambda,\mathrm{de},E_0$ depend on the constants $C_0,C_{de},C_{E1},C_{E2}$; we
+suppress this dependence. The statement of \cref{res:P7.S7.R21} carries in Lean a point of the global proof as a
+parameter (\cref{res:P3.S4.R02}); no clause of the statement uses it, and it is dropped here.
+\end{remark}
+
+% ---------------------------------------------------------------------------------------------------------
+\begin{definition}[Window hypotheses]\label{res:P7.S7.R21.L2}\Origin{F}
+Let $X$ be a local segment instance and $C_0,C_{\bar Y},C_{de},C_k,C_D,C_b,C_c$ real numbers.
+\emph{The window hypotheses} $\mathrm{(W)}$ are the following conditions:
+\begin{enumerate}[label=(W\arabic*)]
+\item $1\le Y$ and $k^2Y^2\le p$;
+\item $\Top_{\mathrm{loc}}$ has an even element, and $\mathsf S\ge2$;
+\item $G_\beta\le G'$ and $s_\beta\le N_1$ for every segment $\beta$; $N_1\ge1$ and $2N_1+2\le k-1$;
+\item $8\log(NY)\le\Lambda$;
+\item $0<b'$, $b_l\le b'\le b_h$, $\bar YN\Lambda b'/k\le b_h-b_l\le b'/2$;
+\item $C_{\bar Y}\le\bar Y$, $2\bar YN\Lambda<k$, and $kY^2\bar YN\Lambda\log a\le a/b'$;
+\item $\mathrm{de}<1/6$, $p<a/b'$ and $C_kN\Lambda^2\le k$;
+\item for no odd $d'\in\N$ does $(a/b')(1-2\,\mathrm{de})\le p^{d'}\le(a/b')(1+2\,\mathrm{de})$ hold;
+\item $0\le c_{\mathrm{cl}}\le\Lambda b'/k$;
+\item $C_DNY^2(N_1^5+k^3)\log_pa\le D_{\mathrm{LP}}$ and $8(D_{\mathrm{LP}}+1)\le c_\star$;
+\item $C_bk^3NQ^4(c_\star+Nc_{\mathrm{cl}}+n'c_{\mathrm{cl}})Y\le b'$.
+\end{enumerate}
+\emph{The bound on $c$} $\mathrm{(CB)}$ is $c\le C_c\,(c_\star+Nk\log_pa+Nc_{\mathrm{cl}}+n'c_{\mathrm{cl}})$.
+\emph{The hypothesis} $\mathrm{(HI)}$ is the conjunction of $\mathrm{(W)}$, $\mathrm{(CB)}$ and
+\begin{enumerate}[label=(H\arabic*)]
+\item $0\le y_a\le 2J_0$ and $0\le y_b\le 2J_0$;
+\item $b_l\le b_\theta\le b_h+y_b$ for every $\theta\in\Top_{\mathrm{loc}}$;
+\item $kY^2\log a\le a/b'$;
+\item $0\le\varrho\le b'/(kQY)$.
+\end{enumerate}
+For a map $\alpha'\colon\Z/n'\Z\to\N$ we say that $\alpha'$ \emph{lies in the window} if
+$a\le\alpha'_\theta\le a+a/(kY)+y_a$ and $b_l\le b_\theta\le b_h+y_b$ for every $\theta\in\Top_{\mathrm{loc}}$.
+\end{definition}
+{\raggedright\Lean{Formalism.MainNotions.flipOneThree.HI, Formalism.MainNotions.ColumnSystems.WindowHypotheses,
+Formalism.MainNotions.ColumnSystems.CBound, Formalism.MainNotions.ColumnSystems.InWin,
+Formalism.MainNotions.flipOneThree.Inst.InWinA}\par}
+
+% ---------------------------------------------------------------------------------------------------------
+\begin{definition}[Blocks of the segment]\label{res:P7.S7.R21.L3}\Origin{F}
+Let $X$ be a local segment instance with segment datum as in \cref{res:P7.S7.R21.L1}~(v).
+\begin{enumerate}[label=(\roman*)]
+\item A \emph{block} is a tuple $b=(\rho^z,\rho^y,\mathrm o,\mathrm w,\mathrm g,\mathrm o_+)$ of digit tables
+$\rho^z,\rho^y\colon\{0,\dots,s-1\}\times\{0,\dots,k-1\}\to\N$, maps
+$\mathrm o,\mathrm w,\mathrm g\colon\{0,\dots,s-1\}\to\N$ and $\mathrm o_+\in\N$. The pair $(\rho^z,\rho^y)$ is the
+\emph{digit class} of $b$; $\mathrm{Dig}$ denotes the finite set of pairs of digit tables with
+$\rho^z_{i,c},\rho^y_{i,c}<P_i$ for all $i,c$.
+\item For $\alpha\in\N^s$ the \emph{coarse parts} are
+$A_i(b):=\floor{(b^{\rm top}_i\dot-\sum_c\rho^z_{i,c})/P_i}$ and
+$C_i(\alpha,b):=\floor{(\alpha_i\dot-\sum_c\rho^y_{i,c})/P_i}$. Put $\mathrm{oe}_i(b):=\mathrm w_i+\mathrm g_i$ for
+$i<s^\flat$ and $\mathrm{oe}_i(b):=\mathrm o_i$ for $i\ge s^\flat$; for $0\le l\le s$ the \emph{capacity}
+$\operatorname{cap}_l(b):=A_0+\sum_{i<l}(A_i(b)-\mathrm{oe}_i(b))\in\Z$, and
+\[
+O_+(b):=\operatorname{cap}_s(b)+\Bigl(\frac\Lambda k+\frac4{p^2}\Bigr)\sum_{i<s}\frac{2a}{P_i}+\frac{\Lambda b^+}{k}.
+\]
+\item $(\rho^z,\rho^y)$ is \emph{compatible} with $\alpha$, written $\operatorname{Compat}((\rho^z,\rho^y),\alpha)$, if
+$\rho^z_{i,c},\rho^y_{i,c}<P_i$ for all $i,c$, and for every $i$: $\sum_c\rho^z_{i,c}\le b^{\rm top}_i$ and
+$P_i\mid b^{\rm top}_i-\sum_c\rho^z_{i,c}$; $\sum_c\rho^y_{i,c}\le\alpha_i$ and $P_i\mid\alpha_i-\sum_c\rho^y_{i,c}$.
+\item The block $b$ is \emph{kept} for $\alpha$ if its digit class is compatible with $\alpha$ and
+\begin{itemize}
+\item for $i\ge s^\flat$: $\mathrm o_i\le A_i(b)$, $\mathrm o_i\le\operatorname{cap}_i(b)+\Lambda A_i(b)/k$,
+$\mathrm w_i=\mathrm g_i=0$;
+\item for $i<s^\flat$: $\mathrm o_i=0$, $\mathrm w_i\le A_i(b)$, $\mathrm g_i\le C_i(\alpha,b)$,
+$\mathrm w_i+\mathrm g_i\le A_i(b)(1+4/p^2)+\Lambda\operatorname{cap}_i(b)/k$ and $\mathrm g_i\le2\Lambda A_0/k$;
+\item $\mathrm o_+\le O_+(b)$.
+\end{itemize}
+$\mathcal K(\alpha)$ denotes the set of blocks kept for $\alpha$, and $\mathcal K(\alpha,\delta)$ the subset of those of
+digit class $\delta$. The \emph{special constant} of $b$ is
+$\mathrm{sp}_b:=\prod_{i<s^\flat}(A_i(b)\dot-\mathrm w_i)!\,\mathrm g_i!$.
+\item \emph{Letters of a block.} For $\alpha\in\N^s$ the block $b$ defines a \emph{letter datum} on the $2s+1$
+letters $0,\dots,2s$: the letter $\lambda$ has sign $+$ if $\lambda$ is even and $-$ if $\lambda$ is odd, and degree
+$\deg(2s)=\mathrm o_+$; $\deg(2i)=\mathrm w_i$ for $i<s^\flat$ and $\mathrm o_i$ for $i\ge s^\flat$;
+$\deg(2i+1)=C_i(\alpha,b)\dot-\mathrm g_i$ for $i<s^\flat$ and $C_i(\alpha,b)$ for $i\ge s^\flat$.
+\item \emph{Ties and thresholds.} For $l<t_{\rm seg}$: the tie at the letters $2u_l,2u_l+1$ has \emph{multiplicity}
+$z_l:=A_{u_l}(b)\dot-\mathrm o_{u_l}$. The thresholds are indexed by $0\le q\le t_{\rm seg}$:
+$J_q:=2u_q+1$ and $\vartheta_q:=\floor{\operatorname{cap}_{u_q}(b)-\varrho}$ for $q<t_{\rm seg}$, and
+$J_{t_{\rm seg}}:=2s+1$, $\vartheta_{t_{\rm seg}}:=\floor{\operatorname{cap}_s(b)-\varrho}$. Finally
+$z_+:=\alpha_+\dot-\mathrm o_+$ for $\alpha_+\in\N$. (On blocks kept for $\alpha$, the truncated subtractions $A_i(b)\dot-\mathrm w_i$, $C_i(\alpha,b)\dot-\mathrm g_i$, $A_{u_l}(b)\dot-\mathrm o_{u_l}$ are exact.)
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{Formalism.MainNotions.G.SegBlock, Formalism.MainNotions.G.coarseA, Formalism.MainNotions.G.coarseC,
+Formalism.MainNotions.G.oEff, Formalism.MainNotions.G.cap, Formalism.MainNotions.G.Oplus,
+Formalism.MainNotions.G.DigitsOK, Formalism.MainNotions.G.Kept, Formalism.MainNotions.G.specConst,
+Formalism.MainNotions.G.segChain, Formalism.MainNotions.G.segTies, Formalism.MainNotions.G.segmentCapacities,
+Formalism.MainNotions.G.blockBase, Formalism.MainNotions.G.blockData, Formalism.MainNotions.G.BlockData.withMargin,
+Formalism.MainNotions.G.CountingStatementReduction.Compat, Formalism.MainNotions.G.CountingStatementReduction.digSet,
+Formalism.MainNotions.G.CountingStatementReduction.clSet}\par}
+
+% ---------------------------------------------------------------------------------------------------------
+\begin{definition}[Block lattices, the Fock form and the bad share]\label{res:P7.S7.R21.L4}\Origin{F}
+Let $F$ be a field of characteristic $0$ ($F=K$ or $F=\Q_p$ below).
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Fock form.} On a polynomial ring $F[X_v:v\in V]$ put
+$\langle\Phi,\Psi\rangle:=\sum_\mu\Phi_\mu\Psi_\mu\,\mu!$, where $\Phi=\sum_\mu\Phi_\mu X^\mu$ and
+$\mu!:=\prod_v\mu_v!$.
+\item \emph{Letter data and their spaces.} A letter datum $\mathcal L$ on $N'$ letters is a sign
+$\epsilon(\lambda)\in\{+,-\}$ and a degree $\deg(\lambda)\in\N$ for each letter $\lambda<N'$. In
+$F[X_{\lambda,c}:\lambda<N',\ c<k-1]$ let $\operatorname{Pol}(\mathcal L)$ be the span of the monomials $X^\mu$ with
+$\sum_c\mu_{\lambda,c}=\deg(\lambda)$ for every $\lambda$. For $0\le j\le N'$ and $c,d<k-1$ put
+$E^{(j)}_{cd}:=\sum_{\lambda<j}\epsilon(\lambda)\,X_{\lambda,\gamma}\partial_{\lambda,\gamma'}$ with
+$(\gamma,\gamma')=(c,d)$ if $\epsilon(\lambda)=+$ and $(\gamma,\gamma')=(d,c)$ if $\epsilon(\lambda)=-$; and
+$\operatorname{wt}_j(\mu):=\sum_{\lambda<j}\epsilon(\lambda)\mu_{\lambda,0}$. For $M\in\Z\cup\{\infty\}$ let
+$\operatorname{YC}_j(M)$ be the largest subspace stable under all $E^{(j)}_{cd}$ and contained in the span of the
+monomials $X^\mu$ with $\operatorname{wt}_j(\mu)\le M$. For $J\in\{0,\dots,N'\}^{q'}$ and
+$\vartheta\in(\Z\cup\{\infty\})^{q'}$ put
+\[
+Y_F(\mathcal L,J,\vartheta):=\operatorname{Pol}(\mathcal L)\cap\textstyle\bigcap_{q}\operatorname{YC}_{J_q}(\vartheta_q),
+\]
+and, for $F=K$ (resp.\ $\Q_p$), $Y_{\cO}$ (resp.\ $Y_{\Z_p}$) is its intersection with the polynomials with
+coefficients in $\cO$ (resp.\ $\Z_p$).
+\item \emph{Variables of a block.} The \emph{block ring} is $K[X_{\lambda,c},\,Z_q,\,S_q]$ with
+$0\le\lambda\le2s+1$, $c<k-1$, $0\le q\le t_{\rm seg}$; write $\xi_c:=X_{2s+1,c}$. Put
+$\widehat E_l:=Z_lS_l+\sum_cX_{2u_l,c}X_{2u_l+1,c}$ ($l<t_{\rm seg}$) and
+$E_+:=Z_{t_{\rm seg}}S_{t_{\rm seg}}+\sum_cX_{2s,c}\xi_c$.
+\item \emph{Levels.} Fix $\alpha\in\N^s$, $\alpha_+\in\N$ and a block $b$, with letter datum $\mathcal L$, ties and
+thresholds as in \cref{res:P7.S7.R21.L3}. A \emph{level} is a pair $\ell=(j,j_+)\in\N^{t_{\rm seg}}\times\N$ with
+$j_l\le\deg(2u_l)$, $j_l\le\deg(2u_l+1)$ for all $l$ and $j_+\le\min(\deg(2s),b^+)$. Its \emph{reduced letter datum}
+$\mathcal L_\ell$ has the same signs and degrees $\deg_\ell(\lambda):=\deg(\lambda)-j_l$ if $\lambda\in\{2u_l,2u_l+1\}$,
+$\deg_\ell(2s):=\deg(2s)-j_+$, and $\deg_\ell(\lambda):=\deg(\lambda)$ otherwise.
+\item \emph{Block lattice.} $\operatorname{Gen}(\ell)$ is the set of products
+\[
+\prod_l\widehat E_l^{\,j_l}\cdot E_+^{\,j_+}\cdot\prod_lZ_l^{z_l}\cdot Z_{t_{\rm seg}}^{z_+}\cdot y\cdot g,
+\]
+with $y\in Y_{\cO}(\mathcal L_\ell,J,\vartheta)$ (a polynomial in the $X_{\lambda,c}$, $\lambda\le2s$) and $g$ a
+homogeneous polynomial of degree $b^+-j_+$ in $\xi_0,\dots,\xi_{k-2}$ with coefficients in $\cO$. Let
+$\mathrm{SSZ}$ be the $\cO$-span of $\bigcup_\ell\operatorname{Gen}(\ell)$ over all levels, $\mathrm{Sp}_b$ the set of
+polynomials $\Phi$ with $v(\Phi_\mu)+\tfrac12v_p(\mu!)+\tfrac12v_p(\mathrm{sp}_b)\ge0$ for all $\mu$, and
+\[
+\mathbf L_b=\mathbf L_b(\alpha,\alpha_+,\varrho):=\bigl(K\cdot\mathrm{SSZ}\bigr)\cap\mathrm{Sp}_b,\qquad
+\operatorname{brk}(\alpha,\alpha_+,b):=\dim_K\bigl(K\cdot\mathrm{SSZ}\bigr).
+\]
+The \emph{block form} is $\mathrm{sp}_b\langle\cdot,\cdot\rangle$.
+\item \emph{Segment lattice.} $\mathbf L(\alpha,\alpha_+):=\bigoplus_{b\in\mathcal K(\alpha)}\mathbf L_b(\alpha,\alpha_+,\varrho)$ with
+the form $\langle\langle(\Phi_b),(\Psi_b)\rangle\rangle:=\sum_{b\in\mathcal K(\alpha)}\mathrm{sp}_b\langle\Phi_b,\Psi_b\rangle$
+($\mathcal K(\alpha)$ is finite by \cref{res:P7.S7.R21.L7}).
+\item \emph{Good sublattices and the bad share.} Let $\mathbf L$ be an $\cO$-submodule of a $K$-vector space (so
+$\mathbf L$ is torsion free) with a map
+$\mathfrak b\colon\mathbf L\times\mathbf L\to K$, and $D\in\R$. An $\cO$-submodule $\mathbf L_1\subseteq\mathbf L$ is
+\emph{good at depth $D$} if it is saturated in $\mathbf L$ (for $0\ne c'\in\cO$ and $x\in\mathbf L$, $c'x\in\mathbf L_1$
+implies $x\in\mathbf L_1$) and every primitive $u\in\mathbf L_1$ (that is, $u=c'x$ with $x\in\mathbf L_1$ forces
+$c'\in\cO^\times$) admits $u'\in\mathbf L$ with $\mathfrak b(u,u')\ne0$ and $v(\mathfrak b(u,u'))\le D$. The
+\emph{bad share}, for $\rk_{\cO}\mathbf L<\infty$, is $\kappa(\mathbf L,\mathfrak b,D):=0$ if $\rk_{\cO}\mathbf L=0$, and otherwise
+\[
+\kappa(\mathbf L,\mathfrak b,D):=\frac{\rk\mathbf L-\max\{\rk\mathbf L_1:\ \mathbf L_1\subseteq\mathbf L\ \text{good at depth }D\}}{\rk\mathbf L}.
+\]
+(The zero submodule is good, as $\mathbf L$ is torsion free and $0$ is not primitive, and good submodules have rank
+$\le\rk\mathbf L$, so the maximum exists. The formalization also assigns the value $0$ when the rank is infinite; this
+case does not occur below, by \cref{res:P7.S7.R21.L7}.) Finally
+$\kappa_T(\alpha,\alpha_+;D):=\kappa(\mathbf L(\alpha,\alpha_+),\langle\langle\cdot,\cdot\rangle\rangle,D)$.
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{Formalism.MainNotions.G.fock, Formalism.MainNotions.G.ChainLetters, Formalism.MainNotions.G.chPol,
+Formalism.MainNotions.G.Pol, Formalism.MainNotions.G.glAct, Formalism.MainNotions.G.chWt,
+Formalism.MainNotions.G.chStable, Formalism.MainNotions.G.YCond, Formalism.MainNotions.G.Yjt,
+Formalism.MainNotions.G.YjtZ, Formalism.MainNotions.G.IntPol, Formalism.MainNotions.G.BlockData.Ehat,
+Formalism.MainNotions.G.BlockData.Eplus, Formalism.MainNotions.G.XiPolZ, Formalism.MainNotions.G.BlockData.LevelOK,
+Formalism.MainNotions.G.BlockData.lettersAt, Formalism.MainNotions.G.BlockData.gens,
+Formalism.MainNotions.G.BlockData.SSZ, Formalism.MainNotions.G.bbSpec, Formalism.MainNotions.G.blockLat,
+Formalism.MainNotions.G.blockRank, Formalism.MainNotions.G.segLat, Formalism.MainNotions.G.segForm,
+Formalism.MainNotions.G.CountingStatementReduction.blockForm, Formalism.MainNotions.G.SatIn,
+Formalism.MainNotions.G.PrimIn, Formalism.MainNotions.G.GoodSub, Formalism.MainNotions.G.GoodShare,
+Formalism.MainNotions.G.vLE, Formalism.MainNotions.G.badShare, Formalism.MainNotions.G.kapT,
+Formalism.MainNotions.flipOneThree.meanKapT}\par}
+
+\begin{remark}\label{rem:P7S7R21-segment-form}
+In Lean the segment lattice is a submodule of the product, over \emph{all} blocks, of copies of the block ring, with
+component $0$ at blocks that are not kept, and the form is a sum with finitely many non-zero terms on it; the
+identification with the finite direct sum of (vi) is immediate. The set $\mathrm{Sp}_b$ of (v) is in Lean the
+$\cO$-span of the monomials $c'X^\mu$ satisfying the inequality; since for fixed $\mu$ the admissible $c'$ form an
+$\cO$-submodule of $K$, the span is the set described in (v).
+\end{remark}
+
+% ---------------------------------------------------------------------------------------------------------
+\begin{definition}[Admissible instances]\label{res:P7.S7.R21.L5}\Origin{F}
+Let $X$ be a local segment instance and $C_0,C_{\bar Y},C_{de},C_k,C_D,C_b,C_{E1},C_{E2},C_\kappa,C_c,C_s$ real
+numbers. For a field $F$ of characteristic $0$, a family $E=(E_{cd})_{c,d<n}$ of endomorphisms of an $F$-vector space
+$V$ and $\lambda\in\Z^n$, write $V_\lambda:=\bigcap_c\ker(E_{cc}-\lambda_c)$; a \emph{highest weight vector of weight
+$\lambda$} is $0\ne v\in V_\lambda$ with $E_{cd}v=0$ for $c<d$; $\operatorname{Iso}(\lambda)$ is the span of the vectors
+$Uv$, $U$ in the monoid generated by the $E_{cd}$, $v$ a highest weight vector of weight $\lambda$; an
+\emph{isotypic projection onto $T\subseteq\Z^n$} is an endomorphism equal to the identity on
+$\operatorname{Iso}(\lambda)$ for $\lambda\in T$ and to $0$ on $\operatorname{Iso}(\mu)$ for $\mu\notin T$. A letter
+datum $\mathcal L$ on $2s+1$ letters is \emph{realised} if $\mathcal L=\mathcal L_\ell$ for some
+$\alpha\in\mathcal W^s$, $\alpha_+\in\mathcal W$, $b\in\mathcal K(\alpha)$ and a level $\ell$ of $(\alpha,\alpha_+,b)$.
+For such $\mathcal L$ and $j\le2s+1$ let $E^{(j)}$ be the family of \cref{res:P7.S7.R21.L4}~(ii) on
+$K[X_{\lambda,c}:\lambda\le2s,c<k-1]$, and $E'^{(j)}$ its subfamily with $c,d<k-2$. The instance $X$ is
+\emph{admissible} if (A1)--(A11) hold.
+\begin{enumerate}[label=(A\arabic*)]
+\item Assume (HI). For every realised $\mathcal L$, every $j\le2s+1$ and $\mathcal E\in\{E^{(j)},E'^{(j)}\}$: for every
+set $T$ of weights an isotypic projection onto $T$ exists, and every isotypic projection $e$ onto $T$ satisfies
+$\langle e\Phi,\Psi\rangle=\langle\Phi,e\Psi\rangle$ on $\operatorname{Pol}(\mathcal L)$ and maps
+$p^{\ceil{\kappa_1}}\cdot(\operatorname{Pol}(\mathcal L)\cap\cO[X])$ into $\cO[X]$ and
+$p^{\ceil{\kappa_1}}\cdot(\operatorname{Pol}(\mathcal L)\cap\mathrm{Sp}^{(1)})$ into $\mathrm{Sp}^{(1)}$
+($\mathrm{Sp}^{(1)}$ as in \cref{res:P7.S7.R21.L4}~(v) with $\mathrm{sp}=1$). For $j\le j'\le2s+1$, isotypic
+projections for $E^{(j)}$ and $E^{(j')}$, for $E^{(j)}$ and $E'^{(j')}$, and for $E'^{(j)}$ and $E'^{(j')}$ commute.
+\item For every $n$ with $n+1\le k-1$, every finite-dimensional $K$-vector space $V$ (with compatible
+$\cO$-structure), every family $E$ indexed by $c,d\le n$, $\lambda\in\Z^{n+1}$ and $v\in V$ such that $E$ satisfies
+$[E_{cd},E_{c'd'}]=\delta_{dc'}E_{cd'}-\delta_{d'c}E_{c'd}$, $V$ is the sum of the $V_\mu$, $\lambda$ is dominant
+($\lambda_0\ge\dots\ge\lambda_n$), $v$ is a highest weight vector of weight $\lambda$ generating $V$ under the monoid
+of the $E_{cd}$, and $\lambda_0-\lambda_n\le8a$: let $\Delta(v)$ be the $\cO$-span of the $Uv$, $U$ in the monoid
+generated by the divided powers $E_{cd}^m/m!$ ($c\ne d$) and the binomials $\binom{E_{cc}}{m}$, and $\nabla(v)$ the
+set of $x$ with $Ux\in\cO v+\sum_{\mu\ne\lambda}V_\mu$ for all such $U$. Then
+$p^{\ceil{\kappa_1}}\nabla(v)\subseteq\Delta(v)$, and every finitely generated $\cO$-submodule $M$ stable under
+these $U$, containing $v$ and with $M\cap V_\lambda=\cO v$, satisfies $\Delta(v)\subseteq M\subseteq\nabla(v)$.
+\item Assume (HI). For every realised $\mathcal L$, $j\le2s+1$ and $\lambda\in\Z^{k-1}$ with
+$\lambda_0\ge\dots\ge\lambda_{k-3}$ there is an idempotent $P$ of $K[X]$ with image
+$V_\lambda\cap\bigcap_{c<d<k-2}\ker E^{(j)}_{cd}$, with
+$\ker P\cap V_\lambda=\bigl(\sum_{d<c<k-2}\operatorname{im}E^{(j)}_{cd}\bigr)\cap V_\lambda$ (weight spaces for
+$E^{(j)}$), self-adjoint for $\langle\cdot,\cdot\rangle$ on $V_\lambda$, and with
+$p^{\ceil{\kappa_1}}P\Phi\in\cO[X]$ for $\Phi\in\operatorname{Pol}(\mathcal L)\cap V_\lambda\cap\cO[X]$.
+\item[(A4)--(A7)] Four statements on the coordinate rings of general linear groups, independent of $X$, with (A4), (A5), (A7) over an arbitrary discrete valuation ring $R$ and (A6) over a field $R$ of characteristic $0$: for $r'\ge0$, $c'\in\Z$, $\kappa\in\Z^{r'}$ let
+$\mathrm{HB}(r',c',\kappa)$ be the set of $f\in R[g_{ab},\det^{-1}]_{a,b\le r'}$ with
+$f(\mathbf b\mathbf g)=u_0^{c'}\prod_iu_{i+1}^{\kappa_i}f(\mathbf g)$ for all $R$-algebras $A$, $\mathbf g\in\GL_{r'+1}(A)$
+and lower triangular $\mathbf b\in\GL_{r'+1}(A)$ with diagonal $(u_0,\dots,u_{r'})$, and $g_{0r'}$ the
+$(0,r')$-entry. In (A4)--(A6) $r'\ge1$; in (A7) $r'\ge0$ and $\kappa\in\Z^{r'+1}$. (A4) If $f\in\mathrm{HB}(r',c',\kappa)$ and $g_{0r'}\mid f$, then $f=g_{0r'}f_1$ with
+$f_1\in\mathrm{HB}(r',c'-1,\kappa)$. (A5) If $f\in\mathrm{HB}(r',c',\kappa)$, $0\ne a'\in R$ and $g_{0r'}\mid f-a'h$,
+then $g_{0r'}\mid h-f'$ for some $f'\in\mathrm{HB}(r',c',\kappa)$. (A6) Over a field $R$ of characteristic $0$ with
+$\kappa_0\le c'$: the dimension of the span of $\mathrm{HB}(r',c',\kappa)$ is the sum of that of its image modulo
+$g_{0r'}$ and that of $\mathrm{HB}(r',c'-1,\kappa)$, and the former equals
+$\sum_{\kappa'}\dim\operatorname{span}\mathrm{HB}(r'-1,c',\kappa')$ over $\kappa'$ with
+$\kappa_{i+1}\le\kappa'_i\le\kappa_i$. (A7) For the matrix $\mathbf R$ with first row $(1,X_0,\dots,X_{r'})$, first
+column $(1,0,\dots,0)^{\rm t}$ and lower right block $(g_{ab})$: $\mathbf R$ is invertible, and $f\mapsto f(\mathbf R)$
+is injective on $\mathrm{HB}(r'+1,c',\kappa)$, takes values in polynomials in $X_0,\dots,X_{r'}$ with coefficients in
+$\mathrm{HB}(r',\kappa_0,(\kappa_{i+1})_i)$, is saturated (if $f(\mathbf R)=a'F$ with $a'\ne0$ and such coefficients,
+then $F=f'(\mathbf R)$ for some $f'\in\mathrm{HB}(r'+1,c',\kappa)$), and for every $e\in\N$, $g_{0,r'+1}^{e}\mid f$ if and only if
+$X_{r'}^{e}\mid f(\mathbf R)$.
+\item[(A8)] For every letter datum $\mathcal L$ on $N'$ letters, all $J\in\{0,\dots,N'\}^{q'}$ and
+$\vartheta\in(\Z\cup\{\infty\})^{q'}$: $Y_{\cO}(\mathcal L,J,\vartheta)$ is the $\cO$-span of the standard vectors
+$\Psi(\mathbf P,I)$, where $\mathbf P=(\mu^{(0)}=0,\mu^{(1)},\dots,\mu^{(N')})$ runs over the Pieri paths of
+$\mathcal L$ (dominant weights of $\GL_{k-1}$ with $\mu^{(\lambda+1)}/\mu^{(\lambda)}$, resp.\
+$\mu^{(\lambda)}/\mu^{(\lambda+1)}$, a horizontal strip of size $\deg(\lambda)$ if $\epsilon(\lambda)=+$, resp.\ $-$)
+with $\mu^{(J_q)}_0\le\vartheta_q$ for all $q$, and $I$ over the standard column sets of $\mu^{(N')}$; the vector
+$\Psi(\mathbf P,I)=\prod_{c}K_c^{(N')}(I_c)$ is the product over column indices $c$ of the column polynomials obtained
+from $K_c^{(0)}=\mathbf 1_{\emptyset}$ by successive exterior multiplications or contractions with the vectors
+$(X_{\lambda,m})_m$ according to the change of the column heights $\#\{m:\ c\le\mu^{(\lambda)}_m\}$.
+\item[(A9)] Assume (HI). For every $\alpha'\colon\Z/n'\Z\to\N$ lying in the window and every $\varrho'\ge0$:
+\[
+(1-\kappa_{\rm m}(\varrho'))\dim_{\rm HH}(\alpha')\le\frac{p^{n'k}-1}{p^{n'}-1}\prod_{\beta<\mathsf S}\operatorname{srk}_\beta(\alpha',\varrho'),
+\]
+and $\kappa_{\rm m}(\varrho')\le C_sNN_1/Y$ if $\varrho'\le b'/(kQY)$. Here
+$\kappa_{\rm m}(\varrho'):=C_\kappa N\bigl(e^{-\Lambda/8}+kQ(\varrho'+N_1k)/b'+1/Y+kE_0/a\bigr)$;
+$\operatorname{srk}_\beta(\alpha',\varrho')$ is the sum of $\operatorname{brk}$ over the blocks kept for the
+restriction of $\alpha'$ to the positions of segment $\beta$, computed with the segment datum of $\beta$, last
+input $\alpha'_{\theta_{\beta+1}}$ and margin $\varrho'$; and $\dim_{\rm HH}(\alpha')$ is the $K_f$-dimension of the span
+of the products $\prod_{(\theta,\pm)\in\Top_{\mathrm{loc}}\times\{\pm\}}\Phi_{\theta,\pm}(\mathbf y_{\theta,\pm})$, where
+the $\mathbf y_{\theta,\pm}$ are pairwise distinct $k\times k$ matrices of variables and $\Phi_{\theta,\pm}$ runs over the
+dual Weyl space $D_{K_f}(\nu_{\theta,\pm})$ of \cref{res:P7.S7.R01}~(c) (column degrees $\nu_{\theta,\pm}$, invariance
+under adding a multiple of an earlier column to a later one),
+where $\nu_{\theta,+}=(h_+,0,\dots,0)$, $\nu_{\theta,-}=(h_-,\dots,h_-,0)$, and $(h_+,h_-)=(\alpha'_\theta,b_\theta)$ if
+$\theta$ is even, $(b_\theta,\alpha'_\theta)$ if $\theta$ is odd.
+\item[(A10)] Assume (HI). For $\alpha'$ lying in the window, every segment $\beta$ and every digit class $\delta$ of
+segment $\beta$ compatible with the restriction of $\alpha'$: $\operatorname{rod}_\beta(\alpha',0;\delta)\le M_\beta(\alpha';\delta)$.
+\item[(A11)] Assume (HI). For $\alpha'$ lying in the window, $0\le\varrho'\le b'/(kQY)$ and every digit class $\delta$
+of the segment $\beta_0$ compatible with the restriction of $\alpha'$:
+$\tfrac12M_{\beta_0}(\alpha';\delta)\le\operatorname{rod}_{\beta_0}(\alpha',\varrho';\delta)\le M_{\beta_0}(\alpha';\delta)$.
+\end{enumerate}
+In (A10), (A11): $\operatorname{rod}_\beta(\alpha',\varrho';\delta)$ is the sum of $\operatorname{brk}$ over the blocks of
+digit class $\delta$ kept for the restriction $\alpha$ of $\alpha'$ (last input $\alpha'_{\theta_{\beta+1}}$, margin
+$\varrho'$), and, with $\operatorname{sd}(A):=\binom{A+k-1}{k-1}$ for $A\in\Z_{\ge0}$ and $\operatorname{sd}(A):=0$ for
+$A<0$,
+\[
+M_\beta(\alpha';\delta):=\operatorname{sd}(A_0)\prod_{i<s_\beta}\operatorname{sd}(A_i(\delta))\operatorname{sd}(C_i(\alpha,\delta))\cdot\operatorname{sd}(b^+),
+\]
+the coarse parts being those of any block of digit class $\delta$ (they depend on $\delta$ only).
+\end{definition}
+{\raggedright\Lean{Formalism.MainNotions.flipOneThree.admitted, Formalism.MainNotions.flipOneThree.adm1,
+Formalism.MainNotions.flipOneThree.PTool, Formalism.MainNotions.flipOneThree.chOps,
+Formalism.MainNotions.flipOneThree.chOps', Formalism.MainNotions.flipOneThree.Inst.BlockLetters,
+Formalism.MainNotions.G.IsIsoProjSet, Formalism.MainNotions.flipOneThree.adm2, Formalism.MainNotions.G.IsIrrHW,
+Formalism.MainNotions.G.Delta, Formalism.MainNotions.G.Nabla, Formalism.MainNotions.G.UZLattice,
+Formalism.MainNotions.flipOneThree.adm3, Formalism.MainNotions.flipOneThree.ArchimedeanSignatureMatching,
+Formalism.MainNotions.flipOneThree.adm5, Formalism.MainNotions.flipOneThree.adm6,
+Formalism.MainNotions.flipOneThree.adm7, Formalism.MainNotions.flipOneThree.HB, Formalism.MainNotions.flipOneThree.resMat,
+Formalism.MainNotions.flipOneThree.adm8, Formalism.MainNotions.G.PPath, Formalism.MainNotions.G.Psi,
+Formalism.MainNotions.G.IsSt, Formalism.MainNotions.flipOneThree.adm9, Formalism.MainNotions.G.kappaMarginBound,
+Formalism.MainNotions.G.gaussianNumber, Formalism.MainNotions.G.segRank, Formalism.MainNotions.G.dimHH,
+Formalism.MainNotions.flipOneThree.adm10, Formalism.MainNotions.flipOneThree.adm11,
+Formalism.MainNotions.ColumnSystems.rankOnDigits, Formalism.MainNotions.ColumnSystems.dimMM,
+Formalism.MainNotions.ColumnSystems.symDim, Formalism.MainNotions.G.CountingStatementReduction.mCl}\par}
+
+\begin{remark}\label{rem:P7S7R21-used-clauses}
+The proof below uses (A11), in the counting part (\cref{res:P7.S7.R21.L10,res:P7.S7.R21.L18}), and no other clause of
+admissibility. The clauses (A4)--(A7) are discarded by the archive at the outset: its reductions are stated for the
+conjunction of (A1), (A2), (A3), (A8)--(A11). These seven clauses are hypotheses of \cref{res:P7.S7.R21.L17}, as in the
+formal statement, but the proof of the four level bounds does not use them (\cref{rem:P7S7R21-ledger}). In (A8) the
+column polynomials are, explicitly:
+$K^{(\lambda+1)}_c=K^{(\lambda)}_c$ if the heights $h_\lambda(c),h_{\lambda+1}(c)$ agree;
+otherwise $K^{(\lambda+1)}_c(J')=\sum_{m\in J'}(-1)^{\#\{j'\in J':j'>m\}}X_{\lambda,m}K^{(\lambda)}_c(J'\smallsetminus m)$
+(exterior multiplication) when $h_\lambda(c)<h_{\lambda+1}(c)$ and $c\ge1$, or $h_\lambda(c)>h_{\lambda+1}(c)$ and
+$c\le0$, and $K^{(\lambda+1)}_c(J')=\sum_{m\notin J'}(-1)^{\#\{j'\in J':j'>m\}}X_{\lambda,m}K^{(\lambda)}_c(J'\cup m)$
+(contraction) in the two remaining cases; $c$ runs over $[-T',T']$ with $T'=\sum_{\lambda,m}\abs{\mu^{(\lambda)}_m}$, and
+$I$ is standard if $I_c=\emptyset$ outside this range, $\abs{I_c}=h_{N'}(c)$ for $c\ge1$ and $k-1-h_{N'}(c)$ for
+$c\le0$, and the sets $\tau_c:=I_c$ ($c\ge1$), $\tau_c:=\{0,\dots,k-2\}\smallsetminus I_c$ ($c\le0$) satisfy
+$\#\{x\in\tau_{c+1}:x\le t'\}\le\#\{x\in\tau_c:x\le t'\}$ for all $c,t'$.
+\end{remark}
+
+% ---------------------------------------------------------------------------------------------------------
+\begin{lemma}[Bad shares]\label{res:P7.S7.R21.L6}\Origin{F}
+Let $\mathbf L$ be an $\cO$-module of finite rank contained in a $K$-vector space, $\mathfrak b\colon\mathbf L\times\mathbf L\to K$
+and $D\in\R$.
+\begin{enumerate}[label=(\alph*)]
+\item $\kappa(\mathbf L,\mathfrak b,D)\le1$.
+\item If $\kappa'\ge0$ and some $\mathbf L_1\subseteq\mathbf L$ good at depth $D$ has $(1-\kappa')\rk\mathbf L\le\rk\mathbf L_1$,
+then $\kappa(\mathbf L,\mathfrak b,D)\le\kappa'$.
+\item A submodule good at depth $D$ is good at every depth $D'\ge D$.
+\item Let $\alpha\in\N^s$, $\alpha_+\in\N$, $D\in\R$, and for every $b\in\mathcal K(\alpha)$ let
+$\mathbf L_2(b)\subseteq\mathbf L_b(\alpha,\alpha_+,\varrho)$ be good at depth $D$ for $\mathrm{sp}_b\langle\cdot,\cdot\rangle$.
+Then $\bigoplus_b\mathbf L_2(b)\subseteq\mathbf L(\alpha,\alpha_+)$ is good at depth $D$ for
+$\langle\langle\cdot,\cdot\rangle\rangle$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.G.CountingStatementReduction.badShare\_le\_one,
+Formalism.MainNotions.G.CountingStatementReduction.badShare\_le\_of\_goodShare,
+Formalism.MainNotions.G.CountingStatementReduction.GoodSub\_mono,
+Formalism.MainNotions.G.CountingStatementReduction.segSub\_good}\par}
+\begin{proof}
+(a) The maximum in the definition is $\ge0$. (b) If $\rk\mathbf L=0$ the bad share is $0\le\kappa'$. Otherwise every
+good submodule has rank $\le\rk\mathbf L$ (ranks over the domain $\cO$ are monotone and $\rk\mathbf L<\infty$), so
+the maximum $M$ exists and $M\ge\rk\mathbf L_1\ge(1-\kappa')\rk\mathbf L$; hence
+$(\rk\mathbf L-M)/\rk\mathbf L\le\kappa'$. (c) The saturation condition does not involve $D$, and
+$v(\mathfrak b(u,u'))\le D\le D'$.
+(d) Saturation is checked componentwise. Let $u=(u_b)$ be primitive in $\bigoplus_b\mathbf L_2(b)$ and let $\varpi$ be
+a uniformiser of $\cO$. If no component $u_b$ were primitive in $\mathbf L_2(b)$, then for every $b$ we could write
+$u_b=c_bx_b$ with $x_b\in\mathbf L_2(b)$ and $c_b$ a non-unit, hence $c_b=\varpi c'_b$ and $u_b=\varpi(c'_bx_b)$; then
+$u=\varpi y$ with $y\in\bigoplus_b\mathbf L_2(b)$, contradicting primitivity. So some $u_b$ is primitive in
+$\mathbf L_2(b)$, and goodness of $\mathbf L_2(b)$ gives $u'\in\mathbf L_b$ with $\mathrm{sp}_b\langle u_b,u'\rangle\ne0$ of
+valuation $\le D$. The vector $\tilde u$ of $\mathbf L(\alpha,\alpha_+)$ with component $u'$ at $b$ and $0$ elsewhere
+satisfies $\langle\langle u,\tilde u\rangle\rangle=\mathrm{sp}_b\langle u_b,u'\rangle$.
+\end{proof}
+
+% ---------------------------------------------------------------------------------------------------------
+\begin{lemma}[Ranks and finiteness]\label{res:P7.S7.R21.L7}\Origin{F}
+Let $X$ be a local segment instance, $\alpha\in\N^s$, $\alpha_+\in\N$.
+\begin{enumerate}[label=(\alph*)]
+\item $\mathcal K(\alpha)$ is finite.
+\item For every block $b$, $K\cdot\mathrm{SSZ}$ is finite-dimensional and
+$\rk_{\cO}\mathbf L_b(\alpha,\alpha_+,\varrho)=\operatorname{brk}(\alpha,\alpha_+,b)$.
+\item $\rk_{\cO}\mathbf L(\alpha,\alpha_+)=\sum_{b\in\mathcal K(\alpha)}\operatorname{brk}(\alpha,\alpha_+,b)<\infty$, and the rank
+of $\bigoplus_b\mathbf L_2(b)$ is $\sum_b\rk\mathbf L_2(b)$ for submodules $\mathbf L_2(b)\subseteq\mathbf L_b$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.G.CountingStatementReduction.kept\_finite,
+Formalism.MainNotions.G.CountingStatementReduction.finrank\_blockLat,
+Formalism.MainNotions.G.CountingStatementReduction.restRk\_proved,
+Formalism.MainNotions.G.CountingStatementReduction.span\_inf\_bbSpec,
+Formalism.MainNotions.G.CountingStatementReduction.finrank\_eq\_finrank\_span,
+Formalism.MainNotions.G.CountingStatementReduction.span\_SSZ\_finite,
+Formalism.MainNotions.G.CountingStatementReduction.gens\_totalDegree\_le,
+Formalism.MainNotions.G.CountingStatementReduction.rank\_pi\_dom,
+Formalism.MainNotions.G.CountingStatementReduction.finrank\_segSub}\par}
+\begin{proof}
+(a) For $b\in\mathcal K(\alpha)$ every digit is $<P_i$; $\mathrm o_i,\mathrm w_i\le A_i(b)\le b^{\rm top}_i$ (one of them
+is $0$ according to $i<s^\flat$ or not); $\mathrm g_i\le C_i(\alpha,b)\le\alpha_i$ or $\mathrm g_i=0$; and, since
+$A_i(b)-\mathrm{oe}_i(b)\le b^{\rm top}_i$, $\operatorname{cap}_s(b)\le A_0+\sum_ib^{\rm top}_i$, so
+$\mathrm o_+\le O_+(b)$ is bounded by a number independent of $b$. Hence $\mathcal K(\alpha)$ lies in a finite set.
+
+(b) Each element of $\operatorname{Gen}(\ell)$ has total degree at most
+$\sum_l2\deg(2u_l)+2b^++\sum_lz_l+z_++\sum_\lambda\deg(\lambda)+b^+$, a bound independent of $\ell$ (each
+$\widehat E_l$, $E_+$ has degree $2$, $y$ has degree $\sum_\lambda\deg_\ell(\lambda)$, $g$ has degree $\le b^+$); so
+$K\cdot\mathrm{SSZ}$ lies in the finite-dimensional space of polynomials of bounded degree in finitely many
+variables. For an $\cO$-submodule $M$ of a $K$-vector space, $\rk_{\cO}M=\dim_K(K\cdot M)$: a finite family in $M$
+is $\cO$-linearly independent if and only if it is $K$-linearly independent (multiply a $K$-linear relation by a
+common denominator of its coefficients), and every element of $K\cdot M$ has a non-zero multiple in $M$, so a maximal
+$\cO$-independent family of $M$ is a $K$-basis of $K\cdot M$. Let $W'=K\cdot\mathrm{SSZ}$. Then
+$K\cdot(W'\cap\mathrm{Sp}_b)=W'$: the inclusion $\subseteq$ is clear; conversely, for $\Phi\in W'$ choose
+$0\ne d'\in\cO$ with $d'\Phi\in\cO[X]$; polynomials with coefficients in $\cO$ lie in $\mathrm{Sp}_b$ because
+$v\ge0$ on $\cO$ and $v_p(\cdot)\ge0$; so $d'\Phi\in W'\cap\mathrm{Sp}_b$ and $\Phi=d'^{-1}(d'\Phi)$. Hence
+$\rk\mathbf L_b=\dim_KW'=\operatorname{brk}$.
+
+(c) For finitely many $\cO$-submodules $M_b$ of $K$-vector spaces $V_b$, $K\cdot\bigoplus_bM_b=\bigoplus_bK\cdot M_b$
+in $\bigoplus_bV_b$, so by the characterisation of the rank just proved $\rk\bigoplus_bM_b=\sum_b\rk M_b$; apply this
+with (a) and (b).
+\end{proof}
+
+% ---------------------------------------------------------------------------------------------------------
+\begin{lemma}[Digit classes]\label{res:P7.S7.R21.L8}\Origin{F}
+Let $X$ be a local segment instance and $\alpha,\alpha'\in\mathcal W^s$. For $\delta\in\mathrm{Dig}$ put
+$M(\delta,\alpha):=M_{\beta_0}(\alpha;\delta)$ as in (A11), and $\operatorname{MCl}(\alpha):=\sum_{\delta\in\mathrm{Dig},\ \operatorname{Compat}(\delta,\alpha)}M(\delta,\alpha)$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $f$ on blocks, $\sum_{b\in\mathcal K(\alpha)}f(b)=\sum_{\delta\in\mathrm{Dig},\ \operatorname{Compat}(\delta,\alpha)}\sum_{b\in\mathcal K(\alpha,\delta)}f(b)$.
+\item $\operatorname{MCl}(\alpha)=c_M\prod_{i<s}\operatorname{sd}(\alpha_i)$ with $c_M\ge0$ independent of $\alpha$.
+\item If $a\ge1$ and $h:=\floor{a+a/(kY)+y_a}$, then
+$\operatorname{MCl}(\alpha)\le\bigl((h/a)^{k-1}\bigr)^s\operatorname{MCl}(\alpha')$.
+\item If (HI) holds with $C_{\bar Y}\ge1$ and $s\le Y$, then $\bigl((h/a)^{k-1}\bigr)^s\le e^3$; hence
+$\operatorname{MCl}(\alpha)\le e^3\operatorname{MCl}(\alpha')$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.G.CountingStatementReduction.keptSum\_eq\_classes,
+Formalism.MainNotions.G.CountingStatementReduction.MCl, Formalism.MainNotions.G.CountingStatementReduction.mCl\_factor,
+Formalism.MainNotions.G.CountingStatementReduction.MCl\_eq, Formalism.MainNotions.G.CountingStatementReduction.card\_Ev\_digits,
+Formalism.MainNotions.G.CountingStatementReduction.symDim\_digits, Formalism.MainNotions.G.CountingStatementReduction.choose\_ratio,
+Formalism.MainNotions.G.CountingStatementReduction.restFlat\_proved, Formalism.MainNotions.G.CountingStatementReduction.Kflat\_num,
+Formalism.MainNotions.G.CountingStatementReduction.Kflat\_le, Formalism.MainNotions.G.CountingStatementReduction.restFlat\_exp}\par}
+\begin{proof}
+(a) A kept block has digits $<P_i$ and its digit class is compatible with $\alpha$; group the blocks by digit class.
+
+(b) For $\rho\in\N^k$ and $n\in\N$ let $f_P(n,\rho):=\operatorname{sd}((n-\sum_c\rho_c)/P)$ if $\sum_c\rho_c\le n$ and
+$P\mid n-\sum_c\rho_c$, and $0$ otherwise. If $\delta=(\rho^z,\rho^y)\in\mathrm{Dig}$ is compatible with $\alpha$ then
+$M(\delta,\alpha)=\operatorname{sd}(A_0)\operatorname{sd}(b^+)\prod_if_{P_i}(b^{\rm top}_i,\rho^z_i)\prod_if_{P_i}(\alpha_i,\rho^y_i)$,
+and if it is not compatible the right-hand side vanishes (the digit bounds hold on $\mathrm{Dig}$, so one of the
+divisibility or size conditions fails and the corresponding factor is $0$). Summing over $\mathrm{Dig}$, which is a product
+of boxes, gives $\operatorname{MCl}(\alpha)=c_M\prod_i\sum_{\rho\in[0,P_i)^k}f_{P_i}(\alpha_i,\rho)$ with
+$c_M:=\operatorname{sd}(A_0)\operatorname{sd}(b^+)\prod_i\sum_{\rho\in[0,P_i)^k}f_{P_i}(b^{\rm top}_i,\rho)$. Finally
+$\sum_{\rho\in[0,P)^k}f_P(n,\rho)=\operatorname{sd}(n)$ for $P\ge1$: $\operatorname{sd}(n)=\binom{n+k-1}{k-1}$ is the number
+of $e\in\N^k$ with $\sum e_c=n$, and $e\mapsto(e\bmod P,\ \lfloor e/P\rfloor)$ (coordinatewise) is a bijection onto the
+pairs $(\rho,e')$ with $\rho\in[0,P)^k$, $\sum\rho_c\le n$, $P\mid n-\sum\rho_c$, $\sum e'_c=(n-\sum\rho_c)/P$; here
+$P_i=p^{G-e_i}\ge1$.
+
+(c) For $1\le x\le y$ and $r'\in\N$, $\binom{y+r'}{r'}\le(y/x)^{r'}\binom{x+r'}{r'}$: by induction on $r'$, using
+$(r'+1)\binom{z+r'+1}{r'+1}=(z+r'+1)\binom{z+r'}{r'}$ and $y+r'+1\le(y/x)(x+r'+1)$. Since
+$a\le\alpha_i,\alpha'_i\le h$, $\operatorname{sd}(\alpha_i)\le\binom{h+k-1}{k-1}\le(h/a)^{k-1}\binom{a+k-1}{k-1}\le(h/a)^{k-1}\operatorname{sd}(\alpha'_i)$;
+multiply over $i$ and use (b).
+
+(d) Under (HI): $a\ge1$ (since $b'>0$ and $p<a/b'$); $N\ge1$ by (W2); $\Lambda\ge0$ by (W4); $\Lambda\le k$ by (W6)
+since $2\bar YN\ge1$; $y_a\le2J_0=2\Lambda b'/k\le2b'$; and $kY\le k^2Y^2\le p<a/b'$. Put
+$\delta':=1/(kY)+y_a/a$, so $h/a\le1+\delta'\le e^{\delta'}$ and $((h/a)^{k-1})^s\le\exp(s(k-1)\delta')$. Now
+$s(k-1)\le kY$ (as $s\le Y$), so $s(k-1)/(kY)\le1$ and $s(k-1)y_a/a\le kY\cdot2b'/a<2$. Thus the exponent is $<3$.
+\end{proof}
+
+% ---------------------------------------------------------------------------------------------------------
+\begin{lemma}[Double counting]\label{res:P7.S7.R21.L9}\Origin{F}
+Let $\mathsf A$ and $\mathsf D$ be finite sets, $\sim$ a relation between $\mathsf D$ and $\mathsf A$, and $\mathsf n,\mathsf r,\mathsf m$
+non-negative functions on $\mathsf D\times\mathsf A$; let $\varepsilon',K'\ge0$. Assume: $\mathsf m(\delta,x)/2\le \mathsf r(\delta,x)$ when
+$\delta\sim x$; $\sum_{x\sim\delta}\mathsf n(\delta,x)\le\varepsilon'\sum_{x\sim\delta}\mathsf m(\delta,x)$ for every $\delta$; and
+$\mathsf M(x)\le K'\mathsf M(x')$ for all $x,x'\in\mathsf A$, where $\mathsf M(x):=\sum_{\delta\sim x}\mathsf m(\delta,x)$. With
+$\mathsf N(x):=\sum_{\delta\sim x}\mathsf n(\delta,x)$, $\mathsf R(x):=\sum_{\delta\sim x}\mathsf r(\delta,x)$ and the convention $u/0:=0$,
+\[
+\sum_{x\in\mathsf A}\frac{\mathsf N(x)}{\mathsf R(x)}\le2\varepsilon'K'\abs{\mathsf A}.
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.G.CountingStatementReduction.double\_count}\par}
+\begin{proof}
+Interchanging the order of summation, $\sum_x\mathsf N(x)\le\varepsilon'T$ with $T:=\sum_x\mathsf M(x)$, and
+$\mathsf R(x)\ge\mathsf M(x)/2$. If $T=0$, then $\sum_x\mathsf N(x)=0$, all $\mathsf N(x)=0$ and the left side is $0$. If $T>0$,
+then $T\le K'\abs{\mathsf A}\mathsf M(x)$ for every $x$, so $K'\abs{\mathsf A}>0$, $\mathsf M(x)>0$ and $\mathsf R(x)>0$; hence
+$\mathsf N(x)/\mathsf R(x)\le2\mathsf N(x)/\mathsf M(x)\le2K'\abs{\mathsf A}\mathsf N(x)/T$, and summing,
+$\sum_x\mathsf N(x)/\mathsf R(x)\le2K'\abs{\mathsf A}\varepsilon'$.
+\end{proof}
+
+% ---------------------------------------------------------------------------------------------------------
+\begin{lemma}[Counting reduction]\label{res:P7.S7.R21.L10}\Origin{F}
+Let $X$ be a local segment instance satisfying (A11) for the constants $C_0,C_{\bar Y},C_{de},C_k,C_D,C_b,C_{E1},C_{E2},C_c$
+with $C_{\bar Y}\ge1$, and let $C\ge1$. Assume that whenever (HI) holds and $C(t_{\rm seg}+1)N_1<Y$ there are a function
+$\mathfrak g\colon\mathcal W^s\times\mathcal W\times\{\text{blocks}\}\to\N$ and $\varepsilon\ge0$ with
+$2\varepsilon e^3\le C(t_{\rm seg}+1)N_1/Y$ such that
+\begin{enumerate}[label=(\roman*)]
+\item for all $\alpha\in\mathcal W^s$, $\alpha_+\in\mathcal W$ and $b\in\mathcal K(\alpha)$ there is
+$\mathbf L_2\subseteq\mathbf L_b(\alpha,\alpha_+,\varrho)$, good at depth $D(C)$ for $\mathrm{sp}_b\langle\cdot,\cdot\rangle$, with
+$\rk\mathbf L_b\le\rk\mathbf L_2+\mathfrak g(\alpha,\alpha_+,b)$;
+\item for every $\delta\in\mathrm{Dig}$:
+\[
+\sum_{\substack{(\alpha,\alpha_+)\in\mathcal W^s\times\mathcal W\\ \operatorname{Compat}(\delta,\alpha)}}\ \sum_{b\in\mathcal K(\alpha,\delta)}\mathfrak g(\alpha,\alpha_+,b)\le\varepsilon\sum_{\substack{(\alpha,\alpha_+)\in\mathcal W^s\times\mathcal W\\ \operatorname{Compat}(\delta,\alpha)}}M(\delta,\alpha).
+\]
+\end{enumerate}
+Then (HI) implies
+\[
+\abs{\mathcal W}^{-(s+1)}\sum_{\alpha\in\mathcal W^s}\sum_{\alpha_+\in\mathcal W}\kappa_T(\alpha,\alpha_+;D(C))\le\frac{C(t_{\rm seg}+1)N_1}{Y}.
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.G.CountingStatementReduction.counting\_statement\_of\_digit\_class\_rank,
+Formalism.MainNotions.G.CountingStatementReduction.counting\_statement\_of\_digit\_class\_form,
+Formalism.MainNotions.G.CountingStatementReduction.counting\_statement\_of\_digit\_class\_rank\_form,
+Formalism.MainNotions.G.CountingStatementReduction.remaining\_of\_segment\_bound,
+Formalism.MainNotions.G.CountingStatementReduction.counting\_theorem\_of\_remaining\_sum,
+Formalism.MainNotions.G.CountingStatementReduction.segment\_form\_of\_scaled\_form,
+Formalism.MainNotions.G.CountingStatementReduction.mean\_of\_classes,
+Formalism.MainNotions.G.CountingStatementReduction.rank\_ge,
+Formalism.MainNotions.G.CountingStatementReduction.realise,
+Formalism.MainNotions.G.CountingStatementReduction.realW,
+Formalism.MainNotions.G.CountingStatementReduction.shareB\_eq,
+Formalism.MainNotions.G.CountingStatementReduction.counting\_statement\_of\_segment\_form,
+Formalism.MainNotions.G.CountingStatementReduction.block\_form\_of\_segment\_form,
+Formalism.MainNotions.G.CountingStatementReduction.counting\_statement\_of\_block\_form,
+Formalism.MainNotions.G.CountingStatementReduction.counting\_statement\_small\_range,
+Formalism.MainNotions.G.CountingStatementReduction.meanKapT\_le\_one,
+Formalism.MainNotions.G.CountingStatementReduction.SegmentWeightedCountingBound}\par}
+\begin{proof}
+Assume (HI). Then $a\in\mathcal W$ (since $y_a\ge0$), so $\mathcal W\ne\emptyset$ and the mean is well defined.
+
+\emph{Small range.} If $Y\le C(t_{\rm seg}+1)N_1$, the mean of the bad shares is $\le1$ by \cref{res:P7.S7.R21.L6}~(a),
+and $1\le C(t_{\rm seg}+1)N_1/Y$.
+
+\emph{Large range.} Let $C(t_{\rm seg}+1)N_1<Y$, and take $\mathfrak g,\varepsilon$ as in the hypothesis. By (W3) $s\le N_1$, and
+$C(t_{\rm seg}+1)\ge1$, so $s\le N_1\le C(t_{\rm seg}+1)N_1<Y$; by \cref{res:P7.S7.R21.L8}~(d),
+$\operatorname{MCl}(\alpha)\le e^3\operatorname{MCl}(\alpha')$ for $\alpha,\alpha'\in\mathcal W^s$.
+For $(\alpha,\alpha_+)\in\mathcal W^s\times\mathcal W$ put, with $u/0:=0$,
+\[
+\kappa^\sharp(\alpha,\alpha_+):=\frac{\sum_{b\in\mathcal K(\alpha)}\mathfrak g(\alpha,\alpha_+,b)}{\sum_{b\in\mathcal K(\alpha)}\operatorname{brk}(\alpha,\alpha_+,b)}\ \ge0 .
+\]
+\emph{Step 1: the mean of $\kappa^\sharp$ is $\le2\varepsilon e^3$.} Apply \cref{res:P7.S7.R21.L9} with
+$\mathsf A=\mathcal W^s\times\mathcal W$, $\mathsf D=\mathrm{Dig}$, $\delta\sim(\alpha,\alpha_+)$ iff $\operatorname{Compat}(\delta,\alpha)$,
+$\mathsf n(\delta,(\alpha,\alpha_+))=\sum_{b\in\mathcal K(\alpha,\delta)}\mathfrak g(\alpha,\alpha_+,b)$,
+$\mathsf r(\delta,(\alpha,\alpha_+))=\sum_{b\in\mathcal K(\alpha,\delta)}\operatorname{brk}(\alpha,\alpha_+,b)$,
+$\mathsf m(\delta,(\alpha,\alpha_+))=M(\delta,\alpha)$, $\varepsilon'=\varepsilon$, $K'=e^3$. The second hypothesis of the lemma is
+(ii), the third is \cref{res:P7.S7.R21.L8}~(d). For the first, let $\operatorname{Compat}(\delta,\alpha)$ and let
+$\alpha'\colon\Z/n'\Z\to\N$ be $\alpha_i$ at the position $\pi_i$, $\alpha_+$ at $\theta_{\beta_0+1}$ and $a$ elsewhere
+(well defined since the positions are distinct and differ from $\theta_{\beta_0+1}$); every value lies in
+$[a,a+a/(kY)+y_a]$, and (H2) gives the condition on the $b_\theta$, so $\alpha'$ lies in the window, its restriction to
+the positions is $\alpha$ and its value at $\theta_{\beta_0+1}$ is $\alpha_+$. By (H4) and (A11) with $\varrho'=\varrho$,
+$M(\delta,\alpha)/2\le\sum_{b\in\mathcal K(\alpha,\delta)}\operatorname{brk}(\alpha,\alpha_+,b)$. By
+\cref{res:P7.S7.R21.L8}~(a) the quotient $\mathsf N/\mathsf R$ of \cref{res:P7.S7.R21.L9} at $(\alpha,\alpha_+)$ is
+$\kappa^\sharp(\alpha,\alpha_+)$. Hence
+$\sum_{(\alpha,\alpha_+)}\kappa^\sharp\le2\varepsilon e^3\abs{\mathcal W}^{s+1}$.
+
+\emph{Step 2: $\kappa_T\le\kappa^\sharp$.} Fix $(\alpha,\alpha_+)$ and choose $\mathbf L_2(b)$ as in (i) for
+$b\in\mathcal K(\alpha)$. By \cref{res:P7.S7.R21.L6}~(d), $\bigoplus_b\mathbf L_2(b)$ is good at depth $D(C)$ in
+$\mathbf L(\alpha,\alpha_+)$. By \cref{res:P7.S7.R21.L7}, $R:=\rk\mathbf L(\alpha,\alpha_+)=\sum_b\operatorname{brk}=\sum_b\rk\mathbf L_b$
+and $R_2:=\rk\bigoplus_b\mathbf L_2(b)=\sum_b\rk\mathbf L_2(b)$, so $R\le R_2+\Gamma$ with
+$\Gamma:=\sum_b\mathfrak g(\alpha,\alpha_+,b)$. If $R=0$ then $(1-\kappa^\sharp)R=0\le R_2$; if $R>0$ then
+$(1-\kappa^\sharp)R=R-\Gamma\le R_2$. By \cref{res:P7.S7.R21.L6}~(b),
+$\kappa_T(\alpha,\alpha_+;D(C))\le\kappa^\sharp(\alpha,\alpha_+)$.
+
+Combining, the mean of $\kappa_T$ is at most $2\varepsilon e^3\le C(t_{\rm seg}+1)N_1/Y$.
+\end{proof}
+
+% ---------------------------------------------------------------------------------------------------------
+\begin{lemma}[Elementary consequences of (HI)]\label{res:P7.S7.R21.L11}\Origin{F}
+Let $X$ be a local segment instance satisfying (HI).
+\begin{enumerate}[label=(\alph*)]
+\item If $C_{\bar Y}\ge1$: $k-1\ge4$, $2s+2\le k-1$, $k^2\le p$ (so $p\ge25$), $a\ge1$, $0\le\Lambda<k/2$, $b'>0$,
+$pb'<a$ (so $25b'<a$), $b_\theta\le\tfrac52b'$ for $\theta\in\Top_{\mathrm{loc}}$, $J_0\le b'/2$, and
+$0\le a+a/(kY)+y_a\le2a$.
+\item If moreover $C_{\bar Y}\ge2$, $C_b\ge1$, $C_D\ge0$ and $C_{E1},C_{E2}\ge0$: $kP_i\le b'$, $1\le P_i\le Q_{\beta_0}\le Q$
+for all $i$, $4\Lambda<k$, $E_0\ge0$, $b^{\rm top}_i\le\tfrac52b'$, and $kb'\le a/4$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.G.CountingStatementReduction.HIFacts,
+Formalism.MainNotions.G.CountingStatementReduction.hiFacts, Formalism.MainNotions.G.SymmetricFormBlocks.SegFacts,
+Formalism.MainNotions.G.SymmetricFormBlocks.segFacts, Formalism.MainNotions.G.SymmetricFormBlocks.p25}\par}
+\begin{proof}
+(a) By (W3), $N_1\ge1$ and $2N_1+2\le k-1$, so $k-1\ge4$, and $2s+2\le k-1$ since $s\le N_1$. By (W1), $k^2\le k^2Y^2\le p$,
+so $p\ge25$. $N\ge1$ by (W2), so $\log(NY)\ge0$ and $\Lambda\ge0$ by (W4). Since $\bar YN\ge C_{\bar Y}\ge1$,
+(W6) gives $\Lambda\le\bar YN\Lambda<k/2$, hence $J_0=\Lambda b'/k\le b'/2$. (W5) gives $b'>0$, and (W7) gives
+$pb'<a$, so $a>0$, $a\ge1$ and $25b'\le pb'<a$. By (H2), (H1) and (W5),
+$b_\theta\le b_h+y_b\le b_h+2J_0\le(b_l+b'/2)+b'\le\tfrac52b'$. Finally $kY\ge5$, so $a/(kY)\le a/5$, and
+$y_a\le2J_0\le b'<a/25$, whence $a+a/(kY)+y_a\le2a$.
+
+(b) $P_i=p^{G-e_i}\ge1$ and $P_i\le p^G=Q_{\beta_0}\le p^{G'}=Q$ by (W3). By (W10) and $C_D\ge0$, $\log_pa\ge0$:
+$D_{\mathrm{LP}}\ge0$, so $c_\star\ge8$ and $c_\star+Nc_{\mathrm{cl}}+n'c_{\mathrm{cl}}\ge1$ by (W9); with $C_b\ge1$, $k\le k^3$,
+$Q\le Q^4$, $N,Y\ge1$, (W11) gives $kQ\le b'$, hence $kP_i\le b'$. As $\bar Y\ge C_{\bar Y}\ge2$ and $N\ge1$,
+$4\Lambda\le2\bar YN\Lambda<k$. $E_0\ge0$ because every term is a product of non-negative factors ($\Lambda\ge0$,
+$C_{E1},C_{E2}\ge0$). $b^{\rm top}_i=b_{\pi_i}$ with $\pi_i\in\Top_{\mathrm{loc}}$, so (a) applies. Finally $k\ge5$ and $k^2\le p$
+give $4k\le p$, so $4kb'\le pb'<a$.
+\end{proof}
+
+% ---------------------------------------------------------------------------------------------------------
+\begin{definition}[Level data of a block]\label{res:P7.S7.R21.L12}\Origin{F}
+Let $X$ be a local segment instance, $\alpha\in\N^s$, $\alpha_+\in\N$ and $b$ a block. The objects below are formed
+over $\Q_p$ and $\Z_p$, with the letter datum, ties and thresholds of \cref{res:P7.S7.R21.L3}.
+\begin{enumerate}[label=(\roman*)]
+\item $\operatorname{Lv}(\alpha,b)$ is the set of levels of \cref{res:P7.S7.R21.L4}~(iv); equivalently, since
+$\deg(2u_l)=\mathrm o_{u_l}$ and $\deg(2u_l+1)=C_{u_l}(\alpha,b)$ ($u_l\ge s^\flat$), the pairs $(j,j_+)$ with
+$j_l\le\min(\mathrm o_{u_l},C_{u_l}(\alpha,b))$ and $j_+\le\min(\mathrm o_+,b^+)$. It does not depend on $\alpha_+$.
+\item For $\ell\in\operatorname{Lv}(\alpha,b)$: $\mathrm{Y}_\ell:=Y_{\Q_p}(\mathcal L_\ell,J,\vartheta)$,
+$\dim\mathrm Y(\alpha,b,\ell):=\dim_{\Q_p}\mathrm Y_\ell$, $\mathrm{YZ}_\ell:=Y_{\Z_p}(\mathcal L_\ell,J,\vartheta)$, and
+$\mathbf L_\ell$ is the $\Z_p$-span of the products $y\cdot g$ with $y\in\mathrm{YZ}_\ell$ and $g$ a $\Z_p$-integral
+homogeneous polynomial of degree $b^+-j_+$ in $\xi_0,\dots,\xi_{k-2}$.
+\item \emph{Tie projections.} For families $w'=(w'_c)_{c<k-1}$, $e'=(e'_c)_{c<k-1}$ of distinct variables and
+$o',n'',z'\in\N$ let
+\begin{gather*}
+\Phi^{o',n'',z'}_{w',e'}:=\sum_{i=0}^{o'}\frac{(-1)^i}{(i!)^2\binom{o'+n''+z'+k-2}{i}}\,\mathcal E^{\,i}\mathcal F^{\,i},\\
+\mathcal E=\text{multiplication by }\textstyle\sum_cw'_ce'_c,\qquad\mathcal F=\sum_c\partial_{w'_c}\partial_{e'_c}.
+\end{gather*}
+Let $\phi_l:=\Phi^{\deg_\ell(2u_l),\deg_\ell(2u_l+1),z_l}_{X_{2u_l,\cdot},X_{2u_l+1,\cdot}}$,
+$\Phi^{\rm Y}_\ell:=\phi_0\circ\dots\circ\phi_{t_{\rm seg}-1}$ and
+$\Phi^{\rm all}_\ell:=\Phi^{\deg_\ell(2s),\,b^+-j_+,\,z_+}_{X_{2s,\cdot},\xi}\circ\Phi^{\rm Y}_\ell$.
+\item \emph{Level forms and bad counts.} For a $\Z_p$-module $\mathbf L'$ with a map $\mathfrak b'$ to $\Q_p$ and $D'\in\Z$, let
+$\operatorname{gc}(\mathbf L',\mathfrak b',D')$ be the largest $n$ for which there are $x_1,\dots,x_n,y_1,\dots,y_n\in\mathbf L'$
+with $\mathfrak b'(x_i,y_j)=p^{D'}\delta_{ij}$, and $\operatorname{bad}:=\rk\mathbf L'-\operatorname{gc}$. (Below $\mathfrak b'$ is
+bilinear and $\mathbf L'$ lies in a space of polynomials of bounded degree; a relation $\sum_ic_ix_i=0$ paired with
+$y_j$ gives $c_jp^{D'}=0$, so the $x_i$ are linearly independent, $n\le\rk\mathbf L'<\infty$, the largest $n$ exists
+and $\operatorname{bad}\ge0$.) Put, for $D'\in\Z$,
+\[
+\mathrm{bY}(\alpha,b,\ell,D'):=\operatorname{bad}\Bigl(\mathrm{YZ}_\ell,\ (\Phi,\Psi)\mapsto\frac{\langle\Phi^{\rm Y}_\ell\Phi,\Psi\rangle}{\prod_\lambda\deg_\ell(\lambda)!},\ D'\Bigr),
+\]
+\[
+\mathrm{bL}(\alpha,\alpha_+,b,\ell,D'):=\operatorname{bad}\Bigl(\mathbf L_\ell,\ (\Phi,\Psi)\mapsto\frac{\langle\Phi^{\rm all}_\ell\Phi,\Psi\rangle}{\prod_\lambda\deg_\ell(\lambda)!\,(b^+-j_+)!},\ D'\Bigr),
+\]
+where in $\mathrm{bY}$ the last input is $0$ (it does not enter). Put
+$\nu(\ell):=\binom{b^+-j_++k-2}{k-2}$, $\mathrm{rL}(\alpha,b,\ell):=\dim\mathrm Y(\alpha,b,\ell)\,\nu(\ell)$ and
+$\mathrm{Bad}(\alpha,\alpha_+,b,D'):=\sum_{\ell\in\operatorname{Lv}(\alpha,b)}\mathrm{bL}(\alpha,\alpha_+,b,\ell,D')$.
+\item \emph{Depth parameters.} $\kappa_S:=3(s+2)(k-1)^2\mathrm{lg}$; for $C_M\in\R$,
+$D_1(C_M):=t_{\rm seg}(Y\kappa_S+C_M\kappa_S)+C_M\kappa_S$; $\lambda_{\rm pass}:=10(s+1)k\,\mathrm{lg}+\kappa_0$.
+\item \emph{Index sets and updates.} For $\delta\in\mathrm{Dig}$: $\operatorname{cbox}(\delta):=\{\alpha\in\mathcal W^s:\operatorname{Compat}(\delta,\alpha)\}$;
+$\operatorname{idx}(\delta,\alpha):=\{(b,\ell):\ b\in\mathcal K(\alpha,\delta),\ \ell\in\operatorname{Lv}(\alpha,b)\}$;
+for $l'<s$, $\operatorname{top}(\delta,l'):=\max\{x\in\mathcal W:\ \sum_c\delta^y_{l',c}\le x,\ P_{l'}\mid x-\sum_c\delta^y_{l',c}\}$ (and
+$0$ if the set is empty); for $i<t_{\rm seg}$, $\operatorname{upd}(\delta,\alpha,i)$ is $\alpha$ with the coordinate $u_i$
+replaced by $\operatorname{top}(\delta,u_i)$.
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{Formalism.MainNotions.G.SymmetricFormBlocks.levels, Formalism.MainNotions.G.SymmetricFormBlocks.lv,
+Formalism.MainNotions.G.SymmetricFormBlocks.gB, Formalism.MainNotions.G.SymmetricFormBlocks.Ljj,
+Formalism.MainNotions.G.SymmetricFormBlocks.degFact, Formalism.MainNotions.G.SymmetricFormBlocks.bejj,
+Formalism.MainNotions.G.SymmetricFormBlocks.badLvl, Formalism.MainNotions.G.SymmetricFormBlocks.badY,
+Formalism.MainNotions.G.SymmetricFormBlocks.dimY, Formalism.MainNotions.G.SymmetricFormBlocks.dXi,
+Formalism.MainNotions.G.SymmetricFormBlocks.bLvl, Formalism.MainNotions.G.SymmetricFormBlocks.bY,
+Formalism.MainNotions.G.SymmetricFormBlocks.rL, Formalism.MainNotions.G.SymmetricFormBlocks.blockBadness,
+Formalism.MainNotions.G.SymmetricFormBlocks.kapS, Formalism.MainNotions.G.SymmetricFormBlocks.D1r,
+Formalism.MainNotions.G.SymmetricFormBlocks.levelPassageLoss, Formalism.MainNotions.G.SymmetricFormBlocks.cbox,
+Formalism.MainNotions.G.SymmetricFormBlocks.idx, Formalism.MainNotions.G.SymmetricFormBlocks.topA,
+Formalism.MainNotions.G.SymmetricFormBlocks.upd, Formalism.MainNotions.G.SymmetricFormBlocks.mem\_lv,
+Formalism.GM.tiePhi, Formalism.GM.tieE, Formalism.GM.tieF, Formalism.GM.M.TieData.phis,
+Formalism.GM.M.BlockData.phiAll, Formalism.GM.M.goodCount, Formalism.GM.M.bad, Formalism.GM.M.Y, Formalism.GM.M.YZ,
+Formalism.GM.M.fockN}\par}
+
+% ---------------------------------------------------------------------------------------------------------
+\begin{lemma}[The level index does not depend on the top input]\label{res:P7.S7.R21.L13}\Origin{F}
+Assume (HI) with $C_{\bar Y}\ge2$, $C_b\ge1$, $C_D\ge0$, $C_{E1},C_{E2}\ge0$. For $\delta\in\mathrm{Dig}$ and
+$\alpha,\alpha'\in\operatorname{cbox}(\delta)$: $\operatorname{idx}(\delta,\alpha)=\operatorname{idx}(\delta,\alpha')$. In particular
+$\mathcal K(\alpha,\delta)=\mathcal K(\alpha',\delta)$.
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.G.SymmetricFormBlocks.restFree\_proved, Formalism.MainNotions.G.SymmetricFormBlocks.idx\_sub}\par}
+\begin{proof}
+By symmetry it suffices to show $\subseteq$. Let $(b,\ell)\in\operatorname{idx}(\delta,\alpha)$. The digit class of $b$ is
+$\delta$, compatible with $\alpha'$. The digits are $<P_i$ and there are $k$ columns, so by
+\cref{res:P7.S7.R21.L11}~(b), $\sum_c\rho^y_{i,c}<kP_i\le b'$. Hence
+$b^{\rm top}_i+\sum_c\rho^y_{i,c}<\tfrac52b'+b'<a\le\alpha'_i$ (\cref{res:P7.S7.R21.L11}: $25b'<a$), and so
+$A_i(b)\le C_i(\alpha',b)$ for all $i$ (integer parts of quotients of ordered numerators by $P_i$).
+
+Among the conditions defining $\mathcal K(\cdot)$ only $\mathrm g_i\le C_i(\cdot,b)$ ($i<s^\flat$) involves the top input.
+For $i<s^\flat$, $\mathrm g_i\le2\Lambda A_0/k$; since $E_0\ge0$, $A_0\le a/Q_{\beta_0}$, and $4\Lambda<k$ gives
+$\mathrm g_i\le a/(2Q_{\beta_0})$, hence $\mathrm g_iP_i\le a/2$ (as $P_i\le Q_{\beta_0}$). On the other hand
+$C_i(\alpha',b)P_i=\alpha'_i-\sum_c\rho^y_{i,c}>a-b'\ge a/2$. So $\mathrm g_i<C_i(\alpha',b)$ and
+$b\in\mathcal K(\alpha',\delta)$. For the level $\ell=(j,j_+)$: $j_l\le\mathrm o_{u_l}\le A_{u_l}(b)\le C_{u_l}(\alpha',b)$ (the
+middle inequality is a kept condition, $u_l\ge s^\flat$), and the condition on $j_+$ does not involve the top input;
+so $\ell\in\operatorname{Lv}(\alpha',b)$ by \cref{res:P7.S7.R21.L12}~(i).
+\end{proof}
+
+% ---------------------------------------------------------------------------------------------------------
+\begin{lemma}[Moving one top coordinate]\label{res:P7.S7.R21.L14}\Origin{F}
+Under the hypotheses of \cref{res:P7.S7.R21.L13}, for $\delta\in\mathrm{Dig}$, $\alpha\in\operatorname{cbox}(\delta)$ and
+$i<t_{\rm seg}$: $\operatorname{upd}(\delta,\alpha,i)\in\operatorname{cbox}(\delta)$ and
+$M(\delta,\operatorname{upd}(\delta,\alpha,i))\le e^3M(\delta,\alpha)$.
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.G.SymmetricFormBlocks.ratioCondition\_of\_segFacts,
+Formalism.MainNotions.G.SymmetricFormBlocks.upd\_mem, Formalism.MainNotions.G.SymmetricFormBlocks.topA\_spec,
+Formalism.MainNotions.G.SymmetricFormBlocks.ratio\_num, Formalism.MainNotions.G.SymmetricFormBlocks.prod\_ratio,
+Formalism.MainNotions.G.SymmetricFormBlocks.coarseC\_lower}\par}
+\begin{proof}
+Write $u:=u_i$, $\sigma_y:=\sum_c\delta^y_{u,c}$, $P:=P_u$ and $\alpha^*:=\operatorname{upd}(\delta,\alpha,i)$. Since $\alpha_u$ belongs to the
+set defining $\operatorname{top}(\delta,u)$, this set is non-empty and $\alpha^*_u=\operatorname{top}(\delta,u)\in\mathcal W$ satisfies
+$\sigma_y\le\alpha^*_u$, $P\mid\alpha^*_u-\sigma_y$ and $\alpha_u\le\alpha^*_u$. The other coordinates are unchanged, so
+$\alpha^*\in\operatorname{cbox}(\delta)$.
+
+Let $x:=C_u(\alpha,\delta)$, $y:=C_u(\alpha^*,\delta)$, so $xP=\alpha_u-\sigma_y$ and $yP=\alpha^*_u-\sigma_y$; thus $x\le y$ and
+$(y-x)P=\alpha^*_u-\alpha_u\le a/(kY)+y_a$. Since $\sigma_y<kP\le b'$ and $kb'\le a/4$
+(\cref{res:P7.S7.R21.L11}~(b)), $xP\ge a-b'\ge\tfrac34a$ and $P\le b'/k\le\tfrac34a$, so $x\ge1$. Moreover
+$(k-1)\,a/(kY)\le a$ and $(k-1)y_a\le k\cdot2J_0=2\Lambda b'\le\tfrac k2b'\le a/8$ (using $4\Lambda<k$, $kb'\le a/4$). Hence
+$(k-1)(y-x)P\le\tfrac98a\le3xP$, i.e.\ $(k-1)(y-x)\le3x$. Then
+$\binom{y+k-1}{k-1}\le(y/x)^{k-1}\binom{x+k-1}{k-1}$ (as in \cref{res:P7.S7.R21.L8}~(c)) and
+$(y/x)^{k-1}\le\exp((k-1)(y-x)/x)\le e^3$. In $M(\delta,\cdot)$ only the factor $\operatorname{sd}(C_u(\cdot,\delta))$ changes,
+so $M(\delta,\alpha^*)\le e^3M(\delta,\alpha)$.
+\end{proof}
+
+% ---------------------------------------------------------------------------------------------------------
+\begin{lemma}[Depth budget]\label{res:P7.S7.R21.L15}\Origin{F}
+Assume (HI) with $C_{\bar Y}\ge1$, and let $C_M\ge0$ and $C\ge18(1+C_M)+20$. Then $D_1(C_M)\ge0$ and
+$Y\,D_1(C_M)+\lambda_{\rm pass}\le D(C)$.
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.G.SymmetricFormBlocks.restDepth\_proved, Formalism.MainNotions.G.SymmetricFormBlocks.depth\_num}\par}
+\begin{proof}
+By \cref{res:P7.S7.R21.L11}~(a) $a\ge1$, $k-1\ge2$, so $\mathrm{lg}\ge1$ and $\kappa_0\ge0$; $D_1(C_M)\ge0$ is clear. Write
+$L:=\mathrm{lg}$, $B:=N_1k^2L$ and $A:=\kappa_S=3(s+2)(k-1)^2L$. From $s\le N_1$ and $N_1\ge1$: $s+2\le3N_1$, so
+$A\le9B$; $t_{\rm seg}\le s\le N_1$, so $t_{\rm seg}A\le9N_1B$; and $10(s+1)kL\le20B$. With $Y\ge1$ (so $Y\le Y^2N_1$ and
+$YN_1\le Y^2N_1$):
+\begin{align*}
+Y D_1(C_M)+10(s+1)kL&=Y^2t_{\rm seg}A+C_MYt_{\rm seg}A+C_MYA+10(s+1)kL\\
+&\le(9+9C_M+9C_M+20)\,Y^2N_1B,
+\end{align*}
+and $Y^2N_1B=Y^2N_1^2k^2L$. As $29+18C_M\le C$, the right-hand side is $\le CY^2N_1^2k^2L=D(C)-2\kappa_0$. Adding
+$\kappa_0\le2\kappa_0$ gives the claim.
+\end{proof}
+
+% ---------------------------------------------------------------------------------------------------------
+\begin{lemma}[An averaging inequality]\label{res:P7.S7.R21.L16}\Origin{F}
+Let $\mathsf A,\mathsf V,\mathsf I,\mathsf T$ be finite sets, $\mathrm{bl}\colon\mathsf A\times\mathsf V\times\mathsf I\to\R$,
+$\mathrm{bq},\mathrm{dy}\colon\mathsf A\times\mathsf I\to\R$, $\mathrm{dx}\colon\mathsf I\to\R_{\ge0}$, $\mathrm{u}\colon\mathsf A\times\mathsf T\to\mathsf A$,
+$\mathrm m\colon\mathsf A\to\R$, and $\varepsilon_1,\varepsilon_2\ge0$, $K'\in\R$. Assume, for $x\in\mathsf A$, $z\in\mathsf I$, $i\in\mathsf T$:
+\begin{enumerate}[label=(\roman*)]
+\item $\sum_{w''\in\mathsf V}\mathrm{bl}(x,w'',z)\le\abs{\mathsf V}\bigl(\mathrm{bq}(x,z)\mathrm{dx}(z)+\varepsilon_2\,\mathrm{dy}(x,z)\mathrm{dx}(z)\bigr)$;
+\item $\sum_{x\in\mathsf A}\mathrm{bq}(x,z)\le\varepsilon_1\sum_{i\in\mathsf T}\sum_{x\in\mathsf A}\mathrm{dy}(\mathrm u(x,i),z)$;
+\item $\sum_{z\in\mathsf I}\mathrm{dy}(x,z)\mathrm{dx}(z)\le\mathrm m(x)$;
+\item $\mathrm u(x,i)\in\mathsf A$ and $\mathrm m(\mathrm u(x,i))\le K'\mathrm m(x)$.
+\end{enumerate}
+Then $\sum_{x}\sum_{w''}\sum_z\mathrm{bl}(x,w'',z)\le(\varepsilon_1\abs{\mathsf T}K'+\varepsilon_2)\,\abs{\mathsf V}\sum_x\mathrm m(x)$.
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.G.SymmetricFormBlocks.assemble}\par}
+\begin{proof}
+By (i), the left side is at most
+\[
+\abs{\mathsf V}\Bigl(\sum_{x,z}\mathrm{bq}(x,z)\mathrm{dx}(z)+\varepsilon_2\sum_{x,z}\mathrm{dy}(x,z)\mathrm{dx}(z)\Bigr).
+\]
+By (iii) the second sum is $\le\sum_x\mathrm m(x)$. For the first, multiply (ii) by $\mathrm{dx}(z)\ge0$, sum over $z$ and
+interchange:
+\begin{align*}
+\sum_{x,z}\mathrm{bq}\,\mathrm{dx}&\le\varepsilon_1\sum_{i}\sum_x\sum_z\mathrm{dy}(\mathrm u(x,i),z)\mathrm{dx}(z)\\
+&\le\varepsilon_1\sum_i\sum_x\mathrm m(\mathrm u(x,i))\le\varepsilon_1\abs{\mathsf T}K'\sum_x\mathrm m(x),
+\end{align*}
+by (iii) at $\mathrm u(x,i)\in\mathsf A$ and (iv).
+\end{proof}
+
+% ---------------------------------------------------------------------------------------------------------
+\medskip
+\noindent\textbf{The level lattices of a block.}
+\Cref{res:P7.S7.R21.L19,res:P7.S7.R21.L20,res:P7.S7.R21.L21,res:P7.S7.R21.L22,res:P7.S7.R21.L23,res:P7.S7.R21.L24}
+prepare the proof of the four level bounds. Two elementary facts on valuations of factorials are used, both
+consequences of Legendre's formula $v_p(n!)=\sum_{i\ge1}\floor{n/p^i}=(n-\mathrm s_p(n))/(p-1)$, where $\mathrm s_p(n)$ is
+the sum of the digits of $n$ in base $p$ (count the multiples of $p^i$ among $1,\dots,n$; the second form follows by
+writing $n$ in base $p$).
+\emph{(V1)} For $n\ge1$ and $n=m_1+\dots+m_q$ with $m_i\in\N$, $q\ge1$:
+$v_p\bigl(n!/(m_1!\cdots m_q!)\bigr)\le(q-1)\floor{\log_pn}$. Indeed, for $q=2$ every term
+$\floor{n/p^i}-\floor{m_1/p^i}-\floor{m_2/p^i}$ is $0$ or $1$ and vanishes for $p^i>n$; the general case follows, the
+multinomial coefficient being a product of $q-1$ binomial coefficients $\binom{n'}{m'}$ with $n'\le n$.
+\emph{(V2)} For $n\ge1$: $n/(p-1)-v_p(n!)=\mathrm s_p(n)/(p-1)\le\floor{\log_pn}+1$, since $n$ has $\floor{\log_pn}+1$ digits,
+each $\le p-1$.
+
+\begin{definition}[Ties, harmonic lifts and the $\Z_p$-forms of a block]\label{res:P7.S7.R21.L19}\Origin{F}
+\begin{enumerate}[label=(\roman*)]
+\item \emph{One tie.} Let $F$ be a field of characteristic $0$ and let $w'=(w'_c)_{c<k-1}$, $e'=(e'_c)_{c<k-1}$, $Z'$,
+$S'$ be pairwise distinct variables of a polynomial ring $F[V]$ (here $k\ge2$). With $\mathcal E$, $\mathcal F$ as in
+\cref{res:P7.S7.R21.L12}~(iii), let $\widehat{\mathcal E}$ be the multiplication by $Z'S'+\sum_cw'_ce'_c$ and
+$\widehat{\mathcal F}:=\partial_{Z'}\partial_{S'}+\mathcal F$. A polynomial has \emph{bidegree $(o',n'')$} if each of its
+monomials has total degree $o'$ in the $w'_c$ and total degree $n''$ in the $e'_c$. For $o',n'',z'\in\N$ the
+\emph{harmonic lift} is the $F$-linear map
+\[
+\mathrm H^{o',n'',z'}(u):=\sum_{i=0}^{o'}\mathsf h_i\,\widehat{\mathcal E}^{\,i}\mathcal F^{\,i}\bigl(Z'^{z'}u\bigr),\qquad
+\mathsf h_i:=\frac{(-1)^i}{(i!)^2\binom{o'+n''+z'+k-2}{i}}
+\]
+(the $\mathsf h_i$ are the coefficients of $\Phi^{o',n'',z'}_{w',e'}$; the binomial coefficients are positive, as
+$o'+n''+z'+k-2\ge o'\ge i$).
+\item \emph{The ties of a block.} Let $X$ be a local segment instance, $\alpha\in\N^s$, $\alpha_+\in\N$ and $b$ a block,
+with the letter datum, ties and thresholds of \cref{res:P7.S7.R21.L3}. The \emph{ties} are indexed by
+$\tau\in\{0,\dots,t_{\rm seg}\}$; put $\lambda_\tau:=2u_\tau$ for $\tau<t_{\rm seg}$ and $\lambda_{t_{\rm seg}}:=2s$. The
+\emph{variables of the tie $\tau$} are the $X_{\lambda_\tau,c}$ (its vector variables), the $X_{\lambda_\tau+1,c}$ (its
+covector variables; for $\tau=t_{\rm seg}$ these are the $\xi_c$), $Z_\tau$ and $S_\tau$. Variables of different ties
+are distinct, because $u_0<\dots<u_{t_{\rm seg}-1}<s$. We write $\mathcal E_\tau$, $\mathcal F_\tau$,
+$\widehat{\mathcal F}_\tau$, $\Phi_\tau^{o',n'',z'}$, $\mathrm H_\tau^{o',n'',z'}$ for the objects of (i) and of
+\cref{res:P7.S7.R21.L12}~(iii) formed with the variables of the tie $\tau$; the operator $\widehat{\mathcal E}$ of (i) is
+then the multiplication by the polynomial $\widehat E_\tau$ of \cref{res:P7.S7.R21.L4}~(iii), where
+$\widehat E_{t_{\rm seg}}:=E_+$. For a level $\ell=(j,j_+)$ put $j_{t_{\rm seg}}:=j_+$, $z_{t_{\rm seg}}:=z_+$,
+\[
+\mathsf o_\tau(\ell):=\deg_\ell(\lambda_\tau),\qquad\mathsf c_\tau(\ell):=\deg_\ell(\lambda_\tau+1)\ \ (\tau<t_{\rm seg}),\qquad
+\mathsf c_{t_{\rm seg}}(\ell):=b^+-j_+,
+\]
+$\Phi^\ell_\tau:=\Phi_\tau^{\mathsf o_\tau(\ell),\mathsf c_\tau(\ell),z_\tau}$ and
+$\mathrm H^\ell_\tau:=\mathrm H_\tau^{\mathsf o_\tau(\ell),\mathsf c_\tau(\ell),z_\tau}$, so that
+$\Phi^{\rm Y}_\ell=\Phi^\ell_0\circ\dots\circ\Phi^\ell_{t_{\rm seg}-1}$ and
+$\Phi^{\rm all}_\ell=\Phi^\ell_{t_{\rm seg}}\circ\Phi^{\rm Y}_\ell$, and
+\begin{gather*}
+\mathrm H_\ell:=\mathrm H^\ell_{t_{\rm seg}}\circ\mathrm H^\ell_0\circ\dots\circ\mathrm H^\ell_{t_{\rm seg}-1},\qquad
+\Pi_\ell:=\prod_{\tau\le t_{\rm seg}}\widehat E_\tau^{\,j_\tau},\\
+\zeta:=\prod_{\tau\le t_{\rm seg}}Z_\tau^{z_\tau},\qquad
+\Theta_\ell(u):=\Pi_\ell\cdot\mathrm H_\ell(u).
+\end{gather*}
+\item \emph{$\Z_p$-forms.} These objects are formed in $\mathcal R:=\Q_p[X_{\lambda,c},Z_q,S_q]$ (the variables of the
+block ring). $\mathrm{SSZ}_{\Z_p}$ is the $\Z_p$-span in $\mathcal R$ of the products $\Pi_\ell\,\zeta\,u$ with
+$\ell\in\operatorname{Lv}(\alpha,b)$ and $u\in\mathbf L_\ell$. On $\mathbf L_\ell$ we consider the \emph{level forms}
+\begin{gather*}
+\mathfrak b_\ell(u,v):=\frac{\langle\Phi^{\rm all}_\ell u,v\rangle}{\mathrm{df}_\ell},\qquad
+\mathfrak b^{\rm Y}_\ell(u,v):=\frac{\langle\Phi^{\rm Y}_\ell u,v\rangle}{\mathrm{df}_\ell},\\
+\mathrm{df}_\ell:=\prod_{\lambda\le2s}\deg_\ell(\lambda)!\cdot(b^+-j_+)!,
+\end{gather*}
+so that $\mathrm{bL}(\alpha,\alpha_+,b,\ell,D')=\operatorname{bad}(\mathbf L_\ell,\mathfrak b_\ell,D')$. The objects
+$\mathfrak b_\ell$, $\mathrm H_\ell$, $\Theta_\ell$, $\zeta$, $\mathrm{SSZ}_{\Z_p}$ and $\mathrm{lc}_\ell$ (below) depend on
+$\alpha_+$, through $z_+$; $\mathbf L_\ell$, $\mathfrak b^{\rm Y}_\ell$, $\mathrm{df}_\ell$ and $\Pi_\ell$ do not. Further
+\[
+\mathrm{lc}_\ell:=\Bigl(\prod_{\tau\le t_{\rm seg}}j_\tau!\Bigr)^2\prod_{\tau\le t_{\rm seg}}
+\binom{\mathsf o_\tau(\ell)+\mathsf c_\tau(\ell)+z_\tau+j_\tau+k-1}{j_\tau}\,z_\tau!.
+\]
+\item \emph{Sizes.} For $a\ge1$: $a^\sharp:=(3s+2)a$, $\lambda^\sharp:=\floor{\log_p(8a^\sharp+k-1)}$,
+\begin{gather*}
+\eta:=(t_{\rm seg}+1)\ceil{k\,(\log_p(8a^\sharp+k-1)+1)},\\
+x^\sharp:=\bigl((t_{\rm seg}+1)k+(2s+2)(k-1)+2(t_{\rm seg}+1)\bigr)(\lambda^\sharp+1).
+\end{gather*}
+\item \emph{The embedding of $\Q_p$.} The ring $\cO$ is complete and $p=w^2$ lies in its maximal ideal, so
+$\Z\to\cO$ extends to a ring homomorphism $\Z_p=\varprojlim_n\Z/p^n\to\cO$; it is injective, because its kernel is an
+ideal of $\Z_p$ not containing any $p^n$. Its extension to the fields of fractions is denoted by
+$\iota_p\colon\Q_p\to K$; applied to coefficients it gives $\iota_p\colon\mathcal R\to K[X_{\lambda,c},Z_q,S_q]$, and
+$\iota_p(\Z_p)\subseteq\cO$.
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{Formalism.GM.M.tieP, Formalism.GM.M.tieEh, Formalism.GM.M.tieFh, Formalism.GM.M.BlockData.Pall,
+Formalism.GM.M.BlockData.PSZ, Formalism.GM.M.BlockData.SSZ, Formalism.GM.M.BVar,
+Formalism.MainNotions.G.SymmetricFormBlocks.Th, Formalism.MainNotions.G.SymmetricFormBlocks.lvC,
+Formalism.MainNotions.G.SymmetricFormBlocks.degFact, Formalism.MainNotions.G.SymmetricFormBlocks.bejj,
+Formalism.MainNotions.G.SymmetricFormBlocks.bePhi, Formalism.MainNotions.G.SymmetricFormBlocks.phisB,
+Formalism.MainNotions.G.SymmetricFormBlocks.Ljj, Formalism.MainNotions.G.SymmetricFormBlocks.aBig,
+Formalism.MainNotions.G.SymmetricFormBlocks.expU, Formalism.MainNotions.G.GramWindowAlt.x0N,
+Formalism.MainNotions.G.GramWindowAlt.lgN, Formalism.MainNotions.G.SymmetricFormBlocks.iotaX,
+Formalism.MainNotions.G.SymmetricFormBlocks.padic\_integers\_embedding\_map\_prime,
+Formalism.MainNotions.G.SymmetricFormBlocks.padic\_integers\_embedding\_injective}\par}
+
+% ---------------------------------------------------------------------------------------------------------
+\begin{lemma}[One tie: harmonic lifts and the Fock form]\label{res:P7.S7.R21.L20}\Origin{F}
+In the situation of \cref{res:P7.S7.R21.L19}~(i) let $o',n'',z',o_2,n_2\in\N$, let $u$, $u_1$ be polynomials of bidegree
+$(o',n'')$ and $u_2$ a polynomial of bidegree $(o_2,n_2)$, all three free of $Z'$ and $S'$, and let $x\in F[V]$ be
+arbitrary.
+\begin{enumerate}[label=(\alph*)]
+\item $\mathrm H^{o',n'',z'}(x)=\sum_{i\le o'}\mathsf h_i\,\widehat{\mathcal E}^{\,i}\bigl(Z'^{z'}\mathcal F^{\,i}x\bigr)$.
+\item $\widehat{\mathcal F}\,\mathrm H^{o',n'',z'}(u)=0$.
+\item For every $i\in\N$:
+\begin{multline*}
+\bigl\langle\widehat{\mathcal E}^{\,i}\mathrm H^{o',n'',z'}(u),\ \widehat{\mathcal E}^{\,i}\mathrm H^{o',n'',z'}(u_1)\bigr\rangle\\
+=(i!)^2\binom{o'+n''+z'+k-1+i}{i}\,z'!\,\bigl\langle u,\Phi^{o',n'',z'}_{w',e'}u_1\bigr\rangle .
+\end{multline*}
+\item For $i\ne i'$ in $\N$:
+$\bigl\langle\widehat{\mathcal E}^{\,i}\mathrm H^{o',n'',z'}(u),\ \widehat{\mathcal E}^{\,i'}\mathrm H^{o_2,n_2,z'}(u_2)\bigr\rangle=0$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.GM.FockB.step\_same, Formalism.GM.FockB.step\_orth, Formalism.GM.ProjS.fh\_P,
+Formalism.InvariantFactorPaths.KP.LL.harmonicProjection\_expand, Formalism.GM.ProjS.fockForm\_raiseAug\_pow\_augLift,
+Formalism.GM.ProjS.eig\_P, Formalism.GM.F\_pow\_E\_pow, Formalism.GM.M.RemoveS, Formalism.GM.M.TieVars,
+Formalism.GM.M.ZSFree, Formalism.GM.BiHom}\par}
+\begin{proof}
+\emph{Adjoints.} For a variable $x_0\in V$ and $f,g\in F[V]$, $\langle x_0f,g\rangle=\langle f,\partial_{x_0}g\rangle$: on
+monomials both sides vanish unless $g=X^{\mu}$ and $f=X^{\mu}/x_0$, where both are $\mu!$. Hence $\mathcal F$ is adjoint to
+$\mathcal E$ and $\widehat{\mathcal F}$ to $\widehat{\mathcal E}$ for the Fock form.
+
+(a) $\mathcal F$ does not involve $Z'$, so $\mathcal F^{\,i}(Z'^{z'}x)=Z'^{z'}\mathcal F^{\,i}x$.
+
+\emph{Commutation.} Let $\mathsf N_w:=\sum_cw'_c\partial_{w'_c}+Z'\partial_{Z'}$ and
+$\mathsf N_e:=\sum_ce'_c\partial_{e'_c}+S'\partial_{S'}$. For two distinct variables $x_1,x_2$,
+$[\partial_{x_1}\partial_{x_2},x_1x_2]=x_1\partial_{x_1}+x_2\partial_{x_2}+1$; summing over the $k$ pairs $(w'_c,e'_c)$,
+$(Z',S')$, whose mixed commutators vanish, $[\widehat{\mathcal F},\widehat{\mathcal E}]=\mathsf N_w+\mathsf N_e+k$. If
+$\mathsf N_wf=n_wf$ and $\mathsf N_ef=n_ef$ with $n_w,n_e\in F$, then $\widehat{\mathcal E}f$ has the eigenvalues $(n_w+1,n_e+1)$, and by
+induction on $i$
+\begin{equation}\label{eq:P7S7R21-sl2}
+\widehat{\mathcal F}\,\widehat{\mathcal E}^{\,i}f=\widehat{\mathcal E}^{\,i}\widehat{\mathcal F}f+i\,(n_w+n_e+k+i-1)\,\widehat{\mathcal E}^{\,i-1}f .
+\end{equation}
+
+(b) Put $f:=Z'^{z'}u$ and $A:=o'+n''+z'+k-1$. Then $\mathsf N_wf=(o'+z')f$, $\mathsf N_ef=n''f$,
+$\widehat{\mathcal F}^{\,i}f=\mathcal F^{\,i}f$ (as $f$ is free of $S'$) has the eigenvalues $(o'+z'-i,n''-i)$, and
+$\mathcal F^{\,o'+1}f=0$. By \eqref{eq:P7S7R21-sl2},
+$\widehat{\mathcal F}\widehat{\mathcal E}^{\,i}\mathcal F^{\,i}f=\widehat{\mathcal E}^{\,i}\mathcal F^{\,i+1}f+i(A-i)\widehat{\mathcal E}^{\,i-1}\mathcal F^{\,i}f$.
+Since $(i!)^2\binom{A-1}{i}=i!\,(A-1)(A-2)\cdots(A-i)$, we have $\mathsf h_{i+1}(i+1)(A-i-1)=-\mathsf h_i$; therefore
+\[
+\widehat{\mathcal F}\,\mathrm H^{o',n'',z'}(u)=\sum_{i<o'}\bigl(\mathsf h_i+\mathsf h_{i+1}(i+1)(A-i-1)\bigr)\widehat{\mathcal E}^{\,i}\mathcal F^{\,i+1}f
++\mathsf h_{o'}\widehat{\mathcal E}^{\,o'}\mathcal F^{\,o'+1}f=0 .
+\]
+Moreover $h:=\mathrm H^{o',n'',z'}(u)$ has the eigenvalues $(o'+z',n'')$ for $(\mathsf N_w,\mathsf N_e)$.
+
+(c), (d) Let $h$ be as above and $h':=\mathrm H^{o_2,n_2,z'}(u_2)$, with $A':=o_2+n_2+z'+k-1$. By (b) and
+\eqref{eq:P7S7R21-sl2}, by induction on $i'$,
+\[
+\widehat{\mathcal F}^{\,i'}\widehat{\mathcal E}^{\,i}h'=\prod_{m<i'}(i-m)(A'+i-m)\cdot\widehat{\mathcal E}^{\,i-i'}h'\quad(i'\le i),\qquad
+\widehat{\mathcal F}^{\,i'}\widehat{\mathcal E}^{\,i}h'=0\quad(i'>i),
+\]
+and likewise for $h$. If $i'>i$, then
+$\langle\widehat{\mathcal E}^{\,i}h,\widehat{\mathcal E}^{\,i'}h'\rangle=\langle\widehat{\mathcal F}^{\,i'}\widehat{\mathcal E}^{\,i}h,h'\rangle=0$; if
+$i>i'$, then
+$\langle\widehat{\mathcal E}^{\,i}h,\widehat{\mathcal E}^{\,i'}h'\rangle=\langle h,\widehat{\mathcal F}^{\,i}\widehat{\mathcal E}^{\,i'}h'\rangle=0$. This is
+(d). For (c) take $u_2=u_1$, $(o_2,n_2)=(o',n'')$: then
+$\langle\widehat{\mathcal E}^{\,i}h,\widehat{\mathcal E}^{\,i}h'\rangle=i!\,(A+i)\cdots(A+1)\langle h,h'\rangle=(i!)^2\binom{A+i}{i}\langle h,h'\rangle$.
+Now $h-Z'^{z'}u\in\widehat{\mathcal E}(F[V])$ is orthogonal to $h'$, because $\widehat{\mathcal F}h'=0$; so
+$\langle h,h'\rangle=\langle Z'^{z'}u,h'\rangle$. By (a) and
+$\widehat{\mathcal E}^{\,m}=\sum_q\binom mq(Z'S')^q\mathcal E^{\,m-q}$, $h'=Z'^{z'}\Phi^{o',n'',z'}_{w',e'}u_1+S'g_1$ for some
+$g_1\in F[V]$, while $Z'^{z'}u$ is free of $S'$. Hence
+$\langle Z'^{z'}u,h'\rangle=\langle Z'^{z'}u,Z'^{z'}\Phi^{o',n'',z'}_{w',e'}u_1\rangle=z'!\,\langle u,\Phi^{o',n'',z'}_{w',e'}u_1\rangle$,
+the polynomials $u$ and $\Phi^{o',n'',z'}_{w',e'}u_1$ being free of $Z'$.
+\end{proof}
+
+% ---------------------------------------------------------------------------------------------------------
+\begin{lemma}[The levels of a block]\label{res:P7.S7.R21.L21}\Origin{F}
+Let $X$ be a local segment instance, $\alpha\in\N^s$, $\alpha_+\in\N$ and $b$ a block, with the notation of
+\cref{res:P7.S7.R21.L19}. In \textup{(a)}, \textup{(d)}, \textup{(e)} assume moreover that $X$ satisfies \textup{(HI)} with
+$C_{\bar Y}\ge1$ and $C_{E1},C_{E2}\ge0$, that $\alpha\in\mathcal W^s$, $\alpha_+\in\mathcal W$ and $b\in\mathcal K(\alpha)$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Sizes.} $a^\sharp\ge1$; $\deg(\lambda)\le2a^\sharp$ for every letter $\lambda\le2s$; $b^+\le2a^\sharp$; and
+$z_\tau\le2a^\sharp$ for every $\tau\le t_{\rm seg}$.
+\item \emph{Orthogonality of the levels.} For $\ell\ne\ell'$ in $\operatorname{Lv}(\alpha,b)$, $u\in\mathbf L_\ell$ and
+$v\in\mathbf L_{\ell'}$: $\langle\Theta_\ell u,\Theta_{\ell'}v\rangle=0$. For $\ell\in\operatorname{Lv}(\alpha,b)$ and
+$u,v\in\mathbf L_\ell$: $\langle\Theta_\ell u,\Theta_\ell v\rangle=\mathrm{lc}_\ell\,\langle u,\Phi^{\rm all}_\ell v\rangle$.
+\item \emph{Independence of the levels.} The $\Q_p$-subspaces $\Q_p\cdot\Pi_\ell\,\zeta\,\mathbf L_\ell$ of $\mathcal R$,
+$\ell\in\operatorname{Lv}(\alpha,b)$, are linearly independent.
+\item \emph{Comparison.} $p^{\eta}\,\Theta_\ell(u)\in\mathrm{SSZ}_{\Z_p}$ for every $\ell\in\operatorname{Lv}(\alpha,b)$ and
+$u\in\mathbf L_\ell$.
+\item \emph{Valuations.} The elements of $\mathrm{SSZ}_{\Z_p}$ have coefficients in $\Z_p$, and for every
+$\ell\in\operatorname{Lv}(\alpha,b)$ and every monomial $X^\mu$ (in the variables of $\mathcal R$) occurring in an element
+of $\mathrm{SSZ}_{\Z_p}$:
+\[
+v_p(\mathrm{lc}_\ell\,\mathrm{df}_\ell)+2\eta\le v_p(\mu!)+\lambda_{\rm pass}.
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.G.SymmetricFormBlocks.gB\_deg\_le,
+Formalism.MainNotions.G.SymmetricFormBlocks.gB\_blockOK, Formalism.MainNotions.G.SymmetricFormBlocks.Th\_orth,
+Formalism.MainNotions.G.SymmetricFormBlocks.Th\_fock, Formalism.GM.fock\_block\_decomposition, Formalism.GM.M.FockBlocks,
+Formalism.GM.FockB.chain\_main, Formalism.GM.FockB.chain\_orth, Formalism.GM.FockB.goodA,
+Formalism.GM.semisimple\_direct\_sum, Formalism.GM.M.SSDirect, Formalism.GM.M.ss\_direct, Formalism.GM.M.SSD.absDirect,
+Formalism.GM.M.topV, Formalism.MainNotions.G.SymmetricFormBlocks.RestLL,
+Formalism.MainNotions.G.SymmetricFormBlocks.restLL\_proved, Formalism.MainNotions.G.SymmetricFormBlocks.restLL\_of,
+Formalism.InvariantFactorPaths.KP.Top.levelLattice, Formalism.GM.M.LevelLattice,
+Formalism.InvariantFactorPaths.KP.LL.LevelLattice\_of, Formalism.InvariantFactorPaths.KP.LL.pair\_induction\_holds,
+Formalism.InvariantFactorPaths.KP.LL.PairStep, Formalism.InvariantFactorPaths.KP.LL.lattice\_equal\_holds,
+Formalism.InvariantFactorPaths.KP.LL.pst\_scal\_mem, Formalism.MainNotions.G.SymmetricFormBlocks.hypTie\_proved,
+Formalism.MainNotions.G.SymmetricFormBlocks.hypU\_proved, Formalism.MainNotions.G.SymmetricFormBlocks.RestVal,
+Formalism.MainNotions.G.SymmetricFormBlocks.restVal\_of\_num, Formalism.MainNotions.G.SymmetricFormBlocks.restValNum\_proved,
+Formalism.MainNotions.G.SymmetricFormBlocks.val\_gen, Formalism.MainNotions.G.SymmetricFormBlocks.val\_lvC\_le,
+Formalism.MainNotions.G.SymmetricFormBlocks.val\_letters\_le, Formalism.MainNotions.G.SymmetricFormBlocks.SSZ\_support,
+Formalism.MainNotions.G.SymmetricFormBlocks.SSZ\_int, Formalism.MainNotions.G.SymmetricFormBlocks.loss\_num}\par}
+\begin{proof}\sloppy
+(a) Under (HI), $a\ge1$ and $\tfrac52b'\le a/10$ (\cref{res:P7.S7.R21.L11}~(a)). The kept conditions bound every degree
+$\deg(\lambda)$, $\lambda<2s$, by a coarse part, and $\deg(2s)=\mathrm o_+$ by $O_+(b)$; the coarse parts are at most
+$b^{\rm top}_i\le a/10$ or $\alpha_i\le2a$, and bounding the terms of $O_+(b)$ with these inequalities, $E_0\ge0$ and
+$\Lambda/k+4/p^2\le1$ gives $O_+(b)\le2a+s\,a/10+4as+a/10\le2a^\sharp$. Further $b^+\le a/10$,
+$z_\tau\le A_{u_\tau}(b)\le a/10$ for $\tau<t_{\rm seg}$ and $z_+\le\alpha_+\le2a$ (formalized as
+\LeanRef{Formalism.MainNotions.G.SymmetricFormBlocks.gB\_deg\_le}).
+
+(b) Call an operator on $\mathcal R$ \emph{of the tie $\tau$} if it is a polynomial in the multiplications by, and the
+derivations in, the variables of the tie $\tau$. Operators of different ties commute, and an operator of a tie
+$\tau'\ne\tau$ maps a polynomial which has a bidegree in the tie $\tau$ and is free of $Z_\tau,S_\tau$ to a polynomial with the
+same two properties. A generator $y\cdot g$ of $\mathbf L_\ell$ has bidegree $(\mathsf o_\tau(\ell),\mathsf c_\tau(\ell))$ in the
+tie $\tau$, for every $\tau$, and is free of all $Z_q,S_q$; hence so is every element of $\mathbf L_\ell$. Write
+$\mathsf T^\ell_\tau:=\widehat E_\tau^{\,j_\tau}\mathrm H^\ell_\tau$, an operator of the tie $\tau$; then
+$\Theta_\ell=\prod_{\tau}\mathsf T^\ell_\tau$. Let $\ell\ne\ell'$ and choose $\tau$ with $j_\tau\ne j'_\tau$. With
+$u':=\prod_{\tau'\ne\tau}\mathsf T^\ell_{\tau'}u$ and $v':=\prod_{\tau'\ne\tau}\mathsf T^{\ell'}_{\tau'}v$ we have
+$\langle\Theta_\ell u,\Theta_{\ell'}v\rangle=\langle\mathsf T^\ell_\tau u',\mathsf T^{\ell'}_\tau v'\rangle=0$ by
+\cref{res:P7.S7.R21.L20}~(d). Let $\ell=\ell'$. By \cref{res:P7.S7.R21.L20}~(c) for the tie $0$,
+$\langle\Theta_\ell u,\Theta_\ell v\rangle=(j_0!)^2\binom{\mathsf o_0+\mathsf c_0+z_0+j_0+k-1}{j_0}z_0!\,\langle u',\Phi^\ell_0v'\rangle$, and
+$\Phi^\ell_0v'=\prod_{\tau'\ne0}\mathsf T^\ell_{\tau'}(\Phi^\ell_0v)$, where $\Phi^\ell_0v$ has the same bidegrees as $v$ and is
+free of the $Z_q,S_q$. Repeating this for the ties $1,\dots,t_{\rm seg}$ gives
+$\langle\Theta_\ell u,\Theta_\ell v\rangle=\mathrm{lc}_\ell\langle u,\Phi^\ell_{t_{\rm seg}}\cdots\Phi^\ell_0v\rangle=\mathrm{lc}_\ell\langle u,\Phi^{\rm all}_\ell v\rangle$,
+the $\Phi^\ell_\tau$ commuting.
+
+(c) For a monomial of $\mathcal R$ let its $S$-degree be the vector of its exponents in $S_0,\dots,S_{t_{\rm seg}}$. Let
+$v=\Pi_\ell\,\zeta\,Q$ with $Q\in\Q_p\mathbf L_\ell$; $Q$ and $\zeta$ are free of the $S_q$. Expanding
+$\widehat E_\tau^{\,j_\tau}=\sum_m\binom{j_\tau}m(Z_\tau S_\tau)^m\mathcal E_\tau^{\,j_\tau-m}$, every monomial of $v$ has
+$S$-degree $\le(j_\tau)_\tau$ coordinatewise, and the part of $v$ of $S$-degree exactly $(j_\tau)_\tau$ is
+$\prod_\tau(Z_\tau S_\tau)^{j_\tau}\zeta\,Q$, which vanishes only if $v=0$. Let $\sum_\ell v_\ell=0$ with
+$v_\ell\in\Q_p\Pi_\ell\zeta\mathbf L_\ell$, not all zero, and choose $\ell$ with $v_\ell\ne0$ and $\sum_\tau j_\tau$ maximal. For
+$\ell'\ne\ell$ with $v_{\ell'}\ne0$ no monomial of $v_{\ell'}$ has $S$-degree $(j_\tau)_\tau$ (it would be $\le(j'_\tau)_\tau$
+with $\sum_\tau j'_\tau\le\sum_\tau j_\tau$, forcing $j'=j$). So the part of $S$-degree $(j_\tau)_\tau$ of $\sum v_{\ell'}$ is that
+of $v_\ell$, which is non-zero: a contradiction.
+
+(d) \emph{Step 1: the contractions respect the levels.} For a vector letter $\lambda$ (that is, $\lambda$ even) and every
+$j'$, $M$, $c$, the derivation $\partial_{\lambda,c}$ maps $\operatorname{YC}_{j'}(M)$ into itself: if $\lambda\ge j'$ it
+commutes with the $E^{(j')}_{cd}$ and does not change $\operatorname{wt}_{j'}$; if $\lambda<j'$, the span of the
+$\partial_{\lambda,c'}\operatorname{YC}_{j'}(M)$, $c'<k-1$, is stable under the $E^{(j')}_{cd}$, because
+$[E^{(j')}_{cd},\partial_{\lambda,c'}]=-\delta_{cc'}\partial_{\lambda,d}$, and consists of polynomials whose monomials have
+$\operatorname{wt}_{j'}\le M$; so it lies in $\operatorname{YC}_{j'}(M)$ by maximality. For $\tau<t_{\rm seg}$ and a threshold
+index $j'\ge\lambda_\tau+2$, $\mathcal F_\tau=\sum_c\partial_{\lambda_\tau,c}\partial_{\lambda_\tau+1,c}$ commutes with the
+$E^{(j')}_{cd}$ (it contracts a vector letter with a covector letter, both $<j'$) and preserves $\operatorname{wt}_{j'}$,
+so it maps $\operatorname{YC}_{j'}(M)$ into itself; for $j'\le\lambda_\tau+1$ the same holds by the first assertion, the
+letter $\lambda_\tau+1\ge j'$ lying outside. Since $\mathcal F_\tau$
+lowers the degrees of the letters $\lambda_\tau,\lambda_\tau+1$ by one, we get, with $\ell+m\epsilon_\tau$ denoting $\ell$
+with $j_\tau$ replaced by $j_\tau+m$:
+$\mathcal F_\tau^{\,m}\mathrm Y_\ell\subseteq\mathrm Y_{\ell+m\epsilon_\tau}$ for $\tau<t_{\rm seg}$, and
+$\partial_{2s,c}\mathrm Y_\ell\subseteq\mathrm Y_{\ell+\epsilon_{t_{\rm seg}}}$, whenever the right-hand level is a level,
+that is, $m\le\min(\mathsf o_\tau(\ell),\mathsf c_\tau(\ell))$; for larger $m$, $\mathcal F_\tau^{\,m}$ vanishes on
+$\mathbf L_\ell$ by degree.
+
+\emph{Step 2: integrality.} By the multinomial theorem,
+\[
+(m!)^{-2}\mathcal F_\tau^{\,m}=\sum_{\nu\in\N^{k-1},\ \abs\nu=m}\binom m\nu^{-1}\prod_c\frac{\partial_{\lambda_\tau,c}^{\nu_c}}{\nu_c!}\,\frac{\partial_{\lambda_\tau+1,c}^{\nu_c}}{\nu_c!};
+\]
+divided powers of derivations preserve $\Z_p$-integrality, and
+$v_p\binom m\nu\le(k-2)\floor{\log_pm}$ by (V1). With Step 1 (and, for $\tau=t_{\rm seg}$, the fact that
+$\mathcal F_\tau(y\cdot g)=\sum_c\partial_{2s,c}y\cdot\partial_{\xi_c}g$) this gives, for $1\le m\le\min(\mathsf o_\tau(\ell),\mathsf c_\tau(\ell))$,
+\begin{equation}\label{eq:P7S7R21-lattie}
+p^{(k-1)\floor{\log_pm}}(m!)^{-2}\,\mathcal F_\tau^{\,m}\,\mathbf L_\ell\subseteq\mathbf L_{\ell+m\epsilon_\tau}.
+\end{equation}
+
+\emph{Step 3: unfolding one tie.} Let $x\in\mathbf L_\ell$. By \cref{res:P7.S7.R21.L20}~(a),
+\[
+\widehat E_\tau^{\,j_\tau}\mathrm H^\ell_\tau(x)=\sum_{m\le\min(\mathsf o_\tau,\mathsf c_\tau)}\pm\binom{\mathsf o_\tau+\mathsf c_\tau+z_\tau+k-2}{m}^{-1}
+\widehat E_\tau^{\,j_\tau+m}Z_\tau^{z_\tau}\cdot(m!)^{-2}\mathcal F_\tau^{\,m}x .
+\]
+By (a), $m\le2a^\sharp$ and $\mathsf o_\tau+\mathsf c_\tau+z_\tau+k-2\le6a^\sharp+k-1$; by (V1) and
+\eqref{eq:P7S7R21-lattie}, with $\mathsf u:=(k-1)\floor{\log_p(2a^\sharp)}+\floor{\log_p(6a^\sharp+k-1)}$,
+\[
+p^{\mathsf u}\,\widehat E_\tau^{\,j_\tau}\mathrm H^\ell_\tau(x)\in\sum_{m}\widehat E_\tau^{\,j_\tau+m}Z_\tau^{z_\tau}\mathbf L_{\ell+m\epsilon_\tau},
+\]
+the sum over the $m$ for which $\ell+m\epsilon_\tau$ is a level. The operators
+$\widehat E_{\tau'}^{\,j_{\tau'}}\mathrm H^{\ell}_{\tau'}$ of the other ties commute with $\widehat E_\tau$, $Z_\tau$,
+$\mathcal F_\tau$ and with each other, and $\mathrm H^{\ell+m\epsilon_\tau}_{\tau'}=\mathrm H^\ell_{\tau'}$ for $\tau'\ne\tau$, the
+parameters of $\mathrm H^\ell_{\tau'}$ depending on $j_{\tau'}$ only. Applying the display successively to the ties
+$\tau=0,1,\dots,t_{\rm seg}$ therefore shows that $p^{(t_{\rm seg}+1)\mathsf u}\Theta_\ell(u)$ is a $\Z_p$-combination of elements
+$\Pi_{\ell'}\zeta u'$ with $\ell'\in\operatorname{Lv}(\alpha,b)$, $u'\in\mathbf L_{\ell'}$. Finally
+$\mathsf u\le\ceil{k(\log_p(8a^\sharp+k-1)+1)}$, so $(t_{\rm seg}+1)\mathsf u\le\eta$.
+
+(e) The generators $\Pi_\ell\zeta\,y\,g$ have coefficients in $\Z_p$. For a monomial $X^\mu$ of $\mathcal R$ and a letter
+$\lambda\le2s+1$ let $\abs\mu_\lambda$ be the sum of the exponents of the $X_{\lambda,c}$, increased by the exponent of
+$Z_\tau$ if $\lambda=\lambda_\tau$ and by that of $S_\tau$ if $\lambda=\lambda_\tau+1$. Every monomial of every generator
+$\Pi_{\ell'}\zeta\,y\,g$, for every level $\ell'$, has $\abs\mu_\lambda=\mathsf D_\lambda$, where
+$\mathsf D_{\lambda_\tau}:=\deg(\lambda_\tau)+z_\tau$, $\mathsf D_{2s+1}:=b^+$ and $\mathsf D_\lambda:=\deg(\lambda)$ for the
+other $\lambda$: each factor $\widehat E_\tau$ contributes $1$ to the two letters of its tie, and
+$\deg_{\ell'}(\lambda_\tau)+j'_\tau=\deg(\lambda_\tau)$, $\mathsf c_\tau(\ell')+j'_\tau=\deg(\lambda_\tau+1)$, resp.\ $b^+$. So
+$\prod_\lambda\mathsf D_\lambda!/\mu!$ is a product of $2s+2$ multinomial coefficients with at most
+$(2s+2)(k-1)+2(t_{\rm seg}+1)$ parts in all, and by (V1) and $\mathsf D_\lambda\le8a^\sharp$ (from (a)),
+$v_p(\prod_\lambda\mathsf D_\lambda!)\le v_p(\mu!)+((2s+2)(k-1)+2(t_{\rm seg}+1))\lambda^\sharp$. On the other hand, for a level
+$\ell$ the integers $(j_\tau!)^2\,z_\tau!\,\mathsf o_\tau(\ell)!\,\mathsf c_\tau(\ell)!$ divide
+$\mathsf D_{\lambda_\tau}!\,\mathsf D_{\lambda_\tau+1}!=(\mathsf o_\tau(\ell)+j_\tau+z_\tau)!\,(\mathsf c_\tau(\ell)+j_\tau)!$, so
+$\mathrm{lc}_\ell\mathrm{df}_\ell$ divides
+$\prod_\lambda\mathsf D_\lambda!\cdot\prod_\tau\binom{\mathsf o_\tau+\mathsf c_\tau+z_\tau+j_\tau+k-1}{j_\tau}$, and the tops of
+these binomial coefficients are $\le8a^\sharp+k-1$. Hence
+$v_p(\mathrm{lc}_\ell\mathrm{df}_\ell)\le v_p(\mu!)+((2s+2)(k-1)+3(t_{\rm seg}+1))\lambda^\sharp$. The inequality
+$((2s+2)(k-1)+3(t_{\rm seg}+1))\lambda^\sharp+2\eta\le10(s+1)k\,\mathrm{lg}+\kappa_0=\lambda_{\rm pass}$ follows from
+$\lambda^\sharp\le\mathrm{lg}$ (as $3s+2\le p$), $t_{\rm seg}\le s$, $k-1\ge4$ and $\kappa_0\ge0$ by a direct computation
+(formalized as \LeanRef{Formalism.MainNotions.G.SymmetricFormBlocks.restValNum\_proved}).
+\end{proof}
+
+% ---------------------------------------------------------------------------------------------------------
+\begin{lemma}[Base change between $\Z_p$ and $\cO$]\label{res:P7.S7.R21.L22}\Origin{F}
+Let $X$ be a local segment instance and $\iota_p$ as in \cref{res:P7.S7.R21.L19}~(v).
+\begin{enumerate}[label=(\alph*)]
+\item For every letter datum $\mathcal L$ on $N'$ letters, all $J\in\{0,\dots,N'\}^{q'}$ and
+$\vartheta\in(\Z\cup\{\infty\})^{q'}$: $Y_{\cO}(\mathcal L,J,\vartheta)$ is contained in the $K$-span of
+$\iota_p\bigl(Y_{\Z_p}(\mathcal L,J,\vartheta)\bigr)$.
+\item Let $\alpha\in\mathcal W^s$, $\alpha_+\in\mathcal W$ and $b\in\mathcal K(\alpha)$. Then
+$\rk_{\cO}\mathbf L_b(\alpha,\alpha_+,\varrho)\le\sum_{\ell\in\operatorname{Lv}(\alpha,b)}\rk_{\Z_p}\mathbf L_\ell$.
+\item For the same $\alpha,\alpha_+,b$: $\iota_p(\mathrm{SSZ}_{\Z_p})\subseteq\mathrm{SSZ}$,
+$\langle\iota_pu,\iota_pv\rangle=\iota_p\langle u,v\rangle$ for $u,v\in\mathcal R$, and
+$\dim_{\Q_p}(\Q_p\cdot\mathrm{SSZ}_{\Z_p})\le\operatorname{brk}(\alpha,\alpha_+,b)$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.G.SymmetricFormBlocks.RestYbc,
+Formalism.MainNotions.G.SymmetricFormBlocks.restYbc\_of\_funY, Formalism.MainNotions.G.SymmetricFormBlocks.restFunY\_proved,
+Formalism.MainNotions.G.SymmetricFormBlocks.restDecomp\_proved, Formalism.MainNotions.G.SymmetricFormBlocks.restClear\_proved,
+Formalism.MainNotions.G.SymmetricFormBlocks.RestBCdim, Formalism.MainNotions.G.SymmetricFormBlocks.restBCdim\_of,
+Formalism.MainNotions.G.SymmetricFormBlocks.restBClvl\_of, Formalism.MainNotions.G.SymmetricFormBlocks.RestDimBC,
+Formalism.MainNotions.G.SymmetricFormBlocks.restDimBC\_proved, Formalism.MainNotions.G.SymmetricFormBlocks.map\_SSZ,
+Formalism.MainNotions.G.SymmetricFormBlocks.map\_YZ, Formalism.MainNotions.G.SymmetricFormBlocks.fock\_map,
+Formalism.MainNotions.G.SymmetricFormBlocks.li\_map}\par}
+\begin{proof}\sloppy
+(a) Let $f\colon K\to\Q_p$ be additive with $f(\iota_p(c')x)=c'f(x)$, and apply $f$ to the coefficients of polynomials.
+This commutes with the operators $E^{(j)}_{cd}$ (which map monomials to integral combinations of monomials) and does
+not enlarge the set of monomials of a polynomial. So $f(\operatorname{Pol}(\mathcal L))\subseteq\operatorname{Pol}(\mathcal L)$,
+and the image under $f$ of $\operatorname{YC}_j(M)$, formed over $K$, is a $\Q_p$-subspace stable under the $E^{(j)}_{cd}$
+and spanned by polynomials whose monomials have $\operatorname{wt}_j\le M$; hence it lies in $\operatorname{YC}_j(M)$ formed
+over $\Q_p$, and $f(Y_K(\mathcal L,J,\vartheta))\subseteq Y_{\Q_p}(\mathcal L,J,\vartheta)$. Now let $y\in Y_{\cO}(\mathcal L,J,\vartheta)$,
+let $\omega_1,\dots,\omega_n$ be a basis of the $\iota_p(\Q_p)$-span $V_0\subseteq K$ of the coefficients of $y$, and let
+$f_1,\dots,f_n$ be the coordinate functions of this basis, composed with a $\iota_p(\Q_p)$-linear projection of $K$ onto
+$V_0$. Then $y=\sum_i\omega_i\,\iota_p(f_i(y))$ with $f_i(y)\in Y_{\Q_p}(\mathcal L,J,\vartheta)$, and
+$p^{e}f_i(y)\in Y_{\Z_p}(\mathcal L,J,\vartheta)$ for $e$ large.
+
+(b) $K\cdot\mathrm{SSZ}$ is the sum over $\ell\in\operatorname{Lv}(\alpha,b)$ of the $K$-spans of $\operatorname{Gen}(\ell)$, and
+the elements of $\operatorname{Gen}(\ell)$ are $\Pi_\ell\,\zeta\,y\,g$ with $y\in Y_{\cO}(\mathcal L_\ell,J,\vartheta)$ and $g$
+an $\cO$-combination of monomials of degree $b^+-j_+$ in the $\xi_c$. By (a) they lie in the $K$-span of
+$\Pi_\ell\,\zeta\,\iota_p(\mathbf L_\ell)$, whose dimension is at most $\dim_{\Q_p}\Q_p\mathbf L_\ell=\rk_{\Z_p}\mathbf L_\ell$ (the
+image of a $\Q_p$-basis spans). Hence $\operatorname{brk}(\alpha,\alpha_+,b)\le\sum_\ell\rk_{\Z_p}\mathbf L_\ell$, and
+$\rk_{\cO}\mathbf L_b=\operatorname{brk}(\alpha,\alpha_+,b)$ by \cref{res:P7.S7.R21.L7}~(b).
+
+(c) The $K$-span of $\iota_p(\operatorname{YC}_j(M))$ is stable under the $E^{(j)}_{cd}$ and has monomials of
+$\operatorname{wt}_j\le M$, so $\iota_p(Y_{\Z_p}(\mathcal L_\ell,J,\vartheta))\subseteq Y_{\cO}(\mathcal L_\ell,J,\vartheta)$; as
+$\Pi_\ell$, $\zeta$ have integer coefficients, $\iota_p$ maps the generators of $\mathrm{SSZ}_{\Z_p}$ into
+$\operatorname{Gen}(\ell)$. The formula for the Fock form is clear on monomials. A $\Q_p$-linearly independent family of
+$\mathcal R$ is mapped by $\iota_p$ to a $K$-linearly independent family (extension of scalars of a polynomial ring;
+formalized as \LeanRef{Formalism.MainNotions.G.SymmetricFormBlocks.li\_map}), so a $\Q_p$-basis of
+$\Q_p\mathrm{SSZ}_{\Z_p}$ gives independent elements of $K\cdot\mathrm{SSZ}$, whose dimension is $\operatorname{brk}$.
+\end{proof}
+
+% ---------------------------------------------------------------------------------------------------------
+\begin{lemma}[Two lattice lemmas]\label{res:P7.S7.R21.L23}\Origin{F}
+\begin{enumerate}[label=(\alph*)]
+\item Let $\cO$ be a complete discrete valuation ring with uniformiser $w$ and field of fractions $K$, $p\in\N$ non-zero in $\cO$ with $p\in w\cO$, and $v\colon K\to\Q\cup\{\infty\}$ the valuation of $K$ normalised by $v(p)=1$. Let $V$ be a $K$-vector space, $\mathfrak b\colon V\times V\to K$ a map which is $K$-linear in the first variable,
+$\mathbf L\subseteq V$ an $\cO$-submodule, $D\in\R$, $n\in\N$, and $x_1,\dots,x_n,y_1,\dots,y_n\in\mathbf L$,
+$c'\in K^\times$ with $v(c')\le D$ and $\mathfrak b(x_i,y_{i'})=c'$ for $i=i'$, $=0$ for $i\ne i'$. Then there is an
+$\cO$-submodule $\mathbf L_2\subseteq\mathbf L$, good at depth $D$ for $\mathfrak b$, with $\rk_{\cO}\mathbf L_2\ge n$.
+\item Let $p\ne2$ be a prime, $V$ a $\Q_p$-vector space, $L\subseteq V$ a finitely generated $\Z_p$-submodule,
+$B\colon V\times V\to\Q_p$ a map which is $\Q_p$-linear in the first variable and satisfies $B(u,v)=B(v,u)$ for
+$u,v\in L$, and $D\in\Z$. Then there are $n_1\in\N$ and $e_1,\dots,e_{n_1}\in L$, linearly independent over $\Z_p$, with
+$B(e_{a'},e_{a''})=0$ for $a'\ne a''$, $B(e_{a'},e_{a'})\ne0$ and $v_p(B(e_{a'},e_{a'}))\le D$ for all $a'$, and
+\[
+n_1\le\rk_{\Z_p}L\le n_1+\operatorname{bad}(L,B,D).
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.G.SymmetricFormBlocks.goodSub\_of\_dual,
+Formalism.MainNotions.G.SymmetricFormBlocks.OrthLat, Formalism.MainNotions.G.SymmetricFormBlocks.orthLat\_of',
+Formalism.MainNotions.G.SymmetricFormBlocks.orthCount\_of, Formalism.MainNotions.G.SymmetricFormBlocks.orthBasisLat\_of,
+Formalism.MainNotions.G.SymmetricFormBlocks.freeLat\_proved, Formalism.MainNotions.G.SymmetricFormBlocks.orthSplit\_of\_min,
+Formalism.MainNotions.G.SymmetricFormBlocks.OrthMin, PI.exists\_minimalNormVector,
+Formalism.MainNotions.G.SymmetricFormBlocks.goodLeSmall\_of, diagonal\_rank\_bound}\par}
+\begin{proof}
+(a) Put $\mathbf L_2:=\mathbf L\cap\sum_iKx_i$. It is saturated in $\mathbf L$: if $c''x\in\mathbf L_2$ with
+$0\ne c''\in\cO$, $x\in\mathbf L$, then $x=c''^{-1}(c''x)\in\sum_iKx_i$. Pairing a relation $\sum_it_ix_i=0$ ($t_i\in K$) with $y_{i'}$ gives
+$t_{i'}c'=0$; since $c'\in K^\times$, the $x_i\in\mathbf L_2$ are $K$-linearly independent (hence $\cO$-linearly independent, with $K\cdot\mathbf L_2=\sum_iKx_i$), so $\rk_{\cO}\mathbf L_2=n$. Let $\operatorname{ord}_w\colon K\to\Z\cup\{\infty\}$ be the discrete valuation of $\cO$ with $\operatorname{ord}_w(w)=1$; since $0\ne p\in w\cO$, the integer $\operatorname{ord}_w(p)$ is $\ge1$ and $v=\operatorname{ord}_w/\operatorname{ord}_w(p)$, so $v(w)=1/\operatorname{ord}_w(p)>0$ and $\cO=\{t'\in K:v(t')\ge0\}$. Let $u=\sum_it_ix_i$
+($t_i\in K$) be primitive in $\mathbf L_2$. If $v(t_i)>0$ for all $i$, then $\operatorname{ord}_w(t_i)\ge1$ and hence $v(t_i)\ge v(w)$ for all $i$, so $t_i=ws_i$ with
+$s_i:=t_iw^{-1}\in\cO$, and $u=w\cdot\sum_is_ix_i$ with $\sum_is_ix_i\in\mathbf L_2$ and $w\notin\cO^\times$, which contradicts
+primitivity. So $v(t_{i'})\le0$ for some $i'$ (in particular $t_{i'}\ne0$), and $\mathfrak b(u,y_{i'})=t_{i'}c'\ne0$ has valuation $v(t_{i'})+v(c')\le v(c')\le D$, with $y_{i'}\in\mathbf L$.
+
+(b) $L$ is free of finite rank $m$, and $B$ is symmetric bilinear on $L$. We first find a basis $f_1,\dots,f_m$ of $L$
+with $B(f_{a'},f_{a''})=0$ for $a'\ne a''$, by induction on $m$. If $B$ vanishes on $L$, any basis will do. Otherwise let $\nu_0$
+be the least valuation of the $B(u,v)$, $u,v\in L$ (attained on a basis). There is $x\in L$ with $v_p(B(x,x))=\nu_0$: if
+$v_p(B(u,v))=\nu_0$ and $v_p(B(u,u)),v_p(B(v,v))>\nu_0$, then $B(u+v,u+v)=B(u,u)+2B(u,v)+B(v,v)$ has valuation $\nu_0$, as
+$p\ne2$. For $y\in L$, $B(x,y)/B(x,x)\in\Z_p$, so $y-\frac{B(x,y)}{B(x,x)}x$ lies in $L':=\{y'\in L:B(x,y')=0\}$; thus
+$L=\Z_px\oplus L'$, and the induction applies to $L'$, of rank $m-1$. Put $d_{a'}:=B(f_{a'},f_{a'})$, call an
+index $a'$ \emph{shallow} if $d_{a'}\ne0$ and $v_p(d_{a'})\le D$, let $n_1$ be the number of shallow indices, and let
+$e_1,\dots,e_{n_1}$ be the $f_{a'}$ with $a'$ shallow.
+It remains to show $\operatorname{gc}(L,B,D)\le n_1$. Let $x_i,y_i\in L$ ($i\le n$) with
+$B(x_i,y_{i'})=p^D\delta_{ii'}$, and write $x_i=\sum_{a'}\xi_{ia'}f_{a'}$, $y_i=\sum_{a'}\upsilon_{ia'}f_{a'}$ with
+$\xi_{ia'},\upsilon_{ia'}\in\Z_p$. Then the identity matrix of size $n$ equals
+$\sum_{a'}p^{-D}d_{a'}\,(\xi_{ia'}\upsilon_{i'a'})_{i,i'}$. The terms with $a'$ not shallow have entries in $p\Z_p$, so the sum of
+the $n_1$ terms with $a'$ shallow, each a matrix of rank $\le1$, is congruent to the identity modulo $p$, hence
+invertible; so $n\le n_1$. Consequently $\operatorname{bad}(L,B,D)=m-\operatorname{gc}(L,B,D)\ge m-n_1$, and $n_1\le m$.
+\end{proof}
+
+% ---------------------------------------------------------------------------------------------------------
+\begin{lemma}[Window mean for the last tie]\label{res:P7.S7.R21.L24}\Origin{F}
+Let $X$ be a local segment instance, $\alpha\in\N^s$, $b$ a block and $\ell\in\operatorname{Lv}(\alpha,b)$. Put
+$\mathsf o:=\mathsf o_{t_{\rm seg}}(\ell)$, $\mathsf c:=\mathsf c_{t_{\rm seg}}(\ell)$, $\mathsf J:=\min(\mathsf o,\mathsf c)$, and for
+$z\in\N$ let $\mathfrak b^{[z]}_\ell$ be the level form $\mathfrak b_\ell$ of \cref{res:P7.S7.R21.L19}~(iii) formed with $z$ in
+place of $z_+$, that is, with $\Phi^{\mathsf o,\mathsf c,z}_{t_{\rm seg}}\circ\Phi^{\rm Y}_\ell$. Let $n_1\in\N$, let
+$e_1,\dots,e_{n_1}\in\mathbf L_\ell$ be linearly independent over $\Z_p$ with $\mathfrak b^{\rm Y}_\ell(e_{a'},e_{a''})=0$ for
+$a'\ne a''$, let $D\in\Z$ be such that $\mathfrak b^{\rm Y}_\ell(e_{a'},e_{a'})\ne0$ and $v_p(\mathfrak b^{\rm Y}_\ell(e_{a'},e_{a'}))\le D$ for all
+$a'$, and put $\mathbf L^{e}:=\sum_{a'}\Z_pe_{a'}$.
+\begin{enumerate}[label=(\alph*)]
+\item Assume $a\ge1$, $\deg(\lambda)\le2a^\sharp$ for $\lambda\le2s$, $b^+\le2a^\sharp$ and $z_\tau\le2a^\sharp$ for
+$\tau<t_{\rm seg}$. Let $z_0,W,h\in\N$ and $D''\in\Z$ with $D''\ge0$, $1\le W\le p^h$ and $\mathsf J+1\le p^h$. Then
+\[
+\sum_{i<W}\operatorname{bad}\bigl(\mathbf L^{e},\mathfrak b^{[z_0+i]}_\ell,D''\bigr)\le
+W\,n_1\Bigl(\frac{\mathsf J}{W}+\frac{x^\sharp+D+\lambda^\sharp+1+\mathsf Jh/W}{D''+1}\Bigr).
+\]
+(In the formalization, \textup{(a)} holds with $a^\sharp$ replaced by any integer $A\ge1$ in the degree and multiplicity bounds and in $\lambda^\sharp,x^\sharp$ of \cref{res:P7.S7.R21.L19}~(iv), and more generally over any prime $p$ and $k\ge2$ for any admissible letter-and-tie block datum of \cref{res:P7.S7.R38.D1} whose tie positions satisfy $u_\tau+1<\lambda_{\rm last}=N-1$ with $\lambda_{\rm last}$ a vector letter, of which $(X,\alpha,b)$ is the instance used in \textup{(b)}; the proof below applies verbatim.)
+\item Assume \textup{(HI)} with $C_{\bar Y}\ge2$, $C_b\ge1$, $C_D\ge0$, $C_{E1},C_{E2}\ge0$; let $C_M\ge1$,
+$\delta\in\mathrm{Dig}$, $\alpha\in\operatorname{cbox}(\delta)$, $(b,\ell)\in\operatorname{idx}(\delta,\alpha)$ and
+$D=\floor{D_1(C_M)}$. Then, $\mathfrak b_\ell$ being formed with the last input $\alpha_+$,
+\[
+\sum_{\alpha_+\in\mathcal W}\operatorname{bad}\bigl(\mathbf L^{e},\mathfrak b_\ell,\floor{Y\,D_1(C_M)}\bigr)\le\abs{\mathcal W}\cdot\frac5Y\,n_1 .
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.G.GramWindowAlt.winLvl, Formalism.MainNotions.G.GramWindowAlt.WinLvl,
+Formalism.MainNotions.G.GramWindowAlt.win\_abs, Formalism.MainNotions.G.GramWindowAlt.phi\_pair,
+Formalism.MainNotions.G.GramWindowAlt.cW\_sum, Formalism.MainNotions.G.GramWindowAlt.cW\_top,
+Formalism.MainNotions.G.GramWindowAlt.cW\_norm, Formalism.MainNotions.G.GramWindowAlt.int\_lvl,
+Formalism.MainNotions.G.GramWindowAlt.lead\_bound, Formalism.MainNotions.G.GramWindowAlt.gramWindow2\_proved,
+Formalism.MainNotions.G.GramWindowAlt.GramWindow2, Formalism.MainNotions.G.GramWindowAlt.bad\_le\_smith,
+Formalism.GM.Top.windowFullAP, Formalism.GM.Top.smithZp, Formalism.MainNotions.G.GramWindowAlt.restWinE\_proved,
+Formalism.MainNotions.G.SymmetricFormBlocks.RestWin, Formalism.MainNotions.G.GramWindowAlt.restWin\_of\_lvl,
+Formalism.MainNotions.G.GramWindowAlt.RestWinNum, Formalism.MainNotions.G.GramWindowAlt.restWinNum\_proved,
+Formalism.MainNotions.G.GramWindowAlt.oplus\_le\_a, Formalism.MainNotions.G.GramWindowAlt.a\_mem\_win}\par}
+\begin{proof}\sloppy
+(a) Write $\mathcal E,\mathcal F$ for $\mathcal E_{t_{\rm seg}},\mathcal F_{t_{\rm seg}}$ and $q_0:=\mathsf o+\mathsf c+k-2$, so that
+the binomial coefficients of $\Phi^{\mathsf o,\mathsf c,z}_{t_{\rm seg}}$ are the $\binom{q_0+z}{i}$. The elements of
+$\mathbf L_\ell$ and their images under $\Phi^{\rm Y}_\ell$ have bidegree $(\mathsf o,\mathsf c)$ in the last tie, so
+$\mathcal F^{\,i}\Phi^{\rm Y}_\ell u=0$ for $i>\mathsf J$. For $u,v\in\mathbf L_\ell$ and $i\le\mathsf J$ put
+$\mathsf m_i(u,v):=\langle\mathcal E^{\,i}\mathcal F^{\,i}\Phi^{\rm Y}_\ell u,v\rangle/((i!)^2\binom{\mathsf J}{i}\mathrm{df}_\ell)$; thus
+$\mathsf m_0=\mathfrak b^{\rm Y}_\ell$. From $\binom{q_0+z}{\mathsf J}\binom{\mathsf J}{i}=\binom{q_0+z}{i}\binom{q_0+z-i}{\mathsf J-i}$
+and Vandermonde's identity $\binom{q_0+z-i}{\mathsf J-i}=\sum_l\binom zl\binom{q_0-i}{\mathsf J-i-l}$ we obtain
+\begin{gather*}
+\binom{q_0+z}{\mathsf J}\mathfrak b^{[z]}_\ell(u,v)=\sum_{i\le\mathsf J}(-1)^i\binom{q_0+z-i}{\mathsf J-i}\mathsf m_i(u,v)
+=\sum_{l\le\mathsf J}\mathsf C_l(u,v)\binom zl,\\
+\mathsf C_l:=\sum_{i\le\mathsf J-l}(-1)^i\binom{q_0-i}{\mathsf J-i-l}\mathsf m_i,
+\end{gather*}
+and $\mathsf C_{\mathsf J}=\mathsf m_0=\mathfrak b^{\rm Y}_\ell$. The denominators of the $\mathsf m_i$ are bounded:
+$\abs{p^{x^\sharp}\mathsf m_i(u,v)}\le1$ for $u,v\in\mathbf L_\ell$, $i\le\mathsf J$. Indeed each of the $t_{\rm seg}$ projections
+in $\Phi^{\rm Y}_\ell$ and the operator $\mathcal E^{\,i}\mathcal F^{\,i}/((i!)^2\binom{\mathsf J}{i})$ multiplies the norm of a
+polynomial with integral coefficients by at most $p^{k(\lambda^\sharp+1)}$, by (V1) as in Step~2 of the proof of
+\cref{res:P7.S7.R21.L21}~(d), and $\abs{\langle f,v\rangle/\mathrm{df}_\ell}\le p^{((2s+2)(k-1)+2(t_{\rm seg}+1))(\lambda^\sharp+1)}$
+for integral $f$ and $v\in\mathbf L_\ell$, by the comparison of $\mu!$ with $\mathrm{df}_\ell$ made in the proof of
+\cref{res:P7.S7.R21.L21}~(e) (formalized as \LeanRef{Formalism.MainNotions.G.GramWindowAlt.int\_lvl}). Hence the matrix
+\[
+\mathbf A(T):=\Bigl(\sum_{l\le\mathsf J}p^{x^\sharp}\mathsf C_l(e_{a'},e_{a''})\binom Tl\Bigr)_{a',a''\le n_1}
+\]
+of polynomials in one variable $T$ has coefficients $\abs{p^{x^\sharp}\mathsf C_l(e_{a'},e_{a''})}\le1$. Its entries have degree
+$\le\mathsf J$, and the matrix of their coefficients of $T^{\mathsf J}$ is diagonal with entries $p^{x^\sharp}d_{a'}/\mathsf J!$,
+$d_{a'}:=\mathfrak b^{\rm Y}_\ell(e_{a'},e_{a'})\ne0$. So $\det\mathbf A$ has degree $n_1\mathsf J$ and leading coefficient
+$\ell_0:=\prod_{a'}p^{x^\sharp}d_{a'}/\mathsf J!$, and by (V2)
+\[
+-\log_p\abs{\ell_0}+\frac{n_1\mathsf J}{p-1}=\sum_{a'}\bigl(x^\sharp+v_p(d_{a'})\bigr)+n_1\Bigl(\frac{\mathsf J}{p-1}-v_p(\mathsf J!)\Bigr)\le n_1\bigl(x^\sharp+D+\lambda^\sharp+1\bigr).
+\]
+Let $z=z_0+i$, $i<W$. Then $\mathbf A(z)=\mathsf s_z\cdot(\mathfrak b^{[z]}_\ell(e_{a'},e_{a''}))_{a',a''}$ with
+$\mathsf s_z:=p^{x^\sharp}\binom{q_0+z}{\mathsf J}\in\Z_p\smallsetminus\{0\}$, and $\mathbf A(z)$ has entries in $\Z_p$. Let
+$\mathbf A(z)=U_z\operatorname{diag}(\varsigma^{(z)}_1,\dots,\varsigma^{(z)}_{n_1})V_z$ with $U_z,V_z\in\GL_{n_1}(\Z_p)$
+(\cref{res:P7.S7.R39}~(ii)). Then
+$U_z\operatorname{diag}(\mathsf s_z^{-1}\varsigma^{(z)})V_z$ is a Smith decomposition of the Gram matrix of $\mathfrak b^{[z]}_\ell$ in
+the basis $(e_{a'})$ of $\mathbf L^e$, and by \cref{res:P7.S7.R38.R1}~(2)
+\begin{multline*}
+\operatorname{bad}\bigl(\mathbf L^e,\mathfrak b^{[z]}_\ell,D''\bigr)=\#\{a':\ \varsigma^{(z)}_{a'}=0\ \text{or}\ v_p(\varsigma^{(z)}_{a'})-v_p(\mathsf s_z)>D''\}\\
+\le\#\{a':\ \abs{\varsigma^{(z)}_{a'}}\le p^{-(D''+1)}\}.
+\end{multline*}
+The valuation-window lemma \cref{res:P7.S7.R38.L7}, applied over an algebraic closure of $\Q_p$ to $\mathbf A$ with
+$\nu=n_1$, $\delta_0=\mathsf J\le p^h$, $y_0=z_0$, $\mathsf d=1$, $Y_0=W$, $\mathsf E=D''+1$ and
+$\Xi=x^\sharp+D+\lambda^\sharp+1$, bounds the mean over $i<W$ of the right-hand side by
+$n_1\bigl(\mathsf J/W+(\Xi+\mathsf Jh/W)/(D''+1)\bigr)$.
+
+(b) By \cref{res:P7.S7.R21.L21}~(a), applied with any last input in $\mathcal W$, the size hypotheses of (a) hold. Since
+$a\in\mathcal W$, $\mathcal W=\{a,a+1,\dots,a+W-1\}$ with $W:=\abs{\mathcal W}$; and $\mathrm o_+\le O_+(b)\le a$, by the kept
+condition and by bounding the four terms of $O_+(b)$ with \cref{res:P7.S7.R21.L11} and the geometric series
+$\sum_i1/P_i$ (formalized as \LeanRef{Formalism.MainNotions.G.GramWindowAlt.oplus\_le\_a}); so for $\alpha_+=a+i$,
+$z_+=z_0+i$ with $z_0:=a-\mathrm o_+$, and $\mathfrak b_\ell=\mathfrak b^{[z_0+i]}_\ell$. Apply (a) with
+$h:=\ceil{\log_p(a+1)}$ and $D'':=\floor{YD_1(C_M)}\ge0$; here $W\le a+1\le p^h$ (\cref{res:P7.S7.R21.L11}~(a)) and
+$\mathsf J\le b^+\le\tfrac52b'<a$. It remains to bound the bracket of (a) by $5/Y$. We have $W\ge a/(kY)$ and
+$\mathsf J\le\tfrac52b'$, hence $\mathsf J/W\le1/(2Y)$, because $5\le k$ and $k^2Y^2b'\le pb'<a$; further
+$x^\sharp+\lambda^\sharp+1\le\kappa_S$ and $h\le\kappa_S$, by $\lambda^\sharp+1\le2\,\mathrm{lg}$, $t_{\rm seg}\le s$ and $k-1\ge4$;
+and $\kappa_S\le D_1(C_M)$, $D\le D_1(C_M)$, $YD_1(C_M)\le D''+1$. Therefore the bracket is at most
+\[
+\frac1{2Y}+\frac{\kappa_S+D_1(C_M)+\kappa_S/(2Y)}{Y\,D_1(C_M)}\le\frac1{2Y}+\frac5{2Y}\le\frac5Y
+\]
+(the three displayed numerical inequalities are formalized as
+\LeanRef{Formalism.MainNotions.G.GramWindowAlt.restWinNum\_proved}).
+\end{proof}
+
+% ---------------------------------------------------------------------------------------------------------
+\begin{proposition}[The four level bounds]\label{res:P7.S7.R21.L17}\Origin{F}
+For every $C_c\ge0$ there is $T_0>0$ such that for every $C_0\ge T_0$ there is $T_1>0$ such that for all
+$C_{E1},C_{E2}\ge T_1$ there is $T_2>0$ such that for all $C_{\bar Y},C_{de},C_k,C_D,C_b\ge T_2$ and all real
+$C_\kappa,C_s$ the following holds with $C_M:=1$. Let $X$ be a local segment instance satisfying (A1), (A2), (A3),
+(A8), (A9), (A10), (A11) and (HI) for these constants, and write $D_1:=D_1(C_M)$. Then:
+\begin{enumerate}[label=(LB\arabic*)]
+\item for all $\alpha\in\mathcal W^s$, $\alpha_+\in\mathcal W$, $b\in\mathcal K(\alpha)$ and integers $D'\ge0$ there is
+$\mathbf L_2\subseteq\mathbf L_b(\alpha,\alpha_+,\varrho)$, good at depth $D'+\lambda_{\rm pass}$ for $\mathrm{sp}_b\langle\cdot,\cdot\rangle$,
+with $\rk\mathbf L_b\le\rk\mathbf L_2+\mathrm{Bad}(\alpha,\alpha_+,b,D')$;
+\item for $\delta\in\mathrm{Dig}$, $\alpha\in\operatorname{cbox}(\delta)$ and $(b,\ell)\in\operatorname{idx}(\delta,\alpha)$:
+\[
+\sum_{\alpha_+\in\mathcal W}\mathrm{bL}(\alpha,\alpha_+,b,\ell,\floor{YD_1})\le\abs{\mathcal W}\Bigl(\mathrm{bY}(\alpha,b,\ell,\floor{D_1})\,\nu(\ell)+\frac5Y\,\mathrm{rL}(\alpha,b,\ell)\Bigr);
+\]
+\item for $\delta\in\mathrm{Dig}$, $\alpha_0\in\operatorname{cbox}(\delta)$ and $(b,\ell)\in\operatorname{idx}(\delta,\alpha_0)$:
+\[
+\sum_{\alpha\in\operatorname{cbox}(\delta)}\mathrm{bY}(\alpha,b,\ell,\floor{D_1})\le\frac{30+C_M}{Y}\sum_{i<t_{\rm seg}}\sum_{\alpha\in\operatorname{cbox}(\delta)}\dim\mathrm Y(\operatorname{upd}(\delta,\alpha,i),b,\ell);
+\]
+\item for $\alpha\in\mathcal W^s$, $\alpha_+\in\mathcal W$ and $b\in\mathcal K(\alpha)$:
+$\sum_{\ell\in\operatorname{Lv}(\alpha,b)}\mathrm{rL}(\alpha,b,\ell)\le\operatorname{brk}(\alpha,\alpha_+,b)$.
+\end{enumerate}
+\end{proposition}
+{\raggedright\Lean{Formalism.MainNotions.G.SymmetricFormBlocks.RestOpenE, Formalism.MainNotions.G.SymmetricFormBlocks.RestOpen,
+Formalism.MainNotions.G.SymmetricFormBlocks.BlockBoundUniformiser, Formalism.MainNotions.G.SymmetricFormBlocks.RestPlus,
+Formalism.MainNotions.G.SymmetricFormBlocks.RestTM, Formalism.MainNotions.G.SymmetricFormBlocks.RestDir,
+Formalism.MainNotions.G.SymmetricFormBlocks.openE\_of\_open4, Formalism.MainNotions.G.SymmetricFormBlocks.restTM\_closed,
+Formalism.MainNotions.G.SymmetricFormBlocks.restTM\_exists,
+Formalism.MainNotions.G.SymmetricFormBlocks.thresholds\_mono\_normalized,
+Formalism.MainNotions.G.SymmetricFormBlocks.block\_bound\_of\_dual\_families,
+Formalism.MainNotions.G.SymmetricFormBlocks.block\_dual\_family\_bound,
+Formalism.MainNotions.G.SymmetricFormBlocks.block\_valuation\_over\_Zp\_holds,
+Formalism.MainNotions.G.SymmetricFormBlocks.block\_valuation\_Zp\_of\_lattice\_inclusion,
+Formalism.MainNotions.G.SymmetricFormBlocks.blkZ\_gen, Formalism.MainNotions.G.SymmetricFormBlocks.restPlus\_of,
+Formalism.MainNotions.G.SymmetricFormBlocks.restPlusB\_of, Formalism.MainNotions.G.SymmetricFormBlocks.restOrth\_of,
+Formalism.MainNotions.G.SymmetricFormBlocks.symmCondition, Formalism.MainNotions.G.SymmetricFormBlocks.plusACondition,
+Formalism.MainNotions.G.SymmetricFormBlocks.plusAW\_of\_blockOK, Formalism.MainNotions.G.SymmetricFormBlocks.restRankL\_proved,
+Formalism.MainNotions.G.SymmetricFormBlocks.restDir\_of, Formalism.MainNotions.G.SymmetricFormBlocks.restDirQ\_of,
+Formalism.MainNotions.G.SymmetricFormBlocks.lvlDimCondition, Formalism.MainNotions.G.SymmetricFormBlocks.restSumSpan\_proved,
+Formalism.MainNotions.G.SymmetricFormBlocks.restTM\_of\_rests, Formalism.MainNotions.G.SymmetricFormBlocks.fibre\_ineq,
+Formalism.MainNotions.G.SymmetricFormBlocks.box\_of\_fibres, Formalism.MainNotions.G.SymmetricFormBlocks.cbox\_eq,
+Formalism.MainNotions.G.SymmetricFormBlocks.XMof, Formalism.MainNotions.G.SymmetricFormBlocks.lLL\_ovr,
+Formalism.MainNotions.G.SymmetricFormBlocks.restTMHyp\_of, Formalism.MainNotions.G.SymmetricFormBlocks.restTMSize\_proved,
+Formalism.MainNotions.G.SymmetricFormBlocks.restSI\_proved, Formalism.MainNotions.G.SymmetricFormBlocks.S\_bound,
+Formalism.MainNotions.G.SymmetricFormBlocks.lower\_bound\_initial\_multiplicity,
+Formalism.MainNotions.G.SymmetricFormBlocks.Yl\_bound, Formalism.MainNotions.G.SymmetricFormBlocks.restTMEps\_proved,
+Formalism.MainNotions.G.CountingStatementReduction.alternative\_mean\_value\_theorem,
+Formalism.MainNotions.flipOneThree.ModelLatticeRank, Formalism.MainNotions.flipOneThree.InstM}\par}
+
+\begin{proof}\sloppy
+We show that the statement holds with $T_0=T_1:=1$ and $T_2:=2$, for every $C_c\ge0$. So let $C_0\ge1$,
+$C_{E1},C_{E2}\ge1$, $C_{\bar Y},C_{de},C_k,C_D,C_b\ge2$, $C_M=1$, and let $X$ satisfy (HI); the clauses (A1), (A2), (A3),
+(A8)--(A11) will not be used. Then
+\cref{res:P7.S7.R21.L11,res:P7.S7.R21.L13,res:P7.S7.R21.L21} and \cref{res:P7.S7.R21.L24}~(b) apply; in particular
+$p\ge25$, $k-1\ge4$ and $a\ge1$. Write $D_1:=D_1(1)$.
+
+\emph{Ranks of the level lattices.} Let $\alpha\in\mathcal W^s$, $b\in\mathcal K(\alpha)$ and
+$\ell\in\operatorname{Lv}(\alpha,b)$. Let $(y_{a'})_{a'}$ be a $\Q_p$-basis of $\mathrm Y_\ell$ contained in
+$\mathrm{YZ}_\ell$ (multiply a basis by a power of $p$), and let $g$ run over the $\nu(\ell)$ monomials of degree $b^+-j_+$
+in $\xi_0,\dots,\xi_{k-2}$. The products $y_{a'}g$ span $\Q_p\mathbf L_\ell$ and are linearly independent, the $y_{a'}$ being
+free of the $\xi_c$. As in the proof of \cref{res:P7.S7.R21.L7}~(b), the rank of a finitely generated $\Z_p$-submodule
+of a $\Q_p$-vector space is the dimension of its $\Q_p$-span; hence
+\begin{equation}\label{eq:P7S7R21-rkL}
+\rk_{\Z_p}\mathbf L_\ell=\dim\mathrm Y(\alpha,b,\ell)\,\nu(\ell)=\mathrm{rL}(\alpha,b,\ell),\qquad\rk_{\Z_p}\mathrm{YZ}_\ell=\dim\mathrm Y(\alpha,b,\ell).
+\end{equation}
+
+\emph{Proof of} (LB4). Let also $\alpha_+\in\mathcal W$. Multiplication by $\Pi_\ell\,\zeta\ne0$ is injective on
+$\mathcal R$, so $\dim_{\Q_p}\Q_p\Pi_\ell\zeta\mathbf L_\ell=\mathrm{rL}(\alpha,b,\ell)$ by \eqref{eq:P7S7R21-rkL}. By
+\cref{res:P7.S7.R21.L21}~(c) and \cref{res:P7.S7.R21.L22}~(c),
+$\sum_{\ell}\mathrm{rL}(\alpha,b,\ell)\le\dim_{\Q_p}\Q_p\mathrm{SSZ}_{\Z_p}\le\operatorname{brk}(\alpha,\alpha_+,b)$.
+
+\emph{Proof of} (LB1). Let $\alpha\in\mathcal W^s$, $\alpha_+\in\mathcal W$, $b\in\mathcal K(\alpha)$ and $D'\ge0$ an
+integer. The set $\operatorname{Lv}(\alpha,b)$ is finite and contains $(0,0)$. For $\ell\in\operatorname{Lv}(\alpha,b)$ let
+$n_\ell:=\operatorname{gc}(\mathbf L_\ell,\mathfrak b_\ell,D')$ and choose $x^\ell_i,y^\ell_i\in\mathbf L_\ell$ ($i\le n_\ell$) with
+$\langle\Phi^{\rm all}_\ell x^\ell_i,y^\ell_{i'}\rangle=p^{D'}\mathrm{df}_\ell\,\delta_{ii'}$. Let
+$\eta_1:=\max_\ell v_p(\mathrm{lc}_\ell\mathrm{df}_\ell)$ and $\mathsf s_\ell:=p^{\eta_1}/(\mathrm{lc}_\ell\mathrm{df}_\ell)\in\Z_p$, and put
+\[
+\mathbf x_{\ell,i}:=p^{\eta}\,\Theta_\ell(y^\ell_i),\qquad\mathbf y_{\ell,i}:=\mathsf s_\ell\,p^{\eta}\,\Theta_\ell(x^\ell_i).
+\]
+These lie in $\mathrm{SSZ}_{\Z_p}$ by \cref{res:P7.S7.R21.L21}~(d), and by \cref{res:P7.S7.R21.L21}~(b) and the symmetry of
+the Fock form
+\[
+\langle\mathbf x_{\ell,i},\mathbf y_{\ell',i'}\rangle=\delta_{\ell\ell'}\,\mathsf s_\ell\,p^{2\eta}\,\mathrm{lc}_\ell\,\langle\Phi^{\rm all}_\ell x^\ell_{i'},y^\ell_i\rangle
+=p^{\mathsf e}\,\delta_{\ell\ell'}\delta_{ii'},\qquad\mathsf e:=D'+2\eta+\eta_1 .
+\]
+This is a pair of dual families of $n:=\sum_\ell n_\ell$ elements of $\mathrm{SSZ}_{\Z_p}$. By
+\cref{res:P7.S7.R21.L21}~(e), applied to a level at which $\eta_1$ is attained, every monomial $X^\mu$ occurring in an
+element of $\mathrm{SSZ}_{\Z_p}$ satisfies
+\begin{equation}\label{eq:P7S7R21-emu}
+\mathsf e\le v_p(\mu!)+D'+\lambda_{\rm pass}.
+\end{equation}
+We transport the families to $\mathbf L_b=\mathbf L_b(\alpha,\alpha_+,\varrho)$. Let $D_\flat:=\floor{D'+\lambda_{\rm pass}}$,
+$m_\flat:=D_\flat-\mathsf e-v_p(\mathrm{sp}_b)\in\Z$ and $\varkappa:=w^{m_\flat}\in K^\times$, so that $v(\varkappa)=m_\flat/2$. For
+$f\in\mathrm{SSZ}_{\Z_p}$ the polynomial $\varkappa\,\iota_p(f)$ lies in $K\cdot\mathrm{SSZ}$ by
+\cref{res:P7.S7.R21.L22}~(c), and it lies in $\mathrm{Sp}_b$: a non-zero coefficient $f_\mu$ of $f$ lies in $\Z_p$, so
+$v(\varkappa\,\iota_p(f_\mu))+\tfrac12v_p(\mu!)+\tfrac12v_p(\mathrm{sp}_b)\ge\tfrac12\bigl(D_\flat-\mathsf e+v_p(\mu!)\bigr)\ge0$, the integer
+$\mathsf e-v_p(\mu!)$ being $\le D'+\lambda_{\rm pass}$ by \eqref{eq:P7S7R21-emu}. Thus
+$\varkappa\,\iota_p(\mathrm{SSZ}_{\Z_p})\subseteq\mathbf L_b$. By \cref{res:P7.S7.R21.L22}~(c) the block form satisfies
+$\mathrm{sp}_b\langle\varkappa\iota_p\mathbf x_{\ell,i},\varkappa\iota_p\mathbf y_{\ell',i'}\rangle=c'\,\delta_{\ell\ell'}\delta_{ii'}$ with
+$c':=\mathrm{sp}_b\,\varkappa^2p^{\mathsf e}$, and $v(c')=v_p(\mathrm{sp}_b)+m_\flat+\mathsf e=D_\flat\le D'+\lambda_{\rm pass}$.
+\Cref{res:P7.S7.R21.L23}~(a), applied to $\mathbf L_b$ in the block ring with the block form, gives
+$\mathbf L_2\subseteq\mathbf L_b$, good at depth $D'+\lambda_{\rm pass}$, with $\rk\mathbf L_2\ge n$. Finally, by
+\cref{res:P7.S7.R21.L22}~(b),
+\begin{multline*}
+\rk\mathbf L_b\le\sum_\ell\rk_{\Z_p}\mathbf L_\ell=\sum_\ell\bigl(n_\ell+\mathrm{bL}(\alpha,\alpha_+,b,\ell,D')\bigr)\\
+=n+\mathrm{Bad}(\alpha,\alpha_+,b,D')\le\rk\mathbf L_2+\mathrm{Bad}(\alpha,\alpha_+,b,D').
+\end{multline*}
+
+\emph{Proof of} (LB2). Let $\delta\in\mathrm{Dig}$, $\alpha\in\operatorname{cbox}(\delta)$ and
+$(b,\ell)\in\operatorname{idx}(\delta,\alpha)$; put $D:=\floor{D_1}$ and $D'':=\floor{YD_1}$. The form $\mathfrak b^{\rm Y}_\ell$ is
+symmetric: $\mathcal F_\tau$ is adjoint to $\mathcal E_\tau$ for the Fock form (proof of \cref{res:P7.S7.R21.L20}), so each
+$\Phi^\ell_\tau$ is self-adjoint, and the $\Phi^\ell_\tau$ commute. The module $\mathbf L_\ell$ is finitely generated, as a
+submodule of the $\Z_p$-module of integral polynomials of fixed degrees, and $p$ is odd. So
+\cref{res:P7.S7.R21.L23}~(b) gives $e_1,\dots,e_{n_1}\in\mathbf L_\ell$, linearly independent over $\Z_p$ and orthogonal for
+$\mathfrak b^{\rm Y}_\ell$, with $\mathfrak b^{\rm Y}_\ell(e_{a'},e_{a'})\ne0$ of valuation $\le D$, such that
+\begin{equation}\label{eq:P7S7R21-orth}
+n_1\le\rk\mathbf L_\ell\le n_1+\operatorname{bad}(\mathbf L_\ell,\mathfrak b^{\rm Y}_\ell,D).
+\end{equation}
+Let $\mathbf L^e:=\sum_{a'}\Z_pe_{a'}$, of rank $n_1$. For $\alpha_+\in\mathcal W$, dual families in $\mathbf L^e$ are dual
+families in $\mathbf L_\ell$, so
+$\mathrm{bL}(\alpha,\alpha_+,b,\ell,D'')\le(\rk\mathbf L_\ell-n_1)+\operatorname{bad}(\mathbf L^e,\mathfrak b_\ell,D'')$. Summing over
+$\alpha_+$ and using \cref{res:P7.S7.R21.L24}~(b) and \eqref{eq:P7S7R21-orth},
+\[
+\sum_{\alpha_+\in\mathcal W}\mathrm{bL}(\alpha,\alpha_+,b,\ell,D'')\le\abs{\mathcal W}\Bigl(\operatorname{bad}(\mathbf L_\ell,\mathfrak b^{\rm Y}_\ell,D)+\frac5Y\rk\mathbf L_\ell\Bigr),
+\]
+and $\rk\mathbf L_\ell=\mathrm{rL}(\alpha,b,\ell)$ by \eqref{eq:P7S7R21-rkL}. It remains to show
+$\operatorname{bad}(\mathbf L_\ell,\mathfrak b^{\rm Y}_\ell,D)\le\mathrm{bY}(\alpha,b,\ell,D)\,\nu(\ell)$. Let $x_i,y_i\in\mathrm{YZ}_\ell$ ($i\le n$)
+with $\langle\Phi^{\rm Y}_\ell x_i,y_{i'}\rangle=p^D\delta_{ii'}\prod_\lambda\deg_\ell(\lambda)!$. The operator $\Phi^{\rm Y}_\ell$ does not
+involve the $\xi_c$, the Fock form is multiplicative on products of polynomials in disjoint sets of variables, and
+$\langle\xi^{m},\xi^{m'}\rangle=m!\,\delta_{mm'}$ for exponents $m,m'$ of degree $b^+-j_+$; hence
+\[
+\mathfrak b^{\rm Y}_\ell\Bigl(x_i\,\xi^{m},\ \frac{(b^+-j_+)!}{m'!}\,y_{i'}\,\xi^{m'}\Bigr)=p^D\,\delta_{ii'}\delta_{mm'},
+\]
+where $(b^+-j_+)!/m'!$ is a multinomial coefficient. So
+$\operatorname{gc}(\mathbf L_\ell,\mathfrak b^{\rm Y}_\ell,D)\ge n\,\nu(\ell)$ for every such $n$, and by \eqref{eq:P7S7R21-rkL}
+$\operatorname{bad}(\mathbf L_\ell,\mathfrak b^{\rm Y}_\ell,D)\le\mathrm{bY}(\alpha,b,\ell,D)\,\nu(\ell)$.
+
+\emph{Proof of} (LB3). Let $\delta\in\mathrm{Dig}$, $\alpha_0\in\operatorname{cbox}(\delta)$ and
+$(b,\ell)\in\operatorname{idx}(\delta,\alpha_0)$, $\ell=(j,j_+)$. By \cref{res:P7.S7.R21.L13},
+$(b,\ell)\in\operatorname{idx}(\delta,\alpha)$ for every $\alpha\in\operatorname{cbox}(\delta)$. For $i<s$ put
+$\sigma_i:=\sum_c\delta^y_{i,c}$ and $\mathcal W_i:=\{x\in\mathcal W:\ \sigma_i\le x,\ P_i\mid x-\sigma_i\}$. The conditions of
+$\operatorname{Compat}(\delta,\alpha)$ on $\delta^z$ do not involve $\alpha$ and hold, so
+$\operatorname{cbox}(\delta)=\prod_{i<s}\mathcal W_i$. For $\alpha\in\operatorname{cbox}(\delta)$ and
+$\mathsf x\in\mathsf G_0:=\prod_{\tau<t_{\rm seg}}\mathcal W_{u_\tau}$ let $\alpha[\mathsf x]\in\operatorname{cbox}(\delta)$ be $\alpha$
+with the coordinate $u_\tau$ replaced by $\mathsf x_\tau$, for all $\tau<t_{\rm seg}$. The map
+$(\alpha,\mathsf x)\mapsto(\alpha[\mathsf x],(\alpha_{u_\tau})_\tau)$ is an involution of
+$\operatorname{cbox}(\delta)\times\mathsf G_0$, so $\sum_{\alpha}\sum_{\mathsf x}f(\alpha[\mathsf x])=\abs{\mathsf G_0}\sum_\alpha f(\alpha)$ for
+every real function $f$ on $\operatorname{cbox}(\delta)$. Moreover
+$\operatorname{upd}(\delta,\alpha[\mathsf x],\tau)=\alpha[\mathsf x^{(\tau)}]$, where $\mathsf x^{(\tau)}$ is $\mathsf x$ with
+$\mathsf x_\tau$ replaced by $\operatorname{top}(\delta,u_\tau)=\max\mathcal W_{u_\tau}$. Hence (LB3) follows, by summation over
+$\alpha$, from the inequalities
+\begin{equation}\label{eq:P7S7R21-fibre}
+\sum_{\mathsf x\in\mathsf G_0}\mathrm{bY}(\alpha[\mathsf x],b,\ell,\floor{D_1})\le\frac{31}{Y}\sum_{\tau<t_{\rm seg}}\sum_{\mathsf x\in\mathsf G_0}
+\dim\mathrm Y(\alpha[\mathsf x^{(\tau)}],b,\ell)\qquad(\alpha\in\operatorname{cbox}(\delta)).
+\end{equation}
+Fix $\alpha$. For $\mathsf x\in\mathsf G_0$ and $\tau<t_{\rm seg}$,
+$C_{u_\tau}(\alpha[\mathsf x],b)=(\mathsf x_\tau-\sigma_{u_\tau})/P_{u_\tau}$, and, $\ell$ being a level of $(\alpha[\mathsf x],b)$,
+the integer $\mathsf n_\tau(\mathsf x):=C_{u_\tau}(\alpha[\mathsf x],b)-j_\tau\ge0$ is the degree $\deg_\ell(2u_\tau+1)$ of the reduced
+letter datum of $(\alpha[\mathsf x],b)$ at $\ell$. The other degrees of this letter datum, the multiplicities $z_\tau$
+($\tau<t_{\rm seg}$) and the thresholds $(J_q,\vartheta_q)$ do not depend on $\mathsf x$. Since $\sigma_i<kP_i\le b'<a$
+(\cref{res:P7.S7.R21.L11}), $\mathcal W_{u_\tau}$ consists of all elements of the interval $\mathcal W$ in one residue class
+modulo $P_{u_\tau}$; so $\mathsf x_\tau\mapsto\mathsf n_\tau$ maps it bijectively and increasingly onto an interval
+$\{\mathsf n^0_\tau,\dots,\mathsf n^0_\tau+\mathsf Y_\tau-1\}$, $\mathsf Y_\tau:=\abs{\mathcal W_{u_\tau}}\ge1$.
+
+In the terminology of \cref{res:P7.S7.R38.D1}, let $\mathcal L$ be the letter string of length $2s+1$ whose letter
+$\lambda$ is a vector letter exactly when $\lambda$ is even, with the degrees of the reduced letter datum of
+$(\alpha,b)$ at $\ell$, and let $\mathfrak T$ be the tie datum with $\mathsf t=t_{\rm seg}$, positions $2u_\tau$,
+multiplicities $z_\tau$ and conditions $\mathsf C:=((J_q,\vartheta_q))_{q\le t_{\rm seg}}$. Comparing the definitions
+(\cref{res:P7.S7.R21.L4}~(ii), \cref{res:P7.S7.R21.L12} and \cref{res:P7.S7.R38.D1}), the reduced letter datum of
+$(\alpha[\mathsf x],b)$ is $\mathcal L[\mathsf n(\mathsf x)]$, and for it $\mathrm Y_\ell=\mathcal Y(\mathcal L[\mathsf n];\mathsf C)$,
+$\mathrm{YZ}_\ell=\mathcal Y^{\Z}(\mathcal L[\mathsf n];\mathsf C)$, $\Phi^{\rm Y}_\ell=\mathscr P_{\mathfrak T}(\mathcal L[\mathsf n])$. So,
+with $\beta_{\mathsf n}$ as in \cref{res:P7.S7.R38},
+\begin{gather*}
+\mathrm{bY}(\alpha[\mathsf x],b,\ell,D)=\mathrm{bad}_D\bigl(\beta_{\mathsf n(\mathsf x)},\mathcal Y^{\Z}(\mathcal L[\mathsf n(\mathsf x)];\mathsf C)\bigr),\\
+\dim\mathrm Y(\alpha[\mathsf x^{(\tau)}],b,\ell)=\dim\mathcal Y\bigl(\mathcal L[\mathsf n(\mathsf x)^{(\tau)}];\mathsf C\bigr)
+\end{gather*}
+for $D\in\Z$. We apply \cref{res:P7.S7.R38} with the prime $p$, $s$, $\mathsf r:=k-1$, $\mathcal L$, $\mathfrak T$, $\mathsf a:=a$,
+$\mathsf E:=Y\kappa_S$ and $\mathsf Y_\tau$, $\mathsf d_\tau:=1$, $\mathsf n^0_\tau$. Its grid is $\mathsf n(\mathsf G_0)$, its $\kappa$ is
+$\kappa_S$, and its depth $\floor{\mathsf t(\mathsf E+\kappa)+\kappa}$ is $\floor{D_1}$. Its hypotheses hold: $p\ne2$, $k-1\ge2$,
+$a\ge1$, $Y\kappa_S\ge1$; (a), (b), (c) hold by construction, since the positions $2u_\tau$ increase, $2u_\tau+1<2s+1$,
+$J_\tau=2u_\tau+1$ for $\tau<t_{\rm seg}$ and $J_{t_{\rm seg}}=2s+1$. For (d) and (e) let $\alpha^\top$ be $\alpha$ with all
+coordinates $u_\tau$ replaced by $\operatorname{top}(\delta,u_\tau)$; then $\alpha^\top\in\operatorname{cbox}(\delta)$,
+$b\in\mathcal K(\alpha^\top)$, and $\mathcal L^\top$ is the reduced letter datum of $(\alpha^\top,b)$ at $\ell$. The kept
+conditions and \cref{res:P7.S7.R21.L11} give: every degree of $\mathcal L^\top$ is $\le2a$, and
+$\deg_{\mathcal L^\top}(\lambda)\,p\le2a$ for $\lambda<2s$, so $\abs{\mathcal L^\top}\le4a$ (as $2s\le p$); $z_\tau\le2a$;
+$\mathsf n^0_\tau+\mathsf Y_\tau-1\le2a$;
+\[
+S_\tau P_{u_\tau}\le\tfrac52b'+(2s+1)\frac{2a}{p},\qquad\mathsf n^0_\tau P_{u_\tau}\ge a-kP_{u_\tau}-\tfrac52b'
+\]
+(the first because a letter $\lambda<2u_\tau$ has
+$\deg(\lambda)\,pP_{u_\tau}\le\deg(\lambda)P_{\floor{\lambda/2}}\le2a$, the $P_i$ being strictly decreasing powers of $p$,
+and $\deg(2u_\tau)P_{u_\tau}\le b^{\rm top}_{u_\tau}\le\tfrac52b'$; the second from $\mathsf x_\tau\ge a$,
+$\sigma_{u_\tau}<kP_{u_\tau}$ and $j_\tau P_{u_\tau}\le b^{\rm top}_{u_\tau}\le\tfrac52b'$). As $kP_{u_\tau}\le b'$, $pb'<a$ and $4s+8\le p$, these give
+$S_\tau\le\mathsf n^0_\tau$, which is (d), and then (e), every quantity there being at most $6a+k\le8a+k-1$ (formalized as
+\LeanRef{Formalism.MainNotions.G.SymmetricFormBlocks.restTMSize\_proved} and
+\LeanRef{Formalism.MainNotions.G.SymmetricFormBlocks.restTMHyp\_of}). The conclusion of \cref{res:P7.S7.R38},
+multiplied by $\abs{\mathsf G_0}$, is \eqref{eq:P7S7R21-fibre} with $\vartheta_\tau$ in place of $31/Y$ in the $\tau$-th
+term. Finally $\vartheta_\tau\le17/Y$: the window contains at least $a/(kY)-1$ consecutive integers, whence
+$\mathsf Y_\tau P_{u_\tau}\ge a/(2kY)$; from (W6) with $C_{\bar Y}\ge2$ and $C_0\ge1$, $kY^2b'\le a/2$; with $k^2Y^2\le p$ and
+the bound for $S_\tau P_{u_\tau}$ this gives $S_\tau/\mathsf Y_\tau\le7/Y$; and $24\,\mathrm{lg}\le\kappa_S$. Therefore
+\[
+\vartheta_\tau=\frac{2S_\tau}{\mathsf Y_\tau}+\frac{2\kappa_S+2S_\tau\,\mathrm{lg}/\mathsf Y_\tau}{Y\kappa_S}\le\frac{14}{Y}+\frac2Y+\frac1Y\le\frac{31}{Y}
+\]
+(the inequalities of this paragraph are formalized as
+\LeanRef{Formalism.MainNotions.G.SymmetricFormBlocks.restTMEps\_proved}).
+This proves \eqref{eq:P7S7R21-fibre}, hence (LB3) with $30+C_M=31$.
+\end{proof}
+
+\begin{remark}[On the proof of the level bounds]\label{rem:P7S7R21-ledger}
+\raggedright
+(1) The proof of \cref{res:P7.S7.R21.L17} uses the hypothesis (HI) only. The clauses (A1), (A2), (A3), (A8), (A9),
+(A10), (A11) are hypotheses of the formal statement; the formalization carries them along its chain of reductions
+and never consults them for the four level bounds. The thresholds produced are $T_0=T_1=1$ and $T_2=2$,
+independently of $C_c$, $C_0$, $C_{E1}$, $C_{E2}$.
+(2) The formal statement behind \cref{res:P7.S7.R21.L17} asserts the four bounds for some $C_M\ge0$; the value
+$C_M=1$ printed here is the one constructed in the formalization, through \cref{res:P7.S7.R38}. The proofs of (LB1) and
+(LB4) do not involve $C_M$, and the proof of (LB2) is valid for every $C_M\ge1$ (\cref{res:P7.S7.R21.L24}~(b)).
+(3) The mean-value theorem \cref{res:P7.S7.R38} enters only in (LB3), and the valuation-window lemma
+\cref{res:P7.S7.R38.L7} only in \cref{res:P7.S7.R21.L24}; the Smith normal form over $\Z_p$ (\cref{res:P7.S7.R39}) enters
+in \cref{res:P7.S7.R21.L24} and, through \cref{res:P7.S7.R38.R1}, in the count of the bad invariant factors.
+\end{remark}
+
+% ---------------------------------------------------------------------------------------------------------
+\begin{lemma}[From the level bounds to the counting hypothesis]\label{res:P7.S7.R21.L18}\Origin{F}
+Let $X$ be a local segment instance satisfying (A11) and (HI), with $C_{\bar Y}\ge2$, $C_b\ge1$, $C_D\ge0$,
+$C_{E1},C_{E2}\ge0$. Let $C_M\ge0$ and assume (LB1)--(LB4) of \cref{res:P7.S7.R21.L17} hold with this $C_M$. Let
+\[
+C\ge\max\bigl(2((30+C_M)e^3+5)e^3,\ 18(1+C_M)+20\bigr).
+\]
+Then the hypothesis of \cref{res:P7.S7.R21.L10} holds with
+\[
+\mathfrak g(\alpha,\alpha_+,b):=\mathrm{Bad}\bigl(\alpha,\alpha_+,b,\floor{YD_1(C_M)}\bigr),\qquad
+\varepsilon:=\bigl((30+C_M)t_{\rm seg}e^3+5\bigr)/Y.
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.G.SymmetricFormBlocks.segment\_weighted\_counting\_bound\_of\_all\_remaining\_bounds,
+Formalism.MainNotions.G.SymmetricFormBlocks.digit\_class\_dimension\_comparison\_of\_remaining\_estimates,
+Formalism.MainNotions.G.SymmetricFormBlocks.claim2, Formalism.MainNotions.G.SymmetricFormBlocks.rank\_le,
+Formalism.MainNotions.G.SymmetricFormBlocks.clSum\_levels, Formalism.MainNotions.G.SymmetricFormBlocks.mem\_cbox,
+Formalism.MainNotions.G.SymmetricFormBlocks.restAllE\_of\_open, Formalism.MainNotions.G.SymmetricFormBlocks.RestAll}\par}
+\begin{proof}
+Write $D_1:=D_1(C_M)$ and $D_*:=\floor{YD_1}$; by \cref{res:P7.S7.R21.L15} (applicable since $C\ge18(1+C_M)+20$)
+$D_1\ge0$, so $D_*\ge0$, and $D_*+\lambda_{\rm pass}\le YD_1+\lambda_{\rm pass}\le D(C)$.
+
+\emph{The constant.} $\varepsilon\ge0$, and since $(30+C_M)t_{\rm seg}e^3+5\le((30+C_M)e^3+5)(t_{\rm seg}+1)$ and $N_1\ge1$,
+$2\varepsilon e^3\le2((30+C_M)e^3+5)e^3(t_{\rm seg}+1)/Y\le C(t_{\rm seg}+1)N_1/Y$.
+
+\emph{Hypothesis (i) of \cref{res:P7.S7.R21.L10}.} (LB1) with $D'=D_*$ gives $\mathbf L_2$ good at depth $D_*+\lambda_{\rm pass}$,
+hence at depth $D(C)$ by \cref{res:P7.S7.R21.L6}~(c), with $\rk\mathbf L_b\le\rk\mathbf L_2+\mathfrak g(\alpha,\alpha_+,b)$.
+
+\emph{Hypothesis (ii).} Fix $\delta\in\mathrm{Dig}$. The pairs $(\alpha,\alpha_+)\in\mathcal W^s\times\mathcal W$ with
+$\operatorname{Compat}(\delta,\alpha)$ are the elements of $\operatorname{cbox}(\delta)\times\mathcal W$. If $\operatorname{cbox}(\delta)$ is empty both sides
+of (ii) vanish; otherwise fix $\alpha_0\in\operatorname{cbox}(\delta)$ and put $\mathsf I:=\operatorname{idx}(\delta,\alpha_0)$, which equals
+$\operatorname{idx}(\delta,\alpha)$ for all $\alpha\in\operatorname{cbox}(\delta)$ by \cref{res:P7.S7.R21.L13}. For
+$\alpha\in\operatorname{cbox}(\delta)$ and $\alpha_+\in\mathcal W$,
+\[
+\sum_{b\in\mathcal K(\alpha,\delta)}\mathfrak g(\alpha,\alpha_+,b)=\sum_{(b,\ell)\in\mathsf I}\mathrm{bL}(\alpha,\alpha_+,b,\ell,D_*).
+\]
+Apply
+\cref{res:P7.S7.R21.L16} with $\mathsf A=\operatorname{cbox}(\delta)$, $\mathsf V=\mathcal W$, $\mathsf I$ as above,
+$\mathsf T=\{0,\dots,t_{\rm seg}-1\}$, $\mathrm{bl}(\alpha,\alpha_+,(b,\ell))=\mathrm{bL}(\alpha,\alpha_+,b,\ell,D_*)$,
+$\mathrm{bq}(\alpha,(b,\ell))=\mathrm{bY}(\alpha,b,\ell,\floor{D_1})$, $\mathrm{dx}(b,\ell)=\nu(\ell)$,
+$\mathrm{dy}(\alpha,(b,\ell))=\dim\mathrm Y(\alpha,b,\ell)$, $\mathrm u=\operatorname{upd}(\delta,\cdot,\cdot)$, $\mathrm m=M(\delta,\cdot)$,
+$\varepsilon_1=(30+C_M)/Y$, $\varepsilon_2=5/Y$, $K'=e^3$. Hypothesis (i) of the lemma is (LB2) (as
+$\mathrm{rL}=\dim\mathrm Y\cdot\nu$); (ii) is (LB3); (iv) is \cref{res:P7.S7.R21.L14}. For (iii): choose $\alpha_+\in\mathcal W$ (non-empty);
+grouping by blocks and using (LB4),
+\[
+\sum_{(b,\ell)\in\mathsf I}\mathrm{rL}(\alpha,b,\ell)\le\sum_{b\in\mathcal K(\alpha,\delta)}\operatorname{brk}(\alpha,\alpha_+,b),
+\]
+and the right side is
+$\le M(\delta,\alpha)$ by the upper bound of (A11) applied to the extension $\alpha'$ of $(\alpha,\alpha_+)$ constructed in the
+proof of \cref{res:P7.S7.R21.L10}, with $\varrho'=\varrho$ (allowed by (H4)). The lemma gives
+\[
+\sum_{\alpha\in\operatorname{cbox}(\delta)}\sum_{\alpha_+\in\mathcal W}\sum_{(b,\ell)\in\mathsf I}\mathrm{bL}\le\Bigl(\frac{30+C_M}{Y}t_{\rm seg}e^3+\frac5Y\Bigr)\abs{\mathcal W}\sum_{\alpha\in\operatorname{cbox}(\delta)}M(\delta,\alpha),
+\]
+which is (ii), since $\abs{\mathcal W}\sum_{\alpha}M(\delta,\alpha)=\sum_{(\alpha,\alpha_+)\in\operatorname{cbox}(\delta)\times\mathcal W}M(\delta,\alpha)$.
+\end{proof}
+
+% ---------------------------------------------------------------------------------------------------------
+\begin{theorem}[Local Theorem A: integrality from the Fock metric, in the mean]\label{res:P7.S7.R21}\Origin{F}
+For every $C_c\ge0$ there is $T_0>0$ such that for every $C_0\ge T_0$ there is $T_1>0$ such that for all
+$C_{E1},C_{E2}\ge T_1$ there is $T_2>0$ such that for all $C_{\bar Y},C_{de},C_k,C_D,C_b\ge T_2$ and all real
+$C_\kappa,C_s$ there is $C>0$ with the following property. Let $X$ be a local segment instance
+(\cref{res:P7.S7.R21.L1}) which is admissible for the constants
+$C_0,C_{\bar Y},C_{de},C_k,C_D,C_b,C_{E1},C_{E2},C_\kappa,C_c,C_s$ (\cref{res:P7.S7.R21.L5}) and satisfies (HI)
+(\cref{res:P7.S7.R21.L2}). Then the mean over the window of the bad share of the segment lattice at depth
+$D(C)=CY^2N_1^2k^2\,\mathrm{lg}+2\kappa_0$ satisfies
+\[
+\frac1{\abs{\mathcal W}^{s+1}}\sum_{\alpha\in\mathcal W^s}\ \sum_{\alpha_+\in\mathcal W}\kappa_T\bigl(\alpha,\alpha_+;D(C)\bigr)\le\frac{C\,(t_{\rm seg}+1)\,N_1}{Y}.
+\]
+\end{theorem}
+{\raggedright\Lean{Formalism.MainNotions.G.GramWindowAlt.theorem\_A\_closed\_form\_holds,
+Formalism.MainNotions.flipOneThree.IntegralityFromMetricForLargeConstants,
+Formalism.MainNotions.flipOneThree.IntegralityFromMetric, Formalism.MainNotions.flipOneThree.Conclusion1,
+Formalism.MainNotions.flipOneThree.admitted, Formalism.MainNotions.flipOneThree.HI,
+Formalism.MainNotions.flipOneThree.meanKapT, Formalism.MainNotions.flipOneThree.depthD,
+Formalism.MainNotions.flipOneThree.TransportedAlt, Formalism.MainNotions.G.SymmetricFormBlocks.closed\_of\_open\_conditions,
+Formalism.MainNotions.G.SymmetricFormBlocks.theorem\_A\_closed\_of\_all\_remaining\_bounds,
+Formalism.MainNotions.G.SymmetricFormBlocks.rest1DAE\_of,
+Formalism.MainNotions.G.CountingStatementReduction.counting\_statement\_uniform\_of\_digit\_class,
+Formalism.MainNotions.G.CountingStatementReduction.admissible\_without\_key\_of\_admissible,
+Formalism.MainNotions.G.CountingStatementReduction.thr\_mono\_ge,
+Formalism.MainNotions.G.SymmetricFormBlocks.thr\_mono\_seg}\par}
+\begin{proof}
+Let $C_c\ge0$ and let $T_0$, then (for $C_0\ge T_0$) $T_1$, then (for $C_{E1},C_{E2}\ge T_1$) $T_2$ be the thresholds of
+\cref{res:P7.S7.R21.L17}. We show that the theorem holds with the thresholds $T_0$, $T_1$ and $T_2':=\max(T_2,2)$, and with
+\[
+C:=\max\bigl(2(31e^3+5)e^3,\ 56\bigr)=2(31e^3+5)e^3 .
+\]
+Let $C_{\bar Y},C_{de},C_k,C_D,C_b\ge T_2'$ and $C_\kappa,C_s\in\R$. Then $C_{\bar Y}\ge2$, $C_b\ge2$, $C_D\ge T_2>0$, and
+$C_{E1},C_{E2}\ge T_1>0$. Let $X$ be admissible and satisfy (HI). In particular $X$ satisfies (A1), (A2), (A3),
+(A8)--(A11), so by \cref{res:P7.S7.R21.L17} (applicable since the constants are $\ge T_2$) the bounds (LB1)--(LB4) hold with
+$C_M=1$. The constant $C$ satisfies $C\ge2((30+C_M)e^3+5)e^3$ and $C\ge18(1+C_M)+20=56$. Since $C_{\bar Y}\ge2$, $C_b\ge1$,
+$C_D\ge0$, $C_{E1},C_{E2}\ge0$, \cref{res:P7.S7.R21.L18} shows that the hypothesis of \cref{res:P7.S7.R21.L10} holds (the
+hypothesis there is required only under (HI) and $C(t_{\rm seg}+1)N_1<Y$; it holds under (HI) alone). As $C_{\bar Y}\ge1$,
+$C\ge1$ and (A11) holds, \cref{res:P7.S7.R21.L10} gives the asserted bound.
+\end{proof}
+
+\begin{remark}\label{rem:P7S7R21-constants}
+The constant produced by the proof is the absolute number $C=2(31e^3+5)e^3$; it does not depend on any of the
+constants $C_0,\dots,C_s$, nor on $X$. The quantifier structure of the statement (thresholds chosen in the order
+$C_c$; $C_0$; $C_{E1},C_{E2}$; $C_{\bar Y},C_{de},C_k,C_D,C_b$) is that of the formal statement and is imposed by
+\cref{res:P7.S7.R21.L17}; the proofs printed above show that the thresholds $T_0=T_1=1$ and $T_2=2$ suffice
+(\cref{rem:P7S7R21-ledger}). The results of other sections used in the proof of \cref{res:P7.S7.R21} are
+\cref{res:P7.S7.R38} (with \cref{res:P7.S7.R38.L7} and \cref{res:P7.S7.R38.R1}) and \cref{res:P7.S7.R39}; they enter
+through \cref{res:P7.S7.R21.L17} and \cref{res:P7.S7.R21.L24}.
+\end{remark}

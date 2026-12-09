@@ -1,0 +1,124 @@
+[
+ {
+  "results_audited": 16,
+  "exact": 13,
+  "deviations": 3,
+  "wrong": 0,
+  "not_checked": 0,
+  "statements_corrected": 3,
+  "needs_proof_repair": [
+   {
+    "file_key": "P14_S2_l",
+    "unit": "res:P14.S2.R31i.L5",
+    "issue": "Item (i) now includes the first conjunct of its Lean root (standardness passes to a copy of a realisation datum on another completion with the same X_g, trace datum and carried real datum and core). The proof of (i) covers only transitivity of extension; see rem:P14.S2.R31i.L5.ledger (Lean std_copy_and_ext_trans)."
+   },
+   {
+    "file_key": "P14_S7_b",
+    "unit": "res:P14.S7.R07d.L3",
+    "issue": "Removed the redundant hypothesis in (b) that floor(e_w sg(u,w))=0 outside a finite set. The proof of (b) must now supply this (DP5) clause from (S4) of res:P3.S4.R03 (sg vanishes outside the finite support S); see rem:P14.S7.R07d.L3.ledger (Lean sgRec_fin)."
+   }
+  ],
+  "summary": "13 of 16 results are exact. Three deviate from Lean, none wrong, all three corrected. R31i.L5 (i) printed only one conjunct of its Lean root; the transport of standardness is now added, with a Ledger. O12.D1 paraphrased Lean's determinant tie ValTied.de vaguely and left out the GSplit clauses sp_sig, sp_alg and sp_pi; it now spells them out. R07d.L3 (b) assumed sg finiteness, which Lean proves with sgRec_fin; the hypothesis is removed and a Ledger points to (S4). No totality-convention, blueprint-sketch or double-letter faults were found. All three files compile with 0 undefined control sequences.",
+  "label": "audit:W2D13_a"
+ },
+ {
+  "results_audited": 23,
+  "exact": 19,
+  "deviations": 2,
+  "wrong": 2,
+  "not_checked": 0,
+  "statements_corrected": 4,
+  "needs_proof_repair": [
+   {
+    "file_key": "P4_S6_a",
+    "unit": "res:P4.S6.R04.L6",
+    "issue": "Hypotheses weakened to Lean's RealData.Hyp (2p+a'<a, 2(p+q)<a'); the proof still cites the old stronger inequalities for positivity of m_D-2c and n_D+2c in the off-block cases. Ledger res:P4.S6.R04.L6.ledger added."
+   },
+   {
+    "file_key": "P4_S3_a",
+    "unit": "res:P4.S3.R11d",
+    "issue": "Trailing clause of (b) rewritten to TwDat/xiTw (Q(w) not above l_w; xi_w unramified above l_w; twist away from S avoiding p_de, p'_de and norms of Q(w)). Proof Step 4 does not treat psi_w. Ledger res:P4.S3.R11d.ledger added."
+   }
+  ],
+  "summary": "The batch lists 23 ids, not 22. Two statements were WRONG and two were DEVIATIONS. P4.S3.R11d placed Q(w) above l_w, but Lean's TwDat.Q_l excludes that; the clause was rewritten to TwDat. P6.S6.R42.L1 named a compact open J_0 in U(Y_0)(A), which cannot exist for indefinite Y_0, and printed T as finite, which Lean only assumes in (W1). P6.S2.R03.rem left out the Iop = 0 convention for an infinite index. P4.S6.R04.L6 had stronger hypotheses than Lean (Lean's weaker ones are now printed). L6 and R11d got Ledgers. R08a is EXACT on the clauses checked; (A3), (A7), (A8) and (A9)(a)-(e) were not unfolded.",
+  "label": "audit:W2D3_a"
+ },
+ {
+  "results_audited": 14,
+  "exact": 9,
+  "deviations": 2,
+  "wrong": 3,
+  "statements_corrected": 5,
+  "not_checked": 0,
+  "needs_proof_repair": [
+   {
+    "file_key": "P11_S5_c",
+    "unit": "res:P11.S5.R07.L5",
+    "issue": "Hypothesis corrected to (G1),(G2a),(G3'),(G4),(G5),(G6) per GaloisFamilyConditions'; the proof's appeal to step (15) of res:P11.S5.R07.steps (which says '(G1)-(G4) hold for r', ill-formed for (G3)) must be re-read with these conditions. Ledger res:P11.S5.R07.L5.ledger2 added."
+   },
+   {
+    "file_key": "P11_S2_b",
+    "unit": "res:P11.S2.R07.L12",
+    "issue": "Proof supplies L16's D_cris=D_dR hypothesis via L18(ii), but L16 now also requires each tau-part of D_dR(V) to have dimension dim_LL V (DdREqDcris), which L18(ii) as printed omits (Lean proves it in record_caseA). Ledger res:P11.S2.R07.L12.ledger added."
+   }
+  ],
+  "summary": "Faults found: claims stronger than Lean proves (R06 stated comparison isomorphisms and equal dimensions; CstSmooth gives only injective, filtration-strict maps and finiteness); a dropped hypothesis clause (L16 omitted the tau-part dimension clause of DdREqDcris, which affects L12's proof through L18(ii)); an ill-formed cross-reference (L5 required R04.D1(h)'s triple condition (G3) of every family; Lean uses GalS.G3 = G3a and ResidualCharpolyIndependent); a notational slip (R01's ill-typed composite, missing properness in base change); and omitted constraints on unused hub components (R04.D1, DataAD). Report: paper/tex/reviews/audit_W2D10_a.md.",
+  "label": "audit:W2D10_a"
+ },
+ {
+  "results_audited": 29,
+  "exact": 20,
+  "deviations": 5,
+  "wrong": 4,
+  "statements_corrected": 9,
+  "not_checked": 0,
+  "needs_proof_repair": [
+   {
+    "file_key": "P7_S7_f",
+    "unit": "res:P7.S7.R33.L25",
+    "issue": "Sy is now Lean's key-product monoid (SyS), and clause (ii)(c), closure under multiplication (SyS_mul), was added. Ledger after L25: (ii)(c) still needs a proof, and the proof of res:P7.S7.R33.L15 must take multiplicative closure and homogeneity from (ii)(c), not from its witness F_1, F_2 argument, which relies on a realisation property."
+   }
+  ],
+  "summary": "Quantifier faults: D_X chosen after F^op (L30); the factorisation in L12 and L8 claimed for every representative though Lean proves it only for the chosen gamW; L38 left the constants unquantified. Neighbouring objects stated instead of Lean's: semantic symbol monoid instead of key products (L25), unrotated instead of rotated orbital norm (R06.L5), x_n in N(u)_inf instead of G(F_inf) (L16). Undefined or forward-referenced terms in L38 and R11.L14, plus a letter clash (w). D3's preamble range contradicted (A6). Out of scope: L34's transport operator differs from Lean's TransportedAlt.",
+  "label": "audit:W2D7_a"
+ },
+ {
+  "results_audited": 33,
+  "exact": 18,
+  "deviations": 8,
+  "wrong": 1,
+  "not_checked": 6,
+  "statements_corrected": 9,
+  "needs_proof_repair": [
+   {
+    "file_key": "P12_S8_b",
+    "unit": "P12.S8.R18.D4",
+    "issue": "Corrected (b)(v) now asks that every irreducible rho_x (continuous or not) be automorphic conjugate self-dual, with Wit_A only for continuous ones (IsAutCsdA / AutOffN). The consumer P12.S8.R18.L16(b), outside this batch and not edited, must also cover irreducible rho that are not continuous (e.g. by Brauer-Nesbitt conjugacy)."
+   }
+  ],
+  "summary": "Faults found: (b) statements following the sketch instead of Lean. Hypotheses or objects were paraphrased or missing: the Kato cocycle data and the Eis~ definition, the local-global rc/toral/pst clause, the SigOk axioms, the RingProps fields. There were quantifier-order errors (InS eigenvector; tied column lattices quantified universally). Wrong conditions: automorphy only for continuous rho; adjoint images vs preserved subspaces; norm vs squared norm. One superfluous hypothesis (8fr+4 ≤ n_V) and a determinant condition on the wrong object (lambda_j vs level images at P_g). There was one totality fault (x/0=0 in htv). Six large results were only partly checked.",
+  "label": "audit:W2D12_a"
+ },
+ {
+  "results_audited": 22,
+  "exact": 5,
+  "deviations": 11,
+  "wrong": 6,
+  "not_checked": 0,
+  "statements_corrected": 17,
+  "needs_proof_repair": [
+   {
+    "file_key": "P9_S8_b",
+    "unit": "P9.S8.R06a.L1",
+    "issue": "Proof of (a) must construct the corrected D1 (c)(iv)-(v) data (u with Appell-Humbert, rigidification and psi compatibilities, ex_0 torus-value formula, section-theta bijection SecFn) as ArcModel.nonempty_gtAn does; it argues torus shift and Riemann-bilinear law, now consequences."
+   },
+   {
+    "file_key": "P9_S4_b",
+    "unit": "P9.S4.R11.L1",
+    "issue": "Proof (line 78) and rem:P9.S4.R11.ledger item (2) still call the L6 system a W_8-theta Fourier system with W_8-linearisations; Lean (and corrected L6) use weight matrix W=(1)."
+   }
+  ],
+  "summary": "Faults: wrong sign or inverse (theta expansion, line bundle), wrong weight matrix (W_8 instead of (1)), integrand with signed determinants and extra place factor, weaker hypothesis than Lean multiplicity-one K-type, conjugacy claim not matching Lean, lost quantifier order (exists C / for all alpha exists s0), missing totality conventions (limUnder, MulChar at 0, conductor convention), unbound variables, letter reuse (sigma, iota for another moduli), b_F versus inclusion, laws of a neighbouring structure (HolArc) attached to the analytic datum, conditional torsion compatibility stated unconditionally, wrong declaration counts.",
+  "label": "audit:W2D8_a"
+ }
+]

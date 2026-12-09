@@ -1,0 +1,328 @@
+% P2_S5.tex -- Part II, Section 5: Hosts exist on windows.
+% Body only. Units P2.S5.R03 to P2.S5.R09 of blueprint/results_part2.jsonl, in file order.
+
+\section{Hosts exist on windows}
+
+This section proves Theorem C (\cref{res:P2.S5.R09}): if the weak Vandiver bound holds for a primitive character $\psi$ in the form $(\mathrm V_{\psi,401})$ of \cref{res:P2.S5.R07a}, then for every $\eps\in(0,\tfrac1{52})$ there is a set of scales with $\tfrac32$-windows at each large point $x$ of which there are explicit ranks and a good host for $\psi$ satisfying the host conditions (H) with constant $4$ and the Sha bound $\VE{t}\le\sqrt b$. The section first fixes the objects (explicit ranks, good patterns, hosts over ranks, good hosts, hosts on windows, the Sha sum), then assembles the host field of $\psi$ (\cref{res:P2.S1.R12}), the good pairs (\cref{res:P2.S3.R08a}, \cref{res:P2.S3.R09}) and the level primes, thick and top sets of the previous section into one good host (\cref{res:P2.S5.R07}), and finally moves the windows of $(\mathrm V_{\psi,401})$ to the scale of the host (\cref{res:P2.S5.R08}). Theorem C is one of the inputs of the proof of the Main Theorem (Part XIV): it supplies the hypothesis of Theorem D that hosts for the requirement $\mathcal G_\psi$ (\cref{res:P2.S5.R07a}~(e)) exist on $\tfrac32$-windows.
+
+\medskip\noindent\emph{Conventions.} A scale $s=(x,\eps,J)$ has $x>1$, $0<\eps<\tfrac1{52}$, $J\ge1$, and $\Lx=x^\eps$, $b=e^{\Lx}$, $\Xfl=\exp(x^{\eps/3})$, $\dOne=x^{-\eps/8}$, $\eps_z=\eps/J$ (\cref{res:P2.S4.R01a}). For real $y>0$ and real $w$, $y^w=e^{w\log y}$. A real power of a natural number $N\ge1$ is $N^w=e^{w\log N}$. The set $\N$ contains $0$.
+
+%=====================================================================
+\begin{lemma}[Explicit ranks exist over every frame of admissible order]\label{res:P2.S5.R03}
+\Origin{F}
+Let $s=(x,\eps,J)$ be a scale with $x\ge16$, and let $(\pg,A,h,a_0)$ be a frame (\cref{res:P2.S1.R01}) whose order $n=\abs A$ satisfies $x^{2+8\eps}\le n\le2x^{2+8\eps}$. Put $f=2n$,
+\[
+m=2\Bigl\lceil\tfrac12\sqrt{x\dOne}\Bigr\rceil,\qquad k=2\Bigl\lceil\tfrac12x^{9/2+10\eps}\Bigr\rceil,\qquad r=k+m-1,
+\]
+\[
+t=8fr+4+T_O\,n_W-r,
+\]
+with $T_O=\ceil{x^{377}}$ and $n_W=8\ceil{\tfrac{10r}8(f+f^2(k-1)^3\Lx^2/m)}$ as in \cref{res:P2.S4.R01b}. Then $t$ is a natural number, $(k,m,t)$ are ranks over the frame, and they are explicit at the scale $s$ (\cref{res:P2.S4.R01b}). The threshold $16$ is absolute; $J$ plays no role.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.EX.exists\_ranks\_rankVal\_frame, GlobalTheory.EX.exists\_ranks\_of\_frame, GlobalTheory.EX.exists\_even\_between}}
+\begin{proof}
+Since $x>1$, the function $w\mapsto x^w$ is increasing. As $0<8\eps<1$ we get $x^2\le x^{2+8\eps}\le x^3$, hence $x^2\le n\le2x^3$; as $\tfrac92+10\eps\ge4$, $B_1:=x^{9/2+10\eps}\ge x^4$. Next $x\dOne=x^{1-\eps/8}$ with $\tfrac12\le1-\tfrac\eps8\le1$, so $4\le x^{1/2}\le x\dOne\le x$ (using $x\ge16$), and $A_1:=\sqrt{x\dOne}$ satisfies $2\le A_1\le x$.
+
+For a real $y\ge2$ the integer $2\ceil{y/2}$ is even and $y\le2\ceil{y/2}<y+2\le2y$. Hence $m$ is even with $A_1\le m\le2A_1$, and $k$ is even with $B_1\le k\le2B_1$; in particular $2\le m\le2x$ and $k\ge x^4$. From $x\ge16$ we have $x^{i+1}\ge16x^i$ for $i\ge0$, so $k\ge x^4\ge16x^3\ge4x^3\ge2n$, $2n\ge2x^2\ge32x\ge m$, and $k\ge x^4\ge16^3x\ge2x+3\ge m+3$.
+
+The number $r=k+m-1\ge1$ is odd, as $k+m$ is even and positive. Since $fr\ge r$, the integer $8fr+4+T_On_W-r$ is at least $7r+4>0$, so $t\in\N$ and $t\ge7r+4$. As $n_W\equiv0\pmod 8$, the number $8fr+4+T_On_W$ is even and $t$ is odd. Next $k+m+4=r+5\le7r+4\le t$; $r=k+m-1\ge(m+3)+m-1>2m$, so $t\ge7r+4>3m$; and $m<t$ gives $m^2\le m(t+1)\le k+m(t+1)$. Together with $m\ge2$, $m+3\le k$ and $m\le2n\le k$ these are the conditions of ranks over the frame. Finally $r+t=8fr+4+T_On_W$ by definition, and with $x^{2+8\eps}\le n\le2x^{2+8\eps}$, $A_1\le m\le2A_1$, $B_1\le k\le2B_1$ the ranks are explicit at $s$.
+\end{proof}
+
+%=====================================================================
+\begin{definition}[Good patterns on a cycle (short windows, marked tiles, long windows)]\label{res:P2.S5.R03a}
+\Origin{F}
+Patterns on a cycle, cyclic windows, cells, marked tiles and good patterns with given parameters are defined in \cref{res:P2.S4.R05a}~(1), (2). We attach parameters to a scale. For a scale $s=(x,\eps,J)$ let $\vartheta_\eps=2+8\eps$, $\varkappa_\eps=\ceil{8(\vartheta_\eps+2)/\eps}$, $\varrho_\eps=\varkappa_\eps+1$ be the standard parameters (\cref{res:P2.S4.R05a}~(5)) and put
+\[
+U_G=\ceil{1/\dOne},\qquad D_G=(6\varrho_\eps+1)U_G,\qquad M_G=\ceil{(\vartheta_\eps+3)\,10^{6\varrho_\eps+1}\log x},
+\]
+\[
+L_G=(M_G+5)D_G,\qquad N_G=\Bigl\lceil\max\bigl(6e\,L_G\,\dOne,\ (\vartheta_\eps+3)\log_2x\bigr)\Bigr\rceil+1 .
+\]
+For $L_2\in\N$ and an integer $N_\circ\ge1$, a pattern $T$ on the cycle of length $N_\circ$ is \emph{good at scale $s$ with short window $L_2$} if it is a good pattern with parameters $(L_2,\varkappa_\eps,\varrho_\eps;\dOne,\vartheta_\eps,x)$ in the sense of \cref{res:P2.S4.R05a}~(2). With these parameters the cell length, tile length, search range, long window and long-window bound of \cref{res:P2.S4.R05a}~(1) are $U_G$, $D_G$, $M_G$, $L_G$, $N_G$; so the three conditions (GA), (GT), (GI) of \cref{res:P2.S4.R05a}~(2) concern the short window $L_2$ with bound $\varkappa_\eps$, tiles of $6\varrho_\eps+1$ cells of length $U_G$ with search range $M_G$, and the long window $L_G$ with bound $N_G$. The parameters depend on $(x,\eps)$ only, and $\varkappa_\eps,\varrho_\eps$ on $\eps$ only.
+\end{definition}
+{\raggedright\Lean{Formalism.G0.GoodOrbitIntervalTileCondition, Formalism.G0.window, Formalism.G0.CondA, Formalism.G0.cell, Formalism.G0.Marked, Formalism.G0.CondTiles, Formalism.G0.CondIntervals, Formalism.MainNotions.G.goodU, Formalism.MainNotions.G.goodEll, Formalism.MainNotions.G.orbitSmallMultiplicity, Formalism.MainNotions.G.goodG', Formalism.MainNotions.G.orbitWindowCount, Formalism.MainNotions.G.hG, Formalism.MainNotions.G.KG, Formalism.MainNotions.G.rG}}
+
+%=====================================================================
+\begin{definition}[Hosts over ranks: field conditions, choice data, top and thick sets, classes of primes]\label{res:P2.S5.R05}
+\Origin{F}
+\emph{Notation.} Let $\varphi=(\pg,A,h,a_0)$ be a frame (\cref{res:P2.S1.R01}), $n=\abs A$, $\Azero=\Z a_0$, $n_0=\abs{\Azero}$, $o=n/n_0$; let $G=\{\pm1\}^2\times A$ with elements $g=(g_1,g_2,g_A)$, $c=(-1,-1,0)$, $\iota_d=(1,-1,0)$, $\Pl=\{g\in G:\ g_2=1\}$, and $\tau_1(\gamma)=(1,1,\gamma)$, $\tau_2(\gamma)=(-1,1,\gamma)$ for $\gamma\in A$, so that $\Pl=\tau_1(A)\sqcup\tau_2(A)$. The underlying set of $A$ is $\{0,1,\dots,n-1\}$; the integer attached to an element of $A$ is its \emph{label}.
+
+\textbf{(a) Raw hosts.} Raw hosts on $\varphi$ are defined in \cref{res:P1.S5.R09}; their axioms (R1) to (R5) are recalled before \cref{res:P2.S1.R02}. We write a raw host as
+\[
+H_0=(q,d,Q_S,E,\mathrm{gal},\sqrt{-d},\jmath,\mathrm{art}):
+\]
+the primes $q\equiv3\ (8)$ and $d\equiv7\ (16)$, the integer $Q_S\ge1$ (with $2^{\pg+2}\mid Q_S$), the number field $E$, Galois over $\Q$, the isomorphism $\mathrm{gal}:\Gal(E/\Q)\to G$, the square root $\sqrt{-d}\in E$ of $-d$ with $\sigma(\sqrt{-d})=g_2(\mathrm{gal}\,\sigma)\sqrt{-d}$, the embedding $\jmath:E\to\Q(\zeta_N)$, where $N=Q_Sqd$, and the Artin homomorphism $\mathrm{art}:(\Z/N)^\times\to G$. Put $\Kd=\Q(\sqrt{-d})\subseteq E$, write $y\mapsto\bar y$ for $\mathrm{gal}^{-1}(c)$ (complex conjugation of the CM field $E$, \cref{res:P2.S1.R05}) and $\Phi_E=\{\phi:E\to\C:\ \phi(\sqrt{-d})=i\sqrt d\}$; by \cref{res:P2.S1.R05}, $\abs{\Phi_E}=2n$.
+
+\textbf{(b) Field conditions.} Let $\beta\in\N$. A raw host $H_0$ satisfies $(\mathrm F_\beta)$ if:
+(F1) $g_1(\mathrm{art}\,\alpha)=(\tfrac\alpha q)$ for all $\alpha\in(\Z/N)^\times$;
+(F2) $E$ contains $\sqrt{-q}$ with $(\sqrt{-q})^2=-q$ and $\sigma(\sqrt{-q})=g_1(\mathrm{gal}\,\sigma)\sqrt{-q}$ for all $\sigma\in\Gal(E/\Q)$;
+(F3) for every prime $\ell\mid Q_S$ there is $\alpha\in(\Z/N)^\times$ with $\alpha\equiv1\ (N/\ell)$ and $\mathrm{art}(\alpha)\ne1$;
+(F4) $Q_S\le n^2$;
+(F5) $o^{64}\le2^{\pg}$;
+(F6) $q\ne3$;
+(F7) $(\tfrac{-d}p)=1$ for every odd prime $p\le\beta$;
+(F8) $4\ell\le\beta$ for every odd prime $\ell\mid Q_S$.
+
+\textbf{(c) Choice data.} A choice datum for $H_0$ is a tuple
+\[
+\mathfrak d=(\mathcal P,g_0,g_1,p_{de},p'_{de},\mathfrak c_K,\Top,S_2,v_0,L_w,C_{T2})
+\]
+with:
+(C1) $\mathcal P\subset\N$ finite, each element prime to $Q_S$ (the level primes);
+(C2) $g_0\ne g_1$ primes in $\mathcal P$;
+(C3) $p_{de}\ne p'_{de}$ primes in $\mathcal P$ with $p_{de}\equiv p'_{de}\equiv1\ (15)$ and $\{p_{de},p'_{de}\}\cap\{g_0,g_1\}=\emptyset$;
+(C4) $\mathfrak c_K$ a nonzero ideal of $\cO_{\Kd}$ contained in $M'\cO_{\Kd}$ for no integer $M'\ge2$, every prime ideal $\fp\supseteq\mathfrak c_K$ having prime norm $\mathrm N\fp$ with $(\tfrac{-d}{\mathrm N\fp})=1$, and $\mathrm N\mathfrak c_K$ prime to $2,3,5,q,d,Q_S$ and to every element of $\mathcal P$;
+(C5) $\Top\subseteq A$ (the top set);
+(C6) $S_2\subset\N$ finite, $v_0\in A$ and an integer $L_w\ge2$ with $4L_wz<n_0$ for all $z\in S_2$, such that $S_2$ has no relation of length $L_w$ (\cref{res:P2.S4.R03}): there are no pairwise distinct $z_1,z_2,z_3\in S_2$ and integers $i\ne i'$ with $0<\abs i\le L_w$, $0<\abs{i'}\le L_w$ and $i'(z_2-z_1)=i(z_3-z_1)$;
+(C7) a real number $C_{T2}$.
+
+\textbf{(d) Hosts.} Let $R=(\varphi;k,m,t)$ be ranks over $\varphi$ (\cref{res:P2.S4.R01b}), $r=k+m-1$. A \emph{host over $R$} is a tuple $H=(H_0,\beta,\sqrt{-q},\phi_0,\mathfrak b;\mathfrak d)$ such that:
+(H1) $H_0$ is a raw host on $\varphi$, $\beta\in\N$ (the split bound), and $(\mathrm F_\beta)$ holds;
+(H2) $q>4tr+1$ and $d>4tr+1$;
+(H3) $\sqrt{-q}\in E$ is as in (F2);
+(H4) $\phi_0\in\Phi_E$;
+(H5) $\mathfrak b$ is an ideal of $\cO_E$ with $\mathfrak D_{E/\Kd}=\mathfrak b\,\bar{\mathfrak b}$, $\mathfrak b+\bar{\mathfrak b}=\cO_E$ and $\sigma\mathfrak b=\mathfrak b$ whenever $\mathrm{gal}\,\sigma\in\Pl$;
+(H6) $\mathfrak d$ is a choice datum for $H_0$.
+The labels (H1) to (H6) belong to this definition only: they are not the host conditions \textup{(H1)} to \textup{(H5)} of \cref{res:P1.S5.R13}, which are conditions on a level, a raw host and a top set at a scale.
+We call $H_0$ the raw host of $H$, write $E$, $q$, $d$, $Q_S$, $N$, $\Top$, \dots{} for the entries of $H$, and $C_{T2}(H)=C_{T2}$. The \emph{thick set} of $H$ is $\Thick=\{z\,a_0+v_0:\ z\in S_2\}\subseteq v_0+\Azero$; since $0\le z<n_0$ on $S_2$ and $a_0$ has order $n_0$, $\abs{\Thick}=\abs{S_2}$. The \emph{top places} are $\tau_1(\Top)$, the \emph{thick places} $\tau_2(\Thick)$; an element of $\Pl$ that is neither is a \emph{thin place}.
+
+\textbf{(e) Classes of primes.} The class of a prime $p$ relative to $H$ (ramified of type $2$, ramified at $q$, ramified at $d$, split in $\Kd$, signal, inert) is its class relative to the raw host $H_0$ (\cref{res:P2.S4.R01d}~(1)); under (F1), the first sign $g_1(\mathrm{art}(p\bmod N))$ that separates signal from inert primes is $(\tfrac pq)$.
+\end{definition}
+{\raggedright\Lean{Formalism.BasicNotions.Host, Formalism.HC.HostAx, HostParam.Seam.FieldRows, HostParam.Seam.Choices, HostParam.Seam.HostNF, Formalism.HC.HostRaw.PsQ, Formalism.HC.HostRaw.Exact, Formalism.BasicNotions.Host.topPlaces, Formalism.BasicNotions.Host.thickPlaces, Formalism.BasicNotions.Host.IsThin, Formalism.BasicNotions.PrimeClass, Formalism.BasicNotions.primeClass, Formalism.BasicNotions.Host.cls}}
+
+%=====================================================================
+\begin{definition}[Good hosts at a scale]\label{res:P2.S5.R05a}
+\Origin{F}
+Let $s=(x,\eps,J)$ be a scale, $R=(\varphi;k,m,t)$ ranks, $r=k+m-1$, and $H$ a host over $R$ (\cref{res:P2.S5.R05}), with $N=Q_Sqd$. Let $C_8,C_5,c_6,C_b$ be real numbers and $q_0\in\N$.
+
+\emph{Conventions.} For a character $\theta$ of $G$, $\chi_\theta$ is the primitive Dirichlet character with $\chi_\theta(\alpha)=\theta(\mathrm{art}\,\alpha)$ for all integers $\alpha$ prime to $N$ (\cref{res:P2.S1.R11}); these are the \emph{Dirichlet characters of the host}. For a primitive $\chi$, $\gch\chi$ is the normalised sum of \cref{res:P1.S2.R01} ($\gch1=\Gz$) and $\mathfrak f_\chi$ its conductor. $\chi_{-q}$, $\chi_{-d}$ are the primitive real characters of conductors $q$, $d$ (equal to $(\tfrac\cdot q)$, $(\tfrac\cdot d)$), $\chi_8=(\tfrac2\cdot)$ is the primitive character modulo $8$, and a product of these denotes the primitive character inducing it. For $Q\ge0$, a primitive real character $\chi$ is \emph{zero-free to height $Q$} if $\mathfrak f_\chi\le Q$ and $L(\rho,\chi)\ne0$ for all $\rho\in\C$ with $\re\rho>1-\tfrac1{400}$, $\abs{\im\rho}\le Q$.
+
+The host $H$ is \emph{good at $s$ with constants $(C_8,C_5,c_6,C_b)$ and extra prime $q_0$} if (G1) to (G7) hold.
+
+\noindent(G1) (pair row and boxes) There is a real $Y$ with $x^{1/J}\le Y\le x$ such that, with $z=Y^{\eps/5}$, $z'=z\log^2Y$, $X_1=e^{z}$, $X_2=e^{z'}$: (i) $q$ is prime, $q\equiv3\ (8)$, $\sqrt{X_1}<q\le X_1$; $d$ is prime, $d\equiv7\ (16)$, $\sqrt{X_2}<d\le X_2$; the Kronecker symbol $(\tfrac{-d}p)$ equals $1$ for $p=q$ and for every prime $p\le z$ (including $p=2$); and $\log N\le2z\log^2Y$; (ii) $\chi_{-q}$ and $\chi_8\chi_{-q}$ are zero-free to height $8X_1$, and $\chi_{-d}$, $\chi_8\chi_{-d}$, $\chi_{-d}\chi_{-q}$, $\chi_8\chi_{-d}\chi_{-q}$ are zero-free to height $8X_1X_2$; (iii) for every real Dirichlet character $\chi$ of the host, with $Q_S'$ the odd part of $Q_S$: if $d\mid\mathfrak f_\chi$ then $\chi$ is zero-free to height $8Q_S'X_1X_2$, and if $q\mid\mathfrak f_\chi$, $d\nmid\mathfrak f_\chi$ then $\chi$ is zero-free to height $8Q_S'X_1$.
+
+\noindent(G2) (top and thick sets) $\tfrac12\dOne n\le\abs\Top\le2\dOne n$; $\abs{S_2}\ge x^{-\eps}n$; $4L_w\abs{S_2}\le n_0$; $L_w=10\ceil{405\log x}+2\ceil{30/\eps}+22$; and
+\[
+\abs{S_2}\ge\frac{n_0}{L_w}\exp\Bigl(-C_{T2}(H)\sqrt{\log n_0\,\log L_w}\Bigr).
+\]
+
+\noindent(G3) (constants, split bound, $\mathfrak c_K$) $J\le C_8$, $o\le C_8$, $Q_S\le C_8n$; $\floor{x^{\eps_z/5}}\le\beta$; $\mathfrak c_K=\cO_{\Kd}$.
+
+\noindent(G4) (level primes) $\mathcal P=\{g_0,g_1,p_{de},p'_{de},q_0\}$. For $\imath\in\{0,1\}$: $(kb)^8\le g_\imath\le2(kb)^8$, $g_\imath\equiv1\ (N)$, and there is $\pi_\imath\in\cO_E\cap\Kd$ with $\pi_\imath\bar\pi_\imath=g_\imath$ and $\pi_\imath-1\in N\cO_E$; and $\mathrm{BB}(r,g_0)\cap\mathrm{BB}(r,g_1)=\emptyset$ (\cref{res:P2.S4.R01}). The primes $p_{de},p'_{de}$ are $\le N^{C_8}$, are $\equiv1$ modulo $\operatorname{lcm}(15,N)$, and each has exactly $[E:\Q]$ prime ideals of $\cO_E$ above it. The number $q_0$ is a prime with $q_0\equiv1\ (N)$, $q_0\le N^{C_8}$, $q_0\notin\{p_{de},p'_{de}\}$. Every element of $\mathcal P$ is of class split in $\Kd$ (\cref{res:P2.S5.R05}~(e)).
+
+\noindent(G5) (bounds at $x$) For each $\chi\in\{\chi_{-q},\chi_{-d},\chi_{-d}\chi_{-q}\}$: $\abs{\gch\chi(x)}\le x^{1/2+\eps}$ and $\abs{\LdL\chi}\le C_5\log x$. Moreover $\abs{\re\LdL\chid}\le x^{\eps}$.
+
+\noindent(G6) (thin bound) For every Dirichlet character $\chi$ of the host (the trivial character included) and every real $y\ge\tfrac13\Xfl$: $\abs{\gch\chi(y)}\le y\exp(-c_6\,x^{\eps/8})$.
+
+\noindent(G7) (bad tops) For a prime $p$ let $\mathrm{fr}_p\in A$ be the Frobenius component of \cref{res:P2.S4.R01d}~(2) (denoted $\varphi_p$ there; for $p\nmid N$ it is the $A$-component of $\mathrm{art}(p\bmod N)$, by \cref{res:P2.S1.R06}), and $N_p$ its order. Put
+\[
+L_2=2\max\Bigl\{\Bigl\lceil\frac{4\log(kx^{26})}{\log p}\Bigr\rceil:\ p\text{ a prime of class inert}\Bigr\}
+\]
+($L_2=0$ if there is no such prime; otherwise the maximum exists and is attained at the least such prime, because $\log(kx^{26})>0$ and the quantity does not increase with $p$), and let $\mathcal Q$ be the set of primes $p<\Xfl$ of class inert with $N_p\ge x^{\eps/4}$. For $p\in\mathcal Q$ and $\gamma\in\Top$ let $\gamma_0$ be the element of least label in $\gamma+\Z\,\mathrm{fr}_p$ (the canonical base point, \cref{res:P2.S4.R05a}~(4)) and $P_{p,\gamma}=\{0\le y<N_p:\ \gamma_0+y\,\mathrm{fr}_p\in\Top\}$; call $\gamma$ \emph{bad at $p$} if $P_{p,\gamma}$ is not good at scale $s$ with short window $L_2$ on the cycle of length $N_p$ (\cref{res:P2.S5.R03a}). Then
+\[
+\sum_{p\in\mathcal Q}\frac{\log p}{p}\,\#\{\gamma\in\Top:\ \gamma\text{ bad at }p\}\ \le\ 4\,C_b\,x^{-2}\,\dOne\,n\sum_{p\in\mathcal Q}\frac{\log p}{p}.
+\]
+By (G1)(i), $(q,d)$ lies in the ranges of an admissible pair at $(\eps,Y)$ (\cref{res:P2.S3.R01}), without the divisibility conditions on $d+1$. In the applications $C_5=4$.
+\end{definition}
+{\raggedright\Lean{GlobalTheory.EX.HostGood, GlobalTheory.EX.HostVal, GlobalTheory.EX.HostArith, GlobalTheory.EX.HostConst, GlobalTheory.EX.PairWin, GlobalTheory.EX.Lwv, GlobalTheory.EX.BoxW, GlobalTheory.EX.BoxH, GlobalTheory.EX.IsCharH, GlobalTheory.EX.dlogH, GlobalTheory.EX.hPH, GlobalTheory.EX.baseOf, Formalism.BasicNotions.Host.secondSet\_card\_lower\_bound, Formalism.L2.GlobalTheoryTheory.Arith.bsH, Formalism.L2.GlobalTheoryTheory.Arith.Loc.Good, Formalism.L2.GlobalTheoryTheory.Arith.Loc.topsPos, Formalism.L2.GlobalTheoryTheory.Arith.Base.Ltwo, Formalism.L2.GlobalTheoryTheory.Arith.Base.L1}}
+
+%=====================================================================
+\begin{definition}[Scale sets, host requirements, and hosts on windows]\label{res:P2.S5.R05b}
+\Origin{F}
+(a) Let $\lambda\in\R$. A \emph{scale set of ratio $\lambda$} is a pair $\Scales=(J,W)$ of a real $J\ge1$ and a set $W\subseteq\R$ that has $\lambda$-windows (\cref{res:P1.S3.R16}): for every $y\in\R$ there is a real $Y\ge\max(y,1)$ such that every real $x$ with $Y\le x\le Y^\lambda$ lies in $W$ (requiring only $Y\ge y$ and $Y>0$ gives the same notion, since the condition may be applied to $\max(y,1)$; so one may always assume $Y\ge1$). A scale $s=(x,\eps,J')$ \emph{belongs to} $\Scales$ if $J'=J$ and $x\in W$.
+
+(b) A \emph{host requirement} is a property $\mathcal G(C,s,R,H,q_0)$ of a real $C$, a scale $s$, ranks $R$ (\cref{res:P2.S4.R01b}), a host $H$ over $R$ (\cref{res:P2.S5.R05}) and $q_0\in\N$.
+
+(c) Let $\mathcal G$ be a host requirement and $\lambda\in\R$. \emph{Hosts for $\mathcal G$ exist on $\lambda$-windows} if for every $\eps$ with $0<\eps<\tfrac1{52}$ there are reals $C_{T2}$, $C_8\ge1$, $C_5>0$, $c_6>0$, $C_b>0$, $x_0$ and a scale set $\Scales=(J,W)$ of ratio $\lambda$ such that for every scale $s=(x,\eps,J)$ belonging to $\Scales$ with $x\ge x_0$ there are ranks $R$ explicit at $s$ (\cref{res:P2.S4.R01b}), a host $H$ over $R$ with $C_{T2}(H)=C_{T2}$ and $q_0\in\N$ such that $H$ is good at $s$ with constants $(C_8,C_5,c_6,C_b)$ and extra prime $q_0$ (\cref{res:P2.S5.R05a}) and $\mathcal G(C_5,s,R,H,q_0)$ holds.
+
+(d) \emph{Hosts for $\mathcal G$ exist on windows} if (c) holds for some $\lambda>1$; \emph{hosts exist on windows} if this is so for the requirement that always holds. If $\mathcal G$ implies $\mathcal G'$ (for all arguments) and hosts for $\mathcal G$ exist on $\lambda$-windows, then hosts for $\mathcal G'$ exist on $\lambda$-windows, with the same constants and scale set (the same witnesses $R,H,q_0$ serve).
+
+The six constants and the scale set are chosen after $\eps$ and before $x$; the ranks, the host and $q_0$ at each scale. The frame, the raw host and the primes $q,d$ may vary with $x$.
+\end{definition}
+{\raggedright\Lean{GlobalTheory.EX.HostExW, GlobalTheory.EX.Scales, GlobalTheory.EX.Scales.Mem, GlobalTheory.EX.HostReq, GlobalTheory.EX.HostExP, GlobalTheory.EX.HostEx, GlobalTheory.EX.HostExW.imp}}
+
+%=====================================================================
+\begin{lemma}[Hosts from raw hosts; sizes of the auxiliary primes against the ranks]\label{res:P2.S5.R06}
+\Origin{F}
+\textup{(a)} (Choice data exist.) Every raw host $H_0$ on a frame has a choice datum (\cref{res:P2.S5.R05}~(c)). One may take $\mathcal P=\{g_0,g_1,p_{de},p'_{de}\}$ with primes $Q_S<g_0<g_1<p_{de}<p'_{de}$, $p_{de}\equiv p'_{de}\equiv1\ (15)$, $\mathfrak c_K=\cO_{\Kd}$, $\Top=S_2=\emptyset$, $L_w=2$, $C_{T2}=0$ and $v_0$ arbitrary.
+
+\textup{(b)} (Assembly.) Let $R=(\varphi;k,m,t)$ be ranks over $\varphi$, $r=k+m-1$, $H_0$ a raw host on $\varphi$, $\beta\in\N$ and $\mathfrak d$ a choice datum for $H_0$. If $H_0$ satisfies $(\mathrm F_\beta)$ and $q>4tr+1$, $d>4tr+1$, then there is a host over $R$ with raw host $H_0$, split bound $\beta$ and choice datum $\mathfrak d$.
+
+\textup{(c)} (Ranks over the frame of a raw host.) Let $s=(x,\eps,J)$ be a scale with $x\ge16$. For every frame $\varphi$ with $x^{2+8\eps}\le n\le2x^{2+8\eps}$ and every raw host $H_0$ on $\varphi$ there are ranks $R$ over $\varphi$ explicit at $s$, and \textup{(b)} applies to $(R,H_0)$ for every $\beta$ and every choice datum.
+
+\textup{(d)} (The auxiliary primes exceed $4tr+1$.) For every $\eps\in(0,\tfrac1{52})$ and every real $C_0'$ there is $x_0=x_0(\eps,C_0')$ such that: if $s=(x,\eps,J)$ is a scale with $x\ge x_0$ and $J\le C_0'$, $(k,m,t)$ are ranks explicit at $s$, $r=k+m-1$, $Y$ is a real with $x^{1/J}\le Y\le x$, and $(q,d)$ is admissible at $(\eps,Y)$ (\cref{res:P2.S3.R01}), then $q>4tr+1$, $d>4tr+1$ and $d\ge100$.
+\end{lemma}
+{\raggedright\Lean{UpperTheory.Top.admissibleClassesTwistedChar, UpperTheory.Top.admitted, UpperTheory.Top.admissible\_ranks\_of\_CMDatum, HostParam.Seam.exists\_host, HostParam.Seam.exists\_hostNF, HostParam.Seam.exists\_cmType, HostParam.Seam.nonempty\_choices, UpperTheory.T3.qdBig, mul\_log\_le\_rpow\_eventually}}
+\begin{proof}
+(a) We use the following elementary fact: \emph{for every integer $B\ge1$ there is a prime $p>B$ with $p\equiv1\ (15)$.} Put $w=15\cdot B!$ and $F(X)=X^8-X^7+X^5-X^4+X^3-X+1$; multiplying out gives
+\[
+X^{15}-1=(X^5-1)(X^2+X+1)F(X)=(X^3-1)(X^4+X^3+X^2+X+1)F(X).
+\]
+Since $F(w)=w^7(w-1)+w^4(w-1)+w(w^2-1)+1>1$, the integer $F(w)$ has a prime factor $p$. As $F(w)\equiv F(0)=1\ (w)$, $p\nmid w$; every prime $\le B$ divides $B!$, and $3,5$ divide $15$, so $p>B$ and $p\nmid15w$. Now $w^{15}\equiv1\ (p)$. If $w^5\equiv1$ or $w^3\equiv1\ (p)$, then by the two factorisations the class of $w$ is a root of multiplicity at least $2$ of $X^{15}-1$ over $\Z/p$, hence a root of its derivative $15X^{14}$, which is impossible as $p\nmid15w$. So the order of $w$ modulo $p$ divides $15$ and divides neither $3$ nor $5$; it is $15$, and $15\mid p-1$ by Fermat's little theorem.
+
+Choose primes $g_0>Q_S$ and $g_1>g_0$ (Euclid), then by the fact a prime $p_{de}>g_1$ with $p_{de}\equiv1\ (15)$ and a prime $p'_{de}>p_{de}$ with $p'_{de}\equiv1\ (15)$. A prime larger than $Q_S\ge1$ does not divide $Q_S$, so (C1) holds; (C2), (C3) hold by construction. For (C4), $\cO_{\Kd}$ is nonzero; if $\cO_{\Kd}\subseteq M'\cO_{\Kd}$ with an integer $M'\ge2$, then $M'$ would be a unit of $\cO_{\Kd}$, but its norm is $M'^2\ne\pm1$; no prime ideal contains $\cO_{\Kd}$; and $\mathrm N\cO_{\Kd}=1$ is prime to every integer. (C5) and (C7) impose nothing, and (C6) holds for $S_2=\emptyset$, $L_w=2$.
+
+(b) By (F2) there is $\sqrt{-q}\in E$ as required in (H3). By \cref{res:P2.S1.R05}, $\abs{\Phi_E}=2n>0$, so some $\phi_0\in\Phi_E$ exists (H4). By \cref{res:P2.S1.R08}~(ii) there is an ideal $\mathfrak b$ as in (H5). The tuple $(H_0,\beta,\sqrt{-q},\phi_0,\mathfrak b;\mathfrak d)$ then satisfies (H1) to (H6).
+
+(c) By \cref{res:P2.S5.R03}, since $x\ge16$, there are ranks over $\varphi$ explicit at $s$; (b) does not involve the choice of the ranks beyond (H2).
+
+(d) Put $C=\max(C_0',1)$. Let $x_1=1000^{1000}$ be the threshold of \cref{res:P2.S4.R01c}~(a), so that $r\le x^5$ and $t\le x^{401}$ for $x\ge x_1$. Since $\log x=o(x^a)$ for every $a>0$, there is $x_2$ with $814\log x\le x^{\eps/(5C)}$ for $x\ge x_2$. Let $x_0=\max(x_1,x_2,6)$ and $x\ge x_0$. As $J\le C$ and $x>1$, $x^{1/C}\le x^{1/J}\le Y$, hence $x^{\eps/(5C)}=(x^{1/C})^{\eps/5}\le Y^{\eps/5}$. Admissibility gives $\log q>\tfrac12Y^{\eps/5}\ge\tfrac12x^{\eps/(5C)}\ge407\log x$, so $q>x^{407}$. Now $tr\le x^{401}x^5=x^{406}$ and $x^{406}\ge1$, so $4tr+2\le6x^{406}\le x^{407}<q$; thus $q\ge4tr+3$, and also $q>x^{407}\ge6^{407}>102$. Since $q\mid d+1$, $d\ge q-1$, hence $d\ge4tr+2>4tr+1$ and $d\ge102$.
+\end{proof}
+
+%=====================================================================
+\begin{proposition}[From a raw host and a good pair to a good host]\label{res:P2.S5.R07}
+\Origin{F}
+Let $0<\eps<\tfrac1{52}$ and $C_0'\ge1$. There are real numbers $C_{T2},C_8,c_6,C_b,x_0$ with $C_8\ge C_0'$, $c_6>0$, $C_b>0$ such that the following holds. Let $s=(x,\eps,J)$ be a scale with $x\ge x_0$ and $J\le C_0'$; let $R=(\varphi;k,m,t)$ be ranks explicit at $s$; let $H_0$ be a raw host on $\varphi$; let $M$ be an integer with $1\le M\le C_0'$; and let $Y$ be a real with $x^{1/J}\le Y\le x$. Assume
+\begin{itemize}[leftmargin=2.2em]
+\item[(i)] $o\le C_0'$ and $Q_S\le C_0'\,n$;
+\item[(ii)] $Q_S\mid\operatorname{lcm}(2^{\pg+2},M)$, where $\pg$ is the exponent of the frame $\varphi$;
+\item[(iii)] the pair $(q,d)$ of $H_0$ is good for $M$ at $(\eps,Y)$ on $[Y,x]$ (\cref{res:P2.S3.R08a});
+\item[(iv)] $H_0$ satisfies $(\mathrm F_\beta)$ with $\beta=\floor{Y^{\eps/5}}$ (\cref{res:P2.S5.R05}~(b)).
+\end{itemize}
+Then there are a host $H$ over $R$ with raw host $H_0$ and $q_0\in\N$ such that: \textup{(1)} $C_{T2}(H)=C_{T2}$; \textup{(2)} $H$ is good at $s$ with constants $(C_8,4,c_6,C_b)$ and extra prime $q_0$ (\cref{res:P2.S5.R05a}); \textup{(3)} for every $\gamma\in A$, $\bigl|\abs{\Top\cap(\gamma+\Azero)}-\lambda(\gamma)\abs\Top\bigr|\le x^{-1+\eps}\abs\Top$, where $\lambda(\gamma)=\tfrac4{3o+1}$ if $\gamma\in\Azero$ and $\lambda(\gamma)=\tfrac3{3o+1}$ otherwise.
+
+One may take $C_{T2}$ absolute (the constant $C_T$ of \cref{res:P2.S4.R05}), $c_6=1$, $C_8=\max(C_0',C_1)$ with $C_1\ge1$ the absolute constant of \cref{res:P2.S4.R02}~(a) (denoted $C_{\mathrm{Lin}}$ there; it is not the constant $C_8$ of the good host), and $C_b=C_b(\eps,C_0')$ the constant of \cref{res:P2.S4.R08}. The host constructed has split bound $\floor{Y^{\eps/5}}$, $v_0=0$, $\mathfrak c_K=\cO_{\Kd}$, and satisfies (G1) of \cref{res:P2.S5.R05a} with the given $Y$.
+\end{proposition}
+{\raggedright\Lean{UpperTheory.Top.hostOfField, UpperTheory.T3.hostOfFieldOf, hof\_exists\_host, hof\_coprime, hof\_odd, hof\_log\_le\_rpow}}
+\begin{proof}
+\emph{Constants.} We collect the thresholds of the results used.
+$C_1\ge1$ and $x_a(\eps)$: \cref{res:P2.S4.R02}~(a), where $C_1$ is the absolute constant called $C_{\mathrm{Lin}}$ there.
+$x_b=x_0(C_0',\eps)$: \cref{res:P2.S3.R11} with $B=C_0'$; its constant in the exponent is $1$, and we put $c_6=1$.
+$C_b=C_b(\eps,C_0')>0$ and $x_c$: \cref{res:P2.S4.R08} applied with its constant $C_8$ equal to $C_0'$.
+$x_d=\exp(C_0'\max(2,41000\,C_0'/\eps^2))$: \cref{res:P2.S3.R10}~(c) for $(\eps,C_0')$.
+$C_{T2}:=C_T$ and $x_e$: \cref{res:P2.S4.R05} with $C_o=\max(C_0',2)$ and $C_L=4084+60/\eps$.
+$x_f(\eps)$ with $4\log y\le y^\eps$ for $y\ge x_f$ (\cref{res:P2.S3.R10}~(c), last sentence).
+$x_g=x_0(\eps,C_0')$: \cref{res:P2.S5.R06}~(d).
+Put $C_8=\max(C_0',C_1)\ge C_0'$ and $x_0=\max(x_a,x_b,x_c,x_d,x_e,x_f,x_g,e)$. Let $s,R,H_0,M,Y$ be as in the statement, $x\ge x_0$, and $N=Q_Sqd$. Since $x^{1/J}>1$ we have $1<Y\le x$.
+
+\emph{Step 1 (sizes of $q,d$).} By (iii), $(q,d)$ is admissible at $(\eps,Y)$ (condition (G1) of \cref{res:P2.S3.R08a}). By \cref{res:P2.S5.R06}~(d) ($x\ge x_g$, $J\le C_0'$): $q>4tr+1$, $d>4tr+1$ and $d\ge100$.
+
+\emph{Step 2 (the pair row at $Y$; the size of $N$).} The hypotheses of \cref{res:P2.S3.R10}~(c) hold: $x\ge x_d$, $1\le J\le C_0'$, $x^{1/J}\le Y\le x$, $n\le2x^{2+8\eps}$ (explicit ranks), $Q_S\le C_0'n$, $M\ge1$, and (iii). Hence (c1), (c2), (c3) of that proposition hold for $H_0$ at $Y$. By (c1), $\log N\le2Y^{\eps/5}\log^2Y\le2x^{\eps/5}\log^2x$, since $1<Y\le x$.
+
+\emph{Step 3 (level primes).} Apply \cref{res:P2.S4.R02}~(a) to the scale $s$, the ranks $R$, the integer $N$ and the prime $d$: $d$ is prime, $d\equiv7\ (16)$ gives $d\equiv3\ (4)$, $d\ge100$ (Step 1), $d\mid N$, and $\log N\le2x^{\eps/5}\log^2x\le3x^{\eps/5}\log^2x$. We obtain primes $g_0,g_1,p_{de},p'_{de},q_0$ with: $g_0\ne g_1$, $(kb)^8\le g_\imath\le2(kb)^8$; $g_\imath$ a norm from the ray of $1$ modulo $N$ in $\Kd$; $\mathrm{BB}(r,g_0)\cap\mathrm{BB}(r,g_1)=\emptyset$; $p_{de}\ne p'_{de}$, $q_0\notin\{p_{de},p'_{de}\}$, $p_{de}\equiv p'_{de}\equiv1\ (15N)$, $q_0\equiv1\ (N)$, $p_{de},p'_{de},q_0\le N^{C_1}\le N^{C_8}$ (as $N\ge1$); $p_{de},p'_{de}\notin\{g_0,g_1\}$. Since $\operatorname{lcm}(15,N)\mid15N$, $p_{de}\equiv p'_{de}\equiv1$ modulo $\operatorname{lcm}(15,N)$, modulo $15$ and modulo $N$. By \cref{res:P2.S4.R02}~(b1), $g_\imath\equiv1\ (N)$. So all five primes are $\equiv1\ (N)$, hence prime to $N$ and to $Q_S$.
+
+\emph{Step 4 (thick set).} Put $L_w=10\ceil{405\log x}+2\ceil{30/\eps}+22\ge2$. Since $x\ge e$, $\log x\ge1$, and $L_w<10(405\log x+1)+2(30/\eps+1)+22\le(4084+60/\eps)\log x$. Moreover $o\le C_0'\le\max(C_0',2)$ and $\tfrac12x^{2+8\eps}\le n\le2x^{2+8\eps}\le\max(C_0',2)\,x^{2+8\eps}$. By \cref{res:P2.S4.R05}~(a) ($x\ge x_e$) there is a finite $S_2\subset\N$ (the set denoted $\Thick$ in \cref{res:P2.S4.R05}; in this section $\Thick$ is the thick set $\{z\,a_0+v_0:\ z\in S_2\}$ of \cref{res:P2.S5.R05}~(d)) with $4L_wz<n_0$ for $z\in S_2$, without relation of length $L_w$, and with $\abs{S_2}\ge n_0e^{-C_T\sqrt{\log n_0\log L_w}}/L_w$, $\abs{S_2}\ge x^{-\eps}n$, $4L_w\abs{S_2}\le n_0$.
+
+\emph{Step 5 (a host with empty top set).} Let $\mathcal P=\{g_0,g_1,p_{de},p'_{de},q_0\}$ and
+\[
+\mathfrak d_0=(\mathcal P,g_0,g_1,p_{de},p'_{de},\cO_{\Kd},\emptyset,S_2,0,L_w,C_{T2}).
+\] It is a choice datum for $H_0$: (C1), (C2), (C3) by Step 3; (C4) as in the proof of \cref{res:P2.S5.R06}~(a); (C5), (C7) impose nothing; (C6) by Step 4. By (iv), Step 1 and \cref{res:P2.S5.R06}~(b) there is a host $D$ over $R$ with raw host $H_0$, split bound $\beta=\floor{Y^{\eps/5}}$ and choice datum $\mathfrak d_0$.
+
+\emph{Step 6 (top set).} The hypotheses of \cref{res:P2.S4.R08} hold for the raw host $H_0$ with its constant $C_8$ taken to be $C_0'$: $x\ge x_c$, $J\le C_0'$, $o\le C_0'$, $Q_S\le C_0'n$, and the pair row (c1) of \cref{res:P2.S3.R10} holds at $Y$ (Step 2), with $x^{1/J}\le Y\le x$. It gives $\Top\subseteq A$ with (b)(i) $\tfrac12\dOne n\le\abs\Top\le2\dOne n$, (b)(ii) the shares of conclusion (3), and (b)(iii) the bound of (G7) of \cref{res:P2.S5.R05a}; indeed the set of primes over which \cref{res:P2.S4.R08} sums (called $\mathcal P$ there, $\mathcal Q$ in (G7)), the number $L_2$, the Frobenius components, the canonical base points and the notion ``good with parameters $(L_2,\varkappa_\eps,\varrho_\eps;\dOne,\vartheta_\eps,x)$'' of \cref{res:P2.S4.R08} are those of (G7) (\cref{res:P2.S5.R03a}), and $p<\ceil{\Xfl}$ is equivalent to $p<\Xfl$ for an integer $p$. Let $H$ be the tuple $D$ with $\emptyset$ replaced by $\Top$ in the choice datum; since (C5) imposes no condition, $H$ is a host over $R$ with raw host $H_0$, split bound $\beta$, $v_0=0$, $\mathfrak c_K=\cO_{\Kd}$ and $C_{T2}(H)=C_{T2}$. This gives (1) and (3).
+
+\emph{Step 7 (real characters with $q$ or $d$ in the conductor).} By (ii), every prime divisor of $Q_S$ divides $2^{\pg+2}M$, hence $2M$, and $Q_S'\mid M$, where $Q_S'$ is the odd part of $Q_S$; in particular $Q_S'\le M\le C_0'$. By \cref{res:P2.S3.R10}~(b) and (iii), every real primitive character $\chi$ coming from $H_0$ with $q\mid\mathfrak f_\chi$ or $d\mid\mathfrak f_\chi$ satisfies $\mathfrak f_\chi\le\mathcal H_{Q_S'}(i_d)$ and $L(\rho,\chi)\ne0$ for $\re\rho>1-\tfrac1{400}$, $\abs{\im\rho}\le\mathcal H_M(i_d)$, where $i_d=1$ if $d\mid\mathfrak f_\chi$ and $i_d=0$ otherwise, and $\mathcal H_{M'}(i_d)=8M'e^ze^{i_dz'}$ with $z=Y^{\eps/5}$, $z'=z\log^2Y$. As $Q_S'\le M$, $\mathcal H_{Q_S'}(i_d)\le\mathcal H_M(i_d)$, so $\chi$ is zero-free to height $\mathcal H_{Q_S'}(i_d)$, which is $8Q_S'X_1X_2$ if $d\mid\mathfrak f_\chi$ and $8Q_S'X_1$ otherwise. This is (G1)(iii). In particular $L(\beta',\chi)\ne0$ for all real $\beta'>1-\tfrac1{400}$.
+
+\emph{Step 8 (verification of (G1) to (G7)).}
+(G1): take the given $Y$. (i) is (c1) of Step 2; (ii) is (c3), since $\mathcal H_1(0)=8X_1$ and $\mathcal H_1(1)=8X_1X_2$; (iii) is Step 7.
+(G2): Step 6 (b)(i) and Step 4, with $C_{T2}(H)=C_T$ and the value of $L_w$.
+(G3): $J\le C_0'\le C_8$, $o\le C_0'\le C_8$, $Q_S\le C_0'n\le C_8n$; since $x^{1/J}\le Y$, $x^{\eps_z/5}=(x^{1/J})^{\eps/5}\le Y^{\eps/5}$, so $\floor{x^{\eps_z/5}}\le\floor{Y^{\eps/5}}=\beta$; and $\mathfrak c_K=\cO_{\Kd}$.
+(G4): $\mathcal P$, the sizes of $g_\imath$, $g_\imath\equiv1\ (N)$, the disjointness, the congruences and bounds of $p_{de},p'_{de},q_0$ are in Step 3. The elements $\pi_\imath$ exist by \cref{res:P2.S4.R02}~(b2), since $g_\imath$ is a norm from the ray of $1$ modulo $N$ in $\Kd$. Every element of $\mathcal P$ is a prime $\equiv1\ (N)$, so by \cref{res:P2.S4.R02}~(b3) it splits completely in $E$ (it has exactly $[E:\Q]$ prime ideals above it) and is of class split in $\Kd$.
+(G5): by (c2) of Step 2, with $C_5=4$; and $\abs{\re\LdL\chid}\le\abs{\LdL\chid}\le4\log x\le x^\eps$ as $x\ge x_f$.
+(G6): the hypotheses of \cref{res:P2.S3.R11} with $B=C_0'$ hold: $x\ge x_b$, $Q_S'\le C_0'$ (Step 7), $\log N\le2x^{\eps/5}\log^2x$ (Step 2), and every real primitive character $\chi$ coming from $H_0$ with $q$ or $d$ dividing its conductor satisfies $L(\beta',\chi)\ne0$ for every real $\beta'>1-\tfrac1{400}$ (Step 7). Hence $\abs{\gch\chi(y)}\le y\,e^{-x^{\eps/8}}$ for every Dirichlet character $\chi$ of the host and every $y\ge\tfrac13\Xfl$, which is (G6) with $c_6=1$.
+(G7): Step 6 (b)(iii).
+Thus (2) holds, and $C_8\ge C_0'$, $c_6=1>0$, $C_b>0$.
+\end{proof}
+
+%=====================================================================
+\begin{definition}[The Sha sum $V_E(t)$, hypothesis (V) for a character, and the requirement of a character]\label{res:P2.S5.R07a}
+\Origin{F}
+\textbf{(a) The groups $\ShaOne Ei$.} Let $E$ be a number field, $\overline{E}$ an algebraic closure of $E$, and $G_E=\mathrm{Aut}_E(\overline{E})$ with the Krull topology. For a nonzero prime $v$ of $\cO_E$, a \emph{place of $\overline{E}$ over $v$} is a valuation ring $\mathcal O\subseteq\overline{E}$ with fraction field $\overline{E}$ whose maximal ideal $\mathfrak m_{\mathcal O}$ satisfies $\mathfrak m_{\mathcal O}\cap\cO_E=v$; its decomposition group is $D(\mathcal O)=\{\sigma\in G_E:\sigma\mathcal O=\mathcal O\}$ and its inertia group $I(\mathcal O)=\{\sigma\in D(\mathcal O):\ \sigma y-y\in\mathfrak m_{\mathcal O}\ \text{for all}\ y\in\mathcal O\}$. Let $\ell$ be a prime and $S_\ell$ the set of primes of $\cO_E$ containing $\ell$. Let $N_\ell\subseteq G_E$ be the closure of the normal subgroup generated by the groups $I(\mathcal O)$, $\mathcal O$ a place over some $v\notin S_\ell$, and $G_{E,\ell}=G_E/N_\ell$ with the quotient topology. A \emph{local datum at $\ell$} is a family $(\mathcal O_v)_{v\in S_\ell}$ of places $\mathcal O_v$ of $\overline{E}$ over $v$, together with the homomorphism $\chi_\ell:G_{E,\ell}\to\Zl^\times$ whose composite with $G_E\to G_{E,\ell}$ is the $\ell$-adic cyclotomic character of $G_E$ (it is unique, as $G_E\to G_{E,\ell}$ is onto). For $i\in\Z$ let $\Ql/\Zl(-i)$ be the discrete $\Zl$-module $\Ql/\Zl$ on which $g\in G_{E,\ell}$ acts by multiplication by $\chi_\ell(g)^{-i}$. For a topological group $\Gamma$ acting $\Zl$-linearly on a discrete module $\mathsf M$, $H^1(\Gamma,\mathsf M)$ is the $\Zl$-module of continuous maps $\varkappa:\Gamma\to\mathsf M$ with $\varkappa(gg')=\varkappa(g)+g\varkappa(g')$ modulo the maps $g\mapsto g\mu-\mu$ ($\mu\in\mathsf M$). Put
+\[
+\ShaOne Ei=\bigcap_{v\in S_\ell}\ker\Bigl(H^1\bigl(G_{E,\ell},\Ql/\Zl(-i)\bigr)\longrightarrow H^1\bigl(D(\mathcal O_v),\Ql/\Zl(-i)\bigr)\Bigr),
+\]
+the maps being restriction along $D(\mathcal O_v)\subseteq G_E\to G_{E,\ell}$ ($D(\mathcal O_v)$ with the subspace topology). It is a $\Zl$-module, and $\len_{\Zl}\ShaOne Ei\in\N\cup\{\infty\}$. Its dependence on $\overline{E}$ and on the local datum is not shown in the notation.
+
+\textbf{(b) The bound $\VE t\le B$.} Let $t\in\N$ and $B\in\R$. We say that $\VE t\le B$ holds if for every algebraic closure $\overline{E}$ of $E$ and every choice of a local datum at each prime $\ell$: (i) $\len_{\Zl}\ShaOne Ei<\infty$ for every prime $\ell$ and every integer $i$ with $0<i<t$; (ii) $\sum_{\ell\in\Pi}\log\ell\sum_{1\le i<t}\len_{\Zl}\ShaOne Ei\le B$ for every finite set $\Pi$ of primes. Equivalently, all these lengths are finite and the series of non-negative terms $\VE t=\sum_\ell\log\ell\sum_{0<i<t}\len_{\Zl}\ShaOne Ei$ is $\le B$, for all choices. \emph{Monotonicity:} if $\VE t\le B$, $t'\le t$ and $B\le B'$, then $\VE{t'}\le B'$, because the range $0<i<t'$ is contained in $0<i<t$ and all terms are non-negative.
+
+\textbf{(c) Page functions.} For $\eps>0$, a \emph{page function} is a map $\nu:\R\to\N$ such that $x^{2+8\eps}\le2^{\nu(x)}\le2x^{2+8\eps}$ for every $x\ge1$ (the page condition of \cref{res:P2.S1.R11a}~(6)). Host fields for $(\psi,\nu,q,d)$ are those of \cref{res:P2.S1.R11a}~(3).
+
+\textbf{(d) Hypothesis $(\mathrm V_{\psi,C})$.} Let $\psi$ be a primitive Dirichlet character and $C\in\R$. $(\mathrm V_{\psi,C})$ is the statement: for every $\eps\in(0,\tfrac1{52})$ and every page function $\nu$ for $\eps$ there are $J\ge1$ and $X_0\ge2$ such that for every $X\ge X_0$ and every pair $(q,d)$ admissible at $(\eps,X^{1/J})$ (\cref{res:P2.S3.R01}) there is a real $Y$ with $X^{1/J}\le Y$ and $Y^2\le X$ such that for every $x\in[Y,Y^2]$ and every number field $E$ that is a host field for $(\psi,\nu(x),q,d)$:
+\[
+\VE{\floor{x^{C}}}\le\exp\bigl(\tfrac12x^{\eps}\bigr).
+\]
+(Requiring $X_0\ge2$ does not change the statement, as $X_0$ may be enlarged; it ensures $X^{1/J}>1$.) Theorem V (\cref{res:P12.S10.R02}) is $(\mathrm V_{\psi,401})$ for every primitive $\psi$.
+
+\textbf{(e) The requirement of $\psi$.} For a primitive Dirichlet character $\psi$, a scale $s=(x,\eps,J)$ with $b=e^{x^\eps}$, ranks $R=(\varphi;k,m,t)$ and a host $H$ over $R$ with field $E$, raw host $H_0$ and top set $\Top$, the requirement $\mathcal G_\psi(s,R,H)$ is the conjunction of: (E1) the host conditions (H) with constant $4$ (\cref{res:P1.S5.R13}) at $(x,\eps)$ for the cyclic level $\Lev$ (\cref{res:P1.S2.R02}), the raw host $H_0$ and the top set $\Top$; (E2) $\VE t\le\sqrt b=\exp(\tfrac12x^\eps)$. As a host requirement (\cref{res:P2.S5.R05b}) it does not depend on the constant $C$ or on $q_0$.
+\end{definition}
+{\raggedright\Lean{UpperTheory.Top.VVle, UpperTheory.Top.VVle.mono, UpperTheory.Top.VAt, UpperTheory.Top.GChi, UpperTheory.Top.FReq, UpperTheory.Top.FReq.req, Formalism.GaloisCohomology.QZ, Formalism.GaloisCohomology.scalRep, ReciprocityTheory.Gal.NS, ReciprocityTheory.Gal.toGS, ReciprocityTheory.Gal.locHom, ReciprocityTheory.Gal.Dec, ReciprocityTheory.Gal.Ine, ReciprocityTheory.Gal.cycZ, ReciprocityTheory.Gal.Z1, ReciprocityTheory.Gal.H1, ReciprocityTheory.Gal.resH1, Formalism.GaloisCohomology.ldata\_nonempty}}
+
+\begin{remark}[Local data exist]\label{rem:P2.S5.R07a.loc}
+Local data exist at every prime $\ell$, so the conditions of (b) are not vacuous: every nonzero prime $v$ of $\cO_E$ has a place of $\overline{E}$ over it (Chevalley's extension theorem for valuation rings; Atiyah and Macdonald, \emph{Introduction to Commutative Algebra}, Ch.~5), and the cyclotomic character of $G_E$ is continuous and trivial on every inertia group $I(\mathcal O)$ at a prime $v\notin S_\ell$ (each field $E(\mu_{\ell^a})$ is unramified at the primes not above $\ell$, because $\Q(\mu_{\ell^a})/\Q$ is unramified outside $\ell$; Neukirch, \emph{Algebraic Number Theory}, Ch.~I, \S10); its kernel is a closed normal subgroup, hence contains $N_\ell$, and the factorisation $\chi_\ell$ exists. Nothing in this section uses the existence.
+\end{remark}
+
+%=====================================================================
+\begin{lemma}[Windows]\label{res:P2.S5.R08}
+\Origin{F}
+\textup{(a)} For every $\eps>0$ there is a page function for $\eps$.
+
+\textup{(b)} Let $\psi$ be a primitive Dirichlet character of conductor $\cond$, let $0<\eps<\tfrac1{52}$ and let $c\ge1$ be real. Assume $(\mathrm V_{\psi,401})$. Then there is a real $J\ge1$ such that the set $W_\psi(\eps,J,c)$ of all real $x$ for which there are a real $Y$ and $q,d,\nu\in\N$ with
+\begin{itemize}[leftmargin=2.6em]
+\item[(W1)] $x^{1/J}\le Y\le x$;
+\item[(W2)] $(q,d)$ is good for $\cond$ at $(\eps,Y)$ on $[Y,x]$ (\cref{res:P2.S3.R08a});
+\item[(W3)] $x^{2+8\eps}\le c\,2^{\nu}\le2x^{2+8\eps}$;
+\item[(W4)] $\VE{\floor{x^{400}}}\le\exp(\tfrac12x^{\eps})$ for every number field $E$ that is a host field for $(\psi,\nu,q,d)$,
+\end{itemize}
+has $\tfrac32$-windows: for every real $y$ there is a real $Z\ge\max(y,1)$ with $[Z,Z^{3/2}]\subseteq W_\psi(\eps,J,c)$. One may take for $J$ the number given by $(\mathrm V_{\psi,401})$ for $\eps$ and the page function of \textup{(a)}.
+\end{lemma}
+{\raggedright\Lean{UpperTheory.Top.winPairs, UpperTheory.Top.WinDatum, UpperTheory.Top.exists\_pageN, UpperTheory.Top.PairGood.mono}}
+\begin{proof}
+(a) For $x\ge1$ we have $x^{2+8\eps}\ge1$; let $e'\ge0$ be the largest integer with $2^{e'}\le x^{2+8\eps}$ and put $\nu_0(x)=e'+1$, so that $x^{2+8\eps}<2^{\nu_0(x)}=2\cdot2^{e'}\le2x^{2+8\eps}$. For $x<1$ put $\nu_0(x)=0$.
+
+(b) Let $\nu_0$ be the page function of (a). $(\mathrm V_{\psi,401})$ for $\eps$ and $\nu_0$ gives $J\ge1$ and $X_0\ge2$. \Cref{res:P2.S3.R09} with $M=\cond$ and $A=J$ gives $Y_1$ such that for every $Y\ge Y_1$ some pair is good for $\cond$ at $(\eps,Y)$ on $[Y,Y^J]$ (in the form stated in \cref{res:P2.S3.R08a}). Put $\kappa=c^{1/(2+8\eps)}$; then $\kappa\ge1$ and $\kappa^{2+8\eps}=c$.
+
+Let $y\in\R$. Put $M_*=\max(1,y,Y_1,\kappa^3,\kappa^{400})$ and $X=\max(X_0,M_*^J)$. Then $X\ge X_0\ge2$ (so $X^{1/J}>1$ and $(X^{1/J})^J=X$), and $X^{1/J}\ge(M_*^J)^{1/J}=M_*$, so $X^{1/J}\ge Y_1$; hence there is a pair $(q,d)$ good for $\cond$ at $(\eps,X^{1/J})$ on $[X^{1/J},X]$. Its condition (G1) says that $(q,d)$ is admissible at $(\eps,X^{1/J})$, so $(\mathrm V_{\psi,401})$ gives a real $Y_*$ with $X^{1/J}\le Y_*$, $Y_*^2\le X$ and
+\begin{equation}\label{eq:P2S5R08V}
+\VE{\floor{x'^{401}}}\le\exp(\tfrac12x'^{\eps})
+\end{equation}
+for all $x'\in[Y_*,Y_*^2]$ and all host fields $E$ for $(\psi,\nu_0(x'),q,d)$.
+In particular $Y_*\ge M_*\ge1$ and $\kappa^3\le Y_*$, $\kappa^{400}\le Y_*$. Put $Z=\kappa Y_*$; then $Z\ge Y_*\ge M_*\ge\max(y,1)$. Moreover $(\kappa Y_*)^{3/2}\le Y_*^2$, because $(\kappa Y_*)^3=\kappa^3Y_*^3\le Y_*^4$.
+
+Let $x\in[Z,Z^{3/2}]$ and $x'=x/\kappa$. Then $Y_*\le x'\le x\le Z^{3/2}\le Y_*^2\le X$; in particular $x'\ge1$ and $x'\in[Y_*,Y_*^2]$. Take $Y=X^{1/J}$, the pair $(q,d)$ and $\nu=\nu_0(x')$.
+(W1): $x^{1/J}\le X^{1/J}=Y$ since $x\le X$, and $Y\le Y_*\le x$.
+(W2): $(q,d)$ is good on $[Y,X]$ and $x\le X$, hence good on $[Y,x]$ (\cref{res:P2.S3.R08a}, since $[Y,x]\subseteq[Y,X]$).
+(W3): $x^{2+8\eps}=\kappa^{2+8\eps}x'^{2+8\eps}=c\,x'^{2+8\eps}$, and the page condition at $x'\ge1$ gives $c\,x'^{2+8\eps}\le c\,2^{\nu}\le2c\,x'^{2+8\eps}=2x^{2+8\eps}$.
+(W4): let $E$ be a host field for $(\psi,\nu,q,d)$. By \eqref{eq:P2S5R08V}, $\VE{\floor{x'^{401}}}\le\exp(\frac12x'^\eps)$. Now $x^{400}=\kappa^{400}x'^{400}\le x'\cdot x'^{400}=x'^{401}$ as $\kappa^{400}\le Y_*\le x'$, so $\floor{x^{400}}\le\floor{x'^{401}}$; and $\exp(\frac12x'^\eps)\le\exp(\frac12x^\eps)$ as $x'\le x$. Monotonicity (\cref{res:P2.S5.R07a}~(b)) gives $\VE{\floor{x^{400}}}\le\exp(\tfrac12x^\eps)$.
+Hence $x\in W_\psi(\eps,J,c)$, and $[Z,Z^{3/2}]\subseteq W_\psi(\eps,J,c)$.
+\end{proof}
+
+%=====================================================================
+\begin{theorem}[Theorem C: hosts exist on windows of ratio $3/2$ (given Theorem V)]\label{res:P2.S5.R09}
+\Origin{F}
+Let $\psi$ be a primitive Dirichlet character of conductor $\cond$ and order $\ord$, with cyclic level $\Lev$, and assume $(\mathrm V_{\psi,401})$ (\cref{res:P2.S5.R07a}~(d)). Then hosts for the requirement $\mathcal G_\psi$ (\cref{res:P2.S5.R07a}~(e)) exist on $\tfrac32$-windows (\cref{res:P2.S5.R05b}~(c)). Explicitly: for every $\eps\in(0,\tfrac1{52})$ there are reals $C_{T2}$, $C_8\ge1$, $C_5>0$, $c_6>0$, $C_b>0$, $x_0$, a real $J\ge1$ and a set $W\subseteq\R$ having $\tfrac32$-windows such that for every scale $s=(x,\eps,J)$ with $x\in W$ and $x\ge x_0$ there are ranks $R=(\varphi;k,m,t)$ explicit at $s$, a host $H$ over $R$ with field $E$, raw host $H_0$, top set $\Top$ and $C_{T2}(H)=C_{T2}$, and $q_0\in\N$, such that:
+\begin{itemize}[leftmargin=2.2em]
+\item[(1)] $H$ is good at $s$ with constants $(C_8,C_5,c_6,C_b)$ and extra prime $q_0$ (\cref{res:P2.S5.R05a});
+\item[(2)] the host conditions (H) with constant $4$ (\cref{res:P1.S5.R13}) hold at $(x,\eps)$ for $\Lev$, $H_0$ and $\Top$, that is: $[A:\Azero]=\ord$; every $\xi\in\Lev$ equals $\chi_\theta$ for a character $\theta$ of $G$ trivial on $\tau_1(\Azero)$ with $\theta(\iota_d)=1$; the character $\chi_\theta$ of $\theta:g\mapsto g_1$ does not belong to $\Lev$; for every $\gamma\in A$, $\bigl|\abs{\Top\cap(\gamma+\Azero)}-\lambda(\gamma)\abs\Top\bigr|\le x^{-1+\eps}\abs\Top$, with $\lambda=\tfrac4{3\ord+1}$ on $\Azero$ and $\tfrac3{3\ord+1}$ off $\Azero$; and for every character $\theta$ of $G$ trivial on $\tau_1(\Azero)$ such that $\theta(\iota_d)=-1$, or $\theta(\iota_d)=1$ and $\chi_\theta\notin\Lev$: $\abs{\gch{\chi_\theta}(x)}\le x^{1/2+\eps}$ and $\abs{\LdL{\chi_\theta}}\le4\log x$;
+\item[(3)] $\VE t\le\sqrt b=\exp(\tfrac12x^\eps)$ (\cref{res:P2.S5.R07a}~(b)).
+\end{itemize}
+\end{theorem}
+{\raggedright\Lean{UpperTheory.Top.supplyChi, UpperTheory.Top.supplyOfAdm, UpperTheory.T3.supplyOfAdmOf}}
+\begin{proof}
+Fix $\eps\in(0,\tfrac1{52})$.
+
+\emph{Step 1 (choices independent of $x$).} Let $\cpsi\ge1$ and $\ezero$ be the integers of \cref{res:P2.S1.R12}. By \cref{res:P2.S5.R08}~(b) with $c=\cpsi$ there is $J\ge1$ such that $W:=W_\psi(\eps,J,\cpsi)$ has $\tfrac32$-windows; so $(J,W)$ is a scale set of ratio $\tfrac32$. Put $C_0'=J+\ord+8\cond\ge1$. Let $C_{T2},C_8,c_6,C_b$ and $x_0^{\mathrm{R07}}$ be the constants and the threshold of \cref{res:P2.S5.R07} for $(\eps,C_0')$; thus $C_8\ge C_0'\ge1$, $c_6>0$, $C_b>0$. Put $C_5=4$, $K_\psi=5+4\cond$, $A_\psi=K_\psi^{5/\eps}$ and
+\[
+x_0=\max\bigl(x_0^{\mathrm{R07}},\ 16,\ 2^{100},\ A_\psi^{J},\ \cpsi2^{\ezero}+1\bigr).
+\]
+
+\emph{Step 2 (the pair).} Let $s=(x,\eps,J)$ be a scale with $x\in W$, $x\ge x_0$, and let $(Y,q,d,\nu)$ satisfy (W1) to (W4) of \cref{res:P2.S5.R08}. Put $z=Y^{\eps/5}$ and $\beta=\floor z$.
+(a) $Y\ge x^{1/J}\ge(A_\psi^J)^{1/J}=A_\psi$, hence $z\ge A_\psi^{\eps/5}=K_\psi=5+4\cond$.
+(b) By (W2), $(q,d)$ is admissible at $(\eps,Y)$ and $\gcd(\cond,qd)=1$. By \cref{res:P2.S3.R02}~(a): $q,d$ are primes, $q\equiv3\ (8)$, $d\equiv7\ (16)$, $(\tfrac{-d}q)=1$, $(\tfrac{-d}p)=1$ for every odd prime $p\le z$, and $q\ne3$ since $z\ge4$.
+(c) $\nu\ge\ezero$: otherwise $\cpsi2^\nu\le\cpsi2^{\ezero}<x_0\le x\le x^{2+8\eps}\le\cpsi2^\nu$ by (W3), a contradiction.
+(d) $4\cond\le K_\psi\le z$ and $4\cond\in\N$, so $\beta\ge4\cond$; and $(\tfrac{-d}p)=1$ for every odd prime $p\le\beta$, as $\beta\le z$.
+
+\emph{Step 3 (the field).} By (b), (c), (d), \cref{res:P2.S1.R12} applies to $(\nu,q,d)$ with $y_0=\beta$. It gives a frame $\varphi=(\nu,A,h,a_0)$ and a raw host $H_0$ on $\varphi$ with primes $q,d$, field $E$ and $N=Q_Sqd$, such that: (i) $n=\abs A=\cpsi2^\nu$ and $[A:\Azero]=\ord$; (ii) $Q_S\mid\operatorname{lcm}(2^{\nu+2},\cond)$, $Q_S\le4\cond\,n$; (iii) $H_0$ satisfies $(\mathrm F_\beta)$: (F1) to (F5) and (F8) are \cref{res:P2.S1.R12}~(i) to (iii), (F6) and (F7) are (b) and (d); (iv) $\cond\mid Q_S$ and $E$ is a host field for $(\psi,\nu,q,d)$; (v) the kept and exceptional clauses of \cref{res:P2.S1.R12}~(v); (vi) the twist form of \cref{res:P2.S1.R12}~(vi).
+
+\emph{Step 4 (the ranks).} By (W3) and (i), $x^{2+8\eps}\le n\le2x^{2+8\eps}$. As $x\ge16$, \cref{res:P2.S5.R06}~(c) gives ranks $R=(\varphi;k,m,t)$ explicit at $s$.
+
+\emph{Step 5 (the good host).} The hypotheses of \cref{res:P2.S5.R07} for $(\eps,C_0')$, $s$, $R$, $H_0$, $M=\cond$ and $Y$ hold: $x\ge x_0^{\mathrm{R07}}$; $J\le C_0'$; $o=\ord\le C_0'$; $Q_S\le4\cond n\le C_0'n$; $1\le\cond\le C_0'$; $Q_S\mid\operatorname{lcm}(2^{\nu+2},\cond)$ with $\nu$ the exponent of $\varphi$; $x^{1/J}\le Y\le x$ by (W1); (W2); and $(\mathrm F_\beta)$ with $\beta=\floor{Y^{\eps/5}}$ by Step 3 (iii). Hence there are a host $H$ over $R$ with raw host $H_0$ and $q_0\in\N$ with $C_{T2}(H)=C_{T2}$, $H$ good at $s$ with constants $(C_8,4,c_6,C_b)=(C_8,C_5,c_6,C_b)$ and extra prime $q_0$, and the shares of \cref{res:P2.S5.R07}~(3). This is (1).
+
+\emph{Step 6 (the host conditions).} The raw host $H_0$ satisfies the derived facts (D1) and (D2) by \cref{res:P2.S1.R05}~(a) and \cref{res:P2.S1.R06}~(i), and under the dictionary of \cref{res:P1.S5.R09}~(e) the characters $\xi_\varphi$ of \cref{res:P1.S5.R12} correspond to the characters $\chi_\theta$ of \cref{res:P2.S1.R11}. $[A:\Azero]=\ord$ is Step 3 (i). The kept clause is the first sentence of \cref{res:P2.S1.R12}~(v) (since every $\xi\in\Lev$ is primitive, this gives $\xi=\chi_\theta$). For $\theta:g\mapsto g_1$, (F1) gives $\theta(\mathrm{art}(v\bmod N))=(\tfrac vq)$ for all integers $v$ prime to $N$, so $\chi_\theta(v)=(\tfrac vq)$ for such $v$; by the second sentence of \cref{res:P2.S1.R12}~(v), $\chi_\theta\notin\Lev$. The shares are \cref{res:P2.S5.R07}~(3). For the bounded characters apply \cref{res:P2.S3.R10}~(a) with $\eps$, $x\ge1$ and $Y$ ($1<Y\le x$, as $Y\ge A_\psi>1$): (T) is Step 3 (vi); (D) holds since $\cond\mid Q_S$ (Step 3 (iv)) and every prime $\ell\mid Q_S$ divides $\operatorname{lcm}(2^{\nu+2},\cond)$, hence $2^{\nu+2}\cond$, hence $2$ or $\cond$, hence $2\cond$; (P) is (W2). It gives $\abs{\gch{\chi_\theta}(x)}\le x^{1/2+\eps}$ and $\abs{\LdL{\chi_\theta}}\le4\log x$ for every $\theta$ bounded with respect to $\Lev$, which are the characters listed in (2). This is (2), that is (E1) of \cref{res:P2.S5.R07a}~(e).
+
+\emph{Step 7 (the Sha bound).} $E$ is a host field for $(\psi,\nu,q,d)$ (Step 3 (iv)), so (W4) gives $\VE{\floor{x^{400}}}\le\exp(\frac12x^\eps)=\sqrt b$. Since $x\ge2^{100}$, \cref{res:P2.S4.R01c}~(b) gives $t\le x^{400}$, hence $t\le\floor{x^{400}}$ as $t\in\N$. Monotonicity (\cref{res:P2.S5.R07a}~(b)) gives $\VE t\le\sqrt b$, which is (3) and (E2).
+
+Thus for every scale $s$ belonging to the scale set $(J,W)$ with $x\ge x_0$ we have found $R$ explicit at $s$, $H$ with $C_{T2}(H)=C_{T2}$ and $q_0$ such that $H$ is good at $s$ with constants $(C_8,C_5,c_6,C_b)$ and $\mathcal G_\psi(C_5,s,R,H,q_0)$ holds. The constants satisfy $C_8\ge1$, $C_5=4>0$, $c_6>0$, $C_b>0$, and they and $(J,W)$ were chosen after $\eps$ and before $x$.
+\end{proof}
+
+\begin{remark}[What the construction gives beyond the statement]\label{rem:P2.S5.R09.more}
+The proof gives more than \cref{res:P2.S5.R09} states; these facts are not part of the formalized statement of Theorem C. With the choices of Step 1 ($J$ given by $(\mathrm V_{\psi,401})$ for $\eps$ and a page function; $W=W_\psi(\eps,J,\cpsi)$; $C_0'=J+\ord+8\cond$; $C_{T2}$ absolute, $c_6=1$, $C_8=\max(C_0',C_1)\ge J+\ord+8\cond$, $C_b=C_b(\eps,C_0')$ by \cref{res:P2.S5.R07}; $C_5=4$; $x_0$ as displayed), the hosts produced at $x\in W$, $x\ge x_0$, with witnesses $(Y,q,d,\nu)$, satisfy: $\pg\ge\ezero$ and $n=\abs A=\cpsi2^\nu\in[x^{2+8\eps},2x^{2+8\eps}]$ (Steps 2, 3); $H_0$ is the raw host of \cref{res:P2.S1.R12} for $(\psi,\nu,q,d)$ with split bound $\beta=\floor{Y^{\eps/5}}\ge4\cond$; $\gcd(\cond,qd)=1$; $Q_S\mid\operatorname{lcm}(2^{\nu+2},\cond)$ and $Q_S\le4\cond n$; $E$ is a host field for $(\psi,\nu,q,d)$; $v_0=0$, so the thick set lies in $\Azero$ (\cref{res:P2.S5.R07}); $t\le x^{400}$; and the stronger bound $\VE{\floor{x^{400}}}\le\sqrt b$ holds (Step 7). A later Part that needs any of these must use a strengthened statement of Theorem C, which this proof provides.
+\end{remark}

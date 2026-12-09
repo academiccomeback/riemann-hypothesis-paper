@@ -1,0 +1,415 @@
+% P9_S8_g.tex -- Part IX, section 8 (chunk 7 of 8): units P9.S8.R17, P9.S8.R17a, P9.S8.R22, in file order.
+\begingroup\sloppy\setlength{\emergencystretch}{5em}%
+
+\paragraph{Conventions of \cref{res:P9.S8.R17}--\cref{res:P9.S8.R22}.}
+Throughout this chunk, we work in the family framework of \cref{res:P3.S4.R09,res:P3.S4.R09a,res:P3.S4.R10}: $\cls_{\Fam}$ denotes the admissible family class (\cref{res:P3.S4.R09,res:P3.S4.R09a,res:P3.S4.R12,res:P3.S4.R13,res:P3.S4.R21}), and a property holds \emph{closedly on $\cls_{\Fam}$} if there exists $\eps_1\in(0,\tfrac{1}{52})$ such that for every $\eps\in(0,\eps_1]$ there exists a threshold $\mathbf{K}$ (\cref{res:P3.S4.R07}) making the property hold for every $\Fam\in\cls_{\Fam}$ of parameter $\eps$ that is $\mathbf{K}$-large at $C_H\in\R$ (at all sufficiently large scales $x\ge x_0$ with $x>\xF$, and at all admissible compatibility-tied points $P$ of $\Fam$ at scale $x$, \cref{res:P3.S4.R08a}). At a point $P$ at scale $x>\xF$, the host datum is $(E,q,d,A,\Azero,\Top,\Thick,Q_S,g_0,g_1,p_{de},p'_{de},q_0,B_{\mathrm{spl}},\mathfrak{c}_K)$ (\cref{res:P3.S4.R02}), the ranks are $(k,m,t)$ with $f=2n=2\abs{A}$, $r=k+m-1$, $n_V=r+t$, with Harish-Chandra parameters and size data (\cref{res:P3.S4.R01,res:P3.S4.R03,res:P3.S4.R05}), parameter record and block-length record constants (\cref{res:P3.S4.R04a,res:P3.S4.R04b}) including $S_c,\eta_{\mathrm{sz}}>0$, $h_0=\eta_{\mathrm{sz}}/m\in\Z$, $T_O$, $P_*=C_P(fr\Lx)^{e_P}$, and $D_p=f\binom{r}{2}$. At a lift index $j\in\{1,\dots,m\}$ (with $1\le j<m$ on the cover side), the indefinite space $\Wj{j}$ has signature $(p_j,q_j)=(k+j-1,m-j)$ ($p_j+q_j=r$), the flag variety of the unitary PEL datum has dimension $d_{\mathrm{Fl}}=f\binom{r}{2}=D_p$, and we set
+\begin{gather*}
+  z_0 := fr\Lx, \qquad \err := f m b \Lx \log\log x, \\
+  T := \ceil[\big]{P_*^2 d_{\mathrm{Fl}}^2 k / m}, \qquad T_1 := T + d_{\mathrm{Fl}} + 1.
+\end{gather*}
+We write $\Phi_H$ (of cardinality $f$) for the distinguished set of CM embeddings $E\hookrightarrow\C$ matching $\Pl$ (inducing $e_{\tau,j}$ at $\tau\in\Phi_H$ via $\Phi_H\simeq\Pl$), $\kappa_j=(\kappa_{j,\tau,\ell})_{\tau\in\Phi_H,\,0\le \ell<r}$ for the integral weight of the $j$-th lift (\cref{res:P7.S1.R01}), $\Pi_\kappa:=\sum_{\tau\in\Phi_H}\sum_{\ell=0}^{r-1}\abs{\kappa_{j,\tau,\ell}}$, and $a_\tau:=\kappa_{j,\tau,k-2}$ for the anchor entry at $\tau\in\Phi_H$ (the $(k-2)$-nd coordinate in $0$-based indexing; $0$ if $k-2\ge r$). We write $\mathrm{cov}_j:=\sum_{\rho\in\Pl}(p_j-q_j)e_{\rho,j}\log\Om$ for the covolume main term of the $j$-th row (\cref{res:P3.S4.R15}, where $\log\Om=\gamma+\log(2\pi/\rd_E)-\re\LdL{\chid}$ and $\rd_E=\abs{\operatorname{disc}(E)}^{1/[E:\Q]}$ is the root discriminant). Define the Hodge shift $\eta_{\mathrm{Hodge}}\in(\Z^r)^{\Phi_H}$ (\cref{res:P9.S8.R01,res:P9.S8.R08}) by $(\eta_{\mathrm{Hodge}})_{\tau,\ell}:=0$ for $0\le\ell<p_j$ and $(\eta_{\mathrm{Hodge}})_{\tau,\ell}:=-1$ for $p_j\le\ell<r$, and define the canonical tangent weight $\kappa_{\mathrm{tan}}\in(\Z^r)^{\Phi_H}$ (\cref{res:P9.S8.R08.L3}) by
+\[
+  (\kappa_{\mathrm{tan}})_{\tau,\ell} :=
+  \begin{cases}
+    q_j + 2(\ell+1) - p_j - 1 & \text{if } 0\le \ell < p_j,\\
+    -p_j + 2(\ell - p_j + 1) - q_j - 1 & \text{if } p_j \le \ell < r.
+  \end{cases}
+\]
+For any integral weight $u=(u_\tau)_{\tau\in\Phi_H}\in(\Z^r)^{\Phi_H}$, put $u':=u-3r\,\eta_{\mathrm{Hodge}}$ (so $u'_{\tau,\ell}=u_{\tau,\ell}$ for $\ell<p_j$ and $u'_{\tau,\ell}=u_{\tau,\ell}+3r$ for $\ell\ge p_j$), $\operatorname{vd}(u):=\prod_{\tau\in\Phi_H}\prod_{0\le\ell_1<\ell_2<r}(u_{\tau,\ell_1}-u_{\tau,\ell_2})$, and
+\begin{gather*}
+  \rho_B(u):=1-\frac{\operatorname{vd}(u')}{\operatorname{vd}(u)} \quad\text{(read as }1\text{ if }\operatorname{vd}(u)=0\text{)}, \\
+  \zeta(u):=7\Bigl(\frac{d_{\mathrm{Fl}}^2}{T}+d_{\mathrm{Fl}}\rho_B(u)\Bigr),
+\end{gather*}
+and let $c_0=c_0(j)\in 8\Z_{\ge0}$ be the minimal non-negative multiple of $8$ satisfying $c_0\ge\max\bigl(r+\binom{fp_j q_j+1}{2}+2,\,8fr+4\bigr)$. For $w\colon\Phi_H\to\Z$, write $\widetilde{w}\in(\Z^r)^{\Phi_H}$ for the parallel weight twist with $\widetilde{w}_{\tau,\ell}:=w_\tau$ for all $0\le\ell<r$; writing $u_{\mathrm{wt}}:=\kappa_j-\widetilde{a}$ for the anchored weight, we set $u_M:=u_{\mathrm{wt}}-c_0\,\eta_{\mathrm{Hodge}}$ (so $u_{M,\tau,\ell}=u_{\mathrm{wt},\tau,\ell}$ for $\ell<p_j$ and $u_{M,\tau,\ell}=u_{\mathrm{wt},\tau,\ell}+c_0$ for $\ell\ge p_j$). Taking integer floor division by $T_1\ge 1$ on consecutive differences gives the unique quotient weight $u_1$ and remainder weight $r_{\mathrm{rem}}$ in $(\Z^r)^{\Phi_H}$ with $(u_1)_{\tau,k-2}=(r_{\mathrm{rem}})_{\tau,k-2}=0$ and, for every $0\le\ell<r-1$,
+\begin{multline*}
+  u_{1,\tau,\ell}-u_{1,\tau,\ell+1}
+  = \floor[\Bigg]{\frac{(u_M-\kappa_{\mathrm{tan}})_{\tau,\ell}-(u_M-\kappa_{\mathrm{tan}})_{\tau,\ell+1}}{T_1}} \\
+  = \floor[\Bigg]{\frac{u_{\mathrm{wt},\tau,\ell}-u_{\mathrm{wt},\tau,\ell+1}+\delta_{\ell+1,p_j}(-c_0-2r+2)+(1-\delta_{\ell+1,p_j})\cdot 2}{T_1}},
+\end{multline*}
+\begin{multline*}
+  r_{\mathrm{rem},\tau,\ell}-r_{\mathrm{rem},\tau,\ell+1}
+  := (u_M-\kappa_{\mathrm{tan}})_{\tau,\ell}-(u_M-\kappa_{\mathrm{tan}})_{\tau,\ell+1} \\
+  - T_1\bigl(u_{1,\tau,\ell}-u_{1,\tau,\ell+1}\bigr),
+\end{multline*}
+and we define $u_2:=u_1+r_{\mathrm{rem}}$ and the run weights $u_{\mathrm{wt}}^{\mathrm{run}}(s):=\kappa_{\mathrm{tan}}+u_2+(d_{\mathrm{Fl}}+s)u_1$ for $s\in\N$.
+
+On a deep cover $Y$ of $\mathrm{Sh}_j$ (\cref{res:P9.S8.R01}) with coefficient field $F_Y$, component set $\operatorname{Comp}(Y)$, level $M_Y$, and field size $\mathrm{sz}(F_Y):=\log[F_Y:\Q]+\log\rd_{F_Y}$, each Borel weight pair $(\lambda,\mathsf{n})\in(\Z^r)^{\Phi_H}\times\Z$ determines the lifted weight $\mathrm{wt}(\lambda,\mathsf{n})$ of central weight $2\mathsf{n}$ (\cref{res:P9.S8.R01}); we write $S_{(\lambda,\mathsf{n})}(Y)$ (shortening $S_\lambda(Y):=S_{(\lambda,0)}(Y)$, and writing $S_{\kappa_j-c_0\eta_{\mathrm{Hodge}}}(Y)$ for the space of Borel weight $\mathrm{wt}(\lambda_0(\kappa_j)-c_0\eta_{\mathrm{Hodge}},\,\floor{n_V/2})$ as in \cref{res:P9.S8.R08}) and $S_w(Z)$, $L(Z,w)\subset S_w(Z)$ for the cusp-form space and algebraic-integral $\cO_{F_Y}$-lattice on $Z\in\operatorname{Comp}(Y)$, $\norm{\cdot}_{Z,\sigma}$ and $\norm{\cdot}_{Y,\sigma}$ for the component-wise and global Petersson norms at $\sigma\colon F_Y\hookrightarrow\C$, $B_Y\subset S_{\kappa_j}(Y)$ for the type-level eigenlattice over $\cO_{F_Y}$, and $\widehat{\deg}\,S_G(Y)$ and $\mu(S_G(Y))$ for the Arakelov degree and normalised slope satisfying $2\widehat{\deg}\,S_G(Y)=\operatorname{rk}S_G(Y)\cdot\mu(S_G(Y))$ (\cref{res:P9.S8.R01}). Throughout, $x,\eps,b,a,m,k,t,n,f,r,o,q,d,u,u_0,j$ retain their fixed global meanings; local generator counts, indices, and field-size bounds use distinct symbols ($N_{\mathrm{gen}},\alpha',\ell_1,\ell_2,\mathsf{B},\mathfrak{o}$).
+
+%=====================================================================
+\begin{lemma}[Short $\Z$-spanning families from short $F_Y$-spanning sets]\label{res:P9.S8.R17.L1}\Origin{F}
+Let $F_Y$ be a number field of degree $d_Y:=[F_Y:\Q]$ and discriminant $\Delta_Y:=\operatorname{disc}(F_Y)$, let $V$ be a finite-dimensional $F_Y$-vector space, and let $L\subset V$ be a finitely generated $\cO_{F_Y}$-submodule spanning $V$ over $F_Y$, of $\cO_{F_Y}$-rank $r_L:=\dim_{F_Y}V$. Let $(N_\sigma)_{\sigma\colon F_Y\hookrightarrow\C}$ be a family of functions $N_\sigma\colon V\to\R_{\ge0}$ satisfying $N_\sigma(\alpha v)=\abs{\sigma(\alpha)}N_\sigma(v)$ ($\alpha\in F_Y$) and $N_\sigma(v+w)\le N_\sigma(v)+N_\sigma(w)$ ($v,w\in V$).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item There exist $\Q$-linearly independent algebraic integers $\omega_1,\dots,\omega_{d_Y}\in\cO_{F_Y}$ such that for every embedding $\sigma\colon F_Y\hookrightarrow\C$ and every $1\le \nu\le d_Y$,
+\[
+  \abs{\sigma(\omega_\nu)} \le d_Y^3\,\abs{\Delta_Y}^{1/d_Y}.
+\]
+\item Suppose $s\subseteq L$ spans $V$ over $F_Y$ and satisfies $N_\sigma(y)\le A$ for all $y\in s$ and all $\sigma\colon F_Y\hookrightarrow\C$, for some $A\in\R$. Then there exist an integer $N_{\mathrm{gen}}\le 2 d_Y r_L$, a tuple $(w_1,\dots,w_{N_{\mathrm{gen}}})$ in $V$, and a real number $\Lambda\ge1$ with
+\[
+  \Lambda \le \max\bigl(1,\ d_Y^4\, r_L\, \abs{\Delta_Y}^{1/d_Y} A\bigr)
+\]
+such that $L=\sum_{\nu=1}^{N_{\mathrm{gen}}}\Z w_\nu$ and $N_\sigma(w_\nu)\le \Lambda$ for all $1\le\nu\le N_{\mathrm{gen}}$ and all $\sigma\colon F_Y\hookrightarrow\C$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}exists\_\allowbreak{}short\_\allowbreak{}independent\_\allowbreak{}integers, GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}short\_\allowbreak{}generators\_\allowbreak{}of\_\allowbreak{}short\_\allowbreak{}spanning\_\allowbreak{}family, GlobalTheory.\allowbreak{}exists\_\allowbreak{}isShortGen\_\allowbreak{}of\_\allowbreak{}short\_\allowbreak{}span, GlobalTheory.\allowbreak{}CompHt.\allowbreak{}IsShortGen}\par}
+
+\begin{proof}\sloppy
+\emph{Part~(i).} Fix a bijection between $\{1,\dots,d_Y\}$ and the complex embeddings $\sigma\colon F_Y\hookrightarrow\C$, and define $\Q$-linear embeddings $\varphi,\psi\colon F_Y\to\R^{d_Y}$ by
+\[
+  \varphi(y)_i := \re\sigma_i(y)+\im\sigma_i(y),\qquad
+  \psi(y)_i := \re\sigma_i(y)-\im\sigma_i(y).
+\]
+Because complex conjugation permutes the embeddings, the cross terms cancel in the inner product and Euclidean norm: for all $y,z\in F_Y$,
+\[
+  \langle\varphi(y),\psi(z)\rangle = \operatorname{Tr}_{F_Y/\Q}(yz),\qquad
+  \norm{\varphi(y)}_2^2 = \norm{\psi(y)}_2^2 = \sum_{\sigma\colon F_Y\hookrightarrow\C}\abs{\sigma(y)}^2
+\]
+(\LeanRef{GlobalTheory.\allowbreak{}inner\_\allowbreak{}realCoords\_\allowbreak{}one\_\allowbreak{}neg\_\allowbreak{}one\_\allowbreak{}eq\_\allowbreak{}trace}, \LeanRef{GlobalTheory.\allowbreak{}norm\_\allowbreak{}sq\_\allowbreak{}realCoords\_\allowbreak{}eq\_\allowbreak{}sum\_\allowbreak{}norm\_\allowbreak{}sq}). Let $(\alpha_1,\dots,\alpha_{d_Y})$ be a $\Z$-basis of $\cO_{F_Y}$ and let $(\beta_1,\dots,\beta_{d_Y})$ be its trace-dual $\Q$-basis of $F_Y$, so that $\operatorname{Tr}_{F_Y/\Q}(\alpha_i\beta_j)=\delta_{ij}$. Thus $(\varphi(\alpha_i))_{i}$ and $(\psi(\beta_j))_{j}$ are dual $\R$-bases of $\R^{d_Y}$. For every non-zero $z\in\operatorname{span}_\Z(\beta_1,\dots,\beta_{d_Y})$ (which lies in the inverse different $\mathcal{D}_{F_Y/\Q}^{-1}$), the inequality between arithmetic and geometric means together with $\abs{N_{F_Y/\Q}(z)}\ge \abs{\Delta_Y}^{-1}$ and $d_Y\ge 1$ yields $\norm{\psi(z)}_2^2 = \sum_\sigma\abs{\sigma(z)}^2 \ge d_Y \abs{\Delta_Y}^{-2/d_Y} \ge \abs{\Delta_Y}^{-2/d_Y}$ (\LeanRef{GlobalTheory.\allowbreak{}finrank\_\allowbreak{}mul\_\allowbreak{}discr\_\allowbreak{}rpow\_\allowbreak{}le\_\allowbreak{}sum\_\allowbreak{}sq\_\allowbreak{}of\_\allowbreak{}mem\_\allowbreak{}traceDual}). Hence every non-zero point in the lattice $\operatorname{span}_\Z(\psi(\beta_j))$ has Euclidean norm at least $\lambda_1:=\abs{\Delta_Y}^{-1/d_Y}$. Applying dual transference (\cref{res:A.3.1}; formalized as \LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}T0.\allowbreak{}transference\_\allowbreak{}dual}) to the dual lattice $\operatorname{span}_\Z(\varphi(\alpha_i))=\varphi(\cO_{F_Y})$ yields $\R$-linearly independent vectors $y_1,\dots,y_{d_Y}\in\varphi(\cO_{F_Y})$ with $\norm{y_\nu}_2\le d_Y^2/\lambda_1 = d_Y^2\abs{\Delta_Y}^{1/d_Y}$. Writing $y_\nu=\varphi(\omega_\nu)$ with $\omega_\nu\in\cO_{F_Y}$ gives $\Q$-linear independence of $(\omega_\nu)$ and, since $\abs{\sigma(\omega_\nu)}^2\le \sum_{\sigma'}\abs{\sigma'(\omega_\nu)}^2=\norm{\varphi(\omega_\nu)}_2^2$,
+\[
+  \abs{\sigma(\omega_\nu)} \le \norm{\varphi(\omega_\nu)}_2 \le d_Y^2\abs{\Delta_Y}^{1/d_Y} \le d_Y^3\abs{\Delta_Y}^{1/d_Y}
+\]
+for every embedding $\sigma$ and $1\le \nu\le d_Y$.
+
+\emph{Part~(ii).} If $r_L=0$, then $V=0$ and the empty tuple with $\Lambda=1$ suffices. Assume $r_L\ge1$, and select an $F_Y$-basis $(v_1,\dots,v_{r_L})$ of $V$ contained in $s$. Combining it with $(\omega_1,\dots,\omega_{d_Y})$ from~(i) produces the $\Q$-basis $E_{(\nu,\ell)}:=\omega_\nu v_\ell$ ($1\le \nu\le d_Y$, $1\le \ell\le r_L$) of $V$. Since $s\subseteq L$ and $\omega_\nu\in\cO_{F_Y}$, each $E_{(\nu,\ell)}$ lies in $L$, and by homogeneity and subadditivity,
+\[
+  N_\sigma(E_{(\nu,\ell)}) = \abs{\sigma(\omega_\nu)}\,N_\sigma(v_\ell) \le C_1 := d_Y^3\abs{\Delta_Y}^{1/d_Y} A.
+\]
+For any $v\in V$, write $v=\sum_{\nu,\ell} c_{\nu,\ell}(v) E_{(\nu,\ell)}$ with $c_{\nu,\ell}(v)\in\Q$ and define the fundamental-domain reduction
+\[
+  \operatorname{red}(v) := \sum_{\nu=1}^{d_Y}\sum_{\ell=1}^{r_L} \{c_{\nu,\ell}(v)\}\,E_{(\nu,\ell)},
+\]
+where $\{\theta\}:=\theta-\floor{\theta}\in[0,1)$. Then $v-\operatorname{red}(v)=\sum_{\nu,\ell}\floor{c_{\nu,\ell}(v)}E_{(\nu,\ell)}\in\operatorname{span}_\Z(E_{\nu,\ell})$, while by subadditivity and $0\le\{c_{\nu,\ell}(v)\}\le 1$,
+\[
+  N_\sigma(\operatorname{red}(v)) \le \sum_{\nu,\ell} \{c_{\nu,\ell}(v)\} N_\sigma(E_{(\nu,\ell)}) \le d_Y r_L C_1 = d_Y^4 r_L \abs{\Delta_Y}^{1/d_Y} A.
+\]
+Because $L$ is a finitely generated torsion-free $\Z$-module of rank $\le \dim_\Q V = d_Y r_L$, $L$ admits a $\Z$-basis $(\mathsf{e}_1,\dots,\mathsf{e}_{s_0})$ with $s_0\le d_Y r_L$. Let $w$ be the concatenated list of the $d_Y r_L$ vectors $E_{(\nu,\ell)}$ followed by the $s_0$ vectors $\operatorname{red}(\mathsf{e}_1),\dots,\operatorname{red}(\mathsf{e}_{s_0})$, so $N_{\mathrm{gen}}=d_Y r_L+s_0\le 2 d_Y r_L$. Each $E_{(\nu,\ell)}\in L$, and hence each $\operatorname{red}(\mathsf{e}_h) = \mathsf{e}_h - (\mathsf{e}_h - \operatorname{red}(\mathsf{e}_h))$ also lies in $L$; conversely, each $\mathsf{e}_h = (\mathsf{e}_h - \operatorname{red}(\mathsf{e}_h)) + \operatorname{red}(\mathsf{e}_h)$ lies in $\operatorname{span}_\Z(w)$. Thus $L=\sum_{\nu=1}^{N_{\mathrm{gen}}}\Z w_\nu$, and setting $\Lambda:=\max(1, d_Y^4 r_L\abs{\Delta_Y}^{1/d_Y} A)$ bounds $N_\sigma(w_\nu)\le\Lambda$ for every $\nu$ and $\sigma$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Short generators at minimal level and under twisting]\label{res:P9.S8.R17.L2}\Origin{F}
+Assume the published Hodge-bundle inputs (\cref{res:A.4.1,res:A.4.3,res:A.4.4,res:A.7.3,res:A.9.1,res:A.9.2,res:A.9.3,res:A.9.5,res:A.9.6,res:A.9.7,res:A.9.8,res:A.9.10,res:A.10.6}, with Tamagawa bound \cref{res:A.8.7} and proportionality \cref{res:P9.S8.R09}). There exists an absolute constant $C\ge0$ with the following properties. Let $D$ be a chain datum at a point $P$ with PEL datum and laws as in \cref{res:P9.S8.R01,res:P9.S8.R08}, let $1\le j<m$ so that $1\le p_j,q_j$ with $p_j+q_j=r$, and suppose $2<[E:\Q]/2=f$. Let $Y$ be a deep cover of $\mathrm{Sh}_j$ satisfying the $(e,\mathfrak{o})$-goodness condition (\cref{res:P9.S8.R01}, level $M_Y$ and field-size bound $\mathfrak{o}$), and let $L_b\ge1$ satisfy
+\[
+  \log M_Y \le 30 L_b,\qquad \mathrm{sz}(E)\le 3 L_b,\qquad \log(fr)\le L_b,\qquad \mathfrak{o}\le 391 (fr L_b)^2.
+\]
+Put $X_b := fr L_b$. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \textup{(Minimal-level short generators.)} Let $(\alpha',n_{\mathrm{col}})$ be a dominant cusp weight datum (\cref{res:P9.S8.R01,res:P9.S8.R08}) with even column count $n_{\mathrm{col}}\ge 8fr+4$, lifted integral weight $\varpi(\alpha',n_{\mathrm{col}})\in(\Z^r)^{\Phi_H}$ (\cref{res:P9.S8.R08}), total norm $\Pi_{\alpha'}:=\sum_{\tau\in\Phi_H}\sum_{\ell=0}^{r-1}\abs{\varpi(\alpha',n_{\mathrm{col}})_{\tau,\ell}}$ satisfying $\log\Pi_{\alpha'}\le 20 L_b$, and $\varpi(\alpha',n_{\mathrm{col}})_{\tau,\ell}>n_{\mathrm{col}}/2$ for all $\tau\in\Phi_H$ and $0\le\ell<p_j$. Then there exists a subset $s\subseteq L(Y,(\alpha',n_{\mathrm{col}}))$ spanning $S_{(\alpha',n_{\mathrm{col}})}(Y)$ over $F_Y$ such that for all $y\in s$, all $\sigma\colon F_Y\hookrightarrow\C$, and all components $Z\in\operatorname{Comp}(Y)$,
+\[
+  \norm{y}_{Y,\sigma} \le \exp\bigl(C X_b^2 \Pi_{\alpha'}\bigr) \qquad\text{and}\qquad \norm{y}_{Z,\sigma} \le \exp\bigl(C X_b^2 \Pi_{\alpha'}\bigr).
+\]
+\item \textup{(Twisted short generators on every component.)} Suppose further that flat lines exist on $Y$ with a uniform constant $c_1\in\R$ satisfying $\abs{c_1}\le 9r L_b$ (\cref{res:P9.S7.R15}), and let $\lambda\in(\Z^r)^{\Phi_H}$ be an antitone integral weight with $\lambda_{\tau,p_j-1}-\lambda_{\tau,p_j}\ge 8fr+10$ for all $\tau\in\Phi_H$ and $\log\norm{\lambda}_1\le 10 L_b$. Then for every component $Z\in\operatorname{Comp}(Y)$ there exist $N_{\mathrm{gen}}\in\N$, a tuple $(w_1,\dots,w_{N_{\mathrm{gen}}})$ in $S_\lambda(Z)$, and $\Lambda_Z\ge1$ such that $L(Z,\lambda)=\sum_{\nu=1}^{N_{\mathrm{gen}}}\Z w_\nu$, $\norm{w_\nu}_{Z,\sigma}\le\Lambda_Z$ for all $\nu,\sigma$, and
+\[
+  \log\Lambda_Z \le C\bigl(X_b^3\norm{\lambda}_1 + X_b^5\bigr), \qquad \log N_{\mathrm{gen}} \le C X_b^3 \quad\text{(with }\log 0 := 0\text{)}.
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}good\_\allowbreak{}cover\_\allowbreak{}at\_\allowbreak{}minimal\_\allowbreak{}level, GlobalTheory.\allowbreak{}CovGmin.\allowbreak{}minimal\_\allowbreak{}level\_\allowbreak{}cover\_\allowbreak{}is\_\allowbreak{}good, GlobalTheory.\allowbreak{}T.\allowbreak{}short\_\allowbreak{}generator\_\allowbreak{}norm\_\allowbreak{}comparison, GlobalTheory.\allowbreak{}ShortGenComp.\allowbreak{}short\_\allowbreak{}generator\_\allowbreak{}comparison, GlobalTheory.\allowbreak{}T.\allowbreak{}short\_\allowbreak{}span\_\allowbreak{}composition\_\allowbreak{}closed, GlobalTheory.\allowbreak{}ShortSpanComp.\allowbreak{}short\_\allowbreak{}span\_\allowbreak{}comp\_\allowbreak{}mem}\par}
+
+\begin{proof}\sloppy
+\emph{Part~(a).} Choose a canonical nabla datum on $Y$ (\LeanRef{GlobalTheory.\allowbreak{}CanonConn.\allowbreak{}exists\_\allowbreak{}isNab\_\allowbreak{}uncond}). Three estimates from the harmonic theta-series formalism combine:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item By the prism-spanning and harmonic-norm bounds (\LeanRef{GlobalTheory.\allowbreak{}CovGmin.\allowbreak{}span\_\allowbreak{}thFam}, proved from \LeanRef{GlobalTheory.\allowbreak{}CovGmin.\allowbreak{}PrismSpan.\allowbreak{}cusp\_\allowbreak{}sub\_\allowbreak{}span\_\allowbreak{}short} and \LeanRef{GlobalTheory.\allowbreak{}CovGmin.\allowbreak{}PrismSpan.\allowbreak{}harm\_\allowbreak{}short}), $S_{(\alpha',n_{\mathrm{col}})}(Y)$ is spanned over $F_Y$ by cusp forms $y$ realised as theta series attached to unimodular lattices $\Lambda$ (trivial at the bad modulus $Q_S q d M_Y$) and harmonic polynomials $P$ whose coefficient norm over $F_Y$ is at most $\exp(C_A X_b^2\Pi_{\alpha'})$ ($C_A=20000$).
+\item By Minkowski-type denominator clearing on the reflex ideal of $\Lambda$ (\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}small\_\allowbreak{}scalar\_\allowbreak{}reflexIdeal\_\allowbreak{}selfDualLattice}), for each such $\Lambda$ there exists a non-zero $s\in F_Y$ clearing the ideal ratio between the dual and primary lattices while satisfying $\abs{\sigma(s)}^2[\Lambda:\Lambda_{\mathrm{norm}}]^r\le\exp(\mathrm{sz}(F_Y))^2\le \exp(391 X_b^2)^2$.
+\item By the good-cover theta-series integrality bound (\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}bounded\_\allowbreak{}integer\_\allowbreak{}goodCover\_\allowbreak{}thetaSeries\_\allowbreak{}integral}), there exists an integer $N_{\mathrm{int}}\ge1$ with $\log N_{\mathrm{int}}\le C_C X_b^2\Pi_{\alpha'}$ such that $N_{\mathrm{int}}\cdot(sy)\in L(Y,(\alpha',n_{\mathrm{col}}))$ for all such $s,y$, and by the raw sup-norm bound (\LeanRef{GlobalTheory.\allowbreak{}RawThetaSup.\allowbreak{}homN\_\allowbreak{}smul\_\allowbreak{}raw\_\allowbreak{}le}) together with the majorant-to-Petersson comparison (\LeanRef{GlobalTheory.\allowbreak{}CovGmin.\allowbreak{}nrm\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}eq\_\allowbreak{}smul}), $\norm{N_{\mathrm{int}} s y}_{Y,\sigma},\norm{N_{\mathrm{int}} s y}_{Z,\sigma}\le \exp((C_A+C_B+C_C+391)X_b^2\Pi_{\alpha'})$ (using $\Pi_{\alpha'}\ge 1$, \LeanRef{GlobalTheory.\allowbreak{}RawThetaSup.\allowbreak{}sizeK\_\allowbreak{}eq}).
+\end{enumerate}
+Since $s\neq0$ and $N_{\mathrm{int}}\ge1$, the scaled theta series $N_{\mathrm{int}} sy$ still span $S_{(\alpha',n_{\mathrm{col}})}(Y)$ over $F_Y$ (\LeanRef{GlobalTheory.\allowbreak{}CovGmin.\allowbreak{}span\_\allowbreak{}eq\_\allowbreak{}top\_\allowbreak{}of\_\allowbreak{}multiples}).
+
+\emph{Part~(b).} Set $m_0:=fr+1$, so $8fr+10 = 2(4m_0)+2$. Since $\lambda$ is antitone and $\lambda_{\tau,p_j-1}-\lambda_{\tau,p_j}\ge 2(4m_0)+2$, there exist a dominant column-weight datum $\alpha'$ for $n_{\mathrm{col}}:=2(4m_0)$ and integer flat exponents $n_0(\tau):=1+4m_0-\lambda_{\tau,p_j-1}$ ($\tau\in\Phi_H$) such that $\mathrm{wt}(\lambda,0)$ decomposes as the sum of the lifted weight of $(\alpha',n_{\mathrm{col}})$ and the twisting weight $\mathrm{wt}(-\widetilde{n_0},-4m_0)$ (\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}thetaWeight\_\allowbreak{}exponents\_\allowbreak{}of\_\allowbreak{}large\_\allowbreak{}gap}), with $\Pi_{\alpha'}+\norm{n_0}_1\le O(fr\norm{\lambda}_1+(fr)^2)$ and $\log\Pi_{\alpha'}\le 20 L_b$ (\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}thetaWeight\_\allowbreak{}and\_\allowbreak{}flatExponent\_\allowbreak{}size\_\allowbreak{}bound}, \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}log\_\allowbreak{}le\_\allowbreak{}twenty\_\allowbreak{}mul\_\allowbreak{}of\_\allowbreak{}bounds}).
+
+Applying~(a) to $(\alpha',n_{\mathrm{col}})$ yields a short $F_Y$-spanning family $s_0\subseteq L(Y,(\alpha',n_{\mathrm{col}}))$ of norm $\le\exp(C_G X_b^2\Pi_{\alpha'})$ on every component $Z$. Let $t_1$ be an integral power of a key-unit twisting section of Borel weight $\mathrm{wt}(0,-4m_0)$ (central exponent $-8m_0$, \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}keyUnit\_\allowbreak{}pow\_\allowbreak{}twistingSection\_\allowbreak{}on\_\allowbreak{}component}), and let $t_2$ be a short integral flat-line twisting section of weight $\mathrm{wt}(-\widetilde{n_0},0)$ (\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}short\_\allowbreak{}integral\_\allowbreak{}flatLine\_\allowbreak{}twistingSection}, using unramified points from \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}unramified\_\allowbreak{}points\_\allowbreak{}of\_\allowbreak{}deep\_\allowbreak{}cover} and flat-line existence with $\abs{c_1}\le 9r L_b$). Multiplying $s_0$ by $t_1 t_2$ (\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}spanning\_\allowbreak{}family\_\allowbreak{}mul\_\allowbreak{}twistingSection}) produces an $F_Y$-spanning family $s\subseteq L(Z,\lambda)$ on $Z$ whose Petersson norm at $\sigma$ is bounded by
+\[
+  c_\infty(t_1,\sigma)\,c_\infty(t_2,\sigma)\,\exp(C_G X_b^2\Pi_{\alpha'}) \le \exp\bigl(C_2(X_b^3\norm{\lambda}_1 + X_b^5)\bigr),
+\]
+where $c_\infty(t_i,\sigma)>0$ are the archimedean twisting factors, using the prime-sum bound $\sum_{p}\log p\le C_B X_b^2$ over the bad primes dividing $2d\abs{\operatorname{disc}(E)}M_Y$ (\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}log\_\allowbreak{}sum\_\allowbreak{}bad\_\allowbreak{}primes\_\allowbreak{}bound\_\allowbreak{}of\_\allowbreak{}covering}), $\log\abs{\operatorname{disc}(F_Y)}/(2[F_Y:\Q])\le \tfrac{391}{2}X_b^2$, and the numerical collection \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}covolume\_\allowbreak{}numerical\_\allowbreak{}bounds\_\allowbreak{}collect}.
+
+Finally, by domain lattice regularity (\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}covering\_\allowbreak{}domain\_\allowbreak{}lattice\_\allowbreak{}regularity}) $L(Z,\lambda)$ is finitely generated over $\cO_{F_Y}$ of rank $r_L=\operatorname{rk}_{\cO_{F_Y}}L(Z,\lambda)=\dim_{F_Y} S_\lambda(Z)$, and by the Bergman/Tamagawa rank bound (\LeanRef{UpperTheory.\allowbreak{}Lit.\allowbreak{}Tam.\allowbreak{}tamagawa\_\allowbreak{}number\_\allowbreak{}formula}, via \cref{res:A.8.7}) we have $\log r_L\le C_b X_b^3$. Since $\log[F_Y:\Q]\le\mathfrak{o}\le 391 X_b^2$ and $\log\rd_{F_Y}\le \mathfrak{o}\le 391 X_b^2$, applying \cref{res:P9.S8.R17.L1}~(ii) to $L(Z,\lambda)$ and $s$ yields $\Z$-generators $w_1,\dots,w_{N_{\mathrm{gen}}}$ with $N_{\mathrm{gen}}\le 2[F_Y:\Q]r_L$. If $N_{\mathrm{gen}}=0$, then $\log N_{\mathrm{gen}} = \log 0 := 0 \le C X_b^3$; if $N_{\mathrm{gen}}>0$, then $r_L\ge 1$ and
+\[
+  N_{\mathrm{gen}} \le 2 [F_Y:\Q] r_L \le \exp\bigl(1 + 391 X_b^2 + C_b X_b^3\bigr) \le \exp\bigl((2000+C_b+C_2) X_b^3\bigr),
+\]
+while in either case $\log\Lambda_Z \le 4\mathfrak{o} + C_b X_b^3 + \mathfrak{o} + C_2(X_b^3\norm{\lambda}_1+X_b^5) \le (2000+C_b+C_2)(X_b^3\norm{\lambda}_1+X_b^5)$ because $\mathfrak{o}\le 391 X_b^2\le 391 X_b^5$ and $X_b\ge 1$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Short generators of character eigenlattices]\label{res:P9.S8.R17.L3}\Origin{F}
+Let $F_Y$ be a number field, $V$ an $F_Y$-vector space, $\Lambda\subset V$ an $\cO_{F_Y}$-submodule, and $(N_\sigma)_{\sigma\colon F_Y\hookrightarrow\C}$ a family of functions $N_\sigma\colon V\to\R$ admitting a Gram frame and satisfying conjugation symmetry $N_{\bar\sigma}(v)=N_\sigma(v)$ and homogeneity $N_\sigma(\alpha v)=\abs{\sigma(\alpha)}N_\sigma(v)$ ($\alpha\in F_Y$, $v\in V$; in particular, finite-sum triangle inequality holds). Let $S$ be a finite group acting $F_Y$-linearly on $V$ on the right ($(\gamma\gamma')\cdot v = \gamma'\cdot(\gamma\cdot v)$), preserving $\Lambda$ and each $N_\sigma$, and let $\chi\colon S\to F_Y^\times$ be a group homomorphism. If $s\subseteq \Lambda$ spans $V$ over $F_Y$ and satisfies $N_\sigma(y)\le B$ for all $y\in s$ and all $\sigma$, then the $\chi$-eigenlattice
+\[
+  \Lambda^\chi := \{v\in \Lambda : \gamma\cdot v = \chi(\gamma)v \text{ for all }\gamma\in S\}
+\]
+admits a subset $s'\subseteq \Lambda^\chi$ spanning $\{v\in V:\gamma\cdot v=\chi(\gamma)v\ \forall\gamma\in S\}$ over $F_Y$ and satisfying $N_\sigma(y')\le \abs{S}\,B$ for all $y'\in s'$ and all $\sigma$.
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}CovGminTop.\allowbreak{}exists\_\allowbreak{}short\_\allowbreak{}eigen, GlobalTheory.\allowbreak{}CovGminTop.\allowbreak{}gminAt\_\allowbreak{}of\_\allowbreak{}gens, GlobalTheory.\allowbreak{}CovGminTop.\allowbreak{}norm\_\allowbreak{}sum\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}gram, GlobalTheory.\allowbreak{}CovGminTop.\allowbreak{}char\_\allowbreak{}val}\par}
+
+\begin{proof}\sloppy
+For every $\gamma\in S$, $\chi(\gamma)^{\abs{S}}=1$, so $\chi(\gamma)^{-1}\in\cO_{F_Y}$ and $\abs{\sigma(\chi(\gamma)^{-1})}=1$ at every embedding $\sigma\colon F_Y\hookrightarrow\C$ (\LeanRef{GlobalTheory.\allowbreak{}CovGminTop.\allowbreak{}char\_\allowbreak{}val}). Define the $\chi$-twisted trace $T_\chi(y):=\sum_{\gamma\in S}\chi(\gamma)^{-1}(\gamma\cdot y)$ and set $s':=\{T_\chi(y): y\in s\}$. Since $S$ preserves $\Lambda$ and $\chi(\gamma)^{-1}\in\cO_{F_Y}$, each $T_\chi(y)$ lies in $\Lambda$. For any $g\in S$, reindexing $\gamma\mapsto \gamma g$ gives
+\[
+  g\cdot T_\chi(y) = \sum_{\gamma\in S}\chi(\gamma)^{-1}((\gamma g)\cdot y) = \sum_{\eta\in S}\chi(\eta g^{-1})^{-1}(\eta\cdot y) = \chi(g) T_\chi(y),
+\]
+so $s'\subseteq \Lambda^\chi$. Any $v\in V$ with $\gamma\cdot v=\chi(\gamma)v$ for all $\gamma\in S$ satisfies $T_\chi(v)=\abs{S}v$, and writing $v=\sum_i c_i y_i$ ($c_i\in F_Y$, $y_i\in s$) gives $v = \sum_i (c_i/\abs{S}) T_\chi(y_i)\in \operatorname{span}_{F_Y}(s')$ (\LeanRef{GlobalTheory.\allowbreak{}eigenvector\_\allowbreak{}mem\_\allowbreak{}span\_\allowbreak{}twistedTrace\_\allowbreak{}image}). Finally, by the triangle inequality from the Gram frame and conjugation symmetry (\LeanRef{GlobalTheory.\allowbreak{}CovGminTop.\allowbreak{}norm\_\allowbreak{}sum\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}gram}) and $S$-invariance $N_\sigma(\gamma\cdot y)=N_\sigma(y)$,
+\[
+  N_\sigma(T_\chi(y)) \le \sum_{\gamma\in S} \abs{\sigma(\chi(\gamma)^{-1})}\,N_\sigma(\gamma\cdot y) = \sum_{\gamma\in S} N_\sigma(y) \le \abs{S}\,B.\qedhere
+\]
+\end{proof}
+
+%=====================================================================
+\begin{proposition}[Short generators]\label{res:P9.S8.R17}\Origin{F}
+Assume the published Hodge-bundle inputs of \cref{res:P9.S8.R17.L2}, and assume that closedly on $\cls_{\Fam}$ (\cref{res:P3.S4.R09,res:P3.S4.R09a,res:P3.S4.R10}) the deep-goodness and Gram conditions (\cref{res:P9.S8.R08}), the flat-degree condition (\cref{res:P9.S7.R15}), and the size conditions derived from \cref{res:P3.S4.R04a,res:P3.S4.R04b,res:P3.S4.R05} hold. Then closedly on $\cls_{\Fam}$ (specifically, there exists $\eps_1\in(0,\tfrac{1}{52})$ such that for every $\eps\in(0,\eps_1]$ there exists a threshold $\mathbf{K}$, and for every $\Fam\in\cls_{\Fam}$ of parameter $\eps$ that is $\mathbf{K}$-large at $C_H$ there exist $C\ge0$ \textup{(}with $C$ in~\textup{(a)} depending only on the absolute constant of \cref{res:P9.S8.R17.L2}\textup{)} and a threshold $x_0$ such that for all $x\ge x_0$ with $x>\xF$, all compatibility-tied points $P$ of $\Fam$ at scale $x$, every $j\in\{1,\dots,m-1\}$, and every good $\Lx$-cover $Y$ of $\mathrm{Sh}_j$ in the sense of \cref{res:P9.S8.R01} (so $Y$ is $(e,\mathfrak{o})$-good with $e=\floor{3\Lx/\log 3}_+$ and $\mathfrak{o}=391(fr\Lx)^2$, and satisfies the uniformisation normalisation)):
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \textup{(Short)} For every quotient weight $u_1\in(\Z^r)^{\Phi_H}$ (satisfying the anchor $(u_1)_{\tau,k-2}=0$ and adjacent-difference integer floor relations
+\begin{multline*}
+  u_{1,\tau,\ell}-u_{1,\tau,\ell+1} \\
+  = \floor[\Bigg]{\frac{u_{\mathrm{wt},\tau,\ell}-u_{\mathrm{wt},\tau,\ell+1} + \delta_{\ell+1,p_j}(-c_0-2r+2) + (1-\delta_{\ell+1,p_j})\cdot 2}{T+d_{\mathrm{Fl}}+1}}
+\end{multline*}
+for $0\le\ell<r-1$), there exists $\Lambda\ge1$ such that for every component $Z\in\operatorname{Comp}(Y)$ the integral lattice $L(Z,u_1)$ admits a $\Z$-spanning tuple $(w_1,\dots,w_{N_{\mathrm{gen}}})$ in $S_{u_1}(Z)$ satisfying $\norm{w_\nu}_{Z,\sigma}\le\Lambda$ for all $1\le\nu\le N_{\mathrm{gen}}$ and $\sigma\colon F_Y\hookrightarrow\C$, and $c_s:=\log\Lambda\ge0$ satisfies
+\[
+  c_s\bigl(6 d_{\mathrm{Fl}} + 10 + T(\zeta(u_1)+2\rho_B(u_1))\bigr) \le C\,\err.
+\]
+\item \textup{(Gmin)} The type-level cusp-form lattice $B_Y\subset S_{\kappa_j}(Y)$ is contained in the $F_Y$-span of a subset $s\subseteq B_Y$ whose elements satisfy $\norm{y}_{Y,\sigma}\le \exp(P_*\Pi_\kappa)$ for all $\sigma\colon F_Y\hookrightarrow\C$.
+\end{enumerate}
+\end{proposition}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}CovHt.\allowbreak{}ShortAlt, GlobalTheory.\allowbreak{}T.\allowbreak{}covering\_\allowbreak{}short\_\allowbreak{}of\_\allowbreak{}deep\_\allowbreak{}size\_\allowbreak{}flatDeg, GlobalTheory.\allowbreak{}CovHt.\allowbreak{}ShortPf.\allowbreak{}cover\_\allowbreak{}height\_\allowbreak{}short\_\allowbreak{}section\_\allowbreak{}alt, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}GminAt, GlobalTheory.\allowbreak{}CovGminTop.\allowbreak{}covering\_\allowbreak{}gmin\_\allowbreak{}of\_\allowbreak{}gram\_\allowbreak{}deep\_\allowbreak{}size}\par}
+
+\begin{proof}\sloppy
+\emph{Part~(a) (Short).} Let $C_{\mathrm{sh}}\ge0$ be the absolute constant of \cref{res:P9.S8.R17.L2}~(b), and put $C:=693\,C_{\mathrm{sh}}$. Closedly on $\cls_{\Fam}$, the host and weight numerical estimates (unpacked from \cref{res:P3.S4.R04a,res:P3.S4.R04b,res:P3.S4.R05} as formalized in \LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}Sizes.\allowbreak{}hostN\_\allowbreak{}alt} and \LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}WtShape.\allowbreak{}wtN\_\allowbreak{}z}) and the flat-degree condition (\cref{res:P9.S7.R15}) hold eventually at all compatibility-tied points $P$ of $\Fam$ and all $1\le j<m$. In particular, for a good deep cover $Y$ (with $e=\floor{3\Lx/\log 3}_+$ and $\mathfrak{o}=391 z_0^2$, so $M_Y=g_0 g_1\cdot 15^e$), the hypotheses of \cref{res:P9.S8.R17.L2}~(b) hold with $L_b:=\Lx\ge 10$:
+\begin{itemize}[leftmargin=*]
+\item $\log M_Y = \log g_0 + \log g_1 + e\log 15 \le 2(9\Lx+1) + \frac{3\Lx}{\log 3}\cdot 3\log 3 \le 30\Lx$ (using $\log 15 \le \log 27 = 3\log 3$, \LeanRef{GlobalTheory.\allowbreak{}CovHt.\allowbreak{}ShortPf.\allowbreak{}log\_\allowbreak{}level});
+\item $\mathrm{sz}(E)=\log(2f)+\log\abs{\operatorname{disc}(E)}/(2f)\le \log(fr)+2\Lx\le 3\Lx$ (\LeanRef{GlobalTheory.\allowbreak{}CovHt.\allowbreak{}ShortPf.\allowbreak{}fieldSz\_\allowbreak{}host});
+\item $\abs{c_1}=\abs{\tfrac{p_j-q_j}{2}\log\Om+q_j(\log d-\log\rd_E)}\le 9r\Lx$ (\LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}FlatSz.\allowbreak{}abs\_\allowbreak{}flatDegVal\_\allowbreak{}le});
+\item for any quotient weight $u_1$, $u_1$ is antitone, satisfies the interior jump bound $u_{1,\tau,p_j-1}-u_{1,\tau,p_j}\ge 8fr+10$ (from $h_0 \ge P_* T r f^2 m^2 k d_{\mathrm{Fl}}$ and $z_0^{12}\le P_*$), $\log\norm{u_1}_1\le 10\Lx$ (from $T\norm{u_1}_1\le 8frb$ via \LeanRef{GlobalTheory.\allowbreak{}CovHt.\allowbreak{}ShortPf.\allowbreak{}len\_\allowbreak{}mul\_\allowbreak{}l1\_\allowbreak{}le}), and $d_{\mathrm{Fl}}\rho_B(u_1)P_*\le 6r^2$ (\LeanRef{GlobalTheory.\allowbreak{}CovHt.\allowbreak{}ShortPf.\allowbreak{}weight\_\allowbreak{}rows}).
+\end{itemize}
+Applying \cref{res:P9.S8.R17.L2}~(b) with $\lambda=u_1$ and $L_b=\Lx$ produces on each component $Z$ a $\Z$-spanning family of $L(Z,u_1)$ of Petersson norm $\le \exp(C_{\mathrm{sh}}(z_0^3\norm{u_1}_1+z_0^5))$. Setting $c_s := C_{\mathrm{sh}}(z_0^3\norm{u_1}_1+z_0^5)$ and $\Lambda:=\exp(c_s)\ge1$ (uniform over $Z$), we verify the budget inequality: write $F_B := 6d_{\mathrm{Fl}}+10+T(\zeta(u_1)+2\rho_B(u_1)) = 6d_{\mathrm{Fl}}+10+7d_{\mathrm{Fl}}^2+7Td_{\mathrm{Fl}}\rho_B(u_1)+2T\rho_B(u_1)$. Since $d_{\mathrm{Fl}}\ge1$, $P_*\ge 1$, $m\le k$ (giving $d_{\mathrm{Fl}}^2 P_*\le P_*^2 d_{\mathrm{Fl}}^2 k/m\le T$), $T\le T P_*\le \sqrt{b}\le b$, $z_0^7\le z_0^{12}\le P_*$, and $d_{\mathrm{Fl}}\rho_B(u_1)P_*\le 6r^2$, we have
+\[
+  F_B\,P_* \le \bigl(23 d_{\mathrm{Fl}}^2 + 9T d_{\mathrm{Fl}}\rho_B(u_1)\bigr)P_* \le 23 d_{\mathrm{Fl}}^2 P_* + 54 r^2 T \le 77 r^2 T.
+\]
+Multiplying by $z_0^3\norm{u_1}_1+z_0^5$ and using $T\norm{u_1}_1\le 8frb$, $z_0^3 r^3\le z_0^7\le P_*$, and $z_0^5 r^2\le z_0^7\le P_*$ gives
+\[
+  (z_0^3\norm{u_1}_1+z_0^5)F_B \le 77\bigl(z_0^3 r^3\cdot 8fb + z_0^5 r^2 T\bigr)/P_* \le 77(8fb + fb) = 693 f b \le 693\,\err
+\]
+(\LeanRef{GlobalTheory.\allowbreak{}CovHt.\allowbreak{}ShortPf.\allowbreak{}budget\_\allowbreak{}arith}). Multiplying by $C_{\mathrm{sh}}$ yields $c_s F_B \le C\,\err$.
+
+\emph{Part~(b) (Gmin).} Let $C_{\mathrm{gm}}\ge0$ be the absolute constant of \cref{res:P9.S8.R17.L2}~(a). Closedly on $\cls_{\Fam}$ for large $x$, the family sizes satisfy $\Lx \ge C_{\mathrm{gm}}+45$ (\LeanRef{GlobalTheory.\allowbreak{}family\_\allowbreak{}sizes\_\allowbreak{}eventually\_\allowbreak{}large}), $z_0^{12}\le P_*$, $\log\Pi_\kappa\le 2\Lx$, $\Pi_\kappa\ge1$, and the remaining cover-size bounds of \cref{res:P9.S8.R17.L2}~(a) hold for $\kappa_j$ (since $n_V \ge 8fr+4$ by the block-length conditions (\cref{res:P3.S4.R04b},~(B1) and~(B3)), and the first $p_j$ entries of $\kappa_j$ exceed $n_V/2$, \LeanRef{GlobalTheory.\allowbreak{}CovGminTop.\allowbreak{}half\_\allowbreak{}lt\_\allowbreak{}laOf}). Thus \cref{res:P9.S8.R17.L2}~(a) supplies $s_0\subseteq L(Y,\kappa_j)$ spanning $S_{\kappa_j}(Y)$ over $F_Y$ with $\norm{y}_{Y,\sigma}\le\exp(C_{\mathrm{gm}} z_0^2\Pi_\kappa)$ for all $y\in s_0$ and $\sigma$.
+
+By the type-level identification (\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}psi\_\allowbreak{}isTypeLevel\_\allowbreak{}latDeep\_\allowbreak{}eq\_\allowbreak{}latN}), there exist a type frame, a subgroup $S$ of level automorphisms of $Y$ with $\log\abs{S}\le 45 z_0^2$, and a character $\chi\colon S\to F_Y^\times$ such that $B_Y$ is the $\chi$-eigenlattice $L(Y,\kappa_j)^\chi$. Because the level automorphisms preserve the integral cusp lattice and Petersson norm (\LeanRef{GlobalTheory.\allowbreak{}LevelIsometry.\allowbreak{}keeps\_\allowbreak{}cusp\_\allowbreak{}lattice\_\allowbreak{}norm}) and $\norm{\cdot}_{Y,\sigma}$ is conjugation-symmetric and admits a Gram frame by deep-goodness, \cref{res:P9.S8.R17.L3} produces $s\subseteq B_Y$ spanning the $\chi$-eigenspace over $F_Y$ with
+\[
+  \norm{y}_{Y,\sigma} \le \abs{S}\exp(C_{\mathrm{gm}} z_0^2\Pi_\kappa) = \exp\bigl(\log\abs{S} + C_{\mathrm{gm}} z_0^2\Pi_\kappa\bigr)
+\]
+for all $y\in s$ and $\sigma$. Since $C_{\mathrm{gm}}+45\le \Lx\le z_0$, $1\le\Pi_\kappa$, $z_0^{12}\le P_*$, and $\log\abs{S}\le 45 z_0^2$, we obtain
+\[
+  \log\abs{S} + C_{\mathrm{gm}} z_0^2\Pi_\kappa \le (C_{\mathrm{gm}}+45)z_0^2\Pi_\kappa \le z_0^3\Pi_\kappa \le z_0^{12}\Pi_\kappa \le P_*\Pi_\kappa
+\]
+(\LeanRef{GlobalTheory.\allowbreak{}CovGminTop.\allowbreak{}num\_\allowbreak{}step}), so $\norm{y}_{Y,\sigma}\le\exp(P_*\Pi_\kappa)$ for all $y\in s$ and $\sigma$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Existence and Vandermonde defect bound for the quotient weight]\label{res:P9.S8.R17a.L1}\Origin{F}
+Let $\Phi_H$ be a finite non-empty set, let $r\ge 2$ and $1\le k_c<p_j<r$ with $r-p_j<p_j$, and let $T,d_{\mathrm{Fl}}\ge 1$, $c_0\in\Z_{\ge0}$, $h_0\in\Z_{>0}$, $S_0,\eta_0,\mathsf{B}\ge0$, $w\colon\Phi_H\to\R_{>0}$, and $u\colon\Phi_H\to\Z^r$ satisfy the divided-weight hypotheses:
+\begin{itemize}[leftmargin=*]
+\item $u_{\tau,k_c-1}=0$ for all $\tau$; $4d_{\mathrm{Fl}}+4\le T$; $4(c_0+2r+T+d_{\mathrm{Fl}}+1)\le h_0$ and $24 r T\le h_0$;
+\item $\abs{u_{\tau,\ell}+w_\tau}\le \eta_0+S_0+r$ for $\ell\ge k_c$, $0\le u_{\tau,\ell}\le S_0$ for $\ell<k_c$, and $4(\eta_0+2S_0+c_0+3r)+20rT\le w_\tau$;
+\item for all $\tau$ and $0\le \ell_1<r-1$: $u_{\tau,\ell_1}-u_{\tau,\ell_1+1}+2 \ge (T+d_{\mathrm{Fl}}+2)(T+d_{\mathrm{Fl}}+2+2r)$ when $\ell_1+1\neq p_j$, $u_{\tau,\ell_1}-u_{\tau,\ell_1+1}\ge h_0-1$ when $\ell_1\ge k_c$, and $u_{\tau,\ell_1}-u_{\tau,\ell_1+1}\ge h_0$ when $\ell_1+1=p_j$;
+\item $\abs{u_{\tau,\ell}}+c_0+4r\le 2\mathsf{B}$ for all $\tau,\ell$.
+\end{itemize}
+Put $T_1:=T+d_{\mathrm{Fl}}+1>0$. Define $u_1\colon\Phi_H\to\Z^r$ by $u_{1,\tau,k_c-1}:=0$ and integer floor division
+\begin{multline*}
+  u_{1,\tau,\ell_1} - u_{1,\tau,\ell_1+1} \\
+  := \floor[\Bigg]{\frac{u_{\tau,\ell_1}-u_{\tau,\ell_1+1} + \delta_{\ell_1+1,p_j}(-c_0-2r+2) + (1-\delta_{\ell_1+1,p_j})\cdot 2}{T_1}}
+\end{multline*}
+for $0\le \ell_1<r-1$, and set $u'_1:=u_1-3r\,\eta_{\mathrm{Hodge}}$ (so $u'_{1,\tau,\ell_1}-u'_{1,\tau,\ell_2}=u_{1,\tau,\ell_1}-u_{1,\tau,\ell_2}-3r$ for $\ell_1<p_j\le \ell_2$ and $u_{1,\tau,\ell_1}-u_{1,\tau,\ell_2}$ otherwise). Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item both $u_1(\tau)$ and $u'_1(\tau)$ are strictly decreasing for every $\tau\in\Phi_H$;
+\item $0\le \rho_B(u_1)<1$, and
+\[
+  \rho_B(u_1)\,h_0 \le 6\abs{\Phi_H}\,r^3 T;
+\]
+\item \textup{(Tail-weighted defect bound.)}
+\[
+  \rho_B(u_1) \le 3r\sum_{\tau\in\Phi_H}\left(\frac{r^2\cdot 2(T+d_{\mathrm{Fl}}+1)}{h_0} + \frac{2r^2 T}{w_\tau}\right);
+\]
+\item \textup{(Size bound.)} $T\sum_{\tau\in\Phi_H}\sum_{\ell=0}^{r-1}\abs{u_{1,\tau,\ell}} \le \sum_{\tau\in\Phi_H}\sum_{\ell=0}^{r-1}\abs{u_{\tau,\ell}} + \abs{\Phi_H}r(c_0+4r) \le 2\abs{\Phi_H}r\mathsf{B}$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}SizeRows.\allowbreak{}exists\_\allowbreak{}isDiv, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}SizeRows.\allowbreak{}rho\_\allowbreak{}bounds, GlobalTheory.\allowbreak{}MeanTop.\allowbreak{}divided\_\allowbreak{}strictAnti, GlobalTheory.\allowbreak{}MeanTop.\allowbreak{}divided\_\allowbreak{}gaps, GlobalTheory.\allowbreak{}MeanTop.\allowbreak{}divided\_\allowbreak{}weight\_\allowbreak{}size, GlobalTheory.\allowbreak{}T.\allowbreak{}weightDegreeDefect\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}divided\_\allowbreak{}weight}\par}
+
+\begin{proof}\sloppy
+\emph{Part~(i).} For $u_1$ constructed as in the statement (\LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}SizeRows.\allowbreak{}exists\_\allowbreak{}isDiv}), the adjacent difference $u_{1,\tau,\ell_1}-u_{1,\tau,\ell_1+1}$ satisfies:
+\begin{itemize}[leftmargin=*]
+\item when $\ell_1+1\neq p_j$, the lower bound on $u_{\tau,\ell_1}-u_{\tau,\ell_1+1}+2$ gives $u_{1,\tau,\ell_1}-u_{1,\tau,\ell_1+1}\ge T+d_{\mathrm{Fl}}+2+2r$;
+\item when $\ell_1+1=p_j$, $4(c_0+2r+T+d_{\mathrm{Fl}}+1)\le h_0\le u_{\tau,\ell_1}-u_{\tau,\ell_1+1}$ implies $2T(u_{1,\tau,\ell_1}-u_{1,\tau,\ell_1+1})\ge h_0$ and $4T(u_{1,\tau,\ell_1}-u_{1,\tau,\ell_1+1}-3r)\ge h_0$
+\end{itemize}
+(\LeanRef{GlobalTheory.\allowbreak{}MeanTop.\allowbreak{}divided\_\allowbreak{}gaps}). In particular every adjacent difference of $u_1(\tau)$ is at least $1$, and at $\ell_1+1=p_j$ we still have $u'_{1,\tau,\ell_1}-u'_{1,\tau,\ell_1+1}=u_{1,\tau,\ell_1}-u_{1,\tau,\ell_1+1}-3r\ge 1$ (\LeanRef{GlobalTheory.\allowbreak{}MeanTop.\allowbreak{}divided\_\allowbreak{}strictAnti}).
+
+\emph{Part~(ii).} For any $\tau\in\Phi_H$ and $0\le \ell_1<\ell_2<r$, set $q_{\tau,\ell_1,\ell_2}:=(u'_{1,\tau,\ell_1}-u'_{1,\tau,\ell_2})/(u_{1,\tau,\ell_1}-u_{1,\tau,\ell_2})$. When $\ell_2<p_j$ or $p_j\le \ell_1$, $q_{\tau,\ell_1,\ell_2}=1$. When $\ell_1<p_j\le \ell_2$, strict monotonicity gives $u_{1,\tau,\ell_1}-u_{1,\tau,\ell_2}\ge u_{1,\tau,p_j-1}-u_{1,\tau,p_j}\ge h_0/(2T)$, while $u'_{1,\tau,\ell_1}-u'_{1,\tau,\ell_2}=u_{1,\tau,\ell_1}-u_{1,\tau,\ell_2}-3r>0$. Hence $0<q_{\tau,\ell_1,\ell_2}\le 1$ and
+\[
+  1 - q_{\tau,\ell_1,\ell_2} = \frac{3r}{u_{1,\tau,\ell_1}-u_{1,\tau,\ell_2}} \le \frac{6rT}{h_0} \qquad\text{for all } 0\le \ell_1<\ell_2<r.
+\]
+Because $\rho_B(u_1)=1-\prod_{\tau\in\Phi_H}\prod_{0\le \ell_1<\ell_2<r}q_{\tau,\ell_1,\ell_2}$ with every factor in $(0,1]$, we have $0\le \rho_B(u_1)$, while strict antitonicity of $u'_1$ and $u_1$ gives $\operatorname{vd}(u'_1),\operatorname{vd}(u_1)>0$ and hence $\rho_B(u_1) = 1 - \operatorname{vd}(u'_1)/\operatorname{vd}(u_1) < 1$ (\LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}SizeRows.\allowbreak{}rho\_\allowbreak{}bounds}). Applying the elementary product bound $1-\prod_{i=1}^N \alpha_i \le N\eta_1$ for $\alpha_i\in[1-\eta_1,1]$ (\LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}SizeRows.\allowbreak{}prod\_\allowbreak{}near\_\allowbreak{}one}) over the $\abs{\Phi_H}$ embeddings and $\binom{r}{2}\le r^2$ pairs $\ell_1<\ell_2$ yields $\rho_B(u_1)\le \abs{\Phi_H}r^2\cdot(6rT/h_0)=6\abs{\Phi_H}r^3 T/h_0$.
+
+\emph{Parts~(iii) and~(iv).} Separating pairs $\ell_1<p_j\le \ell_2$ by whether $\ell_2$ lies in the upper or tail block and using $\abs{u_{\tau,\ell}+w_\tau}\le \eta_0+S_0+r$ refines the lower bound on $u_{1,\tau,\ell_1}-u_{1,\tau,\ell_2}$ to yield~(iii) (\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}weightDegreeDefect\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}divided\_\allowbreak{}weight}). Finally, summing the defining quotients from $k_c-1$ outward gives $T\sum_{\tau,\ell}\abs{u_{1,\tau,\ell}}\le \sum_{\tau,\ell}\abs{u_{\tau,\ell}}+\abs{\Phi_H}r(c_0+4r)$ (\LeanRef{GlobalTheory.\allowbreak{}MeanTop.\allowbreak{}divided\_\allowbreak{}weight\_\allowbreak{}size}), and $\abs{u_{\tau,\ell}}+c_0+4r\le 2\mathsf{B}$ completes~(iv).
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Parameter estimates]\label{res:P9.S8.R17a}\Origin{F}
+Closedly on the admissible family class $\cls_{\Fam}$ (\cref{res:P3.S4.R03,res:P3.S4.R04a,res:P3.S4.R04b,res:P3.S4.R05,res:P3.S4.R09,res:P3.S4.R09a,res:P3.S4.R10,res:P3.S4.R21}, with closedness calculus \cref{res:P3.S4.R11}), the following hold eventually at all scales $x\ge x_0$ with $x>\xF$, all admissible compatibility-tied points $P$ of $\Fam$ at scale $x$, and all lift indices $j$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \textup{(Host numerical bounds.)} For every real $M\ge0$, closedly on $\cls_{\Fam}$ there exists $A\ge 1$ (independent of $x,P$) such that eventually at all compatibility-tied points $P$ of $\Fam$ at scale $x$:
+\begin{align*}
+  M &\le \Lx, & 10 &\le \Lx\le x, & 1 &\le \log\log x, \\
+  f &\ge 8, & [E:\Q] &= 2f, & \log(fr) &\le \Lx, \\
+  \log n_V &\le \Lx, & \log g_0,\log g_1 &\le 9\Lx+1, & \log\abs{\operatorname{disc}(E)} &\le 4f\Lx, \\
+  \log d &\le \Lx, & B_{\mathrm{spl}} &\ge 5, & \gcd(15,g_0 g_1) &= 1, \\
+  z_0^{12} &\le P_*, & P_* &\le x^A, & fr n_V \Lx &\le x^A,
+\end{align*}
+together with $(x^A)^M \le b$ and $\sqrt{b}\le w_\flat(n)$.
+
+\item \textup{(Weight numerical bounds.)} Closedly on $\cls_{\Fam}$, eventually at all compatibility-tied points $P$ of $\Fam$ and all $j\in\{1,\dots,m\}$: $(p_j,q_j)$ is the signature of $\Wj{j}$ with $p_j+q_j=r$; $\abs{\Phi_H}=f$; $d_{\mathrm{Fl}}=f\binom{r}{2}$; the weight datum of $\kappa_j$ is dominant (antitone in each row, at every embedding $E\hookrightarrow\C$) with column count $n_V$, which is even; $\err=fmb\Lx\log\log x$; $\abs{\log\Om}\le 3\Lx$; $\abs{\kappa_{j,\tau,\ell}}\le 4b$ for all $\tau,\ell$; $w_\flat(n)\le 2a_\tau$ for all $\tau$; $P_*^2 r m k d_{\mathrm{Fl}}^3\le b$ and $P_* T d_{\mathrm{Fl}}^2\Lx\le b$; and when $j<m$, there exist $h_0\in\Z$, $S_0,\eta_0\ge0$ satisfying $P_*(S_0+\eta_0)\le 100 w_\flat(n)$, $4T^2\le h_0$, $P_* T r f^2 m^2 k d_{\mathrm{Fl}}\le h_0$, and the divided-weight hypotheses of \cref{res:P9.S8.R17a.L1} for $u=u_{\mathrm{wt}}$ with $k_c=k-1$, $p_j$, $T$, $d_{\mathrm{Fl}}$, $c_0$, these $h_0,S_0,\eta_0$, weights $w_\tau:=a_\tau$ (the anchor entries) and $\mathsf{B}:=4b$.
+
+\item \textup{(Pointwise size bounds.)} Closedly on $\cls_{\Fam}$, there exists $A\ge 1$ such that eventually at all compatibility-tied points $P$ of $\Fam$ and all $j\in\{1,\dots,m\}$:
+\begin{gather*}
+  1\le b\le \err \le x^A b, \qquad \abs{\mathrm{cov}_j}\le x^A b, \\
+  \abs{\mathrm{cov}_j}\le P_*\Pi_\kappa, \qquad b\le P_*\Pi_\kappa,
+\end{gather*}
+and when $j<m$, there exists a unique quotient weight $u_1$ for $(u_{\mathrm{wt}},c_0,k-2,T)$ (as in \cref{res:P9.S8.R17a.L1}), both $u_1(\tau)$ and $u'_1(\tau)$ are strictly decreasing for every $\tau\in\Phi_H$, and
+\[
+  3 d_{\mathrm{Fl}}+5\le T,\qquad 0\le \rho_B(u_1)<1,\qquad \zeta(u_1)<1.
+\]
+Moreover, there exists $w\colon\Phi_H\to\Z$ with $\abs{w_\tau}\le 3r$ for all $\tau$ such that $u_M = u_{\mathrm{wt}}^{\mathrm{run}}(T) + \widetilde{w}$ (with $u_{\mathrm{wt}}^{\mathrm{run}}(s)=\kappa_{\mathrm{tan}}+u_2+(d_{\mathrm{Fl}}+s)u_1$ as in the Conventions).
+
+\item \textup{(Anchor estimates.)} Closedly on $\cls_{\Fam}$, eventually at all compatibility-tied points $P$ of $\Fam$ and all lift indices $j\in\{1,\dots,m\}$,
+\begin{gather*}
+  \abs[\Big]{\mathrm{cov}_j - \sum_{\tau\in\Phi_H}(p_j-q_j)a_\tau\log\Om} \le 100\,\err,\\
+  q_j\Lx\sum_{\tau\in\Phi_H}\abs{a_\tau} \le 100\,\err,\qquad fr n_V\Lx \le b.
+\end{gather*}
+
+\item \textup{(Cover-level size bounds.)} Closedly on $\cls_{\Fam}$, eventually at all compatibility-tied points $P$ of $\Fam$, all $j\in\{1,\dots,m-1\}$, and every good deep cover $Y$ of $\mathrm{Sh}_j$ (\cref{res:P9.S8.R08}, with depth $e:=\floor{3\Lx/\log 3}_+$ and $M_Y=g_0g_1\cdot 15^e$):
+\begin{align*}
+  \log M_Y &\le 30\Lx, & \mathrm{sz}(E) &\le 3\Lx, & e &\ge 4, \\
+  r+1 &< g_0,g_1, & f &\ge 8, & r &\ge 100, \\
+  \log\Pi_\kappa &\le 2\Lx, & z_0^{12} &\le P_*, & T P_* &\le \sqrt{b}, \\
+  \zeta(u_1) P_*\Pi_\kappa &\le b, & \zeta(u_1) &\le \tfrac{1}{2},
+\end{align*}
+together with $\abs[\big]{\frac{p_j-q_j}{2}\log\Om + q_j(\log d-\log\rd_E)} \le 9r\Lx$,
+and for both $u_1$ and $u_2:=u_1+r_{\mathrm{rem}}$ and all $0\le s\le T$,
+\[
+  \norm{u_1}_1,\ \norm{u_2}_1 \le z_0^2\Bigl(\frac{\Pi_\kappa}{T}+1\Bigr), \qquad \norm{u_{\mathrm{wt}}^{\mathrm{run}}(s)}_1 \le z_0^2\,\Pi_\kappa.
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}Sizes.\allowbreak{}hostN\_\allowbreak{}alt, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}Sizes.\allowbreak{}hostNum\_\allowbreak{}of\_\allowbreak{}sizes, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}WtShape.\allowbreak{}wtN\_\allowbreak{}z, GlobalTheory.\allowbreak{}T.\allowbreak{}lift\_\allowbreak{}weight\_\allowbreak{}numerator, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}WtShape.\allowbreak{}wtNum\_\allowbreak{}at, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}SizeRows.\allowbreak{}size\_\allowbreak{}alt\_\allowbreak{}bis, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}SizeRows.\allowbreak{}sizeAt\_\allowbreak{}of, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}anchor\_\allowbreak{}holds\_\allowbreak{}alt, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}AnchorRd.\allowbreak{}anchorAt\_\allowbreak{}of, GlobalTheory.\allowbreak{}T.\allowbreak{}size\_\allowbreak{}bounds\_\allowbreak{}for\_\allowbreak{}family\_\allowbreak{}alt, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}CovSz.\allowbreak{}size\_\allowbreak{}rows\_\allowbreak{}alt, GlobalTheory.\allowbreak{}T.\allowbreak{}weight\_\allowbreak{}parameter\_\allowbreak{}strict\_\allowbreak{}antitone\_\allowbreak{}alt, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}ZedSz.\allowbreak{}zed\_\allowbreak{}size\_\allowbreak{}alt, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}WtSz.\allowbreak{}wts\_\allowbreak{}le\_\allowbreak{}alt, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}WtRun.\allowbreak{}wt\_\allowbreak{}size\_\allowbreak{}alt, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}CovSz.\allowbreak{}kapT\_\allowbreak{}at, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}FlatSz.\allowbreak{}abs\_\allowbreak{}flatDegVal\_\allowbreak{}le}\par}
+
+\begin{proof}\sloppy
+\emph{Part~(a).} Fix $M\ge 0$, take $\eps_1=1$ and the trivial closedness threshold, let $\Fam\in\cls_{\Fam}$ have parameter $\eps>0$, and put $A:=22+\abs{C_t}$ (where $C_t\ge 0$ since $1\le t\le x^{C_t}$ in \cref{res:P3.S4.R03}~(S20)). Since $\eps>0$ and $\eps_z=\eps/J>0$, for sufficiently large $x$ we have $M\le x^\eps=\Lx$, $10\le\Lx$, $1\le\log\log x$, $(x^A)^M\le \exp(x^\eps)=b$, $5\le x^{\eps_z/5}$, and $x\ge 10^{60}$ (\LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}Sizes.\allowbreak{}eventually\_\allowbreak{}scale}). The remaining inequalities follow from the family bounds $g_0,g_1\le e^{9\Lx+1}$ (\cref{res:P3.S4.R13}~(D1)), the parameter and size conditions (\cref{res:P3.S4.R03,res:P3.S4.R04a,res:P3.S4.R04b,res:P3.S4.R05}), and the host root-discriminant bound (\cref{res:P2.S1.R09}): with $\theta_s=\eps/100$, (Z1) gives $n\ge x^{2+8\eps-\theta_s}\ge x\ge 4$ so $f=2n\ge 8$; $[E:\Q]=4n=2f$; (Z21) gives $g_k\ge (kb)^8\ge 2^8>15$ prime, so $\gcd(15,g_0g_1)=1$; (B1)--(B2) give $P_*=C_P z_0^{e_P}\ge z_0^{12}$ (as $C_P\ge 1, e_P\ge 12$) and $P_*\le x^{C_t}\le x^A$; $n_V=r+t\le 2t\le 2x^{C_t}$ (via (S20) of \cref{res:P3.S4.R03}) and $fr\le x^{20}$ give $fr n_V\Lx\le x^{20+1+C_t+1}\le x^A$; and $\sqrt{b}\le w_\flat(n)$ is (Z18) (\LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}Sizes.\allowbreak{}hostNum\_\allowbreak{}of\_\allowbreak{}sizes}).
+
+\emph{Part~(b).} For $x\ge\max(8, 3^{4/\eps})$ we have $\log x\ge 2$ and $\Lx\ge 3$. From $\log\rd_E\le \Lx$, $\abs{\re\LdL{\chid}}\le \Lx$, and $\gamma\in(\tfrac{1}{2},1)$ comes $\abs{\log\Om}\le 3\Lx$ (\LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}WtShape.\allowbreak{}abs\_\allowbreak{}logOm\_\allowbreak{}le}). Using the cloud and node windows of the Harish-Chandra parameters (\cref{res:P3.S4.R01,res:P3.S4.R05}), $\abs{\kappa_{j,\tau,\ell}}\le 4b$ and $w_\flat(n)-r\le a_\tau$, which together with $40(S_c+\eta_{\mathrm{sz}})\le w_\flat(n)$ (from $P_*\ge 40$ and (Q12)/(Z14) of \cref{res:P3.S4.R04a,res:P3.S4.R05}) yields $w_\flat(n)\le 2a_\tau$. From the block-length conditions (B1)--(B7) (\cref{res:P3.S4.R04b}) and $T=\ceil{P_*^2 d_{\mathrm{Fl}}^2 k/m}\le T_O$ (\LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}WtShape.\allowbreak{}len\_\allowbreak{}le}) we obtain $4d_{\mathrm{Fl}}+4\le T$ (\LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}WtShape.\allowbreak{}len\_\allowbreak{}ge}), the spacing bounds $4(c_0+2r+T+d_{\mathrm{Fl}}+1)\le h_0$ and $24rT\le h_0$ (\LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}WtShape.\allowbreak{}spacing\_\allowbreak{}ge}), and the product bounds $P_* T r f^2 m^2 k d_{\mathrm{Fl}}\le h_0$, $P_*^2 r m k d_{\mathrm{Fl}}^3\le b$, and $P_* T d_{\mathrm{Fl}}^2\Lx\le b$ (\LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}WtShape.\allowbreak{}prod\_\allowbreak{}bounds}). All divided-weight hypotheses of \cref{res:P9.S8.R17a.L1} hold for $u=u_{\mathrm{wt}}$ with $h_0$ from the point, $S_0=S_c$, $\eta_0=\eta_{\mathrm{sz}}$, and $w_\tau=a_\tau$ (\LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}WtShape.\allowbreak{}wtNum\_\allowbreak{}at}).
+
+\emph{Part~(c).} Take $A_0$ from~(a) for $M=1$ and put $A:=A_0+2$. From~(a) and~(b) we have $1\le b\le \err\le x^A b$ (since $frn_V\Lx\le x^{A_0}$ and $\log\log x\le x$). Moreover, $\abs{\mathrm{cov}_j}\le 3r\Lx \sum_\rho e_{\rho,j}$ (\LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}SizeRows.\allowbreak{}mainT\_\allowbreak{}le}), while using the bijection $\Phi_H\simeq\Pl$ and comparing $e_{\tau,j}$ to the top coordinate $\kappa_{j,\tau,0}$ gives $\sum_\rho e_{\rho,j}\le \Pi_\kappa+fr$ and $b\le \Pi_\kappa+r$ (\LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}SizeRows.\allowbreak{}sum\_\allowbreak{}e\_\allowbreak{}le}). Using $\Pi_\kappa\le 4frb$, $fr^2\Lx\le x^{A_0}$, $9r\Lx\le P_*$, and $36\le x^2$ gives $\abs{\mathrm{cov}_j}\le x^A b$, $\abs{\mathrm{cov}_j}\le P_*\Pi_\kappa$, and $b\le P_*\Pi_\kappa$. For $j<m$, \cref{res:P9.S8.R17a.L1}~(i),(ii) give existence and strict monotonicity of $u_1$ and $u'_1$ with $0\le\rho_B(u_1)<1$ and $\rho_B(u_1)h_0\le 6fr^3 T$. Since $z_0\ge 160$, $P_*\ge z_0^{12}$ (giving $100\le P_*^2$, hence $d_{\mathrm{Fl}}^2/T\le d_{\mathrm{Fl}}^2/(P_*^2 d_{\mathrm{Fl}}^2 k/m)\le 1/100$), and $h_0\ge 6400 r^2 T d_{\mathrm{Fl}}$ (from $P_* T r f^2 m^2 k d_{\mathrm{Fl}}\le h_0$), we get $6400 d_{\mathrm{Fl}}\rho_B(u_1)\le 6$, whence $\zeta(u_1)=7(d_{\mathrm{Fl}}^2/T+d_{\mathrm{Fl}}\rho_B(u_1))<1$ (\LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}SizeRows.\allowbreak{}sizeAt\_\allowbreak{}of}). Uniqueness of $u_1$ and the identity $u_M = u_{\mathrm{wt}}^{\mathrm{run}}(T)+\widetilde{w}$ with $\abs{w_\tau}\le 3r$ follow from the remainder identity $u_M=u_{\mathrm{wt}}^{\mathrm{run}}(T)+(u_M-\kappa_{\mathrm{tan}})_{\cdot,k-2}^{\sim}$ (\LeanRef{GlobalTheory.\allowbreak{}QuoWt.\allowbreak{}weights\_\allowbreak{}at\_\allowbreak{}point\_\allowbreak{}alt}).
+
+\emph{Part~(d).} By definition of the cloud and anchor entries, $\abs{a_\tau - e_{\tau,j}}\le S_c+n_V+m+t+2$ for every $\tau$ (\LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}AnchorRd.\allowbreak{}abs\_\allowbreak{}anchor\_\allowbreak{}sub\_\allowbreak{}le}). Using $w_\flat(n)\le 2a_\tau\le 8b$ and $rS_c\le 2k S_c\le 2w_\flat(n)\le 16b$ (by (Q7) of \cref{res:P3.S4.R04a} and (Z17) of \cref{res:P3.S4.R05}, $kS_c\le w_\flat(n)$) together with $r n_V\le b$ (from $frn_V\Lx\le x^{A_0}\le b$) and $n_V+m+t+2\le 4n_V$ gives $r(S_c+n_V+m+t+2)\le 20b$. Summing over the $f$ places $\tau$ and multiplying by $\abs{\log\Om}\le 3\Lx$ yields
+\[
+  \abs[\Big]{\mathrm{cov}_j - \sum_{\tau\in\Phi_H}(p_j-q_j)a_\tau\log\Om} \le 60 f b \Lx \le 100\,\err.
+\]
+Similarly, $\abs{a_\tau}\le 4b$ and $q_j\le m$ give $q_j\Lx\sum_\tau\abs{a_\tau}\le 4fmb\Lx\le 100\,\err$, and $fr n_V\Lx\le b$ holds from~(a) (\LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}AnchorRd.\allowbreak{}anchorAt\_\allowbreak{}of}).
+
+\emph{Part~(e).} Applying~(a) with $M=6$ and $M=18$ and~(b),(c) gives all listed cover-level bounds: $\log M_Y\le 30\Lx$, $\mathrm{sz}(E)\le 3\Lx$, $e\ge 4$, and $r+1<g_0,g_1$ follow as in \cref{res:P9.S8.R17} (\LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}CovSz.\allowbreak{}sizes\_\allowbreak{}of\_\allowbreak{}cover\_\allowbreak{}alt}); $\abs{\tfrac{p_j-q_j}{2}\log\Om+q_j(\log d-\log\rd_E)}\le 9r\Lx$ follows from $\abs{\log\Om}\le 3\Lx$, $\log d\le\Lx$, and $\log\rd_E=\log\abs{\operatorname{disc}(E)}/(2f)\le 2\Lx$ (\LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}FlatSz.\allowbreak{}abs\_\allowbreak{}flatDegVal\_\allowbreak{}le}); $\log\Pi_\kappa\le 2\Lx$ (from $\Pi_\kappa\le 4frb\le b^2$) and $TP_*\le \sqrt{b}$ (from $(x^A)^{18}\le b$) are proved in \LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}CovSz.\allowbreak{}kapT\_\allowbreak{}at}; $\zeta(u_1)P_*\Pi_\kappa\le b/2\le b$ and $\zeta(u_1)\le 1/2$ follow by substituting \cref{res:P9.S8.R17a.L1}~(iii) into the parameter inequality \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}seven\_\allowbreak{}mul\_\allowbreak{}height\_\allowbreak{}bound\_\allowbreak{}le\_\allowbreak{}half\_\allowbreak{}of\_\allowbreak{}parameters} (\LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}ZedSz.\allowbreak{}zed\_\allowbreak{}at}); and the $\ell^1$ bounds on $u_1,u_2$ and $u_{\mathrm{wt}}^{\mathrm{run}}(s)$ ($0\le s\le T$) follow from \cref{res:P9.S8.R17a.L1}~(iv) and the remainder estimates using $M=10$ (yielding $P_*^{10}\le b$, \LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}WtSz.\allowbreak{}at\_\allowbreak{}pt}, \LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}WtRun.\allowbreak{}sum\_\allowbreak{}abs\_\allowbreak{}wt\_\allowbreak{}le\_\allowbreak{}point}).
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Degree shift under twisting by flat sections and root sections]\label{res:P9.S8.R22.L1}\Origin{F}
+Assume the abelian de~Rham and published Hodge-bundle inputs (\cref{res:A.9.7}, together with \cref{res:P9.S8.R08} for unramified points). Let $D$ be a chain datum at a point $P$, let $j\in\{1,\dots,m-1\}$, and let $Y$ be a good deep cover of $\mathrm{Sh}_j$ (\cref{res:P9.S8.R08}). Suppose that flat lines exist on $Y$ with constants $c_1(\tau)\in\R$ ($\tau\in\Phi_H$) given by the flat-degree formula (\cref{res:P9.S7.R15}, so $c_1(\tau) = -\tfrac{p_j-q_j}{2}\log\Om - q_j(\log d-\log\rd_E)$ for all $\tau\in\Phi_H$), and that the host numerical estimates of \cref{res:P9.S8.R17a}~(a) hold (with $M=0$). Let $\mathcal{B}_Y$ be the finite set of bad primes of $Y$, namely the primes dividing $2 d \abs{\operatorname{disc}(E)} M_Y$ (where $A_{l_2}=1$ so $M'_{l_2}=M_Y$). Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item For every $\tau\in\Phi_H$, $\abs{c_1(\tau)+\tfrac{p_j-q_j}{2}\log\Om}\le 3q_j\Lx$, and $\sum_{p\in\mathcal{B}_Y}\log p \le 40\Lx$; moreover the uniformisations of $Y$ form complex uniformisation data for $(W_j,\mathrm{dict})$ (\cref{res:P9.S8.R01}), the auxiliary level $l_2$ of $Y$ is good at every prime, and flat lines exist on $Y$.
+\item Let $w\colon\Phi_H\to\Z$ be any integer vector and $\mathsf{m}_0\in\N$ any non-negative integer. Then for every weight pair $(\lambda,\mathsf{n})\in(\Z^r)^{\Phi_H}\times\Z$ that is globally good on $Y$ (meaning its cusp lattice $L(Y,(\lambda,\mathsf{n}))$ is finitely generated over $\cO_{F_Y}$, spans $S_{(\lambda,\mathsf{n})}(Y)$ over $F_Y$, and has a Gram frame), the twisted weight $(\lambda+\widetilde{w},\,\mathsf{n}+\mathsf{m}_0)$ is also globally good on $Y$, has the same cusp-space rank,
+\[
+  \operatorname{rk} S_{(\lambda+\widetilde{w},\,\mathsf{n}+\mathsf{m}_0)}(Y) = \operatorname{rk} S_{(\lambda,\,\mathsf{n})}(Y),
+\]
+and its Arakelov degree satisfies
+\begin{multline*}
+  \widehat{\deg}\, S_{(\lambda+\widetilde{w},\,\mathsf{n}+\mathsf{m}_0)}(Y)
+  \ge \widehat{\deg}\, S_{(\lambda,\,\mathsf{n})}(Y) \\
+  + \operatorname{rk} S_{(\lambda,\,\mathsf{n})}(Y)\Biggl(\sum_{\tau\in\Phi_H} w_\tau c_1(\tau)
+  - q_j(\log\rd_E)\sum_{\tau\in\Phi_H}\abs{w_\tau} \\
+  - \mathsf{m}_0 fr\Bigl(\frac{\log(2\pi)}{2}+\log\rd_E\Bigr) - \sum_{p\in\mathcal{B}_Y}\log p\Biggr).
+\end{multline*}
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}FlatVal.\allowbreak{}flat\_\allowbreak{}val\_\allowbreak{}alt, GlobalTheory.\allowbreak{}T.\allowbreak{}abs\_\allowbreak{}flat\_\allowbreak{}c1\_\allowbreak{}add\_\allowbreak{}logOm\_\allowbreak{}le\_\allowbreak{}and\_\allowbreak{}logSum\_\allowbreak{}badPrimes\_\allowbreak{}le, GlobalTheory.\allowbreak{}T.\allowbreak{}flatLine\_\allowbreak{}thetaRoot\_\allowbreak{}twist\_\allowbreak{}twistingSection, GlobalTheory.\allowbreak{}FlatRootTwist.\allowbreak{}flat\_\allowbreak{}root\_\allowbreak{}twist, GlobalTheory.\allowbreak{}FlatTwisting.\allowbreak{}twSec\_\allowbreak{}of\_\allowbreak{}flat, GlobalTheory.\allowbreak{}Proof.\allowbreak{}TwistedWeightDegree.\allowbreak{}degW\_\allowbreak{}twist, GlobalTheory.\allowbreak{}FlatLine.\allowbreak{}FlatSec.\allowbreak{}shift, GlobalTheory.\allowbreak{}FlatLine.\allowbreak{}FlatSec.\allowbreak{}shift\_\allowbreak{}spec}\par}
+
+\begin{proof}\sloppy
+\emph{Part~(a).} Because $Y$ is a good deep cover, $Y$ supplies complex uniformisation data, good level data at all primes, non-empty geometrically irreducible components, and unramified points off $\mathcal{B}_Y$ (\LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}FlatVal.\allowbreak{}isComplexData}, \LeanRef{GlobalTheory.\allowbreak{}LawsDeep.\allowbreak{}laws\_\allowbreak{}deep}, \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}unramified\_\allowbreak{}points\_\allowbreak{}of\_\allowbreak{}deep\_\allowbreak{}cover}). By \cref{res:P9.S7.R15}, the flat-section degree at every component and every $\tau\in\Phi_H$ equals $\tfrac{p_j-q_j}{2}\log\Om+q_j(\log d-\log\rd_E)$, so $c_1(\tau)=-\tfrac{p_j-q_j}{2}\log\Om-q_j(\log d-\log\rd_E)$ is independent of components (\LeanRef{GlobalTheory.\allowbreak{}FlatLine.\allowbreak{}FlatExistsAt.\allowbreak{}c1\_\allowbreak{}eq}). Consequently,
+\[
+  \abs[\Big]{c_1(\tau)+\frac{p_j-q_j}{2}\log\Om} = q_j\abs{\log d - \log\rd_E} \le 3 q_j \Lx,
+\]
+using $0\le \log d\le \Lx$ and $0\le \log\rd_E = \log\abs{\operatorname{disc}(E)}/(2f)\le 2\Lx$ from \cref{res:P9.S8.R17a}~(a) (\LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}FlatVal.\allowbreak{}abs\_\allowbreak{}log\_\allowbreak{}sub\_\allowbreak{}lrd\_\allowbreak{}le}). Similarly, since every prime dividing $\operatorname{disc}(E)$ divides $Q_S q d$ (\cref{res:P2.S1.R09}) and $2\mid Q_S$ while $M_Y = g_0 g_1\cdot 15^e$, every prime $p\in\mathcal{B}_Y$ divides $Q_S q d g_0 g_1\cdot 15$ (\LeanRef{GlobalTheory.\allowbreak{}BadLog.\allowbreak{}dvd\_\allowbreak{}of\_\allowbreak{}mem\_\allowbreak{}badPrimes}); since $\log(Q_S q d)\le\Lx$ (from $(Q_S q d)^{36}\le b^{1/2}$), $\log g_0,\log g_1\le 9\Lx+1$, $\log 15\le 14$, and $\Lx\ge 10$, we get $\log(Q_S q d g_0 g_1\cdot 15)\le 40\Lx$ (\LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}FlatVal.\allowbreak{}log\_\allowbreak{}level\_\allowbreak{}le}).
+
+\emph{Part~(b).} On each component $Z\in\operatorname{Comp}(Y)$, pick flat sections $s_\tau$ ($\tau\in\Phi_H$) of constant norm (\cref{res:P9.S7.R15}) and form the shifted constant section $s^{(w)}$ of weight $\widetilde{w}$ by taking the product $\prod_{\tau\in\Phi_H} s_\tau^{\otimes(-w_\tau)}$. By the shift degree identity (\LeanRef{GlobalTheory.\allowbreak{}FlatLine.\allowbreak{}FlatSec.\allowbreak{}shift\_\allowbreak{}spec}), its degree is
+\[
+  \deg\bigl(s^{(w)}\bigr) = \sum_{\tau\in\Phi_H} w_\tau\bigl(-\deg(s_\tau)\bigr) = \sum_{\tau\in\Phi_H} w_\tau c_1(\tau),
+\]
+since $\deg(s_\tau)=-c_1(\tau)$. Passing to a twisting section $t_1$ via unramified points (\LeanRef{GlobalTheory.\allowbreak{}FlatTwisting.\allowbreak{}exists\_\allowbreak{}twSec\_\allowbreak{}of\_\allowbreak{}const}) adds the defect of the flat-line divisors; since $\rd_E \ge \sqrt{d} \ge 1$ (\cref{res:P2.S1.R09}, hence $\abs{\log\rd_E-\log d}\le \log\rd_E$, formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}abs\_\allowbreak{}logRootDisc\_\allowbreak{}sub\_\allowbreak{}log\_\allowbreak{}hostPrime\_\allowbreak{}le}), its lower Arakelov degree bound (sum of the archimedean constant log-norm and finite-place denominator lower bounds away from $\mathcal{B}_Y$) satisfies
+\begin{align*}
+  \deg_{\mathrm{lo}}(t_1)
+  &= \sum_{\tau\in\Phi_H} w_\tau c_1(\tau) - q_j(\log\rd_E - \log d)\sum_{\tau\in\Phi_H} w_\tau \\
+  &\ge \sum_{\tau\in\Phi_H} w_\tau c_1(\tau) - q_j(\log\rd_E)\sum_{\tau\in\Phi_H}\abs{w_\tau}
+\end{align*}
+(\LeanRef{GlobalTheory.\allowbreak{}FlatTwisting.\allowbreak{}twSec\_\allowbreak{}of\_\allowbreak{}flat}). On the other hand, the key-root twisting section $t_2$ (\LeanRef{GlobalTheory.\allowbreak{}KeyRootTw.\allowbreak{}exists\_\allowbreak{}twSec\_\allowbreak{}keyRoot}, via \cref{res:A.8.8,res:A.9.7}) provides a central twist of degree $1$ (corresponding to weight $\mathrm{wt}(0,1)$, central exponent $2$) with $\deg_{\mathrm{lo}}(t_2)\ge -fr(\tfrac{1}{2}\log(2\pi)+\log\rd_E)$ and integrality off $\mathcal{B}_Y$. Multiplying $t_1$ by $t_2^{\otimes \mathsf{m}_0}$ yields a twisting section $t_Z$ of weight $\mathrm{wt}(\widetilde{w}, \mathsf{m}_0)$ integral off $\mathcal{B}_Y$ whose lower degree satisfies the displayed bracket plus $\sum_{p\in\mathcal{B}_Y}\log p$.
+
+Multiplication by $t_Z$ on each component preserves goodness and rank (\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}twistingSection\_\allowbreak{}preserves\_\allowbreak{}hermitianLattices\_\allowbreak{}ranks}) and, after clearing finite-place denominators away from $\mathcal{B}_Y$ by an integral ideal $\mathfrak{a}\subset\cO_{F_Y}$ of bounded norm, shifts the Arakelov degree on $Z$ by at least $\operatorname{rk}_Z\cdot(\deg_{\mathrm{lo}}(t_Z)-\sum_{p\in\mathcal{B}_Y}\log p)$ (\LeanRef{GlobalTheory.\allowbreak{}FlatTw.\allowbreak{}degOn\_\allowbreak{}add\_\allowbreak{}rank\_\allowbreak{}mul\_\allowbreak{}degLo\_\allowbreak{}le}, using \cref{res:P3.S1.R16}). Since $\mathrm{wt}(\lambda,\mathsf{n})$ has even central weight $2\mathsf{n}$, summing over the finitely many components $Z\in\operatorname{Comp}(Y)$ (\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}component\_\allowbreak{}ranks\_\allowbreak{}degrees\_\allowbreak{}add\_\allowbreak{}with\_\allowbreak{}masses}) gives~(b).
+\end{proof}
+
+%=====================================================================
+\begin{proposition}[The flat twist]\label{res:P9.S8.R22}\Origin{F}
+Assume the published Hodge-bundle inputs of \cref{res:P9.S8.R08} (in particular \cref{res:A.9.7}).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \textup{(Explicit bound from an anchor constant.)} Suppose at a compatibility-tied point $P$ of a family $\Fam\in\cls_{\Fam}$ at scale $x>\xF$, a lift index $j\in\{1,\dots,m-1\}$, and a good $\Lx$-cover $Y$ of $\mathrm{Sh}_j$ (\cref{res:P9.S8.R01}) satisfying the deep-goodness conditions (\cref{res:P9.S8.R08}), flat lines exist on $Y$ (\cref{res:P9.S7.R15}), and the conclusions of \cref{res:P9.S8.R17a}~(a) (with $M=0$), \cref{res:P9.S8.R17a}~(b), and \cref{res:P9.S8.R22.L1}~(a) hold together with the anchor estimate \cref{res:P9.S8.R17a}~(d) with constant $C_A\in\R$ in place of $100$. Then
+\[
+  \mu\bigl(S_{\kappa_j-c_0\eta_{\mathrm{Hodge}}}(Y)\bigr) \ge \mu\bigl(S_{u_M}(Y)\bigr) - \mathrm{cov}_j - (11 C_A + 83)\,\err.
+\]
+\item \textup{(Closed family statement.)} Assume that closedly on $\cls_{\Fam}$ the deep-goodness (\cref{res:P9.S8.R08}) and flat-degree (\cref{res:P9.S7.R15}) conditions hold, and put $C_F:=11\cdot 100+83 = 1183$. Then closedly on $\cls_{\Fam}$, eventually at all compatibility-tied points $P$ of $\Fam$, all $j\in\{1,\dots,m-1\}$, and every good $\Lx$-cover $Y$ of $\mathrm{Sh}_j$ (\cref{res:P9.S8.R01}):
+\[
+  \mu\bigl(S_{\kappa_j-c_0\eta_{\mathrm{Hodge}}}(Y)\bigr) \ge \mu\bigl(S_{u_M}(Y)\bigr) - \mathrm{cov}_j - C_F\,\err.
+\]
+\end{enumerate}
+\end{proposition}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}FlatAt, GlobalTheory.\allowbreak{}FlatSplit.\allowbreak{}flat\_\allowbreak{}at\_\allowbreak{}of\_\allowbreak{}split\_\allowbreak{}covering, GlobalTheory.\allowbreak{}FlatSplit.\allowbreak{}flat\_\allowbreak{}alt\_\allowbreak{}alt, GlobalTheory.\allowbreak{}FlatSplit.\allowbreak{}twice\_\allowbreak{}twist\_\allowbreak{}ge}\par}
+
+\begin{proof}\sloppy
+Part~(b) follows from~(a) and \cref{res:P9.S8.R17a}~(a),(b),(d) together with \cref{res:P9.S8.R22.L1}~(a) (taking $C_A=100$, using closedness calculus \cref{res:P3.S4.R11}). To prove~(a), note first that by the deep-goodness conclusion of \cref{res:P9.S8.R08}, $Y$ is globally good at $(u_M,0)$, and by \cref{res:P9.S8.R22.L1}~(a), $Y$ carries complex uniformisation data, good level data at all primes, flat lines, and unramified points off $\mathcal{B}_Y$. Applying \cref{res:P9.S8.R22.L1}~(b) to the globally good weight $(u_M, 0)$ with $w_\tau := a_\tau$ ($\tau\in\Phi_H$) and $\mathsf{m}_0 := \floor{n_V/2}$ yields
+\[
+  \operatorname{rk} S_{(u_M+\widetilde{a},\,\floor{n_V/2})}(Y) = \operatorname{rk} S_{u_M}(Y)
+\]
+together with the Arakelov degree inequality
+\begin{multline*}
+  2\widehat{\deg} S_{(u_M+\widetilde{a},\,\floor{n_V/2})}(Y) - 2\widehat{\deg} S_{u_M}(Y) \\
+  \ge 2\operatorname{rk} S_{u_M}(Y)\Biggl(\sum_{\tau\in\Phi_H} a_\tau c_1(\tau) - q_j(\log\rd_E)\sum_{\tau\in\Phi_H}\abs{a_\tau} \\
+  - \floor{n_V/2}\,fr\Bigl(\frac{\log(2\pi)}{2}+\log\rd_E\Bigr) - \sum_{p\in\mathcal{B}_Y}\log p\Biggr).
+\end{multline*}
+Because $n_V$ is even (from the column-parity condition in \cref{res:P9.S8.R17a}~(b), \LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}WtNum}), the shifted weight $(u_M + \widetilde{a},\, \floor{n_V/2})$ induces the exact same Borel weight character on the unitary Shimura variety as $\kappa_j - c_0\eta_{\mathrm{Hodge}}$ (centred at $\floor{n_V/2}$, \LeanRef{GlobalTheory.\allowbreak{}FlatSplit.\allowbreak{}exZ\_\allowbreak{}shift\_\allowbreak{}neg}, \LeanRef{GlobalTheory.\allowbreak{}FlatSplit.\allowbreak{}congr\_\allowbreak{}exZ}), so both cusp spaces have the same rank and normalised slope:
+\begin{gather*}
+  \operatorname{rk} S_{u_M}(Y) = \operatorname{rk} S_{\kappa_j-c_0\eta_{\mathrm{Hodge}}}(Y) > 0, \\
+  \mu\bigl(S_{(u_M+\widetilde{a},\,\floor{n_V/2})}(Y)\bigr) = \mu\bigl(S_{\kappa_j-c_0\eta_{\mathrm{Hodge}}}(Y)\bigr),
+\end{gather*}
+where the strict positivity of the rank now follows from \cref{res:P9.S8.R08}. Rewriting $2\widehat{\deg} = \operatorname{rk}\cdot\mu$ and dividing both sides of the Arakelov degree inequality by $\operatorname{rk} S_{u_M}(Y) > 0$ gives
+\begin{multline*}
+  \mu\bigl(S_{\kappa_j-c_0\eta_{\mathrm{Hodge}}}(Y)\bigr) - \mu\bigl(S_{u_M}(Y)\bigr) \\
+  \ge 2\Biggl(\sum_{\tau\in\Phi_H} a_\tau c_1(\tau) - q_j(\log\rd_E)\sum_{\tau\in\Phi_H}\abs{a_\tau} \\
+  - \floor{n_V/2}\,fr\Bigl(\frac{\log(2\pi)}{2}+\log\rd_E\Bigr) - \sum_{p\in\mathcal{B}_Y}\log p\Biggr).
+\end{multline*}
+Let $\Sigma_1 := \sum_{\tau\in\Phi_H}\abs{a_\tau}$ and $\ell_B := \sum_{p\in\mathcal{B}_Y}\log p$. By \cref{res:P9.S8.R22.L1}~(a) and the anchor estimate with constant $C_A$,
+\begin{align*}
+  a_\tau c_1(\tau) &= a_\tau\Bigl(c_1(\tau) + \frac{p_j-q_j}{2}\log\Om\Bigr) - \frac{1}{2}(p_j-q_j)a_\tau\log\Om \\
+  &\ge -\frac{1}{2}(p_j-q_j)a_\tau\log\Om - 3 q_j \Lx \abs{a_\tau},
+\end{align*}
+so summing over $\tau\in\Phi_H$ yields
+\[
+  2\sum_{\tau\in\Phi_H} a_\tau c_1(\tau) \ge -\sum_{\tau\in\Phi_H}(p_j-q_j)a_\tau\log\Om - 6 q_j\Lx\Sigma_1 \ge -\mathrm{cov}_j - C_A\,\err - 6 C_A\,\err.
+\]
+Next, $\log\rd_E\le 2\Lx$ (\cref{res:P9.S8.R17a}~(a)) gives $2 q_j(\log\rd_E) \Sigma_1 \le 4 q_j \Lx \Sigma_1 \le 4 C_A\,\err$. Since $f\ge 8$, $m\ge 2$, $\Lx\ge 10$, $\log\log x\ge 1$, and $b\ge (x^A)^0 = 1$ (\cref{res:P9.S8.R17a}~(a),(b)), we have $b\le\err$ and $\Lx\le\err$. For the central-twist term, $\tfrac{1}{2}\log(2\pi) + \log\rd_E \le \pi - \tfrac{1}{2} + 2\Lx \le 3\Lx$ (using $\Lx\ge 10$ and $\pi\le 4$) and $2\floor{n_V/2}\le n_V$, so
+\[
+  2\floor{n_V/2}\,fr\Bigl(\frac{\log(2\pi)}{2}+\log\rd_E\Bigr) \le 3 f r n_V \Lx \le 3 b \le 3\,\err
+\]
+by $frn_V\Lx\le b$ (\cref{res:P9.S8.R17a}~(d)). Finally, $2\ell_B \le 80\Lx \le 80\,\err$. Combining all four bounds gives
+\begin{align*}
+  \mu\bigl(S_{\kappa_j-c_0\eta_{\mathrm{Hodge}}}(Y)\bigr) - \mu\bigl(S_{u_M}(Y)\bigr)
+  &\ge -\mathrm{cov}_j - (1 + 6 + 4)C_A\,\err - (3 + 80)\,\err \\
+  &= -\mathrm{cov}_j - (11 C_A + 83)\,\err
+\end{align*}
+(\LeanRef{GlobalTheory.\allowbreak{}FlatSplit.\allowbreak{}twice\_\allowbreak{}twist\_\allowbreak{}ge}).
+\end{proof}
+\endgroup

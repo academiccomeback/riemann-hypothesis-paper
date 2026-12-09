@@ -1,0 +1,128 @@
+[
+{
+"tag": "W2D3_a",
+"part": 3,
+"keys": [
+"P3_S4_b",
+"P4_S3_a",
+"P4_S5",
+"P4_S6_a",
+"P5_S2_a",
+"P6_S2",
+"P6_S4_a",
+"P6_S4_b",
+"P6_S6_a",
+"P6_S6_b",
+"P6_S6_c",
+"P6_S6_e",
+"P6_S8_b",
+"P6_S9_b"
+],
+"n": 23,
+"only": "P3_S4_b: res:P3.S4.R08a; P4_S3_a: res:P4.S3.R11b, res:P4.S3.R11d; P4_S5: res:P4.S5.R01; P4_S6_a: res:P4.S6.R04.L3, res:P4.S6.R04.L5, res:P4.S6.R04.L6, res:P4.S6.R04.L7; P5_S2_a: res:P5.S2.R15.rem; P6_S2: res:P6.S2.R03.rem; P6_S4_a: res:P6.S4.R02.L7, res:P6.S4.R02; P6_S4_b: res:P6.S4.R05.L9, res:P6.S4.R05.L10; P6_S6_a: res:P6.S6.R08, res:P6.S6.R08.D1, res:P6.S6.R10a.D1, res:P6.S6.R10a; P6_S6_b: res:P6.S6.R10c; P6_S6_c: res:P6.S6.R13; P6_S6_e: res:P6.S6.R42.L1; P6_S8_b: res:P6.S8.R02.L10; P6_S9_b: res:P6.S9.R06.D1",
+"note": "The results of this list are in it for one of two reasons. (1) An auditor of 2 Dec 2026 left them NOT CHECKED, because unfolding them is long: large definitions, structures with many fields, statements with long hypothesis lists (see the reports E:/Riemann Hypothesis/paper/tex/reviews/audit_*.md of that day: Grep the id to see what was not unfolded). You have the whole run for few results: unfold every structure and predicate of the first Lean root completely, field by field, and decide; NOT CHECKED is acceptable only for a result whose root you can show does not exist. (2) An editor of 2 Dec changed or added them while applying requests of other files (reports reviews/editorial/*.editorial.md, heading CHANGED RESULTS). Judge each strictly and on its own evidence. Do not touch anything outside the listed results. Never change a statement of Part 0 or Part I.",
+"model": "opus"
+},
+{
+"tag": "W2D7_a",
+"part": 7,
+"keys": [
+"P7_S7_e",
+"P7_S7_f",
+"P7_S7_j",
+"P8_S5_c",
+"P8_S5_e",
+"P8_S5_f",
+"P8_S6_b"
+],
+"n": 29,
+"only": "P7_S7_e: res:P7.S7.R40.L38; P7_S7_f: res:P7.S7.R33.L25, res:P7.S7.R33.L30, rem:P7.S7.R33.formal; P7_S7_j: res:P7.S7.R41a.D3; P8_S5_c: res:P8.S5.R06.L15, res:P8.S5.R06.L16, res:P8.S5.R06.L17; P8_S5_e: res:P8.S5.R11.L15, res:P8.S5.R11.L4, res:P8.S5.R11.L11, res:P8.S5.R11.L6, res:P8.S5.R11.L14, res:P8.S5.R11.L7, res:P8.S5.R11.L12, res:P8.S5.R11.L13, res:P8.S5.R11.L8, res:P8.S5.R11.L10, res:P8.S5.R11.L9; P8_S5_f: res:P8.S5.R14.L9, res:P8.S5.R14.L4, res:P8.S5.R14.L8, res:P8.S5.R14.L5, res:P8.S5.R14.L10, res:P8.S5.R14.L6; P8_S6_b: res:P8.S6.R06.L4, res:P8.S6.R06.L5, res:P8.S6.R06.L6, res:P8.S6.R06",
+"note": "The results of this list are in it for one of two reasons. (1) An auditor of 2 Dec 2026 left them NOT CHECKED, because unfolding them is long: large definitions, structures with many fields, statements with long hypothesis lists (see the reports E:/Riemann Hypothesis/paper/tex/reviews/audit_*.md of that day: Grep the id to see what was not unfolded). You have the whole run for few results: unfold every structure and predicate of the first Lean root completely, field by field, and decide; NOT CHECKED is acceptable only for a result whose root you can show does not exist. (2) An editor of 2 Dec changed or added them while applying requests of other files (reports reviews/editorial/*.editorial.md, heading CHANGED RESULTS). Judge each strictly and on its own evidence. Do not touch anything outside the listed results. Never change a statement of Part 0 or Part I.",
+"model": "opus"
+},
+{
+"tag": "W2D8_a",
+"part": 8,
+"keys": [
+"P8_S6_c",
+"P9_S4_a",
+"P9_S4_b",
+"P9_S6_a",
+"P9_S6_c",
+"P9_S7_c",
+"P9_S8_b",
+"P9_S8_e"
+],
+"n": 22,
+"only": "P8_S6_c: res:P8.S6.R11.L17, res:P8.S6.R11.L19, res:P8.S6.R11.L20, res:P8.S6.R11.L21, res:P8.S6.R11.L22, res:P8.S6.R11.L23; P9_S4_a: res:P9.S4.R01; P9_S4_b: res:P9.S4.R11.L6, res:P9.S4.R11.L3, res:P9.S4.R09.L5; P9_S6_a: res:P9.S6.R01.D2, res:P9.S6.R01.D3, res:P9.S6.R01, res:P9.S6.R04.L2; P9_S6_c: res:P9.S6.R11.Rem; P9_S7_c: res:P9.S7.R13.L17, res:P9.S7.R13.L18, res:P9.S7.R13.L9; P9_S8_b: res:P9.S8.R06a.D1, res:P9.S8.R06a.L2; P9_S8_e: res:P9.S8.R08.L3, res:P9.S8.R09",
+"note": "The results of this list are in it for one of two reasons. (1) An auditor of 2 Dec 2026 left them NOT CHECKED, because unfolding them is long: large definitions, structures with many fields, statements with long hypothesis lists (see the reports E:/Riemann Hypothesis/paper/tex/reviews/audit_*.md of that day: Grep the id to see what was not unfolded). You have the whole run for few results: unfold every structure and predicate of the first Lean root completely, field by field, and decide; NOT CHECKED is acceptable only for a result whose root you can show does not exist. (2) An editor of 2 Dec changed or added them while applying requests of other files (reports reviews/editorial/*.editorial.md, heading CHANGED RESULTS). Judge each strictly and on its own evidence. Do not touch anything outside the listed results. Never change a statement of Part 0 or Part I.",
+"model": "opus"
+},
+{
+"tag": "W2D10_a",
+"part": 10,
+"keys": [
+"P10_S4_a",
+"P10_S8_a",
+"P10_S8_b",
+"P11_S2_b",
+"P11_S2_d",
+"P11_S4_a",
+"P11_S4_b",
+"P11_S5_c"
+],
+"n": 14,
+"only": "P10_S4_a: res:P10.S4.R01, res:P10.S4.R06; P10_S8_a: res:P10.S8.R08.L1; P10_S8_b: res:P10.S8.R10a; P11_S2_b: res:P11.S2.R07.L16, res:P11.S2.R07.L17, res:P11.S2.R07.L19, res:P11.S2.R07.L12; P11_S2_d: res:P11.S2.R17.L6; P11_S4_a: res:P11.S4.R10.L1, res:P11.S4.R10; P11_S4_b: res:P11.S4.R05.D1, res:P11.S4.R04.D1; P11_S5_c: res:P11.S5.R07.L5",
+"note": "The results of this list are in it for one of two reasons. (1) An auditor of 2 Dec 2026 left them NOT CHECKED, because unfolding them is long: large definitions, structures with many fields, statements with long hypothesis lists (see the reports E:/Riemann Hypothesis/paper/tex/reviews/audit_*.md of that day: Grep the id to see what was not unfolded). You have the whole run for few results: unfold every structure and predicate of the first Lean root completely, field by field, and decide; NOT CHECKED is acceptable only for a result whose root you can show does not exist. (2) An editor of 2 Dec changed or added them while applying requests of other files (reports reviews/editorial/*.editorial.md, heading CHANGED RESULTS). Judge each strictly and on its own evidence. Do not touch anything outside the listed results. Never change a statement of Part 0 or Part I.",
+"model": "opus"
+},
+{
+"tag": "W2D12_a",
+"part": 12,
+"keys": [
+"P12_S7",
+"P12_S8_a",
+"P12_S8_b",
+"P12_S8_d",
+"P12_S8_f",
+"P13_S2_a",
+"P13_S2_b",
+"P13_S3_a",
+"P13_S3_b",
+"P13_S4_a",
+"P13_S4_c",
+"P13_S4_d",
+"P13_S4_e",
+"P13_S4_i",
+"P13_S5_b",
+"P13_S5_c"
+],
+"n": 33,
+"only": "P12_S7: res:P12.S7.R07.L3, res:P12.S7.R07; P12_S8_a: res:P12.S8.R00a.L3; P12_S8_b: res:P12.S8.R18.D4; P12_S8_d: res:P12.S8.R21.D3; P12_S8_f: res:P12.S8.R32.L7, res:P12.S8.R32; P13_S2_a: res:P13.S2.R10.L9, res:P13.S2.R10; P13_S2_b: res:P13.S2.R07.D1, res:P13.S2.R07; P13_S3_a: res:P13.S3.R06.D1; P13_S3_b: res:P13.S3.R09.L4, res:P13.S3.R10; P13_S4_a: res:P13.S4.R15.L17, res:P13.S4.R15.L18, res:P13.S4.R15.L19, res:P13.S4.R15; P13_S4_c: res:P13.S4.R02.L3; P13_S4_d: res:P13.S4.R39.D2; P13_S4_e: res:P13.S4.R03.L4, res:P13.S4.R04.L2, res:P13.S4.R04.L3, res:P13.S4.R04; P13_S4_i: res:P13.S4.R10a.L12; P13_S5_b: res:P13.S5.R06; P13_S5_c: res:P13.S5.R11.L13, res:P13.S5.R11.L18, res:P13.S5.R11.L19, res:P13.S5.R11.L20, res:P13.S5.R11.L21, res:P13.S5.R11.L23, res:P13.S5.R11.L9",
+"note": "The results of this list are in it for one of two reasons. (1) An auditor of 2 Dec 2026 left them NOT CHECKED, because unfolding them is long: large definitions, structures with many fields, statements with long hypothesis lists (see the reports E:/Riemann Hypothesis/paper/tex/reviews/audit_*.md of that day: Grep the id to see what was not unfolded). You have the whole run for few results: unfold every structure and predicate of the first Lean root completely, field by field, and decide; NOT CHECKED is acceptable only for a result whose root you can show does not exist. (2) An editor of 2 Dec changed or added them while applying requests of other files (reports reviews/editorial/*.editorial.md, heading CHANGED RESULTS). Judge each strictly and on its own evidence. Do not touch anything outside the listed results. Never change a statement of Part 0 or Part I.",
+"model": "opus"
+},
+{
+"tag": "W2D13_a",
+"part": 13,
+"keys": [
+"P13_S6",
+"P14_S2_a",
+"P14_S2_c",
+"P14_S2_d",
+"P14_S2_h",
+"P14_S2_j",
+"P14_S2_l",
+"P14_S4_a",
+"P14_S4_b",
+"P14_S4_c",
+"P14_S4_f",
+"P14_S4_g",
+"P14_S7_b"
+],
+"n": 16,
+"only": "P13_S6: res:P13.S6.R06; P14_S2_a: res:P14.S2.R05; P14_S2_c: res:P14.S2.R26.L13; P14_S2_d: res:P14.S2.R06.D1; P14_S2_h: res:P14.S2.R28.L4; P14_S2_j: res:P14.S2.R31b; P14_S2_l: res:P14.S2.R31i.L5; P14_S4_a: res:P14.S4.D06, res:P14.S4.D15; P14_S4_b: res:P14.S4.R06, res:P14.S4.R12a.L2; P14_S4_c: res:P14.S4.R14d.L3; P14_S4_f: res:P14.S4.O12.D1; P14_S4_g: res:P14.S4.W19, res:P14.S4.D01b; P14_S7_b: res:P14.S7.R07d.L3",
+"note": "The results of this list are in it for one of two reasons. (1) An auditor of 2 Dec 2026 left them NOT CHECKED, because unfolding them is long: large definitions, structures with many fields, statements with long hypothesis lists (see the reports E:/Riemann Hypothesis/paper/tex/reviews/audit_*.md of that day: Grep the id to see what was not unfolded). You have the whole run for few results: unfold every structure and predicate of the first Lean root completely, field by field, and decide; NOT CHECKED is acceptable only for a result whose root you can show does not exist. (2) An editor of 2 Dec changed or added them while applying requests of other files (reports reviews/editorial/*.editorial.md, heading CHANGED RESULTS). Judge each strictly and on its own evidence. Do not touch anything outside the listed results. Never change a statement of Part 0 or Part I.",
+"model": "opus"
+}
+]

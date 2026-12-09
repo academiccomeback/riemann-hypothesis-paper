@@ -1,0 +1,822 @@
+[
+ {
+  "compiled": true,
+  "results_audited": 7,
+  "exact": 7,
+  "deviations": 0,
+  "wrong": 0,
+  "not_checked": 0,
+  "statements_corrected": 0,
+  "proofs_reviewed": 5,
+  "proofs_sound": 4,
+  "blockers": 0,
+  "majors": 1,
+  "minors": 0,
+  "outlines_found": 0,
+  "proofs_repaired": 0,
+  "needs_proof_repair": [
+   {
+    "file_key": "P6_S6_c",
+    "unit": "res:P6.S6.R19.L7",
+    "issue": "Quantitative Mahler bound (polynomial in lambda, adelic unitary group) is cited without a precise reference and no Appendix A entry states it. The Lean proof is about 160 declarations (htMin_of_reduced 120, nearInst 25, quotHeight_le_of_no_short 15). L8, L9 and L5(b),(c) rest on it. Ledger res:P6.S6.R19.L5.ledger restored."
+   }
+  ],
+  "ledger_restored": 1,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P6.S6.R19.L5.ledger: the quantitative Mahler bound res:P6.S6.R19.L7 is cited, not proved (about 160 Lean declarations); it feeds L8, L9 and L5(b),(c)"
+  ],
+  "inherited_resolved": 0,
+  "changed_by_referee": [],
+  "notes": "All 7 statements match the Lean. L6, L8, L9 and L5 proofs are sound once L7 is granted. L7 is cited without a precise reference; the fourth pass's own report says its polynomial form is \"not verified in the primary texts\". I put the Ledger back after L7 under its old label res:P6.S6.R19.L5.ledger, so the P16_S13_b citation resolves again. Closing it needs an Appendix A entry (requested). Build clean.",
+  "label": "referee4:P6_S6_c"
+ },
+ {
+  "compiled": true,
+  "results_audited": 19,
+  "exact": 10,
+  "deviations": 0,
+  "wrong": 0,
+  "not_checked": 9,
+  "proofs_reviewed": 10,
+  "proofs_sound": 6,
+  "blockers": 1,
+  "majors": 1,
+  "minors": 3,
+  "outlines_found": 0,
+  "proofs_repaired": 1,
+  "needs_proof_repair": [
+   {
+    "file_key": "P14_S4_a",
+    "unit": "res:P14.S4.D06.L12",
+    "issue": "Step 4 uses the identification of complex short values with classical Siegel theta series (GlobalTheory.Dict.shortValAt_eq_thP, 27 decls), open in res:P13.S4.R04.ledger; L6 (2), L7 (G2) at sigma != sigma_0 and P6.S5.R12 (O2) inherit it. Recorded in rem:P14.S4.D06.L6.ledger."
+   }
+  ],
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "rem:P14.S4.D06.L6.ledger: inherited short-value identification (res:P13.S4.R04.ledger) used in Step 4 of res:P14.S4.D06.L12, hence L6 (2) and L7 (G2)"
+  ],
+  "ledger_restored": 1,
+  "statements_corrected": 0,
+  "inherited_resolved": 0,
+  "changed_by_referee": [],
+  "notes": "The Stage C Note claiming the D06.L6 chain is complete was false: L12 Step 4 relies on shortValAt_eq_thP, open upstream in res:P13.S4.R04.ledger. I restored rem:P14.S4.D06.L6.ledger as a Ledger. L8 Step 3 now cites res:P14.S2.R28.L8(a) instead of giving a wrong reason. No statements were changed. Nine definitions were not unfolded (NOT CHECKED).",
+  "label": "referee4:P14_S4_a"
+ },
+ {
+  "compiled": true,
+  "results_audited": 18,
+  "exact": 10,
+  "deviations": 2,
+  "wrong": 2,
+  "not_checked": 4,
+  "proofs_reviewed": 16,
+  "proofs_sound": 12,
+  "blockers": 2,
+  "majors": 0,
+  "minors": 5,
+  "outlines_found": 0,
+  "proofs_repaired": 2,
+  "statements_corrected": 6,
+  "needs_proof_repair": [
+   {
+    "file_key": "P9_S8_d",
+    "unit": "res:P9.S8.R06c.L11",
+    "issue": "(v): links (1)-(3) of regular_of_reach (NuGe of generator, normalised pullback, symmetric translate; cones 5,349/5,108/4,836) unproved on page; recorded in R1(3)"
+   },
+   {
+    "file_key": "P9_S8_d",
+    "unit": "res:P9.S8.R06c.L16",
+    "issue": "(ii),(iii), first part of (iv) only sketched: exists_powData 5,423, ChartLink.link 1,277, boxTup_of_columns 1,072; recorded in R1(4)"
+   },
+   {
+    "file_key": "P9_S8_d",
+    "unit": "res:P9.S8.R06c.L17",
+    "issue": "(i) links (2),(3),(6) unproved: ColumnSplit.main 5,658, oneColumn_translate 5,560, alphaForm_at_point 781 with evI_eq_thExpr_ext 6,570; recorded in R1(5)"
+   },
+   {
+    "file_key": "P9_S8_d",
+    "unit": "res:P9.S8.R06c",
+    "issue": "(b) via L11(v) open links; (c) via GeneratorsAtPoint.main (4,765) and L17(i) links; recorded in R1(3),(5)"
+   }
+  ],
+  "ledger_remarks_after": 1,
+  "ledger_restored": 0,
+  "inherited_resolved": 0,
+  "still_open": [
+   "res:P9.S8.R06c.R1: (1) laws and twisting base change (firstFiveLaws 4,506; twistBaseChange 2,457; TWM.tw_of 245); (2) single-column inputs (jetRoad, germ_pullback, derivative congruence); (3) three NuGe links of regular_of_reach; (4) chart-to-power transfer packages; (5) level-prime links and GeneratorsAtPoint.main"
+  ],
+  "changed_by_referee": [
+   "res:P9.S8.R06c.D2",
+   "res:P9.S8.R06c.L13",
+   "res:P9.S8.R06c.L15",
+   "res:P9.S8.R06c.L16",
+   "res:P9.S8.R06c.L17",
+   "res:P9.S8.R06c.L25"
+  ],
+  "notes": "Two fixes matter. L17 assumed an undefined \"1-good theta frame\" and missed the Lean ThFrame hypothesis; it now uses the primitive theta-frame condition. In D2, the torsion character datum required a group subscheme, which is stricter than CharAt, so L14(ii) claimed too much; D2 now matches CharAt. New L24 and L25 checked: sound. Ledger R1 sizes verified. Build clean.",
+  "label": "referee4:P9_S8_d"
+ },
+ {
+  "compiled": true,
+  "results_audited": 19,
+  "exact": 19,
+  "deviations": 0,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 20,
+  "proofs_sound": 13,
+  "blockers": 1,
+  "majors": 4,
+  "minors": 1,
+  "outlines_found": 4,
+  "proofs_repaired": 3,
+  "needs_proof_repair": [
+   {
+    "file_key": "P7_S5_e",
+    "unit": "res:P7.S5.R19.L26",
+    "issue": "Outline: Schroedinger-model map Xi_0 undefined on page, averaging identity asserted (pointer xiInter was wrong; identity is Mv.movesU), bounded-half polarisation asserted; Ledger res:P7.S5.R19.L26.ledger added (~120 decls). L27 and (Xi) in L18 rest on it."
+   },
+   {
+    "file_key": "P7_S5_e",
+    "unit": "res:P7.S5.R19.L13",
+    "issue": "Chart/site constructors open: 3 main (36,70,171) plus 10 smaller ones now named in res:P7.S5.R19.L2.ledger (~340 decls)."
+   },
+   {
+    "file_key": "P7_S5_e",
+    "unit": "res:P7.S5.R19.L14",
+    "issue": "Ten adelic character-law theorems open (~700 decls), res:P7.S5.R19.L5.ledger."
+   },
+   {
+    "file_key": "P7_S5_e",
+    "unit": "res:P7.S5.R19.L19",
+    "issue": "Kernel difference identity (Del_j) open (~623 decls), res:P7.S5.R19.L6.ledger."
+   }
+  ],
+  "ledger_remarks_after": 5,
+  "still_open": [
+   "res:P7.S5.R19.L26.ledger: split-place Schroedinger model and bounded halves of L26 (~120 decls)",
+   "res:P7.S5.R19.L2.ledger: chart and site constructors of L13 (~340 decls)",
+   "res:P7.S5.R19.L5.ledger: ten adelic character-law theorems of L14 (~700 decls)",
+   "res:P7.S5.R19.L6.ledger: kernel difference identity (Del_j) of L19 (~623 decls)",
+   "res:P7.S5.R19.ledger: summary for part (a) of the theorem"
+  ],
+  "changed_by_referee": [],
+  "statements_corrected": 0,
+  "inherited_resolved": 0,
+  "ledger_restored": 1,
+  "notes": "All 19 statements exact. L26 proof was an outline with a wrong pointer: new Ledger added, L6 and root Ledgers updated. Repaired L15 (missing citations; chi on ideals, not ideles), L17 (chi_I defined, sigma_0(LL) arguments written) and L25 (wrong hypothesis cited). The L2 Ledger now names ten further open constructors (~340 decls). Build OK, 79 pages.",
+  "label": "referee4:P7_S5_e"
+ },
+ {
+  "compiled": true,
+  "results_audited": 21,
+  "exact": 17,
+  "deviations": 4,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 22,
+  "proofs_sound": 22,
+  "blockers": 0,
+  "majors": 0,
+  "minors": 3,
+  "outlines_found": 0,
+  "proofs_repaired": 0,
+  "statements_corrected": 4,
+  "needs_proof_repair": [],
+  "ledger_remarks_after": 0,
+  "ledger_restored": 0,
+  "inherited_resolved": 0,
+  "still_open": [],
+  "changed_by_referee": [
+   "rem:P10.S5.R08.D1.conv",
+   "res:P10.S5.R08.L7",
+   "res:P10.S5.R08.L1",
+   "res:P10.S5.R08"
+  ],
+  "notes": "The fourth pass's new proofs (D1, L6-L20) are sound at research level, so the deleted Ledger needs no replacement. Fixed: the full-marking claim now needs N prime to p; L7's lifting clause written out exactly; L1(b)(ii)-(iii) tied to D1; R08's c_W convention. label_index still lacks the new labels and still lists the deleted ledger label. The L6/L7 Mumford section numbers are unverified.",
+  "label": "referee4:P10_S5_b"
+ },
+ {
+  "compiled": true,
+  "results_audited": 22,
+  "exact": 18,
+  "deviations": 4,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 23,
+  "proofs_sound": 22,
+  "blockers": 0,
+  "majors": 0,
+  "minors": 4,
+  "outlines_found": 0,
+  "proofs_repaired": 0,
+  "statements_corrected": 4,
+  "inherited_resolved": 0,
+  "ledger_restored": 0,
+  "needs_proof_repair": [
+   {
+    "file_key": "P8_S5_g",
+    "unit": "res:P8.S5.R18.L6",
+    "issue": "Step 0 uniform amplitude bounds not on the page (Ledger res:P8.S5.R18.ledger); entry GlobalTheory.T.amplitude_bounds_uniform_large_gap_families, dom 53, cone 25,380; six unwritten links with cones 1,255 to 15,593"
+   }
+  ],
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P8.S5.R18.ledger: uniform amplitude bounds of Step 0 of L6 (amplitude_bounds_uniform_large_gap_families, dom 53); also cites inherited open item rem:P8.S4.R31.ledger"
+  ],
+  "changed_by_referee": [
+   "res:P8.S5.R18.L6",
+   "res:P8.S5.R18.L16",
+   "res:P8.S5.R18.L23",
+   "res:P8.S5.R18.L33"
+  ],
+  "notes": "No new pass-4 lemma is wrong; L25-L33 checked against the Lean, including constants and exponent arithmetic. L6 row ties and term injectivity now written out field by field. Ledger cone figures checked. Added weyl_fam_gap (L16(i)) as an on-page input and one sentence on inherited rem:P8.S4.R31.ledger. label_index still lacks L25-L33.",
+  "label": "referee4:P8_S5_g"
+ },
+ {
+  "compiled": true,
+  "results_audited": 14,
+  "exact": 7,
+  "deviations": 1,
+  "wrong": 2,
+  "not_checked": 4,
+  "proofs_reviewed": 15,
+  "proofs_sound": 7,
+  "blockers": 1,
+  "majors": 3,
+  "minors": 2,
+  "outlines_found": 0,
+  "proofs_repaired": 3,
+  "needs_proof_repair": [
+   {
+    "file_key": "P8_S4_f",
+    "unit": "res:P8.S4.R07.L24",
+    "issue": "(i): the slices of word transforms of a compactly supported coefficient are admissible again (slice_compact_support_coefficient via PBE.slice_pos_cpt, which uses JCTx6.Pos.posCore). This was missing and the proof was presented as unconditional. Now written as Step 2 and marked open (Ledger L6)."
+   },
+   {
+    "file_key": "P8_S4_f",
+    "unit": "res:P8.S4.R07.L6",
+    "issue": "The built bounds rest on Ledger items L1-L4 and, through L24(i), on L6. This is now stated in Step 2."
+   },
+   {
+    "file_key": "P8_S4_f",
+    "unit": "res:P8.S4.R07.L23",
+    "issue": "The below-top convergence in (ii)-(iii) rests on the quantitative slice bound, Ledger L1 (PBE.sliceQ)."
+   },
+   {
+    "file_key": "P8_S4_f",
+    "unit": "res:P8.S4.R07.L18",
+    "issue": "Part (i) rests on Ledger L1 through L23(iii)."
+   },
+   {
+    "file_key": "P8_S4_f",
+    "unit": "res:P8.S4.R07.L8",
+    "issue": "Steps 2-3, the carrier construction and leaf statement, are Ledger L9 (carrierDataBuilt_of_hyp, 142 dom; xLeavesP_of_pinsPG)."
+   }
+  ],
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "rem:P8.S4.R07.ledger: (L1) quantitative slice bound PBE.sliceQ; (L2) local wave and lift bounds; (L3) Hermitian-curvature leaf phi_zero_hermitian_curvature; (L4) germ leaves; (L6) finite slice regularity, now including its compact-support case slice_compact_support_coefficient used in L24(i); (L9) carrier construction"
+  ],
+  "statements_corrected": 5,
+  "changed_by_referee": [
+   "res:P8.S4.R07.L26",
+   "res:P8.S4.R07.L5",
+   "res:P8.S4.R07.L8",
+   "res:P8.S4.R07.L17",
+   "res:P8.S4.R07.L1"
+  ],
+  "inherited_resolved": 0,
+  "ledger_restored": 0,
+  "notes": "Blocker: L24(i) claimed (P1) unconditional; the needed compact-support slice regularity goes through posCore, the open core of Ledger L6. Proof rewritten, open step added to L6; L6 proof and Ledger updated. L26 lacked finite-dimensionality; L5 had undefined hypotheses. Also fixed: L17 test-function class, L1(d) square-root factor, five Ledger cone sizes. Line 220 non-ASCII left.",
+  "label": "referee4:P8_S4_f"
+ },
+ {
+  "compiled": true,
+  "results_audited": 6,
+  "exact": 4,
+  "deviations": 2,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 11,
+  "proofs_sound": 11,
+  "blockers": 0,
+  "majors": 0,
+  "minors": 9,
+  "outlines_found": 0,
+  "proofs_repaired": 3,
+  "needs_proof_repair": [],
+  "ledger_remarks_after": 0,
+  "ledger_restored": 0,
+  "inherited_resolved": 0,
+  "statements_corrected": 2,
+  "still_open": [],
+  "changed_by_referee": [
+   "res:P10.S8.R17.L4",
+   "res:P10.S8.R19.L3"
+  ],
+  "notes": "The new lemmas R17.L3-L5 and R19.L5 are complete. The two Ledger items that now rest on outside theorems (Shintani descent; Arthur-Clozel local character identity) are cited by author and title with the deduction written out, but without theorem numbers. Appendix A entries A1-A6 are still missing. Statement fixes: R17.L4 now says how a vanishing factor's inverse is read; R19.L3(a) now allows n=0. Proof gaps closed in R17.L4, R17.L5 and R19.L3.",
+  "label": "referee4:P10_S8_c"
+ },
+ {
+  "compiled": true,
+  "results_audited": 19,
+  "exact": 19,
+  "deviations": 0,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 23,
+  "proofs_sound": 20,
+  "blockers": 2,
+  "majors": 1,
+  "minors": 5,
+  "outlines_found": 2,
+  "proofs_repaired": 3,
+  "needs_proof_repair": [],
+  "ledger_remarks_after": 0,
+  "ledger_restored": 0,
+  "inherited_resolved": 0,
+  "statements_corrected": 0,
+  "still_open": [],
+  "changed_by_referee": [
+   "res:P10.S5.R11.L16"
+  ],
+  "notes": "Proof of R11.L1(a) and the last paragraph of R11.L2 only asserted the local twisted-norm step (Lean local_class_scalar_norm_sep, local_pair_scalar_norm; tau-fixed-unit cone, 28 declarations). Both blockers fixed by a new lemma R11.L16 and rewritten paragraphs. R11.L10's p-adic step, a major gap, is now written out. Appendix A requests: orders in central simple algebras (Reiner); general Skolem-Noether.",
+  "label": "referee4:P10_S5_c"
+ },
+ {
+  "compiled": true,
+  "results_audited": 8,
+  "exact": 6,
+  "deviations": 1,
+  "wrong": 1,
+  "not_checked": 0,
+  "proofs_reviewed": 0,
+  "proofs_sound": 0,
+  "blockers": 1,
+  "majors": 3,
+  "minors": 1,
+  "outlines_found": 0,
+  "proofs_repaired": 0,
+  "needs_proof_repair": [],
+  "ledger_remarks_after": 1,
+  "ledger_restored": 1,
+  "inherited_resolved": 0,
+  "statements_corrected": 2,
+  "changed_by_referee": [
+   "res:P14.S2.R30ba.D5",
+   "res:P14.S2.R30ba.D7",
+   "res:P14.S2.R30ba"
+  ],
+  "still_open": [
+   "res:P14.S2.R30ba.ledger: (B1) Galois/norm-choice ties, Formalism.L2.NTiedAllAlt (297)",
+   "res:P14.S2.R30ba.ledger: (B1) geometric tie, Formalism.L2.Geo.GeoTiedP (66)",
+   "res:P14.S2.R30ba.ledger: (B1) symmetric twisted column forms at twisted primes, Forms.SymmetricTwistedColumnsAtPrimes (26)",
+   "res:P14.S2.R30ba.ledger: (B1) restored, unprinted fields of Ker.KerEntTied incl. GL3Columns.KFTie (31; KFTie inherited from rem:P14.S2.R31b.ledger (2))",
+   "res:P14.S2.R30ba.ledger: (B7) interior of IndefR.IndefiniteRealisation (480)"
+  ],
+  "notes": "All eight results are definitions; there are no proofs. The severity counts are for statement and Ledger findings: D7 Bessel tie (blocker); D7 Witt lowering, D5 LawsM citation, and the over-closed KerEntTied (majors); stale ledger item letters (minor). ledger_restored counts one item restored into the existing remark. Total is now 897. Report written to reviews/closure/P14_S2_i.referee4.md.",
+  "label": "referee4:P14_S2_i"
+ },
+ {
+  "compiled": true,
+  "results_audited": 10,
+  "exact": 8,
+  "deviations": 2,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 13,
+  "proofs_sound": 11,
+  "blockers": 1,
+  "majors": 1,
+  "minors": 7,
+  "outlines_found": 1,
+  "proofs_repaired": 1,
+  "needs_proof_repair": [
+   {
+    "file_key": "P13_S4_d",
+    "unit": "res:P13.S4.R39.L26",
+    "issue": "(a) odd-level normal form is an outline: adapted chain, semilinear rank loss, chain asymptotics, derivative/weight bounds only named; row-datum axioms (RowData R1/R2/C_eq, Cart, Sys) never stated. Root GlobalTheory.MainTerm.both (230 decls). Ledger R6 added; L27, L28, L19(a,b,d), L20 depend on it."
+   }
+  ],
+  "ledger_restored": 1,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "res:P13.S4.R39.R6: L26(a) odd-level normal form of a row datum, GlobalTheory.MainTerm.both (230 declarations), new this run",
+   "res:P13.S4.R39.R3: row-datum axioms and inner steps inside L30 (not in this list; only its first sentence edited)"
+  ],
+  "changed_by_referee": [
+   "res:P13.S4.R39.L23",
+   "res:P13.S4.R39.L29",
+   "res:P13.S4.R39.R6",
+   "res:P13.S4.R39.R3",
+   "res:P13.S4.R39.R5"
+  ],
+  "statements_corrected": 2,
+  "inherited_resolved": 0,
+  "notes": "L26(a) declared open (new Ledger R6); L27 Step 2 dropped Lean truncated subtraction, repaired. L23(b), L29(a) statements made faithful. R3, R5 and the section intro no longer call L26 proved in full. Paper-wide: res:P9.S6.R01 is cited for 'unitary moduli problem' but is 'Root models...'. D5(c) row-datum interface needs rendering field by field.",
+  "label": "referee4:P13_S4_d:1/2"
+ },
+ {
+  "compiled": true,
+  "results_audited": 17,
+  "exact": 12,
+  "deviations": 5,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 20,
+  "proofs_sound": 19,
+  "blockers": 0,
+  "majors": 0,
+  "minors": 2,
+  "outlines_found": 0,
+  "proofs_repaired": 2,
+  "needs_proof_repair": [
+   {
+    "file_key": "P8_S5_a",
+    "unit": "res:P8.S5.R03.L6",
+    "issue": "pre-existing open item, unchanged: (C5) partner counts rests on (Q1),(Q2),(Q3) of L29 and (P2) of L21; recorded in res:P8.S5.R03.Ledger with exact Lean entry points and sizes (starExists2_holds 92, locIn_of_xi 46/lprPart_holds 147, bwdTerm'_holds 29 + bwdBeta'_of_leaves 38, integralClosureRank_and_residueTrdegLe 1296)"
+   }
+  ],
+  "ledger_remarks_after": 1,
+  "ledger_restored": 0,
+  "inherited_resolved": 0,
+  "statements_corrected": 5,
+  "changed_by_referee": [
+   "res:P8.S5.R03.L21",
+   "res:P8.S5.R03.L24"
+  ],
+  "still_open": [
+   "res:P8.S5.R03.Ledger: (Q1) coherent reference datum, (Q2) forward localisation, (Q3) backward partners, (P2) local partner lattice count"
+  ],
+  "notes": "No wrong statements. Five deviations fixed: (N12) left out the Lean sign twists sgnP/sgnP' of the local frames, which affects L21 (P1) and L27–L29; L21 used a term defined only later; L24 said \"lattices\" where the Lean allows O_E-submodules. L22–L29 are sound, with no outlines. Two minor proof repairs (L16, L18). Ledger sizes are exact. Build OK; its \"ERROR\" line is a false positive.",
+  "label": "referee4:P8_S5_a"
+ },
+ {
+  "compiled": true,
+  "results_audited": 19,
+  "exact": 19,
+  "deviations": 0,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 19,
+  "proofs_sound": 14,
+  "blockers": 1,
+  "majors": 4,
+  "minors": 4,
+  "outlines_found": 1,
+  "proofs_repaired": 5,
+  "needs_proof_repair": [],
+  "ledger_remarks_after": 0,
+  "ledger_restored": 0,
+  "inherited_resolved": 0,
+  "statements_corrected": 0,
+  "changed_by_referee": [],
+  "still_open": [],
+  "notes": "All 19 statements match Lean. Repaired: L28(d) blocker (cloud positivity, 18/13 Riesz bound, node Lagrange bound); L27(c) ratio pairing; L30 Lie element; L32 wrong (K3) citation plus translate-span Schur step; L20 normalisation. No Ledger needed. Requests: label_index needs L26-L34, rem:local, and to drop rem:P8.S6.R05.ledger; P16_S15 still cites that removed remark.",
+  "label": "referee4:P8_S6_a"
+ },
+ {
+  "compiled": true,
+  "results_audited": 14,
+  "exact": 8,
+  "deviations": 3,
+  "wrong": 3,
+  "not_checked": 0,
+  "proofs_reviewed": 12,
+  "proofs_sound": 4,
+  "blockers": 3,
+  "majors": 2,
+  "minors": 4,
+  "outlines_found": 1,
+  "proofs_repaired": 3,
+  "statements_corrected": 6,
+  "inherited_resolved": 0,
+  "ledger_restored": 0,
+  "ledger_remarks_after": 6,
+  "needs_proof_repair": [
+   {
+    "file_key": "P6_S6_e",
+    "unit": "res:P6.S6.R42.L31",
+    "issue": "single-place value identities GValMid.one_place (7, via gval_of_laws 6, symCollapse_of_allPositions 47) and LevelLast.one_place (4), and support theorems gsupp1_all/gsupp2_all over allPositions_holds (49), not on the page; recorded in L12led(c)"
+   },
+   {
+    "file_key": "P6_S6_e",
+    "unit": "res:P6.S6.R42.L41",
+    "issue": "(iv) single-place lift-exactness FinPl.liftExact (split-place linear models 18+11+13, kernelsCommuteExplicitConstAlt) not on the page; recorded in new L15led(e)"
+   },
+   {
+    "file_key": "P6_S6_e",
+    "unit": "res:P6.S6.R42.L39",
+    "issue": "template theta-kernel/finite-level identities (94, 203), top reading (32, 69) and jet formula exists_nonzero_jetScale_trueColumns (43) not on the page; recorded in L15led(b)"
+   },
+   {
+    "file_key": "P6_S6_e",
+    "unit": "res:P6.S6.R42.L25",
+    "issue": "local homothety constructions StabMatch (267), J0 generation (70), rowChi_conj_eq_psiBes (36); recorded in L8led(a)"
+   },
+   {
+    "file_key": "P6_S6_e",
+    "unit": "res:P6.S6.R42.L33",
+    "issue": "three local twist-place inputs (303, 2, 69); recorded in L13led(a)"
+   },
+   {
+    "file_key": "P6_S6_e",
+    "unit": "res:P6.S6.R42.L34",
+    "issue": "local last-two-steps identity (82) and finite-cell support theorem (67); recorded in L13led(c)"
+   },
+   {
+    "file_key": "P6_S6_e",
+    "unit": "res:P6.S6.R42.L37",
+    "issue": "G-place vacuum comparison GVecAt.datum_mid_alt (57), datum_top_alt (50); recorded in L15led(a)"
+   },
+   {
+    "file_key": "P6_S6_e",
+    "unit": "res:P6.S6.R42.L42",
+    "issue": "step-0 Petersson norm identity normStepZero (109); recorded in L15led(d)"
+   }
+  ],
+  "still_open": [
+   "res:P6.S6.R42.L8led: local homotheties, J0-generation, Bessel character, line ideal at T_u (about 450)",
+   "res:P6.S6.R42.L9led: good-position lattices, moved vacuum, rational chain, base points, common vacua (about 360)",
+   "res:P6.S6.R42.L12led: glued-place vanishing, symmetric-chain support and value theory of L31, split-place operator theorems (about 660)",
+   "res:P6.S6.R42.L13led: twist-place constructions and local integral evaluations (about 2600)",
+   "res:P6.S6.R42.L15led: G-place vacuum comparison, theta-kernel identities and jet formula, unitary averaging, Petersson norm, L41(iv) lift-exactness (about 800)",
+   "res:P6.S6.R42.Ledger: summary; sub-records incl. SymData, QAt recorded by role"
+  ],
+  "changed_by_referee": [
+   "res:P6.S6.R42.L24",
+   "res:P6.S6.R42.L34",
+   "res:P6.S6.R42.L36",
+   "res:P6.S6.R42.L38",
+   "res:P6.S6.R42.L41",
+   "res:P6.S6.R42.L42"
+  ],
+  "notes": "L38 had five wrong conventions (sh, transposed matrix action, sub_y, vol, stab); fixed to Lean, L40 uses them (referee 2 please re-read). L42 lacked c_K!=0. L41(i) completed; L41(iv) and L31 value side were hidden, now in L15led(e)/L12led(c). New unlabeled paragraph 'Twist-place families' before L34. Report written to reviews/closure/P6_S6_e.referee4.md.",
+  "label": "referee4:P6_S6_e:1/2"
+ },
+ {
+  "compiled": true,
+  "results_audited": 19,
+  "exact": 10,
+  "deviations": 9,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 19,
+  "proofs_sound": 14,
+  "blockers": 2,
+  "majors": 3,
+  "minors": 5,
+  "outlines_found": 1,
+  "proofs_repaired": 3,
+  "statements_corrected": 9,
+  "inherited_resolved": 0,
+  "ledger_restored": 2,
+  "ledger_remarks_after": 4,
+  "needs_proof_repair": [
+   {
+    "file_key": "P9_S4_b",
+    "unit": "res:P9.S4.R11.L12",
+    "issue": "k_0-model of the polarised abelian part from k_0-rational theta-constant ratios asserted from an unproved, uncited separation property; Lean GlobalTheory.T.polarisedAbelianPart_model_over_subfield (~31) on GlobalTheory.ZM.exists_tObj_of_veryDense (~90, shared). Ledger rem:P9.S4.R11.L12.ledger"
+   },
+   {
+    "file_key": "P9_S4_b",
+    "unit": "res:P9.S4.R09.L7",
+    "issue": "Step 1 lifting of the cubical root across thickenings hidden behind line_bundle_thickening_square_theorem (8); real argument GlobalTheory.T.exists_lineBundle_lift_squareZero_of_mumfordBundle (~150, shared), not in the paper or Appendix A. Ledger rem:P9.S4.R09.L7.ledger"
+   }
+  ],
+  "still_open": [
+   "rem:P9.S4.R11.L12.ledger: k_0-model from theta-constant ratios in R11.L12 (new)",
+   "rem:P9.S4.R09.L7.ledger: square-zero line-bundle lifting in Step 1 of R09.L7 (new)",
+   "rem:P9.S4.R11.ledger: items (1)-(3) in L5/L6/L7 unchanged, plus item (4) pointing to L12",
+   "rem:P9.S4.R09.ledger: items (1)-(2) in R09.L4 unchanged, plus item (3) pointing to R09.L7"
+  ],
+  "changed_by_referee": [
+   "res:P9.S4.R11.L11",
+   "res:P9.S4.R11.L12",
+   "res:P9.S4.R11.L13",
+   "res:P9.S4.R11.L14",
+   "res:P9.S4.R12.L12",
+   "res:P9.S4.R12.L14",
+   "res:P9.S4.R12.L16",
+   "res:P9.S4.R12.L17",
+   "res:P9.S4.R09.L6"
+  ],
+  "notes": "The 9 deviations were all terms defined nowhere in the paper (PEL uniformisation, monomial periods, theta Fourier terms, sharp refinement); I added a terminology paragraph and Siegel definitions. R11.L10 uses the N(g)=1 key formula that res:A.8.8 does not state (also used in P9_S9_a); Appendix A request made. Report written to reviews/closure/P9_S4_b.referee4.md.",
+  "label": "referee4:P9_S4_b:1/2"
+ },
+ {
+  "compiled": true,
+  "results_audited": 13,
+  "exact": 12,
+  "deviations": 1,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 13,
+  "proofs_sound": 8,
+  "blockers": 0,
+  "majors": 6,
+  "minors": 7,
+  "outlines_found": 0,
+  "proofs_repaired": 5,
+  "needs_proof_repair": [],
+  "ledger_remarks_after": 0,
+  "ledger_restored": 0,
+  "still_open": [],
+  "statements_corrected": 1,
+  "inherited_resolved": 0,
+  "changed_by_referee": [
+   "res:P8.S5.R24.L18"
+  ],
+  "notes": "Repaired L11, L2, L12(ii), L15(ii) and L17 Step 3. Each now cites L22/L25, P8.S4.R27.L17 or Witt, or writes out the missing identities. L18 now defines its two volumes. R06 (P8_S5_c) uses other names for them, so the two files should agree. Build is clean. The report and evidence file are written.",
+  "label": "referee4:P8_S5_b:1/2"
+ },
+ {
+  "compiled": true,
+  "results_audited": 10,
+  "exact": 5,
+  "deviations": 4,
+  "wrong": 0,
+  "not_checked": 1,
+  "proofs_reviewed": 9,
+  "proofs_sound": 6,
+  "blockers": 1,
+  "majors": 2,
+  "minors": 4,
+  "outlines_found": 1,
+  "proofs_repaired": 1,
+  "needs_proof_repair": [
+   {
+    "file_key": "P13_S4_d",
+    "unit": "res:P13.S4.R39.L10",
+    "issue": "L20's page hypotheses at the run (degree hypothesis for the lambda-weight gaps, rest and first-row bounds, numeric page conditions) and the CM-place tie are proved only in Lean: goodPrimeWeightHypotheses_of_depthParameters (28), realPlaces_match_cmTypeFrobenius (10). New Ledger R7"
+   },
+   {
+    "file_key": "P13_S4_d",
+    "unit": "res:P13.S4.R39.L30",
+    "issue": "outline: the eight row-datum axiom checks, base-change descent, product factorisation and harmonic membership are open (Ledger R3: shared engines 861, supply_pairs 155, supplyC_selfConj 302, labelSetGeo 1975). Statement NOT CHECKED: row-datum interface not defined in paper"
+   }
+  ],
+  "ledger_restored": 1,
+  "ledger_remarks_after": 3,
+  "still_open": [
+   "res:P13.S4.R39.R3: row-datum axiom checks inside L30 (shared engines, pair places, self-conjugate places)",
+   "res:P13.S4.R39.R6: odd-level normal form L26 (a) (MainTerm.both, 230)",
+   "res:P13.S4.R39.R7 (new): page hypotheses and CM-place tie used by L10 to apply L20 (38 declarations)"
+  ],
+  "changed_by_referee": [
+   "res:P13.S4.R39.L32",
+   "res:P13.S4.R39.L34",
+   "res:P13.S4.R39.L35",
+   "res:P13.S4.R39.L30",
+   "res:P13.S4.R39.R5",
+   "res:P13.S4.R39.R7",
+   "res:P13.S4.R39.L22",
+   "res:P13.S4.R39.L23"
+  ],
+  "statements_corrected": 5,
+  "inherited_resolved": 0,
+  "notes": "L35 cited L22(a) for chart universality; corrected to P9.S8.R06c.L18(i). L10 had a hidden real estimate (lambda-gap degree hypothesis) plus the CM-place tie: new Ledger R7. L30 statement NOT CHECKED: FBChart and row-datum interface undefined. Term 'semi-abelian biextension datum' (Lean SAB) fixed to P9.S6.R01.D1(d) in L22, L23, L32, L34. Build clean.",
+  "label": "referee4:P13_S4_d:2/2"
+ },
+ {
+  "compiled": true,
+  "results_audited": 13,
+  "exact": 12,
+  "deviations": 1,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 16,
+  "proofs_sound": 7,
+  "blockers": 1,
+  "majors": 2,
+  "minors": 4,
+  "outlines_found": 1,
+  "proofs_repaired": 1,
+  "statements_corrected": 1,
+  "inherited_resolved": 0,
+  "needs_proof_repair": [
+   {
+    "file_key": "P6_S6_e",
+    "unit": "res:P6.S6.R42.L26",
+    "issue": "(i) case (3): common line ideal outside P_G and T-places asserted behind LineIdeal.common_line_alt (8), resting on LineIdeal.all_ideal (12) and first_vec (9); now recorded in L8led(c)"
+   },
+   {
+    "file_key": "P6_S6_e",
+    "unit": "res:P6.S6.R42.L48",
+    "issue": "Step 4(c): identification of the first isotropic vector via LineIdeal.first_vec (9, FirstVec.first_eq 7) is a real argument not on the page; recorded in L8led(c)"
+   },
+   {
+    "file_key": "P6_S6_e",
+    "unit": "res:P6.S6.R42.L32",
+    "issue": "outline: ten local glued-place inputs (vacuumChange 13, doubleStepSmallPairs 15, chars_unramified 30, combinations_operatorDatum 19, smallPairPairing 13, etc.) cited by pointer; now listed in L12led(d)"
+   }
+  ],
+  "ledger_restored": 1,
+  "ledger_remarks_after": 6,
+  "still_open": [
+   "res:P6.S6.R42.L8led: local homotheties, J_0 generation, line ideals at T-places and off P_G/P_T, first isotropic vector (about 480)",
+   "res:P6.S6.R42.L9led: good-position lattices, normal-frame shape checks, rational chain, base points, common vacua (about 360)",
+   "res:P6.S6.R42.L12led: glued-place vanishing, symmetric-chain theory, split-place and glued-place inputs of the level-prime law (about 780)",
+   "res:P6.S6.R42.L13led: twist-place local constructions and single-split-place integral evaluations (about 2,600)",
+   "res:P6.S6.R42.L15led: G-place vacuum comparison, theta-kernel/jet identities, last-step averaging, Petersson norm, lift exactness (about 800)",
+   "res:P6.S6.R42.Ledger: summary of the five clusters; L48 moved from complete to open"
+  ],
+  "changed_by_referee": [
+   "res:P6.S6.R42.L27",
+   "res:P6.S6.R42.L45"
+  ],
+  "notes": "Blocker L26(i) case 3 and majors L48(c), L32 not repairable here; recorded honestly in L8led(c) (restored item) and L12led(d); summary Ledger no longer calls L48 complete. Only L27 minor proof gap repaired. L13led names expanded. L9led may understate L28's cone by about 180 small declarations (not audited). Labels L43-L48 still absent from label_index.",
+  "label": "referee4:P6_S6_e:2/2"
+ },
+ {
+  "compiled": true,
+  "results_audited": 10,
+  "exact": 8,
+  "deviations": 2,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 11,
+  "proofs_sound": 9,
+  "blockers": 0,
+  "majors": 2,
+  "minors": 8,
+  "outlines_found": 0,
+  "proofs_repaired": 2,
+  "needs_proof_repair": [],
+  "ledger_remarks_after": 0,
+  "ledger_restored": 0,
+  "still_open": [],
+  "changed_by_referee": [
+   "res:P8.S5.R24.L21",
+   "rem:P8.S5.R24.leaves"
+  ],
+  "statements_corrected": 2,
+  "inherited_resolved": 0,
+  "notes": "L21-L26 (G1/G2) verified sound against Lean; minor fixes in L24, L25, L6, L7. Majors repaired: L3 (G_inf-invariance of fibre measures), R24 (neatness now cited to res:P14.S2.R23.L5). Statement fixes: L21 vol(B) undefined; rem:leaves omitted concrete tie. P16_S15.tex line 100 still cites removed rem:P8.S5.R24.ledger (undefined).",
+  "label": "referee4:P8_S5_b:2/2"
+ },
+ {
+  "compiled": true,
+  "results_audited": 8,
+  "exact": 3,
+  "deviations": 4,
+  "wrong": 1,
+  "not_checked": 0,
+  "proofs_reviewed": 19,
+  "proofs_sound": 14,
+  "blockers": 1,
+  "majors": 4,
+  "minors": 4,
+  "outlines_found": 1,
+  "proofs_repaired": 3,
+  "needs_proof_repair": [
+   {
+    "file_key": "P9_S4_b",
+    "unit": "res:P9.S4.R11.L5",
+    "issue": "passage to all traits now written; its input (local period functions, T.exists_unitary_local_periods_thetaModel ~18 on GPeriods.main ~16) open, plus earlier items (trait-order comparison ~36, approximate Poincare series ~279, Cartier descent ~16)"
+   },
+   {
+    "file_key": "P9_S4_b",
+    "unit": "res:P9.S4.R11.L4",
+    "issue": "finite geometric fibres of theta map (~23), extension of uniformised points along it (~22), projective integrality of theta constants (~19) pointer-only; new rem:P9.S4.R11.L4.ledger"
+   },
+   {
+    "file_key": "P9_S4_b",
+    "unit": "res:P9.S4.R11.L6",
+    "issue": "besides pre-system (~320) and L12: approximating evaluation (~34), Poincare trait valuation comparison (~30), Galois class sums (~17), index-0 approximation (~24) pointer-only"
+   },
+   {
+    "file_key": "P9_S4_b",
+    "unit": "res:P9.S4.R09.L4",
+    "issue": "approximating evaluation (~40) and Poincare trait valuation comparison (~30) pointer-only; added as item (4) of rem:P9.S4.R09.ledger"
+   },
+   {
+    "file_key": "P9_S4_b",
+    "unit": "res:P9.S4.R11.L8",
+    "issue": "common-cover check now sketched; regular common chart ring Desc.CommonChart.ring_setup (~23) still pointer-only (Ledger item 6)"
+   }
+  ],
+  "ledger_remarks_after": 5,
+  "ledger_restored": 1,
+  "still_open": [
+   "rem:P9.S4.R11.L4.ledger: three theta-map inputs of R11.L4 (~23, ~22, ~19)",
+   "rem:P9.S4.R11.L12.ledger: k_0-model of the abelian part (~31 on ~90)",
+   "rem:P9.S4.R11.ledger: items (1)-(6) for R11.L5 (incl. local periods), L6, L7 (exists_lower ~305), L12, L4, L8",
+   "rem:P9.S4.R09.L7.ledger: square-zero line-bundle lifting (~150)",
+   "rem:P9.S4.R09.ledger: items (1)-(4): W_8 Fourier system (~354), torsion theta descent (~172), R09.L7 lifting, R09.L4 approximation/valuation comparison (~40, ~30)"
+  ],
+  "changed_by_referee": [
+   "res:P9.S4.R09.L8",
+   "res:P9.S4.R09.L9",
+   "res:P9.S4.R11.L5",
+   "res:P9.S4.R11.L7",
+   "res:P9.S4.R11.L22"
+  ],
+  "inherited_resolved": 0,
+  "statements_corrected": 5,
+  "notes": "R11.L7 (ii) claimed an isomorphism of degeneration data the Lean never proves (only generic-point Through); corrected, and (i)-(iii) proofs rewritten from the Lean. R11.L5's passage to all traits written out. Ledger items added for R11.L4, L6, L8 and R09.L4 (pointer-only real arguments). Definitions of lower moduli base fineness and 'matches T.U' unfolded. Build clean.",
+  "label": "referee4:P9_S4_b:2/2"
+ }
+]

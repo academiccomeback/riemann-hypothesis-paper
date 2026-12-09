@@ -1,0 +1,493 @@
+% P16_S14.tex -- Part 16, Section 14: Appendix C (parameters and constants).
+% Body only. Units C.1 and C.2 of blueprint/results_part16.jsonl, in file order.
+
+\section{Appendix C: parameters and constants}
+\begingroup\setlength{\emergencystretch}{3em}
+
+This appendix gathers in one place the full bookkeeping of the parameters and constants of the proof of the Main Theorem (\cref{res:P0.S1.R01,res:P0.S1.R10}). It sets out the complete twelve-level hierarchy and the rules that govern dependencies and threshold separation, inventories every named parameter and constant across Parts~0 to~XIV, records the size conditions~\textup{(Z)}, the four constant tiers, the fixed and standard packages, and lists field by field the twenty-three constants and sixty-five conditions~\textup{(P)} of a parameter choice and the six data fields, seven constants and thirty-five conditions~\textup{(T)} of the block-length parameters. Where an assertion is already proved in \cref{res:P0.S2.R04e.L1}, \cref{res:P0.S2.R04f.L1} or Part~VI (\cref{res:P6.S9.R06a}), those results are cited; the corresponding Lean identifiers appear only in the Lean lines below each unit (and in Appendix~B).
+
+%=====================================================================
+\begin{remark}[Hierarchy of parameters, named constants, size conditions~\textup{(Z)}, constant tiers and the standard package]\label{res:C.1}
+\Origin{F}
+This unit collects four structural components of the global parameter scheme introduced in \cref{res:P0.S2.R02,res:P0.S2.R03,res:P0.S2.R04,res:P0.S2.R04c,res:P0.S2.R04f}: the dependency order, the catalogue of named quantities, the size constraints~\textup{(Z)}, and the package architecture. Because multi-page tables cannot sit inside a theorem environment, the tables attached to this remark follow immediately after the Lean line.
+
+\smallskip\noindent\textbf{(1) The hierarchy of parameters (Levels~0 to~11) and its rules.}
+In the derivation of the Main Theorem (\cref{res:P0.S1.R10}), every parameter and constant is fixed in the strict dependency order of Levels~0 to~11 below; each level uses only quantities chosen at earlier levels. (This corrects the provisional summary recorded during the blueprint stage by separating the threshold $\mathbf K$ of closed properties at Level~5, the host-supply constants at Level~6, the threshold $\mathbf K_0$ of eventual statements at Level~(7a), the standard package at Level~(7b), the exponents $c_D,c_h$ at Level~(7c), the kit threshold $\xF$ at Level~(7d), and the family $\Fam\in\clsA$ with reset $C_{Tu}=c_T(\eps,9)=46$ at Level~(7e).)
+
+\begin{enumerate}[label=\textup{Level \arabic*.},leftmargin=4.8em,start=0,itemsep=2pt]
+\item \emph{Absolute numbers.}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
+\item The global ceiling $\tfrac1{52}$ on $\eps$; the window exponents $2$ (intervals $[Y,Y^{2}]$ of Theorem~V, \cref{res:P0.S1.R06}) and $\tfrac32$ ($\tfrac32$-windows of the host supply, \cref{res:P0.S1.R07}); $\Cabs=2$, $\Czero=3$, $(\eD,\eL)=(\Cabs,0)=(2,0)$, $\eK=5$, and $9=\eD+\eL+7$; and the constant $C_5=4$ of the host conditions~\textup{(H)} and of the character bounds attached to $q$ and $d$ (Theorem~C, \cref{res:P0.S1.R07,res:P2.S5.R09}, which sets $C_L=C_5$ in Theorem~D, \cref{res:P14.S7.R07}~(B)).
+\item Scale and rank exponents: $26$ in $\pzero(k)=k^{2}x^{26}$; $\tfrac13$ and $\tfrac18$ in $\Xfl=\exp(x^{\eps/3})$ and $\dOne=x^{-\eps/8}$; the size slack $\theta_Z=\eps/100$; $2+8\eps$, $\tfrac12-\tfrac\eps{16}$, $\tfrac92+10\eps$ and $377$ in explicit ranks; and $401$ in $t\le x^{401}$.
+\item The constants fixed in every family (\cref{res:P0.S2.R03}~(F17), \cref{res:P0.S2.R04f}~(2)): $C_{nW}=10$, $C_r=1$, $G_K.\mathrm{Pr}_1=1$, $G_K.\mathrm{dl}_1=5$, $G_K.\mathrm{dl}_2=4$, $C_e=1$, $c_{E,6}=12$ and $c_{E,\mathrm{dig}}=3$ (together with $e_P\ge12$ at $x>\xF$, and $C_t=401$ in the fixedness predicate for packages).
+\item The standard values of constructed families (\cref{res:P0.S2.R04f}~(5)): $e_P=12$, $C_p=1$, $c_{TO}=28e_P+41=377$, $C_t=c_{TO}+24=401$, $C_c=2$, $c_w=\tfrac9{10}$, $C_{YL}=9$, $C_{\eta F}=6$, $C_{Lw}=11\cdot405=4455$, $C_{j_0}=405$, $C_{ccK}=1$, together with $C_{Tu}=25$ in the initial standard package (reset to $46$ at Level~7e) and the integers $10,405,2,30,22$ in $L_w=10\ceil{405\log x}+2\ceil{30/\eps}+22$.
+\item The explicit integer and rational constants (exponents, moduli, bounds and coefficients) inside \textup{(S1)}--\textup{(S14)}, \textup{(Z1)}--\textup{(Z23)}, \textup{(P1)}--\textup{(P65)} and \textup{(T1)}--\textup{(T35)} (for example $36,150,8,9,15,11,19,120,\dots$).
+\end{enumerate}
+
+\item \emph{The character.}
+A primitive Dirichlet character $\psi$, its order $\ord$, conductor $\cond$, cyclic level $\Lev$, the constant $\Kopsi=\sum_{\xi\in\Lev,\ \xi\ne1}\abs{\LdL{\xi}}$, and the host-field constants $\cpsi\ge1$, $\ezero$ ($\abs A=\cpsi 2^{\pg}$ for $\pg\ge\ezero$, \cref{res:P0.S1.R07}).
+
+\item \emph{The record of Part~XIV.}
+Independent of $\psi$: the working class $\clsA$ of families and raw selection $\sigma$ of automorphic realisations (bundles) at points with $x>\xF$ (\cref{res:P0.S1.R11,res:P14.S4.R06,res:P14.S4.R15,res:P14.S4.R16}); the counting function $c_{30}$ from finite lists of reals to septuples $(C_{\mathrm{res}},n_0,A_{30},C_b,C_{30},c,c_b)$ (evaluated at $c_{\mathrm{out}}(\Fam)$, which is fixed once $C$ is chosen at Level~7b and $C_{Tu}$ is reset at Level~7e), the counting constant $c_{Ic}>0$, and the level-prime size function $c_T(\eps,y)=\max\bigl(11,16+3\max(5,y+1)\bigr)$ (giving $c_T(\eps,9)=46$).
+
+\item \emph{Exponent threshold $\eps_1>0$.}
+The minimum of the $\eps_1$ parameters of the finitely many closed properties used, of the $\eps_0$ of design existence, and of the $\eps_0$ of the eventual statements (\cref{res:P0.S2.R04h}). Since families exist only for $0<\eps<\tfrac1{52}$, one takes $\eps_1\le\tfrac1{52}$; design construction uses $\eps\le\min(\eps_0,\tfrac1{53})$.
+
+\item \emph{Zero location and $\eps$.}
+A putative zero $s_0\in\C$ with $\re s_0>\tfrac12$; put $\mu=\min(\re s_0-\tfrac12,\tfrac12)$ and $\theta_0=\tfrac12+\tfrac\mu2$, then choose $\eps\in(0,\eps_1)$ with $9\eps\le\mu/2$ (yielding $18\eps\le\mu$).
+
+\item \emph{Threshold $\mathbf K$ of closed properties.}
+Depending on $\eps$ and Level~2 only, $\mathbf K=(K_{\mathrm{pre}},K_{\mathrm{mid}},K_{\mathrm{last}})$ is the entrywise maximum of the thresholds of the closed properties invoked (\cref{res:P0.S2.R03}~(d), \cref{res:P0.S2.R04f}~(4)). From it one forms $\mathbf K^{\sharp}=(K_{\mathrm{pre}},K^{\sharp}_{\mathrm{mid}},K^{\sharp}_{\mathrm{last}})$ by replacing entry~$14$ of the evaluated argument list (the slot of $C_{Tu}$ in $c_{\mathrm{out}}$) with $c_T(\eps,9)=46$.
+
+\item \emph{Theorem~V and the host supply (depending on $\psi$ and $\eps$).}
+The parameters $J\ge1$ and $X_0$ from Theorem~V (\cref{res:P0.S1.R06}, fixing $\eps_z=\eps/J$); $C_0'=J+\ord+8\cond$; the existential host constants $C_{T2}\in\R$, $C_8\ge C_0'$, $c_6>0$, $C_{\mathrm{bad}}>0$ together with $C_5=4$; and the $\tfrac32$-windowed scale set $\Scales$ supplied by Theorem~C (\cref{res:P0.S1.R07,res:P2.S5.R09}).
+
+\item \emph{The design (depending on Levels~5 and~6), chosen in five sub-steps.}
+\begin{enumerate}[label=\textup{(7\alph*)},leftmargin=2.4em,itemsep=1pt]
+\item \emph{Threshold $\mathbf K_0=\mathbf K_0(\eps,C_8,C_5,c_6,C_{\mathrm{bad}})$} of the finitely many eventual statements (\cref{res:P0.S2.R04h}) needed at constructed points.
+\item \emph{Standard package $C=\mathrm{St}(C_{T2},C_8,p,\mathsf m,\mathsf l)$} (\cref{res:P0.S2.R04f}~(5)), with $C_{pde}=C_8$ and free reals chosen successively:
+\begin{gather*}
+p\ge\max\bigl(1000,K_{\mathrm{pre}},K_{0,\mathrm{pre}}\bigr),\qquad
+\mathsf m\ge\max\bigl(1,K^{\sharp}_{\mathrm{mid}}(c_{\mathrm{out}}),K_{0,\mathrm{mid}}(c_{\mathrm{out}})\bigr),\\
+\mathsf l\ge\max\bigl(1,K^{\sharp}_{\mathrm{last}}(c_{\mathrm{out}}\frown c_{\mathrm{mid}}),K_{0,\mathrm{last}}(c_{\mathrm{out}}\frown c_{\mathrm{mid}})\bigr),
+\end{gather*}
+so that $C$ is both $\mathbf K^{\sharp}$-large and $\mathbf K_0$-large at $C_F=\mathsf m$ (\cref{res:P0.S2.R04f.L1}).
+\item \emph{Exponents $c_D$ and $c_h$}: $c_1$ (from kits and Part~VI) then $c_D\ge c_1$; then $c_2(c_D)$ then $c_h\ge c_2$ (matching the eventual quantifier ladder $\forall C_8,C_5,c_6,C_{\mathrm{bad}}\ \exists\mathbf K_0\ \forall C\ \exists c_1\ \forall c_D\ge c_1\ \exists c_2\ \forall c_h\ge c_2\ \exists x_0$).
+\item \emph{Scale threshold and window set}: $x_0$ and a $\tfrac32$-windowed scale set $(J,\Win)$ delivered with the kits (\cref{res:P14.S3.R09}), together with the explicit-value threshold $x_0'$ of Part~VI (\cref{res:P6.S9.R06a}), giving $\xF=\max(2,x_0,x_0')$.
+\item \emph{The family $\Fam\in\clsA$}: assembled from kits beyond $\xF$ with $C_o=C_8$, $C_{Tu}$ reset to $c_T(\eps,9)=46$, $\CH=C_F=\mathsf m\ge1$, linked to $\kappa=(\eps,C,c_D,c_h,C_5,c_6,C_{\mathrm{bad}})$ and $\mathbf K$-large at $\CH$ (\cref{res:P14.S3.R10}; conditional on Minkowski's finite-subgroup bound \cref{res:A.3.5}).
+\end{enumerate}
+
+\item \emph{Tying constants (depending on $\eps$ and $\Fam$).}
+The constants $\Ktie=\max(C_d,0)+C_c+C_s+C_1+C_l+6$, $\cHH=\CH$, $\eK=5$ and $C_L=C_5$ (equal to $4$ for $G_\psi$) of Theorem~D (\cref{res:P0.S1.R08,res:P14.S7.R07}), with exponents $(\eD,\eL)=(2,0)$.
+
+\item \emph{Threshold in $x$.}
+A threshold $x_*\ge\max(\xF+1,2)$ exceeding the tying threshold (Theorem~D), $x_1(\psi,\eps,5,4)$ of Theorem~B (\cref{res:P0.S1.R05}), and the analytic largeness thresholds $\log x\le x^{\eps}$ and $200(1+\Ktie)^{2}(1+\cHH)(1+\eK)\le x^{\eps}$ (the thresholds of Theorem~V and Theorem~C already entered at Levels~6 and~7d).
+
+\item \emph{Objects at a scale $x\in\Win$ with $x\ge x_*$.}
+At each chosen scale $x$: $Y\in[x^{1/J},x]$; $(q,d)$; $\pg,E,n$; explicit ranks $(k,m,t)$ and block-length parameters $(T_O,n_W,n_P,D_p,s_*,P_*)$; $\Thick,\Top$; level primes $g_0,g_1,p_{de},p'_{de},q_0$; $L_w,\mathfrak c_K=\cO_{\Kd},B_{\mathrm{spl}}$; top weights $a_t,b_t$; $\Delta=\ceil{x^{c_D}}$, $h_0=2\ceil{x^{c_h}}$, $\eta_{\mathrm{sz}}=mh_0$, $S_{\mathrm c}=4k\Delta$, Harish-Chandra parameters; $\ceil{3\Gamma^{2}x^{C_F}}$ words and $\eta_F=6x^{-C_F}$; level primes $\Tu{u}$; coefficient field $\LL$; and local twists.
+
+\item \emph{Placewise and primewise data at scale $x$.}
+Per prime $p$ and finite place $w$ of $\LL$: prime class and ledger values $\gain_j(w),F_j(w),E_{u,j}(w),\tau(w),\io(w)$; per prime $\ell$: $\len_\ell(i)$; per twisted place $w$: twist tuple $\mu_w$, indices $A_j(w)$ and congruence lengths $\etaj{j}{w}$ (\cref{res:P0.S2.R04b,res:P0.S1.R11}).
+\end{enumerate}
+
+\noindent\emph{Five structural rules.}
+(i)~$\eD$, $\eL$ and every exponent of $x$ in the final bound belong to Level~0.
+(ii)~Constants of Levels~5 to~9 never enter the final exponent of $x$, though they enter auxiliary exponents ($J$ via $\eps_z=\eps/J$, $x^{1/J}$ and $\eps/(7J)$; $C_F$, $c_D$, $c_h$, $C_8$, and the exponents inside~\textup{(P)} and~\textup{(T)}).
+(iii)~No quantity of Level~$\le 9$ depends on $x$.
+(iv)~Every constant inside a family-free statement is absolute or depends only on the explicitly quantified parameters of that statement.
+(v)~The three kinds of threshold ($\mathbf K$ for closed properties, $\mathbf K_0$ for eventual statements, and $x$-thresholds) remain strictly decoupled: $\mathbf K_0$ never enters $c_{\mathrm{out}}$ because $\clsA$ builds eventual point properties into its definition (\cref{res:P14.S4.R04}), closing them on $\clsA$ with $\eps_1=1$ and zero threshold while discharging $\mathbf K_0$ at Level~(7b).
+
+\smallskip\noindent\textbf{(2) Symbol disambiguations.}
+Several letters or subscripted symbols denote distinct parameters in different structures; Table~\ref{tab:C1-all-constants} keeps them separated as follows:
+$C_{\mathrm{bad}}>0$ is the bad-tops host constant (Levels~6, 7a), whereas $C_b\ge0$ is the exponent of $x$ in~\textup{(T15)}, \textup{(T21)}, \textup{(T30)} (Level~7b, tier $c_{\mathrm{last}}$);
+$c_6>0$ is the thin-bound host constant (Levels~6, 7a), whereas $c_{E,6}=12$ is the fixed error-ledger constant in $c_X$ (Level~0);
+$C_5=4$ is the host character bound on $\chi_{-q}=(\tfrac{-q}{\cdot}),\chid,\chid\chi_{-q}$ (Level~0/6, and $C_L=C_5=4$ in Theorem~D), whereas the inert field $C_5$ inside the package signature has value $1$ in the standard package and never enters tiers or \textup{(H)};
+$\mathrm{La}=\log(a\,\rd_E)$ is a derived total of size data, whereas $\Lambda_G$ is the growth parameter (at explicit points $\Lambda_G=G_K.\mathrm{La}\cdot N_1^{2}\log a$);
+and $C_P\ge1$ (precision coefficient, tiers $c_{\mathrm{pre}}$ and $c_{\mathrm{out}}$) differs from $C_p\ge1$ (order exponent of $x$ in~\textup{(T14)}, tier $c_{\mathrm{out}}$).
+Other overloaded notations ($t$, $\tau$, $u$, $o$, $n$, $b$, $p$, $\MAIN$, ``inert'') follow the disambiguation in \cref{res:P0.S2.R06}.
+
+\smallskip\noindent\textbf{(3) Size conditions~\textup{(Z)}, tiers and the standard package.}
+Table~\ref{tab:C1-Z-conds} records all twenty-three size conditions~\textup{(Z1)}--\textup{(Z23)} together with $B_{\mathrm{spl}}\ge11$ and the separate level-prime condition~\textup{(Z$_T$)}, mapping each to its counterpart in \cref{res:P0.S2.R04d,res:P0.S2.R04e} and its proof in Part~VI (\cref{res:P6.S9.R06a}). Part~III (\cref{res:P3.S4.R05}) and Part~VI (\cref{res:P6.S9.R06a.L5}) occasionally index $B_{\mathrm{spl}}\ge11$ as~\textup{(Z24)}.
+Tables~\ref{tab:C1-tiers} and~\ref{tab:C1-std} list the exact ordered entries of the four tiers $c_{\mathrm{pre}},c_{\mathrm{out}},c_{\mathrm{mid}}(\CH),c_{\mathrm{last}}$ (lengths $1,16,10,32$), the untiered constants, the ten fixed constraints, and the standard package $\mathrm{St}(C_{T2},C_8,p,\mathsf m,\mathsf l)$ together with its Level~(7e) reset $C_{Tu}:=c_T(\eps,9)=46$. Note that the formal threshold structure carries a fourth placeholder function component which is ignored (set to trivial) in largeness (\cref{res:P0.S2.R04f}~(4)), and packages carry three inert extra fields $(C_{\mathrm{dg}},C_5,\text{full})$ equal to $(1,1,\text{true})$ in $\mathrm{St}(C_{T2},C_8,p,\mathsf m,\mathsf l)$.
+\end{remark}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}SizesAt, Formalism.\allowbreak{}MainNotions.\allowbreak{}SizeN, Formalism.\allowbreak{}MainNotions.\allowbreak{}SizeM, Formalism.\allowbreak{}MainNotions.\allowbreak{}SizeK, Formalism.\allowbreak{}MainNotions.\allowbreak{}SizeKRel, Formalism.\allowbreak{}MainNotions.\allowbreak{}SizeT, Formalism.\allowbreak{}MainNotions.\allowbreak{}SizeCond, Formalism.\allowbreak{}MainNotions.\allowbreak{}SizeQD, Formalism.\allowbreak{}MainNotions.\allowbreak{}SizeTT, Formalism.\allowbreak{}MainNotions.\allowbreak{}SizeLa, Formalism.\allowbreak{}MainNotions.\allowbreak{}SizeRho, Formalism.\allowbreak{}MainNotions.\allowbreak{}SizeBot, Formalism.\allowbreak{}MainNotions.\allowbreak{}SizeDe2, Formalism.\allowbreak{}MainNotions.\allowbreak{}SizeLw, Formalism.\allowbreak{}MainNotions.\allowbreak{}SizeEta, Formalism.\allowbreak{}MainNotions.\allowbreak{}SizeNodes, Formalism.\allowbreak{}MainNotions.\allowbreak{}SizeLstar, Formalism.\allowbreak{}MainNotions.\allowbreak{}SizeDel, Formalism.\allowbreak{}MainNotions.\allowbreak{}SizeW, Formalism.\allowbreak{}MainNotions.\allowbreak{}SizeBm, Formalism.\allowbreak{}MainNotions.\allowbreak{}SizeXpp, Formalism.\allowbreak{}MainNotions.\allowbreak{}SizeG, Formalism.\allowbreak{}MainNotions.\allowbreak{}SizeTu, Formalism.\allowbreak{}MainNotions.\allowbreak{}SizePde, Formalism.\allowbreak{}MainNotions.\allowbreak{}SizeWords, Formalism.\allowbreak{}MainNotions.\allowbreak{}FamP.\allowbreak{}cPre, Formalism.\allowbreak{}MainNotions.\allowbreak{}FamP.\allowbreak{}cOut, Formalism.\allowbreak{}MainNotions.\allowbreak{}FamP.\allowbreak{}cMid, Formalism.\allowbreak{}MainNotions.\allowbreak{}FamP.\allowbreak{}cLast, Formalism.\allowbreak{}MainNotions.\allowbreak{}FamP.\allowbreak{}Large, Formalism.\allowbreak{}MainNotions.\allowbreak{}Inhab.\allowbreak{}FC, Formalism.\allowbreak{}MainNotions.\allowbreak{}Inhab.\allowbreak{}FC.\allowbreak{}cPre, Formalism.\allowbreak{}MainNotions.\allowbreak{}Inhab.\allowbreak{}FC.\allowbreak{}cOut, Formalism.\allowbreak{}MainNotions.\allowbreak{}Inhab.\allowbreak{}FC.\allowbreak{}cMid, Formalism.\allowbreak{}MainNotions.\allowbreak{}Inhab.\allowbreak{}FC.\allowbreak{}cLast, Formalism.\allowbreak{}MainNotions.\allowbreak{}Inhab.\allowbreak{}FC.\allowbreak{}Fixed, Formalism.\allowbreak{}MainNotions.\allowbreak{}Inhab.\allowbreak{}FC.\allowbreak{}Large, GlobalTheory.\allowbreak{}EX.\allowbreak{}Std, GlobalTheory.\allowbreak{}EX.\allowbreak{}stdConst, GlobalTheory.\allowbreak{}EX.\allowbreak{}exists\_\allowbreak{}std\_\allowbreak{}large, GlobalTheory.\allowbreak{}EX.\allowbreak{}exists\_\allowbreak{}famP\_\allowbreak{}of\_\allowbreak{}kits, GlobalTheory.\allowbreak{}EX.\allowbreak{}DC.\allowbreak{}setTu, UpperTheory.\allowbreak{}Top.\allowbreak{}designS, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}HarishChandraReduction.\allowbreak{}cTmin, Formalism.\allowbreak{}MainNotions.\allowbreak{}G.\allowbreak{}Consts, Formalism.\allowbreak{}BasicNotions.\allowbreak{}ExtraC, Formalism.\allowbreak{}BasicNotions.\allowbreak{}ErrC}\par}
+
+% --- C.1 TABLE 1: ALL NAMED CONSTANTS & PARAMETERS ---
+\subsection*{Named parameters and constants across Levels~0 to~11}
+
+Table~\ref{tab:C1-all-constants} lists all named parameters and constants of the proof, grouped by role, giving their value or defining constraints, hierarchy level (and family tier, if any), direct dependencies, and primary defining and consuming units. Consumption references beyond Parts~0, II, III, VI and~XIV reflect cross-archive references summarised with the caveats of Rule~W8.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}@{}}
+\caption{Named parameters and constants of the proof (Levels~0--11).}\label{tab:C1-all-constants}\\
+\toprule
+symbol & value / defining constraint & level / tier & depends on & defined \& consumed \\
+\midrule
+\endfirsthead
+\toprule
+symbol & value / defining constraint & level / tier & depends on & defined \& consumed \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{5}{@{}l}{\emph{(a) Characters, Main Theorem, host supply and tying constants}}\\
+$\psi$; $\ord$, $\cond$, $\Lev$ & primitive Dirichlet character; its order, conductor, cyclic level & L1 & none & \cref{res:P0.S1.R03,res:P0.S2.R04} \\
+$\Kopsi$ & $\sum_{\xi\in\Lev,\,\xi\ne1}\abs{\LdL{\xi}}$ & L1 & $\psi$ & \cref{res:P0.S2.R04,res:P0.S1.R06} \\
+$\cpsi\ge1$, $\ezero$ & $\abs A=\cpsi 2^{\pg}$ for host fields with $\pg\ge\ezero$ & L1 & $\psi$ & \cref{res:P0.S1.R07,res:P2.S5.R09} \\
+$\clsA,\sigma$ & working class of families and raw selection of bundles & L2 & none & \cref{res:P0.S1.R11,res:P14.S4.R06,res:P14.S4.R15,res:P14.S4.R16} \\
+$c_{30}$, $c_{Ic}>0$ & counting septuple map on $c_{\mathrm{out}}$ and row-count constant & L2 & L2 record & \cref{res:P0.S2.R04,res:P14.S4.R06} \\
+$c_T(\eps,y)$ & $\max\bigl(11,\allowbreak 16+3\max(5,y+1)\bigr)$; gives $c_T(\eps,9)=46$ & L2 & none & \cref{res:P0.S2.R04,res:P0.S2.R04f} \\
+$\eps_0,\eps_1>0$ & exponent ceiling from design existence, eventuals, closed properties & L3 & L2 & \cref{res:P0.S2.R04,res:P0.S2.R04h} \\
+$s_0$, $\mu$, $\theta_0$ & $\re s_0>\tfrac12$, $\mu=\min(\re s_0-\tfrac12,\tfrac12)$, $\theta_0=\tfrac12+\tfrac\mu2$ & L4 & $s_0$ & \cref{res:P0.S2.R04,res:P0.S1.R10} \\
+$\mathbf K,\mathbf K^{\sharp}$ & closed-property threshold; $\mathbf K^{\sharp}$ evaluates at $C_{Tu}=46$ & L5 & $\eps$, L2 & \cref{res:P0.S2.R03,res:P0.S2.R04f} \\
+$J\ge1$, $X_0$ & window parameter and threshold of Theorem~V & L6 & $\psi,\eps$ & \cref{res:P0.S1.R06,res:P0.S2.R02} \\
+$C_0'$ & $J+\ord+8\cond$ & L6 & $J,\psi$ & \cref{res:P0.S2.R04,res:P2.S5.R09} \\
+$C_8=C_{pde}\ge C_0'$ & host constant bound ($p_{de},p'_{de},q_0\le(Q_Sqd)^{C_8}$, $J,o\le C_8$, $Q_S\le C_8n$) & L6 ($C_{pde}$: L7b) / $c_{\mathrm{out}}$ & $C_0',\psi,\eps$ & \cref{res:P0.S2.R04g,res:P6.S9.R06a} \\
+$C_5=4$ & character bound constant for $\chi_{-q},\chid,\chid\chi_{-q}$ (host supply for $G_\psi$) & L0 (L6) & none & \cref{res:P0.S1.R07,res:P2.S5.R09} \\
+$c_6>0$, $C_{\mathrm{bad}}>0$ & thin character-sum bound and bad-tops bound constants in good hosts & L6 & $\psi,\eps$ & \cref{res:P0.S2.R04h,res:P2.S5.R05a} \\
+$C_{T2}\in\R$ & thick-set lower-bound constant in $n_0\exp(-C_{T2}\sqrt{\log n_0\log L_w})\allowbreak/L_w\le\abs{\Thick}$ & L6 / $c_{\mathrm{out}}$ & $\psi,\eps$ & \cref{res:P0.S2.R03,res:P14.S3.R09} \\
+$\mathbf K_0$ & threshold of eventual statements & L7a & $\eps,C_8,C_5,$ $c_6,C_{\mathrm{bad}}$ & \cref{res:P0.S2.R04h,res:P0.S2.R04f.L1} \\
+$p,\mathsf m,\mathsf l$ & free parameters of $\mathrm{St}(C_{T2},C_8,p,\mathsf m,\mathsf l)$ ($p\ge1000$, $\mathsf m,\mathsf l\ge1$) & L7b & $\mathbf K^{\sharp},\mathbf K_0,$ $C_{T2},C_8$ & \cref{res:P0.S2.R04f.L1} \\
+$c_1,c_D$; $c_2,c_h$ & $\Delta=\ceil{x^{c_D}}$ ($c_D\ge c_1$), $h_0=2\ceil{x^{c_h}}$ ($c_h\ge c_2$) & L7c & $\eps,C$ ($c_2$: $c_D$) & \cref{res:P0.S2.R04g,res:P6.S9.R06a} \\
+$\Czero=3$, $\Cabs=2$ & design constant $\Czero=3$; division norm exponent $\eD=\Cabs=2$, $\eL=0$ & L0 & none & \cref{res:P0.S2.R03,res:P0.S1.R08} \\
+$\Ktie,\cHH,\eK,C_L$ & $\Ktie=\max(C_d,0)+C_c+C_s+C_1+C_l+6$, $\cHH=\CH$, $\eK=5$, $C_L=C_5=4$ & L8 (0) & $\eps,\Fam$ & \cref{res:P0.S1.R08,res:P14.S7.R07} \\
+$x_*$ & main $x$-threshold above $\xF+1$, Theorem~B, Theorem~D, Part~XIV & L9 & L0--L8 & \cref{res:P0.S2.R04} \\
+\multicolumn{5}{@{}l}{\emph{(b) Scale, frame and ranks}}\\
+$x>1$, $\eps\in(0,\tfrac1{52})$ & scale parameter and exponent ($9\eps\le\mu/2$ in Main Theorem) & L10 / L4 & L3, L4 & \cref{res:P0.S2.R02}~(1) \\
+$\eps_z$, $\Lx$, $b$, $a$ & $\eps_z=\eps/J$, $\Lx=x^{\eps}$, $b=e^{\Lx}$, $a=xb$ & L10 & $x,\eps,J$ & \cref{res:P0.S2.R02}~(1) \\
+$\Xfl$, $b'$, $\dOne$, $\pzero(k)$ & $\exp(x^{\eps/3})$, $a/\Xfl$, $x^{-\eps/8}$, $k^{2}x^{26}$ & L10 & $x,\eps,k$ & \cref{res:P0.S2.R02}~(1) \\
+$w_\flat(n)$, $X_{\flat\flat}(n)$ & $b'/(xn)=b/(n\Xfl)$, $a/w_\flat(n)=xn\Xfl$ & L10 & $x,\eps,n$ & \cref{res:P0.S2.R02}~(1) \\
+$\theta_Z=\eps/100$ & slack exponent in size conditions~\textup{(Z)} & L0 ($\eps$) & $\eps$ & \cref{res:P0.S2.R04c} \\
+$\pg,n,n_0,o,f$ & frame integer $\pg\ge2$ (host); $n=\abs A$; $n_0=\abs{\Azero}$; $o=n/n_0$; $f=2n=\abs{\Pl}$ & L10 & host field $E$ & \cref{res:P0.S2.R02}~(2) \\
+$k,m,t$; $r,N_j,r_S$ & ranks ($k,m$ even, $t$ odd); $r=k+m-1$, $N_j=k+j(t+1)$, $r_S=\tfrac m2-1$ & L10 & $x,\eps,n$ & \cref{res:P0.S2.R02}~(3)--(4) \\
+\multicolumn{5}{@{}l}{\emph{(c) Host and size-data quantities (at a point of scale $x$)}}\\
+$q,d$; $Q_S$ & primes $q\equiv3\ (8)$, $d\equiv7\ (16)$, $\bigl(\tfrac{-d}q\bigr)=1$, $q\ne3$, $4tr+1<q,d$; $2^{\pg+2}\mid Q_S$ & L10 & $x,\eps,J,Y$ & \cref{res:P0.S2.R03}~(a) \\
+$\rd_E$, $\ell_1$, $B_{\mathrm{spl}}$ & root discriminant of $E$; $\re\LdL{\chid}$; odd-prime split bound ($\ge11$) & L10 & $E,d$ & \cref{res:P0.S2.R03,res:P0.S2.R04b} \\
+$\Top,\Thick,u_0,\delta_2$ & top set ($\subseteq A$), thick set ($\subseteq\Z_{\ge0}$), $u_0\in A$, $\delta_2=\abs{\Thick}/n$ & L10 & host, $n$ & \cref{res:P0.S2.R03,res:P0.S2.R04b} \\
+$L_w$, $g_0,g_1$, $p_{de},p'_{de}$, $\mathfrak c_K$ & window length; distinct level primes (and $q_0$ for good hosts); auxiliary ideal ($\cO_{\Kd}$ at explicit pts) & L10 & $x,\eps,k,$ $b,Q_Sqd$ & \cref{res:P0.S2.R03,res:P0.S2.R04g} \\
+$N^*,R_0,\ell_A,\ell^*,z$ & $2n\dOne$, $nx^{-\eps}$, $kx^{\eps}/(m\delta_2)$, $mb/\bigl(nt^2(N_m+t)\Lx^2+kn^2(S_{\mathrm c}+t+\Lx)\bigr)$, $z=fr\Lx$ & L10 & $x,\eps,k,m,$ $n,t,\Delta,\delta_2$ & \cref{res:P0.S2.R04a,res:P0.S2.R04e} \\
+$\omega(C)$, $\rho_P(C)$, $\gap_S(C)$ & $Cr\bigl(f+f^2(k-1)^3\Lx^2/m\bigr)$; $(4N^*x^\eps+C\log x)\Lambda_G/k$; $Ckm^4+N_mm^{10}$ & L10 & $C$, scale, ranks & \cref{res:P0.S2.R04a}~(7) \\
+$\Delta,S_{\mathrm c},\eta_{\mathrm{sz}},h_0$ & $\ceil{x^{c_D}}$, $4k\Delta$, $mh_0$, $h_0=\eta_{\mathrm{sz}}/m$ ($=2\ceil{x^{c_h}}$ at explicit pts) & L10 & $c_D,c_h,$ $x,k,m$ & \cref{res:P0.S2.R04a,res:P0.S2.R04g} \\
+$\Gamma,\Lambda_G,j_0,\eta_F$ & $\exp(C_\Gamma m^5f\Lx)$, growth param.\ ($G_K.\mathrm{La}\,N_1^2\log a$ at explicit pts), $\ceil{\log_5(nN_m/m)}$, $6x^{-C_F}$ & L10 & $C_\Gamma,G_K.\mathrm{La},$ $C_F,x,\eps$ & \cref{res:P0.S2.R04b,res:P0.S2.R04g} \\
+$a_t,b_t,b_{\mathrm{top}}(x)$ & top weights ($t\in\Top$); $b_{\mathrm{top}}(x)=b'+2n\dOne x^{\eps}\Lambda_G b'/k$ & L10 & scale, $\Lambda_G$ & \cref{res:P0.S2.R03}~(F14) \\
+$\mathsf u_i,\mathsf v_i,$ $\mathsf b_j,\mathsf e_j,w_j$ & Harish-Chandra parameters ($w_j(\tau)=\mathsf e_{j-1}(\tau)$) & L10 & ranks, $\Delta,$ $h_0,b_t$ & \cref{res:P0.S2.R04a}~(2) \\
+$\Tu{u},\du{u},\Dstar,$ $\Dall,\delta,s_g,D_\Gamma$ & level prime, dimension, target, total, defect, ratio $\Dstar/\sum\du{u}$, stabiliser int. & L10 & $x,\eps,m$, forms & \cref{res:P0.S2.R04a}~(4) \\
+$\mathrm{La},\Om,B_0,$ $N_c,\MAIN(u)$ & $\log(a\,\rd_E)$, $\exp(\gamma-\ell_1)\frac{2\pi}{\rd_E}$, $fmbx^{\eps}$, $\abs{\Thick}kbx^{2\eps}/n^{2}$, main ledger term & L10 & host, scale, $\Tu{u}$ & \cref{res:P0.S2.R04b} \\
+$N_1,\Lambda,\rho_B$ & $N_1(x,\eps)$ long-window bound; $\Lambda=G_K.\mathrm{La}\,N_1^2\log a$; $\rho_B$ relative band width in $1+C_r\rho_B$ ($\le x^{-2}$) & L10 & $x,\eps,G_K,$ $N^*,k$ & \cref{res:P0.S2.R03}~(F18) \\
+\multicolumn{5}{@{}l}{\emph{(d) Constants of a family $\Fam$ (in addition to the 23 of (P) and 7 of (T) in \cref{res:C.2})}}\\
+$\xF>1$ & family threshold; properties~\textup{(F5),(F8)--(F18)} hold for $x>\xF$ & L7d / none & L7d ($x_0,x_0'$) & \cref{res:P0.S2.R03}~(F1) \\
+$C_o$ & $o\le C_o$, $Q_S\le C_on$ (F13); $=C_8$ in constructed families & L7e / $c_{\mathrm{out}}$ (max) & $C_8$ & \cref{res:P0.S2.R03,res:P0.S2.R04f} \\
+$C_\Gamma>0$ & $\log\Gamma=C_\Gamma m^5f\Lx$ (S13), $8C_\Gamma m^5f\Lx\le k$ (Z4b); $=\mathsf m$ in $\mathrm{St}$ & L7b / $c_{\mathrm{mid}}$ & $\mathbf K^{\sharp},\mathbf K_0$ & \cref{res:P0.S2.R04b,res:P0.S2.R04f} \\
+$C_c$ & $S_{\mathrm c}\le\mathsf u_0-\mathsf v_0\le C_c S_{\mathrm c}$ off top places (S11); $=2$ in $\mathrm{St}$ & L0 / $c_{\mathrm{out}}$ & none & \cref{res:P0.S2.R04b,res:P0.S2.R04f} \\
+$C_t$ & $1\le t\le x^{C_t}$ (S13), P1, T3--T5; $=c_{TO}+24=401$ in $\mathrm{St}$ & L0 / $c_{\mathrm{out}}$ & $c_{TO}$ & \cref{res:P0.S2.R04f} \\
+$C_{Tu}$ & $\log\Tu{u}\le C_{Tu}m\Lx$; $25$ in $\mathrm{St}$, reset to $c_T(\eps,9)=46$ in designs & L0, L2 / $c_{\mathrm{out}}$ & L2 ($c_T$) & \cref{res:P0.S2.R04f} \\
+$C_{sz}$ & explicit division height $\hu{u}$ constant (F9); appears $5\times$ in $c_{\mathrm{mid}}$; $=\mathsf m$ in $\mathrm{St}$ & L7b / $c_{\mathrm{mid}}$ & $\mathbf K^{\sharp},\mathbf K_0$ & \cref{res:P0.S2.R04f,res:P3.S4.R15} \\
+$C_r\ge1$ & dropped-prime band $1+C_r\rho_B$ (F10); fixed $C_r=1$ (F17) & L0 / fixed & none & \cref{res:P0.S2.R03,res:P0.S2.R04f} \\
+$G_K.\mathrm{La}$, $G_K.\rho$, $G_K.C_N$ & gain-ledger constants ($\ge0$): $\Lambda$, $\rho_B$ ($C_N$ appears $4\times$ in $c_{\mathrm{last}}$); $\mathsf m,\mathsf l,\mathsf l$ in $\mathrm{St}$ & L7b / $c_{\mathrm{mid}},c_{\mathrm{last}}$ & $\mathbf K^{\sharp},\mathbf K_0$ & \cref{res:P0.S2.R04f,res:P3.S4.R07a} \\
+$G_K.\mathrm{k}_{\mathrm{II}}$, $G_K.\mathrm{t}_{\mathrm{II}}$, $G_K.\mathrm{D}_{\mathrm{II}}$, $G_K.\mathrm{sz}_{\mathrm{II}}$, $G_K.\mathrm{k}'_{\mathrm{II}}$, $G_K.\mathrm{D}_{\mathrm I}$, $G_K.\mathrm{kt}_1$, $G_K.\mathrm{kt}_2$, $G_K.\mathrm{k}_{\mathrm I}$ & nine gain-ledger threshold and cost constants ($\ge0$); all $=\mathsf l$ in $\mathrm{St}$ (Part~VII) & L7b / $c_{\mathrm{last}}$ & $\mathbf K^{\sharp},\mathbf K_0$ & \cref{res:P0.S2.R04f,res:P3.S4.R07a} \\
+$G_K.\mathrm{Pr}_1$, $G_K.\mathrm{dl}_1$, $G_K.\mathrm{dl}_2$ & fixed gain-ledger constants: $1,5,4$ respectively (F17) & L0 / fixed & none & \cref{res:P0.S2.R04f} \\
+$c_X=(C_e;c_{E,6},$ $c_{E,\mathrm{dig}},c_{E,g})$ & extra constants: fixed $C_e=1$, $c_{E,6}=12$, $c_{E,\mathrm{dig}}=3$ (F17); $c_{E,g}=\mathsf m$ ($\ge1$ in $\mathrm{St}$; $\ge10$ in families by (F7)) & L0, L7b / none, $c_{\mathrm{mid}}$ & none / $\mathbf K^{\sharp},\mathbf K_0$ & \cref{res:P0.S2.R04f} \\
+$C_{\mathrm{dg}}, C_5^{\mathrm{pkg}}$ & inert package fields not in families; both $=1$ in $\mathrm{St}$ & L0 / none & none & \cref{res:P0.S2.R04f}~(5) \\
+\end{longtable}
+}
+
+% --- C.1 TABLE 2: THE 23 SIZE CONDITIONS (Z) ---
+\subsection*{The 23 size conditions~\textup{(Z)}, the split bound and~\textup{(Z$_T$)}}
+
+Table~\ref{tab:C1-Z-conds} lists every clause of the size conditions~\textup{(Z)} (\cref{res:P0.S2.R04c}), noting $\theta_Z=\eps/100$, its counterpart in~\textup{(P)} or~\textup{(T)} (\cref{res:C.2}), the proving lemma in Part~VI (\cref{res:P6.S9.R06a.L5}), and the primary consumers. Note that~\textup{(Z$_T$)} is defined alongside~\textup{(Z1)}--\textup{(Z23)} but is \emph{not} part of the conjunction defining~\textup{(Z)} (design existence proves the stronger bound $\log\Tu{u}\le C_{Tu}\,m\,\Lx$ with $C_{Tu}=46$).
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
+\caption{The 23 size conditions~\textup{(Z1)}--\textup{(Z23)}, $B_{\mathrm{spl}}\ge11$, and~\textup{(Z$_T$)}.}\label{tab:C1-Z-conds}\\
+\toprule
+tag & condition & twin in (P)/(T) & proved in \& role \\
+\midrule\relax
+\endfirsthead
+\toprule
+tag & condition & twin in (P)/(T) & proved in \& role \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+(Z1) & $x^{2+8\eps-\theta_Z}\le n\le x^{2+8\eps+\theta_Z}$ & explicit ranks & \cref{res:P6.S9.R06a.L5}; ranks ($n$) \\
+(Z2) & $x^{-\theta_Z}\sqrt{x\dOne}\le m\le x^{\theta_Z}\sqrt{x\dOne}$ & explicit ranks & \cref{res:P6.S9.R06a.L5}; ranks ($m$) \\
+(Z3) & $x^{9/2+10\eps-\theta_Z}\le k\le x^{9/2+10\eps+\theta_Z}$ & explicit ranks & \cref{res:P6.S9.R06a.L5}; ranks ($k$) \\
+(Z4a) & $x^{\theta_Z}m^{5}f\Lx x^{\eps}\le k$ & (P4) ($C_{k\mathrm{Low}}\leftrightarrow x^{\theta_Z}$) & \cref{res:P6.S9.R06a.L5}; rank/Gram \\
+(Z4b) & $8C_\Gamma m^{5}f\Lx\le k$ & no twin & \cref{res:P6.S9.R06a.L5}; word growth \\
+(Z4c) & $k\le\sqrt x\,n\,R_0$ & (P5) verbatim & \cref{res:P6.S9.R06a.L5}; $R_0$ upper bound \\
+(Z4d) & $\sqrt{k/m}\le R_0$ & (P6) verbatim & \cref{res:P6.S9.R06a.L5}; $R_0$ lower bound \\
+(Z4e) & $m^{2}\Lx\le k$ & (P7) verbatim & \cref{res:P6.S9.R06a.L5} \\
+(Z4f) & $m\sqrt x\,\log x\le k$ & (P8) verbatim & \cref{res:P6.S9.R06a.L5} \\
+(Z4g) & $x^{\theta_Z}m^{6}\Lx\le k\log k$ & (P9) ($C_{k6}\leftrightarrow x^{\theta_Z}$) & \cref{res:P6.S9.R06a.L5} \\
+(Z4h) & $x^{\theta_Z}m^{3}\Lx\log\rd_E\le k(\log k)^{2}$ & no twin & \cref{res:P6.S9.R06a.L5}; discriminant \\
+(Z4i) & $\log f\le\sqrt{r_S}$ & (P10) verbatim & \cref{res:P6.S9.R06a.L5} \\
+(Z4j) & $(\log f)^{2}\le m^{2}\Lx$ & (P11) verbatim & \cref{res:P6.S9.R06a.L5} \\
+(Z4k) & $x^{\theta_Z}\log\log b\le r f\log r$ & (P12) ($c_{LL}^{-1}\leftrightarrow x^{\theta_Z}$) & \cref{res:P6.S9.R06a.L5} \\
+(Z4l) & $x^{\theta_Z}\Lx\le f\log k$ & (P13) ($C_{fL}\leftrightarrow x^{\theta_Z}$) & \cref{res:P6.S9.R06a.L5} \\
+(Z4m) & $f\le m^{2}n$ & no twin & \cref{res:P6.S9.R06a.L5} \\
+(Z4n) & $f\le r^{2}$ & no twin & \cref{res:P6.S9.R06a.L5} \\
+(Z5) & $1\le t\le x^{C_t+\theta_Z}$ & (S13) ($1\le t\le x^{C_t}$) & \cref{res:P6.S9.R06a.L5} \\
+(Z6) & $(Q_Sqd)^{36}t^{150}\le\sqrt b$ & (P15) verbatim & \cref{res:P6.S9.R06a.L5}; conductor \\
+(Z7) & $x^{\eps_z/6}\le\log q$; $x^{\eps_z/5-\eps_z/100}\le\log q,\log d\le x^{\eps/5+\theta_Z}$; $\abs{\ell_1}\le x^{\eps}$; $1\le\rd_E\le\tfrac12Q_S\sqrt{qd}$ & (P2), (P3) (partial) & \cref{res:P6.S9.R06a.L5}; host field \\
+(Z8) & $x^{-\theta_Z}n\dOne\le\abs{\Top}\le N^{*}=2n\dOne$ & (P16) (upper bound) & \cref{res:P6.S9.R06a.L5}; top-set size \\
+(Z9) & $x^{\eps}\le\Lambda_G\le x^{\eps+\theta_Z}$ & no twin (num.\ rec.\ has lower) & \cref{res:P6.S9.R06a.L5}; growth scale \\
+(Z10) & $\rho_P(x^{\theta_Z})=(4N^*x^{\eps}+x^{\theta_Z}\log x)\Lambda_G/k\le x^{-2}$ & (P17) ($C_\rho\leftrightarrow x^{\theta_Z}$) & \cref{res:P6.S9.R06a.L5} \\
+(Z11) & $b_t\le b'+N^*x^{\eps}\Lambda_G b'/k$ for all $t\in\Top$ & (P23) verbatim & \cref{res:P6.S9.R06a.L5} \\
+(Z12) & $x^{-\eps}\le\delta_2$ & no twin ((V3) gives this) & \cref{res:P6.S9.R06a.L5}; thick density \\
+(Z13) & $L_w\le(\log x)^{2}$ & (P21) ($C_{Lw}\log x$) & \cref{res:P6.S9.R06a.L5}; window length \\
+(Z14a)--(Z14i) & $t\le\eta_{\mathrm{sz}}\le b/(t^3fk^3)$; $\log\eta_{\mathrm{sz}}\le x^{\eps/4}$; $t\eta_{\mathrm{sz}}\le w_\flat/x$; $m(t+1)\eta_{\mathrm{sz}}\le w_\flat$; $m(S_{\mathrm c}+\eta_{\mathrm{sz}})\le w_\flat\Lx$; $N_m\eta_{\mathrm{sz}}\le\delta_2mw_\flat$; $\eta_{\mathrm{sz}}^2r\Lx\le\delta_2mw_\flat^2$; $r(b'+S_{\mathrm c})(\log x)\ell_A\le\delta_2mb$ & (P44), (P14), (P43), (P45)--(P50) verbatim & \cref{res:P6.S9.R06a.L5}; spacing $\eta_{\mathrm{sz}}$ \\
+(Z15a)--(Z15g) & lower bounds for $h_0=\eta_{\mathrm{sz}}/m$: $12b/\ell^*+2t+8$, $kt\Lx$, $x^{\theta_Z}r^{19}f^5\Lx$, $4N_m^3+2t+6$, $x^{\theta_Z}km^{9/2}$, $2(r+mt)^3+t+3$, $N_mm^{10}$ & (P35)(a)--(b), (c) ($C_{h_0r}\leftrightarrow x^{\theta_Z}$), (e), (f) ($C_{h_0k}\leftrightarrow x^{\theta_Z}$), (g) ($r+mt$), (i) & \cref{res:P6.S9.R06a.L5}; node gap $h_0$ \\
+(Z16) & $b'+S_{\mathrm c}+\eta_{\mathrm{sz}}+b/\ell^*<\ell^*$; $2\eta_{\mathrm{sz}}+t+8b/\ell^*+7<\ell^*$ & (P51), (P52) verbatim & \cref{res:P6.S9.R06a.L5}; $\ell^*$ spacing \\
+(Z17a)--(Z17h) & $N_mm^{10}\le\Delta$; $x^{\theta_Z}mN_m\le\Delta$; $\log\Delta\le\tfrac12x^{\eps/4}$; $kS_{\mathrm c}\le w_\flat$; $x^{\theta_Z}mk\Delta\le w_\flat$; $4S_{\mathrm c}\le\Lambda_Gb'/k$; $4x^{\theta_Z}k^2\Delta\le\Lambda_Gb'$; $x^{\theta_Z}m\log(\rd_E/2)\le k$ & (P30)(d), (P30)(b) ($C_\Delta\leftrightarrow x^{\theta_Z}$), (P32), (P33), no twin, (P18), (P19), no twin & \cref{res:P6.S9.R06a.L5}; cloud unit $\Delta$ \\
+(Z18) & $\sqrt b\le w_\flat$ & (P29) (weaker: $\sqrt b\le b^{9/10}$) & \cref{res:P6.S9.R06a.L5}; thin weight \\
+(Z19) & $\mathsf b_{m-1}(\tau)\le2\mathsf b_0(\tau)$ ($\tau\in\Pl$) & (P34) verbatim & \cref{res:P6.S9.R06a.L5} \\
+(Z20) & $w_j(\tau)\le X_{\flat\flat}w_{j'}(\tau')$ ($1\le j,j'\le m$, $\tau,\tau'\in\Pl$) & (P26) verbatim & \cref{res:P6.S9.R06a.L5}; weight ratio \\
+(Z21) & $(kb)^8\le g_i\le2g_{i'}$, $\log g_i\le x^{\theta_Z}\Lx$ ($i,i'\in\{0,1\}$) & (P55) (with $\log g_i\le x^{\theta_Z}\Lx$) & \cref{res:P6.S9.R06a.L5}; primes $g_i$ \\
+(Z22) & $\log p_{de}\le\Lx$, $\log p'_{de}\le\Lx$ & (P61) verbatim & \cref{res:P6.S9.R06a.L5}; primes $p_{de},p'_{de}$ \\
+(Z23) & number of words $\le2^{k-3}$ & (P53) verbatim & \cref{res:P6.S9.R06a.L5}; word count \\
+\midrule\relax
+(Z24) & $B_{\mathrm{spl}}\ge11$ (24th conjunct of~\textup{(Z)}) & (S8) ($\floor{x^{\eps_z/5}}\le B_{\mathrm{spl}}$) & \cref{res:P6.S9.R06a.L5} ($x\ge11^{5C_8/\eps}$) \\
+(Z$_T$) & $\log\Tu{u}\le x^{\theta_Z}m\Lx$ for all words $u$ (separate from~\textup{(Z)}) & $C_{Tu}m\Lx$ in designs & \cref{res:P0.S2.R04c,res:P14.S3.R10} \\
+\end{longtable}
+}
+
+% --- C.1 TABLE 3: TIERS & FIXED/STANDARD PACKAGES ---
+\subsection*{Constant tiers, fixed values and the standard package}
+
+Tables~\ref{tab:C1-tiers} and~\ref{tab:C1-std} display the ordered tier lists of a family and of a package, the untiered constants, the fixed values of every family, and the values in $\mathrm{St}(C_{T2},C_8,p,\mathsf m,\mathsf l)$ (\cref{res:P0.S2.R04f}).
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.66\textwidth}@{}}
+\caption{The four constant tiers and the untiered constants.}\label{tab:C1-tiers}\\
+\toprule
+tier & len. & ordered list of entries (and $\mathbf K$-largeness rule) \\
+\midrule
+\endfirsthead
+\toprule
+tier & len. & ordered list of entries (and $\mathbf K$-largeness rule) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$c_{\mathrm{pre}}$ & 1 & $(C_P)$; largeness requires $K_{\mathrm{pre}}\le C_P$. \\
+$c_{\mathrm{out}}$ & 16 & ($C_t$, $C_c$, $C_{T2}$, $C_{Lw}$, $C_{j_0}$, $c_w$, $C_{YL}$, $C_{pde}$, $C_{ccK}$, $C_P$, $C_p$, $e_P$, $c_{TO}$, $C_{Tu}$, $C_{\eta F}$, $\max(C_o,J)$) in a family; last entry is $C_{pde}$ in a package (equal since $C_o=C_{pde}$ and $J\le C_{pde}$ in constructed families). \\
+$c_{\mathrm{mid}}(\CH)$ & 10 & ($\CH$, $C_\Gamma$, $C_{sz}$, $C_{sz}$, $C_{sz}$, $C_{sz}$, $C_{sz}$, $c_{E,g}$, $G_K.\mathrm{La}$, $C_F$); every entry $\ge K_{\mathrm{mid}}(c_{\mathrm{out}})$ (so $\CH$ and $C_F$ are both bounded below by $K_{\mathrm{mid}}(c_{\mathrm{out}})$; in designs $\CH=C_F=\mathsf m$). \\
+$c_{\mathrm{last}}$ & 32 & ($C_{k\mathrm{Low}}$, $C_{k6}$, $C_{fL}$, $c_{LL}^{-1}$, $C_\rho$, $C_\rho$, $C_{\Delta G}$, $C_w$, $C_\Delta$, $C_{\mathrm{Count}}$, $C_{h_0r}$, $C_{h_0k}$, $C_{h_0N}$, $C_{\mathrm{gap}}$, $C_Y$, $C_b$, $C_{hT}$, $C_{bN}$, $G_K.\rho$, $\mathrm k_{\mathrm{II}}$, $\mathrm t_{\mathrm{II}}$, $\mathrm D_{\mathrm{II}}$, $\mathrm{sz}_{\mathrm{II}}$, $\mathrm k'_{\mathrm{II}}$, $\mathrm D_{\mathrm I}$, $\mathrm{kt}_1$, $\mathrm{kt}_2$, $\mathrm k_{\mathrm I}$, $C_N$, $C_N$, $C_N$, $C_N$); every entry $\ge K_{\mathrm{last}}(c_{\mathrm{out}}\frown c_{\mathrm{mid}}(\CH))$. \\
+untiered & --- & $\xF$ (family threshold), $C_{nW}$, $C_r$, $C_e$, $c_{E,6}$, $c_{E,\mathrm{dig}}$, $\mathrm{Pr}_1$, $\mathrm{dl}_1$, $\mathrm{dl}_2$ (and inert $C_{\mathrm{dg}}$, $C_5^{\mathrm{pkg}}$, $\text{full}$ in packages; $e_P\ge12$ is constrained in both fixedness and $c_{\mathrm{out}}$). \\
+\end{longtable}
+}
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.62\textwidth}@{}}
+\caption{Fixed constants of every family and values in the standard package $\mathrm{St}(C_{T2},C_8,p,\mathsf m,\mathsf l)$.}\label{tab:C1-std}\\
+\toprule
+group & exact specification \\
+\midrule
+\endfirsthead
+\toprule
+group & exact specification \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Fixed in every family & $G_K.\mathrm{Pr}_1=1$, $G_K.\mathrm{dl}_1=5$, $G_K.\mathrm{dl}_2=4$, $C_e=1$, $c_{E,6}=12$, $c_{E,\mathrm{dig}}=3$, $C_r=1$; and for $x>\xF$, $C_{nW}=10$ and $e_P\ge12$. (Package fixedness also fixes $C_t=401$.) \\
+Standard-package fixed scalars & The ten package-fixed conditions above, plus $C_c=2$, $C_{Lw}=11\cdot405=4455$, $C_{j_0}=405$, $c_w=\tfrac9{10}$, $C_{YL}=9$, $C_{ccK}=1$, $C_p=1$, $e_P=12$, $c_{TO}=28e_P+41=377$, $C_{Tu}=25$, $C_{\eta F}=6$, with $C_{pde}\ge1$, $C_P\ge1000$, and every entry of $c_{\mathrm{mid}}(C_F)$ and $c_{\mathrm{last}}$ at least $1$. \\
+Free parameters of $\mathrm{St}(C_{T2},C_8,p,\mathsf m,\mathsf l)$ & $C_{T2}\in\R$, $C_{pde}=C_8\ge1$, $C_P=p\ge1000$, every entry of $c_{\mathrm{mid}}(C_F)$ equal to $\mathsf m\ge1$ ($C_\Gamma=C_{sz}=c_{E,g}=G_K.\mathrm{La}=C_F=\mathsf m$), and every entry of $c_{\mathrm{last}}$ equal to $\mathsf l\ge1$ ($c_{LL}=\mathsf l^{-1}$, all other $27$ distinct constants of $c_{\mathrm{last}}$ equal to $\mathsf l$). The inert fields are $C_{\mathrm{dg}}=1$, $C_5^{\mathrm{pkg}}=1$, $\text{full}=\text{true}$. \\
+Reset in designs (Level~7e) & When a family $\Fam$ is assembled from kits (\cref{res:P14.S3.R07}) and fed into design choices (\cref{res:P14.S3.R10}), $C_{Tu}$ is reset from $25$ to $c_T(\eps,9)=46$, and $\CH=C_F=\mathsf m\ge1$; $\Fam$ is $\mathbf K$-large at $\CH$ because $\mathrm{St}$ was chosen $\mathbf K^{\sharp}$-large (\cref{res:P0.S2.R04f.L1}). \\
+\end{longtable}
+}
+
+%=====================================================================
+\begin{remark}[The parameter record and block-length record field by field]\label{res:C.2}
+\Origin{F}
+This unit gives the complete field-by-field inventory of the two point-level parameter records (\cref{res:P0.S2.R04d,res:P0.S2.R04e}):
+\begin{itemize}[leftmargin=2.2em,itemsep=1pt]
+\item the \emph{parameter choice} of a point $(\mathcal D,\mathcal L)$: $23$ positive real constants (Table~\ref{tab:C2-param-consts}) and $65$ conditions~\textup{(P1)}--\textup{(P65)} (Table~\ref{tab:C2-P}); Part~III (\cref{res:P3.S4.R04a}) packages the same $65$ conditions into fourteen clauses~\textup{(Q1)}--\textup{(Q14)};
+\item the \emph{block-length parameters} built over a parameter choice: $6$ data fields ($5$ non-negative integers $T_O,n_W,n_P,D_p,s_*$ and one real number $P_*$), $7$ constants $C_P\ge1$, $e_P\ge12$, $C_p\ge1$, $C_b\ge0$, $c_{TO}\in\R$, $C_{hT}\ge1$, $C_{bN}\ge1$ (Table~\ref{tab:C2-param-consts}), and $35$ conditions~\textup{(T1)}--\textup{(T35)} (Table~\ref{tab:C2-T}); Part~III (\cref{res:P3.S4.R04b}) groups the same $35$ conditions into eight clauses~\textup{(B1)}--\textup{(B8)}.
+\end{itemize}
+
+\noindent\emph{Structural notes and redundancies.}
+\textup{(i)}~Condition~\textup{(P38)} is verbatim the special case $j=m-1$ of~\textup{(P40)}.
+\textup{(ii)}~Conditions~\textup{(P58)} and~\textup{(P60)} repeat host axioms from \cref{res:P0.S2.R03}~(a4).
+\textup{(iii)}~The constant $C_{pde}$ occurs in none of~\textup{(P1)}--\textup{(P65)}; it enters instead through explicit host values~\textup{(V4)},~\textup{(V6)} (\cref{res:P0.S2.R04g}) and $c_{\mathrm{out}}$.
+\textup{(iv)}~Condition~\textup{(P36)} has inner coefficient $r+6+1=r+7$, reflecting $s_*=r+6$ (\cref{res:P0.S2.R04e.L1}).
+\textup{(v)}~In~\textup{(P57)}, the congruence $g_i\equiv1\pmod{Q_Sqd}$ is formalized as equality of remainders modulo $Q_Sqd$ (meaningful because $Q_Sqd\ge q>1$ by \cref{res:P0.S2.R01a}~(vi)).
+\textup{(vi)}~Each condition is verified along the ladder of explicit values in Part~VI (\cref{res:P6.S9.R06a.L3,res:P6.S9.R06a.L4}; see Table~\ref{tab:C2-P} and Table~\ref{tab:C2-T}, where~\textup{(P56),(P57),(P59),(P62)} come from the host-arithmetic hypothesis~(HA)).
+\textup{(vii)}~Cross-archive consumer notes in Tables~\ref{tab:C2-P} and~\ref{tab:C2-T} come from text searches in the formalization (subject to Rule~W8: absence of a field projection does not establish non-use, since many conditions enter via~\textup{(Z)} or are re-derived from~\textup{(V1)}--\textup{(V15)} or~\textup{(T6),(T10)}; definitive pruning is left to Appendix~B). Tables~\ref{tab:C2-param-consts}, \ref{tab:C2-P} and~\ref{tab:C2-T} follow immediately after the Lean line.
+\end{remark}
+{\raggedright\Lean{Formalism.\allowbreak{}BasicNotions.\allowbreak{}ParameterChoice', Formalism.\allowbreak{}BasicNotions.\allowbreak{}ParameterChoice'.\allowbreak{}SgWin, Formalism.\allowbreak{}BasicNotions.\allowbreak{}ParamsT, Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}jG, Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}Nstar, Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}R0, Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}condE, Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}lA, Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}lStar, Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}h0, Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}qSig, Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}Mrt, Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}nW, Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}rhoP, Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}sgS, Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}gapS, Formalism.\allowbreak{}BasicNotions.\allowbreak{}Host.\allowbreak{}MuCond, Formalism.\allowbreak{}BasicNotions.\allowbreak{}zBase, Formalism.\allowbreak{}BasicNotions.\allowbreak{}logdE, Formalism.\allowbreak{}BasicNotions.\allowbreak{}ParamsT.\allowbreak{}Cp\_\allowbreak{}nonneg, Formalism.\allowbreak{}BasicNotions.\allowbreak{}ParamsT.\allowbreak{}order\_\allowbreak{}ge\_\allowbreak{}max\_\allowbreak{}linear\_\allowbreak{}square, Formalism.\allowbreak{}BasicNotions.\allowbreak{}ParamsT.\allowbreak{}nW\_\allowbreak{}40, Formalism.\allowbreak{}BasicNotions.\allowbreak{}ParamsT.\allowbreak{}nW\_\allowbreak{}even, Formalism.\allowbreak{}BasicNotions.\allowbreak{}ParamsT.\allowbreak{}nP\_\allowbreak{}ge, Formalism.\allowbreak{}BasicNotions.\allowbreak{}ParamsT.\allowbreak{}four\_\allowbreak{}dvd\_\allowbreak{}nP, Formalism.\allowbreak{}BasicNotions.\allowbreak{}ParamsT.\allowbreak{}even\_\allowbreak{}nP{\textsubscript{2}}, Formalism.\allowbreak{}BasicNotions.\allowbreak{}ParamsT.\allowbreak{}PP\_\allowbreak{}pos, Formalism.\allowbreak{}MainNotions.\allowbreak{}parConsts, GlobalTheory.\allowbreak{}EX.\allowbreak{}explicitConstants\_\allowbreak{}parameterConditions\_\allowbreak{}large, GlobalTheory.\allowbreak{}EX.\allowbreak{}szRow\_\allowbreak{}blockLengthParams}\par}
+
+% --- C.2 TABLE 1: THE 23 PARAMETER CONSTANTS AND 7 BLOCK-LENGTH CONSTANTS ---
+\subsection*{The 23 parameter-choice constants and 7 block-length constants}
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
+\caption{The 23 constants of a parameter choice and 7 constants of block-length parameters.}\label{tab:C2-param-consts}\\
+\toprule
+symbol & tier & std value & condition(s) & notes \& consumers \\
+\midrule
+\endfirsthead
+\toprule
+symbol & tier & std value & condition(s) & notes \& consumers \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{5}{@{}p{0.92\textwidth}@{}}{\emph{(a) The 23 positive constants of a parameter choice (in the order of \cref{res:P0.S2.R04d} and package lists; in the formal parameter-choice record $C_F$ precedes $C_Y$ at position~19)}}\\
+$C_{k\mathrm{Low}}>0$ & $c_{\mathrm{last}}$ & $\mathsf l$ & (P4): $C_{k\mathrm{Low}}m^5f\Lx x^\eps\le k$ & Part~III, Part~VI, Part~VII, Part~VIII \\
+$C_{k6}>0$ & $c_{\mathrm{last}}$ & $\mathsf l$ & (P9): $C_{k6}m^6\Lx\le k\log k$ & Part~III, Part~VI, Part~VII \\
+$C_{fL}>0$ & $c_{\mathrm{last}}$ & $\mathsf l$ & (P13): $C_{fL}\Lx\le f\log k$ & Part~III, Part~VI, Part~VII \\
+$c_{LL}>0$ & $c_{\mathrm{last}}$ ($c_{LL}^{-1}$) & $\mathsf l^{-1}$ & (P12): $\log\log b\le c_{LL}rf\log r$ & Part~III, Part~VI, Part~VII \\
+$C_{nW}>0$ & none; fixed & $10$ & (P42): $(4f+10)r\le\omega(C_{nW})$; (T6) & fixed $10$ in families; Part~VI, VII, XIII \\
+$C_\rho>0$ & $c_{\mathrm{last}}$ ($2\times$) & $\mathsf l$ & (P17): $\rho_P(C_\rho)\le x^{-2}$ & Part~VI, VII, XI, XIII \\
+$C_{\Delta G}>0$ & $c_{\mathrm{last}}$ & $\mathsf l$ & (P19): $4C_{\Delta G}k^2\Delta\le\Lambda_Gb'$ & Part~III, Part~VI, Part~VII \\
+$C_{Lw}>0$ & $c_{\mathrm{out}}$ & $11\cdot405=4455$ & (P21): $L_w\le C_{Lw}\log x$ & Part~VI, Part~VII, Part~XI \\
+$C_{j_0}>0$ & $c_{\mathrm{out}}$ & $405$ & (P22): $j_0\le C_{j_0}\log x$ & Part~III, Part~VI, Part~VII \\
+$C_w>0$ & $c_{\mathrm{last}}$ & $\mathsf l$ & (P29): $k^{C_w}\le w_\flat$ & Part~III, VI, VII, VIII, XIV \\
+$c_w>0$ & $c_{\mathrm{out}}$ & $\tfrac9{10}$ & (P29): $b^{c_w}\le w_\flat$ & Part~VI \\
+$C_\Delta>0$ & $c_{\mathrm{last}}$ & $\mathsf l$ & (P30): lower bounds for $\Delta$ & Part~III, Part~VI, Part~VII \\
+$C_{\mathrm{Count}}>0$ & $c_{\mathrm{last}}$ & $\mathsf l$ & (P31), (P35)(d): $(N_mf\Lx)^{C_{\mathrm{Count}}}\le\Delta,h_0$ & Part~III, Part~VI, VII, XIV \\
+$C_{h_0r}>0$ & $c_{\mathrm{last}}$ & $\mathsf l$ & (P35)(c): $C_{h_0r}r^{19}f^5\Lx\le h_0$ & Part~III, Part~VI, Part~VII \\
+$C_{h_0k}>0$ & $c_{\mathrm{last}}$ & $\mathsf l$ & (P35)(f): $C_{h_0k}km^{9/2}\le h_0$ & Part~III, Part~VI, Part~VII \\
+$C_{h_0N}>0$ & $c_{\mathrm{last}}$ & $\mathsf l$ & (P37): $fN_m^{C_{h_0N}}\le h_0$ & Part~III, Part~VI, Part~VII \\
+$C_{\mathrm{gap}}>0$ & $c_{\mathrm{last}}$ & $\mathsf l$ & (P41): $\gap_S(C_{\mathrm{gap}})$ below parameter gaps & Part~III, Part~VI, Part~VII, Part~IX \\
+$C_{\eta F}>0$ & $c_{\mathrm{out}}$ & $6$ & (P54): $\eta_F=C_{\eta F}x^{-C_F}$ & Part~III, Part~VI, Part~VII \\
+$C_Y>0$ & $c_{\mathrm{last}}$ & $\mathsf l$ & (P55): $N_m^4(Q_Sqd)^{C_Y}\le Y^{1/4}$ & Part~III, VI, VII, XI, XIV \\
+$C_{YL}>0$ & $c_{\mathrm{out}}$ & $9$ & (P55): $\log Y\le C_{YL}\Lx$ & Part~VI, VIII, XIV (and $c_T$) \\
+$C_{pde}>0$ & $c_{\mathrm{out}}$ ($2\times$ in $\mathrm{St}$) & $C_8$ (L6) & none in (P); (V4), (V6) & $=C_8$; Part~VI, Part~XIV \\
+$C_{ccK}>0$ & $c_{\mathrm{out}}$ & $1$ & (P65): $N(\mathfrak c_K)\le C_{ccK}d$ & Part~III, Part~VI, Part~VII \\
+$C_F>0$ & $c_{\mathrm{mid}}$ & $\mathsf m$ & (P54), window for $s_g$, (V15) & $=\CH$ in designs; VI, VII, IX, XII, XIV \\
+\multicolumn{5}{@{}l}{\emph{(b) The 7 constants of block-length parameters (in declaration order)}}\\
+$C_P\ge1$ & $c_{\mathrm{pre}},c_{\mathrm{out}}$ & $p\ge1000$ & (T1): $P_*=C_P(fr\Lx)^{e_P}$ & Part~VI, IX, XIII \\
+$e_P\ge12$ & $c_{\mathrm{out}}$ (fixed $\ge12$) & $12$ & (T1): exponent of $fr\Lx$ in $P_*$ & Part~VI, VIII, XIII, XIV \\
+$C_p\ge1$ & $c_{\mathrm{out}}$ & $1$ & (T14): $x^{C_p}$ factor in lower bound for $T_O$ & Part~VI \\
+$C_b\ge0$ & $c_{\mathrm{last}}$ & $\mathsf l$ & (T15), (T21), (T30): $x^{C_b}$ factor against $b$ & Part~VI \\
+$c_{TO}\in\R$ & $c_{\mathrm{out}}$ & $377$ ($28e_P+41$) & (T13): $T_O=\ceil{x^{c_{TO}}}$ & Part~III, Part~VI, Part~XIII \\
+$C_{hT}\ge1$ & $c_{\mathrm{last}}$ & $\mathsf l$ & (T29): $C_{hT}T_ON_mf^2m^2kD_pP_*\le h_0$ & Part~III, Part~VI, Part~IX \\
+$C_{bN}\ge1$ & $c_{\mathrm{last}}$ & $\mathsf l$ & (T32): $C_{bN}rmkP_*^2D_p^3\le b$ & Part~III, Part~VI, Part~IX, XIII \\
+\end{longtable}
+}
+
+% --- C.2 TABLE 2: (P1) TO (P65) ---
+\subsection*{The 65 conditions~\textup{(P1)}--\textup{(P65)} of a parameter choice}
+
+Table~\ref{tab:C2-P} gives every condition~\textup{(P1)}--\textup{(P65)} of \cref{res:P0.S2.R04d} in the exact order of the formalization, with its Part~III clause~\textup{(Q1)}--\textup{(Q14)}, its Part~VI proving step in \cref{res:P6.S9.R06a.L3}, its~\textup{(Z)} twin, and recorded consumers (or candidate unprojected status from trace searches, subject to Rule~W8).
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\caption{Conditions~\textup{(P1)}--\textup{(P65)} of a parameter choice, in formalization order.}\label{tab:C2-P}\\
+\toprule
+tag & mathematical condition & (Q) group & twin in (Z) & Part~VI / consumers \\
+\midrule
+\endfirsthead
+\toprule
+tag & mathematical condition & (Q) group & twin in (Z) & Part~VI / consumers \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+(P1) & $x^{2C_t+5}<q$ and $x^{2C_t+5}<d$ & (Q1) & none & (Q1); Part~XI, XIII, XIV \\
+(P2) & $x^{\eps_z/6}\le\log q$ & (Q1) & (Z7) & (Q1); no direct text hit (via (Z7)) \\
+(P3) & $\abs{\ell_1}\le x^{\eps}$ & (Q1) & (Z7) & (Q1); Part~IX, XIII \\
+(P4) & $C_{k\mathrm{Low}}m^{5}f\Lx x^{\eps}\le k$ & (Q2) & (Z4a) & (Q2); Part~VIII \\
+(P5) & $k\le x^{1/2}nR_0$ & (Q2) & (Z4c) & (Q2); via (Z4c) \\
+(P6) & $\sqrt{k/m}\le R_0$ & (Q2) & (Z4d) & (Q2); Part~XI \\
+(P7) & $m^{2}\Lx\le k$ & (Q2) & (Z4e) & (Q2); Part~VIII, IX, XIII, XIV \\
+(P8) & $mx^{1/2}\log x\le k$ & (Q2) & (Z4f) & (Q2); Part~XI \\
+(P9) & $C_{k6}m^{6}\Lx\le k\log k$ & (Q2) & (Z4g) & (Q2); via (Z4g) \\
+(P10) & $\log f\le\sqrt{r_S}$ & (Q2) & (Z4i) & (Q2) \\
+(P11) & $(\log f)^{2}\le m^{2}\Lx$ & (Q2) & (Z4j) & (Q2); via (Z4j) \\
+(P12) & $\log\log b\le c_{LL}rf\log r$ & (Q2) & (Z4k) & (Q2); via (Z4k) \\
+(P13) & $C_{fL}\Lx\le f\log k$ & (Q2) & (Z4l) & (Q2); via (Z4l) \\
+(P14) & $\eta_{\mathrm{sz}}\le b/(t^{3}fk^{3})$ & (Q3) & (Z14b) & (Q3); Part~VII, XIII, XIV \\
+(P15) & $(Q_Sqd)^{36}t^{150}\le b^{1/2}$ & (Q3) & (Z6) & (Q3); Part~IX, XI, XIII \\
+(P16) & $\abs{\Top}\le N^*=2n\dOne$ & (Q3) & (Z8) & (Q3); Part~XI \\
+(P17) & $\rho_P(C_\rho)=(4N^*x^{\eps}+C_\rho\log x)\Lambda_G/k\le x^{-2}$ & (Q3) & (Z10) & (Q3); Part~XI, XIII, XIV \\
+(P18) & $4S_{\mathrm c}\le\Lambda_Gb'/k$ & (Q3) & (Z17f) & (Q3); Part~XI, XIII \\
+(P19) & $4C_{\Delta G}k^{2}\Delta\le\Lambda_Gb'$ & (Q3) & (Z17g) & (Q3); via (Z17g) \\
+(P20) & $\forall l\in\Z_{\ge11}\ \exists s\in\Z_{\ge0}:\ \ell_A\le(l-1)^{s},\ 2s+2\le L_w$ & (Q4) & none & (Q4); Part~XI \\
+(P21) & $L_w\le C_{Lw}\log x$ & (Q4) & (Z13) ($\log^2 x$) & (Q4); Part~VII, XI \\
+(P22) & $j_0\le C_{j_0}\log x$ & (Q4) & none & (Q4); candidate unprojected (W8) \\
+(P23) & $b_t\le b'+N^*x^{\eps}\Lambda_Gb'/k$ ($\forall t\in\Top$) & (Q5) & (Z11) & (Q5); Part~VI, VII, XI, XIII, XIV \\
+(P24) & $\mathsf b_0(\tau_1(t))=b_t+\floor{b'/x}$ ($\forall t\in\Top$) & (Q5) & none & (Q5); Part~XIV \\
+(P25) & $2b/\ell^*+\tfrac t2+3\le\abs{\mathsf b_i(\tau)-\mathsf e_j(\tau)}$ ($\forall\tau,i,j$) & (Q5) & none & (Q5); Part~XI, XIII \\
+(P26) & $w_j(\tau)\le X_{\flat\flat}(n)\,w_{j'}(\tau')$ ($1\le j,j'\le m$, $\tau,\tau'\in\Pl$) & (Q5) & (Z20) & (Q5); Part~XIII \\
+(P27) & $\mathsf u_0(\tau)-\mathsf v_0(\tau)\le2S_{\mathrm c}$ ($\tau$ not top) & (Q5) & none & (Q5); Part~VII, XIII, XIV \\
+(P28) & $\mathsf u_{k-1}(\tau)=\mathsf v_{k-2}(\tau)-\tfrac12$ ($\tau$ not top) & (Q5) & none & (Q5); Part~VII, XIII, XIV \\
+(P29) & $k^{C_w}\le w_\flat$ and $b^{c_w}\le w_\flat$ & (Q6) & (Z18) ($\sqrt b\le w_\flat$) & (Q6); via (Z18)/(E6) \\
+(P30) & (a)~$k^{C_\Delta}(C_\Delta m)^3\eta_F^{-C_\Delta}\le\Delta$; (b)~$C_\Delta mN_m\le\Delta$; (c)~$k^{C_\Delta}(C_\Delta m^4\Lx)^4\le\Delta$; (d)~$N_mm^{10}\le\Delta$ & (Q7) & (Z17a),(b) (last, 2nd) & (Q7); Part~VI, VII, XIII \\
+(P31) & $(N_mf\Lx)^{C_{\mathrm{Count}}}\le\Delta$ & (Q7) & none & (Q7) \\
+(P32) & $\log\Delta\le\tfrac12x^{\eps/4}$ & (Q7) & (Z17c) & (Q7); Part~XI, XIII, XIV \\
+(P33) & $kS_{\mathrm c}\le w_\flat$ & (Q7) & (Z17d) & (Q7); Part~XI, XIII, XIV \\
+(P34) & $\mathsf b_{m-1}(\tau)\le2\mathsf b_0(\tau)$ ($\forall\tau\in\Pl$) & (Q8) & (Z19) & (Q8) \\
+(P35) & Ten lower bounds for $h_0$: (a) $12b/\ell^*+2t+8$; (b) $kt\Lx$; (c) $C_{h_0r}r^{19}f^5\Lx$; (d) $(N_mf\Lx)^{C_{\mathrm{Count}}}$; (e) $4N_m^3+2t+6$; (f) $C_{h_0k}km^{9/2}$; (g) $2(r+mt)^3+t+3$; (h) $120rm^{3/2}$; (i) $N_mm^{10}$; (j) $16mN_m$ & (Q9) & (Z15a)--(g) (clauses a,b,c,e,f,g,i) & (Q9); Part~VI, IX, XI, XIV \\
+(P36) & $t+2(k+m(t+r+7))^3+1\le h_0$ & (Q9) & none & (Q9); Part~VI \\
+(P37) & $fN_m^{C_{h_0N}}\le h_0$ & (Q9) & none & (Q9); candidate unprojected (W8) \\
+(P38) & $\abs{\mathsf e_{m-1}(\tau)-\mathsf b_{m-1}(\tau)-\tfrac{h_0}2}\le2$ ($\forall\tau$) & (Q10) & none & (Q10); $=$\,(P40) at $j=m-1$ \\
+(P39) & $h_0\le\mathsf b_{j+1}(\tau)-\mathsf b_j(\tau)\le h_0+1$ ($\forall\tau,0\le j\le m-2$) & (Q10) & none & (Q10); Part~VI, IX, XIII, XIV \\
+(P40) & $\abs{\mathsf e_j(\tau)-\mathsf b_j(\tau)-\tfrac{h_0}2}\le2$ ($\forall\tau,0\le j\le m-1$) & (Q10) & none & (Q10); Part~IX, XIII \\
+(P41) & $\gap_S(C_{\mathrm{gap}})<\mathsf v_i(\tau)-\mathsf v_{i+1}(\tau)$ ($0\le i\le k-3$), $<\mathsf v_{k-2}(\tau)+\mathsf b_0(\tau)$, $<\mathsf b_{j+1}(\tau)-\mathsf b_j(\tau)$ ($0\le j\le m-2$; $\forall\tau\in\Pl$) & (Q11) & none & (Q11); Part~VI, IX \\
+(P42) & $(4f+10)r\le\omega(C_{nW})$ & (Q12) & none & (Q12); cf.\ (T10) \\
+(P43) & $\log\eta_{\mathrm{sz}}\le x^{\eps/4}$ & (Q12) & (Z14c) & (Q12); Part~XI, XIII \\
+(P44) & $t\le\eta_{\mathrm{sz}}$ & (Q12) & (Z14a) & (Q12); Part~IX, XI, XIII \\
+(P45) & $t\eta_{\mathrm{sz}}\le w_\flat/x$ & (Q12) & (Z14d) & (Q12); Part~XI, XIII, XIV \\
+(P46) & $m(t+1)\eta_{\mathrm{sz}}\le w_\flat$ & (Q12) & (Z14e) & (Q12); Part~VII, IX, XI, XIII, XIV \\
+(P47) & $m(S_{\mathrm c}+\eta_{\mathrm{sz}})\le w_\flat\Lx$ & (Q12) & (Z14f) & (Q12); via (Z14f) \\
+(P48) & $N_m\eta_{\mathrm{sz}}\le\delta_2mw_\flat$ & (Q12) & (Z14g) & (Q12); Part~XI \\
+(P49) & $\eta_{\mathrm{sz}}^2r\Lx\le\delta_2mw_\flat^2$ & (Q12) & (Z14h) & (Q12); via (Z14h) \\
+(P50) & $r(b'+S_{\mathrm c})(\log x)\ell_A\le\delta_2mb$ & (Q12) & (Z14i) & (Q12); Part~XI, XIII \\
+(P51) & $b'+S_{\mathrm c}+\eta_{\mathrm{sz}}+b/\ell^*<\ell^*$ & (Q12) & (Z16) & (Q12); Part~XI, XIII \\
+(P52) & $2\eta_{\mathrm{sz}}+t+8b/\ell^*+7<\ell^*$ & (Q12) & (Z16) & (Q12); Part~XI, XIII \\
+(P53) & number of words $\le2^{k-3}$ & (Q13) & (Z23) & (Q13); via (Z23) \\
+(P54) & $\eta_F=C_{\eta F}x^{-C_F}$ & (Q13) & none & (Q13); Part~VI, XIV \\
+(P55) & $\exists Y\in[(kb)^8,\infty):\ N_m^4(Q_Sqd)^{C_Y}\le Y^{1/4}$, $\log Y\le C_{YL}\Lx$, $Y\le g_i\le2Y$ ($i=0,1$) & (Q14) & (Z21) & (Q14); Part~IX, XIII, XIV \\
+(P56) & $g_i=\pi\bar\pi$ with $\pi\in\cO_E\cap\Kd$ ($i=0,1$) & (Q14) & none & (HA) in Part~VI \\
+(P57) & $g_i\equiv1\pmod{Q_Sqd}$ ($i=0,1$) & (Q14) & none & (HA) in Part~VI; Part~XIII \\
+(P58) & $p_{de}\equiv p'_{de}\equiv1\pmod{15}$ & (Q14) & host (a4) & (Q14); Part~VI, XI, XIII, XIV \\
+(P59) & $p_{de},p'_{de}$ split completely in $E$ ($[E:\Q]$ primes above) & (Q14) & none & (HA) in Part~VI; Part~XI \\
+(P60) & $p_{de}\ne g_i$ and $p'_{de}\ne g_i$ ($i=0,1$) & (Q14) & host (a4) & (Q14); Part~XI, XIII, XIV \\
+(P61) & $\log p_{de}\le\Lx$ and $\log p'_{de}\le\Lx$ & (Q14) & (Z22) & (Q14); Part~XIII \\
+(P62) & every level prime of host is split in $\Kd$ & (Q14) & none & (HA) in Part~VI; Part~VI, XIII \\
+(P63) & $\log N(\mathfrak c_K)\le\Lx$ & (Q14) & none & (Q14); Part~XIII \\
+(P64) & $\prod_{\tau\in\Pl}\varphi_\tau(\zeta)^{\mathsf e_j(\tau)}=1$ ($0\le j\le m-1$, $\forall\zeta\in\mu(E)$; integral exponents) & (Q14) & none & (Q14); re-derived from (V10) \\
+(P65) & $N(\mathfrak c_K)\le C_{ccK}d$ & (Q14) & none & (Q14) \\
+\end{longtable}
+}
+
+% --- C.2 TABLE 3: PARAMS T DATA FIELDS AND (T1)-(T35) ---
+\subsection*{The 6 data fields and 35 conditions~\textup{(T1)}--\textup{(T35)} of the block-length parameters}
+
+With $z=f\,r\,\Lx$, the block-length record carries the five non-negative integers $T_O$ (the order), $n_W$ (the block length), $n_P$, $D_p$, $s_*$ and the real number $P_*$ (the precision), the seven constants of Table~\ref{tab:C2-param-consts}~(b), and the thirty-five conditions of Table~\ref{tab:C2-T}. By \cref{res:P0.S2.R04e.L1}, any block-length record automatically satisfies $4D_p+4\le T_O$, $D_p^2\le T_O$, $n_W\ge40$ even, $4\mid n_P$, and $s_*=r+6$.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
+\caption{Conditions~\textup{(T1)}--\textup{(T35)} of the block-length parameters, in formalization order.}\label{tab:C2-T}\\
+\toprule
+tag & mathematical condition & (B) group & Part~VI / consumers \& notes \\
+\midrule
+\endfirsthead
+\toprule
+tag & mathematical condition & (B) group & Part~VI / consumers \& notes \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+(T1) & $P_*=C_P\,z^{e_P}$ & (B1) & defn in \cref{res:P6.S9.R06a.L4}; Part~IX, XIII \\
+(T2) & $D_p=f\binom r2$ & (B1) & defn in \cref{res:P6.S9.R06a.L4}; Part~IX, XIII \\
+(T3) & $P_*\le x^{C_t}$ & (B2) & \cref{res:P6.S9.R06a.L4}; Part~IX \\
+(T4) & $D_p\le x^{C_t}$ & (B2) & \cref{res:P6.S9.R06a.L4}; candidate unprojected (W8) \\
+(T5) & $T_O\le x^{C_t}$ & (B2) & \cref{res:P6.S9.R06a.L4}; Part~XIII \\
+(T6) & $\omega(C_{nW})\le n_W<\omega(C_{nW})+8$ & (B3) & \cref{res:P6.S9.R06a.L4}; Part~XIII \\
+(T7) & $8\mid n_W$ & (B3) & \cref{res:P6.S9.R06a.L4}; parity of $n_W$ \\
+(T8) & $(2fm)^4n_W\le P_*$ & (B3) & \cref{res:P6.S9.R06a.L4}; Part~IX, XIII \\
+(T9) & $n_W\le P_*$ & (B3) & \cref{res:P6.S9.R06a.L4}; Part~IX, XIII \\
+(T10) & $fr(r+1)\le n_W$; $(k-1)f+2r\le n_W$; $n_P\le n_W$ & (B3) & \cref{res:P6.S9.R06a.L4}; $n_W\ge40$; Part~IX, XIII \\
+(T11) & $r+t=n_P+T_On_W$ & (B1) & \cref{res:P6.S9.R06a.L4}; matches explicit ranks \\
+(T12) & $n_P=8fr+4$ & (B1) & defn in \cref{res:P6.S9.R06a.L4}; $4\mid n_P$; Part~XIII \\
+(T13) & $T_O=\ceil{x^{c_{TO}}}$ & (B1) & \cref{res:P6.S9.R06a.L4}; Part~XIV \\
+(T14) & $P_*^4D_p^3kf\,x^{C_p}/(m\delta_2)\le T_O$ & (B4) & \cref{res:P6.S9.R06a.L4}; Part~IX, XIII \\
+(T15) & $T_OP_*x^{C_b}\le b$ & (B5) & \cref{res:P6.S9.R06a.L4}; candidate unprojected (W8) \\
+(T16) & $(D_p+2)n_W+2r\le T_O$ & (B4) & \cref{res:P6.S9.R06a.L4}; Part~IX, XIII \\
+(T17) & $40(D_p+2)\le T_O$ & (B4) & \cref{res:P6.S9.R06a.L4}; gives $4D_p+4\le T_O$; IX, XIII \\
+(T18) & $11D_p^2\le T_O$ & (B4) & \cref{res:P6.S9.R06a.L4}; gives $D_p^2\le T_O$; IX, XIII \\
+(T19) & $r+2(2\cdot5^4r)(D_p+1)\le T_O$ & (B4) & \cref{res:P6.S9.R06a.L4}; Part~IX, XIII \\
+(T20) & $T_OP_*\le b^{1/2}$ & (B5) & \cref{res:P6.S9.R06a.L4}; Part~IX, XIII \\
+(T21) & $P_*^3T_O^2x^{C_b}\le b$ & (B5) & \cref{res:P6.S9.R06a.L4}; Part~XIII \\
+(T22) & $P_*^3T_O^2\le b^{1/2}$ & (B5) & \cref{res:P6.S9.R06a.L4}; Part~IX, XIII \\
+(T23) & $D_pk/m\le T_O$ & (B4) & \cref{res:P6.S9.R06a.L4}; Part~XIII \\
+(T24) & $T_O^2\le\Delta$ & (B6) & \cref{res:P6.S9.R06a.L4}; Part~XIII \\
+(T25) & $(T_O+D_p+2)(T_O+D_p+2+2N_m)\le\Delta$ & (B6) & \cref{res:P6.S9.R06a.L4}; Part~IX, XIII \\
+(T26) & $4T_O^2+2t\le h_0$ & (B7) & \cref{res:P6.S9.R06a.L4}; Part~IX, XIII \\
+(T27) & $P_*D_pfm^2N_mT_O\le h_0$ & (B7) & \cref{res:P6.S9.R06a.L4}; candidate unprojected (W8) \\
+(T28) & $P_*(fmk)^3k/m\le h_0$ & (B7) & \cref{res:P6.S9.R06a.L4}; candidate unprojected (W8) \\
+(T29) & $C_{hT}T_ON_mf^2m^2kD_pP_*\le h_0$ & (B7) & \cref{res:P6.S9.R06a.L4}; Part~IX \\
+(T30) & $T_OD_p^2(\log b)x^{C_b}\le b$ & (B5) & \cref{res:P6.S9.R06a.L4} \\
+(T31) & $T_OD_p^2\log b\le b^{1/2}$ & (B5) & \cref{res:P6.S9.R06a.L4}; Part~IX \\
+(T32) & $C_{bN}rmkP_*^2D_p^3\le b$ & (B5) & \cref{res:P6.S9.R06a.L4}; Part~IX, XIII \\
+(T33) & $s_*$ odd & (B8) & \cref{res:P6.S9.R06a.L4}; forces $s_*=r+6$; Part~VI \\
+(T34) & $r+5<s_*$ & (B8) & \cref{res:P6.S9.R06a.L4}; forces $s_*=r+6$ \\
+(T35) & $s_*\le r+7$ & (B8) & \cref{res:P6.S9.R06a.L4}; forces $s_*=r+6$ \\
+\end{longtable}
+}
+
+\endgroup

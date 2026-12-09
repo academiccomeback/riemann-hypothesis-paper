@@ -1,0 +1,395 @@
+% P9_S9_a.tex -- Part IX, Section 9 (chunk 1 of 4): The covolume bound (units P9.S9.R04 to P9.S9.R10b, file order).
+% Body only. Helper lemmas P9.S9.R04.L1, L2, L3 precede P9.S9.R04.
+
+\section{The covolume bound}
+
+This section establishes the covolume and slope bounds for the lift lattices of a family of points that assemble into the covolume inequality of Theorem~D. Here we prove the definite-case defect lower bound at the last lift index $j=m$ (preceded by three preparatory lemmas on CM eigenlattice degree differences, fibre slopes at rational points, and orbit descent along a finite level group), construct the Gram frames and descend from the lift lattice to the good lattice, compare the type lattice with the core lattice via Petersson-measure proportionality and eigenspace rationality, and establish injectivity, integrality descent, and different-ideal slope bounds for pull-backs of cusp forms along good level covers.
+
+\medskip\noindent\emph{Standing conventions for this section.}
+Throughout, $E$ is an abelian CM number field with host datum $H$ (\cref{res:P1.S5.R09}): quadratic subfield $\Kd=\Q(\sqrt{-d})$, complex conjugation $x\mapsto\bar x$, chosen square root $\sqrt{-d}\in E$ with reference embedding $\iota_0(\sqrt{-d})\in\C$, CM type $\Psi=\{\tau\colon E\hookrightarrow\C : \tau(\sqrt{-d})=\iota_0(\sqrt{-d})\}$, root discriminant $\rd_E=\abs{d_E}^{1/[E:\Q]}$, and CM period $\Om$ (\cref{res:P3.S4.R03}, \cref{res:P5.S1.R20}). For a unitary PEL datum $D_{\mathrm{sh}}$ over $E$ of signature $(p,q)$ at embeddings in $\Psi$ (and $(q,p)$ at conjugate embeddings, with multiplicity $p$ for $\tau\in\Psi$ and $q$ otherwise), level datum $l$, moduli scheme $X_o$, and totally complex coefficient field $F_c$ (equipped with a uniformisation system $U=(U_\sigma)_{\sigma\colon F_c\hookrightarrow\C}$ of rank $r=p+q$ and polarisation-scalar radius $\xi>0$ satisfying the analytic, model, and integrality laws of \cref{res:P9.S6.R01}), we write $\mathrm{Comp}(X_o,c)$ for the set of geometrically irreducible components of $X_{o,F_c}$, $\mathrm{Rul}(X_o,c)$ for the space of algebraic rules (rational sections) on $X_{o,F_c}$, and $S_{\mathrm{cusp}}(X_o,c,U;(a,n))$ and $S_{\mathrm{cusp}}(X_o,c,U;(a,n))_{\mathrm{int}}$ for the $F_c$-vector space and $\cO_{F_c}$-lattice of integral cusp forms of dominant weight $(a,n)$ (\cref{res:P9.S8.R01}), normed at $\sigma\colon F_c\hookrightarrow\C$ by the normalised Petersson $L^2$-norm $\norm{\cdot}_{\mathrm{Pet},\sigma}$ (\cref{res:P5.S3.R14}, \cref{res:P9.S8.R01}). For a framed Hermitian lattice $L$ with norm family $N=(N_\sigma)$ over a totally complex number field $\mathbb K$, $\slope(N,L)=-\lcv(L)/\rk_{\mathbb K}L$ denotes the normalised slope of \cref{res:P3.S1.R01,res:P3.S1.R02}. At a point $\mathsf P$ of a family $\Fam$ of parameter $\eps$ at scale $(x,\eps,J)$ (\cref{res:P3.S4.R09}), $\err=f\,m\,b\,\Lx\log\log x$ denotes the covolume error unit and $\mathrm{cov}_j$ ($1\le j\le m$) the main term at lift index $j$.
+
+%=====================================================================
+\begin{lemma}[CM eigenlattice degree difference and flat-line degree in the definite case]\label{res:P9.S9.R04.L1}\Origin{F}
+Let $E$ and $H$ be as above, assume $H$ satisfies the abelian host-field axioms ($E/\Q$ is abelian Galois, no prime $\fp\mid\mathfrak D_{E/\Z}$ is fixed by complex conjugation, and every rational prime $\ell\in\fp$ satisfies either $\ell\ne d$ with $-d$ a square modulo $\ell$ or $\ell=d$ with $\fp^3\nmid d\cO_E$), and let $\chid$ be the Kronecker character modulo $d$ attached to $\Kd/\Q$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Let $K_0$ be a number field over which $E$ splits, $\sigma_1\colon K_0\hookrightarrow\C$ an embedding, $\rho\in\cO_{K_0}$ satisfy $\rho^2 = -d$ in $\cO_{K_0}$, and $p\ge 0$ be an integer. Let
+\[
+X=(A_+, A_-, B, (\varphi_\alpha)_{1\le \alpha\le p})
+\]
+be a definite CM unitary Shimura object of signature $(p,0)$ over $\cO_{K_0}$, meaning that $A_+$, $A_-$, and $B$ are principally polarised abelian schemes over $\operatorname{Spec}(\cO_{K_0})$ with $\cO_E$-action of signatures $(1,0)$, $(0,1)$, and $(p,0)$ respectively (relative to $\rho$), and the $\varphi_\alpha\colon A_+\to B$ ($1\le \alpha\le p$) are $\cO_E$-linear homomorphisms over $\cO_{K_0}$ satisfying complex-point surjectivity at $\sigma_1$ (every complex morphism $\operatorname{Spec}(\C)\to B$ via $\sigma_1$ factors as a product of morphisms $\operatorname{Spec}(\C)\to A_+$ composed with $\varphi_\alpha$) and Weil adjointness $(\varphi_\alpha,\varphi_\alpha)^* L_B = (\cdot\circ h_\alpha,\mathrm{id})^* L_{A_+}$ at $\sigma_1$ for elements $h_\alpha\in\cO_E$. Let $F_{\mathrm{Lie}}$ be the generic Lie-algebra fibre datum of $B$ endowed with its canonical Hermitian Hodge family $h$ (\cref{res:P9.S4.R01}), and let $\tau\colon\cO_E\to\cO_{K_0}$ satisfy $\tau(\sqrt{-d})=\rho$. Writing $\mathrm{eigLat}(\sigma)$ for the $\cO_E$-eigenlattice of $\Lie(B)_{\cO_{K_0}}$ under $\sigma\colon\cO_E\to\cO_{K_0}$ and $\bar\tau(y):=\tau(\bar y)$, we have
+\[
+\deg_h\bigl(\mathrm{eigLat}(\tau)\bigr) - \deg_h\bigl(\mathrm{eigLat}(\bar\tau)\bigr) = \frac{p}{2}\,\re\log\Om(E,\chid).
+\]
+\item Let $(D_{\mathrm{sh}}, l, X_o, c, U, \xi)$ be a unitary PEL moduli system in the definite case ($q=0$, $p\ge 1$), with trivial abelian-summand parameter $A=1$ in $l$, good reduction at all rational primes, analytic uniformisation laws $U$ of level $\xi$, dominant-weight character triviality and determinant-$1$ conditions for the arithmetic groups, cusp-form surjectivity on holomorphic subspaces, a signature-$(1,0)$ datum over $H$, geometrically connected function-field components (finite and non-empty in number), and $\log\Om = \re\log\Om(E,\chid)$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item for every component $Z\in\mathrm{Comp}(X_o,c)$ and every $\tau\in\Psi$, there exists a non-zero constant-norm flat section $s$ of the determinant Lie line over $Z$ at $\tau$, and every such section has adelic degree $\deg_{\mathrm{ad}}(s) = \frac{p}{2}\log\Om$ (that is, flat sections exist at level $c_1 = -\frac{p}{2}\log\Om$);
+\item for every rational framed-point datum $P=(y_0,(a_w,B_w)_w,(N_\sigma,X_\sigma)_\sigma)$ on $Z$, its adelic Lie-determinant degree at $\tau\in\Psi$,
+\[
+\deg_{\mathrm{Lie},P}(\tau):=\deg_{\det}\bigl((B_w(\tau))_w,(X_\sigma(\tau))_\sigma\bigr),
+\]
+satisfies $\deg_{\mathrm{Lie},P}(\tau) = -\deg_{\mathrm{ad}}(s) = -\frac{p}{2}\log\Om$.
+\end{enumerate}
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}cmObject\_\allowbreak{}definite\_\allowbreak{}lieEigenLattice\_\allowbreak{}degree\_\allowbreak{}difference, GlobalTheory.\allowbreak{}T.\allowbreak{}cmLinearHomCoordinateLattice\_\allowbreak{}fg, GlobalTheory.\allowbreak{}T.\allowbreak{}mem\_\allowbreak{}cmCoordinateLattice\_\allowbreak{}of\_\allowbreak{}integral\_\allowbreak{}gramPairing, GlobalTheory.\allowbreak{}DefCoreLie.\allowbreak{}frameDeg\_\allowbreak{}def, GlobalTheory.\allowbreak{}FlatLine.\allowbreak{}Definite.\allowbreak{}nonempty\_\allowbreak{}flatSec, GlobalTheory.\allowbreak{}DefPt.\allowbreak{}degLie\_\allowbreak{}eq\_\allowbreak{}neg\_\allowbreak{}deg\_\allowbreak{}flat, GlobalTheory.\allowbreak{}T.\allowbreak{}degLie\_\allowbreak{}eq\_\allowbreak{}neg\_\allowbreak{}flatDegVal\_\allowbreak{}at\_\allowbreak{}last\_\allowbreak{}index, GlobalTheory.\allowbreak{}T.\allowbreak{}flatExistsAt\_\allowbreak{}last\_\allowbreak{}index\_\allowbreak{}of\_\allowbreak{}fnAlgClosed}\par}
+
+\begin{proof}
+\emph{Part~\textup{(a)}.} Fix definite CM data $X=(A_+,A_-,B,(\varphi_\alpha)_{1\le \alpha\le p})$ over $\cO_{K_0}$ with $q=0$. Write $g_P\in M_p(\cO_E)$ for the integral CM Rosati Gram matrix attached to $(\varphi_\alpha)_{1\le \alpha\le p}$ and $(h_\alpha)_{1\le \alpha\le p}$ (with $\det g_P\ne 0$ from positive definiteness of the Rosati form and complex-point surjectivity), and let $\Lambda\subseteq E^p$ be the $\cO_E$-submodule spanned by all $c=(c_\alpha)_{1\le \alpha\le p}\in\Q_{>0}^{-1}\cO_E^p$ for which there exist $N\ge 1$, $v\in\cO_E^p$ with $c=N^{-1}v$, and a homomorphism $\psi\colon A_+\to B$ over $K_0$ satisfying $\sum_{\alpha=1}^p v_\alpha\varphi_\alpha = N\psi$.
+
+For each generator $c=N^{-1}v$ as above, the Rosati pairing gives $y\in\cO_E^p$ with $g_P\bar v=Ny$, so multiplying by the adjugate matrix gives $\overline{\det(g_P)}\,c\in\cO_E^p$ with $\overline{\det(g_P)}\ne 0$ and therefore finite generation of $\Lambda$ over $\cO_E$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}cmLinearHomCoordinateLattice\_\allowbreak{}fg}). Conversely, for any $z\in E^p$ satisfying $\sum_{\alpha,\beta}c_\alpha(g_P)_{\alpha\beta}\bar z_\beta\in\cO_E$ for all $c\in\Lambda$, clearing denominators by a square integer $N=N_0^2$ yields an algebraic homomorphism killing $N$-torsion via the Weil pairing, which divides by $N$ over complex tori and descends to give $z\in\Lambda$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}mem\_\allowbreak{}cmCoordinateLattice\_\allowbreak{}of\_\allowbreak{}integral\_\allowbreak{}gramPairing}). Since $\cO_E^p\subseteq\Lambda$, $\Lambda$ is a self-dual $\cO_E$-lattice for $g_P$.
+
+Writing $\mathfrak n := \operatorname{idx}_E(\Lambda, \cO_E^p)\subseteq\cO_E$ for the Steinitz index ideal (\cref{res:P5.S1.R13,res:P5.S1.R20}), self-duality under $z\mapsto g_P\bar z$ gives
+\[
+\mathfrak n\,\bar{\mathfrak n} = (\det g_P)\cO_E.
+\]
+Moreover, for the Lie eigenlattice $\mathrm{eigLat}(\tau)$ of $B$ and the eigenlattice $\mathrm{eigLat}_{A_+}(\tau)$ of $A_+$ (pushed forward by $M_\alpha := d\varphi_\alpha$), base change of $A_+$ and $B$ identifies $\mathrm{eigLat}(\tau)$ with the $\cO_{K_0}$-span of $\sum_{\alpha=1}^p \tau(c_\alpha) M_\alpha(e)$ ($c\in\Lambda$, $e\in\mathrm{eigLat}_{A_+}(\tau)$). Because the differentials $M_1,\dots,M_p$ are injective with $K_0$-linearly independent images inside the rank-$p$ space $\mathrm{eigLat}(\tau)_{K_0}$ (while $\mathrm{eigLat}(\bar\tau)$ has rank~$0$ since $q=0$ and $\bar\tau(\sqrt{-d})=-\rho\ne\rho$), the relative index formula gives
+\[
+\operatorname{idx}_{K_0}\Bigl(\mathrm{eigLat}(\tau),\,\bigoplus_{\alpha=1}^p M_\alpha\bigl(\mathrm{eigLat}_{A_+}(\tau)\bigr)\Bigr) = \mathfrak n\,\cO_{K_0}.
+\]
+Taking norms to $\Q$ in $\mathfrak n\bar{\mathfrak n}=(\det g_P)\cO_E$ yields $\mathrm{N}(\mathfrak n)^2 = \abs{\mathrm{N}_{E/\Q}(\det g_P)}$, hence
+\[
+\frac{\log\mathrm{N}(\mathfrak n\,\cO_{K_0})}{[K_0:\Q]} = \frac{\log\mathrm{N}(\mathfrak n)}{[E:\Q]} = \frac{\log\abs{\mathrm{N}_{E/\Q}(\det g_P)}}{2[E:\Q]}.
+\]
+Via Serre's tensor construction reducing to the CM elliptic curve of \cref{res:P5.S1.R20}, each signature-$(1,0)$ summand $\mathrm{eigLat}_{A_+}(\tau)$ has Hodge--Lie degree $\frac{1}{2}\re\log\Om(E,\chid)$, and pushing forward by $(M_\alpha)_{1\le \alpha\le p}$ scales the determinant norm by $\det g_P$. Here $q=0$ makes the $\bar\tau$-side have rank~$0$ and degree~$0$, so
+\begin{multline*}
+\deg_h\Bigl(\bigoplus_{\alpha=1}^p M_\alpha\bigl(\mathrm{eigLat}_{A_+}(\tau)\bigr)\Bigr) = \frac{p}{2}\re\log\Om(E,\chid)\\
+- \frac{\log\abs{\mathrm{N}_{E/\Q}(\det g_P)}}{2[E:\Q]}.
+\end{multline*}
+Adding $\log\mathrm{N}(\mathfrak n\,\cO_{K_0})/[K_0:\Q]$ via the sublattice degree-index identity
+\[
+\deg_h(L)=\deg_h(N)+\frac{\log\mathrm{N}\bigl(\operatorname{idx}_{K_0}(L,N)\bigr)}{[K_0:\Q]}
+\]
+cancels the $\det g_P$ term and yields $\deg_h(\mathrm{eigLat}(\tau)) - \deg_h(\mathrm{eigLat}(\bar\tau)) = \frac{p}{2}\re\log\Om(E,\chid)$.
+
+\medskip\noindent\emph{Part~\textup{(b)}.} Let $Z\in\mathrm{Comp}(X_o,c)$ and $\tau\in\Psi$. Because $q=0$, $p\ge 1$, good reduction holds at all rational primes, $U$ satisfies the analytic uniformisation laws, and function-field components are geometrically connected, non-zero constant-norm flat sections $s$ exist at $(Z,\tau)$, built from determinant combinations of frame coordinates at a rational point using \cref{res:P9.S7.R15}. To evaluate $\deg_{\mathrm{ad}}(s)$ for any constant-norm flat section $s$, choose a CM good-reduction point $y$ lying on $Z$ over a finite extension $K_0/F_c$ (together with an $\cO_{K_0}$-valued CM Shimura object $X$ of signature $(p,0)$ and trivialisation $\tau_{K_0}\colon\cO_E\to\cO_{K_0}$ lifting $\tau$). Comparing local valuations and complex frame norms relates $\deg_{\mathrm{ad}}(s)$ directly to the Hodge--Lie eigenlattice degree difference (\cref{res:P9.S7.R15}):
+\[
+\deg_{\mathrm{ad}}(s) = \deg_h\bigl(\mathrm{eigLat}(\tau_{K_0})\bigr) - \deg_h\bigl(\mathrm{eigLat}(\bar\tau_{K_0})\bigr).
+\]
+By Part~\textup{(a)} and $\re\log\Om(E,\chid)=\log\Om$, we obtain $\deg_{\mathrm{ad}}(s) = \frac{p}{2}\log\Om = -c_1$ for $c_1 = -\frac{p}{2}\log\Om$, proving~\textup{(i)}. For~\textup{(ii)}, for any rational framed-point datum $P = (y_0, (a_w, B_w)_w, (N_\sigma, X_\sigma)_\sigma)$ on $Z$, evaluating $s$ at $y_0$ yields a non-zero element $b\in F_c^\times$ such that $v_w(s) = v_w(b) - v_w(\det B_w(\tau))$ at every finite place $w$ and $\abs{s}_\sigma = \abs{\sigma(b)}/\abs{\det X_\sigma(\tau)}$ at every embedding $\sigma\colon F_c\hookrightarrow\C$; summing with place weights and applying the product formula to $b\ne 0$ gives $\deg_{\mathrm{Lie},P}(\tau) + \deg_{\mathrm{ad}}(s) = 0$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}DefPt.\allowbreak{}degLie\_\allowbreak{}eq\_\allowbreak{}neg\_\allowbreak{}deg\_\allowbreak{}flat}), hence $\deg_{\mathrm{Lie},P}(\tau) = -\deg_{\mathrm{ad}}(s) = -\frac{p}{2}\log\Om$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Fibre slope bound at a rational point in the definite case]\label{res:P9.S9.R04.L2}\Origin{F}
+Retain the definite unitary PEL system $(E,H,D_{\mathrm{sh}},l,X_o,c,U,\xi)$ of \cref{res:P9.S9.R04.L1}\textup{(b)}, and let $(a,n)$ be a dominant weight datum for $D_{\mathrm{sh}}$ with $n\ge 0$ even; write $\lambda^0_\tau := \bigl(a(\tau,0),\dots,a(\tau,p-1)\bigr)\in\N^p$ for each $\tau\in\Psi$ (non-increasing) and $\nabla(\lambda^0_\tau)$ for the dual Weyl module of shape $\lambda^0_\tau$ (\cref{res:P5.S2.R10}). Assume that flat sections exist on every component at level $c_1\in\R$ (that is, $\deg_{\mathrm{ad}}(s)=-c_1$ for every non-zero constant-norm flat section $s$). Set
+\begin{multline*}
+\delta_{\mathrm{def}}(D_{\mathrm{sh}},a,n,c_1) := \sum_{\tau\in\Psi}\Bigl(\Bigl(\frac{\abs{\lambda^0_\tau}}{p}+\frac{n}{2}\Bigr)c_1 - \frac{1}{2}\log\dim\nabla(\lambda^0_\tau)\Bigr)\\
++ n\abs{\Psi}p\Bigl(\frac{1}{4}\log(2\pi) - \frac{1}{2}\log\rd_E\Bigr),
+\end{multline*}
+where $\abs{\lambda^0_\tau} := \sum_{k=0}^{p-1}\lambda^0_{\tau,k}$. Then for every component $Z\in\mathrm{Comp}(X_o,c)$, there exist a finite non-empty index set $\iota$, a full-rank $\cO_{F_c}$-lattice $L\subseteq F_c^\iota$, invertible frame matrices $(Y_\sigma)_{\sigma\colon F_c\hookrightarrow\C}$ in $\GL_\iota(\C)$, and an injective $F_c$-linear map $\varphi\colon F_c^\iota\hookrightarrow\mathrm{Rul}(X_o,c)$ whose image is the space of cusp forms of weight $(a,n)$ supported on $Z$, such that:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $\varphi(L)$ consists of integral sections on $Z$, and $\norm{\varphi(y)}_{\mathrm{hom}, U_{\sigma^{\sharp}}, z} \le \norm{Y_\sigma y}_2$ for all $y\in F_c^\iota$, all $\sigma\colon F_c\hookrightarrow\C$ (with good-conjugate embedding $\sigma^\sharp\in\{\sigma,\bar\sigma\}$ fixing $\iota_0(\sqrt{-d})$), and all frames $z$ over $Z$ in the uniformisation model $U_{\sigma^\sharp}$;
+\item $\frac{1}{2}\slope\bigl(\norm{Y_\cdot(\cdot)}_2,\,L\bigr) \ge \delta_{\mathrm{def}}(D_{\mathrm{sh}},a,n,c_1)$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}definiteCase\_\allowbreak{}cuspForm\_\allowbreak{}fibre\_\allowbreak{}slope\_\allowbreak{}ge\_\allowbreak{}bound, GlobalTheory.\allowbreak{}T.\allowbreak{}slope\_\allowbreak{}dualWeylFibreLattice\_\allowbreak{}ge, GlobalTheory.\allowbreak{}DefPt.\allowbreak{}ThetaDeg.\allowbreak{}main, GlobalTheory.\allowbreak{}T.\allowbreak{}dualWeyl\_\allowbreak{}gramDeterminant\_\allowbreak{}le\_\allowbreak{}dim\_\allowbreak{}pow\_\allowbreak{}dim}\par}
+
+\begin{proof}
+Fix a component $Z\in\mathrm{Comp}(X_o,c)$. Since $F_c$ contains the image of $E$ under $\tau\in\Psi$ and $E$ is totally complex, $F_c$ is totally complex. By rational-point existence on definite components, there exists a rational framed point $P=(y_0, (a_w, B_w)_w, (N_\sigma, X_\sigma)_\sigma)$ supported on $Z$, where at every finite place $w$ of $F_c$, $a_w\in F_c^\times$ and $B_w(\tau)\in\GL_p(F_c)$ describe the local frame change against integral models (equal to $(1,I_p)$ outside finitely many $w$), and at every $\sigma\colon F_c\hookrightarrow\C$, $N_\sigma>0$ is the archimedean polarisation-metric factor and $X_\sigma(\tau)\in\GL_p(\C)$ is the archimedean Lie frame change, with $N_{\bar\sigma}=N_\sigma$ and $\abs{\det X_{\bar\sigma}(\tau)}=\abs{\det X_\sigma(\tau)}$ by conjugation compatibility.
+
+\medskip\noindent\emph{Step~1: Dual Weyl tensor space and cusp-form reading map.}
+Let $\iota := \prod_{\tau\in\Psi}\mathrm{SS}(\lambda^0_\tau)$ be the finite non-empty index set indexing the semistandard bideterminant basis of $\bigotimes_{\tau\in\Psi}\nabla(\lambda^0_\tau)$ (\cref{res:P5.S2.R11}, \cref{res:A.8.5}; each $\dim\nabla(\lambda^0_\tau)\ge 1$ as $\lambda^0_\tau$ is dominant). Evaluating the tensor representation at $y_0$ defines an injective $F_c$-linear reading map $\varphi\colon F_c^\iota\hookrightarrow\mathrm{Rul}(X_o,c)$ whose image is the space of cusp forms of weight $(a,n)$ supported on $Z$. Set
+\begin{align*}
+A_w &:= a_w^n\bigotimes_{\tau\in\Psi}\rho_{\lambda^0_\tau}\bigl(B_w(\tau)\bigr)\in M_\iota(F_c),\\
+Y_\sigma &:= N_\sigma^{-n/2}\bigotimes_{\tau\in\Psi} U_{\lambda^0_\tau}\,\rho_{\lambda^0_\tau}\bigl(X_\sigma(\tau)\bigr)\in M_\iota(\C),
+\end{align*}
+where $\rho_\nu$ is the $\GL_p$-action on $\nabla(\nu)$ in the integral bideterminant basis and $U_\nu$ is the change-of-basis matrix from the bideterminant basis to a unitary-invariant orthonormal basis of $\nabla(\nu)_\C$ for its normalised unitary inner product (\cref{res:P5.S2.R10}). Define $L := \{y\in F_c^\iota : \forall w,\ \norm{A_w y}_w \le 1\}$, the adelic local-matrix lattice determined by $(A_w)_w$. Because $B_w(\tau)=I_p$ and $a_w=1$ away from finitely many $w$, $L$ is a full-rank $\cO_{F_c}$-lattice in $F_c^\iota$. Routine checking of the local valuations and Cauchy--Schwarz frame inequalities shows that for $y\in L$, $\varphi(y)$ is integral at every place over $Z$ and $\norm{\varphi(y)}_{\mathrm{hom}, U_{\sigma^{\sharp}}, z} \le \norm{Y_\sigma y}_2$ on frames $z$ over $Z$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}DefPt.\allowbreak{}IntNorm.\allowbreak{}integral\_\allowbreak{}and\_\allowbreak{}norm\_\allowbreak{}le}). This establishes~\textup{(i)}.
+
+\medskip\noindent\emph{Step~2: Determinant slope and Hadamard bound for the unitary basis.}
+Clearing denominators by a non-zero integer $\vartheta\in\cO_{F_c}\setminus\{0\}$ with $\vartheta\,\cO_{F_c}^\iota\subseteq L$, computing the relative index $[L:\vartheta\cO_{F_c}^\iota]$ via local bases at every finite place, evaluating the archimedean Gram determinants on $\vartheta\cO_{F_c}^\iota$ via \cref{res:P3.S1.R16}\textup{(d)} and \cref{res:P3.S1.R02}\textup{(a)}, and cancelling $\vartheta$ using the product formula yields
+\[
+\frac{1}{2}\slope\bigl(\norm{Y_\cdot(\cdot)}_2, L\bigr) = \frac{\deg_{\det}(A,Y)}{\abs{\iota}},
+\]
+where $\deg_{\det}(A,Y)$ denotes the adelic degree of $(\det A_w, \abs{\det Y_\sigma})$, formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}latticeSlopeSq\_\allowbreak{}localMatrices\_\allowbreak{}eq\_\allowbreak{}determinants}. By the determinant identities $\det\rho_\nu(M) = (\det M)^{\dim\nabla(\nu)\cdot\abs{\nu}/p}$ ($M\in\GL_p$) and
+\[
+\det(M_1\otimes M_2) = (\det M_1)^{\rk M_2}(\det M_2)^{\rk M_1},
+\]
+we obtain at every finite place $w$
+\[
+v_w(\det A_w) = \abs{\iota}\Bigl(n\,v_w(a_w) + \sum_{\tau\in\Psi}\frac{\abs{\lambda^0_\tau}}{p}\,v_w\bigl(\det B_w(\tau)\bigr)\Bigr),
+\]
+and at every $\sigma\colon F_c\hookrightarrow\C$ ($\det Y_\sigma\ne 0$ as $\det U_{\lambda^0_\tau}\ne 0$ by unitarity and $\det X_\sigma(\tau)\ne 0$),
+\[
+\frac{\log\abs{\det Y_\sigma}}{\abs{\iota}} = n\log(N_\sigma^{-1/2}) + \sum_{\tau\in\Psi}\Bigl(\frac{\log\abs{\det U_{\lambda^0_\tau}}}{\dim\nabla(\lambda^0_\tau)} + \frac{\abs{\lambda^0_\tau}}{p}\log\abs{\det X_\sigma(\tau)}\Bigr).
+\]
+By Hadamard's inequality applied to $U_\nu$, whose columns have squared $\ell^2$-norm bounded by $\dim\nabla(\nu)$ relative to the unitary inner product (\cref{res:A.3.6}), we have $\abs{\det U_\nu}^2 \le (\dim\nabla(\nu))^{\dim\nabla(\nu)}$, i.e.,
+\[
+\frac{\log\abs{\det U_{\lambda^0_\tau}}}{\dim\nabla(\lambda^0_\tau)} \le \frac{1}{2}\log\dim\nabla(\lambda^0_\tau).
+\]
+Substituting these expressions into $\frac{1}{2}\slope(\norm{Y_\cdot(\cdot)}_2, L) = \deg_{\det}(A,Y)/\abs{\iota}$ gives (writing $\deg_{\mathrm{th},P}$ for the adelic line degree of $(N_\sigma^{-1/2}, (v_w(a_w))_w)$ and $\deg_{\mathrm{Lie},P}(\tau)$ for $\deg_{\det}((B_w(\tau))_w, (X_\sigma(\tau))_\sigma)$)
+\begin{equation}\label{eq:P9.S9.R04.L2-fibre}
+\frac{1}{2}\slope\bigl(\norm{Y_\cdot(\cdot)}_2, L\bigr) \ge n\,\deg_{\mathrm{th},P} + \sum_{\tau\in\Psi}\Bigl(\frac{\abs{\lambda^0_\tau}}{p}\,\deg_{\mathrm{Lie},P}(\tau) - \frac{1}{2}\log\dim\nabla(\lambda^0_\tau)\Bigr).
+\end{equation}
+
+\medskip\noindent\emph{Step~3: Moret-Bailly key formula for $\deg_{\mathrm{th},P}$.}
+Applying Moret-Bailly's key formula (\cref{res:A.8.8}, with the trivial $1$-valued key family formalized as \LeanRef{GlobalTheory.\allowbreak{}KeyFamClosing.\allowbreak{}keyFam\_\allowbreak{}one}) to the universal abelian scheme over $Z$ pulled back to the framed point $P$ supplies a non-zero global invariant $\kappa(\Phi_0)$ satisfying:
+\begin{itemize}[leftmargin=*]
+\item at every embedding $\sigma\colon F_c\hookrightarrow\C$, $4\sum_{\tau\in\Psi}\log\abs{\det X_\sigma(\tau)} + \log\abs{\sigma(\kappa(\Phi_0))} + 4\log N_\sigma = 2\abs{\Psi}p\log(2\pi)$;
+\item at every finite place $w$ of $F_c$, $4\sum_{\tau\in\Psi} v_w(\det B_w(\tau)) + v_w(\kappa(\Phi_0)) - 8 v_w(a_w) \le 4p\sum_{\tau\in\Psi}\operatorname{ord}_w(\mathfrak D_{\tau})$, where $\sum_w \operatorname{ord}_w(\mathfrak D_{\tau})\ell_w = \log\rd_E$ from the conjugate-different order.
+\end{itemize}
+Combining these local and archimedean relations with the product formula for $\kappa(\Phi_0)\ne 0$ yields
+\[
+\deg_{\mathrm{th},P} \ge \frac{1}{2}\sum_{\tau\in\Psi}\deg_{\mathrm{Lie},P}(\tau) + \abs{\Psi}p\Bigl(\frac{1}{4}\log(2\pi) - \frac{1}{2}\log\rd_E\Bigr).
+\]
+Finally, since flat sections $s$ exist at level $c_1$, unfolding the dual-determinant Lie degree gives $\deg_{\mathrm{Lie},P}(\tau) = -\deg_{\mathrm{ad}}(s) = c_1$ for every $\tau\in\Psi$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}degree\_\allowbreak{}dualDetLie\_\allowbreak{}eq\_\allowbreak{}neg\_\allowbreak{}flatSection\_\allowbreak{}degree}). Inserting $\deg_{\mathrm{Lie},P}(\tau)=c_1$ into the lower bound for $\deg_{\mathrm{th},P}$ and then into~\eqref{eq:P9.S9.R04.L2-fibre} yields $\frac{1}{2}\slope(\norm{Y_\cdot(\cdot)}_2, L) \ge \delta_{\mathrm{def}}(D_{\mathrm{sh}},a,n,c_1)$, proving~\textup{(ii)}.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Orbit-level descent to the eigenspace lattice and free action]\label{res:P9.S9.R04.L3}\Origin{F}
+Retain the definite unitary PEL system $(E,H,D_{\mathrm{sh}},l,X_o,c,U,\xi)$ of \cref{res:P9.S9.R04.L1}\textup{(b)}, together with a compatible uniformisation dictionary mapping into the complex flag domains at good embeddings and a dominant weight $(a,n)$ ($n\ge 0$ even) satisfying the Gram-frame condition for $\norm{\cdot}_{\mathrm{Pet}}$ (namely, $S_{\mathrm{cusp}}(X_o,c,U;(a,n))_{\mathrm{int}}$ is finitely generated and $\norm{\cdot}_{\mathrm{Pet}}$ is induced by a Hermitian Gram frame matching the homogeneous frame integral over the dictionary probability measures). Let $G$ be a finite group acting on $X_{o,F_c}$ via automorphisms of the integral PEL level lattice $\Lambda_{\mathrm{PEL}}$ and acting freely on framed geometric points of $X_o$, and let $\chi\colon G\to F_c^\times$ be a character. Write $\mathrm{eigLat}(G,\chi)\subseteq S_{\mathrm{cusp}}(X_o,c,U;(a,n))_{\mathrm{int}}$ for the $\cO_{F_c}$-submodule of integral cusp forms transforming under $G$ by $\chi$. If flat sections exist on all components at level $c_1\in\R$, then
+\[
+\mathrm{eigLat}(G,\chi)\neq\{0\}
+\qquad\text{and}\qquad
+\frac{1}{2}\slope\bigl(\norm{\cdot}_{\mathrm{Pet}},\,\mathrm{eigLat}(G,\chi)\bigr) \ge \delta_{\mathrm{def}}(D_{\mathrm{sh}},a,n,c_1).
+\]
+Moreover, at a point $\mathsf P$ of a family at $j=m$ satisfying the row-trace, Gram-frame, weight-numerator, and host numerical conditions and having geometrically connected components, taking $G$ to be the finite level subgroup $P$ and $\chi$ to be the descended character $\chi_R\psi^{-1}$ produces a free $G$-action on framed points and identifies $\mathrm{eigLat}(G,\chi)$ with the integral core eigenspace lattice $\Lambda_{\mathrm{type},K}$ of core slope $\mu_{\mathrm{core}}$.
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}eigenlattice\_\allowbreak{}slope\_\allowbreak{}lower\_\allowbreak{}bound\_\allowbreak{}definite\_\allowbreak{}case, GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}finite\_\allowbreak{}group\_\allowbreak{}actLev\_\allowbreak{}char, GlobalTheory.\allowbreak{}DefPt.\allowbreak{}OrbitGeo.\allowbreak{}slope\_\allowbreak{}eig, GlobalTheory.\allowbreak{}T.\allowbreak{}free\_\allowbreak{}action\_\allowbreak{}framedPoints\_\allowbreak{}of\_\allowbreak{}unipotent\_\allowbreak{}mod\_\allowbreak{}two\_\allowbreak{}primes}\par}
+
+\begin{proof}
+Let $C:=\mathrm{Comp}(X_o,c)$, which is finite and non-empty. By \cref{res:P9.S9.R04.L2}, for each $Z\in C$ we obtain $(\iota_Z, L_Z, Y_Z, \varphi_Z)$ satisfying~(i) and~(ii) with lower bound $s:=\delta_{\mathrm{def}}(D_{\mathrm{sh}},a,n,c_1)$. Let $e_Z$ ($Z\in C$) denote the orthogonal idempotent projectors onto the components $Z\in C$, and let $\rho(g)$ ($g\in G$) denote the level-group action on cusp forms, which satisfies $\rho(g)(e_Z v)=e_{g\cdot Z}(\rho(g)v)$. Because $G$ acts freely on framed geometric points and every component $Z\in C$ admits a framed point determined on $Z$, $G$ acts freely on $C$.
+
+Choosing a finite set $O\subseteq C$ of orbit representatives for the free $G$-action on $C$ decomposes any $\chi$-eigenvector along idempotent orbits (formalized as \LeanRef{GlobalTheory.\allowbreak{}freeOrbit\_\allowbreak{}projector\_\allowbreak{}eigen}). Define the $F_c$-linear map
+\begin{align*}
+\Phi\colon \bigoplus_{Z_0\in O} F_c^{\iota_{Z_0}} &\longrightarrow S_{\mathrm{cusp}}\bigl(X_o,c,U;(a,n)\bigr),\\
+\Phi(y) &:= \sum_{Z_0\in O}\sum_{g\in G}\chi(g)^{-1}\,\rho(g)\bigl(\varphi_{Z_0}(y_{Z_0})\bigr).
+\end{align*}
+For every $Z_0\in O$ and $g\in G$, the component $e_{g\cdot Z_0}\Phi(y)$ equals $\chi(g)^{-1}\rho(g)(\varphi_{Z_0}(y_{Z_0}))$, because $g'\cdot Z'_0 = g\cdot Z_0$ forces $(Z'_0,g')=(Z_0,g)$ by freeness on orbits. Taking $g=1$ shows that $\Phi$ is injective (since each $\varphi_{Z_0}$ is injective). Furthermore:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Since $\rho(g)$ preserves integrality and $\chi(g)^{-1}$ is a root of unity (hence in $\cO_{F_c}$), $\Phi$ maps $\bigoplus_{Z_0\in O} L_{Z_0}$ into $\mathrm{eigLat}(G,\chi)$; because each $L_{Z_0}$ is full-rank in $F_c^{\iota_{Z_0}}$ and $O\ne\emptyset$, $\mathrm{eigLat}(G,\chi)\ne\{0\}$ and is finitely generated over $\cO_{F_c}$ inside the finitely generated lattice of all integral cusp forms.
+\item Every $v\in\mathrm{eigLat}(G,\chi)$ satisfies $\rho(g)v = \chi(g)v$, hence
+\[
+v = \sum_{Z_0\in O}\sum_{g\in G}\chi(g)^{-1}\rho(g)(e_{Z_0} v).
+\]
+As each $e_{Z_0} v$ lies in $\operatorname{im}(\varphi_{Z_0})$, writing $e_{Z_0} v = \varphi_{Z_0}(y_{Z_0})$ gives $v=\Phi(y)$, so $\mathrm{eigLat}(G,\chi)_{F_c} = \operatorname{im}(\Phi)$.
+For any $\sigma\colon F_c\hookrightarrow\C$ and any $y=(y_{Z_0})_{Z_0\in O}$, at every framed point $z$ on component $Z=g\cdot Z_0$ ($Z_0\in O$, $g\in G$), equivariance of the homogeneous norm under $\rho(g)$, \cref{res:P9.S9.R04.L2}\textup{(i)}, and $\abs{\sigma(\chi(g)^{-1})}=1$ give
+\begin{align*}
+\norm{e_Z\Phi(y)}_{\mathrm{hom},U_{\sigma^\sharp},z}
+&= \norm{\chi(g)^{-1}\rho(g)\varphi_{Z_0}(y_{Z_0})}_{\mathrm{hom},U_{\sigma^\sharp},z}\\
+&\le \norm{Y_{Z_0,\sigma} y_{Z_0}}_2 \le \Bigl(\sum_{Z'_0\in O}\norm{Y_{Z'_0,\sigma} y_{Z'_0}}_2^2\Bigr)^{1/2}.
+\end{align*}
+Integrating over the probability measure of the dictionary on each component gives $\norm{\Phi(y)}_{\mathrm{Pet},\sigma}^2 \le \sum_{Z_0\in O}\norm{Y_{Z_0,\sigma} y_{Z_0}}_2^2$.
+\end{enumerate}
+Comparing Gram determinants via Minkowski/Hadamard along $\Phi$ on a basis of $\bigoplus_{Z_0\in O} L_{Z_0}$ yields $\slope(\norm{\cdot}_{\mathrm{Pet}},\mathrm{eigLat}(G,\chi)) \ge 2s = 2\,\delta_{\mathrm{def}}(D_{\mathrm{sh}},a,n,c_1)$.
+
+For the final statement at a family point $\mathsf P$ at index $j=m$, taking $G=P$ and $\chi$ descending $\chi_R\psi^{-1}\colon P\to\cO_{\LL}^\times$ to $F_c^\times$ (trivial on the geometric action along the base level since $M = g_0 g_1$), the level action satisfies $(g-1)^r v \in M_{\mathrm{base}}\cdot\Lambda_{\mathrm{PEL}}$ modulo the distinct level primes $g_0$ and $g_1$ with $g_0, g_1 \mid M$, and any element congruent to $1$ modulo $M_{\mathrm{base}}$ is trivial; the Chinese remainder theorem for unipotent operators modulo two distinct primes implies that $P$ acts freely on framed geometric points. Equivariance of the core cusp-form embedding $\iota_{\mathrm{fw}}$ identifies $\mathrm{eigLat}(P,\chi)$ with the core type lattice $\Lambda_{\mathrm{type},K}$, so $\mu_{\mathrm{core}} = \slope(\norm{\cdot}_{\mathrm{Pet}},\mathrm{eigLat}(P,\chi))$.
+\end{proof}
+
+%=====================================================================
+\begin{theorem}[Defect bound in the definite case $j=m$]\label{res:P9.S9.R04}\Origin{F}
+Work in the closed-property setting over the working class of families $\cls_{\mathrm{hyp}}$ (\cref{res:P3.S4.R10,res:P3.S4.R11}), assuming the published Hodge-bundle theorems (\cref{res:A.9.1,res:A.9.3,res:A.9.5,res:A.9.6,res:A.9.7,res:A.10.6}). At a point $\mathsf P$ of a family $\Fam\in\cls_{\mathrm{hyp}}$ satisfying the row-trace, division-compatibility, weight-numerator, and host numerical conditions at lift index $j=m$ (the definite case: $q=0$, $p=r=k+m-1\ge 1$), set $c_1:=-\frac{r}{2}\log\Om$, let $n:=n_V$ (even), let $\lambda_{\tau,1}\ge\dots\ge\lambda_{\tau,r}$ ($\tau\in\Psi$) be the core lift weights $\lambda_{\tau,i}=\lambda^0_{\tau,i-1}+n/2$ ($\lambda^0_\tau\in\N^r$ non-increasing), and let $a_\tau:=\lambda_{\tau,k-1}\in\Z$ be the anchor weight. Write $\mu_{\mathrm{core}}:=\slope(\norm{\cdot}_{\mathrm{Pet}},\Lambda_{\mathrm{type},K})$ for the slope of the integral core type lattice at $j=m$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item \textup{(Exact defect lower bound.)} If the Gram condition of \cref{res:P9.S9.R06}~\textup{(i)} holds at $j=m$ (meaning: the majorant norm family on the lift space is induced by a Hermitian Gram frame, the integral lift lattice $\Lambda_{\mathrm{all}}$ is finitely generated, the good lattice $\Lambda_{\mathrm{good}}$ is non-zero, and the core cusp-form weight $\kappa_m$ is good on $\mathrm{Sh}_m$, i.e.\ $S_{\mathrm{cusp}}(\mathrm{Sh}_m,\kappa_m)_{\mathrm{int}}$ has full rank and is finitely generated over $\cO_{F_c}$, and $\norm{\cdot}_{\mathrm{Pet}}$ is induced by a Hermitian Gram frame matching the homogeneous frame integral), then as a closed property on $\cls_{\mathrm{hyp}}$ with no error term ($C_0=0$), eventually at every point,
+\[
+\mu_{\mathrm{core}} \ge 2\,\delta_{\mathrm{def}}\bigl(D_{\mathrm{sh}},a,n,-\tfrac{r}{2}\log\Om\bigr),
+\]
+where
+\begin{multline*}
+\delta_{\mathrm{def}}\bigl(D_{\mathrm{sh}},a,n,-\tfrac{r}{2}\log\Om\bigr) = \sum_{\tau\in\Psi}\Bigl(\Bigl(\frac{\abs{\lambda^0_\tau}}{r}+\frac{n}{2}\Bigr)\Bigl(-\frac{r}{2}\log\Om\Bigr) - \frac{1}{2}\log\dim\nabla(\lambda^0_\tau)\Bigr)\\
++ n\abs{\Psi}r\Bigl(\frac{1}{4}\log(2\pi) - \frac{1}{2}\log\rd_E\Bigr).
+\end{multline*}
+\item \textup{(Arithmetic comparison with the anchored main term.)} For every host datum $(E,H)$, definite unitary datum $D_{\mathrm{sh}}$ over $E$ of signature $(p,0)$ ($q=0$, $p\ge 1$), dominant weight $(a,n)$ with $n\ge 0$ even and non-increasing tuples $\lambda^0_\tau := (a(\tau,0),\dots,a(\tau,p-1))\in\N^p$, $\lambda_{\tau,i} := \lambda^0_{\tau,i-1}+n/2$ ($1\le i\le p$), anchor index $1\le k_c\le p$ with anchor weight $a^{(k_c)}_\tau := \lambda_{\tau,k_c}\in\Z$, and real period $\log\Om$,
+\begin{multline*}
+2\,\delta_{\mathrm{def}}\bigl(D_{\mathrm{sh}},a,n,-\tfrac{p}{2}\log\Om\bigr) \ge -\sum_{\tau\in\Psi} p\, a^{(k_c)}_\tau \log\Om - \abs{\log\Om}\sum_{\tau\in\Psi}\sum_{i=1}^p\abs{\lambda_{\tau,i}-a^{(k_c)}_\tau}\\
+- \sum_{\tau\in\Psi}\log\dim\nabla(\lambda^0_\tau) - n\abs{\Psi}p\abs{\log\rd_E}.
+\end{multline*}
+\item \textup{(Anchored low-defect bound.)} Suppose as closed properties on $\cls_{\mathrm{hyp}}$ that the Gram condition of \cref{res:P9.S9.R06}~\textup{(i)} holds and that the anchor condition holds (meaning that for each family $\Fam\in\cls_{\mathrm{hyp}}$ with sufficiently large parameters there exists $C_A\ge 0$ such that eventually at every point $\mathsf P$ and every lift index $1\le j\le m$, $\bigl|\mathrm{cov}_j - \sum_{\tau\in\Psi} (p_j - q_j) a_\tau\log\Om\bigr| \le C_A\,\err$, $q_j\Lx\sum_{\tau\in\Psi}\abs{a_\tau}\le C_A\,\err$, and $fr n_V \Lx \le b$). Then as a closed property on $\cls_{\mathrm{hyp}}$ (witnessed by $C = C_A + 35\ge 0$), eventually at every point and $j=m$,
+\[
+\mu_{\mathrm{core}} \ge -\mathrm{cov}_m - C\,\err.
+\]
+\end{enumerate}
+\end{theorem}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}DefCore.\allowbreak{}defect\_\allowbreak{}bound\_\allowbreak{}of\_\allowbreak{}connected\_\allowbreak{}alt, GlobalTheory.\allowbreak{}CoreDesc.\allowbreak{}fnAlgClosed\_\allowbreak{}core\_\allowbreak{}alt, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}DefCore.\allowbreak{}lifts\_\allowbreak{}two\_\allowbreak{}mul\_\allowbreak{}defBound\_\allowbreak{}sub\_\allowbreak{}unitE\_\allowbreak{}le\_\allowbreak{}muCore, GlobalTheory.\allowbreak{}CoreDesc.\allowbreak{}isDefined\_\allowbreak{}of\_\allowbreak{}not\_\allowbreak{}functionField\_\allowbreak{}algClosed\_\allowbreak{}alt, GlobalTheory.\allowbreak{}T.\allowbreak{}two\_\allowbreak{}definiteBound\_\allowbreak{}ge\_\allowbreak{}anchoredMainTerm\_\allowbreak{}sub\_\allowbreak{}crude\_\allowbreak{}errors, GlobalTheory.\allowbreak{}T.\allowbreak{}weight\_\allowbreak{}dimension\_\allowbreak{}log\_\allowbreak{}bound', GlobalTheory.\allowbreak{}CovTop.\allowbreak{}DefLow.\allowbreak{}covering\_\allowbreak{}low\_\allowbreak{}defect\_\allowbreak{}alt, GlobalTheory.\allowbreak{}T.\allowbreak{}lowDef\_\allowbreak{}of\_\allowbreak{}gram\_\allowbreak{}of\_\allowbreak{}anchor}\par}
+
+\begin{proof}
+\emph{Part~\textup{(i)}.} At a point $\mathsf P$ of a family $\Fam\in\cls_{\mathrm{hyp}}$ at index $j=m$, the core pinning data include level $M=g_0 g_1>0$ and abelian-summand parameter $A=1$ together with the CM curve axiom, which forces the function-field components of the core moduli scheme $X_{o,F_c}$ to be geometrically connected. Consequently, the disconnected branch is vacuous (holding with $C_0=0$), and combining the two branches via closed-property conjunction yields the closed-property defect bound (still with $C_0=0$). On the connected branch, routine unpacking of the core moduli system at $j=m$ verifies that $q=0$, $p=r\ge 1$, good reduction holds at all primes (in particular $g_0, g_1$), $\mathrm{Comp}(X_o,c)$ is finite and non-empty, and the dictionary maps into the complex flag domain (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}finite\_\allowbreak{}nonempty\_\allowbreak{}components\_\allowbreak{}and\_\allowbreak{}dict\_\allowbreak{}mem\_\allowbreak{}dom}). Applying \cref{res:P9.S9.R04.L1}\textup{(b)} furnishes constant-norm flat sections at level $c_1=-\frac{r}{2}\log\Om$, and \cref{res:P9.S9.R04.L3} yields $\mu_{\mathrm{core}} \ge 2\,\delta_{\mathrm{def}}(D_{\mathrm{sh}},a,n,-\frac{r}{2}\log\Om)$ with $C_0=0$.
+
+\medskip\noindent\emph{Part~\textup{(ii)}.} Since $q=0$ and $n$ is even, each weight coordinate satisfies $\lambda_{\tau,i} = a(\tau,i-1) + n/2$ ($1\le i\le p$), so summing over $1\le i\le p$ routinely gives $\sum_{i=1}^p \lambda_{\tau,i} = \abs{\lambda^0_\tau} + p n/2$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}DefArith.\allowbreak{}sum\_\allowbreak{}laOf\_\allowbreak{}eq}). Therefore, for each $\tau\in\Psi$,
+\begin{multline*}
+2\Bigl(\Bigl(\frac{\abs{\lambda^0_\tau}}{p}+\frac{n}{2}\Bigr)\Bigl(-\frac{p}{2}\log\Om\Bigr) - \frac{1}{2}\log\dim\nabla(\lambda^0_\tau)\Bigr)\\
+= -\Bigl(\sum_{i=1}^p\lambda_{\tau,i}\Bigr)\log\Om - \log\dim\nabla(\lambda^0_\tau).
+\end{multline*}
+Writing $\sum_{i=1}^p\lambda_{\tau,i} = p\, a^{(k_c)}_\tau + \sum_{i=1}^p(\lambda_{\tau,i}-a^{(k_c)}_\tau)$ and bounding
+\[
+-\Bigl(\sum_{i=1}^p(\lambda_{\tau,i}-a^{(k_c)}_\tau)\Bigr)\log\Om \ge -\abs{\log\Om}\sum_{i=1}^p\abs{\lambda_{\tau,i}-a^{(k_c)}_\tau}
+\]
+via the triangle inequality gives the $\tau$-termwise lower bound. For the remaining term, since $\log(2\pi)>0$, we have $-\abs{\log\rd_E} \le \frac{1}{2}\log(2\pi) - \log\rd_E$; multiplying by $n\abs{\Psi}p\ge 0$ and summing over $\tau\in\Psi$ yields~\textup{(ii)}.
+
+\medskip\noindent\emph{Part~\textup{(iii)}.} Under the working-family numerator and host size bounds (in particular $fr n_V \Lx \le b$ with $\abs{\Psi}=f$ and $n=n_V$, so $n\abs{\Psi}r\Lx \le b$), Weyl's dimension formula (\cref{res:A.8.5}) gives $\dim\nabla(\nu)\le\bigl(\sum_{i=1}^p\abs{\nu_i-w}+1\bigr)^{\binom{p}{2}}$ for any $w\in\Z$. Taking $w = a_\tau - n/2$ ($a_\tau = a^{(k-1)}_\tau$) and using $\abs{\log\Om}\le 3\Lx$, $\sum_{\tau\in\Psi}\sum_{i=1}^r\abs{\lambda_{\tau,i}-a_\tau} \le 10fmb$, $\sum_{\tau\in\Psi}\log\dim\nabla(\lambda^0_\tau)\le 3fb$, $n\abs{\Psi}r\Lx \le b$, and $\abs{\log\rd_E}\le 2\Lx$, numeric bookkeeping yields
+\[
+\abs{\log\Om}\sum_{\tau\in\Psi}\sum_{i=1}^r\abs{\lambda_{\tau,i}-a_\tau} + \sum_{\tau\in\Psi}\log\dim\nabla(\lambda^0_\tau) + n\abs{\Psi}r\abs{\log\rd_E} \le 35\,\err
+\]
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}DefSizes.\allowbreak{}sizes\_\allowbreak{}at}). Combining this at $k_c = k-1$ with the anchor hypothesis $\bigl|\mathrm{cov}_m - \sum_{\tau\in\Psi} r a_\tau\log\Om\bigr| \le C_A\,\err$, part~\textup{(ii)}, and part~\textup{(i)} (under the Gram-frame hypothesis at $j=m$, with $C_0=0$) via the calculus of closed properties (\cref{res:P3.S4.R11}) gives $\mu_{\mathrm{core}} \ge -\mathrm{cov}_m - (C_A+35)\,\err$, proving~\textup{(iii)}.
+\end{proof}
+
+%=====================================================================
+\begin{proposition}[From the lift lattice to the good lattice (Gram, Rec)]\label{res:P9.S9.R06}\Origin{F}
+Work over the class $\cls_{\mathrm{hyp}}$ of families of points, assuming the row-trace and division-compatibility conditions. As closed properties on $\cls_{\mathrm{hyp}}$, eventually at every point $\mathsf P$ and every lift index $1\le j\le m$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item \textup{(Gram condition.)} On the lift space $V_{\mathrm{lift}}\cong\LL^{n_W}$ at index $j$, the majorant norm family $\norm{\cdot}_R = (\norm{\cdot}_{R,\sigma})_{\sigma\colon\LL\hookrightarrow\C}$ is induced by a Hermitian Gram frame; the integral lift lattice $\Lambda_{\mathrm{all}}$ generated by the integral forms $M_K$ is finitely generated over $\OL$; the good lattice $\Lambda_{\mathrm{good}} = \Lambda_{\mathrm{type}} \cap \operatorname{im}(e_{\mathrm{good}})$ is non-zero; and the core cusp-form weight $\kappa_j$ is good on $\mathrm{Sh}_j$ (in the sense that $S_{\mathrm{cusp}}(\mathrm{Sh}_j,\kappa_j)_{\mathrm{int}}$ has full rank and is finitely generated over $\cO_{F_c}$, and $\norm{\cdot}_{\mathrm{Pet}}$ is induced by a Hermitian Gram frame matching the homogeneous frame integral over the dictionary measures).
+\item \textup{(Recursive covolume inequality.)} Writing $D_j = \rk_{\LL}\bigl(\operatorname{im}(e_{\mathrm{good}})\cap V_{\mathrm{type}}\bigr) > 0$ for the division-side rank of the good lift lattice $M_j$ equipped with its frame $X_W$ over $\LL$, we have
+\[
+\frac{\lcv(X_W, M_j)}{D_j} \le -\slope\bigl(\norm{\cdot}_R,\,\Lambda_{\mathrm{good}}\bigr).
+\]
+\end{enumerate}
+\end{proposition}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}GramAt, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}RecAt, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}covering\_\allowbreak{}gram\_\allowbreak{}matrix\_\allowbreak{}of\_\allowbreak{}local\_\allowbreak{}traces\_\allowbreak{}alt, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}recAt\_\allowbreak{}of\_\allowbreak{}gramAt\_\allowbreak{}alt, GlobalTheory.\allowbreak{}T.\allowbreak{}liftForms\_\allowbreak{}frames\_\allowbreak{}majorantNorm\_\allowbreak{}eq\_\allowbreak{}petersson, GlobalTheory.\allowbreak{}T.\allowbreak{}covolumePerRank\_\allowbreak{}le\_\allowbreak{}neg\_\allowbreak{}slope\_\allowbreak{}scaled}\par}
+
+\begin{proof}
+\emph{Part~\textup{(i)}.} All four clauses of the Gram condition hold eventually at every point satisfying the row-trace and division conditions (so the closed property holds directly via \cref{res:P3.S4.R11}):
+\begin{itemize}[leftmargin=*]
+\item \emph{Gram frame for $\norm{\cdot}_R$:} By unramified realisation data, each infinite place $v$ of $\LL$ carries an $\LL$-linear (or conjugate-$\LL$-linear) embedding into a finite-dimensional complex Hilbert space whose norm agrees with $\norm{\cdot}_{R,\sigma}$ at both embeddings over $v$; extracting an inner-product basis gives a Hermitian Gram frame for $\norm{\cdot}_R$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}GramPt.\allowbreak{}hasGram\_\allowbreak{}of\_\allowbreak{}unif}).
+\item \emph{Finite generation of $\Lambda_{\mathrm{all}}$ and non-vanishing of $\Lambda_{\mathrm{good}}$:} $\Lambda_{\mathrm{all}}$ is generated over $\OL$ by the finite set $M_K$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}latAll\_\allowbreak{}fg\_\allowbreak{}at\_\allowbreak{}alt}). Moreover, primitive row-lattice non-degeneracy forces $\Lambda_{\mathrm{good}}\neq\{0\}$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}good\_\allowbreak{}lattice\_\allowbreak{}ne\_\allowbreak{}bot\_\allowbreak{}at\_\allowbreak{}point}).
+\item \emph{Goodness of $\kappa_j$ on $\mathrm{Sh}_j$:} At the core level, the integral cusp-form lattice $S_{\mathrm{cusp}}(\mathrm{Sh}_j,\kappa_j)_{\mathrm{int}}$ has full rank and finite generation over $\cO_{F_c}$. Scaling the $L^2$-uniformisation embedding into $L^2(G(\Q)\backslash G(\A))$ by the positive Lie-representation factor $c_{\mathrm{Lie}}>0$ matches $\norm{\cdot}_{\mathrm{Pet}}$ at every infinite place of $F_c$, and linear independence of adelic cusp forms yields a Gram frame.
+\end{itemize}
+
+\medskip\noindent\emph{Part~\textup{(ii)}.} Fix a point $\mathsf P$ and index $1\le j\le m$ satisfying the Gram condition of~\textup{(i)} and the primitive division-row compatibility conditions. From the primitive row construction, the coordinate rank of the frame $X_W$ equals $D_j := \rk_{\LL}V_{\mathrm{good}}>0$ where $V_{\mathrm{good}} := V_{\mathrm{type}}\cap\operatorname{im}(e_{\mathrm{good}})$, and the basis $b_L = (b_{L,1},\dots,b_{L,D_j})$ of $V_{\mathrm{good}}$ is $\LL$-linearly independent with $\Lambda_{\mathrm{good}}\subseteq\operatorname{span}_{\LL}(b_L)$; write $\varphi\colon\LL^{D_j}\xrightarrow{\sim}V_{\mathrm{good}}$ for the coordinate isomorphism carrying $M_j$ onto $\Lambda_{\mathrm{good}}$.
+
+Expressing the frame-coordinate norm via the Gram-matrix inner product on the $n_P$-fold complex space where the idempotent projector averages $n_P = \abs{G_P}\ge 1$ copies shows that every frame matrix $X_{W,v}$ is invertible and for every infinite place $v$ of $\LL$ and every $c\in\LL^{D_j}$,
+\[
+\norm{c}_{X_W,v} = s\cdot\norm{\varphi(c)}_{R,\sigma_v}, \qquad s := n_P^{-1/2}\in(0,1].
+\]
+Set $X'_v := s\,X_{W,v}$ ($v\in S_\infty(\LL)$). Then each $X'_v$ is invertible, the rescaled frame coordinates satisfy
+\[
+f_{X_W,v}(c) = s\,f_{X',v}(c), \qquad \norm{c}_{X',v} = s^{-1}\norm{c}_{X_W,v} = \norm{\varphi(c)}_{R,\sigma_v}.
+\]
+By the frame-scaling formula (\cref{res:P3.S1.R02}\textup{(c)}, since $s^2\in(0,1]$ makes $\log(s^2)\le 0$),
+\[
+\frac{\lcv(X_W, M_j)}{D_j} = \frac{\lcv(X', M_j)}{D_j} + \frac{2}{[\LL:\Q]}\sum_{v\in S_\infty(\LL)}\log(s^2) \le \frac{\lcv(X', M_j)}{D_j}.
+\]
+Because $M_j$ is a full-rank $\OL$-lattice in $\LL^{D_j}$, \cref{res:P3.S1.R02}\textup{(a)} identifies $\lcv(X',M_j)/D_j = -\slope(\norm{\cdot}_{X'}, M_j)$. Since $\varphi\colon M_j\xrightarrow{\sim}\Lambda_{\mathrm{good}}$ is an $\OL$-linear isomorphism preserving the realisation norms at every infinite place, their normalised slopes coincide: $\slope(\norm{\cdot}_{X'}, M_j) = \slope(\norm{\cdot}_R, \Lambda_{\mathrm{good}})$. Combining the inequalities yields $\lcv(X_W, M_j)/D_j \le -\slope(\norm{\cdot}_R, \Lambda_{\mathrm{good}})$.
+\end{proof}
+
+%=====================================================================
+\begin{proposition}[Type lattice versus core lattice (Meas, Rat)]\label{res:P9.S9.R10}\Origin{F}
+Work in the closed-property setting over the working class $\cls_{\mathrm{hyp}}$ of families of points, assuming the published Hodge-bundle theorems (specifically, the normalised adelic Tamagawa-measure theorem and the Tamagawa-pair lower bound, \cref{res:A.4.3,res:A.8.6,res:A.9.6}). As closed properties on $\cls_{\mathrm{hyp}}$ (meaning for each family $\Fam\in\cls_{\mathrm{hyp}}$ with sufficiently large parameters there exists a constant $C_M\ge 0$, in fact $C_M = (244 + 6C_T + 3)/2$ with $C_T\ge 0$ the constant of the Tamagawa-pair lower bound \cref{res:A.8.6}, such that eventually at every point $\mathsf P$ and every lift index $1\le j\le m$):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item \textup{(Measure comparison.)} For every embedding $\sigma\colon\LL\hookrightarrow\C$, there exists $c_\sigma > 0$ with $\abs{\log c_\sigma}\le C_M\,\err$ and
+\[
+\norm{\iota_{\mathrm{fw}}(f)}_{R,\sigma} = c_\sigma\,\norm{f}_{\mathrm{Pet},\,\sigma|_{F_c}} \qquad \text{for all } f\in S_{\mathrm{cusp}}(\mathrm{Sh}_j,\kappa_j),
+\]
+where $\iota_{\mathrm{fw}}\colon S_{\mathrm{cusp}}(\mathrm{Sh}_j,\kappa_j)\to V_{\mathrm{lift}}\cong\LL^{n_W}$ is the canonical $F_c\to\LL$-semilinear lift embedding.
+\item \textup{(Rationality of the type lattice.)} The type lattice $\Lambda_{\mathrm{type}}\subseteq\LL^{n_W}$ equals the $\OL$-span of the integral forms in $M_K$ lying in the type subspace $V_{\mathrm{type}}$:
+\[
+\Lambda_{\mathrm{type}} = \OL\bigl\langle\, M_K \cap V_{\mathrm{type}} \,\bigr\rangle.
+\]
+\item \textup{(Core slope lower bound.)} Under the Gram condition of \cref{res:P9.S9.R06} together with \textup{(i)} and \textup{(ii)},
+\[
+\mu_{\mathrm{core}} - 2C_M\,\err \le \slope\bigl(\norm{\cdot}_R,\,\Lambda_{\mathrm{type}}\bigr).
+\]
+\end{enumerate}
+\end{proposition}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}LevGeo.\allowbreak{}adelicProb\_\allowbreak{}mul\_\allowbreak{}volFund, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}MeasAt, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}RatAt, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}CoreAt, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}MeasRd.\allowbreak{}covering\_\allowbreak{}measure\_\allowbreak{}reduction\_\allowbreak{}alt, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}covering\_\allowbreak{}rational\_\allowbreak{}of\_\allowbreak{}local\_\allowbreak{}traces\_\allowbreak{}alt, GlobalTheory.\allowbreak{}CoreSlope.\allowbreak{}coreLe\_\allowbreak{}of\_\allowbreak{}gram\_\allowbreak{}meas\_\allowbreak{}rat\_\allowbreak{}alt}\par}
+
+\begin{proof}
+\emph{Part~\textup{(i)}.} First, for any compatible uniformisation $U$ and adelic dictionary on a unitary PEL model over a component collection $(X_k,\Gamma_k)$, combining the adelic integral identity (\cref{res:P5.S3.R14}) with the universal flag-quotient Haar measure ratio on fundamental sets $\mathcal F_k$ proves that $0 < \sum_k \mu_{F}(\mathcal F_k) < \infty$ and that for every measurable $(\Gamma_k,B)$-invariant function $\Phi$ ($B$ the upper Borel subgroup),
+\[
+\Bigl(\int_{G(\Q)\backslash G(\A)} \Phi(\pi_{\mathrm{dict},\sigma}(q))\,d\mu_{Q,1}(q)\Bigr)\sum_k\mu_F(\mathcal F_k) = \sum_k\int_{\mathcal F_k}\Phi_k\bigl(\iota_k(z)\bigr)\,d\mu_F(z).
+\]
+Under the normalised adelic Tamagawa-measure theorem, the exact-ratio clause on fundamental sets identifies the squared majorant norm with a single positive constant $C_{\mathrm{vol}} := \mu_{\nu}(\mathcal F_{\mathrm{fd}})\prod_{\tau\in\Psi} d_{K,j}(\tau) > 0$ times the squared Petersson norm at every $\sigma\colon\LL\hookrightarrow\C$, where $d_{K,j}(\tau)$ is the product of unitary $K$-type Weyl dimensions at $(j,\tau)$.
+
+Next we bound $\log C_{\mathrm{vol}}$ from both sides. Verifying the parameter-size hypotheses at scale $2\Lx$ reduces directly to the host/weight bounds (formalized as \LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}MeasUp.\allowbreak{}sizes\_\allowbreak{}two}), and the upper bound in the normalised Tamagawa-measure theorem then gives $\log C_{\mathrm{vol}} \le 122 f r^2 (2\Lx) \le 244\,\err$ since $r^2\le b$ and $1\le m\log\log x$. On the other hand, the Tamagawa-pair lower bound produces a constant $C_T\ge 0$ with
+\[
+\mu_\nu(\mathcal F_{\mathrm{fd}})\ge \exp\bigl(-C_T\bigl(f r^2(\log(fr+3)+1)+\log\abs{d_E}\bigr)\bigr),
+\]
+while every $K$-type dimension satisfies $d_{K,j}(\tau)\ge 1$, so $+\log\prod_{\tau\in\Psi} d_{K,j}(\tau) \ge 0 \ge -f r^2\log(r+1)$. Combining these two lower bounds with the host and weight size bounds gives $\log C_{\mathrm{vol}} \ge -(6C_T+3)\,\err$. Setting $c_\sigma := \sqrt{C_{\mathrm{vol}}} > 0$ at every $\sigma$ and $C_M := \frac{244 + 6C_T + 3}{2} \ge 0$ yields $\abs{\log c_\sigma} = \frac{1}{2}\abs{\log C_{\mathrm{vol}}} \le C_M\,\err$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}MeasRd.\allowbreak{}measAt\_\allowbreak{}of}), proving~\textup{(i)}.
+
+\medskip\noindent\emph{Part~\textup{(ii)}.} Let $W_K$ be the $F_c$-rational subspace inside the $\LL$-lift space $W_L$ equipped with a finite $F_c$-basis $b = (b_1,\dots,b_N)$ that is also an $\LL$-basis of $W_L$. At each point satisfying the row-trace conditions, $W_K$ is stable under the finite level group $J_0$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}rho\_\allowbreak{}mem\_\allowbreak{}WK}). At the same time, the twisted-eigencharacter values $(\chi\cdot\psi^{-1})(u)$ lie in $F_c$ for all $u\in J_0$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}chi\_\allowbreak{}mul\_\allowbreak{}psi\_\allowbreak{}inv\_\allowbreak{}mem\_\allowbreak{}range\_\allowbreak{}algebraMap}). Thus each $\rho(u)$ acts in the basis $b$ by a matrix $A_u\in M_N(F_c)$, and $V_{\mathrm{type}}$ corresponds under $b$ to the joint $\LL$-eigenspace $\{y\in\LL^N : \forall u\in J_0,\ A_u y = \lambda_u y\}$. Extending scalars for joint matrix eigenspaces shows that $V_{\mathrm{type}}$ is the $\LL$-span of the $F_c$-rational joint eigenspace $W_{\mathrm{type}}\subseteq F_c^N$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}rational\_\allowbreak{}matrix\_\allowbreak{}eigenspace\_\allowbreak{}image\_\allowbreak{}spanned\_\allowbreak{}rational}). Pulling back $M_K$ along the $\cO_{F_c}$-coordinate map yields an $\cO_{F_c}$-submodule $M\subseteq F_c^N$, and choosing a trace-dual basis $(\omega_i,\eta_i)$ of $\LL/F_c$ verifies $\OL M \cap \LL W_{\mathrm{type}} = \OL(M\cap W_{\mathrm{type}})$ via the trace projection $\sum_i\omega_i\operatorname{Tr}_{\LL/F_c}(\eta_i y)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}lattice\_\allowbreak{}span\_\allowbreak{}inf\_\allowbreak{}rational\_\allowbreak{}subspace\_\allowbreak{}integers\_\allowbreak{}ext}). Transporting back via $b$ identifies $\Lambda_{\mathrm{type}} = \OL M_K \cap V_{\mathrm{type}} = \OL\langle M_K \cap V_{\mathrm{type}}\rangle$, proving~\textup{(ii)}.
+
+\medskip\noindent\emph{Part~\textup{(iii)}.} Under the hypotheses of~\textup{(i)}, \textup{(ii)}, and \cref{res:P9.S9.R06}\textup{(i)}, the canonical $F_c\to\LL$-semilinear map $\iota_{\mathrm{fw}}\colon V_{\mathrm{core}} \to \LL^{n_W}$ sends $F_c$-linearly independent tuples to $\LL$-linearly independent tuples and carries the integral core lattice $S_{\mathrm{cusp}}(\mathrm{Sh}_j,\kappa_j)_{\mathrm{int}}$ onto $M_K$. Combining this surjection onto $M_K$ with~\textup{(ii)} shows that $\Lambda_{\mathrm{type}} = \OL\langle\iota_{\mathrm{fw}}(\Lambda_{\mathrm{type},K})\rangle$; since $\Lambda_{\mathrm{good}}\ne\{0\}$ and $\Lambda_{\mathrm{good}}\subseteq\Lambda_{\mathrm{type}}$, we also have $\Lambda_{\mathrm{type},K}\ne\{0\}$, and $\Lambda_{\mathrm{type},K}$ is finitely generated inside the finitely generated core cusp-form lattice. Moreover, $F_c$ is totally complex, the Petersson norm is invariant under complex conjugation at embeddings, and~\textup{(i)} gives $\norm{\iota_{\mathrm{fw}}(y)}_{R,\sigma}\le e^{C_M\,\err}\norm{y}_{\mathrm{Pet},\sigma|_{F_c}}$ for all $y\in V_{\mathrm{core}}$ and $\sigma\colon\LL\hookrightarrow\C$.
+
+Pick an $F_c$-basis $e_1,\dots,e_d$ inside $\Lambda_{\mathrm{type},K}$ spanning $(\Lambda_{\mathrm{type},K})_{F_c}$. Its $\cO_{F_c}$-index $I_0=[\Lambda_{\mathrm{type},K} : \sum\cO_{F_c} e_i]$ transforms under $\otimes_{\cO_{F_c}}\OL$ to $I_0^{[\LL:F_c]} = [\Lambda_{\mathrm{type}} : \sum\OL \iota_{\mathrm{fw}}(e_i)]$, while at every infinite place $w$ of $\LL$ restricting to $v$ of $F_c$ the Gram determinants satisfy $\log\det G_w(\iota_{\mathrm{fw}}(e)) \le 2d\,C_M\err + \log\det G_v(e)$ (using $0<G_w\le e^{2C_M\err}G_v$). By \cref{res:P3.S1.R16}\textup{(d)} and \cref{res:P3.S1.R02}\textup{(a)},
+\[
+\log\operatorname{ht}(\Lambda_{\mathrm{type}}) \le [\LL:F_c]\log\operatorname{ht}(\Lambda_{\mathrm{type},K}) + 2d\,\abs{S_\infty(\LL)}\,C_M\,\err.
+\]
+Dividing by $-d\abs{S_\infty(\LL)} = -d[\LL:F_c]\abs{S_\infty(F_c)}$ gives
+\[
+\mu_{\mathrm{core}} - 2C_M\,\err = \slope\bigl(\norm{\cdot}_{\mathrm{Pet}},\,\Lambda_{\mathrm{type},K}\bigr) - 2C_M\,\err \le \slope\bigl(\norm{\cdot}_R,\,\Lambda_{\mathrm{type}}\bigr),
+\]
+completing~\textup{(iii)}.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Injectivity and descent of pull-backs of cusp forms along level covers; slopes under coefficient-field extension]\label{res:P9.S9.R10b}\Origin{F}
+Let $(E,H,D_{\mathrm{sh}},l,X_o)$ be a unitary PEL moduli system at lift index $1\le j\le m$ (so $p=k+j-1$, $q=m-j$, $p\ne q$, $r=p+q$), with trivial abelian-summand parameter $A=1$ in the level datum $l$, and let $c, c'$ be coefficient data for $l$ with $F_c\subseteq F_{c'}$. Let $\mathsf{d}$ be a surjective level-cover morphism from $(X_o,c')$ to $(X_{o,2}, c_2)$ of level $l_2$ (\cref{res:P9.S8.R01}), and assume that $(X_o,c,U,\mathrm{dict})$ and $(X_{o,2},c_2,U_2,\mathrm{dict}_2)$ satisfy the uniformisation and dictionary laws of \cref{res:P9.S8.R01}. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \textup{(Complex component isometries and constant cover degree.)} Suppose $c'=c$ (so $e_F\colon F_c\xrightarrow{\sim}F_{c_2}$; the general case $F_c\subseteq F_{c'}$ follows after base-changing $U$ to $c'$ via \LeanRef{GlobalTheory.\allowbreak{}LawsFieldChange.\allowbreak{}laws\_\allowbreak{}fieldChange}). For every good embedding $\sigma_2\colon F_{c_2}\hookrightarrow\C$ with restriction $\sigma = \sigma_2\circ e_F\colon F_c\hookrightarrow\C$, there exist a component projection $\pi\colon\mathrm{Comp}(U_{2,\sigma_2})\to\mathrm{Comp}(U_\sigma)$, elements $\delta_{k_2}\in\GL_r(E)$, a constant integer $N\ge 1$, and complex units $t_{k_2}\in\C$ ($\abs{t_{k_2}}=1$) such that:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item for every $k_2\in\mathrm{Comp}(U_{2,\sigma_2})$, the Hermitian forms at $k_2$ and $\pi(k_2)$ agree, $\delta_{k_2}$ is an isometry of this Hermitian form, and conjugation by $\delta_{k_2}$ injects the arithmetic group $\Gamma_{2,k_2}$ into $\Gamma_{\pi(k_2)}$ with finite index;
+\item for every $k\in\mathrm{Comp}(U_\sigma)$, $\sum_{\pi(k_2)=k}[\Gamma_{k} : \delta_{k_2}\Gamma_{2,k_2}\delta_{k_2}^{-1}] = N$;
+\item for every dominant even weight $(a,n)$, any sections $f$ on $(X_o,c)$ and $g$ on $(X_{o,2},c_2)$ of weight $(a,n)$ such that $g$ is a pull-back of $f$ along $\mathsf{d}$, every $k_2\in\mathrm{Comp}(U_{2,\sigma_2})$, every frame $z$ in the complex domain of $U_{2,\sigma_2}$ at $k_2$, and moved frame $z' = \delta_{k_2}\cdot z$ at $\pi(k_2)$, we have $\mathrm{read}_{U_2,\sigma_2}(g,k_2,z) = t_{k_2}^n\,\mathrm{read}_{U,\sigma}(f,\pi(k_2),z')$.
+\end{enumerate}
+\item \textup{(Pull-back, isometry, integrality, and Galois descent of cusp forms.)} Suppose further that $F_{c_2}/F_c$ is Galois (via $F_c\hookrightarrow F_{c'}\xrightarrow{\sim} F_{c_2}$). Then for every dominant even weight $(a,n)$, there exists an $F_c\to F_{c_2}$-semilinear pull-back map
+\[
+\pi^*\colon S_{\mathrm{cusp}}\bigl(X_o,c,U;(a,n)\bigr) \longrightarrow S_{\mathrm{cusp}}\bigl(X_{o,2},c_2,U_2;(a,n)\bigr)
+\]
+such that:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $\pi^*(f)$ is a pull-back of the base-changed section $f_{F_{c'}}$ along $\mathsf{d}$, and $\pi^*$ carries $F_c$-linearly independent families to $F_{c_2}$-linearly independent families;
+\item $\norm{\pi^*(f)}_{U_2,\sigma_2} = \norm{f}_{U,\sigma_2|_{F_c}}$ for every embedding $\sigma_2\colon F_{c_2}\hookrightarrow\C$ and every $f$;
+\item $\pi^*(f)$ is integral on $X_{o,2}$ if and only if $f$ is integral on $X_o$;
+\item $g\in\operatorname{span}_{F_{c_2}}\bigl(\pi^*(S_{\mathrm{cusp}}(X_o,c,U;(a,n)))\bigr)$ if and only if $g$ is constant on the geometric fibres of $\mathsf{d}$;
+\item for any $F_c$-subspace $C\subseteq S_{\mathrm{cusp}}(X_o,c,U;(a,n))$, any $\vartheta\in\mathfrak D_{\cO_{F_{c_2}}/\Z}$ (the absolute different ideal), and any integral cusp form $g\in S_{\mathrm{cusp}}(X_{o,2},c_2,U_2;(a,n))_{\mathrm{int}}$ belonging to $\operatorname{span}_{F_{c_2}}(\pi^*(C))$, we have
+\[
+\vartheta\cdot g \in \cO_{F_{c_2}}\bigl\langle\,\pi^*\bigl(C\cap S_{\mathrm{cusp}}(X_o,c,U;(a,n))_{\mathrm{int}}\bigr)\,\bigr\rangle.
+\]
+\end{enumerate}
+\item \textup{(Core-cover slope inequality with different-ideal loss.)} Let $Y$ be a good deep cover of $\mathrm{Sh}_j$ (\cref{res:P9.S8.R01}) with coefficient field $F_Y$ over $F_c$, assuming $\mathrm{Sh}_j$ satisfies the core uniformisation and dictionary laws of \cref{res:P9.S8.R01}. Let $(a,n)$ be a dominant even weight such that the cusp-form weights $(a,n)$ satisfy the Gram-frame condition for $\norm{\cdot}_{\mathrm{core}}$ on $\mathrm{Sh}_j$ and for $\norm{\cdot}_Y$ on $Y$. For any subset $S\subseteq S_{\mathrm{cusp}}(\mathrm{Sh}_j,c,U;(a,n))$, write
+\begin{align*}
+\Lambda_{\mathrm{over}}(Y,S) &:= S_{\mathrm{cusp}}(Y;(a,n))_{\mathrm{int}}\\
+&\qquad \cap \operatorname{span}_{F_Y}\bigl\{g : g\text{ is a pull-back of some }f\in S\text{ along }Y\bigr\},\\
+\Lambda_{\mathrm{core}}(S) &:= S_{\mathrm{cusp}}(\mathrm{Sh}_j,c,U;(a,n))_{\mathrm{int}} \cap \operatorname{span}_{F_c}(S).
+\end{align*}
+Here the slope of the zero lattice over a totally complex field $\mathbb K$ is read as $\slope_{\mathbb K}(\{0\}) := -\log 2+\log\abs{d_{\mathbb K}}/[\mathbb K:\Q]$ (the value of the formula of \cref{res:P3.S1.R02} with the height-term set to $0$, as in the formalisation); this matters only when $\operatorname{span}_{F_c}(S)=0$. Then
+\[
+\slope\bigl(\norm{\cdot}_Y,\,\Lambda_{\mathrm{over}}(Y,S)\bigr) - \frac{2\log\abs{d_{F_Y}}}{[F_Y:\Q]} \le \slope\bigl(\norm{\cdot}_{\mathrm{core}},\,\Lambda_{\mathrm{core}}(S)\bigr).
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}levelCover\_\allowbreak{}complexModels\_\allowbreak{}components\_\allowbreak{}isometries\_\allowbreak{}degree, GlobalTheory.\allowbreak{}T.\allowbreak{}levelCover\_\allowbreak{}cuspForm\_\allowbreak{}pullback\_\allowbreak{}injective\_\allowbreak{}descent, GlobalTheory.\allowbreak{}CoreRing.\allowbreak{}slope\_\allowbreak{}sq\_\allowbreak{}latOver\_\allowbreak{}sub\_\allowbreak{}le, GlobalTheory.\allowbreak{}T.\allowbreak{}cuspFormLattice\_\allowbreak{}slope\_\allowbreak{}sq\_\allowbreak{}goodCover\_\allowbreak{}le\_\allowbreak{}core}\par}
+
+\begin{proof}
+\emph{Part~\textup{(a)}.} Fix a good embedding $\sigma_2\colon F_{c_2}\hookrightarrow\C$ with $\sigma=\sigma_2\circ e_F$. Because $p\ne q$ and $A=1$ in $l$, every framed complex lift at $k_2\in\mathrm{Comp}(U_{2,\sigma_2})$ projects via $\mathsf{d}$ to a point of $X_{o,\sigma}$, which lies in some uniformised component $\pi(k_2)\in\mathrm{Comp}(U_\sigma)$; comparing the complex trace pairings of the universal abelian varieties produces an $E$-linear rational isometry $\delta_{k_2}\in\GL_r(E)$ matching the Hermitian forms at $k_2$ and $\pi(k_2)$ and moving frames covariantly. Since conjugation by $\delta_{k_2}$ preserves the moved-frame domains and the level-cover comparison forces the scalar ambiguity on moved frames to be $1$, $\delta_{k_2}\Gamma_{2,k_2}\delta_{k_2}^{-1}\subseteq\Gamma_{\pi(k_2)}$ with finite index. Identifying the geometric fibre over a base framed point with the disjoint union of coset spaces $\bigsqcup_{\pi(k_2)=k}\Gamma_k/\delta_{k_2}\Gamma_{2,k_2}\delta_{k_2}^{-1}$ shows that the index sum equals the cardinality $N\ge 1$ of the geometric level-cover fibre, independent of $k$. Finally, pulling back a rule $f$ along $\mathsf{d}$ and adjusting for the gauge factor between $z$ and $z'=\delta_{k_2}\cdot z$ multiplies $\mathrm{read}_{U,\sigma}$ by $t_{k_2}^n$ for a constant $t_{k_2}\in\C$ of modulus~$1$.
+
+\medskip\noindent\emph{Part~\textup{(b)}.} Base-changing the laws of $(X_o,c)$ to $c'$ routinely preserves cusp forms and their norms (formalized as \LeanRef{GlobalTheory.\allowbreak{}LawsFieldChange.\allowbreak{}laws\_\allowbreak{}fieldChange}). Because $\mathsf{d}$ is a surjective level cover (with geometric sections determined on framed points), every section $f$ on $(X_o,c')$ admits a unique pull-back $\pi^*(f)$ on $(X_{o,2},c_2)$, and $0$ is pulled back only from $0$. Pulling back along $\mathsf{d}$ preserves cuspidality via~Part~\textup{(a)} and preserves integrality at every valuation by local lifting of discrete-valuation-ring points, yielding~(i) and~(iii) as well as linear-independence preservation (since $e_F$ is an isomorphism $F_{c'}\xrightarrow{\sim}F_{c_2}$). The Petersson-norm identity~(ii) follows by integrating the constant-degree fibre sum from Part~\textup{(a)} over fundamental domains: on each component $k$ the sum of $\abs{t_{k_2}}^{2n}=1$ weighted by the coset indices $[\Gamma_k:\delta_{k_2}\Gamma_{2,k_2}\delta_{k_2}^{-1}]$ equals $N$, cancelling the cover degree. For~(iv), every pull-back is constant on geometric fibres, and conversely any cusp form constant on geometric fibres descends to a section on $(X_o,c')$, which lies in the $F_{c_2}$-span of $\pi^*(S_{\mathrm{cusp}}(X_o,c,U;(a,n)))$ by base change.
+
+For~(v), write $g = \sum_{s=1}^{m_0} \beta_s \pi^*(b_s)$ with $b_s\in C$ and $\beta\in F_{c_2}^{m_0}$. Define the $\cO_{F_{c_2}}$-lattice $M\subseteq F_{c_2}^{m_0}$ of tuples $v$ for which $\sum_{s=1}^{m_0} v_s\pi^*(b_s)$ is integral on $X_{o,2}$ (equivalently by~(iii), $\sum_{s=1}^{m_0} e_F^{-1}(v_s)b_s$ is integral on $X_{o,F_{c'}}$). Because $F_{c_2}/F_c$ is Galois and integrality on $X_{o,F_{c'}}$ is $\Gal(F_{c'}/F_c)$-invariant, $M$ is stable under $\Gal(F_{c_2}/F_c)$. Taking any $\delta\in\mathfrak D_{\cO_{F_{c_2}}/\Z}\subseteq\mathfrak D_{\cO_{F_{c_2}}/\cO_{F_c}}$ and forming the traces $\sum_{\gamma\in\Gal(F_{c_2}/F_c)}\gamma(\delta \beta)$ lands in $M\cap F_c^{m_0}$, so trace duality shows $\delta\cdot\beta$ lies in the $\cO_{F_{c_2}}$-span of $M\cap F_c^{m_0}$, whence $\delta\cdot g\in\cO_{F_{c_2}}\langle\pi^*(C\cap S_{\mathrm{cusp}}(X_o,c,U;(a,n))_{\mathrm{int}})\rangle$.
+
+\medskip\noindent\emph{Part~\textup{(c)}.} For a good deep cover $Y$ over $F_Y$ (where $F_Y/F_c$ is Galois), parts~(a) and~(b) give an $F_c\to F_Y$-semilinear injection
+\[
+\pi^*\colon S_{\mathrm{cusp}}(\mathrm{Sh}_j,c,U;(a,n)) \longrightarrow S_{\mathrm{cusp}}(Y;(a,n))
+\]
+preserving linear independence, integrality, and norms:
+\[
+\norm{\pi^*(f)}_{Y,\sigma_2} = \norm{f}_{\mathrm{core},\sigma_2|_{F_c}} \qquad (\sigma_2\colon F_Y\hookrightarrow\C).
+\]
+Moreover, $Y$-pull-backs of cusp forms are uniquely determined on geometric points by verifying the point-wise pull-back equation (formalized as \LeanRef{GlobalTheory.\allowbreak{}CoverPull.\allowbreak{}cusp\_\allowbreak{}pullback\_\allowbreak{}existsUnique}). Consequently, the $F_Y$-span of pull-backs of elements of $S$ equals $\operatorname{span}_{F_Y}(\pi^*(C))$, where $C=\operatorname{span}_{F_c}(S)\cap S_{\mathrm{cusp}}(\mathrm{Sh}_j,c,U;(a,n))$. By~(b)(v), for every $\delta\in\mathfrak D_{\cO_{F_Y}/\Z}$ and every $g\in\Lambda_{\mathrm{over}}(Y,S)$, we have $\delta g \in L':= \cO_{F_Y}\langle\pi^*(\Lambda_{\mathrm{core}}(S))\rangle$.
+
+If $\Lambda_{\mathrm{over}}(Y,S)=\{0\}$, injectivity of $\pi^*$ forces $\Lambda_{\mathrm{core}}(S)=\{0\}$. By the zero-lattice slope convention $\slope_{\mathbb K}(\{0\}) = -\log 2 + \log\abs{d_{\mathbb K}}/[\mathbb K:\Q]$ together with $\log\abs{d_{F_Y}}\ge 0$ and $\log\abs{d_{F_c}}\ge 0$, subtracting $\frac{2\log\abs{d_{F_Y}}}{[F_Y:\Q]}$ reverses the discriminant sign and yields
+\[
+\slope\bigl(\norm{\cdot}_Y,\,\{0\}\bigr) - \frac{2\log\abs{d_{F_Y}}}{[F_Y:\Q]} = -\log 2 - \frac{\log\abs{d_{F_Y}}}{[F_Y:\Q]} \le -\log 2 \le \slope\bigl(\norm{\cdot}_{\mathrm{core}},\,\{0\}\bigr).
+\]
+Otherwise let $d_0 := \rk_{F_c}\Lambda_{\mathrm{core}}(S) = \rk_{F_Y}\Lambda_{\mathrm{over}}(Y,S)\ge 1$, pick an $F_c$-basis $e=(e_1,\dots,e_{d_0})$ inside $\Lambda_{\mathrm{core}}(S)$, and put
+\[
+E_1 := \sum_{i=1}^{d_0}\cO_{F_c}e_i\subseteq\Lambda_{\mathrm{core}}(S), \qquad
+E_2 := \sum_{i=1}^{d_0}\cO_{F_Y}\pi^*(e_i)\subseteq L'\subseteq\Lambda_{\mathrm{over}}(Y,S).
+\]
+Writing $I_1 := [\Lambda_{\mathrm{core}}(S):E_1]$ and $I_2 := [\Lambda_{\mathrm{over}}(Y,S):E_2] = [\Lambda_{\mathrm{over}}(Y,S):L']\cdot[L':E_2]$, the inclusion $\mathfrak D_{\cO_{F_Y}/\Z}\Lambda_{\mathrm{over}}(Y,S)\subseteq L'$ and \cref{res:P3.S1.R04}\textup{(a)} give
+\begin{align*}
+[\Lambda_{\mathrm{over}}(Y,S) : L']
+&\le [\Lambda_{\mathrm{over}}(Y,S) : \mathfrak D_{\cO_{F_Y}/\Z}\Lambda_{\mathrm{over}}(Y,S)]\\
+&= \mathrm{N}(\mathfrak D_{\cO_{F_Y}/\Z})^{d_0} = \abs{d_{F_Y}}^{d_0},
+\end{align*}
+while flatness of $\cO_{F_Y}$ over $\cO_{F_c}$ identifies $L'/E_2 \cong \cO_{F_Y}\otimes_{\cO_{F_c}}(\Lambda_{\mathrm{core}}(S)/E_1)$ so that $[L' : E_2] = I_1^{[F_Y:F_c]}$, and hence $\log I_2 \le [F_Y:F_c]\log I_1 + d_0\log\abs{d_{F_Y}}$. By norm preservation $\norm{\pi^*(y)}_{Y,\sigma_2}=\norm{y}_{\mathrm{core},\sigma_2|_{F_c}}$ and conjugation invariance of $\norm{\cdot}_{\mathrm{core}}$, the Gram determinants of $(\pi^*(e_i))$ at every infinite place $w$ of $F_Y$ equal those of $(e_i)$ at $w|_{F_c}$, so
+\[
+\sum_{w\in S_\infty(F_Y)}\log\det G_{Y,w}\bigl(\pi^*(e)\bigr) = [F_Y:F_c]\sum_{v\in S_\infty(F_c)}\log\det G_{\mathrm{core},v}(e).
+\]
+Applying \cref{res:P3.S1.R16}\textup{(d)} gives
+\[
+\log\operatorname{ht}\bigl(\Lambda_{\mathrm{over}}(Y,S)\bigr) \ge [F_Y:F_c]\log\operatorname{ht}\bigl(\Lambda_{\mathrm{core}}(S)\bigr) - d_0\log\abs{d_{F_Y}}.
+\]
+Dividing both sides by $-d_0\abs{S_\infty(F_Y)} = -\frac{1}{2}d_0[F_Y:\Q] = -d_0[F_Y:F_c]\abs{S_\infty(F_c)}$ via \cref{res:P3.S1.R02}\textup{(a)} yields
+\[
+\slope\bigl(\norm{\cdot}_Y,\,\Lambda_{\mathrm{over}}(Y,S)\bigr) - \frac{2\log\abs{d_{F_Y}}}{[F_Y:\Q]} \le \slope\bigl(\norm{\cdot}_{\mathrm{core}},\,\Lambda_{\mathrm{core}}(S)\bigr),
+\]
+completing the proof.
+\end{proof}

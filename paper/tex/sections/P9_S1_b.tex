@@ -1,0 +1,562 @@
+% P9_S1_b.tex -- Part IX, Section 1 (chunk 2 of 3): units P9.S1.R11, R15, R16, R17, R18, R19 (with L1--L3), R20, R21, in file order. Body only.
+\begingroup\setlength{\emergencystretch}{3em}%
+
+% ------------------------------------------------------------------ R11
+\begin{theorem}[Poincar\'e--Lelong formula]\label{res:P9.S1.R11}\Origin{F}
+Let $K$ be a finite non-empty set, let $\iota_\kappa$ ($\kappa\in K$) be finite non-empty sets, and let $X=V(\fp)\subseteq\prod_{\kappa\in K}\mathbb P^{\abs{\iota_\kappa}-1}_\Z$ be an arithmetic variety of dimension $D+2$ with $D\ge0$ \textup{(\cref{res:P9.S1.R01})}. Let $\bar L_1,\dots,\bar L_D,\bar A$ be smooth Hermitian line bundles on $\prod_{\kappa\in K}\mathbb P^{\abs{\iota_\kappa}-1}$ \textup{(\cref{res:P9.S1.R02})}, let $\bar B=(0,h_B)$ be a smooth Hermitian line bundle of multidegree $0\in\Z^K$, and let $s\in\Z[\mathsf x_{\kappa,i}]\setminus\fp$ be a multihomogeneous form of multidegree $\mathsf a(\bar A)\in\N^K$. Put $c_1(\bar L)=\bigwedge_{i=1}^D c_1(\bar L_i)$. Then
+\begin{multline*}
+\int_{X(\C)}\log\norm{s}_{\bar A}\,dd^c\log h_B\wedge c_1(\bar L)\\
+=\sum_{\substack{W\in\operatorname{div}_X(s)\\ W\text{ horizontal}}}\mathsf m_W(s)\int_{W(\C)}\log h_B\,c_1(\bar L)
+-\int_{X(\C)}\log h_B\,c_1(\bar A)\wedge c_1(\bar L),
+\end{multline*}
+where the sum runs over the horizontal components $W$ of $\operatorname{div}_X(s)$ with multiplicities $\mathsf m_W(s)$ \textup{(\cref{res:P9.S1.R03})} and all integrals are defined as in \cref{res:P9.S1.R04} \textup{(}the integrands with $\log\norm{s}_{\bar A}$ being defined outside the measure-zero locus where $s=0$\textup{)}. In particular, the same identity holds if $\bar L_1,\dots,\bar L_D,\bar A,\bar B$ are additionally assumed conjugation-invariant.
+\end{theorem}
+{\raggedright\sloppy\Lean{PositivityTheory.\allowbreak{}Tls2.\allowbreak{}Pl.\allowbreak{}poincareLelong\_\allowbreak{}of\_\allowbreak{}leaves, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}Geo.\allowbreak{}ArithmeticPoincareLelongFormula, PositivityTheory.\allowbreak{}Tls2.\allowbreak{}Pl.\allowbreak{}poincareLelong\_\allowbreak{}of, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Hypotheses\textsubscript{2}.\allowbreak{}PoincareLelongInv, PositivityTheory.\allowbreak{}Tls2.\allowbreak{}Pl.\allowbreak{}poincareLelong}\par}
+
+\begin{proof}
+We follow the resolution-free proof in the formalization, deducing the identity directly from \cref{res:P9.S1.R07,res:P9.S1.R08,res:P9.S1.R09,res:P9.S1.R10} (for the conjugation-invariant classical counterpart via resolution of singularities, see \cref{res:A.9.4}~(a)).
+
+For $\tau>0$, define the regularised smooth Hermitian line bundle $\bar R_\tau(\bar A,s)=(0,h_{\bar R_\tau(\bar A,s)})$ of multidegree $0$ on $\prod_\kappa\mathbb P^{\abs{\iota_\kappa}-1}$ by
+\[
+\log h_{\bar R_\tau(\bar A,s)}(z):=\frac12\log\bigl(\norm{s(z)}_{\bar A}^2+\tau\bigr),
+\]
+where $\norm{s(z)}_{\bar A}=\abs{s(z)}/h_A(z)$ on $U_{\mathrm{cone}}$. Since $\log\bigl(\norm{s}_{\bar A}^2+\tau\bigr)$ is smooth and $(\C^\times)^K$-invariant on $U_{\mathrm{cone}}$, $\bar R_\tau(\bar A,s)$ is a smooth Hermitian line bundle of multidegree $0$. By Stokes's theorem on $X(\C)$ (\cref{res:P9.S1.R09}~(b)), we have for every $\tau>0$
+\begin{equation}\label{eq:P9S1R11-stokes}
+\int_{X(\C)}\log h_{\bar R_\tau(\bar A,s)}\,dd^c\log h_B\wedge c_1(\bar L)
+=\int_{X(\C)}\log h_B\,dd^c\log h_{\bar R_\tau(\bar A,s)}\wedge c_1(\bar L).
+\end{equation}
+
+We pass to the limit $\tau\downarrow0$ on both sides. On the left-hand side of~\eqref{eq:P9S1R11-stokes}, off the cone zero set $\{z\in X(\C)^{\mathrm{cone}}:s(z)=0\}$ (whose projection to $\C^{D+1}$ under any good linear projection has measure zero), $\frac12\log(\norm{s}_{\bar A}^2+\tau)\to\log\norm{s}_{\bar A}$ pointwise as $\tau\downarrow0$. For $0<\tau\le1$, whenever $s(z)\ne0$ we have
+\[
+\abs*{\frac12\log\bigl(\norm{s(z)}_{\bar A}^2+\tau\bigr)}
+\le\abs{\log\norm{s(z)}_{\bar A}}+\abs*{\frac12\log\bigl(\norm{s(z)}_{\bar A}^2+1\bigr)},
+\]
+since $\norm{s}_{\bar A}^2<\norm{s}_{\bar A}^2+\tau\le\norm{s}_{\bar A}^2+1$. By \cref{res:P9.S1.R07} applied to $(\bar A,s)$ and to $(\bar R_1(\bar A,s),1)$ (noting $\log h_{\bar R_1(\bar A,s)}=-\log\norm{1}_{\bar R_1(\bar A,s)}$ and the fibre sum of absolute values is measurable, formalized as \LeanRef{PositivityTheory.\allowbreak{}Tls2.\allowbreak{}Pl.\allowbreak{}ptsAbsMeasurable}), the dominating function is integrable on $\C^{D+1}$ against the Monge--Amp\`ere densities of $\bar B,\bar L_1,\dots,\bar L_D$. Dominated convergence therefore gives
+\[
+\lim_{\tau\downarrow0}\int_{X(\C)}\log h_{\bar R_\tau(\bar A,s)}\,dd^c\log h_B\wedge c_1(\bar L)
+=\int_{X(\C)}\log\norm{s}_{\bar A}\,dd^c\log h_B\wedge c_1(\bar L).
+\]
+
+On the right-hand side of~\eqref{eq:P9S1R11-stokes}, $\log h_{\bar R_\tau(\bar A,s)}(z)+\log h_A(z)=\frac12\log\bigl(\abs{s(z)}^2+\tau h_A(z)^2\bigr)$ on $U_{\mathrm{cone}}$ (verified algebraically as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Targets.\allowbreak{}log\_\allowbreak{}regLine\_\allowbreak{}tensor}). By additivity of the Monge--Amp\`ere integral in the first potential (\cref{res:P9.S1.R08}~(d), applied via \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}ptsIntegral\_\allowbreak{}add\_\allowbreak{}first\_\allowbreak{}log}),
+\begin{multline*}
+\int_{X(\C)}\log h_B\,dd^c\log h_{\bar R_\tau(\bar A,s)}\wedge c_1(\bar L)\\
+=\int_{X(\C)}\log h_B\,dd^c\Bigl(\frac12\log\bigl(\abs{s}^2+\tau h_A^2\bigr)\Bigr)\wedge c_1(\bar L)
+-\int_{X(\C)}\log h_B\,c_1(\bar A)\wedge c_1(\bar L).
+\end{multline*}
+Let $(\rho_i)_i$ and $\delta>0$ be a smooth $(\C^\times)^K$-invariant partition of unity subordinate to the Segre affine cover (\cref{res:P9.S1.R08}~(b)), so $\rho_i(z)=0$ whenever $\abs{\operatorname{segre}(z)_i}<\delta\norm{\operatorname{segre}(z)}_2$. Then $\log h_B=\sum_i\rho_i\log h_B$, and by linearity of the integrals in the integrand (\cref{res:P9.S1.R08}~(d)), writing $g_i:=\chi_i\cdot(\rho_i\log h_B)\circ\lambda_i$ on the $i$-th affine Segre chart $\{\operatorname{segre}(z)_i=1\}$ (where $\lambda_i$ is the chart lift and $\chi_i$ is a smooth compactly supported bump equal to $1$ on $\{\norm{w}_2\le\delta^{-1}+1\}$, hence equal to $1$ near the support of $(\rho_i\log h_B)\circ\lambda_i$ by \cref{res:P9.S1.R08}~(c)), it suffices to show that for each chart index~$i$,
+\begin{multline*}
+\lim_{\tau\downarrow0}\int_{X(\C)}(\rho_i\log h_B)\,dd^c\Bigl(\frac12\log\bigl(\abs{s}^2+\tau h_A^2\bigr)\Bigr)\wedge c_1(\bar L)\\
+=\sum_{\substack{W\in\operatorname{div}_X(s)\\ W\text{ hor.}}}\mathsf m_W(s)\int_{W(\C)}(\rho_i\log h_B)\,c_1(\bar L).
+\end{multline*}
+By the Segre-chart integral formula (\cref{res:P9.S1.R08}~(c)) on the prime components $J_\alpha$ of the chart ideal of $\fp$, the left-hand side is $\sum_\alpha\int_{V(J_\alpha)}g_i\,dd^c\bigl(\frac12\log(\abs{s_{\mathrm{ch}}}^2+\tau(h_A\circ\lambda_i)^2)\bigr)\wedge c_1(\bar L\circ\lambda_i)$ (where $s_{\mathrm{ch}}$ is the chart restriction of $s$). By the polynomial Lelong limit (\cref{res:P9.S1.R10}~(b)) applied to $g_i$ on each $V(J_\alpha)$, and passing from the affine chart ideals and local algebraic lengths back to the horizontal components $W\in\operatorname{div}_X(s)$ via the bijection of minimal primes and preservation of localisation lengths under surjective quotient maps (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Targets.\allowbreak{}LocalMultComap.\allowbreak{}proof}), this sum converges as $\tau\downarrow0$ to the right-hand side. Comparing the two limits of~\eqref{eq:P9S1R11-stokes} yields the formula, and the conjugation-invariant case follows immediately.
+\end{proof}
+
+% ------------------------------------------------------------------ R15
+\begin{lemma}[Avoidance and components]\label{res:P9.S1.R15}\Origin{F}
+Let $K$ be a finite non-empty set and let $\iota_\kappa$ ($\kappa\in K$) be finite non-empty coordinate index sets.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \textup{(Prime avoidance)} Let $\mathcal R$ be a commutative ring and let $\mathcal S$ be a finite set of multiprojective prime ideals in $\mathcal R[\mathsf x_{\kappa,i}]$ \textup{(\cref{res:P9.S1.R01})}. Then there exists $\alpha_0\in\N^K$ such that for every $\alpha\in\N^K$ with $\alpha_\kappa\ge\alpha_{0,\kappa}$ for all $\kappa\in K$, there exists a multihomogeneous form $s\in\mathcal R[\mathsf x_{\kappa,i}]$ of multidegree $\alpha$ with $s\notin W$ for all $W\in\mathcal S$.
+\item \textup{(Components of a divisor)} Let $X=V(\fp)\subseteq\prod_{\kappa\in K}\mathbb P^{\abs{\iota_\kappa}-1}_\Z$ be an arithmetic variety of dimension $D+1$ ($D\ge0$), let $\bar A$ be a Hermitian line bundle, and let $s\in\Z[\mathsf x_{\kappa,i}]\setminus\fp$ be multihomogeneous of multidegree $\mathsf a(\bar A)\in\N^K$. For every $W\in\operatorname{div}_X(s)$ \textup{(}a relevant minimal prime of $\fp+(s)$, \cref{res:P9.S1.R03}\textup{)}:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $W$ is a multiprojective prime with $\dim(\Z[\mathsf x]/W)=D+\abs{K}$;
+\item if $W$ is horizontal \textup{(}$W\cap\Z=(0)$\textup{)}, then $W$ defines an arithmetic variety of dimension $D$;
+\item if $W$ is vertical \textup{(}$W\cap\Z\ne(0)$\textup{)}, then $p=\operatorname{char}(W)$ is prime, $p\in W$, and the image $\overline W$ of $W$ in $\F_p[\mathsf x_{\kappa,i}]$ is a multiprojective prime over $\F_p$ with $\dim(\F_p[\mathsf x]/\overline W)=D+\abs{K}$ \textup{(}a projective variety of dimension $D$ over $\F_p$\textup{)}.
+\end{enumerate}
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}AvoidRing.\allowbreak{}exists\_\allowbreak{}form\_\allowbreak{}avoid, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}AI.\allowbreak{}I2.\allowbreak{}AvoidStatement, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}Geo.\allowbreak{}DivSuppArithStatement, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}AI.\allowbreak{}I2.\allowbreak{}FibreCompStatement}\par}
+
+\begin{proof}
+\textup{(a)} If $\mathcal S=\emptyset$, then we may take $\alpha_0=0\in\N^K$ and $s=0$ (which is multihomogeneous of any multidegree $\alpha\in\N^K$ and vacuously avoids $\mathcal S$). Assume henceforth that $\mathcal S\ne\emptyset$, and let $\mathcal T\subseteq\mathcal S$ be the subset of elements of $\mathcal S$ that are maximal under inclusion; every $W\in\mathcal S$ is contained in some $W'\in\mathcal T$, so it suffices to avoid all $W\in\mathcal T$. For each ordered pair of distinct primes $W,W'\in\mathcal T$, maximality gives $W'\not\subseteq W$; since $W'$ is generated by multihomogeneous forms, there is a multihomogeneous $g_{W,W'}\in W'\setminus W$, say of multidegree $\delta_{W,W'}\in\N^K$. Put
+\[
+c_W:=\prod_{W'\in\mathcal T\setminus\{W\}} g_{W,W'},
+\qquad
+\delta_W:=\sum_{W'\in\mathcal T\setminus\{W\}}\delta_{W,W'}\in\N^K
+\]
+(with $c_W=1$ and $\delta_W=0$ if $\#\mathcal T=1$). Then $c_W$ is multihomogeneous of multidegree $\delta_W$. Because $W$ is prime and $g_{W,W'}\notin W$ for each $W'\ne W$, we have $c_W\notin W$; on the other hand, $c_W\in W''$ for every $W''\in\mathcal T\setminus\{W\}$ since $g_{W,W''}\in W''$.
+
+Set $\alpha_0:=\sum_{W\in\mathcal T}\delta_W\in\N^K$, and let $\alpha\in\N^K$ satisfy $\alpha_\kappa\ge\alpha_{0,\kappa}$ for all $\kappa\in K$. Each $W\in\mathcal T$ is relevant, so for each $\kappa\in K$ there is an index $i_W(\kappa)\in\iota_\kappa$ with $\mathsf x_{\kappa,i_W(\kappa)}\notin W$. Define the monomial
+\[
+\mathsf m_W:=\prod_{\kappa\in K} \mathsf x_{\kappa,i_W(\kappa)}^{\,\alpha_\kappa-\delta_{W,\kappa}},
+\]
+which is multihomogeneous of multidegree $\alpha-\delta_W$ (as $\alpha_\kappa\ge\alpha_{0,\kappa}\ge\delta_{W,\kappa}$) and satisfies $\mathsf m_W\notin W$ by primality of $W$. Then $s:=\sum_{W\in\mathcal T}c_W\mathsf m_W$ is multihomogeneous of multidegree $\alpha$. For any $W_0\in\mathcal T$, every summand $c_W\mathsf m_W$ with $W\ne W_0$ lies in $W_0$, whereas $c_{W_0}\mathsf m_{W_0}\notin W_0$ because $W_0$ is prime. Hence $s\notin W_0$ for all $W_0\in\mathcal T$, and therefore $s\notin W$ for all $W\in\mathcal S$.
+
+\textup{(b)} By definition of $\operatorname{div}_X(s)$, $W$ is prime, relevant, and minimal over $\fp+(s)$. In each block $\kappa\in K$, $\Z[\mathsf x_{\kappa,i}]$ is $\N$-graded by degree in block $\kappa$, both $\fp$ and $(s)$ are homogeneous for this grading, and the homogeneous core of a prime ideal minimal over a homogeneous ideal coincides with the ideal itself (formalized as \LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}Geo.\allowbreak{}isMultiHomogIdeal\_\allowbreak{}of\_\allowbreak{}mem\_\allowbreak{}minimalPrimes}); hence $W$ is multihomogeneous, so $W$ is a multiprojective prime.
+
+For the Krull dimension, in $\Z[\mathsf x]/\fp$ the image $\overline W=W/\fp$ is minimal over the principal ideal generated by $\bar s\ne0$; since $\Z[\mathsf x]/\fp$ is an integral domain and $0\ne\bar s\in\overline W$, we have $\overline W\ne(0)$ and thus $\operatorname{ht}(\overline W)\ge1$, while Krull's principal ideal theorem gives $\operatorname{ht}(\overline W)\le1$, so $\operatorname{ht}(\overline W)=1$. By the dimension formula for quotients of polynomial rings over $\Z$ (formalized as \LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}Geo.\allowbreak{}mvPolynomialInt\_\allowbreak{}dimFormula}),
+\[
+\dim(\Z[\mathsf x]/W)+1=\dim(\Z[\mathsf x]/W)+\operatorname{ht}(\overline W)=\dim(\Z[\mathsf x]/\fp)=D+1+\abs{K},
+\]
+so $\dim(\Z[\mathsf x]/W)=D+\abs{K}$. This proves~\textup{(i)}.
+
+If $W$ is horizontal, then $W\cap\Z=(0)$ and $K\ne\emptyset$, so~\textup{(i)} directly gives that $W$ defines an arithmetic variety of dimension $D$, proving~\textup{(ii)}. Suppose finally that $W$ is vertical, so $W\cap\Z\ne(0)$. Since $W\cap\Z$ is a non-zero prime ideal of $\Z$, its non-negative generator $p=\operatorname{char}(W)$ is a prime number and $p\in W$. Under the surjective reduction map $\pi_p\colon\Z[\mathsf x]\twoheadrightarrow\F_p[\mathsf x]$, $\ker(\pi_p)=(p)\subseteq W$, so $\pi_p^{-1}(\pi_p(W))=W$. Thus $\overline W=\pi_p(W)$ is prime, multihomogeneous, and relevant (as $\mathsf x_{\kappa,i}\notin W\implies\pi_p(\mathsf x_{\kappa,i})\notin\overline W$), and $\Z[\mathsf x]/W\cong\F_p[\mathsf x]/\overline W$ yields $\dim(\F_p[\mathsf x]/\overline W)=D+\abs{K}$.
+\end{proof}
+
+% ------------------------------------------------------------------ R16
+\begin{theorem}[Intersection numbers over a field and vertical degrees]\label{res:P9.S1.R16}\Origin{C}
+Let $F$ be a field, $K$ a finite non-empty set, and $\iota_\kappa$ ($\kappa\in K$) finite non-empty coordinate index sets. For each $D\ge0$, call a multiprojective prime $V\subseteq F[\mathsf x_{\kappa,i}]$ with $\dim(F[\mathsf x]/V)=D+\abs{K}$ a \emph{$D$-dimensional multiprojective variety over $F$}.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \textup{(Existence, uniqueness, and symmetry over $F$)} There exists a unique family $I_F$ assigning an integer $I_F(V;\mathsf a_1,\dots,\mathsf a_D)\in\Z$ to every $D\ge0$, every $D$-dimensional multiprojective variety $V$ over $F$, and every tuple $\mathsf a_1,\dots,\mathsf a_D\in\Z^K$ such that:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item if $D=0$ and $(i_\kappa)_{\kappa\in K}\in\prod_\kappa\iota_\kappa$ satisfies $\mathsf x_{\kappa,i_\kappa}\notin V$ for all $\kappa\in K$, then
+\[
+I_F(V;\emptyset)=\dim_F\bigl(F[\mathsf x]/(V+(\mathsf x_{\kappa,i_\kappa}-1)_{\kappa\in K})\bigr);
+\]
+\item if $D\ge1$ and $g_1,g_2\in F[\mathsf x]\setminus V$ are multihomogeneous of multidegrees $\alpha,\beta\in\N^K$ with $\alpha-\beta=\mathsf a_D$, then
+\begin{multline*}
+I_F(V;\mathsf a_1,\dots,\mathsf a_D)
+=\sum_{W\in\operatorname{div}_V(g_1)}\mathsf m_W(g_1)\,I_F(W;\mathsf a_1,\dots,\mathsf a_{D-1})\\
+-\sum_{W\in\operatorname{div}_V(g_2)}\mathsf m_W(g_2)\,I_F(W;\mathsf a_1,\dots,\mathsf a_{D-1}).
+\end{multline*}
+\end{enumerate}
+Moreover, $I_F(V;\mathsf a_1,\dots,\mathsf a_D)$ is symmetric under permutations of $(\mathsf a_1,\dots,\mathsf a_D)$, is multi-additive in each $\mathsf a_i\in\Z^K$, and equals the Snapper intersection number $(L_{\mathsf a_1}\cdots L_{\mathsf a_D}\cdot V)$ defined via mixed differences of the Hilbert polynomial of $V$. For $F=\Q$ and an arithmetic variety $X=V(\fp)$ of dimension $D+1$, the generic algebraic degree of $\mathsf a\in\Z^K$ on $X_\Q$ is $I_\Q(\fp\cdot\Q[\mathsf x];\mathsf a,\dots,\mathsf a)$.
+\item \textup{(Vertical degrees and the cutting formula)} Let $V\subseteq\Z[\mathsf x_{\kappa,i}]$ be a multiprojective prime of prime characteristic $p=\operatorname{char}(V)$ with $\dim(\Z[\mathsf x]/V)=D+\abs{K}$ ($D\ge0$), and let $\overline V\subseteq\F_p[\mathsf x_{\kappa,i}]$ be its image modulo $p$. Then for all $\mathsf a_1,\dots,\mathsf a_D\in\Z^K$, the vertical degree $\deg_{\mathsf a_1,\dots,\mathsf a_D}(V)$ of \cref{res:P9.S1.R03} equals $I_{\F_p}(\overline V;\mathsf a_1,\dots,\mathsf a_D)$; in particular, $\deg_{\mathsf a_1,\dots,\mathsf a_D}(V)$ is independent of the chosen coordinates in \cref{res:P9.S1.R03} and symmetric in $(\mathsf a_1,\dots,\mathsf a_D)$. Furthermore, if $D=D_0+1\ge1$ and $s\in\Z[\mathsf x_{\kappa,i}]\setminus V$ is multihomogeneous of multidegree $\beta\in\N^K$, then
+\[
+\deg_{\mathsf a_1,\dots,\mathsf a_{D_0},\beta}(V)
+=\sum_{U\in\operatorname{div}_V(s)}\mathsf m_U(s)\,\deg_{\mathsf a_1,\dots,\mathsf a_{D_0}}(U).
+\]
+\end{enumerate}
+\end{theorem}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Targets.\allowbreak{}ExistsUnique.\allowbreak{}full, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}Geo.\allowbreak{}geoNum, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Targets.\allowbreak{}existsUniqueAll, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Targets.\allowbreak{}SymmStatement.\allowbreak{}of\_\allowbreak{}type, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}geoNumStatement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}GeoNumCut.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}NumbersDVR.\allowbreak{}intNum, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}genDeg}\par}
+
+\begin{proof}
+Part~\textup{(a)} is the classical Snapper--Kleiman intersection theory for line bundles on projective varieties over a field (\cref{res:A.9.2}~(e); Snapper 1959--60, Kleiman 1966, Ch.~I \S1), compared with Fulton's Chern classes by \cref{res:A.9.24}~\textup{(b)}. Specifically, on the multiprojective variety $\operatorname{Proj}_{\mathrm{multi}}(F[\mathsf x]/V)\subseteq\prod_\kappa\mathbb P^{\abs{\iota_\kappa}-1}_F$, the Snapper mixed difference of the Euler-characteristic polynomial $\chi(\cO_V(\mathsf c))$ defines a symmetric multi-additive integer-valued intersection number $(L_{\mathsf a_1}\cdots L_{\mathsf a_D}\cdot V)$, which computes the degree of a zero-cycle in $D=0$ (matching~\textup{(i)} on any affine chart $\mathsf x_{\kappa,i_\kappa}=1$) and satisfies the rational-section recursion~\textup{(ii)} for $L_{\mathsf a_D}=\cO_V(\alpha-\beta)$, being the degree of $c_1(L_{\mathsf a_1})\cdots c_1(L_{\mathsf a_D})\cap[V]$ (\cref{res:A.9.24}~\textup{(b)}). Any family satisfying~\textup{(i)} and~\textup{(ii)} is uniquely determined by induction on $D$: in $D=0$ by~\textup{(i)} (which in particular implies that the right-hand side of~\textup{(i)} is independent of the choice of chart $(i_\kappa)_{\kappa\in K}$), and in $D\ge1$ by choosing a chart $(i_\kappa)$ with $\mathsf x_{\kappa,i_\kappa}\notin V$ and writing $\mathsf a_D=\alpha-\beta$ with $\alpha,\beta\in\N^K$ via monomials $\prod_\kappa \mathsf x_{\kappa,i_\kappa}^{\alpha_\kappa}$, $\prod_\kappa \mathsf x_{\kappa,i_\kappa}^{\beta_\kappa}\notin V$.
+
+For~\textup{(b)}, since $p\in V$ and $\Z[\mathsf x]/V\cong\F_p[\mathsf x]/\overline V$, the base case $D=0$ of $\deg_\emptyset(V)$ in \cref{res:P9.S1.R03} is the $\Z$-length of $\F_p[\mathsf x]/(\overline V+(\mathsf x_{\kappa,i_\kappa}-1))$, which equals $\dim_{\F_p}\bigl(\F_p[\mathsf x]/(\overline V+(\mathsf x_{\kappa,i_\kappa}-1))\bigr)=I_{\F_p}(\overline V;\emptyset)$, and the recursive step of \cref{res:P9.S1.R03} cuts by the chosen coordinates $\mathsf x_{\kappa,i_\kappa}\notin V$ (rational sections of multidegree $e_\kappa$ over $\F_p$) with weight $\mathsf a_{D,\kappa}$ and preserves localisation lengths modulo $p$, so induction on $D$ and uniqueness of $I_{\F_p}$ give $\deg_{\mathsf a_1,\dots,\mathsf a_D}(V)=I_{\F_p}(\overline V;\mathsf a_1,\dots,\mathsf a_D)$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}geoNumStatement}). The cutting formula for $s\notin V$ of multidegree $\beta\in\N^K$ then follows immediately by applying~\textup{(a)(ii)} over $\F_p$ to the reduction $\bar s/1$ of $s$ modulo $p$ and lifting the components $U\in\operatorname{div}_V(s)$ back to $\Z[\mathsf x]$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}GeoNumCut.\allowbreak{}full}).
+\end{proof}
+
+% ------------------------------------------------------------------ R17
+\begin{proposition}[Commutativity of proper intersections of two divisors]\label{res:P9.S1.R17}\Origin{F}
+Let $X=V(\fp)\subseteq\prod_{\kappa\in K}\mathbb P^{\abs{\iota_\kappa}-1}_\Z$ be an arithmetic variety of dimension $D\ge1$, and let $s,s'\in\Z[\mathsf x_{\kappa,i}]\setminus\fp$ be multihomogeneous forms of multidegrees $\alpha,\alpha'\in\N^K$ whose divisors on $X$ share no component, i.e.\ $\operatorname{divSupp}(\fp,s)\cap\operatorname{divSupp}(\fp,s')=\emptyset$. Then as cycles on $\prod_{\kappa\in K}\mathbb P^{\abs{\iota_\kappa}-1}_\Z$,
+\[
+\sum_{W\in\operatorname{div}_X(s)}\mathsf m_W(s)\,\operatorname{div}_W(s')
+=\sum_{W'\in\operatorname{div}_X(s')}\mathsf m_{W'}(s')\,\operatorname{div}_{W'}(s).
+\]
+\end{proposition}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}SwapCycles.\allowbreak{}full, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}SwapCycles.\allowbreak{}Statement}\par}
+
+\begin{proof}
+We first treat the case $D=1$. If $D=1$, then by \cref{res:P9.S1.R15}~(b)(i) every $W\in\operatorname{div}_X(s)$ has $\dim(\Z[\mathsf x]/W)=\abs{K}$. For any $W\in\operatorname{div}_X(s)$, we have $s'\notin W$ (by the height-$1$ argument below), and if $U\in\operatorname{div}_W(s')$ existed, then $U$ would be a relevant multihomogeneous prime ideal with $\dim(\Z[\mathsf x]/U)=\abs{K}-1$ by the dimension formula, contradicting the lower bound $\dim(\Z[\mathsf x]/U)\ge\abs{K}$ for any relevant multihomogeneous prime ideal (formalized as \LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}ArakelovGeometry.\allowbreak{}card\_\allowbreak{}le\_\allowbreak{}dim}). Hence $\operatorname{div}_W(s')=0$ for every $W\in\operatorname{div}_X(s)$, and symmetrically $\operatorname{div}_{W'}(s)=0$ for every $W'\in\operatorname{div}_X(s')$, so both sides vanish.
+
+Assume now that $D=D_0+2\ge2$.
+
+\emph{Step 1: avoidance on components and common minimal primes.} Let $W\in\operatorname{div}_X(s)$. We claim that $s'\notin W$. Indeed, if $s'\in W$, then $\fp+(s')\subseteq W$; if $Q$ were a prime ideal with $\fp+(s')\subseteq Q\subsetneq W$, then $\fp\subsetneq Q\subsetneq W$ (since $s'\notin\fp$), so in the integral domain $\Z[\mathsf x]/\fp$ the prime $W/\fp$ would have height $\ge2$, contradicting $\operatorname{ht}(W/\fp)\le1$ for a minimal prime over the principal ideal $(\bar s)$. Thus $W$ would be minimal over $\fp+(s')$ and hence $W\in\operatorname{div}_X(s')$, contradicting $\operatorname{divSupp}(\fp,s)\cap\operatorname{divSupp}(\fp,s')=\emptyset$. Symmetrically, $s\notin W'$ for every $W'\in\operatorname{div}_X(s')$.
+
+Next, for any $W\in\operatorname{div}_X(s)$ and $U\in\operatorname{div}_W(s')$, the dimension formula (\cref{res:P9.S1.R15}~(b)) gives $\dim(\Z[\mathsf x]/W)=D_0+1+\abs{K}$ and $\dim(\Z[\mathsf x]/U)=D_0+\abs{K}$. We claim that $U$ is a minimal prime of $\fp+(s,s')$. Certainly $U$ is prime and contains $\fp+(s,s')$; if $Q$ is prime with $\fp+(s,s')\subseteq Q\subsetneq U$, then $Q$ contains some minimal prime $W_1$ of $\fp+(s)$ (which is relevant since $W_1\subseteq U$ and $U$ is relevant), and $W_1+(s')\subseteq Q$ contains some minimal prime $Q_1$ of $W_1+(s')$ (relevant since $Q_1\subseteq U$). Applying \cref{res:P9.S1.R15}~(b) twice gives $\dim(\Z[\mathsf x]/Q_1)=D_0+\abs{K}=\dim(\Z[\mathsf x]/U)$ while $Q_1\subseteq Q\subsetneq U$; however, a strict inclusion of prime ideals $Q_1\subsetneq U$ in a finite-dimensional quotient forces $\dim(\Z[\mathsf x]/Q_1)\ge1+\dim(\Z[\mathsf x]/U)$ by prepending $Q_1/Q_1$ to any prime chain in $\Z[\mathsf x]/U$, a contradiction. Therefore $U$ is a relevant minimal prime of $\fp+(s,s')$. By symmetry, every $U$ appearing on the right-hand side is also a relevant minimal prime of $\fp+(s,s')$. Hence the coefficient of any prime $U$ that is not a relevant minimal prime of $\fp+(s,s')$ is $0$ on both sides.
+
+\emph{Step 2: reduction to a $2$-dimensional local ring.} Fix a relevant minimal prime $U$ of $\fp+(s,s')$, and set $\mathcal O_U:=(\Z[\mathsf x]/\fp)_{U/\fp}$. Since $U/\fp$ is minimal over $(\bar s,\bar s')$, Krull's height theorem and the chain argument of Step~1 show that $\mathcal O_U$ is a Noetherian local domain of Krull dimension~$2$ in which the images $\tilde s,\tilde s'\in\mathcal O_U$ of $s,s'$ are non-zero elements of the maximal ideal and generate an ideal primary to the maximal ideal, so $\len_{\mathcal O_U}(\mathcal O_U/(\tilde s,\tilde s'))<\infty$. Moreover, primes $W\in\operatorname{div}_X(s)$ with $W\subseteq U$ correspond bijectively to height-$1$ primes $\mathfrak Q\in\operatorname{Spec}(\mathcal O_U)$ containing $\tilde s$ (via $\mathfrak Q=(W/\fp)\mathcal O_U$; relevance of $W$ is automatic from $W\subseteq U$), and for each such $W$,
+\begin{align*}
+\mathsf m_W(s)&=\len_{(\mathcal O_U)_{\mathfrak Q}}\bigl((\mathcal O_U)_{\mathfrak Q}/\tilde s(\mathcal O_U)_{\mathfrak Q}\bigr),\\
+\mathsf m_U(W,s')&=\len_{\mathcal O_U/\mathfrak Q}\bigl((\mathcal O_U/\mathfrak Q)/\tilde s'(\mathcal O_U/\mathfrak Q)\bigr).
+\end{align*}
+Consequently, the coefficient of $U$ on the left-hand side equals
+\[
+\sum_{\substack{\mathfrak Q\in\operatorname{Spec}(\mathcal O_U)\\ \operatorname{ht}(\mathfrak Q)=1,\ \tilde s\in\mathfrak Q}}
+\len_{(\mathcal O_U)_{\mathfrak Q}}\bigl((\mathcal O_U)_{\mathfrak Q}/\tilde s(\mathcal O_U)_{\mathfrak Q}\bigr)
+\cdot\len_{\mathcal O_U/\mathfrak Q}\bigl((\mathcal O_U/\mathfrak Q)/\tilde s'(\mathcal O_U/\mathfrak Q)\bigr),
+\]
+and the coefficient of $U$ on the right-hand side is the same sum with $\tilde s$ and $\tilde s'$ interchanged.
+
+\emph{Step 3: local length identity in dimension $2$.} Let $R$ be any Noetherian local domain of Krull dimension~$2$ with maximal ideal $\mathfrak m_R$, and let $y_1,y_2\in\mathfrak m_R\setminus\{0\}$ satisfy $\len_R(R/(y_1,y_2))<\infty$. Set $A:=R/y_1R$ and denote by $\bar y_2$ the image of $y_2$ in $A$. Since $y_1\in\mathfrak m_R\setminus\{0\}$ cannot generate an $\mathfrak m_R$-primary ideal by Krull's principal ideal theorem ($\operatorname{ht}(\mathfrak m_R)=2$), every minimal prime over $(y_1)$ is strictly contained in $\mathfrak m_R$ and has height~$1$, so $A$ is a $1$-dimensional Noetherian local ring.
+
+We prove for every finitely generated $A$-module $N$ with $\len_A(N/\bar y_2 N)<\infty$ (equivalently, $\bar y_2\notin\mathfrak q$ for every non-maximal $\mathfrak q\in\operatorname{Supp}_A(N)$) that $\len_A\bigl(\ker(N\xrightarrow{\cdot\bar y_2}N)\bigr)<\infty$ and
+\begin{multline*}
+\len_A(N/\bar y_2 N)
+=\len_A\bigl(\ker(N\xrightarrow{\cdot\bar y_2}N)\bigr)\\
++\sum_{\substack{\mathfrak q\in\operatorname{Spec}(A)\\ \dim(A/\mathfrak q)=1}}
+\len_{A_{\mathfrak q}}(N_{\mathfrak q})\cdot\len_{A/\mathfrak q}\bigl((A/\mathfrak q)/\bar y_2(A/\mathfrak q)\bigr)
+\end{multline*}
+(cf.\ Fulton, \emph{Intersection Theory}, Lemma~A.2.7). By Noetherian prime filtration, every finitely generated $A$-module has a finite filtration with successive quotients $A/\mathfrak q$ ($\mathfrak q\in\operatorname{Spec}(A)$), so it suffices to check this for $N=0$, for $N\cong A/\mathfrak q$, and under short exact sequences $0\to N_1\to N_2\to N_3\to0$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=1pt]
+\item if $N=0$, both sides vanish;
+\item if $N=A/\mathfrak q$ with $\mathfrak q$ maximal, then $\len_A(N)=1<\infty$, no $1$-dimensional prime contains $\mathfrak q$ so the sum is $0$, and the exact sequence $0\to\ker(\cdot\bar y_2)\to N\xrightarrow{\cdot\bar y_2}N\to N/\bar y_2 N\to0$ gives $\len_A(N/\bar y_2 N)-\len_A(\ker(\cdot\bar y_2))=\len_A(N)-\len_A(N)=0$;
+\item if $N=A/\mathfrak q$ with $\dim(A/\mathfrak q)=1$, then $\mathfrak q\in\operatorname{Supp}_A(N)$ is non-maximal so $\bar y_2\notin\mathfrak q$, whence $\ker(\cdot\bar y_2)=0$; moreover $N_{\mathfrak q}\cong\operatorname{Frac}(A/\mathfrak q)$ has $A_{\mathfrak q}$-length~$1$, while for any $1$-dimensional prime $\mathfrak q'\ne\mathfrak q$ in the $1$-dimensional ring $A$ we have $\mathfrak q\not\subseteq\mathfrak q'$ so $N_{\mathfrak q'}=0$, leaving $\len_{A/\mathfrak q}\bigl((A/\mathfrak q)/\bar y_2(A/\mathfrak q)\bigr)$ on both sides;
+\item given $0\to N_1\to N_2\to N_3\to0$ with $\len_A(N_2/\bar y_2 N_2)<\infty$, support monotonicity gives $\len_A(N_i/\bar y_2 N_i)<\infty$ ($i=1,3$), so by induction $\len_A(\ker(N_i\xrightarrow{\cdot\bar y_2}N_i))<\infty$ for $i=1,3$; applying the snake lemma to multiplication by $\bar y_2$ yields a $6$-term exact sequence of finite-length $A$-modules
+\[
+0\to\ker_1\to\ker_2\to\ker_3\to N_1/\bar y_2 N_1\to N_2/\bar y_2 N_2\to N_3/\bar y_2 N_3\to0,
+\]
+giving finiteness of $\len_A(\ker_2)$ and additivity of $\len_A(\operatorname{coker})-\len_A(\ker)$, while exactness of localisation gives additivity of $\len_{A_{\mathfrak q}}(N_{\mathfrak q})$.
+\end{itemize}
+Applying this identity to $N=A=R/y_1R$, noting that $A$-lengths equal $R$-lengths, $(R/y_1R)_{\mathfrak q}\cong R_{\mathfrak Q}/y_1R_{\mathfrak Q}$ for the preimage $\mathfrak Q\subset R$ of $\mathfrak q$, and among primes $\mathfrak Q\ni y_1$ of the $2$-dimensional Noetherian local domain $R$ one has $\dim(R/\mathfrak Q)=1\iff\operatorname{ht}(\mathfrak Q)=1$, we obtain
+\begin{multline*}
+\len_R\bigl(R/(y_1,y_2)\bigr)
+=\len_R\bigl(\ker(R/y_1R\xrightarrow{\cdot y_2} R/y_1R)\bigr)\\
++\sum_{\substack{\mathfrak Q\in\operatorname{Spec}(R)\\ \operatorname{ht}(\mathfrak Q)=1,\ y_1\in\mathfrak Q}}
+\len_{R_{\mathfrak Q}}(R_{\mathfrak Q}/y_1 R_{\mathfrak Q})\cdot\len_{R/\mathfrak Q}\bigl((R/\mathfrak Q)/y_2(R/\mathfrak Q)\bigr).
+\end{multline*}
+Here $\ker(R/y_1R\xrightarrow{\cdot y_2} R/y_1R)=(y_1R:y_2)/y_1R$ is isomorphic to $(y_1R\cap y_2R)/(y_1y_2R)$ via $c\mapsto y_2 c$, and symmetrically to $(y_2R:y_1)/y_2R=\ker(R/y_2R\xrightarrow{\cdot y_1} R/y_2R)$, and this kernel has finite length (formalized as \LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}AI.\allowbreak{}length\_\allowbreak{}ker\_\allowbreak{}swap} and \LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}AI.\allowbreak{}length\_\allowbreak{}ker\_\allowbreak{}ne\_\allowbreak{}top}). Since $\len_R(R/(y_1,y_2))=\len_R(R/(y_2,y_1))<\infty$, subtracting the common finite kernel length yields the equality of the two height-$1$ sums (formalized as \LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}AI.\allowbreak{}length\_\allowbreak{}two\_\allowbreak{}generator\_\allowbreak{}quotient}). Applying this to $R=\mathcal O_U$ and $(y_1,y_2)=(\tilde s,\tilde s')$ finishes the proof.
+\end{proof}
+
+% ------------------------------------------------------------------ R18
+\begin{proposition}[Dimension one: product formula]\label{res:P9.S1.R18}\Origin{F}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \textup{(Product formula on an arithmetic curve)} Let $W=V(\fp)\subseteq\prod_{\kappa\in K}\mathbb P^{\abs{\iota_\kappa}-1}_\Z$ be an arithmetic variety of dimension $1$, let $\bar A$ be a Hermitian line bundle \textup{(}not necessarily smooth\textup{)}, and let $s,s'\in\Z[\mathsf x_{\kappa,i}]\setminus\fp$ be multihomogeneous forms of multidegree $\mathsf a(\bar A)\in\N^K$. Then every component $v\in\operatorname{div}_W(s)$ is vertical of prime characteristic $p_v=\operatorname{char}(v)$ whose residue field $\mathbf k(v):=\Z[\mathsf x]/(v+(\mathsf x_{\kappa,i_\kappa}-1)_{\kappa\in K})$ \textup{(}defined using any choice of $i_\kappa\in\iota_\kappa$ with $\mathsf x_{\kappa,i_\kappa}\notin v$, and independent of this choice up to isomorphism\textup{)} is a finite field extension of $\F_{p_v}$ with $\deg_\emptyset(v)=[\mathbf k(v):\F_{p_v}]$, the forms $s$ and $s'$ vanish nowhere on $W(\C)^{\mathrm{cone}}$, there is a finite set $R_\C\subset W(\C)^{\mathrm{cone}}$ of representatives for the $(\C^\times)^K$-orbits on $W(\C)^{\mathrm{cone}}$ with $\int_{W(\C)}g=\sum_{z\in R_\C}g(z)$ for any function $g\colon U_{\mathrm{cone}}\to\R$ that is $(\C^\times)^K$-invariant on $W(\C)^{\mathrm{cone}}$, and
+\begin{multline*}
+\sum_{v\in\operatorname{div}_W(s)}\mathsf m_v(s)\deg_\emptyset(v)\log\operatorname{char}(v)
+-\int_{W(\C)}\log\norm{s}_{\bar A}\\
+=\sum_{v\in\operatorname{div}_W(s')}\mathsf m_v(s')\deg_\emptyset(v)\log\operatorname{char}(v)
+-\int_{W(\C)}\log\norm{s'}_{\bar A},
+\end{multline*}
+where $\deg_\emptyset(v)\log\operatorname{char}(v)=\log\#\mathbf k(v)$ and
+\[
+\int_{W(\C)}\log\norm{s}_{\bar A}=\sum_{z\in R_\C}\log\norm{s(z)}_{\bar A}.
+\]
+\item \textup{(Index theorem for orders)} Let $F$ be a number field, let $\mathcal O\subseteq F$ be a subring that is a free finitely generated $\Z$-module of rank $[F:\Q]$, and let $0\ne c\in\mathcal O$. Then
+\[
+\#(\mathcal O/c\mathcal O)=\abs{N_{F/\Q}(c)}
+\qquad\text{and}\qquad
+\log\#(\mathcal O/c\mathcal O)=\sum_{\sigma:F\hookrightarrow\C}\log\abs{\sigma(c)}.
+\]
+\end{enumerate}
+\end{proposition}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}AutoClose.\allowbreak{}Inter\_\allowbreak{}R1Indep, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}AI.\allowbreak{}I2.\allowbreak{}DimensionOneRationalSectionIndependence, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}AI.\allowbreak{}I2.\allowbreak{}DimensionOneRationalSectionsFromIndex, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}AI.\allowbreak{}IndexStatement}\par}
+
+\begin{proof}
+\emph{Proof of~\textup{(b)}.} Since $\mathcal O$ is a free $\Z$-module of rank $[F:\Q]$ with $\mathcal O\otimes_\Z\Q=F$, the $\Z$-linear endomorphism $w\mapsto cw$ of $\mathcal O$ has the same determinant as multiplication by $c$ on $F$, namely $N_{F/\Q}(c)\in\Z\setminus\{0\}$. By the structure theorem for finitely generated $\Z$-modules, $\#(\mathcal O/c\mathcal O)=\abs{\det(w\mapsto cw)}=\abs{N_{F/\Q}(c)}$. Since $N_{F/\Q}(c)=\prod_{\sigma:F\hookrightarrow\C}\sigma(c)$, taking logarithms gives the second equality (formalized as \LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}AI.\allowbreak{}index\_\allowbreak{}thm}).
+
+\emph{Proof of~\textup{(a)}.} By \cref{res:P9.S1.R15}~(b), every $v\in\operatorname{div}_W(s)$ has $\dim(\Z[\mathsf x]/v)=\abs{K}$; since no arithmetic variety of dimension $0$ exists (\cref{res:P9.S1.R01.L1}~(i)), every such $v$ must be vertical with $\operatorname{char}(v)$ prime. Similarly, if $s(z)=0$ for some $z\in W(\C)^{\mathrm{cone}}$, then $\ker(\mathrm{ev}_z:\Z[\mathsf x]\to\C)$ would be a relevant horizontal prime containing $\fp+(s)$, hence would contain a horizontal minimal prime $v\in\operatorname{div}_W(s)$, contradiction; thus $s$ and $s'$ vanish nowhere on $W(\C)^{\mathrm{cone}}$.
+
+Let $\Psi$ be a good linear projection for $W$ at $e=0$ (\cref{res:P9.S1.R06}~(a)), i.e.\ a linear form on the Segre space non-vanishing on $\operatorname{segre}(W(\C)^{\mathrm{cone}})$. Its fibre over the unique point of $\C^0$ is finite (\cref{res:P9.S1.R06}~(b)), and choosing one point in $W(\C)^{\mathrm{cone}}$ above each fibre point gives a finite set $R_\C\subset W(\C)^{\mathrm{cone}}$ meeting each $(\C^\times)^K$-orbit in a unique point. Because at $e=0$ the integral in \cref{res:P9.S1.R04}~(d) has no Hessian arguments (only the metric positivity $h_A>0$ and $(\C^\times)^K$-invariance on $W(\C)^{\mathrm{cone}}$ are needed, without smoothness of $\bar A$) and $\C^0$ is a single point, $\int_{W(\C)}g=\sum_{z\in R_\C}g(z)$ for every function $g\colon U_{\mathrm{cone}}\to\R$ that is $(\C^\times)^K$-invariant on $W(\C)^{\mathrm{cone}}$. Since $\log\norm{s(z)}_{\bar A}-\log\norm{s'(z)}_{\bar A}=\log(\abs{s(z)}/\abs{s'(z)})$ for $z\in W(\C)^{\mathrm{cone}}$, it remains to prove that
+\begin{multline*}
+\sum_{v\in\operatorname{div}_W(s)}\mathsf m_v(s)\deg_\emptyset(v)\log\operatorname{char}(v)
+-\sum_{v\in\operatorname{div}_W(s')}\mathsf m_v(s')\deg_\emptyset(v)\log\operatorname{char}(v)\\
+=\sum_{z\in R_\C}\log\frac{\abs{s(z)}}{\abs{s'(z)}}.
+\end{multline*}
+
+\emph{Step 1: the function field $K(W)$ and the order $\mathcal O(W)$.} Let $K(W)\subset\operatorname{Frac}(\Z[\mathsf x]/\fp)$ be the multihomogeneous function field of $W$, consisting of equal-multidegree ratios $\bar g/\bar h$ ($\bar h\ne0$), which has characteristic~$0$ ($\fp\cap\Z=(0)$). Picking $\mathsf x_{\kappa,j_\kappa}\notin\fp$ in each block by relevance, $K(W)=\operatorname{Frac}(D)$ where $D:=\Q[\rho_{\kappa,i}]$ is the $\Q$-subalgebra generated by the finitely many ratios $\rho_{\kappa,i}:=\overline{\mathsf x_{\kappa,i}}/\overline{\mathsf x_{\kappa,j_\kappa}}$. In fact $D$ is already a field (hence $D=K(W)$ is finitely generated as a $\Q$-algebra and therefore a number field by Zariski's lemma): if some non-zero $d=\bar u/\bar v\in D$ ($u\notin\fp$) lay in a maximal ideal $\mathfrak m\subset D$, then $E:=D/\mathfrak m$ would be a field of characteristic~$0$ and the specialisation $\psi\colon\Z[\mathsf x]\to E$ sending $\fp\to0$, $\mathsf x_{\kappa,j_\kappa}\mapsto1$, and $u\mapsto0$ would yield, upon ordering $K=\{\kappa_0,\dots,\kappa_{\abs K-1}\}$ and sending blocks $\kappa_0,\dots,\kappa_{l-1}$ to $0$ while keeping the remaining blocks as indeterminates $T_\kappa$ (followed by constant coefficient modulo~$2$ on the $l=\abs K$ stage), a strict chain of $\abs K+2$ primes
+\[
+\fp\subsetneq Q_\emptyset\subsetneq Q_{\{\kappa_0\}}\subsetneq\dots\subsetneq Q_K\subsetneq\ker(\text{const}\bmod 2)
+\]
+(because $u\in Q_\emptyset\setminus\fp$, $\mathsf x_{\kappa_l,j_{\kappa_l}}\in Q_{\{\kappa_0,\dots,\kappa_l\}}\setminus Q_{\{\kappa_0,\dots,\kappa_{l-1}\}}$, and $2\in\ker(\text{const}\bmod 2)\setminus Q_K$), forcing $\dim(\Z[\mathsf x]/\fp)\ge\abs K+2$, contradicting $\dim W=1$.
+
+For every vertical closed point $v\supseteq\fp$ (a multiprojective prime with $\dim(\Z[\mathsf x]/v)=\abs K$), let $R_v\subset K(W)$ be the multihomogeneous localisation at $v$, i.e.\ the subring generated by equal-multidegree ratios $\bar g_1/\bar g_2$ with $g_2\notin v$. Choosing $\mathsf x_{\kappa,i_\kappa}\notin v$ shows $R_v$ is a localisation of the finitely generated $\Z$-algebra $\Z[\overline{\mathsf x_{\kappa,i}}/\overline{\mathsf x_{\kappa,i_\kappa}}]$ at the prime ideal generated by dehomogenised forms of $v$, so $R_v$ is a Noetherian local domain whose maximal ideal $\mathfrak m_v$ consists of finite sums of ratios $\bar g_1/\bar g_2$ with $g_1\in v$ and $g_2\notin v$. Set $\mathcal O(W):=\bigcap_{v\text{ closed}} R_v\subseteq K(W)$.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=1pt]
+\item \emph{Integrality:} For any non-trivial discrete valuation $v_K$ of $\mathcal O_{K(W)}$, choose $m\in\Z\setminus\{0\}$ with $v_K(m)<1$ and, in each block $\kappa\in K$, pick an index $i_\kappa^*\in\iota_\kappa$ ($\mathsf x_{\kappa,i_\kappa^*}\notin\fp$) maximising $v_K(\overline{\mathsf x_{\kappa,i}}/\overline{\mathsf x_{\kappa,j_\kappa}})$. Then $r_{\kappa,i}:=\overline{\mathsf x_{\kappa,i}}/\overline{\mathsf x_{\kappa,i_\kappa^*}}\in\mathcal O_{v_K}$ for all $\kappa,i$. Reducing $\Z[\mathsf x]\xrightarrow{\mathsf x_{\kappa,i}\mapsto r_{\kappa,i}}\mathcal O_{v_K}\twoheadrightarrow\operatorname{Frac}(\mathcal O_{v_K}/\{v_K<1\})$ defines a relevant multihomogeneous centre prime $v\supseteq\fp$ with $m\in v$ (hence $v$ is vertical and closed) and $R_v\subseteq\mathcal O_{v_K}$. As $v_K$ ranges over all places of $\mathcal O_{K(W)}$, every element of $\mathcal O(W)$ is integral over $\Z$, i.e.\ $\mathcal O(W)\subseteq\mathcal O_{K(W)}$.
+\item \emph{Common denominators and order structure:} For any $u/v_0\in K(W)$ ($u,v_0\notin\fp$ of equal multidegree $\mathsf a$), outside the finite set $\operatorname{div}_W(v_0)$ every closed $v\supseteq\fp$ satisfies $v_0\notin v$ (since for closed $v\supseteq\fp$, $v\in\operatorname{div}_W(v_0)\iff v_0\in v$ by \cref{res:P9.S1.R15}~(b)), so $u/v_0\in R_v$. At each $v\in\operatorname{div}_W(v_0)$, $v$ is minimal over $\fp+(v_0)$ and vertical with $p_v:=\operatorname{char}(v)\in v\setminus\{0\}$; localising $\Z[\mathsf x]$ at $v$ places a power $p_v^{N_v}$ into $\fp+(v_0)$ after multiplying by some $d\notin v$ (whence passing to the multihomogeneous component shows $p_v^{N_v}$ is a multiple of $v_0/\vartheta_v$ in $R_v$), so $p_v^{N_v}(u/v_0)\in R_v$. Multiplying over $v\in\operatorname{div}_W(v_0)$ yields $M\in\Z\setminus\{0\}$ with $M(u/v_0)\in\mathcal O(W)$. Clearing denominators on a finite $\Z$-generating set of $\mathcal O_{K(W)}$ gives $M'\mathcal O_{K(W)}\subseteq\mathcal O(W)\subseteq\mathcal O_{K(W)}$ for some $M'\in\Z\setminus\{0\}$, so $\mathcal O(W)$ is a free finitely generated $\Z$-module of rank $[K(W):\Q]$.
+\end{itemize}
+
+\emph{Step 2: maximal ideals and localisations of $\mathcal O(W)$.} For each vertical closed point $v\supseteq\fp$, put $\mathfrak q_v:=\mathfrak m_v\cap\mathcal O(W)$; since $\mathcal O(W)/\mathfrak q_v$ is a finite integral domain over $\F_{p_v}$, $\mathfrak q_v$ is a maximal ideal of $\mathcal O(W)$. We verify that $R_v=\mathcal O(W)_{\mathfrak q_v}$ and $v\mapsto\mathfrak q_v$ is a bijection with $\operatorname{MaxSpec}\mathcal O(W)$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=1pt]
+\item Clearly $\mathcal O(W)_{\mathfrak q_v}\subseteq R_v$. Conversely, let $S_p:=\{v'\supseteq\fp\text{ closed}:p_v\in v'\}\subseteq\operatorname{div}_W(p_v)$ (a finite set). Given $y_0=\bar u_0/\bar v_0\in R_v$ ($v_0\notin v$), prime avoidance (\cref{res:P9.S1.R15}~(a)) supplies a form $h$ avoiding all $v'\in S_p$, so for large $m\in\N$ writing $y_0=(\bar v_0^m\bar u_0/\bar h)/(\bar v_0^{m+1}/\bar h)$ expresses $y_0=x_0/s_0$ with $x_0,s_0\in\bigcap_{v'\in S_p}R_{v'}$ and $s_0\notin\mathfrak m_v$. Choosing a denominator $c_1\in\mathcal O(W)\setminus\{0\}$ for $x_0$ and an integer multiple $N_1=d_1 c_1=p_v^{e_1}m_1\in\Z\setminus\{0\}$ with $p_v\nmid m_1$ gives $m_1 x_0\in R_{v'}$ at all closed $v'\notin S_p$ (where $p_v^{-1}\in R_{v'}$) as well as $v'\in S_p$, hence $m_1 x_0\in\mathcal O(W)$; doing the same for $s_0$ yields an integer $m_0$ coprime to $p_v$ with $m_0 x_0\in\mathcal O(W)$ and $m_0 s_0\in\mathcal O(W)\setminus\mathfrak q_v$, proving $R_v=\mathcal O(W)_{\mathfrak q_v}$.
+\item If $\mathfrak q_v=\mathfrak q_{v'}$, then $R_v=\mathcal O(W)_{\mathfrak q_v}=\mathcal O(W)_{\mathfrak q_{v'}}=R_{v'}$. Since equal-multidegree ratios $\bar g_1/\bar g_2$ with $g_2\notin v$ are non-units in $R_v$ iff $g_1\in v$, equality $R_v=R_{v'}$ forces $v=v'$ by relevance.
+\item Conversely, given any $\mathfrak m\in\operatorname{MaxSpec}\mathcal O(W)$, $\mathfrak m\cap\Z=(p)$ for a prime $p$ (as $\mathcal O(W)/\mathfrak m$ is finite over $\Z$). Let $S_p:=\{v'\supseteq\fp\text{ closed}:p\in v'\}$. If $\mathfrak m\ne\mathfrak q_{v'}$ for every $v'\in S_p$, prime avoidance in $\mathcal O(W)$ provides $a_0\in\mathfrak m\setminus\bigl(\{0\}\cup\bigcup_{v'\in S_p}\mathfrak q_{v'}\bigr)$, so $a_0^{-1}\in\bigcap_{v'\in S_p}R_{v'}$; clearing at $v'\notin S_p$ by an integer $n_0$ coprime to $p$ as above gives $n_0 a_0^{-1}\in\mathcal O(W)$, whence $n_0=a_0(n_0 a_0^{-1})\in\mathfrak m\cap\Z=(p)$, contradiction. Thus $\mathfrak m=\mathfrak q_v$ for a unique closed point $v\supseteq\fp$.
+\end{itemize}
+
+\emph{Step 3: product formula via the index theorem.} Set $\xi:=\bar s/\bar s'\in K(W)^\times$ and pick $0\ne c\in\mathcal O(W)$ with $\xi c\in\mathcal O(W)$. Applying part~\textup{(b)} to $\xi c$ and $c$ in $\mathcal O(W)$ and decomposing finite-length quotients over $\operatorname{MaxSpec}\mathcal O(W)$ via localisation ($\mathcal O(W)/g\mathcal O(W)\cong\prod_v R_v/g R_v$, with $R_v/gR_v=0$ outside finitely many $v$) gives
+\begin{equation}\label{eq:P9S1R18-order}
+\sum_{v\text{ closed}}\Bigl(\log\#\bigl(R_v/(\xi c)R_v\bigr)-\log\#\bigl(R_v/cR_v\bigr)\Bigr)
+=\sum_{\sigma:K(W)\hookrightarrow\C}\log\abs{\sigma(\xi)}.
+\end{equation}
+On the left-hand side of~\eqref{eq:P9S1R18-order}, for each closed point $v\supseteq\fp$ choose indices $i_\kappa\in\iota_\kappa$ with $\mathsf x_{\kappa,i_\kappa}\notin v$, put $\vartheta_v:=\prod_{\kappa\in K}\mathsf x_{\kappa,i_\kappa}^{\mathsf a(\bar A)_\kappa}\notin v$, and write $s_v:=\bar s/\bar\vartheta_v,\,s'_v:=\bar s'/\bar\vartheta_v\in R_v\cap K(W)^\times$ (so $s_v=\xi\,s'_v$). Whenever $v\notin\operatorname{div}_W(s)$, we have $s\notin v$, so $s_v\in R_v^\times$ and $\log\#(R_v/s_v R_v)=0$. For $v\in\operatorname{div}_W(s)$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=1pt]
+\item extending $R_v\to(\Z[\mathsf x]/\fp)_v$ (obtained by adjoining the units $\mathsf x_{\kappa,i_\kappa}^{\pm1}$ and localising) is flat and local with $\mathfrak m_v(\Z[\mathsf x]/\fp)_v=v(\Z[\mathsf x]/\fp)_v$ and residue-ring quotient of length~$1$, so base change preserves quotient length and gives $\mathsf m_v(s)=\len_{R_v}(R_v/s_v R_v)$;
+\item by minimal primality of $v$ over $\fp+(s)$, every element of $\mathfrak m_v$ has a power divisible by $s_v$ in $R_v$ (by the same homogeneous component clearing argument as in Step~1), whence $\dim R_v=1$ and $\len_{R_v}(R_v/s_v R_v)<\infty$;
+\item the dehomogenisation homomorphism at $(i_\kappa)$ maps $\mathbf k(v)=\Z[\mathsf x]/(v+(\mathsf x_{\kappa,i_\kappa}-1)_{\kappa\in K})$ isomorphically onto $R_v/\mathfrak m_v$ (each element of $v$ maps into $\mathfrak m_v$, and any $\bar u_1/\bar u_2\in R_v$ with $u_2\notin v$ lifts to a unit in $\mathbf k(v)$), while reducing modulo $p_v=\operatorname{char}(v)$ shows that $\mathbf k(v)$ is a finite field extension of $\F_{p_v}$ with $\deg_\emptyset(v)=\len_\Z(\mathbf k(v))=[\mathbf k(v):\F_{p_v}]$ and $\#\mathbf k(v)=p_v^{\deg_\emptyset(v)}$; hence a composition series of $R_v/s_v R_v$ of length $\mathsf m_v(s)$ yields $\#(R_v/s_v R_v)=(\#\mathbf k(v))^{\mathsf m_v(s)}=p_v^{\mathsf m_v(s)\deg_\emptyset(v)}$, i.e.\ $\log\#(R_v/s_v R_v)=\mathsf m_v(s)\deg_\emptyset(v)\log\operatorname{char}(v)$.
+\end{itemize}
+Since $s_v c=(\xi c)s'_v$ in the $1$-dimensional Noetherian local domain $R_v$ (where multiplication by a non-zero element $x$ yields the exact sequence $0\to R_v/y_0 R_v\xrightarrow{\cdot x} R_v/x y_0 R_v\to R_v/x R_v\to0$, making quotient cardinalities multiplicative), $c$ and $\vartheta_v$ cancel at every closed point~$v$, showing that the left-hand side of~\eqref{eq:P9S1R18-order} equals
+\[
+\sum_{v\in\operatorname{div}_W(s)}\mathsf m_v(s)\deg_\emptyset(v)\log\operatorname{char}(v)
+-\sum_{v\in\operatorname{div}_W(s')}\mathsf m_v(s')\deg_\emptyset(v)\log\operatorname{char}(v).
+\]
+
+On the right-hand side of~\eqref{eq:P9S1R18-order}, each $z\in R_\C$ defines a complex embedding $\sigma_z\colon K(W)\hookrightarrow\C$ by $\sigma_z(\bar g_1/\bar g_2)=g_1(z)/g_2(z)$ (since $g_2\notin\fp$ vanishes nowhere on $W(\C)^{\mathrm{cone}}$). If $\sigma_z=\sigma_{z'}$ for $z,z'\in R_\C$, comparing $\sigma_z(\overline{\mathsf x_{\kappa,i}}/\overline{\mathsf x_{\kappa,i_\kappa}})$ with $i_\kappa$ chosen so $z_{\kappa,i_\kappa}\ne0$ forces $z$ and $z'$ to lie in the same $(\C^\times)^K$-orbit, so $z=z'$; conversely, any embedding $\tau\colon K(W)\hookrightarrow\C$ defines $z_{\kappa,i}:=\tau(\overline{\mathsf x_{\kappa,i}}/\overline{\mathsf x_{\kappa,j_\kappa}})\in W(\C)^{\mathrm{cone}}$, whose $(\C^\times)^K$-orbit representative $t_0\in R_\C$ satisfies $\sigma_{t_0}=\tau$. Hence $z\mapsto\sigma_z$ bijects $R_\C$ with $\{\sigma\colon K(W)\hookrightarrow\C\}$, and $\sum_\sigma\log\abs{\sigma(\xi)}=\sum_{z\in R_\C}\log(\abs{s(z)}/\abs{s'(z)})$. Combining the two sides completes the proof.
+\end{proof}
+
+% ------------------------------------------------------------------ R19 (Split into L1, L2, L3, then R19)
+Before proving the reciprocity law (\cref{res:P9.S1.R19}), we introduce its antisymmetric difference functional and establish three preparatory lemmas. Let $K$ be finite non-empty, $\iota_\kappa$ ($\kappa\in K$) finite non-empty, $X=V(\fp)\subseteq\prod_{\kappa\in K}\mathbb P^{\abs{\iota_\kappa}-1}_\Z$ an arithmetic variety of dimension $D+2$ ($D\ge0$), $\bar L_1,\dots,\bar L_D,\bar A,\bar A'$ smooth Hermitian line bundles, and $s,s'\in\Z[\mathsf x_{\kappa,i}]\setminus\fp$ multihomogeneous forms of multidegrees $\mathsf a(\bar A),\mathsf a(\bar A')\in\N^K$ sharing no horizontal component. Set
+\begin{multline*}
+\operatorname{De}(\fp;\bar L;\bar A,\bar A';s,s')\\
+:=\Bigl(\sum_{\substack{W\in\operatorname{div}_X(s)\\ W\text{ hor.}}}\mathsf m_W(s)\int_{W(\C)}\log\norm{s'}_{\bar A'}\,c_1(\bar L)
++\int_{X(\C)}\log\norm{s}_{\bar A}\,c_1(\bar A')\wedge c_1(\bar L)\Bigr)\\
+-\Bigl(\sum_{\substack{W'\in\operatorname{div}_X(s')\\ W'\text{ hor.}}}\mathsf m_{W'}(s')\int_{W'(\C)}\log\norm{s}_{\bar A}\,c_1(\bar L)
++\int_{X(\C)}\log\norm{s'}_{\bar A'}\,c_1(\bar A)\wedge c_1(\bar L)\Bigr).
+\end{multline*}
+Clearly $\operatorname{De}(\fp;\bar L;\bar A',\bar A;s',s)=-\operatorname{De}(\fp;\bar L;\bar A,\bar A';s,s')$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}De\_\allowbreak{}swap}). Call a smooth Hermitian line bundle $\bar M$ \emph{ambiently semipositive} if $\mathrm{Levi}(\log h_M)_z(v)\ge0$ at every cone point $z\in U_{\mathrm{cone}}$ and every ambient vector $v\in\C^{\coprod_\kappa\iota_\kappa}$ (i.e.\ semipositive relative to the zero ideal $(0)$ in \cref{res:P9.S1.R02}~(c)).
+
+\begin{lemma}[Regularisation limits and semipositive monotonicity]\label{res:P9.S1.R19.L1}\Origin{F}
+Let $Q=V(\mathfrak q)\subseteq\prod_{\kappa\in K}\mathbb P^{\abs{\iota_\kappa}-1}_\Z$ be an arithmetic variety.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item If $\dim Q=D+2$, $s,s'\in\Z[\mathsf x]\setminus\mathfrak q$ are multihomogeneous forms sharing no horizontal component in $\operatorname{div}_Q(s)\cap\operatorname{div}_Q(s')$, and $W\in\operatorname{div}_Q(s)$ is horizontal, then $s'\notin W$.
+\item Suppose $\dim Q=e+1$ ($e\ge0$), $\bar M_1,\dots,\bar M_e$ are ambiently semipositive smooth Hermitian line bundles, $\bar E$ is smooth with a multihomogeneous form $s_0\in\Z[\mathsf x]\setminus\mathfrak q$ of multidegree $\mathsf a(\bar E)\in\N^K$, and $\bar D=(0,h_D)$ is smooth of multidegree $0$ with $\log\norm{s_0(z)}_{\bar E}\le\log h_D(z)$ for all $z\in Q(\C)^{\mathrm{cone}}$ with $s_0(z)\ne0$. Then
+\[
+\int_{Q(\C)}\log\norm{s_0}_{\bar E}\,c_1(\bar M_1)\wedge\dots\wedge c_1(\bar M_e)
+\le\int_{Q(\C)}\log h_D\,c_1(\bar M_1)\wedge\dots\wedge c_1(\bar M_e).
+\]
+\item With $Q,\bar M_1,\dots,\bar M_e,\bar E,s_0$ as in~\textup{(b)} \textup{(}without requiring ambient semipositivity\textup{)}, let $\bar R_\tau(\bar E,s_0)$ ($\tau>0$) be the smooth degree-$0$ bundle with $\log h_{\bar R_\tau(\bar E,s_0)}=\frac12\log(\norm{s_0}_{\bar E}^2+\tau)$. Then
+\begin{multline*}
+\lim_{\tau\downarrow0}\int_{Q(\C)}\log h_{\bar R_\tau(\bar E,s_0)}\,c_1(\bar M_1)\wedge\dots\wedge c_1(\bar M_e)\\
+=\int_{Q(\C)}\log\norm{s_0}_{\bar E}\,c_1(\bar M_1)\wedge\dots\wedge c_1(\bar M_e).
+\end{multline*}
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}HorizNotMem.\allowbreak{}full, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}PtsMonoSemiPos.\allowbreak{}of\_\allowbreak{}remaining, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}SheetHessPSD.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}PtsRegLimit.\allowbreak{}proof}\par}
+
+\begin{proof}
+\textup{(a)} If $s'\in W$, choose a minimal prime $W_0$ of $\mathfrak q+(s')$ inside $W$. By the dimension formula (\cref{res:P9.S1.R15}~(b)), $\dim(\Z[\mathsf x]/W)=\dim(\Z[\mathsf x]/W_0)=D+1+\abs{K}$; since $W_0\subseteq W$ are prime ideals of a polynomial quotient ring of the same Krull dimension, $W_0=W$, so $W\in\operatorname{div}_Q(s')$ is a common horizontal component, a contradiction.
+
+\textup{(b)} Fix a good linear projection $\Psi$ for $Q$ (\cref{res:P9.S1.R06}~(a)). Along any local holomorphic sheet $\gamma$ through a fibre point over $y\in\C^e$, the complex Hessian $H_\C(\log h_{M_i}\circ\gamma)(y)$ (\cref{res:P9.S1.R04}~(c)) satisfies, for every $v\in\C^e$,
+\begin{align*}
+\bar v^T H_\C(\log h_{M_i}\circ\gamma)(y)\,v
+&=\mathrm{Levi}(\log h_{M_i}\circ\gamma)_y(\bar v)\\
+&=\mathrm{Levi}(\log h_{M_i})_{\gamma(y)}\bigl(D\gamma_y(\bar v)\bigr)\ge0
+\end{align*}
+(by holomorphicity $D\gamma_y(\mathrm i\bar v)=\mathrm i\,D\gamma_y(\bar v)$, \cref{res:P9.S1.R02.L1}~(i), and ambient semipositivity of $\bar M_i$). Since the mixed discriminant of $e$ positive semidefinite Hermitian matrices is non-negative, the Monge--Amp\`ere density $\mathrm{MA}\bigl((\log h_{M_i}\circ\gamma_w)_i\bigr)(y)\ge0$ on every sheet. By \cref{res:P9.S1.R07} (integrability of $\log\norm{s_0}_{\bar E}$ and of $\log h_D=-\log\norm{1}_{\bar D}$ since $1\notin\mathfrak q$), both integrals are well-defined Lebesgue integrals on $\C^e$, and outside the measure-zero set of $y\in\C^e$ whose fibre contains a point with $s_0(z)=0$, the inequality $\log\norm{s_0}_{\bar E}\le\log h_D$ holds at every sheet point, giving the inequality upon integration.
+
+\textup{(c)} Write $\log h_{\bar R_\tau(\bar E,s_0)}=-\log\norm{1}_{\bar R_\tau(\bar E,s_0)}$. By \cref{res:P9.S1.R07}, the absolute fibre sums $\sum_w\abs{\log\norm{s_0}_{\bar E}\,\mathrm{MA}}$ and $\sum_w\abs{\log h_{\bar R_1(\bar E,s_0)}\,\mathrm{MA}}$ are integrable on $\C^e$. For $0<\tau\le1$, $\abs{\frac12\log(\norm{s_0}^2+\tau)}\le\abs{\log\norm{s_0}}+\abs{\frac12\log(\norm{s_0}^2+1)}$ whenever $s_0\ne0$, while off the measure-zero locus where $s_0=0$ we have $\frac12\log(\norm{s_0}^2+\tau)\to\log\norm{s_0}$ pointwise as $\tau\downarrow0$. Dominated convergence on $\C^e$ yields the limit.
+\end{proof}
+
+\begin{lemma}[Curvature lower bound for regularised sections and semipositive twisting]\label{res:P9.S1.R19.L2}\Origin{F}
+Let $\bar E$ be a smooth Hermitian line bundle on $\prod_{\kappa\in K}\mathbb P^{\abs{\iota_\kappa}-1}$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item For every smooth $(\C^\times)^K$-invariant function $\phi$ on $U_{\mathrm{cone}}$, there exists $C_\phi\ge0$ such that $\abs{\mathrm{Levi}(\phi)_z(v)}\le C_\phi\sum_{\kappa\in K}\mathrm{Levi}(\log\norm{\cdot}_2)_{z_\kappa}(v_\kappa)$ at all cone points $z\in U_{\mathrm{cone}}$ and ambient vectors~$v$. Writing $\overline{\mathcal O}(\alpha)_{\mathrm{FS}}:=\bigl(\alpha,\prod_{\kappa\in K}\norm{z_\kappa}_2^{\alpha_\kappa}\bigr)$ for $\alpha\in\Z^K$, there exists $C\in\N$ such that $\bar T=\overline{\mathcal O}(C,\dots,C)_{\mathrm{FS}}$ and $\bar E\otimes\bar T$ are ambiently semipositive.
+\item Let $s_0\in\Z[\mathsf x_{\kappa,i}]$ be multihomogeneous of multidegree $\mathsf a(\bar E)\in\N^K$. There exists $C\in\N$ such that for every $\tau>0$, the smooth Hermitian line bundle $\bar E\otimes\bar R_\tau(\bar E,s_0)\otimes\overline{\mathcal O}(C,\dots,C)_{\mathrm{FS}}$ is ambiently semipositive.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}TorusInvLevi.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}RegCurvBound.\allowbreak{}full, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}SemiPosTwist.\allowbreak{}full}\par}
+
+\begin{proof}
+\textup{(a)} For a $(\C^\times)^K$-invariant smooth function $\phi$ on $U_{\mathrm{cone}}$, let $Q_0\subset U_{\mathrm{cone}}$ be the compact subset of points $w$ with $\max_{\kappa,i}\abs{w_{\kappa,i}}\le1$ and $\forall\kappa\,\exists i,\,w_{\kappa,i}=1$. By compactness of $Q_0\times\{\eta:\norm{\eta}_2=1\}$, there is $M_\phi\ge0$ such that $\abs{\mathrm{Levi}(\phi)_w(\eta)}\le M_\phi\norm{\eta}_2^2$ for all $w\in Q_0$ and all vectors $\eta$. Given an arbitrary cone point $z\in U_{\mathrm{cone}}$, choose for each $\kappa\in K$ an index $i_\kappa$ maximising $\abs{z_{\kappa,i}}$, and apply the $(\C^\times)^K$-scaling map $\sigma(w)_{\kappa,l}:=w_{\kappa,l}/w_{\kappa,i_\kappa}$ sending $z$ into $Q_0$. Since $\phi\circ\sigma=\phi$ near $z$, \cref{res:P9.S1.R02.L1}~(i) gives $\mathrm{Levi}(\phi)_z(v)=\mathrm{Levi}(\phi)_{\sigma(z)}(D\sigma_z(v))$, and a direct calculation of $D\sigma_z(v)$ against the explicit identity
+\[
+\sum_{l,l'}\abs{z_{\kappa,l}v_{\kappa,l'}-z_{\kappa,l'}v_{\kappa,l}}^2
+=4\norm{z_\kappa}_2^4\,\mathrm{Levi}(\log\norm{\cdot}_2)_{z_\kappa}(v_\kappa)
+\]
+gives $\norm{D\sigma_z(v)}_2^2\le\bigl(\sum_\kappa 4\abs{\iota_\kappa}^2\bigr)\sum_\kappa\mathrm{Levi}(\log\norm{\cdot}_2)_{z_\kappa}(v_\kappa)$. Setting $C_\phi:=M_\phi\sum_\kappa 4\abs{\iota_\kappa}^2$ yields the Levi bound for $\phi$.
+
+Now apply this to the $(\C^\times)^K$-invariant smooth function $\phi(z)=\log h_E(z)-\sum_\kappa\mathsf a(\bar E)_\kappa\log\norm{z_\kappa}_2$. Writing $\Phi_\kappa(z,v):=\mathrm{Levi}(\log\norm{\cdot}_2)_{z_\kappa}(v_\kappa)\ge0$, we have $\mathrm{Levi}(\log h_E)_z(v)=\mathrm{Levi}(\phi)_z(v)+\sum_\kappa\mathsf a(\bar E)_\kappa\Phi_\kappa(z,v)$, so for any integer $C\ge C_\phi+\sum_\kappa\abs{\mathsf a(\bar E)_\kappa}$,
+\[
+\mathrm{Levi}(\log h_E)_z(v)+C\sum_{\kappa\in K}\Phi_\kappa(z,v)\ge0.
+\]
+Hence $\bar T=\overline{\mathcal O}(C,\dots,C)_{\mathrm{FS}}$ (which is ambiently semipositive since $\Phi_\kappa\ge0$) and $\bar E\otimes\bar T$ are both ambiently semipositive.
+
+\textup{(b)} Put $\psi_\tau(z):=\log h_E(z)+\log h_{\bar R_\tau(\bar E,s_0)}(z)=\log h_E(z)+\frac12\log(\norm{s_0(z)}_{\bar E}^2+\tau)$. Fix a cone point $z\in U_{\mathrm{cone}}$ and a vector $v$. If $s_0(z)=0$, then $\psi_\tau(\zeta)\ge\log h_E(\zeta)+\frac12\log\tau$ everywhere with equality at $z$, so $\mathrm{Levi}(\psi_\tau)_z(v)\ge\mathrm{Levi}(\log h_E)_z(v)$ (put $\mu=1$). If $s_0(z)\ne0$, put $\xi_0:=\norm{s_0(z)}_{\bar E}^2>0$, $l:=\xi_0/(\xi_0+\tau)$, and $\mu:=\tau/(\xi_0+\tau)\in(0,1)$, so $l+\mu=1$. By concavity of $\log$, for all $\xi>0$, $\log(\xi+\tau)-l\log\xi\ge\log(\xi_0+\tau)-l\log\xi_0$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}RegularizedCurvature.\allowbreak{}log\_\allowbreak{}sum\_\allowbreak{}ineq}). Applying this to $\xi=\norm{s_0(\zeta)}_{\bar E}^2$ near $z$ shows that $\psi_\tau(\zeta)$ dominates $\text{const}+\mu\log h_E(\zeta)+l\log\abs{s_0(\zeta)}$ near $z$ with equality at $z$. Since $\log\abs{s_0}$ is pluriharmonic near $z$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}RegularizedCurvature.\allowbreak{}log\_\allowbreak{}norm\_\allowbreak{}pluriharmonic}), its Levi form vanishes at $z$, giving
+\[
+\mathrm{Levi}(\psi_\tau)_z(v)\ge\mu\,\mathrm{Levi}(\log h_E)_z(v)
+\qquad\text{for some }\mu\in[0,1].
+\]
+Choosing $C\in\N$ as in part~\textup{(a)} so that $\mathrm{Levi}(\log h_E)_z(v)+C\sum_\kappa\Phi_\kappa(z,v)\ge0$, it follows for every $\mu\in[0,1]$ (splitting on the sign of $\mathrm{Levi}(\log h_E)_z(v)$) that $\mu\,\mathrm{Levi}(\log h_E)_z(v)+C\sum_\kappa\Phi_\kappa(z,v)\ge0$, and hence $\mathrm{Levi}(\psi_\tau+C\sum_\kappa\log\norm{z_\kappa}_2)_z(v)\ge0$.
+\end{proof}
+
+\begin{lemma}[One-sided inequality and slot additivity for $\operatorname{De}$]\label{res:P9.S1.R19.L3}\Origin{F}
+Let $X=V(\fp)\subseteq\prod_{\kappa\in K}\mathbb P^{\abs{\iota_\kappa}-1}_\Z$ be an arithmetic variety of dimension $D+2$ ($D\ge0$), let $\bar L_1,\dots,\bar L_D,\bar A,\bar A'$ be smooth Hermitian line bundles, and let $s,s'\in\Z[\mathsf x_{\kappa,i}]\setminus\fp$ be forms of multidegrees $\mathsf a(\bar A),\mathsf a(\bar A')\in\N^K$ sharing no horizontal component.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item If $\bar L_1,\dots,\bar L_D$ are ambiently semipositive, then $\operatorname{De}(\fp;\bar L;\bar A,\bar A';s,s')\le0$.
+\item For any $i\in\{1,\dots,D\}$ and smooth Hermitian line bundles $\bar M,\bar N$, replacing $\bar L_i$ by $\bar M\otimes\bar N$ decomposes $\operatorname{De}$ as the sum of the values with $\bar L_i=\bar M$ and $\bar L_i=\bar N$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}DeLeSemiPos.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}DeSlotAdd.\allowbreak{}proof}\par}
+
+\begin{proof}
+\textup{(a)} By \cref{res:P9.S1.R19.L2}~(b) applied to $(\bar A',s')$, choose $C\in\N$ and set $\bar T:=\overline{\mathcal O}(C,\dots,C)_{\mathrm{FS}}$, so that $\bar A'\otimes\bar R_\tau(\bar A',s')\otimes\bar T$ is ambiently semipositive for every $\tau>0$. Write $\bar B_\tau:=\bar R_\tau(\bar A',s')$ and $\bar D_\delta:=\bar R_\delta(\bar A,s)$ ($\tau,\delta>0$); both are smooth of multidegree $0$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}isSmoothHerm\_\allowbreak{}regLine}).
+
+For $\tau>0$, additivity in the first potential (\cref{res:P9.S1.R08}~(d)) and \cref{res:P9.S1.R11} applied to $(\bar A,s,\bar B_\tau)$ yield
+\begin{multline*}
+\int_{X(\C)}\log\norm{s}_{\bar A}\,c_1(\bar A'\otimes\bar B_\tau\otimes\bar T)\wedge c_1(\bar L)\\
+=\int_{X(\C)}\log\norm{s}_{\bar A}\,c_1(\bar A')\wedge c_1(\bar L)
++\sum_{\substack{W\in\operatorname{div}_X(s)\\ W\text{ hor.}}}\mathsf m_W(s)\int_{W(\C)}\log h_{B_\tau}\,c_1(\bar L)\\
+-\int_{X(\C)}\log h_{B_\tau}\,c_1(\bar A)\wedge c_1(\bar L)
++\int_{X(\C)}\log\norm{s}_{\bar A}\,c_1(\bar T)\wedge c_1(\bar L).
+\end{multline*}
+Letting $\tau\downarrow0$, \cref{res:P9.S1.R19.L1}~(a),(c) apply to every horizontal $W\in\operatorname{div}_X(s)$ and to $X$, giving
+\begin{multline}\label{eq:P9S1R19-h1}
+\lim_{\tau\downarrow0}\int_{X(\C)}\log\norm{s}_{\bar A}\,c_1(\bar A'\otimes\bar B_\tau\otimes\bar T)\wedge c_1(\bar L)\\
+=\Bigl(\sum_{\substack{W\in\operatorname{div}_X(s)\\ W\text{ hor.}}}\mathsf m_W(s)\int_{W(\C)}\log\norm{s'}_{\bar A'}\,c_1(\bar L)
++\int_{X(\C)}\log\norm{s}_{\bar A}\,c_1(\bar A')\wedge c_1(\bar L)\Bigr)\\
+-\int_{X(\C)}\log\norm{s'}_{\bar A'}\,c_1(\bar A)\wedge c_1(\bar L)
++\int_{X(\C)}\log\norm{s}_{\bar A}\,c_1(\bar T)\wedge c_1(\bar L).
+\end{multline}
+
+Now fix $\delta>0$. For every cone point $z\in U_{\mathrm{cone}}$ with $s(z)\ne0$, we have $\log\norm{s(z)}_{\bar A}\le\log h_{D_\delta}(z)$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}logNorm\_\allowbreak{}le\_\allowbreak{}log\_\allowbreak{}regLine\_\allowbreak{}h}). Because $\bar A'\otimes\bar B_\tau\otimes\bar T$ and $\bar L_1,\dots,\bar L_D$ are all ambiently semipositive, \cref{res:P9.S1.R19.L1}~(b) yields for every $\tau>0$
+\begin{equation}\label{eq:P9S1R19-mono}
+\int_{X(\C)}\log\norm{s}_{\bar A}\,c_1(\bar A'\otimes\bar B_\tau\otimes\bar T)\wedge c_1(\bar L)
+\le\int_{X(\C)}\log h_{D_\delta}\,c_1(\bar A'\otimes\bar B_\tau\otimes\bar T)\wedge c_1(\bar L).
+\end{equation}
+Expanding the right-hand side of~\eqref{eq:P9S1R19-mono} via additivity in the first potential (\cref{res:P9.S1.R08}~(d), applied via \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}ptsIntegral\_\allowbreak{}add\_\allowbreak{}first\_\allowbreak{}log}) and applying Stokes's theorem (\cref{res:P9.S1.R09}~(b)) to swap $\log h_{D_\delta}$ and $\log h_{B_\tau}$ gives
+\begin{multline*}
+\int_{X(\C)}\log h_{D_\delta}\,c_1(\bar A'\otimes\bar B_\tau\otimes\bar T)\wedge c_1(\bar L)
+=\int_{X(\C)}\log h_{D_\delta}\,c_1(\bar A')\wedge c_1(\bar L)\\
++\int_{X(\C)}\log h_{B_\tau}\,dd^c\log h_{D_\delta}\wedge c_1(\bar L)
++\int_{X(\C)}\log h_{D_\delta}\,c_1(\bar T)\wedge c_1(\bar L).
+\end{multline*}
+As $\tau\downarrow0$, the middle term converges by \cref{res:P9.S1.R19.L1}~(c) and \cref{res:P9.S1.R11} for $(\bar A',s',\bar D_\delta)$ to
+\begin{multline*}
+\int_{X(\C)}\log\norm{s'}_{\bar A'}\,dd^c\log h_{D_\delta}\wedge c_1(\bar L)\\
+=\sum_{\substack{W'\in\operatorname{div}_X(s')\\ W'\text{ hor.}}}\mathsf m_{W'}(s')\int_{W'(\C)}\log h_{D_\delta}\,c_1(\bar L)
+-\int_{X(\C)}\log h_{D_\delta}\,c_1(\bar A')\wedge c_1(\bar L).
+\end{multline*}
+Comparing the $\tau\downarrow0$ limits of both sides of~\eqref{eq:P9S1R19-mono} using~\eqref{eq:P9S1R19-h1} and cancelling $\int_{X(\C)}\log h_{D_\delta}\,c_1(\bar A')\wedge c_1(\bar L)$ gives, for every $\delta>0$,
+\begin{multline*}
+\sum_{\substack{W\in\operatorname{div}_X(s)\\ W\text{ hor.}}}\mathsf m_W(s)\int_{W(\C)}\log\norm{s'}_{\bar A'}\,c_1(\bar L)
++\int_{X(\C)}\log\norm{s}_{\bar A}\,c_1(\bar A')\wedge c_1(\bar L)\\
+-\int_{X(\C)}\log\norm{s'}_{\bar A'}\,c_1(\bar A)\wedge c_1(\bar L)
++\int_{X(\C)}\log\norm{s}_{\bar A}\,c_1(\bar T)\wedge c_1(\bar L)\\
+\le\sum_{\substack{W'\in\operatorname{div}_X(s')\\ W'\text{ hor.}}}\mathsf m_{W'}(s')\int_{W'(\C)}\log h_{D_\delta}\,c_1(\bar L)
++\int_{X(\C)}\log h_{D_\delta}\,c_1(\bar T)\wedge c_1(\bar L).
+\end{multline*}
+Finally, letting $\delta\downarrow0$ and applying \cref{res:P9.S1.R19.L1}~(a),(c) on each horizontal $W'\in\operatorname{div}_X(s')$ and on $X$, the right-hand side converges to
+\[
+\sum_{\substack{W'\in\operatorname{div}_X(s')\\ W'\text{ hor.}}}\mathsf m_{W'}(s')\int_{W'(\C)}\log\norm{s}_{\bar A}\,c_1(\bar L)
++\int_{X(\C)}\log\norm{s}_{\bar A}\,c_1(\bar T)\wedge c_1(\bar L).
+\]
+Cancelling the common $\bar T$-integral yields $\operatorname{De}(\fp;\bar L;\bar A,\bar A';s,s')\le0$.
+
+\textup{(b)} By \cref{res:P9.S1.R19.L1}~(a), $s'\notin W$ for every horizontal $W\in\operatorname{div}_X(s)$ and $s\notin W'$ for every horizontal $W'\in\operatorname{div}_X(s')$. Permuting the $i$-th curvature slot to the first position via symmetry of the mixed discriminant in \cref{res:P9.S1.R04}~(c) (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}ptsIntegral\_\allowbreak{}comp\_\allowbreak{}perm}), additivity in the first curvature slot (\cref{res:P9.S1.R08}~(d)) yields additivity under $\bar L_i\mapsto\bar M\otimes\bar N$ on $X$, on every horizontal $W\in\operatorname{div}_X(s)$, and on every horizontal $W'\in\operatorname{div}_X(s')$. Summing the four pieces of $\operatorname{De}$ gives additivity in $\bar L_i$.
+\end{proof}
+
+\begin{proposition}[Reciprocity law for two sections]\label{res:P9.S1.R19}\Origin{F}
+Let $X=V(\fp)\subseteq\prod_{\kappa\in K}\mathbb P^{\abs{\iota_\kappa}-1}_\Z$ be an arithmetic variety of dimension $D+2$ ($D\ge0$), let $\bar L_1,\dots,\bar L_D,\bar A,\bar A'$ be smooth Hermitian line bundles, and let $s,s'\in\Z[\mathsf x_{\kappa,i}]\setminus\fp$ be multihomogeneous forms of multidegrees $\mathsf a(\bar A),\mathsf a(\bar A')\in\N^K$ sharing no horizontal component in $\operatorname{div}_X(s)\cap\operatorname{div}_X(s')$. Then
+\begin{multline*}
+\sum_{\substack{W\in\operatorname{div}_X(s)\\ W\text{ hor.}}}\mathsf m_W(s)\int_{W(\C)}\log\norm{s'}_{\bar A'}\,c_1(\bar L)
++\int_{X(\C)}\log\norm{s}_{\bar A}\,c_1(\bar A')\wedge c_1(\bar L)\\
+=\sum_{\substack{W'\in\operatorname{div}_X(s')\\ W'\text{ hor.}}}\mathsf m_{W'}(s')\int_{W'(\C)}\log\norm{s}_{\bar A}\,c_1(\bar L)
++\int_{X(\C)}\log\norm{s'}_{\bar A'}\,c_1(\bar A)\wedge c_1(\bar L),
+\end{multline*}
+where $c_1(\bar L)=\bigwedge_{i=1}^D c_1(\bar L_i)$.
+\end{proposition}
+{\raggedright\sloppy\Lean{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}Geo.\allowbreak{}SectionSpaceSymmetry, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}ProjectiveLineTwo.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}De, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}De\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}semiPos\_\allowbreak{}off}\par}
+
+\begin{proof}
+We must show $\operatorname{De}(\fp;\bar L;\bar A,\bar A';s,s')=0$. If all $\bar L_i$ are ambiently semipositive, then \cref{res:P9.S1.R19.L3}~(a) gives both $\operatorname{De}(\fp;\bar L;\bar A,\bar A';s,s')\le0$ and $\operatorname{De}(\fp;\bar L;\bar A',\bar A;s',s)\le0$; since $\operatorname{De}$ is antisymmetric under $(s,\bar A)\leftrightarrow(s',\bar A')$, it vanishes.
+
+In general, we prove $\operatorname{De}(\fp;\bar L;\bar A,\bar A';s,s')=0$ by induction on the cardinality of a subset $S\subseteq\{1,\dots,D\}$ outside which all $\bar L_i$ are ambiently semipositive. The base case $S=\emptyset$ was just proved. For the inductive step on $S\cup\{i\}$ ($i\notin S$), \cref{res:P9.S1.R19.L2}~(a) supplies a smooth ambiently semipositive bundle $\bar T$ such that $\bar L_i\otimes\bar T$ is also ambiently semipositive. By the inductive hypothesis for $S$, $\operatorname{De}$ vanishes when $\bar L_i$ is replaced by $\bar L_i\otimes\bar T$ and when $\bar L_i$ is replaced by $\bar T$. By \cref{res:P9.S1.R19.L3}~(b), $\operatorname{De}$ vanishes for $\bar L_i$ as well. Taking $S=\{1,\dots,D\}$ finishes the proof.
+\end{proof}
+
+% ------------------------------------------------------------------ R20
+\begin{proposition}[Independence of the section in the recursion]\label{res:P9.S1.R20}\Origin{F}
+Let $I$ be a real-valued functional assigning $I(W;\bar M_1,\dots,\bar M_e)\in\R$ to every arithmetic variety $W$ of dimension $e\ge0$ in $\prod_{\kappa\in K}\mathbb P^{\abs{\iota_\kappa}-1}_\Z$ and every tuple of smooth Hermitian line bundles $\bar M_1,\dots,\bar M_e$. For an arithmetic variety $X=V(\fp)$ of dimension $e+1$, smooth Hermitian line bundles $\bar L_1,\dots,\bar L_e,\bar A$, and a form $s\in\Z[\mathsf x_{\kappa,i}]\setminus\fp$ of multidegree $\mathsf a(\bar A)\in\N^K$, define the recursion expression
+\begin{multline*}
+R_I(X;\bar L_1,\dots,\bar L_e;\bar A,s)
+:=\sum_{\substack{W\in\operatorname{div}_X(s)\\ W\text{ hor.}}}\mathsf m_W(s)\,I(W;\bar L_1,\dots,\bar L_e)\\
++\sum_{\substack{W\in\operatorname{div}_X(s)\\ W\text{ vert.}}}\mathsf m_W(s)\,\deg_{\mathsf a(\bar L_1),\dots,\mathsf a(\bar L_e)}(W)\log\operatorname{char}(W)\\
+-\int_{X(\C)}\log\norm{s}_{\bar A}\,c_1(\bar L_1)\wedge\dots\wedge c_1(\bar L_e).
+\end{multline*}
+\textup{(}By \cref{res:P9.S1.R15}~(b), each horizontal $W\in\operatorname{div}_X(s)$ is an arithmetic variety of dimension~$e$ and each vertical $W$ is a multiprojective prime of prime characteristic $\operatorname{char}(W)$ with $\dim(\Z[\mathsf x]/W)=e+\abs{K}$, whose vertical degree is coordinate-independent and symmetric by \cref{res:P9.S1.R16}~(b), while the integral is finite by \cref{res:P9.S1.R07}.\textup{)}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \textup{(Multiplicativity in the section)} Let $X=V(\fp)$ have dimension $D+1$ ($D\ge0$), let $\bar L_1,\dots,\bar L_D,\bar A,\bar B$ be smooth Hermitian line bundles, and let $s,s'\in\Z[\mathsf x_{\kappa,i}]\setminus\fp$ be forms of multidegrees $\mathsf a(\bar A),\mathsf a(\bar B)\in\N^K$. Then
+\[
+R_I(X;\bar L;\bar A\otimes\bar B,ss')=R_I(X;\bar L;\bar A,s)+R_I(X;\bar L;\bar B,s').
+\]
+\item Let $D\ge0$ and assume that $I$ satisfies both the recursion formula $I(W;\bar L_1,\dots,\bar L_D,\bar B)=R_I(W;\bar L_1,\dots,\bar L_D;\bar B,s_0)$ and last-slot additivity $I(W;\bar L,\bar B_1\otimes\bar B_2)=I(W;\bar L,\bar B_1)+I(W;\bar L,\bar B_2)$ for all arithmetic varieties $W$ of dimension $D+1$, all smooth $\bar L_1,\dots,\bar L_D,\bar B,\bar B_1,\bar B_2$, and all sections $s_0\notin W$ of multidegree $\mathsf a(\bar B)\in\N^K$ \textup{(}specifically, \textup{(i)} below requires only the recursion formula, \textup{(ii)} requires only last-slot additivity, and \textup{(iii)} uses both\textup{)}. Then for every arithmetic variety $X=V(\fp)$ of dimension $D+2$ and all smooth Hermitian line bundles $\bar L_1,\dots,\bar L_D,\bar A,\bar A',\bar B,\bar C$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item \textup{(Swap)} If $s,s'\in\Z[\mathsf x_{\kappa,i}]\setminus\fp$ have multidegrees $\mathsf a(\bar A),\mathsf a(\bar A')\in\N^K$ and $\operatorname{divSupp}(\fp,s)\cap\operatorname{divSupp}(\fp,s')=\emptyset$, then
+\[
+R_I(X;\bar L,\bar A';\bar A,s)=R_I(X;\bar L,\bar A;\bar A',s');
+\]
+\item \textup{(Next-to-last-slot additivity)} For any section $s\in\Z[\mathsf x_{\kappa,i}]\setminus\fp$ of multidegree $\mathsf a(\bar B)\in\N^K$,
+\[
+R_I(X;\bar L,\bar A\otimes\bar C;\bar B,s)=R_I(X;\bar L,\bar A;\bar B,s)+R_I(X;\bar L,\bar C;\bar B,s);
+\]
+\item \textup{(Independence of the section)} For any smooth $\bar M$ and any two sections $s,s'\in\Z[\mathsf x_{\kappa,i}]\setminus\fp$ of multidegree $\mathsf a(\bar B)\in\N^K$,
+\[
+R_I(X;\bar L,\bar M;\bar B,s)=R_I(X;\bar L,\bar M;\bar B,s').
+\]
+\end{enumerate}
+\end{enumerate}
+\end{proposition}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}Swap.\allowbreak{}of\_\allowbreak{}cycles, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}Swap.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}Swap.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}RPositionAdd.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}WellDefined.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}WellDefined.\allowbreak{}proof, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}AI.\allowbreak{}I2.\allowbreak{}RMulStatement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}RMul.\allowbreak{}proof}\par}
+
+\begin{proof}
+\textup{(a)} Since $\fp$ is prime, multiplicativity of localisation lengths in $\Z[\mathsf x]/\fp$ gives $\operatorname{div}_X(ss')=\operatorname{div}_X(s)+\operatorname{div}_X(s')$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}divCycle\_\allowbreak{}mul'}), so the cycle sum in $R_I(X;\bar L;\bar A\otimes\bar B,ss')$ equals the sum of the cycle sums for $(\bar A,s)$ and $(\bar B,s')$. For the archimedean integral, outside the measure-zero set of fibres over $\C^D$ where $s(z)=0$ or $s'(z)=0$, we have $\log\norm{ss'}_{\bar A\otimes\bar B}=\log\norm{s}_{\bar A}+\log\norm{s'}_{\bar B}$, and each term is integrable by \cref{res:P9.S1.R07} (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}arInt\_\allowbreak{}mul}). Subtracting gives~\textup{(a)}.
+
+\textup{(b)(i)} For any relevant prime $U$ with $\dim(\Z[\mathsf x]/U)=D+\abs{K}$, put
+\[
+c(U):=\begin{cases}
+I(U;\bar L_1,\dots,\bar L_D) & \text{if }U\text{ is horizontal},\\
+\deg_{\mathsf a(\bar L_1),\dots,\mathsf a(\bar L_D)}(U)\log\operatorname{char}(U) & \text{if }U\text{ is vertical}.
+\end{cases}
+\]
+By Step~1 of \cref{res:P9.S1.R17}, $s'\notin W$ for every $W\in\operatorname{div}_X(s)$. If $W\in\operatorname{div}_X(s)$ is horizontal, then $W$ is an arithmetic variety of dimension $D+1$ (\cref{res:P9.S1.R15}~(b)(ii)), so the assumed recursion gives
+\begin{multline*}
+I(W;\bar L,\bar A')=R_I(W;\bar L;\bar A',s')\\
+=\sum_{U\in\operatorname{div}_W(s')}\mathsf m_U(W,s')\,c(U)-\int_{W(\C)}\log\norm{s'}_{\bar A'}\,c_1(\bar L).
+\end{multline*}
+If $W\in\operatorname{div}_X(s)$ is vertical, then $W$ has prime characteristic $p=\operatorname{char}(W)$ and $\dim(\Z[\mathsf x]/W)=D+1+\abs{K}$ (\cref{res:P9.S1.R15}~(b)(iii)). Every $U\in\operatorname{div}_W(s')$ satisfies $W\subseteq U$ and is vertical with $\operatorname{char}(U)=\operatorname{char}(W)$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}comap\_\allowbreak{}eq\_\allowbreak{}of\_\allowbreak{}vertical}), so the cutting formula of \cref{res:P9.S1.R16}~(b) gives
+\[
+\deg_{\mathsf a(\bar L),\mathsf a(\bar A')}(W)\log\operatorname{char}(W)
+=\sum_{U\in\operatorname{div}_W(s')}\mathsf m_U(W,s')\,c(U).
+\]
+Substituting these two identities into the definition of $R_I(X;\bar L,\bar A';\bar A,s)$, and rotating the potential tuple $(\bar L_1,\dots,\bar L_D,\bar A')$ to $(\bar A',\bar L_1,\dots,\bar L_D)$ in the Monge--Amp\`ere integral on $X$ (the mixed discriminant is symmetric in its matrix arguments, formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}ptsIntegral\_\allowbreak{}comp\_\allowbreak{}perm}), we obtain
+\begin{multline*}
+R_I(X;\bar L,\bar A';\bar A,s)
+=\sum_{W\in\operatorname{div}_X(s)}\mathsf m_W(s)\sum_{U\in\operatorname{div}_W(s')}\mathsf m_U(W,s')\,c(U)\\
+-\sum_{\substack{W\in\operatorname{div}_X(s)\\ W\text{ hor.}}}\mathsf m_W(s)\int_{W(\C)}\log\norm{s'}_{\bar A'}\,c_1(\bar L)
+-\int_{X(\C)}\log\norm{s}_{\bar A}\,c_1(\bar A')\wedge c_1(\bar L).
+\end{multline*}
+The first term is invariant under $(s,\bar A)\leftrightarrow(s',\bar A')$ by \cref{res:P9.S1.R17}, and the sum of the second and third terms is invariant under $(s,\bar A)\leftrightarrow(s',\bar A')$ by \cref{res:P9.S1.R19}. Hence $R_I(X;\bar L,\bar A';\bar A,s)=R_I(X;\bar L,\bar A;\bar A',s')$.
+
+\textup{(b)(ii)} For each $W\in\operatorname{div}_X(s)$, if $W$ is horizontal, $I(W;\bar L,\bar A\otimes\bar C)=I(W;\bar L,\bar A)+I(W;\bar L,\bar C)$ by the assumed last-slot additivity in dimension $D+1$; if $W$ is vertical, $\deg_{\mathsf a(\bar L),\mathsf a(\bar A\otimes\bar C)}(W)=\deg_{\mathsf a(\bar L),\mathsf a(\bar A)}(W)+\deg_{\mathsf a(\bar L),\mathsf a(\bar C)}(W)$ directly from the defining recursion of \cref{res:P9.S1.R03}~(b) (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}geoNum\_\allowbreak{}snoc\_\allowbreak{}tensor}). Finally, on each local holomorphic sheet of a good projection of $X$, the mixed discriminant is linear in the last complex Hessian, and $\log(h_A h_C)=\log h_A+\log h_C$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}maDensity\_\allowbreak{}snoc\_\allowbreak{}tensor}); using finiteness of fibres (\cref{res:P9.S1.R06}~(b)) and integrability (\cref{res:P9.S1.R07}), we obtain
+\begin{multline*}
+\int_{X(\C)}\log\norm{s}_{\bar B}\,c_1(\bar L)\wedge c_1(\bar A\otimes\bar C)\\
+=\int_{X(\C)}\log\norm{s}_{\bar B}\,c_1(\bar L)\wedge c_1(\bar A)
++\int_{X(\C)}\log\norm{s}_{\bar B}\,c_1(\bar L)\wedge c_1(\bar C).
+\end{multline*}
+Combining the cycle and archimedean terms proves~\textup{(ii)}.
+
+\textup{(b)(iii)} Let $\mathcal S:=\operatorname{divSupp}(\fp,s)\cup\operatorname{divSupp}(\fp,s')\cup\{\fp\}$, a finite set of multiprojective prime ideals (\cref{res:P9.S1.R15}~(b)). By prime avoidance (\cref{res:P9.S1.R15}~(a)), there is a threshold $\alpha_0\in\N^K$ such that every multidegree $\ge\alpha_0$ carries a form outside every prime in $\mathcal S$. Put $c_0:=\sum_{\kappa\in K}(\alpha_{0,\kappa}+\abs{\mathsf a(\bar M)_\kappa})\in\N$, and let $\bar H:=\overline{\mathcal O}(c_0,\dots,c_0)_{\mathrm{FS}}$ be the smooth Fubini--Study bundle of multidegree $(c_0,\dots,c_0)$. Since $\mathsf a(\bar M)_\kappa+c_0\ge\alpha_{0,\kappa}$ and $c_0\ge\alpha_{0,\kappa}$ for every $\kappa\in K$, prime avoidance provides forms $s_1$ of multidegree $\mathsf a(\bar M\otimes\bar H)$ and $s_2$ of multidegree $\mathsf a(\bar H)$ lying outside every prime in $\mathcal S$. In particular, $s_1,s_2\notin\fp$, and for $i\in\{1,2\}$ the divisor $\operatorname{div}_X(s_i)$ shares no component with $\operatorname{div}_X(s)$ or $\operatorname{div}_X(s')$ (any prime $W\in\operatorname{div}_X(s)\cup\operatorname{div}_X(s')$ lies in $\mathcal S$, so $s_i\notin W$).
+
+Applying~\textup{(b)(ii)} and~\textup{(b)(i)} four times gives
+\begin{align*}
+R_I(X;\bar L,\bar M;\bar B,s)
+&=R_I(X;\bar L,\bar M\otimes\bar H;\bar B,s)-R_I(X;\bar L,\bar H;\bar B,s)\\
+&=R_I(X;\bar L,\bar B;\bar M\otimes\bar H,s_1)-R_I(X;\bar L,\bar B;\bar H,s_2)\\
+&=R_I(X;\bar L,\bar M\otimes\bar H;\bar B,s')-R_I(X;\bar L,\bar H;\bar B,s')\\
+&=R_I(X;\bar L,\bar M;\bar B,s').\qedhere
+\end{align*}
+\end{proof}
+
+% ------------------------------------------------------------------ R21
+\begin{theorem}[Existence and uniqueness of the intersection numbers]\label{res:P9.S1.R21}\Origin{F}
+There exists a function $I(X;\bar L_1,\dots,\bar L_D)\in\R$, defined for every multiprojective space $\prod_{\kappa\in K}\mathbb P^{\abs{\iota_\kappa}-1}_\Z$, every arithmetic variety $X=V(\fp)$ of dimension $D\ge1$, and every tuple $(\bar L_1,\dots,\bar L_D)$ of smooth Hermitian line bundles on $\prod_{\kappa\in K}\mathbb P^{\abs{\iota_\kappa}-1}$, satisfying:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item \textup{(Symmetry)} $I(X;\bar L_{\sigma(1)},\dots,\bar L_{\sigma(D)})=I(X;\bar L_1,\dots,\bar L_D)$ for every permutation $\sigma\in S_D$;
+\item \textup{(Multilinearity)} $I$ is additive under tensor product in every slot: for each $i\in\{1,\dots,D\}$ and smooth $\bar L'_i$,
+\begin{multline*}
+I(X;\bar L_1,\dots,\bar L_i\otimes\bar L'_i,\dots,\bar L_D)\\
+=I(X;\bar L_1,\dots,\bar L_i,\dots,\bar L_D)+I(X;\bar L_1,\dots,\bar L'_i,\dots,\bar L_D);
+\end{multline*}
+\item \textup{(Recursion)} if $D=D_0+1\ge1$ and $s\in\Z[\mathsf x_{\kappa,i}]\setminus\fp$ is a multihomogeneous form of multidegree $\mathsf a(\bar L_D)\in\N^K$, then
+\[
+I(X;\bar L_1,\dots,\bar L_{D_0},\bar L_D)=R_I(X;\bar L_1,\dots,\bar L_{D_0};\bar L_D,s).
+\]
+\end{enumerate}
+Moreover, any two such functions satisfying last-slot additivity \textup{(}the case $i=D$ of~\textup{(ii)}\textup{)} and the recursion~\textup{(iii)} agree on all arithmetic varieties of dimension $D\ge1$ and all tuples of smooth Hermitian line bundles.
+\end{theorem}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Pub.\allowbreak{}thmIExists, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Targets.\allowbreak{}ArithIntersectionSystem.\allowbreak{}multilin\_\allowbreak{}of\_\allowbreak{}isFamily, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}Geo.\allowbreak{}IsIntersectionFamily, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}AI.\allowbreak{}I2.\allowbreak{}ExistsStatement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}ThmIExists.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}ThmIExists.\allowbreak{}famI, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}ThmIExists.\allowbreak{}isRFamily\_\allowbreak{}famI, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}ThmISymm.\allowbreak{}proof, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}AI.\allowbreak{}I2.\allowbreak{}UniqueStatement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}ThmIUnique.\allowbreak{}proof}\par}
+
+\begin{proof}
+We follow the direct inductive construction in the multiprojective setting as carried out in the formalization, which yields existence, symmetry, multilinearity, and uniqueness in one stroke (alternatively, one could pass to a projective embedding via the Segre map and invoke the Bost--Gillet--Soul\'e intersection pairing, \cref{res:A.9.5}~(a) and \cref{res:A.9.2}).
+
+\emph{Step 1: recursive construction.} Fix a multiprojective space $\prod_{\kappa\in K}\mathbb P^{\abs{\iota_\kappa}-1}_\Z$. Set $I(X;\emptyset):=0$ when $D=0$ (no arithmetic variety of dimension $0$ exists, \cref{res:P9.S1.R01.L1}~(i)). Inductively, having defined $I$ in dimension $D_0\ge0$, let $X=V(\fp)$ have dimension $D=D_0+1$ and let $(\bar L_1,\dots,\bar L_{D_0},\bar A)$ be smooth Hermitian line bundles. For any bundle $\bar A$, let $M_{\bar A}:=\sum_{\kappa\in K}\abs{\mathsf a(\bar A)_\kappa}\in\N$ and let $\bar H_{\bar A}:=\overline{\mathcal O}(M_{\bar A},\dots,M_{\bar A})_{\mathrm{FS}}$, which is smooth (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}ThmIExists.\allowbreak{}isSmoothHerm\_\allowbreak{}segreLine}); both $\bar A\otimes\bar H_{\bar A}$ and $\bar H_{\bar A}$ have multidegrees in $\N^K$. Since $\fp$ is relevant and prime, choosing $i_\kappa\in\iota_\kappa$ with $\mathsf x_{\kappa,i_\kappa}\notin\fp$ produces a monomial $\prod_\kappa \mathsf x_{\kappa,i_\kappa}^{\alpha_\kappa}\notin\fp$ in any multidegree $\alpha\in\N^K$, so we may pick sections $s_1$ of $\bar A\otimes\bar H_{\bar A}$ and $s_2$ of $\bar H_{\bar A}$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}ThmIExists.\allowbreak{}isSectionOn\_\allowbreak{}up} and \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}ThmIExists.\allowbreak{}isSectionOn\_\allowbreak{}segre}). Define
+\begin{multline*}
+I(X;\bar L_1,\dots,\bar L_{D_0},\bar A)\\
+:=R_I(X;\bar L_1,\dots,\bar L_{D_0};\bar A\otimes\bar H_{\bar A},s_1)
+-R_I(X;\bar L_1,\dots,\bar L_{D_0};\bar H_{\bar A},s_2).
+\end{multline*}
+
+\emph{Step 2: section independence, recursion~\textup{(iii)}, and last-slot additivity.} We prove by induction on $D_0\ge0$ that in dimension $D_0+1$: (WD) $R_I(X;\bar L;\bar B,s)=R_I(X;\bar L;\bar B,s')$ for any smooth $\bar L,\bar B$ and sections $s,s'$ of $\bar B$; (R) the recursion~\textup{(iii)} holds; and (Add) last-slot additivity holds.
+
+First observe that whenever (WD) holds in dimension $D_0+1$, both (R) and (Add) follow in dimension $D_0+1$. Indeed, for any smooth $\bar C$ and any sections $\tilde s\notin\fp$ of $\bar A\otimes\bar C$ and $c\notin\fp$ of $\bar C$, applying \cref{res:P9.S1.R20}~(a) and (WD) to the equal bundles $(\bar A\otimes\bar H_{\bar A})\otimes\bar C=(\bar A\otimes\bar C)\otimes\bar H_{\bar A}$ gives
+\[
+R_I(X;\bar L;\bar A\otimes\bar H_{\bar A},s_1)+R_I(X;\bar L;\bar C,c)
+=R_I(X;\bar L;\bar A\otimes\bar C,\tilde s)+R_I(X;\bar L;\bar H_{\bar A},s_2),
+\]
+whence $I(X;\bar L,\bar A)=R_I(X;\bar L;\bar A\otimes\bar C,\tilde s)-R_I(X;\bar L;\bar C,c)$. Taking $\bar C=\bar H_{\bar A}$, $c=s_2$, and $\tilde s=s\cdot s_2$ for any section $s$ of $\bar A$ yields $I(X;\bar L,\bar A)=R_I(X;\bar L;\bar A,s)$ by \cref{res:P9.S1.R20}~(a), which is (R). Likewise, taking $\bar C=\bar H_{\bar A}\otimes\bar H_{\bar B}$ for $\bar A\otimes\bar B$ and expanding with \cref{res:P9.S1.R20}~(a) gives (Add).
+
+Now for the induction on $D_0$: for $D_0=0$, (WD) holds by \cref{res:P9.S1.R18}~(a), so (R) and (Add) hold in dimension~$1$. Assuming (R) and (Add) in dimension $D_0+1$, \cref{res:P9.S1.R20}~(b)(iii) yields (WD) in dimension $D_0+2$, and hence (R) and (Add) in dimension $D_0+2$.
+
+\emph{Step 3: symmetry~\textup{(i)} and full multilinearity~\textup{(ii)}.} We prove~\textup{(i)} by induction on $D\ge0$. The cases $D=0,1$ are trivial. For $D=D_0+2\ge2$, $S_{D_0+2}$ is generated by the adjacent transpositions $\tau_i=(i\ \ i+1)$ ($1\le i\le D_0+1$), so it suffices to check invariance under each $\tau_i$.
+\begin{itemize}[leftmargin=*]
+\item For $i=D_0+1$ (swapping the last two slots): write $\bar L=(\bar L_1,\dots,\bar L_{D_0},\bar X,\bar Y)$. Choose $\bar H=\bar H_{\bar Y}$ and sections $\tilde s$ of $\bar Y\otimes\bar H$ and $s_0$ of $\bar H$ as in Step~1. By last-slot additivity, $I(X;\bar L',\bar X,\bar Y)=I(X;\bar L',\bar X,\bar Y\otimes\bar H)-I(X;\bar L',\bar X,\bar H)$ (where $\bar L'=(\bar L_1,\dots,\bar L_{D_0})$), and by next-to-last-slot additivity (proved for $I$ via \cref{res:P9.S1.R20}~(b)(ii) and~(R)), $I(X;\bar L',\bar Y\otimes\bar H,\bar X)-I(X;\bar L',\bar H,\bar X)=I(X;\bar L',\bar Y,\bar X)$. It therefore suffices to swap $\bar X$ with $\bar Y'$ when $\bar Y'$ admits a section $g_0\notin\fp$ of multidegree $\mathsf a(\bar Y')\in\N^K$. By prime avoidance (\cref{res:P9.S1.R15}~(a)) on $\{\fp\}\cup\operatorname{divSupp}(\fp,g_0)$, choose $c_0\in\N$, $\bar H'=\overline{\mathcal O}(c_0,\dots,c_0)_{\mathrm{FS}}$, and sections $g_1$ of $\bar X\otimes\bar H'$ and $g_2$ of $\bar H'$ avoiding every component of $\operatorname{div}_X(g_0)$. Applying \cref{res:P9.S1.R20}~(b)(i) to $(g_1,g_0)$ and $(g_2,g_0)$ together with last-slot additivity and next-to-last-slot additivity gives $I(X;\bar L',\bar X,\bar Y')=I(X;\bar L',\bar Y',\bar X)$.
+\item For $1\le i\le D_0$ (permuting the first $D_0+1$ slots by $\tau_i$): write $\bar L=(\bar M_1,\dots,\bar M_{D_0+1},\bar A)$ and expand $I(X;\bar M,\bar A)$ via Step~1 as $R_I(X;\bar M;\bar A\otimes\bar H_{\bar A},s_1)-R_I(X;\bar M;\bar H_{\bar A},s_2)$. Each $R_I$ term is invariant under $\bar M\mapsto\bar M\circ\tau_i$: on horizontal components $W$ of dimension $D_0+1$ by the induction hypothesis; on vertical components $W$ by symmetry of $\deg_{\mathsf a(\bar M)}(W)$ (\cref{res:P9.S1.R16}~(b)); and on the archimedean integral by permutation invariance of the mixed Monge--Amp\`ere density (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}ptsIntegral\_\allowbreak{}comp\_\allowbreak{}perm}).
+\end{itemize}
+Full multilinearity~\textup{(ii)} in an arbitrary slot $i\in\{1,\dots,D\}$ follows from last-slot additivity by applying the transposition $(i\ D)$ via~\textup{(i)}.
+
+\emph{Step 4: uniqueness.} Let $I$ and $J$ be two functionals satisfying last-slot additivity and~\textup{(iii)}. We show $I(X;\bar L)=J(X;\bar L)$ by induction on $D\ge1$. If $D_0\ge0$ and $I=J$ on all arithmetic varieties of dimension $D_0$ (vacuous when $D_0=0$ since no horizontal components occur in $\operatorname{div}_X(s)$ by \cref{res:P9.S1.R01.L1}~(i)), then for $X=V(\fp)$ of dimension $D_0+1$ and any $(\bar L_1,\dots,\bar L_{D_0},\bar A)$, set $\beta_\kappa:=\max(-\mathsf a(\bar A)_\kappa,0)\in\N$ and $\bar B:=\overline{\mathcal O}(\beta)_{\mathrm{FS}}$, so both $\bar B$ and $\bar A\otimes\bar B$ have multidegrees in $\N^K$. Choosing coordinate monomial sections $s_B\notin\fp$ of $\bar B$ and $s_C\notin\fp$ of $\bar A\otimes\bar B$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Inter.\allowbreak{}ThmIUnique.\allowbreak{}coordMonomial\_\allowbreak{}not\_\allowbreak{}mem}), last-slot additivity and~\textup{(iii)} give
+\begin{multline*}
+F(X;\bar L_1,\dots,\bar L_{D_0},\bar A)\\
+=R_F(X;\bar L_1,\dots,\bar L_{D_0};\bar A\otimes\bar B,s_C)
+-R_F(X;\bar L_1,\dots,\bar L_{D_0};\bar B,s_B)
+\end{multline*}
+for $F\in\{I,J\}$. Since every horizontal component $W$ of $\operatorname{div}_X(s_C)$ or $\operatorname{div}_X(s_B)$ is an arithmetic variety of dimension $D_0$ (\cref{res:P9.S1.R15}~(b)(ii)), the induction hypothesis gives $I(W;\bar L)=J(W;\bar L)$, while the vertical and archimedean terms do not depend on $F$. Thus $I=J$.
+\end{proof}
+\endgroup

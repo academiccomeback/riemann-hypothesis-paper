@@ -1,0 +1,324 @@
+% P11_S4_c.tex -- Part XI, Section 4 (third chunk): the bound at the ramified primes q, d ("Theorem B").
+% Body only. Unit P11.S4.R04a of blueprint/results_part11.jsonl, preceded by the lemmas of its split
+% (labels res:P11.S4.R04a.L1 to res:P11.S4.R04a.L7; L7, the jump conditions, is placed before L3).
+
+\medskip\noindent\emph{Conventions for this part of the section.}
+$D$ is a point (\cref{res:P3.S4.R02}) with size data $\mathsf L$ (\cref{res:P3.S4.R03}). Its host (\cref{res:P2.S5.R05}) supplies $E$, $q$, $d$, $Q_S$, $\Phi_E=\{\phi:E\to\C:\ \phi(\sqrt{-d})=i\sqrt d\}$, complex conjugation $c$ and the element $\iota_d=(1,-1,0)$ of $G=\{\pm1\}^2\times A\cong\Gal(E/\Q)$; the host conditions include $q>4tr+1$ and $d>4tr+1$ (condition (H2) of \cref{res:P2.S5.R05}). The ranks are $(k,m,t)$, $r=k+m-1$, $n_V=r+t$ and $f=2n$, so $[E:\Q]=4n=2f$. From the size data we use $b=e^{\Lx}$ (so $\log b=\Lx$), the reals $S_c>0$ and $\eta>0$ of (S16), the real $C_t$ of (S20), and the weight windows (S17), (S18); since $x>1$ and $\eps>0$ we have $\Lx>1$ and $b>e$.
+
+The local Hecke data of the point (\cref{res:P11.S1.R01}) give, for every local index $i$, a prime $\ell_i$, a complete discrete valuation ring $\cO_i$ finite over $\Z_{\ell_i}$, finite sets $Z^{\rm good}_i\subseteq Z_i\subseteq X_i$, a place $w_i$ of $\LL$ over $\ell_i$, characters $\chi_{i,c}:G_E\to\cO_i^\times$, and a finite set $Q_i$ of places of $E$ with elements $\zeta_v\in\cO_i$ ($v\in Q_i$). The index $i$ is \emph{twisted} if $w_i$ is a twisted place. For a finite $\cO_i$-module $M$ put $\operatorname{nlen}_i(M)=\len_{\cO_i}(M)/\len_{\cO_i}(\cO_i/\ell_i)$. The congruence length $c(i,\pi)$ is that of \cref{res:P11.S1.R02}. The Selmer group $\mathrm{Sel}_\pi$ of $\rho_\pi\chi_{i,1}^{-1}$, its normalised length $s_\pi=\operatorname{nlen}_i(\mathrm{Sel}_\pi)$ and the number $\delta_\ell(i)=\sum_{0<e<t}(s_0(i)+v_\ell(e))$, $s_0(i)$ the local level, are those of \cref{res:P11.S3.R01}. The Sha sum is $V(\ell)=\sum_{0<e<t}\mathrm{sl}(\ell,e)$ (\cref{res:P3.S4.R03}); by the tie in the local Hecke data, $\mathrm{sl}(\ell,e)=\len_{\Zl}\ShaOne{E}{e}$ whenever $\ShaOne Ee$ is finite. $h_E$ is the class number of $E$, and $\chi_{\rm cyc}$ the $\ell$-adic cyclotomic character.
+
+\emph{Set-ups.} A \emph{set-up} is a tuple $(D,\mathsf L,P,\mathsf n,\mathfrak h,X,C_2)$: $D$ a point with size data $\mathsf L$ and parameter record $P$ (\cref{res:P3.S4.R04a}), $\mathsf n$ a norm choice of $D$, $\mathfrak h=(H,F,C_m)$ local $p$-adic Hodge data (Hodge--Tate data, Fontaine data and a comparison, \cref{res:P11.S2.R01}), $X$ a hub datum of $D$ (\cref{res:P11.S4.R04.D1}~(a)) and $C_2\in\R$, such that the conditions (U1) to (U8) of \cref{res:P11.S4.R04.D1}~(e) hold for $(\mathsf L,\mathsf n,H,X,C_2)$: the norm-choice facts, the canonicity of $X$ for $C_2$, admissible parameters, $S_c+\eta+t+2\le b$, $\Lx\ge8$, split bound at least $60$, the family $\rho$ of $X$ is killed, and the finiteness of the groups $\ShaOne Ee$ for all primes $\ell$ (including $\ell=2$). The hub datum gives, for every $i$ and $x\in X_i$, continuous representations $r_x=r_{i,x}:G_E\to\GL_{n_V}(\cO_i)$ and $\rho_x=\rho_{i,x}:G_E\to\GL_r(\cO_i)$; by (U2) the pair $(r,\rho)$ is a point family (\cref{res:P11.S4.R05}~(F)), so every $r_i=(r_x)_{x\in X_i}$ is good. We write
+\begin{gather*}
+r^{\rm tw}_x=r_x\otimes\chi_{i,1}^{-1},\qquad r^{\rm D}_x=r_x^\vee\otimes\chi_{i,1}\chi_{\rm cyc},\\
+W_\pi=\rho_\pi\otimes\chi_{i,1}^{-1},\qquad W^{\rm D}_\pi=W_\pi^\vee\otimes\chi_{\rm cyc};
+\end{gather*}
+thus $r^{\rm D}_x$ and $W^{\rm D}_\pi$ are the Tate duals of $r^{\rm tw}_x$ and $W_\pi$.
+
+\emph{Local notation.} For a place $w$ of $E$ over a prime $\ell$, $E_w$ is the completion, $G_w\subseteq G_E$ a decomposition group (identified with $\Gal(\Qlbar/E_w)$), $K_0(w)=E_w\cap\Q_\ell^{\rm ur}$ the maximal unramified subextension, $K_s(w)=K_0(w)(\mu_{\ell^s})$, and $\deg w=[E_w:\Q_\ell]$, the ramification index times the residue degree. We use the local $p$-adic Hodge theory of \cref{res:P11.S2.R01}: for a finite extension $K/\Q_\ell$ and a finite extension $\mathcal K/\Q_\ell$, crystalline $\mathcal K$-representations $V$ of $G_K$, the set $\mathrm J_\tau(V)\subset\Z$ of $\tau$-jumps of $V$ at an embedding $\tau:K\to\mathcal K$ and their multiplicities $\mathrm{mult}_\tau(V,a)$; for a $G_K$-stable $\cO_{\mathcal K}$-lattice $T\subset V$, $\Hf(K,T)$ is the group of continuous $T$-valued cocycles whose class in $H^1(K,V)$ lies in $\Hf(K,V)$, modulo coboundaries of elements of $T$; for a surjective equivariant map $F:T_1\to T_2$ of such lattices,
+\[
+\mathrm{col}(F)=\len_{\cO_{\mathcal K}}\operatorname{coker}\bigl(\Hf(K,T_1)\to\Hf(K,T_2)\bigr).
+\]
+The field $\mathcal K$ is a \emph{good coefficient field} for $K$ if $K\subseteq K_1$, $K_1=K_0(\mu_\ell)$, and $\mathcal K$ contains $\sigma(K_1)$ for every embedding $\sigma:K_1\to\Qlbar$. For a place $w$ over $\ell_i$, a \emph{coefficient extension at $w$} is a finite extension $\mathcal K\subset\Qlbar$ of $\Q_\ell$ containing the coefficient field of the local Hecke datum at $w$ (\cref{res:P11.S1.R01}); it contains every root of unity of order dividing $\operatorname{lcm}(\ell_i,N)$, $N=Q_Sqd$, because that field does (formalized as \LeanRef{Formalism.\allowbreak{}MainNotions.\allowbreak{}TruncatedSeriesCountingIdentities.\allowbreak{}CoefExt.\allowbreak{}isGood}). For integers $\mathsf b,\mathsf S\ge0$ put $D^+(\mathsf b,\mathsf S)=[\mathsf b,\mathsf b+\mathsf S]\cap\Z$ and $D^-(\mathsf b,\mathsf S)=[-\mathsf b-\mathsf S,-\mathsf b]\cap\Z$. Logarithms to base $\ell$ are $\log_\ell y=\log y/\log\ell$.
+
+\emph{Classical inputs.} (CI) denotes the conjunction of: Fontaine's theory of $B_{\rm cris}$ and the local theory of Bloch and Kato (\cref{res:A.10.8}); global Artin reciprocity (\cref{res:A.4.1}); local Tate duality, the local Euler characteristic formula and local finiteness (\cref{res:A.11.1}); the integrality theorem of Bhatt and Scholze for lattices in crystalline representations (\cref{res:A.10.6}).
+
+%=====================================================================
+\begin{lemma}[The completions of the host at $q$ and $d$]\label{res:P11.S4.R04a.L1}
+\Origin{F}
+Let $D$ be a point, $\ell\in\{q,d\}$ and $w$ a place of $E$ over $\ell$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $\ell\equiv3\pmod 4$, the ramification index of $w$ over $\ell$ is $2$, and $c\,w\ne w$. If $\ell=q$, every element $\sigma$ of the decomposition group of $w$ fixes $\sqrt{-d}$, so $\phi\circ\sigma\in\Phi_E\iff\phi\in\Phi_E$ for every $\phi:E\to\C$. If $\ell=d$, every element $\sigma\ne1$ of the inertia group of $w$ satisfies $\sigma(\sqrt{-d})=-\sqrt{-d}$, so $\phi\circ\sigma\in\Phi_E\iff\phi\notin\Phi_E$.
+\item There is $y\in\Qlbar$ with $y^2=-\ell$ and $E_w=K_0(w)(y)$; moreover $[E_w:K_0(w)]=2$, $E_w\subseteq K_1(w)$ and $[K_1(w):\Q_\ell]=\frac{\ell-1}2\deg w$.
+\item For every set $S$ of places of $E$ over $\ell$: $2\abs S\le\sum_{w\in S}\deg w\le2f$.
+\item $\ell>4tr+1$; hence $\ell\ge7$, $t<\ell$ and $tr<[E(\mu_\ell):E]$.
+\item $\ell\notin\{g_0,g_1\}$.
+\item For every local index $i$ with $\ell_i=\ell$: $\delta_\ell(i)=t-1\le t$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.T.local\_fields\_at\_auxiliary\_primes, GlobalTheory.LocalFieldsQD.main, Formalism.MainNotions.EmbeddingTypeJumps.Conclusion0, Formalism.MainNotions.EmbeddingTypeJumps.Conclusion1, GlobalTheory.PrimesQD.ramification\_two\_and\_conjugation\_at\_q\_and\_d, GlobalTheory.HubLoc.kw\_eq\_unram\_sup\_sqrt, GlobalTheory.SqrtNegL.structure\_sqrt\_neg, GlobalTheory.T.theoremB\_localDegree\_sum\_bounds, GlobalTheory.T.mul\_lt\_finrank\_cyclotomic\_at\_q\_and\_d, GlobalTheory.T.theoremB\_ramifiedPrimes\_ne\_typePrimes, GlobalTheory.TheoremB.localDelta\_le\_cuspTwistDepth}}
+\begin{proof}
+(a) $q\equiv3\ (8)$ and $d\equiv7\ (16)$ give $\ell\equiv3\ (4)$. Since $E/\Q$ is Galois, the ramification index of $w$ equals the order of its inertia group $I_w$. The host gives $I_w=\mathrm{gal}^{-1}\{1,\gamma_\ell\}$ for an element $\gamma_\ell\ne1$ of $G$, with $\gamma_d=\iota_d$ (the inertia groups at $q$ and $d$ of the Artin map). Hence the index is $2$. That $c$ does not lie in the decomposition group $D_w$ (so $cw\ne w$), and that $D_w$ fixes $\sqrt{-d}$ when $\ell=q$, are properties of the decomposition groups at $q$ and $d$ recorded in the host. When $\ell=d$ and $\sigma\in I_w\smallsetminus\{1\}$, the image of $\sigma$ in $G$ is $\iota_d=(1,-1,0)$, whose second coordinate $-1$ is the action on $\sqrt{-d}$, so $\sigma(\sqrt{-d})=-\sqrt{-d}$. Since $\phi(\sqrt{-d})\in\{\pm i\sqrt d\}$, the statements on $\Phi_E$ follow (formalized as \LeanRef{GlobalTheory.\allowbreak{}PrimesQD.\allowbreak{}ramification\_\allowbreak{}two\_\allowbreak{}and\_\allowbreak{}conjugation\_\allowbreak{}at\_\allowbreak{}q\_\allowbreak{}and\_\allowbreak{}d}).
+
+(b) The field $E$ is generated over $\Q$ by $\sqrt{-q}$, $\sqrt{-d}$ and an element $\theta$ (depending on $\ell$) whose image in $E_w$ lies in $\Q_\ell^{\rm ur}$, because $\ell\nmid Q_S$. If $\ell=q$, then $\Q_q(\sqrt{-d})$ is unramified ($d\ne q$ odd), so $E_w$, the closure of the image of $E$, equals $M(\sqrt{-q})$ with $M=\Q_q(\theta,\sqrt{-d})\subseteq\Q_q^{\rm ur}$; symmetrically $E_w=M(\sqrt{-d})$ with $M=\Q_d(\theta,\sqrt{-q})$ if $\ell=d$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}HubLoc.\allowbreak{}kw\_\allowbreak{}eq\_\allowbreak{}unram\_\allowbreak{}sup\_\allowbreak{}sqrt}). Let $y=\sqrt{-\ell}$. As $v_\ell(y)=\frac12$, $y\notin\Q_\ell^{\rm ur}$; as $\ell\equiv3\ (4)$, the quadratic Gauss sum gives $y\in\Q_\ell(\mu_\ell)$. Now $[E_w:M]\le2$ and $E_w$ is ramified over $\Q_\ell$ by (a), so $[E_w:M]=2$; as $M\subseteq K_0(w)\subsetneq E_w$, $K_0(w)=M$, $[E_w:K_0(w)]=2$, $E_w=K_0(w)(y)\subseteq K_0(w)(\mu_\ell)=K_1(w)$, and since $K_1(w)/K_0(w)$ is totally ramified of degree $\ell-1$, $[K_1(w):\Q_\ell]=(\ell-1)[K_0(w):\Q_\ell]=\frac{\ell-1}2\deg w$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}SqrtNegL.\allowbreak{}structure\_\allowbreak{}sqrt\_\allowbreak{}neg}).
+
+(c) $\sum_{w\mid\ell}\deg w=[E:\Q]=2f$, and each $\deg w$ is $2$ times a residue degree by (a) (formalized as \LeanRef{GlobalTheory.\allowbreak{}Proof.\allowbreak{}QDDeg.\allowbreak{}locDeg\_\allowbreak{}sum\_\allowbreak{}le\_\allowbreak{}and\_\allowbreak{}ge}).
+
+(d) The first claim is (H2); as $t,r\ge1$, $\ell\ge7$ and $t<\ell$. The field $\Q(\mu_\ell)\subseteq E(\mu_\ell)$ is totally ramified of degree $\ell-1$ at $\ell$, so every place of $E(\mu_\ell)$ over $\ell$ has ramification index over $\Q$ divisible by $\ell-1$, while that of $w$ is $2$; hence $[E(\mu_\ell):E]\ge\frac{\ell-1}2>2tr$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}CycDegRam.\allowbreak{}tr\_\allowbreak{}lt\_\allowbreak{}finrank\_\allowbreak{}cyclotomic}).
+
+(e) Each of $g_0,g_1$ has $[E:\Q]$ places in $E$ (it splits completely, \cref{res:P2.S5.R05a}~(G4) and the local Hecke data), while $\ell$ is ramified by (a) (formalized as \LeanRef{GlobalTheory.\allowbreak{}Proof.\allowbreak{}TypePrimesQD.\allowbreak{}qd\_\allowbreak{}ne\_\allowbreak{}typePrimes}).
+
+(f) $q,d$ are not in the set of small primes of the host, so the local level is $s_0(i)=1$; for $0<e<t<\ell$, $v_\ell(e)=0$. Hence $\delta_\ell(i)=\sum_{0<e<t}1=t-1$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}TheoremB.\allowbreak{}localDelta\_\allowbreak{}le\_\allowbreak{}cuspTwistDepth}).
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Local Theorem A in the form used]\label{res:P11.S4.R04a.L2}
+\Origin{F}
+For $C\in\R$ and $\mathsf n,\mathsf e,\mathsf r,\mathsf S,\eta',\mathsf m,\mathsf h\in\N$ and a prime $\ell$ put
+\begin{multline*}
+A_C(\ell;\mathsf n,\mathsf e,\mathsf r,\mathsf S,\eta',\mathsf m,\mathsf h)\\
+=C(\mathsf n\mathsf e+1)\,\mathsf r\Bigl(\frac{\mathsf e\mathsf h}\ell+\mathsf e\mathsf S+\mathsf e\log_\ell\mathsf h+1+\eta'\Bigr)+\mathsf n\mathsf e(\mathsf e+1)\,\mathsf m\,C(\mathsf h+1),
+\end{multline*}
+with $\log_\ell0:=0$. Assume (CI). Let $D$ be a point with local $p$-adic Hodge data $\mathfrak h$ (a Wach datum, a Fontaine datum and a comparison, \cref{res:P11.S2.R01}), and $C\ge160$. Let $\ell$ be an odd prime, $K/\Q_\ell$ finite, $\mathsf n=[K_0:\Q_\ell]$, $\mathsf e=[K:K_0]$, $\mathcal K$ a good coefficient field for $K$, and $F:T_1\to T_2$ a surjective $G_K$-equivariant map of lattices in crystalline $\mathcal K$-representations $V_1,V_2$ with $\dim V_2=\mathsf r$. Let $\mathsf S,\eta',\mathsf m,\mathsf h\in\N$ and, for every embedding $\tau:K\to\mathcal K$, a sign $\upsilon(\tau)\in\{+,-\}$ and an integer $\mathsf b(\tau)>\eta'$ be given such that
+\begin{enumerate}[label=\textup{(A\arabic*)},leftmargin=*]
+\item $\mathrm J_\tau(V_1)\subseteq\bigl(D^{\upsilon(\tau)}(\mathsf b(\tau),\mathsf S)\cup[-\eta',\eta']\bigr)\cap[-\mathsf h,\mathsf h]$ for every $\tau$;
+\item $\sum_{\abs{\mathsf a}\le\eta'}\mathrm{mult}_\tau(V_2,\mathsf a)\le\mathsf m$ for every $\tau$;
+\item $\mathsf e=2$, or $\upsilon(\tau)=\upsilon(\tau')$ whenever $\tau|_{K_0}=\tau'|_{K_0}$.
+\end{enumerate}
+Then $\mathrm{col}(F)\le A_C(\ell;\mathsf n,\mathsf e,\mathsf r,\mathsf S,\eta',\mathsf m,\mathsf h)\,\len(\cO_{\mathcal K}/\ell)$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.T.localLifting\_of\_blochKato\_tateDuality\_eulerChar, GlobalTheory.theoremA\_closing, Formalism.MainNotions.ElementDenominator.Conclusion1, Formalism.MainNotions.ElementDenominator.TheoremBLocal, Formalism.MainNotions.ElementDenominator.thmA, Formalism.MainNotions.ElementDenominator.boundA, Formalism.MainNotions.ElementDenominator.deep, GlobalTheory.T.integralityFromMetric\_of\_160\_le, GlobalTheory.TheoremAFinal.integralityFromMetric\_of\_le, GlobalTheory.T.localLifting\_theoremA\_hypotheses\_admitted, GlobalTheory.AdmittedPartOne.all\_admitted}}
+\begin{proof}
+This is Local Theorem A, \cref{res:P11.S2.R25}, for the data $\mathfrak h$ and the constant $C$ (with $\mathsf z=\eta'$, $\mathsf b_\tau=\mathsf b(\tau)$, $\varsigma_\tau=\upsilon(\tau)$ and $\mathrm{Win}^{\pm}=D^{\pm}$), once its hypotheses (A1) to (A9), (E), (dR) and (Di) of \cref{res:P11.S2.R25.D4} are supplied. The three conditions (E) (exactness of the functor $D$ on short exact sequences of lattices), (dR) (full de Rham dimension of crystalline representations, a consequence of (F4) of \cref{res:P11.S2.R01}) and (Di) (the letter rank) are properties of the data, read off from their axioms (formalized as \LeanRef{GlobalTheory.\allowbreak{}LatExact.\allowbreak{}W\_\allowbreak{}exact}, \LeanRef{GlobalTheory.\allowbreak{}CrysDdR.\allowbreak{}finrank\_\allowbreak{}DdRE\_\allowbreak{}of\_\allowbreak{}isCrys} and \LeanRef{GlobalTheory.\allowbreak{}NL.\allowbreak{}IotaLetterRank.\allowbreak{}finrank\_\allowbreak{}iota\_\allowbreak{}letter}; they are inserted into Local Theorem A in \LeanRef{GlobalTheory.\allowbreak{}TheoremAFinal.\allowbreak{}integralityFromMetric\_\allowbreak{}of\_\allowbreak{}le}). Under (CI) the clauses (A1) to (A9) hold: the formalization assembles them as one package of thirteen clauses for the constants $(23,32,32)$, whose three lifting clauses come from the local constants $(10,23,32,32)$ of \cref{res:P11.S2.R01b} and whose other clauses are properties of the Wach and Fontaine data of \cref{res:P11.S2.R01} (formalized as \LeanRef{GlobalTheory.\allowbreak{}AdmittedPartOne.\allowbreak{}all\_\allowbreak{}admitted}).
+\end{proof}
+
+%=====================================================================
+\medskip\noindent\emph{Jump sets.} The rank $t$ is odd, so $c_0=\frac{t-1}2\in\N$. For $S\subseteq\Z$ put $S^{\rm rf}=\{(t-1)-a:\ a\in S\}$ (the reflection $a\mapsto2c_0-a$). For $1\le j\le m$ and a place $\varrho\in\Pl$, with the Harish-Chandra parameters $v_a(\varrho)$, $b_a(\varrho)$ and the lift weight $w_j(\varrho)=e_j(\varrho)$ of the point (\cref{res:P3.S4.R01}; all of them integers), put
+\begin{gather*}
+\mathrm{cl}(j,\varrho)=\{e_j(\varrho)+v_a(\varrho)+c_0\}_{1\le a\le k-1},\qquad\mathrm{lo}(j,\varrho)=\{e_j(\varrho)-b_a(\varrho)+c_0\}_{1\le a\le m},\\
+\mathrm{bl}=\{0,1,\dots,t-1\},\qquad
+J^+(j,\varrho)=\mathrm{cl}(j,\varrho)\cup\mathrm{lo}(j,\varrho)\cup\mathrm{bl},\qquad J^-(j,\varrho)=J^+(j,\varrho)^{\rm rf},
+\end{gather*}
+and $\mathrm{cl}^+=\mathrm{cl}$, $\mathrm{lo}^+=\mathrm{lo}$, $\mathrm{cl}^-=\mathrm{cl}^{\rm rf}$, $\mathrm{lo}^-=\mathrm{lo}^{\rm rf}$ (at $(j,\varrho)$); since $\mathrm{bl}^{\rm rf}=\mathrm{bl}$, $J^\pm=\mathrm{cl}^\pm\cup\mathrm{lo}^\pm\cup\mathrm{bl}$. Let $P(j,\varrho)$ be the multiset of the $n_V$ rational numbers $v_a(\varrho)$ ($1\le a\le k-1$), $-b_a(\varrho)$ ($1\le a\le m$) and $-e_j(\varrho)+\frac{t+1}2-c'$ ($1\le c'\le t$).
+
+\emph{The admissible jump statement.} For a local index $i$ with $\ell=\ell_i$ the local Hecke data come with an embedding $K_i\subset\Qlbar$ and an isomorphism $\iota_i:\Qlbar\cong\C$ such that $\iota_i(\operatorname{emb}_i(y))=y$ for $y\in\LL\subset\C$. The automorphic Galois record of the point attaches to $i$: for every embedding $\tau_0:E\to\Qlbar$ a finite multiset $\mathrm{HT}^0_i(\tau_0)$ of integers, the \emph{Hodge--Tate weights at level zero} (its image in $\C$ is $\{-z+\frac{n_V-1}2:\ z\in\mathrm{wt}_i(\iota_i\circ\tau_0)\}$, where $\mathrm{wt}_i(\sigma)$ is the multiset of infinitesimal weights of the automorphic datum of the point at $i$ and the complex embedding $\sigma$); and, for every continuous representation $\sigma$ of $G_E$ on a finite-dimensional $\Qlbar$-vector space and every place $w\mid\ell$ of $E$, the properties \emph{crystalline at $w$} and \emph{de Rham at $w$} and the multisets $\mathrm{HT}_{\tau_0}(\sigma)$ of Hodge--Tate weights of $\sigma$ at the embeddings $\tau_0$ that \emph{induce} $w$, that is, with $w=\{x\in\cO_E:\ \abs{\tau_0(x)}<1\}$. A representation over $\cO_i$ or $K_i$ is viewed over $\Qlbar$ through $K_i\subset\Qlbar$. A family $(\rho'_x)_{x\in X_i}$ of continuous homomorphisms $\rho'_x:G_E\to\GL_r(\cO_i)$ has the \emph{semisimple decomposition at} $\pi\in X_i$ for a family $(r_x)_{x\in X_i}$ if $r_\pi\otimes K_i\cong(\rho'_\pi\otimes K_i)\oplus\bigoplus_{c=1}^t\chi_{i,c}$; we then put $W'_\pi=\rho'_\pi\otimes\chi_{i,1}^{-1}$ and $W'^{\rm D}_\pi=W'^\vee_\pi\otimes\chi_{\rm cyc}$. The norm-choice facts (U1) contain, for size data with admissible parameters (U3), the \emph{admissible jump statement}; we use the following three of its clauses. Here $(r_x)_{x\in X_i}$ runs over the good families at $i$ (\cref{res:P11.S4.R05}~(F)), and $r^{\rm tw}_x$, $r^{\rm D}_x$ are formed as in the conventions.
+\begin{enumerate}[label=\textup{(AJ\arabic*)},leftmargin=*]
+\item (\emph{de Rham conditions}) For every $i$, every good family $(r_x)$ at $i$, every place $w\mid\ell_i$ and every $x\in X_i$: $r_x$ is crystalline at $w$ if $\ell_i\notin\{g_0,g_1\}$ and de Rham at $w$ if $\ell_i\in\{g_0,g_1\}$, and $\mathrm{HT}_{\tau_0}(r_x)=\mathrm{HT}^0_i(\tau_0)$ for every $\tau_0$ inducing $w$. A continuous representation crystalline at $w$ is de Rham at $w$.
+\item (\emph{dictionary}) There is a sign $\epsilon\in\{+,-\}$ such that for every $i$, every $\tau_0:E\to\overline{\Q}_{\ell_i}$, every $g\in G$ and every $\varrho\in\Pl$ with $\iota_i\circ\tau_0=\sigma_g$ and $g\in\{\varrho,\varrho c\}$ there is an integer $c_{\tau_0}$ such that, with $\varsigma=1$ if ($g\in\Pl\iff\epsilon=+$) and $\varsigma=-1$ otherwise,
+\[
+\mathrm{HT}^0_i(\tau_0)=\{\varsigma p+c_{\tau_0}:\ p\in P(j_i,\varrho)\}\quad\text{(as multisets of rational numbers)},
+\]
+and for every place $w$ induced by $\tau_0$ the character $\chi_{i,1}$ is de Rham at $w$ with $\mathrm{HT}_{\tau_0}(\chi_{i,1})=\{-\varsigma e_{j_i}(\varrho)-c_0+c_{\tau_0}\}$.
+\item (\emph{reading}) For every $i$, every good family $(r_x)$ at $i$, every place $w\mid\ell_i$, every coefficient extension $\mathcal K$ at $w$ and every embedding $\tau:E_w\to\mathcal K$, the restriction $\tau_0=\tau|_E:E\to\mathcal K\subset\overline{\Q}_{\ell_i}$ induces $w$ and $\iota_i\circ\tau_0=\sigma_g$ for some $g\in G$; and for every $x\in X_i$ such that $r_x$ and $\chi_{i,1}$ are de Rham at $w$, $\mathrm{HT}_{\tau_0}(\chi_{i,1})=\{\kappa\}$, and every $\mathsf a\in\Z$: $\mathrm{mult}_\tau(r^{\rm tw}_x,\mathsf a)$ and $\mathrm{mult}_\tau(r^{\rm D}_x,\mathsf a)$ are the multiplicities of $\mathsf a+\kappa$ and of $\kappa-1-\mathsf a$ in $\mathrm{HT}_{\tau_0}(r_x)$; if moreover $x\in Z_i$ and $(\rho'_y)$ has the semisimple decomposition at $x$, then $\mathrm{mult}_\tau(W'_x,\mathsf a)=\mathrm{mult}_\tau(r^{\rm tw}_x,\mathsf a)-[0\le\mathsf a<t]$ and $\mathrm{mult}_\tau(W'^{\rm D}_x,\mathsf a)=\mathrm{mult}_\tau(W'_x,-\mathsf a-1)$; and for each of these four representations the $\tau$-jumps are the integers of non-zero multiplicity.
+\end{enumerate}
+(Multiplicities and $\tau$-jumps are those of the restrictions to $G_w$, tensored with $\mathcal K$, in the sense of \cref{res:P11.S2.R01}; $[\,\cdot\,]$ is $1$ if the condition holds and $0$ otherwise.)
+
+\emph{The signed jump hypothesis.} For a sign $\epsilon$, the \emph{signed Hodge--Tate jump hypothesis} $(\mathrm{SJ}_\epsilon)$ is: for every local index $i$, every good family $(r_x)_{x\in X_i}$ at $i$, every place $w\mid\ell_i$, every coefficient extension $\mathcal K$ at $w$ and every embedding $\tau:E_w\to\mathcal K$ there are $g\in G$ and $\varrho\in\Pl$ with $\iota_i\circ\tau|_E=\sigma_g$ and $g\in\{\varrho,\varrho c\}$ such that, with $j=j_i$ and $\upsilon=+$ if ($g\in\Pl\iff\epsilon=+$), $\upsilon=-$ otherwise:
+\begin{enumerate}[label=\textup{(SJ\arabic*)},leftmargin=*]
+\item for all $x\in X_i$ and $\mathsf a\in\Z$: $\mathrm{mult}_\tau(r^{\rm tw}_x,\mathsf a)=[\mathsf a\in J^\upsilon(j,\varrho)]$ and $\mathrm{mult}_\tau(r^{\rm D}_x,\mathsf a)=[-\mathsf a-1\in J^\upsilon(j,\varrho)]$;
+\item for every $\pi\in Z_i$, every family $(\rho'_x)$ with the semisimple decomposition at $\pi$ and every $\mathsf a\in\Z$: $\mathrm{mult}_\tau(W'_\pi,\mathsf a)=[\mathsf a\in\mathrm{cl}^\upsilon\cup\mathrm{lo}^\upsilon]$ and $\mathrm{mult}_\tau(W'^{\rm D}_\pi,\mathsf a)=[-\mathsf a-1\in\mathrm{cl}^\upsilon\cup\mathrm{lo}^\upsilon]$ (at $(j,\varrho)$);
+\end{enumerate}
+and in (SJ1), (SJ2) the $\tau$-jumps are the integers of multiplicity $1$.
+
+\begin{lemma}[The jump conditions]\label{res:P11.S4.R04a.L7}
+\Origin{F}
+Let $D$ be a point with size data $\mathsf L$ satisfying (U3) ($\eta+t+S_c<w''$, $3w''\le b$, $b_{t'}+b'/x\le b$ for $t'\in\Top$, $t\le\eta$; $w''=w_\flat$).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item For $1\le j\le m$ and $\varrho\in\Pl$: $\eta+t+S_c<e_j(\varrho)\le b+\eta+1$; $\mathrm{cl}(j,\varrho)\subseteq[e_j(\varrho)+c_0,\,e_j(\varrho)+c_0+S_c]$, and every element of $\mathrm{cl}(j,\varrho)$ exceeds $t+1$; every $\mathsf a\in\mathrm{lo}(j,\varrho)$ satisfies $t+1\le\mathsf a\le\eta+c_0$ or $-\eta+c_0\le\mathsf a\le-2$; the sets $\mathrm{cl}(j,\varrho)$, $\mathrm{lo}(j,\varrho)$, $\mathrm{bl}$ are pairwise disjoint, $\abs{\mathrm{cl}(j,\varrho)}=k-1$, $\abs{\mathrm{lo}(j,\varrho)}=m$ and $\abs{J^\pm(j,\varrho)}=n_V$; $0\notin\mathrm{cl}(j,\varrho)\cup\mathrm{lo}(j,\varrho)$ and $-1,t\notin J^\pm(j,\varrho)$; and $\abs{\mathsf a}\le b+S_c+\eta+1+c_0\le2b$ for every $\mathsf a\in J^\pm(j,\varrho)$.
+\item If moreover the clauses (AJ1), (AJ2), (AJ3) of the admissible jump statement hold, and $\epsilon$ is the sign of (AJ2), then $(\mathrm{SJ}_\epsilon)$ holds. In particular, for every set-up there is a sign $\epsilon_0$ with $(\mathrm{SJ}_{\epsilon_0})$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}JumpSets.\allowbreak{}jumpLemma\_\allowbreak{}a\_\allowbreak{}of\_\allowbreak{}admissible\_\allowbreak{}alt\_\allowbreak{}alt, GlobalTheory.\allowbreak{}JumpSets.\allowbreak{}jumpSetBound\_\allowbreak{}of\_\allowbreak{}realPlaceFacts, GlobalTheory.\allowbreak{}JumpSets.\allowbreak{}jumpSetCloud\_\allowbreak{}of\_\allowbreak{}realPlaceFacts, GlobalTheory.\allowbreak{}JumpSets.\allowbreak{}jumpSetEta\_\allowbreak{}of\_\allowbreak{}realPlaceFacts, GlobalTheory.\allowbreak{}JumpSets.\allowbreak{}jFacts\_\allowbreak{}of, GlobalTheory.\allowbreak{}JumpSets.\allowbreak{}stmtJ\_\allowbreak{}holds\_\allowbreak{}alt, GlobalTheory.\allowbreak{}JumpStatement.\allowbreak{}holds\_\allowbreak{}all\_\allowbreak{}alt, Formalism.\allowbreak{}MainNotions.\allowbreak{}AdmissibleParameterJ.\allowbreak{}AdmJAlt, Formalism.\allowbreak{}MainNotions.\allowbreak{}AdmissibleParameterJ.\allowbreak{}AdmDict, Formalism.\allowbreak{}MainNotions.\allowbreak{}AdmissibleParameterJ.\allowbreak{}AdmRead, Formalism.\allowbreak{}MainNotions.\allowbreak{}AdmissibleParameterJ.\allowbreak{}hodgeTateJumpsAtModulesForSign, GlobalTheory.\allowbreak{}NFacts.\allowbreak{}CoreNormFacts}}
+\begin{proof}
+(a) \emph{The lift weight.} By the weight windows (S17) of \cref{res:P3.S4.R03}: at a thin place $e_j(\varrho)\ge w_\flat=w''$; at a thick place $e_j(\varrho)\ge b\ge3w''$; at a top place $\pl{t'}$, $e_j\ge b_{t'}+b'/x\ge b'/x\ge w''$, as $b_{t'}\ge b'>0$ by (S2) and $w''=b'/(xn)$. With (U3), $\eta+t+S_c<w''\le e_j(\varrho)$. The upper windows of (S17) give $e_j(\varrho)\le b+\eta+1$ at thick places, and $e_j(\varrho)\le\max(b_{t'}+b'/x,\,w'')+\eta\le b+\eta$ elsewhere, by (U3).
+
+\emph{Clouds and lows.} By (S18), $0\le v_a(\varrho)\le S_c$, which gives the window of $\mathrm{cl}$; its elements are $\ge e_j(\varrho)>\eta+t+S_c>t+1$. The inequalities of a Harish-Chandra parameter (\cref{res:P3.S4.R01}~(a)) give $v_a>u_{a+1}>v_{a+1}$, so $a\mapsto v_a(\varrho)$ is strictly decreasing, and $b_{a+1}-b_a=(b_{a+1}-e_a)+(e_a-b_a)\ge t+3$, so $a\mapsto b_a(\varrho)$ is strictly increasing; hence $\abs{\mathrm{cl}}=k-1$ and $\abs{\mathrm{lo}}=m$. If $a\le j$, then $e_j-b_a\ge e_j-b_j\ge\frac{t+3}2$, so $e_j-b_a+c_0\ge t+1$; if $a>j$, then $b_a-e_j\ge b_{j+1}-e_j\ge\frac{t+3}2$, so $e_j-b_a+c_0\le-2$; and $\abs{e_j-b_a}\le\eta$ by (S18). This is the window of $\mathrm{lo}$.
+
+\emph{Disjointness and counts.} Every element of $\mathrm{lo}$ is $\le\eta+c_0<e_j(\varrho)+c_0\le\min\mathrm{cl}$; the elements of $\mathrm{lo}$ avoid $[-1,t]$ and those of $\mathrm{cl}$ exceed $t+1$, while $\mathrm{bl}\subseteq[0,t-1]$. So the three sets are pairwise disjoint, $\abs{J^+}=(k-1)+m+t=n_V$ (as $r=k+m-1$), and $\abs{J^-}=n_V$ as the reflection is injective; $0\in\mathrm{bl}$ lies in neither $\mathrm{cl}$ nor $\mathrm{lo}$; $-1,t\notin J^+$, and the reflection exchanges $-1$ and $t$, so $-1,t\notin J^-$.
+
+\emph{Absolute bound.} For $\mathsf a\in J^+$: $\abs{\mathsf a-c_0}\le e_j(\varrho)+S_c\le b+\eta+1+S_c$ on $\mathrm{cl}$, $\abs{\mathsf a-c_0}\le\eta$ on $\mathrm{lo}$ and $\abs{\mathsf a-c_0}\le c_0$ on $\mathrm{bl}$; the reflection preserves $\abs{\mathsf a-c_0}$, so $\abs{\mathsf a}\le c_0+\abs{\mathsf a-c_0}\le b+S_c+\eta+1+c_0$ on $J^\pm$. Finally $c_0+1\le t$ and $\eta+t+S_c<w''\le b/3$ give $b+S_c+\eta+1+c_0\le2b$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}JumpSets.\allowbreak{}jumpSetBound\_\allowbreak{}of\_\allowbreak{}realPlaceFacts}, \LeanRef{GlobalTheory.\allowbreak{}JumpSets.\allowbreak{}jumpSetCloud\_\allowbreak{}of\_\allowbreak{}realPlaceFacts} and \LeanRef{GlobalTheory.\allowbreak{}JumpSets.\allowbreak{}jumpSetEta\_\allowbreak{}of\_\allowbreak{}realPlaceFacts}, from the list of facts \LeanRef{GlobalTheory.\allowbreak{}JumpSets.\allowbreak{}jFacts\_\allowbreak{}of}).
+
+(b) Fix $i$, a good family $(r_x)$ at $i$, $w\mid\ell=\ell_i$, a coefficient extension $\mathcal K$ at $w$ and $\tau:E_w\to\mathcal K$, and put $j=j_i$, $\tau_0=\tau|_E$. By (AJ3), $\tau_0$ induces $w$ and $\iota_i\circ\tau_0=\sigma_g$ for some $g\in G$. The places $\Pl=\{g:g_2=1\}$ form a subgroup of index $2$ of $G$ not containing $c$, so $g\in\{\varrho,\varrho c\}$ for a unique $\varrho\in\Pl$. Let $\varsigma$ and $c_{\tau_0}$ be given by (AJ2) at $(i,\tau_0,g,\varrho)$, and $\kappa=-\varsigma e_j(\varrho)-c_0+c_{\tau_0}$, so that $\chi_{i,1}$ is de Rham at $w$ with $\mathrm{HT}_{\tau_0}(\chi_{i,1})=\{\kappa\}$. Put $\upsilon=+$ if $\varsigma=1$ and $\upsilon=-$ if $\varsigma=-1$; this is the $\upsilon$ of $(\mathrm{SJ}_\epsilon)$. By (AJ1), every $r_x$ is de Rham at $w$ (if $\ell\notin\{g_0,g_1\}$ because it is crystalline there) and $\mathrm{HT}_{\tau_0}(r_x)=\mathrm{HT}^0_i(\tau_0)=\{\varsigma p+c_{\tau_0}:\ p\in P(j,\varrho)\}$.
+
+\emph{Counting.} For $\mathsf a\in\Z$ and $p\in P(j,\varrho)$, since $\varsigma^2=1$,
+\[
+\mathsf a+\kappa=\varsigma p+c_{\tau_0}\iff p+e_j(\varrho)+c_0=\begin{cases}\mathsf a&(\varsigma=1),\\ 2c_0-\mathsf a=(t-1)-\mathsf a&(\varsigma=-1).\end{cases}
+\]
+The map $p\mapsto p+e_j(\varrho)+c_0$ carries the three parts of $P(j,\varrho)$ onto $\mathrm{cl}(j,\varrho)$, $\mathrm{lo}(j,\varrho)$ and $\{t-c':1\le c'\le t\}=\mathrm{bl}$, injectively on each part (the $v_a$ are distinct, the $b_a$ are distinct); by (a) these three sets are disjoint. So $P(j,\varrho)$ has no repeated element, and the multiplicity of $\mathsf a+\kappa$ in $\mathrm{HT}_{\tau_0}(r_x)$ is $[\mathsf a\in J^\upsilon(j,\varrho)]$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}JumpSets.\allowbreak{}count\_\allowbreak{}key}). By (AJ3), $\mathrm{mult}_\tau(r^{\rm tw}_x,\mathsf a)=[\mathsf a\in J^\upsilon]$, and $\mathrm{mult}_\tau(r^{\rm D}_x,\mathsf a)$ is the multiplicity of $\kappa-1-\mathsf a=(-\mathsf a-1)+\kappa$, that is $[-\mathsf a-1\in J^\upsilon]$. This is (SJ1).
+
+\emph{The part $W'$.} Let $\pi\in Z_i$ and let $(\rho'_x)$ have the semisimple decomposition at $\pi$. By (AJ3) and (SJ1), $\mathrm{mult}_\tau(W'_\pi,\mathsf a)=[\mathsf a\in J^\upsilon]-[\mathsf a\in\mathrm{bl}]$. Since $\mathrm{bl}\subseteq J^\upsilon$ and, by (a), $J^\upsilon\smallsetminus\mathrm{bl}=\mathrm{cl}^\upsilon\cup\mathrm{lo}^\upsilon$, this is $[\mathsf a\in\mathrm{cl}^\upsilon\cup\mathrm{lo}^\upsilon]$; and $\mathrm{mult}_\tau(W'^{\rm D}_\pi,\mathsf a)=\mathrm{mult}_\tau(W'_\pi,-\mathsf a-1)$. This is (SJ2). In all cases (AJ3) identifies the $\tau$-jumps with the integers of non-zero multiplicity.
+
+For the last sentence: in a set-up, (U3) holds and (U1) contains the admissible jump statement for $\mathsf L$, of which (AJ1)--(AJ3) are clauses (the formal statement also contains the distinctness of the absolutely irreducible constituents of good families at the level primes, which is not used here). The formalization proves, besides (a), further counting statements on these sets (the numbers of negative elements of the lows and of the dual sets, and size bounds for the dual sets) that are not used in this Part.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Hodge--Tate jump windows at the places over $q$ and $d$]\label{res:P11.S4.R04a.L3}
+\Origin{F}
+Assume (CI), let $(D,\mathsf L,P,\mathsf n,\mathfrak h,X,C_2)$ be a set-up, and let $\epsilon_0\in\{+,-\}$ be a sign for which the signed Hodge--Tate jump hypothesis $(\mathrm{SJ}_{\epsilon_0})$ holds (such a sign exists by \cref{res:P11.S4.R04a.L7}~(b)). Let $i$ be a twisted local index with $\ell=\ell_i\in\{q,d\}$ and $Z^{\rm good}_i\ne\emptyset$. Say that an embedding $\tau:E_w\to\mathcal K$ ($w\mid\ell$, $\mathcal K$ a coefficient extension at $w$) has \emph{type $+$} if it restricts to an embedding of $E_w$ into the coefficient field of the local datum at $w$ carrying the image of $E$ into the image of $\LL$ so that the induced embedding $E\to\LL\hookrightarrow\C$ lies in $\Phi_E$, and \emph{type $-$} if it lies in $\{\bar\phi:\phi\in\Phi_E\}$. Then for every place $w$ of $E$ over $\ell$, every coefficient extension $\mathcal K$ at $w$ and every embedding $\tau:E_w\to\mathcal K$ there are $s\in\Z$ and finite sets $J_c,J_l\subset\Z$ with:
+\begin{enumerate}[label=\textup{(J\arabic*)},leftmargin=*]
+\item $\eta+t+1<s\le b+\eta+t+1$;
+\item $\abs{J_c}=k-1$ and $\abs{J_l}=m$;
+\item every $\mathsf a\in J_l$ satisfies $-\eta+\frac{t-1}2\le\mathsf a\le-2$ or $t+1\le\mathsf a\le\eta+\frac{t-1}2$;
+\item $J_c\subseteq[s,s+S_c]$ or $J_c\subseteq[-s-S_c,-s]$; moreover, if $\tau$ has type $\epsilon_0$ (i.e.\ type $+$ when $\epsilon_0=+$, type $-$ when $\epsilon_0=-$), then $J_c\subseteq[s,s+S_c]$, and if $\tau$ has type $-\epsilon_0$ (type $-$ when $\epsilon_0=+$, type $+$ when $\epsilon_0=-$), then $J_c\subseteq[-s-S_c,-s]$;
+\item for every $x\in X_i$: $\mathrm J_\tau(r^{\rm tw}_x|_{G_w}\otimes\mathcal K)=J_c\cup J_l\cup\{0,1,\dots,t-1\}$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.T.hodgeJumpParameters\_of\_setup, GlobalTheory.HostJumpWin.main\_alt\_alt, GlobalTheory.JumpStatement.holds\_all\_alt, Formalism.MainNotions.AdmissibleParameterJ.JumpConditions, Formalism.MainNotions.AdmissibleParameterJ.ConclusionJa, GlobalTheory.HostJumpWin.key\_sets, GlobalTheory.HostJumpWin.sz\_bounds, Formalism.MainNotions.EmbeddingTypeJumps.HodgeJumpWindowsAtDistinguishedPrimes, Formalism.MainNotions.AdmissibleParameterJ.hodgeTateJumpsAtModulesForSign, Formalism.MainNotions.AdmissibleParameterJ.JJ, Formalism.MainNotions.AdmissibleParameterJ.CloudCentreDistance, Formalism.MainNotions.AdmissibleParameterJ.jcCondition, GlobalTheory.HostJumpWin.typeU\_of\_emb, GlobalTheory.HTW.exists\_letter\_of\_local\_embedding, Formalism.MainNotions.EmbeddingTypeJumps.UpAt, Formalism.MainNotions.EmbeddingTypeJumps.DownAt}}
+\begin{proof}
+Fix $w$, $\mathcal K$ and $\tau$ as in the statement, put $j=j_i$ and let $\tau_0=\tau|_E:E\to\mathcal K\subset\Qlbar$.
+
+\emph{The jumps.} The family $(r_x)_{x\in X_i}$ is good (conventions). By $(\mathrm{SJ}_{\epsilon_0})$, (SJ1), there are $g\in G$ and $\varrho\in\Pl$ with $\iota_i\circ\tau_0=\sigma_g$ ($\sigma_g=\phi_0\circ\mathrm{gal}^{-1}(g)$ as in \cref{res:P3.S4.R02}) and $g\in\{\varrho,\varrho c\}$ such that, with $\upsilon=+$ if ($g\in\Pl\iff\epsilon_0=+$) and $\upsilon=-$ otherwise,
+\[
+\mathrm J_\tau(r^{\rm tw}_x|_{G_w}\otimes\mathcal K)=J^\upsilon(j,\varrho)=\mathrm{cl}^\upsilon\cup\mathrm{lo}^\upsilon\cup\{0,\dots,t-1\}\qquad(x\in X_i).
+\]
+The numbers $e_j(\varrho)$, $v_a(\varrho)$, $b_a(\varrho)$ are integers, so $\mathrm{cl},\mathrm{lo}\subset\Z$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}HostJumpWin.\allowbreak{}cloudJ\_\allowbreak{}int} and \LeanRef{GlobalTheory.\allowbreak{}HostJumpWin.\allowbreak{}lowJ\_\allowbreak{}int}). By \cref{res:P11.S4.R04a.L7}~(a), which uses (U3) only: $\mathrm{cl}(j,\varrho)\subseteq c_0+[e_j(\varrho),e_j(\varrho)+S_c]$; every $a\in\mathrm{lo}(j,\varrho)$ satisfies $-\eta+c_0\le a\le-2$ or $t+1\le a\le\eta+c_0$; $\abs{\mathrm{cl}(j,\varrho)}=k-1$, $\abs{\mathrm{lo}(j,\varrho)}=m$; and $-1,t\notin J^\pm(j,\varrho)$.
+
+\emph{The size of the lift weight.} The weight windows (S17) at thick, top and thin places, the admissibility of the parameters (U3) ($\eta+t+S_c<w''$, $3w''\le b$, $b_{t'}+b'/x\le b$ for $t'\in\Top$, $t\le\eta$) and the parameter choice of the point give
+\[
+\eta+t+1+c_0<w_j(\varrho)\le b+\eta+1\qquad(1\le j\le m,\ \varrho\in\Pl)
+\]
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}HostJumpWin.\allowbreak{}sz\_\allowbreak{}bounds}).
+
+\emph{The windows.} If $\upsilon=+$ put $s=w_j(\varrho)+c_0$, $J_c=\mathrm{cl}$, $J_l=\mathrm{lo}$; then $J_c\subseteq[s,s+S_c]$. If $\upsilon=-$ put $s=w_j(\varrho)-c_0$, $J_c=\mathrm{cl}^{\rm rf}$, $J_l=\mathrm{lo}^{\rm rf}$; then $J_c\subseteq[-s-S_c,-s]$, and the reflection $a\mapsto 2c_0-a$ exchanges the two intervals of (J3). In both cases (J5) is the display above, (J2) holds because the reflection is injective, and (J1) follows from the bounds on $w_j(\varrho)$: $s\ge w_j(\varrho)-c_0>\eta+t+1$ and $s\le w_j(\varrho)+c_0\le b+\eta+1+c_0\le b+\eta+t+1$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}HostJumpWin.\allowbreak{}key\_\allowbreak{}sets}). So $J_c\subseteq[s,s+S_c]$ if $\upsilon=+$ and $J_c\subseteq[-s-S_c,-s]$ if $\upsilon=-$, which is the first clause of (J4).
+
+\emph{The signed clauses of (J4).} Suppose that $\tau$ has type $+$ or type $-$, and let $\phi:E\to\C$ be the induced embedding: for $x\in E$, $\tau_0(x)$ is the image in $\mathcal K$ of some $y\in\LL$, and $\phi(x)=y\in\C$. As $\iota_i$ is the identity on the image of $\LL$ (the compatibility recalled before (AJ1)), $\sigma_g=\iota_i\circ\tau_0=\phi$. Moreover $\sigma_g(\sqrt{-d})=\phi_0\bigl(\mathrm{gal}^{-1}(g)\sqrt{-d}\bigr)=g_2\,\phi_0(\sqrt{-d})=g_2\,i\sqrt d$, with $g_2$ the second coordinate of $g$ and $\phi_0\in\Phi_E$ (\cref{res:P2.S5.R05}~(a), (H4)); so $\sigma_g\in\Phi_E$ if and only if $g\in\Pl$. If $\tau$ has type $+$, then $\phi\in\Phi_E$ and $g\in\Pl$; if $\tau$ has type $-$, then $\phi(\sqrt{-d})=-i\sqrt d$ and $g\notin\Pl$. Hence, if $\tau$ has type $\epsilon_0$, then ($g\in\Pl\iff\epsilon_0=+$) holds, $\upsilon=+$ and $J_c\subseteq[s,s+S_c]$; if $\tau$ has type $-\epsilon_0$, then $\upsilon=-$ and $J_c\subseteq[-s-S_c,-s]$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}HostJumpWin.\allowbreak{}typeU\_\allowbreak{}of\_\allowbreak{}emb}).
+\end{proof}
+
+\noindent The second Fontaine condition needed below concerns sums of the dual representations. We say that \emph{(HF) holds at $i$} if for every place $w$ over $\ell_i$ and every coefficient extension $\mathcal K$ at $w$:
+\begin{enumerate}[label=\textup{(HF\arabic*)},leftmargin=*]
+\item every $\mathcal K$-representation $V_1$ of $G_w$ that embeds equivariantly into a finite direct sum of the $r^{\rm D}_x|_{G_w}\otimes\mathcal K$ ($x\in X_i$) is crystalline, and for every $\tau$ and every $\mathsf a\in\mathrm J_\tau(V_1)$ there is $x\in X_i$ with $-\mathsf a-1\in\mathrm J_\tau(r^{\rm tw}_x|_{G_w}\otimes\mathcal K)$;
+\item for every $\pi\in Z^{\rm good}_i$, $W^{\rm D}_\pi|_{G_w}\otimes\mathcal K$ is crystalline, and $\mathrm{mult}_\tau(W^{\rm D}_\pi,\mathsf a)=1$ if $-\mathsf a-1\in\mathrm J_\tau(r^{\rm tw}_\pi|_{G_w}\otimes\mathcal K)\smallsetminus\{0,\dots,t-1\}$, and $\mathrm{mult}_\tau(W^{\rm D}_\pi,\mathsf a)=0$ otherwise.
+\end{enumerate}
+
+%=====================================================================
+\begin{lemma}[The Fontaine conditions at $q$ and $d$]\label{res:P11.S4.R04a.L3b}
+\Origin{F}
+Assume (CI) and let $(D,\mathsf L,P,\mathsf n,\mathfrak h,X,C_2)$ be a set-up. Then (HF) holds at every twisted local index $i$ with $\ell_i\in\{q,d\}$ and $Z^{\rm good}_i\ne\emptyset$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.T.fontaine\_quotient\_degrees\_of\_ptFam, GlobalTheory.HubFon.main\_alt\_alt, GlobalTheory.TateDualCrys.crystalline\_and\_jumps, GlobalTheory.TateDualCrys.tateDual, GlobalTheory.SummandJumps.main, Formalism.MainNotions.EmbeddingTypeJumps.FontaineSubOfSumsAtDistinguishedPrimes, GlobalTheory.T.split\_bound\_of\_params\_alt}}
+\begin{proof}
+Let $\ell=\ell_i$, and fix a place $w\mid\ell$ and a coefficient extension $\mathcal K$ at $w$. Since $\ell\notin\{g_0,g_1\}$ (\cref{res:P11.S4.R04a.L1}~(e)), \cref{res:P11.S4.R04.L1} applies at $(i,\pi)$ for every $\pi\in Z^{\rm good}_i$. We use two of its conditions: by (G2), every $r^{\rm tw}_x|_{G_w}\otimes\mathcal K$ ($x\in X_i$) is crystalline, every integer has multiplicity at most $1$ as a $\tau$-jump of it, and for $1\le c\le t$ the only $\tau$-jump of $\chi_{i,c}\chi_{i,1}^{-1}$ is $c-1$; and the decomposition $r_\pi\otimes K_i\cong(\rho_\pi\otimes K_i)\oplus\bigoplus_{c=1}^t\chi_{i,c}$ holds at every $\pi\in Z^{\rm good}_i$.
+
+(HF1) By Fontaine's theory ((F2), (F3) of \cref{res:P11.S2.R01}), the Tate dual $V^\vee(1)$ of a crystalline representation $V$ is crystalline and $\mathrm{mult}_\tau(V^\vee(1),\mathsf a)=\mathrm{mult}_\tau(V,-\mathsf a-1)$ for all $\tau,\mathsf a$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}TateDualCrys.\allowbreak{}tateDual}); so each $r^{\rm D}_x|_{G_w}\otimes\mathcal K$ is crystalline with $\tau$-jumps $\{-\mathsf a-1:\mathsf a\in\mathrm J_\tau(r^{\rm tw}_x|_{G_w}\otimes\mathcal K)\}$. A representation $V_1$ embedding into a finite direct sum of crystalline representations is crystalline, and its jumps are among those of the summands, by (F1) applied to the direct sum and to the embedding (formalized as \LeanRef{GlobalTheory.\allowbreak{}TateDualCrys.\allowbreak{}isCrys\_\allowbreak{}of\_\allowbreak{}isSubOfSums} and \LeanRef{GlobalTheory.\allowbreak{}SubSumJumps.\allowbreak{}jumpsInV\_\allowbreak{}of\_\allowbreak{}isSubOfSums}). This is (HF1).
+
+(HF2) Let $\pi\in Z^{\rm good}_i$. Twisting the decomposition by $\chi_{i,1}^{-1}$ gives $r^{\rm tw}_\pi|_{G_w}\otimes\mathcal K\cong(W_\pi|_{G_w}\otimes\mathcal K)\oplus\bigoplus_{c=1}^t\chi_{i,c}\chi_{i,1}^{-1}$. By (F1), $W_\pi|_{G_w}\otimes\mathcal K$ is crystalline and, the $c$-th character having the single jump $c-1$,
+\[
+\mathrm{mult}_\tau(W_\pi,b)=\mathrm{mult}_\tau(r^{\rm tw}_\pi,b)-[\,0\le b<t\,]\qquad(b\in\Z).
+\]
+As $\mathrm{mult}_\tau(r^{\rm tw}_\pi,b)\le1$, and it is $\ge1$ for $0\le b<t$, the multiplicity $\mathrm{mult}_\tau(W_\pi,b)$ is $1$ if $b\in\mathrm J_\tau(r^{\rm tw}_\pi)\smallsetminus\{0,\dots,t-1\}$ and $0$ otherwise. Since $W^{\rm D}_\pi$ is the Tate dual of $W_\pi$, it is crystalline with $\mathrm{mult}_\tau(W^{\rm D}_\pi,\mathsf a)=\mathrm{mult}_\tau(W_\pi,-\mathsf a-1)$; this is (HF2). (The formalization proves (HF) by the same bookkeeping, formalized as \LeanRef{GlobalTheory.\allowbreak{}TateDualCrys.\allowbreak{}crystalline\_\allowbreak{}and\_\allowbreak{}jumps}, taking the crystallinity of the $r^{\rm tw}_x$ from the de Rham conditions of the family in (U1) and the jumps of the characters from the identity $\chi_{i,c}\chi_{i,1}^{-1}=\chi_{\rm cyc}^{1-c}$ of the local Hecke data.)
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Row lengths at the places over $q$ and $d$]\label{res:P11.S4.R04a.L4}
+\Origin{F}
+Let $D$ be a point with size data and $C_A\in\R$; put $C_A^+=\max(C_A,0)$. Let $i$ be a twisted local index with $\ell=\ell_i\in\{q,d\}$ and $Z^{\rm good}_i\ne\emptyset$, and let $\pi\in Z^{\rm good}_i$. Assume that the conclusion of \cref{res:P11.S4.R04a.L2} holds with the constant $C_A$ in place of $C$, that the conclusion of \cref{res:P11.S4.R04a.L3} (for some sign $\epsilon_0\in\{+,-\}$) and (HF) hold at $i$, and that $S_c+\eta+t+2\le b$. For a place $w$ of $E$ over $\ell$ put
+\[
+\mathsf X_\ell=\frac{4b}\ell+2S_c+2\log_\ell(2b)+1+\eta+t,\qquad\mathsf Y=2b+1,
+\]
+\[
+\mathrm{lr}(w)=\Bigl\lceil C_A^+\bigl((\deg w+1)\,r\,\mathsf X_\ell+3\deg w\,m\,\mathsf Y\bigr)\Bigr\rceil.
+\]
+Then $\mathrm{lr}(w)\le C_A^+\bigl((\deg w+1)r\mathsf X_\ell+3\deg w\,m\mathsf Y\bigr)+1$, and the row-length condition of \cref{res:P11.S3.R14} holds at $(i,\pi)$ with lengths $\mathrm{lr}$ for every declaration of the places over $\ell$: for every place $w\mid\ell$, every coefficient extension $\mathcal K$ at $w$, every $G_w$-stable lattice $T_2$ in a representation $V_2\cong W^{\rm D}_\pi|_{G_w}\otimes\mathcal K$ carried onto the standard lattice, every $G_w$-stable lattice $T_1$ in a representation $V_1$ that embeds into a finite direct sum of the $r^{\rm D}_x|_{G_w}\otimes\mathcal K$ ($x\in X_i$), and every surjective equivariant map $F:T_1\to T_2$,
+\[
+\mathrm{col}(F)\le\mathrm{lr}(w)\,\len(\cO_{\mathcal K}/\ell).
+\]
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.TheoremB.rowBound, GlobalTheory.T.rowPlaces\_satisfy\_rowHypothesis\_at\_q\_and\_d, GlobalTheory.RowBoundB.row\_bound, GlobalTheory.RowBoundB.jump\_windows, GlobalTheory.RowBoundB.rowAt\_of\_thmA, GlobalTheory.RowBoundB.boundA\_le, GlobalTheory.RowBoundB.sum\_le\_card, GlobalTheory.RowBoundB.good\_one, Formalism.MainNotions.N.RowAt, Formalism.MainNotions.TruncatedSeriesCountingIdentities.LengthBoundAtPlaces}}
+\begin{proof}
+The first inequality is $\lceil y\rceil<y+1$. Fix $w$, $\mathcal K$, $T_1$, $T_2$, $F$ as in the statement and an embedding $\tau:E_w\to\mathcal K$; let $s,J_c,J_l$ be given by \cref{res:P11.S4.R04a.L3}. We apply \cref{res:P11.S4.R04a.L2} to $K=E_w$, with
+\begin{gather*}
+\mathsf n=[K_0(w):\Q_\ell],\quad\mathsf e=2,\quad\mathsf r=r,\\
+\mathsf S=\floor{S_c},\quad\eta'=\floor\eta+t,\quad\mathsf m=m,\quad\mathsf h=\floor{2b},
+\end{gather*}
+and with the sign and depth chosen as follows: if $J_c\subseteq[s,s+S_c]$, then $\upsilon(\tau)=-$ and $\mathsf b(\tau)=s+1$; if $J_c\subseteq[-s-S_c,-s]$, then $\upsilon(\tau)=+$ and $\mathsf b(\tau)=s-1$. By \cref{res:P11.S4.R04a.L1}~(b), $\mathsf e=[E_w:K_0(w)]=2$ and $E_w\subseteq K_1(w)$; as $\mathcal K$ contains $\mu_\ell$ and all conjugates of $E_w$, it contains all conjugates of $K_1(w)$, so $\mathcal K$ is a good coefficient field for $E_w$ (formalized as \LeanRef{Formalism.\allowbreak{}MainNotions.\allowbreak{}TruncatedSeriesCountingIdentities.\allowbreak{}CoefExt.\allowbreak{}IsGood.\allowbreak{}good\_\allowbreak{}one}) and (A3) holds; the representations $V_1$, $V_2$ are crystalline by (HF1), (HF2), and $\dim V_2=r$.
+
+\emph{$\mathsf b(\tau)>\eta'$.} By (J1), $\floor\eta+t+1<s$ as integers, so $\floor\eta+t\le s-2<s\pm1$.
+
+\emph{(A1).} Let $\mathsf a\in\mathrm J_\tau(V_1)$. By (HF1) and (J5), $\mathsf a':=-\mathsf a-1\in J_c\cup J_l\cup\{0,\dots,t-1\}$. If $\mathsf a'\in J_c\subseteq[s,s+S_c]$, then $\mathsf a\in[-(s+1)-\floor{S_c},-(s+1)]=D^-(s+1,\floor{S_c})$; if $\mathsf a'\in J_c\subseteq[-s-S_c,-s]$, then $\mathsf a\in[s-1,s-1+\floor{S_c}]=D^+(s-1,\floor{S_c})$. If $\mathsf a'\in J_l$, (J3) gives $1\le\mathsf a\le\eta-c_0-1$ or $-\eta-c_0-1\le\mathsf a\le-t-2$, so $\abs{\mathsf a}\le\floor\eta+t$ (recall $c_0=\frac{t-1}2\ge0$). If $0\le\mathsf a'<t$, then $-t\le\mathsf a\le-1$. Finally, in all cases $\abs{\mathsf a}\le s+1+\floor{S_c}\le b+\eta+t+2+S_c\le2b$ by (J1) and $S_c+\eta+t+2\le b$, so $\abs{\mathsf a}\le\floor{2b}=\mathsf h$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}RowBoundB.\allowbreak{}jump\_\allowbreak{}windows}).
+
+\emph{(A2).} Let $\abs{\mathsf a}\le\eta'$. Then $\abs{\mathsf a'}\le\floor\eta+t+1<s$, so $\mathsf a'\notin J_c$ by (J4). By (HF2) and (J5), $\mathrm{mult}_\tau(V_2,\mathsf a)\in\{0,1\}$, and it is $0$ unless $\mathsf a'\in J_l$ (the case $\mathsf a'\in\{0,\dots,t-1\}$ is excluded in (HF2)). As $\mathsf a\mapsto-\mathsf a-1$ is injective, $\sum_{\abs{\mathsf a}\le\eta'}\mathrm{mult}_\tau(V_2,\mathsf a)\le\abs{J_l}=m$ by (J2) (formalized as \LeanRef{GlobalTheory.\allowbreak{}RowBoundB.\allowbreak{}sum\_\allowbreak{}le\_\allowbreak{}card}).
+
+\emph{Conclusion.} By \cref{res:P11.S4.R04a.L2}, $\mathrm{col}(F)\le A\,\len(\cO_{\mathcal K}/\ell)$ with
+\[
+A=A_{C_A}(\ell;\mathsf n,2,r,\floor{S_c},\floor\eta+t,m,\floor{2b}).
+\]
+The local degree is $\deg w=[E_w:\Q_\ell]=2\mathsf n$ (the completion of the local Hecke datum at $w$ has degree $\deg w$, formalized as \LeanRef{GlobalTheory.\allowbreak{}BridgeTie.\allowbreak{}localCoefficientCompatibility}). Hence
+\begin{align*}
+A=C_A\Bigl(&(\deg w+1)\,r\Bigl(\frac{2\floor{2b}}\ell+2\floor{S_c}+2\log_\ell\floor{2b}+1+\floor\eta+t\Bigr)\\
+&+3\deg w\,m\,(\floor{2b}+1)\Bigr),
+\end{align*}
+and using $\floor{2b}\le2b$, $1\le\floor{2b}$, $\floor{S_c}\le S_c$, $\floor\eta\le\eta$ and $C_A\le C_A^+$ we get $A\le C_A^+\bigl((\deg w+1)r\mathsf X_\ell+3\deg w\,m\mathsf Y\bigr)\le\mathrm{lr}(w)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}RowBoundB.\allowbreak{}boundA\_\allowbreak{}le}).
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[The trivial-bound exponent at $q$ and $d$]\label{res:P11.S4.R04a.L5}
+\Origin{F}
+Assume (CI) and let $(D,\mathsf L,P,\mathsf n,\mathfrak h,X,C_2)$ be a set-up. For integers $\mathsf h,N\ge1$ put $\lambda=\floor{\log_\ell(2\mathsf h)}$ and
+\[
+c^{\rm num}(\ell,\mathsf h,t,N)=(3+\lambda)+t\bigl(3+N(4+2\lambda)\bigr)+4t+3 .
+\]
+Let $i$ be a twisted local index with $\ell=\ell_i\in\{q,d\}$ and $Z^{\rm good}_i\ne\emptyset$, $\pi\in Z^{\rm good}_i$, and $c_B=c^{\rm num}(\ell,\floor{2b},t,2fn_V)$. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item the trivial-bound condition of \cref{res:P11.S3.R14} holds at $(i,\pi)$ with exponent $c_B$, at every place $w$ over $\ell$, for the jump sets $\mathrm J_\tau(r^{\rm tw}_\pi|_{G_w})$;
+\item $c_B\le60\,t\,f\,(r+t)\,\Lx$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.TheoremB.tbConst, GlobalTheory.T.blockBound\_qd\_places\_uniformConst, GlobalTheory.TheoremBTB.main, GlobalTheory.TheoremBTB.localTB, GlobalTheory.TheoremBTB.jointCond\_at\_qd, GlobalTheory.TheoremBTB.cBnum\_le, GlobalTheory.HubLoc.cBnum, GlobalTheory.T.localCondition\_of\_local\_theorem\_hypW, GlobalTheory.TBLocalW.tb\_of\_localW, GlobalTheory.HubLoc.window\_and\_cTB\_of\_jumps\_at\_embeddings, Formalism.MainNotions.N.JointConditionTameBound, Formalism.MainNotions.TruncatedSeriesCountingIdentities.admTB, Formalism.MainNotions.N.TBAt}}
+\begin{proof}
+(a) \emph{Reduction to the tame bound.} We apply the trivial bound in the family form, \cref{res:P11.S2.R17.L7}, to the family $(r_x)_{x\in X_i}$ at $\pi$, with $M_0=h_0=\floor{2b}$ and the constant $c_B$; its conclusions (TB1), (TB2) at every $w\mid\ell$ and every good coefficient extension are the trivial-bound condition of \cref{res:P11.S3.R14} at $(i,\pi)$ (and every coefficient extension at $w$ is good, by the conventions). Of its hypotheses, (H1) is Theorem TB, \cref{res:P11.S2.R17}~(b), which holds under (CI); (H2) is the Wach hypothesis for crystalline lattices with jumps in a window, a property of the Wach data (\cref{res:P11.S2.R01}); (H3) is Fontaine's theory at the places over $\ell$ (\cref{res:P11.S2.R01}~(A)). It remains to verify the tame bound (H4) at every $w\mid\ell$: the inertia subgroup of the local Galois group at $w$ is the inertia group of $E_w$, which holds at every place (formalized as \LeanRef{GlobalTheory.\allowbreak{}BridgeInertia.\allowbreak{}inertEq}); $E_w\subseteq K_1(w)$; and for every good $\mathcal K$ and every crystalline lattice $Y$ whose $\tau$-jumps lie in $\mathrm J_\tau(r^{\rm tw}_\pi|_{G_w}\otimes\mathcal K)$ for every $\tau$, all jumps of $Y$ lie in $[-\floor{2b},\floor{2b}]$ and $c_{\rm TB}(Y,\floor{2b},\floor{2b},e)\le c_B$ for $0\le e<t$, where $c_{\rm TB}$ is the exponent of \cref{res:P11.S2.R17.L5} with $s=1$, a function of $\ell$, of the jumps of $Y$, of $e$ and of the $\ell$-adic valuations of the degrees $[K_{s'}(w):\Q_\ell]$, $[E_w:\Q_\ell]$. (This application of the family form is formalized as \LeanRef{GlobalTheory.\allowbreak{}TBLocalW.\allowbreak{}tb\_\allowbreak{}of\_\allowbreak{}localW}.)
+
+\emph{Verification of (H4) at $q$ and $d$.} $\ell\ne2$ and $E_w\subseteq K_1(w)$ by \cref{res:P11.S4.R04a.L1}~(a), (b). For $\tau:E_w\to\mathcal K$ let $U_\tau=J_c\cup J_l\cup\{0,\dots,t-1\}$ with $J_c,J_l$ from \cref{res:P11.S4.R04a.L3}. By (J5), $\mathrm J_\tau(Y)\subseteq U_\tau$; by (J2), $\abs{U_\tau}\le(k-1)+m+t=n_V$; by (J1), (J3), (J4) and $S_c+\eta+t+2\le b$ (part of the set-up), every $u\in U_\tau$ satisfies $-\floor{2b}\le u$ and $u+1\le\floor{2b}$. The number of embeddings $\tau$ is $[E_w:\Q_\ell]\le[E:\Q]=2f$. The degree terms of $c_{\rm TB}$ are those of the local situation with $s=1$: by \cref{res:P11.S4.R04a.L1}~(b), $v_\ell([K_1(w):\Q_\ell])-v_\ell([E_w:\Q_\ell])=v_\ell(\frac{\ell-1}2)=0$, and $v_\ell([K_{s'}(w):\Q_\ell])-v_\ell([K_1(w):\Q_\ell])=s'-1$ for $s'\ge1$. With these values the exponent is bounded by counting: the union of the $U_\tau$ is a set of at most $2fn_V$ integers in $[-\floor{2b},\floor{2b}-1]$, and for $e<t$ the explicit formula gives $c_{\rm TB}(Y,\floor{2b},\floor{2b},e)\le c^{\rm num}(\ell,\floor{2b},t,2fn_V)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}HubLoc.\allowbreak{}window\_\allowbreak{}and\_\allowbreak{}cTB\_\allowbreak{}of\_\allowbreak{}jumps\_\allowbreak{}at\_\allowbreak{}embeddings} and \LeanRef{GlobalTheory.\allowbreak{}TheoremBTB.\allowbreak{}jointCond\_\allowbreak{}at\_\allowbreak{}qd}).
+
+(b) Put $\mathsf h=\floor{2b}$, $\lambda=\floor{\log_\ell(2\mathsf h)}$ and $P=tf(r+t)\ge1$. Since $\ell\ge3$, $3^\lambda\le\ell^\lambda\le2\mathsf h\le4b$, so $\lambda\log3\le\log4+\Lx$; as $\log3>1$, $\log4<3$ and $\Lx>1$, $\lambda\le4\Lx$. Then $t\cdot2f(r+t)(4+2\lambda)\le2P\cdot12\Lx$ and $6+\lambda+7t\le6+4\Lx+7P\le17P\Lx$, so $c_B\le41P\Lx\le60\,tf(r+t)\Lx$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}TheoremBTB.\allowbreak{}cBnum\_\allowbreak{}le}).
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[The hypotheses of Theorem N5 at the ramified primes]\label{res:P11.S4.R04a.L6}
+\Origin{F}
+Let $D$ be a point and $i$ a local index with $\ell=\ell_i\in\{q,d\}$; then there exists a declaration $\mathrm{dc}_\ell$ of the places of $E$ over $\ell$ in which every place is a row and no place is a column (without further hypotheses). Assume further (CI), let $(D,\mathsf L,P,\mathsf n,\mathfrak h,X,C_2)$ be a set-up, and suppose $i$ is twisted with $\pi\in Z^{\rm good}_i$. Let $\mathrm{lr}$ be the row lengths of \cref{res:P11.S4.R04a.L4} with $C_A=160$, $e'=0$, and $c_B$ as in \cref{res:P11.S4.R04a.L5}. Then the family $(r_x)_{x\in X_i}$ is good and the twenty conditions of Theorem N5 in the form of \cref{res:P11.S4.R04}~(ii) (the seventeen conditions listed in \cref{res:P11.S4.R04.L1}, the trivial-bound condition, the row condition and the lift-exponent condition) hold at $(i,(r_x),(\rho_x),\pi,\mathrm{dc}_\ell,\mathrm{lr},e',c_B)$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.TheoremB.declNoColumns, GlobalTheory.TheoremB.bkAt, GlobalTheory.T.blochKatoHypothesis\_globalStep\_at\_qd, GlobalTheory.TwistedPlaceBound.closing, GlobalTheory.TheoremBQD.main\_of\_alt, GlobalTheory.T.set\_pt\_of\_setup\_not\_twisted, GlobalTheory.AtQDTypes.l\_not\_mem\_gset, GlobalTheory.T.split\_bound\_of\_params\_alt, GlobalTheory.T.wachHypothesis\_crystallineLattices, GlobalTheory.T.blochKatoLocal\_all\_of\_tateDuality\_eulerChar, GlobalTheory.T.theorem\_tb\_of\_local\_blochKato\_duality\_euler, GlobalTheory.admissible\_shape\_and\_epsilon\_at\_every\_localisation.main, Formalism.MainNotions.TruncatedSeriesCountingIdentities.admitted, Formalism.MainNotions.EmbeddingTypeJumps.LiteratureHypotheses}}
+\begin{proof}
+The set of places over $\ell$ is finite, so $\mathrm{dc}_\ell$ exists (formalized as \LeanRef{GlobalTheory.\allowbreak{}TheoremB.\allowbreak{}declNoColumns}). The family $(r_x)$ is good by (U2) (see the conventions). We go through the twenty conditions.
+
+\emph{Conditions coming from the point.} Since $\ell\in\{q,d\}$ is not a level prime $g_0,g_1$ (\cref{res:P11.S4.R04a.L1}~(e)), \cref{res:P11.S4.R04.L1}, which concerns every local index whose prime lies outside $\{g_0,g_1\}$, applies at $i$ and $\pi$: it gives the seventeen conditions listed there, among them the global conditions (G1) to (G6), the tame generator conditions, the continuity of the family, its semisimplicity, the decomposition at $\pi$ and the cyclotomic inertia image. (Conditions not depending on $\pi$ are obtained from these statements at any element of $Z^{\rm good}_i$.) For the remaining ones of the seventeen we also record the route of the formalization at $q$ and $d$, which takes them from the classical inputs directly.
+
+\emph{Conditions coming from the classical inputs.} The local Bloch--Kato theory at all places over $\ell$ (\cref{res:P11.S2.R17}, under (CI)), together with Tate duality for $H^2$ and the Bloch--Kato dimension formula at the places over $\ell$ (\cref{res:A.11.1}, \cref{res:A.10.8}), gives the Bloch--Kato condition at $i$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}BKAtQD.\allowbreak{}admBK\_\allowbreak{}embeddingTypeJumps}). Local coefficient compatibility is a property of the local Hecke data; Fontaine's theory at the places over $\ell$ is \cref{res:P11.S2.R01}; the $H^2$ condition follows from local Tate duality (\cref{res:A.11.1}); the unramified class-field bound follows from global Artin reciprocity (\cref{res:A.4.1}; \cref{res:P11.S3.R02}); the admissibility of the cyclotomic completion holds at every localisation (formalized as \LeanRef{GlobalTheory.\allowbreak{}admissible\_\allowbreak{}shape\_\allowbreak{}and\_\allowbreak{}epsilon\_\allowbreak{}at\_\allowbreak{}every\_\allowbreak{}localisation.\allowbreak{}main}).
+
+\emph{The trivial bound.} By \cref{res:P11.S4.R04a.L5}~(a), with Theorem TB from \cref{res:P11.S2.R17} and the Wach hypothesis from \cref{res:P11.S2.R01}.
+
+\emph{The row lengths.} \Cref{res:P11.S4.R04a.L4} applies with $C_A=160$: the conclusion of \cref{res:P11.S4.R04a.L2} holds with $C=160$ under (CI); \cref{res:P11.S4.R04a.L3} applies since $\pi\in Z^{\rm good}_i$, for a sign $\epsilon_0$ with $(\mathrm{SJ}_{\epsilon_0})$, which exists by \cref{res:P11.S4.R04a.L7}~(b) because (U1) contains the admissible jump statement for size data satisfying (U3); (HF) holds at $i$ by \cref{res:P11.S4.R04a.L3b}; and $S_c+\eta+t+2\le b$ is (U4).
+
+\emph{The lift exponents.} The lift-exponent condition concerns the columns only, and $\mathrm{dc}_\ell$ has none.
+\end{proof}
+
+%=====================================================================
+\begin{theorem}[The bound at the ramified primes $q,d$ (``Theorem B'')]\label{res:P11.S4.R04a}
+\Origin{F}
+Put $C_G=2080$ and $Q=260\,X_1^2X_3^2(X_2+X_3)\in\N[X_1,X_2,X_3]$. Assume the classical inputs (CI). Let $(D,\mathsf L,P,\mathsf n,\mathfrak h,X,C_2)$ be a set-up: $D$ a point with size data $\mathsf L$ and parameter record $P$, $\mathsf n$ a norm choice of $D$, $\mathfrak h$ local $p$-adic Hodge data (\cref{res:P11.S2.R01}), $X$ a hub datum and $C_2\in\R$, such that the conditions (U1) to (U8) of \cref{res:P11.S4.R04.D1}~(e) hold (the norm-choice facts, the canonicity of $X$, admissible parameters, $S_c+\eta+t+2\le b$, $\Lx\ge8$, split bound at least $60$, the family $\rho$ of $X$ is killed, and the finiteness of the groups $\ShaOne Ee$ for all primes $\ell$ (including $\ell=2$)). Let $i$ be a twisted local index with $\ell=\ell_i\in\{q,d\}$ and $x^{2C_t+5}<\ell$, and let $\pi\in Z^{\rm good}_i$. If $\mathrm{Sel}_\pi$ has finite length and $\ShaOne Ee$ is finite for $0<e<t$, then
+\[
+c(i,\pi)\ \le\ \mathrm{bnd}_B(\ell)+V(\ell)+v_\ell(h_E)+s_\pi+\ell^{-2},
+\]
+where
+\[
+\mathrm{bnd}_B(\ell)=C_G\,f\Bigl(r\Bigl(\frac b\ell+S_c+t+\eta+\Lx\Bigr)+m\,b\Bigr)+Q(f,r,t)\,\Lx .
+\]
+The constants $C_G$ and $Q$ are absolute (level $0$): they are chosen before the classical inputs, the point and the set-up.
+\end{theorem}
+{\raggedright\Lean{GlobalTheory.T.embedding\_jumps\_aux2\_of\_setup, Formalism.MainNotions.EmbeddingTypeJumps.Conclusion2, Formalism.MainNotions.EmbeddingTypeJumps.bndB, Formalism.MainNotions.EmbeddingTypeJumps.polyVal, GlobalTheory.TheoremBQD.main\_alt\_alt, GlobalTheory.TheoremBQD.main\_of\_alt, GlobalTheory.TheoremBQD.polyB, GlobalTheory.T.twistedPlace\_selmerLengthBound\_of\_localDuality, GlobalTheory.TwistedPlaceBound.closing, GlobalTheory.T.theoremB\_of\_admittedHypotheses, GlobalTheory.TheoremB.theoremB\_of\_admitted, GlobalTheory.TheoremB.closingIneq, GlobalTheory.T.closing\_numerical\_inequality\_theoremB, GlobalTheory.NLink.SetupAlt, GlobalTheory.NLink.Hypotheses{\textsubscript{2}}}}
+\begin{proof}
+Fix the data as in the statement, and write $\rho_\pi$ for the representation of the hub data at $\pi$. All the structure of the proof is in the lemmas above; it remains to apply Theorem N5 and to bound its right-hand side.
+
+\emph{Step 1: Theorem N5.} By \cref{res:P11.S4.R04a.L6}, the twenty conditions of \cref{res:P11.S3.R14} hold at $(i,\pi,\mathrm{dc}_\ell,\mathrm{lr},0,c_B)$ and the family is good, so Theorem N5 in the form valid at the points, \cref{res:P11.S4.R04}~(ii) (it holds under (CI) and the design conditions of the point, which are part of the norm-choice facts (U1)), applies. Its remaining hypotheses hold: $\ell\notin\{g_0,g_1\}$ by \cref{res:P11.S4.R04a.L1}~(e); $\pi\in Z_i$ as $Z^{\rm good}_i\subseteq Z_i$; $\mathrm{Sel}_\pi$ and the groups $\ShaOne Ee$, $0<e<t$, are finite by assumption. Since $\mathrm{dc}_\ell$ has no column, the column terms of Theorem N5 vanish and the length attached to a row $w$ is $\mathrm{lr}(w)$; its term $\sum_{0<e<t}\len_{\Zl}\ShaOne Ee$ equals $V(\ell)$ by the tie recalled in the conventions, the groups being finite. Writing $S_\ell$ for the set of places of $E$ over $\ell$, we obtain
+\begin{multline}\label{eq:P11.S4.R04a.N5}
+c(i,\pi)\le\sum_{w\in S_\ell}\mathrm{lr}(w)+s_\pi+V(\ell)+v_\ell(h_E)\\
++t\,c_B\sum_{w\in S_\ell}(\deg w+2)+4n_V\delta_\ell(i)+t\sum_{v\in Q_i}\operatorname{nlen}_i\bigl(\cO_i/(\zeta_v-1)\bigr).
+\end{multline}
+
+\emph{Step 2: the four error terms.} Write $\Sigma=\sum_{w\in S_\ell}\deg w$; by \cref{res:P11.S4.R04a.L1}~(c), $\Sigma\le2f$ and $\abs{S_\ell}\le\Sigma/2\le f$.
+
+(i) By \cref{res:P11.S4.R04a.L4} with $C_A^+=160$,
+\[
+\sum_{w\in S_\ell}\mathrm{lr}(w)\le(160r\mathsf X_\ell+480m\mathsf Y)\,\Sigma+\abs{S_\ell}(160r\mathsf X_\ell+1)\le160\,(3fr\mathsf X_\ell+6fm\mathsf Y)+f .
+\]
+(ii) By \cref{res:P11.S4.R04a.L5}~(b), $t\,c_B\sum_{w}(\deg w+2)=t\,c_B(\Sigma+2\abs{S_\ell})\le t\cdot4f\cdot60tf(r+t)\Lx=240\,t^2f^2(r+t)\Lx$.
+
+(iii) By \cref{res:P11.S4.R04a.L1}~(f) and $n_V=r+t$, $4n_V\delta_\ell(i)\le4(r+t)t$.
+
+(iv) By (U7) the family $\rho$ is killed; clause (d2) of \cref{res:P11.S4.R05.D1}~(d) at the twisted index $i$ is $t\sum_{v\in Q_i}\operatorname{nlen}_i(\cO_i/(\zeta_v-1))\le\ell^{-2}$.
+
+\emph{Step 3: the closing inequality.} We show that the sum of the bounds in (i), (ii), (iii) is at most $\mathrm{bnd}_B(\ell)$; with \eqref{eq:P11.S4.R04a.N5} and (iv) this is the theorem. Recall $t,f\ge1$, $m\le r$ ($k\ge m+3$), $\ell\ge3$ and $\Lx=\log b>1$. Since $\log\ell\ge\log3>1$ and $\log2<1<\Lx$, $\log_\ell(2b)\le\log2+\Lx\le2\Lx$. Hence
+\begin{align*}
+3r\mathsf X_\ell+6m\mathsf Y&\le\frac{12rb}\ell+6rS_c+12r\Lx+3r+3r\eta+3rt+12mb+6m\\
+&\le13\Bigl(r\Bigl(\frac b\ell+S_c+t+\eta+\Lx\Bigr)+mb\Bigr),
+\end{align*}
+where the last step uses $3r+6m\le9rt$ (from $m\le r$, $t\ge1$) and $12r\Lx\le13r\Lx$. Multiplying by $160f$ and using $13\cdot160=C_G$ bounds the main part of (i) by the first term of $\mathrm{bnd}_B(\ell)$. For the rest, $Q(f,r,t)\Lx=260f^2t^2(r+t)\Lx$, and since $f\le f^2t^2(r+t)\le f^2t^2(r+t)\Lx$ and $4(r+t)t\le4f^2t^2(r+t)\Lx$,
+\[
+f+240\,t^2f^2(r+t)\Lx+4(r+t)t\le245\,f^2t^2(r+t)\Lx\le Q(f,r,t)\,\Lx
+\]
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}closing\_\allowbreak{}numerical\_\allowbreak{}inequality}). Adding the two estimates gives the claim.
+\end{proof}
+
+\begin{remark}[On the statement]\label{rem:P11.S4.R04a.statement}
+(1) The hypothesis $x^{2C_t+5}<\ell$ is part of the statement in the form used later in this Part, but it is not used in the proof: the size of $\ell$ needed here is $\ell>4tr+1$, which is a host condition (\cref{res:P11.S4.R04a.L1}~(d)). (2) The formalization obtains the bound (iv) through an intermediate condition that also asserts $s_\pi\le\nu(\ell)+\ell^{-2}=\ell^{-2}$ (as $\nu(q)=\nu(d)=0$); only the bound on the $Q_i$-term is used, and $s_\pi$ is kept on the right-hand side. (3) The quantities $C_G=13\cdot160$ and $Q\ge260f^2t^2(r+t)$ are the only constraints on the constants in the proof: the argument proves the inequality for every $C_G\ge13\cdot160$ and every $Q$ with $Q(f,r,t)\ge260f^2t^2(r+t)$ for all $f,r,t\in\N$.
+\end{remark}
+

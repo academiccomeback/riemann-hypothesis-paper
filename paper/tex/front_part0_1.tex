@@ -1,0 +1,43 @@
+% Front matter of the second stand-alone installment "Parts 0 and I with Appendix A.1" (used by build_standalone.py --front).
+% Not part of the full paper: the full paper gets its own first page at final assembly.
+% Numbers printed below come from the reports named in the comments: update them before a later build.
+\newcommand{\FrontStatements}{106}  % numbered results: Part 0 38, Part I 61, Appendix A.1 7 (count_results.py; \label{res:} in P15_S1)
+\newcommand{\FrontCorrected}{35}    % statements corrected by the audit passes: 19 in the first installment (audit_P0_[a-e]);
+                                    % 11 in Part I (audit_P1_[a-d]); 5 in the revised Part 0 (audit_P0_f); none in audit_P1_e
+\newcommand{\FrontCitations}{54}    % literature citations checked: 23 (citations_P0.md) + 31 (citations_P1.md)
+\newcommand{\FrontLibrary}{110}     % Mathlib declarations read in the public documentation (mathlib_P1.md)
+\thispagestyle{empty}
+\begin{center}
+{\Large\bfseries The Lean proof of the Riemann hypothesis}\\[4pt]
+{\large\bfseries an exposition in ordinary mathematics}\\[14pt]
+{\large Part 0: introduction and conventions}\\[2pt]
+{\large Part I: from a one-sided prime count to the Riemann hypothesis}\\[2pt]
+{\large with Appendix A.1}\\[12pt]
+{\small Second installment, 26 November 2026}
+\end{center}
+
+\bigskip
+\noindent\textbf{What this document is.}
+On 20 November 2026 L.~Alp\"oge announced a proof of the Riemann hypothesis and of the generalised Riemann hypothesis for Dirichlet $L$-functions. The proof exists as a formalization in the proof assistant Lean~4. This document is the second installment of an exposition of that proof in ordinary mathematical language; it contains the first installment (Part~0 with Appendix~A.1, 23 November 2026) in a revised form, and Part~I.
+
+\medskip
+\noindent\textbf{Who wrote it.}
+This text was prepared by machine, by Claude, an AI system made by Anthropic, working from the Lean source. It was not written, read or endorsed by the authors of the proof. The Lean formalization is the authority: where this text and the Lean disagree, the Lean is right, and the error is in this text. Other accounts of the proof exist or are in preparation; this one makes no claim to be the first.
+
+\medskip
+\noindent\textbf{What it contains.}
+Part~0 states the Main Theorem, its corollary (the Riemann hypothesis and the generalised Riemann hypothesis for Dirichlet $L$-functions) and the six theorems A, B, C, D, V and G on which the proof is organised; it proves that the Main Theorem follows from Theorems A, B, C, D and V, and the corollary from the Main Theorem; and it fixes the notation and the hierarchy of parameters used throughout. Part~I proves two of the six theorems: Theorem~A, the windowed one-sided Landau criterion (\cref{res:P1.S3.R16}), and Theorem~B, which passes from the gap bound for the inert-prime count to the bound for the detector (\cref{res:P1.S5.R15}); before them it carries out the classical reductions between the statements for all characters and for primitive characters, and constructs the detector with its pole data. Theorem~B is proved here for raw hosts that have the two derived facts stated with their definition (\cref{res:P1.S5.R09}); that every raw host has them is proved in Part~II. Appendix~A.1 gives seven classical results in the form in which they are used. The proofs of Theorems C, D, V and G are \emph{not} in this document: they fill Parts~II to~XIV of the full paper, which is released Part by Part. A reference to a result of a Part that is not in this document is given in words, by the Part and the title of the result.
+
+\medskip
+\noindent\textbf{How it is numbered.}
+Each Part is numbered on its own: the sections are 0.1 and 0.2, I.1 to I.5, and A.1, and a result carries the number of its section (Theorem~A is \cref{res:P1.S3.R16}). These numbers will not change when further Parts are added. The first installment counted its three sections 1 to~3, so its numbers are not the ones printed here; the titles of the results are the same.
+
+\medskip
+\noindent\textbf{How it was checked.}
+Each of the \FrontStatements{} numbered results was compared with the Lean declaration it reproduces, in a pass separate from the writing, and the results that were changed after that pass, in Part~0 as well as in Part~I, were compared again; these passes led to \FrontCorrected{} corrections of statements. Every proof printed in Part~0 was checked line by line against the formal proof; the proofs of Part~I were refereed against the formal proofs when they were written, and for this installment the formal proofs behind the steps that had been read only at the level of their statements were read as well. For the \FrontCitations{} citations of the literature the bibliographic data and the place cited were confirmed from public sources where that was possible, and two of the cited works were read in the original; for ten citations of Part~I and of the appendix the theorem numbers could not be compared with the printed books, and the opening of Appendix~A.1 says which. The statements of the \FrontLibrary{} theorems of the library Mathlib on which Part~I and the appendix rest were read in the public documentation of the library as it stood in November 2026, not in the version to which the formalization is pinned. The formalization itself was not compiled or checked in the preparation of this text; what is publicly known about its verification is reported, with sources, in part~(a) of \cref{res:P0.S1.R12}.
+
+\medskip
+\noindent\textbf{What it does not establish.}
+Part~(d) of \cref{res:P0.S1.R12} lists everything that this document states without having established it: chiefly the proofs that belong to other Parts, some of which were not yet written when this installment was prepared.
+
+\bigskip

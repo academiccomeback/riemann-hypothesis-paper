@@ -1,0 +1,444 @@
+\section{The inert-prime count and the balance identity}
+
+Over a finite abelian group $G=(\Z/2\Z)^2\times H$ which carries, for every prime $p$, an inertia subgroup and a Frobenius element, we define the inert-prime count $\ASK_N(a,t,w)$, its main term $\MAIN(a,w)$ and the gap, and we prove the balance identity (\cref{res:P1.S4.R07}): $\ASK_N(a,t,w)-\MAIN(a,w)$ is equal to an explicit finite combination of the functions $w\,G_\varphi(a/w)$, where $\varphi$ runs over all characters of $G$. The identity is exact and uses only finite Fourier analysis on $G$. We then prove Chebyshev and Mertens bounds with explicit constants (\cref{res:P1.S4.R08}) and deduce Lipschitz bounds for the functions $G_\varphi$, in the argument and in the weight (\cref{res:P1.S4.R09,res:P1.S4.R10,res:P1.S4.R11}). All these results are used in the next section, where the balance identity is averaged over shifts and over top classes in the proof of Theorem~B (\cref{res:P1.S5.R15}). The count $\ASK_N$ is non-negative, but its positivity is not used in this section. The Introduction describes the same objects for the host datum of a raw host, in the multiplicative notation of the group $\{\pm1\}^2\times A$ (the paragraphs before \cref{res:P0.S1.R05}); the passage between the two notations is the isomorphism $\varpi$ of \cref{res:P1.S5.R09}~(e).
+
+\smallskip
+\noindent\emph{Conventions of this section.} Except in \cref{res:P1.S4.R01}~(e) and (f), where the inertia groups $I_p$ and the Frobenius elements $F_p$ are indexed by all natural numbers $p$, the letter $p$ denotes a prime number, and sums and products over $p$ run over primes. For a real number $y$ we write $\pos{y}=\max(y,0)$. For real numbers $y\le z$ we have $\pos y\le\pos z$ and $\pos z-\pos y\le z-y$ (if $y\ge0$ the difference is $z-y$, if $y<0\le z$ it is $z\le z-y$, and if $z<0$ it is $0$); hence $\abs{\pos y-\pos z}\le\abs{y-z}$ for all real $y,z$. For a statement $P$ we write $[P]=1$ if $P$ holds and $[P]=0$ otherwise. $\vM$ is von Mangoldt's function and $\gamma$ is Euler's constant. Logarithms are natural logarithms of positive real numbers.
+
+% ------------------------------------------------------------------ R01
+\begin{definition}[Signed group, places, host datum]\label{res:P1.S4.R01}\Origin{F}
+Let $H$ be a finite abelian group, written additively, and let $E_0=(\Z/2\Z)^2$. Put $G=E_0\times H$; an element of $G$ is written $g=((g_1,g_2),h)$ with $g_1,g_2\in\Z/2\Z$ and $h\in H$.
+\begin{enumerate}[label=(\alph*)]
+\item The set of \emph{places} is $\Pl=\{g\in G:\ g_1=0\}$.
+\item Put $c=((1,1),0)$ and $s_d=((1,0),0)$, and for $h\in H$ put $\mathrm{top}(h)=((0,0),h)$ and $e_1(h)=((1,0),h)$.
+\item For $t\in H$ the \emph{place map} is $\pl{t}\colon G\to G$, $\pl{t}(g)=c+g+\mathrm{top}(t)$.
+\item $\widehat G$ is the group of characters of $G$, that is, of homomorphisms $\varphi\colon G\to\C^\times$, under pointwise multiplication; $\mathbf 1$ is the trivial character. The character $\varphi_C$ is defined by $\varphi_C(g)=1$ if $g_1=0$ and $\varphi_C(g)=-1$ if $g_1=1$; it is a character because $(g+g')_1=g_1+g'_1$ in $\Z/2\Z$ and the map $\Z/2\Z\to\{\pm1\}$, $0\mapsto1$, $1\mapsto-1$, is a homomorphism.
+\item A \emph{datum} for $H$ is a quadruple $D=\bigl(q,d,(I_p)_{p\in\N},(F_p)_{p\in\N}\bigr)$ consisting of two natural numbers $q,d$ and, for every natural number $p$, a subgroup $I_p\le G$ (the \emph{inertia group} at $p$) and an element $F_p\in G$ (the \emph{Frobenius element} at $p$).
+\item Let $S\subset\N$ be a finite set. A datum $D$ is a \emph{host datum relative to $S$} if
+\begin{enumerate}[label=(HD\arabic*)]
+\item $d$ is prime;
+\item $2\in S$, $q\in S$ and $d\notin S$;
+\item $I_p=\{0\}$ for every prime $p$ with $p\notin S$ and $p\ne d$;
+\item $I_p\subseteq\Pl$ and $F_p\in\Pl$ for every $p\in S$;
+\item $I_d=\{0,s_d\}$.
+\end{enumerate}
+\end{enumerate}
+Neither $q$ nor the elements of $S$ are required to be prime. The labels \textup{(HD1)} to \textup{(HD5)} are not to be confused with the host conditions \textup{(H1)} to \textup{(H5)} of \cref{res:P1.S5.R13}. In the constructions below, $I_p$ and $F_p$ enter only for primes $p$ and for $p=d$ (which is prime for a host datum).
+\end{definition}
+\begingroup\raggedright
+\Lean{Formalism.D5.E0, Formalism.D5.InPhi, Formalism.D5.PhiSet, Formalism.D5.cconj, Formalism.D5.topPl, Formalism.LFunctionChainParameters.characterSumData.partner, Formalism.LFunctionChainParameters.characterSumData.sgc0, Formalism.LFunctionChainParameters.characterSumData.chC, Deduction.CharacterBalanceMoves.e1, Formalism.LFunctionChainParameters.characterSumData.ArithData, Deduction.CH.HostFactsS}
+\endgroup
+
+% ------------------------------------------------------------------ R02
+\begin{definition}[Coefficients of a character, detectors]\label{res:P1.S4.R02}\Origin{F}
+Let $D$ be a datum for $H$ (\cref{res:P1.S4.R01}).
+\begin{enumerate}[label=(\alph*)]
+\item For $\varphi\in\widehat G$ and an integer $n\ge1$, the \emph{coefficient} $\varphi(n)\in\C$ is
+\[
+\varphi(n)=\prod_{p\mid n}\ \frac1{\abs{I_p}}\sum_{\iota\in I_p}\varphi\bigl(v_p(n)F_p+\iota\bigr),
+\]
+where the product runs over the primes $p$ dividing $n$, $v_p(n)\ge1$ is the exponent of $p$ in $n$, and $v_p(n)F_p$ is the $v_p(n)$-fold sum of $F_p$ in $G$. For $n=1$ the product is empty and $\varphi(1)=1$. Integer arguments of $\varphi$ are always written with the letters $n$, $p$, or as prime powers $p^i$, and are not to be confused with elements of $G$.
+\item Let $\ell\colon\widehat G\to\C$ be a function. For $\varphi\in\widehat G$ and real $y>0$ put
+\begin{align*}
+G_{\mathbf 1}(y)&=\Gz(y)=\sum_{1\le n\le y}\vM(n)\Bigl(\frac yn-1\Bigr)-y\log y+(1+\gamma)y,\\
+G_\varphi(y)&=\sum_{1\le n\le y}\vM(n)\,\varphi(n)\Bigl(\frac yn-1\Bigr)+y\,\ell(\varphi)\qquad(\varphi\ne\mathbf 1).
+\end{align*}
+Here $\Gz$ is the function of \cref{res:P1.S2.R01}, whose defining formula is used for every real $y>0$. The function $G_\varphi$ depends on $D$ (through the coefficients $\varphi(n)$) and on $\ell$; both are suppressed from the notation.
+\end{enumerate}
+For every datum $D$, every function $\ell$ and every $\varphi\in\widehat G$ the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item For every prime $p$ and every integer $i\ge1$, $\varphi(p^i)$ is the mean of $\varphi$ over the coset $iF_p+I_p$, that is, $\varphi(p^i)=\abs{I_p}^{-1}\sum_{\iota\in I_p}\varphi(iF_p+\iota)$.
+\item $\mathbf 1(n)=1$ for every integer $n\ge1$.
+\item $\abs{\varphi(g)}=1$ for every $g\in G$, and $\abs{\varphi(n)}\le1$ for every integer $n\ge1$.
+\item If $\varphi\ne\mathbf 1$ then $G_\varphi(1)=\ell(\varphi)$ (whereas $\Gz(1)=1+\gamma$).
+\item \emph{(Truncation.)} Let $Y$ be a real number, $M\ge0$ an integer with $M\ge\floor Y$, and $(\alpha_n)_{n\ge1}$ complex numbers. Then
+\begin{equation}\label{eq:P1S4-trunc}
+\sum_{1\le n\le Y}\alpha_n\Bigl(\frac Yn-1\Bigr)=\sum_{n=1}^M\alpha_n\pos{\frac Yn-1}.
+\end{equation}
+\end{enumerate}
+\end{definition}
+\begingroup\raggedright
+\Lean{Formalism.LFunctionChainParameters.characterSumData.cosetMean, Formalism.LFunctionChainParameters.characterSumData.primVal, Formalism.LFunctionChainParameters.characterSumData.GPsi, Formalism.Gz, Formalism.Sz, Formalism.LFunctionChainParameters.characterSumData.primitive\_value\_pow, Formalism.LFunctionChainParameters.characterSumData.primitive\_value\_trivial, Formalism.LFunctionChainParameters.ThickSetMeanBounds.AN.norm\_cosetMean\_le, Formalism.LFunctionChainParameters.ThickSetMeanBounds.AN.norm\_primVal\_le, Formalism.LFunctionChainParameters.ThickSetMeanBounds.AN.truncC, Formalism.LFunctionChainParameters.ThickSetMeanBounds.AN.truncR, Formalism.LFunctionChainParameters.characterSumData.sum\_cut}
+\endgroup
+\begin{proof}[Proof of \textup{(i)} to \textup{(v)}]
+(i) The only prime dividing $p^i$ is $p$, and $v_p(p^i)=i$; so the product defining $\varphi(p^i)$ has the single factor displayed.
+
+(ii) Each factor of the product defining $\mathbf 1(n)$ is $\abs{I_p}^{-1}\sum_{\iota\in I_p}1=1$.
+
+(iii) For $g\in G$ we have $\abs{G}\,g=0$ by Lagrange's theorem, so $\varphi(g)^{\abs G}=\varphi(\abs G\,g)=\varphi(0)=1$ and $\abs{\varphi(g)}=1$. Each factor of the product defining $\varphi(n)$ is the mean of $\abs{I_p}$ complex numbers of modulus $1$, hence has modulus at most $1$, and so has the product.
+
+(iv) The only integer $n$ with $1\le n\le1$ is $n=1$, and $\vM(1)=0$; so the sum in the definition of $G_\varphi(1)$ vanishes and $G_\varphi(1)=\ell(\varphi)$ for $\varphi\ne\mathbf 1$. For the same reason $\Gz(1)=0-1\cdot\log1+(1+\gamma)=1+\gamma$.
+
+(v) If $1\le n\le Y$, then $n\le\floor Y\le M$ and $Y/n-1\ge0$, so the term of $n$ on the right equals the term of $n$ on the left. If $Y<n\le M$, then $Y/n-1<0$, because $n\ge1$, and the term of $n$ on the right is $0$. Hence both sides are equal. (If $Y<1$, the sum on the left is empty and every term on the right is $0$.)
+\end{proof}
+
+% ------------------------------------------------------------------ R03
+\begin{definition}[The count, its main term, the gap, the balance sum]\label{res:P1.S4.R03}\Origin{F}
+Let $D$ be a datum for $H$ with $d\ge1$, and let $\ell\colon\widehat G\to\C$ be a function; $G_\varphi$ is formed with $D$ and $\ell$ as in \cref{res:P1.S4.R02}. A prime $p$ is \emph{inert} (for $D$) if $p\notin\{2,q,d\}$ and $F_p\notin\Pl$. Let $t\in H$, $N\in\N$, and let $w\colon\Pl\to(0,\infty)$ be a function. The first coordinate of $\pl{t}(g)$ is $1+g_1+0=g_1+1$, so $\pl{t}$ maps $G\smallsetminus\Pl$ into $\Pl$ and $w(\pl{t}(g))$ is defined for every $g\notin\Pl$.
+\begin{enumerate}[label=(\alph*)]
+\item For $a\in\R$ the \emph{inert-prime count} is the real number
+\begin{multline*}
+\ASK_N(a,t,w)=\sum_{\substack{p\le N\\ p\ \text{inert}}}2\log p\sum_{\substack{1\le i\le N\\ iF_p\notin\Pl}}\pos{\frac a{p^i}-w\bigl(\pl{t}(iF_p)\bigr)}\\
++\log d\sum_{i=1}^N\ \sum_{\substack{g\in iF_d+I_d\\ g\notin\Pl}}\pos{\frac a{d^i}-w\bigl(\pl{t}(g)\bigr)}.
+\end{multline*}
+The first sum is the \emph{inert part} and the second the \emph{$d$-term} of the count.
+\item For $a>0$ the \emph{main term} is the complex number
+\[
+\MAIN(a,w)=a\Bigl(\log a-1-\gamma+\ell(\varphi_C)-\frac1{\abs\Pl}\sum_{\rho\in\Pl}\log w(\rho)\Bigr).
+\]
+For $a=0$ we put $\MAIN(0,w)=0$ (the factor $a$ in front of the bracket is then $0$); note that also $\ASK_N(0,t,w)=0$, because $w>0$ on $\Pl$.
+\item For $a>0$ the \emph{balance sum} is the complex number
+\[
+\mathrm{De}(a,t,w)=\frac1{\abs\Pl}\sum_{g\in G\smallsetminus\Pl}\ \sum_{\varphi\in\widehat G}\overline{\varphi(g)}\;w\bigl(\pl{t}(g)\bigr)\,G_\varphi\Bigl(\frac a{w(\pl{t}(g))}\Bigr).
+\]
+\item Let $\Top\subseteq H$, $m\in\N$, $a_t\ge0$ a real number for every $t\in\Top$, and $w_{u,j}\colon\Pl\to(0,\infty)$ a function for every $u\in H$ and every $j\in\{1,\dots,m\}$. The \emph{gap} at $u\in H$ is the real number
+\[
+\gap(u)=\sum_{t\in\Top}\ \sum_{j=1}^{m}\Bigl(\ASK_N(a_t,t,w_{u,j})-\re\MAIN(a_t,w_{u,j})\Bigr).
+\]
+It depends on $D$, $\ell$, $N$, $\Top$, $(a_t)$ and $(w_{u,j})$, which are suppressed from the notation.
+\end{enumerate}
+\end{definition}
+\begingroup\raggedright
+\Lean{Formalism.LFunctionChainParameters.characterSumData.IsInert, Formalism.LFunctionChainParameters.characterSumData.askP, Formalism.LFunctionChainParameters.characterSumData.askD, Formalism.LFunctionChainParameters.characterSumData.ASK, Formalism.LFunctionChainParameters.characterSumData.MAIN, Formalism.LFunctionChainParameters.characterSumData.De, Deduction.CH.gapA}
+\endgroup
+
+\noindent Every term of $\ASK_N(a,t,w)$ is a product of a non-negative number ($2\log p$ or $\log d$, as $d\ge1$) with a positive part, so $\ASK_N(a,t,w)\ge0$. As said above, this is not used in this section. The functions $w$ enter $\ASK_N$, $\MAIN$ and $\mathrm{De}$ only through their values on $\Pl$. In Part~0 the count is written without the truncation parameter, which is called $N_{\ASK}$ there, and its inner sum is taken over the odd $i$: for an inert prime $p$ one has $iF_p\notin\Pl$ exactly when $i$ is odd, because the first coordinate of $iF_p$ is $i$ times that of $F_p$, which is $1$.
+
+% ------------------------------------------------------------------ R04
+\begin{lemma}[Elementary facts about $\Pl$]\label{res:P1.S4.R04}\Origin{F}
+Let $H$ and $G$ be as in \cref{res:P1.S4.R01}.
+\begin{enumerate}[label=(\roman*)]
+\item $\Pl$ is a subgroup of $G$ of index $2$, $\abs\Pl=2\abs H$ and $\abs G=2\abs\Pl$. For every $t\in H$ the place map $\pl{t}$ restricts to a bijection $G\smallsetminus\Pl\to\Pl$, with inverse $\rho\mapsto\rho-\mathrm{top}(t)-c$. Consequently $\abs{G\smallsetminus\Pl}=\abs\Pl$, and
+\[
+\sum_{g\in G\smallsetminus\Pl}\Theta\bigl(\pl{t}(g)\bigr)=\sum_{\rho\in\Pl}\Theta(\rho)
+\]
+for every map $\Theta$ from $\Pl$ to a commutative monoid written additively (in particular, to an abelian group).
+\item $\varphi_C\ne\mathbf 1$, $\varphi_C^2=\mathbf 1$, and for every $\varphi\in\widehat G$
+\[
+\sum_{g\in G\smallsetminus\Pl}\overline{\varphi(g)}=
+\begin{cases}\abs\Pl&\text{if }\varphi=\mathbf 1,\\ -\abs\Pl&\text{if }\varphi=\varphi_C,\\ 0&\text{otherwise.}\end{cases}
+\]
+\end{enumerate}
+\end{lemma}
+\begingroup\raggedright
+\Lean{Formalism.LFunctionChainParameters.characterSumData.PB.sum\_partner, Formalism.LFunctionChainParameters.characterSumData.colour\_sum, Formalism.LFunctionChainParameters.characterSumData.partner\_inPhi, Formalism.LFunctionChainParameters.characterSumData.PB.card\_notPhi, Formalism.LFunctionChainParameters.characterSumData.PB.card\_G, Formalism.LFunctionChainParameters.characterSumData.PB.chC\_ne\_zero, Formalism.LFunctionChainParameters.characterSumData.PB.mul\_chC\_eq\_zero\_iff}
+\endgroup
+\begin{proof}
+(i) $\Pl$ is the kernel of the surjective homomorphism $G\to\Z/2\Z$, $g\mapsto g_1$; hence it is a subgroup of index $2$ and $\abs G=2\abs\Pl$. Its elements are the $((0,g_2),h)$ with $g_2\in\Z/2\Z$ and $h\in H$, so $\abs\Pl=2\abs H$. The first coordinate of $\pl{t}(g)=c+g+\mathrm{top}(t)$ is $g_1+1$. If $g\notin\Pl$, that is $g_1=1$, then this coordinate is $0$ and $\pl{t}(g)\in\Pl$. The first coordinate of $\rho-\mathrm{top}(t)-c$ is $\rho_1-1=\rho_1+1$, so the map $\rho\mapsto\rho-\mathrm{top}(t)-c$ sends $\Pl$ into $G\smallsetminus\Pl$. Since $G$ is abelian, the two maps are inverse to each other. Hence $\pl{t}\colon G\smallsetminus\Pl\to\Pl$ is a bijection with the stated inverse, and the displayed identity follows by the change of summation variable $\rho=\pl{t}(g)$. Taking $\Theta=1$ with values in $\Z$ gives $\abs{G\smallsetminus\Pl}=\abs\Pl$.
+
+(ii) We use two facts about characters of the finite abelian group $G$. First, $\abs G\,g=0$ by Lagrange's theorem, so $\varphi(g)^{\abs G}=\varphi(0)=1$, hence $\abs{\varphi(g)}=1$ and $\overline{\varphi(g)}=\varphi(g)^{-1}=\varphi(-g)$. Second, $\sum_{g\in G}\varphi(g)=\abs G\,[\varphi=\mathbf 1]$: if $\varphi\ne\mathbf 1$, choose $g'\in G$ with $\varphi(g')\ne1$; then $\Sigma=\sum_g\varphi(g)=\sum_g\varphi(g+g')=\varphi(g')\Sigma$, so $\Sigma=0$. As $g\mapsto-g$ is a bijection of $G$, also $\sum_{g\in G}\overline{\varphi(g)}=\sum_g\varphi(-g)=\abs G\,[\varphi=\mathbf 1]$.
+
+$\varphi_C(s_d)=-1$, so $\varphi_C\ne\mathbf 1$; $\varphi_C(g)^2=1$ for all $g$, so $\varphi_C^2=\mathbf 1$; and $\varphi_C(-g)=\varphi_C(g)$, since $(-g)_1=-g_1=g_1$ in $\Z/2\Z$. For every $g\in G$ we have $[g\notin\Pl]=\tfrac12\bigl(1-\varphi_C(g)\bigr)$. Hence
+\[
+\sum_{g\in G\smallsetminus\Pl}\overline{\varphi(g)}=\frac12\sum_{g\in G}\overline{\varphi(g)}-\frac12\sum_{g\in G}\varphi_C(g)\overline{\varphi(g)}.
+\]
+The first sum on the right is $\abs G[\varphi=\mathbf 1]$. In the second, $\varphi_C(g)\overline{\varphi(g)}=\varphi_C(-g)\varphi(-g)=(\varphi_C\varphi)(-g)$, so the second sum is $\abs G\,[\varphi_C\varphi=\mathbf 1]$; and $\varphi_C\varphi=\mathbf 1$ holds if and only if $\varphi=\varphi_C$, because $\varphi_C^2=\mathbf 1$. Therefore
+\[
+\sum_{g\in G\smallsetminus\Pl}\overline{\varphi(g)}=\frac{\abs G}2\bigl([\varphi=\mathbf 1]-[\varphi=\varphi_C]\bigr)=\abs\Pl\bigl([\varphi=\mathbf 1]-[\varphi=\varphi_C]\bigr),
+\]
+and since $\varphi_C\ne\mathbf 1$ the two brackets are never both equal to $1$. This is the assertion.
+\end{proof}
+
+% ------------------------------------------------------------------ R05
+\begin{lemma}[Orthogonality at prime powers]\label{res:P1.S4.R05}\Origin{F}
+Let $D$ be a datum for $H$, $p$ a prime, $i\ge1$ an integer and $g\in G$. Then
+\[
+\frac1{\abs\Pl}\sum_{\varphi\in\widehat G}\overline{\varphi(g)}\,\varphi(p^i)=\frac2{\abs{I_p}}\,\bigl[g-iF_p\in I_p\bigr].
+\]
+In particular, if $D$ is a host datum relative to a finite set $S$, then:
+\begin{enumerate}[label=(\alph*)]
+\item for every prime $p$ with $p\notin S$ and $p\ne d$, the left side equals $2\,[g=iF_p]$;
+\item $\abs{I_d}=2$, and for $p=d$ the left side equals $[g-iF_d\in I_d]$.
+\end{enumerate}
+\end{lemma}
+\begingroup\raggedright
+\Lean{Formalism.LFunctionChainParameters.characterSumData.orthogonality\_ramified, Formalism.LFunctionChainParameters.characterSumData.ortho\_coset, Formalism.LFunctionChainParameters.characterSumData.PB.ortho, Deduction.CharacterBalance.ounram, Deduction.CharacterBalance.cardI}
+\endgroup
+\begin{proof}
+Steps~1 and~2 use only that $G$ is a finite abelian group: neither the datum $D$ nor the decomposition $G=E_0\times H$ enters them, and the fact $\abs{\varphi(g)}=1$ quoted in Step~2 follows from Lagrange's theorem alone (proof of \cref{res:P1.S4.R02}~(iii)). They therefore hold, with the same proofs, for every finite abelian group in place of $G$; in particular every finite abelian group has exactly as many characters as elements.
+
+\emph{Step 1 (extension of characters).} A character of a subgroup $G'\le G$ is a homomorphism $G'\to\C^\times$. We show: every character $\varphi'$ of a subgroup $G'$ has exactly $\abs G/\abs{G'}$ extensions to a character of $G$. We argue by induction on $\abs G/\abs{G'}$; if $G'=G$ there is nothing to prove. Otherwise choose $g_0\in G\smallsetminus G'$ and put $G''=G'+\Z g_0$. The integers $s$ with $sg_0\in G'$ form a subgroup of $\Z$ that contains $\abs G$ (Lagrange's theorem), hence equals $l\Z$ for a unique integer $l\ge1$, and $l\ge2$ as $g_0\notin G'$. By division with remainder every element of $G''$ can be written as $h'+sg_0$ with $h'\in G'$ and $0\le s<l$, and uniquely: if $h'+sg_0=h''+s'g_0$ with $0\le s,s'<l$, then $(s-s')g_0\in G'$, so $l\mid s-s'$ and $s=s'$, $h'=h''$. Hence $\abs{G''}=l\abs{G'}$. If $\varphi''$ is a character of $G''$ extending $\varphi'$, then $\omega=\varphi''(g_0)$ satisfies $\omega^l=\varphi'(lg_0)$ and $\varphi''(h'+sg_0)=\varphi'(h')\omega^s$, so $\varphi''$ is determined by $\omega$. Conversely, let $\omega\in\C$ satisfy $\omega^l=\varphi'(lg_0)$; then $\omega\ne0$. Put $\varphi''(h'+sg_0)=\varphi'(h')\omega^s$ for $h'\in G'$ and $s\in\Z$. This is well defined: if $h'+sg_0=h''+s'g_0$, then $(s-s')g_0=h''-h'\in G'$, so $s-s'=l\sigma$ with $\sigma\in\Z$, and $\varphi'(h'')=\varphi'(h'+\sigma lg_0)=\varphi'(h')\varphi'(lg_0)^\sigma=\varphi'(h')\omega^{s-s'}$, that is, $\varphi'(h'')\omega^{s'}=\varphi'(h')\omega^s$. Clearly $\varphi''$ is a homomorphism extending $\varphi'$. As $\varphi'(lg_0)\ne0$, the equation $\omega^l=\varphi'(lg_0)$ has exactly $l$ complex solutions. So $\varphi'$ has exactly $l$ extensions to $G''$. By the induction hypothesis (note $\abs G/\abs{G''}<\abs G/\abs{G'}$), each of them has exactly $\abs G/\abs{G''}$ extensions to $G$, and an extension of $\varphi'$ to $G$ restricts to exactly one extension to $G''$. So $\varphi'$ has exactly $l\abs G/\abs{G''}=\abs G/\abs{G'}$ extensions to $G$.
+
+\emph{Step 2 (dual orthogonality).} We claim that for $g,g'\in G$
+\begin{equation}\label{eq:P1S4-orth}
+\sum_{\varphi\in\widehat G}\overline{\varphi(g)}\,\varphi(g')=\abs G\,[g'=g].
+\end{equation}
+Step 1 with $G'=\{0\}$, which has one character, gives $\abs{\widehat G}=\abs G$; in particular $\widehat G$ is finite. Let $g''\in G$, $g''\ne0$, and let $l\ge2$ be its order. By the description of the extensions in Step 1, applied with $G'=\{0\}$ and $g_0=g''$ (so that $G''=\Z g''$), the characters of $\Z g''$ are the maps $sg''\mapsto\omega^s$ with $\omega^l=1$. As this equation has $l\ge2$ solutions, one of them satisfies $\omega\ne1$, and by Step 1 (with $G'=\Z g''$) the corresponding character of $\Z g''$ extends to a character $\varphi_0$ of $G$; then $\varphi_0(g'')=\omega\ne1$. Since $\varphi\mapsto\varphi_0\varphi$ is a bijection of $\widehat G$, the sum $\Sigma=\sum_{\varphi}\varphi(g'')$ satisfies $\Sigma=\sum_\varphi\varphi_0(g'')\varphi(g'')=\varphi_0(g'')\Sigma$, so $\Sigma=0$. For $g''=0$ the sum is $\abs{\widehat G}=\abs G$. Finally $\abs{\varphi(g)}=1$ by \cref{res:P1.S4.R02}~(iii), so $\overline{\varphi(g)}=\varphi(g)^{-1}=\varphi(-g)$, and the left side of \eqref{eq:P1S4-orth} is $\sum_\varphi\varphi(g'-g)=\abs G\,[g'-g=0]$.
+
+\emph{Step 3 (the identity).} By \cref{res:P1.S4.R02}~(i), $\varphi(p^i)=\abs{I_p}^{-1}\sum_{\iota\in I_p}\varphi(iF_p+\iota)$. Interchanging the two finite sums and applying \eqref{eq:P1S4-orth} with $g'=iF_p+\iota$,
+\begin{align*}
+\sum_{\varphi\in\widehat G}\overline{\varphi(g)}\,\varphi(p^i)&=\frac1{\abs{I_p}}\sum_{\iota\in I_p}\ \sum_{\varphi\in\widehat G}\overline{\varphi(g)}\,\varphi(iF_p+\iota)\\
+&=\frac{\abs G}{\abs{I_p}}\sum_{\iota\in I_p}[\iota=g-iF_p]=\frac{\abs G}{\abs{I_p}}\,[g-iF_p\in I_p].
+\end{align*}
+Dividing by $\abs\Pl=\abs G/2$ (\cref{res:P1.S4.R04}~(i)) gives the identity.
+
+(a) By (HD3) of \cref{res:P1.S4.R01}, $I_p=\{0\}$, so $\abs{I_p}=1$ and $[g-iF_p\in I_p]=[g=iF_p]$.
+
+(b) By (HD5), $I_d=\{0,s_d\}$, and $s_d\ne0$ because its first coordinate is $1$; so $\abs{I_d}=2$. As $d$ is prime by (HD1), the identity applies with $p=d$ and gives $\tfrac22[g-iF_d\in I_d]$.
+\end{proof}
+
+% ------------------------------------------------------------------ R06
+\begin{proposition}[Character expansion of the count]\label{res:P1.S4.R06}\Origin{F}
+Let $D$ be a host datum for $H$ relative to a finite set $S$ (\cref{res:P1.S4.R01}), let $t\in H$, $a\in\R$, $N\in\N$, and let $w\colon\Pl\to(0,\infty)$ satisfy $a/w(\rho)\le N$ for every $\rho\in\Pl$. Then
+\begin{equation}\label{eq:P1S4-askexp}
+\ASK_N(a,t,w)=\frac1{\abs\Pl}\sum_{g\in G\smallsetminus\Pl}\ \sum_{\varphi\in\widehat G}\overline{\varphi(g)}\sum_{n=1}^N\vM(n)\,\varphi(n)\,\pos{\frac an-w\bigl(\pl{t}(g)\bigr)}.
+\end{equation}
+Moreover the following intermediate statements hold. In them $D$, $S$ and $t$ are as above, while $a\in\R$, $N\in\N$ and $w\colon\Pl\to(0,\infty)$ are arbitrary, unless a hypothesis on them is stated.
+\begin{enumerate}[label=(\roman*)]
+\item Let $X$ be a complex-valued function on the positive integers with $X(p^i)=0$ for every prime $p$ and every integer $i\ge1$ with $p^i>N$. Then
+\[
+\sum_{n=1}^N\vM(n)X(n)=\sum_{p\le N}\ \sum_{i=1}^N\log p\;X(p^i).
+\]
+\item For $n\ge1$ and $g\in G$ put $\kappa(n,g)=\abs\Pl^{-1}\sum_{\varphi\in\widehat G}\overline{\varphi(g)}\,\varphi(n)$, and for a prime $p$ put
+\[
+L_p=\sum_{i=1}^N\log p\sum_{g\in G\smallsetminus\Pl}\kappa(p^i,g)\,\pos{\frac a{p^i}-w\bigl(\pl{t}(g)\bigr)}.
+\]
+Then, with no relation between $a$, $N$ and $w$ assumed:
+\begin{enumerate}[label=(\alph*)]
+\item if $p\notin S$ and $p\ne d$, then $L_p=2\log p\sum_{1\le i\le N,\ iF_p\notin\Pl}\pos{a/p^i-w(\pl{t}(iF_p))}$, and this is $0$ if $F_p\in\Pl$;
+\item if $p\in S$, then $L_p=0$;
+\item $L_d=\log d\sum_{i=1}^N\sum_{g\in iF_d+I_d,\ g\notin\Pl}\pos{a/d^i-w(\pl{t}(g))}$, the $d$-term of $\ASK_N(a,t,w)$.
+\end{enumerate}
+\item If $N<d$ and $a/w(\rho)\le N$ for every $\rho\in\Pl$, then the $d$-term of $\ASK_N(a,t,w)$ is $0$.
+\end{enumerate}
+\end{proposition}
+\begingroup\raggedright
+\Lean{Deduction.CharacterBalance.askExp, Formalism.LFunctionChainParameters.characterSumData.sum\_vonMangoldt\_primePow, Deduction.CharacterBalance.lunram, Deduction.CharacterBalance.lsplit, Deduction.CharacterBalance.ld, Deduction.CharacterBalance.ramifiedPrimeTerm\_eq\_zero\_of\_lt\_ramifiedPrime, Formalism.LFunctionChainParameters.characterSumData.max\_zero\_of\_gt, Formalism.LFunctionChainParameters.characterSumData.Kc, Formalism.LFunctionChainParameters.characterSumData.Fc}
+\endgroup
+\begin{proof}
+(i) We have $\vM(n)=\log p$ if $n=p^i$ with $p$ prime and $i\ge1$, and $\vM(n)=0$ otherwise. On the right, the pairs $(p,i)$ with $p^i>N$ contribute $0$ by the hypothesis on $X$. The remaining pairs, those with $p\le N$, $1\le i\le N$ and $p^i\le N$, are mapped by $(p,i)\mapsto p^i$ injectively (by uniqueness of prime factorisation) onto the set of prime powers $n\le N$: indeed every prime power $p^i\le N$ has $p\le N$ and $i<2^i\le p^i\le N$. So the right side is $\sum_{n\le N,\ n=p^i}\log p\,X(n)$, which is the left side.
+
+(ii) (a) By \cref{res:P1.S4.R05}~(a), $\kappa(p^i,g)=2[g=iF_p]$. Hence the inner sum over $g\notin\Pl$ equals $2\pos{a/p^i-w(\pl{t}(iF_p))}$ if $iF_p\notin\Pl$ and $0$ if $iF_p\in\Pl$, which gives the formula for $L_p$. If $F_p\in\Pl$, then $iF_p\in\Pl$ for every $i$, since $\Pl$ is a subgroup, and the sum is empty.
+
+(b) Let $p\in S$, $i\ge1$ and $g\notin\Pl$. By (HD4), $I_p\subseteq\Pl$ and $iF_p\in\Pl$. If we had $g-iF_p\in I_p$, then $g=(g-iF_p)+iF_p\in\Pl$, a contradiction. So $g-iF_p\notin I_p$ and $\kappa(p^i,g)=0$ by \cref{res:P1.S4.R05}. Every term of $L_p$ vanishes.
+
+(c) By \cref{res:P1.S4.R05}~(b), $\kappa(d^i,g)=[g-iF_d\in I_d]=[g\in iF_d+I_d]$. Inserting this in $L_d$ gives the $d$-term.
+
+(iii) Let $1\le i\le N$ and $g\notin\Pl$. Then $\pl{t}(g)\in\Pl$ (\cref{res:P1.S4.R04}~(i)), so $w(\pl{t}(g))>0$ and, by the hypothesis, $a/w(\pl{t}(g))\le N<d\le d^i$. Hence $a<d^i\,w(\pl{t}(g))$, that is $a/d^i-w(\pl{t}(g))<0$, and the positive part vanishes. Every term of the $d$-term is $0$.
+
+\emph{Proof of \eqref{eq:P1S4-askexp}.} For $n\ge1$ and $g\notin\Pl$ put $\Delta(n,g)=\pos{a/n-w(\pl{t}(g))}$. All sums are finite, so the order of summation may be changed, and the right side of \eqref{eq:P1S4-askexp} equals
+\[
+\sum_{n=1}^N\vM(n)X(n),\qquad X(n)=\sum_{g\in G\smallsetminus\Pl}\kappa(n,g)\,\Delta(n,g).
+\]
+If $p^i>N$ and $g\notin\Pl$, then as in the proof of (iii), $a/w(\pl{t}(g))\le N<p^i$, so $a/p^i<w(\pl{t}(g))$ and $\Delta(p^i,g)=0$; thus $X(p^i)=0$. By (i), the right side of \eqref{eq:P1S4-askexp} is $\sum_{p\le N}L_p$. Every prime $p\le N$ falls under exactly one of the three cases of (ii), because $d\notin S$ by (HD2). The primes $p\le N$ in $S$ contribute $0$ by (ii)(b). Let $p\le N$ be a prime with $p\notin S$ and $p\ne d$. Then $p\ne2$ and $p\ne q$, because $2,q\in S$; so $p$ is inert exactly when $F_p\notin\Pl$. If $p$ is inert, $L_p$ is the term of $p$ in the inert part of $\ASK_N(a,t,w)$, by (ii)(a); if $p$ is not inert, then $F_p\in\Pl$ and $L_p=0$ by (ii)(a). Conversely, every inert prime $p\le N$ is different from $d$ and does not lie in $S$, since $F_p\in\Pl$ for $p\in S$ by (HD4). So the primes $p\le N$ other than $d$ contribute exactly the inert part of $\ASK_N(a,t,w)$. Finally, $d$ is prime by (HD1). If $d\le N$, the prime $d$ contributes $L_d$, which is the $d$-term by (ii)(c). If $d>N$, the prime $d$ does not occur in $\sum_{p\le N}L_p$, and the $d$-term is $0$ by (iii), whose hypotheses hold. In both cases $\sum_{p\le N}L_p=\ASK_N(a,t,w)$.
+\end{proof}
+
+% ------------------------------------------------------------------ R07
+\begin{proposition}[Balance identity]\label{res:P1.S4.R07}\Origin{F}
+Let $D$ be a host datum for $H$ relative to a finite set $S$, let $\ell\colon\widehat G\to\C$ be any function, $t\in H$, $a>0$, $w\colon\Pl\to(0,\infty)$, and let $N\in\N$ satisfy $N\ge a/w(\rho)$ for every $\rho\in\Pl$. Then, in $\C$,
+\[
+\ASK_N(a,t,w)-\MAIN(a,w)=\mathrm{De}(a,t,w).
+\]
+In particular, for $N$ in this range the left side does not depend on $N$; moreover $\im\mathrm{De}(a,t,w)=-a\,\im\ell(\varphi_C)$. Only real parts are used later.
+\end{proposition}
+\begingroup\raggedright
+\Lean{Deduction.ch\_balance, Formalism.LFunctionChainParameters.characterSumData.inner\_eq, Formalism.LFunctionChainParameters.characterSumData.term\_real}
+\endgroup
+\begin{proof}
+\emph{Step 1 (one character).} Let $\varphi\in\widehat G$ and let $v>0$ be a real number with $a/v\le N$. We claim
+\begin{equation}\label{eq:P1S4-inner}
+\sum_{n=1}^N\vM(n)\,\varphi(n)\,\pos{\frac an-v}=v\,G_\varphi\Bigl(\frac av\Bigr)+\beta_\varphi(v),
+\end{equation}
+where $\beta_{\mathbf 1}(v)=a\log a-a\log v-(1+\gamma)a$ and $\beta_\varphi(v)=-a\,\ell(\varphi)$ for $\varphi\ne\mathbf 1$.
+Put $Y=a/v>0$. For $n\ge1$ we have $a/n-v=v(Y/n-1)$, hence $\pos{a/n-v}=v\pos{Y/n-1}$ as $v>0$. Since $N\ge Y\ge\floor Y$, the truncation identity \eqref{eq:P1S4-trunc} of \cref{res:P1.S4.R02}~(v) with $M=N$ and $\alpha_n=\vM(n)\varphi(n)$ gives
+\[
+\sum_{n=1}^N\vM(n)\varphi(n)\pos{\frac an-v}=v\sum_{1\le n\le Y}\vM(n)\varphi(n)\Bigl(\frac Yn-1\Bigr).
+\]
+If $\varphi\ne\mathbf 1$, the last sum is $G_\varphi(Y)-Y\ell(\varphi)$ by definition, and $v\,Y\ell(\varphi)=a\ell(\varphi)$; this is \eqref{eq:P1S4-inner}. If $\varphi=\mathbf 1$, then $\varphi(n)=1$ by \cref{res:P1.S4.R02}~(ii), and by the definition of $\Gz$ the last sum is $\Gz(Y)+Y\log Y-(1+\gamma)Y$. Multiplying by $v$ and using $vY=a$ and $\log Y=\log a-\log v$ gives $v\Gz(Y)+a\log a-a\log v-(1+\gamma)a$, which is \eqref{eq:P1S4-inner}.
+
+\emph{Step 2 (expansion).} For $g\notin\Pl$ put $w_g=w(\pl{t}(g))$. By \cref{res:P1.S4.R04}~(i), $\pl{t}(g)\in\Pl$, so $w_g>0$ and $a/w_g\le N$ by hypothesis. By \cref{res:P1.S4.R06} and \eqref{eq:P1S4-inner} with $v=w_g$,
+\begin{align*}
+\ASK_N(a,t,w)&=\frac1{\abs\Pl}\sum_{g\notin\Pl}\sum_{\varphi\in\widehat G}\overline{\varphi(g)}\Bigl(w_g\,G_\varphi\Bigl(\frac a{w_g}\Bigr)+\beta_\varphi(w_g)\Bigr)\\
+&=\mathrm{De}(a,t,w)+\frac1{\abs\Pl}\,\Sigma_\beta,\\
+\Sigma_\beta&=\sum_{g\notin\Pl}\sum_{\varphi\in\widehat G}\overline{\varphi(g)}\,\beta_\varphi(w_g).
+\end{align*}
+
+\emph{Step 3 (the constants).} In $\Sigma_\beta$ we separate $\varphi=\mathbf 1$, for which $\overline{\mathbf 1(g)}=1$, from the characters $\varphi\ne\mathbf 1$, for which $\beta_\varphi(w_g)=-a\ell(\varphi)$ does not depend on $g$:
+\[
+\Sigma_\beta=\sum_{g\notin\Pl}\bigl(a\log a-a\log w_g-(1+\gamma)a\bigr)-a\sum_{\varphi\ne\mathbf 1}\ell(\varphi)\sum_{g\notin\Pl}\overline{\varphi(g)}.
+\]
+By \cref{res:P1.S4.R04}~(ii), the inner sum in the second term is $-\abs\Pl$ for $\varphi=\varphi_C$ (which is $\ne\mathbf 1$) and $0$ for every other $\varphi\ne\mathbf 1$; so the second term is $a\,\ell(\varphi_C)\abs\Pl$. By \cref{res:P1.S4.R04}~(i), $\abs{G\smallsetminus\Pl}=\abs\Pl$ and $\sum_{g\notin\Pl}\log w_g=\sum_{\rho\in\Pl}\log w(\rho)$. Hence
+\[
+\frac1{\abs\Pl}\Sigma_\beta=a\log a-(1+\gamma)a-\frac a{\abs\Pl}\sum_{\rho\in\Pl}\log w(\rho)+a\,\ell(\varphi_C)=\MAIN(a,w).
+\]
+Together with Step 2 this proves $\ASK_N(a,t,w)=\mathrm{De}(a,t,w)+\MAIN(a,w)$.
+
+Finally, $\mathrm{De}(a,t,w)$ does not involve $N$, and $\ASK_N(a,t,w)$ is real while $\im\MAIN(a,w)=a\,\im\ell(\varphi_C)$; taking imaginary parts gives $\im\mathrm{De}(a,t,w)=-a\,\im\ell(\varphi_C)$.
+\end{proof}
+
+% ------------------------------------------------------------------ R08
+\begin{lemma}[Chebyshev and Mertens bounds with explicit constants]\label{res:P1.S4.R08}\Origin{F}
+\begin{enumerate}[label=(\roman*)]
+\item For every real $Y\ge0$ we have $\sum_{1\le n\le Y}\vM(n)\le3Y$; in particular, for every integer $M\ge0$, $\sum_{n\le M}\vM(n)\le(\log4+4)M$.
+\item For every integer $M\ge1$:
+\[
+\log M-1\le\sum_{n\le M}\frac{\vM(n)}n\le\log M+\log4+4.
+\]
+\item For every integer $M\ge0$,
+\[
+\sum_{1\le n\le M}\log n=\log(M!)=\sum_{1\le n\le M}\vM(n)\floor{M/n}.
+\]
+\end{enumerate}
+\end{lemma}
+\begingroup\raggedright
+\Lean{Formalism.LFunctionChainParameters.ThickSetMeanBounds.AN.psi\_le\_three, Formalism.LFunctionChainParameters.ThickSetMeanBounds.AN.sum\_vM\_le, Formalism.LogFactorialMertensBounds.mertens\_upper, Formalism.LogFactorialMertensBounds.mertens\_lower, Formalism.LogFactorialMertensBounds.sum\_log\_eq, Formalism.LogFactorialMertensBounds.sum\_log\_eq\_log\_factorial, Formalism.LogFactorialMertensBounds.A}
+\endgroup
+\noindent Parts (i) and (ii) are the Chebyshev and Mertens bounds recorded in \cref{res:A.1.4}~(b) and~(c), and Steps~1 and~2 of the proof below give \cref{res:A.1.4}~(a); we prove them in full.
+\begin{proof}
+\emph{Step 1: $\prod_{p\le M}p\le4^M$ for every integer $M\ge0$.} We argue by strong induction on $M$. For $M=0,1$ the product is empty and equals $1\le4^M$; for $M=2$ it is $2\le16$. Let $M\ge3$ and assume the claim for all smaller integers. If $M$ is even, then $M$ is not prime, and the product equals $\prod_{p\le M-1}p\le4^{M-1}\le4^M$. If $M=2L+1$ is odd, then $L\ge1$. Put $B=\binom{2L+1}L=\frac{(2L+1)!}{L!\,(L+1)!}$. A prime $p$ with $L+2\le p\le2L+1$ divides $(2L+1)!$ and does not divide $L!\,(L+1)!$, whose factors are all smaller than $p$; so $p\mid B$. These primes are distinct, so their product divides $B$ and is at most $B$. Since $\binom{2L+1}L=\binom{2L+1}{L+1}$ and both occur in $\sum_{s=0}^{2L+1}\binom{2L+1}s=2^{2L+1}$, we have $2B\le2^{2L+1}$, that is $B\le4^L$. By the induction hypothesis applied to $L+1<M$,
+\[
+\prod_{p\le M}p=\prod_{p\le L+1}p\cdot\prod_{L+2\le p\le2L+1}p\le4^{L+1}\cdot4^L=4^M.
+\]
+
+\emph{Step 2.} For real $y\ge0$ put $\vartheta(y)=\sum_{p\le y}\log p$. By Step 1 applied to $M=\floor y$, $\vartheta(y)\le\floor y\log4\le y\log4$. Moreover $\vartheta(y)=0$ for $y<2$, and $\vartheta$ is non-decreasing.
+
+\emph{Step 3: $\sum_{n\le Y}\vM(n)\le Y\log4+2\sqrt Y\log Y$ for real $Y\ge1$.} Grouping the prime powers $p^i\le Y$ by the exponent $i$,
+\[
+\sum_{1\le n\le Y}\vM(n)=\sum_{i\ge1}\ \sum_{p\le Y^{1/i}}\log p=\sum_{i\ge1}\vartheta(Y^{1/i}).
+\]
+Let $i_0=\floor{\log Y/\log2}$. For $i>i_0$ we have $Y^{1/i}<2$ and $\vartheta(Y^{1/i})=0$. For $2\le i\le i_0$ we have $Y^{1/i}\le Y^{1/2}$, so $\vartheta(Y^{1/i})\le\sqrt Y\log4$ by Step 2. Hence, with $\log4=2\log2$ and $i_0\le\log Y/\log2$ (if $i_0\le1$ there are no indices $2\le i\le i_0$),
+\begin{align*}
+\sum_{1\le n\le Y}\vM(n)&\le Y\log4+\max(i_0-1,0)\,\sqrt Y\log4\\
+&\le Y\log4+\frac{\log Y}{\log2}\,\sqrt Y\cdot2\log2=Y\log4+2\sqrt Y\log Y.
+\end{align*}
+
+\emph{Step 4: proof of (i).} If $0\le Y<1$, the sum is empty and the claim holds. Let $Y\ge1$. For every real $y>0$ we have $\log y\le y/e$: apply $e^z\ge1+z$ with $z=\log y-1$. With $y=\sqrt Y$ this gives $2\sqrt Y\log Y=4\sqrt Y\log\sqrt Y\le4Y/e$. By Step 3, $\sum_{n\le Y}\vM(n)\le(\log4+4/e)\,Y$. Now $e>1+1+\frac12+\frac16+\frac1{24}>2.7$, so $4/e<1.49$; and $e^{0.7}>1+0.7+\frac{0.49}2+\frac{0.343}6>2$, so $\log2<0.7$ and $\log4<1.4$. Hence $\log4+4/e<2.89<3$, which proves the first claim of (i). The second follows because $3\le\log4+4$ (and the sum is $0$ for $M=0$).
+
+\emph{Step 5: proof of (iii).} The first equality holds because $\log$ turns the product $M!=\prod_{n\le M}n$ into a sum. For $n\ge1$ we have $\log n=\sum_{s\mid n}\vM(s)$: if $n=\prod_pp^{v_p(n)}$, the divisors $s$ of $n$ with $\vM(s)\ne0$ are the $p^i$ with $1\le i\le v_p(n)$, and they contribute $\sum_pv_p(n)\log p=\log n$. Hence, counting for each $s\le M$ the multiples of $s$ up to $M$,
+\[
+\sum_{n\le M}\log n=\sum_{n\le M}\ \sum_{s\mid n}\vM(s)=\sum_{s\le M}\vM(s)\,\#\{n\le M:\ s\mid n\}=\sum_{s\le M}\vM(s)\floor{M/s}.
+\]
+
+\emph{Step 6: proof of (ii).} Let $M\ge1$ and put $\alpha=\sum_{n\le M}\vM(n)/n$. For the upper bound: for $1\le n\le M$, $M/n<\floor{M/n}+1$, and $\vM(n)\ge0$; hence, by (iii), by $M!\le M^M$ and by (i),
+\begin{align*}
+M\alpha=\sum_{n\le M}\vM(n)\frac Mn&\le\sum_{n\le M}\vM(n)\floor{M/n}+\sum_{n\le M}\vM(n)\\
+&=\log(M!)+\sum_{n\le M}\vM(n)\le M\log M+(\log4+4)M.
+\end{align*}
+For the lower bound: by (iii) and $\floor{M/n}\le M/n$, $\log(M!)\le M\alpha$. The number $M^M/M!$ is one term of the series $\sum_{s\ge0}M^s/s!=e^M$ with non-negative terms, so $M\log M-\log(M!)\le M$. Hence $M\log M-M\le M\alpha$. Dividing both bounds by $M>0$ gives (ii).
+\end{proof}
+
+% ------------------------------------------------------------------ R09
+\begin{lemma}[$\Gz$ is Lipschitz]\label{res:P1.S4.R09}\Origin{F}
+Put $K_{\zeta,0}=\log4+7$ and $K_\zeta=K_{\zeta,0}+2\abs{\Gz(1/2)}$. Then $\Gz(1/2)=\tfrac12(1+\gamma+\log2)$, so that $K_\zeta=8+\gamma+3\log2$, and for all real $y,y'\ge\tfrac12$
+\[
+\abs{\Gz(y)-\Gz(y')}\le K_{\zeta,0}\abs{y-y'}\le K_\zeta\abs{y-y'},\qquad\abs{\Gz(y)}\le K_\zeta\,y.
+\]
+\end{lemma}
+\begingroup\raggedright
+\Lean{Formalism.zetaPrimeSumErrorLipschitz, Formalism.GzLipschitz, Formalism.LogFactorialMertensBounds.Sz\_eq, Formalism.LogFactorialMertensBounds.Gz\_eq\_P, Formalism.LogFactorialMertensBounds.P, Formalism.LogFactorialMertensBounds.hasDerivAt\_P, Formalism.LogFactorialMertensBounds.deriv\_bound, Formalism.LogFactorialMertensBounds.lip\_piece, Formalism.LogFactorialMertensBounds.lip\_upto, Formalism.LogFactorialMertensBounds.K0}
+\endgroup
+\begin{proof}
+We use the formula of $\Gz$ in \cref{res:P1.S2.R01} (see \cref{res:P1.S4.R02}~(b)).
+
+\emph{Step 1 (two numerical facts).} For real $y>0$ we have $\log y\le y-1$ (apply $e^z\ge1+z$ with $z=\log y$); in particular $\log2\le1$. Euler's constant is $\gamma=\lim_{M\to\infty}\gamma_M$, where $\gamma_M=\sum_{s=1}^M\frac1s-\log M$ for integers $M\ge1$ (this is the constant of \cref{res:A.1.1}~(g); the existence of the limit is proved again below). We show $0\le\gamma\le1$. By $\log y\le y-1$ with $y=\frac{s+1}s$, $\log(M+1)=\sum_{s=1}^M\log\frac{s+1}s\le\sum_{s=1}^M\frac1s$, so $\gamma_M\ge\log(M+1)-\log M\ge0$. With $y=\frac M{M+1}$ we get $\gamma_{M+1}-\gamma_M=\frac1{M+1}+\log\frac M{M+1}\le\frac1{M+1}+\frac M{M+1}-1=0$. So $(\gamma_M)$ is non-increasing and bounded below by $0$; it converges, and its limit $\gamma$ lies in $[0,\gamma_1]=[0,1]$.
+
+\emph{Step 2 (value at $\tfrac12$).} The sum $\sum_{1\le n\le1/2}$ is empty, so $\Gz(\tfrac12)=-\tfrac12\log\tfrac12+\tfrac12(1+\gamma)=\tfrac12(1+\gamma+\log2)$, which is positive by Step 1. Hence $K_\zeta=\log4+7+1+\gamma+\log2=8+\gamma+3\log2$.
+
+\emph{Step 3 (formula on unit intervals).} For an integer $M\ge0$ put $\alpha_M=\sum_{n\le M}\vM(n)/n$, $\beta_M=\sum_{n\le M}\vM(n)$, and for real $y>0$
+\[
+P_M(y)=y\,\alpha_M-\beta_M-y\log y+(1+\gamma)y.
+\]
+We claim $\Gz(y)=P_M(y)$ for $M\le y\le M+1$, $y>0$. If $M\le y<M+1$, then $\floor y=M$ and $\sum_{1\le n\le y}\vM(n)(y/n-1)=y\alpha_M-\beta_M$. If $y=M+1$, the sum runs over $n\le M+1$, and its term $n=M+1$ is $\vM(M+1)\cdot0=0$, so it again equals $y\alpha_M-\beta_M$. Inserting this in the definition of $\Gz$ gives the claim.
+
+\emph{Step 4 (derivative).} $P_M$ is differentiable on $(0,\infty)$ with $P_M'(y)=\alpha_M-(\log y+1)+1+\gamma=\alpha_M-\log y+\gamma$. We claim $\abs{P_M'(y)}\le K_{\zeta,0}$ for $M\le y\le M+1$ and $y\ge\tfrac12$. If $M=0$, then $\alpha_0=0$ and $\tfrac12\le y\le1$, so $0\le-\log y\le\log2$ and $P_0'(y)\in[\gamma,\gamma+\log2]\subset[0,2]\subset[-K_{\zeta,0},K_{\zeta,0}]$ by Step 1. If $M\ge1$, then $\log M\le\log y\le\log(M+1)\le\log(2M)=\log2+\log M$, and by \cref{res:P1.S4.R08}~(ii), $\log M-1\le\alpha_M\le\log M+\log4+4$. Hence
+\[
+\gamma-1-\log2\le P_M'(y)\le\log4+4+\gamma,
+\]
+and by Step 1 the left side is at least $-2$ and the right side at most $\log4+5$; both bounds lie in $[-K_{\zeta,0},K_{\zeta,0}]$.
+
+\emph{Step 5 (one interval).} Let $M\ge0$ and $J_M=[\max(M,\tfrac12),M+1]$. For $y,z\in J_M$, Step 3 gives $\Gz(z)-\Gz(y)=P_M(z)-P_M(y)$, and the mean value theorem (\cref{res:A.1.6}~(e), applied to $P_M$ on the interval between $y$ and $z$, which lies in $J_M\subset(0,\infty)$) together with Step 4 gives $\abs{\Gz(z)-\Gz(y)}\le K_{\zeta,0}\abs{z-y}$.
+
+\emph{Step 6 (gluing).} We prove by induction on $M\ge0$: for all $y,z\in[\tfrac12,M+1]$, $\abs{\Gz(z)-\Gz(y)}\le K_{\zeta,0}\abs{z-y}$. For $M=0$ this is Step 5, as $J_0=[\tfrac12,1]$. Assume it for $M$ and let $y,z\in[\tfrac12,M+2]$. If $y,z\le M+1$, use the induction hypothesis. If $y,z\ge M+1$, then $y,z\in J_{M+1}=[M+1,M+2]$ and Step 5 applies. If $y\le M+1\le z$ (the case $z\le M+1\le y$ is symmetric), then by the induction hypothesis and Step 5,
+\begin{align*}
+\abs{\Gz(z)-\Gz(y)}&\le\abs{\Gz(z)-\Gz(M+1)}+\abs{\Gz(M+1)-\Gz(y)}\\
+&\le K_{\zeta,0}(z-M-1)+K_{\zeta,0}(M+1-y)=K_{\zeta,0}\abs{z-y}.
+\end{align*}
+
+\emph{Step 7 (conclusion).} For $y,y'\ge\tfrac12$ take $M=\floor y+\floor{y'}$; then $y,y'<M+1$, and Step 6 gives the first inequality; $K_{\zeta,0}\le K_\zeta$. For the bound on $\abs{\Gz(y)}$, take $y'=\tfrac12$ and use $1\le2y$:
+\begin{align*}
+\abs{\Gz(y)}&\le\abs{\Gz(y)-\Gz(\tfrac12)}+\abs{\Gz(\tfrac12)}\le K_{\zeta,0}\bigl(y-\tfrac12\bigr)+2y\,\abs{\Gz(\tfrac12)}\\
+&\le K_{\zeta,0}\,y+2\abs{\Gz(\tfrac12)}\,y=K_\zeta\,y.\qedhere
+\end{align*}
+\end{proof}
+
+% ------------------------------------------------------------------ R10
+\begin{lemma}[Regularity in the argument]\label{res:P1.S4.R10}\Origin{F}
+Let $K_\zeta$ be the constant of \cref{res:P1.S4.R09} and put $C_d=K_\zeta+\log4+4$ $(=12+\gamma+5\log2)$. For every finite abelian group $H$, every datum $D$ for $H$ and every function $\ell\colon\widehat G\to\C$, with $G_\varphi$ as in \cref{res:P1.S4.R02}:
+\begin{enumerate}[label=(\alph*)]
+\item for every $\varphi\ne\mathbf 1$ and all real $y,z\ge1$,
+\[
+\abs{G_\varphi(y)-G_\varphi(z)}\le\abs{y-z}\,\bigl(\log\max(y,z)+C_d+\abs{\ell(\varphi)}\bigr);
+\]
+\item for all real $y,z\ge1$, $\abs{\Gz(y)-\Gz(z)}\le C_d\abs{y-z}$;
+\item for every $\varphi\ne\mathbf 1$ and every real $x\ge1$, $\abs{G_\varphi(x)}\le x\bigl(\log x+C_d+\abs{\ell(\varphi)}\bigr)$;
+\item for every $\varphi\ne\mathbf 1$ and all real $x\ge2$ and $y$ with $\abs{y-x}\le1$,
+\[
+\abs{G_\varphi(y)-G_\varphi(x)}\le\log(x+1)+C_d+\abs{\ell(\varphi)}.
+\]
+\end{enumerate}
+The proofs of (c) and (d) use only (a) and $C_d\ge0$; hence (c) and (d) remain true when $C_d$ is replaced by any constant $C\ge0$ for which (a) holds with $C$ in place of $C_d$.
+\end{lemma}
+\begingroup\raggedright
+\Lean{Formalism.LFunctionChainParameters.ThickSetMeanBounds.derivative\_integral\_all, Formalism.LFunctionChainParameters.ThickSetMeanBounds.DerivIntAll, Formalism.LFunctionChainParameters.ThickSetMeanBounds.DerivInt, Formalism.LFunctionChainParameters.ThickSetMeanBounds.AN.deriv\_char, Formalism.LFunctionChainParameters.ThickSetMeanBounds.AN.norm\_coef\_le, Deduction.CharacterBalanceMoves.triv, Deduction.CharacterBalanceMoves.move}
+\endgroup
+\begin{proof}
+(a) Let $M=\floor{\max(y,z)}$; then $M\ge1$, $M\ge\floor y$ and $M\ge\floor z$. By the truncation identity \eqref{eq:P1S4-trunc} of \cref{res:P1.S4.R02}~(v) with $\alpha_n=\vM(n)\varphi(n)$, applied to $Y=y$ and to $Y=z$,
+\[
+G_\varphi(y)-G_\varphi(z)=\sum_{n=1}^M\vM(n)\varphi(n)\Bigl(\pos{\frac yn-1}-\pos{\frac zn-1}\Bigr)+(y-z)\,\ell(\varphi).
+\]
+By the conventions of this section, $\abs{\pos{y/n-1}-\pos{z/n-1}}\le\abs{y-z}/n$; and $\abs{\vM(n)\varphi(n)}\le\vM(n)$ by \cref{res:P1.S4.R02}~(iii). Hence, by \cref{res:P1.S4.R08}~(ii) and $\log M\le\log\max(y,z)$,
+\begin{align*}
+\abs{G_\varphi(y)-G_\varphi(z)}&\le\abs{y-z}\sum_{n\le M}\frac{\vM(n)}n+\abs{y-z}\,\abs{\ell(\varphi)}\\
+&\le\abs{y-z}\bigl(\log\max(y,z)+\log4+4+\abs{\ell(\varphi)}\bigr).
+\end{align*}
+As $K_\zeta\ge0$, we have $\log4+4\le C_d$, and (a) follows.
+
+(b) By \cref{res:P1.S4.R09}, for $y,z\ge1\ge\tfrac12$, $\abs{\Gz(y)-\Gz(z)}\le K_\zeta\abs{y-z}\le C_d\abs{y-z}$, since $\log4+4\ge0$.
+
+(c) The number $\log x+C_d+\abs{\ell(\varphi)}$ is at least $\abs{\ell(\varphi)}$, because $\log x\ge0$ and $C_d\ge0$. By \cref{res:P1.S4.R02}~(iv), $G_\varphi(1)=\ell(\varphi)$, and (a) with $(y,z)=(x,1)$ gives $\abs{G_\varphi(x)-\ell(\varphi)}\le(x-1)(\log x+C_d+\abs{\ell(\varphi)})$. Hence
+\[
+\abs{G_\varphi(x)}\le(x-1)\bigl(\log x+C_d+\abs{\ell(\varphi)}\bigr)+\abs{\ell(\varphi)}\le x\bigl(\log x+C_d+\abs{\ell(\varphi)}\bigr).
+\]
+
+(d) We have $y\ge x-1\ge1$ and $x\le\max(y,x)\le x+1$, so $0\le\log\max(y,x)\le\log(x+1)$. By (a) and $\abs{y-x}\le1$,
+\[
+\abs{G_\varphi(y)-G_\varphi(x)}\le\abs{y-x}\bigl(\log\max(y,x)+C_d+\abs{\ell(\varphi)}\bigr)\le\log(x+1)+C_d+\abs{\ell(\varphi)}.\qedhere
+\]
+\end{proof}
+
+% ------------------------------------------------------------------ R11
+\begin{lemma}[Regularity in the weight]\label{res:P1.S4.R11}\Origin{F}
+For every finite abelian group $H$, every datum $D$ for $H$, every function $\ell\colon\widehat G\to\C$, every $\varphi\in\widehat G$ (including $\varphi=\mathbf 1$) and all real $a,w,w'>0$,
+\[
+\Bigl|\,w\,G_\varphi\Bigl(\frac aw\Bigr)-w'\,G_\varphi\Bigl(\frac a{w'}\Bigr)\Bigr|\le\frac{3a}{\min(w,w')}\,\abs{w-w'}.
+\]
+\end{lemma}
+\begingroup\raggedright
+\Lean{Formalism.LFunctionChainParameters.ThickSetMeanBounds.lipschitz\_weight\_all, Formalism.LFunctionChainParameters.ThickSetMeanBounds.LipW, Formalism.LFunctionChainParameters.ThickSetMeanBounds.LipWAll, Formalism.LFunctionChainParameters.ThickSetMeanBounds.AN.lip\_char, Formalism.LFunctionChainParameters.ThickSetMeanBounds.AN.wG\_char, Formalism.LFunctionChainParameters.ThickSetMeanBounds.AN.lip\_triv, Formalism.LFunctionChainParameters.ThickSetMeanBounds.AN.lip\_triv\_le, Formalism.LFunctionChainParameters.ThickSetMeanBounds.AN.wGz, Formalism.LFunctionChainParameters.ThickSetMeanBounds.AN.floor\_div\_le}
+\endgroup
+\begin{proof}
+Let $w_0=\min(w,w')>0$ and $M=\floor{a/w_0}$; as $a/w\le a/w_0$ and $a/w'\le a/w_0$, we have $M\ge\floor{a/w}$ and $M\ge\floor{a/w'}$. For $v\in\{w,w'\}$ and $n\ge1$ we have $v\pos{(a/v)/n-1}=\pos{a/n-v}$, because $v>0$. Hence the truncation identity \eqref{eq:P1S4-trunc} of \cref{res:P1.S4.R02}~(v) with $Y=a/v$ and the integer $M$ gives, for every choice of complex numbers $\alpha_n$,
+\begin{equation}\label{eq:P1S4-wG}
+v\sum_{1\le n\le a/v}\alpha_n\Bigl(\frac{a/v}n-1\Bigr)=\sum_{n=1}^M\alpha_n\pos{\frac an-v}.
+\end{equation}
+For $n\ge1$ we also have $\abs{\pos{a/n-w}-\pos{a/n-w'}}\le\abs{w-w'}$, by the conventions of this section.
+
+\emph{Case $\varphi\ne\mathbf 1$.} By the definition of $G_\varphi$ and \eqref{eq:P1S4-wG} with $\alpha_n=\vM(n)\varphi(n)$, $v\,G_\varphi(a/v)=\sum_{n=1}^M\vM(n)\varphi(n)\pos{a/n-v}+a\,\ell(\varphi)$ for $v\in\{w,w'\}$. The terms $a\ell(\varphi)$ cancel in the difference, and by \cref{res:P1.S4.R02}~(iii) and \cref{res:P1.S4.R08}~(i) (with $Y=a/w_0$, noting $\sum_{n=1}^M\vM(n)=\sum_{1\le n\le a/w_0}\vM(n)$),
+\[
+\Bigl|w\,G_\varphi\Bigl(\frac aw\Bigr)-w'\,G_\varphi\Bigl(\frac a{w'}\Bigr)\Bigr|\le\sum_{n=1}^M\vM(n)\,\abs{w-w'}\le3\,\frac a{w_0}\,\abs{w-w'}.
+\]
+
+\emph{Case $\varphi=\mathbf 1$.} By symmetry we may assume $w\le w'$, so $w_0=w$. By the definition of $\Gz$ and \eqref{eq:P1S4-wG} with $\alpha_n=\vM(n)$, for $v\in\{w,w'\}$,
+\[
+v\,\Gz\Bigl(\frac av\Bigr)=\sum_{n=1}^M\vM(n)\pos{\frac an-v}-a\log\frac av+(1+\gamma)a.
+\]
+Hence $w\Gz(a/w)-w'\Gz(a/w')=\Sigma_1-\Sigma_2$ with
+\begin{align*}
+\Sigma_1&=\sum_{n=1}^M\vM(n)\Bigl(\pos{\frac an-w}-\pos{\frac an-w'}\Bigr),\\
+\Sigma_2&=a\log\frac aw-a\log\frac a{w'}=a\log\frac{w'}w.
+\end{align*}
+Since the positive part is non-decreasing and $1$-Lipschitz (conventions of this section), and $a/n-w'\le a/n-w$, each bracket in $\Sigma_1$ lies in $[0,w'-w]$; so, by \cref{res:P1.S4.R08}~(i) with $Y=a/w$, $0\le\Sigma_1\le(w'-w)\sum_{1\le n\le a/w}\vM(n)\le3\frac aw(w'-w)$. Since $w'/w\ge1$ and $\log y\le y-1$ for $y>0$, $0\le\Sigma_2\le a(w'/w-1)=\frac aw(w'-w)\le3\frac aw(w'-w)$. Two numbers in the interval $[0,3\frac aw(w'-w)]$ differ by at most its length, so
+\[
+\Bigl|w\,\Gz\Bigl(\frac aw\Bigr)-w'\,\Gz\Bigl(\frac a{w'}\Bigr)\Bigr|=\abs{\Sigma_1-\Sigma_2}\le\frac{3a}w\,(w'-w)=\frac{3a}{\min(w,w')}\,\abs{w-w'}.\qedhere
+\]
+\end{proof}

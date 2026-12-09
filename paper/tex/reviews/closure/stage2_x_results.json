@@ -1,0 +1,62 @@
+[
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 0,
+  "entry_points_written": 16,
+  "entry_points_open": 0,
+  "still_open": [],
+  "inherited": [],
+  "changed_or_added": [
+   "res:P10.S5.R05.D1 (added)",
+   "res:P10.S5.R05.L9 (added)",
+   "res:P10.S5.R05.L10 (added)",
+   "res:P10.S5.R05.L11 (added)",
+   "res:P10.S5.R05.L12 (added)",
+   "res:P10.S5.R05.L13 (added)",
+   "res:P10.S5.R05.L14 (added)",
+   "res:P10.S5.R05.L15 (added)",
+   "res:P10.S5.R05.L16 (added)",
+   "res:P10.S5.R05.L17 (added)",
+   "res:P10.S5.R05.L18 (added)",
+   "res:P10.S5.R05.L19 (added)",
+   "res:P10.S5.R05.L8 (proof Steps 1-2 rewritten; statement unchanged)"
+  ],
+  "appendix_requests": 3,
+  "classical": 3,
+  "notes": "Ledger rem:P10.S5.R05.L8.ledger is closed and deleted. New construction D1 and lemmas L9-L19 come before L8. Build has 0 undefined control sequences and 0 multiply defined labels; the file grew from 21 to 38 pages. Editors' item: the second clause of hypothesis (4) of L8 is unused by both field0_of and the paper; the statement was left unchanged. label_index and ledger_index need updates.",
+  "pages_added": 17,
+  "real_argument_written": 17,
+  "routine": 41,
+  "written_elsewhere": 0,
+  "label": "close4:P10_S5_a:run1"
+ },
+ {
+  "compiled": true,
+  "results_audited": 13,
+  "exact": 11,
+  "deviations": 2,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 13,
+  "proofs_sound": 13,
+  "blockers": 0,
+  "majors": 0,
+  "minors": 12,
+  "outlines_found": 0,
+  "proofs_repaired": 4,
+  "needs_proof_repair": [],
+  "ledger_remarks_after": 0,
+  "ledger_restored": 0,
+  "inherited_resolved": 0,
+  "still_open": [],
+  "statements_corrected": 2,
+  "changed_by_referee": [
+   "res:P10.S5.R05.D1",
+   "res:P10.S5.R05.L9",
+   "res:P10.S5.R05.L18"
+  ],
+  "notes": "The fourth pass holds up: the Ledger's removal is justified. Minor fixes: L9(d) and L18(a) were narrower than the Lean (hypotheses added); D1 now states goodness and mu-admissibility; L16 cochain->cocycle plus unit argument. Label index lacks D1, L9-L19. Appendix A needs a Koszul-vanishing theorem (L10 cites only a section). before_pass4 predates the Ledger; use scratch_close4 .orig.",
+  "label": "referee4c:P10_S5_a"
+ }
+]

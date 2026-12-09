@@ -1,0 +1,125 @@
+[
+ {
+  "results_audited": 0,
+  "exact": 0,
+  "deviations": 0,
+  "wrong": 0,
+  "not_checked": 0,
+  "needs_proof_repair": [],
+  "proofs_checked": 7,
+  "proofs_repaired": 0,
+  "statements_corrected": 0,
+  "summary": "Proof-level check only. All 7 changed proof passages are correct against the Lean. The changes: empty-set case added in R01(b2), matching card_exc_fixed_le; macro-only \\nu to \\pg; a valid new reason for N_*-1>=1; pointers corrected to R09.L3(b) and R08(b)(i)-(iii); a redundant raw-host remark removed; X>=X_0>=2 added (needed for Y>1); derived facts, dictionary, primitivity and Y>1 checks added in Theorem C. No edits. Both files compile cleanly. Report: reviews/audit_N4Q_b.md.",
+  "label": "audit:N4Q_b"
+ },
+ {
+  "results_audited": 0,
+  "exact": 0,
+  "deviations": 0,
+  "wrong": 0,
+  "not_checked": 0,
+  "needs_proof_repair": [],
+  "proofs_checked": 3,
+  "proofs_repaired": 0,
+  "statements_corrected": 0,
+  "summary": "Repairs to R20, R21 and R22.L1 all check out against the Lean: the depth-zero f/Y constructions, the averaging argument, the citations and all 27 LeanRefs. Changes: R20 lost a wrong A.10.4 citation and a phi/Frobenius clash; R22.L1's misstated R16-to-R17 dependency was corrected. Only edit: R21's twist step had dropped why rho_V(gamma) is semisimple; added \"(by definition of WD_w)\" (not an error). Recompile: 0 undefined control sequences, 0 multiply defined labels. Report: reviews/audit_N4Q_h.md.",
+  "label": "audit:N4Q_h"
+ },
+ {
+  "results_audited": 0,
+  "exact": 0,
+  "deviations": 0,
+  "wrong": 0,
+  "not_checked": 0,
+  "needs_proof_repair": [],
+  "proofs_checked": 25,
+  "proofs_repaired": 1,
+  "statements_corrected": 0,
+  "summary": "Proof-only batch; all 25 repairs from 5-7 Dec are correct. They fixed: undefined letters (t, b, eps); I_2/I_3 signs and C_zeta>=0 (P2.S2.R12); missing justifications (nonzero b, disc sign, order>=2, M'=floor(sqrt N), integrability near Im w=0); Appendix A pointers (A.1.6, A.2.6, A.3.1(c)); and literature citations. My only edit adds the exactly matching A.1.10 to the Poisson step of P2.S2.R22.L1. P2_S2_c builds cleanly. Report: reviews/audit_N4Q_a.md.",
+  "label": "audit:N4Q_a"
+ },
+ {
+  "results_audited": 0,
+  "exact": 0,
+  "deviations": 0,
+  "wrong": 0,
+  "not_checked": 0,
+  "needs_proof_repair": [],
+  "proofs_checked": 9,
+  "proofs_repaired": 1,
+  "statements_corrected": 0,
+  "summary": "No statement was in scope. All 5-7 Dec changes to the 9 proofs were citation-only. Checked against saved source text (MV Ch. 11-12, Bombieri OCR, secondary pages); all correct, including the Montgomery Thm 12.2 deduction (B_M=14). One fault: in A.2.7, Gallagher Thm 7 was cited for uniqueness of (chi_1,beta_1), which the source does not support. Repaired by deriving uniqueness from A.2.1(a) with c_1<=c_LP/2. Build clean. Report: E:/Riemann Hypothesis/paper/tex/reviews/audit_N4Q_i.md",
+  "label": "audit:N4Q_i"
+ },
+ {
+  "results_audited": 0,
+  "exact": 0,
+  "deviations": 0,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_checked": 21,
+  "proofs_repaired": 0,
+  "statements_corrected": 0,
+  "needs_proof_repair": [],
+  "summary": "All 21 proofs changed on 5-7 Dec are correct; no edits, so no recompile. Changes: added missing steps (R10i discreteness, R11 rank argument, R15.L1 N_-=0 case, R18 zero cases), better reasons (R10k well-definedness, R25a L_1>=1, R23 d_u>0), sharper citations (A.3.4(a), A.3.8(b), A.1.4(d), R09(F12)), and R30 now cites R07 and the base word u_*. Checked against the Lean bodies. Report: E:/Riemann Hypothesis/paper/tex/reviews/audit_N4Q_c.md",
+  "label": "audit:N4Q_c"
+ },
+ {
+  "results_audited": 0,
+  "exact": 0,
+  "deviations": 0,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_checked": 25,
+  "proofs_repaired": 2,
+  "statements_corrected": 0,
+  "needs_proof_repair": [],
+  "summary": "25 proofs checked; the Dec 5-7 repairs are sound. Lean confirms key fixes (L5 n=0 case, L7 set B, R14.L5 F=Y^+). P10.S7.R07: Step 4 claimed fixedness at every place apart from w, but only earlier places are justified (fixed); P_iota(u) was used before its definition was cited; W meant two things. P10.S8.R14.L3: B and P each meant two things (renamed). All new pointers exist and match. Report: E:/Riemann Hypothesis/paper/tex/reviews/audit_N4Q_g.md. Both edited files compile cleanly.",
+  "label": "audit:N4Q_g"
+ },
+ {
+  "results_audited": 0,
+  "exact": 0,
+  "deviations": 0,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_checked": 22,
+  "proofs_repaired": 4,
+  "statements_corrected": 0,
+  "needs_proof_repair": [
+   {
+    "file_key": "P10_S5_a",
+    "unit": "res:P10.S5.R05.L8",
+    "issue": "Step 1 congruence (zAct_of via PTheta/PCmp) and Step 2 c_loc comparisons (yBig_of, yCmpT_of, yCmpG_of, K3) are only outlined; Koszul-Cech bicomplexes, signs and gluing/descent principles are not written. Ledger rem:P10.S5.R05.L8.ledger added."
+   }
+  ],
+  "summary": "I checked 22 changed proofs. Most repairs were correct. Four faults were fixed in place. R05.L1 (S4) cited a uniqueness that the statement of L3(b) lacks; it now points to trChar_holds. L1 (S5) used 'coheight' to mean codimension, which reverses the usual meaning. L8 gave a wrong reason for Koszul exactness and used edge_2 without defining it. R19.L3 claimed more than R14(c)(iii) gives. L8 is still an outline at two key steps; a Ledger was added. The report is at reviews/audit_N4Q_f.md.",
+  "label": "audit:N4Q_f"
+ },
+ {
+  "results_audited": 0,
+  "exact": 0,
+  "deviations": 0,
+  "wrong": 0,
+  "not_checked": 0,
+  "needs_proof_repair": [],
+  "proofs_checked": 22,
+  "proofs_repaired": 5,
+  "statements_corrected": 0,
+  "summary": "22 proofs checked; 5 repaired in P5_S3 (recompiled clean); P5_S1_b and P5_S2_b correct. R05.L1: per-solution Hensel claims were false; also a non-integral splitting at dyadic primes and a wrong exponent (2M, should be M). R05.L2: an exact-vector count where Lean counts congruence solutions, and a false subgroup-index identity. R06: a recursion valid only for units. R07: a missing lifting step. R05.L3: incomplete citation. The harness refused writing the audit report (reviews/ and scratch).",
+  "label": "audit:N4Q_d"
+ },
+ {
+  "results_audited": 0,
+  "exact": 0,
+  "deviations": 0,
+  "wrong": 0,
+  "not_checked": 0,
+  "needs_proof_repair": [],
+  "proofs_checked": 20,
+  "proofs_repaired": 9,
+  "statements_corrected": 0,
+  "summary": "Repaired in place, no Ledger needed: a wrong citation in R03 (A.7.1 (g) for (f)); an unjustified step in R11.L5, where ring-level annihilator relations were used on de Rham cohomology (projectivity pointers added); a garbled sentence and an undefined h_0 there; letters used twice in R04.L2, R04.L3, R11.L4, R11.L5, R11 and R06.L1; imprecise A.9.7 citations for finite flatness; missing justifications in R06.L2 and R11. Report: E:/Riemann Hypothesis/paper/tex/reviews/audit_N4Q_e.md.",
+  "label": "audit:N4Q_e"
+ }
+]

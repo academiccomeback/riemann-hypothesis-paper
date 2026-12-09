@@ -1,0 +1,272 @@
+% P12_S2_f.tex -- Part XII, section 2 (The crude bound (Lemma K)), chunk 6 of 6:
+% the units P12.S2.R22 (with helper lemmas P12.S2.R22.L1 to L3) and P12.S2.R01.
+
+\emph{Conventions of this subsection.} Throughout, $\ell$ denotes a prime, $L$ a number field of degree $\mathsf{n}=[L:\Q]\ge 1$ and discriminant $D_L\ne 0$ with class number $h_L$, and $e\ge 1$ an integer Tate twist (the twist $i$ in \cref{res:P12.S2.R02,res:P12.S2.R03} and $E$ in \cref{res:P12.S2.R19,res:P12.S2.R21}~\textup{(c)}). Given an algebraic closure $\Omega$ of $L$ and a choice of places of $\Omega$ above $S_\ell=\{v\mid\ell\}$, $G_{L,\ell}=G_{L,S_\ell}$ is the Galois group of the maximal extension of $L$ in $\Omega$ unramified outside $S_\ell$, $D_v\le G_L$ are the decomposition groups, and $\ShaOne{L}{e}$ and $H^2(G_{L,\ell},\Zl(e+1))$ are the groups of \cref{res:P12.S1.R01}, whose $\Zl$-lengths are independent of $\Omega$ and of the chosen places above $S_\ell$. For $C\in\R$ and integers $e,\mathsf{n},D\ge 1$, set
+\[
+B_K(C,e,\mathsf{n},D):=\exp\Bigl((2e\mathsf{n})^C\log(2D)\Bigr)=(2D)^{(2e\mathsf{n})^C}.
+\]
+
+%=====================================================================
+\begin{lemma}[Class-number and generator-count bounds]\label{res:P12.S2.R22.L1}\Origin{F}
+Let $L$ be a number field of degree $\mathsf{n}=[L:\Q]$, discriminant $D_L$, and class number $h_L$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item One has
+\[
+\log h_L\ \le\ \tfrac12\log\abs{D_L}+\mathsf{n}\log\bigl(1+\tfrac12\log\abs{D_L}\bigr).
+\]
+\item For every prime $\ell$ and every integer $\mathsf{a}\ge 0$ with $\mathsf{a}\le h_L\ell^{\mathsf{n}}$ \textup{(}with the convention $\log 0:=0$\textup{)},
+\[
+\log\mathsf{a}\ \le\ 4\mathsf{n}\log(2\abs{D_L})\log\ell.
+\]
+\item Setting $g(L):=2\mathsf{n}+\lfloor\log_2 h_L\rfloor+2$ as in \cref{res:P12.S2.R21}, one has
+\[
+g(L)\ \le\ 2\mathsf{n}+4\mathsf{n}\log(2\abs{D_L})+2.
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{KStar.\allowbreak{}IdealCounting.\allowbreak{}log\_\allowbreak{}classNumber\_\allowbreak{}le, KStar.\allowbreak{}IdealCounting.\allowbreak{}classNumber\_\allowbreak{}le\_\allowbreak{}card\_\allowbreak{}ideals, KStar.\allowbreak{}IdealCounting.\allowbreak{}card\_\allowbreak{}ideals\_\allowbreak{}le\_\allowbreak{}tuples, KStar.\allowbreak{}IdealCounting.\allowbreak{}card\_\allowbreak{}tuples\_\allowbreak{}le, UpperTheory.\allowbreak{}V.\allowbreak{}K.\allowbreak{}numGens, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}sNum}\par}
+
+\begin{proof}
+(a) Put $s:=\sqrt{\abs{D_L}}\ge 1$ (since $D_L\in\Z\setminus\{0\}$) and $M:=\floor{s}\ge 1$. By Minkowski's ideal-class bound (\cref{res:A.3.1}~(c)), every ideal class of $\cO_L$ contains a non-zero integral ideal $I\subseteq\cO_L$ of norm $\mathrm{N}(I)\le\sqrt{\abs{D_L}}$, hence $\mathrm{N}(I)\le M$. Thus $h_L$ is at most the cardinality of the set $\mathcal{I}_M$ of non-zero integral ideals $I\subseteq\cO_L$ with $\mathrm{N}(I)\le M$ (formalized as \LeanRef{KStar.\allowbreak{}IdealCounting.\allowbreak{}classNumber\_\allowbreak{}le\_\allowbreak{}card\_\allowbreak{}ideals}).
+
+For each non-zero prime ideal $\fp$ of $\cO_L$, let $p(\fp):=\mathrm{N}(\fp\cap\Z)$ be the unique rational prime below $\fp$; then $p(\fp)\mid\mathrm{N}(\fp)$, so $1<p(\fp)\le\mathrm{N}(\fp)$. Since the sum of ramification indices times residue degrees over any rational prime $p$ equals $\mathsf{n}$, at most $\mathsf{n}$ prime ideals of $\cO_L$ lie over $p$, so there exists a map $\mathrm{idx}$ from the non-zero prime ideals of $\cO_L$ to $\{1,\dots,\mathsf{n}\}$ such that the pair $(p(\fp),\mathrm{idx}(\fp))$ determines $\fp$ uniquely. Sending each $I=\prod_{\fp}\fp^{\mathsf{e}_\fp}\in\mathcal{I}_M$ to $(\mathsf{a}_1,\dots,\mathsf{a}_{\mathsf{n}})$ with $\mathsf{a}_i:=\prod_{\mathrm{idx}(\fp)=i}p(\fp)^{\mathsf{e}_\fp}\ge 1$ satisfies $1\le\mathsf{a}_i\le\prod_{h=1}^{\mathsf{n}}\mathsf{a}_h\le\prod_{\fp}\mathrm{N}(\fp)^{\mathsf{e}_\fp}=\mathrm{N}(I)\le M$, hence maps $\mathcal{I}_M$ into $\{1,\dots,M\}^{\mathsf{n}}$. This map is injective: for each $i\in\{1,\dots,\mathsf{n}\}$ separately, unique prime factorisation in $\Z_{>0}$ of the coordinate $\mathsf{a}_i$ recovers the multiplicity of every rational prime $p$ and hence (by injectivity of $\fp\mapsto(p(\fp),\mathrm{idx}(\fp))$) each exponent $\mathsf{e}_\fp$ with $\mathrm{idx}(\fp)=i$. For every integer $\mathsf{m}\ge 0$, write $T(\mathsf{m},M)$ for the number of tuples $(\mathsf{a}_1,\dots,\mathsf{a}_{\mathsf{m}+1})\in\{1,\dots,M\}^{\mathsf{m}+1}$ with $\prod_{i=1}^{\mathsf{m}+1}\mathsf{a}_i\le M$. Since $\mathsf{n}\ge 1$, we obtain $h_L\le\#\mathcal{I}_M\le T(\mathsf{n}-1,M)$ (formalized as \LeanRef{KStar.\allowbreak{}IdealCounting.\allowbreak{}card\_\allowbreak{}ideals\_\allowbreak{}le\_\allowbreak{}tuples}).
+
+We show by induction on $\mathsf{m}\ge 0$ that $T(\mathsf{m},M)\le M(1+\log M)^{\mathsf{m}}$ for all $M\ge 1$. For $\mathsf{m}=0$, $T(0,M)\le M$ is immediate. For $\mathsf{m}+1$, partitioning tuples by their first coordinate $\mathsf{a}_1=\mathsf{k}\in\{1,\dots,M\}$ maps the $\mathsf{k}$-fibre injectively (by dropping $\mathsf{a}_1$) into the tuples counted by $T(\mathsf{m},\floor{M/\mathsf{k}})$. Since $1\le\floor{M/\mathsf{k}}\le M$, we have $\floor{M/\mathsf{k}}\le M/\mathsf{k}$ and $0\le\log\floor{M/\mathsf{k}}\le\log M$, so the induction hypothesis and $\sum_{\mathsf{k}=1}^M \mathsf{k}^{-1}\le 1+\log M$ give
+\begin{align*}
+T(\mathsf{m}+1,M)\ &\le\ \sum_{\mathsf{k}=1}^M \floor{M/\mathsf{k}}\bigl(1+\log\floor{M/\mathsf{k}}\bigr)^{\mathsf{m}}\\
+&\le\ M(1+\log M)^{\mathsf{m}}\sum_{\mathsf{k}=1}^M \frac{1}{\mathsf{k}}\ \le\ M(1+\log M)^{\mathsf{m}+1}
+\end{align*}
+(formalized as \LeanRef{KStar.\allowbreak{}IdealCounting.\allowbreak{}card\_\allowbreak{}tuples\_\allowbreak{}le}). With $\mathsf{m}=\mathsf{n}-1$ and $1\le M\le s$, we have $1\le 1+\log M\le 1+\log s$, so $h_L\le M(1+\log M)^{\mathsf{n}-1}\le s(1+\log s)^{\mathsf{n}}$. Because $h_L\ge 1$, taking logarithms and using $\log s=\tfrac12\log\abs{D_L}$ proves (a).
+
+(b) If $\mathsf{a}=0$, the right-hand side is non-negative and the inequality is immediate. Assume $\mathsf{a}\ge 1$. Put $X:=\log\abs{D_L}\ge 0$ and $\lambda:=\log\ell\ge\log 2>0.69$. By (a) and $\log(1+X/2)\le X/2$,
+\[
+\log\mathsf{a}\ \le\ \log h_L+\mathsf{n}\lambda\ \le\ \frac{X}{2}+\frac{\mathsf{n}X}{2}+\mathsf{n}\lambda.
+\]
+Since $\lambda\ge\tfrac12$, $\mathsf{n}\ge 1$, and $X\ge 0$, we have $X/2\le X\lambda\le\mathsf{n}X\lambda$, $\mathsf{n}X/2\le\mathsf{n}X\lambda$, and $\mathsf{n}\lambda\le 4\mathsf{n}(\log 2)\lambda$ (as $4\log 2>1$). Summing these three bounds and using $2\mathsf{n}X\lambda\le 4\mathsf{n}X\lambda$ gives $\log\mathsf{a}\le 4\mathsf{n}(\log 2+X)\lambda=4\mathsf{n}\log(2\abs{D_L})\log\ell$.
+
+(c) Applying (b) with $\ell=2$ and $\mathsf{a}=h_L$ gives $\log h_L\le 4\mathsf{n}\log(2\abs{D_L})\log 2$. Since $h_L\ge 1$, we have $\lfloor\log_2 h_L\rfloor\log 2\le\log h_L$; dividing by $\log 2>0$ yields $\lfloor\log_2 h_L\rfloor\le 4\mathsf{n}\log(2\abs{D_L})$, which gives (c).
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Numerical absorption inequalities]\label{res:P12.S2.R22.L2}\Origin{F}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Let $\mathsf{u},\mathsf{Y},\mathsf{t}',\mathsf{b},\mathsf{g},\mathsf{c},\mathsf{v}\in\R$ satisfy $\mathsf{u}\ge 2$, $\mathsf{Y}\ge\tfrac12$, $\mathsf{t}'\le\mathsf{u}$, $0\le\mathsf{b}\le\mathsf{u}+2\mathsf{u}^2$, $0\le\mathsf{g}\le\mathsf{u}+2\mathsf{u}\mathsf{Y}+2$, $0\le\mathsf{c}\le\mathsf{u}$, and $0\le\mathsf{v}\le\mathsf{u}$. Then
+\[
+\bigl((\mathsf{b}+\mathsf{v})\mathsf{g}+\mathsf{c}+\mathsf{v}\bigr)\mathsf{t}'\ \le\ \mathsf{u}^9\mathsf{Y}.
+\]
+\item Let $C,\mathsf{u},\mathsf{Y},\mathsf{t}',P\in\R$ satisfy $\mathsf{u}\ge 2$, $\mathsf{Y}\ge\tfrac12$, $P\le\mathsf{u}^9\mathsf{Y}$, and $\mathsf{t}'\le 2\exp(\mathsf{u}^C\mathsf{Y})+P$. Then
+\[
+\mathsf{t}'\ \le\ \exp\bigl(\mathsf{u}^{\max(C,9)+2}\mathsf{Y}\bigr).
+\]
+\item Let $C\ge 0$ be real and let $e,\mathsf{n},D,\mathsf{n}',D',\mathsf{d},\mathsf{w}\ge 1$ be integers satisfying $\mathsf{n}'=\mathsf{d}\mathsf{n}$, $\mathsf{d}\le(\mathsf{n}+1)(4e+4)$, $\mathsf{w}\le 2\mathsf{n}'$, and $D'\le D^{\mathsf{d}}\mathsf{w}^{\mathsf{n}'}$. Then
+\[
+B_K(C,e,\mathsf{n}',D')\ \le\ B_K(5C+11,e,\mathsf{n},D).
+\]
+\item For every $C\in\R$ and all integers $e,\mathsf{n},D\ge 1$, putting $C_K:=\max(C,0)+9$, one has
+\[
+4\mathsf{n}\log(2D)\cdot 2e(2e+3)\log(\mathsf{n}+1)+B_K(C,e,\mathsf{n},D)\ \le\ B_K(C_K,e,\mathsf{n},D).
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}sNum, UpperTheory.\allowbreak{}V.\allowbreak{}K.\allowbreak{}numFin}\par}
+
+\begin{proof}
+(a) Since $\mathsf{u}\ge 2$ and $\mathsf{Y}\ge\tfrac12$, we have $\mathsf{u}\mathsf{Y}\ge 1$, $1\le 2\mathsf{Y}$ (so $\mathsf{u}\le 2\mathsf{u}\mathsf{Y}$ and $2\mathsf{u}\le 4\mathsf{u}\mathsf{Y}$), $2\mathsf{u}\le\mathsf{u}^2$, and $4\le\mathsf{u}^2$. Thus $\mathsf{b}+\mathsf{v}\le 2\mathsf{u}+2\mathsf{u}^2\le 3\mathsf{u}^2$, $\mathsf{g}\le\mathsf{u}+2\mathsf{u}\mathsf{Y}+2\le 2\mathsf{u}\mathsf{Y}+2\mathsf{u}\mathsf{Y}+2\mathsf{u}\mathsf{Y}=6\mathsf{u}\mathsf{Y}$, and $\mathsf{c}+\mathsf{v}\le 2\mathsf{u}\le 4\mathsf{u}\mathsf{Y}\le\mathsf{u}^3\mathsf{Y}$. Since $\mathsf{b}+\mathsf{v},\mathsf{g},\mathsf{c}+\mathsf{v}\ge 0$, we obtain $0\le(\mathsf{b}+\mathsf{v})\mathsf{g}+\mathsf{c}+\mathsf{v}\le 18\mathsf{u}^3\mathsf{Y}+\mathsf{u}^3\mathsf{Y}=19\mathsf{u}^3\mathsf{Y}$, and multiplying by $\mathsf{t}'\le\mathsf{u}$ gives
+\[
+\bigl((\mathsf{b}+\mathsf{v})\mathsf{g}+\mathsf{c}+\mathsf{v}\bigr)\mathsf{t}'\ \le\ 19\mathsf{u}^4\mathsf{Y}\ \le\ 32\mathsf{u}^4\mathsf{Y}\ \le\ \mathsf{u}^9\mathsf{Y},
+\]
+using $\mathsf{u}^5\ge 2^5=32$.
+
+(b) Set $A:=\mathsf{u}^{\max(C,9)}\mathsf{Y}$. Because $\mathsf{u}\ge 2$ and $\mathsf{Y}\ge\tfrac12$, we have $\mathsf{u}^C\mathsf{Y}\le A$, $P\le\mathsf{u}^9\mathsf{Y}\le A$, and $A\ge 2^9\cdot\tfrac12=256\ge 1$. Hence $2\le 2A+1$, and $1+A\le\exp(A)$ gives $A\le A\exp(A)$. Using $1+3A\le\exp(3A)$, we get
+\begin{align*}
+\mathsf{t}'\ &\le\ 2\exp(A)+A\ \le\ (2A+1)\exp(A)+A\exp(A)\ =\ \exp(A)(3A+1)\\
+&\le\ \exp(A)\exp(3A)\ =\ \exp(4A)\ \le\ \exp(\mathsf{u}^2 A),
+\end{align*}
+since $\mathsf{u}^2\ge 4$ and $A>0$; and $\mathsf{u}^2 A=\mathsf{u}^{\max(C,9)+2}\mathsf{Y}$.
+
+(c) Put $\mathsf{u}:=2e\mathsf{n}\ge 2$ and $L_D:=\log(2D)\ge\log 2>0.69$. Since $\mathsf{n}+1\le 2\mathsf{n}$ and $4e+4\le 8e$, we have $\mathsf{d}\le 16e\mathsf{n}=8\mathsf{u}$ and $\mathsf{n}'=\mathsf{d}\mathsf{n}\le 16e\mathsf{n}^2\le 16e^2\mathsf{n}^2=4\mathsf{u}^2$. Hence $2e\mathsf{n}'\le 32e^2\mathsf{n}^2=8\mathsf{u}^2\le\mathsf{u}^5$ (as $\mathsf{u}^3\ge 8$), and since $C\ge 0$ and $2e\mathsf{n}'\ge 0$ this gives $(2e\mathsf{n}')^C\le(\mathsf{u}^5)^C=\mathsf{u}^{5C}$. On the other hand, $\log\mathsf{w}\le\mathsf{w}\le 2\mathsf{n}'\le 8\mathsf{u}^2$, $\log 2\le L_D$, $\log D\le L_D$, and $1\le 2L_D$, so
+\begin{align*}
+\log(2D')\ &\le\ \log 2+\mathsf{d}\log D+\mathsf{n}'\log\mathsf{w}\\
+&\le\ L_D+8\mathsf{u}L_D+32\mathsf{u}^4(2L_D)\ \le\ 73\mathsf{u}^4 L_D\ \le\ \mathsf{u}^{11}L_D,
+\end{align*}
+using $1\le\mathsf{u}^4$, $\mathsf{u}\le\mathsf{u}^4$, and $73\le 128=2^7\le\mathsf{u}^7$. Multiplying this with $\log(2D')\ge\log 2>0$ yields $(2e\mathsf{n}')^C\log(2D')\le\mathsf{u}^{5C+11}L_D$, and exponentiating gives (c).
+
+(d) Put $\mathsf{u}:=2e\mathsf{n}\ge 2$, $L_D:=\log(2D)\ge\log 2>\tfrac12$, and $\mathsf{p}:=\mathsf{u}^{\max(C,0)}\ge 1$. Using $\log(\mathsf{n}+1)\le\mathsf{n}$ and $2e+3\le 5e$, the first summand on the left-hand side is at most
+\[
+4\mathsf{n}L_D\cdot 2e(5e)\mathsf{n}\ =\ 10\mathsf{u}^2 L_D\ \le\ (\mathsf{u}^9-1)L_D\ \le\ (\mathsf{u}^9-1)\mathsf{p}L_D,
+\]
+since $\mathsf{u}^9-10\mathsf{u}^2=\mathsf{u}^2(\mathsf{u}^7-10)\ge 4(128-10)\ge 1$. Also $B_K(C,e,\mathsf{n},D)=\exp(\mathsf{u}^C L_D)\le\exp(\mathsf{p}L_D)$. Using $\exp(\mathsf{p}L_D)\ge 1$ (so $(\mathsf{u}^9-1)\mathsf{p}L_D\le\exp(\mathsf{p}L_D)\cdot(\mathsf{u}^9-1)\mathsf{p}L_D$ as $\mathsf{u}^9-1>0$ and $\mathsf{p}L_D\ge 0$) and $1+(\mathsf{u}^9-1)\mathsf{p}L_D\le\exp((\mathsf{u}^9-1)\mathsf{p}L_D)$, we conclude that
+\begin{align*}
+\exp(\mathsf{p}L_D)+(\mathsf{u}^9-1)\mathsf{p}L_D\ &\le\ \exp(\mathsf{p}L_D)\bigl(1+(\mathsf{u}^9-1)\mathsf{p}L_D\bigr)\\
+&\le\ \exp(\mathsf{p}L_D)\exp\bigl((\mathsf{u}^9-1)\mathsf{p}L_D\bigr)\\
+&=\ \exp(\mathsf{u}^9\mathsf{p}L_D)\ =\ B_K(C_K,e,\mathsf{n},D).\qedhere
+\end{align*}
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Local $H^0$-length bound and passage from $\Sha$ to $H^2$]\label{res:P12.S2.R22.L3}\Origin{F}
+Let $\ell$ be a prime, $L$ a number field of degree $\mathsf{n}=[L:\Q]$, $\Omega$ an algebraic closure of $L$ with a choice of place of $\Omega$ above each $v\in S_\ell$, and $e\ge 1$ an integer.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item For every subgroup $U\le\Zl^\times$ of finite index $\mathsf{m}_U:=[\Zl^\times:U]\ge 1$, the $\Zl$-module $H^0(U,\Ql/\Zl(-e))=\{z\in\Ql/\Zl:w^{-e}z=z\text{ for all }w\in U\}=\{z\in\Ql/\Zl:w^e z=z\text{ for all }w\in U\}$ has finite length at most $2+v_\ell(\mathsf{m}_U)+v_\ell(e)$.
+\item For every $v\in S_\ell$, $\len_{\Zl} H^0(D_v,\Ql/\Zl(-e))\le 2+\lfloor\log_\ell\mathsf{n}\rfloor+e$, and hence
+\[
+\sum_{v\in S_\ell}\len_{\Zl} H^0\bigl(D_v,\Ql/\Zl(-e)\bigr)\ \le\ \mathsf{n}\bigl(2+\lfloor\log_\ell\mathsf{n}\rfloor+e\bigr).
+\]
+\item Assume that $L$ is totally complex, and assume local finiteness and local Tate duality \textup{(\cref{res:A.11.1})} and Poitou--Tate duality \textup{(\cref{res:A.11.2})}. Then
+\begin{align*}
+&\len_{\Zl} H^2\bigl(G_{L,\ell},\Zl(e+1)\bigr)+\len_{\Zl} H^0\bigl(G_{L,\ell},\Ql/\Zl(-e)\bigr)\\
+&\qquad=\ \len_{\Zl}\ShaOne{L}{e}+\sum_{v\in S_\ell}\len_{\Zl} H^0\bigl(D_v,\Ql/\Zl(-e)\bigr),\\
+&\len_{\Zl} H^2\bigl(G_{L,\ell},\Zl(e+1)\bigr)\ \le\ \len_{\Zl}\ShaOne{L}{e}+\mathsf{n}\bigl(2+\lfloor\log_\ell\mathsf{n}\rfloor+e\bigr).
+\end{align*}
+\item If $L$ contains $\mu_\ell$ \textup{(}$\mu_4$ if $\ell=2$\textup{)}, then $\ell\le\mathsf{n}+1$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}sFinal, Formalism.\allowbreak{}GaloisCohomology.\allowbreak{}PTCokerAt, Formalism.\allowbreak{}GaloisCohomology.\allowbreak{}TateLocalDualityH2AtPlaces, Formalism.\allowbreak{}GaloisCohomology.\allowbreak{}sumLocalH0TwistLength, UpperTheory.\allowbreak{}V.\allowbreak{}LDataCardLeFinrank.\allowbreak{}vFormula\_\allowbreak{}of\_\allowbreak{}classicalTheorems, UpperTheory.\allowbreak{}V.\allowbreak{}LDataCardLeFinrank.\allowbreak{}VLen\_\allowbreak{}le\_\allowbreak{}shaLen\_\allowbreak{}add, UpperTheory.\allowbreak{}V.\allowbreak{}LDataCardLeFinrank.\allowbreak{}ineOpen, UpperTheory.\allowbreak{}V.\allowbreak{}LDataCardLeFinrank.\allowbreak{}cardAbove, UpperTheory.\allowbreak{}V.\allowbreak{}K.\allowbreak{}primeLe, KStar.\allowbreak{}TotallyRealRoots.\allowbreak{}emultiplicity\_\allowbreak{}pow\_\allowbreak{}sub\_\allowbreak{}one\_\allowbreak{}sq}\par}
+
+\begin{proof}
+(a) Because $w\in U\iff w^{-1}\in U$, the condition $w^{-e}z=z$ for all $w\in U$ is equivalent to $w^e z=z$ for all $w\in U$. Set $w_0:=1+\ell^2\in\Zl^\times$ (a unit since $\abs{\ell^2}_\ell<1$); then $w_0^{\mathsf{m}_U}\in U$. Write $\nu(U,e)\in\N\cup\{\infty\}$ for the supremum of all integers $h\ge 0$ such that $\ell^h\mid w^e-1$ in $\Zl$ for all $w\in U$. We verify that $\len_{\Zl} H^0(U,\Ql/\Zl(-e))=\nu(U,e)$: for any $h\ge 0$ such that $\ell^h\mid w^e-1$ for all $w\in U$, every element of $(\Ql/\Zl)[\ell^h]=\ell^{-h}\Zl/\Zl\cong\Zl/\ell^h\Zl$ is killed by $w^e-1$ and thus lies in $H^0(U,\Ql/\Zl(-e))$. If $\nu(U,e)=\infty$, this gives infinite length; if $\nu(U,e)=h\in\N$, then by maximality of $h$ there exists $w_1\in U$ with $\ell^{h+1}\nmid w_1^e-1$, so $w_1^e-1=\ell^h c_1$ with $c_1\in\Zl^\times$, forcing $(w_1^e-1)z=0\iff \ell^h z=0$ and hence $H^0(U,\Ql/\Zl(-e))=(\Ql/\Zl)[\ell^h]\cong\Zl/\ell^h\Zl$ of $\Zl$-length $h=\nu(U,e)$ (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}LDataCardLeFinrank.\allowbreak{}lenTwist}). Suppose for contradiction that $\nu(U,e)\ge 3+v_\ell(\mathsf{m}_U)+v_\ell(e)$. Then $\ell^{3+v_\ell(\mathsf{m}_U)+v_\ell(e)}$ divides $(w_0^{\mathsf{m}_U})^e-1=(1+\ell^2)^{\mathsf{m}_U e}-1$. However, since $\ell^2\mid w_0-1$, the lifting-the-exponent identity (\cref{res:P11.S3.R03}~(b), which applies even for $\ell=2$ because the exponent of $\ell$ in $w_0-1$ is $2\ge 2$; formalized as \LeanRef{KStar.\allowbreak{}TotallyRealRoots.\allowbreak{}emultiplicity\_\allowbreak{}pow\_\allowbreak{}sub\_\allowbreak{}one\_\allowbreak{}sq}) gives
+\[
+v_\ell\bigl((1+\ell^2)^{\mathsf{m}_U e}-1\bigr)\ =\ 2+v_\ell(\mathsf{m}_U e)\ =\ 2+v_\ell(\mathsf{m}_U)+v_\ell(e),
+\]
+a contradiction. Thus $\nu(U,e)\le 2+v_\ell(\mathsf{m}_U)+v_\ell(e)$.
+
+(b) For $v\in S_\ell$, let $A_v\subset\Omega$ be the chosen valuation subring above $v$, with absolute inertia group $I_{A_v,\Q}\le G_\Q$ and $I_v=I_{A_v,\Q}\cap G_L\le D_v$. Because $\Q(\mu_{\ell^{\mathsf{r}}})/\Q$ is totally ramified at $\ell$ with Galois group $(\Z/\ell^{\mathsf{r}}\Z)^\times$ for every $\mathsf{r}\ge 1$, the image of $I_{A_v,\Q}$ under $\chi_{\mathrm{cyc}}$ is dense in $\Zl^\times$; since $I_{A_v,\Q}$ is compact, $\chi_{\mathrm{cyc}}(I_{A_v,\Q})=\Zl^\times$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}CycInertia.\allowbreak{}cycZ\_\allowbreak{}Ine\_\allowbreak{}surjective}). Because $[I_{A_v,\Q}:I_v]\le [G_\Q:G_L]=\mathsf{n}$, the subgroups $U_{\mathrm{ine}}:=\chi_{\mathrm{cyc}}(I_v)\le U_{\mathrm{dec}}:=\chi_{\mathrm{cyc}}(D_v)\le\Zl^\times$ satisfy $[\Zl^\times:U_{\mathrm{dec}}]\mid [\Zl^\times:U_{\mathrm{ine}}]\le\mathsf{n}$, with $[\Zl^\times:U_{\mathrm{dec}}]\ne 0$ (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}LDataCardLeFinrank.\allowbreak{}ineOpen}). Since $D_v$ acts on $\Ql/\Zl(-e)$ through $U_{\mathrm{dec}}$, part (a) gives
+\[
+\len_{\Zl} H^0\bigl(D_v,\Ql/\Zl(-e)\bigr)\ \le\ 2+v_\ell\bigl([\Zl^\times:U_{\mathrm{dec}}]\bigr)+v_\ell(e)\ \le\ 2+\lfloor\log_\ell\mathsf{n}\rfloor+e,
+\]
+using $\ell^{v_\ell([\Zl^\times:U_{\mathrm{dec}}])}\le[\Zl^\times:U_{\mathrm{dec}}]\le\mathsf{n}$ and $v_\ell(e)<\ell^{v_\ell(e)}\le e$. Since $\abs{S_\ell}\le\mathsf{n}$ (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}LDataCardLeFinrank.\allowbreak{}cardAbove}), summing over $v\in S_\ell$ yields the stated bound.
+
+(c) {\sloppy Since $L$ is totally complex, \cref{res:A.11.2}~(e) applies for every prime $\ell$ (including $\ell=2$). Let $C_{\mathrm{loc}}$ be the cokernel of the localisation map
+\[
+\mathrm{loc}\colon H^2\bigl(G_{L,\ell},\Zl(e+1)\bigr)\longrightarrow\bigoplus_{v\in S_\ell}H^2\bigl(D_v,\Zl(e+1)\bigr).
+\]
+By definition (\cref{res:P12.S1.R04}), $\ker(\mathrm{loc})=\Sha^2_{S_\ell}(L,\Zl(e+1))$. From \cref{res:A.11.1,res:A.11.2} we obtain
+\begin{align*}
+\len_{\Zl}\ker(\mathrm{loc})\ &=\ \len_{\Zl}\ShaOne{L}{e},\\
+\len_{\Zl} C_{\mathrm{loc}}\ &=\ \len_{\Zl} H^0\bigl(G_{L,\ell},\Ql/\Zl(-e)\bigr),\\
+\len_{\Zl} H^2\bigl(D_v,\Zl(e+1)\bigr)\ &=\ \len_{\Zl} H^0\bigl(D_v,\Ql/\Zl(-e)\bigr)\qquad(v\in S_\ell)
+\end{align*}
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}TateLimit.\allowbreak{}ptShaAt}, \LeanRef{GlobalTheory.\allowbreak{}TateLimit.\allowbreak{}ptCokerAt}, and \LeanRef{GlobalTheory.\allowbreak{}TateLimit.\allowbreak{}local\_\allowbreak{}tate\_\allowbreak{}duality\_\allowbreak{}h2\_\allowbreak{}limit}). By additivity of $\Zl$-module length on finite direct sums and along the exact sequences $0\to\ker(\mathrm{loc})\to H^2(G_{L,\ell},\Zl(e+1))\to\operatorname{im}(\mathrm{loc})\to 0$ and $0\to\operatorname{im}(\mathrm{loc})\to\bigoplus_{v\in S_\ell}H^2(D_v,\Zl(e+1))\to C_{\mathrm{loc}}\to 0$,
+\begin{align*}
+&\len_{\Zl} H^2\bigl(G_{L,\ell},\Zl(e+1)\bigr)+\len_{\Zl} C_{\mathrm{loc}}\\
+&\qquad=\ \len_{\Zl}\ker(\mathrm{loc})+\sum_{v\in S_\ell}\len_{\Zl} H^2\bigl(D_v,\Zl(e+1)\bigr),
+\end{align*}
+which gives the first identity in $\N\cup\{\infty\}$. Dropping the non-negative term $\len_{\Zl} H^0(G_{L,\ell},\Ql/\Zl(-e))$ and applying (b) yields the inequality.\par}
+
+(d) If $\ell=2$, then $\ell=2\le\mathsf{n}+1$ since $\mathsf{n}\ge 1$. If $\ell$ is odd, then $\Q(\mu_\ell)\subseteq L$, and irreducibility of the $\ell$-th cyclotomic polynomial over $\Q$ gives $\ell-1=[\Q(\mu_\ell):\Q]\le[L:\Q]=\mathsf{n}$, so $\ell\le\mathsf{n}+1$.
+\end{proof}
+
+%=====================================================================
+\begin{proposition}[Numerical assembly and passage to $H^2$]\label{res:P12.S2.R22}\Origin{F}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Assume the field-enlargement lemma \textup{(\cref{res:P12.S2.R02})}, the Kummer description of $\Sha$ \textup{(\cref{res:P12.S2.R03})}, the torsion bound \textup{(\cref{res:P12.S2.R19})} with constant $C_0\in\R$, and the counting and few-elements propositions \textup{(\cref{res:P12.S2.R21})}. Put $C:=5(\max(C_0,9)+2)+11$. Then for every prime $\ell$, every totally complex number field $L$ containing $\mu_\ell$ \textup{(}$\mu_4$ if $\ell=2$\textup{)} of degree $\mathsf{n}=[L:\Q]$ and discriminant $D_L$, and every integer $e\ge 1$, the group $\ShaOne{L}{e}$ has finite $\Zl$-length $s\in\N$ satisfying
+\[
+s\log\ell\ \le\ B_K(C,e,\mathsf{n},\abs{D_L})\ =\ \exp\Bigl((2e\mathsf{n})^C\log(2\abs{D_L})\Bigr).
+\]
+\item Assume local finiteness and local Tate duality \textup{(\cref{res:A.11.1})}, Poitou--Tate duality \textup{(\cref{res:A.11.2})}, and the conclusion of \textup{(a)} with constant $C\in\R$. Put $C_K:=\max(C,0)+9$. Then for every prime $\ell$, every totally complex number field $L$ containing $\mu_\ell$ \textup{(}$\mu_4$ if $\ell=2$\textup{)} of degree $\mathsf{n}=[L:\Q]$ and discriminant $D_L$, every algebraic closure $\Omega$ of $L$ \textup{(}with any choice of places of $\Omega$ above $S_\ell$\textup{)}, and every integer $e\ge 1$, the group $H^2\bigl(G_{L,\ell},\Zl(e+1)\bigr)$ is finite and
+\[
+\log\# H^2\bigl(G_{L,\ell},\Zl(e+1)\bigr)\ \le\ B_K(C_K,e,\mathsf{n},\abs{D_L})\ =\ \exp\Bigl((2e\mathsf{n})^{C_K}\log(2\abs{D_L})\Bigr).
+\]
+\end{enumerate}
+\end{proposition}
+{\raggedright\Lean{UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}sNum, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}SNum, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}ShaK, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}sFinal, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}SFinal, Formalism.\allowbreak{}GaloisCohomology.\allowbreak{}PTCokerAt, Formalism.\allowbreak{}GaloisCohomology.\allowbreak{}TateLocalDualityH2AtPlaces, Formalism.\allowbreak{}GaloisCohomology.\allowbreak{}sumLocalH0TwistLength}\par}
+
+\begin{proof}
+(a) Put $C_1:=\max(C_0,9)+2$, so $C=5C_1+11$. Let $\ell$ be a prime, $L$ a totally complex number field containing $\mu_\ell$ ($\mu_4$ if $\ell=2$) of degree $\mathsf{n}=[L:\Q]$ and discriminant $D_L$, and $e\ge 1$ an integer; write $e_0:=e-1\ge 0$.
+
+By \cref{res:P12.S2.R02} applied to $(L,\ell,e)$, there exist a totally complex extension $L'/L$ of degree $\mathsf{d}=[L':L]\ge 1$ and an integer $c\ge 1$ ($c\ge 2$ if $\ell=2$), maximal such that $\mu_{\ell^c}\subset L'$, satisfying
+\begin{gather*}
+2e+1<\ell^c,\qquad 2e+1<r_2(L'),\qquad \mathsf{n}':=[L':\Q]=\mathsf{d}\mathsf{n},\\
+\mathsf{d}\le(\mathsf{n}+1)(4e+4),\qquad \ell^c\le 2\mathsf{n}',\qquad \abs{D_{L'}}\le\abs{D_L}^{\mathsf{d}}(\ell^c)^{\mathsf{n}'},\\
+\len_{\Zl}\ShaOne{L}{e}\le\len_{\Zl}\ShaOne{L'}{e}.
+\end{gather*}
+Because $2e_0+3=2e+1$, we have $2e_0+3<\ell^c$ and $2e_0+3<r_2(L')$, and $4e_0+10=4e+6$. Put
+\begin{gather*}
+T_1:=\#H_{2e+1}\bigl(\GL_{4e+6}(\cO_{L'}),\Z\bigr)_{\mathrm{tors}},\qquad T_2:=\#H_{2e}\bigl(\GL_{4e+6}(\cO_{L'}),\Z\bigr)_{\mathrm{tors}},\\
+\mathsf{b}_0:=2e_0+2+(2e_0+3)(c+2e_0+3)=2e+(2e+1)(c+2e+1),\\
+\mathsf{f}_0:=v_\ell(e),\qquad \mathsf{g}_0:=g(L')=2\mathsf{n}'+\floor{\log_2 h_{L'}}+2,\\
+X:=(\mathsf{b}_0+\mathsf{f}_0)\mathsf{g}_0+c+\mathsf{f}_0.
+\end{gather*}
+For every $\ell$-layer datum $(F,\nu,\zeta,\gamma)$ of base exponent $c$ over $L'$ (\cref{res:P12.S2.R03.D1}~(b), so $F/L'$ is cyclic Galois with $\Gal(F/L')=\langle\gamma\rangle$ of order $\ell^{\nu-c}$, $\zeta\in\cO_F^\times$ is a primitive $\ell^\nu$-th root of unity, and $\gamma(\zeta)=\zeta^{1+\ell^c}$), the few-elements bound of \cref{res:P12.S2.R21}~(b) applied to $(L',F,\ell,c,\nu,e_0)$ gives the bound $B_{\mathrm{few}}:=(\ell^\nu)^{r_2(L')}T_1T_2$ for subsets of $F^\times$ with $(1+\ell^c)^e$-twisted divisor relation that are pairwise distinct modulo $(F^\times)^{\ell^\nu}$ after taking $\ell^{\mathsf{b}_0}$-th powers of twisted norms. The counting bound of \cref{res:P12.S2.R21}~(c) then shows that $\mathrm{EqHom}(\gamma,(1+\ell^c)^e,\ell^\nu)$ is finite and satisfies
+\[
+\#\mathrm{EqHom}\bigl(\gamma,(1+\ell^c)^e,\ell^\nu\bigr)\cdot(\ell^\nu)^{r_2(L')}\ \le\ (\ell^\nu)^{r_2(L')}T_1T_2\,\ell^X,
+\]
+whence $\#\mathrm{EqHom}(\gamma,(1+\ell^c)^e,\ell^\nu)\le T_1T_2\,\ell^X$ upon cancelling $(\ell^\nu)^{r_2(L')}>0$. Applying \cref{res:P12.S2.R03} to $(L',\ell,c,e)$ with $B:=T_1T_2\,\ell^X$ shows that $\len_{\Zl}\ShaOne{L'}{e}$ is finite, say equal to $s'\in\N$, satisfying $\ell^{s'}\le T_1T_2\,\ell^X$ (forcing $T_1,T_2\ge 1$). Consequently, $\len_{\Zl}\ShaOne{L}{e}\le s'<\infty$, so $\ShaOne{L}{e}$ has finite $\Zl$-length $s\in\N$ with $s\le s'$, and taking logarithms yields
+\[
+s\log\ell\ \le\ s'\log\ell\ \le\ \log T_1+\log T_2+X\log\ell.
+\]
+
+Now set $\mathsf{u}:=2e\mathsf{n}'$ and $\mathsf{Y}:=\log(2\abs{D_{L'}})$. Since $L'$ is totally complex, $\mathsf{n}'=2r_2(L')\ge 2(2e+2)=4e+4$. Thus $\mathsf{u}\ge 2\cdot 1\cdot 8=16\ge 2$, and since $\abs{D_{L'}}\ge 1$, $\mathsf{Y}\ge\log 2>\tfrac12$. Moreover:
+\begin{itemize}[leftmargin=2em]
+\item $c<\ell^c\le 2\mathsf{n}'\le\mathsf{u}$, and $\ell\le\ell^c\le 2\mathsf{n}'\le\mathsf{u}$, whence $\log\ell\le\ell\le\mathsf{u}$;
+\item $\mathsf{f}_0=v_\ell(e)<\ell^{v_\ell(e)}\le e\le\mathsf{u}$;
+\item $2e+1<\mathsf{n}'$, $c+2e+1\le 2\mathsf{n}'+\mathsf{n}'=3\mathsf{n}'$, $2\mathsf{n}'\le\mathsf{u}$, and $2e\le\mathsf{u}$, so $(2e+1)(c+2e+1)\le 3(\mathsf{n}')^2\le \tfrac34\mathsf{u}^2\le 2\mathsf{u}^2$ and hence $\mathsf{b}_0\le\mathsf{u}+2\mathsf{u}^2$;
+\item by \cref{res:P12.S2.R22.L1}~(c), $\mathsf{g}_0=g(L')\le 2\mathsf{n}'+4\mathsf{n}'\mathsf{Y}+2\le\mathsf{u}+2\mathsf{u}\mathsf{Y}+2$.
+\end{itemize}
+Therefore \cref{res:P12.S2.R22.L2}~(a) applies to $\mathsf{u},\mathsf{Y},\log\ell,\mathsf{b}_0,\mathsf{g}_0,c,\mathsf{f}_0$ and gives $X\log\ell\le\mathsf{u}^9\mathsf{Y}$. By \cref{res:P12.S2.R19} applied at $L'$ and $e$ (for $\mathsf{m}=2e+1$ and $\mathsf{m}=2e$), $\log T_1\le\exp(\mathsf{u}^{C_0}\mathsf{Y})$ and $\log T_2\le\exp(\mathsf{u}^{C_0}\mathsf{Y})$. Hence $s'\log\ell\le 2\exp(\mathsf{u}^{C_0}\mathsf{Y})+X\log\ell$, so \cref{res:P12.S2.R22.L2}~(b) gives
+\[
+s'\log\ell\ \le\ \exp\bigl(\mathsf{u}^{C_1}\mathsf{Y}\bigr)\ =\ B_K(C_1,e,\mathsf{n}',\abs{D_{L'}}).
+\]
+Finally, $\mathsf{w}:=\ell^c\le 2\mathsf{n}'$ and $C_1\ge 0$, so \cref{res:P12.S2.R22.L2}~(c) yields
+\[
+B_K(C_1,e,\mathsf{n}',\abs{D_{L'}})\ \le\ B_K(5C_1+11,e,\mathsf{n},\abs{D_L})\ =\ B_K(C,e,\mathsf{n},\abs{D_L}).
+\]
+Since $s\le s'$, this proves (a).
+
+(b) Let $\ell,L,\Omega,e$ be as in (b), with $\mathsf{n}=[L:\Q]$. By (a), $\len_{\Zl}\ShaOne{L}{e}=s\in\N$ satisfies $s\log\ell\le B_K(C,e,\mathsf{n},\abs{D_L})$. By \cref{res:P12.S2.R22.L3}~(c),
+\[
+\len_{\Zl} H^2\bigl(G_{L,\ell},\Zl(e+1)\bigr)\ \le\ s+\mathsf{n}\bigl(2+\floor{\log_\ell\mathsf{n}}+e\bigr)\ <\ \infty.
+\]
+Let $\mathsf{k}:=\len_{\Zl} H^2(G_{L,\ell},\Zl(e+1))\in\N$, so $\mathsf{k}\le s+\mathsf{n}(2+\floor{\log_\ell\mathsf{n}}+e)$. Because $H^2(G_{L,\ell},\Zl(e+1))$ is a $\Zl$-module of finite length $\mathsf{k}$, it is finite of cardinality $\ell^{\mathsf{k}}$ (inducting on a composition series: $\Zl$ is local with unique maximal ideal $(\ell)$ and residue field $\Zl/\ell\Zl\cong\Z/\ell\Z$ of order $\ell$, so every simple $\Zl$-module has order $\ell$, and $\abs{M}=\abs{N}\cdot\abs{M/N}$ for a submodule $N\subseteq M$). Using \cref{res:P12.S2.R22.L3}~(d) ($\ell\le\mathsf{n}+1$, so $\log\ell\le\log(\mathsf{n}+1)$) and $\ell^{\floor{\log_\ell\mathsf{n}}}\le\mathsf{n}$ (so $\floor{\log_\ell\mathsf{n}}\log\ell\le\log\mathsf{n}\le\log(\mathsf{n}+1)$), we obtain
+\[
+\log\# H^2\bigl(G_{L,\ell},\Zl(e+1)\bigr)\ =\ \mathsf{k}\log\ell\ \le\ s\log\ell+\mathsf{n}(3+e)\log(\mathsf{n}+1).
+\]
+Since $e\ge 1$ and $\log(2\abs{D_L})\ge\log 2>\tfrac12$, we have $3+e\le 2e(2e+3)\le 4e(2e+3)\log(2\abs{D_L})$, whence
+\[
+\mathsf{n}(3+e)\log(\mathsf{n}+1)\ \le\ 4\mathsf{n}\log(2\abs{D_L})\cdot 2e(2e+3)\log(\mathsf{n}+1).
+\]
+Combining this with $s\log\ell\le B_K(C,e,\mathsf{n},\abs{D_L})$ and applying \cref{res:P12.S2.R22.L2}~(d) gives $\log\# H^2(G_{L,\ell},\Zl(e+1))\le B_K(C_K,e,\mathsf{n},\abs{D_L})$.
+\end{proof}
+
+%=====================================================================
+\begin{theorem}[{Crude bound (Lemma K) for $H^2(\cO_L[1/\ell],\Zl(e+1))$}]\label{res:P12.S2.R01}\Origin{F}
+Assume local finiteness and local Tate duality \textup{(\cref{res:A.11.1})} and Poitou--Tate duality \textup{(\cref{res:A.11.2})}. There exists an absolute constant $C_K>0$ such that for every prime $\ell$, every number field $L$ containing $\mu_\ell$ \textup{(}$\mu_4$ if $\ell=2$\textup{)} of degree $\mathsf{n}=[L:\Q]$ and discriminant $D_L$, every algebraic closure $\Omega$ of $L$ \textup{(}with any choice of places of $\Omega$ above $S_\ell$\textup{)}, and every integer $e\ge 1$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $L$ is totally complex, the cohomology group $H^2\bigl(G_{L,\ell},\Zl(e+1)\bigr)$ is finite, and
+\[
+\log\# H^2\bigl(G_{L,\ell},\Zl(e+1)\bigr)\ \le\ \exp\Bigl((2e\mathsf{n})^{C_K}\log(2\abs{D_L})\Bigr)\ =\ (2\abs{D_L})^{(2e\mathsf{n})^{C_K}}.
+\]
+\item Both $\len_{\Zl} H^2\bigl(G_{L,\ell},\Zl(e+1)\bigr)$ and $\len_{\Zl}\ShaOne{L}{e}$ are finite and satisfy
+\begin{align*}
+\len_{\Zl}\ShaOne{L}{e}\ &\le\ \len_{\Zl} H^2\bigl(G_{L,\ell},\Zl(e+1)\bigr)\\
+&\le\ 2\exp\Bigl((2e\mathsf{n})^{C_K}\log(2\abs{D_L})\Bigr)\ =\ 2\,(2\abs{D_L})^{(2e\mathsf{n})^{C_K}}.
+\end{align*}
+\end{enumerate}
+\end{theorem}
+{\raggedright\Lean{UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}lemmaK\_\allowbreak{}litN\_\allowbreak{}alt, UpperTheory.\allowbreak{}V.\allowbreak{}LemmaK, UpperTheory.\allowbreak{}V.\allowbreak{}kBound, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}lemmaK\_\allowbreak{}of\_\allowbreak{}steps, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}lemmaK, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}lemmaK\_\allowbreak{}of\_\allowbreak{}litN\_\allowbreak{}alt, UpperTheory.\allowbreak{}V.\allowbreak{}Win.\allowbreak{}klen, PositivityTheory.\allowbreak{}KB.\allowbreak{}sChain, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}sPrism, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}sPrismMul}\par}
+
+\begin{proof}
+We assemble the twenty-one steps from the preceding results of this section (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}lemmaK\_\allowbreak{}of\_\allowbreak{}steps}):
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{Chain-level group homology:} \cref{res:P12.S2.R04} provides the bar-chain complex, boundary and functoriality properties, the prism homotopy, multiplicativity of prisms on cycles, the standard cycles $z_c$ on finite cyclic groups, and the linear relation on the $2$-torus with a unit coefficient.
+\item \emph{Detecting functionals from finite fields:} \cref{res:P12.S2.R05}, taking the chain toolkit (1) as input, produces additive families $\theta$ with prescribed values on prism-cycle classes over finite fields and pulls them back to primitive families $\Phi_N$ on $\GL_N(R)$.
+\item \emph{From Kummer elements to cycles on $\GL_N(\cO_L)$:} \cref{res:P12.S2.R07}, using the chain toolkit (1), the interpolation identity in $\Z[\Z/\ell^\nu\Z\times\Z/\ell^\nu\Z]$, and the Steinitz determinant-lattice lemma, constructs a cycle $y$ on $\GL_N(\cO_L)$ over $\Z/\ell^\nu\Z$ and a non-zero $\mathsf{b}\in\cO_F$ whose reductions detect the residue of the twisted norm of a Kummer element.
+\item \emph{Rank, stability, and torsion bounds:} \cref{res:P12.S2.R14} proves the Borel-type rank bound $\rk_\Z\le r_2(L)$ for the span of the $z^{(\mathsf{k})}$-sequences in degree $\mathsf{k}+1$ homology of $\GL_{\ell^{\mathsf{k}}\mathsf{n}}(\cO_L)$ arising from $H_{\mathsf{k}+1}(\GL_{\mathsf{n}}(\cO_L),\Z)$ ($\mathsf{n}\ge 2(\mathsf{k}+1)+4$, with the chain toolkit (1) as input); \cref{res:P12.S2.R17} provides homological stability for $\GL_N(R)$ (applied to $R=\cO_L$); and \cref{res:P12.S2.R19} provides the doubly exponential torsion bound for $H_{\mathsf{m}}(\GL_{4e+6}(\cO_L),\Z)_{\mathrm{tors}}$ ($0\le\mathsf{m}\le 2e+1$) with exponent constant $C_0\in\R$.
+\item \emph{Counting and Kummer description:} \cref{res:P12.S2.R08} supplies the Chebotarev detection of $\ell^\nu$-th powers from primes $P\nmid\mathsf{b}$ of $\cO_F$ for which $\cO_L\to\cO_F/P$ is surjective. Combining this with (2), (3), and the rank and stability bounds of (4), \cref{res:P12.S2.R21} proves the few-elements bound and converts it into the upper bound on $\#\mathrm{EqHom}(\gamma,(1+\ell^c)^e,\ell^\nu)\cdot(\ell^\nu)^{r_2(L)}$.
+\item \emph{Descent and numerical assembly:} \cref{res:P12.S2.R02} enlarges $L$ to a totally complex layer base $L'$ with $2e+1<\ell^c,r_2(L')$ without decreasing $\len_{\Zl}\ShaOne{L}{e}$; \cref{res:P12.S2.R03} bounds $\ell^{\len_{\Zl}\ShaOne{L'}{e}}$ by $\#\mathrm{EqHom}$ across all layers; and \cref{res:P12.S2.R22}~(a) assembles (4)--(6) to bound $\len_{\Zl}\ShaOne{L}{e}\cdot\log\ell\le B_K(C,e,\mathsf{n},\abs{D_L})$ with $C=5(\max(C_0,9)+2)+11$. Finally, \cref{res:P12.S2.R22}~(b), using \cref{res:A.11.1,res:A.11.2}, yields the bound of (a) for every totally complex $L\supseteq\mu_\ell$ ($\mu_4$ if $\ell=2$) with $C_K:=\max(C,0)+9>0$.
+\end{enumerate}
+
+Now let $\ell$, $L$, $\Omega$, and $e\ge 1$ be as in the statement. Set $\mathsf{m}_0:=4$ if $\ell=2$ and $\mathsf{m}_0:=\ell$ if $\ell$ is odd; then $\mathsf{m}_0>2$ and $L$ contains a primitive $\mathsf{m}_0$-th root of unity $\zeta$. For any field embedding $\sigma\colon L\hookrightarrow\C$, $\sigma(\zeta)$ has exact order $\mathsf{m}_0>2$, so $\sigma(\zeta)\notin\{\pm 1\}\subset\R$; hence $L$ has no real embeddings and is totally complex (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Win.\allowbreak{}klen}). Part (a) therefore follows directly from \cref{res:P12.S2.R22}~(b).
+
+For (b), $H^2(G_{L,\ell},\Zl(e+1))$ is finite by (a), so it is a $\Zl$-module of finite length $\mathsf{k}\in\N$ and has cardinality $\ell^{\mathsf{k}}$. Because $\ell\ge 2$ and $\log 2>\tfrac12$, part (a) gives
+\[
+\tfrac12\mathsf{k}\ \le\ \mathsf{k}\log\ell\ =\ \log\# H^2\bigl(G_{L,\ell},\Zl(e+1)\bigr)\ \le\ B_K(C_K,e,\mathsf{n},\abs{D_L}),
+\]
+whence $\len_{\Zl} H^2(G_{L,\ell},\Zl(e+1))=\mathsf{k}\le 2B_K(C_K,e,\mathsf{n},\abs{D_L})$ (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Win.\allowbreak{}klen}). Since $L$ is totally complex, Poitou--Tate comparison (\cref{res:P12.S1.R04}) gives $\len_{\Zl}\ShaOne{L}{e}\le\len_{\Zl} H^2(G_{L,\ell},\Zl(e+1))$, completing the proof of (b).
+\end{proof}
+
+\begin{remark}[Literature comparison and form of the formalization]\label{res:P12.S2.R01.rem}
+The published counterpart of \cref{res:P12.S2.R01} is Soul\'e's doubly exponential torsion bound for $K_{\mathsf{m}}(\cO_L)$ (1999, 2003), combined with the comparison between algebraic $K$-theory and \'etale cohomology via Chern classes (Soul\'e, 1979; Dwyer--Friedlander, 1985). The formalization avoids algebraic $K$-theory and Quillen--Lichtenbaum entirely: it operates for every prime $\ell$ (including $\ell=2$) by pairing Kummer classes directly against explicit cycles in the homology of $\GL_N(\cO_L)$ and passing to $H^2$ via Poitou--Tate duality. Unlike the top-level formalization, which extracts the classical inputs \cref{res:A.11.1,res:A.11.2} from an omnibus rank-$N$ literature hypothesis record and supplies \cref{res:P12.S2.R14} to the twenty-one-step assembly, the statement above unfolds that bundle so that only \cref{res:A.11.1,res:A.11.2} appear explicitly.
+
+The two do not overlap: since $\mu_\ell\subseteq L$ forces $\ell\le[L:\Q]+1$, \cref{res:P12.S2.R01} concerns only primes outside the range of Soul\'e's theorem (\emph{A bound for the torsion in the $K$-theory of algebraic integers}, Doc.\ Math., Extra Volume for K.~Kato, 2003, pp.~761--788), which concerns the primes $\ell\ge\max(4e+3,[L:\Q]+2)$ for the twist $e$ and whose bound is doubly exponential in $e$ and in the discriminant of $L$. For the bounds on plus parts that the proof of Theorem~V needs as well, polynomial in the conductor and in the twist (Part~XII, \S8), we know of no published counterpart: the formula of Huber and Kings for abelian fields (\emph{Bloch--Kato conjecture and main conjecture of Iwasawa theory for Dirichlet characters}, Duke Math.\ J.~119, 2003, pp.~393--464) would give a bound only together with a lower bound for the Beilinson regulator. The same comparison is made, independently of this text, in M.~Jaswal's guide to the formalization (\emph{The Riemann hypothesis for Dirichlet $L$-functions [after Levent Alp\"oge]}, preprint, 21~November 2026, \S5); the theorem numbers of the two papers were not compared with the primary texts for this remark.
+\end{remark}

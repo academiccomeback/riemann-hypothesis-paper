@@ -1,0 +1,482 @@
+% P9_S8_c.tex -- Part IX, section 8 (chunk 3 of 8): unit P9.S8.R06b, with its preparatory definitions and lemmas.
+
+\paragraph{Conventions of \cref{res:P9.S8.R06b.D1}--\cref{res:P9.S8.R06b}.}
+Throughout this subsection we reserve the global symbols fixed earlier in the paper ($x$, $\eps$, $b$, $a$, $m$, $k$, $t$, $n$, $f$, $r$, $o$, $q$, $d$, $u$, $u_0$, $j$). For a commutative ring $\mathcal{R}$ and integers $\nu, \mathsf{d} \in \N$, we write
+\[
+  \mathrm{PS}_{\mathcal{R}}(\nu,\mathsf{d}) := \mathcal{R}[\![ \mathbf{X}_0,\dots,\mathbf{X}_{\nu-1} ]\!],
+  \qquad \mathbf{X}_\alpha = (X_{\alpha,1},\dots,X_{\alpha,\mathsf{d}}),
+\]
+for the ring of formal power series in $\nu\mathsf{d}$ variables over $\mathcal{R}$ (indexed by $\{0,\dots,\nu-1\}\times\{1,\dots,\mathsf{d}\}$), and $\mathrm{Pt}_{\mathcal{R}}(\nu,\mathsf{d}) := \mathrm{PS}_{\mathcal{R}}(\nu,\mathsf{d})^{\mathsf{d}}$ for the set of $\mathsf{d}$-tuples of such power series, viewed as formal points. We write $\mathbf{p}_\alpha := \mathbf{X}_\alpha \in \mathrm{Pt}_{\mathcal{R}}(\nu,\mathsf{d})$ for the $\alpha$-th coordinate point ($0\le\alpha<\nu$), and $\operatorname{const}(g)\in\mathcal{R}$ for the constant coefficient of $g\in\mathrm{PS}_{\mathcal{R}}(\nu,\mathsf{d})$. Whenever $\boldsymbol{\mathsf{a}} = (\boldsymbol{\mathsf{a}}_0,\dots,\boldsymbol{\mathsf{a}}_{\mu-1}) \in \mathrm{Pt}_{\mathcal{R}}(\nu,\mathsf{d})^\mu$ is a tuple of points with $\operatorname{const}(\boldsymbol{\mathsf{a}}_{\alpha,\gamma}) = 0$ for all $\alpha,\gamma$, substitution $\mathbf{X}_\alpha \mapsto \boldsymbol{\mathsf{a}}_\alpha$ defines a continuous $\mathcal{R}$-algebra homomorphism
+\[
+  \mathrm{ev}_{\boldsymbol{\mathsf{a}}} \colon \mathrm{PS}_{\mathcal{R}}(\mu,\mathsf{d}) \longrightarrow \mathrm{PS}_{\mathcal{R}}(\nu,\mathsf{d}),
+  \qquad g \longmapsto g(\boldsymbol{\mathsf{a}}_0,\dots,\boldsymbol{\mathsf{a}}_{\mu-1}).
+\]
+For $\varphi \in \mathrm{Pt}_{\mathcal{R}}(1,\mathsf{d})$ and $\boldsymbol{\mathsf{a}},\boldsymbol{\mathsf{b}} \in \mathrm{Pt}_{\mathcal{R}}(\nu,\mathsf{d})$ with zero constant terms, we write $\varphi\circ_1\boldsymbol{\mathsf{a}} := (\mathrm{ev}_{(\boldsymbol{\mathsf{a}})}(\varphi_\gamma))_{\gamma=1}^{\mathsf{d}} \in \mathrm{Pt}_{\mathcal{R}}(\nu,\mathsf{d})$, and for $F \in \mathrm{Pt}_{\mathcal{R}}(2,\mathsf{d})$ with zero constant terms we write $\boldsymbol{\mathsf{a}} +_F \boldsymbol{\mathsf{b}} := (\mathrm{ev}_{(\boldsymbol{\mathsf{a}},\boldsymbol{\mathsf{b}})}(F_\gamma))_{\gamma=1}^{\mathsf{d}}$. Given a ring homomorphism $\mathcal{R}\to\mathcal{K}$, we denote the image of any scalar, tuple, or power series $g$ over $\mathcal{R}$ by $g^{\mathcal{K}}$. We use $\partial_{X_{\alpha,\gamma}}$ (or $\partial_{\alpha,\gamma}$) for the formal partial derivative in the variable $X_{\alpha,\gamma}$.
+
+%=====================================================================
+\begin{definition}[Formal group laws, ring actions, and formal biextensions]\label{res:P9.S8.R06b.D1}\Origin{F}
+Let $\mathcal{R}$ be a commutative ring and $\mathsf{d}\in\N$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item A \emph{commutative $\mathsf{d}$-dimensional formal group law} $G$ over $\mathcal{R}$ is a tuple $F\in\mathrm{Pt}_{\mathcal{R}}(2,\mathsf{d})$ satisfying:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+  \item $\operatorname{const}(F_\gamma)=0$ for all $1\le\gamma\le\mathsf{d}$;
+  \item $F(0,\mathbf{p}_0) = \mathbf{p}_0$ in $\mathrm{Pt}_{\mathcal{R}}(1,\mathsf{d})$ (unit);
+  \item $F(\mathbf{p}_1,\mathbf{p}_0) = F(\mathbf{p}_0,\mathbf{p}_1)$ in $\mathrm{Pt}_{\mathcal{R}}(2,\mathsf{d})$ (commutativity);
+  \item $F(F(\mathbf{p}_0,\mathbf{p}_1),\mathbf{p}_2) = F(\mathbf{p}_0,F(\mathbf{p}_1,\mathbf{p}_2))$ in $\mathrm{Pt}_{\mathcal{R}}(3,\mathsf{d})$ (associativity).
+\end{enumerate}
+\item Given a commutative ring $\mathcal{O}$, an \emph{action} $A$ of $\mathcal{O}$ on $G$ is a map $\alpha\mapsto [\alpha]\in\mathrm{Pt}_{\mathcal{R}}(1,\mathsf{d})$ such that (writing $[\alpha]\boldsymbol{\mathsf{a}}:=[\alpha]\circ_1\boldsymbol{\mathsf{a}}$ for $\boldsymbol{\mathsf{a}}\in\mathrm{Pt}_{\mathcal{R}}(\nu,\mathsf{d})$ with zero constant terms) for all $\alpha,\beta\in\mathcal{O}$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+  \item $\operatorname{const}([\alpha]_\gamma)=0$ for all $1\le\gamma\le\mathsf{d}$;
+  \item $[\alpha]\circ_1(\mathbf{p}_0 +_F \mathbf{p}_1) = ([\alpha]\circ_1\mathbf{p}_0) +_F ([\alpha]\circ_1\mathbf{p}_1)$ in $\mathrm{Pt}_{\mathcal{R}}(2,\mathsf{d})$;
+  \item $[\alpha+\beta] = [\alpha] +_F [\beta]$, $[\alpha\beta] = [\alpha]\circ_1[\beta]$, and $[1] = \mathbf{p}_0$ in $\mathrm{Pt}_{\mathcal{R}}(1,\mathsf{d})$.
+\end{enumerate}
+\item Given a commutative ring $\mathcal{O}$ with ring involution $\alpha\mapsto \alpha^*$ (satisfying $(\alpha^*)^*=\alpha$, $(\alpha+\beta)^*=\alpha^*+\beta^*$, and $(\alpha\beta)^*=\alpha^*\beta^*$), a \emph{formal biextension} $B$ of dimension $\mathsf{d}$ over $\mathcal{R}$ for $\mathcal{O}$ consists of a commutative formal group law $G$ over $\mathcal{R}$ with series tuple $F$, an action $A$ of $\mathcal{O}$ on $G$, power series $\phi_1,\phi_2\in\mathrm{PS}_{\mathcal{R}}(3,\mathsf{d})$, $\mathrm{sy}\in\mathrm{PS}_{\mathcal{R}}(2,\mathsf{d})$, and a family $\mathrm{ad}_\alpha\in\mathrm{PS}_{\mathcal{R}}(2,\mathsf{d})$ ($\alpha\in\mathcal{O}$) satisfying:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+  \item \emph{Normalisation along coordinate axes:} in $\mathrm{PS}_{\mathcal{R}}(2,\mathsf{d})$,
+  \begin{align*}
+    \phi_1(0,\mathbf{p}_0,\mathbf{p}_1) &= \phi_1(\mathbf{p}_0,0,\mathbf{p}_1) = \phi_1(\mathbf{p}_0,\mathbf{p}_1,0) = 1,\\
+    \phi_2(0,\mathbf{p}_0,\mathbf{p}_1) &= \phi_2(\mathbf{p}_0,0,\mathbf{p}_1) = \phi_2(\mathbf{p}_0,\mathbf{p}_1,0) = 1,
+  \end{align*}
+  and in $\mathrm{PS}_{\mathcal{R}}(1,\mathsf{d})$, $\mathrm{sy}(0,\mathbf{p}_0)=\mathrm{sy}(\mathbf{p}_0,0)=1$ and $\mathrm{ad}_\alpha(0,\mathbf{p}_0)=\mathrm{ad}_\alpha(\mathbf{p}_0,0)=1$ for all $\alpha\in\mathcal{O}$.
+  \item \emph{Cocycle and symmetry laws:} in $\mathrm{PS}_{\mathcal{R}}(4,\mathsf{d})$ and $\mathrm{PS}_{\mathcal{R}}(3,\mathsf{d})$,
+  \begin{align*}
+    \phi_1(\mathbf{p}_0,\mathbf{p}_1,\mathbf{p}_3)\,\phi_1(\mathbf{p}_0+_F\mathbf{p}_1,\mathbf{p}_2,\mathbf{p}_3)
+      &= \phi_1(\mathbf{p}_1,\mathbf{p}_2,\mathbf{p}_3)\,\phi_1(\mathbf{p}_0,\mathbf{p}_1+_F\mathbf{p}_2,\mathbf{p}_3),\\
+    \phi_1(\mathbf{p}_1,\mathbf{p}_0,\mathbf{p}_2) &= \phi_1(\mathbf{p}_0,\mathbf{p}_1,\mathbf{p}_2),\\
+    \phi_2(\mathbf{p}_0,\mathbf{p}_1,\mathbf{p}_2)\,\phi_2(\mathbf{p}_0,\mathbf{p}_1+_F\mathbf{p}_2,\mathbf{p}_3)
+      &= \phi_2(\mathbf{p}_0,\mathbf{p}_2,\mathbf{p}_3)\,\phi_2(\mathbf{p}_0,\mathbf{p}_1,\mathbf{p}_2+_F\mathbf{p}_3),\\
+    \phi_2(\mathbf{p}_0,\mathbf{p}_2,\mathbf{p}_1) &= \phi_2(\mathbf{p}_0,\mathbf{p}_1,\mathbf{p}_2),
+  \end{align*}
+  together with the interchange identity in $\mathrm{PS}_{\mathcal{R}}(4,\mathsf{d})$:
+  \begin{multline*}
+    \phi_1(\mathbf{p}_0,\mathbf{p}_1,\mathbf{p}_2)\,\phi_1(\mathbf{p}_0,\mathbf{p}_1,\mathbf{p}_3)\,\phi_2(\mathbf{p}_0+_F\mathbf{p}_1,\mathbf{p}_2,\mathbf{p}_3)\\
+    = \phi_2(\mathbf{p}_0,\mathbf{p}_2,\mathbf{p}_3)\,\phi_2(\mathbf{p}_1,\mathbf{p}_2,\mathbf{p}_3)\,\phi_1(\mathbf{p}_0,\mathbf{p}_1,\mathbf{p}_2+_F\mathbf{p}_3).
+  \end{multline*}
+  \item \emph{Skew-symmetry laws:} $\mathrm{sy}(\mathbf{p}_0,\mathbf{p}_1)\,\mathrm{sy}(\mathbf{p}_1,\mathbf{p}_0)=1$ in $\mathrm{PS}_{\mathcal{R}}(2,\mathsf{d})$, and in $\mathrm{PS}_{\mathcal{R}}(3,\mathsf{d})$,
+  \[
+    \phi_2(\mathbf{p}_0,\mathbf{p}_1,\mathbf{p}_2)\,\mathrm{sy}(\mathbf{p}_0,\mathbf{p}_1)\,\mathrm{sy}(\mathbf{p}_0,\mathbf{p}_2)
+    = \mathrm{sy}(\mathbf{p}_0,\mathbf{p}_1+_F\mathbf{p}_2)\,\phi_1(\mathbf{p}_1,\mathbf{p}_2,\mathbf{p}_0).
+  \]
+  \item \emph{Adjointness laws:} for all $\alpha,\beta\in\mathcal{O}$, in $\mathrm{PS}_{\mathcal{R}}(3,\mathsf{d})$ for the first two identities and in $\mathrm{PS}_{\mathcal{R}}(2,\mathsf{d})$ for the remaining four,
+  \begin{align*}
+    \phi_1([\alpha]\mathbf{p}_0,[\alpha]\mathbf{p}_1,\mathbf{p}_2)\,\mathrm{ad}_\alpha(\mathbf{p}_0+_F\mathbf{p}_1,\mathbf{p}_2)
+      &\begin{aligned}[t]
+         &= \mathrm{ad}_\alpha(\mathbf{p}_0,\mathbf{p}_2)\,\mathrm{ad}_\alpha(\mathbf{p}_1,\mathbf{p}_2)\\
+         &\qquad \cdot \phi_1(\mathbf{p}_0,\mathbf{p}_1,[\alpha^*]\mathbf{p}_2),
+       \end{aligned}\\
+    \phi_2([\alpha]\mathbf{p}_0,\mathbf{p}_1,\mathbf{p}_2)\,\mathrm{ad}_\alpha(\mathbf{p}_0,\mathbf{p}_1+_F\mathbf{p}_2)
+      &\begin{aligned}[t]
+         &= \mathrm{ad}_\alpha(\mathbf{p}_0,\mathbf{p}_1)\,\mathrm{ad}_\alpha(\mathbf{p}_0,\mathbf{p}_2)\\
+         &\qquad \cdot \phi_2(\mathbf{p}_0,[\alpha^*]\mathbf{p}_1,[\alpha^*]\mathbf{p}_2),
+       \end{aligned}\\
+    \mathrm{ad}_1 &= 1,\\
+    \mathrm{ad}_{\alpha\beta}(\mathbf{p}_0,\mathbf{p}_1)
+      &= \mathrm{ad}_\alpha([\beta]\mathbf{p}_0,\mathbf{p}_1)\,\mathrm{ad}_\beta(\mathbf{p}_0,[\alpha^*]\mathbf{p}_1),\\
+    \phi_1([\alpha]\mathbf{p}_0,[\beta]\mathbf{p}_0,\mathbf{p}_1)\,\mathrm{ad}_{\alpha+\beta}(\mathbf{p}_0,\mathbf{p}_1)
+      &\begin{aligned}[t]
+         &= \mathrm{ad}_\alpha(\mathbf{p}_0,\mathbf{p}_1)\,\mathrm{ad}_\beta(\mathbf{p}_0,\mathbf{p}_1)\\
+         &\qquad \cdot \phi_2(\mathbf{p}_0,[\alpha^*]\mathbf{p}_1,[\beta^*]\mathbf{p}_1),
+       \end{aligned}\\
+    \mathrm{ad}_\alpha(\mathbf{p}_0,\mathbf{p}_1)\,\mathrm{ad}_{\alpha^*}(\mathbf{p}_1,\mathbf{p}_0)\,\mathrm{sy}([\alpha]\mathbf{p}_0,\mathbf{p}_1)
+      &= \mathrm{sy}(\mathbf{p}_0,[\alpha^*]\mathbf{p}_1).
+  \end{align*}
+\end{enumerate}
+\end{enumerate}
+\end{definition}
+{\raggedright\sloppy\Lean{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}Geo.\allowbreak{}Tor.\allowbreak{}Germ.\allowbreak{}FGLaw, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}Geo.\allowbreak{}Tor.\allowbreak{}Germ.\allowbreak{}OAct, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}Geo.\allowbreak{}Tor.\allowbreak{}Germ.\allowbreak{}FB, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}Geo.\allowbreak{}Tor.\allowbreak{}Germ.\allowbreak{}ev, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}Geo.\allowbreak{}Tor.\allowbreak{}Germ.\allowbreak{}comp1, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}Geo.\allowbreak{}Tor.\allowbreak{}Germ.\allowbreak{}addOf}\par}
+
+%=====================================================================
+\begin{definition}[Canonical gauge, invariant derivations, and the formal connection]\label{res:P9.S8.R06b.D2}\Origin{F}
+Let $B=(G,A,\phi_1,\phi_2,\mathrm{sy},\mathrm{ad})$ be a formal biextension of dimension $\mathsf{d}$ over $\mathcal{R}$ for $(\mathcal{O},*)$, and let $\mathcal{K}$ be a commutative $\Q$-algebra and $\mathcal{R}$-algebra. For any power series $g$ over $\mathcal{K}$ with $\operatorname{const}(g)=0$, write $\exp(g):=\sum_{\mathsf{n}=0}^\infty g^{\mathsf{n}}/\mathsf{n}!$. Let $F^{\mathcal{K}}$ and $[\alpha]^{\mathcal{K}}$ denote the base-changed formal group law and action over $\mathcal{K}$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item A \emph{canonical gauge} for $B$ over $\mathcal{K}$ is a power series $h\in\mathrm{PS}_{\mathcal{K}}(2,\mathsf{d})$ satisfying $h(0,\mathbf{p}_0)=0$ and $h(\mathbf{p}_0,0)=0$ in $\mathrm{PS}_{\mathcal{K}}(1,\mathsf{d})$ together with the exponential coboundary equations
+\begin{align*}
+  \phi_1^{\mathcal{K}} &= \exp\bigl(h(\mathbf{p}_0,\mathbf{p}_2)+h(\mathbf{p}_1,\mathbf{p}_2)-h(\mathbf{p}_0+_{F^{\mathcal{K}}}\mathbf{p}_1,\mathbf{p}_2)\bigr),\\
+  \phi_2^{\mathcal{K}} &= \exp\bigl(h(\mathbf{p}_0,\mathbf{p}_1)+h(\mathbf{p}_0,\mathbf{p}_2)-h(\mathbf{p}_0,\mathbf{p}_1+_{F^{\mathcal{K}}}\mathbf{p}_2)\bigr),\\
+  \mathrm{sy}^{\mathcal{K}} &= \exp\bigl(h(\mathbf{p}_1,\mathbf{p}_0)-h(\mathbf{p}_0,\mathbf{p}_1)\bigr),\\
+  \mathrm{ad}_\alpha^{\mathcal{K}} &= \exp\bigl(h([\alpha]^{\mathcal{K}}\mathbf{p}_0,\mathbf{p}_1)-h(\mathbf{p}_0,[\alpha^*]^{\mathcal{K}}\mathbf{p}_1)\bigr) \qquad (\forall\,\alpha\in\mathcal{O}).
+\end{align*}
+Given $\omega_0\in\mathcal{O}$, the \emph{diagonal gauge potential} is the series
+\[
+  h_L(\mathbf{p}_0) := h(\mathbf{p}_0,[\omega_0]^{\mathcal{K}}\mathbf{p}_0) \in \mathrm{PS}_{\mathcal{K}}(1,\mathsf{d}).
+\]
+\item Let $\mathcal{K}[\![\mathbf{X},\mathbf{Y}]\!]:=\mathcal{K}[\![ X_1,\dots,X_{\mathsf{d}},Y_1,\dots,Y_{\mathsf{d}}]\!]$, and let $\mathrm{lift}_X\colon \mathrm{PS}_{\mathcal{K}}(1,\mathsf{d})\hookrightarrow \mathcal{K}[\![\mathbf{X},\mathbf{Y}]\!]$ be the $\mathcal{K}$-algebra embedding sending $X_{0,\gamma}\mapsto X_\gamma$. For $\mathsf{u}\in\mathcal{K}^{\mathsf{d}}$, define the \emph{invariant derivation} $D_{\mathsf{u}}^F\colon \mathrm{PS}_{\mathcal{K}}(1,\mathsf{d})\to\mathrm{PS}_{\mathcal{K}}(1,\mathsf{d})$ by
+\[
+  D_{\mathsf{u}}^F(g) := \sum_{\gamma=1}^{\mathsf{d}}\Bigl(\sum_{\delta=1}^{\mathsf{d}}\mathsf{u}_\delta\,(\partial_{1,\delta} F_\gamma^{\mathcal{K}})(\mathbf{p}_0,0)\Bigr)\partial_{0,\gamma} g,
+\]
+and let $D_{\mathsf{u}}^{\mathbf{X}}\colon\mathcal{K}[\![\mathbf{X},\mathbf{Y}]\!]\to\mathcal{K}[\![\mathbf{X},\mathbf{Y}]\!]$ be the corresponding derivation acting on the $\mathbf{X}$-variables:
+\[
+  D_{\mathsf{u}}^{\mathbf{X}}(\mathsf{G}) := \sum_{\gamma=1}^{\mathsf{d}}\mathrm{lift}_X\Bigl(\sum_{\delta=1}^{\mathsf{d}}\mathsf{u}_\delta\,(\partial_{1,\delta} F_\gamma^{\mathcal{K}})(\mathbf{p}_0,0)\Bigr)\partial_{X_\gamma}\mathsf{G}.
+\]
+\item For any $h\in\mathrm{PS}_{\mathcal{K}}(2,\mathsf{d})$ and $\alpha\in\mathcal{O}$, define the boundary series $\sigma_\gamma(h)\in\mathrm{PS}_{\mathcal{K}}(1,\mathsf{d})$ ($1\le\gamma\le\mathsf{d}$), the bilinear matrix $\Sigma_1(h)=(\sigma_{\gamma,\delta}(h))_{1\le\gamma,\delta\le\mathsf{d}}\in M_{\mathsf{d}}(\mathcal{K})$, and the linear action matrix $\mathrm{d}[\alpha]=(\mathrm{d}[\alpha]_{\gamma,\delta})_{1\le\gamma,\delta\le\mathsf{d}}\in M_{\mathsf{d}}(\mathcal{K})$ by
+\begin{align*}
+  \sigma_\gamma(h) &:= -(\partial_{1,\gamma}h)(\mathbf{p}_0,0),\\
+  \sigma_{\gamma,\delta}(h) &:= \operatorname{coeff}_{X_{0,\delta}}\bigl(\sigma_\gamma(h)\bigr), &
+  \mathrm{d}[\alpha]_{\gamma,\delta} &:= \operatorname{coeff}_{X_{0,\delta}}\bigl([\alpha]^{\mathcal{K}}_\gamma\bigr).
+\end{align*}
+\item Given $h\in\mathrm{PS}_{\mathcal{K}}(2,\mathsf{d})$, $\mathsf{m}\in\N$, and $\xi=(\mathsf{u},\varphi)\in\mathcal{K}^{\mathsf{d}}\times\mathcal{K}^{\mathsf{d}}$, the \emph{formal connection operator} $\nabla_{\xi}^{\mathsf{m}} := \nabla_{\mathsf{u},\varphi}^{\mathsf{m}}\colon \mathcal{K}[\![\mathbf{X},\mathbf{Y}]\!]\to\mathcal{K}[\![\mathbf{X},\mathbf{Y}]\!]$ is the $\mathcal{K}$-linear map
+\begin{multline*}
+  \nabla_{\mathsf{u},\varphi}^{\mathsf{m}}(\mathsf{G}) := D_{\mathsf{u}}^{\mathbf{X}}(\mathsf{G}) + \sum_{\gamma=1}^{\mathsf{d}}\mathrm{lift}_X\bigl(D_{\mathsf{u}}^F(\sigma_\gamma(h))\bigr)\,\partial_{Y_\gamma}\mathsf{G} + \sum_{\gamma=1}^{\mathsf{d}}\varphi_\gamma\,\partial_{Y_\gamma}\mathsf{G}\\
+  - \mathsf{m}\Bigl(\sum_{\gamma=1}^{\mathsf{d}}\bigl(Y_\gamma - \mathrm{lift}_X(\sigma_\gamma(h))\bigr)\mathsf{u}_\gamma\Bigr)\mathsf{G}.
+\end{multline*}
+Given a finite set $\mathcal{I}$, a sign map $\mathsf{sgn}\colon \mathcal{I}\to\{+,-\}$, a family $\xi\colon \mathcal{I}\to\mathcal{K}^{\mathsf{d}}\times\mathcal{K}^{\mathsf{d}}$, and a polynomial $P=\sum_{\mathsf{n}\in\operatorname{supp}(P)}c_{\mathsf{n}}\mathbf{T}^{\mathsf{n}}\in\mathcal{K}[(T_\lambda)_{\lambda\in\mathcal{I}}]$, the \emph{ordered connection operator} is
+\[
+  \nabla^{\mathsf{sgn},P}_{\xi,\mathsf{m}}(\mathsf{G}) := \sum_{\mathsf{n}\in\operatorname{supp}(P)} c_{\mathsf{n}} \Bigl(\prod_{\lambda\in\mathcal{I}^+}(\nabla_{\xi(\lambda)}^{\mathsf{m}})^{\mathsf{n}(\lambda)}\Bigr)\Bigl(\prod_{\lambda\in\mathcal{I}^-}(\nabla_{\xi(\lambda)}^{\mathsf{m}})^{\mathsf{n}(\lambda)}\Bigr)\mathsf{G},
+\]
+where $\mathcal{I}^\pm:=\{\lambda\in\mathcal{I}:\mathsf{sgn}(\lambda)=\pm\}$ and the composition order inside $\mathcal{I}^+$ and $\mathcal{I}^-$ follows a fixed enumeration of $\mathcal{I}$.
+\item Define the alternating bilinear pairing on $\mathcal{K}^{\mathsf{d}}\times\mathcal{K}^{\mathsf{d}}$ by
+\[
+  \beta_H\bigl((\mathsf{u},\varphi),(\mathsf{u}',\varphi')\bigr) := \sum_{\gamma=1}^{\mathsf{d}}(\varphi'_\gamma \mathsf{u}_\gamma - \varphi_\gamma \mathsf{u}'_\gamma),
+\]
+and for any $h\in\mathrm{PS}_{\mathcal{K}}(2,\mathsf{d})$, define the \emph{integral connection lattice} associated with $h$ by
+\[
+  H_{\mathcal{R}}(h) := \bigl\{ (\mathsf{u}^{\mathcal{K}},\, \varphi^{\mathcal{K}} - \Sigma_1(h)\mathsf{u}^{\mathcal{K}}) : \mathsf{u},\varphi\in\mathcal{R}^{\mathsf{d}} \bigr\} \subseteq \mathcal{K}^{\mathsf{d}}\times\mathcal{K}^{\mathsf{d}}.
+\]
+\end{enumerate}
+\end{definition}
+{\raggedright\sloppy\Lean{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}Geo.\allowbreak{}Tor.\allowbreak{}Germ.\allowbreak{}FB.\allowbreak{}IsCanonGauge, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}Geo.\allowbreak{}Tor.\allowbreak{}Germ.\allowbreak{}FB.\allowbreak{}hL, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}Geo.\allowbreak{}Tor.\allowbreak{}Germ.\allowbreak{}FB.\allowbreak{}expS, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}Geo.\allowbreak{}Tor.\allowbreak{}Germ.\allowbreak{}Dof, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}liftX, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}sgOf, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}sg1, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}dAct, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}Dx, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}nabla, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}ordNabla, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}betaH, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}Hset}\par}
+
+%=====================================================================
+\begin{definition}[Rationality-quotient property, integrality, pair minima, and opposite-pair vanishing]\label{res:P9.S8.R06b.D3}\Origin{F}
+Let $\mathcal{R}$ be a commutative ring and $\mathcal{K}$ a commutative $\Q$-algebra and $\mathcal{R}$-algebra.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $\mathcal{K}$ satisfies the \emph{rationality-quotient property} over $\mathcal{R}$ if $\mathcal{R}\to\mathcal{K}$ is injective and for every $y\in\mathcal{K}$ there exist $\mathsf{r}_0\in\mathcal{R}$ and $N\in\N_{>0}$ such that $N y = \mathsf{r}_0^{\mathcal{K}}$.
+\item A formal power series $\mathsf{G}$ over $\mathcal{K}$ (in any set of variables) is \emph{$\mathcal{R}$-integral} if every coefficient of $\mathsf{G}$ lies in the image of $\mathcal{R}\to\mathcal{K}$; we denote the subring of $\mathcal{R}$-integral power series in $\nu\mathsf{d}$ variables (respectively in $\mathbf{X},\mathbf{Y}$) by $\mathrm{Ig}_{\mathcal{R}}(\nu,\mathsf{d})\subseteq\mathrm{PS}_{\mathcal{K}}(\nu,\mathsf{d})$ (respectively $\mathrm{Ig}_{\mathcal{R}}(\mathbf{X},\mathbf{Y})\subseteq\mathcal{K}[\![\mathbf{X},\mathbf{Y}]\!]$).
+\item Given finite sets $\mathcal{I},\Pi$, a colour map $\mathsf{col}\colon\mathcal{I}\to\Pi$, and a sign map $\mathsf{sgn}\colon\mathcal{I}\to\{+,-\}$, the \emph{pair minimum} of a multi-index $\mathsf{n}\colon\mathcal{I}\to\N$ is
+\[
+  \mathrm{pairMin}_{\mathsf{col},\mathsf{sgn}}(\mathsf{n}) := \sum_{\mathsf{q}\in\Pi} \min\Bigl(\sum_{\lambda:\,\mathsf{col}(\lambda)=\mathsf{q},\,\mathsf{sgn}(\lambda)=+}\mathsf{n}(\lambda),\; \sum_{\lambda:\,\mathsf{col}(\lambda)=\mathsf{q},\,\mathsf{sgn}(\lambda)=-}\mathsf{n}(\lambda)\Bigr).
+\]
+\item Two maps $\xi,\eta\colon\mathcal{I}\to\mathcal{K}^{\mathsf{d}}\times\mathcal{K}^{\mathsf{d}}$ satisfy \emph{opposite-pair vanishing} with respect to $(\mathsf{col},\mathsf{sgn})$ if $\beta_H(\xi(\lambda),\eta(\lambda'))=0$ whenever $\mathsf{col}(\lambda)\neq\mathsf{col}(\lambda')$ or $\mathsf{sgn}(\lambda)=\mathsf{sgn}(\lambda')$.
+\end{enumerate}
+\end{definition}
+{\raggedright\sloppy\Lean{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}IsRQ, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}IntAA, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}Ig, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}pairMin, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}OppositePairVanishing}\par}
+
+%=====================================================================
+\begin{lemma}[Divided-power integrality for bipartite contraction operators]\label{res:P9.S8.R06b.L1}\Origin{F}
+Let $\mathcal{R}$ be a commutative ring, $\mathcal{K}$ a commutative $\Q$-algebra and $\mathcal{R}$-algebra, $I$ and $J$ finite sets, $L\subseteq\mathcal{K}$ an $\mathcal{R}$-submodule (with $L^0:=\mathcal{R}\cdot 1_{\mathcal{K}}$), and $\kappa\colon I\times J\to\mathcal{K}$ a matrix with $\kappa(\alpha,\beta)\in L$ for all $\alpha\in I$ and $\beta\in J$. Index the variables of $\mathcal{K}[(T_{\mathrm{L},\alpha})_{\alpha\in I},(T_{\mathrm{R},\beta})_{\beta\in J}]$ by $I\sqcup J$, writing $\alpha_{\mathrm{L}}$ and $\beta_{\mathrm{R}}$ for the copies of $\alpha\in I$ and $\beta\in J$, and define the second-order differential operator on $\mathcal{K}[(T_{\mathrm{L},\alpha})_{\alpha\in I},(T_{\mathrm{R},\beta})_{\beta\in J}]$ by
+\[
+  \Delta_\kappa := \sum_{\alpha\in I}\sum_{\beta\in J} \kappa(\alpha,\beta)\,\partial_{T_{\mathrm{L},\alpha}}\partial_{T_{\mathrm{R},\beta}}.
+\]
+Then for every polynomial $P_0\in\mathcal{R}[(T_{\mathrm{L},\alpha})_{\alpha\in I},(T_{\mathrm{R},\beta})_{\beta\in J}]$, writing $P:=P_0^{\mathcal{K}}$, and every $\mathsf{n}\in\N$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item every coefficient of $(\mathsf{n}!)^{-1}\Delta_\kappa^{\mathsf{n}}(P)$ lies in the product submodule $L^{\mathsf{n}}\subseteq\mathcal{K}$;
+\item if either $\sum_{\alpha\in I}\mathsf{m}(\alpha_{\mathrm{L}}) < \mathsf{n}$ for every $\mathsf{m}\in\operatorname{supp}(P_0)$, or $\sum_{\beta\in J}\mathsf{m}(\beta_{\mathrm{R}}) < \mathsf{n}$ for every $\mathsf{m}\in\operatorname{supp}(P_0)$, then $\Delta_\kappa^{\mathsf{n}}(P) = 0$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{PI.\allowbreak{}DivPowInteg, divided\_\allowbreak{}power\_\allowbreak{}integrality, PI.\allowbreak{}DivPowInteg.\allowbreak{}Top.\allowbreak{}divPowInteg\_\allowbreak{}of, PI.\allowbreak{}DivPowInteg.\allowbreak{}Top.\allowbreak{}integ, PI.\allowbreak{}DivPowInteg.\allowbreak{}Gen.\allowbreak{}powXL\_\allowbreak{}holds, PI.\allowbreak{}DivPowInteg.\allowbreak{}Gen.\allowbreak{}powXR\_\allowbreak{}holds, PI.\allowbreak{}DivPowInteg.\allowbreak{}Gen.\allowbreak{}vanL\_\allowbreak{}holds, PI.\allowbreak{}DivPowInteg.\allowbreak{}Gen.\allowbreak{}vanR\_\allowbreak{}holds}\par}
+
+\begin{proof}\sloppy
+For $\alpha\in I$ and $\beta\in J$, set $\mathrm{d}_{\mathrm{L},\alpha}:=\sum_{\beta'\in J}\kappa(\alpha,\beta')\partial_{T_{\mathrm{R},\beta'}}$ and $\mathrm{d}_{\mathrm{R},\beta}:=\sum_{\alpha'\in I}\kappa(\alpha',\beta)\partial_{T_{\mathrm{L},\alpha'}}$. Since partial derivatives on a polynomial ring commute (\LeanRef{PI.\allowbreak{}DivPowInteg.\allowbreak{}Gen.\allowbreak{}pderiv\_\allowbreak{}comm}), $\Delta_\kappa$ commutes with every $\partial_{T_{\mathrm{L},\alpha}}$ and $\partial_{T_{\mathrm{R},\beta}}$, and hence with $\mathrm{d}_{\mathrm{L},\alpha}$ and $\mathrm{d}_{\mathrm{R},\beta}$ (\LeanRef{PI.\allowbreak{}DivPowInteg.\allowbreak{}Gen.\allowbreak{}commute\_\allowbreak{}gdelta\_\allowbreak{}dL}, \LeanRef{PI.\allowbreak{}DivPowInteg.\allowbreak{}Gen.\allowbreak{}commute\_\allowbreak{}gdelta\_\allowbreak{}dR}). By the Leibniz rule, for any $Q\in\mathcal{K}[(T_{\mathrm{L},\alpha}),(T_{\mathrm{R},\beta})]$,
+\[
+  \Delta_\kappa(T_{\mathrm{L},\alpha}Q) = T_{\mathrm{L},\alpha}\Delta_\kappa(Q) + \mathrm{d}_{\mathrm{L},\alpha}(Q), \qquad
+  \Delta_\kappa(T_{\mathrm{R},\beta}Q) = T_{\mathrm{R},\beta}\Delta_\kappa(Q) + \mathrm{d}_{\mathrm{R},\beta}(Q)
+\]
+(\LeanRef{PI.\allowbreak{}DivPowInteg.\allowbreak{}Gen.\allowbreak{}gdelta\_\allowbreak{}X\_\allowbreak{}inl}, \LeanRef{PI.\allowbreak{}DivPowInteg.\allowbreak{}Gen.\allowbreak{}gdelta\_\allowbreak{}X\_\allowbreak{}inr}). Induction on $\mathsf{k}\in\N$ using $[\Delta_\kappa,\mathrm{d}_{\mathrm{L},\alpha}]=0$ and $[\Delta_\kappa,\mathrm{d}_{\mathrm{R},\beta}]=0$ yields
+\begin{align*}
+  \Delta_\kappa^{\mathsf{k}+1}(T_{\mathrm{L},\alpha}Q) &= T_{\mathrm{L},\alpha}\Delta_\kappa^{\mathsf{k}+1}(Q) + (\mathsf{k}+1)\,\mathrm{d}_{\mathrm{L},\alpha}(\Delta_\kappa^{\mathsf{k}}(Q)),\\
+  \Delta_\kappa^{\mathsf{k}+1}(T_{\mathrm{R},\beta}Q) &= T_{\mathrm{R},\beta}\Delta_\kappa^{\mathsf{k}+1}(Q) + (\mathsf{k}+1)\,\mathrm{d}_{\mathrm{R},\beta}(\Delta_\kappa^{\mathsf{k}}(Q))
+\end{align*}
+(\LeanRef{PI.\allowbreak{}DivPowInteg.\allowbreak{}Gen.\allowbreak{}powXL\_\allowbreak{}holds}, \LeanRef{PI.\allowbreak{}DivPowInteg.\allowbreak{}Gen.\allowbreak{}powXR\_\allowbreak{}holds}). Dividing by $(\mathsf{k}+1)!$ and setting $\mathcal{D}_\kappa^{\mathsf{n}}:=(\mathsf{n}!)^{-1}\Delta_\kappa^{\mathsf{n}}$ gives the divided-power product rules
+\begin{equation}\label{eq:R06b-dpow-X}
+\begin{aligned}
+  \mathcal{D}_\kappa^{\mathsf{k}+1}(T_{\mathrm{L},\alpha}Q) &= T_{\mathrm{L},\alpha}\mathcal{D}_\kappa^{\mathsf{k}+1}(Q) + \mathrm{d}_{\mathrm{L},\alpha}(\mathcal{D}_\kappa^{\mathsf{k}}(Q)),\\
+  \mathcal{D}_\kappa^{\mathsf{k}+1}(T_{\mathrm{R},\beta}Q) &= T_{\mathrm{R},\beta}\mathcal{D}_\kappa^{\mathsf{k}+1}(Q) + \mathrm{d}_{\mathrm{R},\beta}(\mathcal{D}_\kappa^{\mathsf{k}}(Q))
+\end{aligned}
+\end{equation}
+(\LeanRef{PI.\allowbreak{}DivPowInteg.\allowbreak{}Top.\allowbreak{}dpow\_\allowbreak{}X\_\allowbreak{}mul}).
+
+We prove~(i) by polynomial induction on $P_0$. For $P_0=c_0\in\mathcal{R}$ constant, $\mathcal{D}_\kappa^0(c_0^{\mathcal{K}})=c_0^{\mathcal{K}}$ has coefficients in $\mathcal{R}\cdot 1 = L^0$, while $\mathcal{D}_\kappa^{\mathsf{k}+1}(c_0^{\mathcal{K}})=0$ has coefficients in $L^{\mathsf{k}+1}$. Additivity is immediate from $\mathcal{K}$-linearity of $\mathcal{D}_\kappa^{\mathsf{n}}$. Suppose the claim holds for $P_0$ and all $\mathsf{n}\in\N$, and consider $P_0 T_{\mathrm{L},\alpha}$ (the case $P_0 T_{\mathrm{R},\beta}$ is identical). For $\mathsf{n}=0$, $P T_{\mathrm{L},\alpha}$ has coefficients in $L^0$. For $\mathsf{n}=\mathsf{k}+1$, \eqref{eq:R06b-dpow-X} writes $\mathcal{D}_\kappa^{\mathsf{k}+1}(T_{\mathrm{L},\alpha} P)$ as $T_{\mathrm{L},\alpha}\mathcal{D}_\kappa^{\mathsf{k}+1}(P) + \mathrm{d}_{\mathrm{L},\alpha}(\mathcal{D}_\kappa^{\mathsf{k}}(P))$. Multiplying by $T_{\mathrm{L},\alpha}$ shifts coefficients and preserves $L^{\mathsf{k}+1}$ (\LeanRef{PI.\allowbreak{}DivPowInteg.\allowbreak{}Top.\allowbreak{}good\_\allowbreak{}X\_\allowbreak{}mul}), while for any $Q$ with coefficients in $L^{\mathsf{k}}$ and any $\beta\in J$, $\operatorname{coeff}_{\mathsf{m}}(\kappa(\alpha,\beta)\partial_{T_{\mathrm{R},\beta}}Q) = \kappa(\alpha,\beta)\cdot (\mathsf{m}(\beta_{\mathrm{R}})+1)\operatorname{coeff}_{\mathsf{m}+1_{\beta_{\mathrm{R}}}}(Q) \in L\cdot L^{\mathsf{k}} = L^{\mathsf{k}+1}$ (\LeanRef{PI.\allowbreak{}DivPowInteg.\allowbreak{}Top.\allowbreak{}good\_\allowbreak{}dL}, \LeanRef{PI.\allowbreak{}DivPowInteg.\allowbreak{}Top.\allowbreak{}good\_\allowbreak{}dR}), proving~(i).
+
+For~(ii), let $\operatorname{Low}_{\mathrm{L}}(\mathsf{t})$ denote the $\mathcal{K}$-submodule of polynomials supported on monomials with $\sum_{\alpha\in I}\mathsf{m}(\alpha_{\mathrm{L}})<\mathsf{t}$. Since $\operatorname{supp}(P)\subseteq\operatorname{supp}(P_0)$, the first hypothesis of~(ii) places $P$ in $\operatorname{Low}_{\mathrm{L}}(\mathsf{n})$. Differentiation $\partial_{T_{\mathrm{R},\beta}}$ preserves $\operatorname{Low}_{\mathrm{L}}(\mathsf{t}+1)$ (\LeanRef{PI.\allowbreak{}DivPowInteg.\allowbreak{}Gen.\allowbreak{}pderiv\_\allowbreak{}mem\_\allowbreak{}lowDeg}) and $\partial_{T_{\mathrm{L},\alpha}}$ maps $\operatorname{Low}_{\mathrm{L}}(\mathsf{t}+1)$ into $\operatorname{Low}_{\mathrm{L}}(\mathsf{t})$ (\LeanRef{PI.\allowbreak{}DivPowInteg.\allowbreak{}Gen.\allowbreak{}pderiv\_\allowbreak{}mem\_\allowbreak{}lowDeg\_\allowbreak{}of\_\allowbreak{}succ}), so $\Delta_\kappa$ maps $\operatorname{Low}_{\mathrm{L}}(\mathsf{t}+1)$ into $\operatorname{Low}_{\mathrm{L}}(\mathsf{t})$. By induction on $\mathsf{n}$, $\Delta_\kappa^{\mathsf{n}}(\operatorname{Low}_{\mathrm{L}}(\mathsf{n}))\subseteq\operatorname{Low}_{\mathrm{L}}(0)=\{0\}$, and symmetrically for $\mathrm{R}$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Algebraic Wick formula for ordered evaluations]\label{res:P9.S8.R06b.L2}\Origin{F}
+Let $\mathcal{K}$ be a commutative $\Q$-algebra, $\mathcal{A}$ an associative unital $\mathcal{K}$-algebra (not necessarily commutative, with commutator $[\mathsf{x},\mathsf{y}]:=\mathsf{x}\mathsf{y}-\mathsf{y}\mathsf{x}$), $M$ a left $\mathcal{A}$-module, and $\mathsf{r},\mathsf{s}\in\N$. Let $\boldsymbol{\mathsf{a}},\boldsymbol{\mathsf{b}}\in\mathcal{A}^{\mathsf{r}}$, $\boldsymbol{\mathsf{a}}',\boldsymbol{\mathsf{b}}'\in\mathcal{A}^{\mathsf{s}}$, $\kappa\in\mathcal{K}^{\mathsf{r}\times\mathsf{s}}$, and $\sigma_0\in M$ satisfy:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item for all $1\le \alpha,\alpha'\le \mathsf{r}$, $[\mathsf{a}_\alpha,\mathsf{a}_{\alpha'}]=[\mathsf{a}_\alpha,\mathsf{b}_{\alpha'}]=[\mathsf{b}_\alpha,\mathsf{b}_{\alpha'}]=0$;
+\item for all $1\le \beta,\beta'\le \mathsf{s}$, $[\mathsf{a}'_\beta,\mathsf{a}'_{\beta'}]=[\mathsf{a}'_\beta,\mathsf{b}'_{\beta'}]=[\mathsf{b}'_\beta,\mathsf{b}'_{\beta'}]=0$;
+\item for all $\alpha,\beta$, $[\mathsf{b}_\alpha,\mathsf{b}'_\beta]=0$ and $\mathsf{b}_\alpha \mathsf{a}'_\beta - \mathsf{a}'_\beta \mathsf{b}_\alpha = \kappa_{\alpha,\beta}\cdot 1_{\mathcal{A}}$;
+\item $\mathsf{b}_\alpha\cdot\sigma_0 = 0$ and $\mathsf{b}'_\beta\cdot\sigma_0 = 0$ for all $\alpha,\beta$.
+\end{enumerate}
+Indexing the variables of $\mathcal{K}[(T_{\mathrm{L},\alpha})_{1\le\alpha\le\mathsf{r}},(T_{\mathrm{R},\beta})_{1\le\beta\le\mathsf{s}}]$ by $\{1,\dots,\mathsf{r}\}\sqcup\{1,\dots,\mathsf{s}\}$ with copies $\alpha_{\mathrm{L}}$ and $\beta_{\mathrm{R}}$, define for any $\boldsymbol{\mathsf{c}}\in\mathcal{A}^{\mathsf{r}}$, $\boldsymbol{\mathsf{c}}'\in\mathcal{A}^{\mathsf{s}}$, and any polynomial $P=\sum_{\mathsf{m}}c_{\mathsf{m}}\mathbf{T}^{\mathsf{m}}$ over $\mathcal{K}$ the \emph{ordered evaluation} (with products taken in increasing index order $1,\dots,\mathsf{r}$ and $1,\dots,\mathsf{s}$)
+\[
+  \operatorname{ordEval}(\boldsymbol{\mathsf{c}},\boldsymbol{\mathsf{c}}';P) := \sum_{\mathsf{m}\in\operatorname{supp}(P)} c_{\mathsf{m}} \Bigl(\prod_{\alpha=1}^{\mathsf{r}} \mathsf{c}_\alpha^{\mathsf{m}(\alpha_{\mathrm{L}})}\Bigr)\Bigl(\prod_{\beta=1}^{\mathsf{s}} (\mathsf{c}'_\beta)^{\mathsf{m}(\beta_{\mathrm{R}})}\Bigr) \in \mathcal{A}.
+\]
+Then, with $\Delta_\kappa := \sum_{\alpha=1}^{\mathsf{r}}\sum_{\beta=1}^{\mathsf{s}}\kappa_{\alpha,\beta}\,\partial_{T_{\mathrm{L},\alpha}}\partial_{T_{\mathrm{R},\beta}}$ and $\deg_{\mathrm{tot}}(P)$ the total degree of $P$,
+\[
+  \operatorname{ordEval}(\boldsymbol{\mathsf{a}}+\boldsymbol{\mathsf{b}},\,\boldsymbol{\mathsf{a}}'+\boldsymbol{\mathsf{b}}';\,P)\cdot\sigma_0
+  = \sum_{\mathsf{n}=0}^{\deg_{\mathrm{tot}}(P)} \operatorname{ordEval}\bigl(\boldsymbol{\mathsf{a}},\,\boldsymbol{\mathsf{a}}';\,(\mathsf{n}!)^{-1}\Delta_\kappa^{\mathsf{n}}(P)\bigr)\cdot\sigma_0.
+\]
+\end{lemma}
+{\raggedright\sloppy\Lean{PI.\allowbreak{}WickFormula, wick\_\allowbreak{}formula, PI.\allowbreak{}WickFormula.\allowbreak{}wickFormula\_\allowbreak{}of, PI.\allowbreak{}WickFormula.\allowbreak{}Asm.\allowbreak{}claim, PI.\allowbreak{}WickFormula.\allowbreak{}ordLin\_\allowbreak{}holds, PI.\allowbreak{}WickFormula.\allowbreak{}ordX\_\allowbreak{}holds, PI.\allowbreak{}WickFormula.\allowbreak{}base\_\allowbreak{}holds, PI.\allowbreak{}WickFormula.\allowbreak{}bComm\_\allowbreak{}holds, PI.\allowbreak{}WickFormula.\allowbreak{}Gen.\allowbreak{}powXL\_\allowbreak{}holds, PI.\allowbreak{}WickFormula.\allowbreak{}Gen.\allowbreak{}commL\_\allowbreak{}holds, PI.\allowbreak{}WickFormula.\allowbreak{}Gen.\allowbreak{}vanL\_\allowbreak{}holds}\par}
+
+\begin{proof}\sloppy
+First, $\operatorname{ordEval}(\boldsymbol{\mathsf{c}},\boldsymbol{\mathsf{c}}';\,\cdot\,)$ is $\mathcal{K}$-linear (\LeanRef{PI.\allowbreak{}WickFormula.\allowbreak{}ordLin\_\allowbreak{}holds}), and whenever $\mathsf{c}_1,\dots,\mathsf{c}_{\mathsf{r}}$ pairwise commute, shifting an exponent $\mathsf{m}(\alpha_{\mathrm{L}})$ by $1$ pulls $\mathsf{c}_\alpha$ to the front of the ordered product, giving $\operatorname{ordEval}(\boldsymbol{\mathsf{c}},\boldsymbol{\mathsf{c}}'; T_{\mathrm{L},\alpha}Q) = \mathsf{c}_\alpha\operatorname{ordEval}(\boldsymbol{\mathsf{c}},\boldsymbol{\mathsf{c}}';Q)$ (\LeanRef{PI.\allowbreak{}WickFormula.\allowbreak{}ordX\_\allowbreak{}holds}).
+
+Next, we record two base identities for the action on $\sigma_0$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item If $Q$ involves no $T_{\mathrm{L},\alpha}$ ($\mathsf{m}(\alpha_{\mathrm{L}})=0$ for all $\mathsf{m}\in\operatorname{supp}(Q)$ and all $\alpha$), then since $\mathsf{b}'_\beta$ commutes with $\mathsf{a}'_{\beta'}$ and annihilates $\sigma_0$, induction on $\mathsf{s}$ yields $\bigl(\prod_\beta (\mathsf{a}'_\beta+\mathsf{b}'_\beta)^{\mathsf{m}(\beta_{\mathrm{R}})}\bigr)\cdot\sigma_0 = \bigl(\prod_\beta (\mathsf{a}'_\beta)^{\mathsf{m}(\beta_{\mathrm{R}})}\bigr)\cdot\sigma_0$, hence $\operatorname{ordEval}(\boldsymbol{\mathsf{a}}+\boldsymbol{\mathsf{b}},\boldsymbol{\mathsf{a}}'+\boldsymbol{\mathsf{b}}';Q)\cdot\sigma_0 = \operatorname{ordEval}(\boldsymbol{\mathsf{a}},\boldsymbol{\mathsf{a}}';Q)\cdot\sigma_0$ (\LeanRef{PI.\allowbreak{}WickFormula.\allowbreak{}base\_\allowbreak{}holds}).
+\item For any $\alpha$ and any polynomial $Q$, since $\mathsf{b}_\alpha$ commutes with $\mathsf{a}_{\alpha'}+\mathsf{b}_{\alpha'}$ and satisfies $\mathsf{b}_\alpha(\mathsf{a}'_\beta+\mathsf{b}'_\beta) = (\mathsf{a}'_\beta+\mathsf{b}'_\beta)\mathsf{b}_\alpha + \kappa_{\alpha,\beta}\cdot 1_{\mathcal{A}}$, induction on exponents gives the commutator formula
+\begin{multline*}
+  \mathsf{b}_\alpha\,\operatorname{ordEval}(\boldsymbol{\mathsf{a}}+\boldsymbol{\mathsf{b}},\boldsymbol{\mathsf{a}}'+\boldsymbol{\mathsf{b}}';Q)
+  = \operatorname{ordEval}(\boldsymbol{\mathsf{a}}+\boldsymbol{\mathsf{b}},\boldsymbol{\mathsf{a}}'+\boldsymbol{\mathsf{b}}';Q)\,\mathsf{b}_\alpha\\
+  + \operatorname{ordEval}(\boldsymbol{\mathsf{a}}+\boldsymbol{\mathsf{b}},\boldsymbol{\mathsf{a}}'+\boldsymbol{\mathsf{b}}';\mathrm{d}_{\mathrm{L},\alpha}(Q))
+\end{multline*}
+(\LeanRef{PI.\allowbreak{}WickFormula.\allowbreak{}lprod\_\allowbreak{}comm}, \LeanRef{PI.\allowbreak{}WickFormula.\allowbreak{}b\_\allowbreak{}mul\_\allowbreak{}ordEval}), where $\mathrm{d}_{\mathrm{L},\alpha}:=\sum_{\beta=1}^{\mathsf{s}}\kappa_{\alpha,\beta}\partial_{T_{\mathrm{R},\beta}}$. Acting on $\sigma_0$ and using $\mathsf{b}_\alpha\cdot\sigma_0=0$ gives
+\[
+  \mathsf{b}_\alpha\cdot\bigl(\operatorname{ordEval}(\boldsymbol{\mathsf{a}}+\boldsymbol{\mathsf{b}},\boldsymbol{\mathsf{a}}'+\boldsymbol{\mathsf{b}}';Q)\cdot\sigma_0\bigr) = \operatorname{ordEval}(\boldsymbol{\mathsf{a}}+\boldsymbol{\mathsf{b}},\boldsymbol{\mathsf{a}}'+\boldsymbol{\mathsf{b}}';\mathrm{d}_{\mathrm{L},\alpha}(Q))\cdot\sigma_0
+\]
+(\LeanRef{PI.\allowbreak{}WickFormula.\allowbreak{}bComm\_\allowbreak{}holds}).
+\end{enumerate}
+
+Let $\varphi_{\mathrm{H}}(Q):=\operatorname{ordEval}(\boldsymbol{\mathsf{a}}+\boldsymbol{\mathsf{b}},\boldsymbol{\mathsf{a}}'+\boldsymbol{\mathsf{b}}';Q)\cdot\sigma_0$ and $\psi_N(Q):=\sum_{\mathsf{n}=0}^{N-1}\operatorname{ordEval}(\boldsymbol{\mathsf{a}},\boldsymbol{\mathsf{a}}';(\mathsf{n}!)^{-1}\Delta_\kappa^{\mathsf{n}}(Q))\cdot\sigma_0$. Combining the left-multiplication property for $\boldsymbol{\mathsf{a}}+\boldsymbol{\mathsf{b}}$ with~(2) gives
+\[
+  \varphi_{\mathrm{H}}(T_{\mathrm{L},\alpha}Q) = \mathsf{a}_\alpha\cdot\varphi_{\mathrm{H}}(Q) + \varphi_{\mathrm{H}}(\mathrm{d}_{\mathrm{L},\alpha}(Q)).
+\]
+Meanwhile, the $\mathsf{n}=0$ summand of $\psi_{N+1}(T_{\mathrm{L},\alpha}Q)$ is $\operatorname{ordEval}(\boldsymbol{\mathsf{a}},\boldsymbol{\mathsf{a}}';T_{\mathrm{L},\alpha}Q)\cdot\sigma_0 = \mathsf{a}_\alpha\cdot\operatorname{ordEval}(\boldsymbol{\mathsf{a}},\boldsymbol{\mathsf{a}}';Q)\cdot\sigma_0$. For $\mathsf{n}\ge 1$, writing $\mathsf{n}=\mathsf{k}+1$ with $0\le\mathsf{k}\le N-1$ (empty when $N=0$), using $\Delta_\kappa^{\mathsf{k}+1}(T_{\mathrm{L},\alpha}Q) = T_{\mathrm{L},\alpha}\Delta_\kappa^{\mathsf{k}+1}(Q)+(\mathsf{k}+1)\mathrm{d}_{\mathrm{L},\alpha}(\Delta_\kappa^{\mathsf{k}}(Q))$ and $[\Delta_\kappa,\mathrm{d}_{\mathrm{L},\alpha}]=0$ (as in \cref{res:P9.S8.R06b.L1}), dividing by $(\mathsf{k}+1)!$, and summing over $0\le\mathsf{k}\le N-1$ gives
+\[
+  \psi_{N+1}(T_{\mathrm{L},\alpha}Q) = \mathsf{a}_\alpha\cdot\psi_{N+1}(Q) + \psi_N(\mathrm{d}_{\mathrm{L},\alpha}(Q))
+\]
+(\LeanRef{PI.\allowbreak{}WickFormula.\allowbreak{}Asm.\allowbreak{}psi\_\allowbreak{}X}). We now prove by induction on $\mathsf{d}_0\in\N$ that if every $\mathsf{m}\in\operatorname{supp}(Q)$ has $\deg_{\mathrm{L}}(\mathsf{m}):=\sum_{\alpha=1}^{\mathsf{r}}\mathsf{m}(\alpha_{\mathrm{L}})\le \mathsf{d}_0$ and $N > \mathsf{d}_0$, then $\varphi_{\mathrm{H}}(Q)=\psi_N(Q)$. When $\mathsf{d}_0=0$, $\Delta_\kappa^{\mathsf{n}}(Q)=0$ for all $\mathsf{n}\ge1$ by \cref{res:P9.S8.R06b.L1}~(ii), so $\psi_N(Q)=\operatorname{ordEval}(\boldsymbol{\mathsf{a}},\boldsymbol{\mathsf{a}}';Q)\cdot\sigma_0=\varphi_{\mathrm{H}}(Q)$ by~(1). For $\mathsf{d}_0\mapsto\mathsf{d}_0+1$, since $N>\mathsf{d}_0+1\ge 1$, write $N=N'+1$ with $N'>\mathsf{d}_0$, and decompose $Q$ as a sum of monomials; any monomial with $\deg_{\mathrm{L}}(\mathsf{m})=0$ is covered by the induction hypothesis, while any monomial $c_{\mathsf{m}}\mathbf{T}^{\mathsf{m}}$ with $\deg_{\mathrm{L}}(\mathsf{m})\ge1$ factors as $T_{\mathrm{L},\alpha}(c_{\mathsf{m}}\mathbf{T}^{\mathsf{m}'})$ with $\deg_{\mathrm{L}}(\mathsf{m}')\le \mathsf{d}_0$, and $\mathrm{d}_{\mathrm{L},\alpha}(c_{\mathsf{m}}\mathbf{T}^{\mathsf{m}'})$ also has $\deg_{\mathrm{L}}\le \mathsf{d}_0$. Applying the induction hypothesis with $N'+1$ to $c_{\mathsf{m}}\mathbf{T}^{\mathsf{m}'}$ and with $N'$ to $\mathrm{d}_{\mathrm{L},\alpha}(c_{\mathsf{m}}\mathbf{T}^{\mathsf{m}'})$ matches $\varphi_{\mathrm{H}}$ and $\psi_{N'+1}$ on every monomial. Taking $\mathsf{d}_0=\deg_{\mathrm{tot}}(P)$ (since $\deg_{\mathrm{L}}(\mathsf{m})\le\deg_{\mathrm{tot}}(P)$ for all $\mathsf{m}\in\operatorname{supp}(P)$, \LeanRef{PI.\allowbreak{}WickFormula.\allowbreak{}Asm.\allowbreak{}xdeg\_\allowbreak{}le\_\allowbreak{}totalDegree}) and $N=\deg_{\mathrm{tot}}(P)+1$ completes the proof.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Commutativity of invariant derivations and connection commutator identity]\label{res:P9.S8.R06b.L3}\Origin{F}
+Let $B$ be a formal biextension of dimension $\mathsf{d}$ over $\mathcal{R}$ for $(\mathcal{O},*)$, let $\mathcal{K}$ be a commutative $\Q$-algebra and $\mathcal{R}$-algebra, and let $h\in\mathrm{PS}_{\mathcal{K}}(2,\mathsf{d})$ be arbitrary.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item For all $\mathsf{u},\mathsf{v}\in\mathcal{K}^{\mathsf{d}}$ and $g\in\mathrm{PS}_{\mathcal{K}}(1,\mathsf{d})$,
+\[
+  D_{\mathsf{u}}^F(D_{\mathsf{v}}^F(g)) = D_{\mathsf{v}}^F(D_{\mathsf{u}}^F(g)).
+\]
+\item For all $\xi,\eta\in\mathcal{K}^{\mathsf{d}}\times\mathcal{K}^{\mathsf{d}}$, $\mathsf{m}\in\N$, and $\mathsf{G}\in\mathcal{K}[\![\mathbf{X},\mathbf{Y}]\!]$,
+\[
+  \nabla_{\xi}^{\mathsf{m}}\bigl(\nabla_{\eta}^{\mathsf{m}}(\mathsf{G})\bigr) - \nabla_{\eta}^{\mathsf{m}}\bigl(\nabla_{\xi}^{\mathsf{m}}(\mathsf{G})\bigr) = \mathsf{m}\,\beta_H(\xi,\eta)\,\mathsf{G}.
+\]
+\item For all $\varphi\in\mathcal{K}^{\mathsf{d}}$, $\mathsf{m}\in\N$, and $\mathsf{f}\in\mathrm{PS}_{\mathcal{K}}(1,\mathsf{d})$, $\nabla_{0,\varphi}^{\mathsf{m}}(\mathrm{lift}_X(\mathsf{f})) = 0$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}invariantDerivations\_\allowbreak{}commute\_\allowbreak{}formal\_\allowbreak{}connection, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}dof\_\allowbreak{}comm\_\allowbreak{}law, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}LogPf.\allowbreak{}jac\_\allowbreak{}F, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}T\_\allowbreak{}symm, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}connection\_\allowbreak{}second\_\allowbreak{}identity, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}connection\_\allowbreak{}second\_\allowbreak{}of\_\allowbreak{}commute, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}connection\_\allowbreak{}kills\_\allowbreak{}series}\par}
+
+\begin{proof}\sloppy
+Write $F:=F^{\mathcal{K}}$, which is a commutative formal group law over $\mathcal{K}$ (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}lawK}). Set $J_{\gamma,\delta}(\mathbf{p}_0):=(\partial_{1,\delta} F_\gamma)(\mathbf{p}_0,0)\in\mathrm{PS}_{\mathcal{K}}(1,\mathsf{d})$ and $A_{\gamma,\delta}(\mathbf{p}_0,\mathbf{p}_1):=\partial_{1,\delta}F_\gamma(\mathbf{p}_0,\mathbf{p}_1)\in\mathrm{PS}_{\mathcal{K}}(2,\mathsf{d})$. Differentiating the associativity law $F_\gamma(F(\mathbf{p}_0,\mathbf{p}_1),\mathbf{p}_2)=F_\gamma(\mathbf{p}_0,F(\mathbf{p}_1,\mathbf{p}_2))$ with respect to $X_{2,\delta}$ and evaluating at $\mathbf{p}_2\mapsto 0$ (which replaces $F(\mathbf{p}_1,\mathbf{p}_2)$ by $\mathbf{p}_1$ via the unit law and $F(0,\mathbf{p}_0)=\mathbf{p}_0$) gives the Jacobian identity
+\[
+  J_{\gamma,\delta}(F(\mathbf{p}_0,\mathbf{p}_1)) = \sum_{\zeta=1}^{\mathsf{d}} A_{\gamma,\zeta}(\mathbf{p}_0,\mathbf{p}_1)\,J_{\zeta,\delta}(\mathbf{p}_1)
+\]
+(\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}LogPf.\allowbreak{}jac\_\allowbreak{}F}). Differentiating this identity with respect to $X_{1,\beta}$ and evaluating at $\mathbf{p}_1\mapsto 0$ (using $\operatorname{const}(J_{\zeta,\delta})=\delta_{\zeta,\delta}$ from $F_\zeta(0,\mathbf{p}_0)=\mathbf{p}_{0,\zeta}$) yields
+\[
+  \sum_{\zeta=1}^{\mathsf{d}} J_{\zeta,\beta}(\mathbf{p}_0)\,\partial_{0,\zeta}J_{\gamma,\delta}(\mathbf{p}_0)
+  = (\partial_{1,\beta}A_{\gamma,\delta})(\mathbf{p}_0,0) + \sum_{\zeta=1}^{\mathsf{d}} J_{\gamma,\zeta}(\mathbf{p}_0)\,\operatorname{const}\bigl(\partial_{0,\beta}J_{\zeta,\delta}\bigr)
+\]
+(\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}T\_\allowbreak{}eq}). The first term on the right is $(\partial_{1,\beta}\partial_{1,\delta}F_\gamma)(\mathbf{p}_0,0)$, which is symmetric in $(\beta,\delta)$; in the second term, $\operatorname{const}(\partial_{0,\beta}J_{\zeta,\delta})=\operatorname{coeff}_{X_{0,\beta}X_{1,\delta}}(F_\zeta)$ is symmetric in $(\beta,\delta)$ by commutativity $F(\mathbf{p}_1,\mathbf{p}_0)=F(\mathbf{p}_0,\mathbf{p}_1)$ (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}kappa\_\allowbreak{}symm}). Hence $\sum_\zeta J_{\zeta,\beta}\partial_{0,\zeta}J_{\gamma,\delta}$ is symmetric in $(\beta,\delta)$ (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}T\_\allowbreak{}symm}). Expanding the Lie bracket of the derivations $D_{\mathsf{u}}^F$ and $D_{\mathsf{v}}^F$ reduces the commutator to sums $\sum_{\beta,\delta}\mathsf{u}_\beta\mathsf{v}_\delta\bigl(\sum_\zeta J_{\zeta,\beta}\partial_{0,\zeta}J_{\gamma,\delta}-\sum_\zeta J_{\zeta,\delta}\partial_{0,\zeta}J_{\gamma,\beta}\bigr)$, which vanish identically (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}co\_\allowbreak{}bracket}), proving~(i).
+
+For~(ii), write $\xi=(\mathsf{u},\varphi)$ and $\eta=(\mathsf{u}',\varphi')$, and express $\nabla_{\mathsf{u},\varphi}^{\mathsf{m}}(\mathsf{G}) = V_{\mathsf{u},\varphi}(\mathsf{G}) - \mathsf{m}\,\Phi_{\mathsf{u}}\,\mathsf{G}$, where $V_{\mathsf{u},\varphi} = \sum_{\tau} c_{\mathsf{u},\varphi}(\tau)\partial_\tau$ is the derivation on $\mathcal{K}[\![\mathbf{X},\mathbf{Y}]\!]$ with
+\[
+  c_{\mathsf{u},\varphi}(X_\gamma) = \mathrm{lift}_X\Bigl(\sum_{\delta=1}^{\mathsf{d}}\mathsf{u}_\delta J_{\gamma,\delta}\Bigr), \qquad
+  c_{\mathsf{u},\varphi}(Y_\gamma) = \mathrm{lift}_X\bigl(D_{\mathsf{u}}^F(\sigma_\gamma(h))\bigr) + \varphi_\gamma,
+\]
+and $\Phi_{\mathsf{u}} := \sum_{\gamma=1}^{\mathsf{d}}(Y_\gamma - \mathrm{lift}_X(\sigma_\gamma(h)))\mathsf{u}_\gamma$ (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}nabla\_\allowbreak{}eq}). By the product rule and symmetry of mixed partials (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}LogPf.\allowbreak{}pderiv\_\allowbreak{}comm}),
+\[
+  [\nabla_{\mathsf{u},\varphi}^{\mathsf{m}}, \nabla_{\mathsf{u}',\varphi'}^{\mathsf{m}}](\mathsf{G})
+  = [V_{\mathsf{u},\varphi}, V_{\mathsf{u}',\varphi'}](\mathsf{G}) - \mathsf{m}\bigl(V_{\mathsf{u},\varphi}(\Phi_{\mathsf{u}'}) - V_{\mathsf{u}',\varphi'}(\Phi_{\mathsf{u}})\bigr)\mathsf{G}
+\]
+(\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}vfm\_\allowbreak{}comm}). Since $V_{\mathsf{u},\varphi}(\mathrm{lift}_X(g)) = \mathrm{lift}_X(D_{\mathsf{u}}^F(g))$ (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}vf\_\allowbreak{}cf\_\allowbreak{}liftX}), the $X_\gamma$- and $Y_\gamma$-components of $[V_{\mathsf{u},\varphi}, V_{\mathsf{u}',\varphi'}]$ equal $\mathrm{lift}_X\bigl((D_{\mathsf{u}}^F D_{\mathsf{u}'}^F - D_{\mathsf{u}'}^F D_{\mathsf{u}}^F)(X_{0,\gamma})\bigr)$ and $\mathrm{lift}_X\bigl((D_{\mathsf{u}}^F D_{\mathsf{u}'}^F - D_{\mathsf{u}'}^F D_{\mathsf{u}}^F)(\sigma_\gamma(h))\bigr)$ respectively, both of which vanish by~(i) (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}cf\_\allowbreak{}bracket}). On the other hand,
+\[
+  V_{\mathsf{u},\varphi}(\Phi_{\mathsf{u}'})
+  = \sum_{\gamma=1}^{\mathsf{d}}\bigl(\mathrm{lift}_X(D_{\mathsf{u}}^F(\sigma_\gamma(h))) + \varphi_\gamma - \mathrm{lift}_X(D_{\mathsf{u}}^F(\sigma_\gamma(h)))\bigr)\mathsf{u}'_\gamma
+  = \sum_{\gamma=1}^{\mathsf{d}}\varphi_\gamma\mathsf{u}'_\gamma
+\]
+(\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}vf\_\allowbreak{}fm}), so subtracting the swapped term gives $\mathsf{m}\sum_\gamma(\varphi'_\gamma\mathsf{u}_\gamma - \varphi_\gamma\mathsf{u}'_\gamma)\mathsf{G} = \mathsf{m}\,\beta_H(\xi,\eta)\,\mathsf{G}$.
+
+Finally, for~(iii), when $\mathsf{u}=0$ we have $D_0^F=0$ and $\Phi_0=0$, while $\partial_{Y_\gamma}(\mathrm{lift}_X(\mathsf{f}))=0$ because $\mathrm{lift}_X(\mathsf{f})$ depends only on $\mathbf{X}$ (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}pderiv\_\allowbreak{}inr\_\allowbreak{}liftX}), so $\nabla_{0,\varphi}^{\mathsf{m}}(\mathrm{lift}_X(\mathsf{f}))=0$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Integrality of shifted gauge derivatives and the diagonal gauge identity]\label{res:P9.S8.R06b.L4}\Origin{F}
+Let $B=(G,A,\phi_1,\phi_2,\mathrm{sy},\mathrm{ad})$ be a formal biextension of dimension $\mathsf{d}$ over $\mathcal{R}$ for $(\mathcal{O},*)$, let $\mathcal{K}$ be a commutative $\Q$-algebra and $\mathcal{R}$-algebra, and let $h\in\mathrm{PS}_{\mathcal{K}}(2,\mathsf{d})$ be a canonical gauge for $B$ over $\mathcal{K}$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item For every $\gamma\in\{1,\dots,\mathsf{d}\}$ and every $\mathsf{u}\in\mathcal{R}^{\mathsf{d}}$,
+\[
+  D_{\mathsf{u}^{\mathcal{K}}}^F(\sigma_\gamma(h)) - \sum_{\delta=1}^{\mathsf{d}} \sigma_{\gamma,\delta}(h)\,\mathsf{u}^{\mathcal{K}}_\delta \in \mathrm{Ig}_{\mathcal{R}}(1,\mathsf{d}).
+\]
+\item For every $\omega_0\in\mathcal{O}$ with $\omega_0+\omega_0^*=1$ and every $\mathsf{u}\in\mathcal{R}^{\mathsf{d}}$,
+\[
+  D_{\mathsf{u}^{\mathcal{K}}}^F(h_L) + \sum_{\gamma=1}^{\mathsf{d}} \sigma_\gamma(h)\,\mathsf{u}^{\mathcal{K}}_\gamma \in \mathrm{Ig}_{\mathcal{R}}(1,\mathsf{d}).
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}rel\_\allowbreak{}hL, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}dof\_\allowbreak{}sig, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}sig\_\allowbreak{}lin, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}sig\_\allowbreak{}add, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}first\_\allowbreak{}derivative\_\allowbreak{}shift\_\allowbreak{}integral, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}second\_\allowbreak{}derivative\_\allowbreak{}shift\_\allowbreak{}integral, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}rel\_\allowbreak{}sy, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}rel\_\allowbreak{}ad, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}sig\_\allowbreak{}cancel}\par}
+
+\begin{proof}\sloppy
+Throughout the proof, if $U\in\mathrm{PS}_{\mathcal{R}}(\nu,\mathsf{d})$ has $\operatorname{const}(U)=1$ and $H\in\mathrm{PS}_{\mathcal{K}}(\nu,\mathsf{d})$ satisfies $\operatorname{const}(H)=0$ and $U^{\mathcal{K}}=\exp(H)$, then $U$ is a unit in $\mathrm{PS}_{\mathcal{R}}(\nu,\mathsf{d})$ and differentiating gives $\partial_{\alpha,\gamma} H = (U^{-1}\partial_{\alpha,\gamma} U)^{\mathcal{K}} \in \mathrm{Ig}_{\mathcal{R}}(\nu,\mathsf{d})$ (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}ig\_\allowbreak{}dlog}), and substitution of $\mathcal{R}$-integral tuples with zero constant term preserves $\mathrm{Ig}_{\mathcal{R}}$ (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}ig\_\allowbreak{}ev}). Moreover, $h(\mathbf{p}_0,0)=0$ implies $\operatorname{const}(h)=0$ (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}cc\_\allowbreak{}h}), while the axis-normalisation axioms (\cref{res:P9.S8.R06b.D1}~(iii)(a)) imply $\operatorname{const}(\phi_1)=\operatorname{const}(\phi_2)=\operatorname{const}(\mathrm{sy})=\operatorname{const}(\mathrm{ad}_{\omega_0})=1$.
+
+For~(i), apply the logarithmic-derivative integrality property above to $\phi_1^{\mathcal{K}} = \exp\bigl(h(\mathbf{p}_0,\mathbf{p}_2)+h(\mathbf{p}_1,\mathbf{p}_2)-h(\mathbf{p}_0+_{F^{\mathcal{K}}}\mathbf{p}_1,\mathbf{p}_2)\bigr)$ with respect to $\partial_{2,\gamma}$ and then specialise $(\mathbf{p}_0,\mathbf{p}_1,\mathbf{p}_2)\mapsto(\mathbf{p}_0,\mathbf{p}_1,0)$ (using $\partial_{2,\gamma}(\mathbf{p}_0+_{F^{\mathcal{K}}}\mathbf{p}_1)=0$). This yields the coboundary integrality relation
+\[
+  \sigma_\gamma(h)(F^{\mathcal{K}}(\mathbf{p}_0,\mathbf{p}_1)) - \sigma_\gamma(h)(\mathbf{p}_0) - \sigma_\gamma(h)(\mathbf{p}_1) \in \mathrm{Ig}_{\mathcal{R}}(2,\mathsf{d})
+\]
+(\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}sig\_\allowbreak{}add}). Applying $\partial_{1,\delta}$ and setting $(\mathbf{p}_0,\mathbf{p}_1)\mapsto(\mathbf{p}_0,0)$ cancels $\sigma_\gamma(h)(\mathbf{p}_0)$, turns $\partial_{1,\delta}(\sigma_\gamma(h)(\mathbf{p}_1))|_{\mathbf{p}_1=0}$ into $\operatorname{const}(\partial_{0,\delta}\sigma_\gamma(h)) = \sigma_{\gamma,\delta}(h)$, and by the chain rule on $F^{\mathcal{K}}$ gives
+\[
+  \sum_{\zeta=1}^{\mathsf{d}} \partial_{0,\zeta}\sigma_\gamma(h)(\mathbf{p}_0)\,J_{\zeta,\delta}(\mathbf{p}_0) - \sigma_{\gamma,\delta}(h) \in \mathrm{Ig}_{\mathcal{R}}(1,\mathsf{d})
+\]
+(\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}sig\_\allowbreak{}lin}). Multiplying by $\mathsf{u}^{\mathcal{K}}_\delta$ and summing over $1\le\delta\le\mathsf{d}$ gives~(i).
+
+For~(ii), we first record four logarithmic-derivative integrality relations obtained from the four canonical-gauge equations in \cref{res:P9.S8.R06b.D2}~(i):
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item Differentiating the $\phi_1$-equation with respect to $X_{1,\delta}$ and evaluating at $(\mathbf{p}_0,\mathbf{p}_1,\mathbf{p}_2)\mapsto(\mathbf{p}_0,0,\mathbf{p}_1)$ (using $\operatorname{ev}_{(\mathbf{p}_0,0,\mathbf{p}_1)}(F^{\mathcal{K}}(\mathbf{p}_0,\mathbf{p}_1)) = \mathbf{p}_0$ from $F^{\mathcal{K}}(\mathbf{p}_0,0)=\mathbf{p}_0$, \LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}eval\_\allowbreak{}first\_\allowbreak{}axis\_\allowbreak{}of\_\allowbreak{}identity}) gives
+\[
+  \sum_{\zeta=1}^{\mathsf{d}} (\partial_{0,\zeta} h)(\mathbf{p}_0,\mathbf{p}_1)\,J_{\zeta,\delta}(\mathbf{p}_0) - (\partial_{0,\delta} h)(0,\mathbf{p}_1) \in \mathrm{Ig}_{\mathcal{R}}(2,\mathsf{d})
+\]
+(\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}first\_\allowbreak{}derivative\_\allowbreak{}shift\_\allowbreak{}integral}).
+\item Differentiating the $\mathrm{sy}$-equation with respect to $X_{0,\delta}$ and evaluating at $(\mathbf{p}_0,\mathbf{p}_1)\mapsto(0,\mathbf{p}_1)$ gives
+\[
+  \sigma_\delta(h)(\mathbf{p}_1) + (\partial_{0,\delta} h)(0,\mathbf{p}_1) \in \mathrm{Ig}_{\mathcal{R}}(2,\mathsf{d})
+\]
+(\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}rel\_\allowbreak{}sy}).
+\item Differentiating the $\mathrm{ad}_{\omega_0}$-equation with respect to $X_{1,\delta}$ and evaluating at $(\mathbf{p}_0,\mathbf{p}_1)\mapsto(\mathbf{p}_0,0)$ (using $\partial_{1,\delta}([\omega_0]^{\mathcal{K}}\mathbf{p}_0)=0$ and $(\partial_{0,\delta}[\omega_0^*]^{\mathcal{K}}_\gamma)(0)=\mathrm{d}[\omega_0^*]_{\gamma,\delta}$) gives
+\[
+  \sum_{\gamma=1}^{\mathsf{d}}\sigma_\gamma(h)(\mathbf{p}_0)\,\mathrm{d}[\omega_0^*]_{\gamma,\delta} - \sigma_\delta(h)([\omega_0]^{\mathcal{K}}\mathbf{p}_0) \in \mathrm{Ig}_{\mathcal{R}}(1,\mathsf{d})
+\]
+(\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}rel\_\allowbreak{}ad}).
+\item Differentiating the $\phi_2$-equation with respect to $X_{2,\gamma}$ and evaluating at $(\mathbf{p}_0,\mathbf{p}_1,\mathbf{p}_2)\mapsto(\mathbf{p}_0,\mathbf{p}_1,0)$ (using $F^{\mathcal{K}}(\mathbf{p}_1,0)=\mathbf{p}_1$, which follows from $F^{\mathcal{K}}(0,\mathbf{p}_1)=\mathbf{p}_1$ and commutativity) gives
+\[
+  \sum_{\zeta=1}^{\mathsf{d}} (\partial_{1,\zeta} h)(\mathbf{p}_0,\mathbf{p}_1)\,J_{\zeta,\gamma}(\mathbf{p}_1) + \sigma_\gamma(h)(\mathbf{p}_0) \in \mathrm{Ig}_{\mathcal{R}}(2,\mathsf{d})
+\]
+(\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}second\_\allowbreak{}derivative\_\allowbreak{}shift\_\allowbreak{}integral}).
+\end{enumerate}
+
+Now differentiate the homomorphism law $[\omega_0]^{\mathcal{K}}(\mathbf{p}_0 +_{F^{\mathcal{K}}} \mathbf{p}_1) = [\omega_0]^{\mathcal{K}}(\mathbf{p}_0) +_{F^{\mathcal{K}}} [\omega_0]^{\mathcal{K}}(\mathbf{p}_1)$ with respect to $X_{1,\delta}$ at $(\mathbf{p}_0,0)$ to obtain
+\[
+  \sum_{\gamma=1}^{\mathsf{d}} \partial_{0,\gamma}([\omega_0]^{\mathcal{K}}_\zeta)\,J_{\gamma,\delta}(\mathbf{p}_0)
+  = \sum_{\gamma=1}^{\mathsf{d}} J_{\zeta,\gamma}([\omega_0]^{\mathcal{K}}\mathbf{p}_0)\,\mathrm{d}[\omega_0]_{\gamma,\delta}
+\]
+(\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}hom\_\allowbreak{}rel}). Applying the chain rule to $h_L(\mathbf{p}_0)=h(\mathbf{p}_0,[\omega_0]^{\mathcal{K}}\mathbf{p}_0)$ and substituting this relation yields
+\begin{multline}\label{eq:R06b-dof-hL}
+  D_{\mathsf{u}^{\mathcal{K}}}^F(h_L) = \sum_{\delta=1}^{\mathsf{d}} \mathsf{u}^{\mathcal{K}}_\delta \Bigl(\sum_{\zeta=1}^{\mathsf{d}} (\partial_{0,\zeta} h)(\mathbf{p}_0,[\omega_0]^{\mathcal{K}}\mathbf{p}_0)\,J_{\zeta,\delta}(\mathbf{p}_0)\Bigr)\\
+  + \sum_{\gamma=1}^{\mathsf{d}}\Bigl(\sum_{\delta=1}^{\mathsf{d}}\mathsf{u}^{\mathcal{K}}_\delta\,\mathrm{d}[\omega_0]_{\gamma,\delta}\Bigr)\Bigl(\sum_{\zeta=1}^{\mathsf{d}} (\partial_{1,\zeta} h)(\mathbf{p}_0,[\omega_0]^{\mathcal{K}}\mathbf{p}_0)\,J_{\zeta,\gamma}([\omega_0]^{\mathcal{K}}\mathbf{p}_0)\Bigr)
+\end{multline}
+(\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}dof\_\allowbreak{}hL}). On the other hand, differentiating $[\omega_0+\omega_0^*] = [\omega_0] +_F [\omega_0^*]$ at $0$ and using $[1]=\mathbf{p}_0$ with $\omega_0+\omega_0^*=1$ gives $\mathrm{d}[\omega_0]+\mathrm{d}[\omega_0^*]=I_{\mathsf{d}}$ (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}dAct\_\allowbreak{}sum}), whence
+\begin{equation}\label{eq:R06b-sig-cancel}
+  \sum_{\delta=1}^{\mathsf{d}}\mathsf{u}^{\mathcal{K}}_\delta \sum_{\gamma=1}^{\mathsf{d}}\sigma_\gamma(h)\,\mathrm{d}[\omega_0^*]_{\gamma,\delta}
+  + \sum_{\gamma=1}^{\mathsf{d}}\Bigl(\sum_{\delta=1}^{\mathsf{d}}\mathsf{u}^{\mathcal{K}}_\delta\,\mathrm{d}[\omega_0]_{\gamma,\delta}\Bigr)\sigma_\gamma(h)
+  = \sum_{\gamma=1}^{\mathsf{d}}\sigma_\gamma(h)\,\mathsf{u}^{\mathcal{K}}_\gamma
+\end{equation}
+(\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}sig\_\allowbreak{}cancel}). Evaluating~(1), (2), and~(4) at $(\mathbf{p}_0,\mathbf{p}_1)\mapsto(\mathbf{p}_0,[\omega_0]^{\mathcal{K}}\mathbf{p}_0)$ (which preserves $\mathrm{Ig}_{\mathcal{R}}(1,\mathsf{d})$ since $[\omega_0]^{\mathcal{K}}$ is $\mathcal{R}$-integral with zero constant term), adding~(1), (2), and~(3) cancels $(\partial_{0,\delta}h)(0,[\omega_0]^{\mathcal{K}}\mathbf{p}_0)$ and $\sigma_\delta(h)([\omega_0]^{\mathcal{K}}\mathbf{p}_0)$ to show that
+\[
+  \sum_{\zeta=1}^{\mathsf{d}} (\partial_{0,\zeta} h)(\mathbf{p}_0,[\omega_0]^{\mathcal{K}}\mathbf{p}_0)\,J_{\zeta,\delta}(\mathbf{p}_0) + \sum_{\gamma=1}^{\mathsf{d}}\sigma_\gamma(h)\,\mathrm{d}[\omega_0^*]_{\gamma,\delta} \in \mathrm{Ig}_{\mathcal{R}}(1,\mathsf{d}),
+\]
+while~(4) shows that
+\[
+  \sum_{\zeta=1}^{\mathsf{d}} (\partial_{1,\zeta} h)(\mathbf{p}_0,[\omega_0]^{\mathcal{K}}\mathbf{p}_0)\,J_{\zeta,\gamma}([\omega_0]^{\mathcal{K}}\mathbf{p}_0) + \sigma_\gamma(h) \in \mathrm{Ig}_{\mathcal{R}}(1,\mathsf{d}).
+\]
+Combining these two $\mathcal{R}$-integral terms via \eqref{eq:R06b-dof-hL} and \eqref{eq:R06b-sig-cancel} (noting that $\mathsf{u}^{\mathcal{K}}_\delta$ and $\mathrm{d}[\omega_0]_{\gamma,\delta}$ lie in the image of $\mathcal{R}\to\mathcal{K}$, since $[\omega_0]$ is defined over $\mathcal{R}$) gives~(ii).
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Conjugation-integrality of the formal connection along $H_{\mathcal{R}}(h)$]\label{res:P9.S8.R06b.L5}\Origin{F}
+Let $B$ be a formal biextension of dimension $\mathsf{d}$ over $\mathcal{R}$ for $(\mathcal{O},*)$, let $\mathcal{K}$ be a commutative $\Q$-algebra and $\mathcal{R}$-algebra, and let $h\in\mathrm{PS}_{\mathcal{K}}(2,\mathsf{d})$ be a canonical gauge for $B$ over $\mathcal{K}$. Let $\omega_0\in\mathcal{O}$ satisfy $\omega_0+\omega_0^*=1$, let $\mathsf{m}\in\N$, and set $E_0 := \mathrm{lift}_X(\exp(\mathsf{m}\,h_L))\in\mathcal{K}[\![\mathbf{X},\mathbf{Y}]\!]$. Then for every $\xi\in H_{\mathcal{R}}(h)$ and every $\mathcal{R}$-integral series $\mathsf{G}\in\mathrm{Ig}_{\mathcal{R}}(\mathbf{X},\mathbf{Y})$, the series
+\[
+  E_0^{-1}\,\nabla_{\xi}^{\mathsf{m}}(E_0\,\mathsf{G}) \in \mathcal{K}[\![\mathbf{X},\mathbf{Y}]\!]
+\]
+is $\mathcal{R}$-integral (where $E_0^{-1} = \mathrm{lift}_X(\exp(-\mathsf{m}\,h_L))$).
+\end{lemma}
+{\raggedright\sloppy\Lean{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}exp\_\allowbreak{}conj\_\allowbreak{}connection\_\allowbreak{}integral, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}connection\_\allowbreak{}first\_\allowbreak{}identity}\par}
+
+\begin{proof}\sloppy
+Write $\xi = (\mathsf{u}^{\mathcal{K}}, \varphi^{\mathcal{K}} - \Sigma_1(h)\mathsf{u}^{\mathcal{K}})$ with $\mathsf{u},\varphi\in\mathcal{R}^{\mathsf{d}}$. Since $\operatorname{const}(h)=0$ and $\operatorname{const}([\omega_0]^{\mathcal{K}}_\gamma)=0$, we have $\operatorname{const}(\mathsf{m}\,h_L)=0$, so $\exp(-\mathsf{m}\,h_L)\exp(\mathsf{m}\,h_L)=1$ and hence $E_0$ is invertible with $E_0^{-1} = \mathrm{lift}_X(\exp(-\mathsf{m}\,h_L))$ (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}gt\_\allowbreak{}expS\_\allowbreak{}add}). Using the decomposition $\nabla_{\xi}^{\mathsf{m}} = V_\xi - \mathsf{m}\,\Phi_{\mathsf{u}^{\mathcal{K}}}$ from the proof of \cref{res:P9.S8.R06b.L3}~(ii), the Leibniz rule for the derivation $V_\xi$, and $V_\xi(E_0) = E_0\,\mathrm{lift}_X(\mathsf{m}\,D_{\mathsf{u}^{\mathcal{K}}}^F(h_L))$ (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}dof\_\allowbreak{}expS}), we compute
+\begin{align*}
+  E_0^{-1}\,\nabla_\xi^{\mathsf{m}}(E_0\,\mathsf{G})
+  &= E_0^{-1}\bigl(E_0\,V_\xi(\mathsf{G}) + V_\xi(E_0)\,\mathsf{G} - \mathsf{m}\,\Phi_{\mathsf{u}^{\mathcal{K}}}\,E_0\,\mathsf{G}\bigr)\\
+  &= V_\xi(\mathsf{G}) + \mathsf{m}\Bigl(\mathrm{lift}_X\bigl(D_{\mathsf{u}^{\mathcal{K}}}^F(h_L) + \sum_{\gamma=1}^{\mathsf{d}}\sigma_\gamma(h)\,\mathsf{u}^{\mathcal{K}}_\gamma\bigr) - \sum_{\gamma=1}^{\mathsf{d}} Y_\gamma\,\mathsf{u}^{\mathcal{K}}_\gamma\Bigr)\mathsf{G}.
+\end{align*}
+Now $\mathsf{G}\in\mathrm{Ig}_{\mathcal{R}}(\mathbf{X},\mathbf{Y})$, so every $\partial_{X_\gamma}\mathsf{G}$ and $\partial_{Y_\gamma}\mathsf{G}$ lies in $\mathrm{Ig}_{\mathcal{R}}(\mathbf{X},\mathbf{Y})$ (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Nab.\allowbreak{}ig\_\allowbreak{}pderiv}). In $V_\xi(\mathsf{G})$, the $X_\gamma$-coefficients $\mathrm{lift}_X(\sum_\delta\mathsf{u}^{\mathcal{K}}_\delta J_{\gamma,\delta})$ lie in $\mathrm{Ig}_{\mathcal{R}}(\mathbf{X},\mathbf{Y})$ since $F$ is defined over $\mathcal{R}$, and the $Y_\gamma$-coefficients
+\[
+  \mathrm{lift}_X\bigl(D_{\mathsf{u}^{\mathcal{K}}}^F(\sigma_\gamma(h)) - (\Sigma_1(h)\mathsf{u}^{\mathcal{K}})_\gamma\bigr) + \varphi^{\mathcal{K}}_\gamma
+\]
+lie in $\mathrm{Ig}_{\mathcal{R}}(\mathbf{X},\mathbf{Y})$ by \cref{res:P9.S8.R06b.L4}~(i) and $\varphi\in\mathcal{R}^{\mathsf{d}}$. Finally, the coefficient multiplying $\mathsf{m}\mathsf{G}$ lies in $\mathrm{Ig}_{\mathcal{R}}(\mathbf{X},\mathbf{Y})$ by \cref{res:P9.S8.R06b.L4}~(ii) and $\mathsf{u}\in\mathcal{R}^{\mathsf{d}}$. Thus $E_0^{-1}\nabla_\xi^{\mathsf{m}}(E_0 \mathsf{G})\in\mathrm{Ig}_{\mathcal{R}}(\mathbf{X},\mathbf{Y})$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Ordered Wick expansion and pair-minimum vanishing for connections]\label{res:P9.S8.R06b.L6}\Origin{F}
+Let $B$ be a formal biextension of dimension $\mathsf{d}$ over $\mathcal{R}$ for $(\mathcal{O},*)$, let $\mathcal{K}$ be a commutative $\Q$-algebra and $\mathcal{R}$-algebra, and let $h\in\mathrm{PS}_{\mathcal{K}}(2,\mathsf{d})$ be arbitrary. Let $\mathsf{m}\in\N$, let $\mathcal{I}$ and $\Pi$ be finite sets with $\mathsf{col}\colon\mathcal{I}\to\Pi$ and $\mathsf{sgn}\colon\mathcal{I}\to\{+,-\}$, and let $\xi_{\mathsf{a}},\xi_{\mathsf{b}}\colon\mathcal{I}\to\mathcal{K}^{\mathsf{d}}\times\mathcal{K}^{\mathsf{d}}$ satisfy:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $(\xi_{\mathsf{b}}(\lambda))_1 = 0$ for all $\lambda\in\mathcal{I}$;
+\item $\beta_H(\xi_{\mathsf{a}}(\lambda),\xi_{\mathsf{a}}(\lambda')) = 0$ and $\beta_H(\xi_{\mathsf{a}}(\lambda),\xi_{\mathsf{b}}(\lambda')) = 0$ whenever $\mathsf{sgn}(\lambda)=\mathsf{sgn}(\lambda')$.
+\end{enumerate}
+Define $\kappa_W\colon\mathcal{I}\times\mathcal{I}\to\mathcal{K}$ by $\kappa_W(\lambda,\lambda'):=\mathsf{m}\,\beta_H(\xi_{\mathsf{b}}(\lambda),\xi_{\mathsf{a}}(\lambda'))$ if $\mathsf{sgn}(\lambda)=+$ and $\mathsf{sgn}(\lambda')=-$, and $\kappa_W(\lambda,\lambda'):=0$ otherwise. Let $\mathcal{I}\simeq \mathcal{I}^+\sqcup\mathcal{I}^-$ be the partition induced by $\mathsf{sgn}$, fix bijections $\mathcal{I}^+\simeq\{1,\dots,\mathsf{r}\}$ and $\mathcal{I}^-\simeq\{1,\dots,\mathsf{s}\}$ agreeing with the fixed enumeration of $\mathcal{I}$ in \cref{res:P9.S8.R06b.D2}~(iv), write $\tilde{\kappa}_W\in\mathcal{K}^{\mathsf{r}\times\mathsf{s}}$ for the corresponding restriction of $\kappa_W$, and for $P\in\mathcal{K}[(T_\lambda)_{\lambda\in\mathcal{I}}]$ write $\tilde{P}\in\mathcal{K}[(T_{\mathrm{L},\alpha})_{1\le\alpha\le\mathsf{r}},(T_{\mathrm{R},\beta})_{1\le\beta\le\mathsf{s}}]$ for its image under renaming. Let $A_{\mathsf{a}}^+\in\End_{\mathcal{K}}(\mathcal{K}[\![\mathbf{X},\mathbf{Y}]\!])^{\mathsf{r}}$ and $A_{\mathsf{a}}^-\in\End_{\mathcal{K}}(\mathcal{K}[\![\mathbf{X},\mathbf{Y}]\!])^{\mathsf{s}}$ be given by $A_{\mathsf{a}}^+(\alpha):=\nabla_{\xi_{\mathsf{a}}(\alpha)}^{\mathsf{m}}$ ($\alpha\in\mathcal{I}^+$) and $A_{\mathsf{a}}^-(\beta):=\nabla_{\xi_{\mathsf{a}}(\beta)}^{\mathsf{m}}$ ($\beta\in\mathcal{I}^-$) under these identifications.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item For every $P\in\mathcal{K}[(T_\lambda)_{\lambda\in\mathcal{I}}]$ and every $\mathsf{f}\in\mathrm{PS}_{\mathcal{K}}(1,\mathsf{d})$,
+\[
+  \nabla_{\xi_{\mathsf{a}}+\xi_{\mathsf{b}},\mathsf{m}}^{\mathsf{sgn},P}\bigl(\mathrm{lift}_X(\mathsf{f})\bigr)
+  = \sum_{\mathsf{n}=0}^{\deg_{\mathrm{tot}}(\tilde{P})} \operatorname{ordEval}\Bigl(A_{\mathsf{a}}^+, A_{\mathsf{a}}^-;\, (\mathsf{n}!)^{-1}\Delta_{\tilde{\kappa}_W}^{\mathsf{n}}(\tilde{P})\Bigr)\bigl(\mathrm{lift}_X(\mathsf{f})\bigr).
+\]
+\item Suppose moreover that $\kappa_W(\lambda,\lambda')\neq 0$ implies $\mathsf{col}(\lambda)=\mathsf{col}(\lambda')$, and let $\mathsf{e}\in\N$ satisfy $\mathrm{pairMin}_{\mathsf{col},\mathsf{sgn}}(\mathsf{n})\le\mathsf{e}$ for all $\mathsf{n}\in\operatorname{supp}(P)$. Then for every $\mathsf{j}>\mathsf{e}$,
+\[
+  \delta_{\kappa_W}^{\mathsf{j}}(P) = 0, \qquad\text{where }\delta_{\kappa_W}:=\sum_{\lambda,\lambda'\in\mathcal{I}}\kappa_W(\lambda,\lambda')\,\partial_{T_\lambda}\partial_{T_{\lambda'}}.
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}SCPf.\allowbreak{}ordNabla\_\allowbreak{}wick, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}SCPf.\allowbreak{}ordNabla\_\allowbreak{}eq, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}SCPf.\allowbreak{}secondOrder\_\allowbreak{}iterate\_\allowbreak{}eq\_\allowbreak{}zero, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}SCPf.\allowbreak{}secondOrder\_\allowbreak{}support, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}SCPf.\allowbreak{}pairMin\_\allowbreak{}step}\par}
+
+\begin{proof}\sloppy
+For~(i), note first that $\nabla_{\mathsf{u},\varphi}^{\mathsf{m}}$ defines a $\mathcal{K}$-linear endomorphism of $\mathcal{K}[\![\mathbf{X},\mathbf{Y}]\!]$ (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}SCPf.\allowbreak{}nablaL}), and set $B_{\mathsf{b}}^+(\alpha):=\nabla_{\xi_{\mathsf{b}}(\alpha)}^{\mathsf{m}}$ ($\alpha\in\mathcal{I}^+$) and $B_{\mathsf{b}}^-(\beta):=\nabla_{\xi_{\mathsf{b}}(\beta)}^{\mathsf{m}}$ ($\beta\in\mathcal{I}^-$). Because $\nabla_{\mathsf{u},\varphi}^{\mathsf{m}}$ is additive in $(\mathsf{u},\varphi)$ (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}SCPf.\allowbreak{}nablaL\_\allowbreak{}add}), we have $\nabla_{\xi_{\mathsf{a}}(\lambda)+\xi_{\mathsf{b}}(\lambda)}^{\mathsf{m}} = \nabla_{\xi_{\mathsf{a}}(\lambda)}^{\mathsf{m}} + \nabla_{\xi_{\mathsf{b}}(\lambda)}^{\mathsf{m}}$. Since $(\xi_{\mathsf{b}}(\lambda))_1=0$, we have $\beta_H(\xi_{\mathsf{b}}(\lambda),\xi_{\mathsf{b}}(\lambda'))=0$ for all $\lambda,\lambda'\in\mathcal{I}$, and $\beta_H(\xi_{\mathsf{b}}(\lambda),\xi_{\mathsf{a}}(\lambda'))=-\beta_H(\xi_{\mathsf{a}}(\lambda'),\xi_{\mathsf{b}}(\lambda))=0$ when $\mathsf{sgn}(\lambda)=\mathsf{sgn}(\lambda')$. By \cref{res:P9.S8.R06b.L3}~(ii) and additivity, whenever $\mathsf{sgn}(\lambda)=\mathsf{sgn}(\lambda')$, the operators $\nabla_{\xi_{\mathsf{a}}(\lambda)+\xi_{\mathsf{b}}(\lambda)}^{\mathsf{m}}$ and $\nabla_{\xi_{\mathsf{a}}(\lambda')+\xi_{\mathsf{b}}(\lambda')}^{\mathsf{m}}$ commute; hence reordering the products over $\mathcal{I}^+$ and $\mathcal{I}^-$ via the chosen bijections $\mathcal{I}^+\simeq\{1,\dots,\mathsf{r}\}$ and $\mathcal{I}^-\simeq\{1,\dots,\mathsf{s}\}$ identifies
+\[
+  \nabla_{\xi_{\mathsf{a}}+\xi_{\mathsf{b}},\mathsf{m}}^{\mathsf{sgn},P}\bigl(\mathrm{lift}_X(\mathsf{f})\bigr)
+  = \operatorname{ordEval}(A_{\mathsf{a}}^++B_{\mathsf{b}}^+, A_{\mathsf{a}}^-+B_{\mathsf{b}}^-; \tilde{P})\bigl(\mathrm{lift}_X(\mathsf{f})\bigr)
+\]
+(\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}SCPf.\allowbreak{}ordNabla\_\allowbreak{}eq}). By \cref{res:P9.S8.R06b.L3}~(ii), all pairwise commutators among $A_{\mathsf{a}}^+,B_{\mathsf{b}}^+$ vanish, all among $A_{\mathsf{a}}^-,B_{\mathsf{b}}^-$ vanish, $[B_{\mathsf{b}}^+(\alpha),B_{\mathsf{b}}^-(\beta)]=0$, and
+\[
+  B_{\mathsf{b}}^+(\alpha)A_{\mathsf{a}}^-(\beta) - A_{\mathsf{a}}^-(\beta)B_{\mathsf{b}}^+(\alpha) = \mathsf{m}\,\beta_H(\xi_{\mathsf{b}}(\alpha),\xi_{\mathsf{a}}(\beta))\,\mathrm{id} = \tilde{\kappa}_W(\alpha,\beta)\,\mathrm{id}.
+\]
+By \cref{res:P9.S8.R06b.L3}~(iii) and $(\xi_{\mathsf{b}}(\lambda))_1=0$, both $B_{\mathsf{b}}^+(\alpha)$ and $B_{\mathsf{b}}^-(\beta)$ annihilate $\sigma_0:=\mathrm{lift}_X(\mathsf{f})$. Applying \cref{res:P9.S8.R06b.L2} yields~(i); moreover, $\Delta_{\tilde{\kappa}_W}^{\mathsf{n}}(\tilde{P})$ coincides with the renaming of $\delta_{\kappa_W}^{\mathsf{n}}(P)$ (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}SCPf.\allowbreak{}delta\_\allowbreak{}pow\_\allowbreak{}rename}).
+
+For~(ii), if $\mathsf{col}(\lambda)=\mathsf{col}(\lambda')$, $\mathsf{sgn}(\lambda)=+$, and $\mathsf{sgn}(\lambda')=-$, then raising the multi-index $\mathsf{n}$ at $\lambda$ and $\lambda'$ increases the $+$-sum and the $-$-sum in colour $\mathsf{col}(\lambda)$ by $1$ each, and leaves all other colours unchanged, so
+\[
+  \mathrm{pairMin}_{\mathsf{col},\mathsf{sgn}}(\mathsf{n} + 1_\lambda + 1_{\lambda'}) = \mathrm{pairMin}_{\mathsf{col},\mathsf{sgn}}(\mathsf{n}) + 1
+\]
+(\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}SCPf.\allowbreak{}pairMin\_\allowbreak{}step}). Consequently, if a polynomial $Q$ satisfies $\mathrm{pairMin}_{\mathsf{col},\mathsf{sgn}}(\mathsf{n}) + \mathsf{t} \le \mathsf{e}$ for all $\mathsf{n}\in\operatorname{supp}(Q)$, then any $\mathsf{n}\in\operatorname{supp}(\delta_{\kappa_W}(Q))$ must come from some $(\lambda,\lambda')$ with $\kappa_W(\lambda,\lambda')\neq 0$ (hence $\mathsf{col}(\lambda)=\mathsf{col}(\lambda')$, $\mathsf{sgn}(\lambda)=+$, $\mathsf{sgn}(\lambda')=-$) and $\mathsf{n}+1_\lambda+1_{\lambda'}\in\operatorname{supp}(Q)$, forcing $\mathrm{pairMin}_{\mathsf{col},\mathsf{sgn}}(\mathsf{n}) + (\mathsf{t}+1) \le \mathsf{e}$ (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}SCPf.\allowbreak{}secondOrder\_\allowbreak{}support}). Induction on $\mathsf{t}$ shows that every $\mathsf{n}\in\operatorname{supp}(\delta_{\kappa_W}^{\mathsf{j}}(P))$ satisfies $\mathrm{pairMin}_{\mathsf{col},\mathsf{sgn}}(\mathsf{n})+\mathsf{j}\le\mathsf{e}$, which is impossible when $\mathsf{j}>\mathsf{e}$, so $\delta_{\kappa_W}^{\mathsf{j}}(P)=0$.
+\end{proof}
+
+%=====================================================================
+\begin{theorem}[Formal biextensions, the canonical gauge and Wick vanishing]\label{res:P9.S8.R06b}\Origin{F}
+Let $\mathcal{R}$ be a commutative ring, $\mathsf{d}\in\N$, $(\mathcal{O},*)$ a commutative ring with involution, and $\mathcal{K}$ a commutative $\Q$-algebra and $\mathcal{R}$-algebra satisfying the rationality-quotient property over $\mathcal{R}$. Let $J\subseteq\mathcal{K}$ be an $\mathcal{R}$-submodule with $1\in J$ (and $J^0:=\mathcal{R}\cdot 1_{\mathcal{K}}$). Let $B$ be a formal biextension of dimension $\mathsf{d}$ over $\mathcal{R}$ for $(\mathcal{O},*)$, let $h\in\mathrm{PS}_{\mathcal{K}}(2,\mathsf{d})$ be a canonical gauge for $B$ over $\mathcal{K}$, let $\omega_0\in\mathcal{O}$ satisfy $\omega_0+\omega_0^*=1$, and let $\mathsf{m}\in\N$.
+
+Let $\mathcal{I},\Pi$ be finite sets with maps $\mathsf{col}\colon\mathcal{I}\to\Pi$ and $\mathsf{sgn}\colon\mathcal{I}\to\{+,-\}$. Suppose $\xi_h\colon\mathcal{I}\to H_{\mathcal{R}}(h)$ and $\psi\colon\mathcal{I}\to J^{\mathsf{d}}$ satisfy opposite-pair vanishing with respect to $(\mathsf{col},\mathsf{sgn})$ for the three pairs $(\xi_h,\xi_h)$, $(0\times\psi,\xi_h)$, and $(\xi_h,0\times\psi)$, where $(0\times\psi)(\lambda):=(0,\psi(\lambda))$ and $(\xi_h+(0\times\psi))(\lambda):=\xi_h(\lambda)+(0,\psi(\lambda))$ (written simply as $(0,\psi)$ and $\xi_h+(0,\psi)$). Let $P\in\mathcal{K}[(T_\lambda)_{\lambda\in\mathcal{I}}]$ have all coefficients in the image of $\mathcal{R}\to\mathcal{K}$, let $\mathsf{e}\in\N$ satisfy $\mathrm{pairMin}_{\mathsf{col},\mathsf{sgn}}(\mathsf{n})\le\mathsf{e}$ for all $\mathsf{n}\in\operatorname{supp}(P)$, and let $\mathsf{f}\in\mathrm{Ig}_{\mathcal{R}}(1,\mathsf{d})$. Then
+\[
+  \operatorname{const}\Bigl(\nabla^{\mathsf{sgn},P}_{\xi_h + (0,\psi),\,\mathsf{m}}\bigl(\mathrm{lift}_X(\exp(\mathsf{m}\,h_L)\cdot \mathsf{f})\bigr)\Bigr) \in J^{\mathsf{e}}.
+\]
+\end{theorem}
+{\raggedright\sloppy\Lean{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}WickVanishing.\allowbreak{}Closed.\allowbreak{}symmetric\_\allowbreak{}canonical\_\allowbreak{}gauge, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}SCSt, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}SCPf.\allowbreak{}sc\_\allowbreak{}of, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}SCPf.\allowbreak{}cc\_\allowbreak{}hL, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}SCPf.\allowbreak{}cc\_\allowbreak{}ordEval\_\allowbreak{}mem}\par}
+
+\begin{proof}\sloppy
+Set $z:=\mathsf{m}\,h_L\in\mathrm{PS}_{\mathcal{K}}(1,\mathsf{d})$. Since $h(0,\mathbf{p}_0)=0$, $\operatorname{const}(h)=0$, and substituting $(\mathbf{p}_0,[\omega_0]^{\mathcal{K}}\mathbf{p}_0)$ preserves constant coefficients, whence $\operatorname{const}(h_L)=0$ (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}SCPf.\allowbreak{}cc\_\allowbreak{}hL}) and $\operatorname{const}(z)=0$. Put
+\[
+  E_0 := \mathrm{lift}_X(\exp(z)), \qquad E_1 := \mathrm{lift}_X(\exp(-z)) \in \mathcal{K}[\![\mathbf{X},\mathbf{Y}]\!].
+\]
+Then $E_0 E_1 = 1$ and $\operatorname{const}(E_0)=1$ (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}SCPf.\allowbreak{}cc\_\allowbreak{}expS}, \LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}SCPf.\allowbreak{}cc\_\allowbreak{}liftX}). Call a series $Z\in\mathcal{K}[\![\mathbf{X},\mathbf{Y}]\!]$ \emph{$E_0$-integral} if $Z = E_0 \mathsf{G}$ for some $\mathsf{G}\in\mathrm{Ig}_{\mathcal{R}}(\mathbf{X},\mathbf{Y})$. Since $\mathsf{f}\in\mathrm{Ig}_{\mathcal{R}}(1,\mathsf{d})$, we have $\mathrm{lift}_X(\mathsf{f})\in\mathrm{Ig}_{\mathcal{R}}(\mathbf{X},\mathbf{Y})$ (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}SCPf.\allowbreak{}intAA\_\allowbreak{}liftX}), so $\sigma_0 := \mathrm{lift}_X(\exp(z)\mathsf{f}) = E_0\,\mathrm{lift}_X(\mathsf{f})$ is $E_0$-integral. Moreover, by \cref{res:P9.S8.R06b.L5}, for every $\lambda\in\mathcal{I}$ and every $E_0$-integral $Z = E_0 \mathsf{G}$, we have
+\[
+  \nabla_{\xi_h(\lambda)}^{\mathsf{m}}(Z) = E_0 \cdot \bigl(E_0^{-1}\nabla_{\xi_h(\lambda)}^{\mathsf{m}}(E_0 \mathsf{G})\bigr),
+\]
+so $\nabla_{\xi_h(\lambda)}^{\mathsf{m}}$ preserves $E_0$-integrality.
+
+By opposite-pair vanishing for $(\xi_h,\xi_h)$ and $(\xi_h,(0,\psi))$, we have $\beta_H(\xi_h(\lambda),\xi_h(\lambda'))=\beta_H(\xi_h(\lambda),(0,\psi(\lambda')))=0$ whenever $\mathsf{sgn}(\lambda)=\mathsf{sgn}(\lambda')$. Applying \cref{res:P9.S8.R06b.L6}~(i) with $\xi_{\mathsf{a}}=\xi_h$ and $\xi_{\mathsf{b}}=(0,\psi)$ gives
+\begin{equation}\label{eq:R06b-main-wick}
+  \nabla^{\mathsf{sgn},P}_{\xi_h+(0,\psi),\,\mathsf{m}}(\sigma_0)
+  = \sum_{\mathsf{n}=0}^{\deg_{\mathrm{tot}}(\tilde{P})}
+    \operatorname{ordEval}\Bigl(A_h^+, A_h^-;\, (\mathsf{n}!)^{-1}\Delta_{\tilde{\kappa}_W}^{\mathsf{n}}(\tilde{P})\Bigr)(\sigma_0),
+\end{equation}
+where $A_h^\pm$ are the restrictions of $\nabla_{\xi_h(\cdot)}^{\mathsf{m}}$ to $\mathcal{I}^\pm$. Because $J^{\mathsf{e}}\subseteq\mathcal{K}$ is an additive subgroup, it suffices to show that the constant coefficient of each summand $\mathsf{n}$ in \eqref{eq:R06b-main-wick} lies in $J^{\mathsf{e}}$.
+
+Fix $\mathsf{n}\in\{0,\dots,\deg_{\mathrm{tot}}(\tilde{P})\}$.
+\begin{itemize}[leftmargin=*]
+\item If $\mathsf{n} > \mathsf{e}$, opposite-pair vanishing for $((0,\psi),\xi_h)$ implies that whenever $\kappa_W(\lambda,\lambda')\neq 0$ (so $\mathsf{sgn}(\lambda)=+$ and $\mathsf{sgn}(\lambda')=-$), we must have $\mathsf{col}(\lambda)=\mathsf{col}(\lambda')$. Hence \cref{res:P9.S8.R06b.L6}~(ii) gives $\delta_{\kappa_W}^{\mathsf{n}}(P)=0$, so $\Delta_{\tilde{\kappa}_W}^{\mathsf{n}}(\tilde{P})=0$ (by the renaming compatibility of \cref{res:P9.S8.R06b.L6}) and the $\mathsf{n}$-th summand is $0\in J^{\mathsf{e}}$.
+\item Suppose $\mathsf{n}\le\mathsf{e}$. Write $\xi_h(\lambda') = (\mathsf{u}(\lambda')^{\mathcal{K}}, \varphi'(\lambda')^{\mathcal{K}}-\Sigma_1(h)\mathsf{u}(\lambda')^{\mathcal{K}})$ with $\mathsf{u}(\lambda')\in\mathcal{R}^{\mathsf{d}}$. For every $\alpha\in\mathcal{I}^+$ and $\beta\in\mathcal{I}^-$,
+\[
+  \tilde{\kappa}_W(\alpha,\beta) = \mathsf{m}\,\beta_H\bigl((0,\psi(\alpha)), \xi_h(\beta)\bigr)
+  = -\mathsf{m}\sum_{\gamma=1}^{\mathsf{d}} \mathsf{u}(\beta)_\gamma^{\mathcal{K}}\,\psi(\alpha)_\gamma \in J,
+\]
+since $\psi(\alpha)_\gamma\in J$ and $J$ is an $\mathcal{R}$-submodule of $\mathcal{K}$. Also, since every coefficient of $P$ lies in the image of $\mathcal{R}\to\mathcal{K}$, we may lift $P$ to a polynomial $P_0\in\mathcal{R}[(T_\lambda)_{\lambda\in\mathcal{I}}]$, and its renamed polynomial $\tilde{P}_0\in\mathcal{R}[(T_{\mathrm{L},\alpha})_{1\le\alpha\le\mathsf{r}},(T_{\mathrm{R},\beta})_{1\le\beta\le\mathsf{s}}]$ maps to $\tilde{P}$. By \cref{res:P9.S8.R06b.L1}~(i) applied to $L=J$ and $\tilde{P}_0$, every coefficient of $Q_{\mathsf{n}} := (\mathsf{n}!)^{-1}\Delta_{\tilde{\kappa}_W}^{\mathsf{n}}(\tilde{P})$ lies in $J^{\mathsf{n}}$. Because $1\in J$ and $\mathsf{n}\le\mathsf{e}$, we have $J^{\mathsf{n}} = 1^{\mathsf{e}-\mathsf{n}}J^{\mathsf{n}} \subseteq J^{\mathsf{e}}$, so every coefficient of $Q_{\mathsf{n}}$ lies in $J^{\mathsf{e}}$.
+
+Now expand $\operatorname{ordEval}(A_h^+,A_h^-;Q_{\mathsf{n}})(\sigma_0)$ over $\mathsf{m}'\in\operatorname{supp}(Q_{\mathsf{n}})$. Since $\sigma_0$ is $E_0$-integral and each $A_h^+(\alpha)$, $A_h^-(\beta)$ preserves $E_0$-integrality, applying the monomial operator product $\bigl(\prod_\alpha A_h^+(\alpha)^{\mathsf{m}'(\alpha_{\mathrm{L}})}\bigr)\bigl(\prod_\beta A_h^-(\beta)^{\mathsf{m}'(\beta_{\mathrm{R}})}\bigr)$ to $\sigma_0$ yields an $E_0$-integral series $E_0 \mathsf{G}_{\mathsf{m}'}$ with $\mathsf{G}_{\mathsf{m}'}\in\mathrm{Ig}_{\mathcal{R}}(\mathbf{X},\mathbf{Y})$ (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}SCPf.\allowbreak{}good\_\allowbreak{}ofFn}). Since $\operatorname{const}(E_0)=1$, $\operatorname{const}(E_0 \mathsf{G}_{\mathsf{m}'}) = \operatorname{const}(\mathsf{G}_{\mathsf{m}'}) = \mathsf{r}_{\mathsf{m}'}^{\mathcal{K}}$ for some $\mathsf{r}_{\mathsf{m}'}\in\mathcal{R}$. Multiplying by $\operatorname{coeff}_{\mathsf{m}'}(Q_{\mathsf{n}})\in J^{\mathsf{e}}$ keeps the term in $J^{\mathsf{e}}$ because $J^{\mathsf{e}}$ is an $\mathcal{R}$-submodule (\LeanRef{ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}TB.\allowbreak{}SCPf.\allowbreak{}cc\_\allowbreak{}ordEval\_\allowbreak{}mem}). Summing over $\mathsf{m}'\in\operatorname{supp}(Q_{\mathsf{n}})$ shows that the constant coefficient of the $\mathsf{n}$-th summand lies in $J^{\mathsf{e}}$.
+\end{itemize}
+Summing over $0\le\mathsf{n}\le\deg_{\mathrm{tot}}(\tilde{P})$ gives the result.
+\end{proof}

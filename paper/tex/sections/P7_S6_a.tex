@@ -1,0 +1,306 @@
+% P7_S6_a.tex -- Part VII, Section 6 (chunk 1 of 3): from entries to columns; the operator system.
+% Body only. Units P7.S6.R01 and P7.S6.R02 of blueprint/results_part7.jsonl, in file order,
+% with the lemmas P7.S6.R01.L1, P7.S6.R01.L2 and P7.S6.R02.L1 to P7.S6.R02.L4.
+
+\section{From entries to columns; the operator system}\label{sec:P7.S6}
+
+This section turns bounds for the \emph{entries} of one theta step (jet valuations of the kernel series, Sections~3 to~5) into bounds for the \emph{lifts} $K_i$ of the column chain, and the lift bounds into bounds for the \emph{column map} $\operatorname{col}=K_{m-1}\circ\dots\circ K_0$ on the ramified local lattice, without the local operator of Section~7: column bounds at the places of signal class or of inert class with residue characteristic $p\le X_{\flat\flat}$ prime to $Q_Sqdg_0g_1$, and at the places over $d$; lift integrality at every place whose residue characteristic is not $d$, $g_0$, $g_1$ or $\Tu u$. \Cref{res:P7.S6.R01} is the passage from entries to one lift; \cref{res:P7.S6.R02} assembles the entry bounds of Section~4 prime class by prime class and composes the lifts. Both are used in the proof of the column valuations with served orbits (\cref{res:P7.S7.R41c}), hence in the division link.
+
+\medskip\noindent\emph{Conventions for this section.} $(\mathsf P,\mathsf L)$ is a point with size data (\cref{res:P3.S4.R02}, \cref{res:P3.S4.R03}); its ranks are $(k,m,t)$ with $m\ge1$, and $N_i=k+i(t+1)$, an even integer because $k$ is even and $t$ is odd. The places datum of $\LL$ (\cref{res:P3.S4.R01b}) gives, for $w\in\mathrm{Pl}$, the valuation $\operatorname{val}_w:\LL\to\Z\cup\{\infty\}$, which takes every integer value, its residue characteristic $p_w$, its ramification index $e_w=\operatorname{val}_w(p_w)\ge1$ and the ring $\cO_{(w)}=\{y:\operatorname{val}_w(y)\ge0\}$; since $\operatorname{val}_w$ is surjective onto $\Z$, $\cO_{(w)}$ is a discrete valuation ring with fraction field $\LL$. For an $\OL$-submodule $\Lambda$ of an $\LL$-vector space $V$ put $\Lambda_{(w)}=\cO_{(w)}\Lambda$, and for $s\in\R$
+\[
+w^{s}\Lambda_{(w)}=\bigl\{\lambda z:\ z\in\Lambda_{(w)},\ \lambda\in\LL,\ \lambda=0\ \text{or}\ \operatorname{val}_w(\lambda)\ge e_ws\bigr\}.
+\]
+This is an $\cO_{(w)}$-submodule: $y\,\lambda z=\lambda(yz)$ for $y\in\cO_{(w)}$, and for two of its elements $\lambda z,\lambda'z'$, after exchanging them, either $\lambda=\lambda'=0$, or $\lambda\ne0$ and ($\lambda'=0$ or $\operatorname{val}_w(\lambda')\ge\operatorname{val}_w(\lambda)$), and then $\lambda z+\lambda'z'=\lambda\bigl(z+(\lambda'/\lambda)z'\bigr)$ with $\lambda'/\lambda\in\cO_{(w)}$. Moreover $\lambda\,w^{s}\Lambda_{(w)}\subseteq w^{s+s_0}\Lambda_{(w)}$ when $\lambda=0$ or $\operatorname{val}_w(\lambda)\ge e_ws_0$ (as $\operatorname{val}_w(\lambda\lambda')=\operatorname{val}_w(\lambda)+\operatorname{val}_w(\lambda')$), and $w^{s}\Lambda_{(w)}\subseteq w^{s'}\Lambda_{(w)}$ for $s'\le s$. On $\C_p$ the absolute value is normalised by $\abs p=p^{-1}$. For a word $u$ the member $(C_u,\mathsf A_u,\Pi_u)$ and its integral structure (\cref{res:P3.S4.R01c}, \cref{res:P3.S4.R01d}) give the classes $\mathrm{Cl}_i(u)$, the groups $\Gamma_{i,c}$, the integer $D_\Gamma(C_u)$, the step operators $K_i$ of \cref{res:P3.S4.R01c} (also \cref{res:P6.S2.R01}), written
+\begin{gather*}
+(K_i\varphi)(c')=\sum_{c\in\mathrm{Cl}_i}\abs{\Gamma_{i,c}}^{-1}K_i^{c,c'}\bigl(\varphi(c)\bigr),\\
+K_i^{c,c'}=\varrho_i(c)\varrho'_i(c')\operatorname{de}_{i+1}^{-s^{\rm div}_i}\cdot U_i(c,c')\bigl[\operatorname{de}_i^{s^\sharp_i}\cdot\ \bigr],
+\end{gather*}
+the lattices of forms $\Lambda_i(u)=(V_i(u),b_i(u),\Xi_i(u),L_i(u))$, the $\sigma_0$-semilinear maps $\operatorname{emb}_i$ (injective, since they carry a basis to a basis), the spaces of forms $\mathsf F_i(u)$, the local lattices $S_w(i)=L_i(u)_{(w)}$, the ramified subspace $V^{\rm ram}(u)$ and $S^{\rm ram}_w(u)=S_w(0)\cap V^{\rm ram}(u)$. For a label $\mu$ of the rows datum, $C_{u,\mu}$ is the twisted chain of \cref{res:P3.S4.R02}~(P8), with $C_{u,\mu_0}=C_u$, and $\epsilon^0_{u,\mu}:\mathscr F_0(C_u)\to\mathscr F_0(C_{u,\mu})$ is the isomorphism given there. A label is \emph{used} if it is one of $\mu_0,\mu_\ast,\mu'_\ast$ or $\mu(w)$ for some $w\in\mathrm{Pl}$. The integers $v_p(D_\Gamma(C_u))$ are written $v_p(D_\Gamma(u))$, as in \cref{res:P3.S4.R06}.
+
+%=====================================================================
+\begin{lemma}[Jet valuations and expansions in products of minors]\label{res:P7.S6.R01.L1}\Origin{F}
+Let $\mathfrak S$ be a finite set (the letters), $l$ a prime, $N^{(0)},N^{(1)}\in\N$, $\nu=(\nu(s))_{s\in\mathfrak S}$ a family of Young diagrams, $\Theta\in\C_l[[Z_{s,\alpha,\alpha'}:s\in\mathfrak S,\ \alpha<N^{(0)},\ \alpha'<N^{(1)}]]$ and $B\in\R$. For a column $c$ of $\nu(s)$ let $\abs c$ be its length. A \emph{column choice into $N$} is a family $I=(I_{s,c})$ of strictly increasing maps $I_{s,c}:\{0,\dots,\abs c-1\}\to\{0,\dots,N-1\}$, one for each letter $s$ and each column $c$ of $\nu(s)$. In the polynomial ring over $\Z$ in the variables $x_{s,h,\alpha}$ ($s\in\mathfrak S$, $h\in\N$, $\alpha<N^{(0)}$) and $Z_{s,\alpha,\alpha'}$ put, for column choices $I$ into $N^{(1)}$ and $J$ into $N^{(0)}$,
+\begin{gather*}
+G_I=\prod_{s}\prod_{c}\det\Bigl[\sum_{\alpha<N^{(0)}}x_{s,h,\alpha}Z_{s,\alpha,I_{s,c}(\kappa)}\Bigr]_{0\le h,\kappa<\abs c},\\
+\nabla_J=\prod_s\prod_c\det\bigl[x_{s,h,J_{s,c}(\kappa)}\bigr]_{0\le h,\kappa<\abs c}.
+\end{gather*}
+For $P=\sum_{\mathbf n,\mathbf m}P_{\mathbf n,\mathbf m}x^{\mathbf n}Z^{\mathbf m}$ put
+\[
+\Theta[P]=\sum_{\mathbf n,\mathbf m}P_{\mathbf n,\mathbf m}\,\mathbf m!\,\Theta_{\mathbf m}\,x^{\mathbf n}\in\C_l[x],
+\]
+where $\Theta_{\mathbf m}$ is the coefficient of $Z^{\mathbf m}$ in $\Theta$ and $\mathbf m!=\prod\mathbf m(\cdot)!$; thus $\Theta[P]=P(x,\partial_Z)\Theta|_{Z=0}$. Then $\Theta$ \emph{has jet valuation $\ge B$} with respect to $\nu$ (\cref{res:P7.S3.R17}), that is, every coefficient of $\Theta[G_I]$ has absolute value $\le l^{-B}$ for every column choice $I$ into $N^{(1)}$, if and only if for every column choice $I$ into $N^{(1)}$ there are $\kappa_J\in\C_l$, $J$ running over the column choices into $N^{(0)}$, with $\abs{\kappa_J}\le l^{-B}$ and
+\[
+\Theta[G_I]=\sum_J\kappa_J\nabla_J .
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.DIV.Lemmas.theta\_isometry\_facts\_hold, Formalism.MainNotions.OrbitPlaces.ConclusionW, Formalism.MainNotions.DIV.Lemmas.cutKW\_holds, Formalism.MainNotions.DIV.Lemmas.kw\_of\_cutSB, coeffNormLE\_iff\_spanNormLE\_of\_hasCompl, GenFrameSpan.genFrameSB\_of\_span, GenFrameSpan.genFrameSB\_of, GenFrameSpan.stepBack, GenFrameSpan.stepSpan, GenFrameSpan.stepSat, GenFrameSpan.stepSat\_of, GenFrameSpan.projZ, minor\_span\_complement, CutKW.KW, CutKW.KWsb, CutKW.MinorProdSpanHasCompl}\par}
+\begin{proof}
+\emph{If.} The coefficients of $\nabla_J$ are integers, hence of absolute value $\le1$; by the ultrametric inequality every coefficient of $\sum_J\kappa_J\nabla_J$ has absolute value $\le\max_J\abs{\kappa_J}\le l^{-B}$.
+
+\emph{Only if.} Fix $I$ and put $P=\Theta[G_I]$. \emph{Step 1: $P$ lies in the $\C_l$-span of the $\nabla_J$.} The map $Q\mapsto\Theta[Q]$ is additive, and $\Theta[a(x)q(Z)]=\langle q\rangle\,a(x)$ with $\langle q\rangle=\sum_{\mathbf m}q_{\mathbf m}\mathbf m!\Theta_{\mathbf m}\in\C_l$. By the Cauchy--Binet expansion (multilinearity of the determinant in the columns),
+\[
+\det\Bigl[\sum_\alpha x_{s,h,\alpha}Z_{s,\alpha,I_{s,c}(\kappa)}\Bigr]_{h,\kappa<\abs c}=\sum_{g}\det\bigl[x_{s,h,g(\kappa)}\bigr]_{h,\kappa<\abs c}\prod_{\kappa<\abs c}Z_{s,g(\kappa),I_{s,c}(\kappa)},
+\]
+the sum over all maps $g:\{0,\dots,\abs c-1\}\to\{0,\dots,N^{(0)}-1\}$. The determinant $\det[x_{s,h,g(\kappa)}]$ vanishes if $g$ is not injective and equals $\pm\det[x_{s,h,J(\kappa)}]$, with $J$ the increasing rearrangement of $g$, otherwise. Multiplying over $(s,c)$, $G_I$ is a $\Z$-linear combination of products $\nabla_J\cdot q(Z)$, so $P$ is a $\C_l$-linear combination of the $\nabla_J$.
+
+\emph{Step 2: a projection over $\Z$.} For one letter, the $\Z$-submodule of $\Z[x_{h,\alpha}:h\in\N,\ \alpha<N^{(0)}]$ spanned by the products $\prod_c\det[x_{h,J_c(\kappa)}]_{h,\kappa<\abs c}$ ($J$ a column choice for one diagram) has a complementary submodule. Indeed, these products are the bideterminants of shape $\nu(s)$ whose row tableau is the canonical one (column $c$ filled with $0,\dots,\abs c-1$), that is, the products of initial minors indexed by the column tableau $J$. Standard monomial theory over $\Z$ (\cref{res:A.8.5}) gives, in the form used here: (i) the standard bideterminants form a $\Z$-basis of $\Z[x_{h,\alpha}:h<H,\ \alpha<N^{(0)}]$ for every $H$ (De Concini--Eisenbud--Procesi); (ii) every product of initial minors of shape $\nu(s)$ is a $\Z$-linear combination of such products whose column tableau is standard (the straightening law for products of initial minors, i.e.\ standard monomial theory for flag varieties: the straightening relations among minors on the rows $\{0,\dots,a-1\}$ only involve minors on initial rows). Since the canonical row tableau is standard, the span is generated by a subset of the basis of (i); taking $H$ larger than every column length of $\nu(s)$ and adjoining the monomials in the remaining variables $x_{h,\alpha}$ ($h\ge H$), it is generated by part of a $\Z$-basis of the whole polynomial ring. Let $\pi_s$ be the projection onto this span along such a complement, for the letter $s$. The variables of different letters are disjoint, so every monomial is uniquely $\prod_sx^{(s)}$ with $x^{(s)}$ a monomial in the variables of $s$; let $T$ be the $\Z$-linear map with $T(\prod_sx^{(s)})=\prod_s\pi_s(x^{(s)})$. By multilinearity $T(\prod_sq_s)=\prod_s\pi_s(q_s)$ for polynomials $q_s$ in the variables of $s$. Hence $T$ takes values in the $\Z$-span of the $\nabla_J=\prod_s\nabla^{(s)}_{J_s}$ and fixes every $\nabla_J$.
+
+\emph{Step 3: saturation.} Let $T_{\C_l}$ be the $\C_l$-linear extension of $T$ to $\C_l[x]$. It fixes every $\nabla_J$, hence fixes $P$ by Step~1. Write $T(x^{\mathbf n})=\sum_Ja_{\mathbf n,J}\nabla_J$ with $a_{\mathbf n,J}\in\Z$. Then
+\[
+P=T_{\C_l}(P)=\sum_{\mathbf n}P_{\mathbf n}\,T(x^{\mathbf n})=\sum_J\kappa_J\nabla_J,\qquad \kappa_J=\sum_{\mathbf n}P_{\mathbf n}a_{\mathbf n,J},
+\]
+and $\abs{\kappa_J}\le\max_{\mathbf n}\abs{P_{\mathbf n}}\le l^{-B}$ by the ultrametric inequality, since $\abs{a_{\mathbf n,J}}\le1$ and by hypothesis every coefficient $P_{\mathbf n}$ of $P$ satisfies $\abs{P_{\mathbf n}}\le l^{-B}$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Absolute values through an embedding]\label{res:P7.S6.R01.L2}\Origin{F}
+Let $w\in\mathrm{Pl}$, $p=p_w$, $e=e_w$, and let $\iota:\LL\to\C_p$ be a ring homomorphism with $\cO_{(w)}=\{y\in\LL:\abs{\iota(y)}\le1\}$. Then $\abs{\iota(y)}=p^{-\operatorname{val}_w(y)/e}$ for every $y\in\LL^\times$. In particular, if $y\in\LL$ and $B\in\R$ satisfy $\abs{\iota(y)}\le p^{-B}$, then $\abs{\iota(y)}\le\abs{\iota(\lambda)}$ for every $\lambda\in\LL$ with $\operatorname{val}_w(\lambda)=\ceil{eB}$.
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.OrbitPlaces.norm\_le\_iff, Formalism.MainNotions.OrbitPlaces.norm\_p, Formalism.MainNotions.OrbitPlaces.le\_vAdd\_of\_norm\_le, Formalism.MainNotions.OrbitPlaces.mem\_intW\_iff, Formalism.MainNotions.OrbitPlaces.vAdd\_mul, Formalism.MainNotions.OrbitPlaces.vAdd\_inv, Formalism.MainNotions.OrbitPlaces.vAdd\_pow, Formalism.MainNotions.OrbitPlaces.vAdd\_npow}\par}
+\begin{proof}
+For $y,y'\in\LL^\times$: $\abs{\iota(y)}\le\abs{\iota(y')}$ if and only if $\abs{\iota(y/y')}\le1$, if and only if $y/y'\in\cO_{(w)}$, if and only if $\operatorname{val}_w(y)\ge\operatorname{val}_w(y')$. Hence $\abs{\iota(y)}=\phi(\operatorname{val}_w(y))$ for a function $\phi:\Z\to\R_{>0}$, which is multiplicative, $\phi(n+n')=\phi(n)\phi(n')$, because $\operatorname{val}_w$ takes every integer value and $\iota$ is multiplicative. So $\phi(n)=\phi(1)^n$, and $\phi(1)^e=\abs{\iota(p)}=\abs p=p^{-1}$. This proves the formula. If $\abs{\iota(y)}\le p^{-B}$ and $y\ne0$, then $\operatorname{val}_w(y)\ge eB$, hence $\operatorname{val}_w(y)\ge\ceil{eB}=\operatorname{val}_w(\lambda)$ and $\abs{\iota(y)}\le\abs{\iota(\lambda)}$; the case $y=0$ is trivial.
+\end{proof}
+
+%=====================================================================
+\begin{proposition}[From entry jets to one lift map]\label{res:P7.S6.R01}\Origin{F}
+Let $(\mathsf P,\mathsf L)$ be a point with size data; notation as in the conventions of this section.
+
+\emph{(a) Twisted forms, prime sets, lift bounds.} Let $\mathsf T$ be a system of \emph{twisted forms}: for every word $u$ and label $\mu$ an integral structure (\cref{res:P3.S4.R01d}) on a member $(C_{u,\mu},\mathsf A_{u,\mu},\Pi_{u,\mu})$, where $\mathsf A_{u,\mu}$ is a level datum for $C_{u,\mu}$ with prime $\Tu u$ and $\Pi_{u,\mu}$ the period map of \cref{res:P3.S4.R02}~(P8), with lattices
+\[
+\Lambda^{\mathsf T}_i(u,\mu)=\bigl(V^{\mathsf T}_i(u,\mu),\dots,L^{\mathsf T}_i(u,\mu)\bigr),
+\]
+maps $\operatorname{emb}_i$, spaces of forms $\mathsf F^{\mathsf T}_i(u,\mu)$ and local lattices $S^{\mathsf T}_w(i;u,\mu)=L^{\mathsf T}_i(u,\mu)_{(w)}$; an $\LL$-linear isomorphism $e_0:V_0(u)\to V^{\mathsf T}_0(u,\mu)$ with $x\in L_0(u)\iff e_0x\in L^{\mathsf T}_0(u,\mu)$ and $\operatorname{emb}_0(e_0x)=\epsilon^0_{u,\mu}(\operatorname{emb}_0x)$; and, for $\mu=\mu_0$ and $j\le m$, $\LL$-linear isomorphisms $e_j:V_j(u)\to V^{\mathsf T}_j(u,\mu_0)$ with $x\in L_j(u)\iff e_jx\in L^{\mathsf T}_j(u,\mu_0)$ and $\operatorname{emb}_j(e_jx)=\operatorname{emb}_j(x)$ in $\mathscr F_j(C_{u,\mu_0})=\mathscr F_j(C_u)$. Write $\mathfrak F(u,\mu)$ for the integral structure of $u$ given by the point if $\mu=\mu_0$, and for the structure of $\mathsf T$ at $(u,\mu)$ if $\mu\ne\mu_0$; $L_i(u,\mu)$ and $S_w(i;u,\mu)$ denote its lattices and local lattices (so $S_w(i;u,\mu_0)=S_w(i)$ of $u$), and $K^{u,\mu}_i$ the step operators of $C_{u,\mu}$. For $s\in\R$, $w\in\mathrm{Pl}$ and $0\le i<m$, the lift $K^{u,\mu}_i$ \emph{has lift bound $s$ at $w$} if for every $x\in L_i(u,\mu)$ there is $y\in w^sS_w(i+1;u,\mu)$ with $\operatorname{emb}_{i+1}(y)=K^{u,\mu}_i(\operatorname{emb}_ix)$, all objects being those of $\mathfrak F(u,\mu)$. (For $\mu=\mu_0$ the structure of $\mathsf T$ at $(u,\mu_0)$ is an auxiliary copy of $\mathfrak F(u,\mu_0)$, linked to it by the $e_j$.) Let $\mathsf Q=(\mathsf Q(\mu))_\mu$ be a family of finite sets of primes indexed by the labels, with $\mathsf Q(\mu_0)=\emptyset$ (in the application, the prime sets of the division record of the point, \cref{res:P3.S4.R08a}~(A4); no other property of them is used). A place $w$ is \emph{level-free} for $(u,\mu)$ if $p_w\ne\Tu u$, $p_w\notin\{g_0,g_1\}$ and $p_w\notin\mathsf Q(\mu)$.
+
+\emph{(b) Diagrams.} For a word $u$, $0\le i<m$ and $z\in\{0,1\}\times A$ let $\nu_{u,i}(z)$ be the Young diagram whose $h$-th row ($1\le h\le N_i$) consists of the integers $c\ge0$ with $c<\nu^u_{i+1,\rho_z,h'}$ for all $h'\le h$ (row parameters of \cref{res:P3.S4.R06}~(E1)).
+
+\emph{(c) Kernel entry data.} A \emph{kernel entry datum} $\mathsf E$ for $(\mathsf T,\mathsf Q)$ consists of: (K1) for every $w\in\mathrm{Pl}$ ring homomorphisms $\lambda_w:\Qbar\to\C_{p_w}$, $\Qbar$ the algebraic closure of $\Q$ in $\C$, and $\iota_w=\lambda_w\circ\sigma_0:\LL\to\C_{p_w}$, with $\cO_{(w)}=\{y:\abs{\iota_w(y)}\le1\}$; (K2) power series $\Theta_{u,\mu,w,i}(c,c')\in\C_{p_w}[[Z_{z,\alpha,\alpha'}:z\in\{0,1\}\times A,\ \alpha<N_i,\ \alpha'<N_{i+1}]]$ for $c\in\mathrm{Cl}_i(C_{u,\mu})$, $c'\in\mathrm{Cl}_{i+1}(C_{u,\mu})$; (K3) $\LL$-vector spaces $\mathsf R_{u,\mu,i}(c)$ with injective $\sigma_0$-semilinear maps $\operatorname{ev}:\mathsf R_{u,\mu,i}(c)\to\C^{\mathsf Y_i}$; (K4) $\iota_w$-semilinear maps $\operatorname{pr}^{\rm s}:\mathsf R_{u,\mu,i}(c)\to\Hom_{\C_{p_w}}(\C_{p_w}[x_{z,h,\alpha}:h\in\N,\ \alpha<N_i],\C_{p_w})$ and $\operatorname{pr}^{\rm t}:\mathsf R_{u,\mu,i+1}(c')\to\C_{p_w}^{\{\text{column choices into }N_{i+1}\}}$, column choices being taken for the diagrams $\nu_{u,i}$; and non-zero $\mathsf s_{u,\mu,w,i}(c,c')\in\C_{p_w}$; such that, whenever $w$ is level-free for $(u,\mu)$ and $i<m$:
+\begin{itemize}[leftmargin=2.6em]
+\item[(K5)] every value $\abs{\operatorname{pr}^{\rm t}(\vartheta')(I)}$ is of the form $\abs{\iota_w(y)}$ with $y\in\LL$;
+\item[(K6)] (\emph{lattice tests}) a function $\varphi:\mathrm{Cl}_i(C_{u,\mu})\to\C^{\mathsf Y_i}$ equals $\operatorname{emb}_i(x)$ for some $x\in S^{\mathsf T}_w(i;u,\mu)$ if and only if $\varphi\in\mathsf F^{\mathsf T}_i(u,\mu)$ and for every $c$ there is $\vartheta\in\mathsf R_{u,\mu,i}(c)$ with $\operatorname{ev}(\vartheta)=\varphi(c)$ and $\abs{\operatorname{pr}^{\rm s}(\vartheta)(\nabla_J)}\le1$ for all column choices $J$ into $N_i$; and a function $\psi$ on $\mathrm{Cl}_{i+1}(C_{u,\mu})$ equals $\operatorname{emb}_{i+1}(y)$ for some $y\in S^{\mathsf T}_w(i+1;u,\mu)$ if and only if $\psi\in\mathsf F^{\mathsf T}_{i+1}(u,\mu)$ and for every $c'$ there is $\vartheta'\in\mathsf R_{u,\mu,i+1}(c')$ with $\operatorname{ev}(\vartheta')=\psi(c')$ and $\abs{\operatorname{pr}^{\rm t}(\vartheta')(I)}\le1$ for all $I$;
+\item[(K7)] (\emph{kernel formula}) if $\vartheta\in\mathsf R_{u,\mu,i}(c)$ and $\vartheta'\in\mathsf R_{u,\mu,i+1}(c')$ satisfy $\operatorname{ev}(\vartheta')=K^{c,c'}_i(\operatorname{ev}\vartheta)$, then for all $I$
+\[
+\operatorname{pr}^{\rm t}(\vartheta')(I)=\mathsf s_{u,\mu,w,i}(c,c')\cdot\operatorname{pr}^{\rm s}(\vartheta)\bigl(\Theta_{u,\mu,w,i}(c,c')[G_I]\bigr);
+\]
+\end{itemize}
+the notation $G_I$, $\nabla_J$, $\Theta[\,\cdot\,]$ being that of \cref{res:P7.S6.R01.L1} for the letters $\{0,1\}\times A$, the diagrams $\nu_{u,i}$ and $(N^{(0)},N^{(1)})=(N_i,N_{i+1})$. The \emph{entries at $(u,\mu,w,i)$ have jet valuation $\ge B$} if every $\Theta_{u,\mu,w,i}(c,c')$ has jet valuation $\ge B$ with respect to $\nu_{u,i}$.
+
+\emph{(d) The lift law.} For $\mathrm{sp}\in\R$ put $c_0=1-\mathrm{sp}$ and $c_i=1$ for $i\ge1$. Let $\nu'_{u,i}(z)$ be Young diagrams ($u$ a word, $0\le i<m$, $z\in\{0,1\}\times A$) and $\Theta'_{u,\mu,w,i}(c,c')$ power series as in (K2). The pair $(\nu',\Theta')$ satisfies the \emph{lift law with shift $\mathrm{sp}$} if for every word $u$, used label $\mu$, place $w$ level-free for $(u,\mu)$, $0\le i<m$ and $B\in\R$ such that every $\Theta'_{u,\mu,w,i}(c,c')$ has jet valuation $\ge B$ with respect to $\nu'_{u,i}$, the lift $K^{u,\mu}_i$ has lift bound $B-c_i\,v_{p_w}(D_\Gamma(u))$ at $w$.
+
+\emph{(e) Statement.} Let $\mathsf E$ be a kernel entry datum and $\mathrm{sp}\in\{0,1\}$, and assume:
+\begin{itemize}[leftmargin=2.6em]
+\item[(U)] (\emph{unit scalars}) $\abs{\mathsf s_{u,\mu,w,i}(c,c')}=1$ for every word $u$, label $\mu$, place $w$ level-free for $(u,\mu)$, $i<m$ and all $c,c'$;
+\item[(Rat)] (\emph{rational kernel maps}) for every word $u$, used $\mu$, $w$ level-free for $(u,\mu)$, $i<m$, $c,c'$ and $\vartheta\in\mathsf R_{u,\mu,i}(c)$ there is $\vartheta'\in\mathsf R_{u,\mu,i+1}(c')$ with $\operatorname{ev}(\vartheta')=K^{c,c'}_i(\operatorname{ev}\vartheta)$;
+\item[(F)] (\emph{forms preserved}) $K^{u,\mu}_i(\mathsf F^{\mathsf T}_i(u,\mu))\subseteq\mathsf F^{\mathsf T}_{i+1}(u,\mu)$ for every word $u$, used $\mu$ and $i<m$;
+\item[(S)] if $\mathrm{sp}=1$, the groups $\Gamma_{0,c}$ of every chain $C_{u,\mu}$ with $\mu$ used are trivial;
+\item[(D$_\Gamma$)] $D_\Gamma(C_{u,\mu})=D_\Gamma(C_u)$ for all words $u$ and labels $\mu$ (this follows from the $D_\Gamma$-clause of \cref{res:P3.S4.R08a}~(A8)).
+\end{itemize}
+Then the pair formed by the diagrams $\nu_{u,i}$ of (b) and the series of $\mathsf E$ satisfies the lift law with shift $\mathrm{sp}$: for every word $u$, used label $\mu$, place $w$ level-free for $(u,\mu)$, $0\le i<m$ and $B\in\R$, if the entries at $(u,\mu,w,i)$ have jet valuation $\ge B$, then $K^{u,\mu}_i$ has lift bound
+\[
+B-c_i\,v_{p_w}(D_\Gamma(u))\quad\text{at }w,\qquad c_0=1-\mathrm{sp},\quad c_i=1\ (i\ge1).
+\]
+\end{proposition}
+{\raggedright\Lean{Formalism.MainNotions.OrbitPlaces.kform\_of\_ker, Formalism.MainNotions.OrbitPlaces.KForm, Formalism.MainNotions.DIV.Lemmas.theta\_isometry\_facts\_hold, Formalism.MainNotions.OrbitPlaces.kgeTw\_of, Formalism.MainNotions.OrbitPlaces.kernelValuation\_of\_twisted, Formalism.MainNotions.OrbitPlaces.eMu0\_symm\_loc, Formalism.MainNotions.OrbitPlaces.stmtK, Formalism.MainNotions.OrbitPlaces.SB, Formalism.MainNotions.OrbitPlaces.KGe, Formalism.MainNotions.OrbitPlaces.KGe0, Formalism.MainNotions.OrbitPlaces.KGeTw, Formalism.MainNotions.OrbitPlaces.EntGe, Formalism.MainNotions.OrbitPlaces.EntK, Formalism.MainNotions.OrbitPlaces.KmapRat, Formalism.MainNotions.OrbitPlaces.KFi, Formalism.MainNotions.OrbitPlaces.Stab0, Formalism.MainNotions.OrbitPlaces.SupSpansPsiPart, Formalism.MainNotions.OrbitPlaces.LevelFree, Formalism.BasicNotions.KerEnt, Formalism.BasicNotions.KerEnt.UnUnit, Formalism.BasicNotions.TwForms, Formalism.BasicNotions.nuD, Formalism.BasicNotions.DGamDef.one, Formalism.MainNotions.WeilJacquetShalikaLaw.VGe}\par}
+\begin{proof}
+Fix $u$, a used $\mu$, a level-free $w$, $i<m$ and $B$ as in the statement; put $p=p_w$, $e=e_w$, $\iota=\iota_w$, and abbreviate $\Theta(c,c')=\Theta_{u,\mu,w,i}(c,c')$. Steps~1 to~3 concern the structure of $\mathsf T$ at $(u,\mu)$, also when $\mu=\mu_0$.
+
+\emph{Step 1 (expansions).} By \cref{res:P7.S6.R01.L1}, for all $c,c'$ and all column choices $I$ into $N_{i+1}$ there are $\kappa_J\in\C_p$ with $\abs{\kappa_J}\le p^{-B}$ and $\Theta(c,c')[G_I]=\sum_J\kappa_J\nabla_J$.
+
+\emph{Step 2 (one lift, with an arbitrary common multiple).} Let $D\ge1$ be an integer divisible by $\abs{\Gamma_{i,c}}$ for every $c\in\mathrm{Cl}_i(C_{u,\mu})$. We show: for every $x\in L^{\mathsf T}_i(u,\mu)$ there is $y\in w^{B-v_p(D)}S^{\mathsf T}_w(i+1;u,\mu)$ with $\operatorname{emb}_{i+1}(y)=K^{u,\mu}_i(\operatorname{emb}_ix)$ (the lift bound $B-v_p(D)$ for the structure of $\mathsf T$). Write $D=p^{v}D'$ with $v=v_p(D)$ and $p\nmid D'$. Let $\varphi=\operatorname{emb}_i(x)$. Since $x\in S^{\mathsf T}_w(i;u,\mu)$, (K6) gives $\varphi\in\mathsf F^{\mathsf T}_i(u,\mu)$ and $\vartheta_c\in\mathsf R_{u,\mu,i}(c)$ with $\operatorname{ev}(\vartheta_c)=\varphi(c)$ and $\abs{\operatorname{pr}^{\rm s}(\vartheta_c)(\nabla_J)}\le1$ for all $J$. By (Rat) there are $\vartheta'_{c,c'}\in\mathsf R_{u,\mu,i+1}(c')$ with $\operatorname{ev}(\vartheta'_{c,c'})=K^{c,c'}_i(\varphi(c))$. By (K7), (U), Step~1, the $\C_p$-linearity of $\operatorname{pr}^{\rm s}(\vartheta_c)$ and the ultrametric inequality,
+\[
+\abs{\operatorname{pr}^{\rm t}(\vartheta'_{c,c'})(I)}=\Bigl|\sum_J\kappa_J\operatorname{pr}^{\rm s}(\vartheta_c)(\nabla_J)\Bigr|\le p^{-B}.
+\]
+Choose $\lambda\in\LL$ with $\operatorname{val}_w(\lambda)=\ceil{eB}$. By (K5) and \cref{res:P7.S6.R01.L2} (applicable by (K1)), $\abs{\iota(\lambda^{-1})}\,\abs{\operatorname{pr}^{\rm t}(\vartheta'_{c,c'})(I)}\le1$ for all $c,c',I$. The integer $D'$ is a unit of $\cO_{(w)}$: if $D'A_1+pA_2=1$ with $A_1,A_2\in\Z$, then $\operatorname{val}_w(pA_2)\ge e>0$, so $\operatorname{val}_w(D'A_1)=0$ and $\operatorname{val}_w(D')=0$. Hence $\theta_c=(D/\abs{\Gamma_{i,c}})/D'\in\cO_{(w)}$, and $\abs{\Gamma_{i,c}}^{-1}=p^{-v}\theta_c$. Put $\lambda'=\lambda p^{-v}$, $\Psi_{c'}=\sum_c\theta_c\lambda^{-1}\vartheta'_{c,c'}\in\mathsf R_{u,\mu,i+1}(c')$ and $\psi(c')=\operatorname{ev}(\Psi_{c'})$. By the $\sigma_0$-semilinearity of $\operatorname{ev}$,
+\[
+(K^{u,\mu}_i\varphi)(c')=\sum_c\abs{\Gamma_{i,c}}^{-1}K^{c,c'}_i(\varphi(c))=\sum_c\sigma_0(p^{-v}\theta_c)\operatorname{ev}(\vartheta'_{c,c'})=\sigma_0(\lambda')\,\psi(c').
+\]
+So $\psi=\sigma_0(\lambda')^{-1}K^{u,\mu}_i\varphi\in\mathsf F^{\mathsf T}_{i+1}(u,\mu)$ by (F). By the $\iota$-semilinearity of $\operatorname{pr}^{\rm t}$, the ultrametric inequality and $\abs{\iota(\theta_c)}\le1$ (by (K1), as $\theta_c\in\cO_{(w)}$), $\abs{\operatorname{pr}^{\rm t}(\Psi_{c'})(I)}\le\max_c\abs{\iota(\theta_c)}\,\abs{\iota(\lambda^{-1})}\abs{\operatorname{pr}^{\rm t}(\vartheta'_{c,c'})(I)}\le1$. By the second half of (K6), $\psi=\operatorname{emb}_{i+1}(z)$ with $z\in S^{\mathsf T}_w(i+1;u,\mu)$. Then $y=\lambda'z$ satisfies $\operatorname{emb}_{i+1}(y)=\sigma_0(\lambda')\psi=K^{u,\mu}_i\varphi$ and $\operatorname{val}_w(\lambda')=\ceil{eB}-ve\ge e(B-v)$, so $y\in w^{B-v_p(D)}S^{\mathsf T}_w(i+1;u,\mu)$.
+
+\emph{Step 3 (choice of $D$).} If $i=0$ and $\mathrm{sp}=1$, take $D=1$, allowed by (S): the bound is $B=B-c_0v_p(D_\Gamma(u))$ since $c_0=0$. Otherwise take $D=D_\Gamma(C_{u,\mu})$, divisible by every $\abs{\Gamma_{i,c}}$ ($i\le m$) by the definition of a column chain (\cref{res:P3.S4.R01c}); by (D$_\Gamma$), $v_p(D)=v_p(D_\Gamma(u))$; and $c_i=1$, because either $i\ge1$, or $i=0$ and $\mathrm{sp}=0$. In both cases Step~2 gives the lift bound $B-c_iv_p(D_\Gamma(u))$ for the structure of $\mathsf T$ at $(u,\mu)$. If $\mu\ne\mu_0$ this is the assertion.
+
+\emph{Step 4 ($\mu=\mu_0$).} Let $s=B-c_iv_p(D_\Gamma(u))$ and $x\in L_i(u)$. Then $e_ix\in L^{\mathsf T}_i(u,\mu_0)$, and Step~3 gives $y'=\lambda z'$ with $z'\in S^{\mathsf T}_w(i+1;u,\mu_0)$, $\lambda=0$ or $\operatorname{val}_w(\lambda)\ge es$, and $\operatorname{emb}_{i+1}(y')=K_i(\operatorname{emb}_i(e_ix))$, the step operator of $C_{u,\mu_0}=C_u$. Since $e_{i+1}$ is $\LL$-linear and maps $L_{i+1}(u)$ onto $L^{\mathsf T}_{i+1}(u,\mu_0)$, $e_{i+1}^{-1}$ maps $S^{\mathsf T}_w(i+1;u,\mu_0)$ into $S_w(i+1)$ of $u$. Put $y=e_{i+1}^{-1}(y')=\lambda e_{i+1}^{-1}(z')\in w^sS_w(i+1)$. Then $\operatorname{emb}_{i+1}(y)=\operatorname{emb}_{i+1}(e_{i+1}y)=K_i(\operatorname{emb}_i(e_ix))=K_i(\operatorname{emb}_ix)$, using the compatibility of the $e_j$ with the maps $\operatorname{emb}_j$ twice.
+\end{proof}
+
+\begin{remark}\label{res:P7.S6.R01.rem}
+In the formalization the conclusion is stated for every entry datum whose diagrams and series are those of $\mathsf E$; the hypothesis that $\mathsf E$'s series have the property of \cref{res:P7.S6.R01.L1} is discharged by the lemma at its user (the proof of \cref{res:P7.S7.R41c}), where $\mathrm{sp}=1$. Of hypotheses (F) and (S) the formalization states also the versions for the base structures; only the versions above are used.
+\end{remark}
+
+%=====================================================================
+\begin{lemma}[Composition of lift bounds]\label{res:P7.S6.R02.L1}\Origin{F}
+In the setting of \cref{res:P7.S6.R01}~(a), let $u$ be a word, $\mu$ a label, $w\in\mathrm{Pl}$ and $s_1,\dots,s_m\in\R$, and suppose that $K^{u,\mu}_i$ has lift bound $s_{i+1}$ at $w$ for every $0\le i<m$. Then every $x\in S_w(0)$ (local lattice of $u$) has \emph{column valuation $\ge\sum_{j=1}^ms_j$ at $(w,\mu)$}: there is $y\in w^{\sum_js_j}S_w(m;u,\mu)$ with $\operatorname{emb}_m(y)=\operatorname{col}_u(\operatorname{emb}_0x)$ if $\mu=\mu_0$, and with $\operatorname{emb}_m(y)=\operatorname{col}_{u,\mu}(\epsilon^0_{u,\mu}(\operatorname{emb}_0x))$ if $\mu\ne\mu_0$, where $\operatorname{col}_{u,\mu}=K^{u,\mu}_{m-1}\circ\dots\circ K^{u,\mu}_0$.
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.OrbitPlaces.compose, Formalism.MainNotions.OrbitPlaces.ValuationComposition, Formalism.MainNotions.OrbitPlaces.chain\_ge, Formalism.MainNotions.OrbitPlaces.KG.step, Formalism.MainNotions.OrbitPlaces.KG.loc, Formalism.MainNotions.OrbitPlaces.VGe.add, Formalism.MainNotions.OrbitPlaces.VGe.smul, Formalism.MainNotions.OrbitPlaces.VGe.zero, Formalism.MainNotions.OrbitPlaces.base\_map\_mem\_local\_lattice, Formalism.MainNotions.WeilJacquetShalikaLaw.ColGe}\par}
+\begin{proof}
+Work in $\mathfrak F(u,\mu)$. (i) \emph{From $L_i$ to $S_w(i)$.} If $K_i$ has lift bound $s$, then for every $x\in S_w(i)$ there is $y\in w^sS_w(i+1)$ with $\operatorname{emb}_{i+1}(y)=K_i(\operatorname{emb}_ix)$: write $x=\sum_\kappa\lambda_\kappa x_\kappa$ with $\lambda_\kappa\in\cO_{(w)}$, $x_\kappa\in L_i$, take $y_\kappa$ for $x_\kappa$ and $y=\sum_\kappa\lambda_\kappa y_\kappa$; it lies in the $\cO_{(w)}$-module $w^sS_w(i+1)$, and $\operatorname{emb}_{i+1}(y)=\sum\sigma_0(\lambda_\kappa)K_i(\operatorname{emb}_ix_\kappa)=K_i(\operatorname{emb}_ix)$ by semilinearity and the $\C$-linearity of $K_i$. (ii) \emph{One step with a scalar.} If $x=\lambda z$ with $z\in S_w(i)$ and $\lambda=0$ or $\operatorname{val}_w(\lambda)\ge e_ws_0$, then (i) for $z$ gives $y_z\in w^sS_w(i+1)$, and $y=\lambda y_z\in w^{s_0+s}S_w(i+1)$ satisfies $\operatorname{emb}_{i+1}(y)=K_i(\operatorname{emb}_ix)$. (iii) \emph{Induction.} For $n\le m$ and $x\in S_w(0)$ there is $y_n\in w^{s_1+\dots+s_n}S_w(n)$ with $\operatorname{emb}_n(y_n)=K_{n-1}\circ\dots\circ K_0(\operatorname{emb}_0x)$: for $n=0$ take $y_0=x=1\cdot x$; the step $n\to n+1$ is (ii). For $\mu=\mu_0$ this is the claim with $n=m$. For $\mu\ne\mu_0$, $e_0$ is $\LL$-linear and maps $L_0(u)$ into $L_0(u,\mu)$, hence $S_w(0)$ into $S_w(0;u,\mu)$; apply (iii) to $e_0x$ and use $\operatorname{emb}_0(e_0x)=\epsilon^0_{u,\mu}(\operatorname{emb}_0x)$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Orbit bookkeeping]\label{res:P7.S6.R02.L2}\Origin{F}
+Let $p$ be a prime, with $h_p$, $s_p$, $n_p$, $\operatorname{pos}_p$, $\operatorname{bs}$, $\operatorname{reps}(p)$ as in \cref{res:P3.S4.R07a} and $\mathcal K_A=\mathcal K_A(p)$, $\mathcal K_{BC}=\mathcal K_{BC}(p)$ as in \cref{res:P3.S4.R06}~(E2). A subset $R\subseteq\{0,1\}\times A$ is a \emph{set of orbit representatives} for $p$ if every $z$ equals $\operatorname{pos}_p(r,e)$ for exactly one $r\in R$ and some $e\in\N$; for $p$ of signal or inert class this is the notion of \cref{res:P7.S4.R01}~(7), since $\operatorname{pos}_p(r,e)$ is the position $r^{(e)}$ of \cref{res:P7.S4.R01}~(6). Put
+\[
+R_p=\begin{cases}\{(0,t_0):t_0\in\operatorname{reps}(p)\}&\text{if $p$ is of signal class},\\ \{(\sigma,t_0):\sigma\in\{0,1\},\ t_0\in\operatorname{reps}(p)\}&\text{otherwise}.\end{cases}
+\]
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $n_p\ge1$; $\operatorname{pos}_p(\operatorname{pos}_p(z,e),e')=\operatorname{pos}_p(z,e+e')$; $\operatorname{pos}_p(z,n_p)=z$; and $\operatorname{pos}_p(z,e)=\operatorname{pos}_p(z,e')$ with $e,e'<n_p$ implies $e=e'$.
+\item $R_p$ is a set of orbit representatives for $p$.
+\item If $R$ is a set of orbit representatives, $(r,e)\mapsto\operatorname{pos}_p(r,e)$ is a bijection $R\times\{0,\dots,n_p-1\}\to\{0,1\}\times A$.
+\item $\operatorname{pos}_p(z,e)\in\mathcal K_A$ if and only if $z\in\mathcal K_A$; and $\mathcal K_{BC}$ is the complement of $\mathcal K_A$.
+\item $F^{\rm orb}(j,p,\operatorname{pos}_p(z,e))=F^{\rm orb}(j,p,z)$ for all $j,z,e$.
+\end{enumerate}
+Consequently, for a set $R$ of orbit representatives and every function $g$ on $\{0,1\}\times A$:
+\begin{gather*}
+\sum_{r\in R\smallsetminus\mathcal K_A}\ \sum_{e<n_p}g(\operatorname{pos}_p(r,e))=\sum_{z\in\mathcal K_{BC}}g(z),\\
+\frac1{n_p}\sum_{z}F^{\rm orb}(j,p,z)=\sum_{r\in R}F^{\rm orb}(j,p,r),\\
+\frac1{n_p}\sum_{z\in\mathcal K_A}F^{\rm orb}(j,p,z)=\sum_{r\in R\cap\mathcal K_A}F^{\rm orb}(j,p,r).
+\end{gather*}
+\end{lemma}
+{\raggedright\Lean{Formalism.BasicNotions.posPl\_add, Formalism.BasicNotions.posPl\_zero, Formalism.BasicNotions.posPl\_period, Formalism.BasicNotions.posPl\_mod, Formalism.BasicNotions.posPl\_fix, Formalism.BasicNotions.posPl\_inj, Formalism.BasicNotions.nP\_neZero, Formalism.MainNotions.OrbitPlaces.isReps\_repsPl, Formalism.MainNotions.OrbitPlaces.IsReps, Formalism.MainNotions.OrbitPlaces.repsPl, Formalism.MainNotions.OrbitPlaces.bs\_iter, Formalism.MainNotions.OrbitPlaces.bs\_idem, Formalism.MainNotions.OrbitPlaces.mem\_reps, Formalism.MainNotions.OrbitPlaces.sum\_orb, Formalism.MainNotions.OrbitPlaces.memA\_orb, Formalism.MainNotions.OrbitPlaces.memBC\_iff, Formalism.MainNotions.OrbitPlaces.sum\_orbBC, Formalism.MainNotions.OrbitPlaces.sum\_orbA, Formalism.BasicNotions.FOrb\_step, Formalism.BasicNotions.lpF\_shift, Formalism.BasicNotions.sum\_orbits}\par}
+\begin{proof}
+(a) $n_p$ is $2\operatorname{ord}(2h_p)$ or $\operatorname{ord}(h_p)$, hence $\ge1$. The first coordinate of $\operatorname{pos}_p(z,e)$ is $z_1$ shifted by the parity of $e$ when $p$ is of signal class and unshifted otherwise; the second is $z_2+eh_p$; both are additive in $e$. If $p$ is of signal class, $n_p$ is even and $n_ph_p=\operatorname{ord}(2h_p)\cdot2h_p=0$; otherwise $n_ph_p=0$ and the first coordinate does not move. If $\operatorname{pos}_p(z,c)=z$ then $ch_p=0$ and, when $p$ is of signal class, $c$ is even, $c=2c'$ with $c'(2h_p)=0$; so $n_p\mid c$ in both cases. Applied to $c=e'-e$ for $e\le e'<n_p$ this gives the injectivity.
+
+(b) From the axioms of $\operatorname{bs}$ (\cref{res:P3.S4.R07a}~(c)): $\operatorname{bs}_h(t+ih)=\operatorname{bs}_h(t)$ for $i\in\N$; $\operatorname{bs}_h$ is idempotent, since $t=\operatorname{bs}_h(t)+ih$ gives $\operatorname{bs}_h(t)=\operatorname{bs}_h(\operatorname{bs}_h(t)+ih)=\operatorname{bs}_h(\operatorname{bs}_h(t))$; and so $t_0\in\operatorname{reps}(p)$ if and only if $\operatorname{bs}_{s_p}(t_0)=t_0$. Let $z=(\sigma,t)$. If $p$ is not of signal class ($s_p=h_p$, $\operatorname{pos}_p((\sigma',t'),e)=(\sigma',t'+eh_p)$): with $t=\operatorname{bs}_{h_p}(t)+ih_p$, $z=\operatorname{pos}_p((\sigma,\operatorname{bs}_{h_p}(t)),i)$; and if $z=\operatorname{pos}_p((\sigma',t_1),e)$ with $t_1\in\operatorname{reps}(p)$, then $\sigma'=\sigma$ and $\operatorname{bs}_{h_p}(t)=\operatorname{bs}_{h_p}(t_1+eh_p)=t_1$. If $p$ is of signal class ($s_p=2h_p$): for $\sigma=0$ write $t=t_1+i\cdot2h_p$ with $t_1=\operatorname{bs}_{2h_p}(t)$, so $z=\operatorname{pos}_p((0,t_1),2i)$; for $\sigma=1$ write $t-h_p=t_1+i\cdot2h_p$ with $t_1=\operatorname{bs}_{2h_p}(t-h_p)$, so $z=\operatorname{pos}_p((0,t_1),2i+1)$. Conversely $z=\operatorname{pos}_p((0,t_1),e)$ forces $e\equiv\sigma\pmod2$; writing $e=2c+\sigma$, $t-\sigma h_p=t_1+c\cdot2h_p$, hence $t_1=\operatorname{bs}_{2h_p}(t-\sigma h_p)$ is determined.
+
+(c) Surjectivity: $z=\operatorname{pos}_p(r,e)=\operatorname{pos}_p(r,e\bmod n_p)$ by (a). Injectivity: $\operatorname{pos}_p(r,e)=\operatorname{pos}_p(r',e')$ forces $r=r'$ by uniqueness of the representative, then $e=e'$ by (a).
+
+(d) If $p$ is of signal class, $\mathcal K_A=\emptyset$ and $\mathcal K_{BC}$ is everything. Otherwise $\operatorname{pos}_p$ does not change the first coordinate, and $\mathcal K_A=\{z_1=0\}$, $\mathcal K_{BC}=\{z_1=1\}$.
+
+(e) For $D:\Z/n_p\to\R$ and $c\in\Z/n_p$ one has $\operatorname{lpF}(p,n_p,D(\cdot+c))=\operatorname{lpF}(p,n_p,D)$: the substitution $x'_{s,i}=x_{s-c,i}$ maps the families admissible for $D(\cdot+c)$ (the constraint at $s-c$ becomes the constraint for $D$ at $s$) bijectively onto those admissible for $D$, with the same value of $\sum_{s,i}x_{s,i}$, and $\sum_sD(s+c)=\sum_sD(s)$. By (a), $s\mapsto(k-1)w_j(\operatorname{pos}_p(\operatorname{pos}_p(z,e),\bar s))$ is the shift by $e$ of $s\mapsto(k-1)w_j(\operatorname{pos}_p(z,\bar s))$.
+
+The consequences follow from (c), (d), (e): the orbits of the $r\in R\smallsetminus\mathcal K_A$ partition $\mathcal K_{BC}$, those of the $r\in R\cap\mathcal K_A$ partition $\mathcal K_A$, each orbit has $n_p$ elements, and $F^{\rm orb}$ is constant on orbits.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Entries of one lift prime class by prime class, and the orbit sum bound]\label{res:P7.S6.R02.L3}\Origin{F}
+Let $(\mathsf P,\mathsf L)$ be a point with size data at the scale $(x,\eps,J)$, $\mathsf X$ a gain instance, $\mathsf G$ gain constants (with $K_{dl1},K_{dl2}$), $c_X=(C_e;c_6,c_{\rm dig},c_g)$ extra constants (\cref{res:P3.S4.R07}, \cref{res:P3.S4.R07a}), $\mathsf T$ and $\mathsf Q$ as in \cref{res:P7.S6.R01}~(a), and $C\in\R$; $a,b,\eta,S_c$ are the sizes of $\mathsf L$, $X_{\flat\flat}=X_{\flat\flat}(n)$ (\cref{res:P2.S4.R01a}), $\varpi_p=p/(p^2-1)$ and $\rho_p=1/(p^2-1)$ (a number attached to a prime $p$, not to be confused with the signed places $\rho_z$ of \cref{res:P3.S4.R07a}~(b)). Let $\mathsf E$ be an \emph{entry datum}: Young diagrams $\nu_{u,i}(z)$ ($i<m$) with at most $N_i$ rows, the $h$-th of length $\nu^u_{i+1,\rho_z,h}$; series $\Theta_{u,\mu,w,i}(c,c')$ as in \cref{res:P7.S6.R01}~(K2); and, for every $w$, an element $\upsilon_w\in\C_{p_w}$, elements $\operatorname{sg}_{w,z}\in\C_{p_w}$ and power series $\beta_{w,z}\in\C_{p_w}[[y_s:s\in\Z/n_{p_w}]]$ ($z\in\{0,1\}\times A$); \emph{the entries at $(u,\mu,w,i)$ have jet valuation $\ge B$} if every $\Theta_{u,\mu,w,i}(c,c')$ has jet valuation $\ge B$ with respect to the diagrams $\nu_{u,i}$ of $\mathsf E$. Expansions and their admissibility are those of \cref{res:P7.S4.R01}~(4) to (7), with the entry diagrams $\nu_{u,i}$: for a prime $p$, a set $R$ of orbit representatives, $\upsilon\in\C_p$ and $\operatorname{sg},\beta$ on $R$, the triple $(\upsilon,\operatorname{sg},\beta)$ is \emph{admissible on $R$} if $\abs\upsilon=1$, $\operatorname{sg}_r=\pm1$ and $\beta_r$ satisfies (B1) to (B4) of \cref{res:P7.S4.R01} with $\mathsf n=n_p$, for $r\in R$. For a prime $p\ge5$ with $n_p$ even and $n_p\ge2$, a word $u$, $i<m$, $r\in\{0,1\}\times A$, data $(\upsilon,\operatorname{sg},\beta)$ at $r$ and $B'\in\R$, the orbit of $r$ \emph{carries the orbit bound $B'$} (for $u,i$ and these data) if every power series in the variables $Z_{s,\alpha,\alpha'}$ ($s\in\Z/n_p$, $\alpha<N_i$, $\alpha'<N_{i+1}$) which has an orbit theta expansion with unit $\upsilon$, sign $\operatorname{sg}$ and Gaussian $\beta$ for the orbit datum of $r$ at step $i$ has jet valuation $\ge B'$ with respect to $s\mapsto\nu_{u,i}(\operatorname{pos}_p(r,\bar s))$. For $p\ge5$, the letter $z$ \emph{carries the one-letter bound $B'$} (for $u,i$) if every one-letter series in the variables $Z_{\alpha,\alpha'}$ whose one-letter datum $(p,N_i,N_{i+1},\nu_{u,i}(z),\cdot)$ is admissible in the sense of \cref{res:P7.S4.R09} has jet valuation $\ge B'$ with respect to $\nu_{u,i}(z)$. Put, for $1\le j\le m$ and $z\in\{0,1\}\times A$, with $\operatorname{tp}_p(z)=\#\{e<n_p:\operatorname{pos}_p(z,e)\ \text{top}\}$,
+\begin{align*}
+g^{\rm pl}_j(p,z)&=\begin{cases}\max\bigl(g_0^{(j)}(p,z_2),0\bigr)&\text{if }z_1=0,\\ 0&\text{if }z_1=1,\end{cases}\\
+\operatorname{err}_F(j,p,z)&=\varpi_p\operatorname{tp}_p(z)(b+\eta+1+3S_c)+\frac{c_6}p\sum_{e<n_p}w_j(\operatorname{pos}_p(z,e))\\
+&\quad+n_pN_{j-1}N_j\bigl(\log_p(4n_pN_ma)+1\bigr)+K_{dl1}n_pN_m^2\log_p(2a)\\
+&\quad+K_{dl2}\operatorname{tp}_p(z)\log_p^2(2a),\\
+\beta_I(j,p,z)&=\begin{cases}g^{\rm pl}_j(p,z)&\text{if }z\in\mathcal K_A(p),\\ g^{\rm pl}_j(p,z)+F^{\rm orb}(j,p,z)-\operatorname{err}_F(j,p,z)&\text{otherwise},\end{cases}
+\end{align*}
+with $g_0^{(j)}$ of \cref{res:P3.S4.R07a}~(h) and $F^{\rm orb}$, $F^I$, $E_I$, $E_C$ of \cref{res:P3.S4.R06}. Consider the hypotheses (for all words $u$, labels $\mu$, places $w$ level-free for $(u,\mu)$, $p=p_w$, $i<m$ and classes $c,c'$ where they occur):
+\begin{itemize}[leftmargin=3.2em]
+\item[(P)] every prime of inert class is $\ge5$; every prime $p$ of signal class, or of inert class with $\operatorname{ord}(h_p)$ even, satisfies $p\ge5$, $n_p$ even and $n_p\ge2$;
+\item[(I)] if $p$ is of signal class, or of inert class with $\operatorname{ord}(h_p)$ even, then for every set $R$ of orbit representatives $(\upsilon_w,\operatorname{sg}_w,\beta_w)$ is admissible on $R$, and if $N_iN_{i+1}$ is even, $\Theta_{u,\mu,w,i}(c,c')$ has a theta expansion over all orbits at $p$ with data $(R,\upsilon_w,\operatorname{sg}_w,\beta_w)$;
+\item[(Re)] if $p$ is of inert class with $h_p=0$ and $N_iN_{i+1}$ is even, $\Theta_{u,\mu,w,i}(c,c')$ has a theta expansion at real places at $p$;
+\item[(O)] if $p$ is of inert class, $h_p\ne0$, $p\le X_{\flat\flat}$ and $p$ satisfies the conclusion of (P), then for every $t_0\in\operatorname{reps}(p)$ the orbit of $(0,t_0)$ carries the orbit bound $\max(g_0^{(i+1)}(p,t_0),0)$ for the data $(\upsilon_w,\operatorname{sg}_{w,(0,t_0)},\beta_{w,(0,t_0)})$;
+\item[(V)] for every prime $p$ satisfying the conclusion of (P), of signal class or of inert class with $h_p\ne0$, with $p\le X_{\flat\flat}$, every $u$, $i<m$, every $r\in R_p\cap\mathcal K_{BC}(p)$ and all data $(\upsilon',\operatorname{sg}',\beta')$ with $\abs{\upsilon'}=1$, $\operatorname{sg}'=\pm1$ and $\beta'$ satisfying (B1) to (B4): the orbit of $r$ carries the orbit bound $g^{\rm pl}_{i+1}(p,r)+F^{\rm orb}(i+1,p,r)-\operatorname{err}_F(i+1,p,r)$;
+\item[(Ad)] (\emph{orbits add}) for every prime $p$ satisfying the conclusion of (P), every $u$, $i<m$, set $R$ of orbit representatives, triple $(\upsilon,\operatorname{sg},\beta)$ admissible on $R$ and reals $B(r)$ such that for every $r\in R$ the orbit of $r$ carries the orbit bound $B(r)$ for the data $(\upsilon,\operatorname{sg}_r,\beta_r)$: every series with a theta expansion over all orbits at $p$ with data $(R,\upsilon,\operatorname{sg},\beta)$ has jet valuation $\ge\sum_{r\in R}B(r)$ with respect to $\nu_{u,i}$;
+\item[(Ac)] (\emph{orbits add, $n_p=1$}) for every prime $p\ge5$ with $n_p=1$, every $u$, $i<m$ and reals $B(z)$ such that every letter $z$ carries the one-letter bound $B(z)$: every series with a theta expansion at real places at $p$ has jet valuation $\ge\sum_zB(z)$ with respect to $\nu_{u,i}$;
+\item[(L)] (\emph{one-letter bound}) every one-letter series whose one-letter datum $(l,N^{(0)},N^{(1)},\nu,\cdot)$ ($l\ge5$, $N^{(0)}<N^{(1)}$, $\nu$ with at most $N^{(0)}$ rows) is admissible has, for every $a'\ge\max(l,\abs\nu)$, jet valuation $\ge\rho_l\abs\nu-C\,N^{(0)}N^{(1)}(\log_la'+1)$ with respect to $\nu$;
+\item[(Sh)] $X_{\flat\flat}\le a$, $a>1$, and $\abs{\nu_{u,i}(z)}\le a^2$ for all $u$, $i<m$, $z$.
+\end{itemize}
+Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item under (P), (I), (O), (V), (Ad): if $p=p_w$ is of signal class or of inert class with $\operatorname{ord}(h_p)$ even, $p\le X_{\flat\flat}$ and $w$ is level-free for $(u,\mu)$, then for $i<m$ the entries at $(u,\mu,w,i)$ have jet valuation $\ge\sum_{r\in R_p}\beta_I(i+1,p,r)$;
+\item under (P), (Re), (Ac), (L), (Sh): if $p=p_w$ is of inert class with $h_p=0$, $p\le X_{\flat\flat}$ and $w$ is level-free for $(u,\mu)$, then for $i<m$ the entries at $(u,\mu,w,i)$ have jet valuation $\ge\rho_p\sum_z\abs{\nu_{u,i}(z)}-C\,fN_iN_{i+1}(\log_p(a^2)+1)$;
+\item without hypotheses: for every prime $p$ of signal class or of inert class with $\operatorname{ord}(h_p)$ even and every $1\le j\le m$,
+\[
+\sum_{t_0\in\operatorname{reps}(p)}\max\bigl(g_0^{(j)}(p,t_0),0\bigr)+F^I(j,p)-E_I(j,p)\le\sum_{r\in R_p}\beta_I(j,p,r).
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.OrbitPlaces.entI\_of, Formalism.MainNotions.OrbitPlaces.entC\_of, Formalism.MainNotions.OrbitPlaces.sumI, Formalism.MainNotions.OrbitPlaces.EntriesAtInert, Formalism.MainNotions.OrbitPlaces.EntriesAtC, Formalism.MainNotions.OrbitPlaces.OrbitSumBound, Formalism.MainNotions.OrbitPlaces.Ent, Formalism.MainNotions.OrbitPlaces.betaI, Formalism.MainNotions.OrbitPlaces.g0Pl, Formalism.MainNotions.OrbitPlaces.errF, Formalism.MainNotions.OrbitPlaces.topsOrb, Formalism.MainNotions.OrbitPlaces.OrbGe, Formalism.MainNotions.OrbitPlaces.OneGe, Formalism.MainNotions.OrbitPlaces.BeOK, Formalism.MainNotions.OrbitPlaces.OrbOK, Formalism.MainNotions.OrbitPlaces.OrbitParityCond, Formalism.MainNotions.OrbitPlaces.EvenConditionsInert, Formalism.MainNotions.OrbitPlaces.EvenConditionsAtC, Formalism.MainNotions.OrbitPlaces.OrbitBoundWithoutOperator, Formalism.MainNotions.OrbitPlaces.OrbitValuationBound, Formalism.MainNotions.OrbitPlaces.OrbitsAddLowerBound, Formalism.MainNotions.OrbitPlaces.OrbitsAddAtConjugate, Formalism.MainNotions.OrbitPlaces.OrbitLetterBoundsAll, Formalism.MainNotions.OrbitPlaces.Shape, Formalism.MainNotions.OrbitPlaces.nP\_eq\_one, Formalism.MainNotions.OrbitPlaces.card\_Pl, Formalism.MainNotions.OrbitPlaces.sum\_g0Pl, Formalism.MainNotions.OrbitPlaces.card\_BC, Formalism.MainNotions.OrbitPlaces.tops\_BC, Formalism.MainNotions.OrbitPlaces.nEven, Formalism.MainNotions.G.class\_zero\_trichotomy}\par}
+\begin{proof}
+(i) Let $p=p_w$ be as stated; by (P), $p\ge5$, $n_p$ is even and $n_p\ge2$. By \cref{res:P7.S6.R02.L2}~(b), $R_p$ is a set of orbit representatives, so (I) gives that $(\upsilon_w,\operatorname{sg}_w,\beta_w)$ is admissible on $R_p$ and, $N_iN_{i+1}$ being even, that each $\Theta_{u,\mu,w,i}(c,c')$ has a theta expansion over all orbits with data $(R_p,\upsilon_w,\operatorname{sg}_w,\beta_w)$. By (Ad) with $B(r)=\beta_I(i+1,p,r)$ it suffices to show that the orbit of each $r\in R_p$ carries the orbit bound $\beta_I(i+1,p,r)$ for the data $(\upsilon_w,\operatorname{sg}_{w,r},\beta_{w,r})$. If $r\in\mathcal K_A(p)$, then $p$ is not of signal class, so it is of inert class with $\operatorname{ord}(h_p)$ even, hence $h_p\ne0$; $r=(0,t_0)$ with $t_0\in\operatorname{reps}(p)$, and $\beta_I(i+1,p,r)=\max(g_0^{(i+1)}(p,t_0),0)$; this is (O). If $r\notin\mathcal K_A(p)$, then $r\in\mathcal K_{BC}(p)$ (\cref{res:P7.S6.R02.L2}~(d)), the data are admissible, and (V) gives exactly the bound $\beta_I(i+1,p,r)$.
+
+(ii) By (P), $p\ge5$; since $h_p=0$ and $p$ is not of signal class, $n_p=\operatorname{ord}(0)=1$. For a letter $z$ put $B(z)=\rho_p\abs{\nu_{u,i}(z)}-C\,N_iN_{i+1}(\log_p(a^2)+1)$. Every letter carries the one-letter bound $B(z)$: apply (L) to the one-letter datum $(p,N_i,N_{i+1},\nu_{u,i}(z),\cdot)$ (here $N_i<N_{i+1}$ and $\nu_{u,i}(z)$ has at most $N_i$ rows) with $a'=a^2$, which is allowed because $p\le X_{\flat\flat}\le a<a^2$ and $\abs{\nu_{u,i}(z)}\le a^2$ by (Sh). Since $N_iN_{i+1}$ is even, (Re) and (Ac) give jet valuation $\ge\sum_zB(z)=\rho_p\sum_z\abs{\nu_{u,i}(z)}-C\,fN_iN_{i+1}(\log_p(a^2)+1)$, because $\abs{\{0,1\}\times A}=2n=f$.
+
+(iii) Let $R=R_p$. The prime $p$ is not of inert class with $h_p=0$ (for inert class, $\operatorname{ord}(h_p)$ is even, so $h_p\ne0$), nor of type Cs; hence $F^I(j,p)=\frac1{n_p}\sum_zF^{\rm orb}(j,p,z)$ and $E_X(j,p)=0$. Put $\Sigma_A=\sum_{r\in R\cap\mathcal K_A}F^{\rm orb}(j,p,r)$. By \cref{res:P7.S6.R02.L2},
+\[
+F^I(j,p)=\sum_{r\in R}F^{\rm orb}(j,p,r),\qquad\frac1{n_p}\sum_{z\in\mathcal K_A}F^{\rm orb}(j,p,z)=\Sigma_A.
+\]
+Summing the five terms of $\operatorname{err}_F$ over $r\in R\smallsetminus\mathcal K_A$ with the first consequence of \cref{res:P7.S6.R02.L2} (for $g$ the indicator of the top elements, for $g=w_j$ and for $g=1$), and comparing with the definition of $E_I$ in \cref{res:P3.S4.R06}~(E2), gives
+\[
+\sum_{r\in R\smallsetminus\mathcal K_A}\operatorname{err}_F(j,p,r)=E_I(j,p)-\max(0,\Sigma_A).
+\]
+Next, since $g^{\rm pl}_j$ vanishes at first coordinate $1$ and $t_0\mapsto(\sigma,t_0)$ is injective,
+\[
+\sum_{r\in R}g^{\rm pl}_j(p,r)=\sum_{t_0\in\operatorname{reps}(p)}\max\bigl(g_0^{(j)}(p,t_0),0\bigr).
+\]
+Therefore
+\begin{multline*}
+\sum_{r\in R}\beta_I(j,p,r)=\sum_{t_0}\max(g_0^{(j)},0)+\sum_{r\in R\smallsetminus\mathcal K_A}F^{\rm orb}(j,p,r)\\-E_I(j,p)+\max(0,\Sigma_A),
+\end{multline*}
+and the left side of (iii) equals $\sum_{t_0}\max(g_0^{(j)},0)+\Sigma_A+\sum_{r\in R\smallsetminus\mathcal K_A}F^{\rm orb}(j,p,r)-E_I(j,p)$. The difference is $\Sigma_A-\max(0,\Sigma_A)\le0$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[One lift at the places away from the level primes]\label{res:P7.S6.R02.L4}\Origin{F}
+In the setting of \cref{res:P7.S6.R02.L3}, let $\mathrm{sp}\in\R$, put $c_0=1-\mathrm{sp}$, $c_i=1$ ($i\ge1$), and for a prime $p$ and $1\le j\le m$
+\[
+g_S(p,j)=\begin{cases}0&\text{if $p$ is of type Cs},\\ \sum_{t_0\in\operatorname{reps}(p)}\max\bigl(g_0^{(j)}(p,t_0),0\bigr)&\text{otherwise};\end{cases}
+\]
+$F(j,w)$ and $E(u,j,w)$ are the ledgers of $\mathsf L$ (\cref{res:P3.S4.R03}). For a prime $p$ of type Cs put
+\[
+\operatorname{low}_{\rm Cs}(j,p)=\frac1{n_p}\sum_{z\in\mathcal K_{BC}}F^{\rm orb}(j,p,z)-\Bigl(\frac{k-1}{p^3}+\frac8p\Bigr)\sum_{z\in\mathcal K_{BC}}w_j(z)-3fN_m^2\log_pa,
+\]
+and let $(\mathcal P_p)_{p\ \text{of type Cs}}$ be a family of properties of power series in the variables $Z_{z,\alpha,\alpha'}$. Assume (P), (I), (Re), (O), (V), (Ad), (Ac), (L), (Sh) and:
+\begin{itemize}[leftmargin=3.2em]
+\item[(LL)] the pair (diagrams, series) of $\mathsf E$ satisfies the lift law with shift $\mathrm{sp}$ (\cref{res:P7.S6.R01}~(d));
+\item[(FE)] the ledger $F$ is explicit (\cref{res:P3.S4.R06}~(F)), the ledger $E$ is explicit for some error datum, $\mathsf G$ and $c_X$ (\cref{res:P3.S4.R06}~(E2)), and $c_6\ge12$, $c_{\rm dig}\ge3$, $c_g\ge10$ (these are parts of \cref{res:P3.S4.R08a}~(A7), (A8));
+\item[(Gd)] $g_0\ne d$ and $g_1\ne d$;
+\item[(Cs)] if $p_w$ is of type Cs, $w$ is level-free for $(u,\mu)$, $i<m$ and $N_iN_{i+1}$ is even, every $\Theta_{u,\mu,w,i}(c,c')$ has property $\mathcal P_{p_w}$;
+\item[(Dd)] if $p_w=d$ and $w$ is level-free for $(u,\mu)$, then for $i<m$ the entries at $(u,\mu,w,i)$ have jet valuation $\ge-\frac12\sum_{t\in A}\mathrm{ct}_D(u,i+1,t)$;
+\item[(VS)] for every prime $p\ge5$ of inert class with $h_p=0$ and $p\le X_{\flat\flat}$, every $u$ and $i<m$: $F^I(i+1,p)-E_C(i+1,p)\le\rho_p\sum_z\abs{\nu_{u,i}(z)}-C\,fN_iN_{i+1}(\log_p(a^2)+1)$;
+\item[(SG)] for every prime $p\ge5$ of type Cs with $p\le X_{\flat\flat}$, every $u$ and $i<m$: every series with property $\mathcal P_p$ has jet valuation $\ge\operatorname{low}_{\rm Cs}(i+1,p)$ with respect to $\nu_{u,i}$, and, if $c_6\ge12$, $c_{\rm dig}\ge3$ and $c_g\ge10$, then $F^I(i+1,p)-E_I(i+1,p)\le\operatorname{low}_{\rm Cs}(i+1,p)$.
+\end{itemize}
+Let $u$ be a word, $w$ a place with $p=p_w\ne\Tu u$, $\mu$ a used label with $p\notin\mathsf Q(\mu)$, $0\le i<m$ and $j=i+1$. Then $K^{u,\mu}_i$ has lift bound at $w$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $g_S(p,j)+F(j,w)-E(u,j,w)+[i=0]\,\mathrm{sp}\,v_p(D_\Gamma(u))$, if $p$ is of signal class or of inert class with $h_p\ne0$, $p\nmid Q_Sqdg_0g_1$ and $p\le X_{\flat\flat}$;
+\item $F(j,w)-E_C(j,p)-v_p(D_\Gamma(u))+[i=0]\,\mathrm{sp}\,v_p(D_\Gamma(u))$, if $p$ is of inert class with $h_p=0$, $p\nmid Q_Sqdg_0g_1$ and $p\le X_{\flat\flat}$;
+\item $F(j,w)-E_D(j)-v_p(D_\Gamma(u))+[i=0]\,\mathrm{sp}\,v_p(D_\Gamma(u))$, if $p=d$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.OrbitPlaces.liftI\_of, Formalism.MainNotions.OrbitPlaces.liftC\_of, Formalism.MainNotions.OrbitPlaces.liftD\_of, Formalism.MainNotions.OrbitPlaces.OneLiftInertBound, Formalism.MainNotions.OrbitPlaces.OneLiftAtC, Formalism.MainNotions.OrbitPlaces.OneLiftAtDiscriminant, Formalism.MainNotions.OrbitPlaces.ScaledGeneratorsInSup, Formalism.MainNotions.OrbitPlaces.lowCs, Formalism.MainNotions.OrbitPlaces.EntriesAtDiscriminant, Formalism.MainNotions.OrbitPlaces.ValuationSumBound, Formalism.MainNotions.OrbitPlaces.TypePrimeNotDiscriminant, Formalism.MainNotions.OrbitPlaces.EvenConditionsAllReal, Formalism.MainNotions.OrbitPlaces.KGe.mono, Formalism.MainNotions.OrbitPlaces.VGe.mono, Formalism.MainNotions.OrbitPlaces.not\_g\_of\_not\_exc, Formalism.MainNotions.OrbitPlaces.succ\_mem\_lifts, Formalism.MainNotions.WeilJacquetShalikaLaw.g0S, Formalism.MainNotions.WeilJacquetShalikaLaw.ES, Formalism.MainNotions.WeilJacquetShalikaLaw.vDG, Formalism.MainNotions.WeilJacquetShalikaLaw.Exc, Formalism.BasicNotions.Eval, Formalism.BasicNotions.ErrDefs, Formalism.BasicNotions.SizeData\textsubscript{2}.FDef, Formalism.BasicNotions.cls\_ramD}\par}
+\begin{proof}
+Write $v=v_p(D_\Gamma(u))$. A lift bound $s$ implies every lift bound $s'\le s$, since $w^s\Lambda_{(w)}\subseteq w^{s'}\Lambda_{(w)}$. Since $-v+[i=0]\,\mathrm{sp}\,v=-c_iv$ (for $i\ge1$ both sides are $-v$, for $i=0$ both are $-(1-\mathrm{sp})v$), each of the three targets has the form $T_0-c_iv$, with $T_0$ computed in each case below. In each case $w$ will be level-free for $(u,\mu)$; the lift law (LL) turns a jet valuation $\ge B$ of the entries at $(u,\mu,w,i)$ into the lift bound $B-c_iv$, and it therefore suffices to show that the entries have jet valuation $\ge T_0$.
+
+(i) Since $p\nmid Q_Sqdg_0g_1$, $p\notin\{g_0,g_1\}$; so $w$ is level-free. Also $p\ne d$ (as $p\nmid d$), and the class of $p$, inert or signal, is not the class ramified at $d$. By (FE) and \cref{res:P3.S4.R06}~(F), $F(j,w)=F^I(j,p)$; and by (FE) and \cref{res:P3.S4.R06}~(E2), since $p\ne\Tu u$, $p\notin\{g_0,g_1,d\}$, $p\le X_{\flat\flat}$ and $p$ is not of inert class with $h_p=0$, $E(u,j,w)=v+E_I(j,p)$. So the target is $g_S(p,j)+F^I(j,p)-E_I(j,p)-v+[i=0]\,\mathrm{sp}\,v$ and $T_0=g_S(p,j)+F^I(j,p)-E_I(j,p)$. \emph{Type Cs:} $g_S(p,j)=0$; by (P), $p\ge5$; $N_iN_{i+1}$ is even; by (Cs) and the first half of (SG) the entries have jet valuation $\ge\operatorname{low}_{\rm Cs}(j,p)$, and $\operatorname{low}_{\rm Cs}(j,p)\ge F^I(j,p)-E_I(j,p)=T_0$ by the second half of (SG), applicable by (FE). \emph{Not of type Cs:} if $p$ is of inert class, then $h_p\ne0$, and $\operatorname{ord}(h_p)$ is even since otherwise $p$ would be of type Cs (\cref{res:P3.S4.R07a}~(a)); so \cref{res:P7.S6.R02.L3}~(i) gives jet valuation $\ge\sum_{r\in R_p}\beta_I(j,p,r)$, which is $\ge T_0$ by \cref{res:P7.S6.R02.L3}~(iii).
+
+(ii) As in (i), $w$ is level-free and $F(j,w)=F^I(j,p)$; the target is $F^I(j,p)-E_C(j,p)-v+[i=0]\,\mathrm{sp}\,v$, so $T_0=F^I(j,p)-E_C(j,p)$. By (P), $p\ge5$. \Cref{res:P7.S6.R02.L3}~(ii) gives jet valuation $\ge\rho_p\sum_z\abs{\nu_{u,i}(z)}-C\,fN_iN_{i+1}(\log_p(a^2)+1)$, which is $\ge T_0$ by (VS).
+
+(iii) By (Gd), $p=d\notin\{g_0,g_1\}$, so $w$ is level-free; the class of $p$ is the class ramified at $d$, so $F(j,w)=F^D(j)$ by (FE), and $T_0=F^D(j)-E_D(j)=-\frac12\max_{u'}\sum_t\mathrm{ct}_D(u',j,t)\le-\frac12\sum_t\mathrm{ct}_D(u,j,t)$ (definition of $E_D$ in \cref{res:P3.S4.R06}~(E2)). Conclude by (Dd).
+\end{proof}
+
+%=====================================================================
+\begin{theorem}[Lift and column valuations without operator]\label{res:P7.S6.R02}\Origin{F}
+In the setting of \cref{res:P7.S6.R02.L3} and \cref{res:P7.S6.R02.L4}, assume all the hypotheses of \cref{res:P7.S6.R02.L4} and the jet integrality
+\begin{itemize}[leftmargin=3.2em]
+\item[(Jt)] if $w$ is level-free for $(u,\mu)$, $p_w\ne d$, $i<m$ and $N_iN_{i+1}$ is even, then the entries at $(u,\mu,w,i)$ have jet valuation $\ge0$.
+\end{itemize}
+Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item (\emph{composition}) lift bounds $s_{i+1}$ for all steps $i<m$ give column valuation $\ge\sum_{j=1}^ms_j$ on $S_w(0)$, as in \cref{res:P7.S6.R02.L1};
+\item (\emph{entries}) the entry bounds (i), (ii) and the orbit sum bound (iii) of \cref{res:P7.S6.R02.L3} hold;
+\item (\emph{one lift}) the lift bounds (i), (ii), (iii) of \cref{res:P7.S6.R02.L4} hold;
+\item (\emph{columns on the ramified lattice}) let $u$ be a word, $w$ a place with $p=p_w\ne\Tu u$, $\mu$ a used label with $p\notin\mathsf Q(\mu)$, and $x\in S^{\rm ram}_w(u)$. Then $x$ has column valuation at $(w,\mu)$:
+\begin{itemize}[leftmargin=2.2em]
+\item[(d1)] if $p$ is of signal class or of inert class with $h_p\ne0$, $p\nmid Q_Sqdg_0g_1$ and $p\le X_{\flat\flat}$,
+\[
+\ge\sum_{j=1}^mg_S(p,j)+\sum_{j=1}^m\bigl(F(j,w)-E(u,j,w)\bigr)+\mathrm{sp}\,v_p(D_\Gamma(u));
+\]
+\item[(d2)] if $p$ is of inert class with $h_p=0$, $p\nmid Q_Sqdg_0g_1$ and $p\le X_{\flat\flat}$,
+\[
+\ge\sum_{j=1}^m\bigl(F(j,w)-E_C(j,p)-v_p(D_\Gamma(u))\bigr)+\mathrm{sp}\,v_p(D_\Gamma(u));
+\]
+\item[(d3)] if $p=d$,
+\[
+\ge\sum_{j=1}^m\bigl(F(j,w)-E_D(j)-v_p(D_\Gamma(u))\bigr)+\mathrm{sp}\,v_p(D_\Gamma(u));
+\]
+\end{itemize}
+\item (\emph{lift integrality}) let $u$ be a word and $w$ a place with $p=p_w\notin\{d,g_0,g_1,\Tu u\}$, and $0\le i<m$. Then $K^{u,\mu_0}_i=K_i$ has lift bound $-c_i\,v_p(D_\Gamma(u))$ at $w$, and so has $K^{u,\mu}_i$ for every used $\mu\ne\mu_0$ with $p\notin\mathsf Q(\mu)$.
+\end{enumerate}
+\end{theorem}
+{\raggedright\Lean{Formalism.MainNotions.OrbitPlaces.lift\_bounds\_of\_essential, Formalism.MainNotions.OrbitPlaces.lift\_bounds\_of\_kernelForm, Formalism.MainNotions.OrbitPlaces.admitted, Formalism.MainNotions.OrbitPlaces.AdmK, Formalism.MainNotions.OrbitPlaces.Core, Formalism.MainNotions.OrbitPlaces.Conclusion\textsubscript{2}, Formalism.MainNotions.OrbitPlaces.noOp\_of, Formalism.MainNotions.OrbitPlaces.c\_of, Formalism.MainNotions.OrbitPlaces.atD\_of, Formalism.MainNotions.OrbitPlaces.int\_of, Formalism.MainNotions.OrbitPlaces.NoOperatorOrbitBound, Formalism.MainNotions.OrbitPlaces.JetConsequence, Formalism.MainNotions.OrbitPlaces.ValuationAtDiscriminant, Formalism.MainNotions.OrbitPlaces.LiftIntegrality, Formalism.MainNotions.OrbitPlaces.JetIntegralityBis, Formalism.MainNotions.OrbitPlaces.sum\_ite\_one, Formalism.MainNotions.OrbitPlaces.sum\_shape, Formalism.MainNotions.OrbitPlaces.one\_mem\_lifts, Formalism.MainNotions.WeilJacquetShalikaLaw.lowS, Formalism.BasicNotions.LT.Sram, Formalism.MainNotions.J.four\_orbit\_conditions\_of\_proof}\par}
+\begin{proof}
+(a) is \cref{res:P7.S6.R02.L1}, (b) is \cref{res:P7.S6.R02.L3}, (c) is \cref{res:P7.S6.R02.L4}.
+
+(d) In case (d1) put $s_j=g_S(p,j)+F(j,w)-E(u,j,w)+[j=1]\,\mathrm{sp}\,v_p(D_\Gamma(u))$ for $1\le j\le m$. By \cref{res:P7.S6.R02.L4}~(i) at step $i=j-1$ (note $[i=0]=[j=1]$), $K^{u,\mu}_{j-1}$ has lift bound $s_j$ at $w$. Since $S^{\rm ram}_w(u)\subseteq S_w(0)$, \cref{res:P7.S6.R02.L1} gives column valuation $\ge\sum_js_j$, and $\sum_{j=1}^ms_j$ is the asserted bound because $1\in\{1,\dots,m\}$. Cases (d2) and (d3) are identical, with \cref{res:P7.S6.R02.L4}~(ii) and (iii) and $s_j=F(j,w)-E_C(j,p)-v_p(D_\Gamma(u))+[j=1]\mathrm{sp}\,v_p(D_\Gamma(u))$, resp.\ $s_j=F(j,w)-E_D(j)-v_p(D_\Gamma(u))+[j=1]\mathrm{sp}\,v_p(D_\Gamma(u))$.
+
+(e) The place $w$ is level-free for $(u,\mu_0)$, since $\mathsf Q(\mu_0)=\emptyset$, and for $(u,\mu)$ when $p\notin\mathsf Q(\mu)$. Every $N_i$ is even, so $N_iN_{i+1}$ is even, and (Jt) gives jet valuation $\ge0$ for the entries at $(u,\mu_0,w,i)$ and $(u,\mu,w,i)$. The lift law (LL) with $B=0$ gives the lift bounds $-c_iv_p(D_\Gamma(u))$, for $K_i$ of the base structure when $\mu=\mu_0$ and for $K^{u,\mu}_i$ of $\mathsf T$ when $\mu\ne\mu_0$.
+\end{proof}
+
+\begin{remark}[Lean packaging]\label{res:P7.S6.R02.rem}
+In the formalization the theorem reads: the admissibility package (lift law and ten clauses, among them (P), (Gd), (I), (Re) with (Cs), (L) together with multi-letter letter bounds, (O), (Jt), a shape condition of which (Sh) is a part, a condition on the size of the ledger constants, and a shape condition at $d$) and the core package (eight clauses: (Ad), (Ac), two restriction statements, (V), (Dd), (VS), (SG)) imply an eighteen-clause conclusion, consisting of (a), the five clauses (Ad), (Ac), the two restriction statements and (V) repeated, \cref{res:P7.S6.R02.L3}~(i), (ii), (Dd) repeated, \cref{res:P7.S6.R02.L3}~(iii), (VS) repeated, \cref{res:P7.S6.R02.L4}~(i) to (iii), (d) and (e). The clauses that are repeated, the restriction statements, the multi-letter letter bounds, the shape condition at $d$, the ledger-constant condition and the remaining shape clauses are not used in the proofs above. In the formalization the properties $\mathcal P_p$ are the theta product forms at $p$ of Part~VII; the proof uses no property of them. The explicitness of $F$ and of $E$, the $D_\Gamma$-clause and the largeness of $c_X$ enter the Lean statement as premises of each lift and column clause (through the records of \cref{res:P3.S4.R08a}~(A7), (A8)), and there the bounds are written with the explicit value of $E$ given by \cref{res:P3.S4.R06}~(E2), which is the ledger $E$ of $\mathsf L$ under (FE). Of these premises only the parts listed in (FE) are used; the $D_\Gamma$-clause enters only through the lift law, that is, through hypothesis (D$_\Gamma$) of \cref{res:P7.S6.R01}. At the user (\cref{res:P7.S7.R41c}) the core package is supplied by \cref{res:P7.S4.R11}, the admissibility package by Part~VII, and $\mathrm{sp}=1$.
+\end{remark}

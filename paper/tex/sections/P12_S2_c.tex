@@ -1,0 +1,599 @@
+% P12_S2_c.tex -- Part XII, Section 2, chunk c: unit P12.S2.R14 (and helper lemmas L1-L10).
+% Body only.
+\emergencystretch=2em
+
+We now prove the Borel-type rank bound (\cref{res:P12.S2.R14}) for odd-degree homology classes of $\GL_n(\cO_L)$ over a totally complex number field $L$. To keep the exposition self-contained and free of forward references, we establish ten helper lemmas (\cref{res:P12.S2.R14.L1}--\cref{res:P12.S2.R14.L10}) implementing, in logical order: the real bar homology toolkit, cocycle separation and homological stabilisation; vanishing on affine stabiliser extensions; iterated Hecke decay on homology; the $\Gamma$-invariant height function and smooth partition of unity; Siegel reduction and integrability of height moments; Stokes's theorem, Whittaker de Rham cochains and centraliser averaging; Weyl invariant theory and odd-degree parity cancellation; Haar mean subtraction and local $L^2$ evaluation bounds; the three-subspace Hilbert spectral gap and Hecke $L^2$ contraction; and surjectivity of invariant forms onto homology at large matrix rank.
+
+\paragraph{Standing notation for bar chains and real group homology.}
+Recall from \cref{res:P12.S2.R04} the bar chain complex $\mathrm{Ch}_m(A,G) = \bigoplus_{g \in G^m} A[g]$ ($m \in \N$) of a group $G$ over a commutative ring $A$, where $\mathrm{Ch}_0(A,G) = A[\,()\,]$ is spanned by the empty tuple, and the boundary $\partial_m \colon \mathrm{Ch}_{m+1}(A,G) \to \mathrm{Ch}_m(A,G)$ is defined on basis tuples $g = (g_0,\dots,g_m) \in G^{m+1}$ by $\partial_0[g_0] = () - () = 0$ and, for $m \ge 0$,
+\begin{multline*}
+\partial_m[g_0,\dots,g_m]
+= [g_1,\dots,g_m] \\
++ \sum_{j=0}^{m-1} (-1)^{j+1}[g_0,\dots,g_{j-1}, g_j g_{j+1}, g_{j+2},\dots,g_m]
++ (-1)^{m+1}[g_0,\dots,g_{m-1}].
+\end{multline*}
+We write $\mathrm{Cyc}_m(A,G) = \ker \partial_{m-1}$ ($m \ge 1$) for the module of cycles and $\mathrm{Bd}_m(A,G) = \operatorname{im} \partial_m$ for the module of boundaries, and denote the $m$-th homology group with integral coefficients by
+\[
+H_m(G;\Z) = \mathrm{Cyc}_m(\Z,G)/\mathrm{Bd}_m(\Z,G).
+\]
+A group homomorphism $f \colon G \to H$ induces pushforward maps on chains, $f_* \colon \mathrm{Ch}_m(A,G) \allowbreak \to \mathrm{Ch}_m(A,H)$, and on homology, $f_* \colon H_m(G;\Z) \allowbreak \to H_m(H;\Z)$. When $A = \R$, we abbreviate $\mathrm{Ch}_m(G) = \mathrm{Ch}_m(\R,G)$, $\mathrm{Cyc}_m(G) = \mathrm{Cyc}_m(\R,G)$ and $\mathrm{Bd}_m(G) = \mathrm{Bd}_m(\R,G)$. A chain $z \in \mathrm{Ch}_m(G)$ is called \emph{primitive} if $\Delta_* z - (\mathrm{inl})_* z - (\mathrm{inr})_* z \in \mathrm{Bd}_m(G \times G)$, where $\Delta(g) = (g,g)$, $\mathrm{inl}(g) = (g,1)$ and $\mathrm{inr}(g) = (1,g)$.
+
+Given a group $H$ acting on a set $Y$, a homomorphism $\rho \colon G \to H$, a base point $y \in Y$ and an $(m+1)$-cochain $F \colon Y^{m+1} \to \R$, the coboundary $dF \colon Y^{m+2} \to \R$ and evaluation pairing $\operatorname{ev}_\rho(F,y,z)$ (for $z = \sum_g r_g [g] \in \mathrm{Ch}_m(G)$) are defined by
+\begin{align*}
+(dF)(y_0,\dots,y_{m+1}) &= \sum_{i=0}^{m+1} (-1)^i F(y_0,\dots,\widehat{y_i},\dots,y_{m+1}),\\
+\operatorname{ev}_\rho(F,y,z) &= \sum_{g \in G^m} r_g F\bigl(\rho(p_0(g))\cdot y, \dots, \rho(p_m(g))\cdot y\bigr),
+\end{align*}
+where $p_i(g) = g_0 g_1 \cdots g_{i-1}$ denotes the $i$-th partial product ($0 \le i \le m$, with $p_0(g) = 1$). The cochain $F$ is \emph{$\rho$-invariant} if $F(\rho(\gamma)\cdot y_0,\dots,\rho(\gamma)\cdot y_m) = F(y_0,\dots,y_m)$ for all $\gamma \in G$ and $y_0,\dots,y_m \in Y$. For any commutative ring $R$ and integers $d, n, N$ with $n \le N$, let $\iota_{n,N} \colon \GL_n(R) \to \GL_N(R)$ denote the upper-left block stabilisation $A \mapsto \mathrm{diag}(A, I_{N-n})$ and $\psi_d \colon \GL_n(R) \to \GL_{dn}(R)$ the Kronecker block map $A \mapsto I_d \otimes A$.
+
+%=====================================================================
+\begin{lemma}[Real bar homology, cocycle separation and homological stabilisation]\label{res:P12.S2.R14.L1}\Origin{F}
+Let $m \in \N$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item (\emph{Chain properties and evaluation invariance.}) For all groups $G, H, K$ and homomorphisms $f \colon G \to H$, $g \colon H \to K$, one has $\partial^2 = 0$, $\partial f_* = f_* \partial$, $(g \circ f)_* = g_* \circ f_*$ (on $\mathrm{Ch}_j$ for all $j \in \N$), and $(c_\gamma)_* z - z \in \mathrm{Bd}_{m+1}(G)$ for every $\gamma \in G$ and $z \in \mathrm{Cyc}_{m+1}(G)$, where $c_\gamma(x) = \gamma x \gamma^{-1}$. Moreover, if $H$ acts on $Y$, $\rho \colon G \to H$ is a homomorphism and $F \colon Y^{m+2} \to \R$ is $\rho$-invariant with $dF = 0$, then $\operatorname{ev}_\rho(F,y,z) = 0$ for all $y \in Y$ and $z \in \mathrm{Bd}_{m+1}(G)$, and $\operatorname{ev}_\rho(F,y,z) = \operatorname{ev}_\rho(F,y',z)$ for all $y, y' \in Y$ and $z \in \mathrm{Cyc}_{m+1}(G)$.
+\item (\emph{Cocycle separation.}) If $z \in \mathrm{Cyc}_{m+1}(G)$ and $z \notin \mathrm{Bd}_{m+1}(G)$, then there exists a $G$-invariant cocycle $c \colon G^{m+2} \to \R$ (with $G$ acting on itself by left multiplication and satisfying $d c = 0$) such that $\operatorname{ev}_{\mathrm{id}}(c, 1, z) \ne 0$.
+\item (\emph{Real homology bridge.}) There exists a family of surjective $\R$-linear maps $\theta_G \colon \mathrm{Cyc}_{m+1}(G) \to \R \otimes_\Z H_{m+1}(G;\Z)$, indexed by groups $G$, such that $\ker \theta_G = \mathrm{Bd}_{m+1}(G)$ and for every homomorphism $f \colon G \to H$ the diagram commutes: $\theta_H \circ f_* = (\mathrm{id}_\R \otimes f_*) \circ \theta_G$.
+\item (\emph{Homological stabilisation and finite dimensionality.}) Let $L$ be a number field with ring of integers $\cO_L$, and let $n, N \in \N$ satisfy $2(m+1)+4 \le n \le N$. Then for any cycle $z \in \mathrm{Cyc}_{m+1}(\GL_n(\cO_L))$ one has $(\iota_{n,N})_* z \in \mathrm{Bd}_{m+1}(\GL_N(\cO_L))$ if and only if $z \in \mathrm{Bd}_{m+1}(\GL_n(\cO_L))$, and for every $z' \in \mathrm{Cyc}_{m+1}(\GL_N(\cO_L))$ there exists $z \in \mathrm{Cyc}_{m+1}(\GL_n(\cO_L))$ with $(\iota_{n,N})_* z - z' \in \mathrm{Bd}_{m+1}(\GL_N(\cO_L))$. Furthermore, if $L$ is totally complex, then for every $N \in \N$ the quotient $\mathrm{Cyc}_{m+1}(\GL_N(\cO_L))/\mathrm{Bd}_{m+1}(\GL_N(\cO_L))$ is finite-dimensional over $\R$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{PositivityTheory.KB.sChain, PositivityTheory.KB.sEv, PositivityTheory.KB.sSep', PositivityTheory.KB.sBridge, PositivityTheory.KB.sStab, PositivityTheory.KB.sFin}}
+
+\begin{proof}
+\emph{(a).} The identities $\partial^2 = 0$, $\partial f_* = f_* \partial$, $(g \circ f)_* = g_* \circ f_*$ and conjugation triviality $(c_\gamma)_* z - z = \partial(P_\gamma z)$ on cycles follow directly from the bar differential and the prism homotopy operator of \cref{res:P12.S2.R04} (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}sChain\_\allowbreak{}of}).
+
+Now suppose $F \colon Y^{m+2} \to \R$ is $\rho$-invariant with $dF = 0$. On any basis chain $[g] \in \mathrm{Ch}_{m+2}(G)$ ($g = (g_0,\dots,g_{m+1})$), note that $p_0(g) = 1$ and $p_i(g) = g_0\,p_{i-1}(g_1,\dots,g_{m+1})$ for $1 \le i \le m+2$. Using $\rho$-invariance of $F$ with $\gamma = g_0$ on the $i=0$ face of $dF$ at $(\rho(p_0(g))\cdot y,\dots,\rho(p_{m+2}(g))\cdot y)$, namely
+\begin{multline*}
+F\bigl(\rho(p_1(g))\cdot y, \dots, \rho(p_{m+2}(g))\cdot y\bigr) \\
+= F\bigl(\rho(p_0(g_1,\dots,g_{m+1}))\cdot y, \dots, \rho(p_{m+1}(g_1,\dots,g_{m+1}))\cdot y\bigr),
+\end{multline*}
+observing that deleting coordinate $j$ ($1 \le j \le m+1$) from $(p_0(g),\dots,p_{m+2}(g))$ contracts $(g_{j-1}, g_j)$ in $[g]$, and deleting coordinate $j = m+2$ matches dropping $g_{m+1}$ in $\partial_{m+1}[g]$, we obtain by linearity
+\[
+\operatorname{ev}_\rho(F,y,\partial_{m+1} w) = \operatorname{ev}_\rho(dF,y,w) = 0
+\qquad \text{for all } w \in \mathrm{Ch}_{m+2}(G).
+\]
+For base-point independence on a cycle $z \in \mathrm{Cyc}_{m+1}(G)$ and $y,y' \in Y$, define the prism cochain $H \colon (Y \times Y)^{m+1} \to \R$ by
+\[
+H(u_0,\dots,u_m) = \sum_{i=0}^{m} (-1)^i F\bigl(u_0^{(1)},\dots,u_i^{(1)}, u_i^{(2)},\dots,u_m^{(2)}\bigr),
+\]
+where $u_j = (u_j^{(1)}, u_j^{(2)}) \in Y \times Y$ (each summand supplies $i + 1$ entries from $u^{(1)}$ and $m + 1 - i$ entries from $u^{(2)}$, matching the $m+2$ arguments of $F$). Putting $M_i = (u_0^{(1)},\dots,u_{i-1}^{(1)}, u_i^{(2)},\dots,u_{m+1}^{(2)})$ for $0 \le i \le m+2$ and substituting $dF = 0$ on $(u_0^{(1)},\dots,u_i^{(1)}, u_i^{(2)},\dots,u_{m+1}^{(2)})$ expresses each step $F(M_i) - F(M_{i+1})$ as the matching faces of $dH$; telescoping over $0 \le i \le m+1$ yields
+\[
+(dH)(u_0,\dots,u_{m+1}) = F\bigl(u_0^{(2)},\dots,u_{m+1}^{(2)}\bigr) - F\bigl(u_0^{(1)},\dots,u_{m+1}^{(1)}\bigr),
+\]
+and $H$ is invariant under the diagonal action $\rho \times \rho$ of $G$ on $Y \times Y$. Evaluating on $z$ at base point $(y',y)$ gives
+\[
+\operatorname{ev}_\rho(F,y,z) - \operatorname{ev}_\rho(F,y',z)
+= \operatorname{ev}_{\rho \times \rho}(dH,(y',y),z)
+= \operatorname{ev}_{\rho \times \rho}(H,(y',y),\partial_m z) = 0
+\]
+(formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}sEv\_\allowbreak{}of}).
+
+\emph{(b).} Since $\mathrm{Bd}_{m+1}(G)$ is an $\R$-subspace of $\mathrm{Ch}_{m+1}(G)$ not containing $z$, dual linear extension yields an $\R$-linear functional $\varphi \colon \mathrm{Ch}_{m+1}(G) \to \R$ with $\varphi|_{\mathrm{Bd}_{m+1}(G)} = 0$ and $\varphi(z) \ne 0$. Define $c \colon G^{m+2} \to \R$ by
+\[
+c(y_0,\dots,y_{m+1}) = \varphi\bigl(\bigl[y_0^{-1}y_1,\, y_1^{-1}y_2,\, \dots,\, y_m^{-1}y_{m+1}\bigr]\bigr).
+\]
+Left $G$-invariance is immediate because $(g y_i)^{-1}(g y_{i+1}) = y_i^{-1} y_{i+1}$. On any $(y_0,\dots,y_{m+2}) \in G^{m+3}$, matching the $i$-th omitted coordinate in $dc$ with the contraction $(y_{i-1}^{-1} y_i)(y_i^{-1} y_{i+1}) = y_{i-1}^{-1} y_{i+1}$ (and dropping the end ratios for $i = 0$ and $i = m+2$) gives
+\[
+(dc)(y_0,\dots,y_{m+2})
+= \varphi\bigl(\partial_{m+1}\bigl[y_0^{-1}y_1,\dots,y_{m+1}^{-1}y_{m+2}\bigr]\bigr) = 0.
+\]
+Finally, since $p_i(g)^{-1} p_{i+1}(g) = g_i$ for every $g \in G^{m+1}$, we have $\operatorname{ev}_{\mathrm{id}}(c,1,z) = \varphi(z) \ne 0$ (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}sSep}).
+
+\emph{(c).} Let $\mathrm{Ch}_{j}(\Z, G) = \bigoplus_{g\in G^j} \Z[g]$. Because $\R$ is flat over $\Z$, tensoring the exact sequences defining $\ker(\partial_m^\Z)$, $\operatorname{im}(\partial_{m+1}^\Z)$ and $H_{m+1}(G;\Z)$ with $\R$ over $\Z$ preserves exactness. Under the canonical isomorphism $\mathrm{Ch}_j(G) \cong \R \otimes_\Z \mathrm{Ch}_j(\Z,G)$, the subspace $\mathrm{Cyc}_{m+1}(G)$ identifies with $\R \otimes_\Z \mathrm{Cyc}_{m+1}(\Z,G)$ and $\mathrm{Bd}_{m+1}(G)$ identifies with $\R \otimes_\Z \mathrm{Bd}_{m+1}(\Z,G)$, inducing a surjective $\R$-linear quotient map $\theta_G \colon \mathrm{Cyc}_{m+1}(G) \twoheadrightarrow \R \otimes_\Z H_{m+1}(G;\Z)$ with kernel $\mathrm{Bd}_{m+1}(G)$ that is natural in $G$ (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}sBridge\_\allowbreak{}of}).
+
+\emph{(d).} Because $\cO_L$ is a Dedekind domain, the Chinese remainder theorem applied to unimodular $(n+1)$-tuples shows that the Bass stable range of $\cO_L$ is at most $2$ (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}KL.\allowbreak{}dedekindSR}). By homological stability for general linear groups over rings of finite stable range (van der Kallen 1980, see \cref{res:A.11.5}), whenever $n \ge 2(m+1)+4$ and $n \le N$, the stabilisation map $(\iota_{n,N})_* \colon H_{m+1}(\GL_n(\cO_L);\Z) \to H_{m+1}(\GL_N(\cO_L);\Z)$ is an isomorphism. Base-changing to $\R$ preserves bijectivity (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}StabilizationIso.\allowbreak{}baseChange\_\allowbreak{}bijective}). Combined with the natural isomorphism $\mathrm{Cyc}_{m+1}/\mathrm{Bd}_{m+1} \cong \R \otimes_\Z H_{m+1}$ from part~(c), both injectivity and surjectivity of $(\iota_{n,N})_*$ on $\mathrm{Cyc}_{m+1}/\mathrm{Bd}_{m+1}$ follow at once (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}sStab\_\allowbreak{}of}). For finite dimensionality when $L$ is totally complex and $N \in \N$, the Hermite-reduction simplicial complex for $\GL_N(\cO_L)$ yields finite generation of $H_{m+1}(\GL_N(\cO_L);\Z)$ as a $\Z$-module (\LeanRef{UpperTheory.\allowbreak{}FiniteGenerationAndTorsion.\allowbreak{}hglFG\_\allowbreak{}of}), whence $\R \otimes_\Z H_{m+1}(\GL_N(\cO_L);\Z)$ is finite-dimensional over $\R$; lifting a finite $\R$-basis along $\theta_{\GL_N(\cO_L)}$ yields a finite spanning set of cycles modulo boundaries (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}sFin\_\allowbreak{}of}).
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Affine stabiliser vanishing below the complex-place rank]\label{res:P12.S2.R14.L2}\Origin{F}
+Let $L$ be a totally complex number field with $r_2(L)$ complex places, let $k \in \N$ satisfy $k + 1 < r_2(L)$, and let $n, r \in \N$. Suppose $H$ is a group and $f \colon H \to \GL_{n+r}(\cO_L)$, $f_0 \colon H \to \GL_n(\cO_L)$ are homomorphisms such that for every $x \in H$ there exists $B(x) \in M_{n \times r}(\cO_L)$ with
+\[
+f(x) = \begin{pmatrix} f_0(x) & B(x) \\ 0 & I_r \end{pmatrix}.
+\]
+Then for every cycle $z \in \mathrm{Cyc}_{k+1}(H)$, one has $f_* z - (\iota_{n,n+r} \circ f_0)_* z \in \mathrm{Bd}_{k+1}(\GL_{n+r}(\cO_L))$.
+\end{lemma}
+{\raggedright\Lean{PositivityTheory.KB.sAff}}
+
+\begin{proof}
+Let $\Pl_L$ denote the set of complex places of $L$, so $\abs{\Pl_L} = r_2(L)$. Consider the unit characters $\chi_a \colon \cO_L^\times \to \R_{>0}$ defined for $a \in \N^{\Pl_L}$ by $\chi_a(u) = \prod_{w \in \Pl_L} \abs{w(u)}^{a_w}$. For any non-zero tuple $a$ with $0 < \sum_{w \in \Pl_L} a_w \le k + 1 < r_2(L)$, there exist places $w_1, w_2 \in \Pl_L$ with $a_{w_1} = 0$ and $a_{w_2} > 0$. By Dirichlet's unit theorem, there exists a unit $u \in \cO_L^\times$ with $\abs{w(u)} < 1$ for all $w \ne w_1$, making $\log \chi_a(u) = \sum_{w \ne w_1} a_w \log\abs{w(u)} < 0$, so $\ker \chi_a \le \cO_L^\times$ is of infinite index. Because there are only finitely many tuples $a \in \N^{\Pl_L}$ with $0 < \sum_w a_w \le k + 1$, a finite union of infinite-index subgroups cannot cover $\cO_L^\times$. Hence there exists a unit $v \in \cO_L^\times$ such that
+\begin{equation}\label{eq:L2-unit}
+\prod_{w \in \Pl_L} \abs{w(v)}^{a_w} \ne 1
+\end{equation}
+for every $a \in \N^{\Pl_L}$ with $0 < \sum_{w \in \Pl_L} a_w \le k + 1$.
+
+Now set $A = \GL_n(\cO_L)$ and $M = M_{n \times r}(\cO_L)$, and form the semidirect product $\widetilde{G} = M \rtimes A$ where $A$ acts on $M$ by left multiplication, with projection $\pi \colon \widetilde{G} \to A$ and section $\iota \colon A \to \widetilde{G}$. Identifying $\widetilde{G}$ with the block upper-triangular subgroup $\bigl(\begin{smallmatrix} A & M \\ 0 & I_r \end{smallmatrix}\bigr) \le \GL_{n+r}(\cO_L)$, the given map $f \colon H \to \GL_{n+r}(\cO_L)$ factors through a homomorphism $H \to \widetilde{G}$ lifting $f_0$, so it suffices to show that $z - (\iota \circ \pi)_* z \in \mathrm{Bd}_{k+1}(\widetilde{G})$ for every cycle $z \in \mathrm{Cyc}_{k+1}(\widetilde{G})$. By \cref{res:P12.S2.R14.L1}(b), it is enough to prove that $\operatorname{ev}_{\mathrm{id}}(c, 1, z - (\iota \circ \pi)_* z) = 0$ for every $\widetilde{G}$-invariant cocycle $c \colon \widetilde{G}^{k+2} \to \R$ ($dc = 0$).
+
+Conjugation by $\delta_v = \mathrm{diag}(v^{-1} I_n, I_r) \in \GL_{n+r}(\cO_L)$ preserves $\widetilde{G}$, fixes $A$ pointwise, and acts on $M$ as multiplication by $v^{-1}$. We reduce spectral vanishing of $c - (\iota\circ\pi)^* c$ to \eqref{eq:L2-unit} in three steps:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{Cup-product spanning on free abelian groups.} On $M \cong \Z^{2 n r\, r_2(L)}$ (written additively), every $M$-invariant $(q+2)$-cocycle $c_M \colon M^{q+2} \to \R$ is cohomologous modulo $M$-invariant coboundaries to a finite $\R$-linear combination of cup products $\mathrm{cup}_q(\alpha_0,\dots,\alpha_q)(y_0,\dots,y_{q+1}) = \prod_{i=0}^q \alpha_i(y_{i+1} - y_i)$ with $\alpha_i \in \Hom(M,\R)$. This is proved by induction on $\rk_\Z M$: splitting off one $\Z$-coordinate projection $M \twoheadrightarrow M_0$ with shift generator $t \in M$ and prism homotopy subtracting the pullback from $M_0$ expresses the difference through $(q+1)$-cocycles on $M_0$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}SplitAffineSpectral.\allowbreak{}span}).
+\item \emph{Eigenvalue annihilation on cup products.} View $M$ inside $\R \otimes_\Z M \cong \C^{\Pl_L \times \{1,\dots,nr\}}$, where multiplication by $v^{-1}$ diagonalises over $\C$ with eigenvalues $\{w(v)^{-1}, \overline{w(v)}^{-1} : w \in \Pl_L\}$. Expanding each $\alpha_i \in \Hom(M,\R)$ in the complex eigenbasis decomposes any cup product $\mathrm{cup}_q(\alpha_0,\dots,\alpha_q)$ ($0 \le q \le k$) as the real part of a finite sum of simultaneous eigenvectors for $c_{\delta_v}^*$ with eigenvalues $\Lambda = \prod_{w \in \Pl_L} w(v)^{-\alpha_w} \overline{w(v)}^{-\beta_w}$, where $\alpha_w + \beta_w = a_w$ and $0 < \sum_w a_w = q + 1 \le k + 1$. By \eqref{eq:L2-unit}, $\abs{\Lambda} \ne 1$, so each real quadratic polynomial $g_\Lambda(T) = (T - \Lambda)(T - \overline{\Lambda}) = T^2 - 2(\re\Lambda)T + \abs{\Lambda}^2 \in \R[T]$ satisfies $g_\Lambda(1) = \abs{1 - \Lambda}^2 > 0$. Setting $P_q(T) = \prod_\Lambda g_\Lambda(T) \in \R[T]$, we have $P_q(1) \ne 0$ and $P_q(c_{\delta_v}^*)$ annihilates every $\mathrm{cup}_q(\alpha_0,\dots,\alpha_q)$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}SplitAffineSpectral.\allowbreak{}EigenLocalizationShapes.\allowbreak{}cup\_\allowbreak{}kill}). Combined with~(i), $P_q(c_{\delta_v}^*) c_M$ is an $M$-invariant coboundary on $M$ for every $M$-invariant cocycle $c_M$ of degree $q+2 \le k+2$.
+\item \emph{Semidirect transfer and bicomplex descent.} Using the section $s = \iota \colon A \hookrightarrow \widetilde{G}$ and the set-theoretic projection $\rho(y) = y\,s(\pi(y))^{-1} \in M$, the prism homotopy splits any $M$-invariant $(q+2)$-cocycle on $\widetilde{G}$ as $c_0 = \rho^*(c_0|_M) - d(\mathrm{prism}_\rho c_0)$. Since $\rho$ intertwines conjugation by $\delta_v$ with $v^{-1}$-scaling on $M$ and $\mathrm{prism}_\rho$ commutes with $c_{\delta_v}^*$ while preserving $M$-invariance, applying $P_q(c_{\delta_v}^*)$ turns every $M$-invariant cocycle on $\widetilde{G}$ into $de_0$ for an $M$-invariant $(q+1)$-cochain $e_0$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}SplitAffineSpectral.\allowbreak{}transfer}). Now form the bar bicomplex $\mathrm{Bi}(a,b) = C^a(A; C^b(\widetilde{G}))$ of $\widetilde{G}$-invariant bicochains with horizontal differential $d_h$ (in $A$) and vertical differential $d_v$ (in $\widetilde{G}$), viewing $c' := c - (\iota\circ\pi)^* c$ as an element of $\mathrm{Bi}(1, k+2)$ with $d_v c' = 0$, $d_h c' = 0$, and $c'|_{s(A)} = 0$. Using the horizontal homotopy splitting in $A$ together with the relation $P_q(c_{\delta_v}^*) c_0 = d_v e_0$ and the decomposition $P_q(T) = P_q(1) + (T - 1) Q_q(T)$ (where $c_{\delta_v}^* - \mathrm{id}$ acts as a vertical prism coboundary on $P$-invariant cochains, allowing division by $P_q(1) \ne 0$ in vertical cohomology), downward induction on columns $0 \le q \le k$ produces a $\widetilde{G}$-invariant cocycle $b \colon A^{k+2} \to \R$ and a $\widetilde{G}$-invariant cochain $e \colon \widetilde{G}^{k+1} \to \R$ with $c' = \pi^* b + de$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}SplitAffineSpectral.\allowbreak{}core}). Restricting to $s(A)$, where $c'|_{s(A)} = 0$ and $\pi\circ s = \mathrm{id}_A$, forces $b = -d(e\circ s)$, so replacing $e$ by $e - \pi^*(e\circ s)$ gives $c' = d\tilde{e}$ with $\tilde{e}$ left $\widetilde{G}$-invariant.
+\end{enumerate}
+
+By \cref{res:P12.S2.R14.L1}(a), $\operatorname{ev}_{\mathrm{id}}(d\tilde{e}, 1, w) = 0$ for every cycle $w \in \mathrm{Cyc}_{k+1}(\widetilde{G})$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}SplitAffineSpectral.\allowbreak{}evCob}), so
+\[
+\operatorname{ev}_{\mathrm{id}}\bigl(c,\, 1,\, z - (\iota \circ \pi)_* z\bigr)
+= \operatorname{ev}_{\mathrm{id}}(c', 1, z)
+= \operatorname{ev}_{\mathrm{id}}(d\tilde{e}, 1, z) = 0.
+\]
+Thus $z - (\iota \circ \pi)_* z \in \mathrm{Bd}_{k+1}(\widetilde{G})$ by \cref{res:P12.S2.R14.L1}(b), and pushing forward into $\GL_{n+r}(\cO_L)$ completes the proof (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}sAff\_\allowbreak{}of}).
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Iterated Hecke decay forces vanishing on homology]\label{res:P12.S2.R14.L3}\Origin{F}
+Let $L$ be a totally complex number field, let $k \in \N$ satisfy $k+1 < r_2(L)$, and let $\pi \in \cO_L$ be a prime element. For $N \ge 1$, put $q_N = \mathrm{diag}(\pi, 1,\dots,1) \in \GL_N(L)$ and define the Hecke operator $T_\pi^{(N)}$ on $\GL_N(\cO_L)$-invariant cochains $F \colon \GL_N(L)^{k+2} \to \R$ by averaging over right cosets of $\Gamma_N \cap q_N^{-1}\Gamma_N q_N$ in $\Gamma_N = \GL_N(\cO_L)$:
+\begin{multline*}
+(T_\pi^{(N)} F)(y_0,\dots,y_{k+1}) \\
+= \frac{1}{[\Gamma_N : \Gamma_N \cap q_N^{-1}\Gamma_N q_N]}
+  \sum_{\gamma \in (\Gamma_N \cap q_N^{-1}\Gamma_N q_N)\backslash \Gamma_N}
+  F(q_N \gamma y_0, \dots, q_N \gamma y_{k+1}).
+\end{multline*}
+Then there exists $N_0 \ge 1$ such that for every $N \ge N_0$ and every $\GL_N(\cO_L)$-invariant cocycle $F \colon \GL_N(L)^{k+2} \to \R$ ($dF = 0$) satisfying
+\[
+\forall z \in \mathrm{Cyc}_{k+1}(\Gamma_N), \quad \exists C_z \in \R, \quad \forall r \in \N, \quad
+\abs{\operatorname{ev}\bigl( (T_\pi^{(N)})^r F,\, I_N,\, z \bigr)} \le C_z \Bigl(\frac{3}{5}\Bigr)^r,
+\]
+one has $\operatorname{ev}(F, I_N, z) = 0$ for every $z \in \mathrm{Cyc}_{k+1}(\Gamma_N)$ (where $\operatorname{ev}$ is taken via the inclusion $\Gamma_N \hookrightarrow \GL_N(L)$).
+\end{lemma}
+{\raggedright\Lean{PositivityTheory.KB.sHecke}}
+
+\begin{proof}
+Set $n_0 = 2(k+1) + 4$ and $\Gamma_0 = \GL_{n_0}(\cO_L)$. By \cref{res:P12.S2.R14.L1}(d), the quotient $V_0 = \mathrm{Cyc}_{k+1}(\Gamma_0)/\mathrm{Bd}_{k+1}(\Gamma_0)$ is finite-dimensional over $\R$, spanned by a finite set of cycles $s \subset \mathrm{Cyc}_{k+1}(\Gamma_0)$. Let $i_0 = [\Gamma_0 : \Gamma_0 \cap q_{n_0}^{-1}\Gamma_0 q_{n_0}] < \infty$. On the space $\mathcal{Z}_0$ of $\Gamma_0$-invariant cocycles $H \colon \GL_{n_0}(L)^{k+2} \to \R$, the evaluation map $P(H) = (\operatorname{ev}(H, I_{n_0}, z_0))_{z_0 \in s} \in \R^s$ determines $\operatorname{ev}(H, I_{n_0}, z)$ for all $z \in \mathrm{Cyc}_{k+1}(\Gamma_0)$. Whenever $P(H) = 0$, $H$ vanishes on all cycles of $\Gamma_0$, and transferring along right cosets of $\Gamma_0 \cap q_{n_0}^{-1}\Gamma_0 q_{n_0}$ shows that $T_\pi^{(n_0)} H$ is again a $\Gamma_0$-invariant cocycle vanishing on $\mathrm{Cyc}_{k+1}(\Gamma_0)$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}AffineStabilizerVanishing.\allowbreak{}pHeckeKer}). Hence $H \mapsto P(T_\pi^{(n_0)} H)$ factors through a linear endomorphism $\overline{T}_\pi^{(n_0)}$ of $\operatorname{im}(P) \subseteq \R^s$; with the $\ell^\infty$-norm on $\R^s$, finite dimensionality yields $K \ge 0$ such that $\norm{P(T_\pi^{(n_0)} H)} \le K\,\norm{P(H)}$ for all $H \in \mathcal{Z}_0$. Define
+\[
+N_0 = n_0 + 1 + \ceil{5(1+K)i_0}.
+\]
+
+Let $N = n_0 + r \ge N_0$ ($r \ge 1$) and put $G_q^{(N)} = \Gamma_N \cap q_N^{-1}\Gamma_N q_N$ and $i_N = [\Gamma_N : G_q^{(N)}]$. Direct matrix multiplication with $q_N = \mathrm{diag}(\pi, 1, \dots, 1)$ shows that $\delta \in \Gamma_N$ lies in $G_q^{(N)}$ if and only if $\pi \mid \delta_{i,0}$ for all $i \ge 1$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}AffineStabilizerVanishing.\allowbreak{}mem\_\allowbreak{}Gq\_\allowbreak{}iff}). Consequently, if two matrices $\gamma, \gamma' \in \Gamma_N$ have congruent first columns in $(\gamma^{-1})_{\bullet, 0} \equiv (\gamma'^{-1})_{\bullet, 0} \pmod{\pi}$, then $(\gamma' \gamma^{-1})_{i,0} \equiv (\gamma' \gamma'^{-1})_{i,0} = \delta_{i,0} = 0 \pmod{\pi}$ for all $i \ge 1$, so $\gamma$ and $\gamma'$ lie in the same right coset of $G_q^{(N)}$. Because $\cO_L/\pi\cO_L$ is finite, $i_N < \infty$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}AffineStabilizerVanishing.\allowbreak{}finite\_\allowbreak{}cosets}). Moreover, the $N$ permutation matrices $w_j = \mathrm{swap}(0, j) \in \Gamma_N$ ($0 \le j \le N-1$) represent pairwise distinct right cosets of $G_q^{(N)}$, since for $j \ne m$ the $(w_m w_j^{-1})$-entry at row $m$ (or $w_m(j) \ne 0$) and column $0$ is $1 \notin \pi\cO_L$; hence
+\[
+i_N \ge N \ge 5(1+K)i_0
+\]
+(\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}AffineStabilizerVanishing.\allowbreak{}pIndex}).
+
+Now let $F \colon \GL_N(L)^{k+2} \to \R$ be a $\Gamma_N$-invariant cocycle, and decompose the right cosets $G_q^{(N)} \backslash \Gamma_N$ into two disjoint families relative to $\iota_{n_0, N}(\Gamma_0)$:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{Subspace cosets:} right cosets $G_q^{(N)}\gamma$ meeting $\iota_{n_0, N}(\Gamma_0)$. Since $\iota_{n_0, N}(\gamma_0) \in G_q^{(N)}$ if and only if $\gamma_0 \in G_q^{(n_0)}$, $\iota_{n_0, N}$ embeds $G_q^{(n_0)} \backslash \Gamma_0$ injectively into $G_q^{(N)} \backslash \Gamma_N$ as a subset of cardinality $i_0$. Writing $F_0 = F|_{\GL_{n_0}(L)}$ (via $\iota_{n_0, N}$), we have $q_N \iota_{n_0, N}(\gamma_0) = \iota_{n_0, N}(q_{n_0}\gamma_0)$, so these $i_0$ subspace cosets contribute $\frac{i_0}{i_N}\operatorname{ev}(T_\pi^{(n_0)} F_0, I_{n_0}, z)$ to $\operatorname{ev}(T_\pi^{(N)} F, I_N, (\iota_{n_0, N})_* z)$ for any $z \in \mathrm{Cyc}_{k+1}(\Gamma_0)$.
+\item \emph{Off-subspace cosets:} the remaining $i_N - i_0$ right cosets $x \in X \subset G_q^{(N)} \backslash \Gamma_N$ disjoint from $\iota_{n_0, N}(\Gamma_0)$. Right multiplication $x \cdot h = G_q^{(N)}(c\,\iota_{n_0,N}(h))$ (with $c$ representing $x$) defines an action of $\Gamma_0$ on the finite set $X$. Defining $\Phi_x(y_0,\dots,y_{k+1}) = F(q_N c\,\iota_{n_0,N}(y_0), \dots) - F(\iota_{n_0,N}(y_0), \dots)$ for each $x \in X$ gives cocycles satisfying $\Phi_{x \cdot h}(y) = \Phi_x(h y)$ by $\Gamma_N$-invariance of $F$. By the Shapiro-type finite coset-transfer principle (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}AffineStabilizerVanishing.\allowbreak{}pTransfer}), to prove $\operatorname{ev}(\sum_{x \in X} \Phi_x, 1, z) = 0$ on $z \in \mathrm{Cyc}_{k+1}(\Gamma_0)$ it suffices to show $\operatorname{ev}(\Phi_x, 1, w) = 0$ for each $x \in X$ and every cycle $w \in \mathrm{Cyc}_{k+1}(H)$ on the stabiliser subgroup $H = \mathrm{Stab}_{\Gamma_0}(x) \le \Gamma_0$.
+
+Fix a coset $x \in X$ represented by $c \in \Gamma_N$. If $(c^{-1})_{m,0} \in \pi\cO_L$ for every $m \ge n_0$, then clearing the lower-left entries would place $c$ in the coset of some $\iota_{n_0,N}(c')$ ($c' \in \Gamma_0$), contradicting $x \in X$. Thus there exists $m \ge n_0$ with $(c^{-1})_{m,0} \notin \pi\cO_L$. Since $\pi\cO_L$ is a maximal ideal, choose $u, \tilde{s} \in \cO_L$ with $u\,(c^{-1})_{m,0} + \pi \tilde{s} = 1$, set $y = \pi^{-1} u \, c^{-1} e_0 + \tilde{s} e_m \in L^N$ (so $y_m = \pi^{-1}$), and form the rank-one perturbation $G = I_N + (y - e_m)e_m^\top \in \GL_N(L)$ (so $\det G = y_m = \pi^{-1}$). By direct computation:
+\begin{itemize}
+\item $\gamma := q_N c G$ has $\det \gamma = \det c \in \cO_L^\times$ and entries in $\cO_L$ (since $q_N c (y - e_m) = u e_0 + (\tilde{s}-1) q_N c e_m \in \cO_L^N$), so $\gamma \in \Gamma_N$;
+\item for every $h \in H$, the stabiliser condition $q_N c\,\iota_{n_0,N}(h)\,c^{-1} q_N^{-1} \in \Gamma_N$ implies $f(h) := G^{-1}\iota_{n_0,N}(h)G = \gamma^{-1}(q_N c\,\iota_{n_0,N}(h)c^{-1} q_N^{-1})\gamma \in \Gamma_N$, while simultaneously $G^{-1}\iota_{n_0,N}(h)G = \iota_{n_0,N}(h) + ((\iota_{n_0,N}(h) - I_N)y)e_m^\top$ has the block upper-triangular form $\bigl(\begin{smallmatrix} h & B(h) \\ 0 & I_{N-n_0} \end{smallmatrix}\bigr)$ with $B(h) \in M_{n_0 \times r}(\cO_L)$.
+\end{itemize}
+By \cref{res:P12.S2.R14.L2} (since $k + 1 < r_2(L)$), $f_* w - (\iota_{n_0,N}|_H)_* w \in \mathrm{Bd}_{k+1}(\Gamma_N)$ for every $w \in \mathrm{Cyc}_{k+1}(H)$. Moreover, since $q_N c\,\iota_{n_0,N}(h) = \gamma\, f(h)\, G^{-1}$, left $\Gamma_N$-invariance of $F$ ($\gamma \in \Gamma_N$) and base-point invariance in $\GL_N(L)$ between $G^{-1}$ and $I_N$ (\cref{res:P12.S2.R14.L1}(a)) yield
+\begin{align*}
+\operatorname{ev}\bigl(y \mapsto F(q_N c\,\iota_{n_0,N}(y)),\, 1,\, w\bigr)
+&= \operatorname{ev}(F, G^{-1}, f_* w) \\
+&= \operatorname{ev}(F, I_N, f_* w)
+= \operatorname{ev}\bigl(F, I_N, (\iota_{n_0,N}|_H)_* w\bigr),
+\end{align*}
+so $\operatorname{ev}(\Phi_x, 1, w) = 0$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}AffineStabilizerVanishing.\allowbreak{}pStabVan}).
+\end{enumerate}
+
+Summing both families over all $i_N$ cosets yields (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}AffineStabilizerVanishing.\allowbreak{}pKey}):
+\begin{equation}\label{eq:L3-hecke-split}
+\begin{aligned}
+\operatorname{ev}\bigl(T_\pi^{(N)} F,\, I_N,\, (\iota_{n_0,N})_* z\bigr)
+&= \Bigl(1 - \frac{i_0}{i_N}\Bigr)\operatorname{ev}\bigl(F,\, I_N,\, (\iota_{n_0,N})_* z\bigr) \\
+&\quad + \frac{i_0}{i_N}\operatorname{ev}\bigl(T_\pi^{(n_0)} F_0,\, I_{n_0},\, z\bigr)
+\end{aligned}
+\end{equation}
+for every $z \in \mathrm{Cyc}_{k+1}(\Gamma_0)$. Writing $x_j = \bigl(\operatorname{ev}((T_\pi^{(N)})^j F, I_N, (\iota_{n_0,N})_* z_0)\bigr)_{z_0 \in s} \in \R^s$ for $j \in \N$, each $(T_\pi^{(N)})^j F$ restricts along $\iota_{n_0,N}$ to a cocycle $H_j \in \mathcal{Z}_0$ with $P(H_j) = x_j$, so \eqref{eq:L3-hecke-split} gives $x_{j+1} = (1 - \frac{i_0}{i_N}) x_j + \frac{i_0}{i_N} P(T_\pi^{(n_0)} H_j)$. Since $\frac{i_0}{i_N}(1 + K) \le \frac{1}{5}$ by our choice of $N_0$, the reverse triangle inequality gives
+\[
+\norm{x_{j+1}}
+\ge \Bigl(1 - \frac{i_0}{i_N}\Bigr)\norm{x_j} - \frac{i_0}{i_N} K \norm{x_j}
+\ge \frac{4}{5}\norm{x_j},
+\]
+whence $\norm{x_j} \ge (4/5)^j \norm{x_0}$ for all $j \in \N$. On the other hand, applying the decay hypothesis to each cycle $(\iota_{n_0,N})_* z_0$ ($z_0 \in s$) bounds $\norm{x_j} \le C'(3/5)^j$ for all $j \in \N$. Letting $j \to \infty$ forces $\norm{x_0} = 0$, so $\operatorname{ev}(F, I_N, (\iota_{n_0,N})_* z) = 0$ for all $z \in \mathrm{Cyc}_{k+1}(\Gamma_0)$. Since $(\iota_{n_0,N})_* \colon V_0 \to \mathrm{Cyc}_{k+1}(\Gamma_N)/\mathrm{Bd}_{k+1}(\Gamma_N)$ is surjective by \cref{res:P12.S2.R14.L1}(d), $\operatorname{ev}(F, I_N, z') = 0$ for all $z' \in \mathrm{Cyc}_{k+1}(\Gamma_N)$ (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}AffineStabilizerVanishing.\allowbreak{}assemble} and \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}sHecke\_\allowbreak{}of}).
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Invariant height function and smooth $\Gamma$-partition of unity]\label{res:P12.S2.R14.L4}\Origin{F}
+Let $L$ be a totally complex number field, let $\Pl_L$ be its set of complex places, and let $N \ge 1$. Write $\mathrm{HS}_{L,N}$ for the finite-dimensional real normed space of tuples $H = (H_w)_{w \in \Pl_L}$ of $N \times N$ complex Hermitian matrices, $\mathrm{Pos}_{L,N} \subset \mathrm{HS}_{L,N}$ for the open convex cone of tuples with each $H_w$ positive definite, and $G_{L,N} = \prod_{w \in \Pl_L} \GL_N(\C)$ acting on $\mathrm{HS}_{L,N}$ by
+\[
+g \cdot H = \bigl((g_w^{-1})^* H_w\, g_w^{-1}\bigr)_{w \in \Pl_L}.
+\]
+Identify $\Gamma_{L,N} = \GL_N(\cO_L)$ as a subgroup of $G_{L,N}$ via $w \colon \cO_L \hookrightarrow \C$, and write $I = (I_N)_{w \in \Pl_L} \in \mathrm{Pos}_{L,N}$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item (\emph{Hermitian height function.}) For $H \in \mathrm{Pos}_{L,N}$ and $v = (v_1,\dots,v_N)^\top \in \cO_L^N$, write $v_w = (w(v_1),\dots,w(v_N))^\top \in \C^N$, $q_H(v) = \sum_{w \in \Pl_L} v_w^* H_w v_w$, and $\lambda(H) = \inf_{v \in \cO_L^N \setminus \{0\}} q_H(v) > 0$. Define the dual form $H^* = (H_w^{-\top})_{w \in \Pl_L} \in \mathrm{Pos}_{L,N}$ and the height $\mathrm{ht} \colon G_{L,N} \to \R$ by
+\[
+\mathrm{ht}(g) = \bigl(\lambda(g \cdot I)\,\lambda((g \cdot I)^*)\bigr)^{-1}.
+\]
+Then $\mathrm{ht}$ is continuous, satisfies $\mathrm{ht}(\gamma x) = \mathrm{ht}(x)$ for all $\gamma \in \Gamma_{L,N}$ and $x \in G_{L,N}$, admits a constant $c_0 > 0$ with $\mathrm{ht}(x) \ge c_0$ for all $x \in G_{L,N}$, and for every compact subset $K \subset G_{L,N}$ admits $C_K \in \R$ with $\mathrm{ht}(xg) \le C_K\,\mathrm{ht}(x)$ for all $g \in K$ and $x \in G_{L,N}$.
+\item (\emph{Smooth partition of unity with height derivative bound.}) There exists an integer $a \in \N$ such that for every $N \ge 1$ there exists a function $\varphi \colon \mathrm{HS}_{L,N} \to \R$ that is $C^\infty$ on $\mathrm{Pos}_{L,N}$ and satisfies:
+\begin{enumerate}[label=(\roman*)]
+\item $\varphi(r H) = \varphi(H)$ for all $r > 0$ and $H \in \mathrm{Pos}_{L,N}$ (in particular, $\varphi(s \cdot H) = \varphi(H)$ for every scaling $s = (s_w)_{w\in\Pl_L} \in \prod_{w\in\Pl_L}\C^\times$ of constant modulus $\abs{s_w} = \abs{s_{w'}}$);
+\item the family of sets $\{H \in \mathrm{Pos}_{L,N} : \varphi(\gamma^{-1} \cdot H) \ne 0\}$ ($\gamma \in \Gamma_{L,N}$) is locally finite on $\mathrm{Pos}_{L,N}$, and $\sum_{\gamma \in \Gamma_{L,N}} \varphi(\gamma^{-1} \cdot H) = 1$ for every $H \in \mathrm{Pos}_{L,N}$;
+\item $\varphi$ is uniformly bounded on $\mathrm{Pos}_{L,N}$ ($\exists C_0 \in \R$ with $\abs{\varphi(H)} \le C_0$ for all $H \in \mathrm{Pos}_{L,N}$), and writing $S_\varphi$ for the closure of $\{K \in \mathrm{Pos}_{L,N} : \varphi(K) \ne 0\}$ in $\mathrm{Pos}_{L,N}$, the overlap set $\{\gamma \in \Gamma_{L,N} : \exists H \in S_\varphi,\; \gamma^{-1} \cdot H \in S_\varphi\}$ is finite;
+\item there exists $C \in \R$ such that for all $g \in G_{L,N}$ and $u \in \mathrm{HS}_{L,N}$,
+\[
+\abs{(D\varphi)_{g \cdot I}(g \cdot u)} \le C\,\mathrm{ht}(g)^a\,\norm{u}.
+\]
+\end{enumerate}
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{PositivityTheory.KB.sHt\_of, PositivityTheory.KB.sPU}}
+
+\begin{proof}
+\emph{(a).} For any $g \in G_{L,N}$ and $H \in \mathrm{Pos}_{L,N}$, we have $q_{g \cdot H}(v) = \sum_w (g_w^{-1} v_w)^* H_w (g_w^{-1} v_w)$, and $(g \cdot H)^* = ((g_w^\top) (H_w^{-\top}) \overline{g_w})_{w \in \Pl_L}$. Since $\Gamma_{L,N}$ preserves $\cO_L^N \setminus \{0\}$ under both $v \mapsto \gamma^{-1} v$ and $v \mapsto \gamma^\top v$, both $\lambda(H)$ and $\lambda(H^*)$ are $\Gamma_{L,N}$-invariant, giving $\mathrm{ht}(\gamma x) = \mathrm{ht}(x)$. Next, using matrix entry distortion norms $D_1(g) \ge 1$ with $D_1(I) = 1$ (continuous on $G_{L,N}$), operator-norm bounds at each place yield $\lambda(x \cdot I) \le D_1(g)\,\lambda(xg \cdot I)$ and $\lambda((x \cdot I)^*) \le D_1(g^{-\top})\,\lambda((xg \cdot I)^*)$, hence
+\[
+\mathrm{ht}(xg) \le D(g)\,\mathrm{ht}(x)
+\qquad\text{where } D(g) = D_1(g)\,D_1(g^{-\top}).
+\]
+Taking $C_K = \sup_{g \in K} D(g)$ on any compact $K \subset G_{L,N}$ proves $\mathrm{ht}(xg) \le C_K\,\mathrm{ht}(x)$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}HeightDistance.\allowbreak{}ht\_\allowbreak{}compact}), and substituting $g = x^{-1} y$ and $g^{-1} = y^{-1} x$ squeezes $D(y^{-1} x)^{-1} \mathrm{ht}(x) \le \mathrm{ht}(y) \le D(x^{-1} y) \mathrm{ht}(x)$ as $y \to x$ (since $D(I) = 1$), proving continuity of $\mathrm{ht}$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}HeightDistance.\allowbreak{}continuous\_\allowbreak{}ht}).
+
+Finally, since $\det(H_w)\det(H_w^{-\top}) = 1$ for $H = x \cdot I$, the product of covolumes of $(\cO_L^N, q_H)$ and $(\cO_L^N, q_{H^*})$ in $\R^{2 N r_2(L)}$ is fixed by the discriminant of $\cO_L^N$. Applying Minkowski's convex-body / Hermite first-minimum inequality to both dual quadratic forms bounds $\lambda(H)\lambda(H^*)$ above by a constant $C_{L,N}$ independent of $x \in G_{L,N}$, whence $\mathrm{ht}(x) \ge c_0 := C_{L,N}^{-1} > 0$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}sHt\_\allowbreak{}of}).
+
+\emph{(b).} Fix $N \ge 1$. Using a fixed smooth cutoff $\rho \in C^\infty(\R)$ equal to $1$ on $(-\infty, 1]$, $0$ on $[4,\infty)$ and satisfying $0 \le \rho \le 1$, first build a $C^\infty$ smoothing $\nu \colon \mathrm{Pos}_{L,N} \to (0,\infty)$ of the first minimum $\lambda$ (homogeneous of degree $+1$, $\Gamma_{L,N}$-invariant, with $\frac{1}{4}\lambda \le \nu \le 4\lambda$) and set $\mu(H) = \nu(H^*)$. Because $(tH)^* = t^{-1} H^*$, $\mu \colon \mathrm{Pos}_{L,N} \to (0,\infty)$ is $C^\infty$, $\Gamma_{L,N}$-invariant, homogeneous of degree $-1$ ($\mu(tH) = t^{-1}\mu(H)$ for $t > 0$), and comparable to the dual first minimum:
+\[
+\frac{1}{4}\lambda(H^*) \le \mu(H) \le 4\lambda(H^*)
+\qquad (H \in \mathrm{Pos}_{L,N})
+\]
+(\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}SmoothPartitionUnityBasic.\allowbreak{}gSmMin}). Define the rank-one Hermitian outer products $\mathrm{rk}_H(v) = (H_w v_w v_w^* H_w)_{w \in \Pl_L}$ for $v \in \cO_L^N$, the dyadic shift maps
+\[
+T_t(H) = \frac{\sum_{v \in \cO_L^N} \rho\bigl(q_H(v)/t\bigr)\,\mathrm{rk}_H(v)}{t^2 \sum_{v \in \cO_L^N} \rho\bigl(q_H(v)/t\bigr)}
+\qquad (t > 0),
+\]
+and the retraction $R(H) = \mu(H)\,H + \sum_{k \in \Z} \rho(4^k \mu(H))\, T_{4^k}(H)$ on $\mathrm{Pos}_{L,N}$. For any $H_0 \in \mathrm{Pos}_{L,N}$, positive definiteness implies local finiteness of short lattice vectors ($q_H(v) < 4^{k+1}$), while the $v = 0$ term anchors the denominator of $T_t(H)$ by $t^2 \rho(0) = t^2 > 0$, and $4^k \mu(H) < 4$ caps $k$ from above while $4^{k+1} < \lambda(H)/2$ makes $T_{4^k}(H)$ vanish from below. Hence $R \colon \mathrm{Pos}_{L,N} \to \mathrm{Pos}_{L,N}$ is locally a finite sum of smooth terms and is $C^\infty$ and $\Gamma_{L,N}$-equivariant (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}SmoothPartitionUnityBasic.\allowbreak{}pf\_\allowbreak{}GRSmooth}). Furthermore, since $\lambda(R(H)) \ge c_L$ and $\lambda(R(H)^*) \ge c_D$ uniformly, Minkowski's covering bound gives for every $H' \in \mathrm{Pos}_{L,N}$ with $\lambda(H') \ge c, \lambda(H'^*) \ge c$ an integral matrix $A \in M_N(\cO_L)$ of bounded norm-determinant $\abs{\mathrm{Nm}_{L/\Q}(\det A)} \le J_{c}$; by finiteness of Hermite normal form classes of determinant $\le J_c$, some $\gamma \in \Gamma_{L,N}$ carries $R(n(H))$ into a fixed compact subset $\mathcal{K}_0 \subset \mathrm{Pos}_{L,N}$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}SmoothPartitionUnityBasic.\allowbreak{}pf\_\allowbreak{}GThick}), where $n(H) = P(H)^{-1/(N[L:\Q])} H$ with $P(H) = \prod_{w \in \Pl_L} (\re\det H_w)^2$ enforces positive scaling invariance $n(rH) = n(H)$ while preserving $\Gamma_{L,N}$-equivariance and $\lambda(n(H))\lambda(n(H)^*) = \lambda(H)\lambda(H^*)$.
+
+Choose a non-negative bump $\beta \in C_c^\infty(\mathrm{HS}_{L,N})$ supported in a compact subset $K' \subset \mathrm{Pos}_{L,N}$ with $\beta \ge 1$ on $\mathcal{K}_0$. Let $\chi \in C^\infty(\R)$ be a fixed non-decreasing transition function equal to $0$ on $(-\infty, 0]$ and $1$ on $[1, \infty)$, and set $g_\flat(s) = \frac{1}{2} + (s - \frac{1}{2})\,\chi(2s-1)$ (so $g_\flat \in C^\infty(\R)$ satisfies $g_\flat \ge \frac{1}{2}$ everywhere and equals $s$ for $s \ge 1$). Normalise $\tilde{\beta}(H) = \beta(H)/g_\flat\bigl(\sum_{\gamma \in \Gamma_{L,N}} \beta(\gamma^{-1}\cdot H)\bigr)$ on $\mathrm{Pos}_{L,N}$, and define $\varphi(H) = \tilde{\beta}(R(n(H)))$ on $\mathrm{Pos}_{L,N}$ (and $0$ outside). Because $\sum_\gamma \beta(\gamma^{-1}\cdot R(n(H))) \ge 1$ on all of $\mathrm{Pos}_{L,N}$, properties~(i)--(iii) follow immediately from $C^\infty$ regularity on $\mathrm{Pos}_{L,N}$, uniform boundedness $0 \le \tilde{\beta} \le C_\beta$, and properness of the $\Gamma_{L,N}$-action on compact subsets of $\mathrm{Pos}_{L,N}$ giving both local finiteness and finiteness of the overlap set on $S_\varphi \subseteq \{H \in \mathrm{Pos}_{L,N} : R(n(H)) \in K'\}$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}SmoothPartitionUnityBasic.\allowbreak{}pf\_\allowbreak{}GFin}). Finally, comparing quadratic forms under multiplicative perturbation $\abs{q_k(v) - q_h(v)} \le \delta q_h(v)$ and using $\abs{q_{g\cdot u}(v)} \le N \norm{u}\, q_{g\cdot I}(v)$ combines the cone-Lipschitz bounds for $n$, $R$, and $\tilde{\beta}$ (with $1 + \mathrm{ht}(g) \le (1 + c_0^{-1})\mathrm{ht}(g)$ from part~(a)) to bound directional derivatives of $\varphi$ at $g \cdot I$ in direction $g \cdot u$ by a constant multiple of $\lambda(g\cdot I)^{-1}\lambda((g\cdot I)^*)^{-1} = \mathrm{ht}(g)$, establishing~(iv) with exponent $a = 1$ (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}SmoothPartitionUnityBasic.\allowbreak{}pf\_\allowbreak{}DerB} and \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}sPU\_\allowbreak{}of}).
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Siegel reduction and integrability of height moments]\label{res:P12.S2.R14.L5}\Origin{F}
+Let $L$ be a totally complex number field and let $A \in \N$. Set $N_1 = A + 2$. Then for every $N \ge N_1$, there exists a Borel-measurable fundamental domain $D \subset S_{L,N} = \prod_{w \in \Pl_L} \mathrm{SL}_N(\C)$ for the left action of $\mathrm{SL}_N(\cO_L)$, equipped with a bi-invariant Haar measure $\mu$ of finite total volume $\mu(D) < \infty$, such that
+\[
+\int_D \mathrm{ht}(x)^A \, d\mu(x) < \infty,
+\]
+where $\mathrm{ht}$ is viewed on $S_{L,N}$ via the inclusion $S_{L,N} \hookrightarrow G_{L,N}$.
+\end{lemma}
+{\raggedright\Lean{PositivityTheory.KB.TwSMInt2.sMom\_of}}
+
+\begin{proof}
+Fix $N \ge A + 2$. Because $\mathrm{SL}_N(\cO_L)$ is a discrete lattice of finite covolume in the unimodular Lie group $S_{L,N}$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}discrete\_\allowbreak{}specialLinearGroup\_\allowbreak{}ringOfIntegers}), there exists a Borel fundamental domain $D \subset S_{L,N}$ with $\mu(D) < \infty$. To prove $\int_D \mathrm{ht}(x)^A\,d\mu(x) < \infty$, we cover $S_{L,N}$ by $\mathrm{SL}_N(\cO_L)$-translates of finitely many rational cusp translates of a Siegel set (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}TwSMInt2.\allowbreak{}sRed\_\allowbreak{}of}).
+
+Recall the Iwasawa-type Siegel decomposition $S_{L,N}$ with $K_{L,N} = \prod_{w \in \Pl_L} \mathrm{SU}(N)$ and $A_{L,N}$ consisting of positive real diagonal tuples $a(s) = (\mathrm{diag}(e^{s_0},\dots,e^{s_{N-1}}))_{w\in\Pl_L}$ with $\sum_{i=0}^{N-1} s_i = 0$ (after absorbing placewise unit factors into a bounded diagonal factor via Dirichlet's unit theorem). For parameters $M > 0$ and $T \in \R$, let $\Omega_M \subset S_{L,N}$ be the compact set of upper-triangular tuples $p$ with $\abs{p_{w,ij}} \le M$, $\abs{p_{w,ii}} \ge M^{-1}$, and $\prod_{w \in \Pl_L}\abs{p_{w,ii}} = 1$, and define the Siegel set $\mathfrak{S}(M,T)$ consisting of products $p\,a(s)\,k$ where $p \in \Omega_M$, $k \in K_{L,N}$, and $s_{i+1} - s_i \le T$ for all $0 \le i \le N-2$. Using Hermite normal form reduction and finiteness of the ideal class group of $\cO_L$, one obtains finitely many rational representatives $c_1,\dots,c_{M_0} \in S_{L,N}$ (each of the form $c_j = (z_{j,w} g_{j,w})_w$ for some $g_j \in \GL_N(L)$ and $z_{j,w} \in \C^\times$) and $M > 0, T \in \R$ such that
+\[
+S_{L,N} = \bigcup_{\gamma \in \mathrm{SL}_N(\cO_L)} \bigcup_{j=1}^{M_0} \gamma\, c_j\, \mathfrak{S}(M,T).
+\]
+Since left translation by $\gamma \in \mathrm{SL}_N(\cO_L)$ preserves $\mathrm{ht}$ and $\mu$, it suffices to show $\int_{\mathfrak{S}(M,T)} \mathrm{ht}(c_j x)^A\,d\mu(x) < \infty$ for each $1 \le j \le M_0$.
+
+Let $x = p\,a(s)\,k \in \mathfrak{S}(M,T)$. Writing $c_j = z_j g_j$ and clearing denominators of $g_j^{-1}$ and $g_j^\top$ by a fixed non-zero integer $d_j \in \Z$, the action $y \cdot I = ((y_w^{-1})^* y_w^{-1})_w$ evaluates $(c_j x \cdot I)$ via $(c_j p a(s) k)^{-1}$ and its dual via $(c_j p a(s) k)^\top$. Because $p^{-1}$ is upper triangular with bounded entries and $p^\top$ is lower triangular, isolating the largest non-zero coordinate index of $g_j^{-1} v$ (resp.\ smallest of $g_j^\top v$) for $v \in \cO_L^N \setminus \{0\}$ proves (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}TwSMInt2.\allowbreak{}sHtB})
+\[
+\lambda(c_j x \cdot I) \ge A_1 e^{-2 s_{\max}},
+\qquad
+\lambda\bigl((c_j x \cdot I)^*\bigr) \ge A_2 e^{2 s_{\min}},
+\]
+for constants $A_1, A_2 > 0$ depending only on $c_j, M, L, N$. Writing $W(s) = \sum_{i=0}^{N-2} \abs{s_i - s_{i+1}}$, we have $s_{\max} - s_{\min} \le W(s)$ and hence
+\[
+\mathrm{ht}(c_j p a(s) k)
+\le (A_1 A_2)^{-1} \exp\bigl(2(s_{\max} - s_{\min})\bigr)
+\le (A_1 A_2)^{-1} \exp\bigl(2 W(s)\bigr).
+\]
+On the other hand, partition $\mathfrak{S}(M,T)$ into unit coordinate boxes $X_b(m)$ indexed by integer vectors $m \in \Z^N$ via $m_i \le s_i \le m_i + 1$ ($0 \le i \le N-1$). For each non-empty box $X_b(m)$, fix a point $s_0 \in \R^N$ in the box with $\sum_{i=0}^{N-1} s_{0,i} = 0$ and $s_{0,i+1} - s_{0,i} \le T$, and put
+\[
+\Phi(s_0) = \sum_{0 \le i < j \le N-1} (s_{0,i} - s_{0,j}) = \sum_{i=0}^{N-2} (i+1)(N-1-i)(s_{0,i} - s_{0,i+1}).
+\]
+At a single complex place $w_0 \in \Pl_L$, there are at least $\exp(2\Phi(s_0))$ upper-triangular Gaussian-integer matrices $\nu \in \mathrm{SL}_N(\Z[i])$ whose entries satisfy $\abs{\nu_{ij}} \le 2 \exp(s_{0,i} - s_{0,j})$ ($i \le j$). Using the cone step bound $s_{0,j} - s_{0,i} \le N\abs{T}$ for $i \le j$, left-translating $X_b(m)$ by these elements $\nu$ places all translates $\nu X_b(m)$ inside $a(s_0)\, Z(R_1)$ (for a fixed compact box $Z(R_1) \subset S_{L,N}$) with uniformly bounded overlap multiplicity $R$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}TwSMInt2.\allowbreak{}pack} and \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}TwSMInt2.\allowbreak{}sIntB}), giving
+\[
+\mu\bigl(X_b(m)\bigr) \le K \exp\bigl(-2\Phi(s_0)\bigr).
+\]
+Now for any $s \in \R^N$ satisfying $\sum_{i=0}^{N-1} s_i = 0$ and $s_{i+1} \le s_i + T$, putting $\tau = \max(T, 0) \ge 0$, telescoping adjacent steps gives $W(s) \le (s_0 - s_{N-1}) + 2(N-1)\tau$, $\sum_{i=0}^{N-1}\abs{s_i} \le N\bigl((s_0 - s_{N-1}) + 2(N-1)\tau\bigr)$, and induction on $N$ yields $\Phi(s) \ge (N-1)(s_0 - s_{N-1}) - (N-1)^3 \tau$. Since $N \ge A + 2$ guarantees $2A < 2(N-1)$, setting $\eps = \frac{2(N-1) - 2A}{N} > 0$ yields a constant $c \in \R$ (independent of $m$) such that
+\[
+2A\, W(s_0) - 2\Phi(s_0)
+\le c - \eps \sum_{i=0}^{N-1} \abs{s_{0,i}}
+\le c' - \eps \sum_{i=0}^{N-1} \abs{m_i}
+\]
+(\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}MomentRationality.\allowbreak{}Cz.\allowbreak{}Pk.\allowbreak{}ineq}). Because the box series
+\[
+\sum_{m \in \Z^N} \exp\biggl(-\eps \sum_{i=0}^{N-1}\abs{m_i}\biggr)
+= \biggl(\sum_{r \in \Z} e^{-\eps\abs{r}}\biggr)^N < \infty
+\]
+converges, integrating over each $X_b(m)$ and summing over $m \in \Z^N$ and $1 \le j \le M_0$ establishes $\int_D \mathrm{ht}(x)^A\,d\mu(x) < \infty$ (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}TwSMInt2.\allowbreak{}sMom\_\allowbreak{}of}).
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Stokes's theorem, Whittaker de Rham cochains and centraliser averaging]\label{res:P12.S2.R14.L6}\Origin{F}
+Let $L$ be a totally complex number field, and retain the notation $\mathrm{HS}_{L,N}$, $\mathrm{Pos}_{L,N}$, $G_{L,N}$, $\Gamma_{L,N}$ and $I$ of \cref{res:P12.S2.R14.L4}. For any real normed space $V$ and $q \in \N$, a \emph{$q$-form} on $V$ is a map $\omega \colon V \to \bigwedge^q_{\mathrm{cts}} V^\vee$ into continuous alternating $q$-linear forms. Identify any central scaling tuple $s = (s_w)_{w \in \Pl_L} \in \prod_{w \in \Pl_L}\C^\times$ with the element $(s_w I_N)_{w \in \Pl_L} \in G_{L,N}$. Given a $q$-form $\omega$ on $\mathrm{HS}_{L,N}$, define:
+\begin{itemize}[leftmargin=*]
+\item the simplicial integral $(\int \omega)(y_0,\dots,y_q) = \int_{\Delta_q} \omega\bigl(y_0 + \sum_{j=1}^q t_j(y_j - y_0)\bigr)(y_1-y_0,\dots,y_q-y_0)\,dt$ on $(q+1)$-tuples $(y_0,\dots,y_q) \in (\mathrm{HS}_{L,N})^{q+1}$, where $\Delta_q = \{t \in \R_{\ge 0}^q : \sum_{j=1}^q t_j \le 1\}$;
+\item the frame pull-back $\mathrm{fr}(\omega)(g) \in \bigwedge^q_{\mathrm{cts}} \mathrm{HS}_{L,N}^\vee$ for $g \in G_{L,N}$ defined by $\mathrm{fr}(\omega)(g)(u_1,\dots,u_q) \allowbreak = \omega(g \cdot I)(g \cdot u_1,\dots,g \cdot u_q)$;
+\item invariance under $g \in G_{L,N}$ as $\omega(g \cdot H)(g \cdot u_1,\dots,g \cdot u_q) = \omega(H)(u_1,\dots,u_q)$ for all $H \in \mathrm{Pos}_{L,N}$ and $u_1,\dots,u_q \in \mathrm{HS}_{L,N}$;
+\item goodness of $\omega$: continuity of $\omega$ on $\mathrm{Pos}_{L,N}$ together with closedness $d(\int \omega) = 0$ on $(\mathrm{Pos}_{L,N})^{q+2}$.
+\end{itemize}
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item (\emph{Stokes's theorem on convex open sets.}) For every open convex subset $U$ of a real normed space $V$, every $C^1$ $q$-form $\omega$ on $U$, and every $(q+2)$-tuple $y \in U^{q+2}$, one has $d(\int \omega)(y) = (\int d_{\mathrm{ext}}\omega)(y)$, where $d_{\mathrm{ext}}\omega$ is the exterior derivative of $\omega$.
+\item (\emph{Whittaker double-complex cochain map.}) Let $N \ge 1$, $k \in \N$, and let $\varphi \colon \mathrm{HS}_{L,N} \to \R$ be $C^\infty$ on $\mathrm{Pos}_{L,N}$ and satisfy properties \textup{(i)--(iv)} of \cref{res:P12.S2.R14.L4}(b) with height bound $C\,\mathrm{ht}^a$. Then for every $\Gamma_{L,N}$-invariant cocycle $c \colon \Gamma_{L,N}^{k+2} \to \R$ ($d c = 0$), there exists a good $(k+1)$-form $\omega$ on $\mathrm{HS}_{L,N}$ that is invariant under $\Gamma_{L,N}$ and under all constant-modulus central scalings $s \in \prod_{w\in\Pl_L}\C^\times$, satisfies
+\[
+\operatorname{ev}\Bigl(\int \omega,\, I,\, z\Bigr) = \operatorname{ev}_{\mathrm{id}}(c,\, 1,\, z)
+\qquad \text{for all } z \in \mathrm{Cyc}_{k+1}(\Gamma_{L,N}),
+\]
+and obeys $\norm{\mathrm{fr}(\omega)(g)} \le C'\, \mathrm{ht}(g)^{a(k+1)}$ for some constant $C' \in \R$ and all $g \in G_{L,N}$.
+\item (\emph{Centraliser averaging.}) Given $N \ge 1$, $k \in \N$, a good $(k+1)$-form $\omega$ invariant under $\Gamma_{L,N}$ and constant-modulus central scalings, and a height-compatible bound $B \colon G_{L,N} \to \R$ (meaning that for every compact $K \subset G_{L,N}$ there exists $C_K \in \R$ with $B(xg) \le C_K B(x)$ for all $g \in K$ and $x \in G_{L,N}$) with $\norm{\mathrm{fr}(\omega)(g)} \le B(g)$ for all $g \in G_{L,N}$, there exists a good $(k+1)$-form $\omega'$ invariant under $\Gamma_{L,N}$ and \emph{all} central scalings $s \in \prod_{w\in\Pl_L} \C^\times$, satisfying $\operatorname{ev}(\int \omega', I, z) = \operatorname{ev}(\int \omega, I, z)$ for all $z \in \mathrm{Cyc}_{k+1}(\Gamma_{L,N})$ and $\norm{\mathrm{fr}(\omega')(g)} \le C'' B(g)$ for some $C'' \in \R$ and all $g \in G_{L,N}$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{PositivityTheory.KB.sStokes\_of, PositivityTheory.KB.sWhit, PositivityTheory.KB.sCen}}
+
+\begin{proof}
+\emph{(a).} Let $y = (y_0,\dots,y_{q+1}) \in U^{q+2}$ and parametrise the $(q+1)$-simplex by $S(t) = y_0 + \sum_{j=1}^{q+1} t_j(y_j - y_0)$ for $t \in \Delta_{q+1}$. By the definition of $d_{\mathrm{ext}}\omega = \operatorname{Alt}(D\omega)$ (alternating over all $q+2$ slots of $(D\omega)(S(t))(y_1-y_0,\dots,y_{q+1}-y_0)$), the integral $(\int d_{\mathrm{ext}}\omega)(y)$ splits into two kinds of terms: for $1 \le i \le q+1$, directional differentiation along $y_i - y_0$ equals $\partial_{t_i}\omega(S(t))$ and integrates by the Fundamental Theorem of Calculus along $t_i \in [0, 1 - \sum_{j \ne i} t_j]$ to the difference between the slanted face $\sum_{j=1}^{q+1} t_j = 1$ and the coordinate face $t_i = 0$; for $i = 0$, decomposing the remaining $q+1$ directions transfers the $-y_0$ directional term via the affine radial identity on $\Delta_{q+1}$ to isolate the slanted face $(y_1,\dots,y_{q+1})$ (the $i=0$ boundary face) minus the alternating slanted contributions cancelling those from $1 \le i \le q+1$. Tracking the alternating signs of the face-insertion maps reproduces $\sum_{i=0}^{q+1} (-1)^i \int_{\Delta_q} \omega(\partial_i S) = d(\int \omega)(y)$ (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}StokesSlices.\allowbreak{}asm} and \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}sStokes\_\allowbreak{}of}).
+
+\emph{(b).} For each $\gamma \in \Gamma_{L,N}$, define $f_\gamma(H) = \varphi(\gamma^{-1} \cdot H)$, so $f_\gamma$ is $C^\infty$ on $\mathrm{Pos}_{L,N}$, satisfies $f_\gamma(g \cdot H) = f_{g^{-1}\gamma}(H)$ for $g \in \Gamma_{L,N}$, and $\sum_{\gamma \in \Gamma_{L,N}} f_\gamma(H) = 1$ locally finitely on $\mathrm{Pos}_{L,N}$. For each $0 \le p \le k+1$ and tuple $\sigma = (\sigma_0,\dots) \in \Gamma_{L,N}^\N$, define the locally finite \v{C}ech--de Rham $p$-form on $\mathrm{Pos}_{L,N}$ by
+\[
+\eta_p(\sigma)_H
+= \sum_{\gamma_0,\dots,\gamma_p \in \Gamma_{L,N}} c\bigl(\gamma_0,\dots,\gamma_p,\sigma_{p+1},\dots,\sigma_{k+1}\bigr)\, f_{\gamma_0}(H)\, df_{\gamma_1}|_H \wedge \dots \wedge df_{\gamma_p}|_H,
+\]
+and set $\omega_H = \epsilon_0\,\eta_{k+1}(\mathbf{1})_H$ on $\mathrm{Pos}_{L,N}$ (and $0$ outside $\mathrm{Pos}_{L,N}$), where $\epsilon_0 \in \{\pm 1\}$ is the telescoping sign from the zig-zag identity below. Its required properties hold as follows:
+\begin{itemize}[leftmargin=*]
+\item \emph{Smoothness and closedness.} Because $\{f_\gamma\}$ is locally finite on $\mathrm{Pos}_{L,N}$, $\omega$ is $C^\infty$ on $\mathrm{Pos}_{L,N}$. Termwise exterior differentiation of $\eta_{k+1}$ gives
+\[
+d_{\mathrm{ext}}\eta_{k+1}(\mathbf{1}) = \sum_{\gamma_0,\dots,\gamma_{k+1}} c(\gamma_0,\dots,\gamma_{k+1})\, df_{\gamma_0} \wedge df_{\gamma_1} \wedge \dots \wedge df_{\gamma_{k+1}},
+\]
+which vanishes identically on $\mathrm{Pos}_{L,N}$ because $dc = 0$ and $\sum_\gamma df_\gamma = d(\sum_\gamma f_\gamma) = 0$. By part~(a), $d(\int \omega) = \int d_{\mathrm{ext}}\omega = 0$ on $(\mathrm{Pos}_{L,N})^{k+3}$, so $\omega$ is good.
+\item \emph{Invariances.} Since $\sum_\gamma df_\gamma = 0$ and $dc = 0$, $\eta_{k+1}(\sigma)$ is actually independent of $\sigma$ on $\mathrm{Pos}_{L,N}$. Left $\Gamma_{L,N}$-invariance of $c$ and $f_\gamma(\alpha \cdot H) = f_{\alpha^{-1}\gamma}(H)$ therefore give $\alpha \cdot \omega = \omega$ for $\alpha \in \Gamma_{L,N}$ after re-indexing $\gamma_i \mapsto \alpha\gamma_i$. Constant-modulus central scalings act on $\mathrm{Pos}_{L,N}$ as positive real scalars (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}WhittakerCocycle.\allowbreak{}actL\_\allowbreak{}scal}), so property~(i) of \cref{res:P12.S2.R14.L4}(b) passes to every $f_\gamma$ and to $\omega$.
+\item \emph{Evaluation on cycles.} For $0 \le p \le k+1$, form the simplicial cochains $W_p(g) = (\int \eta_p(g))(g_{k+1-p}\cdot I, \dots, g_{k+1}\cdot I)$ and the $f$-averaged auxiliary forms $B_p$ obtained by integrating $K_f(\eta_p) = \sum_\gamma f_\gamma \wedge \eta_p(\gamma, \cdot)$. Applying part~(a) together with the cocycle relation $dc = 0$ yields the zig-zag recurrence $d_{\mathrm{bar}} B_p = W_p + (-1)^{k-p} W_{p+1}$ at each step $0 \le p \le k$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}WhittakerCocycle.\allowbreak{}pComp}). Telescoping from $p = k+1$ ($W_{k+1} = \int \eta_{k+1}$) down to $p = 0$ ($W_0 = c$) gives a $\Gamma_{L,N}$-invariant cochain $b$ and sign $\epsilon_0 \in \{\pm 1\}$ with $\epsilon_0 \int \eta_{k+1}(\mathbf{1}) = c + db$ on $\Gamma_{L,N}$-orbits of $I$, whence $\operatorname{ev}(\int \omega, I, z) = \operatorname{ev}_{\mathrm{id}}(c, 1, z)$ on all cycles $z \in \mathrm{Cyc}_{k+1}(\Gamma_{L,N})$ by \cref{res:P12.S2.R14.L1}(a) (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}sWhit\_\allowbreak{}of}).
+\item \emph{Height bound.} Note from \cref{res:P12.S2.R14.L4}(a) that $\mathrm{ht} \ge c_0 > 0$ on $G_{L,N}$. At $H = g \cdot I \in \mathrm{Pos}_{L,N}$, property~(iv) of \cref{res:P12.S2.R14.L4}(b) and left $\Gamma_{L,N}$-invariance of $\mathrm{ht}$ give $\norm{(df_{\gamma_i})_{g\cdot I} \circ (g\cdot)} \le C\,\mathrm{ht}(\gamma_i^{-1}g)^a = C\,\mathrm{ht}(g)^a$. By property~(iii) of \cref{res:P12.S2.R14.L4}(b), $\abs{f_{\gamma_0}(g\cdot I)} \le C_0$ uniformly, and any non-zero summand at $H = g \cdot I$ has $\gamma_0^{-1}\cdot H \in S_\varphi$ and $\gamma_i^{-1}\cdot H = (\gamma_0^{-1}\gamma_i)^{-1} \cdot (\gamma_0^{-1}\cdot H) \in S_\varphi$ for every $1 \le i \le k+1$; thus by the finite overlap property of $S_\varphi$, the ratios $\gamma_0^{-1}\gamma_i$ belong to a fixed finite subset of $\Gamma_{L,N}$, limiting the number of non-zero terms independently of $g$. By left $\Gamma_{L,N}$-invariance of $c$, $\abs{c(\gamma_0,\dots,\gamma_{k+1})} = \abs{c(1, \gamma_0^{-1}\gamma_1, \dots, \gamma_0^{-1}\gamma_{k+1})}$ is uniformly bounded, giving $\norm{\mathrm{fr}(\omega)(g)} \le C'\,\mathrm{ht}(g)^{a(k+1)}$.
+\end{itemize}
+
+\emph{(c).} Let $e(t) \in G_{L,N}$ denote the real central scaling $w \mapsto e^{t_w} I_N$ for $t \in \R^{\Pl_L}$. Every central scaling $s \in \prod_w \C^\times$ factors as a constant-modulus scaling (phase $s_w/\abs{s_w}$ times $\mathrm{id}$) followed by $e(t)$ with $t_w = \log\abs{s_w}$. By Dirichlet's unit theorem (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}CentralizerFixed.\allowbreak{}span\_\allowbreak{}units}), there is a finite list of units $u_1,\dots,u_d \in \cO_L^\times$ whose log-vectors $\ell(u_r) = (\log\abs{w(u_r)})_{w \in \Pl_L}$ together with the constant vector $\mathbf{1} = (1)_{w \in \Pl_L}$ span all of $\R^{\Pl_L}$ over $\R$. Given any form $\tilde{\omega}$ invariant under $\Gamma_{L,N}$ and fixed under a direction $v \in \R^{\Pl_L}$ (meaning $e(v)^*\tilde{\omega} = \tilde{\omega}$, which holds automatically for $v = \ell(u_r)$ because $u_r I_N \in \Gamma_{L,N}$ preserves $\tilde{\omega}$), define the $[0,1]$-averaged form
+\[
+(\mathrm{Av}_v \tilde{\omega})_H(u_1,\dots,u_{k+1}) = \int_0^1 \tilde{\omega}\bigl(e(\tau v)\cdot H\bigr)\bigl(e(\tau v)\cdot u_1,\dots,e(\tau v)\cdot u_{k+1}\bigr)\,d\tau
+\]
+on $\mathrm{Pos}_{L,N}$ (and $0$ outside). Because translation of $\tau$ by $\sigma \in \R$ cancels modulo $\Z$ by $e(v)^*\tilde{\omega} = \tilde{\omega}$, $\mathrm{Av}_v \tilde{\omega}$ becomes invariant under the whole real line $\R v$ while preserving all previous scaling invariances, $\Gamma_{L,N}$-invariance, goodness (via Fubini's theorem), cycle evaluations (by \cref{res:P12.S2.R14.L1}(a) for $e(\tau v)\cdot I \leftrightarrow I$), and height compatibility (since $e([0,1]v) \subset G_{L,N}$ is compact, yielding $C_{[0,1]v} \in \R$ with $B(g e(\tau v)) \le C_{[0,1]v} B(g)$). Applying $\mathrm{Av}_{\ell(u_1)}, \dots, \mathrm{Av}_{\ell(u_d)}$ successively to $\omega$ yields a good $(k+1)$-form $\omega'$ invariant under $\Gamma_{L,N}$ and $e(\operatorname{span}_\R(\{\mathbf{1},\ell(u_1),\dots,\ell(u_d)\})) = e(\R^{\Pl_L})$, hence under all central scalings, with $\norm{\mathrm{fr}(\omega')(g)} \le C'' B(g)$ (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}CentralizerFixed.\allowbreak{}join} and \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}sCen\_\allowbreak{}of}).
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Weyl invariant theory on $\mathrm{HS}_{L,N}$, weight decomposition and parity vanishing]\label{res:P12.S2.R14.L7}\Origin{F}
+Let $L$ be a totally complex number field and let $N \ge 1$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item (\emph{Invariant forms are smooth and closed.}) For any $q \in \N$, every $q$-form $\omega$ on $\mathrm{HS}_{L,N}$ that is invariant under all $g \in G_{L,N}$ is $C^\infty$ on $\mathrm{Pos}_{L,N}$ and satisfies $d_{\mathrm{ext}}\omega = 0$ on $\mathrm{Pos}_{L,N}$; in particular, $\omega$ is good ($d(\int \omega) = 0$).
+\item (\emph{Weyl first fundamental theorem on $\mathrm{HS}_{L,N}$.}) For any $q \in \N$, every continuous alternating $q$-linear form $A \colon (\mathrm{HS}_{L,N})^q \to \R$ invariant under the compact unitary group $K_{L,N} = \prod_{w \in \Pl_L} \U(N)$ is a real linear combination of alternatisations $\operatorname{Alt}(M_{\sigma,\vec{w},\varepsilon})$ of trace monomials indexed by permutations $\sigma \in S_q$, place tuples $\vec{w} = (w_1,\dots,w_q) \in \Pl_L^q$ and $\varepsilon \in \{1,\mathrm{i}\}$:
+\[
+M_{\sigma,\vec{w},\varepsilon}(Y_1,\dots,Y_q)
+= \re\Bigl(\varepsilon \sum_{a \in \{1,\dots,N\}^q} \prod_{r=1}^q (Y_r)_{w_r,\, a_r,\, a_{\sigma(r)}}\Bigr)
+\]
+(interpreted as $0$ unless $w_{\sigma(r)} = w_r$ for all $r$, and $\re(\varepsilon)$ when $q = 0$).
+\item (\emph{Odd-degree weight decomposition for even $k$.}) Let $k \in \N$ be even (so $k+1$ is odd). There exists a family of linear functionals $\tau_w^{(n)} \colon \mathrm{Ch}_{k+1}(\GL_n(\cO_L)) \to \R$, indexed by $w \in \Pl_L$ and $n \ge 1$, satisfying:
+\begin{enumerate}[label=(\roman*)]
+\item each $\tau_w^{(n)}$ vanishes on $\mathrm{Bd}_{k+1}(\GL_n(\cO_L))$, is compatible with stabilisation ($\tau_w^{(n')}((\iota_{n,n'})_* z) = \tau_w^{(n)}(z)$ for $1 \le n \le n'$ and $z \in \mathrm{Cyc}_{k+1}(\GL_n(\cO_L))$), and scales under $\psi_d$ as $\tau_w^{(dn)}((\psi_d)_* z) = d\,\tau_w^{(n)}(z)$ for all $d \ge 1$;
+\item for every $G_{L,N}$-invariant $(k+1)$-form $\omega$ on $\mathrm{HS}_{L,N}$, there exist real coefficients $(c_w)_{w \in \Pl_L}$ and linear functionals $a_j^{(n)} \colon \mathrm{Ch}_{k+1}(\GL_n(\cO_L)) \allowbreak \to \R$ ($2 \le j \le k+1$, $n \ge 1$) such that each $a_j^{(n)}$ vanishes on $\mathrm{Bd}_{k+1}$, is stabilisation-compatible ($\iota_{n,n'}$), scales under $\psi_d$ as
+\[
+a_j^{(dn)}\bigl((\psi_d)_* z\bigr) = d^j\, a_j^{(n)}(z) \qquad (d \ge 1,\; 1 \le n,\; z \in \mathrm{Cyc}_{k+1}(\GL_n(\cO_L))),
+\]
+and for every $z \in \mathrm{Cyc}_{k+1}(\GL_N(\cO_L))$ decomposes the evaluation as
+\[
+\operatorname{ev}\Bigl(\int \omega,\, I,\, z\Bigr)
+= \sum_{w \in \Pl_L} c_w\, \tau_w^{(N)}(z) + \sum_{j=2}^{k+1} a_j^{(N)}(z).
+\]
+\end{enumerate}
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{PositivityTheory.KB.TwAG.aGood, PositivityTheory.KB.BlockInvariants.fft\_of, PositivityTheory.KB.sWtOdd\_of, PositivityTheory.KB.sInv}}
+
+\begin{proof}
+\emph{(a).} Define the symmetric bilinear family of linear operators $B \colon \mathrm{HS}_{L,N} \times \mathrm{HS}_{L,N} \to \End_\R(\mathrm{HS}_{L,N})$ by
+\[
+B(X,Z)(Y)_w = \frac{1}{2}\bigl(X_w Y_w Z_w + Z_w Y_w X_w\bigr)
+\qquad (w \in \Pl_L).
+\]
+On the open convex cone $\mathrm{Pos}_{L,N}$, each $X \in \mathrm{Pos}_{L,N}$ has invertible Hermitian components $X_w^* = X_w \in \GL_N(\C)$, so $g(X) := (X_w^{-1})_{w \in \Pl_L} \in G_{L,N}$ acts on $\mathrm{HS}_{L,N}$ via $g(X)\cdot Y = (X_w^* Y_w X_w)_w = B(X,X)(Y)$. By $G_{L,N}$-invariance of $\omega$, for all $X \in \mathrm{Pos}_{L,N}$ near $I$ we have
+\[
+\omega\bigl(B(X,X)(I)\bigr) \circ B(X,X) = \omega(I),
+\qquad\text{where } B(X,X)(I) = (X_w^2)_{w \in \Pl_L}.
+\]
+Because $B(I,I) = \mathrm{id}$ and the Fr\'echet derivative of $X \mapsto B(X,X)(I)$ at $X = I$ is $2\,\mathrm{id}$, the Inverse Function Theorem yields a smooth local inverse $\psi$ ($Y \mapsto Y^{1/2}$) on a neighbourhood of $I$ with $\psi(I) = I$ and $B(\psi(Y),\psi(Y))(I) = Y$, invertible in $\End_\R(\mathrm{HS}_{L,N})$ near $I$. Representing $\omega(Y) = \omega(I) \circ B(\psi(Y),\psi(Y))^{-1}$ near $I$ proves $\omega$ is $C^\infty$ at $I$. Differentiating $\omega(B(X,X)(I)) \circ B(X,X) = \omega(I)$ at $X = I$ yields
+\begin{multline*}
+D\omega(I)(w)(u_1,\dots,u_q) \\
+= -\frac{1}{2}\sum_{r=1}^q \omega(I)\Bigl(u_1,\dots, B(w,I)(u_r) + B(I,w)(u_r),\dots,u_q\Bigr).
+\end{multline*}
+Because $B(w,I)(u) + B(I,w)(u) = (w_w u_w + u_w w_w)_w$ is symmetric in $(w, u)$, alternatising cancels pairs and forces $d_{\mathrm{ext}}\omega(I) = \operatorname{Alt}(D\omega(I)) = 0$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}TwAG.\allowbreak{}core}). Since $G_{L,N}$ acts transitively on $\mathrm{Pos}_{L,N}$ by linear diffeomorphisms $g \cdot$ preserving $\omega$, pullback along $g^{-1}$ transports both $C^\infty$ regularity and $d_{\mathrm{ext}}\omega = 0$ from $I$ to every $H = g \cdot I \in \mathrm{Pos}_{L,N}$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}TwAG.\allowbreak{}transport}), whence $d(\int \omega) = 0$ on $(\mathrm{Pos}_{L,N})^{q+2}$ by \cref{res:P12.S2.R14.L6}(a) (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}TwAG.\allowbreak{}aGood}; this also supplies the goodness clause of \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}sInv}).
+
+\emph{(b).} Complexify $A$ to a $\C$-multilinear form on $(M_N(\C)^{\Pl_L})^q$ using $\mathrm{HS}_{L,N} \otimes_\R \C \cong M_N(\C)^{\Pl_L}$. Via the trace pairing on $\End_\C\bigl((\C^{\Pl_L \times \{1,\dots,N\}})^{\otimes q}\bigr)$, $K_{L,N}$-invariance identifies the complexified tensor with an operator $Z$ commuting with $\{U^{\otimes q} : U \in K_{L,N}\}$. Let $\mathcal A \subset \End_\C((\C^{\Pl_L \times \{1,\dots,N\}})^{\otimes q})$ be the $\C$-span of the place-preserving permutation operators $P_{\sigma,\vec{w}}$ sending each basis tensor $e_{(w_1,a_1)}\otimes\dots\otimes e_{(w_q,a_q)}$ to $e_{(w_1,a_{\sigma(1)})}\otimes\dots\otimes e_{(w_q,a_{\sigma(q)})}$ if $w \circ \sigma = w$ and $0$ otherwise. Because $\mathcal A$ contains the identity and is closed under multiplication and conjugate transpose, the finite-dimensional von Neumann bicommutant theorem (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}BlockInvariants.\allowbreak{}sw1}) yields $Z \in \mathcal A$ once we check that every operator $M$ commuting with $\mathcal A$ lies in the span of $\{U^{\otimes q} : U \in K_{L,N}\}$.
+
+For such $M$, any linear functional $\psi$ vanishing on $\{U^{\otimes q} : U \in K_{L,N}\}$ vanishes on all Hermitian tuples (by diagonalising each Hermitian matrix via unitary matrices and applying polynomial grid vanishing at $(q+1)$-st roots of unity, \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}BlockInvariants.\allowbreak{}WeightTwoPolynomials.\allowbreak{}herm\_\allowbreak{}of\_\allowbreak{}unit}), hence on all complex matrix tuples by decomposing $X = H + \mathrm{i} K$ and interpolating over integer grid points (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}BlockInvariants.\allowbreak{}WeightTwoPolynomials.\allowbreak{}all\_\allowbreak{}of\_\allowbreak{}herm}), and therefore vanishes on the symmetrised elementary-matrix tensors $\sum_{\sigma \in S_q} \bigotimes_{r=1}^q E_{a_{\sigma(r)}, b_{\sigma(r)}}$ forming the basis expansion of $M$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}BlockInvariants.\allowbreak{}sw2}). Taking real and imaginary parts of $\mathrm{tr}(P_{\sigma,\vec{w}}(Y_1\otimes\dots\otimes Y_q))$ and alternating over $S_q$ expresses $A$ as a real linear combination of $\operatorname{Alt}(M_{\sigma,\vec{w},\varepsilon})$ (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}BlockInvariants.\allowbreak{}fft\_\allowbreak{}of}).
+
+\emph{(c).} Let $\omega$ be a $G_{L,N}$-invariant $(k+1)$-form on $\mathrm{HS}_{L,N}$. Since $\omega$ is determined on $\mathrm{Pos}_{L,N}$ by its $K_{L,N}$-invariant value $\omega_I$ at $I$, part~(b) (with $q = k+1$) expands $\omega_I$ as a finite real linear combination $\sum_{\sigma,\vec{w},\varepsilon} c_{\sigma,\vec{w},\varepsilon} \operatorname{Alt}(M_{\sigma,\vec{w},\varepsilon})$. Transporting each $K_{L,N}$-invariant form $T = \operatorname{Alt}(M_{\sigma,\vec{w},\varepsilon})$ from $I$ to $\mathrm{Pos}_{L,N}$ via $G_{L,N}$-invariance produces a canonical $G_{L,N}$-invariant $(k+1)$-form $\mathrm{ext}_m(T)$ at every rank $m \ge 1$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}BlockInvariants.\allowbreak{}swt}), which is closed by part~(a).
+
+Each monomial $M_{\sigma,\vec{w},\varepsilon}$ carries a cycle-count weight $j = \mathrm{ncyc}(\sigma) \in \{1,\dots,k+1\}$. Along any simplex in $\iota_{n,n'}(\GL_n(\cO_L)) \cdot I_{n'}$ ($n \le n'$), writing $\iota_{n,n'}(g) \cdot I_{n'} = \mathrm{pad}_{n,n'}(g \cdot I_n) + E_{n,n'}$ ($E_{n,n'} = \mathrm{diag}(0, I_{n'-n})$), all difference vectors $y_i - y_0$ lie in the padded upper-left $n \times n$ block, so the summation over $a \in \{1,\dots,n'\}^{k+1}$ restricts identically to $\{1,\dots,n\}^{k+1}$; hence evaluating $\mathrm{ext}_{n'}(M_{\sigma,\vec{w},\varepsilon})$ commutes with $\iota_{n,n'}$. Similarly, along $\psi_d(A) = I_d \otimes A$, writing $a_r = (\alpha_r, b_r) \in \{1,\dots,d\} \times \{1,\dots,n\}$ forces $\alpha_r = \alpha_{\sigma(r)}$ to be constant on each of the $j = \mathrm{ncyc}(\sigma)$ cycles of $\sigma$, multiplying the trace monomial by $d^j$. Grouping the forms of cycle count $j$ ($2 \le j \le k+1$) and integrating over simplices yields weight-$j$ functionals $a_j^{(n)}$ that vanish on $\mathrm{Bd}_{k+1}$ by \cref{res:P12.S2.R14.L1}(a), are $\iota_{n,n'}$-compatible, and satisfy $a_j^{(dn)}((\psi_d)_* z) = d^j a_j^{(n)}(z)$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}BlockEvaluationBounds.\allowbreak{}swtOdd}; when $k = 0$, the range $2 \le j \le 1$ is empty).
+
+It remains to analyse the weight-$1$ terms ($j = \mathrm{ncyc}(\sigma) = 1$) when $k$ is even, so $q = k+1$ is odd. Any $\sigma \in S_q$ with $\mathrm{ncyc}(\sigma) = 1$ is a $q$-cycle; since $M_{\sigma,\vec{w},\varepsilon} = 0$ unless $w_{\sigma(r)} = w_r$ for all $r$, the place tuple $\vec{w}$ must be constant, say $w_r = w_0$ for all $r$, and $\sigma$ is conjugate in $S_q$ to the standard $q$-cycle $\rho_0 \colon i \mapsto i + 1 \pmod q$ ($1 \le i \le q$). Conjugation changes $\operatorname{Alt}(M_{\sigma,\vec{w},\varepsilon})$ only by the sign of the conjugating permutation. Now let $\mathrm{rev} \in S_q$ be the reversal permutation $\mathrm{rev}(i) = q + 1 - i$. One checks directly that $\mathrm{rev}^{-1} \rho_0 \mathrm{rev} = \rho_0^{-1}$, while Hermitian symmetry $(Y_r)_{w_0}^* = (Y_r)_{w_0}$ implies that inverting the cycle conjugates the complex trace monomial (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}BlockEvaluationBounds.\allowbreak{}AlternatingWeights.\allowbreak{}tmC\_\allowbreak{}inv\_\allowbreak{}star}):
+\begin{multline*}
+M_{\rho_0^{-1},\, w_0,\, 1}(Y_1,\dots,Y_q) - \mathrm{i}\,M_{\rho_0^{-1},\, w_0,\, \mathrm{i}}(Y_1,\dots,Y_q) \\
+= \overline{M_{\rho_0,\, w_0,\, 1}(Y_1,\dots,Y_q) - \mathrm{i}\,M_{\rho_0,\, w_0,\, \mathrm{i}}(Y_1,\dots,Y_q)}.
+\end{multline*}
+Since $\mathrm{rev}$ reverses $q = k+1$ indices, its sign is $\operatorname{sgn}(\mathrm{rev}) = (-1)^{k(k+1)/2}$. When $k \equiv 2 \pmod 4$, $\operatorname{sgn}(\mathrm{rev}) = -1$, so $\operatorname{Alt}(M_{\rho_0, w_0, 1}) = \operatorname{sgn}(\mathrm{rev})\operatorname{Alt}(M_{\rho_0, w_0, 1}) = 0$ and only $\varepsilon = \mathrm{i}$ survives; when $k \equiv 0 \pmod 4$ (including $k = 0$), $\operatorname{sgn}(\mathrm{rev}) = +1$, so $\operatorname{Alt}(M_{\rho_0, w_0, \mathrm{i}}) = -\operatorname{sgn}(\mathrm{rev})\operatorname{Alt}(M_{\rho_0, w_0, \mathrm{i}}) = 0$ and only $\varepsilon = 1$ survives. In either case, at most one canonical $(k+1)$-cycle form per place $w_0 \in \Pl_L$ has non-zero alternatisation (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}BlockEvaluationBounds.\allowbreak{}wOneOdd}). Taking $\tau_{w_0}^{(n)}$ to be the simplicial evaluation of that single surviving weight-$1$ form at place $w_0$ makes $\tau_{w_0}^{(n)}$ satisfy all properties of~(i) (by the same $\iota_{n,n'}$ and $\psi_d$ arguments for $j=1$) and collapses all $j=1$ terms into $\sum_{w \in \Pl_L} c_w \tau_w^{(N)}(z)$, completing the proof (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}sWtOdd\_\allowbreak{}of}).
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Haar mean subtraction and local $L^2$ evaluation bound]\label{res:P12.S2.R14.L8}\Origin{F}
+Let $L$ be a totally complex number field, let $N \ge 1$ and $q, k \in \N$, and let $D \subset S_{L,N}$ be a Borel-measurable fundamental domain for the left action of $\mathrm{SL}_N(\cO_L)$ with respect to a bi-invariant Haar measure $\mu$ of finite total volume $\mu(D) < \infty$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item (\emph{Haar mean form.}) Let $\omega$ be a $q$-form on $\mathrm{HS}_{L,N}$ that is continuous on $\mathrm{Pos}_{L,N}$, invariant under $\Gamma_{L,N}$ and under all central scalings $s \in \prod_{w\in\Pl_L}\C^\times$, and satisfies $\int_D \norm{\mathrm{fr}(\omega)(x)}\,d\mu(x) < \infty$. Then there exists a $G_{L,N}$-invariant $q$-form $\omega_\flat$ on $\mathrm{HS}_{L,N}$ (hence smooth and good by \cref{res:P12.S2.R14.L7}(a)) whose constant frame value is the Haar mean
+\[
+\mathrm{fr}(\omega_\flat)(g) = \frac{1}{\mu(D)} \int_D \mathrm{fr}(\omega)(x)\,d\mu(x)
+\qquad \text{for all } g \in G_{L,N}.
+\]
+\item (\emph{Local $L^2$ bound.}) For every cycle $z \in \mathrm{Cyc}_{k+1}(\Gamma_{L,N})$, there exists a constant $C_z \in \R$ such that for every good $(k+1)$-form $\omega_0$ on $\mathrm{HS}_{L,N}$ that is invariant under $\Gamma_{L,N}$ and all central scalings $s \in \prod_{w\in\Pl_L}\C^\times$ and satisfies $\int_D \norm{\mathrm{fr}(\omega_0)(x)}^2\,d\mu(x) < \infty$, one has
+\[
+\abs{\operatorname{ev}\Bigl(\int \omega_0,\, I,\, z\Bigr)}
+\le C_z \biggl(\int_D \norm{\mathrm{fr}(\omega_0)(x)}^2\,d\mu(x)\biggr)^{1/2}.
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{PositivityTheory.KB.sMean\_of, PositivityTheory.KB.sLoc}}
+
+\begin{proof}
+\emph{(a).} Put $M = \mu(D)^{-1} \int_D \mathrm{fr}(\omega)(x)\,d\mu(x) \in \bigwedge^q_{\mathrm{cts}}\mathrm{HS}_{L,N}^\vee$. Because $\omega$ is left $\Gamma_{L,N}$-invariant, $\mathrm{fr}(\omega)$ is left $\mathrm{SL}_N(\cO_L)$-invariant on $S_{L,N}$. Now let $u \in G_{L,N}$ be any element fixing $I$ ($u \cdot I = I$). Then $((u_w^{-1})^* u_w^{-1})_w = I$, so $\abs{\det u_w} = 1$ for every $w \in \Pl_L$. Choosing $c_w \in \C^\times$ with $c_w^N = \det u_w$ gives $\abs{c_w} = 1$, and $k_w := c_w^{-1} u_w \in \mathrm{SU}(N) \subset \mathrm{SL}_N(\C)$ defines an element $k = (k_w)_w \in S_{L,N}$ satisfying $(k_w^{-1})^* H_w k_w^{-1} = \abs{c_w}^2 (u_w^{-1})^* H_w u_w^{-1} = (u_w^{-1})^* H_w u_w^{-1}$ for all $H \in \mathrm{HS}_{L,N}$. Thus $k$ and $u$ induce the exact same linear map on $\mathrm{HS}_{L,N}$, giving $\mathrm{fr}(\omega)(x)\circ (u\cdot) = \mathrm{fr}(\omega)(xu) = \mathrm{fr}(\omega)(xk)$ for every $x \in S_{L,N}$. Since $S_{L,N}$ is unimodular, right multiplication by $k \in S_{L,N}$ preserves $\mu$; decomposing $Dk$ into its countable disjoint intersections with $\gamma D$ ($\gamma \in \mathrm{SL}_N(\cO_L)$) and using left $\mathrm{SL}_N(\cO_L)$-invariance yields
+\begin{align*}
+\int_D \mathrm{fr}(\omega)(xu)\,d\mu(x)
+= \int_{Dk} \mathrm{fr}(\omega)(y)\,d\mu(y)
+&= \sum_{\gamma \in \mathrm{SL}_N(\cO_L)} \int_{\gamma D \cap Dk} \mathrm{fr}(\omega)(y)\,d\mu(y) \\
+&= \int_D \mathrm{fr}(\omega)(x)\,d\mu(x).
+\end{align*}
+Hence $M \circ (u\cdot) = M$ whenever $u \cdot I = I$. Moreover, every $H \in \mathrm{Pos}_{L,N}$ admits a Cholesky/positive-square-root factor $H_w = B_w^* B_w$ ($B_w \in \GL_N(\C)$), giving $x_H := (B_w^{-1})_w \in G_{L,N}$ with $x_H \cdot I = H$. Setting $\omega_\flat(H) = M \circ (x_H^{-1}\cdot)$ on $\mathrm{Pos}_{L,N}$ (and $0$ outside $\mathrm{Pos}_{L,N}$) is independent of the choice of lift $x_H$ (since $(x'_H)^{-1} x_H$ fixes $I$), and defines a $G_{L,N}$-invariant $q$-form with $\mathrm{fr}(\omega_\flat)(g) = M$ for all $g \in G_{L,N}$ (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}sMean\_\allowbreak{}of}). By \cref{res:P12.S2.R14.L7}(a), $\omega_\flat$ is $C^\infty$ and good.
+
+\emph{(b).} Let $z = \sum_{\alpha} r_\alpha [\alpha] \in \mathrm{Cyc}_{k+1}(\Gamma_{L,N})$. Choose $r > 0$ small enough that the closed Euclidean ball $B = \overline{B}(I, r) \subset \mathrm{HS}_{L,N}$ lies inside the open cone $\mathrm{Pos}_{L,N}$, and let $\nu_B$ denote the normalised additive Haar probability measure on $B$. Because $\omega_0$ is good ($d(\int \omega_0) = 0$) and $\Gamma_{L,N}$-invariant, repeated application of base-point invariance (\cref{res:P12.S2.R14.L1}(a)) along the $k+2$ coordinates of $\mathrm{Pos}_{L,N}^{k+2}$ (using Boolean substitution masks over $B$ to show the averaged $(k+2)$-cochain remains a $\Gamma_{L,N}$-invariant cocycle, \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}LocalOverlapAverage.\allowbreak{}avgS\_\allowbreak{}of}) replaces the single base point $I$ by an independent $(k+2)$-fold average over $B^{k+2}$:
+\[
+\operatorname{ev}\Bigl(\int \omega_0,\, I,\, z\Bigr)
+= \sum_{\alpha} r_\alpha \int_{B^{k+2}} \Bigl(\int \omega_0\Bigr)\bigl(p_0(\alpha)\cdot y_0,\, \dots,\, p_{k+1}(\alpha)\cdot y_{k+1}\bigr)\,d\nu_B^{k+2}(y).
+\]
+Fix a basis tuple $\alpha$ in $\operatorname{supp}(z)$, write $A_j \in \mathrm{Aut}_\R(\mathrm{HS}_{L,N})$ ($0 \le j \le k+1$) for the linear action $p_j(\alpha)\cdot$, and write a point on the $(k+1)$-simplex $\Delta_{k+1}$ in barycentric coordinates $\tau = (1 - \sum_{i=1}^{k+1} t_i, t_1, \dots, t_{k+1})$ ($\tau_j \ge 0$, $\sum_{j=0}^{k+1} \tau_j = 1$). Since $B$ is compact, the image $K_\alpha = \bigl\{ \sum_{j=0}^{k+1} \tau_j A_j y_j : y \in B^{k+2},\; t \in \Delta_{k+1} \bigr\}$ is a compact subset of the convex cone $\mathrm{Pos}_{L,N}$, and the $k+1$ simplex edges $A_j y_j - A_0 y_0$ have norms bounded by a constant $M_\alpha$ depending only on $B, \alpha, k$. Applying Fubini's theorem to exchange $d\nu_B^{k+2}(y)$ and $dt$ yields
+\[
+\abs{\operatorname{ev}_\alpha(\omega_0)}
+\le M_\alpha^{k+1} \int_{\Delta_{k+1}} \int_{B^{k+2}} \norm{\omega_0\bigl(\textstyle\sum_{j=0}^{k+1} \tau_j(t) A_j y_j\bigr)}\,d\nu_B^{k+2}(y)\,dt.
+\]
+For every $t \in \Delta_{k+1}$, because $\sum_{j=0}^{k+1} \tau_j(t) = 1$, the pigeonhole principle selects an index $i^* \in \{0,\dots,k+1\}$ with $\tau_{i^*}(t) \ge \frac{1}{k+2}$. Holding $(y_j)_{j \ne i^*}$ fixed, the affine map $y_{i^*} \mapsto p = \tau_{i^*} A_{i^*} y_{i^*} + \sum_{j \ne i^*} \tau_j A_j y_j$ is invertible on $\mathrm{HS}_{L,N}$ with Jacobian determinant bounded below by $(k+2)^{-\dim_\R \mathrm{HS}_{L,N}} \abs{\det A_{i^*}}$, so integrating over $y_{i^*} \in B$ yields a constant $C_{1,\alpha} \in \R$ independent of $\omega_0$ with
+\[
+\abs{\operatorname{ev}_\alpha(\omega_0)}
+\le C_{1,\alpha} \int_{K_\alpha} \norm{\omega_0(p)}\,dp
+\]
+(\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}LocalOverlapAverage.\allowbreak{}SimpM.\allowbreak{}main}, \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}LocalOverlapAverage.\allowbreak{}simpBd\_\allowbreak{}holds}).
+
+Next, to pass from $dp$ on $K_\alpha \subset \mathrm{Pos}_{L,N}$ to $d\mu(x)$ on $S_{L,N}$, choose a compact identity neighbourhood $W \subset S_{L,N}$ with $0 < \mu(W) < \infty$, and put $K_1 = W^{-1} \cdot K_\alpha \subset \mathrm{Pos}_{L,N}$ (compact). On the compact set $K_1$, every $p' \in K_1$ admits a scaling-and-$\mathrm{SL}$ factorisation $p' = \mathrm{scal}(c)\, (t \cdot I)$ ($c \in (\C^\times)^{\Pl_L}$, $t \in S_{L,N}$) with uniform entry bounds on $t$ and $c t$; for each $s \in W$, $s \cdot p' = \mathrm{scal}(c)\,((st)\cdot I)$, so central-scaling invariance of $\omega_0$ yields $\norm{\omega_0(s \cdot p')} \le B_0 \norm{\mathrm{fr}(\omega_0)(st)}$ for a uniform constant $B_0$. Integrating over $s \in W$ and changing variables $p = s \cdot p'$ (with $p' = s^{-1}\cdot p \in K_1$ for $p \in K_\alpha$ and bounded Jacobian determinant on $W$), applying Fubini's theorem and right-translating $x = s t$ in $S_{L,N}$ yields a compact set $K'_\alpha \subset S_{L,N}$ and a constant $C_{2,\alpha}$ independent of $\omega_0$ such that
+\[
+\int_{K_\alpha} \norm{\omega_0(p)}\,dp
+\le C_{2,\alpha} \int_{K'_\alpha} \norm{\mathrm{fr}(\omega_0)(x)}\,d\mu(x)
+\]
+(\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}LocalOverlapAverage.\allowbreak{}unfold\_\allowbreak{}holds}). Because $\mathrm{SL}_N(\cO_L)$ is discrete in $S_{L,N}$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}LocalOverlapAverage.\allowbreak{}discr\_\allowbreak{}holds}), any compact $K'_\alpha$ meets only finitely many translates $\gamma D$ with $\gamma \in \mathrm{SL}_N(\cO_L)$, bounding the overlap multiplicity by some $M'_\alpha < \infty$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}LocalOverlapAverage.\allowbreak{}overlapG\_\allowbreak{}holds}). By left $\mathrm{SL}_N(\cO_L)$-invariance of $\norm{\mathrm{fr}(\omega_0)(x)}$ and Cauchy--Schwarz over $D$ ($\mu(D) < \infty$),
+\begin{align*}
+\int_{K'_\alpha} \norm{\mathrm{fr}(\omega_0)(x)}\,d\mu(x)
+&\le M'_\alpha \int_D \norm{\mathrm{fr}(\omega_0)(x)}\,d\mu(x) \\
+&\le M'_\alpha\, \mu(D)^{1/2} \biggl(\int_D \norm{\mathrm{fr}(\omega_0)(x)}^2\,d\mu(x)\biggr)^{1/2}.
+\end{align*}
+Summing $\abs{r_\alpha} C_{1,\alpha} C_{2,\alpha} M'_\alpha \mu(D)^{1/2}$ over the finite support of $z$ establishes the bound with $C_z$ independent of $\omega_0$ (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}LocalOverlapAverage.\allowbreak{}sLoc\_\allowbreak{}of\_\allowbreak{}parts} and \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}sLoc\_\allowbreak{}of}).
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Three-subspace spectral gap and Hecke $L^2$ contraction]\label{res:P12.S2.R14.L9}\Origin{F}
+Let $L$ be a totally complex number field.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item (\emph{Principal prime of large norm.}) There exists a prime element $\pi \in \cO_L$ with $\mathrm{Nm}_{L/\Q}(\pi) \ge 25$.
+\item (\emph{Three-subspace Hilbert angle bound.}) Let $\mathcal H$ be a real Hilbert space and let $W_1, W_2, W_3 \subseteq \mathcal H$ be closed subspaces with orthogonal projections $P_1, P_2, P_3$, pairwise intersection projections $P_{ij}$ onto $W_i \cap W_j$, and triple intersection projection $P_{123}$ onto $W_1 \cap W_2 \cap W_3$. Suppose $\norm{P_i P_j - P_{ij}}_{\mathrm{op}} \le 1/5$ for all $i \ne j$ in $\{1,2,3\}$. Then
+\[
+\norm{P_{12} P_{13} - P_{123}}_{\mathrm{op}} \le \frac{2}{5}.
+\]
+\item (\emph{Arithmetic Hecke contraction on $L^2_0(D)$.}) Let $\pi \in \cO_L$ be a prime element with $\mathrm{Nm}_{L/\Q}(\pi) \ge 25$, let $N \ge 3$, and let $D \subset S_{L,N}$ be a Borel-measurable fundamental domain for the left action of $\mathrm{SL}_N(\cO_L)$ with respect to a bi-invariant Haar measure $\mu$ of finite volume $\mu(D) < \infty$. For any continuous function $f \colon G_{L,N} \to \R$ invariant under left $\Gamma_{L,N}$-multiplication and left central scalings, with $\int_D f(x)^2\,d\mu(x) < \infty$ and $\int_D f(x)\,d\mu(x) = 0$, the Hecke average $T_\pi f(y) = [\Gamma_N : \Gamma_N \cap q_N^{-1}\Gamma_N q_N]^{-1}\sum_{\gamma \in (\Gamma_N \cap q_N^{-1}\Gamma_N q_N)\backslash \Gamma_N} f(q_N \gamma y)$ (with $q_N = \mathrm{diag}(\pi,1,\dots,1)$) inherits the same continuity, invariances, square-integrability and mean-zero property, and satisfies
+\[
+\int_D (T_\pi f)(x)^2\,d\mu(x) \le \Bigl(\frac{3}{5}\Bigr)^2 \int_D f(x)^2\,d\mu(x).
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{PositivityTheory.KB.sPrime\_of, PositivityTheory.KB.sGap\_of}}
+
+\begin{proof}
+\emph{(a).} Let $H$ be the Hilbert class field of $L$. By Artin reciprocity (\cref{res:A.4.1}) and the Chebotarev density theorem (\cref{res:A.4.2}) applied to $\{1\} \subset \Gal(H/L)$, the set of degree-one primes of $L$ splitting completely in $H$ (which correspond to principal prime ideals of $\cO_L$) has positive Dirichlet density $1/[H:L] > 0$. Since only finitely many prime ideals of $\cO_L$ have absolute norm at most $24$, there exists a principal prime ideal $(\pi)$ with $\abs{\mathrm{Nm}_{L/\Q}(\pi)} \ge 25$; because $L$ is totally complex, $\mathrm{Nm}_{L/\Q}(\pi) = \prod_{w \in \Pl_L} \abs{w(\pi)}^2 > 0$, so $\mathrm{Nm}_{L/\Q}(\pi) \ge 25$ (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}PrincipalPrimes.\allowbreak{}exists\_\allowbreak{}prime} and \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}sPrime\_\allowbreak{}of}).
+
+\emph{(b).} Notice first that for any two closed subspaces $W_i, W_j \subseteq \mathcal H$, writing $P_i x = P_{ij} x + u$ ($u \in W_i \cap (W_i \cap W_j)^\perp$) and $P_j y = P_{ij} y + u'$ ($u' \in W_j \cap (W_i \cap W_j)^\perp$) gives $\langle (P_i P_j - P_{ij})y, x \rangle = \langle u', u \rangle$, so $\norm{P_i P_j - P_{ij}}_{\mathrm{op}} \le \frac{1}{5}$ is equivalent to
+\begin{equation}\label{eq:L9-angle}
+\abs{\langle u, u' \rangle} \le \frac{1}{5}\norm{u}\norm{u'}
+\qquad \text{for all } u \in W_i \cap (W_i \cap W_j)^\perp,\; u' \in W_j.
+\end{equation}
+Set $q_i = I - P_i$ ($i = 1,2,3$) and $D = q_1 + q_2 + q_3 \in \End_{\mathrm{cts}}(\mathcal{H})$, so $\langle Dx, x \rangle = \sum_{i=1}^3 \norm{q_i x}^2$. For any pair $i \ne j$ and any $x \in \mathcal{H}$, project onto $(W_i \cap W_j)^\perp$ by putting $y = (I - P_{ij})x \in (W_i \cap W_j)^\perp$; then $q_i x = q_i y$ and $q_j x = q_j y$. Setting $a = P_i y \in W_i \cap (W_i \cap W_j)^\perp$ and $b = P_j y \in W_j$, \eqref{eq:L9-angle} gives $2\langle a, b \rangle \le \frac{2}{5}\norm{a}\norm{b} \le \frac{1}{5}(\norm{a}^2 + \norm{b}^2)$, whence
+\[
+\bigl(\norm{a}^2 + \norm{b}^2\bigr)^2
+= \langle y, a+b \rangle^2
+\le \norm{y}^2 \norm{a+b}^2
+\le \frac{6}{5}\norm{y}^2 \bigl(\norm{a}^2 + \norm{b}^2\bigr).
+\]
+Thus $\norm{a}^2 + \norm{b}^2 \le \frac{6}{5}\norm{y}^2$, and Pythagoras's theorem $\norm{y}^2 = \norm{a}^2 + \norm{q_i y}^2 = \norm{b}^2 + \norm{q_j y}^2$ yields $\norm{q_i y}^2 + \norm{q_j y}^2 \ge \frac{4}{5}\norm{y}^2$. Combining this with $0 \le \norm{(q_i y + q_j y) - \frac{4}{5} y}^2$ and $\langle q_i y + q_j y, y \rangle = \norm{q_i y}^2 + \norm{q_j y}^2$ gives the pairwise inequality (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}SpectralGap.\allowbreak{}HilbertPairing.\allowbreak{}pair\_\allowbreak{}all})
+\[
+\frac{4}{5}\bigl(\norm{q_i x}^2 + \norm{q_j x}^2\bigr)
+\le \norm{q_i x + q_j x}^2
+\qquad \text{for all } x \in \mathcal{H}.
+\]
+Summing this over $(i,j) \in \{(1,2), (1,3), (2,3)\}$ and inserting the identity $\norm{u_1 + u_2 + u_3}^2 = \norm{u_1+u_2}^2 + \norm{u_1+u_3}^2 + \norm{u_2+u_3}^2 - (\norm{u_1}^2 + \norm{u_2}^2 + \norm{u_3}^2)$ for $u_i = q_i x$ yields
+\[
+\frac{3}{5}\langle D x, x \rangle
+= \Bigl(\frac{8}{5} - 1\Bigr)\sum_{i=1}^3 \norm{q_i x}^2
+\le \norm{D x}^2
+\qquad \text{for all } x \in \mathcal{H}.
+\]
+Applying Cauchy--Schwarz to the positive semidefinite symmetric form $\langle D \cdot, \cdot \rangle$ at $(x, Dx)$ gives $\norm{Dx}^4 \le \langle Dx, x \rangle \langle D(Dx), Dx \rangle$, which implies $\frac{3}{5}\norm{Dx}^2 \le \langle D(Dx), Dx \rangle$ on $\operatorname{im}(D)$; passing to the closure $(\ker D)^\perp = (W_1 \cap W_2 \cap W_3)^\perp$ establishes $\frac{3}{5}\norm{z}^2 \le \langle Dz, z \rangle = \sum_{i=1}^3 \norm{q_i z}^2$ for all $z \in (W_1 \cap W_2 \cap W_3)^\perp$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}SpectralGap.\allowbreak{}HilbertPairing.\allowbreak{}closure\_\allowbreak{}bound}).
+
+Now take any vectors $v \in W_1 \cap W_2 \cap (W_1 \cap W_2 \cap W_3)^\perp$ and $w \in W_1 \cap W_3 \cap (W_1 \cap W_2 \cap W_3)^\perp$, and set $z = \norm{w} v + \norm{v} w \in (W_1 \cap W_2 \cap W_3)^\perp$. Since $q_1 v = q_2 v = 0$ and $q_1 w = q_3 w = 0$, we have $q_1 z = 0$, $\norm{q_2 z} = \norm{v}\norm{q_2 w}$ and $\norm{q_3 z} = \norm{w}\norm{q_3 v}$, while Pythagoras's theorem together with $\abs{\langle v, w \rangle} = \abs{\langle P_2 v, w \rangle} \le \norm{v}\norm{P_2 w}$ and $\abs{\langle v, w \rangle} = \abs{\langle v, P_3 w \rangle} \le \norm{P_3 v}\norm{w}$ bounds $\norm{q_2 z}^2 + \norm{q_3 z}^2 \le 2(\norm{v}\norm{w})^2 - 2\langle v, w \rangle^2$. Substituting these into $\frac{3}{5}\norm{z}^2 \le \sum_{i=1}^3 \norm{q_i z}^2$ yields
+\[
+\frac{3}{5}\bigl(2(\norm{v}\norm{w})^2 + 2\norm{v}\norm{w}\langle v, w\rangle\bigr)
+\le 2(\norm{v}\norm{w})^2 - 2\langle v, w\rangle^2.
+\]
+Combining this with Cauchy--Schwarz $-\norm{v}\norm{w} \le \langle v, w \rangle$ and repeating for $-w$ gives $\abs{\langle v, w \rangle} \le \frac{2}{5}\norm{v}\norm{w}$. Finally, for any $x, y \in \mathcal{H}$, writing $P_{12} x = P_{123} x + v$ ($v \in W_1 \cap W_2 \cap (W_1 \cap W_2 \cap W_3)^\perp$) and $P_{13} y = P_{123} y + w$ ($w \in W_1 \cap W_3 \cap (W_1 \cap W_2 \cap W_3)^\perp$) yields $\abs{\langle (P_{12}P_{13} - P_{123})y, x \rangle} = \abs{\langle w, v \rangle} \le \frac{2}{5}\norm{v}\norm{w} \le \frac{2}{5}\norm{x}\norm{y}$, proving $\norm{P_{12}P_{13} - P_{123}}_{\mathrm{op}} \le 2/5$ (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}SpectralGap.\allowbreak{}hilb\_\allowbreak{}holds}).
+
+\emph{(c).} Unfolding finite-index averages over $S_{L,N}$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}SpectralGap.\allowbreak{}unfold\_\allowbreak{}holds}), consider the three congruence subgroups $K_r = d_r^{-1}\mathrm{SL}_N(\cO_L) d_r \subset \mathrm{SL}_N(L)$ ($r = 0,1,2$), where $d_0 = I_N$, $d_1 = \mathrm{diag}(\pi,1,\dots,1)$ and $d_2 = \mathrm{diag}(\pi,\pi,1,\dots,1)$ (which requires $N \ge 3$). Let $\mathcal B = K_0 \cap K_1 \cap K_2$, and inside the real Hilbert space $\mathcal{H} = L^2(\mathcal B \backslash S_{L,N})$, let $U_1, U_2, U_3 \subseteq \mathcal{H}$ be the closed subspaces of functions left-invariant under $K_0 \cap K_1$, $K_0 \cap K_2$, and $K_1 \cap K_2$, respectively, and let $W_{K_r}$ be the subspace of $K_r$-invariant functions. For each $r \in \{0,1,2\}$ and distinct $i, j$, any subgroup containing $K_r \cap K_i$ together with one element outside it in $K_r \cap K_j$ generates $K_r$, so $U_1 \cap U_2 = W_{K_0}$, $U_1 \cap U_3 = W_{K_1}$, and $U_2 \cap U_3 = W_{K_2}$; moreover, the index of $\mathcal B$ in each pairwise intersection is at least $\mathrm{Nm}_{L/\Q}(\pi) \ge 25$, and the finite double-coset action of $(K_i \cap K_j) \backslash K_i$ yields a projective $1$-design bound (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}SpectralGap.\allowbreak{}arith\_\allowbreak{}holds} and \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}SpectralGap.\allowbreak{}design\_\allowbreak{}holds}) giving $\norm{P_{U_i} P_{U_j} - P_{U_i \cap U_j}}_{\mathrm{op}} \le 1/5$ for $i \ne j$.
+
+Choose a determinant-$1$ scalar multiple $q \in S_{L,N}$ of $d_1$ ($q_w = s_w d_1$ with $s_w^N = \pi^{-1}$). By left central-scaling invariance and left $\Gamma_{L,N}$-invariance of $f$, the shifted function $w(x) := f(qx)$ is $K_1$-invariant (hence lies in $W_{K_1} = U_1 \cap U_3$) with $\norm{w}_{\mathcal H}^2 = [K_0 : \mathcal B]\,\norm{f}_{L^2(D)}^2$, while $v(x) := (T_\pi f)(x) = [K_0 : K_0 \cap K_1]^{-1}\sum_{\gamma \in (K_0 \cap K_1)\backslash K_0} w(\gamma x)$ is the orthogonal projection of $w$ onto $W_{K_0} = U_1 \cap U_2$ and inherits $\int_D v(x)\,d\mu(x) = \int_D f(x)\,d\mu(x) = 0$. Furthermore, the subgroup $\langle K_0, K_1 \rangle$ contains all elementary transvections with arbitrary negative powers of $\pi$ and is therefore dense in $S_{L,N}$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}SpectralGap.\allowbreak{}dens\_\allowbreak{}holds}), forcing every function in $U_1 \cap U_2 \cap U_3 = W_{K_0} \cap W_{K_1} \cap W_{K_2}$ to be constant almost everywhere (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}SpectralGap.\allowbreak{}aeConst\_\allowbreak{}holds}). Because $\int_D v = 0$, $v \in (U_1 \cap U_2 \cap U_3)^\perp$. Part~(b) applied to $(U_1, U_2, U_3)$ therefore gives $\norm{v}_{\mathcal H}^2 = \langle v, w \rangle_{\mathcal H} \le \frac{2}{5}\norm{v}_{\mathcal H}\norm{w}_{\mathcal H}$, whence $\norm{v}_{\mathcal H} \le \frac{2}{5}\norm{w}_{\mathcal H}$, i.e., $\norm{T_\pi f}_{L^2(D)} \le \frac{2}{5}\norm{f}_{L^2(D)} \le \frac{3}{5}\norm{f}_{L^2(D)}$ (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}sGap\_\allowbreak{}of\_\allowbreak{}parts} and \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}sGap\_\allowbreak{}of}).
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Surjectivity of invariant forms onto homology at large rank]\label{res:P12.S2.R14.L10}\Origin{F}
+Let $L$ be a totally complex number field, let $k \in \N$ satisfy $k + 1 < r_2(L)$, and let $n_0 \ge 1$. Then there exists $N \ge n_0$ such that for every $\Gamma_{L,N}$-invariant cocycle $c \colon \Gamma_{L,N}^{k+2} \to \R$ ($d c = 0$), there exists a $G_{L,N}$-invariant $(k+1)$-form $\omega_\flat$ on $\mathrm{HS}_{L,N}$ satisfying
+\[
+\operatorname{ev}\Bigl(\int \omega_\flat,\, I,\, z\Bigr) = \operatorname{ev}_{\mathrm{id}}(c,\, 1,\, z)
+\qquad \text{for all } z \in \mathrm{Cyc}_{k+1}(\Gamma_{L,N}).
+\]
+\end{lemma}
+{\raggedright\Lean{PositivityTheory.KB.sSurj\_of}}
+
+\begin{proof}
+By \cref{res:P12.S2.R14.L9}(a), choose a prime element $\pi \in \cO_L$ with $\mathrm{Nm}_{L/\Q}(\pi) \ge 25$. Let $N_0 \ge 1$ be the Hecke threshold from \cref{res:P12.S2.R14.L3} for $(L, k, \pi)$, let $a \in \N$ be the partition-of-unity derivative exponent from \cref{res:P12.S2.R14.L4}(b), and let $N_1 = 2a(k+1) + 2$ be the moment-integrability threshold from \cref{res:P12.S2.R14.L5} for $A = 2a(k+1)$. Put
+\[
+N = \max(N_0,\, N_1,\, n_0,\, 3),
+\]
+so that $N \ge \max(n_0, 3, N_0, N_1)$ simultaneously satisfies \cref{res:P12.S2.R14.L3}, \cref{res:P12.S2.R14.L4}(b), \cref{res:P12.S2.R14.L5} and \cref{res:P12.S2.R14.L9}(c). Let $D \subset S_{L,N}$ be the finite-covolume fundamental domain from \cref{res:P12.S2.R14.L5} with $\int_D \mathrm{ht}(x)^{2a(k+1)}\,d\mu(x) < \infty$.
+
+Let $c \colon \Gamma_{L,N}^{k+2} \to \R$ be any $\Gamma_{L,N}$-invariant cocycle ($dc = 0$). Applying \cref{res:P12.S2.R14.L4}(b) (whose height weight $\mathrm{ht}^a$ is positive and $\Gamma_{L,N}$-invariant by \cref{res:P12.S2.R14.L4}(a)) and \cref{res:P12.S2.R14.L6}(b) yields a good $(k+1)$-form $\omega$ on $\mathrm{HS}_{L,N}$ invariant under $\Gamma_{L,N}$ and constant-modulus central scalings, with $\operatorname{ev}(\int \omega, I, z) = \operatorname{ev}_{\mathrm{id}}(c, 1, z)$ for all $z \in \mathrm{Cyc}_{k+1}(\Gamma_{L,N})$ and $\norm{\mathrm{fr}(\omega)(g)} \le C'\,\mathrm{ht}(g)^{a(k+1)}$ for some $C' \in \R$. Setting $K_1 = \max(C', 0) \ge 0$ and $B(g) = K_1\,\mathrm{ht}(g)^{a(k+1)}$, the compact-right-translation bound $\mathrm{ht}(xg) \le C_K\,\mathrm{ht}(x)$ of \cref{res:P12.S2.R14.L4}(a) implies $B(xg) \le \max(C_K, 0)^{a(k+1)} B(x)$ uniformly for $g \in K$ and $x \in G_{L,N}$, so $B$ is height-compatible in the sense of \cref{res:P12.S2.R14.L6}(c). Applying \cref{res:P12.S2.R14.L6}(c) upgrades $\omega$ to a good $(k+1)$-form $\omega'$ invariant under $\Gamma_{L,N}$ and \emph{all} central scalings $s \in \prod_{w\in\Pl_L}\C^\times$, preserving all cycle evaluations and obeying $\norm{\mathrm{fr}(\omega')(g)} \le K\,\mathrm{ht}(g)^{a(k+1)}$ for some $K \in \R$ (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}JoinReconstruction.\allowbreak{}lem\_\allowbreak{}form}).
+
+Since $\norm{\mathrm{fr}(\omega')(x)}^2 \le K^2\,\mathrm{ht}(x)^{2a(k+1)}$ and $x \mapsto \mathrm{fr}(\omega')(x)$ is continuous on $S_{L,N}$, \cref{res:P12.S2.R14.L5} implies $\int_D \norm{\mathrm{fr}(\omega')(x)}^2\,d\mu(x) < \infty$, and because $\mu(D) < \infty$ we also have $\int_D \norm{\mathrm{fr}(\omega')(x)}\,d\mu(x) < \infty$. Applying \cref{res:P12.S2.R14.L8}(a) produces a $G_{L,N}$-invariant (hence good by \cref{res:P12.S2.R14.L7}(a)) $(k+1)$-form $\omega_\flat$ whose frame is the Haar mean of $\mathrm{fr}(\omega')$ over $D$. Set $\omega_0 = \omega' - \omega_\flat$. Then $\omega_0$ is good, invariant under $\Gamma_{L,N}$ and all central scalings, and because evaluation on any fixed tuple $u \in \mathrm{HS}_{L,N}^{k+1}$ is a bounded linear functional on $\bigwedge^{k+1}_{\mathrm{cts}}\mathrm{HS}_{L,N}^\vee$, the scalar function $g \mapsto \mathrm{fr}(\omega_0)(g)(u)$ is continuous, left $\Gamma_{L,N}$- and central-scaling invariant, square-integrable on $D$, and has mean zero $\int_D \mathrm{fr}(\omega_0)(x)(u)\,d\mu(x) = 0$ (\LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}JoinReconstruction.\allowbreak{}lem\_\allowbreak{}Lz}).
+
+Choose a finite basis $(e_\alpha)_\alpha$ of $\mathrm{HS}_{L,N}$, so that on the finite-dimensional space $\bigwedge^{k+1}_{\mathrm{cts}}\mathrm{HS}_{L,N}^\vee$ there exists $K_0 \ge 0$ with $\norm{A}^2 \le K_0 \sum_{\vec{\alpha}} A(e_{\alpha_1},\dots,e_{\alpha_{k+1}})^2$. Defining the Hecke-averaged form $(T_\pi^{\mathrm{form}})^r \omega_0$ by averaging $q_N \gamma \cdot \omega_0$ over cosets of $\Gamma_N \cap q_N^{-1}\Gamma_N q_N$ in $\Gamma_N$, its simplicial integral matches $(T_\pi^{(N)})^r(\int \omega_0)$ on $\GL_N(L) \cdot I$, and each frame component $\mathrm{fr}((T_\pi^{\mathrm{form}})^r \omega_0)(\cdot)(e_{\vec{\alpha}})$ equals $T_\pi^r(\mathrm{fr}(\omega_0)(\cdot)(e_{\vec{\alpha}}))$. By induction on $r$ using \cref{res:P12.S2.R14.L9}(c) on each basis component, we obtain
+\[
+\int_D \norm{\mathrm{fr}((T_\pi^{\mathrm{form}})^r \omega_0)(x)}^2\,d\mu(x)
+\le \Bigl(\frac{3}{5}\Bigr)^{2r} K_0 \sum_{\vec{\alpha}} \int_D \mathrm{fr}(\omega_0)(x)(e_{\vec{\alpha}})^2\,d\mu(x).
+\]
+Applying \cref{res:P12.S2.R14.L8}(b) to $(T_\pi^{\mathrm{form}})^r \omega_0$ therefore gives, for every cycle $z \in \mathrm{Cyc}_{k+1}(\Gamma_{L,N})$, a constant $C_z^*$ independent of $r$ such that
+\[
+\abs{\operatorname{ev}\bigl((T_\pi^{(N)})^r (\int \omega_0),\, I,\, z\bigr)} \le C_z^* \Bigl(\frac{3}{5}\Bigr)^r
+\qquad \text{for all } r \in \N
+\]
+(formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}JoinReconstruction.\allowbreak{}lem\_\allowbreak{}bound}). Since $\int \omega_0$ restricts to a $\Gamma_{L,N}$-invariant cocycle on $\GL_N(L) \cdot I$ and $N \ge N_0$, \cref{res:P12.S2.R14.L3} forces $\operatorname{ev}(\int \omega_0, I, z) = 0$ for all $z \in \mathrm{Cyc}_{k+1}(\Gamma_{L,N})$. Recalling $\omega_0 = \omega' - \omega_\flat$ and $\operatorname{ev}(\int \omega', I, z) = \operatorname{ev}_{\mathrm{id}}(c, 1, z)$ yields $\operatorname{ev}(\int \omega_\flat, I, z) = \operatorname{ev}_{\mathrm{id}}(c, 1, z)$ for every cycle $z \in \mathrm{Cyc}_{k+1}(\Gamma_{L,N})$ (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}JoinReconstruction.\allowbreak{}key} and \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}sSurj\_\allowbreak{}of}).
+\end{proof}
+
+%=====================================================================
+\begin{theorem}[Borel-type rank bound for odd degrees]\label{res:P12.S2.R14}\Origin{F}
+Let $L$ be a totally complex number field with $r_2(L)$ complex places, let $k \in \N$ be an even natural number satisfying $k + 1 < r_2(L)$, let $l \ge 1$ be a positive integer, and let $n \in \N$ satisfy $n \ge 2(k+1) + 4$. For $t \in \N$, put $n_t = l^t n$, and define recursively for any $x \in H_{k+1}(\GL_n(\cO_L);\Z)$ the sequence $z^{(t)}(x) \in H_{k+1}(\GL_{n_t}(\cO_L);\Z)$ by $z^{(0)}(x) = x$ and
+\[
+z^{(t+1)}(x) = (\psi_l)_*\bigl(z^{(t)}(x)\bigr) - l^{t+2}\, (\iota_{n_t, n_{t+1}})_*\bigl(z^{(t)}(x)\bigr),
+\]
+where $\psi_l(A) = I_l \otimes A$ and $\iota_{n_t, n_{t+1}}(A) = \mathrm{diag}(A, I_{(l-1)n_t})$. Then the $\Z$-submodule of $H_{k+1}(\GL_{l^k n}(\cO_L);\Z)$ spanned by the set $\{ z^{(k)}(x) : x \in H_{k+1}(\GL_n(\cO_L);\Z) \}$ has $\Z$-rank at most $r_2(L)$:
+\[
+\rk_\Z \operatorname{span}_\Z\bigl\{ z^{(k)}(x) : x \in H_{k+1}(\GL_n(\cO_L);\Z) \bigr\} \le r_2(L).
+\]
+\end{theorem}
+{\raggedright\Lean{UpperTheory.V.ZK.bOdd, UpperTheory.V.ZK.BOdd, PositivityTheory.KB.bOdd\_zk, PositivityTheory.KB.bStarOdd, PositivityTheory.KB.sBStarOdd\_of}}
+
+\begin{proof}
+Set $M = l^k n$. Since $l \ge 1$, we have $M \ge n \ge 2(k+1)+4$. Let $\theta_G \colon \mathrm{Cyc}_{k+1}(G) \to \R \otimes_\Z H_{k+1}(G;\Z)$ be the surjective real homology bridge from \cref{res:P12.S2.R14.L1}(c) with $\ker \theta_G = \mathrm{Bd}_{k+1}(G)$, and let $(\tau_w^{(m)})_{w \in \Pl_L,\, m \ge 1}$ be the weight-$1$ functionals constructed in \cref{res:P12.S2.R14.L7}(c) for the even integer $k$.
+
+At the chain level, define recursively for any $z_0 \in \mathrm{Cyc}_{k+1}(\GL_n(\cO_L))$ a cycle $z_c^{(t)}(z_0) \in \mathrm{Cyc}_{k+1}(\GL_{n_t}(\cO_L))$ by $z_c^{(0)}(z_0) = z_0$ and
+\[
+z_c^{(t+1)}(z_0) = (\psi_l)_*\bigl(z_c^{(t)}(z_0)\bigr) - l^{t+2}\, (\iota_{n_t, n_{t+1}})_*\bigl(z_c^{(t)}(z_0)\bigr),
+\]
+so that $\theta_{\GL_M(\cO_L)}(z_c^{(k)}(z_0)) = 1 \otimes z^{(k)}(x)$ whenever $\theta_{\GL_n(\cO_L)}(z_0) = 1 \otimes x$ (by naturality of $\theta$ in \cref{res:P12.S2.R14.L1}(c)). Let $C \subseteq \mathrm{Cyc}_{k+1}(\GL_M(\cO_L))$ be the $\R$-subspace spanned by $\{ z_c^{(k)}(z_0) : z_0 \in \mathrm{Cyc}_{k+1}(\GL_n(\cO_L)) \}$, and consider the two $\R$-linear maps
+\begin{align*}
+\theta|_C &\colon C \to \R \otimes_\Z H_{k+1}(\GL_M(\cO_L);\Z), \\
+T &\colon C \to \R^{\Pl_L}, \qquad T(z) = \bigl(\tau_w^{(M)}(z)\bigr)_{w \in \Pl_L}.
+\end{align*}
+
+We claim that $\ker T \subseteq \ker(\theta|_C)$. Suppose to the contrary that $z \in C$ satisfies $T(z) = 0$ (so $\tau_w^{(M)}(z) = 0$ for all $w \in \Pl_L$) yet $\theta_{\GL_M(\cO_L)}(z) \ne 0$. By \cref{res:P12.S2.R14.L1}(c), $z \notin \mathrm{Bd}_{k+1}(\GL_M(\cO_L))$. Invoke \cref{res:P12.S2.R14.L10} with $n_0 = M$ to obtain an integer $N \ge M$ at which every invariant cocycle lifts to an invariant form. By \cref{res:P12.S2.R14.L1}(a) and \cref{res:P12.S2.R14.L1}(d) (since $M \ge 2(k+1)+4$), the pushed-forward chain $z' = (\iota_{M,N})_* z$ lies in $\mathrm{Cyc}_{k+1}(\GL_N(\cO_L)) \setminus \mathrm{Bd}_{k+1}(\GL_N(\cO_L))$. By \cref{res:P12.S2.R14.L1}(b), there exists a $\Gamma_{L,N}$-invariant cocycle $c \colon \Gamma_{L,N}^{k+2} \to \R$ ($d c = 0$) with $\operatorname{ev}_{\mathrm{id}}(c, 1, z') \ne 0$. Applying \cref{res:P12.S2.R14.L10} produces a $G_{L,N}$-invariant $(k+1)$-form $\omega_\flat$ on $\mathrm{HS}_{L,N}$ with
+\[
+\operatorname{ev}\Bigl(\int \omega_\flat,\, I,\, z'\Bigr) = \operatorname{ev}_{\mathrm{id}}(c, 1, z') \ne 0.
+\]
+On the other hand, \cref{res:P12.S2.R14.L7}(c) decomposes this evaluation as
+\[
+\operatorname{ev}\Bigl(\int \omega_\flat,\, I,\, z'\Bigr)
+= \sum_{w \in \Pl_L} c_w\, \tau_w^{(N)}(z') + \sum_{j=2}^{k+1} a_j^{(N)}(z').
+\]
+By stabilisation-compatibility of $\tau_w$ and $a_j$, we have $\tau_w^{(N)}(z') = \tau_w^{(M)}(z) = 0$ for every $w \in \Pl_L$, and $a_j^{(N)}(z') = a_j^{(M)}(z)$ for every $2 \le j \le k+1$ (the sum over $2 \le j \le k+1$ is vacuously zero when $k = 0$). Moreover, when $k \ge 2$, on every generator $z_c^{(k)}(z_0)$ of $C$ and every $j \in \{2,\dots,k+1\}$, iterating the stabilisation and $\psi_l$-scaling properties of $a_j$ from \cref{res:P12.S2.R14.L7}(c)(ii) gives
+\[
+a_j^{(M)}\bigl(z_c^{(k)}(z_0)\bigr)
+= \biggl(\prod_{i=0}^{k-1} (l^j - l^{i+2})\biggr) a_j^{(n)}(z_0)
+= 0,
+\]
+because the factor corresponding to $i = j - 2 \in \{0,\dots,k-1\}$ is $l^j - l^j = 0$ (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}PrimeModuloFree.\allowbreak{}wsys\_\allowbreak{}zc}). By linearity, $a_j^{(M)}(z) = 0$ for all $z \in C$ and $2 \le j \le k+1$, whence $\operatorname{ev}(\int \omega_\flat, I, z') = 0$, a contradiction. Thus $\ker T \subseteq \ker(\theta|_C)$.
+
+Consequently, $\theta|_C$ factors through $C/\ker T \cong \operatorname{im} T \subseteq \R^{\Pl_L}$, so $\dim_\R \operatorname{im}(\theta|_C) \le \abs{\Pl_L} = r_2(L)$. Let $S = \{ z^{(k)}(x) : x \in H_{k+1}(\GL_n(\cO_L);\Z) \}$. Because $\theta_{\GL_n(\cO_L)}$ is surjective, every $s \in S$ lifts as $1 \otimes s = \theta_{\GL_M(\cO_L)}(z_c^{(k)}(z_0)) \in \operatorname{im}(\theta|_C)$, and hence $1 \otimes u \in \operatorname{im}(\theta|_C)$ for every $u \in \operatorname{span}_\Z(S)$. Finally, since $\R$ is flat over $\Z$, tensoring any $\Z$-linearly independent family in $\operatorname{span}_\Z(S)$ with $1 \in \R$ preserves linear independence over $\R$ inside $\operatorname{im}(\theta|_C) \subseteq \R \otimes_\Z H_{k+1}(\GL_M(\cO_L);\Z)$, bounding the $\Z$-rank of $\operatorname{span}_\Z(S)$ by $\dim_\R \operatorname{im}(\theta|_C) \le r_2(L)$ (formalized as \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}TwOdd.\allowbreak{}rank\_\allowbreak{}span\_\allowbreak{}le}, \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}sBStarOdd\_\allowbreak{}of}, \LeanRef{PositivityTheory.\allowbreak{}KB.\allowbreak{}bOdd\_\allowbreak{}zk} and \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}bOdd}).
+\end{proof}

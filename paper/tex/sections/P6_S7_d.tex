@@ -1,0 +1,1335 @@
+% Chunk P6_S7_d: units P6.S7.R21 (with its lemmas L1--L5) and P6.S7.R22 of blueprint/results_part6.jsonl (file order).
+% Body only.
+
+\subsection*{Jets: definite periods are class sums}
+
+We fix the vocabulary of this subsection. For a hermitian space $V$ over the host field $E$ we use the notation of
+\cref{res:P6.S5.R11.L2}: $G_V(\A)=G_{V,\infty}\times G_{V,f}$, $z=z_\infty z_f$ is the decomposition of $z\in G_V(\A)$, the
+two factors commute, and $G_V(\Ep)$ is the group of rational points, which acts on $G_{V,f}$ through the finite
+components $\gamma_f$ of its elements. $V$ is \emph{totally definite} if its Gram matrix is positive definite at every
+embedding $E\to\C$; then $G_{V,\infty}$ is compact and $\mathrm d\mathsf k$ denotes its probability Haar measure. For such
+$V$ and an open compact subgroup $K\le G_{V,f}$ put $\mathrm{Cl}(V,K)=G_V(\Ep)\backslash G_{V,f}/K$, a finite set: for the
+stabiliser $K_L$ of a lattice it is finite by \cref{res:P5.S2.R08a}; $K\cap K_L$ is open of finite index in the compact
+group $K_L$, so every double coset of $K_L$ is a union of at most $[K_L:K\cap K_L]$ double cosets of $K\cap K_L$, and
+$\mathrm{Cl}(V,K\cap K_L)$ maps onto $\mathrm{Cl}(V,K)$. For $g\in G_{V,f}$ let $\Gamma_K(g)=\{\gamma\in G_V(\Ep):g^{-1}\gamma_fg\in K\}$, a finite group
+(it is discrete and compact) whose order depends only on the class of $g$. A pair $(\mathrm m,\mathcal F)$ is
+\emph{normalised at $K$} if $\mathrm m$ is a Haar measure on $G_V(\A)$ with $\mathrm m(K\times B)=\int_B\mathrm d\mathsf k$ for
+every Borel set $B\subseteq G_{V,\infty}$, and $\mathcal F$ is a measurable fundamental domain for the left action of
+$G_V(\Ep)$. Such pairs exist for every $K$: Haar measures exist and may be rescaled, and the discrete subgroup $G_V(\Ep)$
+of the second countable group $G_V(\A)$ has a measurable fundamental domain. Open compact subgroups form a basis of
+neighbourhoods of $1$ in $G_{V,f}$, so a function which is right invariant under some neighbourhood of $1$ in $G_{V,f}$ is
+right invariant under some open compact subgroup.
+
+\begin{lemma}[Class formula with archimedean averages]\label{res:P6.S7.R21.L1}\Origin{F}
+Let $V$ be totally definite, $J\le K$ open compact subgroups of $G_{V,f}$ and $(\mathrm m,\mathcal F)$ normalised at
+$K$. Let $\Phi\colon G_V(\A)\to\C$ satisfy $\Phi(\gamma z\mathsf u)=\Phi(z)$ for $\gamma\in G_V(\Ep)$, $\mathsf u\in J$,
+and let $\mathsf k\mapsto\Phi(z\mathsf k)$ be continuous on $G_{V,\infty}$ for every $z$. Then $\Phi$ is continuous and
+bounded, it is integrable on $\mathcal F$, and for any representatives $g_C$ of the classes $C$
+\begin{equation}\label{eq:P6S7d-L1}
+\int_{\mathcal F}\Phi\,d\mathrm m=\sum_{C\in\mathrm{Cl}(V,J)}\frac{1}{[K:J]\,\abs{\Gamma_J(g_C)}}
+\int_{G_{V,\infty}}\Phi(g_C\mathsf k)\,\mathrm d\mathsf k .
+\end{equation}
+If moreover $\Phi(z\mathsf u)=\Phi(z)$ for all $\mathsf u\in K$, the right side equals
+\[
+\sum_{C\in\mathrm{Cl}(V,K)}\abs{\Gamma_K(g_C)}^{-1}\int_{G_{V,\infty}}\Phi(g_C\mathsf k)\,\mathrm d\mathsf k .
+\]
+In particular, for every $\phi\colon G_{V,f}\to\C$ with $\phi(\gamma_fg\mathsf u)=\phi(g)$ for $\gamma\in G_V(\Ep)$,
+$\mathsf u\in K$,
+\begin{equation}\label{eq:P6S7d-regroup}
+\sum_{C\in\mathrm{Cl}(V,J)}\frac{\phi(g_C)}{[K:J]\,\abs{\Gamma_J(g_C)}}=\sum_{C\in\mathrm{Cl}(V,K)}\frac{\phi(g_C)}{\abs{\Gamma_K(g_C)}}.
+\end{equation}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}DefiniteClassReal.\allowbreak{}integral\_\allowbreak{}eq\_\allowbreak{}finClSum\_\allowbreak{}avg, GlobalTheory.\allowbreak{}ClassRegroup.\allowbreak{}finCl\_\allowbreak{}regroup, GlobalTheory.\allowbreak{}ClassRegroup.\allowbreak{}finCl\_\allowbreak{}regroup\_\allowbreak{}prod\par}}
+\begin{proof}
+Choose representatives $g_C$, $C\in\mathrm{Cl}(V,J)$; then $G_V(\A)$ is the union of the sets $G_V(\Ep)\,g_CJ\,G_{V,\infty}$.
+For $\mathsf u\in J$ and $\mathsf k'\in G_{V,\infty}$ we have $g\mathsf u\mathsf k'=(g\mathsf k')\mathsf u$, so on the open set
+$gJG_{V,\infty}$ the function $\Phi$ is $g\mathsf u\mathsf k'\mapsto\Phi(g\mathsf k')$, continuous by hypothesis; hence $\Phi$
+is continuous, and every value of $\Phi$ is a value on the compact set $\bigcup_Cg_CJG_{V,\infty}$, so $\Phi$ is bounded.
+The measure $[K:J]\,\mathrm m$ is normalised at $J$, because $[K:J]\,\mathrm m(J\times B)=\mathrm m(K\times B)$ ($K$ is the
+disjoint union of $[K:J]$ left translates of $J$). We use \cref{res:P6.S5.R11.L2} for the totally definite space $V$; it is
+stated in the setting of \cref{res:P6.S5.R11} (for the definite space of a lift), and its proof uses only that $V$ is
+totally definite (compactness of $KG_{V,\infty}$) and that $K$ is open compact. Applied to the constant function $1$ with the measure $[K:J]\,\mathrm m$ it gives $\mathrm m(\mathcal F)<\infty$;
+so $\Phi$ is integrable on $\mathcal F$.
+
+Put $\bar\Phi(z)=\int_{G_{V,\infty}}\Phi(z\mathsf k)\,\mathrm d\mathsf k$. It is left $G_V(\Ep)$-invariant, right invariant
+under $G_{V,\infty}$ (invariance of $\mathrm d\mathsf k$) and under $J$ (as $\mathsf u\in J$ commutes with $\mathsf k$),
+and continuous by dominated convergence. By Fubini's theorem (the integrand is bounded and $\mathrm m(\mathcal
+F)<\infty$), $\int_{\mathcal F}\bar\Phi\,d\mathrm m=\int_{G_{V,\infty}}\int_{\mathcal F}\Phi(z\mathsf k)\,d\mathrm m(z)\,\mathrm
+d\mathsf k$. For fixed $\mathsf k$, $\int_{\mathcal F}\Phi(z\mathsf k)\,d\mathrm m(z)=\int_{\mathcal F\mathsf k}\Phi\,d\mathrm m$ since
+$\mathrm m(A\mathsf k)=\Delta(\mathsf k)\,\mathrm m(A)$ with the modular function $\Delta$, a continuous homomorphism to
+$\R_{>0}$ which is trivial on the compact subgroup $G_{V,\infty}$; and $\mathcal F\mathsf k$ is again a fundamental domain for the
+left action of $G_V(\Ep)$, so this integral of a left invariant integrable function equals $\int_{\mathcal F}\Phi\,d\mathrm m$.
+Hence $\int_{\mathcal F}\Phi\,d\mathrm m=\int_{\mathcal F}\bar\Phi\,d\mathrm m$, and \cref{res:P6.S5.R11.L2} applied to
+$\bar\Phi$, with level $J$ and measure $[K:J]\,\mathrm m$, gives \eqref{eq:P6S7d-L1}. If $\Phi$ is right $K$-invariant,
+\cref{res:P6.S5.R11.L2} applies to $\bar\Phi$ also with level $K$ and measure $\mathrm m$; both evaluations equal
+$\int_{\mathcal F}\Phi\,d\mathrm m$. Finally \eqref{eq:P6S7d-regroup} is this equality for $\Phi(z)=\phi(z_f)$, which is
+constant in the real variable.
+\end{proof}
+
+\begin{lemma}[Gluing two definite chains]\label{res:P6.S7.R21.L2}\Origin{F}
+Let $N\ge0$, let $V_0,\dots,V_{N-1}$ and $V'_0,\dots,V'_N$ be totally definite hermitian spaces and $V_N$ a hermitian
+space. Assume given:
+\begin{enumerate}[label=(\alph*)]
+\item for $l\le N$, complex vector spaces $\mathsf W_l$, $\mathsf W'_l$, representations
+$\varrho_l\colon G_{V_l}(\A)\to\GL(\mathsf W_l)$ and $\varrho'_l\colon G_{V'_l}(\A)\to\GL(\mathsf W'_l)$ which are trivial on the
+finite parts, and linear forms $\lambda_l$ on $\mathsf W_l$, $\lambda'_l$ on $\mathsf W'_l$, such that for $l<N$ and all $w$, $w'$
+the functions $\mathsf k\mapsto\lambda_l(\varrho_l(\mathsf k)^{-1}w)$ on $G_{V_l,\infty}$ and
+$\mathsf k\mapsto\lambda'_l(\varrho'_l(\mathsf k)^{-1}w')$ on $G_{V'_l,\infty}$ are continuous;
+\item a finite set $I$, numbers $\tau_{\mathsf d}\in\C$ ($\mathsf d\in I$), and for $\mathsf d\in I$ and $l<N$ kernels
+$\vartheta^{\mathsf d}_l\colon G_{V_l}(\A)\times G_{V_{l+1}}(\A)\to\C$ and linear maps
+$\mathsf T^{\mathsf d}_l(g,g')\colon\mathsf W_l\to\mathsf W_{l+1}$ ($g\in G_{V_l,f}$, $g'\in G_{V_{l+1},f}$) with:
+(i) $\vartheta^{\mathsf d}_l(\gamma z,z')=\vartheta^{\mathsf d}_l(z,z')=\vartheta^{\mathsf d}_l(z,\gamma'z')$ for rational $\gamma,\gamma'$;
+(ii) $\mathsf k\mapsto\vartheta^{\mathsf d}_l(z\mathsf k,z')$ is continuous on $G_{V_l,\infty}$;
+(iii) there are open subgroups of $G_{V_l,f}$ and of $G_{V_{l+1},f}$ under which $\vartheta^{\mathsf d}_l$ is right invariant in
+the first, resp.\ the second, variable;
+(iv) \emph{(averaging identity)} for $g\in G_{V_l,f}$, $z'\in G_{V_{l+1}}(\A)$ and $w\in\mathsf W_l$
+\[
+\int_{G_{V_l,\infty}}\vartheta^{\mathsf d}_l(g\mathsf k,z')\,\lambda_l(\varrho_l(\mathsf k)^{-1}w)\,\mathrm d\mathsf k
+=\lambda_{l+1}\bigl(\varrho_{l+1}(z')^{-1}\,\mathsf T^{\mathsf d}_l(g,z'_f)\,w\bigr);
+\]
+and data $\vartheta'^{\mathsf d}_l$, $\mathsf T'^{\mathsf d}_l$ with the same properties for the second chain;
+\item functions $v\colon G_{V_0,f}\to\mathsf W_0$ and $v'\colon G_{V'_0,f}\to\mathsf W'_0$ such that the functions
+\[
+F(z)=\lambda_0\bigl(\varrho_0(z)^{-1}v(z_f)\bigr),\qquad F'(z)=\lambda'_0\bigl(\varrho'_0(z)^{-1}v'(z_f)\bigr)
+\]
+are left invariant under the rational points and right invariant under an open subgroup of the finite part;
+\item a continuous homomorphism $s\colon G_{V'_N}(\A)\to G_{V_N}(\A)$ mapping rational points to rational points,
+$G_{V'_N,\infty}$ into $G_{V_N,\infty}$ and $G_{V'_N,f}$ into $G_{V_N,f}$, with restriction $e$ to $G_{V'_N,f}$, and a bilinear
+form $B$ on $\mathsf W_N\times\mathsf W'_N$ such that, for all $w\in\mathsf W_N$ and $w'\in\mathsf W'_N$, the function
+$\mathsf k\mapsto\lambda_N(\varrho_N(s(\mathsf k))^{-1}w)\,\lambda'_N(\varrho'_N(\mathsf k)^{-1}w')$ on $G_{V'_N,\infty}$ is continuous and
+\[
+\int_{G_{V'_N,\infty}}\lambda_N\bigl(\varrho_N(s(\mathsf k))^{-1}w\bigr)\,\lambda'_N\bigl(\varrho'_N(\mathsf k)^{-1}w'\bigr)\,
+\mathrm d\mathsf k=B(w,w');
+\]
+\item open compact subgroups $K_l\le G_{V_l,f}$ ($l<N$), $K'_l\le G_{V'_l,f}$ ($l\le N$) and pairs $(\mathrm m_l,\mathcal F_l)$,
+$(\mathrm m'_l,\mathcal F'_l)$ normalised at them.
+\end{enumerate}
+Define the lifts $L^{\mathsf d}_0=F$, $L^{\mathsf d}_{l+1}(z')=\int_{\mathcal F_l}\vartheta^{\mathsf d}_l(z,z')L^{\mathsf d}_l(z)\,
+d\mathrm m_l(z)$, and likewise $L'^{\mathsf d}_l$ from $F'$. For tuples $\mathbf g=(g_l)_{l\le N}$, $g_l\in G_{V_l,f}$, put
+$v^{\mathsf d}_0(\mathbf g)=v(g_0)$ and $v^{\mathsf d}_{l+1}(\mathbf g)=\mathsf T^{\mathsf d}_l(g_l,g_{l+1})v^{\mathsf d}_l(\mathbf g)$,
+define $v'^{\mathsf d}_l(\mathbf h)$ likewise, and
+\[
+\mathscr P(\mathbf g,\mathbf h)=\sum_{\mathsf d\in I}\tau_{\mathsf d}\,B\bigl(v^{\mathsf d}_N(\mathbf g),v'^{\mathsf d}_N(\mathbf h)\bigr).
+\]
+Assume \textup{(r)}: $\mathscr P(\mathbf g,\mathbf h)$ does not change if $g_l$ is replaced by $g_l\mathsf u$ with
+$\mathsf u\in K_l$ \textup{(}$l<N$\textup{)}, or $h_l$ by $h_l\mathsf u$ with $\mathsf u\in K'_l$ \textup{(}$l<N$\textup{)}, or, when
+$g_N=e(h_N)$, the pair $(g_N,h_N)$ by $(e(h_N\mathsf u),h_N\mathsf u)$ with $\mathsf u\in K'_N$. Then every integral above
+converges absolutely, and
+\begin{multline}\label{eq:P6S7d-glue}
+\sum_{\mathsf d\in I}\tau_{\mathsf d}\int_{\mathcal F'_N}L^{\mathsf d}_N(s(z))\,L'^{\mathsf d}_N(z)\,d\mathrm m'_N(z)\\
+=\sum_{(\mathbf C,\mathbf C')}\ \prod_{l<N}\frac1{\abs{\Gamma_{K_l}(g_{C_l})}}\prod_{l\le N}\frac1{\abs{\Gamma_{K'_l}(h_{C'_l})}}\,
+\mathscr P\bigl(\mathbf g(\mathbf C,\mathbf C'),\mathbf h(\mathbf C')\bigr),
+\end{multline}
+the sum over $\prod_{l<N}\mathrm{Cl}(V_l,K_l)\times\prod_{l\le N}\mathrm{Cl}(V'_l,K'_l)$, where $g_C$, $h_{C'}$ are any
+representatives, $\mathbf h(\mathbf C')_l=h_{C'_l}$, $\mathbf g(\mathbf C,\mathbf C')_l=g_{C_l}$ for $l<N$ and
+$\mathbf g(\mathbf C,\mathbf C')_N=e(h_{C'_N})$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}glue, GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}one\_\allowbreak{}term, GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}liftC\_\allowbreak{}real, GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}last\_\allowbreak{}int, GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}last\_\allowbreak{}avg, GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}pairP\_\allowbreak{}rat, GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}ptF\_\allowbreak{}rat, GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}sumV\_\allowbreak{}eq, GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}exists\_\allowbreak{}fine\_\allowbreak{}chain, GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}ArrowOK, GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}LastOK, GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}NearOK\par}}
+\begin{proof}
+\emph{Step 0 (finer levels).} By (b)(iii), (c), the continuity of $e$ and the basis of open compact subgroups, there are
+open compact $J_l\le K_l$ ($l<N$) and $J'_l\le K'_l$ ($l\le N$) such that for all $\mathsf d\in I$: $F$ (if $l=0$), resp.\
+$\vartheta^{\mathsf d}_{l-1}$ in its second variable (if $l\ge1$), and $\vartheta^{\mathsf d}_l$ in its first variable are right
+invariant under $J_l$ ($l<N$); the same for the second chain with $J'_l$ ($l<N$); and for $\mathsf u\in J'_N$:
+$\vartheta^{\mathsf d}_{N-1}(z,z's(\mathsf u))=\vartheta^{\mathsf d}_{N-1}(z,z')$ and
+$\vartheta'^{\mathsf d}_{N-1}(z,z'\mathsf u)=\vartheta'^{\mathsf d}_{N-1}(z,z')$ if $N\ge1$, resp.\ $F(zs(\mathsf u))=F(z)$ and
+$F'(z\mathsf u)=F'(z)$ if $N=0$ ($I$ is finite; $s(\mathsf u)=e(\mathsf u)$ is a finite point and $e$, the restriction of $s$, is
+a continuous homomorphism, so the preimage under $e$ of an open subgroup is an open subgroup). Put
+$\omega_l(C)=[K_l:J_l]^{-1}\abs{\Gamma_{J_l}(g_C)}^{-1}$ for $C\in\mathrm{Cl}(V_l,J_l)$, and $\omega'_l$ likewise.
+
+\emph{Step 1 (the lifts are given by vectors).} Fix $\mathsf d$ (omitted from the notation). We show by induction on
+$l\le N$: $L_l$ is left invariant, right invariant under $J_l$ (for $l<N$), and
+$L_l(z)=\lambda_l(\varrho_l(z)^{-1}w_l(z_f))$, where $w_0=v$ and
+\[
+w_{l+1}(g')=\sum_{C\in\mathrm{Cl}(V_l,J_l)}\omega_l(C)\,\mathsf T_l(g_C,g')\,w_l(g_C).
+\]
+For $l=0$ this is (c) and Step 0. Let $l<N$, $z'\in G_{V_{l+1}}(\A)$, and $\Phi(z)=\vartheta_l(z,z')L_l(z)$. It is left
+invariant by (b)(i) and the induction hypothesis, right $J_l$-invariant by Step 0, and
+$\Phi(z\mathsf k)=\vartheta_l(z\mathsf k,z')\lambda_l(\varrho_l(\mathsf k)^{-1}\varrho_l(z)^{-1}w_l(z_f))$ is continuous in $\mathsf k$ by
+(a) and (b)(ii). By \cref{res:P6.S7.R21.L1}, $L_{l+1}(z')$ converges absolutely and, as $\varrho_l$ is trivial on
+$g_C\in G_{V_l,f}$,
+\[
+L_{l+1}(z')=\sum_C\omega_l(C)\int_{G_{V_l,\infty}}\vartheta_l(g_C\mathsf k,z')\,\lambda_l\bigl(\varrho_l(\mathsf k)^{-1}w_l(g_C)\bigr)\,
+\mathrm d\mathsf k .
+\]
+By (b)(iv) and linearity this is $\lambda_{l+1}(\varrho_{l+1}(z')^{-1}w_{l+1}(z'_f))$. Left invariance of $L_{l+1}$ follows
+from (b)(i) in the second variable, and right $J_{l+1}$-invariance (for $l+1<N$) from Step 0. Expanding the recursion
+(finite sums, linearity of the maps $\mathsf T_l$),
+\begin{equation}\label{eq:P6S7d-sumV}
+w_l(g')=\sum_{\mathbf C}\Bigl(\prod_{l''<l}\omega_{l''}(C_{l''})\Bigr)\,v_l\bigl(\mathbf g_{\mathbf C,g'}\bigr),
+\qquad\mathbf C\in\prod_{l''<l}\mathrm{Cl}(V_{l''},J_{l''}),
+\end{equation}
+where $\mathbf g_{\mathbf C,g'}$ has entries $g_{C_{l''}}$ at $l''<l$ and $g'$ at $l$ (the vector $v_l(\mathbf g)$ depends only on
+$g_0,\dots,g_l$). The same holds for the second chain, with $L'_N$ also right invariant under $J'_N$ by Step 0.
+
+\emph{Step 2 (the last integral).} Let $\Phi(z)=L_N(s(z))L'_N(z)$ on $G_{V'_N}(\A)$. It is left invariant ($s$ maps
+rational points to rational points) and right $J'_N$-invariant (by Step 0, since $L_N$ is an integral of
+$\vartheta_{N-1}$ in its second variable if $N\ge1$, and $L_N=F$ if $N=0$). For $h\in G_{V'_N,f}$ we have $s(h\mathsf k)=e(h)s(\mathsf k)$ with $e(h)\in
+G_{V_N,f}$ and $s(\mathsf k)\in G_{V_N,\infty}$, so
+\[
+\Phi(h\mathsf k)=\lambda_N\bigl(\varrho_N(s(\mathsf k))^{-1}w_N(e(h))\bigr)\,\lambda'_N\bigl(\varrho'_N(\mathsf k)^{-1}w'_N(h)\bigr),
+\]
+continuous in $\mathsf k$ by (d). By \cref{res:P6.S7.R21.L1} and (d),
+\[
+\int_{\mathcal F'_N}\Phi\,d\mathrm m'_N=\sum_{C'\in\mathrm{Cl}(V'_N,J'_N)}\omega'_N(C')\,B\bigl(w_N(e(h_{C'})),w'_N(h_{C'})\bigr).
+\]
+Inserting \eqref{eq:P6S7d-sumV} for $w_N$ and $w'_N$ (bilinearity of $B$), multiplying by $\tau_{\mathsf d}$ and summing
+over $\mathsf d$, we obtain that the left side of \eqref{eq:P6S7d-glue} equals
+\begin{equation}\label{eq:P6S7d-fine}
+\sum_{(\mathbf C,\mathbf C')}\prod_{l<N}\omega_l(C_l)\prod_{l\le N}\omega'_l(C'_l)\
+\mathscr P\bigl(\mathbf g(\mathbf C,\mathbf C'),\mathbf h(\mathbf C')\bigr),
+\end{equation}
+the sum over the classes at the levels $J_l$, $J'_l$.
+
+\emph{Step 3 (rational invariance of $\mathscr P$).} Let $\mathbf g,\mathbf h$ with $g_N=e(h_N)$, and $\mathbf g',\mathbf h'$ with
+$g'_l=\gamma_{l,f}g_l$ ($l<N$), $h'_l=\gamma'_{l,f}h_l$ ($l\le N$) for rational $\gamma_l,\gamma'_l$, and $g'_N=e(h'_N)$. We
+show $\mathscr P(\mathbf g',\mathbf h')=\mathscr P(\mathbf g,\mathbf h)$. First, if $\Psi$ is a left invariant function on
+$G_V(\A)$, $\gamma$ rational and $g\in G_{V,f}$, then $\int\Psi(\gamma_fg\mathsf k)\,\mathrm d\mathsf k=\int\Psi(g\mathsf k)\,
+\mathrm d\mathsf k$, because $\gamma_fg\mathsf k=\gamma\,g\,(\gamma_\infty^{-1}\mathsf k)$ and $\mathrm d\mathsf k$ is left invariant.
+For a tuple $\mathbf g$ put $f^{\mathbf g}_l(z)=\lambda_l(\varrho_l(z)^{-1}v_l(\mathbf g_{z_f}))$, where $\mathbf g_{z_f}$ is
+$\mathbf g$ with its $l$-th entry replaced by $z_f$. By (b)(iv),
+$f^{\mathbf g}_{l+1}(z')=\int\vartheta_l(g_l\mathsf k,z')f^{\mathbf g}_l(g_l\mathsf k)\,\mathrm d\mathsf k$. Hence, by induction,
+each $f^{\mathbf g}_l$ is left invariant ($f^{\mathbf g}_0=F$ and (b)(i)), and $f^{\mathbf g'}_l=f^{\mathbf g}_l$ for $l\le N$, by
+the averaging remark applied to $\Psi(z)=\vartheta_l(z,z')f^{\mathbf g}_l(z)$. When $g_N=e(h_N)$ we have
+$f^{\mathbf g}_N(s(h_N\mathsf k))=\lambda_N(\varrho_N(s(\mathsf k))^{-1}v_N(\mathbf g))$, so by (d)
+\[
+B\bigl(v_N(\mathbf g),v'_N(\mathbf h)\bigr)=\int f^{\mathbf g}_N(s(h_N\mathsf k))\,f'^{\mathbf h}_N(h_N\mathsf k)\,\mathrm d\mathsf k .
+\]
+The same holds for $(\mathbf g',\mathbf h')$. The averaging remark, applied to $\gamma'_N$ and to the left invariant function
+$\Psi(z)=f^{\mathbf g}_N(s(z))\,f'^{\mathbf h}_N(z)$, gives the claim after summation over $\mathsf d$.
+
+\emph{Step 4 (regrouping).} By Step 3 and (r), the function $(\mathbf g_{<N},\mathbf h)\mapsto\mathscr P(\mathbf g,\mathbf h)$,
+with $g_N:=e(h_N)$, is invariant under left multiplication of each variable by finite components of rational points and
+under right multiplication of each variable by its level $K_l$, resp.\ $K'_l$; in particular the right side of
+\eqref{eq:P6S7d-glue} does not depend on the representatives. Applying \eqref{eq:P6S7d-regroup} to each of the $2N+1$
+variables in turn (the others fixed; the sums are finite) turns \eqref{eq:P6S7d-fine} into the right side of
+\eqref{eq:P6S7d-glue}. Absolute convergence of every integral was obtained along the way from \cref{res:P6.S7.R21.L1}.
+\end{proof}
+
+We now recall, from \cref{res:P6.S6.R08} and \cref{res:P6.S6.R10a}, the objects of the grid that enter the jets, in the
+form in which they are used. Fix a point and a choice $ch$ in the range of the eventual quantifier of
+\cref{res:P6.S6.R08}(a) (an admissible choice at scale for a real datum $\mathcal R$ satisfying the Hida conditions); we
+write $t$ for a twist (the $\mu\in\mathrm{Tup}$ of \cref{res:P6.S6.R08}). The nodes $V^{\mathrm{top}}_j$ ($j\le m$) of the
+top line and $V_{i,m}$ ($i\le m$) of the row at height $m$ are totally definite: the grid datum prescribes the
+signature of each node at every real place through its negative index, which is $0$ on the top line and on the row at
+height $m$ (an axiom of the grid datum, \cref{res:P6.S6.R08}~(b); for $V_{0,m}=X'$ the signature is that of the space of
+the point, and this uses that the level-character datum is based at $\mu_0$, core condition (H5)), and signatures are
+those of the Gram matrices (\cref{res:P4.S4.R00a}); so these Gram matrices are positive definite at every embedding
+$E\to\C$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}FunObj.\allowbreak{}posDef\_\allowbreak{}top} and
+\LeanRef{GlobalTheory.\allowbreak{}FunObj.\allowbreak{}posDef\_\allowbreak{}grid}). The coefficient spaces $\mathsf W^{\mathrm{top}}_j$, $\mathsf W^{\mathrm{row}}_i$
+($i,j\le m$; the Weyl modules of the weights of the nodes) carry the coefficient actions $\varrho^{\mathrm{top}}_j$,
+$\varrho^{\mathrm{row}}_i$ of the adelic groups through the real frames of $ch$, trivial on the finite parts. At the real
+points these actions are polynomial in the matrix entries, so for every linear form $\lambda$ and every vector $w$ the
+function $\mathsf k\mapsto\lambda(\varrho(\mathsf k)^{-1}w)$ is continuous on the compact real points of every node
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}realActionOnVertexWeight\_\allowbreak{}continuous}). Concretely,
+$\mathsf W^{\mathrm{top}}_j=\nabla_\C(\Lambda^{\mathrm{top}}_j)$ is the polynomial model of \cref{res:P6.S2.R04}~(a) in the
+$\Pl$-tuples $X=(X_\varsigma)_{\varsigma\in\Pl}$ of $N^{\mathrm R}_j\times N^{\mathrm R}_j$ matrices of variables, $N^{\mathrm R}_j$ the rank of
+$V^{\mathrm{top}}_j$ and $\Lambda^{\mathrm{top}}_j=(\Lambda^{\mathrm{top}}_{j,\varsigma})_\varsigma$ the tuple of dominant weights of the node
+(\cref{res:P6.S6.R10}), and likewise $\mathsf W^{\mathrm{row}}_i=\nabla_\C(\Lambda^{\mathrm{row}}_i)$ (for the row the weights are the duals of
+the listed weights); for $g\in\GL_N(\C)^{\Pl}$ and $P\in\nabla_\C(\Lambda)$ we write
+$(g\cdot_\Lambda P)(X)=\prod_\varsigma\det(g_\varsigma)^{\operatorname{ds}(\Lambda_\varsigma)}P((g_\varsigma^{\mathsf T}X_\varsigma)_\varsigma)$ (the action of
+\cref{res:P5.S2.R15}~(c) in each block). If $\mathsf k$ is a real point with matrices $\kappa_\varsigma$ in the real frames of the
+standard datum of the grid choice, then $\varrho^{\mathrm{top}}_j(\mathsf k)^{-1}v=\kappa^{\mathsf T}\cdot_{\Lambda^{\mathrm{top}}_j}v$, and the same
+for the row (formalized as \LeanRef{GlobalTheory.\allowbreak{}DefStep.\allowbreak{}realAct} and
+\LeanRef{GlobalTheory.\allowbreak{}AvgJet.\allowbreak{}evalAt\_\allowbreak{}rhoK}). Let
+$\iota\colon G_{V_{m,m}}(\A)\to G_{V^{\mathrm{top}}_m}(\A)$ be the stabiliser embedding, $\iota_f$ its restriction to the finite
+parts, and $B^{\mathrm{br}}$ the branching pairing of $\mathsf W^{\mathrm{top}}_m$ with $\mathsf W^{\mathrm{row}}_m$. For a twist $t$,
+a datum $\Phi$ and a coset family $\beta\in\mathrm{supp}(t,\Phi)$ the level groups are $K^{\mathrm{top}}_0=K^+$ (the level-plus group of
+$V^{\mathrm{top}}_0$), $K^{\mathrm{top}}_j(\beta)$ ($0<j<m$) and $K^{\mathrm{row}}_i(t)$ ($i\le m$), the last ones independent of
+$\Phi$ and $\beta$ (they are the levels $\mathrm{levTop}(t,\Phi,\beta,j)$ and $\mathrm{levRow}(t,i)$ of
+\cref{res:P6.S6.R10a}). A \emph{term volume} for $(t,\Phi,\beta)$ (\cref{res:P6.S6.R08}(c)) is a volume datum $M$ whose
+pairs at $V^{\mathrm{top}}_j$ ($j<m$) and $V_{i,m}$ ($i\le m$) are normalised at $K^{\mathrm{top}}_j(\beta)$, resp.\
+$K^{\mathrm{row}}_i(t)$: at these nodes the negative index is $0$, and being at a level means being normalised at it.
+
+{\sloppy\emph{Fock compositions.} Let $p_j$ be the pair of the top arrow $\mathrm{col}(t,j)\colon V^{\mathrm{top}}_j\to V^{\mathrm{top}}_{j+1}$ and
+$\omega_{p_j}$ its Weil representation (\cref{res:P6.S6.R08}~(b)); write $\mathrm{st}(X)$ for the standard point of the grid choice at a
+node $X$ (a finite point), $\mathrm{vec}(\mathsf d)$ for the vector which the normal datum attaches to a finite datum $\mathsf d$ which
+has a vector, and $\mathrm{mv}(\mathsf d)=\omega_{p_j}(\mathrm{st}(V^{\mathrm{top}}_j),\mathrm{st}(V^{\mathrm{top}}_{j+1}))\,\mathrm{vec}(\mathsf d)$ for
+the moved vector (\cref{res:P6.S6.R08}~(c)). The \emph{jet exponent} of $p_j$ is $\mathbf n_j\in\N^{\Pl}$,
+$n_{j,\varsigma}=\Lambda^{\mathrm{top}}_{j+1,\varsigma,N^{\mathrm R}_j}-\operatorname{ds}(\Lambda^{\mathrm{top}}_{j+1,\varsigma})$; the weights satisfy
+$(\Lambda^{\mathrm{top}}_{j+1,\varsigma})^\circ=\operatorname{ext}\bigl((\Lambda^{\mathrm{top}}_{j,\varsigma})^\circ+n_{j,\varsigma}\bigr)$, so the jet
+maps $\operatorname{jet}(J,\mathbf n_j)$ of \cref{res:P6.S2.R03}~(f) ($N=N^{\mathrm R}_j\le N'=N^{\mathrm R}_{j+1}$) map $\mathsf W^{\mathrm{top}}_j$
+into $\mathsf W^{\mathrm{top}}_{j+1}$ for every $J$ (\cref{res:P6.S2.R04}~(iv); the identity of the weights is a check on the parameter lists of
+the two nodes, formalized as \LeanRef{GlobalTheory.\allowbreak{}FunObj.\allowbreak{}wtOK\_\allowbreak{}of\_\allowbreak{}defPair}). For a theta function
+$f$ at $p_j$ and finite points $g,g'$ of $\U(V^{\mathrm{top}}_j)$, $\U(V^{\mathrm{top}}_{j+1})$, the \emph{Fock composition} of $f$ is the
+linear map
+\begin{equation}\label{eq:P6S7d-fockComp}
+\begin{gathered}
+\mathcal C_f(g,g')\colon\mathsf W^{\mathrm{top}}_j\to\mathsf W^{\mathrm{top}}_{j+1},\qquad
+\mathcal C_f(g,g')v=\operatorname{jet}(J,\mathbf n_j)v,\\
+J(\mathfrak m)=\vartheta_{\mathrm{col}(t,j)}\bigl(\mathrm{fock}^{\mathrm{st}}_{p_j}(f,Z^{\mathfrak m})\bigr)(g,g'),
+\end{gathered}
+\end{equation}
+where $Z^{\mathfrak m}$ is the monomial of the multi-index $\mathfrak m$ in the variables $Z_{\varsigma,\alpha',\alpha}$ of
+\cref{res:P6.S2.R03}~(f) and $\mathrm{fock}^{\mathrm{st}}_{p_j}$ is the Fock vector of \cref{res:P6.S6.R08}~(b) formed with the complex frames
+of the standard datum instead of the frames of the Weil datum; it is linear in $f$. The \emph{unnormalised finite Fock composition} of a finite datum $\mathsf d$
+at $p_j$ which has a vector is $C_{\mathsf d}(g,g')=\mathcal C_{\mathrm{vec}(\mathsf d)}(g\,\mathrm{st}(V^{\mathrm{top}}_j),g'\,\mathrm{st}(V^{\mathrm{top}}_{j+1}))$.
+Because $\omega_{p_j}$ at finite points commutes with the Fock raising operators (which act at the archimedean places) and the two systems of
+frames differ by a fixed linear substitution $P\mapsto P^{\mathrm{fr}}$ of the matrix variables,
+\begin{equation}\label{eq:P6S7d-Cjet}
+\begin{gathered}
+C_{\mathsf d}(g,g')v=\operatorname{jet}(J_{\mathsf d},\mathbf n_j)v,\\
+J_{\mathsf d}(\mathfrak m)=\vartheta_{\mathrm{col}(t,j)}\bigl(\mathrm{fock}_{p_j}(\mathrm{mv}(\mathsf d),(Z^{\mathfrak m})^{\mathrm{fr}})\bigr)(g,g')
+\end{gathered}
+\end{equation}
+(the definition of $\mathcal C_f$ is \LeanRef{GlobalTheory.\allowbreak{}FunObj.\allowbreak{}fockComp}; the identity
+\eqref{eq:P6S7d-Cjet} is formalized as
+\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}fockComponent\_\allowbreak{}transportedPoints\_\allowbreak{}eq\_\allowbreak{}jetOperator}). The same
+definitions along the row at height $m$, for the pairs of the arrows $\mathrm{right}(i,m)$ ($i<m$) and the spaces $\mathsf W^{\mathrm{row}}_i$,
+give $\mathcal C'_f$ and $C'_{\mathsf d}$. For a pure datum $\mathsf d=(\mathsf d_1,\mathsf d_2)$ of $t$ whose finite data have vectors the
+\emph{finite kernel maps} are the normalised finite Fock compositions
+$\mathsf T^{\mathsf d}_j(g,g')=\sigma_jC_{\mathsf d_{1,j}}(g,g')\colon\mathsf W^{\mathrm{top}}_j\to\mathsf W^{\mathrm{top}}_{j+1}$
+($g\in G_{V^{\mathrm{top}}_j,f}$, $g'\in G_{V^{\mathrm{top}}_{j+1},f}$) and
+$\mathsf T'^{\mathsf d}_i(h,h')=\sigma'_iC'_{\mathsf d_{2,i}}(h,h')\colon\mathsf W^{\mathrm{row}}_i\to\mathsf W^{\mathrm{row}}_{i+1}$, where $\sigma_j$,
+$\sigma'_i$ are the normalising scalars which the normal datum attaches to the pairs (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}FunObj.\allowbreak{}Normal.\allowbreak{}kkMap}). For tuples
+$\mathbf g=(g_j)_{j\le m}$, $\mathbf h=(h_i)_{i\le m}$ of finite points put
+\[
+\mathsf T^{\mathsf d}(\mathbf g)=\mathsf T^{\mathsf d}_{m-1}(g_{m-1},g_m)\cdots\mathsf T^{\mathsf d}_0(g_0,g_1)
+\]
+and define $\mathsf T'^{\mathsf d}(\mathbf h)$ likewise. For an expansion $\tau$ of $\beta$ the \emph{pairing of points} is the bilinear form
+\begin{equation}\label{eq:P6S7d-Pi}
+\Pi_\tau(\mathbf g,\mathbf h)(w,w')=\sum_{\mathsf d}\tau_{\mathsf d}\,
+B^{\mathrm{br}}\bigl(\mathsf T^{\mathsf d}(\mathbf g)\,\mathrm{fr}\,w,\ \mathsf T'^{\mathsf d}(\mathbf h)\,\mathrm{fr}'w'\bigr)
+\end{equation}
+on $\mathsf W^{\mathrm{top}}_0\times\mathsf W^\flat_0$, where $\mathsf W^\flat_0$ is the listed coefficient space of $V_{0,m}$ and
+$\mathrm{fr}$, $\mathrm{fr}'$ are the inverse frame actions at the base nodes ($\mathrm{fr}'$ preceded by the canonical
+identification of $\mathsf W^\flat_0$ with $\mathsf W^{\mathrm{row}}_0$). Let
+\[
+\mathrm{Cl}(\beta)=\prod_{j<m}\mathrm{Cl}\bigl(V^{\mathrm{top}}_j,K^{\mathrm{top}}_j(\beta)\bigr)\times\prod_{i\le m}
+\mathrm{Cl}\bigl(V_{i,m},K^{\mathrm{row}}_i(t)\bigr);
+\]
+for $\mathbf C=(C_j,C'_i)\in\mathrm{Cl}(\beta)$, with representatives $g_{C_j}$, $h_{C'_i}$ fixed once and for all (by
+\cref{res:P6.S7.R21.L2}, the identity of \cref{res:P6.S7.R21} holds for every such choice), put $\mathbf h(\mathbf C)_i=h_{C'_i}$,
+$\mathbf g(\mathbf C)_j=g_{C_j}$ ($j<m$), $\mathbf g(\mathbf C)_m=\iota_f(h_{C'_m})$, and let $\gamma(\mathbf C)$ be the product of
+the orders $\abs{\Gamma(g_{C_j})}$ and $\abs{\Gamma(h_{C'_i})}$ at the respective levels. For functions
+$\Psi\colon G_{V^{\mathrm{top}}_0,f}\to\mathsf W^{\mathrm{top}}_0$ and $F\colon G_{V_{0,m},f}\to\mathsf W^\flat_0$ the \emph{class sum}
+is
+\begin{equation}\label{eq:P6S7d-classSum}
+\mathrm{classSum}(\Phi,\beta,\tau;\Psi,F)=\sum_{\mathbf C\in\mathrm{Cl}(\beta)}\frac{
+\Pi_\tau\bigl(\mathbf g(\mathbf C),\mathbf h(\mathbf C)\bigr)\bigl(\Psi(\mathbf g(\mathbf C)_0),F(\mathbf h(\mathbf C)_0)\bigr)}{\gamma(\mathbf C)}.
+\end{equation}
+The two \emph{jets} are $\Psi^{\C}_{\mathsf a}=\psi_{\C}(\Psi_{\mathsf a})\colon G_{V^{\mathrm{top}}_0,f}\to\mathsf W^{\mathrm{top}}_0$, the complexified
+coefficient function of the $\mathsf a$-th column of $ch$, and $F^\flat_{t,y}=\mathrm{formC}_t(y)\colon G_{V_{0,m},f}\to\mathsf W^\flat_0$,
+the coefficient function of the form of a vector $y$ of the Hilbert space $H_X(t)$ of $\mathcal R$. We write
+$\varphi_{\mathsf a}=\mathrm{colFn}_{\mathsf a}$ for the $\mathsf a$-th column function and $F_{t,y}=\mathrm{formTop}_t(y)$ for the form of $y$ on $V_{0,m}$.
+Finally, by \cref{res:P6.S6.R08}(c), for a pair $P=(P_{\mathrm{col}},P_{\mathrm{row}})$ of tuples of polynomials (the $Q$ of
+\cref{res:P6.S6.R08}(c): $P_{\mathrm{col},j}$ in the matrix variables of the pair of the top arrow $V^{\mathrm{top}}_j\to
+V^{\mathrm{top}}_{j+1}$, $P_{\mathrm{row},i}$ in those of the pair of $\mathrm{right}(i,m)$) and a pure datum $\mathsf d$,
+\[
+\mathrm{defPer}_t(M,P,\mathsf d;\varphi,F)=\int_{\mathcal F_{m,m}}L^{\mathrm{top}}_m(\iota(z))\,L^{\mathrm{row}}_m(z)\,d\mathrm m_{m,m}(z),
+\]
+where $L^{\mathrm{top}}_0=\varphi$, $L^{\mathrm{row}}_0=F$, and each further step integrates over the fundamental domain of $M$ at
+the source node against the theta kernel $\vartheta^{t,\mathsf d,P}_j$ of the Fock vector
+$\mathrm{fock}(\mathrm{mv}(\mathsf d_{1,j}),P_{\mathrm{col},j})$ (top line), resp.\ $\vartheta'^{t,\mathsf d,P}_i$ of
+$\mathrm{fock}(\mathrm{mv}(\mathsf d_{2,i}),P_{\mathrm{row},i})$ (row at height $m$), $\mathrm{mv}$ the moved vector of
+\cref{res:P6.S6.R08}(c).\par}
+
+\begin{lemma}[The last node]\label{res:P6.S7.R21.L3}\Origin{F}
+For all linear forms $\lambda$ on $\mathsf W^{\mathrm{top}}_m$ and $\lambda'$ on $\mathsf W^{\mathrm{row}}_m$ there is $c\in\C$ such
+that the hypotheses \textup{(d)} of \cref{res:P6.S7.R21.L2} hold for $V_N=V^{\mathrm{top}}_m$, $V'_N=V_{m,m}$,
+$\varrho_N=\varrho^{\mathrm{top}}_m$, $\varrho'_N=\varrho^{\mathrm{row}}_m$, $\lambda_N=\lambda$, $\lambda'_N=\lambda'$, $s=\iota$,
+$e=\iota_f$ and $B=c\,B^{\mathrm{br}}$.
+\end{lemma}
+{\raggedright\Lean{last\_\allowbreak{}functional\_\allowbreak{}compatible (private), GlobalTheory.\allowbreak{}TopIntegral.\allowbreak{}real\_\allowbreak{}average, GlobalTheory.\allowbreak{}BrUnique.\allowbreak{}brPair\_\allowbreak{}unique, GlobalTheory.\allowbreak{}TopIntegral.\allowbreak{}exists\_\allowbreak{}orthogonal\_\allowbreak{}summand\_\allowbreak{}embedding\_\allowbreak{}hom\par}}
+\begin{proof}\sloppy
+The embedding $\iota$ of the orthogonal summand $V_{m,m}\subset V^{\mathrm{top}}_m$ (\cref{res:P6.S6.R08}~(b)) extends
+an isometry of $V_{m,m}$ by the identity on the anisotropic line $Ez$; computed place by place, it is a continuous
+homomorphism which maps rational points to rational points, real points to real points and finite points to finite
+points, with restriction $\iota_f$ to the latter (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}TopIntegral.\allowbreak{}exists\_\allowbreak{}orthogonal\_\allowbreak{}summand\_\allowbreak{}embedding\_\allowbreak{}hom},
+\LeanRef{GlobalTheory.\allowbreak{}RealType.\allowbreak{}Emb\_\allowbreak{}fin} and
+\LeanRef{GlobalTheory.\allowbreak{}RealType.\allowbreak{}Emb\_\allowbreak{}mem\_\allowbreak{}inf}). The coefficient actions are
+continuous (as recalled before the lemma), so
+$\mathsf k\mapsto\lambda(\varrho^{\mathrm{top}}_m(\iota\mathsf k)^{-1}w)\,\lambda'(\varrho^{\mathrm{row}}_m(\mathsf k)^{-1}w')$ is continuous
+on the compact group $G_{V_{m,m},\infty}$ ($V_{m,m}$ is totally definite, as recalled above). Put
+\[
+\beta_0(w,w')=\int_{G_{V_{m,m},\infty}}\lambda\bigl(\varrho^{\mathrm{top}}_m(\iota\mathsf k)^{-1}w\bigr)\,
+\lambda'\bigl(\varrho^{\mathrm{row}}_m(\mathsf k)^{-1}w'\bigr)\,\mathrm d\mathsf k,
+\]
+a bilinear form. For $\mathsf k_0\in G_{V_{m,m},\infty}$ the substitution $\mathsf k\mapsto\mathsf k_0\mathsf k$ (invariance of
+$\mathrm d\mathsf k$) gives $\beta_0(\varrho^{\mathrm{top}}_m(\iota\mathsf k_0)w,\varrho^{\mathrm{row}}_m(\mathsf k_0)w')=\beta_0(w,w')$.
+Through the real frames, $G_{V_{m,m},\infty}$ is a product over the real places of unitary groups $\U(n')$,
+$n'=\dim V_{m,m}$, embedded block diagonally in $\U(n'+1)$: every family of unitary matrices is the image of a compact
+real point $\mathsf k$, acting on $\mathsf W^{\mathrm{row}}_m$ by the family and on $\mathsf W^{\mathrm{top}}_m$, through
+$\iota$, by the block diagonal family (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}TopIntegral.\allowbreak{}exists\_\allowbreak{}real\_\allowbreak{}point}). At each real place the
+weight of $V_{m,m}$ interlaces the weight of $V^{\mathrm{top}}_m$, with equal last entries; this is a direct check on the
+parameter lists of the two nodes, of the kind of \cref{res:P6.S6.R02}~(iii), (iv) (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}WtInterlaceC.\allowbreak{}weights\_\allowbreak{}top\_\allowbreak{}grid}). An invariant bilinear form
+corresponds, through the non-degenerate pairing of $\mathsf W^{\mathrm{row}}_m$ with its dual, to an equivariant linear map
+from the restriction of $\mathsf W^{\mathrm{top}}_m$ to $G_{V_{m,m},\infty}$ to the dual of $\mathsf W^{\mathrm{row}}_m$. By Weyl's
+branching rule (\cref{res:P5.S2.R20}), with the irreducibility and disjointness of \cref{res:P5.S2.R17} and the fact that
+the $\Hom$ space of external tensor products of representations of a product of groups is the tensor product of the
+$\Hom$ spaces (both compact groups act completely reducibly), the space of such maps has dimension at most $1$. The map
+attached in this way to $B^{\mathrm{br}}$ is the external tensor product over the real places of the standard branching
+maps of the two weights (\cref{res:P7.S6.R15.L7}; the equal last entries are the hypothesis there). Each factor is
+equivariant under $\GL_{n'}(\C)$, embedded by $g\mapsto\operatorname{diag}(g,1)$, hence under $\U(n')$, and the tensor
+product is non-zero: it maps the tensor product of the branching vectors (\cref{res:P5.S2.R25}) to a non-zero multiple
+of the tensor product of the extremal vectors (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}BranchFormula.\allowbreak{}brOne\_\allowbreak{}sqAct},
+\LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}Ker.\allowbreak{}brStd\_\allowbreak{}xiTen} and
+\LeanRef{GlobalTheory.\allowbreak{}BranchMultOne.\allowbreak{}brOneRep\_\allowbreak{}ne\_\allowbreak{}zero}). So it spans the space of
+equivariant maps, and every invariant bilinear form is a multiple of $B^{\mathrm{br}}$ (the formalization proves the
+multiplicity-one statement factor by factor from \cref{res:P5.S2.R20}~(b), as
+\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}eq\_\allowbreak{}smul\_\allowbreak{}brStd\_\allowbreak{}of\_\allowbreak{}equivariant}).
+Hence $\beta_0=c\,B^{\mathrm{br}}$ for some $c$, which is the averaging identity of (d).
+\end{proof}
+
+The averaging identities of the arrows rest on a form of Howe duality for the compact pair $(\U(a),\GL_b(\C))$ acting on polynomials in a
+$b\times a$ matrix. For the next two lemmas fix a finite set $\mathcal I$ and integers $1\le a\le b$; $\mathcal P_a$ is the ring of polynomials in
+the $\mathcal I$-tuples $X=(X_\varsigma)_{\varsigma\in\mathcal I}$ of $a\times a$ matrices of variables (the ring $\mathcal P_\C(\mathcal I;a)$ of the
+conventions of Section~P6.S2, used in \cref{res:P6.S2.R03}), and $\mathcal P_{b\times a}$ the ring of polynomials in the $\mathcal I$-tuples $Z=(Z_\varsigma)$ of $b\times a$ matrices of
+variables $Z_{\varsigma,\alpha',\alpha}$ ($\alpha'\le b$, $\alpha\le a$). For $w\in\GL_b(\C)^{\mathcal I}$ let
+$S_w\colon\mathcal P_a\to\mathcal P_{b\times a}$ be the algebra homomorphism
+\[
+(S_wF)(Z)=F\bigl(((Z_\varsigma^{\mathsf T}w_\varsigma)|_a)_\varsigma\bigr),
+\]
+$(\cdot)|_a$ keeping the first $a$ columns; this is the substitution of \cref{res:P6.S2.R03}~(f) specialised at $X'=w$, so that, for every
+$J$, $\mathbf n\in\N^{\mathcal I}$ and $v\in\mathcal P_a$, with $\det^{\mathbf n}=\prod_\varsigma\det(X_\varsigma)^{n_\varsigma}$ (more generally, for a tuple $g=(g_\varsigma)$ of square matrices and
+$e\in\Z^{\mathcal I}$ we write $\det(g)^e=\prod_\varsigma\det(g_\varsigma)^{e_\varsigma}$, and $\operatorname{ds}(\Lambda)=(\operatorname{ds}(\Lambda_\varsigma))_\varsigma$),
+\begin{equation}\label{eq:P6S7d-jetEval}
+\bigl(\operatorname{jet}(J,\mathbf n)v\bigr)(w)=\ell_J\bigl(S_w(v\det\nolimits^{\mathbf n})\bigr),
+\end{equation}
+where $\ell_J$ is the linear form on $\mathcal P_{b\times a}$ with $\ell_J(Z^{\mathfrak m})=J(\mathfrak m)$ (write
+$S_w(v\det^{\mathbf n})=\sum_{\mathfrak m}Z^{\mathfrak m}c_{\mathfrak m}(w)$ as in \cref{res:P6.S2.R03}~(f); formalized as
+\LeanRef{GlobalTheory.\allowbreak{}KJInf.\allowbreak{}ClsVal.\allowbreak{}evalAt\_\allowbreak{}jetMap}). For a tuple $\Lambda$ of dominant weights of
+length $a$ and $\mathbf n\in\N^{\mathcal I}$ put
+$V(\Lambda,\mathbf n)=\{F\det^{\mathbf n}:F\in\nabla_\C(\Lambda)\}\subseteq\mathcal P_a$.
+
+\begin{lemma}[Equivariant maps are combinations of substitutions]\label{res:P6.S7.R21.L6}\Origin{F}
+Let $\Lambda$ be a tuple of dominant weights of length $a$, $\mathbf n\in\N^{\mathcal I}$, and $\mathcal Q\colon\mathcal P_a\to\mathcal P_{b\times a}$ a
+linear map such that
+\[
+\mathcal Q\bigl(F((u_\varsigma^{\mathsf T}X_\varsigma)_\varsigma)\bigr)(Z)=(\mathcal QF)((Z_\varsigma u_\varsigma)_\varsigma)\qquad
+\bigl(F\in V(\Lambda,\mathbf n),\ u\in\U(a)^{\mathcal I}\bigr).
+\]
+Then there are $r\in\N$, $w_1,\dots,w_r\in\GL_b(\C)^{\mathcal I}$ and $s_1,\dots,s_r\in\C$ such that $\mathcal QF=\sum_{k\le r}s_kS_{w_k}F$ for every
+$F\in V(\Lambda,\mathbf n)$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}KJInf.\allowbreak{}howeSpan\_\allowbreak{}all, GlobalTheory.\allowbreak{}KJInf.\allowbreak{}HoweSpan, GlobalTheory.\allowbreak{}HoweOne.\allowbreak{}howeSpan\_\allowbreak{}unit, GlobalTheory.\allowbreak{}KJInf.\allowbreak{}HoweDualityMaps.\allowbreak{}pure\_\allowbreak{}rep, GlobalTheory.\allowbreak{}T.\allowbreak{}mem\_\allowbreak{}span\_\allowbreak{}tprod\_\allowbreak{}of\_\allowbreak{}commute\_\allowbreak{}at\_\allowbreak{}each\_\allowbreak{}place, GlobalTheory.\allowbreak{}T.\allowbreak{}equivariantHom\_\allowbreak{}multiplicityFree\_\allowbreak{}irreducible\par}}
+\begin{proof}\sloppy
+Let $\U(a)$ act on $\mathcal P_a$ by $u\cdot F=F(u^{\mathsf T}X)$ and $\U(a)\times\GL_b(\C)$ on $\mathcal P_{b\times a}$ by
+$((u,h)\cdot P)(Z)=P(h^{\mathsf T}Zu)$ (blockwise when $\abs{\mathcal I}>1$). For $w\in\GL_b(\C)^{\mathcal I}$,
+\[
+\begin{gathered}
+S_w(u\cdot F)(Z)=F\bigl(u^{\mathsf T}(Z^{\mathsf T}w)|_a\bigr)=F\bigl(((Zu)^{\mathsf T}w)|_a\bigr)=((u,1)\cdot S_wF)(Z),\\
+((1,h)\cdot S_wF)(Z)=(S_{hw}F)(Z),
+\end{gathered}
+\]
+so every $S_w$ is $\U(a)$-equivariant and the set of the $S_w$ is stable under composition with $(1,h)\cdot$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}HoweOne.\allowbreak{}subMap\_\allowbreak{}intertwines} and
+\LeanRef{GlobalTheory.\allowbreak{}HoweOne.\allowbreak{}comp\_\allowbreak{}subMap}). The hypothesis says that $\mathcal Q$ is equivariant on
+$V(\Lambda,\mathbf n)$.
+
+\emph{One block.} Let $\abs{\mathcal I}=1$ and $V=V(\Lambda,\mathbf n)$. Substitutions $F\mapsto F(gX)$ preserve the conditions (D1), (D2) of
+\cref{res:P6.S2.R04}~(a), which concern right multiplication, and multiply $\det(X)^n$ by $\det(g)^n$; so $V$ is a finite-dimensional
+$\U(a)$-stable subspace, and $P\mapsto P\det(X)^n$ is an isomorphism from $\nabla_\C(\Lambda^\circ)$ with the action $P\mapsto P(u^{\mathsf T}X)$,
+twisted by the character $\det(u)^n$, onto $V$. By \cref{res:P5.S2.R17}~(a) and \cref{res:P5.S2.R15}~(c), $V$ is an irreducible
+representation of $\U(a)$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}weylDeterminantTwistTensor\_\allowbreak{}unitIndex\_\allowbreak{}irreducible\_\allowbreak{}unitary}). Let
+$\mathcal S$ be the span of the restrictions $S_w|_V$, $w\in\GL_b(\C)$: a subspace of $\Hom_{\U(a)}(V,\mathcal P_{b\times a})$, stable under
+composition with $(1,h)\cdot$ for $h\in\GL_b(\C)$, and non-zero, because $S_1$ is a renaming of variables, hence injective (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}HoweOne.\allowbreak{}subY\_\allowbreak{}one\_\allowbreak{}injective}). By the $(\GL_a,\GL_b)$-duality
+\cref{res:A.5.11}~(a) (for $N=a$, $N'=b$, restricted to $\U(a)\times\GL_b(\C)$), $\mathcal P_{b\times a}=\bigoplus_\mu A_\mu\otimes B_\mu$ with
+irreducible, pairwise non-isomorphic $\U(a)$-modules $A_\mu$ and irreducible $\GL_b(\C)$-modules $B_\mu$ (the Schur modules stay
+irreducible and pairwise non-isomorphic on $\U(a)$, \cref{res:P5.S2.R17}; formalized as
+\LeanRef{GlobalTheory.\allowbreak{}HoweOne.\allowbreak{}equiv\_\allowbreak{}unitary\_\allowbreak{}gl}). As $V$ is finite-dimensional and
+irreducible, Schur's lemma gives
+\[
+\Hom_{\U(a)}(V,\mathcal P_{b\times a})=\textstyle\bigoplus_\mu\Hom_{\U(a)}(V,A_\mu)\otimes B_\mu
+\]
+with at most one non-zero summand, whose first factor has dimension $1$; so $\Hom_{\U(a)}(V,\mathcal P_{b\times a})$ is $0$ or an irreducible $\GL_b(\C)$-module for the
+action by composition with $(1,h)\cdot$. Its non-zero stable subspace $\mathcal S$ is all of it, and $\mathcal Q|_V\in\mathcal S$, which is the
+claim (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}equivariantHom\_\allowbreak{}multiplicityFree\_\allowbreak{}irreducible} and
+\LeanRef{GlobalTheory.\allowbreak{}HoweOne.\allowbreak{}howeSpan\_\allowbreak{}unit}).
+
+\emph{Several blocks.} Products of polynomials in disjoint sets of variables identify $\mathcal P_a$ with
+$\bigotimes_\varsigma\mathcal P^{(\varsigma)}_a$ and $\mathcal P_{b\times a}$ with $\bigotimes_\varsigma\mathcal P^{(\varsigma)}_{b\times a}$ (one block each), and $V(\Lambda,\mathbf n)$, which is spanned
+by products (\cref{res:P6.S2.R04}~(a)), with $\bigotimes_\varsigma V_\varsigma$, $V_\varsigma=V(\Lambda_\varsigma,n_\varsigma)$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}KJInf.\allowbreak{}HoweDualityMaps.\allowbreak{}tenU} and
+\LeanRef{GlobalTheory.\allowbreak{}KJInf.\allowbreak{}HoweDualityMaps.\allowbreak{}span\_\allowbreak{}jY}). Taking $u$ equal to $1$ outside one
+$\varsigma$, the hypothesis says that $\mathcal Q|_V$ commutes with the action of $\U(a)$ in each factor separately. Since the $V_\varsigma$ are
+finite-dimensional,
+\[
+\Hom\Bigl(\textstyle\bigotimes_\varsigma V_\varsigma,\bigotimes_\varsigma\mathcal P^{(\varsigma)}_{b\times a}\Bigr)=\bigotimes_\varsigma
+\Hom\bigl(V_\varsigma,\mathcal P^{(\varsigma)}_{b\times a}\bigr);
+\]
+commuting with the action in the factor $\varsigma$ is the vanishing of the linear maps
+$t\mapsto t\circ(u\cdot)-(u,1)\cdot t$ ($u\in\U(a)$) applied in that factor, and as tensor products of vector spaces are exact, the elements
+annihilated by all of them form $\bigotimes_\varsigma\Hom_{\U(a)}(V_\varsigma,\mathcal P^{(\varsigma)}_{b\times a})$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}mem\_\allowbreak{}span\_\allowbreak{}tprod\_\allowbreak{}of\_\allowbreak{}commute\_\allowbreak{}at\_\allowbreak{}each\_\allowbreak{}place}).
+So $\mathcal Q|_V$ is a finite sum of tensor products $\bigotimes_\varsigma t_\varsigma$ of equivariant maps, by the case of one block each
+$t_\varsigma$ is a combination of substitutions $S_{w_\varsigma}$, and $\bigotimes_\varsigma S_{w_\varsigma}=S_{(w_\varsigma)_\varsigma}$, both being
+algebra homomorphisms acting block by block. Expanding the products gives the claim (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}KJInf.\allowbreak{}HoweDualityMaps.\allowbreak{}pure\_\allowbreak{}rep}).
+\end{proof}
+
+\begin{lemma}[Compact averages of Fock polynomials]\label{res:P6.S7.R21.L7}\Origin{F}
+Let $\Lambda$ be a tuple of dominant weights of length $a$, $\Lambda'$ one of length $b$, and $\mathbf n\in\N^{\mathcal I}$ such that
+$\operatorname{jet}(J,\mathbf n)$ maps $\nabla_\C(\Lambda)$ into $\nabla_\C(\Lambda')$ for every $J$. Let $K$ be a topological group with a
+left invariant probability measure $\mathrm dk$ on its Borel sets and $r\colon K\to\U(a)^{\mathcal I}$ a continuous homomorphism onto
+$\U(a)^{\mathcal I}$. For every $Q\in\mathcal P_{b\times a}$ and every linear form $\lambda$ on $\nabla_\C(\Lambda)$ there is a linear form
+$\lambda'$ on $\nabla_\C(\Lambda')$ such that for every linear form $\ell$ on $\mathcal P_{b\times a}$, every $h\in\GL_b(\C)^{\mathcal I}$ and every
+$v\in\nabla_\C(\Lambda)$
+\begin{multline*}
+\int_K\det(r(k))^{\mathbf n-\operatorname{ds}(\Lambda)}\det(h)^{\operatorname{ds}(\Lambda')}\;
+\ell\Bigl(Q\bigl((h_\varsigma^{\mathsf T}Z_\varsigma\overline{r(k)_\varsigma})_\varsigma\bigr)\Bigr)\,
+\lambda\bigl(r(k)^{\mathsf T}\cdot_\Lambda v\bigr)\,\mathrm dk\\
+=\lambda'\bigl(h^{\mathsf T}\cdot_{\Lambda'}\operatorname{jet}(J_\ell,\mathbf n)v\bigr),
+\end{multline*}
+where $J_\ell(\mathfrak m)=\ell(Z^{\mathfrak m})$; the integrand is bounded and continuous.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}compactUnitaryAverage\_\allowbreak{}fockPolynomial\_\allowbreak{}jetFunctional, GlobalTheory.\allowbreak{}AvgJet.\allowbreak{}avg\_\allowbreak{}jet, GlobalTheory.\allowbreak{}KJAvg.\allowbreak{}avg\_\allowbreak{}span, GlobalTheory.\allowbreak{}AvgJet.\allowbreak{}dual\_\allowbreak{}eq\_\allowbreak{}sum\_\allowbreak{}evalAt, GlobalTheory.\allowbreak{}RowHoweAvg.\allowbreak{}avg\_\allowbreak{}eq\_\allowbreak{}jet\par}}
+\begin{proof}\sloppy
+The integrand is a polynomial in the entries of $r(k)$ and their conjugates, which are bounded, and is continuous in $k$.
+
+\emph{Step 1 (evaluations).} A polynomial in $\mathcal P_a$ which vanishes at all tuples of invertible matrices is $0$ (multiply by
+$\prod_\varsigma\det X_\varsigma$ and argue as in the proof of \cref{res:P6.S2.R03}~(i)); hence the evaluations at such tuples span the dual of
+the finite-dimensional space $\nabla_\C(\Lambda)$, and $\lambda(P)=\sum_{y\in Y}c_yP(y)$ for a finite set $Y$ of invertible tuples and numbers
+$c_y$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}AvgJet.\allowbreak{}dual\_\allowbreak{}eq\_\allowbreak{}sum\_\allowbreak{}evalAt}).
+
+\emph{Step 2 (the average is equivariant).} Fix $y\in Y$. Write $Q(Z\bar g)=\sum_{\mathfrak m}Z^{\mathfrak m}q_{\mathfrak m}(g)$ (a finite sum,
+$q_{\mathfrak m}$ polynomial in the entries of $\bar g$), and define the linear map $\mathcal Q_y\colon\mathcal P_a\to\mathcal P_{b\times a}$ by
+\[
+\mathcal Q_yF=\sum_{\mathfrak m}Z^{\mathfrak m}\int_Kq_{\mathfrak m}(r(k))\,F(r(k)y)\,\mathrm dk,
+\]
+so that
+\[
+\ell'(\mathcal Q_yF)=\int_K\ell'\bigl(Q(Z\overline{r(k)})\bigr)F(r(k)y)\,\mathrm dk
+\]
+for every linear form $\ell'$ on $\mathcal P_{b\times a}$. Let $u\in\U(a)^{\mathcal I}$ and choose $k_1$ with $r(k_1)=u^{\mathsf T}$ ($r$ is onto). Then
+$u^{\mathsf T}r(k)=r(k_1k)$, and the left invariance of $\mathrm dk$ ($k\mapsto k_1^{-1}k$) together with
+$\overline{r(k_1^{-1}k)}=\overline{(u^{\mathsf T})^{-1}}\;\overline{r(k)}=u\,\overline{r(k)}$ gives
+$\mathcal Q_y(F(u^{\mathsf T}X))(Z)=(\mathcal Q_yF)(Zu)$. By \cref{res:P6.S7.R21.L6} there are invertible tuples $w_{y,1},\dots,w_{y,r_y}$ and
+numbers $s_{y,k}$ with $\mathcal Q_yF=\sum_ks_{y,k}S_{w_{y,k}}F$ for $F\in V(\Lambda,\mathbf n)$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}KJAvg.\allowbreak{}avg\_\allowbreak{}span}).
+
+\emph{Step 3 (assembly).} Let $\ell$, $h$, $v$ be given, put $F=v\det^{\mathbf n}\in V(\Lambda,\mathbf n)$ and
+$\ell_h(P)=\ell(P(h^{\mathsf T}Z))$. Since $(r(k)^{\mathsf T}\cdot_\Lambda v)(y)=\det(r(k))^{\operatorname{ds}(\Lambda)}v(r(k)y)$ and
+$F(r(k)y)=v(r(k)y)\det(r(k))^{\mathbf n}\det(y)^{\mathbf n}$, the integrand equals
+\[
+\det(h)^{\operatorname{ds}(\Lambda')}\sum_{y\in Y}c_y\det(y)^{-\mathbf n}\;\ell_h\bigl(Q(Z\overline{r(k)})\bigr)\,F(r(k)y).
+\]
+By Steps 1 and 2 its integral is
+\[
+\det(h)^{\operatorname{ds}(\Lambda')}\sum_{y\in Y}c_y\det(y)^{-\mathbf n}\sum_ks_{y,k}\,\ell_h(S_{w_{y,k}}F),
+\]
+and $\ell_h(S_wF)=\ell(S_{hw}F)=(\operatorname{jet}(J_\ell,\mathbf n)v)(hw)$ by \eqref{eq:P6S7d-jetEval}. As
+$(h^{\mathsf T}\cdot_{\Lambda'}P)(w)=\det(h)^{\operatorname{ds}(\Lambda')}P(hw)$ and $\operatorname{jet}(J_\ell,\mathbf n)v\in\nabla_\C(\Lambda')$, the
+form
+\[
+\lambda'(P)=\sum_{y\in Y}\sum_kc_y\det(y)^{-\mathbf n}s_{y,k}\,P(w_{y,k})\qquad(P\in\nabla_\C(\Lambda'))
+\]
+has the required property; it does not depend on $\ell$, $h$, $v$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}AvgJet.\allowbreak{}avg\_\allowbreak{}jet}).
+\end{proof}
+
+\begin{lemma}[Real averaging identities of the arrows]\label{res:P6.S7.R21.L8}\Origin{F}
+Let $G$, $\mathbf W$, $\mathsf S$ and $U$ be as in \cref{res:P6.S7.R21.L5} \textup{(}grid datum over a level-character datum based at
+$\mu_0$, Weil datum, grid choice on a set $U$ of twists\textup{)}, with the coefficient spaces, actions and Fock compositions recalled
+before \cref{res:P6.S7.R21.L3}. For every $j<m$, every polynomial $Q$ in the matrix variables of the pairs $p_j$ of the top arrows
+$V^{\mathrm{top}}_j\to V^{\mathrm{top}}_{j+1}$ (these variables do not depend on the twist) and every linear form $\lambda$ on
+$\mathsf W^{\mathrm{top}}_j$ there is a linear form $\lambda''$ on $\mathsf W^{\mathrm{top}}_{j+1}$ such that for every $t\in U$, every finite
+datum $\mathsf d$ of $t$ at the pair $p_j$ of $\mathrm{col}(t,j)$ which has a vector, all
+$g\in G_{V^{\mathrm{top}}_j,f}$, $z'\in G_{V^{\mathrm{top}}_{j+1}}(\A)$ and $w\in\mathsf W^{\mathrm{top}}_j$,
+\begin{multline*}
+\int_{G_{V^{\mathrm{top}}_j,\infty}}\vartheta_{\mathrm{col}(t,j)}\bigl(\mathrm{fock}_{p_j}(\mathrm{mv}(\mathsf d),Q)\bigr)(g\mathsf k,z')\,
+\lambda\bigl(\varrho^{\mathrm{top}}_j(\mathsf k)^{-1}w\bigr)\,\mathrm d\mathsf k\\
+=\lambda''\bigl(\varrho^{\mathrm{top}}_{j+1}(z')^{-1}\,C_{\mathsf d}(g,z'_f)\,w\bigr).
+\end{multline*}
+The same holds along the row at height $m$, for $i<m$, with the arrow $\mathrm{right}(i,m)$ from $V_{i,m}$ to $V_{i+1,m}$, linear
+forms on $\mathsf W^{\mathrm{row}}_i$ and $\mathsf W^{\mathrm{row}}_{i+1}$, the actions $\varrho^{\mathrm{row}}$ and the compositions $C'_{\mathsf d}$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}dual\_\allowbreak{}integral\_\allowbreak{}arrowKernel\_\allowbreak{}fock\_\allowbreak{}eq\_\allowbreak{}fockComp\_\allowbreak{}top, GlobalTheory.\allowbreak{}AvgCol.\allowbreak{}avg\_\allowbreak{}col, GlobalTheory.\allowbreak{}T.\allowbreak{}lastColumnArrow\_\allowbreak{}realAverage\_\allowbreak{}functional, GlobalTheory.\allowbreak{}LastColAvg.\allowbreak{}real\_\allowbreak{}average, GlobalTheory.\allowbreak{}T.\allowbreak{}columnArrowKernel\_\allowbreak{}real\_\allowbreak{}eq\_\allowbreak{}detChar\_\allowbreak{}mul\_\allowbreak{}fockKernel, GlobalTheory.\allowbreak{}T.\allowbreak{}realPoints\_\allowbreak{}topNode\_\allowbreak{}onto\_\allowbreak{}unitary\_\allowbreak{}haar\_\allowbreak{}unique\par}}
+\begin{proof}\sloppy
+Put $a=N^{\mathrm R}_j\le b=N^{\mathrm R}_{j+1}$ ($a\ge1$), $\Lambda=\Lambda^{\mathrm{top}}_j$, $\Lambda'=\Lambda^{\mathrm{top}}_{j+1}$, $\mathbf n=\mathbf n_j$,
+$K=G_{V^{\mathrm{top}}_j,\infty}$ with its probability Haar measure, and $r(\mathsf k)=\kappa=(\kappa_\varsigma)$ the matrices of $\mathsf k$ in the
+real frames. The node is totally definite and its frames are orthonormal, so $r$ is a continuous homomorphism onto $\U(a)^{\Pl}$
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}realPoints\_\allowbreak{}topNode\_\allowbreak{}onto\_\allowbreak{}unitary\_\allowbreak{}haar\_\allowbreak{}unique});
+the jet condition of \cref{res:P6.S7.R21.L7} was recalled before \cref{res:P6.S7.R21.L3}.
+
+\emph{The kernel at compact real points.} Write $z'=z'_fz'_\infty$ with $z'_\infty$ a compact real point with matrices $\kappa'$. Since
+$\vartheta_{\mathrm{col}(t,j)}(\varphi)(g\mathsf k,z')=(\omega_{p_j}(g,z'_f)\,\omega_{p_j}(\mathsf k,z'_\infty)\varphi)(0)$ for every kernel
+datum $\varphi$, we need the action of compact
+real points on the Fock vectors of $\mathrm{mv}(\mathsf d)$, which is a theta function and a Fock vacuum at every real place. Steps~2 and~3 of
+the proof of \cref{res:P6.S6.R09} (which apply to arbitrary compact real points of the two groups of the pair) give
+\[
+\omega_{p_j}(\mathsf k,z'_\infty)\,\mathrm{fock}_{p_j}(\mathrm{mv}(\mathsf d),P)=\chi(\mathsf k,z'_\infty)\,\mathrm{fock}_{p_j}(\mathrm{mv}(\mathsf d),P\circ\mathcal L),
+\]
+with
+the substitution $\mathcal L$ of the variables by the two matrices and the vacuum character (VC). Comparing the exponents of (VC) with the weights
+of the nodes, and transporting through the fixed substitution $P\mapsto P^{\mathrm{fr}}$ of \eqref{eq:P6S7d-Cjet}, this reads
+\begin{multline*}
+\vartheta_{\mathrm{col}(t,j)}\bigl(\mathrm{fock}_{p_j}(\mathrm{mv}(\mathsf d),Q)\bigr)(g\mathsf k,z')\\
+=\det(\kappa)^{\mathbf n-\operatorname{ds}(\Lambda)}\det(\kappa')^{\operatorname{ds}(\Lambda')}\;
+\ell\bigl(Q^\flat((\kappa_\varsigma'^{\mathsf T}Z_\varsigma\bar\kappa_\varsigma)_\varsigma)\bigr),
+\end{multline*}
+where $Q^\flat$ is the polynomial with $(Q^\flat)^{\mathrm{fr}}=Q$ and $\ell$ is the linear form
+\[
+\ell(P)=\vartheta_{\mathrm{col}(t,j)}\bigl(\mathrm{fock}_{p_j}(\mathrm{mv}(\mathsf d),P^{\mathrm{fr}})\bigr)(g,z'_f)
+\]
+(formalized as
+\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}columnArrowKernel\_\allowbreak{}real\_\allowbreak{}eq\_\allowbreak{}detChar\_\allowbreak{}mul\_\allowbreak{}fockKernel},
+through \LeanRef{GlobalTheory.\allowbreak{}FockReal.\allowbreak{}ker\_\allowbreak{}fock\_\allowbreak{}moved\_\allowbreak{}real}).
+
+\emph{The average.} Let $\lambda''$ be the form $\lambda'$ of \cref{res:P6.S7.R21.L7} for $Q^\flat$ and $\lambda$; it depends only on $Q$ and
+$\lambda$ (and the fixed data), not on $t$, $\mathsf d$, $g$, $z'$. Since $\varrho^{\mathrm{top}}_j(\mathsf k)^{-1}w=\kappa^{\mathsf T}\cdot_\Lambda w$,
+the integrand is that of \cref{res:P6.S7.R21.L7} for $\ell$, $h=\kappa'$ and $v=w$, so the integral is
+$\lambda''(\kappa'^{\mathsf T}\cdot_{\Lambda'}\operatorname{jet}(J_\ell,\mathbf n)w)$. By definition $J_\ell=J_{\mathsf d}$ of \eqref{eq:P6S7d-Cjet} at
+$(g,z'_f)$, so $\operatorname{jet}(J_\ell,\mathbf n)w=C_{\mathsf d}(g,z'_f)w$; and
+$\kappa'^{\mathsf T}\cdot_{\Lambda'}=\varrho^{\mathrm{top}}_{j+1}(z'_\infty)^{-1}=\varrho^{\mathrm{top}}_{j+1}(z')^{-1}$, the action being trivial on
+finite points (formalized as \LeanRef{GlobalTheory.\allowbreak{}AvgCol.\allowbreak{}avg\_\allowbreak{}col}).
+
+\emph{The row.} For $\mathrm{right}(i,m)$ the argument is the same, with three changes of bookkeeping: the pair is $(-V_{i+1,m},V_{i,m})$, so the
+exponents of (VC) are those computed for $\mathrm{right}(i,m)$ in Step~3 of the proof of \cref{res:P6.S6.R09} (they match the weights of
+$V_{i,m}$, $V_{i+1,m}$ in the same way); the matrix variables of the pair are the transposes of those of \cref{res:P6.S7.R21.L7}; and the
+frame change is the corresponding fixed substitution (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}LastColAvg.\allowbreak{}real\_\allowbreak{}average}, through
+\LeanRef{GlobalTheory.\allowbreak{}LastColAvg.\allowbreak{}exps\_\allowbreak{}chi},
+\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}fockFrameChange\_\allowbreak{}lastColumn\_\allowbreak{}definitePair} and
+\LeanRef{GlobalTheory.\allowbreak{}RowHoweAvg.\allowbreak{}avg\_\allowbreak{}eq\_\allowbreak{}jet}).
+\end{proof}
+
+For the level invariance of the pairing of points two further facts are used: a sum of values of a multilinear map depends only on the
+product function of its arguments, and moving a point of a Fock composition is the same as moving its vector by the Weil representation.
+
+\begin{lemma}[Multilinear maps on spaces of functions]\label{res:P6.S7.R21.L9}\Origin{F}
+Let $\mathcal X_1,\dots,\mathcal X_s$ be sets, $\mathcal V_l$ a complex vector space of functions $\mathcal X_l\to\C$ \textup{(}$l\le s$\textup{)}, and
+$\mathcal M\colon\mathcal V_1\times\dots\times\mathcal V_s\to\C$ a multilinear map. Let $\Delta$ be a finite set, $\varpi\colon\Delta\to\C$, and
+$f,f'\colon\Delta\to\mathcal V_1\times\dots\times\mathcal V_s$. If
+\[
+\sum_{\delta\in\Delta}\varpi_\delta\prod_{l\le s}f_{\delta,l}(x_l)=\sum_{\delta\in\Delta}\varpi_\delta\prod_{l\le s}f'_{\delta,l}(x_l)
+\qquad\text{for all }(x_l)\in\mathcal X_1\times\dots\times\mathcal X_s,
+\]
+then $\sum_\delta\varpi_\delta\mathcal M(f_\delta)=\sum_\delta\varpi_\delta\mathcal M(f'_\delta)$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}funProd\_\allowbreak{}multilinear\_\allowbreak{}sum\_\allowbreak{}eq, GlobalTheory.\allowbreak{}finsupp\_\allowbreak{}sum\_\allowbreak{}multilinear\_\allowbreak{}eq\_\allowbreak{}of\_\allowbreak{}prod\_\allowbreak{}eq, GlobalTheory.\allowbreak{}T.\allowbreak{}multilinear\_\allowbreak{}sum\_\allowbreak{}eq\_\allowbreak{}of\_\allowbreak{}function\_\allowbreak{}product\_\allowbreak{}sums\_\allowbreak{}eq\par}}
+\begin{proof}
+For each $l$ let $\mathcal W_l\subseteq\mathcal V_l$ be the finite-dimensional span of the $f_{\delta,l}$ and $f'_{\delta,l}$. The evaluations at points
+of $\mathcal X_l$ separate the elements of $\mathcal W_l$, so there are points $x_l^{(1)},\dots,x_l^{(d_l)}$ whose evaluations form a basis of the dual
+of $\mathcal W_l$; with the dual basis $e_l^{(1)},\dots,e_l^{(d_l)}$ of $\mathcal W_l$ every $q\in\mathcal W_l$ is $\sum_kq(x_l^{(k)})e_l^{(k)}$.
+Multilinearity gives
+\[
+\sum_\delta\varpi_\delta\mathcal M(f_\delta)=\sum_{k_1,\dots,k_s}\mathcal M\bigl(e_1^{(k_1)},\dots,e_s^{(k_s)}\bigr)\sum_\delta\varpi_\delta
+\prod_lf_{\delta,l}\bigl(x_l^{(k_l)}\bigr),
+\]
+and the same for $f'$; the inner sums agree by hypothesis. (The formalization states this with the arguments split into two groups, which is
+the same statement.)
+\end{proof}
+
+\begin{lemma}[Translating the points of a Fock composition]\label{res:P6.S7.R21.L10}\Origin{F}
+Let $G$ be a grid datum \textup{(}over any level-character datum\textup{)}, $\mathbf W$ a Weil datum of $G$ and $\mathsf S$ a grid choice for
+$\mathbf W$, with the Fock compositions $\mathcal C_f$, $\mathcal C'_f$ of \eqref{eq:P6S7d-fockComp}. Let $t$ be a twist, $j<m$, $f$ a theta
+function at the pair $p_j$ of $\mathrm{col}(t,j)$, $g,k_1$ finite points of
+$\U(V^{\mathrm{top}}_j)$ and $g',k_2$ finite points of $\U(V^{\mathrm{top}}_{j+1})$. Then $\omega_{p_j}(k_1,k_2)f$ is a theta function and
+\[
+\mathcal C_f(gk_1,g'k_2)=\mathcal C_{\omega_{p_j}(k_1,k_2)f}(g,g').
+\]
+The same holds for the compositions $\mathcal C'_f$ along the row at height $m$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}FockTranslate.\allowbreak{}fockComp\_\allowbreak{}translate, GlobalTheory.\allowbreak{}RowVertexInv.\allowbreak{}pairFn\_\allowbreak{}update\_\allowbreak{}moveV, GlobalTheory.\allowbreak{}LastColumnMove.\allowbreak{}colMapV\_\allowbreak{}update\_\allowbreak{}last, GlobalTheory.\allowbreak{}LastRowMove.\allowbreak{}rowMapV\_\allowbreak{}update\_\allowbreak{}last, GlobalTheory.\allowbreak{}FirstRowVertex.\allowbreak{}rowMapV\_\allowbreak{}update\_\allowbreak{}zero, GlobalTheory.\allowbreak{}TopZeroInv.\allowbreak{}pairVec\_\allowbreak{}move\par}}
+\begin{proof}\sloppy
+The Weil operators preserve theta functions (an axiom of a Weil datum). By the definition of the theta kernel,
+\begin{multline*}
+\vartheta_{\mathrm{col}(t,j)}(\varphi)(gk_1,g'k_2)=(\omega_{p_j}(g,g')\omega_{p_j}(k_1,k_2)\varphi)(0)\\
+=\vartheta_{\mathrm{col}(t,j)}(\omega_{p_j}(k_1,k_2)\varphi)(g,g').
+\end{multline*}
+The Fock raising operators are derivatives at the archimedean places, where $k_1$, $k_2$ have trivial components, so
+\[
+\omega_{p_j}(k_1,k_2)\,\mathrm{fock}^{\mathrm{st}}_{p_j}(f,P)=\mathrm{fock}^{\mathrm{st}}_{p_j}(\omega_{p_j}(k_1,k_2)f,P)
+\]
+for every polynomial $P$ (formalized
+as \LeanRef{Formalism.\allowbreak{}IndefR.\allowbreak{}Eqv.\allowbreak{}KerDiag.\allowbreak{}comm\_\allowbreak{}pureTensorO} with
+\LeanRef{GlobalTheory.\allowbreak{}OrientedHeis.\allowbreak{}om\_\allowbreak{}dRho}). Hence the two jet tables in \eqref{eq:P6S7d-fockComp} agree, and so do the
+jet maps (formalized as \LeanRef{GlobalTheory.\allowbreak{}FockTranslate.\allowbreak{}fockComp\_\allowbreak{}translate}). The row is the same computation.
+\end{proof}
+
+\begin{lemma}[The grid satisfies the hypotheses of the gluing]\label{res:P6.S7.R21.L4}\Origin{F}
+At every point and choice $ch$ as above \textup{(}no further hypothesis\textup{)}:
+\begin{enumerate}[label=(\roman*)]
+\item there are linear forms $\lambda^{\mathrm{top}}_0$ on $\mathsf W^{\mathrm{top}}_0$ and $\lambda^{\mathrm{row}}_0$ on
+$\mathsf W^{\mathrm{row}}_0$ such that for all $\mathsf a$, $t$, $y$ and $z$
+\[
+\varphi_{\mathsf a}(z)=\lambda^{\mathrm{top}}_0\bigl(\varrho^{\mathrm{top}}_0(z)^{-1}\,\mathrm{fr}\,\Psi^{\C}_{\mathsf a}(z_f)\bigr),\qquad
+F_{t,y}(z)=\lambda^{\mathrm{row}}_0\bigl(\varrho^{\mathrm{row}}_0(z)^{-1}\,\mathrm{fr}'\,F^\flat_{t,y}(z_f)\bigr);
+\]
+\item $\varphi_{\mathsf a}$ and $F_{t,y}$ are left invariant under the rational points and right invariant under an open subgroup of
+the finite part, and $\Psi^{\C}_{\mathsf a}(g\mathsf u)=\Psi^{\C}_{\mathsf a}(g)$ for $\mathsf u\in K^+$;
+\item for every $P$ there are linear forms $\lambda^{\mathrm{top}}_j$ on $\mathsf W^{\mathrm{top}}_j$ and $\lambda^{\mathrm{row}}_i$ on
+$\mathsf W^{\mathrm{row}}_i$ \textup{(}$i,j\le m$\textup{)}, extending those of \textup{(i)} and depending only on $ch$ and $P$, such
+that for every twist $t$ and every pure datum $\mathsf d$ of $t$ whose finite data have vectors, the kernels
+$\vartheta^{t,\mathsf d,P}_j$ and maps $\mathsf T^{\mathsf d}_j$ \textup{(}$j<m$\textup{)} of the top line, with
+$\varrho^{\mathrm{top}}$ and $\lambda^{\mathrm{top}}$, and the kernels $\vartheta'^{t,\mathsf d,P}_i$ and maps $\mathsf T'^{\mathsf d}_i$
+\textup{(}$i<m$\textup{)} of the row at height $m$, with $\varrho^{\mathrm{row}}$ and $\lambda^{\mathrm{row}}$, satisfy \textup{(a)} and
+\textup{(b)(i)--(iv)} of \cref{res:P6.S7.R21.L2} \textup{(}with $N=m$\textup{)};
+\item the nodes $V^{\mathrm{top}}_j$ \textup{(}$j<m$\textup{)} and $V_{i,m}$ \textup{(}$i\le m$\textup{)} are totally definite, the
+level groups $K^{\mathrm{top}}_j(\beta)$, $K^{\mathrm{row}}_i(t)$ are open compact, and for every $t$, every datum $\Phi$ and every
+coset family $\beta$ of $t$ a term volume for $(t,\Phi,\beta)$ exists.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}col\_\allowbreak{}real, GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}form\_\allowbreak{}real, GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}col\_\allowbreak{}left, GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}col\_\allowbreak{}fix, GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}psiC\_\allowbreak{}right, GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}form\_\allowbreak{}aut, GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}col\_\allowbreak{}chain, GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}row\_\allowbreak{}chain, GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}col\_\allowbreak{}near, GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}row\_\allowbreak{}near, GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}defPer\_\allowbreak{}eq, GlobalTheory.\allowbreak{}RowClaim.\allowbreak{}TermVolDef.\allowbreak{}isMeasDef\_\allowbreak{}of\_\allowbreak{}isTermVol, GlobalTheory.\allowbreak{}RowClaim.\allowbreak{}StepsModel.\allowbreak{}exists\_\allowbreak{}isTermVol\par}}
+\begin{proof}
+(i) By definition (\cref{res:P6.S6.R08}~(b)), $\varphi_{\mathsf a}(z)=\xi\bigl(\rho^+(z^{-1})\,\mathrm{col}(\mathsf a)(z_f)\bigr)$;
+the coefficient function $\mathrm{col}(\mathsf a)$ is the complexification $\Psi^{\C}_{\mathsf a}$, and $\rho^+$ is trivial
+on finite points and acts at the real points, through the real frame of $V^{\mathrm{top}}_0$, by the coefficient action
+of the weight of $V^{\mathrm{top}}_0$. Unfolding these definitions gives a form $\lambda_1$ with
+$\varphi_{\mathsf a}(z)=\lambda_1(\varrho(z)^{-1}\Psi^{\C}_{\mathsf a}(z_f))$ in the coefficient model of $V^{\mathrm{top}}_0$
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}RowClaim.\allowbreak{}RealTypeOf.\allowbreak{}colFn\_\allowbreak{}realType}). The form
+$F_{t,y}$ is the pairing of the coefficient extension of $y$ with the vector of the chain vector (\cref{res:P6.S6.R08}~(b),
+(c)); the coefficient map of the sum choice is injective and intertwines the real action of the coefficient model of
+$X'$ (given by the models of the core condition (H5)) with the coefficient action of the listed weight of $V_{0,m}$, and
+composing with a left inverse of the coefficient map gives a form $\lambda_2$ with the analogous identity for the form in
+the model of the listed space (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}RowClaim.\allowbreak{}RealTypeOf.\allowbreak{}formTop\_\allowbreak{}realType}). Composing $\lambda_1$, $\lambda_2$ with the frame actions (which
+intertwine the model actions with $\varrho^{\mathrm{top}}_0$, $\varrho^{\mathrm{row}}_0$ by their definition) gives
+$\lambda^{\mathrm{top}}_0$, $\lambda^{\mathrm{row}}_0$.
+
+(ii) Left invariance of $\varphi_{\mathsf a}$ under the rational points is \cref{res:P6.S6.R11}~(iv) (an eventual statement
+with constants $0$, so it holds at $ch$), applied to the functional $\xi$ of $ch$. The form of $y$ is the pairing of a
+smooth automorphic function on $G_{X'}(\A)$ (the coefficient extension of a vector of $H_X(t)$, automorphic and smooth by
+the models of the core condition (H5)) with a fixed vector; hence it is left invariant under the rational points and right
+invariant under an open subgroup of the finite part (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}form\_\allowbreak{}aut}, through
+\LeanRef{GlobalTheory.\allowbreak{}EndCusp.\allowbreak{}formX\_\allowbreak{}props}). The weight functions $\Psi_{\mathsf a}$ of $ch$ are delta forms
+$g\mapsto\sum_{\gamma}[x^{-1}\gamma_f^{-1}g\in K^+]\,\gamma\cdot v$ (sum over the rational points $\gamma$, $x$ a class
+representative of $ch$, $v$ a basis vector, $[\cdot]$ the indicator), visibly right invariant under $K^+$, and so is their
+complexification (formalized as \LeanRef{GlobalTheory.\allowbreak{}FunObj.\allowbreak{}psi\_\allowbreak{}right} and
+\LeanRef{GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}psiC\_\allowbreak{}right}). Given this,
+by (i) and because $\varrho^{\mathrm{top}}_0$ is trivial on finite points, $\varphi_{\mathsf a}(z\mathsf u)=\varphi_{\mathsf a}(z)$ for every $\mathsf u$ in
+the open subgroup $K^+$.
+
+(iii) Fix $P$. Induction on $j<m$: given $\lambda^{\mathrm{top}}_j$, the real averaging identity of the arrow
+$V^{\mathrm{top}}_j\to V^{\mathrm{top}}_{j+1}$ (\cref{res:P6.S7.R21.L8}, for $Q=P_{\mathrm{col},j}$ and $\lambda=\lambda^{\mathrm{top}}_j$; the
+level-character datum of $ch$ is based at $\mu_0$ by the core condition (H5)) gives a form $\lambda''$ on
+$\mathsf W^{\mathrm{top}}_{j+1}$, depending only on $ch$, $P_{\mathrm{col},j}$ and $\lambda^{\mathrm{top}}_j$, such that for every
+twist $t$ and every finite datum $\mathsf d_{1,j}$ with a vector, the averaging identity (b)(iv) holds with $\lambda''$ and
+with the unnormalised Fock composition $C_{\mathsf d_{1,j}}$ in place of $\mathsf T^{\mathsf d}_j$. The map $\mathsf T^{\mathsf d}_j$ is that composition
+times the normalising scalar $\sigma_j$ attached by the normal datum of the grid choice to the pair of the arrow. It does not
+depend on $t$, because the normal datum attaches the same normalisation to the top pairs of all twists (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}scal\_\allowbreak{}free}), and it is non-zero, being a unit times a product of
+powers of inverses of periods of a twelfth root $\delta$ of the discriminant of an ideal lattice, all non-zero because
+$\delta\neq0$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}scal\_\allowbreak{}ne}, through
+\LeanRef{Formalism.\allowbreak{}MainNotions.\allowbreak{}Ext.\allowbreak{}delta\_\allowbreak{}ne\_\allowbreak{}holds}); so
+$\lambda^{\mathrm{top}}_{j+1}=\sigma_j^{-1}\lambda''$ satisfies (b)(iv) for all $t$ and $\mathsf d$. The same recursion along
+the row at height $m$, with the row identities of \cref{res:P6.S7.R21.L8}, gives $\lambda^{\mathrm{row}}_i$ (there the normalising
+scalar does not involve $t$ at all). Condition
+(a) for $l<m$ is the continuity of the coefficient actions recalled before \cref{res:P6.S7.R21.L3}. The Fock vectors
+$\mathrm{fock}(\mathrm{mv}(\mathsf d_{1,j}),P_{\mathrm{col},j})$ and $\mathrm{fock}(\mathrm{mv}(\mathsf d_{2,i}),P_{\mathrm{row},i})$ are
+theta functions: the vector attached to a finite datum with a vector is a Weil translate of a theta function, the Weil
+operators preserve theta functions (an axiom of the Weil datum), and theta functions are stable under the polynomial
+raising operators of the Fock model (formalized as \LeanRef{GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}theta\_\allowbreak{}fock},
+through \LeanRef{GlobalTheory.\allowbreak{}VecTheta.\allowbreak{}isThetaFunO\_\allowbreak{}of\_\allowbreak{}thetaAt} and
+\LeanRef{GlobalTheory.\allowbreak{}Chain.\allowbreak{}InnerSteps.\allowbreak{}theta\_\allowbreak{}pureTensorO}). For the theta kernel of a
+theta function, (b)(i) is its left invariance under the rational points of both groups, which is the automorphy of the
+Weil representation on theta functions, and (b)(ii) is its continuity in the real variable, from the continuity of the
+Weil action on theta functions (both axioms of the Weil datum; formalized as
+\LeanRef{GlobalTheory.\allowbreak{}RowReal.\allowbreak{}ker\_\allowbreak{}rat\_\allowbreak{}left} and
+\LeanRef{GlobalTheory.\allowbreak{}RowClaim.\allowbreak{}kerA\_\allowbreak{}col\_\allowbreak{}aut\_\allowbreak{}cont}). For (b)(iii): near $1$ the Weil
+operators at finite points act on a theta function $f$ by scalars, so on a small open subgroup $U$ we have
+$\omega(\mathsf u)f=c(\mathsf u)f$ with $\abs{c(\mathsf u)-1}<\tfrac12$ by continuity; all powers of $\mathsf u\in U$ lie in $U$, so
+$\abs{c(\mathsf u)^n-1}<\tfrac12$ for all $n$, which forces $c(\mathsf u)=1$; hence the kernel is right invariant under open
+subgroups in both finite variables (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}Mem.\allowbreak{}ThetaLevel.\allowbreak{}exists\_\allowbreak{}level}, used in
+\LeanRef{GlobalTheory.\allowbreak{}JetsOne.\allowbreak{}ker\_\allowbreak{}near}).
+
+(iv) The nodes are totally definite, as recalled before \cref{res:P6.S7.R21.L3}. The level groups are open compact: for
+$j=0$, $K^+$ is the congruence level of a lattice of $V^{\mathrm{top}}_0$ for a non-zero modulus, and the other levels
+are products of open bounded subgroups of the local groups at the local places of $t$, read in the frames of the grid
+choice (\cref{res:P6.S6.R08}~(b)); open compactness follows place by place (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}FunObj.\allowbreak{}GridChoice.\allowbreak{}isCO\_\allowbreak{}levTop} and
+\LeanRef{GlobalTheory.\allowbreak{}FunObj.\allowbreak{}GridChoice.\allowbreak{}isCO\_\allowbreak{}levRow}). Existence: at each of the finitely many nodes $V^{\mathrm{top}}_j$ ($j<m$),
+$V_{i,m}$ ($i\le m$) choose a pair normalised at the prescribed level (they exist, as noted at the beginning of the
+subsection), and complete with arbitrary data at the other nodes and on the Bessel radical, which a term volume does not
+constrain (\cref{res:P6.S6.R08}~(c); formalized as
+\LeanRef{GlobalTheory.\allowbreak{}RowClaim.\allowbreak{}StepsModel.\allowbreak{}exists\_\allowbreak{}isTermVol}).
+\end{proof}
+
+{\sloppy\emph{The local unfolding model.} To prove the level invariance of the pairing of points (\cref{res:P6.S7.R21.L5}), we recall the local unfolding terms named in \cref{res:P6.S6.R08}~(b) and \cref{res:P6.S6.R10a}~(d) (cf.\ (N12) preceding \cref{res:P6.S7.R13.L1}, and the setting paragraph before \cref{res:P6.S7.R18.L1}). Let $\mathsf k$ be a non-archimedean local field with ring of integers $\cO_{\mathsf k}$, uniformiser $\varpi\in\mathsf k^\times$, normalised absolute value $\abs{\cdot}$ and additive Haar measure $\nu$ on $\mathsf k$. A \emph{local grid} $\Gamma$ over $\mathsf k$ consists of integers $m,\mathsf r,\mathsf t,\mathsf s\in\N$ and homomorphisms $\mu_j,\chi_i,\eta\colon\mathsf k^\times\to\C^\times$ ($i,j\in\N$). Its \emph{vertex ranks} are $\rk_\Gamma(i,j)=\mathsf r+j\mathsf t+i\mathsf s$ ($i,j\in\N$), and its \emph{top ranks} are $n_j=\mathrm{topRank}_\Gamma(j)=\mathsf r+1+m(\mathsf s-1)+j(\mathsf t+1)$ (with truncated $\N$-subtraction; when $\mathsf s\ge1$ and $j<m$ we have $n_j+(m-1-j)=\rk_\Gamma(m,j)$, while $n_m=\rk_\Gamma(m,m)+1$). The edges of $\Gamma$ are the downward edges $\theta_{i,j}\colon(i,j+1)\to(i,j)$ and rightward edges $\mathrm{ex}_{i,j}\colon(i,j)\to(i+1,j)$ ($i,j\in\N$), with source and target denoted $b.\mathrm{src}$ and $b.\mathrm{tgt}$. Each edge $b$ carries the \emph{block character} $\mathrm{bc}(b)=\mu_{j+1}$ for $b=\theta_{i,j}$ and $\chi_{m-i}$ for $b=\mathrm{ex}_{i,j}$, and at any vertex $X$ the character $\kappa_b(X)=\mathrm{bc}(b)\,\eta^{-(\rk_\Gamma(X)+1)\bmod 2}$; the square character is $\nu_{i,j}=\mu_{j+1}/\chi_{m-i}$. A \emph{path} is a finite list $\gamma$ of edges with $b.\mathrm{tgt}=b'.\mathrm{src}$ for consecutive edges $(b,b')$; its \emph{inner vertices} are the sources of the edges of its tail (all edges except the first). The \emph{given path} $\gamma_{\mathrm{giv}}$ runs down column $0$ ($\theta_{0,m-1},\dots,\theta_{0,0}$) and right along row $0$ ($\mathrm{ex}_{0,0},\dots,\mathrm{ex}_{m-1,0}$); the \emph{opposite path} $\gamma^{\mathrm{op}}$ runs right along row $m$ ($\mathrm{ex}_{0,m},\dots,\mathrm{ex}_{m-1,m}$) and down column $m$ ($\theta_{m,m-1},\dots,\theta_{m,0}$), so for $m\ge1$ its inner vertices are $(i,m)$ ($1\le i\le m$) and $(m,j)$ ($1\le j<m$). A \emph{vertex group element} is $g=(g_X)_{X\in\N^2}$ with $g_X\in\GL_{\rk_\Gamma(X)}(\mathsf k)$; write $\mathrm{ms}_X(u)$ for the element equal to $u$ at $X$ and $1$ elsewhere. An \emph{argument family} $z\in\mathrm{Args}(\Gamma)$ assigns $z_b\in M_{\rk_\Gamma(b.\mathrm{tgt})\times\rk_\Gamma(b.\mathrm{src})}(\mathsf k)$ to each edge $b$. Using assignment one ($h\mapsto (h^{-1})^{\mathsf T}$), $g$ acts on arguments by $(g\cdot z)_b=g_{b.\mathrm{tgt}}^{\mathsf T}\,z_b\,(g_{b.\mathrm{src}}^{-1})^{\mathsf T}$, with \emph{edge factor}
+\begin{multline*}
+\mathrm{ef}_b(g)=\kappa_b(b.\mathrm{src})(\det g_{b.\mathrm{src}})\,\kappa_b(b.\mathrm{tgt})(\det g_{b.\mathrm{tgt}})^{-1}\\
+\cdot\abs{\det g_{b.\mathrm{src}}}^{-\rk_\Gamma(b.\mathrm{tgt})/2}\,\abs{\det g_{b.\mathrm{tgt}}}^{\rk_\Gamma(b.\mathrm{src})/2},
+\end{multline*}
+and acts on functions $T\colon\mathrm{Args}(\Gamma)\to\C$ along a path $\gamma$ by $(\gamma\star g)(T)(z)=\bigl(\prod_{b\in\gamma}\mathrm{ef}_b(g)\bigr)\,T(g\cdot z)$. A \emph{level} $J$ assigns a subgroup $J(X)\le\GL_{\rk_\Gamma(X)}(\mathsf k)$ to each $X$; $T$ is \emph{$J$-admissible along $\gamma$} if $(\gamma\star\mathrm{ms}_X(u))T=T$ for every inner vertex $X$ of $\gamma$ and every $u\in J(X)$. A \emph{stage} $\mathrm{St}=(\gamma,J,T)$ is \emph{admissible of depth $e$} (for a uniformiser $\varpi$ and $e\in\N$) if $\gamma$ is a path, $J(X)$ is an open subgroup of $\GL_{\rk_\Gamma(X)}(\cO_{\mathsf k})$ for every inner vertex $X$ of $\gamma$, $T$ is a tensor on $\gamma$ of depth $e$ (depends only on edges of $\gamma$, vanishes unless $z_b$ is integral for all $b\in\gamma$, and is invariant under translation by $\varpi^e$-integral matrices), and $T$ is $J$-admissible along $\gamma$. When $\gamma$ passes through a square $(i,j)$ (contains $[\theta_{i,j},\mathrm{ex}_{i,j}]$ consecutively), the \emph{flipped stage} $\mathrm{flip}_{i,j}(\mathrm{St})$ replaces $[\theta_{i,j},\mathrm{ex}_{i,j}]$ by $[\mathrm{ex}_{i,j+1},\theta_{i+1,j}]$ in $\gamma$, replaces $J(i+1,j+1)$ by $\GL_{\rk_\Gamma(i+1,j+1)}(\cO_{\mathsf k})$, and applies the local square flip $\mathrm{fl}^{(e)}_{i,j}$ (for a character $\psi\colon\mathsf k\to S^1$ of conductor $\cO_{\mathsf k}$, with Haar measure normalised by $\{(h^{-1})^{\mathsf T}:h\in J(i,j)\}$) to the slice of $T$ at $(i,j)$, as in (N12) preceding \cref{res:P6.S7.R13.L1}.
+
+\emph{Flat tensors and unfolding terms.} Assume $\mathsf s\ge1$. For integers $a,a',c\ge0$ write $\mathrm{in}_1(\alpha)$ ($\alpha<a$ or $\alpha<a'$) and $\mathrm{in}_2(l)$ ($l<c$ or $l\le c$) for the elements of $I=\{0,\dots,a-1\}\sqcup\{0,\dots,c-1\}$ and $I'=\{0,\dots,a'-1\}\sqcup\{0,\dots,c\}$. Let $\mathrm{StepVar}(a,c,a')\subseteq I\times I'$ consist of the pairs $(r,s)$ that are either \emph{free} ($r=\mathrm{in}_2(l)$, $s=\mathrm{in}_1(\alpha')$ with $l<\floor{c/2}$; or $r=\mathrm{in}_1(\alpha)$, $s=\mathrm{in}_2(i)$ with $i>\floor{c/2}$; or $r=\mathrm{in}_2(l)$, $s=\mathrm{in}_2(i)$ with $l<i$) or \emph{kept} ($c$ even and $r=\mathrm{in}_1(\alpha)$, $s=\mathrm{in}_2(c/2)$; or $c$ odd and $r=\mathrm{in}_2(\floor{c/2})$, $s=\mathrm{in}_1(\alpha')$). For $x_0\in M_{a\times a'}(\mathsf k)$ and $e\colon\mathrm{StepVar}(a,c,a')\to\mathsf k$, the matrix $\mathrm{stepPt}(x_0,e)\in M_{I\times I'}(\mathsf k)$ is $\mathrm{basePt}_c(x_0)+\mathrm{varPart}(e)$, where $\mathrm{basePt}_c(x_0)$ has block $x_0$ on $\mathrm{in}_1\times\mathrm{in}_1$, $0$ on the off-diagonal blocks, and $\delta_{l,i}$ on $\mathrm{in}_2(l)\times\mathrm{in}_2(i)$, while $\mathrm{varPart}(e)$ has entry $e(r,s)$ at $(r,s)\in\mathrm{StepVar}(a,c,a')$ and $0$ elsewhere; put $\mathrm{ch}(M)=\sum_{l=0}^{c-1}M_{\mathrm{in}_2(l),\,\mathrm{in}_2(l+1)}$. Let $\mathrm{ColArgs}(\Gamma)=\prod_{j\in\N}M_{n_{j+1}\times n_j}(\mathsf k)$, $\mathrm{RowArgs}(\Gamma)=\prod_{i\in\N}M_{\rk_\Gamma(i,m)\times\rk_\Gamma(i+1,m)}(\mathsf k)$, and $\mathrm{Vars}(\Gamma)=\prod_{j=0}^{m-2}\mathsf k^{\mathrm{StepVar}(n_{j+1},\,m-2-j,\,n_j)}$ with product Haar measure $\nu_{\mathrm{Vars}}$ built from $\nu$. For $x\in\mathrm{ColArgs}(\Gamma)$ and $e\in\mathrm{Vars}(\Gamma)$, set $\mathrm{colVar}(x,e,j)_\alpha=\mathrm{stepPt}(x_j,e_j)_{\mathrm{in}_1(\alpha),\,\mathrm{in}_2(\floor{(m-2-j)/2})}$ ($j<m-1$), $\mathrm{rowVar}(x,e,j)_\alpha=\sum_{l<m-2-j}\delta_{l,\floor{(m-2-j)/2}}\,\mathrm{stepPt}(x_j,e_j)_{\mathrm{in}_2(l),\,\mathrm{in}_1(\alpha)}$ for $j<m-1$ and $(x_j)_{n_{j+1}-1,\,\alpha}$ for $j\ge m-1$, and
+\begin{multline*}
+\mathrm{phase}(x,e)=\sum_{j=0}^{m-2}\Bigl(\mathrm{ch}\bigl(\mathrm{stepPt}(x_j,e_j)\bigr)\\
++\mathbf 1_{\text{even}(m-2-j)}\sum_{\alpha=0}^{n_{j+1}-1}\mathrm{rowVar}(x,e,j+1)_\alpha\,\mathrm{colVar}(x,e,j)_\alpha\Bigr).
+\end{multline*}
+For $j<m$, the identification $\{0,\dots,n_j-1\}\sqcup\{0,\dots,m-2-j\}\simeq\{0,\dots,\rk_\Gamma(m,j)-1\}$ in order yields an isomorphism $\mathrm{toFrame}_j\colon\GL_{\rk_\Gamma(m,j)}(\mathsf k)\xrightarrow{\sim}\GL(n_j\sqcup(m-1-j),\mathsf k)$. Put $\mathrm{downMap}(x,e,j)=\mathrm{stepPt}(x_j,e_j)$ (reindexed into $M_{\rk_\Gamma(m,j+1)\times\rk_\Gamma(m,j)}(\mathsf k)$) for $j<m-1$, the first $\rk_\Gamma(m,m)$ rows of $x_{m-1}$ for $j=m-1$, and $0$ for $j\ge m$; let $\mathrm{fill}(x,y,e)\in\mathrm{Args}(\Gamma)$ be $\mathrm{downMap}(x,e,j)^{\mathsf T}$ on $\theta_{m,j}$, $y_i^{\mathsf T}$ on $\mathrm{ex}_{i,m}$, and $0$ elsewhere. For $S\colon\mathrm{Args}(\Gamma)\to\C$ and an additive character $\psi\colon\mathsf k\to S^1$, the \emph{flat tensor} is
+\[
+\mathrm{flatTensor}_\Gamma(\psi,\nu;S)(x,y)=\int_{\mathrm{Vars}(\Gamma)}S\bigl(\mathrm{fill}(x,y,e)\bigr)\,\psi\bigl(-\mathrm{phase}(x,e)\bigr)\,d\nu_{\mathrm{Vars}}(e)
+\]
+(with the convention that a non-integrable integral is $0$). For $n,c\in\N$, $\mathrm{symN}_{\mathsf k}(n,c)\le\GL(n\sqcup c,\mathsf k)$ is the unipotent subgroup $N_{\floor{(c+1)/2}}\vee N_{\floor{c/2}+1}$ of the setting paragraph before \cref{res:P6.S7.R18.L1} (matrices $g$ with $g_{rs}=\delta_{rs}$ whenever $\mathrm{ordL}_c(s)\le\mathrm{ordL}_c(r)$, where $\mathrm{ordL}_c(\mathrm{in}_1(\alpha))=c+1$ and $\mathrm{ordL}_c(\mathrm{in}_2(l))=2(l+1)$ for $c\ge1$, and $\{1\}$ for $c=0$), $\mathrm{symR}_{\mathsf k}(n,c)$ is generated by $\operatorname{diag}(\GL_n(\mathsf k),1_c)$ and $\mathrm{symN}_{\mathsf k}(n,c)$, and for $C\le\GL(n\sqcup c,\mathsf k)$, $\mathrm{symPr}(C)=\{\kappa\in\GL_n(\mathsf k):v\,\operatorname{diag}(\kappa,1_c)\in C\text{ for some }v\in\mathrm{symN}_{\mathsf k}(n,c)\}$. Pulling back $\mathrm{symR}$ along $\mathrm{toFrame}_j$ gives the local row group $R^{\mathrm{loc}}_j\le\GL_{\rk_\Gamma(m,j)}(\mathsf k)$. Given a level $J$, a family $\rho=(\rho_{\mathrm{base}},(\rho_j)_{0<j<m-1})$ of double-coset representatives for $R^{\mathrm{loc}}_j\backslash\GL_{\rk_\Gamma(m,j)}(\mathsf k)/J(m,j)$ assigns to a local coset family $\beta=(\beta_j)_{0<j<m-1}$ the vertex group element $\rho(\beta)$ supported on column $m$ with $\rho(\beta)_{m,0}=\rho_{\mathrm{base}}$, $\rho(\beta)_{m,j}=\rho_j(\beta_j)$ ($0<j<m-1$), and $1$ elsewhere. For $\mathrm{keep}\in\{\mathrm{true},\mathrm{false}\}$ and $T\colon\mathrm{Args}(\Gamma)\to\C$, put $\mathrm{charFactor}(g)=\prod_{b\in\gamma^{\mathrm{op}}}\kappa_b(b.\mathrm{src})(\det g_{b.\mathrm{src}})\,\kappa_b(b.\mathrm{tgt})(\det g_{b.\mathrm{tgt}})^{-1}$ and
+\[
+\mathrm{moved}(\mathrm{keep},g,T)(z)=\bigl(\text{$1$ if $\mathrm{keep}$, else $\mathrm{charFactor}(g)^{-1}$}\bigr)\cdot(\gamma^{\mathrm{op}}\star g)(T)(z).
+\]
+The \emph{local unfolding term} $U_\beta=\mathrm{unfTerm}(\psi,\nu,\mathrm{keep},\rho,T,\beta)$ has: coefficient $\prod_{0<j<m-1}\mathrm{iv}_j(\beta)$ (the product of inverse volumes of the setting paragraph before \cref{res:P6.S7.R18.L1}); datum $U_\beta.\mathrm{datum}=\mathrm{flatTensor}_\Gamma\bigl(\psi,\nu;\mathrm{moved}(\mathrm{keep},\rho(\beta),T)\bigr)$; projected levels $U_\beta.\mathrm{pr}_j=\mathrm{symPr}\bigl(\mathrm{toFrame}_j(\rho(\beta)_{m,j}\,J(m,j)\,\rho(\beta)_{m,j}^{-1})\bigr)$ ($0<j<m$); and row levels $U_\beta.\mathrm{row}_i=J(i,m)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}SplitFlip.\allowbreak{}Grid.\allowbreak{}pathAct}, \LeanRef{GlobalTheory.\allowbreak{}FunObj.\allowbreak{}flatTensor}, \LeanRef{GlobalTheory.\allowbreak{}FunObj.\allowbreak{}moved} and \LeanRef{GlobalTheory.\allowbreak{}FunObj.\allowbreak{}unfTerm}). For a grid datum $G$, Weil datum $\mathbf W$, grid choice $\mathsf S$, twist $t$, datum $\Phi$ and $w\in\mathrm{loc}(t)$, the local grid $\Gamma_{t,w}$ over $E_w$ has $\mu_j=(\mu^{\mathrm{base}}_j\xi_t)_w$, $\chi_i=(\chi_i)_w$, $\eta=\eta_w$, $\psi_w$ of conductor $\cO_w$, unit-volume Haar measure $\nu_w$, given level $J_{t,w}$ ((N12) of \cref{res:P6.S7.R13.L1}), flipped tensor $T_{\mathrm{flip}}(t,\Phi,w)$, flag $\mathrm{keep}_w$ equal to $\mathrm{true}$ iff $w\notin W_0$, and representatives $\rho_{t,w}$ through the staircase $\mathrm{stair}_{t,w}(j)$ whose image under $\mathrm{toFrame}_j$ is $\operatorname{diag}(1_{n_j},(\varpi_w^{d_w(p+1)})_{p<m-1-j})$ ($d_w$ the depth of \cref{res:P6.S6.R08.D1}~(a)); the local unfolding term $\mathrm{term}(t,\Phi,\beta,w)$ of \cref{res:P6.S6.R10a}~(d) is $\mathrm{unfTerm}(\psi_w,\nu_w,\mathrm{keep}_w,\rho_{t,w},T_{\mathrm{flip}}(t,\Phi,w),\beta_w)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}FunObj.\allowbreak{}locGrid} and \LeanRef{GlobalTheory.\allowbreak{}FunObj.\allowbreak{}GridChoice.\allowbreak{}term}).\par}
+
+\begin{lemma}[Place-model transport for Weil operators]\label{res:P6.S7.R21.L11}\Origin{F}
+Let $S,T$ be hermitian spaces over $E$, $\omega$ a Weil datum for $(S,T)$ with standard additive character $\psi$ and splitting characters $(\chi_S,\chi_T)$ \textup{(}\cref{res:P6.S3.R01}~\textup{(8)}\textup{)}, $\Lambda_S\subset S$ and $\Lambda_T\subset T$ self-dual $\cO_E$-lattices, $\Lambda_W\subset W=M_{\rk T\times\rk S}(\A_E)$ the lattice group they build \textup{(}\cref{res:P6.S3.R01}~\textup{(10)}\textup{)}, and $e\in\A_E$ an idempotent \textup{(}$e^2=e$\textup{)} with zero archimedean component, $\bar e$ its conjugate. Write $\mathrm H(u)$ for the Heisenberg operator and $\langle\cdot,\cdot\rangle$ for the pairing of \cref{res:P6.S3.R01}~\textup{(8)}, and $B=2\langle\cdot,\cdot\rangle$, $B(u,v)=\operatorname{tr}_{\A_E/\A}(\xi_0\,\mathrm h(u,v))$, for the full alternating form. Let $f_0$ be a theta function on $W$, $T_m$ an \emph{$e$-place model of $f_0$ for $\Lambda_W$ with constant $1$}, that is, a linear map from functions on $W$ to functions on $W$ such that $T_m(\mathbf 1_{\Lambda_W\cap eW})=f_0$ and, for every $\Phi$ which is Schwartz--Bruhat on the $e$-half for $\Lambda_W$ \textup{(}\cref{res:P6.S6.R08.D1}~\textup{(f))}, $T_m(\Phi(\cdot+x))=\mathrm H(x)\,T_m\Phi$ for $x\in eW$ and $T_m\bigl(\psi(B(\cdot,y))\,\Phi\bigr)=\mathrm H(y)\,T_m\Phi$ for $y\in\bar eW$ \textup{(}the modulation law involves the full form $B$, as in the formalization\textup{)}, and $(g,h)\in G_S(\A)\times G_T(\A)$, $c\in\C$ such that
+\[
+\omega(g,h)f_0=c\,T_m\bigl(x\mapsto\mathbf 1_{\Lambda_W\cap eW}((g,h)^{-1}\cdot x)\bigr),
+\]
+where $(g,h)\cdot x=hxg^{-1}$. Then for every function $\Phi\colon W\to\C$ which is Schwartz--Bruhat on the $e$-half for $\Lambda_W$ \textup{(}\cref{res:P6.S6.R08.D1}~\textup{(f)}\textup{)},
+\[
+\omega(g,h)\bigl(T_m(\Phi)\bigr)=c\,T_m\bigl(x\mapsto\Phi((g,h)^{-1}\cdot x)\bigr).
+\]
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}SplitLinear.\allowbreak{}om\_\allowbreak{}model\_\allowbreak{}of\_\allowbreak{}base, GlobalTheory.\allowbreak{}LastVertexTensor.\allowbreak{}om\_\allowbreak{}model, GlobalTheory.\allowbreak{}SchrodSubst.\allowbreak{}placeModel\_\allowbreak{}wave, GlobalTheory.\allowbreak{}LatVac.\allowbreak{}latO\_\allowbreak{}selfDual\_\allowbreak{}approx\_\allowbreak{}sign, GlobalTheory.\allowbreak{}LatFinMod.\allowbreak{}latO\_\allowbreak{}finite\_\allowbreak{}mod\par}}
+\begin{proof}\sloppy
+Write $\Lambda_e=\Lambda_W\cap eW$, $\Lambda_{\bar e}=\Lambda_W\cap\bar eW$, $B(u,v)=\operatorname{tr}_{\A_E/\A}(\xi_0\,\mathrm h(u,v))$ for the full alternating form of \cref{res:A.5.14} (twice the half-form of \cref{res:P6.S3.R01}~(8)), and $\mathrm H(u)$ for the Heisenberg operator of \cref{res:A.5.14} and \cref{res:P6.S3.R01}~(8). Because $\Lambda_S,\Lambda_T$ are self-dual and $\psi$ is standard, $\Lambda_W$ is self-dual for the bicharacter $(u,v)\mapsto\psi(B(u,v))$ on finite-component elements, and for every integer $k\ge1$ the quotient $\Lambda_W/k\Lambda_W$ is finite (formalized as \LeanRef{GlobalTheory.\allowbreak{}LatVac.\allowbreak{}latO\_\allowbreak{}selfDual\_\allowbreak{}approx\_\allowbreak{}sign} and \LeanRef{GlobalTheory.\allowbreak{}LatFinMod.\allowbreak{}latO\_\allowbreak{}finite\_\allowbreak{}mod}); multiplying by $e$ shows that $\Lambda_e/k\Lambda_e$ is finite, that $\psi(B(u,y))=1$ for $u\in\Lambda_e$ and $y\in\Lambda_{\bar e}$, and that $x\in eW$ lies in $\Lambda_e$ iff $\psi(B(x,y))=1$ for all $y\in\Lambda_{\bar e}$. Moreover every $y\in\bar eW$ has a positive integer multiple in $\Lambda_{\bar e}$.
+
+For $x\in eW$ and $y\in\bar eW$ define the \emph{wave} $w_{x,y}(z)=\psi(B(z+x,y))\,\mathbf 1_{\Lambda_e}(z+x)$. If $\Phi$ is Schwartz--Bruhat on the $e$-half, then for some integer $k\ge1$, $\Phi$ is supported on $k^{-1}\Lambda_e$ and invariant under translation by $k\Lambda_e$; the characters $z\mapsto\psi(B(z,y))$ ($y\in k^{-1}\Lambda_{\bar e}$) separate the finite group $k^{-1}\Lambda_e/k\Lambda_e$, so by finite Fourier inversion $\Phi$ lies in the complex linear span of the waves $w_{x,y}$ ($x\in eW$, $y\in\bar eW$). For each wave $w_{x,y}$, the modulation and translation laws of the place model $T_m$ (applied first to $\mathbf 1_{\Lambda_e}$ and then to $z\mapsto\psi(B(z,y))\,\mathbf 1_{\Lambda_e}(z)$, with $T_m(\mathbf 1_{\Lambda_e})=f_0$) give $T_m(w_{x,y})=\mathrm H(x)\mathrm H(y)f_0$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}SchrodSubst.\allowbreak{}placeModel\_\allowbreak{}wave}). Since $(g,h)$ preserves $B$ and commutes with $e$ and $\bar e$, we have
+\[
+w_{x,y}\bigl((g,h)^{-1}\cdot z\bigr)=\psi\bigl(B\bigl(z+(g,h)\cdot x,(g,h)\cdot y\bigr)\bigr)\,\mathbf 1_{\Lambda_e}\bigl((g,h)^{-1}\cdot(z+(g,h)\cdot x)\bigr).
+\]
+The function $z\mapsto\mathbf 1_{\Lambda_e}((g,h)^{-1}\cdot z)$ is Schwartz--Bruhat on the $e$-half, and $\mathrm H(y)f_0$ is a theta function because $y\in\bar eW$ has zero archimedean component. Applying the Heisenberg intertwining axiom $\omega(g,h)\mathrm H(u)=\mathrm H((g,h)\cdot u)\omega(g,h)$ twice together with the hypothesis on $\omega(g,h)f_0$ and the modulation and translation laws of $T_m$ gives
+\begin{align*}
+\omega(g,h)\bigl(T_m(w_{x,y})\bigr)&=\mathrm H\bigl((g,h)\cdot x\bigr)\,\mathrm H\bigl((g,h)\cdot y\bigr)\,\omega(g,h)f_0\\
+&=c\,\mathrm H\bigl((g,h)\cdot x\bigr)\,\mathrm H\bigl((g,h)\cdot y\bigr)\,T_m\bigl(\mathbf 1_{\Lambda_e}\circ(g,h)^{-1}\bigr)\\
+&=c\,T_m\bigl(w_{x,y}\circ(g,h)^{-1}\bigr).
+\end{align*}
+By linearity of $\omega(g,h)$ and $T_m$, the identity holds for every $\Phi$ in the span of the waves, hence for every Schwartz--Bruhat $\Phi$ on the $e$-half (formalized as \LeanRef{GlobalTheory.\allowbreak{}SplitLinear.\allowbreak{}om\_\allowbreak{}model\_\allowbreak{}of\_\allowbreak{}base}). In particular, when $(g,h)$ stabilises $\Lambda_W$ and $\omega(g,h)f_0=c\,f_0$, the hypothesis holds because $\mathbf 1_{\Lambda_e}\circ(g,h)^{-1}=\mathbf 1_{\Lambda_e}$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}LastVertexTensor.\allowbreak{}om\_\allowbreak{}model}).
+\end{proof}
+
+\begin{lemma}[Action of lattice stabilisers on a lattice vacuum]\label{res:P6.S7.R21.L12}\Origin{F}
+Let $S,T$, $\omega$, $\psi$, $(\chi_S,\chi_T)$, $\Lambda_S$, $\Lambda_T$ and $\Lambda_W$ be as in \cref{res:P6.S7.R21.L11}, and write $\mathrm H(u)$ for the Heisenberg operator of \cref{res:A.5.14} and \cref{res:P6.S3.R01}~\textup{(8)}. Let $P$ be a finite set of finite places of $E$ lying over pairwise distinct finite places of $\Ep$, each $w\in P$ split over $\Ep$ with idempotent $e_w\in\A_E$ supported at $w$, such that $\chi_S$ and $\chi_T$ are unramified at every finite place $v$ of $\Ep$ not below $P$. Let $g\in G_{S,f}$ and $h\in G_{T,f}$ stabilise $\widehat\Lambda_S$ and $\widehat\Lambda_T$ respectively, and let $f$ be a theta function on $W$ fixed by $\mathrm H(2u)$ for all $u\in\Lambda_W$ and by $\mathrm H(u)$ for all $u\in\Lambda_W\cap e'W$ whenever $e'$ is a split idempotent \textup{(}a lattice vacuum for $\Lambda_W$ in the sense of \cref{res:A.5.18}, without archimedean or norm assumptions; cf.\ \cref{res:P6.S3.R01}~\textup{(10)}\textup{)}. Then
+\[
+\omega(g,h)f=\Bigl(\prod_{w\in P}\chi_T\bigl(\det\nolimits_{e_w}(g)\bigr)^{-1}\,\chi_S\bigl(\det\nolimits_{e_w}(h)\bigr)\Bigr)\,f,
+\]
+where $\det_{e_w}(g)=e_w\det(g)+(1-e_w)\in\A_E^\times$ is the id\`ele with component $\det(g)_w$ at $w$ and $1$ elsewhere.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}weilLatticeVacuum\_\allowbreak{}eq\_\allowbreak{}prod\_\allowbreak{}splitPlace\_\allowbreak{}factors, GlobalTheory.\allowbreak{}LatStabScalar.\allowbreak{}om\_\allowbreak{}eq\_\allowbreak{}prod\_\allowbreak{}splitFac, GlobalTheory.\allowbreak{}LatStabScalar.\allowbreak{}om\_\allowbreak{}fixed, GlobalTheory.\allowbreak{}LatStabScalar.\allowbreak{}om\_\allowbreak{}locPart\_\allowbreak{}pair, GlobalTheory.\allowbreak{}VacStabFixed.\allowbreak{}om\_\allowbreak{}split\_\allowbreak{}halves, GlobalTheory.\allowbreak{}VacStabFixed.\allowbreak{}vacFixedAt\par}}
+\begin{proof}\sloppy
+We prove the formula more generally when, for every finite place $v$ of $\Ep$ not below $P$, either $\chi_S$ and $\chi_T$ are unramified at $v$ or the local components $(g_v,h_v)$ are $(1,1)$, by induction on $\abs P$.
+
+\emph{Base case $P=\emptyset$.} Let $K=\{(p_1,p_2)\in G_S(\A)\times G_T(\A):\omega(p_1,p_2)f=f\}$. By the continuity of the Weil action on theta functions, $K$ is a closed subgroup of $G_S(\A)\times G_T(\A)$. For each finite place $v$ of $\Ep$, $(g_v,1)$ and $(1,h_v)$ lie in $K$: if $g_v=1$ (resp.\ $h_v=1$) this is trivial, and otherwise $\chi_S,\chi_T$ are unramified at $v$ and $g_v,h_v$ stabilise the local self-dual lattices, so $\omega(g_v,1)f=f=\omega(1,h_v)f$ by \cref{res:A.5.18}~(a) (formalized as \LeanRef{GlobalTheory.\allowbreak{}VacStabFixed.\allowbreak{}vacFixedAt}). Because every finite point lies in the closure of the subgroup generated by its single-place components, $g$ and $h$ lie in the closed subgroups $\{p_1:(p_1,1)\in K\}$ and $\{p_2:(1,p_2)\in K\}$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}LevelClosure.\allowbreak{}mem\_\allowbreak{}of\_\allowbreak{}isClosed}), whence $\omega(g,h)f=f$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}LatStabScalar.\allowbreak{}om\_\allowbreak{}fixed}).
+
+\emph{Inductive step.} Write $P=P'\sqcup\{w\}$ and let $v$ be the place of $\Ep$ below $w$. Because the places of $P$ lie over pairwise distinct places of $\Ep$, no place of $P'$ lies above $v$. Set $g'=g_v^{-1}g$ and $h'=h_v^{-1}h$; they are finite points stabilising $\widehat\Lambda_S$ and $\widehat\Lambda_T$, with $v$-components $1$ and the same components as $g,h$ at every place above $P'$, so $\det_{e_{w'}}(g')=\det_{e_{w'}}(g)$ for $w'\in P'$. By the induction hypothesis on $P'$,
+\[
+\omega(g',h')f=\Bigl(\prod_{w'\in P'}\chi_T\bigl(\det\nolimits_{e_{w'}}(g)\bigr)^{-1}\,\chi_S\bigl(\det\nolimits_{e_{w'}}(h)\bigr)\Bigr)\,f.
+\]
+It remains to show that $\omega(g_v,h_v)f=\chi_T(\det_{e_w}(g))^{-1}\chi_S(\det_{e_w}(h))\,f$. If $f=0$ this is trivial. Assume $f\ne0$. Since $v$ splits with idempotent $e_w$, $(g_v,h_v)$ is supported at $v$, preserves $\Lambda_W$, and has determinant id\`eles $\det_{e_w}(g_v)=\det_{e_w}(g)$ and $\det_{e_w}(h_v)=\det_{e_w}(h)$. By the splitting law of \cref{res:P6.S3.R01}~(8), there is a real number $r>0$ such that $\ell(\omega(g_v,h_v)f)=r\,\chi_T(\det_{e_w}(g))^{-1}\chi_S(\det_{e_w}(h))\,\ell(f)$ for every linear functional $\ell$ on functions on $W$ satisfying $\ell(\mathrm H(y)\varphi)=\ell(\varphi)$ for all $y\in\bar e_wW$ and theta functions $\varphi$. Put $\Delta=\omega(g_v,h_v)f-r\,\chi_T(\det_{e_w}(g))^{-1}\chi_S(\det_{e_w}(h))\,f$. Because $(g_v,h_v)$ preserves $\Lambda_W$ and commutes with $e_w,\bar e_w$, the Heisenberg intertwining axiom shows that $\Delta$ is fixed by $\mathrm H(u)$ for all $u\in\Lambda_W\cap e_wW$ and all $u\in\Lambda_W\cap\bar e_wW$. If $\Delta\ne0$, the characters $y\mapsto\psi(B(l,y))$ ($l\in\Lambda_W\cap e_wW$) separate $\bar e_wW/(\Lambda_W\cap\bar e_wW)$, so the distinct translates $\mathrm H(y)\Delta$ ($y\in\bar e_wW$) are linearly independent; choosing a functional $\kappa$ with $\kappa(\Delta)=1$ and $\kappa(\mathrm H(y)\Delta)\ge0$ for all $y\in\bar e_wW$, every product of commuting averaging operators $\sum_{k=0}^N\mathrm H(ky)$ ($y\in\bar e_wW$; these commute because $\bar e_wW$ is isotropic for $B$) keeps $\kappa$ strictly positive on $\Delta$ while annihilating each $\mathrm H(y)\varphi-\varphi$ (for $N$ chosen so that $\mathrm H((N+1)y)\varphi=\varphi$, which exists as $\varphi$ is a theta function and $y$ has zero archimedean component; then $\sum_{k=0}^N\mathrm H(ky)(\mathrm H(y)\varphi-\varphi)=\mathrm H((N+1)y)\varphi-\varphi=0$), so $\Delta$ lies outside the span of $\{\mathrm H(y)\varphi-\varphi:y\in\bar e_wW,\ \varphi\text{ theta}\}$ and some invariant linear functional $\ell$ satisfies $\ell(\Delta)\ne0$, contradicting the splitting law (formalized as \LeanRef{GlobalTheory.\allowbreak{}SplitHecke.\allowbreak{}exists\_\allowbreak{}invariant\_\allowbreak{}form'} and \LeanRef{GlobalTheory.\allowbreak{}SplitHecke.\allowbreak{}om\_\allowbreak{}eq\_\allowbreak{}smul\_\allowbreak{}sum} with coset set $\{0\}$). Thus
+\[
+\omega(g_v,h_v)f=r\,\chi_T\bigl(\det\nolimits_{e_w}(g)\bigr)^{-1}\chi_S\bigl(\det\nolimits_{e_w}(h)\bigr)\,f.
+\] Because $f\ne0$ is a continuous theta function, $\abs f$ is periodic under $W(E)$, so $\int_{\mathcal F_W}\abs f^2\,d\mu\in(0,\infty)$ for a Haar measure $\mu$ and fundamental domain $\mathcal F_W$ of $W(E)$ in $W$. By unitarity of $\omega(g_v,h_v)$ on theta functions (\cref{res:P6.S3.R01}~(8)) and $\abs{\chi_T(\det_{e_w}(g))^{-1}\chi_S(\det_{e_w}(h))}=1$, we obtain $r^2=1$, hence $r=1$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}VacStabFixed.\allowbreak{}om\_\allowbreak{}split\_\allowbreak{}halves} and \LeanRef{GlobalTheory.\allowbreak{}LatStabScalar.\allowbreak{}om\_\allowbreak{}locPart\_\allowbreak{}pair}). Composing $\omega(g_v,h_v)$ with $\omega(g',h')$ completes the induction (formalized as \LeanRef{GlobalTheory.\allowbreak{}LatStabScalar.\allowbreak{}om\_\allowbreak{}eq\_\allowbreak{}prod\_\allowbreak{}splitFac}).
+\end{proof}
+
+\begin{lemma}[Equivariance and admissibility of the local square flip]\label{res:P6.S7.R21.L13}\Origin{F}
+Let $\Gamma$ be a local grid over $\mathsf k$, $\psi\colon\mathsf k\to S^1$ an additive character of conductor $\cO_{\mathsf k}$, $\varpi\in\mathsf k^\times$ a uniformiser, and $e\ge1$ an integer.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $\mathrm{St}=(\gamma,J,T)$ be a stage of $\Gamma$ and $(i,j)\in\N^2$ a square such that $\nu_{i,j}$ is trivial on $\{x\in\cO_{\mathsf k}^\times:x-1\in\varpi^e\cO_{\mathsf k}\}$, $\gamma$ passes through $(i,j)$, $J(X)$ is an open subgroup of $\GL_{\rk_\Gamma(X)}(\cO_{\mathsf k})$ for every vertex $X\in\N^2$, and $\mathrm{St}$ is admissible of depth $e$. Then the flipped stage $\mathrm{flip}_{i,j}(\mathrm{St})$ is admissible of depth $e$.
+\item More generally, if $l$ is a finite list of squares that can be flipped sequentially from $\gamma$ such that $\nu_{i,j}$ is trivial on $\{x\in\cO_{\mathsf k}^\times:x-1\in\varpi^e\cO_{\mathsf k}\}$ for every $(i,j)\in l$, $J(X)$ is an open subgroup of $\GL_{\rk_\Gamma(X)}(\cO_{\mathsf k})$ for all $X$, $\mathrm{St}$ is admissible of depth $e$, and $g$ is a vertex group element with $g_Y\in\GL_{\rk_\Gamma(Y)}(\cO_{\mathsf k})$ for all $Y$ and $g_x=1$ for all $x\in l$ such that $(\gamma\star g)T=c\,T$ for some $c\in\C$, then the stage $(\gamma',J',T')$ obtained by flipping the squares of $l$ in order is admissible of depth $e$ and satisfies $(\gamma'\star g)T'=c\,T'$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}splitThetaGrid\_\allowbreak{}isAdmissible\_\allowbreak{}flipTensor, GlobalTheory.\allowbreak{}FlipAdm.\allowbreak{}isAdmissible\_\allowbreak{}flip, GlobalTheory.\allowbreak{}FlipAdm.\allowbreak{}pathAct\_\allowbreak{}flipTensor, GlobalTheory.\allowbreak{}FlipAdm.\allowbreak{}edgeFactor\_\allowbreak{}square, GlobalTheory.\allowbreak{}T.\allowbreak{}squareFlip\_\allowbreak{}equivariant\_\allowbreak{}blockDiagonal\_\allowbreak{}columnSubstitution, GlobalTheory.\allowbreak{}T.\allowbreak{}squareFlip\_\allowbreak{}rows\_\allowbreak{}integralGL\_\allowbreak{}invariant, GlobalTheory.\allowbreak{}FirstRowEndLaw.\allowbreak{}flips\_\allowbreak{}law\par}}
+\begin{proof}\sloppy
+\emph{Step 1 (equivariance of one square flip).} Recall the decomposition $\mathrm{sq}=\mathcal F^{-1}_{D_2,e}\,\mathcal A\,\mathcal F_{D_1,e}$ of the local square flip on natural local data $\Phi$ of depth $e$ on $M_{A'\times(D_1\sqcup D_2)}(\mathsf k)$, with character $\nu=\nu_{i,j}$ of conductor at most $\varpi^e$ ((N12) preceding \cref{res:P6.S7.R13.L1}). First, let $M_1\in\GL_{D_1}(\cO_{\mathsf k})$ and $M_2\in\GL_{D_2}(\cO_{\mathsf k})$. In the finite partial Fourier sum $\mathcal F_{D_1,e}$, changing summation variable $T\mapsto TM_1^{-1}$ over $(\cO_{\mathsf k}/\varpi^e\cO_{\mathsf k})^{A'\times D_1}$ moves $M_1$ into the trace pairing $\langle Y,TM_1^{-1}\rangle_{D_1}=\langle Y(M_1^{\mathsf T})^{-1},T\rangle_{D_1}$, giving
+\[
+\bigl(\mathcal F_{D_1,e}(\Phi(\cdot\,\operatorname{diag}(M_1,M_2)))\bigr)(Y)=(\mathcal F_{D_1,e}\Phi)\bigl(Y\,\operatorname{diag}((M_1^{\mathsf T})^{-1},M_2)\bigr)
+\]
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}partialFourierSum\_\allowbreak{}firstBlock\_\allowbreak{}blockDiagonal}). In $\mathcal A$, for $X=X_\sigma(h^{\mathsf T})^{-1}$, putting $h_1=h\,\operatorname{diag}((M_1^{\mathsf T})^{-1},M_2)$ gives $X_\sigma(h_1^{\mathsf T})^{-1}=X\,\operatorname{diag}(M_1,(M_2^{\mathsf T})^{-1})$ (preserving primitive frames of $\Lambda_{D_1,e}$, as $M_1,M_2$ are integral with integral inverses), $\abs{\det h_1}=\abs{\det h}$, and $\nu(\det h)=\nu(\det M_1)\,\nu(\det M_2)^{-1}\,\nu(\det h_1)$, so
+\begin{multline*}
+\mathcal A\bigl(\Psi(\cdot\,\operatorname{diag}((M_1^{\mathsf T})^{-1},M_2))\bigr)(X)\\
+=\nu(\det M_1)\,\nu(\det M_2)^{-1}\,(\mathcal A\Psi)\bigl(X\,\operatorname{diag}(M_1,(M_2^{\mathsf T})^{-1})\bigr)
+\end{multline*}
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}primitiveFrameDatum\_\allowbreak{}blockSubstitution}). Finally, in $\mathcal F^{-1}_{D_2,e}$, changing summation variable $S\mapsto SM_2^{\mathsf T}$ turns $X\,\operatorname{diag}(M_1,(M_2^{\mathsf T})^{-1})$ into $X\,\operatorname{diag}(M_1,M_2)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}inversePartialFourierSum\_\allowbreak{}comp\_\allowbreak{}fromBlocks}), yielding
+\begin{equation}\label{eq:P6S7d-sqcol}
+\mathrm{sq}\bigl(\Phi(\cdot\,\operatorname{diag}(M_1,M_2))\bigr)(X)=\nu(\det M_1)\,\nu(\det M_2)^{-1}\,(\mathrm{sq}\,\Phi)\bigl(X\,\operatorname{diag}(M_1,M_2)\bigr)
+\end{equation}
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}SquareFlipCols.\allowbreak{}squareFlip\_\allowbreak{}blockDiag\_\allowbreak{}cols}).
+
+Second, let $u\in\GL_A(\cO_{\mathsf k})$ and for $X=(X_1\mid X_2)\in M_{A\times(D_1\sqcup D_2)}(\mathsf k)$ put $X'=(u^{\mathsf T}X_1\mid u^{-1}X_2)$. For $Z=X_\sigma(h^{\mathsf T})^{-1}$, left multiplication by $u^{\mathsf T}$ replaces $h$ by $h_1=\operatorname{diag}(u^{-1},1)\,h$ (in the splitting $\sigma$), which fixes $Y_\sigma h$ and satisfies $\nu(\det h_1)=\nu(\det u)^{-1}\nu(\det h)$ and $\abs{\det h_1}=\abs{\det h}$; hence $\nu(\det u)\,(\mathcal A\Psi)(u^{\mathsf T}Z)=(\mathcal A\Psi)(Z)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}frameTestFunction\_\allowbreak{}transpose\_\allowbreak{}integralGL\_\allowbreak{}mul\_\allowbreak{}eq\_\allowbreak{}char}). In $\mathcal F^{-1}_{D_2,e}$, $X'_2=u^{-1}X_2$ is integral iff $X_2$ is integral, and changing summation variable $S\mapsto u^{\mathsf T}S$ over $(\cO_{\mathsf k}/\varpi^e\cO_{\mathsf k})^{A\times D_2}$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}sum\_\allowbreak{}quotientIntegerMatrices\_\allowbreak{}invariant\_\allowbreak{}integralGL\_\allowbreak{}mul\_\allowbreak{}left}) leaves the pairing $\langle u^{-1}X_2,\varpi^{-e}u^{\mathsf T}S\rangle_{D_2}=\langle X_2,\varpi^{-e}S\rangle_{D_2}$ invariant and replaces $X'[D_2\leftarrow\varpi^{-e}u^{\mathsf T}S]$ by $u^{\mathsf T}(X[D_2\leftarrow\varpi^{-e}S])$; thus
+\begin{equation}\label{eq:P6S7d-sqrow}
+\nu(\det u)\,(\mathrm{sq}\,\Phi)(u^{\mathsf T}X_1\mid u^{-1}X_2)=(\mathrm{sq}\,\Phi)(X_1\mid X_2)
+\end{equation}
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}SquareFlipRows.\allowbreak{}squareFlip\_\allowbreak{}one\_\allowbreak{}rows}).
+
+\emph{Step 2 (commutation of path action and flip).} Write $\gamma=l_1\cdot[\theta_{i,j},\mathrm{ex}_{i,j}]\cdot l_2$ and $\gamma'=l_1\cdot[\mathrm{ex}_{i,j+1},\theta_{i+1,j}]\cdot l_2$, and let $g$ be a vertex group element with $g_{(i,j)}=1$ and $g_Y\in\GL(\cO_{\mathsf k})$ for all $Y$. Since all determinants of $g_Y$ are units, the absolute-value powers in $\mathrm{ef}_b(g)$ equal $1$; comparing the characters $\kappa_b$ at the four vertices $(i,j)$, $(i,j+1)$, $(i+1,j)$, $(i+1,j+1)$ (with $\nu_{i,j}=\mu_{j+1}/\chi_{m-i}$ and $g_{(i,j)}=1$) gives the edge-factor identity
+\begin{multline*}
+\mathrm{ef}_{\mathrm{ex}_{i,j+1}}(g)\,\mathrm{ef}_{\theta_{i+1,j}}(g)\,\nu_{i,j}(\det g_{(i,j+1)})\,\nu_{i,j}(\det g_{(i+1,j)})\\
+=\mathrm{ef}_{\theta_{i,j}}(g)\,\mathrm{ef}_{\mathrm{ex}_{i,j}}(g)\,\nu_{i,j}(\det g_{(i+1,j+1)})
+\end{multline*}
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}FlipAdm.\allowbreak{}edgeFactor\_\allowbreak{}square}). On the slice $\Phi$ of $T$ at the square $(i,j)$, the action $g\cdot z$ acts on the columns of $(z_{\theta_{i,j}}\mid z_{\mathrm{ex}_{i,j}}^{\mathsf T})$ by $\operatorname{diag}((g_{(i,j+1)}^{-1})^{\mathsf T},g_{(i+1,j)})$, and on the big route $(z_{\mathrm{ex}_{i,j+1}}\mid z_{\theta_{i+1,j}}^{\mathsf T})$ by the same column block together with left multiplication by $g_{(i+1,j+1)}^{\mathsf T}$ on the first block and $g_{(i+1,j+1)}^{-1}$ on the second. Combining \eqref{eq:P6S7d-sqcol} (with $M_1=(g_{(i,j+1)}^{-1})^{\mathsf T}$, $M_2=g_{(i+1,j)}$) and \eqref{eq:P6S7d-sqrow} (with $u=g_{(i+1,j+1)}$) with the edge-factor identity and the linearity of $\mathrm{sq}$ in $\Phi$ yields
+\begin{equation}\label{eq:P6S7d-comm}
+(\gamma'\star g)\bigl(\mathrm{fl}^{(e)}_{i,j}(T)\bigr)=\mathrm{fl}^{(e)}_{i,j}\bigl((\gamma\star g)T\bigr)
+\end{equation}
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}FlipAdm.\allowbreak{}pathAct\_\allowbreak{}flipTensor}).
+
+\emph{Step 3 (admissibility and induction).} For (a): $\gamma'$ is a path, every level of $\mathrm{flip}_{i,j}(\mathrm{St})$ is still an open subgroup of $\GL(\cO_{\mathsf k})$, and $\mathrm{fl}^{(e)}_{i,j}(T)$ is a tensor on $\gamma'$ of depth $e$ (input (I5) in the proof of \cref{res:P6.S7.R13}). Every inner vertex $X$ of $\gamma'$ satisfies $X\ne(i,j)$ and either $X=(i+1,j+1)$ or $X$ is an inner vertex of $\gamma$ (as in \cref{res:P6.S7.R13.L1}~(a)). For $u\in J'(X)\le\GL(\cO_{\mathsf k})$, $g=\mathrm{ms}_X(u)$ has $g_{(i,j)}=1$ and $g_Y\in\GL(\cO_{\mathsf k})$ for all $Y$. If $X=(i+1,j+1)$, then $X$ does not lie on $\gamma$, so $(\gamma\star g)T=T$ automatically; otherwise $u\in J(X)$ and $(\gamma\star g)T=T$ by admissibility of $\mathrm{St}$. In both cases \eqref{eq:P6S7d-comm} gives $(\gamma'\star g)\,\mathrm{fl}^{(e)}_{i,j}(T)=\mathrm{fl}^{(e)}_{i,j}(T)$, proving (a) (formalized as \LeanRef{GlobalTheory.\allowbreak{}FlipAdm.\allowbreak{}isAdmissible\_\allowbreak{}flip}). Part (b) follows by induction on the list $l$, applying (a), \eqref{eq:P6S7d-comm} and the $\C$-linearity of $\mathrm{fl}^{(e)}_{i,j}$ at each step (formalized as \LeanRef{GlobalTheory.\allowbreak{}FirstRowEndLaw.\allowbreak{}flips\_\allowbreak{}law}).
+\end{proof}
+
+\begin{lemma}[Moving arguments of the flat tensor at column vertices]\label{res:P6.S7.R21.L14}\Origin{F}
+Let $\Gamma$ be a local grid over $\mathsf k$ with $\mathsf s\ge1$, $\psi\colon\mathsf k\to S^1$ an additive character, $\nu$ an additive Haar measure on $\mathsf k$, and $F\colon\mathrm{Args}(\Gamma)\to\C$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $j\in\N$ satisfy $j+1<m$, let $g\in\GL_{\rk_\Gamma(m,j+1)}(\mathsf k)$, $\kappa\in\GL_{n_{j+1}}(\mathsf k)$ with $\abs{\det\kappa}=1$, and $v\in\mathrm{symN}_{\mathsf k}(n_{j+1},m-1-(j+1))$ such that $\mathrm{toFrame}_{j+1}(g)=v\,\operatorname{diag}(\kappa,1)$. Then for all $x\in\mathrm{ColArgs}(\Gamma)$ and $y\in\mathrm{RowArgs}(\Gamma)$,
+\begin{multline*}
+\mathrm{flatTensor}_\Gamma\bigl(\psi,\nu;z\mapsto F(\mathrm{ms}_{(m,j+1)}(g)\cdot z)\bigr)(x,y)\\
+=\mathrm{flatTensor}_\Gamma(\psi,\nu;F)\bigl(\mathrm{colMove}_j(\kappa,x),y\bigr),
+\end{multline*}
+where $\mathrm{colMove}_j(\kappa,x)$ replaces $x_j$ by $\kappa^{-1}x_j$ and $x_{j+1}$ by $x_{j+1}\kappa$.
+\item If $m\ge2$, $g\in\GL_{\rk_\Gamma(m,0)}(\mathsf k)$ and $\kappa\in\GL_{n_0}(\mathsf k)$ satisfy $\abs{\det\kappa}=1$ and $\mathrm{toFrame}_0(g)=\operatorname{diag}(\kappa,1)$, then for all $x\in\mathrm{ColArgs}(\Gamma)$ and $y\in\mathrm{RowArgs}(\Gamma)$,
+\begin{multline*}
+\mathrm{flatTensor}_\Gamma\bigl(\psi,\nu;z\mapsto F(\mathrm{ms}_{(m,0)}(g)\cdot z)\bigr)(x,y)\\
+=\mathrm{flatTensor}_\Gamma(\psi,\nu;F)\bigl(x[0\leftarrow x_0\kappa],y\bigr).
+\end{multline*}
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}flatTensor\_\allowbreak{}moveArguments\_\allowbreak{}lastRow\_\allowbreak{}vertex, GlobalTheory.\allowbreak{}TopLevelInv.\allowbreak{}FlatStep.\allowbreak{}flatTensor\_\allowbreak{}moveArgs\_\allowbreak{}mulSingle, GlobalTheory.\allowbreak{}TopZeroFirst.\allowbreak{}flatTensor\_\allowbreak{}moveEnd, GlobalTheory.\allowbreak{}T.\allowbreak{}fourierJacobiStep\_\allowbreak{}leftChange\_\allowbreak{}measurePreserving, GlobalTheory.\allowbreak{}T.\allowbreak{}stepPoint\_\allowbreak{}mul\_\allowbreak{}periodUnipotent\_\allowbreak{}GL\_\allowbreak{}measurePreserving, GlobalTheory.\allowbreak{}T.\allowbreak{}fourierJacobiPhase\_\allowbreak{}adjacentSteps\_\allowbreak{}invariant\_\allowbreak{}vertex, GlobalTheory.\allowbreak{}T.\allowbreak{}fourierJacobiPhase\_\allowbreak{}lastInnerVertex\_\allowbreak{}invariant\par}}
+\begin{proof}\sloppy
+\emph{Step 1 (measure-preserving affine changes on a single step).} For any $a,a',c\ge0$, $x_0\in M_{a\times a'}(\mathsf k)$, $\kappa'\in\GL_a(\mathsf k)$ with $\abs{\det\kappa'}=1$ and $v'\in\mathrm{symN}_{\mathsf k}(a,c)$, set $h=(v'\operatorname{diag}(\kappa',1_c))^{-1}=\operatorname{diag}(\kappa'^{-1},1_c)\,v'^{-1}$. By the triangularity of $v'^{-1}$ with respect to $\mathrm{ordL}_c$ and the definition of the free and kept entries of $\mathrm{StepVar}(a,c,a')$, for every $e\in\mathsf k^{\mathrm{StepVar}(a,c,a')}$ the matrix $h\,\mathrm{stepPt}(x_0,e)$ agrees with $\mathrm{basePt}_c(\kappa'^{-1}x_0)$ outside $\mathrm{StepVar}(a,c,a')$, so $h\,\mathrm{stepPt}(x_0,e)=\mathrm{stepPt}(\kappa'^{-1}x_0,\varphi_L(e))$ for an affine map $\varphi_L(e)=M_Le+b_L$ on $\mathsf k^{\mathrm{StepVar}(a,c,a')}$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}periodStep\_\allowbreak{}inv\_\allowbreak{}mul\_\allowbreak{}point\_\allowbreak{}shape}). The linear map $M_L$ is the composition of the unipotent map of $v'^{-1}$ (triangular in the $\mathrm{ordL}_c$-filtration, hence of determinant $1$) with left multiplication by $\kappa'^{-1}$ on the $\mathrm{in}_1$-rows of $\mathrm{StepVar}$ (whose determinant is a power of $\det\kappa'^{-1}$, hence of absolute value $1$; formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}valuation\_\allowbreak{}det\_\allowbreak{}stageVariables\_\allowbreak{}embedGL\_\allowbreak{}eq\_\allowbreak{}one}). Thus $\abs{\det M_L}=1$, so $\varphi_L$ is a measure-preserving measurable bijection for the product Haar measure on $\mathsf k^{\mathrm{StepVar}(a,c,a')}$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}fourierJacobiStep\_\allowbreak{}leftChange\_\allowbreak{}measurePreserving}). Symmetrically, right multiplication of $\mathrm{stepPt}(x_1,e_1)$ by $v'\operatorname{diag}(\kappa',1_{c+1})$ ($v'\in\mathrm{symN}_{\mathsf k}(a',c+1)$, $\abs{\det\kappa'}=1$) yields a measure-preserving affine bijection $\varphi_R$ with $\mathrm{stepPt}(x_1,e_1)\,v'\operatorname{diag}(\kappa',1_{c+1})=\mathrm{stepPt}(x_1\kappa',\varphi_R(e_1))$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}stepPoint\_\allowbreak{}mul\_\allowbreak{}periodUnipotent\_\allowbreak{}GL\_\allowbreak{}measurePreserving}).
+
+\emph{Step 2 (proof of \textup{(a)}, case $j+2<m$).} Put $c=m-2-(j+1)\ge0$, $c_0=m-2-j=c+1$, $x'=\mathrm{colMove}_j(\kappa,x)$, and let $\Phi\colon\mathrm{Vars}(\Gamma)\xrightarrow{\sim}\mathrm{Vars}(\Gamma)$ act as $\varphi_L$ at index $j$, as $\varphi_R$ at index $j+1$ (both from Step~1 for $v,\kappa$), and as the identity at all other indices. Then $\Phi$ preserves $\nu_{\mathrm{Vars}}$. In $\mathrm{ms}_{(m,j+1)}(g)\cdot\mathrm{fill}(x,y,e)$, the row edges and all column edges except $\theta_{m,j},\theta_{m,j+1}$ are untouched; on $\theta_{m,j}$ the argument $\mathrm{downMap}(x,e,j)^{\mathsf T}$ is multiplied on the right by $(g^{-1})^{\mathsf T}$ (corresponding to $g^{-1}\mathrm{downMap}(x,e,j)$), and on $\theta_{m,j+1}$ it is multiplied on the left by $g^{\mathsf T}$ (corresponding to $\mathrm{downMap}(x,e,j+1)\,g$). By Step~1, $\mathrm{ms}_{(m,j+1)}(g)\cdot\mathrm{fill}(x,y,e)=\mathrm{fill}(x',y,\Phi(e))$.
+
+It remains to verify $\mathrm{phase}(x',\Phi(e))=\mathrm{phase}(x,e)$. Write $W=v^{-1}$ and $V=v$ (so $VW=1$, both satisfying $M_{rs}=\delta_{rs}$ whenever $\mathrm{ordL}_{c+1}(s)\le\mathrm{ordL}_{c+1}(r)$, where $\mathrm{ordL}_{c+1}(\mathrm{in}_1(\alpha))=c+2$ and $\mathrm{ordL}_{c+1}(\mathrm{in}_2(l))=2(l+1)$), and put $D_0=\mathrm{stepPt}(x_j,e_j)$, $D_1=\mathrm{stepPt}(x_{j+1},e_{j+1})$, $d_0=\operatorname{diag}(\kappa^{-1},1)WD_0=\mathrm{stepPt}(x'_j,\Phi(e)_j)$, $d_1=D_1V\operatorname{diag}(\kappa,1)=\mathrm{stepPt}(x'_{j+1},\Phi(e)_{j+1})$. Direct expansion of $WD_0$ and $D_1V$ along $\mathrm{ordL}_{c+1}$ (using that $\operatorname{diag}(\kappa^{\pm1},1)$ does not change $\mathrm{ch}$) gives
+\begin{align*}
+\mathrm{ch}(d_0)&=\mathrm{ch}(D_0)+\sum_{l=0}^{c-1}W_{\mathrm{in}_2(l),\,\mathrm{in}_2(l+1)}\\
+&\qquad+\sum_{l=0}^{c}\mathbf 1_{2l+1=c}\sum_\alpha W_{\mathrm{in}_2(l),\,\mathrm{in}_1(\alpha)}\,(D_0)_{\mathrm{in}_1(\alpha),\,\mathrm{in}_2(l+1)},\\
+\mathrm{ch}(d_1)&=\mathrm{ch}(D_1)+\sum_{l=0}^{c-1}V_{\mathrm{in}_2(l),\,\mathrm{in}_2(l+1)}\\
+&\qquad+\sum_{l=0}^{c-1}\mathbf 1_{2l+1=c}\sum_\alpha (D_1)_{\mathrm{in}_2(l),\,\mathrm{in}_1(\alpha)}\,V_{\mathrm{in}_1(\alpha),\,\mathrm{in}_2(l+1)}.
+\end{align*}
+From $VW=1$, evaluating the $(\mathrm{in}_2(l),\mathrm{in}_2(l+1))$ entry gives for $0\le l<c$
+\begin{multline*}
+V_{\mathrm{in}_2(l),\,\mathrm{in}_2(l+1)}+W_{\mathrm{in}_2(l),\,\mathrm{in}_2(l+1)}\\
++\mathbf 1_{2l+1=c}\sum_\alpha V_{\mathrm{in}_2(l),\,\mathrm{in}_1(\alpha)}\,W_{\mathrm{in}_1(\alpha),\,\mathrm{in}_2(l+1)}=0.
+\end{multline*}
+If $c_0=c+1$ is even ($c=2l_0+1$ odd, $c_0/2=l_0+1$), the $(\mathrm{in}_2(l_0),\mathrm{in}_1(\alpha))$ and $(\mathrm{in}_1(\alpha),\mathrm{in}_2(l_0+1))$ entries of $VW=1$ give $V_{\mathrm{in}_2(l_0),\,\mathrm{in}_1(\alpha)}+W_{\mathrm{in}_2(l_0),\,\mathrm{in}_1(\alpha)}=0$ and $V_{\mathrm{in}_1(\alpha),\,\mathrm{in}_2(l_0+1)}+W_{\mathrm{in}_1(\alpha),\,\mathrm{in}_2(l_0+1)}=0$ (no intermediate index lies strictly between their $\mathrm{ordL}_{c+1}$-values), while $\operatorname{diag}(\kappa,1)$ and $\operatorname{diag}(\kappa^{-1},1)$ cancel in the dot product $\sum_\alpha(d_1)_{\mathrm{in}_2(l_0),\,\mathrm{in}_1(\alpha)}(d_0)_{\mathrm{in}_1(\alpha),\,\mathrm{in}_2(l_0+1)}$ and
+\begin{align*}
+(D_1V)_{\mathrm{in}_2(l_0),\,\mathrm{in}_1(\alpha)}&=(D_1)_{\mathrm{in}_2(l_0),\,\mathrm{in}_1(\alpha)}+V_{\mathrm{in}_2(l_0),\,\mathrm{in}_1(\alpha)},\\
+(WD_0)_{\mathrm{in}_1(\alpha),\,\mathrm{in}_2(l_0+1)}&=(D_0)_{\mathrm{in}_1(\alpha),\,\mathrm{in}_2(l_0+1)}+W_{\mathrm{in}_1(\alpha),\,\mathrm{in}_2(l_0+1)}.
+\end{align*}
+Summing the changes in $\mathrm{ch}(d_0)$, $\mathrm{ch}(d_1)$ and the cross-term $\sum_\alpha\mathrm{rowVar}(x',\Phi(e),j+1)_\alpha\,\mathrm{colVar}(x',\Phi(e),j)_\alpha$, all linear terms in $(D_0),(D_1)$ and the quadratic term in $V,W$ cancel identically by the three relations from $VW=1$. If instead $c_0=c+1$ is odd ($c$ even), $2l+1=c$ never occurs, there is no cross-term between $j$ and $j+1$, $\mathrm{ch}(d_0)+\mathrm{ch}(d_1)=\mathrm{ch}(D_0)+\mathrm{ch}(D_1)$ directly from $VW=1$, and the outer kept entries $\mathrm{rowVar}(j)$ (on $d_0$) and $\mathrm{colVar}(j+1)$ (on $d_1$) are unchanged by triangularity of $W,V$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}fourierJacobiPhase\_\allowbreak{}adjacentSteps\_\allowbreak{}invariant\_\allowbreak{}vertex} and \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}fourierJacobiPhase\_\allowbreak{}adjacentInnerSteps\_\allowbreak{}invariant}). Changing variable $e\mapsto\Phi(e)$ in the defining integral of $\mathrm{flatTensor}_\Gamma$ yields (a) for $j+2<m$.
+
+\emph{Step 3 (proof of \textup{(a)}, boundary case $j+2=m$, and proof of \textup{(b)}).} When $j+2=m$, we have $m-1-(j+1)=0$, so $\mathrm{symN}_{\mathsf k}(n_{j+1},0)=\{1\}$ and $v=1$, $\mathrm{toFrame}_{j+1}(g)=\operatorname{diag}(\kappa)$. Let $\Phi$ apply $\varphi_L$ (from Step~1 for $v=1,\kappa$) at index $j$ and the identity elsewhere; then $\Phi$ preserves $\nu_{\mathrm{Vars}}$ and $\mathrm{ms}_{(m,j+1)}(g)\cdot\mathrm{fill}(x,y,e)=\mathrm{fill}(x',y,\Phi(e))$ (on $\theta_{m,m-1}$, $\mathrm{downMap}$ takes the first $\rk_\Gamma(m,m)$ rows of $x_{m-1}$, and multiplying $x_{m-1}$ on the right by $\kappa$ commutes with taking those rows). For the phase, at $i=j=m-2$ we have $m-2-j=0$ (even), so $\mathrm{ch}=0$, while in the cross-term at $i=m-2$ we have $\mathrm{rowVar}(x',\Phi(e),m-1)=(x_{m-1}\kappa)_{n_m-1,\cdot}$ and $\mathrm{colVar}(x',\Phi(e),m-2)=\kappa^{-1}\mathrm{colVar}(x,e,m-2)$, whose dot product is unchanged by $(u^{\mathsf T}\kappa)(\kappa^{-1}w)=u^{\mathsf T}w$; all earlier terms are untouched (formalized as \LeanRef{GlobalTheory.\allowbreak{}TopLevelInv.\allowbreak{}phase\_\allowbreak{}eq\_\allowbreak{}of\_\allowbreak{}lastMove} and \LeanRef{GlobalTheory.\allowbreak{}TopLevelInv.\allowbreak{}FlatStep.\allowbreak{}flatTensor\_\allowbreak{}moveArgs\_\allowbreak{}mulSingle}).
+
+For (b), $m\ge2$, take $\Phi$ applying $\varphi_R$ (from Step~1 for $v=1,\kappa$) at index $0$ and the identity elsewhere; then $\Phi$ preserves $\nu_{\mathrm{Vars}}$ and $\mathrm{ms}_{(m,0)}(g)\cdot\mathrm{fill}(x,y,e)=\mathrm{fill}(x[0\leftarrow x_0\kappa],y,\Phi(e))$. Because right multiplication by $\operatorname{diag}(\kappa,1_{m-1})$ leaves every $\mathrm{in}_2$-column of $\mathrm{stepPt}(x_0,e_0)$ fixed, $\mathrm{ch}$ and $\mathrm{colVar}$ at index $0$ are unchanged, and no $\mathrm{rowVar}(j+1)$ ($j\ge0$) involves index $0$; hence $\mathrm{phase}(x[0\leftarrow x_0\kappa],\Phi(e))=\mathrm{phase}(x,e)$, and changing variable $e\mapsto\Phi(e)$ gives (b) (formalized as \LeanRef{GlobalTheory.\allowbreak{}TopZeroFirst.\allowbreak{}flatTensor\_\allowbreak{}moveEnd}).
+\end{proof}
+
+\begin{lemma}[Local invariance and transformation laws of unfolding terms]\label{res:P6.S7.R21.L15}\Origin{F}
+Let $\Gamma$ be a local grid over $\mathsf k$ with $\mathsf s\ge1$, $\psi\colon\mathsf k\to S^1$ an additive character, $\nu$ an additive Haar measure on $\mathsf k$, $J$ a level of $\Gamma$, $\mathrm{keep}\in\{\mathrm{true},\mathrm{false}\}$, $\rho$ a family of representatives for $J$, $F\colon\mathrm{Args}(\Gamma)\to\C$, $\beta$ a local coset family for $J$, and write $U_\beta=\mathrm{unfTerm}(\psi,\nu,\mathrm{keep},\rho,F,\beta)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $F$ is $J$-admissible along $\gamma^{\mathrm{op}}$, $j\in\N$ satisfies $j+1<m$, $J(m,j+1)\le\GL(\cO_{\mathsf k})$ and $\kappa\in U_\beta.\mathrm{pr}_{j+1}$, then for all $x\in\mathrm{ColArgs}(\Gamma)$ and $y\in\mathrm{RowArgs}(\Gamma)$,
+\[
+\mu_{j+1}(\det\kappa)\,\mu_{j+2}(\det\kappa)^{-1}\,U_\beta.\mathrm{datum}\bigl(\mathrm{colMove}_j(\kappa,x),y\bigr)=U_\beta.\mathrm{datum}(x,y).
+\]
+\item If $m\ge2$, $\eta$ is trivial on $\cO_{\mathsf k}^\times$, $\kappa\in\GL_{n_0}(\mathsf k)$ has $\abs{\det\kappa}=1$, and $u\in\GL_{\rk_\Gamma(m,0)}(\mathsf k)$ satisfies $(\gamma^{\mathrm{op}}\star\mathrm{ms}_{(m,0)}(u))F=F$ together with $\mathrm{toFrame}_0(\rho_{\mathrm{base}}\,u\,\rho_{\mathrm{base}}^{-1})=\operatorname{diag}(\kappa,1)$, then for all $x,y$,
+\[
+\mu_1(\det\kappa)^{-1}\,U_\beta.\mathrm{datum}\bigl(x[0\leftarrow x_0\kappa],y\bigr)=U_\beta.\mathrm{datum}(x,y).
+\]
+\item If $j\in\N$ satisfies $j+1<m$ and $\kappa\in\GL_{\rk_\Gamma(j+1,m)}(\mathsf k)$ satisfies $(\gamma^{\mathrm{op}}\star\mathrm{ms}_{(j+1,m)}(\kappa))F=F$, then for all $x,y$,
+\begin{multline*}
+\Bigl(\prod_{b\in\gamma^{\mathrm{op}}}\mathrm{ef}_b\bigl(\mathrm{ms}_{(j+1,m)}(\kappa)\bigr)\Bigr)\,U_\beta.\mathrm{datum}\bigl(x,y[j\leftarrow y_j\kappa,\ j+1\leftarrow\kappa^{-1}y_{j+1}]\bigr)\\
+=U_\beta.\mathrm{datum}(x,y).
+\end{multline*}
+\item If $F$ is $J$-admissible along $\gamma^{\mathrm{op}}$, $m\ge1$, $J(m,m)\le\GL(\cO_{\mathsf k})$, $\kappa\in J(m,m)$, $x,x'\in\mathrm{ColArgs}(\Gamma)$ and $y\in\mathrm{RowArgs}(\Gamma)$ satisfy $y_m=0$, $x'$ agrees with $x$ outside index $m-1$ and on the last row of $x_{m-1}$ while multiplying the first $\rk_\Gamma(m,m)$ rows of $x_{m-1}$ on the left by $\kappa^{-1}$, and $y'=y[m-1\leftarrow y_{m-1}\kappa]$, then
+\[
+\mu_m(\det\kappa)\,\chi_1(\det\kappa)^{-1}\,U_\beta.\mathrm{datum}(x',y')=U_\beta.\mathrm{datum}(x,y).
+\]
+\item If $m\ge1$, $\kappa\in\GL_{\rk_\Gamma(0,m)}(\mathsf k)$ and $c\in\C$ satisfy $(\gamma^{\mathrm{op}}\star\mathrm{ms}_{(0,m)}(\kappa))F=c\,F$, then for all $x,y$,
+\[
+\mathrm{ef}_{\mathrm{ex}_{0,m}}\bigl(\mathrm{ms}_{(0,m)}(\kappa)\bigr)\,U_\beta.\mathrm{datum}\bigl(x,y[0\leftarrow\kappa^{-1}y_0]\bigr)=c\,U_\beta.\mathrm{datum}(x,y).
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}TopLevelInv.\allowbreak{}datum\_\allowbreak{}colMove, GlobalTheory.\allowbreak{}TopLevelInv.\allowbreak{}prod\_\allowbreak{}edgeFactor\_\allowbreak{}col, GlobalTheory.\allowbreak{}TopLevelInv.\allowbreak{}exists\_\allowbreak{}of\_\allowbreak{}mem\_\allowbreak{}symPr, GlobalTheory.\allowbreak{}TopZeroFirst.\allowbreak{}datum\_\allowbreak{}end, GlobalTheory.\allowbreak{}TopZeroFirst.\allowbreak{}prod\_\allowbreak{}edgeFactor\_\allowbreak{}end, GlobalTheory.\allowbreak{}FlatRowMove.\allowbreak{}flat\_\allowbreak{}move, GlobalTheory.\allowbreak{}LastVertexLoc.\allowbreak{}datum\_\allowbreak{}moved, GlobalTheory.\allowbreak{}LastVertexLoc.\allowbreak{}prod\_\allowbreak{}edgeFactor\_\allowbreak{}last, GlobalTheory.\allowbreak{}FirstRowTermLaw.\allowbreak{}datum\_\allowbreak{}law, GlobalTheory.\allowbreak{}FirstRowTermLaw.\allowbreak{}moved\_\allowbreak{}law\par}}
+\begin{proof}\sloppy
+Write $h'=\rho(\beta)$ and $S=\mathrm{moved}(\mathrm{keep},h',F)$, so $U_\beta.\mathrm{datum}=\mathrm{flatTensor}_\Gamma(\psi,\nu;S)$.
+
+(a) By definition of $U_\beta.\mathrm{pr}_{j+1}=\mathrm{symPr}(\dots)$, there are $u\in J(m,j+1)$ and $v\in\mathrm{symN}_{\mathsf k}(n_{j+1},m-1-(j+1))$ such that $g=h'_{m,j+1}u(h'_{m,j+1})^{-1}$ satisfies $\mathrm{toFrame}_{j+1}(g)=v\,\operatorname{diag}(\kappa,1)$; taking determinants gives $\det g=\det\kappa=\det u$, which is a unit since $u\in J(m,j+1)\le\GL(\cO_{\mathsf k})$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}TopLevelInv.\allowbreak{}exists\_\allowbreak{}of\_\allowbreak{}mem\_\allowbreak{}symPr}). In the vertex group, $\mathrm{ms}_{(m,j+1)}(g)\,h'=h'\,\mathrm{ms}_{(m,j+1)}(u)$. Since $(m,j+1)$ is an inner vertex of $\gamma^{\mathrm{op}}$, $J$-admissibility of $F$ gives $(\gamma^{\mathrm{op}}\star\mathrm{ms}_{(m,j+1)}(u))F=F$, whence $(\gamma^{\mathrm{op}}\star\mathrm{ms}_{(m,j+1)}(g))S=S$. Only the two edges $\theta_{m,j}$ (source $(m,j+1)$) and $\theta_{m,j+1}$ (target $(m,j+1)$) of $\gamma^{\mathrm{op}}$ touch $(m,j+1)$; the two $\eta$-factors (both evaluated at the vertex $(m,j+1)$) cancel, the absolute-value factors are $1$ since $\abs{\det g}=1$, and the product of edge factors is $\mu_{j+1}(\det\kappa)\,\mu_{j+2}(\det\kappa)^{-1}$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}TopLevelInv.\allowbreak{}prod\_\allowbreak{}edgeFactor\_\allowbreak{}col}). Thus $S(z)=\mu_{j+1}(\det\kappa)\,\mu_{j+2}(\det\kappa)^{-1}\,S(\mathrm{ms}_{(m,j+1)}(g)\cdot z)$. Taking $\mathrm{flatTensor}_\Gamma$ and applying \cref{res:P6.S7.R21.L14}~(a) yields (a) (formalized as \LeanRef{GlobalTheory.\allowbreak{}TopLevelInv.\allowbreak{}datum\_\allowbreak{}colMove}).
+
+(b) Put $g=\rho_{\mathrm{base}}\,u\,\rho_{\mathrm{base}}^{-1}$; then $\det g=\det\kappa$ has absolute value $1$, $\mathrm{ms}_{(m,0)}(g)\,h'=h'\,\mathrm{ms}_{(m,0)}(u)$ (as $h'_{m,0}=\rho_{\mathrm{base}}$), and $(\gamma^{\mathrm{op}}\star\mathrm{ms}_{(m,0)}(u))F=F$ gives $(\gamma^{\mathrm{op}}\star\mathrm{ms}_{(m,0)}(g))S=S$. Only $\theta_{m,0}$ (target $(m,0)$) touches $(m,0)$, and $\eta(\det g)=1$ because $\eta$ is trivial on $\cO_{\mathsf k}^\times$, so the product of edge factors is $\mu_1(\det\kappa)^{-1}$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}TopZeroFirst.\allowbreak{}prod\_\allowbreak{}edgeFactor\_\allowbreak{}end}). Applying \cref{res:P6.S7.R21.L14}~(b) gives (b) (formalized as \LeanRef{GlobalTheory.\allowbreak{}TopZeroFirst.\allowbreak{}datum\_\allowbreak{}end}).
+
+(c) Since $h'$ is supported on column $m$ and $j+1<m$, we have $h'_{j+1,m}=1$, so $\mathrm{ms}_{(j+1,m)}(\kappa)$ commutes with $h'$. Thus $(\gamma^{\mathrm{op}}\star\mathrm{ms}_{(j+1,m)}(\kappa))F=F$ yields $(\gamma^{\mathrm{op}}\star\mathrm{ms}_{(j+1,m)}(\kappa))S=S$. Moreover $\mathrm{ms}_{(j+1,m)}(\kappa)\cdot\mathrm{fill}(x,y,e)=\mathrm{fill}(x,y[j\leftarrow y_j\kappa,\ j+1\leftarrow\kappa^{-1}y_{j+1}],e)$ directly (without changing $x$, $e$ or $\mathrm{phase}(x,e)$); integrating against $\psi(-\mathrm{phase}(x,e))$ gives (c) (formalized as \LeanRef{GlobalTheory.\allowbreak{}FlatRowMove.\allowbreak{}flat\_\allowbreak{}move}).
+
+(d) The corner $(m,m)$ is an inner vertex of $\gamma^{\mathrm{op}}$, $h'_{m,m}=1$ (so $\mathrm{ms}_{(m,m)}(\kappa)$ commutes with $h'$), and $\abs{\det\kappa}=1$ (as $\kappa\in J(m,m)\le\GL(\cO_{\mathsf k})$). Only $\mathrm{ex}_{m-1,m}$ (target $(m,m)$) and $\theta_{m,m-1}$ (source $(m,m)$) of $\gamma^{\mathrm{op}}$ touch $(m,m)$, so the $\eta$-factors cancel and the product of edge factors is $\mu_m(\det\kappa)\,\chi_1(\det\kappa)^{-1}$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}LastVertexLoc.\allowbreak{}prod\_\allowbreak{}edgeFactor\_\allowbreak{}last}). Because $x'$ agrees with $x$ on $x_j$ ($j<m-1$) and on the last row of $x_{m-1}$, $\mathrm{phase}(x',e)=\mathrm{phase}(x,e)$; and because $y_m=0$, $\mathrm{fill}(x',y',e)=\mathrm{ms}_{(m,m)}(\kappa)\cdot\mathrm{fill}(x,y,e)$ for every $e$. Integrating the admissibility identity for $S$ gives (d) (formalized as \LeanRef{GlobalTheory.\allowbreak{}LastVertexLoc.\allowbreak{}datum\_\allowbreak{}moved}).
+
+(e) Since $m\ge1$, $h'_{0,m}=1$, so $\mathrm{ms}_{(0,m)}(\kappa)$ commutes with $h'$, and $(\gamma^{\mathrm{op}}\star\mathrm{ms}_{(0,m)}(\kappa))F=c\,F$ implies $(\gamma^{\mathrm{op}}\star\mathrm{ms}_{(0,m)}(\kappa))S=c\,S$. The only edge of $\gamma^{\mathrm{op}}$ touching $(0,m)$ is $\mathrm{ex}_{0,m}$, and $\mathrm{ms}_{(0,m)}(\kappa)\cdot\mathrm{fill}(x,y,e)=\mathrm{fill}(x,y[0\leftarrow\kappa^{-1}y_0],e)$ for every $e$ (leaving $x$ and $\mathrm{phase}(x,e)$ unchanged); integrating gives (e) (formalized as \LeanRef{GlobalTheory.\allowbreak{}FirstRowTermLaw.\allowbreak{}datum\_\allowbreak{}law}).
+\end{proof}
+
+For the next two lemmas and \cref{res:P6.S7.R21.L5}, fix a grid datum $G$, Weil datum $\mathbf W$, grid choice $\mathsf S$ on $U$, twist $t\in U$, datum $\Phi$, $\beta\in\mathrm{supp}(t,\Phi)$ and expansion $\tau$ of $\beta$ whose support data all have vectors. For a pure datum $\mathsf d$ in $\mathrm{supp}(\tau)$ let $\mathbf f^{\mathsf d}=((\mathrm{vec}(\mathsf d_{1,j}))_{j<m},(\mathrm{vec}(\mathsf d_{2,i}))_{i<m})$, a family of theta functions at the pairs $p_j$ of the top arrows $\mathrm{col}(t,j)$ and $p'_i$ of the row arrows $\mathrm{right}(i,m)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}VecThetaDef.\allowbreak{}vec\_\allowbreak{}isThetaFunO}). For a node $X$ of the top line or of the row at height $m$, a finite point $k$ of $\U(V_X)$, and a family $\mathbf f=((f_j)_j,(f'_i)_i)$, let $\mathbf f^{X,k}$ be $\mathbf f$ with each entry at a pair $p$ adjacent to $X$ replaced by its image under $\omega_p$ at the point whose component at $X$ is $\mathrm{st}(X)^{-1}k\,\mathrm{st}(X)$ and whose other component is $1$; for $X=\{V^{\mathrm{top}}_m,V_{m,m}\}$ and $k\in G_{V_{m,m},f}$ put $\mathbf f^{X,k}=(\mathbf f^{V^{\mathrm{top}}_m,\iota_f(k)})^{V_{m,m},k}$. For a family $\mathbf f^\bullet=(\mathbf f^{\mathsf d})_{\mathsf d}$ indexed by $\mathrm{supp}(\tau)$, its \emph{product function} is
+\[
+\mathrm{Pr}_\tau(\mathbf f^\bullet)(\mathbf x,\mathbf y)=\sum_{\mathsf d}\tau_{\mathsf d}\prod_{j<m}f^{\mathsf d}_j(x_j)\prod_{i<m}f'^{\mathsf d}_i(y_i)
+\]
+($x_j,y_i$ points of the spaces on which the theta functions at $p_j,p'_i$ live).
+
+\begin{lemma}[Product identities at the vertices of \textup{(a)--(d)}]\label{res:P6.S7.R21.L16}\Origin{F}
+Let $G$ be a grid datum over a level-character datum based at a tuple $\mu_0$, $\mathbf W$ a Weil datum of $G$, and $\mathsf S$ a grid choice for $\mathbf W$ on a set $U$ of twists. Assume that $p_{de}$ and $p'_{de}$ are prime to $Q_Sq$, and let $t\in U$ be a twist such that no prime ideal $\mathfrak P\in\mathcal Q_t$ contains the absolute norm of the distinguished ideal $\mathfrak c$ of the host. Let $\Phi$ be a datum, $\beta\in\mathrm{supp}(t,\Phi)$ and $\tau$ an expansion of $\beta$ all of whose pure data in $\mathrm{supp}(\tau)$ have vectors. Then the product identity
+\begin{equation}\label{eq:P6S7d-PIX}
+\mathrm{Pr}_\tau\bigl((\mathbf f^{\mathsf d})^{X,k}\bigr)=\mathrm{Pr}_\tau\bigl(\mathbf f^{\mathsf d}\bigr)
+\end{equation}
+holds in each of the four cases:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $X=V^{\mathrm{top}}_{j+1}$ \textup{(}$j\in\N$, $j+1<m$\textup{)} and $k\in K^{\mathrm{top}}_{j+1}(\beta)$;
+\item $X=V^{\mathrm{top}}_0$ and $k\in K^+$;
+\item $X=V_{j+1,m}$ \textup{(}$j\in\N$, $j+1<m$\textup{)} and $k\in K^{\mathrm{row}}_{j+1}(t)$;
+\item $X=\{V^{\mathrm{top}}_m,V_{m,m}\}$ and $k\in K^{\mathrm{row}}_m(t)$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}expansion\_\allowbreak{}product\_\allowbreak{}invariant\_\allowbreak{}inner\_\allowbreak{}vertex\_\allowbreak{}level, GlobalTheory.\allowbreak{}ExpansionInvariance.\allowbreak{}product\_\allowbreak{}invariant, GlobalTheory.\allowbreak{}T.\allowbreak{}unfoldingExpansion\_\allowbreak{}productFunction\_\allowbreak{}localInvariant, GlobalTheory.\allowbreak{}TopLevelInv.\allowbreak{}local\_\allowbreak{}invariant, GlobalTheory.\allowbreak{}TopLevelInv.\allowbreak{}isAdmissible\_\allowbreak{}Tflip, GlobalTheory.\allowbreak{}T.\allowbreak{}weil\_\allowbreak{}conj\_\allowbreak{}level\_\allowbreak{}moves\_\allowbreak{}vacuum\_\allowbreak{}by\_\allowbreak{}character, GlobalTheory.\allowbreak{}T.\allowbreak{}weilAction\_\allowbreak{}moves\_\allowbreak{}standardVacuum\_\allowbreak{}topNode\_\allowbreak{}eq\_\allowbreak{}char\_\allowbreak{}smul, GlobalTheory.\allowbreak{}T.\allowbreak{}offPlacePart\_\allowbreak{}fixes\_\allowbreak{}standardVacuum, GlobalTheory.\allowbreak{}T.\allowbreak{}unfoldingExpansion\_\allowbreak{}productFunction\_\allowbreak{}fixed\_\allowbreak{}by\_\allowbreak{}Kplus, GlobalTheory.\allowbreak{}T.\allowbreak{}expansionTensorSum\_\allowbreak{}invariant\_\allowbreak{}gridRowLevel, GlobalTheory.\allowbreak{}T.\allowbreak{}productFunction\_\allowbreak{}totalTensor\_\allowbreak{}invariant\_\allowbreak{}lastArrows\par}}
+\begin{proof}\sloppy
+If $\tau=0$ both sides vanish. Otherwise fix $\mathsf d_0\in\mathrm{supp}(\tau)$, and let $e\in\A_E$ be the idempotent sum of $\mathrm{loc}(t)$ from the expansion $\tau$ (\cref{res:P6.S6.R10a}~(d)). Because every component of every $\mathsf d\in\mathrm{supp}(\tau)$ has idempotent $e$, scalar $1$ and a vector (\cref{res:P6.S6.R08.D1}~(f)), we may pick once and for all an $e$-place model $T^{\mathrm{col}}_{j'}$ of $\mathrm{vac}(p_{j'})$ ($j'<m$) and $T^{\mathrm{row}}_i$ of $\mathrm{vac}(p'_i)$ ($i<m$) for the standard lattices, such that $\mathrm{vec}(\mathsf d_{1,j'})=T^{\mathrm{col}}_{j'}(\phi^{\mathsf d}_{1,j'})$ and $\mathrm{vec}(\mathsf d_{2,i})=T^{\mathrm{row}}_i(\phi^{\mathsf d}_{2,i})$ for every $\mathsf d\in\mathrm{supp}(\tau)$, where $\phi^{\mathsf d}_{1,j'},\phi^{\mathsf d}_{2,i}$ are the Schwartz--Bruhat functions of $\mathsf d$ on the $e$-half (because the standard points $\mathrm{st}(Y)$ are trivial at $\mathrm{loc}(t)$, the grid and standard lattices coincide on the $e$-half, so these functions are also Schwartz--Bruhat for the standard lattices). Note also that at every $w\in\mathrm{loc}(t)$, setting $e_w=\max(d_w,1)\ge1$ (so $e_w=d_w$ for $w\in W_0$ and $e_w=1$ for $w\in\mathcal Q_t\smallsetminus W_0$), the initial stage $\mathrm{givenStage}_{t,w}$ is admissible of depth $e_w$ (by the local transformation laws of the step functions and coset indicators; formalized as \LeanRef{GlobalTheory.\allowbreak{}FunObj.\allowbreak{}GivenAdm.\allowbreak{}givenStage\_\allowbreak{}isAdmissible}); the hypotheses on $\mu_0$, $p_{de}$, $p'_{de}$ and $\mathfrak c$ ensure that $\nu_{i,j}$ has conductor at most $\varpi_w^{e_w}$ at every square $(i,j)$ ($i,j<m$) and $w\in\mathrm{loc}(t)$, and that $\eta_w$ is unramified (formalized as \LeanRef{GlobalTheory.\allowbreak{}FunObj.\allowbreak{}Good.\allowbreak{}locGrid\_\allowbreak{}isGood}; see the proof of \cref{res:P6.S7.R15.L5}), so \cref{res:P6.S7.R21.L13}~(a) applied along the flip order at depth $e_w$ gives that $T_{\mathrm{flip}}(t,\Phi,w)$ is $J_{t,w}$-admissible along $\gamma^{\mathrm{op}}$ (the flips do not change the level family, since $J_{t,w}(i+1,j+1)=\GL(\cO_w)$ for $i,j<m$); this is \cref{res:P6.S7.R15.L5} (formalized as \LeanRef{GlobalTheory.\allowbreak{}TopLevelInv.\allowbreak{}isAdmissible\_\allowbreak{}Tflip} and \LeanRef{GlobalTheory.\allowbreak{}FunObj.\allowbreak{}flipStage\_\allowbreak{}path\_\allowbreak{}level}). In all four cases below, at every $w\in\mathrm{loc}(t)$, conjugation by $\mathrm{st}(Y)$ does not change the $w$-component because $\mathrm{st}(Y)$ is supported off $S_{\mathsf N}$ and hence trivial at $\mathrm{loc}(t)$ (\cref{res:P6.S6.R08.D1}~(f)); moreover the $e$-half condition is preserved by every finite point, and outside the $e$-half both sides of the reduced identity vanish because all $\phi^{\mathsf d}$ are supported on the $e$-half.
+
+\emph{\textup{(a)} Inner top vertex $X=V^{\mathrm{top}}_{j+1}$.} Put $g=\mathrm{st}(V^{\mathrm{top}}_{j+1})^{-1}k\,\mathrm{st}(V^{\mathrm{top}}_{j+1})$, and for $w\in\mathrm{loc}(t)$ let $\kappa_w\in\mathrm{term}(t,\Phi,\beta,w).\mathrm{pr}_{j+1}$ be the local matrix of $k$ at $w$ in the top frame $\mathsf f_{j+1}$. Let $\varepsilon\in\A_{\Ep}$ be the idempotent of the places of $\Ep$ below $\mathrm{loc}(t)$ (so $\varepsilon\mapsto e+\bar e$ in $\A_E$), and split $g=g_\varepsilon g_{1-\varepsilon}$ into its components on and off $\mathrm{loc}(t)$. Outside $\mathrm{loc}(t)$, $k$ stabilises $\widehat\Lambda(V^{\mathrm{top}}_{j+1})$, so $g_{1-\varepsilon}$ stabilises the standard lattice of $V^{\mathrm{top}}_{j+1}$, has trivial component at $\mathrm{loc}(t)$ (whence $\det_{e_w}(g_{1-\varepsilon})=1$ for every $w\in\mathrm{loc}(t)$), and the splitting characters $\mu_{j+1}(t),\mu_{j+2}(t)$ of the pairs $p_j,p_{j+1}$ are unramified outside $\mathrm{loc}(t)$ (the ranks of the top nodes are even); by \cref{res:P6.S7.R21.L12} (applied with $P=\mathrm{loc}(t)$), $\omega_{p_j}(1,g_{1-\varepsilon})\,\mathrm{vac}(p_j)=\mathrm{vac}(p_j)$ and $\omega_{p_{j+1}}(g_{1-\varepsilon},1)\,\mathrm{vac}(p_{j+1})=\mathrm{vac}(p_{j+1})$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}truncatedConjugate\_\allowbreak{}fixes\_\allowbreak{}standardVacuum\_\allowbreak{}topPair} and \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}offPlacePart\_\allowbreak{}fixes\_\allowbreak{}standardVacuum}). On $\mathrm{loc}(t)$, $g_\varepsilon$ is supported at the split places of $e$ and has local determinants $\det(\kappa_w)$ of absolute value $1$ (each $\det\kappa_w$ equals the determinant of an integral lift in $J_{t,w}(m,j+1)\le\GL(\cO_w)$; formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}detIdele\_\allowbreak{}conjugatedTopPoint\_\allowbreak{}eq\_\allowbreak{}prod\_\allowbreak{}local}). Applying the split-place linear model law (\cref{res:P6.S3.R01}~(8) and Step~2 of \cref{res:P6.S3.R04.L2}, iterated over the orthogonal split idempotents of $\mathrm{loc}(t)$; formalized as \LeanRef{GlobalTheory.\allowbreak{}SplitLinear.\allowbreak{}law\_\allowbreak{}orth}) to $T^{\mathrm{col}}_j(\mathbf 1_{\Lambda_e})$ and $T^{\mathrm{col}}_{j+1}(\mathbf 1_{\Lambda_e})$ and noting that $g_{1-\varepsilon}$ acts trivially on $eW$ (so $\mathbf 1_{\Lambda_e}\circ(1,g_\varepsilon)^{-1}=\mathbf 1_{\Lambda_e}\circ(1,g)^{-1}$ and $\mathbf 1_{\Lambda_e}\circ(g_\varepsilon,1)^{-1}=\mathbf 1_{\Lambda_e}\circ(g,1)^{-1}$) yields
+\begin{align*}
+\omega_{p_j}(1,g)\,\mathrm{vac}(p_j)&=c_1\,T^{\mathrm{col}}_j\bigl(\mathbf 1_{\Lambda_e}\circ(1,g)^{-1}\bigr), & c_1&=\prod_{w\in\mathrm{loc}(t)}\mu_{j+1,w}(\det\kappa_w),\\
+\omega_{p_{j+1}}(g,1)\,\mathrm{vac}(p_{j+1})&=c_2\,T^{\mathrm{col}}_{j+1}\bigl(\mathbf 1_{\Lambda_e}\circ(g,1)^{-1}\bigr), & c_2&=\prod_{w\in\mathrm{loc}(t)}\mu_{j+2,w}(\det\kappa_w)^{-1}
+\end{align*}
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}weil\_\allowbreak{}conj\_\allowbreak{}level\_\allowbreak{}moves\_\allowbreak{}vacuum\_\allowbreak{}by\_\allowbreak{}character} and \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}weilAction\_\allowbreak{}moves\_\allowbreak{}standardVacuum\_\allowbreak{}topNode\_\allowbreak{}eq\_\allowbreak{}char\_\allowbreak{}smul}). By \cref{res:P6.S7.R21.L11}, $\omega_{p_j}(1,g)\,\mathrm{vec}(\mathsf d_{1,j})=c_1\,T^{\mathrm{col}}_j(\phi^{\mathsf d}_{1,j}\circ(1,g)^{-1})$ and $\omega_{p_{j+1}}(g,1)\,\mathrm{vec}(\mathsf d_{1,j+1})=c_2\,T^{\mathrm{col}}_{j+1}(\phi^{\mathsf d}_{1,j+1}\circ(g,1)^{-1})$ for all $\mathsf d\in\mathrm{supp}(\tau)$. Applying \cref{res:P6.S7.R21.L9} to the multilinear map $(\psi_{j'},\psi'_i)\mapsto\prod_{j'}(T^{\mathrm{col}}_{j'}\psi_{j'})(x_{j'})\prod_i(T^{\mathrm{row}}_i\psi'_i)(y_i)$ reduces \eqref{eq:P6S7d-PIX} to showing that for all $e$-half arguments $(\mathbf x',\mathbf y')$,
+\[
+c_1c_2\sum_{\mathsf d}\tau_{\mathsf d}\prod_{j'}\phi^{\mathsf d}_{1,j'}\bigl((\mathbf x'^{\,g})_{j'}\bigr)\prod_i\phi^{\mathsf d}_{2,i}(y'_i)=\sum_{\mathsf d}\tau_{\mathsf d}\prod_{j'}\phi^{\mathsf d}_{1,j'}(x'_{j'})\prod_i\phi^{\mathsf d}_{2,i}(y'_i),
+\]
+where $\mathbf x'^{\,g}$ replaces $x'_j$ by $(1,g)^{-1}\cdot x'_j$ and $x'_{j+1}$ by $(g,1)^{-1}\cdot x'_{j+1}$. By the expansion identity (\cref{res:P6.S6.R10a}~(d)), both sums factor over $w\in\mathrm{loc}(t)$ as products of $\mathrm{term}_w.\mathrm{datum}$, where $\mathrm{term}_w=\mathrm{term}(t,\Phi,\beta,w)$; writing $x_w=\mathrm{colAt}_w(\mathbf x')$ and $y_w=\mathrm{rowAt}_w(\mathbf y')$, at each $w$ we have $\mathrm{colAt}_w(\mathbf x'^{\,g})=\mathrm{colMove}_j(\kappa_w,x_w)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}unfoldingColumnArgs\_\allowbreak{}movedPoint\_\allowbreak{}conj\_\allowbreak{}atPlace}), and \cref{res:P6.S7.R21.L15}~(a) gives
+\begin{multline*}
+\mu_{j+1,w}(\det\kappa_w)\,\mu_{j+2,w}(\det\kappa_w)^{-1}\,\mathrm{term}_w.\mathrm{datum}\bigl(\mathrm{colMove}_j(\kappa_w,x_w),y_w\bigr)\\
+=\mathrm{term}_w.\mathrm{datum}(x_w,y_w).
+\end{multline*}
+Multiplying over $w\in\mathrm{loc}(t)$ establishes (a) (formalized as \LeanRef{GlobalTheory.\allowbreak{}TopLevelInv.\allowbreak{}local\_\allowbreak{}invariant} and \LeanRef{GlobalTheory.\allowbreak{}ExpansionInvariance.\allowbreak{}product\_\allowbreak{}invariant}).
+
+\emph{\textup{(b)} Base top vertex $X=V^{\mathrm{top}}_0$.} Here $k\in K^+=K_{\mathfrak m}(V^{\mathrm{top}}_0)$, so $g=\mathrm{st}(V^{\mathrm{top}}_0)^{-1}k\,\mathrm{st}(V^{\mathrm{top}}_0)$ stabilises the standard lattice of $V^{\mathrm{top}}_0$ at every finite place, and at each $w\in\mathrm{loc}(t)$ its matrix $\kappa_w$ in $\mathsf f_0$ lies in $\GL_{n_0}(\cO_w)$ and satisfies $\kappa_w\equiv 1\pmod{\varpi_w^{d_w}}$ ($d_w=0$ for $w\notin W_0$). By \cref{res:P6.S7.R21.L12} (with $P=\mathrm{loc}(t)$), $\omega_{p_0}(g,1)\,\mathrm{vac}(p_0)=c_0\,\mathrm{vac}(p_0)$ with $c_0=\prod_{w\in\mathrm{loc}(t)}\mu_{1,w}(\det\kappa_w)^{-1}$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}TopZeroFirst.\allowbreak{}om\_\allowbreak{}first\_\allowbreak{}vac}). By \cref{res:P6.S7.R21.L11}, \cref{res:P6.S7.R21.L9} and the expansion identity, \eqref{eq:P6S7d-PIX} reduces to proving at each $w\in\mathrm{loc}(t)$ that
+\[
+\mu_{1,w}(\det\kappa_w)^{-1}\,\mathrm{term}_w.\mathrm{datum}\bigl(x_w[0\leftarrow x_{w,0}\kappa_w],y_w\bigr)=\mathrm{term}_w.\mathrm{datum}(x_w,y_w).
+\]
+For $u_w=\mathrm{toFrame}_0^{-1}(\operatorname{diag}(\kappa_w,1))$, since $\mathrm{stair}_{t,w}(0)$ is diagonal with $1$ on the first $n_0$ coordinates, $\mathrm{stair}_{t,w}(0)^{-1}u_w\,\mathrm{stair}_{t,w}(0)=u_w\in J_{t,w}(m,0)$ (the congruence subgroup modulo $\varpi_w^{d_w}$; formalized as \LeanRef{GlobalTheory.\allowbreak{}TopZeroFirst.\allowbreak{}exists\_\allowbreak{}end\_\allowbreak{}lift}). On the initial path $\gamma_{\mathrm{giv}}$, the coset indicators along row $0$ are invariant under $J_{t,w}(m,0)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}TopZeroFirst.\allowbreak{}given\_\allowbreak{}end}); since $(m,0)$ is not one of the squares $(i,j)$ ($i,j<m$) of the flip order, $\mathrm{ms}_{(m,0)}(u_w)$ is $1$ at each of them, and \cref{res:P6.S7.R21.L13}~(b) gives $(\gamma^{\mathrm{op}}\star\mathrm{ms}_{(m,0)}(u_w))\,T_{\mathrm{flip}}(t,\Phi,w)=T_{\mathrm{flip}}(t,\Phi,w)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}TopZeroFirst.\allowbreak{}tflip\_\allowbreak{}end}). Since $\eta_w$ is unramified, \cref{res:P6.S7.R21.L15}~(b) yields the local identity and proves (b) (formalized as \LeanRef{GlobalTheory.\allowbreak{}TopZeroFirst.\allowbreak{}product\_\allowbreak{}invariant}).
+
+\emph{\textup{(c)} Inner row vertex $X=V_{j+1,m}$.} Here $k\in K^{\mathrm{row}}_{j+1}(t)$, whose local matrix $\kappa_w$ in $\beta_{j+1,m}$ lies in $J_{t,w}(j+1,m)=\GL(\cO_w)$ at every $w\in\mathrm{loc}(t)$, so $g=\mathrm{st}(V_{j+1,m})^{-1}k\,\mathrm{st}(V_{j+1,m})$ stabilises the standard lattice of $V_{j+1,m}$ everywhere. By \cref{res:P6.S7.R21.L12}, $\omega_{p'_j}(g,1)\,\mathrm{vac}(p'_j)=c_1\,\mathrm{vac}(p'_j)$ and $\omega_{p'_{j+1}}(1,g)\,\mathrm{vac}(p'_{j+1})=c_2\,\mathrm{vac}(p'_{j+1})$ (recall $p'_i=(-V_{i+1,m},V_{i,m})$), with
+\[
+c_1c_2=\prod_{w\in\mathrm{loc}(t)}\prod_{b\in\gamma^{\mathrm{op}}}\mathrm{ef}_b\bigl(\mathrm{ms}_{(j+1,m)}(\kappa_w)\bigr)
+\]
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}RowVacScalar.\allowbreak{}vacScalar\_\allowbreak{}eq\_\allowbreak{}prod} and \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}vacuum\_\allowbreak{}scalars\_\allowbreak{}eq\_\allowbreak{}product\_\allowbreak{}edge\_\allowbreak{}factors\_\allowbreak{}row}). By \cref{res:P6.S7.R21.L11}, \cref{res:P6.S7.R21.L9}, the expansion identity, the local coordinate movement $\mathrm{rowAt}_w$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}RowMoveAt.\allowbreak{}rowAt\_\allowbreak{}move}), the $J_{t,w}$-admissibility of $T_{\mathrm{flip}}(t,\Phi,w)$ at the inner vertex $(j+1,m)$ and \cref{res:P6.S7.R21.L15}~(c), the local factors agree at every $w\in\mathrm{loc}(t)$, proving (c) (formalized as \LeanRef{GlobalTheory.\allowbreak{}RowVertexInv.\allowbreak{}sum\_\allowbreak{}prod\_\allowbreak{}moveV\_\allowbreak{}eq} and \LeanRef{GlobalTheory.\allowbreak{}RowVertexInv.\allowbreak{}sum\_\allowbreak{}prod\_\allowbreak{}scale\_\allowbreak{}movFn\_\allowbreak{}eq}).
+
+\emph{\textup{(d)} Last pair $X=\{V^{\mathrm{top}}_m,V_{m,m}\}$.} Here $k\in K^{\mathrm{row}}_m(t)$ has local matrix $\kappa_w\in J_{t,w}(m,m)=\GL(\cO_w)$ in $\beta_{m,m}$ at every $w\in\mathrm{loc}(t)$. Because $\mathrm{st}(V^{\mathrm{top}}_m)\circ\iota=\iota\circ\mathrm{st}(V_{m,m})$, $\mathrm{st}(V^{\mathrm{top}}_m)\mathsf e_0=\mathsf e_0$ and $(\mathsf f_m)_w=(\iota(\beta_{m,m})_w\mid\mathsf e_0)$ (\cref{res:P6.S6.R08.D1}~(f)), the element $\iota_f(k)$ has local matrix $\operatorname{diag}(\kappa_w,1)$ in $(\mathsf f_m)_w$ at $w\in\mathrm{loc}(t)$, and both $g_{\mathrm{row}}=\mathrm{st}(V_{m,m})^{-1}k\,\mathrm{st}(V_{m,m})$ and $g_{\mathrm{col}}=\mathrm{st}(V^{\mathrm{top}}_m)^{-1}\iota_f(k)\,\mathrm{st}(V^{\mathrm{top}}_m)$ stabilise the respective standard lattices everywhere. By \cref{res:P6.S7.R21.L12}, $\omega_{p_{m-1}}(1,g_{\mathrm{col}})\,\mathrm{vac}(p_{m-1})=c_{\mathrm{col}}\,\mathrm{vac}(p_{m-1})$ and $\omega_{p'_{m-1}}(g_{\mathrm{row}},1)\,\mathrm{vac}(p'_{m-1})=c_{\mathrm{row}}\,\mathrm{vac}(p'_{m-1})$ with
+\[
+c_{\mathrm{col}}=\prod_{w\in\mathrm{loc}(t)}\mu_{m,w}(\det\kappa_w),\qquad c_{\mathrm{row}}=\prod_{w\in\mathrm{loc}(t)}\chi_{1,w}(\det\kappa_w)^{-1}
+\]
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}LastVertexLoc.\allowbreak{}col\_\allowbreak{}scalar} and \LeanRef{GlobalTheory.\allowbreak{}LastVertexLoc.\allowbreak{}row\_\allowbreak{}scalar}). By \cref{res:P6.S7.R21.L11}, \cref{res:P6.S7.R21.L9} and the expansion identity, \eqref{eq:P6S7d-PIX} reduces to the local identity of \cref{res:P6.S7.R21.L15}~(d) at each $w\in\mathrm{loc}(t)$ (note $\mathrm{rowAt}_w(\mathbf y')_m=0$ by definition of $\mathrm{rowAt}_w$), using the $J_{t,w}$-admissibility of $T_{\mathrm{flip}}(t,\Phi,w)$ at the inner vertex $(m,m)$. Multiplying over $w\in\mathrm{loc}(t)$ proves (d) (formalized as \LeanRef{GlobalTheory.\allowbreak{}LastVertexLoc.\allowbreak{}sum\_\allowbreak{}prod\_\allowbreak{}moved\_\allowbreak{}eq} and \LeanRef{GlobalTheory.\allowbreak{}LastVertexTensor.\allowbreak{}productFn\_\allowbreak{}invariant}).
+\end{proof}
+
+\begin{lemma}[Product identity at the first row vertex]\label{res:P6.S7.R21.L17}\Origin{F}
+Assume the published inputs of \cref{res:P6.S6.R10b.Inputs}. Eventually in the sense of \cref{res:P6.S6.R08}\textup{(a)}, for every choice $ch$, all $t$, $\mathsf a$, $\beta\in\mathrm{supp}(t,\Phi_{\mathsf a})$, expansions $\tau$ of $\beta$, and $\mathsf u\in K^{\mathrm{row}}_0(t)\cap J_t$ \textup{(}where $J_t$ is the level group of the form environment of $t$ transported to $V_{0,m}=X'$, with level character $\chi_t$\textup{)},
+\begin{equation}\label{eq:P6S7d-PI0}
+\chi_t(\mathsf u)\,\mathrm{Pr}_\tau\bigl((\mathbf f^{\mathsf d})^{V_{0,m},\mathsf u}\bigr)=\mathrm{Pr}_\tau\bigl(\mathbf f^{\mathsf d}\bigr).
+\end{equation}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}twist\_\allowbreak{}first\_\allowbreak{}coefficient\_\allowbreak{}law, GlobalTheory.\allowbreak{}FirstRowDatum.\allowbreak{}first\_\allowbreak{}coefficient\_\allowbreak{}datum\_\allowbreak{}law, GlobalTheory.\allowbreak{}T.\allowbreak{}leading\_\allowbreak{}coefficient\_\allowbreak{}term\_\allowbreak{}law\_\allowbreak{}theta, GlobalTheory.\allowbreak{}FirstRowTermLaw.\allowbreak{}lift\_\allowbreak{}splits\_\allowbreak{}locally, GlobalTheory.\allowbreak{}FirstRowTermLaw.\allowbreak{}law\_\allowbreak{}gen, GlobalTheory.\allowbreak{}T.\allowbreak{}endomorphism\_\allowbreak{}law\_\allowbreak{}from\_\allowbreak{}first\_\allowbreak{}row\_\allowbreak{}twist, GlobalTheory.\allowbreak{}FirstRowEndLaw.\allowbreak{}Tflip\_\allowbreak{}law, GlobalTheory.\allowbreak{}FirstRowEndLaw.\allowbreak{}given\_\allowbreak{}law\_\allowbreak{}at, GlobalTheory.\allowbreak{}T.\allowbreak{}twist\_\allowbreak{}firstRow\_\allowbreak{}scalar\_\allowbreak{}multiple, GlobalTheory.\allowbreak{}FirstRowScalar.\allowbreak{}scalar\_\allowbreak{}of\_\allowbreak{}is, GlobalTheory.\allowbreak{}FirstRowScalar.\allowbreak{}chi\_\allowbreak{}mul\_\allowbreak{}endLam, GlobalTheory.\allowbreak{}FirstRowScalar.\allowbreak{}vac\_\allowbreak{}scalar, GlobalTheory.\allowbreak{}FirstRowShift.\allowbreak{}rowShift0\_\allowbreak{}model\par}}
+\begin{proof}\sloppy
+By \cref{res:P6.S6.R10c}~(a), $\mathrm{SumOK}(t,\Phi_{\mathsf a})$ holds eventually for all $t,\mathsf a$; fix a choice $ch$ in that range, and fix $t,\mathsf a,\beta,\tau$ and $\mathsf u\in K^{\mathrm{row}}_0(t)\cap J_t$. Then every pure datum in $\mathrm{supp}(\tau)$ has vectors, the level-character datum of $ch$ is based at $\mu_0$ (core condition (H5)), $p_{de},p'_{de}$ are prime to $Q_Sq$ (by (H1), as in the proof of \cref{res:P6.S7.R21}), and no $\mathfrak P\in\mathcal Q_t$ contains $\mathrm N(\mathfrak c)$ (admissibility of $ch$). If $\tau=0$ there is nothing to prove; otherwise let $e$ be the idempotent sum of $\mathrm{loc}(t)$ from $\tau$ and choose $e$-place models $T^{\mathrm{col}}_{j'},T^{\mathrm{row}}_i$ for the standard lattices as in the proof of \cref{res:P6.S7.R21.L16}.
+
+Put $g=\mathrm{st}(V_{0,m})^{-1}\mathsf u\,\mathrm{st}(V_{0,m})$, and for $w\in\mathrm{loc}(t)$ let $\kappa_w\in J_{t,w}(0,m)\le\GL(\cO_w)$ be the local matrix of $\mathsf u$ at $w$ in $\beta_X=\beta_{0,m}$. Because $\mathsf u\in K^{\mathrm{row}}_0(t)$, $g$ stabilises the standard lattice of $V_{0,m}$ at every finite place, so by \cref{res:P6.S7.R21.L12} (applied to the pair $p'_0=(-V_{1,m},V_{0,m})$ at $(1,g)$), $\omega_{p'_0}(1,g)\,\mathrm{vac}(p'_0)=c\,\mathrm{vac}(p'_0)$ where
+\[
+c=\prod_{w\in\mathrm{loc}(t)}\mathrm{ef}_{\mathrm{ex}_{0,m}}\bigl(\mathrm{ms}_{(0,m)}(\kappa_w)\bigr)
+\]
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}FirstRowShift.\allowbreak{}rowShift0\_\allowbreak{}model} and \LeanRef{GlobalTheory.\allowbreak{}FirstRowScalar.\allowbreak{}vac\_\allowbreak{}scalar}); notice $c\ne0$. By \cref{res:P6.S7.R21.L11}, \cref{res:P6.S7.R21.L9}, the expansion identity, and the local coordinate identity $\mathrm{rowAt}_w(\mathbf y'[0\leftarrow(1,g)^{-1}\cdot y'_0])=\mathrm{rowAt}_w(\mathbf y')[0\leftarrow\kappa_w^{-1}\mathrm{rowAt}_w(\mathbf y')_0]$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}firstRowArgument\_\allowbreak{}conjugateMove\_\allowbreak{}left\_\allowbreak{}mul\_\allowbreak{}inv\_\allowbreak{}component}), \eqref{eq:P6S7d-PI0} reduces to showing that for all local arguments $(x_w,y_w)$ (writing $\mathrm{term}_w=\mathrm{term}(t,\Phi_{\mathsf a},\beta,w)$),
+\begin{multline}\label{eq:P6S7d-PI0loc}
+\chi_t(\mathsf u)\,c\,\prod_{w\in\mathrm{loc}(t)}\mathrm{term}_w.\mathrm{datum}\bigl(x_w,y_w[0\leftarrow\kappa_w^{-1}y_{w,0}]\bigr)\\
+=\prod_{w\in\mathrm{loc}(t)}\mathrm{term}_w.\mathrm{datum}(x_w,y_w).
+\end{multline}
+
+At each $w\in\mathrm{loc}(t)$, on the initial path $\gamma_{\mathrm{giv}}$, the only edge touching $(0,m)$ is the first edge $\theta_{0,m-1}$, carrying the step function $s_{t,m-1,w}$ of (N12) preceding \cref{res:P6.S7.R13.L1}. By the transformation law of the principal-series type function ($w\in P_g$) and the parahoric function ($w\in\mathcal Q_t\smallsetminus P_g$), and integrality elsewhere, $\mathrm{ms}_{(0,m)}(\kappa_w)$ acts on the initial tensor along $\gamma_{\mathrm{giv}}$ by the local character $\lambda_{t,w}(\kappa_w)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}FirstRowEndLaw.\allowbreak{}given\_\allowbreak{}law\_\allowbreak{}at}), which equals the inverse of the product of $\prod_{l=1}^{m}\chi_{l,w}(\det_l\overline\kappa_w)$ (if $w\in P_g$, else $1$) and $\xi_{t,w}(\det_1\overline\kappa_w)^{-1}$ (if $w\in\mathcal Q_t$, else $1$), with the block determinants of \cref{res:P6.S3.R01}~(3) (formalized as \LeanRef{GlobalTheory.\allowbreak{}FirstRowScalar.\allowbreak{}endLamAt\_\allowbreak{}eq}). Because $(0,m)$ is not one of the squares $(i,j)$ ($i,j<m$) of the flip order (so $\mathrm{ms}_{(0,m)}(\kappa_w)$ is $1$ at each of them) and $\kappa_w\in\GL(\cO_w)$, \cref{res:P6.S7.R21.L13}~(b) (applied at depth $e_w=\max(d_w,1)\ge1$, as in the proof of \cref{res:P6.S7.R21.L16}) transfers this eigenvalue law through all $m^2$ flips to $T_{\mathrm{flip}}(t,\Phi_{\mathsf a},w)$:
+\[
+\bigl(\gamma^{\mathrm{op}}\star\mathrm{ms}_{(0,m)}(\kappa_w)\bigr)\,T_{\mathrm{flip}}(t,\Phi_{\mathsf a},w)=\lambda_{t,w}(\kappa_w)\,T_{\mathrm{flip}}(t,\Phi_{\mathsf a},w)
+\]
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}FirstRowEndLaw.\allowbreak{}Tflip\_\allowbreak{}law}). By \cref{res:P6.S7.R21.L15}~(e),
+\begin{multline*}
+\mathrm{ef}_{\mathrm{ex}_{0,m}}\bigl(\mathrm{ms}_{(0,m)}(\kappa_w)\bigr)\,\mathrm{term}_w.\mathrm{datum}\bigl(x_w,y_w[0\leftarrow\kappa_w^{-1}y_{w,0}]\bigr)\\
+=\lambda_{t,w}(\kappa_w)\,\mathrm{term}_w.\mathrm{datum}(x_w,y_w).
+\end{multline*}
+On the other hand, comparing the definition of the level character $\chi_t$ on $J_t=\mathrm{Lev}(\beta_X,L_m(t))$ (\cref{res:P6.S3.R01}~(3), \cref{res:P6.S6.R08.D1}~(e)) with the local factors $\lambda_{t,w}(\kappa_w)$ over $\mathrm{loc}(t)\supseteq P_g\cup\mathcal Q_t$ yields $\chi_t(\mathsf u)\prod_{w\in\mathrm{loc}(t)}\lambda_{t,w}(\kappa_w)=1$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}FirstRowScalar.\allowbreak{}chi\_\allowbreak{}mul\_\allowbreak{}endLam}), so $\chi_t(\mathsf u)\,c\,\prod_{w}\lambda_{t,w}(\kappa_w)=c$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}FirstRowScalar.\allowbreak{}scalar\_\allowbreak{}of\_\allowbreak{}is}). Multiplying the local identities over $w\in\mathrm{loc}(t)$ gives $c$ times the product of $\mathrm{term}_w.\mathrm{datum}(x_w,y_w[0\leftarrow\kappa_w^{-1}y_{w,0}])$ equal to $\bigl(\prod_w\lambda_{t,w}(\kappa_w)\bigr)$ times the right side of \eqref{eq:P6S7d-PI0loc}; multiplying by $\chi_t(\mathsf u)$ yields \eqref{eq:P6S7d-PI0loc} and proves the lemma (formalized as \LeanRef{GlobalTheory.\allowbreak{}FirstRowTermLaw.\allowbreak{}law\_\allowbreak{}gen} and \LeanRef{GlobalTheory.\allowbreak{}FirstRowDatum.\allowbreak{}first\_\allowbreak{}coefficient\_\allowbreak{}datum\_\allowbreak{}law}).
+\end{proof}
+
+\begin{lemma}[Level invariance of the pairing of points]\label{res:P6.S7.R21.L5}\Origin{F}
+Let $G$ be a grid datum over a level-character datum based at a tuple $\mu_0$
+\textup{(}as in \cref{res:P6.S6.R09}\textup{)}, $\mathbf W$ a Weil datum of $G$, and $\mathsf S$ a grid choice for $\mathbf W$ on a set $U$ of twists
+\textup{(}\cref{res:P6.S6.R10a}\textup{(c)}, defining $\mathsf W^{\mathrm{top}}_0,\mathsf W^\flat_0,\iota_f,K^+,K^{\mathrm{top}}_j(\beta),K^{\mathrm{row}}_i(t),\Pi_\tau$ as above; for instance those of a choice $ch$ for a real datum $\mathcal R$, with $U$ the set of all twists\textup{)}; assume that $p_{de}$ and $p'_{de}$ are prime to $Q_Sq$, and let $t\in U$ be a twist
+such that no prime ideal $\mathfrak P\in\mathcal Q_t$ contains the absolute norm of the distinguished ideal
+$\mathfrak c$ of the host \textup{(}cf.\ \textup{(H12)} of \cref{res:P6.S6.R08}\textup{)}. Let $\Phi$ be a datum, $\beta\in\mathrm{supp}(t,\Phi)$
+and $\tau$ an expansion of $\beta$ all of whose pure data have vectors. Let $\Psi\colon G_{V^{\mathrm{top}}_0,f}\to\mathsf W^{\mathrm{top}}_0$ and
+$F\colon G_{V_{0,m},f}\to\mathsf W^\flat_0$ be functions and $\mathscr P(\mathbf g,\mathbf h)=\Pi_\tau(\mathbf g,\mathbf
+h)(\Psi(g_0),F(h_0))$. Then $\mathscr P$ does not change if
+\begin{enumerate}[label=(\alph*)]
+\item $g_j$ is replaced by $g_j\mathsf u$, $\mathsf u\in K^{\mathrm{top}}_j(\beta)$, $0<j<m$;
+\item $g_0$ is replaced by $g_0\mathsf u$, $\mathsf u\in K^+$, provided $\Psi$ is right $K^+$-invariant;
+\item $h_i$ is replaced by $h_i\mathsf u$, $\mathsf u\in K^{\mathrm{row}}_i(t)$, $0<i<m$;
+\item $(g_m,h_m)$ is replaced by $(\iota_f(h_m\mathsf u),h_m\mathsf u)$, $\mathsf u\in K^{\mathrm{row}}_m(t)$, provided
+$g_m=\iota_f(h_m)$.
+\end{enumerate}
+Moreover, assuming the published inputs of \cref{res:P6.S6.R10b.Inputs}, eventually in the sense of
+\cref{res:P6.S6.R08}\textup{(a)}: for every choice, all $t$, $\mathsf a$, $\beta\in\mathrm{supp}(t,\Phi_{\mathsf a})$, expansions $\tau$ of
+$\beta$, $y\in H_X(t)$, $w\in\mathsf W^{\mathrm{top}}_0$, tuples $\mathbf g,\mathbf h$ and
+$\mathsf u\in K^{\mathrm{row}}_0(t)$, with $\mathbf h^{\mathsf u}$ the tuple $\mathbf h$ with $h_0$ replaced by $h_0\mathsf u$,
+\begin{enumerate}[label=(\alph*),start=5]
+\item $\Pi_\tau(\mathbf g,\mathbf h^{\mathsf u})\bigl(w,F^\flat_{t,y}(h_0\mathsf u)\bigr)=\Pi_\tau(\mathbf g,\mathbf h)\bigl(w,F^\flat_{t,y}(h_0)\bigr)$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}normalisedKernelExpansionSum\_\allowbreak{}levelInvariant, GlobalTheory.\allowbreak{}ExpansionInvariance.\allowbreak{}levels\_\allowbreak{}invariant,
+GlobalTheory.\allowbreak{}ExpansionInvariance.\allowbreak{}pairPts, GlobalTheory.\allowbreak{}FirstRowLaw.\allowbreak{}first\_\allowbreak{}row\_\allowbreak{}invariant\_\allowbreak{}under\_\allowbreak{}twist,
+GlobalTheory.\allowbreak{}FirstRowLaw.\allowbreak{}formC\_\allowbreak{}mul, GlobalTheory.\allowbreak{}T.\allowbreak{}gridBottomLevel\_\allowbreak{}le\_\allowbreak{}formLevel\_\allowbreak{}largeDepth,
+GlobalTheory.\allowbreak{}T.\allowbreak{}vertex\_\allowbreak{}pair\_\allowbreak{}points\_\allowbreak{}transformation\_\allowbreak{}law\par}}
+\begin{proof}\sloppy
+\emph{Reduction to product functions.} Using the families $\mathbf f^{\mathsf d}$, the shifted families $\mathbf f^{X,k}$ and the product function $\mathrm{Pr}_\tau$ defined before \cref{res:P6.S7.R21.L16}, put for any family $\mathbf f=((f_j)_j,(f'_i)_i)$ of theta functions at the pairs $p_j,p'_i$ and tuples $\mathbf g,\mathbf h$:
+\begin{multline*}
+\mathcal M_{\mathbf g,\mathbf h}(\mathbf f)(w,w')\\=B^{\mathrm{br}}\Bigl(\prod_{j<m}^{\leftarrow}\sigma_j\mathcal C_{f_j}(g_j\mathrm{st}_j,g_{j+1}\mathrm{st}_{j+1})\,\mathrm{fr}\,w,\
+\prod_{i<m}^{\leftarrow}\sigma'_i\mathcal C'_{f'_i}(h_i\mathrm{st}'_i,h_{i+1}\mathrm{st}'_{i+1})\,\mathrm{fr}'w'\Bigr),
+\end{multline*}
+the products being the compositions in the order of \eqref{eq:P6S7d-Pi}, $\mathrm{st}_j=\mathrm{st}(V^{\mathrm{top}}_j)$ and
+$\mathrm{st}'_i=\mathrm{st}(V_{i,m})$. Since $\mathcal C_f$ and $\mathcal C'_f$ are linear in $f$ and $B^{\mathrm{br}}$ is bilinear,
+$\mathcal M_{\mathbf g,\mathbf h}(\mathbf f)(w,w')$ is multilinear in $\mathbf f$ and bilinear in $(w,w')$, and by \eqref{eq:P6S7d-Pi} and the
+definition of $\mathsf T^{\mathsf d}_j$, $\mathsf T'^{\mathsf d}_i$,
+$\Pi_\tau(\mathbf g,\mathbf h)(w,w')=\sum_{\mathsf d}\tau_{\mathsf d}\mathcal M_{\mathbf g,\mathbf h}(\mathbf f^{\mathsf d})(w,w')$. By \cref{res:P6.S7.R21.L10}, replacing the entry of $\mathbf g$ or $\mathbf h$ at $X$ by its product with $k$
+changes $\mathcal M_{\mathbf g,\mathbf h}(\mathbf f)$ into $\mathcal M_{\mathbf g,\mathbf h}(\mathbf f^{X,k})$ (the frame actions $\mathrm{fr}$, $\mathrm{fr}'$ and
+$B^{\mathrm{br}}$ do not involve finite points); in (d) the entries at $V^{\mathrm{top}}_m$ and $V_{m,m}$ move by $\iota_f(k)$ and $k$ (as
+$\iota_f$ is a homomorphism), and in (b) moreover $\Psi(g_0\mathsf u)=\Psi(g_0)$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}ExpansionInvariance.\allowbreak{}pairPts\_\allowbreak{}update\_\allowbreak{}top},
+\LeanRef{GlobalTheory.\allowbreak{}TopZeroInv.\allowbreak{}pairPts\_\allowbreak{}update\_\allowbreak{}top\_\allowbreak{}zero},
+\LeanRef{GlobalTheory.\allowbreak{}RowVertexInv.\allowbreak{}pairPts\_\allowbreak{}update\_\allowbreak{}row} and
+\LeanRef{GlobalTheory.\allowbreak{}LastVertexInv.\allowbreak{}pairPts\_\allowbreak{}last\_\allowbreak{}invariant}). The Weil operators
+preserve theta functions, so \cref{res:P6.S7.R21.L9}, applied to the multilinear map
+$\mathbf f\mapsto\mathcal M_{\mathbf g,\mathbf h}(\mathbf f)(\Psi(g_0),F(h_0))$ on the spaces of theta functions, shows that each of (a), (b), (c), (d)
+follows from the product identity \eqref{eq:P6S7d-PIX}, which holds in all four cases by \cref{res:P6.S7.R21.L16}.
+
+(e) Two eventual statements are used: (e1) every $\mathsf u\in K^{\mathrm{row}}_0(t)$
+lies in the level group $J_t$ of the form environment of $t$ (transported to $V_{0,m}$), on which the forms have a level
+character $\chi_t$; this holds at every choice in the range of the quantifier (constants $0$), because the core
+condition (H5) places the given levels of the grid choice at $V_{0,m}=X'$ inside the levels of the form environments
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}FirstRowLevel.\allowbreak{}levRow\_\allowbreak{}zero\_\allowbreak{}le}); (e2) for such
+$\mathsf u$ and all $w$, $w'$:
+$\Pi_\tau(\mathbf g,\mathbf h^{\mathsf u})(w,\chi_t(\mathsf u)w')=\Pi_\tau(\mathbf g,\mathbf h)(w,w')$. By the reduction above (for $X=V_{0,m}$, and
+as $\Pi_\tau$ is linear in $w'$, so that the factor $\chi_t(\mathsf u)$ can be put on the entry of the family at $p'_0$), (e2) follows from the
+product identity \eqref{eq:P6S7d-PI0} of \cref{res:P6.S7.R21.L17} (formalized as \LeanRef{GlobalTheory.\allowbreak{}FirstRowVertex.\allowbreak{}pair\_\allowbreak{}points\_\allowbreak{}first\_\allowbreak{}vertex\_\allowbreak{}law}). Take the maxima of the constants and thresholds of (e1) and \cref{res:P6.S7.R21.L17}. The form of $y$ lies
+in the space of forms of level $(J_t,\chi_t)$ (a field of the models of the Hida setting), so its value at $h_0\mathsf u$ is $\chi_t(\mathsf u)$
+times its value at $h_0$; as $F^\flat_{t,y}$ is the form followed by the linear coefficient map,
+$F^\flat_{t,y}(h_0\mathsf u)=\chi_t(\mathsf u)\,F^\flat_{t,y}(h_0)$. Inserting this into (e2) with $w'=F^\flat_{t,y}(h_0)$ gives (e).
+\end{proof}
+
+\begin{proposition}[Jets: a definite period is a constant times a class sum]\label{res:P6.S7.R21}\Origin{F}
+Assume the published inputs of \cref{res:P6.S6.R10b.Inputs}. Eventually in the sense of \cref{res:P6.S6.R08}\textup{(a)}
+the following holds for every choice $ch$. For every pair $P=(P_{\mathrm{col}},P_{\mathrm{row}})$ of tuples of polynomials
+\textup{(}along the top line and along the row at height $m$, as recalled before \cref{res:P6.S7.R21.L3}\textup{)} there is
+$\kappa(P)\in\C$ such that for every twist $t$, every index $\mathsf a$, every $\beta\in\mathrm{supp}(t,\Phi_{\mathsf a})$, every term volume
+$M$ for $(t,\Phi_{\mathsf a},\beta)$, every expansion $\tau$ of $\beta$ and every $y\in H_X(t)$,
+\begin{equation}\label{eq:P6S7d-jets}
+\mathrm{defTot}_t\bigl(M,\delta_P,\tau;\varphi_{\mathsf a},F_{t,y}\bigr)=\kappa(P)\cdot
+\mathrm{classSum}\bigl(\Phi_{\mathsf a},\beta,\tau;\Psi^{\C}_{\mathsf a},F^\flat_{t,y}\bigr),
+\end{equation}
+where $\delta_P$ is the combination with coefficient $1$ at $P$ and $0$ elsewhere. Consequently, eventually, for every
+choice: for every twist $t$, every datum $\Phi$ and every coset family $\beta$ of $t$ there is a term volume for
+$(t,\Phi,\beta)$; and for every finitely supported
+combination $\sigma$ of pairs $P$ there is $\kappa\in\C$ such that for all $(t,\mathsf a,\beta,M,\tau,y)$ as above
+\[
+\mathrm{defTot}_t\bigl(M,\sigma,\tau;\varphi_{\mathsf a},F_{t,y}\bigr)=\kappa\,\mathrm{classSum}\bigl(\Phi_{\mathsf a},\beta,\tau;\Psi^{\C}_{\mathsf a},F^\flat_{t,y}\bigr).
+\]
+\end{proposition}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}twisted\_\allowbreak{}pairing\_\allowbreak{}identity, GlobalTheory.\allowbreak{}FunPr.\allowbreak{}ThetaLocalInputs, GlobalTheory.\allowbreak{}RowClaim.\allowbreak{}SumOKK, GlobalTheory.\allowbreak{}RowClaim.\allowbreak{}IsTermVol, GlobalTheory.\allowbreak{}RowClaim.\allowbreak{}JetsAt, GlobalTheory.\allowbreak{}RowClaim.\allowbreak{}JetsAssembly.\allowbreak{}twistedJet\_\allowbreak{}succ\_\allowbreak{}eq\_\allowbreak{}assembly, GlobalTheory.\allowbreak{}T.\allowbreak{}twisted\_\allowbreak{}jets\_\allowbreak{}assemble, GlobalTheory.\allowbreak{}T.\allowbreak{}normalisedKernelExpansionSum\_\allowbreak{}levelInvariant, GlobalTheory.\allowbreak{}ExpansionInvariance.\allowbreak{}levels\_\allowbreak{}invariant, GlobalTheory.\allowbreak{}FirstRowLaw.\allowbreak{}first\_\allowbreak{}row\_\allowbreak{}invariant\_\allowbreak{}under\_\allowbreak{}twist, GlobalTheory.\allowbreak{}RowClaim.\allowbreak{}JetsAssembly.\allowbreak{}jetsAt\_\allowbreak{}of\_\allowbreak{}one\par}}
+\begin{proof}
+\emph{Constants.} Let $C_1,x_1$ be the constants of \cref{res:P6.S6.R10c}(a) and $C_2,x_2$ those of
+\cref{res:P6.S7.R21.L5}(e); take $C_0=\max(C_1,C_2)$ and, for $\varepsilon$ and $C\ge C_0$, $x_0=\max(x_1,x_2)$ (an eventual
+statement remains true with larger constants). Fix a point beyond $x_0$ and a choice $ch$ in the range of the
+quantifier; then $\mathrm{SumOK}(t,\Phi_{\mathsf a})$ holds for all $t$, $\mathsf a$, and \cref{res:P6.S7.R21.L5}(e) holds. The hypotheses of
+\cref{res:P6.S7.R21.L5}(a)--(d) hold at $ch$ for every twist $t$: the level-character datum of $\mathcal R$ is based at the base
+tuple $\mu_0$ (core condition (H5)); $p_{de}$, $p'_{de}$ are prime to $Q_Sq$ (they are level primes of the host, split in
+$K$ by the size conditions (H1), hence prime to $Q_Sq$, a prime split in $K$ being prime to $Q_Sq$; formalized as
+\LeanRef{GlobalTheory.\allowbreak{}FlipIntegrand.\allowbreak{}pde\_\allowbreak{}ne\_\allowbreak{}q\_\allowbreak{}of\_\allowbreak{}setting}); and no
+$\mathfrak P\in\mathcal Q_t$ contains the absolute norm of $\mathfrak c$, by the admissibility of $ch$ (\cref{res:P6.S6.R08}(b)).
+
+\emph{The constant.} Fix $P$. Let $\lambda^{\mathrm{top}}_j$ and $\lambda^{\mathrm{row}}_i$, for $i,j\le m$, be the forms
+of \cref{res:P6.S7.R21.L4}(iii), and let $\kappa(P)$ be the number $c$ of \cref{res:P6.S7.R21.L3} for
+$\lambda=\lambda^{\mathrm{top}}_m$ and $\lambda'=\lambda^{\mathrm{row}}_m$. It depends only on $ch$ and $P$.
+
+\emph{The identity.} Fix $t,\mathsf a,\beta,M,\tau,y$ as in the statement. By $\mathrm{SumOK}$, every pure datum in the support of
+$\tau$ has vectors. By definition (\cref{res:P6.S6.R08}(c)),
+$\mathrm{defTot}_t(M,\delta_P,\tau;\varphi,F)=\sum_{\mathsf d}\tau_{\mathsf d}\,\mathrm{defPer}_t(M,P,\mathsf d;\varphi,F)$, and each
+$\mathrm{defPer}$ is the integral over $\mathcal F_{m,m}$ of the product of the iterated lifts recalled before
+\cref{res:P6.S7.R21.L3}. We apply \cref{res:P6.S7.R21.L2} with $N=m$, $V_l=V^{\mathrm{top}}_l$, $V'_l=V_{l,m}$ and:
+the coefficient actions and the forms $\lambda^{\mathrm{top}}$, $\lambda^{\mathrm{row}}$, the set $I=\mathrm{supp}\,\tau$, the kernels
+$\vartheta^{t,\mathsf d,P}$, $\vartheta'^{t,\mathsf d,P}$ and the maps $\mathsf T^{\mathsf d}$, $\mathsf T'^{\mathsf d}$ (hypotheses (a),
+(b) by \cref{res:P6.S7.R21.L4}(iii)); $v=\mathrm{fr}\circ\Psi^{\C}_{\mathsf a}$ and $v'=\mathrm{fr}'\circ F^\flat_{t,y}$, so that
+$F=\varphi_{\mathsf a}$ and $F'=F_{t,y}$ by \cref{res:P6.S7.R21.L4}(i) (hypothesis (c) by \cref{res:P6.S7.R21.L4}(ii)); $s=\iota$,
+$e=\iota_f$ and $B=\kappa(P)B^{\mathrm{br}}$ (hypothesis (d) by \cref{res:P6.S7.R21.L3}); the levels
+$K_j=K^{\mathrm{top}}_j(\beta)$, $K'_i=K^{\mathrm{row}}_i(t)$ and the pairs of $M$ (hypothesis (e) by
+\cref{res:P6.S7.R21.L4}(iv) and the definition of a term volume). With these data the lifts $L^{\mathsf d}_l$,
+$L'^{\mathsf d}_l$ of \cref{res:P6.S7.R21.L2} are those of $\mathrm{defPer}_t(M,P,\mathsf d;\varphi_{\mathsf a},F_{t,y})$, and, comparing
+the definitions of $v^{\mathsf d}_m$, $v'^{\mathsf d}_m$ with \eqref{eq:P6S7d-Pi},
+\[
+\mathscr P(\mathbf g,\mathbf h)=\kappa(P)\,\Pi_\tau(\mathbf g,\mathbf h)\bigl(\Psi^{\C}_{\mathsf a}(g_0),F^\flat_{t,y}(h_0)\bigr).
+\]
+Hypothesis (r): the replacements at $g_j$ ($0<j<m$), at $h_i$ ($0<i<m$) and at the last node are covered by
+\cref{res:P6.S7.R21.L5}(a), (c), (d) with $\Psi=\Psi^{\C}_{\mathsf a}$ and $F=F^\flat_{t,y}$; the one at $g_0$ by
+\cref{res:P6.S7.R21.L5}(b), applicable by \cref{res:P6.S7.R21.L4}(ii) since $K^{\mathrm{top}}_0=K^+$; the one at $h_0$ by
+\cref{res:P6.S7.R21.L5}(e) with $w=\Psi^{\C}_{\mathsf a}(g_0)$. Now the conclusion \eqref{eq:P6S7d-glue} of \cref{res:P6.S7.R21.L2},
+whose right side is $\kappa(P)$ times the right side of \eqref{eq:P6S7d-classSum} for $\Psi=\Psi^{\C}_{\mathsf a}$ and
+$F=F^\flat_{t,y}$, is \eqref{eq:P6S7d-jets}.
+
+\emph{Consequences.} By \cref{res:P6.S7.R21.L4}(iv) a term volume exists for every $(t,\Phi,\beta)$. For $\sigma$ finitely
+supported, both sides of
+\[
+\mathrm{defTot}_t(M,\sigma,\tau;\cdot)=\sum_P\sigma_P\,\mathrm{defTot}_t(M,\delta_P,\tau;\cdot)
+\]
+are the same finite double sum (\cref{res:P6.S6.R08}(c)); so $\kappa=\sum_P\sigma_P\kappa(P)$ works, with the same
+constants.
+\end{proof}
+
+\subsection*{The row-test lift formula}
+
+The \emph{square statements} are three assertions about triples of hermitian spaces of the grid squares, the analogues
+for squares of the convergence part of Theorem K and of \cref{res:P4.S6.R07} and \cref{res:P4.S7.R18}. Each of them is
+quantified over all points, all additive characters $\psi$ of $\A_{\Ep}$ (in (S2) only the standard one of sign $-1$, as in
+\textup{(H16)} of \cref{res:P6.S6.R08}) and all admissible families $\theta=(\theta_\tau)_{\tau\in\Pl}$ of archimedean
+embeddings, indexed by the embeddings $\tau$ of $E$ in $\Pl$: $\theta_\tau$ is a ring homomorphism
+$\A_{\Ep,\infty}\otimes_{\Ep}E\to\C$ ($\A_{\Ep,\infty}$ the archimedean ad\`eles of $\Ep$) which equals $\tau$ on $E$ and is
+continuous on $\A_{\Ep,\infty}$; through $\theta$ the archimedean Fock models and the heights below are defined. The Weil representations, the
+Fock vectors and the algebraic Schwartz spaces depend on $\psi$ and $\theta$. For hermitian spaces $W,W_1,X$ over $E$,
+unitary Hecke characters $\alpha,\beta$ of $\A_E^\times/E^\times$ and the quadratic character $\eta$ of $\A_{\Ep}^\times$
+attached to $E/\Ep$, the triple $(W,W_1,X;\alpha,\beta)$ is \emph{admissible} if: $\alpha|_{\A_{\Ep}^\times}=\eta^{\dim W_1}$ and
+$\beta|_{\A_{\Ep}^\times}=\eta^{\dim W}$; $\dim X=\dim W+\dim W_1$ is even; there are $p,q'\ge0$ such that at every real place
+$W$, $W_1$, $X$ have signatures $(\dim W-p,p)$, $(\dim W_1-q',q')$, $(\dim X-p-q',p+q')$, with
+$\dim W_1+2(2(p+q')+1)<\dim W$ and $2(p+q')+1<\dim W_1$; at every real place $\varsigma$ there are
+$\mathsf e_\varsigma,\mathsf e'_\varsigma\in\tfrac12\Z$ with $\alpha_\varsigma(z)=(z/\abs z)^{2\mathsf e_\varsigma}$,
+$\beta_\varsigma(z)=(z/\abs z)^{2\mathsf e'_\varsigma}$ and $2(\mathsf e_\varsigma-\mathsf e'_\varsigma)<-\dim X$; and at every finite place
+$v$ of $\Ep$ either $\alpha$ and $\beta$ are unramified at $v$, or $v$ splits in $E$, $\alpha/\beta$ is ramified at $v$ and $v$
+does not divide the different of $\Ep$. A \emph{matching} of an admissible triple, with frames of $W,W_1,X$, consists of
+Weil representations $\omega_A$ of $\U(W)\times\U(X)$ with splitting characters $(\beta,\beta/\alpha)$ and $\omega_B$ of
+$\U(W_1^-)\times\U(X)$ with splitting characters $(\alpha,\alpha/\beta)$ ($W_1^-$ is $W_1$ with the opposite form;
+\cref{res:A.5.1}); a non-zero module $\Pi$ with actions of $G_{X,f}$ and of the real Lie algebras of $\U(X)$ having no
+invariant subspace other than $0$ and $\Pi$; and linear maps $\mathsf p$, $\mathsf p'$ from the Schwartz spaces of $W\otimes X$,
+$W_1\otimes X$ to $\Pi$ which are \emph{coinvariant maps} on the algebraic Schwartz spaces $\mathcal S_{\mathrm{alg}}(W\otimes X)$,
+$\mathcal S_{\mathrm{alg}}(W_1\otimes X)$ (spans of the Fock vectors $\mathrm{fock}(\mathsf f,Q)$ with $\mathsf f$ a finite vacuum vector
+and $Q$ a polynomial): for $\mathsf p$, the space $\mathcal S_{\mathrm{alg}}(W\otimes X)$ is stable under $\omega_A$ of both groups,
+$\mathsf p$ maps it onto $\Pi$, $\mathsf p(\omega_A(g,1)\Upsilon)=\mathsf p(\Upsilon)$ for $g\in G_{W,f}$ and $\mathsf p$ kills the derivatives
+of $\omega_A$ along the real Lie algebras of $\U(W)$, while $\mathsf p(\omega_A(1,h)\Upsilon)=h\cdot\mathsf p(\Upsilon)$ for $h\in G_{X,f}$ and
+$\mathsf p$ intertwines the derivatives along the real Lie algebras of $\U(X)$ with their action on $\Pi$; likewise for $\mathsf p'$
+and $\omega_B$. For a Haar measure $\mathrm m$ with fundamental domain $\mathcal F$ on $G_W(\A)$ the theta integral of a Schwartz
+function $\Upsilon$ is $I_A(\Upsilon)(z')=\int_{\mathcal F}\theta_{\omega_A}(z,z';\Upsilon)\,d\mathrm m(z)$; it \emph{converges with moderate
+growth} if there are $C$, $N_0$ such that for every $z'$ the integrand is integrable and
+$\int_{\mathcal F}\abs{\theta_{\omega_A}(z,z';\Upsilon)}\,d\mathrm m(z)\le C\operatorname{ht}_\theta(z')^{N_0}$, where $\operatorname{ht}_\theta$
+is the adelic height on $G_X(\A)$ (a product of local heights over all places, the archimedean ones computed through
+$\theta$); likewise $I_B$.
+\begin{enumerate}[label=(S\arabic*)]
+\item For every Weil representation $\omega$ of $\U(M^{\pm})\times\U(X)$ \textup{(}$M^+=M$, $M^-$ with the opposite form\textup{)}
+with splitting characters and every $p\ge0$ such that $M$ has signature $(\dim M-p,p)$ at some real place and
+$\dim X<2(\dim M-p)$: for every Haar measure on $G_M(\A)$ with a fundamental domain and every Schwartz function of theta
+type, the theta integral converges with moderate growth.
+\item For all $W,W_1,X$ with frames and all half-integral exponents $(\mathsf e_\varsigma)$, $(\mathsf e'_\varsigma)$ there are a space
+$\Pi_\infty$ and surjections $\mathsf q$, $\mathsf q'$ of the polynomial Fock spaces of $W\otimes X$, $W_1\otimes X$ onto $\Pi_\infty$ such
+that every admissible triple with these exponents has a matching, and for every matching there are a space $\Pi_f$,
+linear maps $\mathsf r$, $\mathsf r'$ from the Schwartz spaces to $\Pi_f$ which are onto already on finite vacuum vectors, and an
+isomorphism $\mathrm{iso}\colon\Pi_\infty\otimes\Pi_f\to\Pi$ with
+$\mathsf p(\mathrm{fock}(\mathsf f,Q))=\mathrm{iso}(\mathsf q(Q)\otimes\mathsf r(\mathsf f))$ and
+$\mathsf p'(\mathrm{fock}(\mathsf f',Q'))=\mathrm{iso}(\mathsf q'(Q')\otimes\mathsf r'(\mathsf f'))$ for finite vacuum vectors $\mathsf f,\mathsf f'$ and
+polynomials $Q,Q'$.
+\item For every admissible triple with a matching and Haar measures with fundamental domains on $G_W(\A)$, $G_{W_1}(\A)$
+there is $c_0\neq0$ such that every $\Upsilon'\in\mathcal S_{\mathrm{alg}}(W_1\otimes X)$ is congruent, modulo the span of the
+$\omega_B(\mathsf u,1)\Upsilon''-\Upsilon''$ ($\mathsf u\in G_{W_1,f}$, $\Upsilon''\in\mathcal S_{\mathrm{alg}}(W_1\otimes X)$), to some
+$\Upsilon_0\in\mathcal S_{\mathrm{alg}}(W_1\otimes X)$ whose theta integral converges with moderate growth and which satisfies
+$I_A(\Upsilon)=c_0\,I_B(\Upsilon_0)$ (as functions on $G_X(\A)$) for every $\Upsilon\in\mathcal S_{\mathrm{alg}}(W\otimes X)$ with
+$\mathsf p(\Upsilon)=\mathsf p'(\Upsilon_0)$.
+\end{enumerate}
+\begin{theorem}[Row-test lift formula and the five row facts]\label{res:P6.S7.R22}\Origin{F}
+Assume the published inputs of \cref{res:P6.S6.R10b.Inputs}, Theorem K \textup{(}\cref{res:P4.S7.R18},
+\cref{res:P4.S7.R19}\textup{)}, the local matching \cref{res:P4.S6.R07}, and the square statements \textup{(S1)},
+\textup{(S2)}, \textup{(S3)}. Then each of the following holds eventually in the sense of
+\cref{res:P6.S6.R08}\textup{(a)}, for every choice $ch$:
+\begin{enumerate}[label=(\alph*)]
+\item $\mathrm{SumOK}(t,\Phi_{\mathsf a})$ for all twists $t$ and indices $\mathsf a$;
+\item for all $i,j<m$ and all twists $t$ there are a volume datum $M'$ for $t$, a matched pair $(\Theta,\Theta')$ of kernels
+of the square $(i,j)$ at $t$ \textup{(}along the big and the small route, matched relative to the frames of the sum choice and
+to the real match of $ch$\textup{)}, a finitely supported function $z$ on $G_{V_{i,j}}(\A)$ and points $g'\in G_{V_{i,j+1}}(\A)$,
+$g''\in G_{V_{i+1,j}}(\A)$ such that the big kernel $\kappa_{\mathrm{big}}(\Theta;g',g'')$ and the translate
+$z\ast\kappa_{\mathrm{small}}(\Theta';g',g'')$ are integrable on $\mathcal F_{V_{i,j}}$ and
+$\int_{\mathcal F_{V_{i,j}}}z\ast\kappa_{\mathrm{small}}(\Theta';g',g'')\,d\nu\ne0$ \textup{(}notation of \cref{res:P6.S6.R10c}(c), with
+$\mathcal F$, $\nu$ those of $M'$\textup{)}; and $c(i,j,t)\neq0$;
+\item $\mathrm{ConvK}(\mathsf a,u)$ holds for all $\mathsf a$ and all $u\in H_E$ \textup{(}\cref{res:P6.S6.R10a}(a): every step of the lift
+$\theta_\chi(\Phi_{\mathsf a};\mathrm{form}(u))$ along the row path at height $0$ converges, and both integrals of
+$B^+(\varphi_{\mathsf a},\theta_\chi(\Phi_{\mathsf a};\mathrm{form}(u)))$ converge absolutely\textup{)};
+\item \textup{(row-test lift formula)} if the field condition of $ch$ holds, there are $\kappa\in\C$ and, for every twist
+$t$, a root of unity $\zeta_t\in\LL$ such that, with $c_{\mathrm{tot}}(t)=\prod_{i,j<m}c(i,j,t)$ and $\LL$ embedded in $\C$
+by the embedding of the point,
+\[
+\zeta_t\,c_{\mathrm{tot}}(t)\,\psi_K\bigl(\mathsf a,\Theta_t(j_X\mathsf x)\bigr)=\kappa\,v_K(t,\mathsf x,\mathsf a)
+\]
+for every twist $t$, every good rational vector $\mathsf x$ of $t$ and every index $\mathsf a$;
+\item if the field condition of $ch$ holds, $v_K(t,\mathsf x,\mathsf a)\in\LL$ for all $t$, all rational vectors $\mathsf x$ of $t$
+and all $\mathsf a$.
+\end{enumerate}
+\end{theorem}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}RowClaim.\allowbreak{}Join.\allowbreak{}thetaLift\_\allowbreak{}row\_\allowbreak{}properties\_\allowbreak{}conj, GlobalTheory.\allowbreak{}FunPr.\allowbreak{}ThetaLocalInputs, GlobalTheory.\allowbreak{}IndefiniteRowSideFullHecke.\allowbreak{}WeilTensorModels.\allowbreak{}ThetaIntegralsAgree, GlobalTheory.\allowbreak{}IndefiniteRowSideFullHecke.\allowbreak{}WeilTensorModels.\allowbreak{}LocalMatching, GlobalTheory.\allowbreak{}SquareSt.\allowbreak{}WeilConvergence, GlobalTheory.\allowbreak{}SquareSt.\allowbreak{}LocalMatching, GlobalTheory.\allowbreak{}SquareSt.\allowbreak{}ThetaIntegralsAgree, GlobalTheory.\allowbreak{}RowClaim.\allowbreak{}FormulaTwo.\allowbreak{}formulaAt\_\allowbreak{}steps, GlobalTheory.\allowbreak{}T.\allowbreak{}rowTestLiftFormula\_\allowbreak{}principalLevel, GlobalTheory.\allowbreak{}RowClaim.\allowbreak{}FormulaTwo.\allowbreak{}mem\_\allowbreak{}xiVals, GlobalTheory.\allowbreak{}RowClaim.\allowbreak{}FormulaTwo.\allowbreak{}scalar\_\allowbreak{}calc\par}}
+\begin{proof}
+\emph{The four bookkeeping facts.} (a) is \cref{res:P6.S6.R10c}(a), (e) is \cref{res:P6.S6.R10c}(b), and (c) is
+\cref{res:P6.S6.R10c}(d), whose proof uses the cuspidality of the lifts along the grid, \cref{res:P6.S6.R10b}. (b) is
+\cref{res:P6.S6.R10c}(c), whose hypotheses are the published inputs, Theorem K, the local matching and (S1) to (S3).
+
+\emph{Six eventual statements.} The following hold eventually: (P) for every twist $t$ and good rational $\mathsf x$ the
+idempotent $e_0$ fixes the lift $\mathrm{lift}_t(j_X\mathsf x)$ (\cref{res:P6.S6.R10c}(e)); (Fl) the flip,
+\cref{res:P6.S7.R13}, whose hypotheses are the published inputs, the cuspidality of lifts (\cref{res:P6.S6.R10b}), (S1),
+Theorem K and (b); (U) the unfolding, \cref{res:P6.S7.R19}, under the published inputs, the cuspidality of lifts and (a);
+(J) the jets, \cref{res:P6.S7.R21}; (b); and (a). A finite conjunction of eventual statements is eventual: if $Q_l$
+($l=1,\dots,6$) holds with $(C_l,x_l(\varepsilon,C))$, the conjunction holds with $C_0=\max_l C_l$ and, for $C\ge C_0$,
+$x_0=\max_l x_l(\varepsilon,C)$. Fix a point beyond $x_0$ and a choice $ch$ in the range of the quantifier, and
+assume its field condition.
+
+\emph{The data.} By (Fl) there are a finite combination $\tau_i$ of polynomial vectors (along the row at height $m$ and
+down the last column, the opposite path of \cref{res:P6.S6.R10a}(f)) and numbers $z_t\in\mathrm{xiVals}(t)$, the subgroup of $\C^\times$ generated by the local values of the
+character $\xi_t$ of the level datum, such that for every datum $\Phi$ there is finite data $\tau$ satisfying the local
+flip identities, and for every volume datum $M$ at $t$ and every $y$ the opposite-path lift converges and
+\begin{equation}\label{eq:P6S7d-flip}
+\theta_\chi(\Phi)(\mathrm{lift}_ty)=\bigl(z_tc_{\mathrm{tot}}(t)\bigr)^{-1}\,
+\mathrm{liftT}_{\mathrm{opp}}(\tau_i,\tau)(F_{t,y}).
+\end{equation}
+By (U) applied to $\tau_i$ there are a finite combination $\sigma$ and $z'_t\in\mathrm{xiVals}(t)$ such that for all $\mathsf a$,
+all $\tau$ satisfying the local flip identities for $\Phi_{\mathsf a}$, every volume datum $M$ at $t$, all families
+$(M_\beta,\tau_\beta)_{\beta\in\mathrm{supp}(t,\Phi_{\mathsf a})}$ of term volumes for $(t,\Phi_{\mathsf a},\beta)$ and expansions of $\beta$, and
+every $y$,
+\begin{multline}\label{eq:P6S7d-unf}
+B^+\bigl(\varphi_{\mathsf a},\mathrm{liftT}_{\mathrm{opp}}(\tau_i,\tau)(F_{t,y})\bigr)\\
+=z'^{-1}_t\,s_{AA}\sum_{\beta\in\mathrm{supp}(t,\Phi_{\mathsf a})}\Bigl(\prod_w\mathrm{coef}_w(\beta)\Bigr)\,
+\mathrm{defTot}_t\bigl(M_\beta,\sigma,\tau_\beta;\varphi_{\mathsf a},F_{t,y}\bigr).
+\end{multline}
+By (J) applied to $\sigma$ there is $\kappa\in\C$ with
+$\mathrm{defTot}_t(M_\beta,\sigma,\tau_\beta;\varphi_{\mathsf a},F_{t,y})=\kappa\,\mathrm{classSum}(\Phi_{\mathsf a},\beta,\tau_\beta;\Psi^{\C}_{\mathsf a},F^\flat_{t,y})$
+whenever $M_\beta$ is a term volume for $(t,\Phi_{\mathsf a},\beta)$ and $\tau_\beta$ an expansion of $\beta$. The numbers $\kappa$,
+$z_t$, $z'_t$ do not depend on $\mathsf x$ or $\mathsf a$, and $\kappa$ does not depend on $t$.
+
+\emph{The roots of unity.} The level-character datum is based at $\mu_0$ (core condition (H5)), which includes that each
+character $\xi_t$ has finite order: for each $t$ there is $n_t>0$
+with $\xi_t^{n_t}=1$; and the field condition contains the clause that every local value of $\xi_t$ lies in the image of
+$\LL$. Every generator $z$ of $\mathrm{xiVals}(t)$ is a local value, so $z^{n_t}=1$ and $z$ lies in the image of $\LL$; both
+properties pass to products and inverses, the image of $\LL^\times$ being a group. Hence $z_tz'_t\in\mathrm{xiVals}(t)$ is
+the image of some $\zeta_t\in\LL$, and $\zeta_t^{n_t}=1$ because the embedding of $\LL$ is injective and $(z_tz'_t)^{n_t}=1$.
+
+\emph{The formula.} Fix $t$, a good rational $\mathsf x$ and $\mathsf a$; put $y=j_X\mathsf x$. Take $\tau$ from (Fl) for $\Phi_{\mathsf a}$, a
+volume datum $M$ at $t$ (one exists: at every node of the grid choose a Haar measure normalised at the level of $t$
+with a measurable fundamental domain, as at the beginning of the subsection, and on the Bessel radical its unit measure
+with a fundamental domain; formalized as \LeanRef{GlobalTheory.\allowbreak{}FunObj.\allowbreak{}exists\_\allowbreak{}vol}), for each $\beta\in\mathrm{supp}(t,\Phi_{\mathsf a})$
+a term volume $M_\beta$ for $(t,\Phi_{\mathsf a},\beta)$ (\cref{res:P6.S7.R21}) and an expansion $\tau_\beta$ (it exists by (a)). By
+definition $\psi_K(\mathsf a,u)=B^+(\varphi_{\mathsf a},\theta_\chi(\Phi_{\mathsf a})(\mathrm{form}(u)))$ (\cref{res:P6.S6.R10a}), and the form of
+$\Theta_t(y)$ is $e_0\,\mathrm{lift}_t(y)$: this is an axiom of the chain vector of $ch$ (\cref{res:P6.S6.R08}~(b)), valid
+under the chain condition of $\mathcal R$ (part of the core condition (H5)) (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}RowTest.\allowbreak{}form\_\allowbreak{}Th}).
+By (P) it is $\mathrm{lift}_t(y)$. Since $B^+$ is linear in
+its second argument, \eqref{eq:P6S7d-flip} and \eqref{eq:P6S7d-unf} give
+\[
+\psi_K(\mathsf a,\Theta_ty)=\bigl(z_tc_{\mathrm{tot}}(t)\bigr)^{-1}z'^{-1}_t\,s_{AA}\,U,
+\]
+with $U=\sum_{\beta}(\prod_w\mathrm{coef}_w(\beta))\,\mathrm{defTot}_t(M_\beta,\sigma,\tau_\beta;\varphi_{\mathsf a},F_{t,y})$. By (J),
+$U=\kappa\,v_{\mathrm{Core}}$ with
+\[
+v_{\mathrm{Core}}=\sum_{\beta\in\mathrm{supp}(t,\Phi_{\mathsf a})}\Bigl(\prod_w\mathrm{coef}_w(\beta)\Bigr)\,
+\mathrm{classSum}\bigl(\Phi_{\mathsf a},\beta,\tau_\beta;\Psi^{\C}_{\mathsf a},F^\flat_{t,y}\bigr),
+\]
+the core sum of \cref{res:P6.S6.R10a}; it does not depend on the choice of the expansions $\tau_\beta$, by the independence
+clause of $\mathrm{SumOK}$, and the support is finite. By definition $v_K(t,\mathsf x,\mathsf a)=s_{AA}\,v_{\mathrm{Core}}$ (the two
+sides are equal by the definition of $v_K$, which is $s_{AA}$ times the core sum at the data of $\mathsf x$ and $\mathsf a$). Finally
+$c_{\mathrm{tot}}(t)\neq0$ by (b), and $z_t,z'_t\neq0$. Therefore
+\[
+\zeta_t\,c_{\mathrm{tot}}(t)\,\psi_K(\mathsf a,\Theta_ty)
+=\frac{z_tz'_t\,c_{\mathrm{tot}}(t)}{z_tc_{\mathrm{tot}}(t)\,z'_t}\,s_{AA}\,\kappa\,v_{\mathrm{Core}}
+=\kappa\,v_K(t,\mathsf x,\mathsf a).
+\]
+This is (d), with the constants $C_0$, $x_0$ chosen above.
+\end{proof}
+
+\begin{remark}[Where the theorem is used]\label{res:P6.S7.R22.use}\raggedright
+The theorem is applied in the proof of \cref{res:P6.S9.R07}, where the square statements (S1) to (S3) are supplied by
+\cref{res:P14.S4.R16.L3,res:P14.S4.R16.L4,res:P14.S4.R16.L5}, from the published inputs, together with Theorem K and the local matching for (S2) and (S3) (Step~1 there; Lean names in the
+line below); together with \cref{res:P6.S7.R07}, \cref{res:P6.S7.R01}, Green's parametrisation, the separation of period functionals (\cref{res:P6.S9.R06}), the existence of bottom triangles with a constant (through \cref{res:P6.S7.R06}~(a)), the join statements (\cref{res:P13.S5.R05}) and the existence of an extension field satisfying the field condition, the
+theorem then gives the row test at pinned data (\cref{res:P14.S4.D15}).
+\end{remark}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}RowTestAssembly.\allowbreak{}test\_\allowbreak{}vector\_\allowbreak{}at\_\allowbreak{}datum\_\allowbreak{}of\_\allowbreak{}join, Formalism.\allowbreak{}IndefR.\allowbreak{}Rat.\allowbreak{}RowTest, GlobalTheory.\allowbreak{}WeilConv.\allowbreak{}twisted\_\allowbreak{}weil\_\allowbreak{}representation\_\allowbreak{}convergence, GlobalTheory.\allowbreak{}SquareLM.\allowbreak{}twisted\_\allowbreak{}square\_\allowbreak{}local\_\allowbreak{}matching, GlobalTheory.\allowbreak{}SquareAgree.\allowbreak{}twisted\_\allowbreak{}theta\_\allowbreak{}integrals\_\allowbreak{}agree\par}}

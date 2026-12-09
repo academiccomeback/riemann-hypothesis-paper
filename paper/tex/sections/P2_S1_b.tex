@@ -1,0 +1,244 @@
+% Part II, Section 1 (second half): Host fields.
+% Units P2.S1.R09 to P2.S1.R12a (blueprint/results_part2.jsonl), in file order.
+% The raw host fixed before P2.S1.R05 (with the notation (R1) to (R5), c_E, N'_ell, I(P), D(P)) is in force in
+% P2.S1.R09 (c) and P2.S1.R10; P2.S1.R11 and P2.S1.R12 work in the setting of P2.S1.R03.
+
+% ------------------------------------------------------------------ P2.S1.R09
+\smallskip
+\noindent\emph{Notation for \cref{res:P2.S1.R09}.} $\varphi$ is Euler's function. For $N\ge1$ and $u\in(\Z/N\Z)^\times$ let $\delta_u$ be the order of $u-1$ in the additive group $\Z/N\Z$; thus $\delta_u=N/\gcd(N,\tilde u-1)$ for every integer $\tilde u$ in the class $u$, $\delta_u\mid N$, and $\delta_u=1$ if and only if $u=1$. For a divisor $\delta$ of $N$ put $\Gamma_\delta=\{u\in(\Z/N\Z)^\times:u\equiv1\pmod\delta\}$, the kernel of the reduction map $(\Z/N\Z)^\times\to(\Z/\delta\Z)^\times$; this map is surjective (Chinese remainder theorem), so $\abs{\Gamma_\delta}=\varphi(N)/\varphi(\delta)$.
+
+\begin{proposition}[Root discriminant of $E$: formula and bounds]\label{res:P2.S1.R09}\Origin{F}
+Let $N\ge1$. For a subgroup $U$ of $(\Z/N\Z)^\times$ and a divisor $\delta$ of $N$ put
+\[
+\rho_U(\delta)=\frac{\#(\Gamma_\delta\setminus U)\,\varphi(\delta)}{\varphi(N)},\qquad S_U=\sum_{\delta\mid N}\vM(\delta)\,\rho_U(N/\delta).
+\]
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Let $E\subseteq\Q(\zeta_N)$ be a subfield and $U=\{u\in(\Z/N\Z)^\times:\sigma_u|_E=\mathrm{id}_E\}$. Then
+\[
+\frac{\log\abs{\operatorname{disc}E}}{[E:\Q]}=\sum_{u\notin U}\frac{\vM(\delta_u)}{\varphi(\delta_u)}=S_U .
+\]
+\item Let $U$ be any subgroup of $(\Z/N\Z)^\times$.
+\textup{(b1)} For $\delta\mid N$: $\rho_U(\delta)=1-[\Gamma_\delta:\Gamma_\delta\cap U]^{-1}$; hence $0\le\rho_U(\delta)\le1-\varphi(\delta)/\varphi(N)$, $\rho_U(\delta)\ge\frac12$ if $\Gamma_\delta\not\subseteq U$, and $\rho_U(\delta)\le\frac12$ if $[\Gamma_\delta:\Gamma_\delta\cap U]\le2$.
+\textup{(b2)} $\log\,[(\Z/N\Z)^\times:U]\le2S_U$.
+\textup{(b3)} If $2\mid N$ and $q\ne d$ are odd primes dividing $N$ with $\rho_U(N/q)\le\frac12$ and $\rho_U(N/d)\le\frac12$, then $S_U\le\log N-\log2-\frac12\log q-\frac12\log d$.
+\textup{(b4)} If $\pg\ge0$ is an integer with $2^{\pg+2}\mid N$, $d$ is an odd prime dividing $N$, every $u\in U$ satisfies $u\equiv\pm1\pmod{2^{\pg+2}}$, and $\rho_U(N/d)\ge\frac12$, then $S_U\ge(\pg+1-2^{-\pg})\log2+\frac12\log d$.
+\item Let $(q,d,Q_S,E,\mathrm{gal},y,\iota,\zeta,\mathrm{art})$ be the raw host over the frame $(\pg,A,h,a_0)$ fixed before \cref{res:P2.S1.R05}, $N=Q_Sqd$, and $\rd_E=\abs{\operatorname{disc}E}^{1/[E:\Q]}$. Then:
+\textup{(c1)} every prime dividing $\operatorname{disc}E$ divides $N$, and $2\mid\operatorname{disc}E$, $d\mid\operatorname{disc}E$;
+\textup{(c2)} $2^{\,\pg+1-2^{-\pg}}\sqrt d\le\rd_E\le\frac{Q_S}2\sqrt{qd}$;
+\textup{(c3)} $[E:\Q]=4\abs A\le\rd_E^2$.
+\end{enumerate}
+\end{proposition}
+{\raggedright\Lean{Formalism.HC.Der.Rd.log\_rd, Formalism.HC.Der.Rd.abel, Formalism.HC.Der.Rd.rho, Formalism.HC.Der.Rd.weight\_sum, Formalism.HC.Der.Rd.log\_index\_le, Formalism.HC.Der.Rd.SS\_le, Formalism.HC.Der.Rd.le\_SS, Formalism.HC.Der.Rd.half\_le\_rho, Formalism.HC.Der.Rd.rho\_le\_half, Formalism.HC.Der.discr\_primes, Formalism.HC.Der.rd\_ge, Formalism.HC.Der.rd\_le, Formalism.HC.Der.rd\_sq\_ge, Formalism.HC.HostDer (fields discr\_primes, rd\_ge, rd\_le, rd\_sq\_ge); inputs: Formalism.HC.Der.Rd.log\_discr\_tower, Formalism.HC.Der.Rd.log\_discr\_sub, Formalism.HC.Der.Rd.absNorm\_diff, Formalism.HC.Der.Rd.log\_norm\_weight, Formalism.HC.Der.Rd.rho\_eq, Formalism.HC.Der.Rd.rho\_le, Formalism.HC.Der.Rd.KK\_gcd, Formalism.HC.Der.Rd.rho\_two, Formalism.HC.Der.Rd.log\_rd\_eq, Formalism.HC.Der.Rd.rho\_d, Formalism.HC.Der.Rd.rho\_q, Formalism.HC.Der.Rd.exists\_d, Formalism.HC.Der.Rd.exists\_two, Formalism.HC.Der.Rd.dvd\_discr\_of\_inertia}}
+\begin{proof}
+\emph{(a), first equality.} Let $L=\Q(\zeta_N)$ and let $\zeta\in L$ be a primitive $N$-th root of unity. Let $E'\subseteq L$ be any subfield and $H'=\Gal(L/E')$. We show
+\begin{equation}\label{eq:P2S1-tower}
+\log\abs{\operatorname{disc}L}=\sum_{\tau\in H',\ \tau\ne1}\log\abs{N_{L/\Q}(\zeta-\tau\zeta)}+[L:E']\log\abs{\operatorname{disc}E'} .
+\end{equation}
+Since $\cO_L=\Z[\zeta]$ (Neukirch, \emph{Algebraic Number Theory}, Chapter~I, \S10), $\cO_L=\cO_{E'}[\zeta]$. The polynomial $\Pi=\prod_{\tau\in H'}(X-\tau\zeta)$ has coefficients fixed by $H'$, hence in $E'$, distinct roots ($\tau$ is determined by $\tau\zeta$, as $\zeta$ generates $L$) and degree $[L:E']$; so it is the minimal polynomial of $\zeta$ over $E'$. As $\cO_L=\cO_{E'}[\zeta]$, the different of $L/E'$ is $\Pi'(\zeta)\cO_L$, with $\Pi'(\zeta)=\prod_{\tau\ne1}(\zeta-\tau\zeta)\ne0$; the different is transitive in towers, $\mathfrak D_{L/\Q}=\mathfrak D_{L/E'}\,\mathfrak D_{E'/\Q}\cO_L$, and the absolute norm of $\mathfrak D_{F/\Q}$ is $\abs{\operatorname{disc}F}$ for every number field $F$ (Neukirch, Chapter~III, \S2). Taking absolute norms, with $\mathfrak N(\mathfrak b\cO_L)=\mathfrak N(\mathfrak b)^{[L:E']}$ for ideals $\mathfrak b$ of $\cO_{E'}$ and the absolute norm of a principal ideal equal to the absolute value of the norm of a generator, and then logarithms, gives \eqref{eq:P2S1-tower}.
+
+Apply \eqref{eq:P2S1-tower} to $E'=\Q$ (so $H'=\Gal(L/\Q)$ and $\operatorname{disc}\Q=1$) and to $E'=E$ (so $H'=\{\sigma_u:u\in U\}$), and subtract:
+\begin{equation}\label{eq:P2S1-sub}
+[L:E]\log\abs{\operatorname{disc}E}=\sum_{u\notin U}\log\abs{N_{L/\Q}(\zeta-\zeta^u)} .
+\end{equation}
+Let $u\notin U$; then $u\ne1$, $\delta_u>1$, and $\omega_u=\zeta^{1-u}$ (exponent read modulo $N$) is a primitive $\delta_u$-th root of unity with $\zeta-\zeta^u=\zeta^u(\omega_u-1)$. The rational number $N_{L/\Q}(\zeta^u)$ has $N$-th power $N_{L/\Q}(1)=1$, so its absolute value is $1$. Next $N_{L/\Q}(\omega_u-1)=N_{\Q(\omega_u)/\Q}(\omega_u-1)^{[L:\Q(\omega_u)]}$, and $\abs{N_{\Q(\omega_u)/\Q}(\omega_u-1)}$ is the absolute value of the value at $1$ of the $\delta_u$-th cyclotomic polynomial, the minimal polynomial of $\omega_u$; this value is $p$ if $\delta_u$ is a power of a prime $p$ and $1$ otherwise, that is, $\exp\vM(\delta_u)$ (Washington, \emph{Introduction to Cyclotomic Fields}, Chapter~2). Hence $\log\abs{N_{L/\Q}(\zeta-\zeta^u)}=[L:\Q(\omega_u)]\vM(\delta_u)=\varphi(N)\vM(\delta_u)/\varphi(\delta_u)$. Inserting this in \eqref{eq:P2S1-sub} and dividing by $[L:E][E:\Q]=\varphi(N)$ gives the first equality.
+
+\emph{(a), second equality.} We first show, for $\delta_0\mid N$ with $\delta_0>1$,
+\begin{equation}\label{eq:P2S1-weights}
+\sum_{\delta\mid N,\ \delta_0\mid\delta}\vM(\delta)\,\varphi(N/\delta)=\varphi(N)\,\frac{\vM(\delta_0)}{\varphi(\delta_0)} .
+\end{equation}
+If $\delta_0$ is not a prime power, no multiple of $\delta_0$ is a prime power and both sides vanish. Let $\delta_0=p^{\alpha}$ with $\alpha\ge1$, and $N=p^{s}N_1$ with $p\nmid N_1$, $s\ge\alpha$. The $\delta$ in the sum with $\vM(\delta)\ne0$ are $p^{\alpha'}$, $\alpha\le\alpha'\le s$, with $\vM(\delta)=\log p$ and $\varphi(N/\delta)=\varphi(p^{s-\alpha'})\varphi(N_1)$. Since $\sum_{\alpha'=\alpha}^{s}\varphi(p^{s-\alpha'})=p^{s-\alpha}$, the left side is $p^{s-\alpha}\varphi(N_1)\log p$; and $\varphi(N)=p^{s-\alpha}\varphi(p^{\alpha})\varphi(N_1)$, so the right side has the same value.
+For $\delta\mid N$ and $u\in(\Z/N\Z)^\times$ we have $\delta_u\mid\delta$ if and only if $N\mid\delta(\tilde u-1)$, that is, $u\in\Gamma_{N/\delta}$. Applying \eqref{eq:P2S1-weights} with $\delta_0=\delta_u$ for each $u\notin U$ and interchanging the two finite sums,
+\begin{align*}
+\sum_{u\notin U}\frac{\vM(\delta_u)}{\varphi(\delta_u)}&=\frac1{\varphi(N)}\sum_{u\notin U}\ \sum_{\substack{\delta\mid N\\ u\in\Gamma_{N/\delta}}}\vM(\delta)\varphi(N/\delta)\\
+&=\sum_{\delta\mid N}\vM(\delta)\,\frac{\varphi(N/\delta)\,\#(\Gamma_{N/\delta}\setminus U)}{\varphi(N)}=S_U .
+\end{align*}
+
+\emph{(b1)} As $\abs{\Gamma_\delta}=\varphi(N)/\varphi(\delta)$, $\rho_U(\delta)=\#(\Gamma_\delta\setminus U)/\abs{\Gamma_\delta}=1-\abs{\Gamma_\delta\cap U}/\abs{\Gamma_\delta}=1-[\Gamma_\delta:\Gamma_\delta\cap U]^{-1}$. The index $[\Gamma_\delta:\Gamma_\delta\cap U]$ lies between $1$ and $\abs{\Gamma_\delta}$, so $0\le\rho_U(\delta)\le1-\varphi(\delta)/\varphi(N)$; it is at least $2$ if and only if $\Gamma_\delta\not\subseteq U$, and then $\rho_U(\delta)\ge\frac12$; and if it is at most $2$, then $\rho_U(\delta)\le\frac12$.
+
+\emph{(b2)} For $\delta,\delta'\mid N$ we have $\Gamma_{\gcd(\delta,\delta')}=\Gamma_\delta\Gamma_{\delta'}$. Indeed, $\supseteq$ is clear; if $u\in\Gamma_{\delta''}$, $\delta''=\gcd(\delta,\delta')$, the congruences $\tilde v\equiv1\pmod\delta$, $\tilde v\equiv\tilde u\pmod{\delta'}$ are compatible, so they have a solution $\tilde v$, prime to $\operatorname{lcm}(\delta,\delta')$; lifting the class of $\tilde v$ to $u_1\in(\Z/N\Z)^\times$ (surjectivity of reduction) gives $u_1\in\Gamma_\delta$ and $u_1^{-1}u\in\Gamma_{\delta'}$. Consequently, if $\Gamma_\delta\subseteq U$ and $\Gamma_{\delta'}\subseteq U$, then $\Gamma_{\gcd(\delta,\delta')}\subseteq U$. Let $\mathfrak f_U$ be the least divisor of $N$ with $\Gamma_{\mathfrak f_U}\subseteq U$ (it exists: $\Gamma_N=\{1\}$). If $\Gamma_\delta\subseteq U$, then $\gcd(\mathfrak f_U,\delta)$ has the same property and is $\le\mathfrak f_U$, so $\mathfrak f_U\mid\delta$. Since $\Gamma_{\mathfrak f_U}\subseteq U$, $[(\Z/N\Z)^\times:U]\le[(\Z/N\Z)^\times:\Gamma_{\mathfrak f_U}]=\varphi(\mathfrak f_U)\le\mathfrak f_U$. Write $N=\mathfrak f_UN_2$. A divisor $\delta$ of $N$ satisfies $\mathfrak f_U\mid N/\delta$ if and only if $\delta\mid N_2$; so, by $\sum_{\delta\mid N'}\vM(\delta)=\log N'$ for $N'\ge1$,
+\[
+\log\mathfrak f_U=\log N-\log N_2=\sum_{\delta\mid N,\ \mathfrak f_U\nmid N/\delta}\vM(\delta).
+\]
+For each $\delta$ in the last sum, $\Gamma_{N/\delta}\not\subseteq U$ (otherwise $\mathfrak f_U\mid N/\delta$), so $\rho_U(N/\delta)\ge\frac12$ by (b1) and $\vM(\delta)\le2\vM(\delta)\rho_U(N/\delta)$. As all terms of $S_U$ are $\ge0$, $\log[(\Z/N\Z)^\times:U]\le\log\mathfrak f_U\le2S_U$.
+
+\emph{(b3)} By (b1), $\vM(\delta)\rho_U(N/\delta)\le\vM(\delta)-\vM(\delta)\varphi(N/\delta)/\varphi(N)$ for every $\delta\mid N$. Using this for $\delta\notin\{q,d\}$ and the hypotheses for $\delta\in\{q,d\}$,
+\[
+S_U\le\tfrac12\log q+\tfrac12\log d+\sum_{\delta\mid N,\ \delta\notin\{q,d\}}\vM(\delta)-\sum_{\delta\mid N,\ \delta\notin\{q,d\}}\frac{\vM(\delta)\varphi(N/\delta)}{\varphi(N)} .
+\]
+The first sum is $\log N-\log q-\log d$. The second has non-negative terms and contains all even $\delta\mid N$ ($q,d$ are odd); by \eqref{eq:P2S1-weights} with $\delta_0=2$ it is at least $\vM(2)/\varphi(2)=\log2$. This gives (b3).
+
+\emph{(b4)} Write $N=2^sN_1$ with $N_1$ odd; $s\ge\pg+2$. For $0\le\beta\le\pg+1$ let $D_\beta=2^{s-\beta}$: these are distinct divisors of $N$, different from $d$, with $\vM(D_\beta)=\log2$ and $N/D_\beta=2^\beta N_1$. Put $L_0=2^{\pg+2}N_1$, a divisor of $N$, and $\lambda_\beta=2$ for $\beta\le1$, $\lambda_\beta=1$ for $\beta\ge2$. We claim $\abs{\Gamma_{2^\beta N_1}\cap U}\le\lambda_\beta\abs{\Gamma_{L_0}}$. Let $u\in\Gamma_{2^\beta N_1}\cap U$; then $u\equiv1\pmod{N_1}$ and $u\equiv\pm1\pmod{2^{\pg+2}}$. If $u\equiv1\pmod{2^{\pg+2}}$, then $u\in\Gamma_{L_0}$. If $u\equiv-1\pmod{2^{\pg+2}}$ and $\beta\ge2$, then $u\equiv1$ and $u\equiv-1\pmod4$, which is impossible. If $\beta\le1$ and $v_0$ is one element of $\Gamma_{2^\beta N_1}\cap U$ with $v_0\equiv-1\pmod{2^{\pg+2}}$, every such $u$ lies in $v_0\Gamma_{L_0}$. This proves the claim. With $\abs{\Gamma_{L_0}}=\varphi(N)/(2^{\pg+1}\varphi(N_1))$ and $\lambda_\beta\varphi(2^\beta)=\varphi(2^\beta)+\lambda_\beta-1$ (as $\varphi(1)=\varphi(2)=1$),
+\[
+\rho_U(2^\beta N_1)=1-\frac{\abs{\Gamma_{2^\beta N_1}\cap U}\,\varphi(2^\beta N_1)}{\varphi(N)}\ge1-\frac{\lambda_\beta\varphi(2^\beta)}{2^{\pg+1}}=1-\frac{\varphi(2^\beta)+\lambda_\beta-1}{2^{\pg+1}} .
+\]
+Summing over $0\le\beta\le\pg+1$ and using $\sum_{\beta=0}^{\pg+1}\varphi(2^\beta)=2^{\pg+1}$ and $\sum_\beta(\lambda_\beta-1)=2$,
+\[
+\sum_{\beta=0}^{\pg+1}\vM(D_\beta)\rho_U(N/D_\beta)\ge\Bigl(\pg+2-\frac{2^{\pg+1}+2}{2^{\pg+1}}\Bigr)\log2=(\pg+1-2^{-\pg})\log2 .
+\]
+The term $\delta=d$ of $S_U$ is $\vM(d)\rho_U(N/d)\ge\frac12\log d$, and the remaining terms are $\ge0$.
+
+\emph{(c)} Let $U=\ker\mathrm{art}$. By (R5)\,(a) with $\tau=\sigma_u$, $\sigma_u\circ\iota=\iota\circ\mathrm{gal}^{-1}(\mathrm{art}(u))$; as $\iota$ and $\mathrm{gal}$ are injective, $\mathrm{art}(u)=1$ if and only if $\sigma_u$ fixes $\iota(E)$ pointwise. So (a) applies to the subfield $\iota(E)\cong E$ of $\Q(\zeta_N)$ with this $U$, and
+\begin{equation}\label{eq:P2S1-logrd}
+\log\rd_E=\frac{\log\abs{\operatorname{disc}E}}{[E:\Q]}=S_U .
+\end{equation}
+We need two facts. Recall $N'_d=Q_Sq$ and $N'_q=Q_Sd$.
+\emph{(F$_d$)} By \cref{res:P2.S1.R06}~(ii) with $\ell=d$ and \cref{res:P2.S1.R06}~(v), $\mathrm{art}(\Gamma_{Q_Sq})=\mathrm{gal}(I(\mathfrak P))=\{1,\iota_d\}$ for every prime $\mathfrak P$ over $d$. As $\Gamma_{Q_Sq}\cap U$ is the kernel of $\mathrm{art}$ on $\Gamma_{Q_Sq}$, $[\Gamma_{Q_Sq}:\Gamma_{Q_Sq}\cap U]=2$, and $\rho_U(N/d)=\rho_U(Q_Sq)=\frac12$ by (b1).
+\emph{(F$_q$)} Reduction modulo $q$ is injective on $\Gamma_{Q_Sd}$ (its kernel there is $\Gamma_N=\{1\}$, as $\gcd(Q_Sd,q)=1$), so $\Gamma_{Q_Sd}$ is isomorphic to a subgroup of the cyclic group $(\Z/q\Z)^\times$ and is cyclic. Its image under $\mathrm{art}$ is cyclic and has exponent at most $2$ by (R5)\,(e), so it has order at most $2$; hence $[\Gamma_{Q_Sd}:\Gamma_{Q_Sd}\cap U]\le2$ and $\rho_U(N/q)\le\frac12$ by (b1).
+
+(c1) The proof of \eqref{eq:P2S1-tower} for $E'=\iota(E)$ gives, before logarithms are taken,
+\[
+\abs{\operatorname{disc}L}=\abs{N_{L/\Q}(\Pi'(\zeta))}\cdot\abs{\operatorname{disc}E}^{[L:E]},
+\]
+with $N_{L/\Q}(\Pi'(\zeta))$ a non-zero rational integer; so every prime dividing $\operatorname{disc}E$ divides $\operatorname{disc}\Q(\zeta_N)$, whose prime divisors divide $N$ (Washington, Chapter~2). Write $N=2^sN'_2$ with $N'_2$ odd; $s\ge\pg+2\ge4$ by (R2). Choose $u\in(\Z/N\Z)^\times$ with $u\equiv3\pmod{2^s}$ and $u\equiv1\pmod{N'_2}$. By (R5)\,(c), $h(g_A(\mathrm{art}(u)))=[3]\ne1$, since $3\not\equiv\pm1\pmod{2^{\pg+2}}$; so $\mathrm{art}(u)\ne1$. By \cref{res:P2.S1.R06}~(ii) with $\ell=2$, $\mathrm{gal}^{-1}(\mathrm{art}(u))\ne1$ lies in $I(\mathfrak P)$ for every prime $\mathfrak P$ over $2$; so $2$ is ramified in $E$, and $2\mid\operatorname{disc}E$ by Dedekind's discriminant theorem (Neukirch, Chapter~III, \S2). Likewise $I(\mathfrak P)\ne1$ for $\mathfrak P$ over $d$ by \cref{res:P2.S1.R06}~(v), and $d\mid\operatorname{disc}E$.
+
+(c2) The upper bound: $2\mid N$; $q$ and $d$ are odd primes dividing $N$, and $q\ne d$ since $q\equiv3$ and $d\equiv7\pmod8$; and $\rho_U(N/q)\le\frac12$, $\rho_U(N/d)\le\frac12$ by (F$_q$), (F$_d$). So (b3) and \eqref{eq:P2S1-logrd} give $\log\rd_E\le\log(Q_Sqd)-\log2-\frac12\log q-\frac12\log d=\log\bigl(\frac{Q_S}2\sqrt{qd}\bigr)$. The lower bound: $2^{\pg+2}\mid Q_S\mid N$ by (R2); $d$ is an odd prime dividing $N$; if $u\in U$ then $[u]=h(g_A(\mathrm{art}(u)))=h(0)=1$ by (R5)\,(c), that is, $u\equiv\pm1\pmod{2^{\pg+2}}$; and $\rho_U(N/d)=\frac12$ by (F$_d$). So (b4) and \eqref{eq:P2S1-logrd} give $\log\rd_E\ge(\pg+1-2^{-\pg})\log2+\frac12\log d$.
+
+(c3) $\mathrm{art}$ is surjective with kernel $U$ (\cref{res:P2.S1.R05}~(a)), so $[(\Z/N\Z)^\times:U]=\abs G=4\abs A=[E:\Q]$ (\cref{res:P2.S1.R05}~(b)). By (b2) and \eqref{eq:P2S1-logrd}, $\log(4\abs A)\le2\log\rd_E$.
+\end{proof}
+
+% ------------------------------------------------------------------ P2.S1.R10
+\begin{lemma}[Roots of unity]\label{res:P2.S1.R10}\Origin{F}
+Let the raw host be as fixed before \cref{res:P2.S1.R05}, and let $\Kd=\Q(y)\subseteq E$ be the imaginary quadratic subfield fixed before \cref{res:P2.S1.R07}. Then $N_{E/\Kd}(z)=1$ for every root of unity $z\in E$.
+\end{lemma}
+{\raggedright\Lean{Formalism.HC.Der.norm\_mu, Formalism.HC.HostDer (field norm\_mu); inputs: Formalism.HC.Der.kc\_no\_root\_d, Formalism.HC.Der.kc\_iod\_fix, Formalism.HC.Der.kc\_conj\_mul\_self, Formalism.HC.Der.kc\_eq\_of\_pow\_eq\_one, Formalism.HC.Der.kc\_fixK, Formalism.HC.Der.kc\_gal\_conj, Formalism.FrobeniusOrbits.Mu.mu\_le\_ram, Formalism.FrobeniusOrbits.Mu.mu\_mem\_pow, Formalism.FrobeniusOrbits.Mu.mu\_card\_le\_two, Formalism.TwoAdicCyclotomicDecomposition.odd\_card}}
+\begin{proof}
+Let $\kappa_d=\mathrm{gal}^{-1}(\iota_d)$.
+
+\emph{Step 1: $E$ contains no primitive $d$-th root of unity.} Suppose $z_0\in E$ is one, and let $\mathfrak P$ be a prime of $\cO_E$ over $d$. In $\Q(z_0)\subseteq E$ the prime $d$ is totally ramified, $d\,\cO_{\Q(z_0)}=(1-z_0)^{d-1}\cO_{\Q(z_0)}$ with $(1-z_0)$ prime (Neukirch, Chapter~I, \S10); as ramification indices are multiplicative in towers, the ramification index $e(\mathfrak P\vert d)$ is a multiple of $d-1\ge6$ ($d\equiv7\pmod{16}$). But $E/\Q$ is Galois, so $e(\mathfrak P\vert d)=\abs{I(\mathfrak P)}$ (Neukirch, Chapter~I, \S9), which is $2$ by \cref{res:P2.S1.R06}~(v). This is a contradiction.
+
+\emph{Step 2: $\kappa_d(z)=z$ for every root of unity $z\in E$.} Let $\beta$ be the order of $z$. Then $d\nmid\beta$, for otherwise $z^{\beta/d}$ would be a primitive $d$-th root of unity. Let $\mathfrak P$ be a prime over $d$. By \cref{res:P2.S1.R06}~(v), $\kappa_d\in I(\mathfrak P)$, so $z'=\kappa_d(z)$ satisfies $z'-z\in\mathfrak P$ ($z$ is integral). If $z'\ne z$, then from $z^{\beta}=z'^{\beta}=1$,
+\[
+0=\frac{z^{\beta}-z'^{\beta}}{z-z'}=z^{\beta-1}+z^{\beta-2}z'+\dots+z'^{\,\beta-1}\equiv \beta z^{\beta-1}\pmod{\mathfrak P},
+\]
+since each of the $\beta$ terms is $\equiv z^{\beta-1}$ modulo $\mathfrak P$; as $z$ is a unit, $\beta\in\mathfrak P\cap\Z=d\Z$: a contradiction.
+
+\emph{Step 3: $z\bar z=1$ for every root of unity $z\in E$.} For an embedding $\phi\colon E\to\C$, $\phi(\bar z)=\overline{\phi(z)}$ by \cref{res:P2.S1.R05}~(c), and $\abs{\phi(z)}=1$; so $\phi(z\bar z)=1=\phi(1)$, and $z\bar z=1$ as $\phi$ is injective.
+
+\emph{Step 4.} Let $s_0=c_E\kappa_d$. Then $\mathrm{gal}(s_0)=c\,\iota_d=(-1,1,0)\in\Pl$, so $s_0\in\Gal(E/\Kd)=\mathrm{gal}^{-1}(\Pl)$; and $\mathrm{gal}(s_0)^2=1\ne\mathrm{gal}(s_0)$, so $s_0$ has order $2$. By Steps 2 and 3, $s_0(z)=c_E(z)=\bar z=z^{-1}$ for every root of unity $z\in E$. The extension $E/\Kd$ is Galois, and $N_{E/\Kd}(z)=\prod_{\sigma\in\Gal(E/\Kd)}\sigma(z)$. The group $\Gal(E/\Kd)$ is the disjoint union of the cosets $\{\sigma,\sigma s_0\}$ of $\langle s_0\rangle$, and $\sigma(z)\,(\sigma s_0)(z)=\sigma(z\,s_0(z))=\sigma(1)=1$. Hence $N_{E/\Kd}(z)=1$.
+\end{proof}
+
+% ------------------------------------------------------------------ P2.S1.R11
+\begin{lemma}[Characters of $\Gal(E/\Q)$ as Dirichlet characters; kept and bounded characters]\label{res:P2.S1.R11}\Origin{F}
+Assume the setting of \cref{res:P2.S1.R03}: $M\ge1$, a subgroup $\Xi$ of the Dirichlet characters modulo $M$, an integer $\pg\ge2$, primes $q,d$ as there; let $U_\Xi$, $B$, $Q_S$, $\eta$, $A$, $\Azero$, $G$, $w$, $N=Q_Sqd$, $\mathrm{art}$ be as there, let $\mathrm{pr}_B\colon A\to B$ be the restriction of the second projection $H_\pg\times B\to B$, and put $\xi=\mathrm{pr}_B\circ\eta\colon(\Z/Q_S\Z)^\times\to B$, the second component of $\eta$ \textup{(}the surjective homomorphism of \cref{res:P2.S1.R02}\textup{)}. For a character $\theta$ of $G$ let $\chi_\theta$ be the primitive character inducing the Dirichlet character modulo $N$ that takes the value $\theta(\mathrm{art}(u))$ at integers $u$ prime to $N$ and $0$ at the other integers; thus $\chi_\theta$ is the unique primitive character with $\chi_\theta(u)=\theta(\mathrm{art}(u))$ for all integers $u$ prime to $N$. Let $\Lambda_\Xi=\{\chi^*:\chi\in\Xi\}$ \textup{(}if $M=\cond$ and $\Xi=\langle\psi\rangle$, $\Lambda_\Xi=\Lev$, \cref{res:P1.S2.R02}\textup{)}. A character $\theta$ of $G$ is \emph{kept} if $\chi_\theta\in\Lambda_\Xi$, and \emph{bounded} if $\theta\in X^-$, or $\theta\in X^+$ and $\theta$ is not kept.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item For $\chi\in\Xi$ let $\chi_B$ be the character of $B$ with $\chi_B(vU_\Xi)=\chi(v)$ for $v\in(\Z/M\Z)^\times$, and put $\theta^{(\chi)}(g_1,g_2,t)=\chi_B\bigl(\mathrm{pr}_B(t+w(g_1))\bigr)$. Then $\theta^{(\chi)}$ is a character of $G$, $\theta^{(\chi)}\in X^+$, and $\chi_{\theta^{(\chi)}}=\chi^*$. In particular every element of $\Lambda_\Xi$ is $\chi_\theta$ for some $\theta\in X^+$.
+\item The character $\theta_q(g_1,g_2,t)=g_1$ is not kept.
+\item Suppose $M=\cond$ and $\Xi=\langle\psi\rangle$ for a primitive character $\psi$ modulo $\cond$. For every character $\theta$ of $G$ trivial on $\tau_1(\Azero)=\{(1,1,t):t\in\Azero\}$ there are $\xi'\in\langle\psi\rangle$ and $\beta_1,\beta_2\in\{0,1\}$ with $\theta(\iota_d)=(-1)^{\beta_2}$ and
+\[
+\theta(\mathrm{art}(u))=\xi'(u)\Bigl(\frac uq\Bigr)^{\beta_1}\Bigl(\frac ud\Bigr)^{\beta_2}\qquad\text{for all integers $u$ prime to $N$.}
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.HC.AnyGrp.theta\_mem, Formalism.HC.HostRaw.dir, Formalism.HC.HostRaw.prim, Formalism.HC.HostRaw.Kept, Formalism.HC.HostRaw.Bounded, Formalism.HC.HostRaw.KeptInXp, Formalism.HC.HostRaw.ExceptionalCharacterKept, Formalism.HC.Level.cyc, Formalism.HC.AnyGrp.theta, Formalism.HC.AnyGrp.prim\_theta, Formalism.HC.AnyGrp.keptInXp, Formalism.HC.AnyGrp.exceptional\_character\_condition, UpperTheory.Top.twistAny, UpperTheory.Top.TwistForm; definitions used: Formalism.HC.HostRaw.IsPrimOf, Formalism.HC.HostRaw.dirAt, Formalism.HC.An.Induces, Formalism.HC.Level.ofSub, Formalism.HC.Frame.psC; inputs: Formalism.HC.AnyGrp.theta\_art, Formalism.HC.AnyGrp.thetaA\_toA, Formalism.HC.EvenGrp.thetaB, Formalism.HC.EvenGrp.mem\_iff, Formalism.HC.HostRaw.art\_eq\_of\_prim\_eq, Formalism.HC.HostRaw.isPrimOf\_iff}}
+\begin{proof}
+We use three facts. (P1) By the definition of $\eta$ in \cref{res:P2.S1.R02} and $\xi=\mathrm{pr}_B\circ\eta$, for every integer $u$ prime to $\operatorname{lcm}(2^{\pg+2},M)$,
+\[
+\mathrm{pr}_B(\eta(u\bmod Q_S))=\xi(u\bmod Q_S)=(u\bmod M)\,U_\Xi .
+\]
+(P2) By definition, $\mathrm{art}(u)=\bigl((\frac uq),(\frac ud),\eta(u\bmod Q_S)+w((\frac uq))\bigr)$ for $u$ prime to $N$, and $w(g)+w(g)=w(g^2)=0$ for $g\in\{\pm1\}$. (P3) Two primitive characters $\chi_1,\chi_2$, of moduli $M_1,M_2$, that agree at all integers prime to some $K\ge1$ are equal: both induce the same character modulo $\operatorname{lcm}(K,M_1,M_2)$, and the primitive character inducing a given character is unique (Davenport, \emph{Multiplicative Number Theory}, Chapter~5).
+
+(i) $\theta^{(\chi)}$ is the composite of the homomorphisms $G\to A$, $(g_1,g_2,t)\mapsto t+w(g_1)$, $\mathrm{pr}_B$ and $\chi_B$ ($\chi_B$ is well defined since $\chi$ is trivial on $U_\Xi$). For $t\in\Azero=\ker(\mathrm{pr}_B|_A)$, $\theta^{(\chi)}(1,1,t)=\chi_B(1)=1$; and $\theta^{(\chi)}(\iota_d)=\chi_B(\mathrm{pr}_B(w(1)))=1$. So $\theta^{(\chi)}\in X^+$. Let $u$ be prime to $NM$. By (P2) the $A$-coordinate of $\mathrm{art}(u)$ plus $w$ of its first coordinate is $\eta(u\bmod Q_S)+2w((\frac uq))=\eta(u\bmod Q_S)$, so by (P1) $\theta^{(\chi)}(\mathrm{art}(u))=\chi_B((u\bmod M)U_\Xi)=\chi(u)=\chi^*(u)$. Hence $\chi_{\theta^{(\chi)}}$ and $\chi^*$ agree at all integers prime to $NM$, and they are equal by (P3).
+
+(ii) Suppose $\chi_{\theta_q}=\chi^*$ with $\chi\in\Xi$; then $\chi_{\theta_q}=\chi_{\theta^{(\chi)}}$ by (i). Since $Q_S,q,d$ are pairwise coprime, there is an integer $u$ with $u\equiv1\pmod{Q_S}$, $u\equiv1\pmod d$ and $(\frac uq)=-1$; it is prime to $N$, and by (P2) $\mathrm{art}(u)=(-1,1,w(-1))$. Then $\theta_q(\mathrm{art}(u))=-1$, while $\theta^{(\chi)}(\mathrm{art}(u))=\chi_B(\mathrm{pr}_B(2w(-1)))=1$. But both values equal $\chi_{\theta_q}(u)=\chi_{\theta^{(\chi)}}(u)$: a contradiction.
+
+(iii) Let $\theta$ be trivial on $\tau_1(\Azero)$, and let $\Theta\colon(\Z/Q_S\Z)^\times\to\C^\times$, $\Theta(v)=\theta(1,1,\eta(v))$, a homomorphism. The map $\xi=\mathrm{pr}_B\circ\eta$ is surjective onto $B$ (\cref{res:P2.S1.R02}), and $\ker\xi\subseteq\ker\Theta$: if $\mathrm{pr}_B(\eta(v))=1$, then $\eta(v)\in\Azero$ and $\theta(\tau_1(\eta(v)))=1$. Hence $\Theta=\varrho\circ\xi$ for a character $\varrho$ of $B$. Let $\xi'$ be the Dirichlet character modulo $\cond$ with $\xi'(v)=\varrho(vU_\Xi)$ for $v$ prime to $\cond$. It is trivial on $U_\Xi$, so $\xi'\in\Xi=\langle\psi\rangle$ by duality of finite abelian groups (as in the proof of \cref{res:P2.S1.R02}). Next, $g_1\mapsto\theta(g_1,1,w(g_1))$ and $g_2\mapsto\theta(1,g_2,0)$ are characters of $\{\pm1\}$, so there are $\beta_1,\beta_2\in\{0,1\}$ with $\theta(g_1,1,w(g_1))=g_1^{\beta_1}$ and $\theta(1,g_2,0)=g_2^{\beta_2}$; in particular $\theta(\iota_d)=(-1)^{\beta_2}$. Let $u$ be prime to $N$. Since $\cond\mid Q_S$ (\cref{res:P2.S1.R03}~(c)), $u$ is prime to $\operatorname{lcm}(2^{\pg+2},\cond)$, and by (P1) $\Theta(u\bmod Q_S)=\varrho((u\bmod\cond)U_\Xi)=\xi'(u)$. By (P2),
+\[
+\mathrm{art}(u)=\Bigl(\Bigl(\frac uq\Bigr),1,w\Bigl(\Bigl(\frac uq\Bigr)\Bigr)\Bigr)\cdot\Bigl(1,\Bigl(\frac ud\Bigr),0\Bigr)\cdot\bigl(1,1,\eta(u\bmod Q_S)\bigr),
+\]
+and applying $\theta$ gives $\theta(\mathrm{art}(u))=(\frac uq)^{\beta_1}(\frac ud)^{\beta_2}\xi'(u)$.
+\end{proof}
+
+\begin{remark}[Counting kept and bounded characters]\label{rem:P2S1-count}
+The following count is a deduction made for the exposition; the formalization has no statement of it and works with the set of bounded characters directly. In the setting of \cref{res:P2.S1.R11}: the map $\theta\mapsto\chi_\theta$ is injective on the characters of $G$; exactly $\abs\Xi$ characters of $G$ are kept, namely the $\theta^{(\chi)}$, $\chi\in\Xi$, and they lie in $X^+$; there are $4\abs\Xi$ characters of $G$ trivial on $\tau_1(\Azero)$, $\abs{X^+}=\abs{X^-}=2\abs\Xi$, and exactly $3\abs\Xi$ characters are bounded. For $M=\cond$ and $\Xi=\langle\psi\rangle$ one has $\abs\Xi=\ord$.
+\end{remark}
+\begin{proof}
+If $\chi_{\theta_1}=\chi_{\theta_2}$, then $\theta_1(\mathrm{art}(u))=\theta_2(\mathrm{art}(u))$ for every $u\in(\Z/N\Z)^\times$ (every class contains an integer prime to $N$), and $\theta_1=\theta_2$ because $\mathrm{art}$ is surjective (\cref{res:P2.S1.R03}~(a)). Two elements of $\Xi$ with the same primitive character agree at all integers prime to $M$, hence are equal; so $\abs{\Lambda_\Xi}=\abs\Xi$. By \cref{res:P2.S1.R11}~(i) and injectivity, each element of $\Lambda_\Xi$ is $\chi_\theta$ for exactly one $\theta$, namely $\theta^{(\chi)}$, which lies in $X^+$; so exactly $\abs\Xi$ characters are kept. By \cref{res:P2.S1.R02}~(ii), $[A:\Azero]=\abs\Xi$. The characters trivial on the subgroup $\tau_1(\Azero)$ are those of $G/\tau_1(\Azero)$, of order $4\abs A/\abs{\Azero}=4\abs\Xi$; those also trivial at $\iota_d\notin\tau_1(\Azero)$ are the characters of $G/(\tau_1(\Azero)\times\{1,\iota_d\})$, of order $2\abs\Xi$; as $\iota_d^2=1$, the others take the value $-1$ at $\iota_d$. So $\abs{X^+}=\abs{X^-}=2\abs\Xi$, and the bounded characters are the $2\abs\Xi$ elements of $X^-$ and the $2\abs\Xi-\abs\Xi$ non-kept elements of $X^+$. Finally $\abs{\langle\psi\rangle}$ is the order $\ord$ of $\psi$.
+\end{proof}
+
+% ------------------------------------------------------------------ P2.S1.R11a
+\begin{definition}[Abelian data, host fields, layers, window pairs, the set $B_\psi$]\label{res:P2.S1.R11a}\Origin{F}
+$\Q(\zeta_N)$ and $\sigma_u$ are as before \cref{res:P2.S1.R02}. If $\zeta$ is a primitive $N$-th root of unity, $\tau\in\Gal(\Q(\zeta_N)/\Q)$ and $u\ge0$ is an integer with $\tau(\zeta)=\zeta^u$, then $\gcd(u,N)=1$ and $\tau=\sigma_u$. For integers $u$ and $\beta\ge1$, $(\frac u\beta)=\prod_{p}(\frac up)^{v_p(\beta)}$ over the primes $p\mid\beta$, where $(\frac up)$ is the Legendre symbol for odd $p$, and $(\frac u2)=1$ for odd $u$, $(\frac u2)=0$ for even $u$; for odd $\beta$ this is the Jacobi symbol, and it depends only on $u\bmod\beta$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{Abelian data.} An \emph{abelian datum} is a pair $\mathfrak a=(M,H)$ of an integer $M\ge1$ and a subgroup $H\le(\Z/M\Z)^\times$. An integer $u\ge0$ \emph{lies in $H$} if $u$ is prime to $M$ and $u\bmod M\in H$. The \emph{degree} of $\mathfrak a$ is $[(\Z/M\Z)^\times:H]$. For a prime $\ell$, $\mathfrak a$ is \emph{$\ell$-cyclotomic} if $\ell\mid M$ and every integer lying in $H$ is $\equiv1\pmod\ell$. The \emph{cyclotomic datum of level $M'\ge0$} is $(\max(M',1),\{1\})$. For a primitive Dirichlet character $\psi$ of conductor $\cond$, $\mathfrak a_\psi=(\cond,\ker\psi)$ with $\ker\psi=\{v\in(\Z/\cond\Z)^\times:\psi(v)=1\}$; an integer $u\ge0$ lies in $\ker\psi$ if and only if $\psi(u)=1$ (if $\psi(u)=1$ then $\psi(u)\ne0$, so $u$ is prime to $\cond$).
+\item \emph{The field of a datum.} A number field $L$ is \emph{a field of} $\mathfrak a=(M,H)$ if there are an integer $N\ge1$ with $M\mid N$, a $\Q$-embedding $\iota\colon L\to\Q(\zeta_N)$ and a primitive $N$-th root of unity $\zeta$ such that for every $\tau\in\Gal(\Q(\zeta_N)/\Q)$ and every integer $u\ge0$ with $\tau(\zeta)=\zeta^u$: $\tau$ fixes $\iota(L)$ pointwise if and only if $u$ lies in $H$.
+\item \emph{Composite fields and host fields.} Let $\pg\ge0$ and $q,d\ge1$ be integers. A number field $E$ is \emph{a composite field of} $(\mathfrak a,\pg,q,d)$ if there are an integer $N\ge1$ divisible by $2^{\pg+2}$, $M$, $q$ and $d$, a $\Q$-embedding $\iota\colon E\to\Q(\zeta_N)$ and a primitive $N$-th root of unity $\zeta$ such that for every $\tau\in\Gal(\Q(\zeta_N)/\Q)$ and every integer $u\ge0$ with $\tau(\zeta)=\zeta^u$: $\tau$ fixes $\iota(E)$ pointwise if and only if
+\[
+u\equiv\pm1\pmod{2^{\pg+2}},\qquad u\ \text{lies in}\ H,\qquad\Bigl(\frac uq\Bigr)=1,\qquad\Bigl(\frac ud\Bigr)=1 .
+\]
+A \emph{host field for $(\psi,\pg,q,d)$} is a number field $E$ with the same property for $\mathfrak a=\mathfrak a_\psi$, written with the condition $\psi(u)=1$ in place of ``$u$ lies in $\ker\psi$''; by (1) the two formulations agree, so host fields for $(\psi,\pg,q,d)$ are the composite fields of $(\mathfrak a_\psi,\pg,q,d)$. Neither $q,d$ prime nor $\gcd(qd,\cond)=1$ is required; in every application $q$ and $d$ are distinct odd primes.
+\item \emph{Prime pairs.} $(q,d)$ is a \emph{prime pair for $M$} if $q$ and $d$ are primes, $q\equiv3\pmod8$, $d\equiv7\pmod{16}$ and $\gcd(qd,M)=1$.
+\item \emph{Window pairs.} For real $\eps>0$ and $Y>1$, the \emph{window pairs at $(\eps,Y)$} are the pairs $(q,d)$ admissible at $(\eps,Y)$. That notion is defined in \cref{res:P2.S3.R01}, where it is first used; the definition is not repeated here.
+\item \emph{Page condition.} For real $\eps$, real $x>0$ and an integer $\pg\ge0$, the \emph{page condition} is $x^{2+8\eps}\le2^\pg\le2x^{2+8\eps}$.
+\item \emph{Layers.} Let $\ell$ be a prime and $v\ge0$ an integer. A field extension $L'/L$ is a \emph{layer of exponent $v$ at $\ell$} if for some integer $s\ge0$ the field $L'$ contains a primitive $\ell^s$-th root of unity and is generated over $L$ by the $\ell^s$-th roots of unity, and $[L':L]=\ell^v$. A field \emph{contains $\mu_\ell$} if it contains a primitive $\ell$-th root of unity when $\ell$ is odd, and a primitive $4$-th root of unity when $\ell=2$.
+\item \emph{The set $B_\psi$.} Let $\psi$ be primitive of conductor $\cond$ and order $\ord$, and $\ord'$ the odd part of $\ord$. Let $p_K=p_K(\psi)$ be the least prime $p\ge7$ with $p\equiv3\pmod4$ and $p\nmid\cond$; $h^*=h^*(\psi)$ the class number of $\Q(\sqrt{-p_K})$; $p_1=p_1(\psi)$ the least prime $p\equiv1\pmod{\ord'}$ with $p\nmid2\cond p_K$ (both primes exist by Dirichlet's theorem on primes in arithmetic progressions). Then
+\[
+B_\psi=\{3\}\cup\{\ell\ \text{odd prime}:\ \ell\mid\ord\cdot\cond\cdot p_K\cdot h^*\cdot p_1\},
+\]
+a finite set of odd primes depending only on $\psi$. For a prime $\ell$, $L_\psi(\ell)$ is the cyclotomic datum of level $\ell\cond$, that is, $(\ell\cond,\{1\})$. It is $\ell$-cyclotomic (an integer lying in $\{1\}$ is $\equiv1\pmod{\ell\cond}$), and its fields are the number fields isomorphic to $\Q(\zeta_{\ell\cond})$: by (2) and Galois theory, $\iota(L)$ is the fixed field of $\{\sigma_u:u\equiv1\ (\ell\cond)\}$, which is the subfield of $\Q(\zeta_N)$ generated by the $\ell\cond$-th roots of unity; conversely $\Q(\zeta_{\ell\cond})$ is a field of $L_\psi(\ell)$, with $N=\ell\cond$ and $\iota$ the identity.
+\item \emph{Conductor.} For a number field $E$ that admits a $\Q$-embedding into some cyclotomic field, $\operatorname{cond}(E)$ is the least integer $N\ge1$ such that $E$ admits a $\Q$-embedding into $\Q(\zeta_N)$.
+\end{enumerate}
+\emph{Conventions.} The formalization states ``$\ell$-cyclotomic'' of (1), the layers and ``contains $\mu_\ell$'' of (7) and the datum $L_\psi(\ell)$ of (8) for every natural number $\ell$, the window pairs of (5) for all real $\eps$ and $Y$, and the page condition (6) for all real $x$. In this paper these notions are defined, and used, only for prime $\ell$, for $\eps>0$ and $Y>1$, and for $x>0$.
+\end{definition}
+{\raggedright\Lean{UpperTheory.V.AbF, UpperTheory.V.IsAbField, UpperTheory.V.IsCompField, UpperTheory.Top.IsChiField, UpperTheory.V.isCompField\_ofChar, UpperTheory.V.PrimePair, UpperTheory.Top.PageN, UpperTheory.V.IsLayer, UpperTheory.V.pK, UpperTheory.V.hStar, UpperTheory.V.pOne, UpperTheory.V.Bchi, UpperTheory.V.Lchi, UpperTheory.V.condF, UpperTheory.V.HasMuQ, UpperTheory.V.AbF.ker, UpperTheory.V.AbF.deg, UpperTheory.V.AbF.HasMu, UpperTheory.V.AbF.cyc, UpperTheory.V.AbF.ofChar, UpperTheory.V.AbF.ker\_ofChar, UpperTheory.V.Kstar, UpperTheory.V.ordC; referred to in (5), stated in P2.S3.R01: UpperTheory.Top.WinPair}}
+
+% ------------------------------------------------------------------ P2.S1.R12
+\begin{theorem}[Host field of $\psi$]\label{res:P2.S1.R12}\Origin{F}
+Let $\psi$ be a primitive Dirichlet character of conductor $\cond$ and order $\ord$. There are integers $\cpsi\ge1$ and $\ezero\ge2$, depending only on $\psi$, with the following property. Let $\pg\ge\ezero$ be an integer, let $q,d$ be primes with
+\[
+q\equiv3\ (8),\quad q\ne3,\quad d\equiv7\ (16),\quad\Bigl(\frac{-d}q\Bigr)=1,\quad\gcd(\cond,qd)=1,
+\]
+and let $y_0\ge4\cond$ be an integer such that $(\frac{-d}p)=1$ for every odd prime $p\le y_0$. Let $(\pg,A,h,a_0)$, $\Azero$, $Q_S$ be the frame and the modulus attached by \cref{res:P2.S1.R02} to $M=\cond$, $\Xi=\langle\psi\rangle$ and $\pg$, and let $N=Q_Sqd$, $\mathrm{art}\colon(\Z/N\Z)^\times\to G=\{\pm1\}^2\times A$, $E\subseteq\Q(\zeta_N)$, $\mathrm{gal}$, $y$, $s$ be as in \cref{res:P2.S1.R03} \textup{(}its hypotheses hold, because every odd prime $\ell\mid\cond$ satisfies $\ell\le y_0$\textup{)}. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $\abs A=\cpsi\,2^\pg$, $[A:\Azero]=\ord$, and $\ord^{64}\le2^\pg$.
+\item $Q_S$ divides $\operatorname{lcm}(2^{\pg+2},\cond)$ \textup{(}and is equal to it by \textup{(iv))}; $Q_S\le4\cond\abs A$; $Q_S\le\abs A^2$; every odd prime $\ell\mid Q_S$ divides $\cond$ and satisfies $4\ell\le y_0$.
+\item $(q,d,Q_S,E,\mathrm{gal},y,\mathrm{art})$, with the inclusion $E\subseteq\Q(\zeta_N)$ and a primitive $N$-th root of unity, is a raw host over $(\pg,A,h,a_0)$, so that \cref{res:P2.S1.R05,res:P2.S1.R06,res:P2.S1.R07,res:P2.S1.R08,res:P2.S1.R09} and \cref{res:P2.S1.R10} apply to it. Moreover the first coordinate of $\mathrm{art}(u)$ is $(\frac uq)$ for every $u$; $s\in E$ satisfies $s^2=-q$ and $\sigma(s)=g_1s$ whenever $\mathrm{gal}(\sigma)=(g_1,g_2,t)$; and for every prime $\ell\mid Q_S$ there is $u\equiv1\pmod{N/\ell}$ with $\mathrm{art}(u)\ne1$.
+\item \textup{(Kernel.)} $\cond\mid Q_S$, and for every integer $u$ prime to $N$: $\mathrm{art}(u)=1$ if and only if $u\equiv\pm1\pmod{2^{\pg+2}}$, $\psi(u)=1$ and $(\frac uq)=(\frac ud)=1$. Hence $E$ is a host field for $(\psi,\pg,q,d)$ \textup{(}\cref{res:P2.S1.R11a}~(3)\textup{)}, with modulus $N$ and the inclusion $E\subseteq\Q(\zeta_N)$.
+\item \textup{(Kept characters.)} For every $\xi\in\Lev$ there is a character $\theta$ of $G$, trivial on $\tau_1(\Azero)$ and with $\theta(\iota_d)=1$, such that $\xi(u)=\theta(\mathrm{art}(u))$ for all integers $u$ prime to $N$. No $\xi\in\Lev$ satisfies $\xi(u)=(\frac uq)$ for all integers $u$ prime to $N$.
+\item \textup{(Twist form.)} For every character $\theta$ of $G$ trivial on $\tau_1(\Azero)$ there are $\xi'\in\langle\psi\rangle$ and $\beta_1,\beta_2\in\{0,1\}$ with $\theta(\iota_d)=(-1)^{\beta_2}$ and $\theta(\mathrm{art}(u))=\xi'(u)(\frac uq)^{\beta_1}(\frac ud)^{\beta_2}$ for all integers $u$ prime to $N$.
+\end{enumerate}
+One may take $\cpsi=c_\Xi$ and $\ezero=\max(\pg_\Xi,2,4\cond,64\,\ord)$, where $c_\Xi$, $\pg_\Xi$ are the constants of \cref{res:P2.S1.R02}~(iii) for $\Xi=\langle\psi\rangle$; so $1\le\cpsi\le\ord$. Both constants belong to level~1 of the hierarchy of parameters.
+\end{theorem}
+{\raggedright\Lean{UpperTheory.Top.fieldChi, Formalism.FrobeniusOrbits.HostHyp, HostParam.Seam.FieldRows, Formalism.HC.HostAx.ofRaw, Formalism.HC.HostRaw.der, Formalism.HC.HostAx, Formalism.HC.HostDer, UpperTheory.Top.ordAny, UpperTheory.Top.KerChi, UpperTheory.Top.isChiField; inputs: UpperTheory.Top.twistAny, UpperTheory.Top.TwistForm, Formalism.HC.AnyGrp.keptInXp, Formalism.HC.AnyGrp.exceptional\_character\_condition (these four stated in P2.S1.R11), UpperTheory.Top.kerChiAny, Formalism.HC.AnyGrp.psQ, Formalism.HC.AnyGrp.exists\_sqq, Formalism.HC.AnyGrp.exact, Formalism.HC.AnyGrp.QS\_le, Formalism.HC.AnyGrp.o\_eq, Formalism.HC.EvenGrp.QS\_dvd, Formalism.HC.Frame.two\_pow\_le\_ord, Formalism.HC.HostRaw.Exact, Formalism.HC.HostRaw.PsQ}}
+\begin{proof}
+Put $\Xi=\langle\psi\rangle$, so $\abs\Xi=\ord$, and let $c_\Xi,\pg_\Xi$ be as in \cref{res:P2.S1.R02}~(iii), $\cpsi=c_\Xi$ and $\ezero=\max(\pg_\Xi,2,4\cond,64\,\ord)$. Let $\pg\ge\ezero$ and $q,d,y_0$ be as in the statement. If $\ell$ is an odd prime dividing $\cond$, then $\ell\le\cond\le y_0$, so $(\frac{-d}\ell)=1$; together with $\pg\ge2$ and the hypotheses on $q,d$ these are the hypotheses of \cref{res:P2.S1.R03}.
+
+(i) $\abs A=c_\Xi2^\pg$ as $\pg\ge\pg_\Xi$, and $[A:\Azero]=\abs\Xi=\ord$ by \cref{res:P2.S1.R02}~(ii). Since $\ord<2^\ord$ and $64\,\ord\le\pg$, $\ord^{64}\le2^{64\ord}\le2^\pg$.
+
+(ii) By the definition of $Q_S$ (condition (Q1) of \cref{res:P2.S1.R02}), $Q_S$ divides $\operatorname{lcm}(2^{\pg+2},\cond)$, and $\operatorname{lcm}(2^{\pg+2},\cond)\mid2^{\pg+2}\cond$. Hence an odd prime $\ell\mid Q_S$ divides $\cond$, so $4\ell\le4\cond\le y_0$. Since $h\colon A\to H_\pg$ is surjective and $\abs{H_\pg}=2^\pg$, $2^\pg\mid\abs A$; so $Q_S\le2^{\pg+2}\cond=4\cond\,2^\pg\le4\cond\abs A$. Since $\pg\ge4\cond$ and $\pg<2^\pg$, $4\cond\le2^\pg$, and $Q_S\le\abs A^2$ by \cref{res:P2.S1.R02}~(iv).
+
+(iii) The raw host is \cref{res:P2.S1.R03}~(b), and the results \cref{res:P2.S1.R05} to \cref{res:P2.S1.R10} hold for every raw host. The first coordinate of $\mathrm{art}(u)$ is $(\frac uq)$ by the definition of $\mathrm{art}$; the element $s$ is that of \cref{res:P2.S1.R03}~(b); the last assertion is \cref{res:P2.S1.R03}~(a6).
+
+(iv) The first two assertions are \cref{res:P2.S1.R03}~(c), which also gives $Q_S=\operatorname{lcm}(2^{\pg+2},\cond)$. For the last: $N$ is divisible by $2^{\pg+2}$, $\cond$ (as $2^{\pg+2},\cond\mid Q_S$), $q$ and $d$; and if $\tau\in\Gal(\Q(\zeta_N)/\Q)$ and $u\ge0$ satisfy $\tau(\zeta)=\zeta^u$, then $\tau=\sigma_u$ with $u$ prime to $N$, and $\tau$ fixes $E$ pointwise if and only if $\mathrm{art}(u)=1$, by \cref{res:P2.S1.R03}~(c). This is the condition of \cref{res:P2.S1.R11a}~(3) with $\iota$ the inclusion.
+
+(v) Let $\xi\in\Lev$; by \cref{res:P2.S1.R11}~(i) there is $\theta\in X^+$ with $\chi_\theta=\xi$, that is, $\xi(u)=\theta(\mathrm{art}(u))$ for $u$ prime to $N$; and $\theta\in X^+$ means that $\theta$ is trivial on $\tau_1(\Azero)$ with $\theta(\iota_d)=1$. If $\xi\in\Lev$ satisfied $\xi(u)=(\frac uq)=\theta_q(\mathrm{art}(u))$ for all $u$ prime to $N$, then $\xi$ would be a primitive character inducing $u\mapsto\theta_q(\mathrm{art}(u))$, so $\chi_{\theta_q}=\xi\in\Lev$ and $\theta_q$ would be kept, contrary to \cref{res:P2.S1.R11}~(ii).
+
+(vi) This is \cref{res:P2.S1.R11}~(iii).
+
+The hypothesis $q\ne3$ is not used in this proof; it is part of the statement because the host is recorded together with it for later use.
+\end{proof}
+
+% ------------------------------------------------------------------ P2.S1.R12a
+\begin{lemma}[Fields with the host-field property: CM, conductor, level]\label{res:P2.S1.R12a}\Origin{F}
+Let $\psi$ be a primitive Dirichlet character of conductor $\cond$, let $\pg\ge0$ and $q,d\ge1$ be integers, and let $E$ be a host field for $(\psi,\pg,q,d)$ \textup{(}\cref{res:P2.S1.R11a}~(3)\textup{)}.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item If $q$ is a prime with $q\equiv3\pmod4$, then $E$ is a CM field.
+\item $1\le\operatorname{cond}(E)\le2^{\pg+2}\cond\,q\,d$ and $[E:\Q]\le\operatorname{cond}(E)$.
+\item If $\pg\ge2$ and $(q,d)$ is a prime pair for $\cond$ \textup{(}\cref{res:P2.S1.R11a}~(4)\textup{)}, put $N_E=\operatorname{lcm}(2^{\pg+2},\cond)\,q\,d$, and let $H_E$ be the set of $u\in(\Z/N_E\Z)^\times$ such that $u\equiv\pm1\pmod{2^{\pg+2}}$, $\psi(u)=1$, and $u\bmod q$ and $u\bmod d$ are squares. Then $\operatorname{cond}(E)=N_E$, and there are a $\Q$-embedding $\iota\colon E\to\Q(\zeta_{N_E})$ and a primitive $N_E$-th root of unity $\zeta$ such that for every $\tau\in\Gal(\Q(\zeta_{N_E})/\Q)$ and $u\in(\Z/N_E\Z)^\times$ with $\tau(\zeta)=\zeta^{u}$: $\tau$ fixes $\iota(E)$ pointwise if and only if $u\in H_E$ \textup{(}equivalently: $\sigma_u$ fixes $\iota(E)$ if and only if $u\in H_E$\textup{)}.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{UpperTheory.V.isCMField\_of\_isChiField, UpperTheory.V.conductor\_bounds\_of\_isChiField, UpperTheory.V.HV.hostCond, UpperTheory.V.HV.hostLevel, UpperTheory.V.HV.Host, UpperTheory.V.HV.Host.N, UpperTheory.V.HV.Host.H, UpperTheory.V.Chr.HasLevel; inputs: HostParam.SlopeTestRemainingChoices.GaussRoot.exists\_gauss, NumberField.IsCMField.of\_isAbelianGalois, UpperTheory.V.Chr.abLevel, UpperTheory.V.Chr.levChange}}
+\begin{proof}
+Fix $N$, $\iota$, $\zeta$ as in \cref{res:P2.S1.R11a}~(3), and write $C(u)$ for the conjunction of the four conditions there, with $\psi(u)=1$ for the second. By the remark at the beginning of \cref{res:P2.S1.R11a}, $\sigma_u$ fixes $\iota(E)$ pointwise if and only if $C(u)$, for every integer $u\ge0$ prime to $N$. The field $\iota(E)$ is a subfield of the abelian extension $\Q(\zeta_N)$ of $\Q$, so $E$ is Galois and abelian over $\Q$.
+
+(i) Let $\zeta_q=\zeta^{N/q}$, a primitive $q$-th root of unity, and $\mathsf g=\sum_{v\bmod q}(\frac vq)\zeta_q^v$. Then $\mathsf g^2=(\frac{-1}q)q=-q$, and $\sigma_u(\mathsf g)=(\frac uq)\mathsf g$ for $u$ prime to $N$ (Ireland and Rosen, \emph{A Classical Introduction to Modern Number Theory}, Chapter~6, \S3). If $\sigma_u$ fixes $\iota(E)$, then $C(u)$ gives $(\frac uq)=1$ and $\sigma_u(\mathsf g)=\mathsf g$; by Galois theory $\mathsf g\in\iota(E)$. So $E$ contains an element $s'$ with $s'^2=-q<0$, and no embedding $E\to\C$ has real image: $E$ is totally complex. Fix an embedding $\phi_0\colon E\to\C$; complex conjugation maps $\phi_0(E)$ to itself ($E/\Q$ is normal), so there is $c_0\in\Gal(E/\Q)$ with $\overline{\phi_0}=\phi_0c_0$. Every embedding is $\phi_0\sigma$ with $\sigma\in\Gal(E/\Q)$, and $\overline{\phi_0\sigma}=\phi_0c_0\sigma=(\phi_0\sigma)c_0$ as $\Gal(E/\Q)$ is abelian. Hence $c_0\ne1$ ($E$ is not real), $c_0^2=1$, the fixed field $E^{c_0}$ is real under every embedding, that is, totally real, and $[E:E^{c_0}]=2$. So $E$ is a totally complex quadratic extension of a totally real field, a CM field.
+
+(ii) Let $L_1=\operatorname{lcm}(2^{\pg+2},\cond,q,d)$; it divides $N$. If $u$ is prime to $N$ and $u\equiv1\pmod{L_1}$, then $C(u)$ holds: $u\equiv1\pmod{2^{\pg+2}}$, $\psi(u)=\psi(1)=1$, and $(\frac uq)=(\frac 1q)=1$, $(\frac ud)=1$, the symbols depending only on $u\bmod q$, $u\bmod d$. Let $\zeta_1=\zeta^{N/L_1}$, a primitive $L_1$-th root of unity. If $\tau\in\Gal(\Q(\zeta_N)/\Q)$ fixes $\zeta_1$ and $\tau=\sigma_u$, then $\zeta^{uN/L_1}=\zeta^{N/L_1}$, so $u\equiv1\pmod{L_1}$ and $\tau$ fixes $\iota(E)$. By Galois theory $\iota(E)\subseteq\Q(\zeta_1)$, a cyclotomic field of level $L_1$. So $E$ embeds into $\Q(\zeta_{L_1})$, the set of $N'\ge1$ such that $E$ embeds into $\Q(\zeta_{N'})$ is non-empty, and $1\le\operatorname{cond}(E)\le L_1\le2^{\pg+2}\cond qd$. By the definition of the conductor, $E$ embeds into $\Q(\zeta_{N_0})$ with $N_0=\operatorname{cond}(E)$, so $[E:\Q]\le[\Q(\zeta_{N_0}):\Q]=\varphi(N_0)\le N_0$.
+
+(iii) Now $\pg\ge2$ and $(q,d)$ is a prime pair for $\cond$: $q\ne d$ ($q\equiv3$, $d\equiv7\pmod8$) are odd primes not dividing $\cond$, so $L_1=N_E$. \emph{Step 1.} For $u$ prime to $N$, $C(u)$ holds if and only if $u\bmod N_E\in H_E$: the conditions depend only on $u\bmod N_E$, and for a prime $p\in\{q,d\}$ and $u$ prime to $p$, $(\frac up)=1$ if and only if $u\bmod p$ is a square. \emph{Step 2 (level).} By (ii), $\iota(E)\subseteq F=\Q(\zeta_1)$, $\zeta_1=\zeta^{N/N_E}$. Fix an isomorphism $\alpha_F\colon F\to\Q(\zeta_{N_E})$ and put $\iota'=\alpha_F\circ\iota$, $\zeta'=\alpha_F(\zeta_1)$. Let $\tau'\in\Gal(\Q(\zeta_{N_E})/\Q)$ with $\tau'(\zeta')=\zeta'^{u}$, $u\in(\Z/N_E\Z)^\times$. The automorphism $\alpha_F^{-1}\tau'\alpha_F$ of $F$ extends to some $\sigma_{u'}$ of $\Q(\zeta_N)$ ($\Q(\zeta_N)/\Q$ is normal: it is the splitting field of $X^N-1$), and $\zeta_1^{u'}=\sigma_{u'}(\zeta_1)=\zeta_1^{u}$ gives $u'\equiv u\pmod{N_E}$. Then $\tau'$ fixes $\iota'(E)$ if and only if $\sigma_{u'}$ fixes $\iota(E)$, if and only if $C(u')$, if and only if $u\in H_E$ by Step 1. This is the second assertion of (iii), and it gives $\operatorname{cond}(E)\le N_E$.
+
+For the reverse inequality we use the following notion. For $M_1\ge1$ such that $E$ embeds into $\Q(\zeta_{M_1})$, let $H_{M_1}(E)=\{u\in(\Z/M_1\Z)^\times:\sigma_u\text{ fixes }\iota''(E)\}$ for an embedding $\iota''\colon E\to\Q(\zeta_{M_1})$; it does not depend on $\iota''$, because $E/\Q$ is normal, so all embeddings of $E$ into $\Q(\zeta_{M_1})$ have the same image, and $\sigma_u$ is defined without reference to a generator. Step 2 shows $H_{N_E}(E)=H_E$. If $M_1\mid M_1'$, then $\Q(\zeta_{M_1})$ is isomorphic to the subfield of $\Q(\zeta_{M_1'})$ generated by the $M_1$-th roots of unity, and $\sigma_u$ of $\Q(\zeta_{M_1'})$ restricts to $\sigma_{u\bmod M_1}$ on it; hence $H_{M_1'}(E)$ is the preimage of $H_{M_1}(E)$ under reduction $(\Z/M_1'\Z)^\times\to(\Z/M_1\Z)^\times$.
+
+\emph{Step 3 (exactness of $H_E$).} For every prime $p\mid N_E$ there is $u\in(\Z/N_E\Z)^\times$ with $u\equiv1\pmod{N_E/p}$ and $u\notin H_E$. If $p=q$: take $u\equiv-1\pmod q$, $u\equiv1\pmod{N_E/q}$ (here $q\,\|\,N_E$); $-1$ is not a square modulo $q$ since $q\equiv3\pmod4$. If $p=d$: the same with $d\equiv3\pmod4$. Otherwise $p^{v_p(N_E)}$ is the exact power of $p$ in $2^{\pg+2}$ or in $\cond$. If $v_p(N_E)=v_p(\cond)\ge1$: since $\psi$ is primitive, it is not induced by a character modulo $\cond/p$, so there is an integer $\tilde u$ prime to $\cond$ with $\tilde u\equiv1\pmod{\cond/p}$ and $\psi(\tilde u)\ne1$ (Davenport, Chapter~5); the congruences $u\equiv\tilde u\pmod{\cond}$, $u\equiv1\pmod{N_E/p}$ are compatible ($\gcd(\cond,N_E/p)=\cond/p$ and $\operatorname{lcm}(\cond,N_E/p)=N_E$) and define $u\in(\Z/N_E\Z)^\times$ with $\psi(u)\ne1$. If $v_p(N_E)>v_p(\cond)$: then $p=2$ and $v_2(N_E)=\pg+2$; take $u\equiv1+2^{\pg+1}\pmod{2^{\pg+2}}$, $u\equiv1\pmod{N_E/2^{\pg+2}}$; then $u\equiv1\pmod{N_E/2}$, $u\not\equiv1$, and $u\not\equiv-1\pmod{2^{\pg+2}}$ because $0<2+2^{\pg+1}<2^{\pg+2}$.
+
+\emph{Step 4 (minimality).} Let $M_1\ge1$ be such that $E$ embeds into $\Q(\zeta_{M_1})$, and let $M_1'=\operatorname{lcm}(M_1,N_E)$, $M_0=\gcd(M_1,N_E)$. By the preimage property for $M_1\mid M_1'$, $H_{M_1'}(E)$ is the preimage of $H_{M_1}(E)\ni1$, so it contains every $u'\equiv1\pmod{M_1}$; by the same property for $N_E\mid M_1'$, $H_{M_1'}(E)$ is the preimage of $H_{N_E}(E)=H_E$. Let $u\in(\Z/N_E\Z)^\times$ with $u\equiv1\pmod{M_0}$. The congruences $u'\equiv1\pmod{M_1}$, $u'\equiv u\pmod{N_E}$ are compatible and define $u'\in(\Z/M_1'\Z)^\times$; it lies in $H_{M_1'}(E)$, so $u=u'\bmod N_E\in H_E$. Thus $H_E$ contains all $u\equiv1\pmod{M_0}$. If $N_E\nmid M_1$, then $M_0$ is a proper divisor of $N_E$, so $M_0\mid N_E/p$ for some prime $p\mid N_E$, and $H_E$ contains all $u\equiv1\pmod{N_E/p}$, contradicting Step 3. Hence $N_E\mid M_1$ and $N_E\le M_1$; with Step 2, $\operatorname{cond}(E)=N_E$.
+\end{proof}

@@ -1,0 +1,137 @@
+% P14_S8.tex -- Part XIV, Section 8: Proof of the main theorems.
+% Body only. Units P14.S8.R01, P14.S8.R02, P14.S8.R03, P14.S8.R03a of blueprint/results_part14.jsonl, in file order.
+\section{Proof of the main theorems}
+
+This section proves the Main Theorem (\cref{res:P0.S1.R01}) and the five statements of the formalization. \Cref{res:P14.S8.R01} is the final quantifier chain: for a primitive character $\psi$ for which hosts exist on windows, the $\eps$-scheme of the windowed Landau criterion (\cref{res:P1.S3.R16,res:P1.S3.R17}), the detector bound at tied scales (\cref{res:P14.S7.R04}) and the conclusion of Theorem D give the non-vanishing of $L(s,\xi)$ for all $\xi$ in the cyclic level of $\psi$ and $\re s>\frac12$. \Cref{res:P14.S8.R02} adds Theorem C (\cref{res:P2.S5.R09}) and the classical reductions of Part~I, under three hypotheses: Green's parametrisation, Theorem V and the existence of the record. \Cref{res:P14.S8.R03} verifies the three hypotheses, and \cref{res:P14.S8.R03a} deduces the five statements. No later result uses this section; the Introduction (\cref{res:P0.S1.R01,res:P0.S1.R02}) quotes its conclusions.
+
+% ------------------------------------------------------------------ P14.S8.R01
+\begin{theorem}[The final quantifier chain]\label{res:P14.S8.R01}\Origin{F}
+Let $\psi$ be a primitive Dirichlet character, with cyclic level $\Lev$ and detector $\Gdet$ \textup{(}\cref{res:P1.S2.R02}~(4)\textup{)}, and let $\lambda>1$. Let $\mathcal G_\psi$ be the requirement of $\psi$ \textup{(}\cref{res:P2.S5.R07a}~(e)\textup{)}. It depends on the ranks and the host only through the frame, the part of the host that depends only on the frame (which carries the raw host and the host field), the top set and the step $t$; so it is a frame requirement \textup{(}\cref{res:P14.S3.R01a}~(b)\textup{)} whose host requirement is $\mathcal G_\psi$ itself, and $\mathrm{cls}_\lambda(\mathcal G_\psi)$ denotes its class of families. Assume:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item hosts for $\mathcal G_\psi$ exist on $\lambda$-windows \textup{(}\cref{res:P2.S5.R05b}~(c)\textup{)};
+\item \textup{(}the assertion of Theorem D, \cref{res:P14.S7.R10}, for $\lambda$ and $\mathcal G_\psi$, with the exponents left unspecified\textup{)} if hosts for $\mathcal G_\psi$ exist on $\lambda$-windows and every family of $\mathrm{cls}_\lambda(\mathcal G_\psi)$ satisfies the Sha hypothesis \textup{(}\cref{res:P3.S4.R20}~(b)\textup{)}, then there are real numbers $\eD$, $\eL$ and $\eps_1>0$ such that for every $\eps\in(0,\eps_1)$ some family $\Fam\in\mathrm{cls}_\lambda(\mathcal G_\psi)$ of parameter $\eps$ is tied with exponents $(\eD,\eL)$ at all large $x$ of its window set \textup{(}\cref{res:P14.S6.R03a}\textup{)}.
+\end{enumerate}
+Then $L(s,\xi)\ne0$ for every $\xi\in\Lev$ and every $s\in\C$ with $\re s>\frac12$ and \textup{(}$\xi\ne1$ or $s\ne1$\textup{)}. In particular $\psi$ is zero-free to the right of $\frac12$ \textup{(}\cref{res:P1.S1.R02}~(4)\textup{)}.
+\end{theorem}
+{\raggedright\Lean{UpperTheory.\allowbreak{}Top.\allowbreak{}zeroFreeAll\_\allowbreak{}of\_\allowbreak{}topG, UpperTheory.\allowbreak{}Top.\allowbreak{}hypV\_\allowbreak{}of\_\allowbreak{}cls, UpperTheory.\allowbreak{}Top.\allowbreak{}eFamC\_\allowbreak{}of\_\allowbreak{}cls, Formalism.\allowbreak{}HC.\allowbreak{}zeroFreeOn\_\allowbreak{}of\_\allowbreak{}tiedWin\_\allowbreak{}cyc, Formalism.\allowbreak{}HC.\allowbreak{}zeroFreeOn\_\allowbreak{}of\_\allowbreak{}tiedWin, Formalism.\allowbreak{}HC.\allowbreak{}level\_\allowbreak{}of\_\allowbreak{}tiedWin, Formalism.\allowbreak{}HC.\allowbreak{}ChebyshevInequalityOnWindows, Formalism.\allowbreak{}HC.\allowbreak{}ChebyshevInequalityAtWindowScale, Formalism.\allowbreak{}HC.\allowbreak{}ChebyshevInequalityOnFamilyWindows}\par}
+
+\begin{proof}
+Write $\cls=\mathrm{cls}_\lambda(\mathcal G_\psi)$.
+
+\emph{Step 1: three consequences of membership in $\cls$.} Let $\eps\in\R$ and let $\Fam\in\cls$ be a family of parameter $\eps$ \textup{(}\cref{res:P3.S4.R09}\textup{)}, with threshold $\xF$, window set $\Win$, index sets $I(x)$ and points $P_{x,i}$. By the definition of the class \textup{(}\cref{res:P14.S3.R01a}~(b)\textup{)}:
+\begin{itemize}
+\item[(W)] for every $y\in\R$ there is $Y\ge y$ with $\{x:\ Y\le x\le Y^\lambda\}\subseteq\Win$;
+\item[(G)] for every $x>\xF$ and every $i\in I(x)$ the requirement $\mathcal G_\psi$ holds at $P_{x,i}$: if $(x',\eps',J)$ is the scale of the size data of $P_{x,i}$ and $b'=\exp(x'^{\eps'})$, then (E1) the host conditions (H) with constant $4$ \textup{(}\cref{res:P1.S5.R13}\textup{)} hold at $(x',\eps')$ for $\Lev$, the raw host and the top set of $P_{x,i}$, and (E2) $\VE t\le\sqrt{b'}$ for the host field $E$ and the step $t$ of $P_{x,i}$, in the sense of \cref{res:P2.S5.R07a}~(b), which includes the finiteness of the groups whose lengths make up $\VE t$.
+\end{itemize}
+By (F2) of \cref{res:P3.S4.R09}, $\eps'=\eps$ for every $(x,i)$, and $x'=x$ whenever $x>\xF$. Put $x_\ast=\xF+1$; every $x\ge x_\ast$ satisfies $x>\xF$. Hence:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item for all $x\ge x_\ast$ and $i\in I(x)$, (E2) holds at $P_{x,i}$; that is, $\Fam$ satisfies the Sha hypothesis \textup{(}\cref{res:P3.S4.R20}~(b)\textup{)} with $x_0=x_\ast$;
+\item for all $x\ge x_\ast$ and $i\in I(x)$, by (E1) and $(x',\eps')=(x,\eps)$, the conditions (H) with constant $4$ hold at $(x,\eps)$ for $\Lev$, the raw host and the top set of $P_{x,i}$; that is, $\Fam$ satisfies (H) with the constant $4$ from $x_\ast$ on, which is the hypothesis on (H) in the family form of \cref{res:P14.S7.R04};
+\item $\Win$ has $\lambda$-windows in the sense of \cref{res:P1.S3.R16}: given $Y_0\in\R$, (W) with $y=\max(Y_0,1)$ gives $Y\ge Y_0$ with $Y\ge1>0$ and $[Y,Y^\lambda]\subseteq\Win$.
+\end{enumerate}
+
+\emph{Step 2: Theorem D.} By (a), and since every family of $\cls$ satisfies the Sha hypothesis by Step~1~(i), hypothesis (b) applies. It gives real numbers $\eD,\eL$ and $\eps_1>0$; put $\alpha=\eD+\eL+7$. For every $\eps\in(0,\eps_1)$ choose a family $\Fam_\eps\in\cls$ of parameter $\eps$, with window set $\Win_\eps$, and real numbers $K,\cHH,\eK,C_L,x_0$ (depending on $\eps$) such that $\Fam_\eps$ is tied at every $x\in\Win_\eps$ with $x\ge x_0$, with exponents $(\eD,\eL)$ and constants $(K,\cHH,\eK,C_L)$.
+
+\emph{Step 3: the detector bound.} Let $\eps\in(0,\eps_1)$. By Step~1~(ii) applied to $\Fam_\eps$, this family satisfies (H) with the constant $4$ from $x_{\Fam_\eps}+1$ on, and by Step~2 it is tied with exponents $(\eD,\eL)$ at all large $x$ of $\Win_\eps$. The family form \cref{res:P14.S7.R04}~(b), applied to $\psi$ (whose detector is $\Gdet$), to the numbers $\eD,\eL$, the constant $C=4$ of (H) and $\eps>0$, and to the family $\Fam_\eps$, gives a real number $x_1(\eps)$ such that
+\begin{equation}\label{eq:P14S8-det}
+\Gdet(x)\le x^{1/2+\alpha\eps}\qquad\text{for every }x\in\Win_\eps\text{ with }x\ge x_1(\eps).
+\end{equation}
+
+\emph{Step 4: conclusion.} For every $\eps\in(0,\eps_1)$ the set $\mathcal W_\eps=\Win_\eps$ has $\lambda$-windows by Step~1~(iii), and by \eqref{eq:P14S8-det} it satisfies $\Gdet(x)\le x^{1/2+\alpha\eps}$ for every $x\in\mathcal W_\eps$ with $x>0$ and $x\ge x_1(\eps)$. These are the hypotheses of \cref{res:P1.S3.R17} for the cyclic level of $\psi$, with $\lambda$, $\alpha$ and $\eps_1$; the number $\alpha$ is fixed before $\eps$, as that result requires. It gives $L(s,\xi)\ne0$ for every $\xi$ in the set of characters $\Lev$ of the cyclic level and every $s\in\C$ with $\re s>\frac12$ and ($\xi\ne1$ or $s\ne1$). Since $\psi\in\Lev$ \textup{(}\cref{res:P1.S2.R02}~(4)\textup{)}, $\psi$ is zero-free to the right of $\frac12$.
+\end{proof}
+
+\begin{remark}[Order of the choices]\label{rem:P14.S8.R01.order}
+Combined with the proof of \cref{res:P1.S3.R17}, the proof makes the choices in the following order, each depending only on the earlier ones: the character $\psi$, with the constant $4$ of (H), which is part of $\mathcal G_\psi$; the numbers $\eD,\eL,\eps_1$ of (b), hence $\alpha$, which do not depend on the point $s$; a character $\xi\in\Lev$ and a point $s$; $\mu=\min(\re s-\frac12,\frac12)$ and $\theta=\frac12+\frac\mu2$; $\eps=\min\bigl(\frac{\eps_1}2,\frac{\mu/2}{\abs{\alpha}+1}\bigr)$; the family $\Fam_\eps$ and its constants $K,\cHH,\eK,C_L,x_0$; the threshold $x_1(\eps)$ of \eqref{eq:P14S8-det}; and finally the scales $x\in\Win_\eps$ with $x\ge\max(x_1(\eps),1)$, at which $\Gdet(x)\le x^\theta$ (the inequalities are those of the proof of \cref{res:P1.S3.R17}). With the exponents $(\eD,\eL)=(2,0)$ of Theorem D (\cref{res:P14.S7.R10}) one has $\alpha=9$, the exponent of the Introduction. The number $\alpha$ is chosen before $s$ and $\eps$, and no constant chosen after $\eps$ enters an exponent of the bound \eqref{eq:P14S8-det}.
+\end{remark}
+
+% ------------------------------------------------------------------ P14.S8.R02
+\begin{corollary}[All Dirichlet characters; the Riemann hypothesis]\label{res:P14.S8.R02}\Origin{F}
+Assume:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Green's parametrisation \textup{(}\cref{res:A.7.3}\textup{)} of the cuspidal characters of the groups $\GL_d(\F_g)$, in the form of \cref{res:P8.S7.R01};
+\item the hypothesis $(\mathrm V_{\psi,401})$ \textup{(}\cref{res:P2.S5.R07a}~(d)\textup{)} for every primitive Dirichlet character $\psi$;
+\item there is a record \textup{(}\cref{res:P14.S4.R06}\textup{)} for $N_{\mathrm L}$ = ``Link N \textup{(}\cref{res:P3.S4.R20}~(a)\textup{)} is closed on the class'' and $D_R$ = the definite side condition \textup{(}\cref{res:P13.S2.R07}\textup{)}.
+\end{enumerate}
+Then $\mathrm{HP}$ holds \textup{(}\cref{res:P1.S1.R02}~(4)\textup{)}: for every integer $N\ge1$, every Dirichlet character $\chi$ modulo $N$ and every $s\in\C$ with $\re s>\frac12$ and \textup{(}$\chi$ is not the principal character modulo $N$, or $s\ne1$\textup{)}, $L(s,\chi)\ne0$. Consequently $\mathrm{RH}$ holds.
+\end{corollary}
+{\raggedright\Lean{UpperTheory.\allowbreak{}Top.\allowbreak{}every\_\allowbreak{}character\_\allowbreak{}of\_\allowbreak{}green\_\allowbreak{}v\_\allowbreak{}win, UpperTheory.\allowbreak{}Top.\allowbreak{}zero\_\allowbreak{}free\_\allowbreak{}all\_\allowbreak{}of\_\allowbreak{}green\_\allowbreak{}v\_\allowbreak{}win, Formalism.\allowbreak{}VW.\allowbreak{}rh\_\allowbreak{}of\_\allowbreak{}every, allChi}\par}
+
+\begin{proof}
+\emph{Step 1: Theorem D.} Under (i) and (iii), Theorem D (\cref{res:P14.S7.R10}) holds; its proof applies the Master Theorem (\cref{res:P14.S6.R08a}) to the hypotheses that \cref{res:P14.S7.R09} derives from (i) and (iii). It says: for every $\lambda>1$ and every frame requirement $G$ such that hosts for $G$ exist on $\lambda$-windows and every family of $\mathrm{cls}_\lambda(G)$ satisfies the Sha hypothesis, there is $\eps_1>0$ such that for every $\eps\in(0,\eps_1)$ some family of $\mathrm{cls}_\lambda(G)$ of parameter $\eps$ is tied with exponents $(2,0)$ at all large $x$ of its window set. For $G=\mathcal G_\psi$ this is hypothesis (b) of \cref{res:P14.S8.R01}, with $(\eD,\eL)=(2,0)$, for every primitive $\psi$ and every $\lambda>1$.
+
+\emph{Step 2: Theorem C.} Let $\psi$ be a primitive Dirichlet character. By (ii), $(\mathrm V_{\psi,401})$ holds, and Theorem C (\cref{res:P2.S5.R09}) gives that hosts for $\mathcal G_\psi$ exist on $\frac32$-windows. This is hypothesis (a) of \cref{res:P14.S8.R01} with $\lambda=\frac32$.
+
+\emph{Step 3: primitive characters.} By Steps~1 and~2, \cref{res:P14.S8.R01} applies to $\psi$ with $\lambda=\frac32$, and $\psi$ is zero-free to the right of $\frac12$. Since $\psi$ was an arbitrary primitive character, $\mathrm{HP}_{\mathrm{prim}}$ holds.
+
+\emph{Step 4: all characters; RH.} By \cref{res:P1.S1.R04}~(b) (the Euler factors at the primes dividing $N$, which do not vanish for $\re s>0$), $\mathrm{HP}_{\mathrm{prim}}$ implies $\mathrm{HP}$. By \cref{res:P1.S1.R05}, $\mathrm{HP}$ implies $\mathrm{RH}$.
+\end{proof}
+
+% ------------------------------------------------------------------ P14.S8.R03
+\begin{theorem}[Top-level assembly]\label{res:P14.S8.R03}\Origin{F}
+The hypotheses \textup{(i)}, \textup{(ii)} and \textup{(iii)} of \cref{res:P14.S8.R02} hold. Consequently the Main Theorem $\mathrm{HP}$ holds: for every integer $N\ge1$, every Dirichlet character $\chi$ modulo $N$ and every $s\in\C$ with $\re s>\frac12$ and \textup{(}$\chi\ne1$ or $s\ne1$\textup{)}, $L(s,\chi)\ne0$. Moreover $\mathrm{RH}$ holds.
+\end{theorem}
+{\raggedright\Lean{rhOfAll, allChi, UpperTheory.\allowbreak{}FinalTheorems.\allowbreak{}everyCharacter, UpperTheory.\allowbreak{}FinalTheorems.\allowbreak{}everyCharacter\_\allowbreak{}of\_\allowbreak{}row, UpperTheory.\allowbreak{}LiteratureTheorems.\allowbreak{}every\_\allowbreak{}character\_\allowbreak{}of\_\allowbreak{}literature\_\allowbreak{}of\_\allowbreak{}vWin, UpperTheory.\allowbreak{}Lit.\allowbreak{}every\_\allowbreak{}character\_\allowbreak{}of\_\allowbreak{}theta\_\allowbreak{}integrals\_\allowbreak{}local\_\allowbreak{}matching, UpperTheory.\allowbreak{}Top.\allowbreak{}VWin, UpperTheory.\allowbreak{}LiteratureTheorems.\allowbreak{}OpenLiteratureStatements, UpperTheory.\allowbreak{}LiteratureTheorems.\allowbreak{}published\_\allowbreak{}results\_\allowbreak{}eigen, UpperTheory.\allowbreak{}LiteratureTheorems.\allowbreak{}published\_\allowbreak{}results\_\allowbreak{}first, UpperTheory.\allowbreak{}LiteratureTheorems.\allowbreak{}theta\_\allowbreak{}integrals\_\allowbreak{}agree\_\allowbreak{}and\_\allowbreak{}local\_\allowbreak{}matching\_\allowbreak{}of\_\allowbreak{}literature}\par}
+
+\begin{proof}
+The proof assembles results proved earlier and classical results cited from Appendix~A.
+
+\emph{Step 1: Theorem G and admissible local maps.} Theorem G holds (\cref{res:P10.S9.R01}), and admissible local maps exist (\cref{res:P10.S1.R06}). Theorem G is proved once and used three times: in Step~2, and twice in Step~4, where the statements (Gal) below are obtained from it.
+
+\emph{Step 2: hypothesis (ii).} Theorem V (\cref{res:P12.S10.R02}), whose proof uses Theorem G, is the statement $(\mathrm V_{\psi,401})$ for every primitive $\psi$ (\cref{res:P2.S5.R07a}~(d)). This is (ii).
+
+\emph{Step 3: hypothesis (i).} Green's parametrisation of the cuspidal characters of $\GL_d(\F_g)$ is classical (\cref{res:A.7.3}; Green, \emph{Trans.\ Amer.\ Math.\ Soc.}\ 80 (1955)) and is cited in the form of \cref{res:P8.S7.R01}. The formalization derives this form from a second form of Green's theorem, stated in terms of regular characters, which is one of the statements (H1) of Step~4. This is (i).
+
+\emph{Step 4: hypothesis (iii).} By \cref{res:P14.S4.R16}, a record as in (iii) exists if the hypotheses (H1) to (H5) of that theorem hold. We verify them.
+\begin{itemize}
+\item[(H3)] Theorem K in its two parts (the theta integrals agree; local matching) holds by \cref{res:P4.S7.R18}. It is proved from two inputs: the meromorphic continuation of Siegel Eisenstein series with locally bounded pole order (\cref{res:P4.S2.R06}) and the Siegel--Weil formula for totally definite spaces (\cref{res:P4.S3.R10}).
+\item[(H4)] The covolume bound of Theorem X holds by \cref{res:P9.S9.R11}, whose fifteen classical inputs are those listed in \cref{res:P9.S9.R12}.
+\item[(H5)] Admissible local maps exist by Step~1.
+\item[(H1), (H2)] These are the sixty classical statements of the definite side and the fifty-three local theta inputs (\cref{res:P14.S4.R15}~(b), \cref{res:P14.S4.R16}). They are listed, grouped by the entry of Appendix A to which each is assigned, in \cref{rem:P14.S4.R16.hyps}, and field by field, with the unfolded statement of each field and its entry, in the tables of \cref{res:B.3}. Apart from the two groups (Gal) and (Join) below, which are not citations, each is cited from Appendix A where it is used. Eight statements that the formalization proves in a form of its own (six of them in this list, two as inputs of the formal proofs of statements of the list) are matched with their entries, or stated with their references and proofs, in \cref{rem:P14.S8.R03.ledger}. (Gal) The statements on Galois representations. One of them is Theorem G itself. The others are the following consequences of it. For a CM field $E$ with an algebraic closure $\overline E$, a prime $\ell$, an isomorphism $\iota\colon\Qlbar\cong\C$, $a\ge1$ and a regular algebraic cuspidal representation $\pi$ of $\GL_a(\A_E)$ polarised by a Hecke character $\chi$ of $\Ep$, in each of the two forms of polarisation used (the polarised pairs of \cref{res:P10.S2.R01}~(b), and the form in which $\pi\circ\theta$ is isomorphic to the twist of $\pi$ by $(\chi\circ N_{E/\Ep})^{-1}\circ\det$, with $\theta(g)=\Phi\,{}^t\bar g^{-1}\Phi^{-1}$ as in \cref{res:P14.S2.R05b}~(d)), there are a continuous representation $r\colon\Gal(\overline E/E)\to\GL_a(\Qlbar)$, an integer $\wt$ and multisets $\HT_\tau$ with the properties of Theorem G. Moreover, for conjugate self-dual such $\pi$ with $a\ge2$, the same holds together with a compatibility at the places of $E$ above $\ell$: for every admissible period datum and every admissible local map whose image of the local component of $\pi$ satisfies the hypotheses of the corresponding clause of Theorem G, that clause relates the Weil--Deligne class of $r$ to this image. For the polarised pairs, the form of Theorem G, the statement is Theorem G with its properties regrouped (formalized as \LeanRef{UpperTheory.\allowbreak{}GalS.\allowbreak{}isGalU\_\allowbreak{}of\_\allowbreak{}props\_\allowbreak{}alt}). The passage to the other form is \cref{res:P14.S2.R05b}~(d), whose proof uses only the Gelfand--Kazhdan pairing (\cref{res:A.7.2}~(d)) and Theorem G for polarised pairs: the Gelfand--Kazhdan pairing of the twist $\pi'$ of $\pi$, composed with an isomorphism of $\pi\circ\theta$ onto $\pi'$ and with the translation by $\Phi$, pairs $\pi'$ with $\pi$ under $g\mapsto c(g)$, $c$ the complex conjugation of $E$, so that $(\pi,\chi)$ is a polarised pair. The conjugate self-dual case, with its clause above $\ell$, is \cref{res:P14.S2.R05b}~(e). The formalization proves the Gelfand--Kazhdan pairing from the rigidity of isobaric sums (\cref{res:A.12.10}) and the boundedness of cusp forms (\cref{res:A.6.3}); for the clause above $\ell$ it uses a second proof, which also uses multiplicity one for cuspidal representations (\cref{res:A.12.12}; item~(2) of \cref{rem:P14.S8.R03.ledger}). (Join) The join of CM periods with Hecke $L$-values is \cref{res:P13.S5.R05}.
+\end{itemize}
+Hence (iii) holds.
+
+\emph{Step 5: conclusion.} By Steps~2 to~4, \cref{res:P14.S8.R02} applies; it gives $\mathrm{HP}$ and $\mathrm{RH}$.
+\end{proof}
+
+\begin{remark}[Eight statements proved in the archive]\label{rem:P14.S8.R03.ledger}\raggedright
+The following eight statements are proved in the archive, where each is stated in a form of its own. Items (1), (3), (4), (5), (7) and (8) are statements of (H1), (H2); items (2) and (6) are inputs of the formal proofs of statements of (H1). In Step~4 of the proof of \cref{res:P14.S8.R03} they are cited, or proved, as follows.
+
+(1)~\emph{Chebotarev's theorem for the twist system.} For a number field $F$ with algebraic closure $\Omega$, an open normal subgroup $U$ of $\Gal(\Omega/F)$, an element $g\in\Gal(\Omega/F)$ and a finite set $A$ of finite places of $F$, there are a finite place $v\notin A$ of $F$ of residue degree~$1$ and ramification index~$1$ over $\Q$, a place $B$ of $\Omega$ above $v$ with $I_B\le U$, and an arithmetic Frobenius element $\sigma$ at $B$ with $\sigma g^{-1}\in U$. This is \cref{res:A.4.2}~(b). The formalization deduces it from \cref{res:A.4.2}~(a), applied to the fixed field of $U$ with $A$ enlarged by the finitely many places that are ramified or of residue degree $>1$ over $\Q$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}Published.\allowbreak{}chebotarevDegreeOne\_\allowbreak{}iff\_\allowbreak{}cheb}).
+
+(2)~\emph{Multiplicity one.} Let $E$ be a totally complex number field and $a\ge0$ an integer. If two cuspidal representations of $\GL_a(\A_E)$ in the sense of \cref{res:A.7.2} are isomorphic, by a linear bijection commuting with the actions of $\GL_a(\A_{E,f})$, of $K_\infty$ and of the Lie algebra, then they are the same space of cusp forms. This is the multiplicity one theorem for $\GL_a$ of Shalika and Piatetski-Shapiro, \cref{res:A.12.12}. Among the statements assembled into the record (\cref{res:B.3}) it is used only in the formalization's second proof of the Gelfand--Kazhdan pairing (\cref{res:A.7.2}~(d)), the one used for the clause above $\ell$ in (Gal); Step~4 cites \cref{res:A.7.2}~(d) itself. The formalization proves it (\LeanRef{PositivityTheory.\allowbreak{}jumpWindows.\allowbreak{}cuspidalMultiplicityOne}).
+
+(3)~\emph{$(\mathfrak g,K)$-globalisation for the groups $\U(J_\epsilon)$.} This is \cref{res:A.6.25}~(d), (e), to which the list (H2) in \cref{rem:P14.S4.R16.hyps} assigns it. The formalization proves it (\LeanRef{GlobalTheory.\allowbreak{}gkGlobalisation\_\allowbreak{}holds}).
+
+(4)~\emph{The $\ell$-adic parameter above $\ell$ of an algebraic Hecke character.} This is \cref{res:P14.S2.R05b}~(g), proved there from \cref{res:A.4.8}~(c) and the law (one) of admissible local maps (\cref{res:P10.S1.R02}~(f)).
+
+(5)~\emph{The count of Hodge--Tate multisets} (stated in \cref{rem:P14.S4.R16.hyps} among the geometric compatibility inputs). If $r$ is de Rham at $w$, the $\tau$-component of the de Rham module of $r$ at $w$ has dimension $a$, and the jumps of its Hodge filtration, counted with multiplicity, are $a$ in number (formalized as \LeanRef{GlobalTheory.\allowbreak{}HtCardProof.\allowbreak{}htCard}).
+
+(6)~\emph{Finite length.} Let $\mathsf k$ be a non-archimedean local field, $d_1,\dots,d_r\ge1$ integers and $P$ the block upper triangular parabolic subgroup of $\GL_{d_1+\dots+d_r}(\mathsf k)$ with Levi factor $\GL_{d_1}(\mathsf k)\times\dots\times\GL_{d_r}(\mathsf k)$. The Jacquet functor of $P$ and the parabolic induction from $P$ take smooth representations of finite length to representations of finite length. This is \cref{res:A.7.1}~(b). Among the statements assembled into the record it is used only in the formalization's proof of the description of tempered representations (\cref{res:A.7.1}~(l)), which Step~4 cites directly. The formalization proves it (\LeanRef{PositivityTheory.\allowbreak{}Tls2.\allowbreak{}BZGL.\allowbreak{}standardFunctorsFiniteLength\_\allowbreak{}top}).
+
+(7)~\emph{Irreducibility of products with unlinked cuspidal supports.} This is \cref{res:P14.S2.R05b}~(b), a case of \cref{res:A.7.1}~(g).
+
+(8)~\emph{Unramified orthogonality.} This is \cref{res:A.11.1}~(d).
+
+The assignment of the other statements of (H1), (H2) to entries of Appendix A is that of \cref{rem:P14.S4.R16.hyps} and, field by field, of the tables of \cref{res:B.3}, which give each statement as the formalization states it together with the entry of Appendix A that states it in the form used.
+\end{remark}
+
+% ------------------------------------------------------------------ P14.S8.R03a
+\begin{theorem}[Main theorem: the five statements]\label{res:P14.S8.R03a}\Origin{F}
+Let $\zeta$ be the Riemann zeta function and, for an integer $N\ge1$ and a Dirichlet character $\chi$ modulo $N$, let $L(s,\chi)$ be its $L$-function, continued to $\C$ if $\chi$ is not principal and to $\C\setminus\{1\}$ if it is \textup{(}\cref{res:P1.S1.R02}~(3)\textup{)}. The following five statements hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textup{(}Riemann hypothesis\textup{)} If $s\in\C\setminus\{1\}$ satisfies $\zeta(s)=0$ and $s$ is none of $-2,-4,-6,\dots$, then $\re s=\frac12$.
+\item The statement \textup{(i)}.
+\item For every $N\ge1$, every Dirichlet character $\chi$ modulo $N$ and every $s\in\C$ with $\re s>\frac12$ such that $\chi$ is not the principal character modulo $N$ or $s\ne1$: $L(s,\chi)\ne0$.
+\item For every $N\ge1$, every Dirichlet character $\chi$ modulo $N$ and every $s\in\C$ with $0<\re s<1$: if $L(s,\chi)=0$ then $\re s=\frac12$.
+\item For every $N\ge1$ and every primitive Dirichlet character $\chi$ modulo $N$, the conclusion of \textup{(iv)} holds.
+\end{enumerate}
+\end{theorem}
+{\raggedright\Lean{riemannHypothesis, RiemannZetaZerosOnLine, riemannZeta\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}re, LFunction\_\allowbreak{}ne\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}half\_\allowbreak{}lt\_\allowbreak{}re, LFunction\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}re, LFunction\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}re\_\allowbreak{}of\_\allowbreak{}isPrimitive, DirichletLNonvanishingRightOfHalf, DirichletLZerosOnLine, PrimitiveDirichletLZerosOnLine, allChi, rhOfAll, claimAll, critAll; Mathlib: RiemannHypothesis}\par}
+
+\begin{proof}
+In the notation of \cref{res:P1.S1.R02}~(4), (i) is $\mathrm{RH}$, (iii) is $\mathrm{HP}$, (iv) is $\mathrm{GRH}$ and (v) is $\mathrm{GRH}_{\mathrm{prim}}$. Statement (iii) holds by \cref{res:P14.S8.R03}. Statement (i) follows from (iii) by the last assertion of \cref{res:P1.S1.R05} ($\mathrm{HP}$ implies $\mathrm{RH}$), and (ii) is (i). Statements (iv) and (v) follow from (iii) by \cref{res:P1.S1.R06}~(c) ($\mathrm{HP}$ implies $\mathrm{GRH}$ and $\mathrm{GRH}_{\mathrm{prim}}$).
+\end{proof}
+
+\begin{remark}[The formal statements]\label{rem:P14.S8.R03a.formal}
+The formalization states the five assertions as the five theorems of its main file: (i) is the Riemann hypothesis of its reference library and (ii) is the same statement with the definition written out; the two are proved by the same term. In (iii) to (v) the modulus $N$ is required to be non-zero, and ``$\chi\ne1$'' in (iii) means that $\chi$ is not the principal character modulo $N$. The library gives $\zeta(1)$, and $L(1,\chi)$ for principal $\chi$, conventional finite values; all five statements exclude these points ((i) by $s\ne1$, (iii) by its condition on $(\chi,s)$, (iv) and (v) by $\re s<1$), and elsewhere the library's functions agree with ours (\cref{res:P1.S1.R02}, last paragraph). The formal proofs follow the proof above: (iii) is \cref{res:P14.S8.R03}; (i), (ii) use the formal version of \cref{res:P1.S1.R05}; (iv) those of \cref{res:P1.S1.R04}~(c) and \cref{res:P1.S1.R06}~(b); (v) uses the functional equation of the completed $L$-function of $\chi$ directly, the case $\chi^*=\chi$ of \cref{res:P1.S1.R06}~(c). No parameter of the proof occurs in the five statements.
+\end{remark}

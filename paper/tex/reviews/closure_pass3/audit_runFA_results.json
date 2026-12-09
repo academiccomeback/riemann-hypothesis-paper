@@ -1,0 +1,656 @@
+[
+ {
+  "label": "audit:FA6_01",
+  "results_audited": 46,
+  "exact": 31,
+  "deviations": 7,
+  "wrong": 8,
+  "not_checked": 0,
+  "statements_corrected": 15,
+  "needs_proof_repair": [
+   {
+    "file_key": "P6_S2",
+    "issue": "Added the homogeneity clause sgStar (c * L) (c * z) = c * sgStar L z (c != 0) and addition formula from GlobalTheory.OddTheta.sgStar_laws; the printed proof leaves homogeneity unproved and defers the addition formula to res:P6.S2.R06b.L4(ii) (Ledger remark res:P6.S2.R06b.L1.ledger added).",
+    "unit": "res:P6.S2.R06b.L1"
+   },
+   {
+    "file_key": "P6_S2",
+    "issue": "Added entireness of U^{T_{c,delta}}_{tau''} B^chi_{N,N',L,L'} in part (iii) from Formalism.L2.Ker.TransAlg / GlobalTheory.ThLoc.Alg.algTAll; entireness remains open alongside the algebraicity steps in res:P6.S2.R08.ledger (Ledger remark res:P6.S2.R08.iii.ledger added).",
+    "unit": "res:P6.S2.R08"
+   },
+   {
+    "file_key": "P6_S4_a",
+    "issue": "Corrected (Gap) in the statement to 1 <= l < m (CuspAlongSmoothLifts.Sizes); step (C2) of the proof cites out-of-scope res:P6.S4.R02.L7, whose printed (Gap) must likewise be read with 1 <= l < m (Ledger remark rem:P6.S4.R02.L5.ledger added).",
+    "unit": "res:P6.S4.R02.L5"
+   }
+  ],
+  "summary": "Fault kinds across 15 corrected statements (7 DEVIATION, 8 WRONG): (1) Lean totality and regularity omissions (missing tau not-in Lambda where th0 divides by zero; missing entireness before Taylor expansion at 0); (2) 0-based vs 1-based range errors (block 0 included in chi_L; 1<=l+1<m instead of 1<=l<m in (Gap)); (3) dropped clauses or hypotheses (sgStar_laws addition/homogeneity, admJ, SigOK, Cartan/majorant compatibility, HeckeLPartialContinuation, HoweUnram, over-scoped twist w); (4) undefined or mis-typed objects (U_{J_0}(E), U(A)_Z, (lambda_0,...,lambda_{r-1})); (5) letter collisions (c,f,F,r,t)."
+ },
+ {
+  "label": "audit:FA6_02",
+  "results_audited": 42,
+  "exact": 29,
+  "deviations": 7,
+  "wrong": 6,
+  "not_checked": 0,
+  "statements_corrected": 13,
+  "needs_proof_repair": [
+   {
+    "file_key": "P6_S6_a",
+    "issue": "Parts (i) and (ii) of the printed proof write \\mu_{N-1}, leaving the N = 0 case (\\U(0) = \\{1\\}, \\nabla_0(\\mu) = \\C with determinant shift 0) to be noted separately.",
+    "unit": "res:P6.S6.R05.L1"
+   },
+   {
+    "file_key": "P6_S6_b",
+    "issue": "The printed proof writes unextended \\langle\\xi,\\mathrm{col}(\\mathfrak i)\\rangle on G_\\A(V^{\\rm top}_0) instead of \\langle\\xi,\\mathrm{ext}^+\\mathrm{col}(\\mathfrak i)\\rangle, has the typo \\kappa_p=\\mathrm{pt}^{\\rm top}_n(g) for \\mathrm{pt}^{\\rm top}_p(g), and leaves the swapped pair argument \\omega_p(\\mathrm{pt}_{i+1}(g),\\mathrm{pt}_i(g)) along column m implicit.",
+    "unit": "res:P6.S6.R11"
+   }
+  ],
+  "summary": "Dropped hypotheses (NodeGap D in P6.S5.R04 and P6.S5.R05.L1; unitarity of \\chi in P6.S5.R03.L4; R \\subseteq \\mathcal P_{r,N} in P6.S5.R03.L5; N = 0 in P6.S6.R05.L1); ill-typed or undefined expressions (unswapped \\omega(\\mathrm{pt}_i,\\mathrm{pt}_{i+1}) on (-V_{i+1,m},V_{i,m}) in P6.S6.R09 and P6.S6.R11; unextended \\langle\\xi,\\mathrm{col}(\\mathfrak i)\\rangle on G_\\A(V^{\\rm top}_0) in P6.S6.R11; missing (\\mathfrak c,\\mathfrak w) in P6.S5.R04.L3; undefined \\varpi^{\\rm pol}\\otimes\\varpi in P6.S6.R10a); mislisted ThetaLocalInputs fields in P6.S6.R10b.Inputs; reused letters (s, y in P6.S5.R03.L5; t, q in P6.S5.R08); omitted quantifiers (P6.S5.R11.L3, P6.S6.R10b)."
+ },
+ {
+  "label": "audit:FA6_03",
+  "results_audited": 49,
+  "exact": 41,
+  "deviations": 4,
+  "wrong": 4,
+  "not_checked": 0,
+  "statements_corrected": 8,
+  "needs_proof_repair": [],
+  "summary": "Faults found across 8 corrected statements (4 WRONG, 4 DEVIATION): (1) vacuous support at a split idempotent instead of its underlying place, dropped hermitian-space structure, and 0- vs 1-based index collisions (R13); (2) single-place transposed polynomial rings Pol(a,b) instead of multi-place Pol_Phi(b,a) (R26.L1, R27, R32.L1); (3) letters reused with two meanings inside one statement (z in R26.L1, P in R32.L1) and off-by-one BiOp indexing (R32.L1); (4) preamble hypotheses bleeding into independent subclauses (R16, R21.L2, R28.L5) and inaccurate Lean proof/hypothesis attribution (R32.rem)."
+ },
+ {
+  "label": "audit:FA6_04",
+  "results_audited": 50,
+  "exact": 36,
+  "deviations": 4,
+  "wrong": 10,
+  "not_checked": 0,
+  "statements_corrected": 14,
+  "needs_proof_repair": [
+   {
+    "file_key": "P6_S6_e",
+    "issue": "Proof sketch (and Step (1) of the proof of res:P6.S6.R42) still writes 'identity Gram matrix' for X_m = X' perp L_z instead of the corrected first-matrix condition (i_1)_{l,l'} = delta_{l,l'}.",
+    "unit": "res:P6.S6.R42.L9"
+   },
+   {
+    "file_key": "P6_S6_e",
+    "issue": "Step (1) of the proof still has to cite the separate hypothesis that for j < m the definite kernel operator kappa*omega_j is a Weil datum with splitting characters unramified at P_T(v) (UnrK), alongside restriction of UnrOn to P_T(v).",
+    "unit": "res:P6.S6.R42.L12"
+   },
+   {
+    "file_key": "P6_S6_f",
+    "issue": "Proof still has to note that Off(s) is a subgroup of G_s(A) containing the open subgroup A_s, hence is open and Borel measurable.",
+    "unit": "res:P6.S6.R42a.L2"
+   },
+   {
+    "file_key": "P6_S6_g",
+    "issue": "Part (3) of the proof cites the level conditions for K_2 subseteq K_f instead of citing the definition of K_2 in res:P6.S6.R43a(C7) directly.",
+    "unit": "res:P6.S6.R43f.L1"
+   },
+   {
+    "file_key": "P6_S6_g",
+    "issue": "Without hypothesis (b) of res:P6.S6.R43e, Step 1 of the proof still has to verify int_{F_u} |Ph_T| dmu_A < infty directly from (W4), compactness of S^rat(u)\\S(u)(A), and compactness of x_u*cl(K_2), rather than via res:P6.S6.R43f.L4(e).",
+    "unit": "res:P6.S6.R43g"
+   },
+   {
+    "file_key": "P6_S6_g",
+    "issue": "Steps 2 and 4 of the proof still write v_0 in place of the chosen embedding sigma_{v_0}: L -> C of the base place v_0.",
+    "unit": "res:P6.S6.R44"
+   }
+  ],
+  "summary": "Found 10 WRONG and 4 DEVIATION statements among 50 audited results (36 EXACT). Faults included: misstated orthogonal-decomposition hypothesis/conclusion (identity Gram matrix instead of first-matrix Kronecker delta); omitted or over-strong hypotheses (missing stage tie for c, Hausdorff T2Space, classical inputs A.6.1-A.6.3, or unnecessary level/L1/decay hypotheses); omitted definite-kernel unramifiedness UnrK at T-places and measurability of Off(s); conflicting or omitted Hilbert inner-product linearity conventions; untyped natural-number indices risking division by zero; circular/unspecified scalars and bi-operators; and symbols (h, v_0, P_u) reused with two meanings inside one statement."
+ },
+ {
+  "label": "audit:FA6_05",
+  "results_audited": 39,
+  "exact": 22,
+  "deviations": 7,
+  "wrong": 10,
+  "not_checked": 0,
+  "statements_corrected": 17,
+  "needs_proof_repair": [
+   {
+    "file_key": "P6_S7_a",
+    "issue": "Steps 2 and 4 invoke out-of-scope res:P6.S7.R03.L1 (GlobalTheory.NormExact.exists_isExact) to feed into the corrected res:P6.S7.R02; R03.L1 still has to state the supplemented exactness clauses of R02 (standard character of sign -1, admissible archimedean family, finite parts, scale relation r_X conj(r_X) N(ccK) = 1, reading of F_P, and period formula).",
+    "unit": "res:P6.S7.R03"
+   },
+   {
+    "file_key": "P6_S7_b",
+    "issue": "Added part (a) stating the first two Lean roots given_opposite_gridPaths_and_determined_by_edges and gridPath_cut_at_square_swap_route (determination of grid paths by their edge lists, edge lists of given/opposite paths including m = 0, and cutting/swapping any grid path through the small route of (i,j)); the printed proof proves part (b) directly and only cites part (a).",
+    "unit": "res:P6.S7.R13.L1"
+   }
+  ],
+  "summary": "Faults found: (1) omitted Pair (oddE0, HeckeU, WeilO, vacuum normalisation) and IsExact (IsScale, Reads, IsInfFam, standard character, period) hypotheses, falsifying norm and bottom-kernel formulas (R02, R03, R05.L1, R05.L2, R05.L2.rem, R05); (2) restricting SumOK to its finiteness clauses Fin, omitting HasVec (R18.L11, R18, R19); (3) Lean 0⁻¹=0 totality in (z_t c_tot(t))⁻¹ without c_tot(t)≠0 (R13); (4) neighbouring or incomplete root statements (R13.L1, R18, R22.use); (5) dropped/misplaced quantifiers, ranges, or over-specialised hypotheses (R05.L2, R06, R13.L2, R14.L4, R18.L2, R21.L5)."
+ },
+ {
+  "label": "audit:FA6_06",
+  "results_audited": 49,
+  "exact": 38,
+  "deviations": 8,
+  "wrong": 3,
+  "not_checked": 0,
+  "statements_corrected": 11,
+  "needs_proof_repair": [
+   {
+    "file_key": "P6_S8_c",
+    "issue": "Proof covers only the first seven clauses of IsCuspidalOp and does not deduce the four added spectral clauses (finiteness of cuspidal multiplicities, trace-class property of irreducible summands, and absolute convergence of the cuspidal spectral trace sum) from the assumed trace-class property of R(phi)|_{L^2_cusp} alone (cf. cuspDiscreteDecomposition_of_traceClass and hasSum_cuspidalMultiplicity_trace).",
+    "unit": "res:P6.S8.R05.L2"
+   }
+  ],
+  "summary": "Found 3 WRONG and 8 DEVIATION statements across 49 audited results: (1) Lean totality conventions carried silently (x/0=0 in the Weyl denominator of Theta_rho on R^n; MvPolynomial.totalDegree 0=0 in shape spaces); (2) ill-defined or out-of-order expressions (torus embedding iota_phi evaluated outside T_P(k); bespoke notation SO(P;phi) used before its definition; P_N cited without N>=1); (3) four spectral clauses of IsCuspidalOp omitted; (4) extra test-data hypotheses added in R05.L1/L3, pseudo-coefficient reference shifted from R04 to R02, and Green's parametrisation restricted to fixed rank r; (5) reserved prime letter q reused in U(p,q)."
+ },
+ {
+  "label": "audit:FA6_07",
+  "results_audited": 52,
+  "exact": 44,
+  "deviations": 8,
+  "wrong": 0,
+  "not_checked": 0,
+  "statements_corrected": 8,
+  "needs_proof_repair": [],
+  "summary": "Eight deviations and zero wrong statements among 52 audited results, of two kinds: (a) Lean totality conventions carried into statements—\\log^+ used before definition at possibly zero norm in P6.S9.R02.rem (relying on Real.log 0 = 0) and x_1 > 1 omitted in P6.S9.R06a.L1(a) for \\log x and x^{\\vartheta_1}; (d) letter collisions—\\U(p,q) with host prime q (P6.S9.R06.L2), flag index i with imaginary unit i plus implicit complex domain of c_l (P6.S9.R06.L9), character frame f with degree f=2n (P6.S9.R07), and vector x with scale x (P6.S10.R09, R14, R14.L1)."
+ },
+ {
+  "label": "audit:FC7_01",
+  "results_audited": 44,
+  "exact": 31,
+  "deviations": 10,
+  "wrong": 3,
+  "not_checked": 0,
+  "statements_corrected": 13,
+  "needs_proof_repair": [
+   {
+    "file_key": "P7_S5_f",
+    "issue": "Proof of item (3) cites lattice attachment without noting that attachment to (c', delta') also supplies g is good (g.Ok) for attachment to (c, delta), with phi_0(c) in Delta and Lambda_g.",
+    "unit": "res:P7.S5.R20.L1"
+   },
+   {
+    "file_key": "P7_S7_d",
+    "issue": "Proof of (a) writes v(t_i) >= 1/2 = v(w) (assuming w^2 = p); for general 0 != p in w O, v(w) = 1/ord_w(p) > 0 replaces 1/2.",
+    "unit": "res:P7.S7.R21.L23"
+   },
+   {
+    "file_key": "P7_S7_e",
+    "issue": "Proof of (c) and (f) cites L1(a), which assumes h, n >= 1; the trivial h*n = 0 cases and s >= h in (d) remain to be stated inline.",
+    "unit": "res:P7.S7.R40.L20"
+   },
+   {
+    "file_key": "P7_S7_e",
+    "issue": "Steps 1 and 3 cite L1(a), which assumes h, n >= 1; the trivial n = 0 case (Delta_O(()) = nabla_O(()) = O) remains to be stated inline.",
+    "unit": "res:P7.S7.R40.L23"
+   }
+  ],
+  "summary": "Found four kinds of fault across 13 of 44 audited items: (1) Lean totality conventions carried into empty or zero edge cases (Nat.log at n<=1 in R40.L22, sSup of the empty set at n=1 in R40.L32); (2) undefined lattice attachment dropping g.Ok and phi_0 in R20.L1; (3) restricted domains, over-strong preamble hypotheses, or unbound parameters relative to the first Lean root (R09.L5, R09.L6, R21.L23, R21.L24, R40.L20, R40.L23); and (4) the letter v reused for variable indices and valuation inside R09.L7, L10, L11, L12."
+ },
+ {
+  "label": "audit:FC7_02",
+  "results_audited": 16,
+  "exact": 9,
+  "deviations": 6,
+  "wrong": 1,
+  "not_checked": 0,
+  "statements_corrected": 7,
+  "needs_proof_repair": [],
+  "summary": "Found six deviations and one wrong statement across the 16 results: (1) L12 restricted frame systems to 1 <= rho < k, leaving L13 undefined for k <= rho, while L13 also carried unused local-datum and prime/setting hypotheses absent in frames_of; (2) letter reuse and shadowing/unbound scoping inside statements (c in L20; M_s, lambda, g in L9); (3) variable-ring conflation between y_s and y in L10(i); (4) thresholds C_Lambda, C_F > 0 instead of >= 1 needed by L17 in L20 and L21; (5) inaccurate symbol cross-references to L17 in L19."
+ },
+ {
+  "label": "audit:FC13_01",
+  "results_audited": 30,
+  "exact": 16,
+  "deviations": 6,
+  "wrong": 8,
+  "not_checked": 0,
+  "statements_corrected": 14,
+  "needs_proof_repair": [
+   {
+    "file_key": "P13_S2_a",
+    "issue": "Printed proof invokes res:P6.S2.R04 (iv) (stated for 1 <= a <= b); the case a = 0 needs a direct check.",
+    "unit": "res:P13.S2.R10.L4"
+   },
+   {
+    "file_key": "P13_S2_a",
+    "issue": "Printed proof invokes res:P6.S2.R04 (v) and res:P6.S2.R08.L1 (stated for 1 <= a <= b); the cases a = 0, b = 0, and a > b remain to be covered.",
+    "unit": "res:P13.S2.R10.L5"
+   },
+   {
+    "file_key": "P13_S2_b",
+    "issue": "Deduction of the added bundle-level consequence (and bundle inputs (K4), (K5)) is given in res:P13.S2.R03.rem rather than inside the proof environment.",
+    "unit": "res:P13.S2.R03"
+   },
+   {
+    "file_key": "P13_S4_a",
+    "issue": "Printed proof treats 1 <= j < m; the added tautological j = m implication of Conclusion1OfComb4 needs one sentence by modus ponens.",
+    "unit": "res:P13.S4.R15"
+   },
+   {
+    "file_key": "P13_S4_c",
+    "issue": "Proof of (ii) writes X^+_j instead of general X and stops at the four-part inputs without citing res:P13.S4.R02.L6 (ii) for the added index-bound conjunct.",
+    "unit": "res:P13.S4.R02.L5"
+   }
+  ],
+  "summary": "Found six deviations and eight wrong statements across 30 units: (a) undeclared Lean totality conventions log 0 = 0 and mls(0) = 0 in P13_S4_b and P13_S4_c (R23.L1, R23.L2, R23.L8, R23.L11, R23, R02.L6, R02.L5, R02) leaving clauses ill-defined at zero counts or vanishing generators; (b) dropped integrality or codomain hypotheses (R23.L1), inverted quantifier order (R02.L5), and restricted parameter ranges (R10.L4, R10.L5, R15, R23.L2, R02.L5, R02); (c) omitted conjuncts or intermediate bounds and inner vs. bundle root (R12.L6, R03, R15.L19, R02.L5); and (d) letter reuse (a,b) colliding with scale b (R02)."
+ },
+ {
+  "results_audited": 20,
+  "exact": 15,
+  "deviations": 3,
+  "wrong": 2,
+  "not_checked": 0,
+  "statements_corrected": 5,
+  "needs_proof_repair": [
+   {
+    "file_key": "P5_S3",
+    "unit": "P5.S3.R05.L2",
+    "issue": "Part (i) now holds for every splitting, as in exists_locReps; the hypothesis h(w0,w0)=alpha in O_F minus {0} was moved to (ii). The proof of (i) still uses alpha and v_p(alpha). It must add two cases: if no p-localised lattice in the local genus contains w0, the system is empty; otherwise alpha lies in O_{F,(p)} minus {0}. A Ledger remark (rem:P5.S3.R05.L2.ledger) records this."
+   }
+  ],
+  "summary": "Wrong: R01 gave mass, called positive, whenever finite class representatives exist, but non-definite stabilisers are infinite (Lean gives 0); its M=0,1 note misdescribed the conventions. R05.D1 took alpha_p(h,L,0) as a limit that need not exist (Lean limUnder gives junk); lambda(h,L) divided by zero for L=Lambda_(p) and reused p. Deviations: R01.L1 weakened L_(p)=L_(P) to an intersection; R05.L2 put the alpha hypothesis on (i) too; R14.L1 omitted that the normalised measure is lattice-independent, and isometry transport. R15–R17 state the host-field Lean results for any unramified CM E.",
+  "label": "audit:FA5_02"
+ },
+ {
+  "results_audited": 43,
+  "exact": 37,
+  "deviations": 3,
+  "wrong": 3,
+  "not_checked": 0,
+  "statements_corrected": 6,
+  "needs_proof_repair": [
+   {
+    "file_key": "P9_S2_e",
+    "unit": "res:P9.S2.R21.L2",
+    "issue": "Statement (iii) corrected from boundary J'=(1) to the J' not contained in p_{y_add} given by the resolution theorem (P9.S1.R14(ii), Lean ResExistsStatement). Step 3 of the proof still builds the datum with (1); it must take J' from R14(ii) and run the Zariski-density argument over the lifts of X_add(C)^cone minus V(J') (dense since J' is not contained in p_{y_add}). A Ledger remark rem:P9.S2.R21.L2.ledger was added after the proof."
+   }
+  ],
+  "summary": "Wrong: R16.L1(ii) put the intersection system after the existential delta, a uniformity Lean does not prove, and used e for both the section and the exponential (now exp). R21.L2(iii) claimed a resolution with boundary (1) where Lean has some J' (Ledger added). R19 carried a false parenthesis implying conjugation-invariance follows from semipositivity. Deviations: R15 had its intersection-system quantifier misplaced. R23 used iota for both index sets and maps (now gamma). R26.L1 used T for both the index set and the indeterminates. The other 37 match Lean; several are correctly proved strengthenings.",
+  "label": "audit:FA9_02"
+ },
+ {
+  "results_audited": 59,
+  "exact": 42,
+  "deviations": 5,
+  "wrong": 4,
+  "not_checked": 8,
+  "statements_corrected": 8,
+  "needs_proof_repair": [
+   {
+    "file_key": "P9_S4_b",
+    "unit": "res:P9.S4.R09.L4",
+    "issue": "Quantifier corrected from 'for sufficiently large j' to 'for every j_0 there exist j >= j_0' (Lean: forall j0 exists j >= j0). The printed proof never mentions j_0 and must apply the Fourier-system theorem with max(j_0,j_1,j_2,1). A Ledger remark was added after the proof."
+   }
+  ],
+  "summary": "Faults found: hypotheses of the Lean root dropped (G and G' semi-abelian in S4.R06.L2 and L3; conjugation compatibility and spanning of L's frame in S3.R10.L2; Dedekind arithmetic base in S4.R11.L4 (iii)); one letter with two meanings (N in R11.L4); wrong quantifier order (S4.R09.L4: 'all large j' for 'arbitrarily large j'); totality convention in S3.R10 (division by d with d>0 unstated); undefined object A_W (S4.R04); a neighbouring statement instead of the first root (S4.R12.L9, Lean line reordered); unneeded hypotheses in S3.R07.L3(b). Eight results were NOT CHECKED because their deep structures were not unfolded.",
+  "label": "audit:FA9_03"
+ },
+ {
+  "results_audited": 50,
+  "exact": 47,
+  "deviations": 3,
+  "wrong": 0,
+  "not_checked": 0,
+  "statements_corrected": 3,
+  "needs_proof_repair": [
+   {
+    "file_key": "P4_S7_a",
+    "unit": "P4.S7.R08.L4",
+    "issue": "Part (a) now states the UnipEx clauses of the first root (unipEx_of): closed, unimodular N(H) and N(H'); compact representatives; a measure-1 fundamental domain; action on v_- and w_-; continuous homomorphic Levi maps m_H and m_H'; an idele with |t|>1. The proof covers none of these beyond a passing cocompactness remark, and does not treat the skew-hermitian W case. Ledger remark rem:P4.S7.R08.L4.ledger added after the proof."
+   }
+  ],
+  "summary": "47 of 50 match Lean, some as correctly proved stronger forms. All three deviations are in P4_S7_a and were corrected. R08.L2(a): the printed hypothesis 'I contains u(A^m)' was stronger than Lean's 'each line lies in I', and fails for the unions I_A, I_B used in (b). R08.L3(b): quantifier order; Lean's C0 and C1 do not depend on the Weil representation. R08.L4(a): most clauses of the first root UnipEx were missing; added, with a Ledger remark. P4_S7_a recompiles with 0 undefined control sequences. Report: paper/tex/reviews/audit_FA4_02.md.",
+  "label": "audit:FA4_02"
+ },
+ {
+  "results_audited": 50,
+  "exact": 44,
+  "deviations": 5,
+  "wrong": 1,
+  "not_checked": 0,
+  "statements_corrected": 6,
+  "needs_proof_repair": [],
+  "summary": "The faults were mostly notation and quantifier problems, not wrong mathematics. P5.S2.R14 carried Lean's log 0 = 0 into its bound, leaving 0·log 0 undefined at N=0; the convention is now stated. P5.S2.R03 and R04 used α (and in R03 also δ and ε) with two meanings; dummy indices were renamed. P5.S2.R09 had an ambiguous \"for all ρ∈𝒯\" scope and N reused as N_s; both were fixed. P5.S1.R09 used the undefined notation σ(𝔟)^{-1}L, now defined. P5.S1.R12's rigidity clause was vague and now matches Lean's RigiditySt. Several EXACT results are correctly proved stronger forms (unused admG1 dropped, every s instead of one chosen s).",
+  "label": "audit:FA5_01"
+ },
+ {
+  "results_audited": 54,
+  "exact": 48,
+  "deviations": 3,
+  "wrong": 3,
+  "not_checked": 0,
+  "statements_corrected": 6,
+  "needs_proof_repair": [
+   {
+    "file_key": "P9_S2_b",
+    "unit": "res:P9.S2.R07.L2",
+    "issue": "The false parenthetical 'forcing D>=1' was removed, so D=0 is now allowed, as in Lean TopPullFS. The proof cites R06.L2(i), which is stated only for Z-linearly independent x and D>=1, and R07.L2 assumes neither. The proof must supply basepoint-freeness, surjectivity, generic fibre degree and r=deg(X_Q) in that generality, including D=0. A Ledger remark (rem:P9.S2.R07.L2.ledger) was added after the proof."
+   }
+  ],
+  "summary": "Faults found: R04 (S1) left the Bochner, finsum and fderiv totality cases undefined; I made them explicit. R14 claimed the SNC monomial form in the atlas charts themselves and dropped Lean's global components and multiplicities (WRONG). R08 called log||s|| a smooth invariant function, and its slot-additivity sentence was ambiguous. S2 R03.L1 used B_0, which was undefined (fixed by extending R02's definition of B_n to n in N). S2 R06.L2 relied on the ratio-field meaning of Q(x), defined only inside a proof. S2 R07.L2 asserted the false claim 'forcing D>=1' (Ledger added). Everything else matches Lean, several results as correctly proved stronger forms.",
+  "label": "audit:FA9_01"
+ },
+ {
+  "results_audited": 35,
+  "exact": 21,
+  "deviations": 11,
+  "wrong": 3,
+  "not_checked": 0,
+  "statements_corrected": 14,
+  "needs_proof_repair": [
+   {
+    "file_key": "P9_S6_c",
+    "unit": "res:P9.S6.R11.L3",
+    "issue": "An extra hypothesis was removed: that the bundles x_1(r) represent the Hodge metric on the root lines; Lean (root_model_flag_height, Flag.RootLines) has no such hypothesis. The printed Archimedean step still invokes that representation property, and it compares the h-metrised bundle B with Hodge Gram determinants. It must instead bound the log ratio between ||.||_{x_1(r)} and the quotient of consecutive h-Gram determinants along the flag; both are continuous and positive on the compact set X_M(C) (flag_line_degree_formula, hermitian_line_metric_bound). A Ledger remark has been added after the proof."
+   }
+  ],
+  "summary": "Faults found: dropped Lean hypotheses (1<=p+q in R11.L1; HasTheta in R09.L3; the value of kappa, 4 or zeta_p-1, in R11.L5a). Extra hypotheses not in Lean (fibre non-vanishing in R09.L2; Hodge-metric representation in R11.L3; domain and injectivity in R09.L7; \"integral ring\" in R08.L4; cut index j=p in R11.L6). Unintroduced or ambiguous objects (M,g in R08.L1; the leaked P.t_{K,z} in R11.L1; flatness relations in R11.L10; FamilyUnif clauses in R11.L9). Letter clashes (f_j vs f_i in R06.L1; a second Y in R09.L9). A wrong cone count in R09.Rem. All Lean names exist. Both files rebuild with 0 undefined control sequences.",
+  "label": "audit:FA9_04a"
+ },
+ {
+  "results_audited": 14,
+  "exact": 11,
+  "deviations": 3,
+  "wrong": 0,
+  "not_checked": 0,
+  "statements_corrected": 3,
+  "needs_proof_repair": [
+   {
+    "file_key": "P10_S8_c",
+    "unit": "P10.S8.R17.L2",
+    "issue": "The statement now says P is a strong cuspidal lift of pi, as the Lean root's IsLift says. The proof must record that each prime-degree step of M_0/E and M/M_0 is the strong base change of A.12.1(a), and that strong cuspidal lifts compose along the tower. The archive does this in exists_cuspidal_charLift_of_solvable_cmExtension. A Ledger remark is added."
+   },
+   {
+    "file_key": "P10_S8_c",
+    "unit": "P10.S8.R19.L4",
+    "issue": "The hypothesis now asks only for almost-everywhere Satake matching (Lean WeakBC). Step 1 of the proof uses local matching at split steps and Galois invariance at inert steps, and these must now be derived. The archive does this in InertialTypesAlt.stableOf, via Sph.weakStable and splitStrong_holds. A Ledger remark is added."
+   }
+  ],
+  "summary": "No result was false. 11 of 14 match Lean; R16.L2 and R19 are stronger forms that are proved. Three deviations, all in P10_S8_c, now corrected. R17.L2 said 'lifting pi' where Lean gives IsLift (strong cuspidal lift, whose inf clause R17 uses), and used g' with two meanings. R19.L3(b) and R19.L4 said 'weak base change', which the paper uses (A.12.1(b)) to include infinitesimal-character and local-component matching; Lean's WeakBC requires only almost-everywhere Satake matching, so the printed hypothesis was stronger than Lean's. Ledger remarks added to R17.L2 and R19.L4. Rebuild: 0 undefined control sequences.",
+  "label": "audit:FA10_04"
+ },
+ {
+  "results_audited": 30,
+  "exact": 23,
+  "deviations": 6,
+  "wrong": 1,
+  "not_checked": 0,
+  "statements_corrected": 7,
+  "needs_proof_repair": [
+   {
+    "file_key": "P9_S7_a",
+    "unit": "res:P9.S7.R06.L4",
+    "issue": "Statement completed with the root's flag-system clause (Re_cov admits square systems at every (tau,a) with b<p or p<=a; StTie/PB.FlagSys). The proof does not derive it; it is L5 (flag_cover_realisation_pullback) applied to (M,BM,FA,Cv,Re_cov) at cut p. Ledger remark rem:P9.S7.R06.L4.ledger added."
+   },
+   {
+    "file_key": "P9_S7_a",
+    "unit": "res:P9.S7.R06.L10",
+    "issue": "Part (i) now states the root's clauses used by the proof of L5: the map e: RW.X -> Q.SW.X of degree 1, injectivity of (q0,q1), lift compatibility, and the shear norm identity. The printed proof of (i) does not verify them. Ledger remark rem:P9.S7.R06.L10.ledger added."
+   }
+  ],
+  "summary": "One false formula: R06.L9 put det(Gamma_Omega) where det(Gamma_W) belongs for p<i+1<N; fixed, and the proof then holds. Clauses of the Lean root were left out in R06.L4 (square-system part of FlagSys) and R06.L10 (map e of degree 1, injectivity, lift compatibility); both completed, with Ledger remarks. R12a.L9 and L2 used B both as the cutoff and as the twist parameter, which left L3's citation uncovered; separated. R12a.L6 and L1 used an undefined, stronger 'conjugation-invariant regularisation' notion; replaced by Lean's ConjU form. All other results are exact or composites.",
+  "label": "audit:FA9_04b"
+ },
+ {
+  "results_audited": 15,
+  "exact": 2,
+  "deviations": 7,
+  "wrong": 5,
+  "not_checked": 1,
+  "statements_corrected": 12,
+  "needs_proof_repair": [
+   {
+    "file_key": "P9_S7_c",
+    "unit": "res:P9.S7.R13.L14",
+    "issue": "New clause (i) states the first Lean root (SegreFlagClosureCut: the hyperplane-cut identity on flag-closure points). The proof treats it only inside the induction step, with forms it chooses itself. It must prove (i) for the given vertical divisors (f_1,g_1), (f_2,g_2): apply L1, show the vertical contributions vanish, and identify the horizontal one (none when k=0)."
+   },
+   {
+    "file_key": "P9_S7_c",
+    "unit": "res:P9.S7.R13.L16",
+    "issue": "(i) now has Lean's generality (G need only have finite free p-torsion) and Lean's clauses (separation, bijection, pN=0). The proof must read A_G as the coordinate ring of G[p] and derive pN=0."
+   },
+   {
+    "file_key": "P9_S7_c",
+    "unit": "res:P9.S7.R13.L7",
+    "issue": "(ii) now takes A to be a direct factor j*A_0 of the abelian scheme's p-torsion Hopf order, as Lean's IsAbFactor does and as L8 uses it. The proof checks subquotient generation only for A_0 itself. It must transfer the property to j*A_0, through K' = j(K) + ker r; the Ledger writes out the argument."
+   }
+  ],
+  "summary": "Faults found: L14 stated a neighbouring result (Hsymm invariance) instead of its first root (cut identity), so the root was added as (i). L8, L20 and L21 dropped Lean hypotheses: w = zeta-1, e injective, orbit completeness, O a DVR. L6 used la_P(p) where the paper leaves it undefined (p in P), a totality convention. L16(i) and L18(iii) left out clauses of their roots. L7(ii) required the full torsion Hopf order where Lean has a direct factor. L2 and L17 used undefined terms (field-intersection family, N). L15 had a free sigma, L19 an unnamed basis. Inputs were miscited to A.9.7 and A.9.11. Ledgers were added for L14, L16 and L7.",
+  "label": "audit:FA9_04c"
+ },
+ {
+  "results_audited": 53,
+  "exact": 50,
+  "deviations": 3,
+  "wrong": 0,
+  "not_checked": 0,
+  "statements_corrected": 3,
+  "needs_proof_repair": [],
+  "summary": "53 results audited; 50 exact (some as proved stronger forms or specialised to the paper's objects), 3 deviations, all corrected. R06 and R07 used phi both for Euler's totient and for the Dirichlet characters; R06(b) (Lean sumBack) also sat under hypotheses it does not need, now lifted. R07.L5(b) required theta(y)=v(w) for every residue w, including w=0 where v is undefined; it now takes w nonzero. No wrong statements, no proofs need repair. P12_S1 and P12_S2_b compile with 0 undefined control sequences. Report: E:/Riemann Hypothesis/paper/tex/reviews/audit_FA12_01.md",
+  "label": "audit:FA12_01"
+ },
+ {
+  "results_audited": 13,
+  "exact": 8,
+  "deviations": 3,
+  "wrong": 2,
+  "not_checked": 0,
+  "statements_corrected": 5,
+  "needs_proof_repair": [
+   {
+    "file_key": "P12_S8_l",
+    "unit": "P12.S8.R08c.L4",
+    "issue": "Property G in (b) was corrected to Lean's BPrime_s: the cyclotomic twist of rho is CSD automorphic with window unlinkedness, and there is no weight (i,0,-i) or level-N clause. Rigidity and characteristic-0 point were also made precise. The proof of (b)(i) must say that R08 supplies exactly the corrected G. The parenthetical 'weight (1,0,-1), level dividing N' in the proof of R08c must be dropped. A Ledger remark follows the proof."
+   }
+  ],
+  "summary": "Two results were wrong. R02.L3 dropped a Lean totality convention: the sum over primes dividing ord is ill-defined at ord=0, where Lean uses primeFactors 0 = empty. In L4, property G (untwisted, with extra weight and level clauses) and 'rigid' did not match Lean's BPrime_s and Frame.Rigid, and 'framed point' was used for rings L1 does not cover. Three deviations: L3 used the letter i both for the twist and in Q(i). L2 and L3 imposed hypotheses that Lean needs only for one assertion. R08e covered only the bundle of R13, though Lean holds for every bundle. All five were corrected, both files compile, and a Ledger was added for L4.",
+  "label": "audit:FA12_05"
+ },
+ {
+  "results_audited": 54,
+  "exact": 48,
+  "deviations": 6,
+  "wrong": 0,
+  "not_checked": 0,
+  "statements_corrected": 7,
+  "needs_proof_repair": [
+   {
+    "file_key": "P10_S5_b",
+    "unit": "P10.S5.R08.L5",
+    "issue": "Scope Sc dropped to match TrFEt. The proof still cites R08.L1 (needs a = m = 1) for smoothness and separatedness of T.Z(Q). The general case should cite G3.powSm_holds as trFEt_of does. Ledger added."
+   },
+   {
+    "file_key": "P10_S5_d",
+    "unit": "P10.S5.R16.L2",
+    "issue": "Statement now says the dictionary holds for every adelic frame, as Dict does. The proof derives it for the constructed frame and must say it uses only the frame axioms (j, a_w, lattice coordinates). Ledger added."
+   }
+  ],
+  "summary": "54 results audited: 48 EXACT, 6 DEVIATION, 0 WRONG. Each deviation was a statement weaker than or different from Lean. R08.L2(c) was stated only for X_N, where Lean UnifG covers any uniformised family and every N >= 1. R08.L5 carried a needless scope hypothesis Sc. R08(i) said only \"finite support\", where Lean proves CxFin. R11.L4 asked for compact open K_f and fully conjugation-invariant f. R18.L4(d) fixed one m_0 and then rebound it, where Lean assumes the condition for every m. R16.L2 said only some frame satisfies the dictionary, where Lean says every frame does. One cosmetic letter fix in R08.L4. Ledger remarks added for R08.L5 and R16.L2.",
+  "label": "audit:FA10_02"
+ },
+ {
+  "results_audited": 37,
+  "exact": 23,
+  "deviations": 5,
+  "wrong": 7,
+  "not_checked": 2,
+  "statements_corrected": 12,
+  "needs_proof_repair": [
+   {
+    "file_key": "P15_S9",
+    "unit": "A.9.6",
+    "issue": "Statement (c)(iii) corrected to the first Lean root (no fibre-nefness; small-generation includes deg(A^D X_Q)>0). The printed proof cites literature stated for fibre-nef bundles; it still has to cover the two upper bounds of (c)(iii) without fibre-nefness, e.g. via P9.S2.R21 and P9.S2.R22. Ledger remark rem:A.9.6.ledger added."
+   },
+   {
+    "file_key": "P15_S12",
+    "unit": "A.12.6",
+    "issue": "The GL_t law was corrected from generalised Steinberg to the characters chi∘det (Laws.det), and Art_w and the epsilon family are now existential with rec_w (IsRec). The comparison paragraph in the proof still refers to 'the GL_t generalised Steinberg law' and must be rechecked. Ledger remark rem:A.12.6.ledger added."
+   }
+  ],
+  "summary": "Seven results were WRONG. Lean hypotheses had been dropped: the J/signature datum in A.9.9, and smooth geometrically integral in A.9.10. A.9.6 used an undefined 'small-generation' that omitted deg>0. A.9.1 had an existential read as universal. A.9.5 summed only over horizontal divisors, where Lean also counts vertical ones. A.12.6 gave a Steinberg law where Lean's is for chi∘det, and fixed Art_w and the epsilon family in advance. A.12.9 dropped the zero values at the conductor (chiI). Five were deviations: an extra hypothesis (A.9.4), an ill-typed psi (A.9.2), a stronger classical form (A.10.3), an over-general div(v) (A.9.14), and an ambiguous |.|_E (A.12.3).",
+  "label": "audit:FA15_02"
+ },
+ {
+  "results_audited": 49,
+  "exact": 38,
+  "deviations": 10,
+  "wrong": 1,
+  "not_checked": 0,
+  "statements_corrected": 11,
+  "needs_proof_repair": [],
+  "summary": "One WRONG: S3.R09(c) dropped Lean's condition that c is prime to pq (from LevAt N0*c). The deviations fall into four kinds. Dropped hypotheses: k algebraically closed in S4.R01(e); constant relative dimension in S4.R06(a)(iii). Statements weaker than Lean: an unneeded Siegel hypothesis in S3.R04.L4; regularity of theta' in S1.R04.L1(c)(i); Noetherian R in S3.R06.L3(a). Conjuncts left out: Pr.dual existence in S1.R03; ParOne clauses in S1.R04.L2. Implicit or unsupported details: dual-number base structure in S3.R06.L2/L3; ordered form in the IsL definition (S1.R02); N>=1 in S4.R13.L3.rem. Partly NOT CHECKED: S4.R01 (Gysin, QDual) and S4.R06 (Frame internals). No ledgers needed.",
+  "label": "audit:FA10_01"
+ },
+ {
+  "results_audited": 51,
+  "exact": 44,
+  "deviations": 5,
+  "wrong": 2,
+  "not_checked": 0,
+  "statements_corrected": 6,
+  "needs_proof_repair": [
+   {
+    "file_key": "P15_S2",
+    "unit": "res:A.2.7",
+    "issue": "Statement now includes the Lean clause 1-beta_1 >= c_S/(M^2 log M) (from PrimesRel). The proof only cites Gallagher, which does not contain it. It still has to derive it, e.g. from A.2.1(b) applied to the primitive character inducing chi_1. A Ledger remark (rem:A.2.7.ledger) has been added."
+   }
+  ],
+  "summary": "Of 51 results, 44 match Lean (EXACT), 5 are DEVIATION and 2 are WRONG. A.5.4: a seminorm bound depended on Phi_inf only (false), and g had two meanings. A.5.9(b): the non-singularity hypothesis was existential in w, beta, c (Lean requires all), and w(Phi1,Phi2;g) and dg_S were undefined. A.2.7 omitted a PrimesRel clause (added, with a Ledger remark). A.3.4 reused the letter l. A.5.3 had an undefined sigma_0. A.7.3 defined theta off its domain. A.2.2 states the primitive classical form, weaker than siegelLower; it was left unchanged because the Lean form is P2.S2.R02. Report: E:/Riemann Hypothesis/paper/tex/reviews/audit_FA15_01.md.",
+  "label": "audit:FA15_01"
+ },
+ {
+  "results_audited": 54,
+  "exact": 28,
+  "deviations": 3,
+  "wrong": 23,
+  "not_checked": 0,
+  "statements_corrected": 26,
+  "needs_proof_repair": [
+   {
+    "file_key": "P9_S8_f",
+    "unit": "res:P9.S8.R16.L2",
+    "issue": "Ledger: the proof of (a) still ends with 'when m p < k', a hypothesis that has now been removed from the statement. The repaired proof must say that the summation needs only: p odd, unramified in E, inert in K, M >= 1. It must also say that the lower end of the summed depth interval is a natural number A."
+   }
+  ],
+  "summary": "Faults found:\n- Dropped hypotheses: chain-core laws (R13.L2, R13.L3), the flat-section degree clause, three Gram-condition conjuncts (R04) and the HS inequality (R09a.L4).\n- The closed-family convention in S8_f was missing the largeness threshold and the class.\n- Wrong family class in S8_h and S9_c: the record class \\clsA was used instead of FamHyp.\n- \"Good deep cover\" was written where Lean quantifies only over good L_x-covers.\n- Undefined objects: Osc, G(s), u_wt, C_T, and the zero-lattice slope.\n- Letters with two meanings: w, delta, d.\n- Omitted conclusions in R22.L1 and unspecified parameters in R17a.\n- An extra hypothesis, m p < k, in R16.L2.",
+  "label": "audit:FA9_06"
+ },
+ {
+  "results_audited": 54,
+  "exact": 51,
+  "deviations": 2,
+  "wrong": 1,
+  "not_checked": 0,
+  "statements_corrected": 3,
+  "needs_proof_repair": [],
+  "summary": "One WRONG: P12.S3.R08(e) left out the exponent N on 2^{index}; Lean pTwo with sgnCyc gives ((2^{[..]})^N·|dif∩Cl[2]|)^2. Two DEVIATIONs, both letters used with two meanings. In P12.S3.R13.L2, c_0 was both a real constant and c_0(L_0), and \"the constant of Lemma K\" was replaced by any C_K satisfying Lemma K, as Lean's ∀ CK does. In P12.S5.R01.L1, φ was both the totient and a character. All three were corrected and their proofs still hold. Specialisations to the paper's ranges were recorded as EXACT (truncated subtraction, log 0, N≥1, p prime, ℓ odd).",
+  "label": "audit:FA12_02"
+ },
+ {
+  "results_audited": 48,
+  "exact": 35,
+  "deviations": 9,
+  "wrong": 3,
+  "not_checked": 1,
+  "statements_corrected": 12,
+  "needs_proof_repair": [
+   {
+    "file_key": "P10_S7_c",
+    "unit": "P10.S7.R11.L6",
+    "issue": "Statement now includes the first root closed_of_cover (de Rham + HT jumps + crystalline from semistable cover models alone, no frames/linking/de Rham/N). The proof covers only the frame-conditioned HT equality; the frames must come from L5(i) with L3/L4, and de Rham/crystalline from L5(ii)-(iii)."
+   },
+   {
+    "file_key": "P10_S8_a",
+    "unit": "P10.S8.R08.L5",
+    "issue": "Added general NonVan_k form (any matched pair, no Gram or weight hypotheses). Step 5 of the proof takes (V,i,j) from L3(b)(i); it must take them from the matched-pair hypothesis, with injectivity by Schur."
+   },
+   {
+    "file_key": "P10_S8_b",
+    "unit": "P10.S8.R11a",
+    "issue": "(c) now assumes only (a)(i), as CBCc does. The cited A.12.1(b) as printed covers only weak lifts with (a)(i)-(iii), so the weaker-hypothesis case is not yet justified."
+   }
+  ],
+  "summary": "Faults found:\n- Missing generality versus the Lean root: any subgroup instead of levels (R04.L2, L3, L4, R06.L3), matched pairs (R08.L5), Satake-only hypothesis (R11a), totally complex or finite extensions (R14.L4).\n- Notions used but undefined: framed, acts-by, type, polynomial-approximation limit (R04.L5).\n- Preamble \"level away\" definition contradicts itself.\n- Quantifier over disc Galois maps dropped (R11.L2).\n- Neighbouring weaker statement printed instead of closed_of_cover (R11.L6).\n- Ill-typed Frobenius condition (R13.L3).\n- Wrong object: doubled-theta integral printed in place of the Weil matrix coefficient (R08.L4).",
+  "label": "audit:FA10_03"
+ },
+ {
+  "results_audited": 51,
+  "exact": 23,
+  "deviations": 8,
+  "wrong": 1,
+  "not_checked": 19,
+  "statements_corrected": 9,
+  "needs_proof_repair": [
+   {
+    "file_key": "P12_S8_e",
+    "unit": "res:P12.S8.R26.L1",
+    "issue": "Statement now includes the Dat.Ax fields left out before (F countable, two real places, |chi|=1, hf>0). The proof does not record them; see the Ledger remark."
+   },
+   {
+    "file_key": "P12_S8_f",
+    "unit": "res:P12.S8.R32.L7",
+    "issue": "The sandwich-datum definition (R32.D2) now requires v(Delta) to be even off S_G. The proof of (a)/(b) must note that the data it constructs satisfy this; it follows from L2(d). See the Ledger remark."
+   },
+   {
+    "file_key": "P12_S8_h",
+    "unit": "res:P12.S8.R40.L2",
+    "issue": "Restored the PR clause: sigma is attached to a regular algebraic cusp form that is spherical or plain toral at every finite place. The proof does not establish it; see the Ledger remark."
+   }
+  ],
+  "summary": "Faults found: clauses of the Lean root dropped (Dat.Ax fields in R26.L1, IsSquare in R32.L3, PR/PlainR in R40.L2), hypotheses dropped or turned into assertions (Full U S1 in R32.L7(c), finite dimensionality in R26.L3), a statement made for all places where Lean covers only split places (R32.L7(a)), a definition stricter than Lean (joint continuity of M_k), an unbound place variable (R32.L2), and a letter used twice (C in R26.L1). R32.D2 was WRONG: K_{D,v} used M_2 where GL_2 is needed, the S-base level was conjugated the wrong way round, and the even-valuation clause was missing. 19 results were not checked.",
+  "label": "audit:FA12_04"
+ },
+ {
+  "results_audited": 44,
+  "exact": 30,
+  "deviations": 1,
+  "wrong": 9,
+  "not_checked": 4,
+  "statements_corrected": 10,
+  "needs_proof_repair": [
+   {
+    "file_key": "P9_S8_a",
+    "unit": "res:P9.S8.R06",
+    "issue": "Step 2(i) credits goodness of Y alone with the component and uniformisation laws, good reduction of l_2, q_j=m-j, p_j+q_j=r, |Psi|=f and the rd_E / Re L'/L agreement. Lean derives these from goodness together with the chain-core laws (good_datum_parameters needs LawsJ T, and DeepStR quantifies only over cores with LawsJ). The statement now assumes the core laws; the proof step must invoke them. A Ledger remark res:P9.S8.R06.Ledger was added."
+   }
+  ],
+  "summary": "Main faults: dropped Lean hypotheses: core laws (LawsJ) in R01(d)/R06, generic-point compatibility (CompOf) in R03/R05, a uniform norm scale in R05.L2, parameter pins in R08.L4(a). R05.L3/L4/R05 used the gap condition W_gap where Lean has WeightHyp; they differ when p<=q. R01 had the wrong Hodge-Tate valuation normalisation (/e instead of x v_q(p)). R05.L1 dropped [Omega:kappa Z]=deg Fl and demanded integrality Lean lacks. R06a.D2 called G_kappa skew-Hermitian; Lean has Hermitian. R05.L4 used d_Fr without defining it. Not checked: R06a.D1 part (c), R06a.L2, R08.L3, R09.",
+  "label": "audit:FA9_05"
+ },
+ {
+  "results_audited": 42,
+  "exact": 31,
+  "deviations": 7,
+  "wrong": 4,
+  "not_checked": 0,
+  "statements_corrected": 11,
+  "needs_proof_repair": [
+   {
+    "file_key": "P12_S8_b",
+    "unit": "res:P12.S8.R18.L2",
+    "issue": "Detection clause of (a) replaced by Lean's Detects (paired dual cocycles of the first-order deformation rho_1 from kappa; vanishing eta-trace pairings at sigma_j force t^s z to be a coboundary). The printed proof argues a different 'locally cobounding kappa-combination' detection; Ledger remark added after the proof."
+   },
+   {
+    "file_key": "P12_S8_b",
+    "unit": "res:P12.S8.R18.D4",
+    "issue": "Definition corrected: the point theorem (b)(iii) now requires Wit_A(iota,rho_x) (Lean IsAutCsdA), and chibar_cyc is defined as the l-adic cyclotomic character. Outside this batch, the restated point theorem in P12.S8.R18.L9 and the proof of P12.S8.R18 should be rechecked so that they supply or carry Wit_A."
+   }
+  ],
+  "summary": "Faults found: dropped Lean hypotheses (semisimplicity hidden in AttC for P12.S6.R11.L1 and the D2 'attached' gloss; M_g|N, l∤N, |α|=1 in P12.S7.R07.L1c; the window condition WitA hidden in IsAutCsdA for the D4 point theorem). One totality convention (relIndex=0 for infinite index in UnrEv) was left implicit. Several quantifiers were missing (c2, the tame level n≥1, the existential ζ in the Kummer–Eisenstein law). One clause was paraphrased into a different statement (the Detects clause in P12.S8.R18.L2). Also one ill-typed domain (EigK) and one undefined cyclotomic symbol (χ̄_cyc in D4).",
+  "label": "audit:FA12_03"
+ },
+ {
+  "results_audited": 49,
+  "exact": 32,
+  "deviations": 11,
+  "wrong": 0,
+  "not_checked": 6,
+  "statements_corrected": 11,
+  "needs_proof_repair": [
+   {
+    "file_key": "P4_S3_a",
+    "unit": "P4.S3.R10.L3",
+    "issue": "The proof of (a) (parabolic commutation) uses the old covariance rule rho(w x^{-1}) through wp=gw'. The corrected R01(a)(ii) rule is rho(w x^T) on Schwartz-Bruhat functions, so the proof needs w' = g^{-1} w (p^T)^{-1} and omega(p) rho(w (p^T)^{-1}) = rho(w) omega(p) (Lean Box.dbl_comm: w = g w' p^T). A Ledger remark was added; the proof was not rewritten."
+   }
+  ],
+  "summary": "Four kinds of fault. (1) Totality and filter conventions: \"cofinally\" was written where Lean has cofinite, i.e. all but finitely many (P4.S1 R03, R06.L1, R06.L2), and sigYD's truncated subtraction was ignored when j > m (R11a). (2) Statements followed the sketch rather than Lean: the Weil covariance rule used w x^{-1} instead of w x^T (P4.S3.R01), commutation was asserted on all functions rather than on Schwartz-Bruhat ones (P4.S1.R03), and IsRapid lost its continuity and left-invariance (R13a). (3) Hypotheses were missing or extra: no doubled-chart condition (R10.L3, R10), and an added v1 in P (P4.S5 R03, R04). (4) A letter mix-up: P written for T_X (P4.S1.R01).",
+  "label": "audit:FA4_01"
+ }
+]

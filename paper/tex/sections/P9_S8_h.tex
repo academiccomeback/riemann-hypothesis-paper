@@ -1,0 +1,270 @@
+% Chunk P9_S8_h: P9.S8.R24 (with helper lemmas P9.S8.R24.L1--L6)
+
+\begin{lemma}[Separation on a finite-quotient fibre by adjoint nef-big sections]\label{res:P9.S8.R24.L1}\Origin{F}
+Assume the principalisation, Serre finiteness and Kleiman criterion, Nadel vanishing, and nef numerics inputs \textup{(\cref{res:A.9.1,res:A.9.2,res:A.9.3,res:A.9.6})}. Let $F$ be a number field with a complex embedding $\sigma : F \hookrightarrow \C$. Let $X, X', W$ be integral schemes with projective morphisms $s_X : X \to \operatorname{Spec} F$ (smooth of relative dimension $n \ge 1$ and geometrically connected) and $s_W : W \to \operatorname{Spec} F$, a projective $F$-morphism $\varphi : X' \to X$, and a finite surjective $F$-morphism $q : X' \to W$ satisfying $s_W \circ q = s_X \circ \varphi$. Let $V$ be a scheme with open immersions $i : V \hookrightarrow X$ and $\ell : V \hookrightarrow X'$ such that $\varphi \circ \ell = i$. Let $\omega_{X/F}$ be the relative canonical bundle of $X/F$, and let $\delta, N', B$ be line bundles on $X$ and $N$ a line bundle on $W$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $q^* N \cong \varphi^* \delta$ in $\operatorname{Pic}(X')$;
+\item $\delta$ is nef and big, $N'$ is nef, $m > \binom{n+1}{2}$ is an integer, and $B \cong \delta^{\otimes m} \otimes N'$ in $\operatorname{Pic}(X)$.
+\end{enumerate}
+Let $J$ be a finite set and let $v_j \in V(\C)$ ($j \in J$) be pairwise distinct $\C$-points over $\sigma$ lying in a common fibre of $q \circ \ell$, such that at least one $v_{j_0}$ has image equal to the generic point of $X$. Fix local trivialisations of $\omega_{X/F} \otimes B$ at the points $i(v_j)$. If scalars $a_j \in \C$ ($j \in J$) satisfy
+\[
+\sum_{j \in J} a_j \, g\bigl(i(v_j)\bigr) = 0 \qquad \text{for all } g \in H^0(X, \omega_{X/F} \otimes B),
+\]
+then $a_j = 0$ for every $j \in J$.
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}sections\_\allowbreak{}separate\_\allowbreak{}quotient\_\allowbreak{}generic\_\allowbreak{}fibre\_\allowbreak{}descends, GlobalTheory.\allowbreak{}QuotSep.\allowbreak{}sections\_\allowbreak{}separate\_\allowbreak{}quotient\_\allowbreak{}fibre, GlobalTheory.\allowbreak{}EtaleSep.\allowbreak{}sections\_\allowbreak{}separate\_\allowbreak{}fibre}\par}
+
+\begin{proof}
+We divide the argument into four steps.
+
+\emph{Step 1: Resolved modification.}
+Since $i$ and $\ell$ are open immersions into integral projective $F$-varieties and $q$ is finite surjective, $\dim W = \dim X' = \dim X = n$ over $F$, and the common image of the points $(q \circ \ell)(v_j)$ in $W$ is the generic point $\eta_W$ of $W$. By functorial resolution and principalisation in characteristic zero (\cref{res:A.9.1}), there exist a smooth projective geometrically connected $F$-variety $p_W : W' \to \operatorname{Spec} F$ with a birational projective morphism $s : W' \to W$ that is an isomorphism over a dense open $U_W \subset W$ containing $\eta_W$, and a smooth projective geometrically connected modification $\sigma_M : M \to X$ over $F$ that is an isomorphism over a non-empty open $U \subset i(V)$ containing $\{i(v_j) : j \in J\}$ and maps via a surjective projective $F$-morphism $f : M \to W'$ factored through $X' \times_W W'$ (so that $s \circ f = q \circ \varpi$ for the projection $\varpi : M \to X'$ satisfying $\varphi \circ \varpi = \sigma_M$). Writing $N_{W'} := s^* N$, we have $f^* N_{W'} \cong \sigma_M^* \delta$ in $\operatorname{Pic}(M)$, and each $v_j$ lifts uniquely to a $\C$-point $z_j \in M(\C)$ over $\sigma$ with $\sigma_M(z_j) = i(v_j)$; the points $z_j$ are pairwise distinct and lie in a single fibre of $f$ over a $\C$-point $x \in W'(\C)$ whose image in $W'$ is the generic point $\eta_{W'}$.
+
+\emph{Step 2: Generic ampleness and étale locus on $W'$.}
+Since $f : M \to W'$ is surjective between integral projective $n$-folds over $F$, the residue degree at $\eta_M$ is non-zero; hence there exists an open $U_0 \subset W'$ with $\eta_{W'} \in U_0$ such that $f|_{f^{-1}(U_0)} : f^{-1}(U_0) \to U_0$ is étale (formalized as \LeanRef{GlobalTheory.\allowbreak{}QuotSep.\allowbreak{}exists\_\allowbreak{}etale\_\allowbreak{}restrict}). Moreover, $\sigma_M^* \delta$ is nef and big on $M$ (as $\sigma_M$ is birational) and $\sigma_M^* N'$ is nef; since $f$ is surjective projective and $f^* N_{W'} \cong \sigma_M^* \delta$, it follows that $N_{W'}$ is nef on $W'$ and $f^* N_{W'}$ is big on $M$. By comparing global sections of $(f^* N_{W'})^{\otimes m}$ with those of $N_{W'}^{\otimes m} \otimes A$ for an ample bundle $A$ on $W'$ and cutting down by hyperplane sections, $N_{W'}$ is ample at $\eta_{W'}$, and in particular every $e$-dimensional ($e \ge 1$) irreducible closed subvariety $Z \subset W'_{\C}$ containing $x$ satisfies $(N_{W',\C}^e \cdot Z) > 0$.
+
+\emph{Step 3: Adjunction push-forward and base change.}
+Because $\sigma_M : M \to X$ is a birational morphism of smooth projective $F$-varieties that is an isomorphism over $U \ni i(v_j)$, the adjunction isomorphism $(\sigma_M)_* \omega_{M/F} \cong \omega_{X/F}$ induces a push-forward map $\Psi : H^0(M, \omega_{M/F} \otimes \sigma_M^* B) \to H^0(X, \omega_{X/F} \otimes B)$ such that in the chosen trivialisations at $z_j$ and $i(v_j)$, $\Psi(g)(i(v_j)) = \lambda_j \, g(z_j)$ for non-zero scalars $\lambda_j \in \C^\times$. Furthermore, by flat base change from $F$ to $\C$ along $\sigma$, $\C$-linear combinations of pullbacks of $F$-rational sections span $H^0(M_\C, \omega_{M_\C/\C} \otimes \sigma_M^* B_\C)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}QuotSep.\allowbreak{}sum\_\allowbreak{}val\_\allowbreak{}pull\_\allowbreak{}eq\_\allowbreak{}zero}). Replacing $a_j$ by $a_j' := a_j \lambda_j$, we reduce to showing that if $\sum_{j \in J} a_j' \, g(z_j) = 0$ for all $g \in H^0(M_\C, \omega_{M_\C/\C} \otimes \sigma_M^* B_\C)$, then $a_j' = 0$.
+
+\emph{Step 4: Isolated non-klt locus and Nadel vanishing.}
+Write $c_0 := \binom{n+1}{2} < m$ and pass to $\C$ via $\sigma$, denoting by $f_\C : M_\C \to W'_\C$ and $U_{0,\C} \subset W'_\C$ the base changes of $f$ and $U_0$. Set $N_0 := N_{W',\C}^{\otimes(2c_0+1)}$. By Step~2, $N_0$ is nef and big, and for every $e$-dimensional ($e \ge 1$) irreducible closed subvariety $Z \subset W'_\C$ passing through the closed point $x_0 \in W'_\C$ determined by $x$, we have $(N_0^e \cdot Z) \ge (2c_0 + 1)^e > (2c_0)^e$, i.e., $(N_0^e \cdot Z)/2^e > c_0^e$. By Kawamata--Viehweg / Kollár's isolated non-klt construction (\cref{res:A.9.3}), there exist an integer $m' \ge 1$, an effective Cartier divisor $D_0$ on $W'_\C$ satisfying $\frac{1}{m'}(D_0 \cdot C) = \frac{1}{2}(N_0 \cdot C)$ for every complete curve $C \subset W'_\C$ (so $D_0 \equiv_{\mathrm{num}} \frac{m'}{2} N_0$), and an open neighbourhood $U' \subset W'_\C$ of $x_0$ such that the $\Q$-divisor pair $(W'_\C, \frac{1}{m'} D_0)$ is not klt at $x_0$ and is klt on $U' \setminus \{x_0\}$. Let $D_1 := f_\C^* D_0$ on $M_\C$, and define
+\[
+M_0 := (\sigma_M^* \delta_\C)^{\otimes (2m - 2c_0 - 1)} \otimes (\sigma_M^* N'_\C)^{\otimes 2}.
+\]
+Since $m > c_0$ and $\delta_\C$ is nef and big while $N'_\C$ is nef, $M_0$ is nef and big on $M_\C$, and numerically we have
+\[
+\sigma_M^* B_\C \equiv_{\mathrm{num}} \frac{1}{2} M_0 + \frac{1}{m'} D_1
+\]
+because $m = \frac{1}{2}(2m - 2c_0 - 1) + \frac{1}{m'} \cdot \frac{m'}{2}(2c_0+1)$ and $f_\C^* N_{W',\C} \cong \sigma_M^* \delta_\C$. Applying Nadel vanishing (\cref{res:A.9.3}) to the multiplier ideal $\mathcal{J} := \mathcal{J}(M_\C, \frac{1}{m'} D_1)$ gives
+\[
+H^1\bigl(M_\C, \, \omega_{M_\C/\C} \otimes \sigma_M^* B_\C \otimes \mathcal{J}\bigr) = 0.
+\]
+On the open set $U_M := f_\C^{-1}(U_{0,\C} \cap U') \subset M_\C$, the morphism $f_\C$ is étale; since klt thresholds are preserved under étale pullback, the intersection $\operatorname{Supp}(\mathcal{O}_{M_\C}/\mathcal{J}) \cap U_M$ equals $f_\C^{-1}(x_0) \cap U_M$, which contains all the points $z_j$ as isolated points. Consequently, for each $j \in J$ the evaluation map $H^0(M_\C, \omega_{M_\C/\C} \otimes \sigma_M^* B_\C) \to \C$ separates $z_j$ from $\{z_i : i \in J,\, i \neq j\}$, forcing $a_j' = 0$ and hence $a_j = 0$.
+\end{proof}
+
+\begin{lemma}[Hodge linearisation, log-canonical divisor, and regular level determinants]\label{res:P9.S8.R24.L2}\Origin{F}
+Assume the toroidal compactification, Hodge bundle, Grothendieck deformation, Serre finiteness, nef numerics, Mumford good-metric proportionality, and semi-abelian Lie semi-negativity inputs \textup{(\cref{res:A.4.3,res:A.8.8,res:A.9.1,res:A.9.2,res:A.9.3,res:A.9.6,res:A.9.7,res:A.9.8,res:A.9.10,res:A.9.12}, packaged as in \cref{res:P9.S8.R09})}. Let $D$ be a chain datum whose CM host field $E$ has totally real degree $f = [E : \Q]/2 > 2$ and compatible core laws, let $j \in \{1, \dots, m\}$ have signature $(p_j, q_j)$ with $p_j, q_j \ge 1$ (so $1 \le j < m$) and $p_j + q_j = r$, and suppose $g_0, g_1 > r + 1$. Let $e \ge 4$ and $\mathfrak{o} \in \R$, and let $Y$ be an $(e, \mathfrak{o})$-good deep cover of the $j$-th Shimura variety $\mathrm{Sh}_j$ \textup{(\cref{res:P9.S8.R01}; in particular $A_Y = 1$ and $M_Y = g_0 g_1 \cdot 15^e$)}. Let $\tau_{\mathrm{fr}}$ be a type frame at the level of $Y$, and let $S \le G_{\mathrm{lev}}(Y)$ be either the unipotent type subgroup attached to $\tau_{\mathrm{fr}}$ or one of its generator-extension subgroups in the level automorphism group $G_{\mathrm{lev}}(Y)$ of $Y$. Let $c_0 = c_0(D, j)$ be the least multiple of $8$ satisfying
+\[
+c_0 \ge r + \binom{f p_j q_j + 1}{2} + 2 \qquad \text{and} \qquad c_0 \ge 8 f r + 4,
+\]
+and let $\eta = (0^{p_j}, (-1)^{q_j})$ be the Hodge weight. Then there exists a cusp form $\mathsf{u}_0 \in S_{c_0 \eta}(Y)$ whose level determinant
+\[
+\Delta_S(\mathsf{u}_0) := \det\bigl((h g)^* \mathsf{u}_0\bigr)_{h, g \in S}
+\]
+(for the right pullback action $\gamma \mapsto \gamma^*$ of $G_{\mathrm{lev}}(Y)$) is a non-zero-divisor in the section ring of $Y$.
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}orbits\_\allowbreak{}separated\_\allowbreak{}by\_\allowbreak{}regular\_\allowbreak{}cusp, GlobalTheory.\allowbreak{}OrbitSep.\allowbreak{}separate\_\allowbreak{}orbits\_\allowbreak{}by\_\allowbreak{}cusp, GlobalTheory.\allowbreak{}T.\allowbreak{}hodgeLineBundle\_\allowbreak{}rational\_\allowbreak{}linear\_\allowbreak{}equiv\_\allowbreak{}class, GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}toroidalCanonicalBundle\_\allowbreak{}weight\_\allowbreak{}line, GlobalTheory.\allowbreak{}LevDesc.\allowbreak{}levDet}\par}
+
+\begin{proof}
+We proceed in four steps.
+
+\emph{Step 1: Unipotent neat prime and freeness on complex framed points.}
+Since $g_0, g_1 > r+1$ and $g_0 g_1 \mid M_Y$, there exists a prime ideal $\mathfrak{I}$ of $\cO_E$ dividing the level ideal $\mathfrak{M}_{l_2}$ (of norm $M_Y$) that is neat for $r = p_j + q_j$ and such that every $\gamma \in S$ acts unipotently modulo $\mathfrak{I}$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}neatPrime\_\allowbreak{}levelAutSubgroup\_\allowbreak{}unipotent}). Because level automorphisms have finite order and the torsion at a neat prime forces any fixed-point automorphism to be congruent to the identity, any $\gamma \in S$ fixing the underlying moduli point of a complex framed point $y$ of $Y$ must be $\gamma = 1$.
+
+\emph{Step 2: Equivariant Hodge linearisation and toroidal canonical bundle.}
+Fix a geometric component $Z$ of $Y$ over $F_Y$ (which is smooth, projective, and geometrically connected in a toroidal compactification $\overline{Y}_Z$ of the open Shimura variety $V_Z$, with $A_Y = 1$ and geometrically connected function field).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Taking the determinant of the eigenparts of the Lie algebra on the toroidal semi-abelian scheme (\cref{res:A.9.7,res:A.9.8}) yields a line bundle $\delta$ on $\overline{Y}_Z$ whose pullback to the flag bundle lies in the Picard class of the Hodge weight $\eta = (0^{p_j}, (-1)^{q_j})$. For any finite group $\Gamma \le S$ stabilising $Z$, extending the $\Gamma$-action on $V_Z$ to a normal projective equivariant compactification $\varphi : X' \to \overline{Y}_Z$ with a finite $\Gamma$-invariant quotient morphism $q : X' \to W$ to a projective $F_Y$-variety $W$ (locally an affine quotient $\operatorname{Spec} R \to \operatorname{Spec} R^\Gamma$), the pullback $\varphi^* \delta$ carries a $\Gamma$-rational linearisation; hence, by Hilbert's Theorem~90 on the function field and Cartier divisor descent, $\varphi^* \delta \cong q^* N$ for a line bundle $N$ on $W$. Furthermore, $\delta$ is nef (by semi-negativity of the Lie algebra, \cref{res:A.9.12}). To see that $\delta$ is big, compare $\delta^{\otimes 2}$ with the weight-$\chi$ bundle $\omega$ ($\chi = 1$ on $<p_j$ and $-1$ on $\ge p_j$) from Hodge domination (\cref{res:A.9.7,res:A.9.8}): the difference $2\eta - \chi$ is a sum of nef unit weights (so $\delta^{\otimes 2} \otimes \omega^{-1}$ is nef), while Hodge domination produces $m_1 \ge 1$ and an ample bundle $A$ on $\overline{Y}_Z$ with $H^0(\overline{Y}_Z, \omega^{\otimes m_1} \otimes A^{-1}) \ne 0$, whence $\delta^{\otimes 2 m_1}$ is nef-plus-effective-plus-ample and $\delta$ is big on $\overline{Y}_Z$.
+\item Using the log Kodaira--Spencer isomorphism on $\overline{Y}_Z$ (\cref{res:A.9.8}), the determinant divisor of the Lie eigenframes gives a line bundle $\kappa$ on $\overline{Y}_Z$ corresponding to the canonical weight $\kappa_{\mathrm{can}}$ together with a global section $\theta \in H^0(\overline{Y}_Z, \kappa \otimes \omega_{\overline{Y}_Z/F_Y}^{-1})$ whose non-vanishing locus is precisely the open Shimura variety $V_Z$.
+\end{enumerate}
+
+\emph{Step 3: Orbit separation on each component $Z$.}
+Notice $\dim(V_Z) = \frac{1}{2}[E:\Q] p_j q_j = f p_j q_j \ge 1$, and set $m_0 := \binom{\dim(V_Z)+1}{2} + 1$. By the definition of $c_0$, we have $c_0 \ge r + \binom{f p_j q_j + 1}{2} + 2 = r + m_0 + 1$, so $s_0 := c_0 - m_0 \ge r + 1 > r$. Write $c_0 \delta = \kappa \otimes \delta^{\otimes m_0} \otimes N'$ in $\operatorname{Pic}(\overline{Y}_Z)$, where $N' \cong \delta^{\otimes s_0} \otimes \kappa^{-1}$. Because $s_0 \ge r$, the weight $s_0 \eta - \kappa_{\mathrm{can}}$ has non-negative gaps, so $N'$ is nef on $\overline{Y}_Z$. Multiplying sections in $H^0(\overline{Y}_Z, \omega_{\overline{Y}_Z/F_Y} \otimes \delta^{\otimes m_0} \otimes N')$ by $\theta$ produces sections of $c_0 \delta$ vanishing identically along the toroidal boundary $\overline{Y}_Z \setminus V_Z$, hence cusp forms in $S_{c_0 \eta}(Z)$ supported on $Z$.
+
+Let $y_Z$ be a complex framed point lying over the generic point of $Z$, and let $\gamma \cdot y$ denote the right level-group move on framed points (so $(\gamma^* \mathsf{u})(y) = \mathsf{u}(\gamma^{-1} \cdot y)$). The points $\{h^{-1} \cdot y_Z : h \in S,\ h^{-1} \cdot y_Z \in Z\}$ map to pairwise distinct points of $V_Z(\C)$ by Step~1, all lying in a single $\Gamma$-orbit, hence in a single fibre of $q : X' \to W$. Applying \cref{res:P9.S8.R24.L1} to $(X, X', W, V) = (\overline{Y}_Z, X', W, V_Z)$ with $B = \delta^{\otimes m_0} \otimes N'$ and $m_0 > \binom{\dim(V_Z)+1}{2}$ shows that evaluation at $\{h^{-1} \cdot y_Z : h \in S,\ h^{-1} \cdot y_Z \in Z\}$ on $S_{c_0 \eta}(Z)$ has trivial orthogonal complement: if $\sum_{h} a_h \, \mathsf{u}(h^{-1} \cdot y_Z) = 0$ for all $\mathsf{u} \in S_{c_0 \eta}(Z)$, then $a_h = 0$ for every $h$.
+
+\emph{Step 4: Global regular level determinant.}
+For each component $Z$, evaluation on $S_{c_0 \eta}(Y)$ at $h^{-1} \cdot y_Z$ vanishes for forms supported on $Z$ whenever $h^{-1} \cdot y_Z \notin Z$, and by Step~3 the evaluations on $S_{c_0 \eta}(Z)$ span the dual space on $\{h \in S : h^{-1} \cdot y_Z \in Z\}$. Taking linear combinations yielding the delta function $\delta_{h,1}$ on $S$ for each component $Z$, the group determinant $\det\bigl(\operatorname{ev}_Z(v, h g)\bigr)_{h, g \in S}$ is a non-zero multivariate polynomial in the coordinates of $v \in S_{c_0 \eta}(Y)$ (as the permutation matrix of $h \mapsto h^{-1}$ has determinant $\pm 1$). Since $F_Y$ is an infinite subfield of $\C$, hence Zariski-dense in finite-dimensional affine space over $\C$, the product of these polynomials over the finitely many components $Z$ is non-zero at some $\mathsf{u}_0 \in S_{c_0 \eta}(Y)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}vector\_\allowbreak{}groupDeterminants\_\allowbreak{}ne\_\allowbreak{}zero}). Thus $\operatorname{ev}_{y_Z}(\Delta_S(\mathsf{u}_0)) = \det\bigl(\mathsf{u}_0((hg)^{-1} \cdot y_Z)\bigr)_{h,g \in S} \ne 0$ at a complex point $y_Z$ on every component $Z$. Because weights are characters of the frame torus and torus characters are linearly independent over the function field of each component, a section of pure weight that is non-zero on every component is a non-zero-divisor on the section ring of $Y$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}integerExponentSection\_\allowbreak{}mul\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}imp\_\allowbreak{}eq\_\allowbreak{}zero}).
+\end{proof}
+
+\begin{lemma}[Short integral cusp form with non-zero-divisor level determinant]\label{res:P9.S8.R24.L3}\Origin{F}
+Assume the classical inputs of \cref{res:P9.S8.R24.L2}. There exists an absolute constant $C \ge 0$ with the following property. Let $D$ be a chain datum with compatible core laws, $f \ge 8$, $[E:\Q] = 2f$ (so $[E:\Q]/2 > 2$), $r \ge 100$, and $g_0, g_1 > r+1$. Let $j \in \{1, \dots, m\}$ have signature $(p_j, q_j)$ with $p_j, q_j \ge 1$ ($1 \le j < m$), let $e \ge 4$ and $\mathfrak{o} \in \R$, and let $Y$ be an $(e, \mathfrak{o})$-good deep cover of $\mathrm{Sh}_j$ \textup{(\cref{res:P9.S8.R01}; so $A_Y = 1$ and $M_Y = g_0 g_1 \cdot 15^e$)}. Let $L_\flat \ge 1$ satisfy $\log M_Y \le 30 L_\flat$, $\mathrm{sz}(E) \le 3 L_\flat$, $\log(fr) \le L_\flat$, and $\mathfrak{o} \le 391 (f r L_\flat)^2$, where $\mathrm{sz}(K) := \log[K:\Q] + \log\rd_K$. Assume that flat lines exist on $Y$ with parameter $c_1 \in \R$ satisfying $\abs{c_1} \le 9 r L_\flat$. Then for every type frame $\tau_{\mathrm{fr}}$ at the level of $Y$ with unipotent type subgroup $S \le G_{\mathrm{lev}}(Y)$, there exists an integral cusp form $\mathsf{u} \in S_{c_0 \eta}(Y)_{\mathrm{int}}$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Delta_S(\mathsf{u})$ is a non-zero-divisor in the section ring of $Y$;
+\item for every $\gamma \in G_{\mathrm{lev}}(Y)$, every weight $G$ of even central weight, every $\mathsf{f} \in S_G(Y)$ (noting $\mathsf{f} \cdot \gamma^* \mathsf{u} \in S_{G + c_0\eta}(Y)$), and every embedding $\sigma : F_Y \hookrightarrow \C$,
+\[
+\norm{\mathsf{f} \cdot \gamma^* \mathsf{u}}_\sigma \le \exp\bigl(C (f r L_\flat)^9\bigr) \norm{\mathsf{f}}_\sigma.
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}short\_\allowbreak{}integral\_\allowbreak{}vector\_\allowbreak{}of\_\allowbreak{}determinant\_\allowbreak{}bound, GlobalTheory.\allowbreak{}ShortDet.\allowbreak{}exists\_\allowbreak{}short, GlobalTheory.\allowbreak{}ShortDet.\allowbreak{}exists\_\allowbreak{}nat\_\allowbreak{}step, GlobalTheory.\allowbreak{}ShortDet.\allowbreak{}normW\_\allowbreak{}mul\_\allowbreak{}pull\_\allowbreak{}le, GlobalTheory.\allowbreak{}T.\allowbreak{}short\_\allowbreak{}generator\_\allowbreak{}norm\_\allowbreak{}comparison, UpperTheory.\allowbreak{}Lit.\allowbreak{}Tam.\allowbreak{}tamagawa\_\allowbreak{}number\_\allowbreak{}formula, GlobalTheory.\allowbreak{}T.\allowbreak{}covering\_\allowbreak{}domain\_\allowbreak{}lattice\_\allowbreak{}regularity}\par}
+
+\begin{proof}
+Write $Z_0 := f r L_\flat \ge 800 \ge 1$. Since $p_j, q_j \ge 1$ and $p_j + q_j = r \ge 100$, we have $p_j q_j \ge r - 1$, so $f p_j q_j \ge 8(r-1) \ge 792$ and $\binom{f p_j q_j + 1}{2} \ge 8 f r + 10$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}ShortDet.\allowbreak{}le\_\allowbreak{}choose}), giving $c_0 \ge 8 f r + 10$ at gap $p_j - 1$. Moreover, $c_0 \le 22 f^2 r^4$ and $f \ge 8$ give $f^2 \ge 64 \ge 44$, so the $\ell^1$-norm of $\lambda := c_0 \eta$ satisfies $\norm{\lambda}_1 \le 2 f r c_0 \le 44 f^3 r^5 \le (f r)^5 \le Z_0^5$ (hence $\log \norm{\lambda}_1 \le 5 L_\flat \le 10 L_\flat$).
+
+By the Tamagawa-number Bergman bound, domain lattice regularity (\cref{res:P9.S8.R08.L2}~(a)), and short-generator norm comparison on deep covers (\cref{res:P9.S8.R17.L2}~(b)), there exist absolute constants $C_1, C_3 \ge 0$ such that on every component $Z$ of $Y$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item the sup-norm at any frame on $Z$ is bounded by $\beta := \exp(C_1 Z_0^3)$ times the Petersson norm on $Z$;
+\item the integral cusp lattice $S_{c_0 \eta}(Z)_{\mathrm{int}}$ spans $S_{c_0 \eta}(Z)$ over $F_Y$ and admits a finite $\Z$-generating family $w_{Z,1}, \dots, w_{Z,n_Z}$ with $n_Z \le N := \exp(C_3 Z_0^3)$ and Petersson norms at most $\exp\bigl(C_3(Z_0^3 \norm{\lambda}_1 + Z_0^5)\bigr) \le \Lambda := \exp(2 C_3 Z_0^9)$ (using $\norm{\lambda}_1 \le Z_0^5$ and $Z_0 \ge 1$).
+\end{enumerate}
+By \cref{res:P9.S8.R24.L2}, there exists $\mathsf{u}_0 \in S_{c_0 \eta}(Y)$ such that $\Delta_S(\mathsf{u}_0)$ is a non-zero-divisor in the section ring, hence evaluates to a non-zero scalar at the generic point of every component $Z$.
+
+Since $S_{c_0 \eta}(Y) = \bigoplus_Z S_{c_0 \eta}(Z)$, we may write $\mathsf{u}_0 = \sum_{i} \alpha_i \theta_i$ as an $F_Y$-linear combination of the generators $\theta_i \in \{w_{Z,s}\}$. We replace the coefficients $\alpha_i \in F_Y$ one by one with non-negative integers $m_i \in \{0, 1, \dots, |S|^2\}$ while preserving non-vanishing of $\Delta_S(\sum_i \beta_i \theta_i)$ at the generic point of every component $Z$. Indeed, at step $i$, write the partial sum as $v + \alpha_i \theta_i$, where $\theta_i$ is supported on a single component $Z_*$. For each $\gamma \in S$, the pullback $\gamma^*(\mathbf{1}_{Z_*})$ of the component idempotent is non-zero at the generic point of at most one component $Z$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}ShortDet.\allowbreak{}comp\_\allowbreak{}unique}); since every entry $(h, g)$ involves $h g \in S$, there are at most $|S|$ components $Z$ on which the evaluation of the level matrix of $\theta_i$ is non-zero. On each such component $Z$, the determinant $\det\bigl(\operatorname{ev}_Z((h g)^*(v + \xi \theta_i))\bigr)_{h,g \in S}$ is a polynomial in $\xi$ of degree at most $|S|$ that does not vanish at $\xi = \alpha_i$, hence has at most $|S|$ roots in $\Z_{\ge 0}$. Across the at most $|S|$ affected components $Z$, at most $|S|^2$ values of $s \in \{0, 1, \dots, |S|^2\}$ can make any component determinant vanish; thus some $m_i \in \{0, 1, \dots, |S|^2\}$ preserves non-vanishing everywhere.
+
+Setting $\mathsf{u} := \sum_i m_i \theta_i$, we have $\mathsf{u} \in S_{c_0 \eta}(Y)_{\mathrm{int}}$ (as $m_i \in \N$ and $\theta_i \in S_{c_0\eta}(Z)_{\mathrm{int}} \subset S_{c_0\eta}(Y)_{\mathrm{int}}$), and since $\Delta_S(\mathsf{u})$ is homogeneous of pure weight and non-zero at the generic point of every component $Z$, it is a non-zero-divisor in the section ring (formalized as \LeanRef{GlobalTheory.\allowbreak{}ShortDet.\allowbreak{}nonZeroDiv\_\allowbreak{}iff}). Moreover, any frame $z$ belongs to the frame locus of at most one component $Z$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}ShortDet.\allowbreak{}eq\_\allowbreak{}of\_\allowbreak{}mem\_\allowbreak{}framesOn}), and generators supported on other components vanish at $z$; hence at any frame $z$ on $Z$, only the $n_Z \le N$ generators supported on $Z$ contribute to $\mathsf{u}(z)$, so by the triangle inequality and (a)--(b) the pointwise norm of $\mathsf{u}$ at $z$ is at most $N \cdot |S|^2 \beta \Lambda$. From the $\Z$-rank $2fr$ of the underlying lattice (since $[E:\Q] = 2f$ and $p_j + q_j = r$), the level automorphism group satisfies $|G_{\mathrm{lev}}(Y)| \le M_Y^{(2fr)^2} = M_Y^{4(fr)^2}$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}ShortDet.\allowbreak{}card\_\allowbreak{}levelAut\_\allowbreak{}le}), whence $|S| \le |G_{\mathrm{lev}}(Y)| \le \exp(120 (fr)^2 L_\flat) \le \exp(120 Z_0^2)$ using $\log M_Y \le 30 L_\flat$ and $L_\flat \ge 1$. Therefore, since $Z_0 \ge 1$,
+\[
+N \cdot |S|^2 \beta \Lambda \le \exp\bigl((C_3 + 240 + C_1 + 2 C_3) Z_0^9\bigr) = \exp(C Z_0^9)
+\]
+with $C := C_3 + 240 + C_1 + 2 C_3 \ge 0$ independent of $D, Y, L_\flat, c_1, \tau_{\mathrm{fr}}$. Finally, for any $\gamma \in G_{\mathrm{lev}}(Y)$, any weight $G$ of even central weight, and any $\mathsf{f} \in S_G(Y)$, multiplying pointwise norms and integrating over the probability measure on the automorphic quotient gives $\norm{\mathsf{f} \cdot \mathsf{u}}_\sigma \le \exp(C Z_0^9) \norm{\mathsf{f}}_\sigma$; since $\gamma^*$ is a right action with $(\gamma^{-1})^*(\gamma^* \mathsf{u}) = \mathsf{u}$, applying the level-action isometry of $\gamma^{-1}$ (\cref{res:P9.S8.R24.L4} below, whose proof is independent of \cref{res:P9.S8.R24.L1}--\cref{res:P9.S8.R24.L3}) yields
+\begin{align*}
+\norm{\mathsf{f} \cdot \gamma^* \mathsf{u}}_\sigma &= \norm{\gamma^{-1 *}(\mathsf{f} \cdot \gamma^* \mathsf{u})}_\sigma = \norm{(\gamma^{-1 *} \mathsf{f}) \cdot \mathsf{u}}_\sigma \\
+&\le \exp(C Z_0^9) \norm{\gamma^{-1 *} \mathsf{f}}_\sigma = \exp(C Z_0^9) \norm{\mathsf{f}}_\sigma. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{lemma}[Level-action invariance of cusp spaces and Petersson norms]\label{res:P9.S8.R24.L4}\Origin{F}
+Let $D$ be a chain datum with compatible core laws, $j \in \{1, \dots, m\}$ with signature $(p_j, q_j)$ satisfying $p_j, q_j \ge 1$ ($1 \le j < m$) and $[E:\Q] > 4$, $e \in \N$, $\mathfrak{o} \in \R$, and let $Y$ be an $(e, \mathfrak{o})$-good deep cover of $\mathrm{Sh}_j$. For every weight $G$ with even central weight, the group $G_{\mathrm{lev}}(Y)$ preserves $S_G(Y)$, preserves the integral lattice $S_G(Y)_{\mathrm{int}}$, and acts isometrically for every Petersson norm $\norm{\cdot}_\sigma$ ($\sigma : F_Y \hookrightarrow \C$).
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}LevelIsometry.\allowbreak{}keeps\_\allowbreak{}cusp\_\allowbreak{}lattice\_\allowbreak{}norm}\par}
+
+\begin{proof}
+Because $Y$ has trivial central characters at the level and compatible adelic pinning with $A_Y = 1$, right translation by $\gamma \in G_{\mathrm{lev}}(Y)$ preserves the cuspidal subspace $S_G(Y)$. Moreover, $G_{\mathrm{lev}}(Y)$ permutes the integral framed points over test rings, which preserves the algebraic valuations defining $S_G(Y)_{\mathrm{int}}$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}LevelIsometry.\allowbreak{}val\_\allowbreak{}transl\_\allowbreak{}nonneg}).
+
+For the norm isometry, the adelic pinning identifies the action of $\gamma \in G_{\mathrm{lev}}(Y)$ with right multiplication by an element $g_{\mathrm{ad}} \in G(\A_f)$ stabilising the level. On the complex uniformisation at a good embedding, pulling back a section $\mathsf{f}$ of even central weight $2\mathsf{m}$ by $\gamma$ shifts the value at a frame $z$ (after transport to a matching frame) by a cocycle factor $t_0^{2\mathsf{m}}$; choosing a weight-$2$ section non-vanishing at the frame shows $t_0^2 = \zeta$ for a unit-modulus equivariance scalar $\abs{\zeta} = 1$, whence $\abs{t_0^{2\mathsf{m}}} = 1$ and pointwise norms are preserved up to the frame transport induced by $g_{\mathrm{ad}}$. Because right multiplication by $g_{\mathrm{ad}}$ preserves the normalised probability Haar measure on the automorphic quotient $G(F_Y) \backslash G(\A)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}LevelIsometry.\allowbreak{}eLpNorm\_\allowbreak{}right}), we obtain $\norm{\gamma^* \mathsf{f}}_\sigma = \norm{\mathsf{f}}_\sigma$ for every $\sigma : F_Y \hookrightarrow \C$.
+\end{proof}
+
+\begin{lemma}[Type-pullback lattice as a level-group eigenlattice]\label{res:P9.S8.R24.L5}\Origin{F}
+Let $P$ be an admissible realised point at scale $x$, let $j \in \{1, \dots, m\}$, let $Y$ be a deep cover of $P$ at index $j$, and let $B_Y \subset S_{\kappa_j}(Y)_{\mathrm{int}}$ be the $\cO_{F_Y}$-lattice of integral weight-$\kappa_j$ cusp forms lying in the $F_Y$-span of pullbacks from $\mathrm{Sh}_j$ of cusp forms of the $K$-type at $g_0, g_1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \textup{(Pointwise identification and cardinality bound.)} If $Y$ is $(e, \mathfrak{o})$-good for some $e \in \N$ and $\mathfrak{o} \in \R$, then there exist a type frame $\tau_{\mathrm{fr}}$ at the level of $Y$ (with unipotent type subgroup $S \le G_{\mathrm{lev}}(Y)$) and a family of non-trivial additive characters $\psi_v$ over $F_Y$ inducing a character $\chi : S \to F_Y^\times$ such that $Y$ has type level and
+\[
+B_Y = \bigl\{ F \in S_{\kappa_j}(Y)_{\mathrm{int}} : \forall h \in S,\ h^* F = \chi(h) F \bigr\}.
+\]
+If moreover $Y$ is a good $L_x$-cover of $P$ \textup{(\cref{res:P9.S8.R01}; in particular $e = \floor{3 L_x / \log 3}$, $\mathfrak{o} = 391 (f r L_x)^2$, and $Y$ satisfies the unit-norm and $W_j$-modelling conditions)} and the host data satisfy $10 \le L_x$, $\log g_k \le 9 L_x + 1$ ($k = 0,1$), and $[E:\Q] = 2 f$, then every subgroup $S' \le G_{\mathrm{lev}}(Y)$ satisfies $\log |S'| \le 45 (f r L_x)^2$.
+\item \textup{(Closed family statement.)} Assume the published Hodge-bundle inputs \textup{(\cref{res:P9.S8.R09})} together with the Petersson and lifting Gram-frame conditions and deep goodness \textup{(\cref{res:P9.S8.R08})} on the family class $\clsA_{\mathrm{hyp}}$ of families satisfying the standing family hypotheses \textup{(\cref{res:P9.S9.R11})}. Then the type-lattice identification and cardinality bound hold closed on $\clsA_{\mathrm{hyp}}$: there exists $\eps_1 > 0$ such that for every $\eps \in (0, \eps_1]$, there exists a largeness threshold $K$ such that for every $(K, \CH)$-large family $\Fam \in \clsA_{\mathrm{hyp}}$ of parameter $\eps$ and every $\CH \in \R$, there exists $x_0$ such that for all scales $x > \xF$ with $x \ge x_0$, all $\iota \in I(x)$, all admissible realised points $P$ at $(x, \iota)$ satisfying the compatibility, core-field size, and series-tie conditions, all $j \in \{1, \dots, m-1\}$, and every good $L_x$-cover $Y$ of $P$ at index $j$, there exist $\tau_{\mathrm{fr}}$ and $(\psi_v)$ as in~\textup{(a)} with $Y$ of type level, $B_Y = \{F \in S_{\kappa_j}(Y)_{\mathrm{int}} : \forall h \in S,\ h^* F = \chi(h) F\}$, and $\log |S| \le 45 (f r L_x)^2$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}psi\_\allowbreak{}isTypeLevel\_\allowbreak{}latDeep\_\allowbreak{}eq\_\allowbreak{}latN, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}TypeLattice.\allowbreak{}latDeep\_\allowbreak{}eq\_\allowbreak{}latN, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}TypeLattice.\allowbreak{}log\_\allowbreak{}card\_\allowbreak{}le}\par}
+
+\begin{proof}
+For~(a), because $M_Y = g_0 g_1 \cdot 15^e$ and $A_Y = 1$, the level of $Y$ is a type level. Using the self-dual frame of the $K$-type at $g_0, g_1$, there exists a type frame $\tau_{\mathrm{fr}}$ at the level of $Y$ compatible with the reduction maps from the level of $\mathrm{Sh}_j$. Since $F_Y$ contains primitive $g_k$-th roots of unity (coming from the base cyclotomic level dividing $\operatorname{lcm}(M_l, A_l)$), the base level character pulls back along $\tau_{\mathrm{fr}}$ to non-trivial additive characters $\psi_v$ over $F_Y$ defining $\chi : S \to F_Y^\times$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}TypeBase.\allowbreak{}base\_\allowbreak{}level\_\allowbreak{}unip\_\allowbreak{}char}).
+
+By injectivity and Galois equivariance of the pullback of cusp forms from $\mathrm{Sh}_j$ to $Y$, an element $F \in S_{\kappa_j}(Y)$ lies in the $F_Y$-span of pullbacks of cusp forms of the $K$-type on $\mathrm{Sh}_j$ if and only if $h^* F = \chi(h) F$ for every $h \in S$ under the right pullback action $h^*$ (equivalently, under left translation $\gamma_* := (\gamma^{-1})^*$, $\gamma_* F = \chi(\gamma)^{-1} F$). Intersecting with $S_{\kappa_j}(Y)_{\mathrm{int}}$ gives the stated description of $B_Y$.
+
+For the cardinality bound in~(a), note that $M_Y = g_0 g_1 \cdot 15^{\floor{3 L_x / \log 3}}$ satisfies
+\[
+\log M_Y \le (9 L_x + 1) + (9 L_x + 1) + \frac{3 L_x}{\log 3} \log 15 \le 30 L_x
+\]
+since $\log 15 < \frac{5}{2} \log 3$ and $L_x \ge 10$. Since $[E:\Q] = 2 f$ and $p_j + q_j = r$, the underlying lattice has $\Z$-rank $2fr$, so $|G_{\mathrm{lev}}(Y)| \le M_Y^{(2fr)^2} = M_Y^{4(fr)^2}$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}ShortDet.\allowbreak{}card\_\allowbreak{}levelAut\_\allowbreak{}le}). Hence
+\[
+\log |S'| \le 4(fr)^2 \log M_Y \le 120 (fr)^2 L_x \le 12 (f r L_x)^2 \le 45 (f r L_x)^2
+\]
+because $L_x \ge 10$ (giving $120 L_x \le 12 L_x^2$).
+
+Finally, (b) follows from~(a) because on the family class $\clsA_{\mathrm{hyp}}$, the host size estimates for threshold $0$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}Sizes.\allowbreak{}hostN\_\allowbreak{}alt}) hold unconditionally (\cref{res:P9.S8.R17a}~(a)), supplying $\eps_1 > 0$, threshold $K$, and eventually $10 \le L_x$, $\log g_k \le 9 L_x + 1$, and $[E:\Q] = 2f$ for all $(K, \CH)$-large $\Fam \in \clsA_{\mathrm{hyp}}$.
+\end{proof}
+
+\begin{lemma}[Twisted multiplication maps from a group determinant]\label{res:P9.S8.R24.L6}\Origin{F}
+Let $Y$ be a deep cover of $\mathrm{Sh}_j$ ($p_j + q_j \ge 1$, auxiliary cover parameter $A_Y$ coprime to $M_Y$), let $S \le G_{\mathrm{lev}}(Y)$ be a finite subgroup, and let $\chi : S \to F_Y^\times$ be a character. Let $G^-, W, G, G^+$ be weights with $G^- + W = G$, $G + W = G^+$, and $G^-, W$ of even central weight, such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $G_{\mathrm{lev}}(Y)$ preserves $S_G(Y)$, $S_W(Y)$, and their integral lattices, and preserves the Petersson norms $\norm{\cdot}_\sigma$ on $S_G(Y)$;
+\item $G$ and $G^+$ are good weights on $Y$ (Petersson norms have Gram frames, and the integral lattices are finitely generated and span over $F_Y$).
+\end{enumerate}
+Suppose $\mathsf{u} \in S_W(Y)_{\mathrm{int}}$ has $\Delta_S(\mathsf{u})$ a non-zero-divisor in the section ring of $Y$, and satisfies $\norm{\mathsf{f} \cdot \gamma^* \mathsf{u}}_\sigma \le B \norm{\mathsf{f}}_\sigma$ for all $\gamma \in G_{\mathrm{lev}}(Y)$, $\mathsf{f} \in S_{G^-}(Y)$, and $\sigma : F_Y \hookrightarrow \C$, where $B \ge 0$ and $b_0 \in \R$ satisfy $|S|^3 B^2 \le e^{2 b_0}$. Let
+\[
+L_\chi := \bigl\{ F \in S_G(Y)_{\mathrm{int}} : \forall h \in S,\ h^* F = \chi(h) F \bigr\},
+\]
+and write $\rk_{\cO_{F_Y}}(L_\chi) := \dim_{F_Y}\operatorname{span}_{F_Y}(L_\chi)$ and $\rk_{F_Y} S_{G^+}(Y) := \dim_{F_Y} S_{G^+}(Y)$. Then there exist $N_{\mathrm{map}} = |S|$ and $F_Y$-linear maps $\varphi_1, \dots, \varphi_{N_{\mathrm{map}}} : S_{G^-}(Y) \to S_G(Y)$ such that:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\varphi_h\bigl(S_{G^-}(Y)_{\mathrm{int}}\bigr) \subseteq L_\chi$ for all $h = 1, \dots, N_{\mathrm{map}}$;
+\item $\bigcap_{h=1}^{N_{\mathrm{map}}} \ker \varphi_h = \{0\}$;
+\item $\sum_{h=1}^{N_{\mathrm{map}}} \norm{\varphi_h \mathsf{f}}_\sigma^2 \le e^{2 b_0} \norm{\mathsf{f}}_\sigma^2$ for every $\sigma : F_Y \hookrightarrow \C$ and every $\mathsf{f} \in S_{G^-}(Y)$;
+\item $N_{\mathrm{map}} \, \rk_{\cO_{F_Y}}(L_\chi) \le \rk_{F_Y} S_{G^+}(Y)$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}DescentMaps.\allowbreak{}mapsCore, GlobalTheory.\allowbreak{}twistedTrace\_\allowbreak{}equivariant\_\allowbreak{}and\_\allowbreak{}injective\_\allowbreak{}of\_\allowbreak{}groupDet, GlobalTheory.\allowbreak{}levPh\_\allowbreak{}injective\_\allowbreak{}of\_\allowbreak{}levDet\_\allowbreak{}nonZeroDivisor, GlobalTheory.\allowbreak{}LevDesc.\allowbreak{}cuspPh\_\allowbreak{}mem\_\allowbreak{}chiLat, GlobalTheory.\allowbreak{}sum\_\allowbreak{}sq\_\allowbreak{}normW\_\allowbreak{}cuspPh\_\allowbreak{}le, GlobalTheory.\allowbreak{}CovolRank.\allowbreak{}card\_\allowbreak{}mul\_\allowbreak{}rkK\_\allowbreak{}chiLat\_\allowbreak{}le\_\allowbreak{}rankW}\par}
+
+\begin{proof}
+Define the $\chi$-twisted trace operator on the commutative section algebra containing $S_G(Y)$ and $S_W(Y)$ by
+\[
+\operatorname{Tr}_\chi(F) := \sum_{g \in S} \chi(g)^{-1} \, (g^* F),
+\]
+where $g \mapsto g^*$ denotes the right pullback action of $S$ on sections. For each $h \in S$ (enumerated as $h_1, \dots, h_{N_{\mathrm{map}}}$ with $N_{\mathrm{map}} = |S|$), define $\varphi_h : S_{G^-}(Y) \to S_G(Y)$ by
+\[
+\varphi_h(\mathsf{f}) := \operatorname{Tr}_\chi(\mathsf{f} \cdot h^* \mathsf{u}) = \sum_{g \in S} \chi(g)^{-1} \, g^*(\mathsf{f} \cdot h^* \mathsf{u}).
+\]
+By hypothesis~(i), $h^* \mathsf{u} \in S_W(Y)$, multiplication puts $\mathsf{f} \cdot h^* \mathsf{u}$ in $S_G(Y)$ (as $G^-$ and $W$ have even central weight), and $g^*$ preserves $S_G(Y)$, so $\varphi_h$ is well defined and $F_Y$-linear. We verify (1)--(4).
+
+\emph{(1) Integrality and $\chi$-eigenproperty.}
+Since $S$ is finite (and non-empty as $1 \in S$), each $\chi(g)^{-1}$ is a root of unity, hence lies in $\cO_{F_Y}^\times$. If $\mathsf{f} \in S_{G^-}(Y)_{\mathrm{int}}$, then $h^* \mathsf{u} \in S_W(Y)_{\mathrm{int}}$ implies $\mathsf{f} \cdot h^* \mathsf{u} \in S_G(Y)_{\mathrm{int}}$, and by~(i) every term $g^*(\mathsf{f} \cdot h^* \mathsf{u})$ lies in $S_G(Y)_{\mathrm{int}}$, so $\varphi_h(\mathsf{f}) \in S_G(Y)_{\mathrm{int}}$. Moreover, for any $s' \in S$, substituting $g' = g s'$ ($g = g' (s')^{-1}$) in the sum defining $\operatorname{Tr}_\chi$ gives
+\[
+(s')^* \operatorname{Tr}_\chi(F) = \sum_{g \in S} \chi(g)^{-1} (g s')^* F = \chi(s') \sum_{g' \in S} \chi(g')^{-1} (g')^* F = \chi(s') \operatorname{Tr}_\chi(F),
+\]
+so $\varphi_h(\mathsf{f}) \in L_\chi$.
+
+\emph{(2) Joint injectivity.}
+Suppose $\varphi_h(\mathsf{f}) = 0$ for all $h \in S$. Using $(h g)^* = g^* h^*$ and the fact that $g^*$ is a ring homomorphism on the section algebra, we obtain for every $h \in S$
+\[
+0 = \sum_{g \in S} \chi(g)^{-1} (g^* \mathsf{f}) \cdot g^*(h^* \mathsf{u}) = \sum_{g \in S} \bigl((h g)^* \mathsf{u}\bigr) \cdot \bigl(\chi(g)^{-1} g^* \mathsf{f}\bigr).
+\]
+This is the matrix equation $M \cdot v = 0$ over the section ring, where $M_{h,g} = (hg)^* \mathsf{u}$ and $v_g = \chi(g)^{-1} g^* \mathsf{f}$. Multiplying on the left by the adjugate matrix $\operatorname{adj}(M)$ gives $\Delta_S(\mathsf{u}) \cdot v_g = 0$ for every $g \in S$. Since $\Delta_S(\mathsf{u})$ is a non-zero-divisor in the section ring, $v_g = 0$ for all $g \in S$; taking $g = 1$ yields $\mathsf{f} = 0$.
+
+\emph{(3) Norm bound.}
+For any $\sigma : F_Y \hookrightarrow \C$, the Gram frame assumption~(ii) together with conjugation invariance of the Petersson norm ($\norm{\cdot}_{\bar\sigma} = \norm{\cdot}_\sigma$) ensures that $\norm{\cdot}_\sigma$ satisfies the triangle inequality, and since $\chi(g)^{-1}$ is a root of unity we have $\abs{\sigma(\chi(g)^{-1})} = 1$. Combining this with the norm invariance of $g^*$ in~(i) and the multiplication bound gives
+\[
+\norm{\varphi_h \mathsf{f}}_\sigma \le \sum_{g \in S} \norm{g^*(\mathsf{f} \cdot h^* \mathsf{u})}_\sigma = \sum_{g \in S} \norm{\mathsf{f} \cdot h^* \mathsf{u}}_\sigma \le |S| B \norm{\mathsf{f}}_\sigma.
+\]
+Squaring and summing over $h \in S$ yields $\sum_{h \in S} \norm{\varphi_h \mathsf{f}}_\sigma^2 \le |S|^3 B^2 \norm{\mathsf{f}}_\sigma^2 \le e^{2 b_0} \norm{\mathsf{f}}_\sigma^2$.
+
+\emph{(4) Rank bound.}
+Since $L_\chi$ is a submodule of $S_G(Y)_{\mathrm{int}}$ and $G$ is good (so $S_G(Y)$ is finite-dimensional over $F_Y$), $\rk_{\cO_{F_Y}}(L_\chi) = \dim_{F_Y} \operatorname{span}_{F_Y}(L_\chi) < \infty$. Because $G$ and $W$ have even central weight and $h^* \mathsf{u} \in S_W(Y)$, multiplication defines an $F_Y$-linear map $\Psi : (\operatorname{span}_{F_Y} L_\chi)^S \to S_{G^+}(Y)$ by
+\[
+\Psi\bigl((F_h)_{h \in S}\bigr) := \sum_{h \in S} F_h \cdot h^* \mathsf{u}.
+\]
+If $\Psi((F_h)) = 0$, applying $g^*$ for each $g \in S$, using $g^* F_h = \chi(g) F_h$, and dividing by $\chi(g) \in F_Y^\times$ gives
+\[
+0 = g^* \sum_{h \in S} F_h \cdot h^* \mathsf{u} = \chi(g) \sum_{h \in S} (h g)^* \mathsf{u} \cdot F_h,
+\]
+so $M^T \cdot (F_h) = 0$ over the section ring. Since $\det(M^T) = \Delta_S(\mathsf{u})$ is a non-zero-divisor in the section ring, $F_h = 0$ for all $h \in S$. Thus $\Psi$ is injective, whence
+\[
+N_{\mathrm{map}} \, \rk_{\cO_{F_Y}}(L_\chi) = \dim_{F_Y} \bigl((\operatorname{span}_{F_Y} L_\chi)^S\bigr) \le \dim_{F_Y} S_{G^+}(Y) = \rk_{F_Y} S_{G^+}(Y),
+\]
+completing the proof.
+\end{proof}
+
+\begin{proposition}[Twisted multiplication maps]\label{res:P9.S8.R24}\Origin{F}
+Assume the classical inputs of \cref{res:P9.S8.R24.L2} \textup{(\cref{res:A.4.3,res:A.8.8,res:A.9.1,res:A.9.2,res:A.9.3,res:A.9.5,res:A.9.6,res:A.9.7,res:A.9.8,res:A.9.10,res:A.9.12}, packaged as in \cref{res:P9.S8.R09})}, and assume that on the class $\clsA_{\mathrm{hyp}}$ of families satisfying the standing family hypotheses \textup{(\cref{res:P9.S9.R11})}:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item the lifting and base Petersson Gram-frame conditions hold (the lifting norm admits a Gram frame, the full lift lattice is finitely generated, the good lift sublattice is non-trivial, and the weight $\kappa_j$ is good on $\mathrm{Sh}_j$);
+\item deep goodness holds \textup{(\cref{res:P9.S8.R08})}: on good $L_x$-covers $Y$ at $1 \le j < m$, $Y$ is good at $\kappa_j$, $\kappa_j \mp c_0 \eta$, and $u_M$, $\rk_{\cO_{F_Y}} S_{\kappa_j - c_0\eta}(Y)_{\mathrm{int}} > 0$, $\operatorname{Comp}(Y)$ is finite and non-empty, and every component $Z \in \operatorname{Comp}(Y)$ is good at $u_M$;
+\item the parameter size condition holds \textup{(\cref{res:P9.S8.R17a})}: $1 \le b \le \err \le x^{A_0} b$, $\abs{\mathrm{cov}_j} \le x^{A_0} b$, $\abs{\mathrm{cov}_j} \le P_* \Pi_\kappa$, $b \le P_* \Pi_\kappa$ for some $A_0$, and for $1 \le j < m$ quotient weights $u_1$ exist and satisfy $3 d_{\mathrm{Fl}} + 5 \le T$, $0 \le \rho_B(u_1) < 1$, and $\zeta(u_1) < 1$;
+\item the flat-degree condition holds \textup{(\cref{res:P9.S7.R15})}: flat lines exist on good $L_x$-covers $Y$ with degree parameter $c_1 = -\bigl(\frac{p_j-q_j}{2}\log\Om + q_j(\log d - \log\rd_E)\bigr)$.
+\end{enumerate}
+Then the twisted-multiplication property is closed on $\clsA_{\mathrm{hyp}}$: there exists $\eps_1 > 0$ such that for every $\eps \in (0, \eps_1]$, there exists a largeness threshold $K$ such that for every $(K, \CH)$-large family $\Fam \in \clsA_{\mathrm{hyp}}$ of parameter $\eps$ and every real $\CH$, there exists $x_0$ such that for all scales $x > \xF$ with $x \ge x_0$, all indices $\iota \in I(x)$, all admissible realised points $P$ at $(x, \iota)$ satisfying the compatibility, core-field size, and series-tie conditions, all lift indices $j \in \{1, \dots, m-1\}$, and every good $L_x$-cover $Y$ of $P$ at index $j$ (so $e = \floor{3 L_x / \log 3}$ and $\mathfrak{o} = 391 (f r L_x)^2$), there exist $N_{\mathrm{map}} \in \N$ and $F_Y$-linear maps $\varphi_1, \dots, \varphi_{N_{\mathrm{map}}} : S_{\kappa_j - c_0 \eta}(Y) \to S_{\kappa_j}(Y)$ such that:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\varphi_h\bigl(S_{\kappa_j - c_0 \eta}(Y)_{\mathrm{int}}\bigr) \subseteq B_Y$ for every $h = 1, \dots, N_{\mathrm{map}}$, where $B_Y \subset S_{\kappa_j}(Y)_{\mathrm{int}}$ is the $\cO_{F_Y}$-lattice of integral forms in the $F_Y$-span of $K$-type pullbacks from $\mathrm{Sh}_j$;
+\item $\bigcap_{h=1}^{N_{\mathrm{map}}} \ker \varphi_h = \{0\}$;
+\item $\sum_{h=1}^{N_{\mathrm{map}}} \norm{\varphi_h \mathsf{f}}_\sigma^2 \le e^{2b} \norm{\mathsf{f}}_\sigma^2$ for every embedding $\sigma : F_Y \hookrightarrow \C$ and every $\mathsf{f} \in S_{\kappa_j - c_0 \eta}(Y)$;
+\item $N_{\mathrm{map}} \, \rk_{\cO_{F_Y}}(B_Y) \le \rk_{F_Y} S_{\kappa_j + c_0 \eta}(Y)$.
+\end{enumerate}
+\end{proposition}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}DescentMaps.\allowbreak{}covering\_\allowbreak{}descent\_\allowbreak{}maps\_\allowbreak{}compatible\_\allowbreak{}alt, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}MapsAt, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}DescentMaps.\allowbreak{}mapsCore, GlobalTheory.\allowbreak{}LevDesc.\allowbreak{}chiLat}\par}
+
+\begin{proof}
+Let $C \ge 0$ be the absolute constant of \cref{res:P9.S8.R24.L3}. Consider the finite conjunction on $\clsA$ of:
+\begin{itemize}
+\item the closed type-lattice and cardinality bound of \cref{res:P9.S8.R24.L5}~(b) (from~(a) and~(b));
+\item the cover-level parameter bounds of \cref{res:P9.S8.R17a}~(e) (from~(c), formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}size\_\allowbreak{}bounds\_\allowbreak{}for\_\allowbreak{}family\_\allowbreak{}alt});
+\item the asymptotic host scale estimates for threshold $M := 2C + 200$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}Sizes.\allowbreak{}hostN\_\allowbreak{}alt}, proved unconditionally on $\clsA_{\mathrm{hyp}}$ as in \cref{res:P9.S8.R17a}~(a));
+\item hypotheses~(b) and~(d).
+\end{itemize}
+By the closure calculus (\cref{res:P3.S4.R11}), this conjunction yields $\eps_1 > 0$ and, for each $\eps \in (0, \eps_1]$, a largeness threshold $K$ (while the outer existential parameter in the target property may be taken equal to $0$). Fix $\eps \in (0, \eps_1]$, a $(K, \CH)$-large family $\Fam \in \clsA_{\mathrm{hyp}}$ of parameter $\eps$, and $\CH \in \R$; let $x_0$ be the maximum of the five resulting scale thresholds. Fix $x > \xF$ with $x \ge x_0$, $\iota \in I(x)$, an admissible realised point $P$ at $(x, \iota)$, a lift index $j \in \{1, \dots, m-1\}$, and a good $L_x$-cover $Y$ of $P$ at index $j$.
+
+Put $z_0 := f r L_x$. From the cover-level parameter bounds (\cref{res:P9.S8.R17a}~(e)) and the host estimates for threshold $2C + 200$, we have: compatible core laws on $P$, $p_j, q_j \ge 1$ (since $1 \le j < m$, with $p_j + q_j = r$), $f \ge 8$, $[E:\Q] = 2f$ (whence $[E:\Q]/2 = f > 2$), $r \ge 100$, $L_x \ge 2C + 200 \ge 1$, $\log M_Y \le 30 L_x$, $\mathrm{sz}(E) \le 3 L_x$, $\log(fr) \le L_x$, $e \ge 4$, $g_0, g_1 > r+1$, $\abs{c_1} \le 9 r L_x$ for $c_1 = -\bigl(\frac{p_j-q_j}{2}\log\Om + q_j(\log d - \log\rd_E)\bigr)$, and an exponent $A_0 \ge 1$ such that $z_0^{12} \le P_* \le x^{A_0}$ and $(x^{A_0})^{2C+200} \le b$. Because $f \ge 8$ and $r \ge 100$, we have $z_0 \ge L_x \ge 2C + 200 \ge 1$; hence $x^{A_0} \ge z_0^{12} \ge 1$, and since $2C + 200 \ge 1$, it follows that $z_0^{12} \le x^{A_0} \le (x^{A_0})^{2C+200} \le b$.
+
+First, by \cref{res:P9.S8.R24.L5}~(b), there exist a type frame $\tau_{\mathrm{fr}}$ at the level of $Y$ (giving a type level with $A_Y = 1$ coprime to $M_Y$), a finite unipotent type subgroup $S \le G_{\mathrm{lev}}(Y)$, and a character $\chi : S \to F_Y^\times$ such that $B_Y$ equals the $\chi$-eigenlattice $L_\chi$ at weight $\kappa_j$ and $\log |S| \le 45 z_0^2$.
+
+Second, by \cref{res:P9.S8.R24.L3} applied with $L_\flat = L_x$, $\mathfrak{o} = 391 z_0^2$, $c_1$ as above (provided by~(d)), and $\tau_{\mathrm{fr}}$, there exists an integral cusp form $\mathsf{u} \in S_{c_0 \eta}(Y)_{\mathrm{int}}$ such that $\Delta_S(\mathsf{u})$ is a non-zero-divisor in the section ring of $Y$ and
+\[
+\norm{\mathsf{f} \cdot \gamma^* \mathsf{u}}_\sigma \le B \norm{\mathsf{f}}_\sigma \qquad \text{with } B := \exp(C z_0^9)
+\]
+for all $\gamma \in G_{\mathrm{lev}}(Y)$, all weights $G$ of even central weight, all $\mathsf{f} \in S_G(Y)$, and all $\sigma : F_Y \hookrightarrow \C$.
+
+Third, we check the budget inequality $|S|^3 B^2 \le e^{2b}$. Using $z_0 \ge 2C + 200 \ge 1$, $135 + 2C \le z_0$, $z_0^2 \le z_0^9$, and $z_0^{10} \le z_0^{12} \le b$, we obtain
+\begin{align*}
+|S|^3 B^2 &\le \exp(135 z_0^2 + 2 C z_0^9) \\
+&\le \exp\bigl((135 + 2C) z_0^9\bigr) \le \exp(z_0^{10}) \le \exp(z_0^{12}) \le e^b \le e^{2b}.
+\end{align*}
+
+Finally, take $G^- = \kappa_j - c_0 \eta$, $W = c_0 \eta$, $G = \kappa_j$, and $G^+ = \kappa_j + c_0 \eta$. Because $\kappa_j$ has even column count $n_V$, $\kappa_j$ has even central weight; $c_0 \eta$ has central weight $0$ (even), so $G^-$ and $W$ have even central weight. The weights $G$ and $G^+$ are good on $Y$ by~(b), and $G_{\mathrm{lev}}(Y)$ preserves $S_G(Y)$, $S_W(Y)$, their integral lattices, and Petersson norms by \cref{res:P9.S8.R24.L4}. Applying \cref{res:P9.S8.R24.L6} with $b_0 = b$ and $L_\chi = B_Y$ produces $N_{\mathrm{map}} = |S|$ and $F_Y$-linear maps $\varphi_1, \dots, \varphi_{N_{\mathrm{map}}} : S_{\kappa_j - c_0 \eta}(Y) \to S_{\kappa_j}(Y)$ satisfying~(1)--(4).
+\end{proof}

@@ -1,0 +1,327 @@
+% P14_S6.tex -- Part XIV, Section 6 (chunk 1 of 1): The record reads the count.
+% Body only. Units P14.S6.R01, R02, R03, R03a, R03b, R04, R05, R06, R07, R08, R08a
+% of blueprint/results_part14.jsonl, in file order.
+
+\section{The record reads the count}
+
+At a large scale $x$ of a family, choose one member for every class $u_0\in A$, all with the same top weights (a \emph{model}); its lattices and ledgers fill a skeleton record in the sense of \cref{res:P3.S3.R01}. This section shows that the class entries of this record read the inert-prime count of the host exactly (\cref{res:P14.S6.R01,res:P14.S6.R02,res:P14.S6.R04}), that the main term of the record is the main term of the count, and that the entries satisfy the size windows of \cref{res:P3.S3.R14} with the absolute exponent $\eK=5$ (\cref{res:P14.S6.R06}). It defines the conclusion of Theorem~D, a family \emph{tied} at a scale (\cref{res:P14.S6.R03a}), and proves the auxiliary statements on characters, node weights, the division in the norm and the loss clause that the Master Theorem (\cref{res:P14.S6.R08a}) and the global link of the next section consume. The Master Theorem is used in the proof of Theorem~D (\cref{res:P14.S7.R10}).
+
+\medskip\noindent\emph{Conventions of this section.}
+(1) $\Fam$ is a family of parameter $\eps$ (\cref{res:P3.S4.R09}) with threshold $\xF$, index sets $I(x)$ and window set $\Win$. For $x>\xF$ and $i\in I(x)$ the pair $P=(\mathsf P_{x,i},\mathsf L_{x,i})$ is a \emph{member of $\Fam$ at scale $x$}; its scale is $(x,\eps,J)$ by (F2), and $a,b,b',\Lx,\Xfl,\dOne,w_\flat=b'/(xn)$ and $X''=X_{\flat\flat}=xn\Xfl$ are its derived sizes (\cref{res:P2.S4.R01a}). ``Eventually'' has the meaning of \cref{res:P3.S4.R12}.
+(2) $G=E_0\times A$, $\Pl=\{g:g_1=0\}$, $c=((1,1),0)$, $\varphi_C$ and the coefficients $\varphi(n)$ of a character are those of \cref{res:P1.S4.R01,res:P1.S4.R02} with $H=A$; characters of $G$ are written $\varphi$, the trivial one $\mathbf 1$, and $\varphi_Q$ is the character $g\mapsto(-1)^{g_2}$ of $g=((g_1,g_2),h)$. The dictionary $\varpi\colon\{\pm1\}^2\times A\to G$ of \cref{res:P1.S5.R09}~(e), $\varpi(s_1,s_2,\gamma)=((\bar s_2,\bar s_1),\gamma)$ with $\bar 1=0$, $\overline{-1}=1$ ($s_1$ is the $q$-sign and $s_2$ the $d$-sign), is a group isomorphism which maps the places $\{s_2=1\}$ of \cref{res:P2.S5.R05} onto $\Pl$, $\tau_1(\gamma)$ to $((0,0),\gamma)$ and $\tau_2(\gamma)$ to $((0,1),\gamma)$; thus $\varphi_C(\varpi(s))=s_2$ and $\varphi_Q(\varpi(s))=s_1$.
+(3) For a host $H$ with primes $q,d$, modulus $N_H=Q_Sqd$ and Artin map $\mathrm{art}$, $D_H$ is its host datum, the datum of $(N_H,\varpi\circ\mathrm{art},q,d)$ (\cref{res:P1.S5.R09}~(f)); coefficients $\varphi(n)$ are taken for it; $\mathrm{art}(a)$ means $\mathrm{art}(a\bmod N_H)$ for an integer $a$ prime to $N_H$ (such $a$ is odd, as $2\mid Q_S$); and $\xi_\varphi$ is the primitive Dirichlet character of \cref{res:P1.S5.R11,res:P1.S5.R12} for $N_0=N_H$ and $\alpha=\varpi\circ\mathrm{art}$, that is, the primitive character inducing the Dirichlet character $a\mapsto\varphi(\varpi(\mathrm{art}(a)))$ modulo $N_H$.
+(4) At a point with size data: $\eta_{\rm sz}>0$ is the real number $\eta$ of (S16) of \cref{res:P3.S4.R03} (the letter $\eta$ is reserved for an entry of the skeleton record), $\ell_d=\re\LdL\chid$ (S12), $\mathrm{La}=\log(a\,\rd_E)$, $S$ the support, $\operatorname{sz}(w,y)=2\ell_we_wy$, $\mathcal W(P)$ the set of words, $S_2$ the second set of the host and $\mathrm{IO}(P)=\sum_{w\in S}\ell_we_w\io(w)$.
+(5) For a point $P$ and $1\le j\le m$ the \emph{lift weights} are $w^P_j\colon\Pl\to\R$, $w^P_j(\rho)=e_j(\varpi^{-1}(\rho))$: the weight of the lift $j$ (\cref{res:P3.S4.R01}~(b)) at the place $\varpi^{-1}(\rho)$ of $P$ (\cref{res:P3.S4.R02}~(P3)).
+(6) The formula of \cref{res:P1.S4.R03}~(a) defines $\ASK_N(a,t,w)$ for every real-valued $w$ on $\Pl$; positivity of $w$ is needed only for $\MAIN(a,w)$.
+
+%=====================================================================
+\begin{definition}[Record reading the inert-prime count]\label{res:P14.S6.R01}\Origin{F}
+Let $H$ be a finite abelian group, $G=E_0\times H$, and let $D$ be a datum for $H$ with $d\ge1$ (\cref{res:P1.S4.R01}~(e)), $\ell\colon\widehat G\to\C$ a function, $N\in\N$, $\mathcal T\subseteq H$, $a=(a(t))_{t\in\mathcal T}$ real numbers and, for $h\in H$ and $j\in[m]$, functions $w_{h,j}\colon\Pl\to\R$. Let $\mathcal D$ be a skeleton record over an index frame $(U_0,\mathcal W,\mathrm{Top},m,f)$ (\cref{res:P3.S3.R01}), $\mathrm{tr}\colon U_0\to H$ a map and $e_T\colon\mathrm{Top}\to\mathcal T$, $e_P\colon[f]\to\Pl$ bijections. The record \emph{reads} $(D,\ell,N,\mathcal T,a,w)$ through $(\mathrm{tr},e_T,e_P)$ if
+\begin{enumerate}[label=(R\arabic*),leftmargin=*]
+\item $a_\tau=a(e_T(\tau))$ for $\tau\in\mathrm{Top}$;
+\item $w_{u_0,j,\rho}=w_{\mathrm{tr}(u_0),j}(e_P(\rho))$ for $u_0\in U_0$, $j\in[m]$, $\rho\in[f]$;
+\item $\gamma$ is Euler's constant;
+\item $\lambda_K=\re\ell(\varphi_C)$;
+\item $\ASK(u_0)=\sum_{t\in\mathcal T}\sum_{j\in[m]}\ASK_N\bigl(a(t),t,w_{\mathrm{tr}(u_0),j}\bigr)$ for $u_0\in U_0$, the count formed with $D$.
+\end{enumerate}
+For a subset $\mathcal T'\subseteq H$, the record satisfies the \emph{budget bounds for $\mathcal T'$} if
+\[
+B_0\le2\abs H\,m\,b\,x^{\eps},\qquad N_c\le\frac{\abs{\mathcal T'}\,k\,b\,x^{\eps}}{\abs H\cdot\abs H\,x^{-\eps}};
+\]
+when $x>0$ the right side of the second bound is $\abs{\mathcal T'}\,k\,b\,x^{2\eps}/\abs H^{2}$.
+If $a(t)>0$ for all $t\in\mathcal T$ and $w_{h,j}>0$ on $\Pl$ for all $h,j$, the \emph{gap} at $h\in H$ is $\gap(h)=\sum_{t\in\mathcal T}\sum_{j\in[m]}\bigl(\ASK_N(a(t),t,w_{h,j})-\re\MAIN(a(t),w_{h,j})\bigr)$, as in \cref{res:P1.S4.R03}~(d). No sign condition on the numbers $a(t)$ enters the notion of reading; if $a(t)\ge0$ only, the gap is defined by the same formula with $\MAIN(0,w)$ read as $0$ (the limit of $\MAIN(a,w)$ as $a\to0^{+}$).
+\end{definition}
+{\raggedright\Lean{Deduction.CH.IdentU, Deduction.CH.BNBoundsU, Deduction.CH.gapA, Formalism.LFunctionChainParameters.characterSumData.askD, Formalism.BasicNotions.SizeData{\textsubscript{2}}.MAIN, Formalism.D5.E0, Formalism.D5.InPhi, Formalism.D5.PhiSet}\par}
+
+%=====================================================================
+\begin{lemma}[Main is the inert-count main term]\label{res:P14.S6.R02}\Origin{F}
+In the situation of \cref{res:P14.S6.R01}, assume that the record reads $(D,\ell,N,\mathcal T,a,w)$ through $(\mathrm{tr},e_T,e_P)$, that $a(t)>0$ for all $t\in\mathcal T$ and that $w_{h,j}>0$ on $\Pl$ for all $h,j$. Then for every $u_0\in U_0$ the main term of the class (\cref{res:P3.S3.R02}~(5)) is
+\[
+\MAIN(u_0)=\sum_{t\in\mathcal T}\sum_{j\in[m]}\re\MAIN\bigl(a(t),w_{\mathrm{tr}(u_0),j}\bigr),
+\]
+hence $\gap(\mathrm{tr}(u_0))=\ASK(u_0)-\MAIN(u_0)$. Both identities remain true if $a(t)\ge0$ only, with $\MAIN(0,w)$ read as $0$ as in \cref{res:P14.S6.R01}: by (R1) a number $a(t)=0$ is an entry $a_\tau=0$ of the record, and the terms of such a $\tau$ in \cref{res:P3.S3.R02}~(5) and of such a $t$ on the right-hand side are $0$. (The formalization states the first identity without any sign hypothesis, the logarithm of a non-positive number having there a conventional value; the case $a(t)=0$ is the only such case that has a meaning here.)
+\end{lemma}
+\Lean{Deduction.ch\_top\_main\_eq}
+\begin{proof}
+Since $e_P$ is a bijection, $f=\abs\Pl$, and $\sum_{\rho\in[f]}\Theta(e_P(\rho))=\sum_{\rho\in\Pl}\Theta(\rho)$ for every function $\Theta$ on $\Pl$; likewise $\sum_{\tau\in\mathrm{Top}}\Theta(e_T(\tau))=\sum_{t\in\mathcal T}\Theta(t)$. By (R2) the weights $w_{u_0,j,\rho}$ are positive, so $\MAIN(u_0)$ is defined, and as $a_\tau>0$ it equals $\sum_j\sum_\tau a_\tau\bigl(\log a_\tau-1-\gamma+\lambda_K-f^{-1}\sum_{\rho\in[f]}\log w_{u_0,j,\rho}\bigr)$ (remark after \cref{res:P3.S3.R02}). For real $a>0$ and $w>0$ on $\Pl$, the number $a(\log a-1-\gamma-\abs\Pl^{-1}\sum_{\rho\in\Pl}\log w(\rho))$ is real, so $\re\MAIN(a,w)=a\bigl(\log a-1-\gamma+\re\ell(\varphi_C)-\abs\Pl^{-1}\sum_{\rho\in\Pl}\log w(\rho)\bigr)$. Insert (R1) to (R4), reindex the sum over $\rho$ by $e_P$ and the sum over $\tau$ by $e_T$, and exchange the finite sums over $j$ and $t$: this is the first identity. The second follows from it, the definition of $\gap$ and (R5).
+\end{proof}
+
+%=====================================================================
+\begin{definition}[The model of a family at scale $x$, the count of a member, and the record of a model]\label{res:P14.S6.R03}\Origin{F}
+Let $\Fam$ be a family of parameter $\eps$ and $x>\xF$. By (F3) of \cref{res:P3.S4.R09} all members of $\Fam$ at scale $x$ have the same ranks $(k,m,t)$ over the same frame, hence the same group $A$ with $n=\abs A$, $f=2n$ and generator $a_0$ of $\Azero$, the same top set $\Top\subseteq A$ and the same second set $S_2$ (see the remark after this definition for the form of (F3) used). Put $\Thick^{\circ}=\{z\,a_0:z\in S_2\}\subseteq\Azero$; since $0\le z<n_0$ on $S_2$ (\cref{res:P2.S5.R05}~(C6)), $\abs{\Thick^\circ}=\abs{S_2}$. A place $\rho\in\Pl$ is \emph{thick at} $u_0\in A$ if $\rho=((0,1),s+u_0)$ with $s\in\Thick^\circ$; by Convention~(2), $\rho$ is thick at the base class $u_0$ of a member if and only if $\varpi^{-1}(\rho)$ is a thick place of that member (\cref{res:P2.S5.R05}~(d)). Fix a bijection $e_P\colon[f]\to\Pl$ (it exists, $\abs\Pl=2n=f$ by \cref{res:P1.S4.R04}~(i)).
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item A \emph{model} of $\Fam$ at $x$ is a quadruple $\mathfrak M=(i_0,(a_t)_{t\in\Top},(b_t)_{t\in\Top},\mathrm{pt})$ with $i_0\in I(x)$, integers $a_t,b_t$ and a map $\mathrm{pt}\colon A\to I(x)$ such that for every $u_0\in A$ the member $\mathrm{pt}(u_0)$ has base class $u_0$ and top weights $a_t(\mathrm{pt}(u_0))=a_t$, $b_t(\mathrm{pt}(u_0))=b_t$ ($t\in\Top$). We write $w_{u_0,j}=w^{\mathrm{pt}(u_0)}_j$. No relation between $i_0$ and $(a_t,b_t)$ is required.
+\item For a member $P$ and $N\in\N$ the \emph{count of $P$ with cut $N$} is
+\[
+\ASK_N(P)=\sum_{t\in\Top}\sum_{j=1}^{m}\ASK_N\bigl(a_t(P),t,w^P_j\bigr),
+\]
+the inert-prime count of \cref{res:P1.S4.R03}~(a) for the datum $D_{H_P}$ of the host $H_P$ of $P$. The cut $N$ is \emph{admissible for $P$} if $w^P_j(\rho)>0$ and $a_t(P)\le N\,w^P_j(\rho)$ for all $t\in\Top$, $1\le j\le m$, $\rho\in\Pl$.
+\item Let $\mathfrak M$ be a model, $N\in\N$, $\CH,\bar\eta,\bar e\in\R$ and $\eta,e\colon A\to\R$. The \emph{record of $\mathfrak M$ with cut $N$} is the skeleton record $\mathcal D=\mathcal D(\mathfrak M;N,\CH,\bar\eta,\bar e,\eta,e)$ over the index frame $(A,\ u_0\mapsto\mathcal W(\mathrm{pt}(u_0)),\ \Top,\ m,\ f)$ with the entries:
+\begin{enumerate}[label=(\roman*)]
+\item (read at $i_0$) $x$; $\eps$; $a,b,b'$; $k$; $L=\Lx$; $L_a=\mathrm{La}$; $B_0=f\,m\,b\,x^{\eps}$; $N_c=\abs{S_2}\,k\,b\,x^{2\eps}/n^{2}$; $\gamma$ Euler's constant; $\lambda_K=\ell_d$; $v=\rd_E/2$; $\ell_g=\log(g_0g_1)$;
+\item $a_t$ for $t\in\Top$ (the numbers of $\mathfrak M$), and $w_{u_0,j,\rho}=w_{u_0,j}(e_P(\rho))$ for $u_0\in A$, $j\in[m]$, $\rho\in[f]$;
+\item for $u_0\in A$ and a word $u$ of $P=\mathrm{pt}(u_0)$, computed at $P$: $\rk_u=\rk\Nu u$, $\Tu u$, $\slope(\Nu u)$, $\mumax(\Nu u)$, $\hu u$, $\slope(\Mu u)$, $\mumax(\Mu u)$ and $\Ee_{u,j}=\sum_{w\in S}\operatorname{sz}(w,E(u,j,w))$ ($j\in[m]$);
+\item for $u_0\in A$, computed at $P=\mathrm{pt}(u_0)$: $\slope(\Rdual)$, $\mumin(\Rdual)$, $\Fo$, $\Ga$, $\io(u_0)=\mathrm{IO}(P)$, the defect $\delta(u_0)$ of $P$, and
+\[
+\ASK(u_0)=\sum_{t\in\Top}\sum_{j=1}^{m}\ASK_N\bigl(a_t,t,w_{u_0,j}\bigr)\qquad\text{(the count for the datum }D_{H_{i_0}});
+\]
+\item $\mathcal H(u_0)=x^{\CH}b$, the given $\eta(u_0)$ and $e(u_0)$, and the caps $\bar\delta=\exp(-x^{\eps/(7J)})$, $\bar\eta$, $\bar e$.
+\end{enumerate}
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{Formalism.MainNotions.Lnk.Mod, Formalism.MainNotions.Lnk.Mod.data, Formalism.MainNotions.Lnk.Mod.w, Formalism.MainNotions.Lnk.Mod.TT, Formalism.MainNotions.Lnk.Mod.T2, Formalism.MainNotions.Lnk.Mod.a, Formalism.MainNotions.Lnk.Mod.eT, Formalism.MainNotions.Lnk.Mod.eP, Formalism.MainNotions.Lnk.Mod.AD, Formalism.MainNotions.arithOf, Formalism.MainNotions.gcode, Formalism.MainNotions.mcode, Formalism.MainNotions.hval, Formalism.MainNotions.Lnk.IOsum, Formalism.MainNotions.Lnk.lgG, Formalism.MainNotions.GamL}\par}
+\noindent The count of a member involves $w^P_j$ only on $\Pl$ and $a_t(P)$ only for $t\in\Top$ (Convention~(6)). The formalization codes classes of $A$ by integers below $n$, indexes lifts from $0$ and places through an arbitrary bijection with $\Pl$, and records two further entries, $\log\Gamma$ with $\Gamma=\exp(C_\Gamma m^5f\Lx)$ and $\sum_{w\in S}\operatorname{sz}(w,\tau(w))$, which no relation of \cref{res:P3.S3.R03} or \cref{res:P3.S3.R14} involves; they are omitted. Condition (F3) of \cref{res:P3.S4.R09} is used here, and in \cref{res:P14.S6.R04}~(a), in the form in which the formalization states it: the second set $S_2\subset\N$ of the host is the same for all members at scale $x$. The thick set $\Thick=\{z\,a_0+v_0:z\in S_2\}$ of a member moves with its base class $v_0$ (\cref{res:P2.S5.R05}~(d)) and so cannot be common to members with different base classes, as in a model; what is common is $S_2$, hence $\Thick^\circ$ and $\abs\Thick=\abs{S_2}$.
+
+%=====================================================================
+\begin{definition}[The tied package: a family tied at a scale]\label{res:P14.S6.R03a}\Origin{F}
+Let $\Fam$ be a family of parameter $\eps$, $x>\xF$, and $\eD,\eL,K,\cHH,\eK,C_L\in\R$. For a member $i_0\in I(x)$ with host $H=H_{i_0}$ let $\ell=\ell_{i_0}\colon\widehat G\to\C$ be $\ell(\varphi)=\LdL{\xi_\varphi}$ for $\varphi\ne\mathbf 1$ and $\ell(\mathbf 1)=0$ (the function of \cref{res:P1.S5.R12}~(iii) for the raw host of $H$; the value at $\mathbf 1$ is never used), and let $G_\varphi$ be the functions of \cref{res:P1.S4.R02}~(b) formed with $D_H$ and $\ell$. The family $\Fam$ is \emph{tied at $x$ with exponents $(\eD,\eL)$ and constants $(K,\cHH,\eK,C_L)$} if there exist a model $\mathfrak M=(i_0,(a_t),(b_t),\mathrm{pt})$ of $\Fam$ at $x$, $N\in\N$, reals $\theta,\bar\delta,\bar\eta,\bar e$, functions $\mathcal H,\eta,e\colon A\to\R$ and a constants record $\mathcal C=(c_{\rm Div},e_{\rm Div},c_E,c_H,c_{\rm Count},c_{\rm Slope},c_{\rm Sl1},c_{\rm Loss},e_{\rm Loss},c^{\mathcal C}_{HH})$ (\cref{res:P3.S3.R01}; we write $c^{\mathcal C}_{HH}$ for its last entry, to distinguish it from the given number $\cHH$) with
+\[
+e_{\rm Div}\le\eD,\qquad e_{\rm Loss}\le\eL,\qquad c^{\mathcal C}_{HH}\le\cHH,
+\]
+such that (T0) to (T8) hold. Here $\mathcal D$ is the skeleton record whose entries (i) to (iv) are those of the record of $\mathfrak M$ with cut $N$ (\cref{res:P14.S6.R03}~(3)) and whose entries (v) are the chosen $\mathcal H(u_0)$, $\eta(u_0)$, $e(u_0)$, $\bar\delta$, $\bar\eta$, $\bar e$; $X''=xn\Xfl$; and $a,b,b',k,m,n,\Xfl,\eta_{\rm sz}$ are those of the members at scale $x$.
+\begin{enumerate}[label=(T\arabic*),leftmargin=*]
+\setcounter{enumi}{-1}
+\item $\lambda_K=\re\ell(\varphi_C)$.
+\item $(\mathcal D,\mathcal C,X'')$ satisfies the skeleton package (S1) to (S11) (\cref{res:P3.S3.R03}).
+\item $(\mathcal D,\mathcal C,X'')$ satisfies the error windows (EW1) to (EW7) with constants $(\eK,K)$ (\cref{res:P3.S3.R14}).
+\item $B_0\le2n\,m\,b\,x^{\eps}$ and $N_c\le\abs{S_2}\,k\,b\,x^{2\eps}/n^{2}$ (the budget bounds of \cref{res:P14.S6.R01} for $\Thick^\circ$, as $x>0$ and $\abs{\Thick^\circ}=\abs{S_2}$).
+\item $\eta_{\rm sz}\ge0$, $\Xfl>0$, $b'>0$, $b'\Xfl\le xb$, $\theta\ge0$; $\abs{a_t/b-x}\le1$ for $t\in\Top$; and for all $u_0\in A$, $1\le j\le m$: $w_{u_0,j}(\rho)>0$ for $\rho\in\Pl$, $b\le w_{u_0,j}(\rho)\le b+\eta_{\rm sz}+1$ if $\rho$ is thick at $u_0$, $w_{u_0,j}(\rho)\le2b'$ for the other $\rho\in\Pl$, and $a_t/w_{u_0,j}(\rho)\le N$ for $t\in\Top$, $\rho\in\Pl$.
+\item $\abs{G_\varphi(y)}\le\theta\,y$ for every $\varphi\in\widehat G$ (for $\varphi=\mathbf 1$, $G_{\mathbf 1}=\Gz$) and every real $y\ge\Xfl/3$.
+\item For $\varphi\in\{\varphi_Q,\varphi_C,\varphi_C\varphi_Q\}$: $\abs{G_\varphi(x)}\le x^{1/2+\eps}$ and $\abs{\ell(\varphi)}\le C_L\log x$.
+\item $2f(x+1)\theta\le1/x$ and $6f(x+1)(\eta_{\rm sz}+1)\le b/x$.
+\item $a\le2xb$; $\tfrac12x^{-\eps/8}n\le\abs\Top$; $x^{-\eps}\le\abs{S_2}/n$; $x^{1/2-\eps}\le m$; $k\le n^{2}x^{1/2-\eps}$.
+\end{enumerate}
+The family $\Fam$ is \emph{tied with exponents $(\eD,\eL)$ at all large $x$ of its window set} if there are reals $K,\cHH,\eK,C_L,x_0$ with $x_0>\xF$ such that $\Fam$ is tied at every $x\in\Win$ with $x\ge x_0$, with these exponents and constants.
+\end{definition}
+{\raggedright\Lean{Formalism.MainNotions.ChainTied, Formalism.MainNotions.TiePts, Formalism.MainNotions.TieGlobal, Formalism.MainNotions.TieLocal, Formalism.MainNotions.TieArith, Formalism.LFunctionChainParameters.LChain.Ident, Formalism.LFunctionChainParameters.LChain.BNBounds, Formalism.LFunctionChainParameters.LChain.GrowthInequalityRemainingHyps, Formalism.LFunctionChainParameters.LChain.GrowthInequalitySizes, Formalism.LFunctionChainParameters.ThickSetMeanBounds.NodeSizes, Formalism.LFunctionChainParameters.ThickSetMeanBounds.ValuesAtX}\par}
+\noindent In the formalization the function $\ell$ is existential and pinned by the requirement that $\ell(\varphi)=\LdL\chi$ for every primitive $\chi$ with $\chi(n)=\varphi(n)$ for all $n\ge1$ ($\varphi\ne\mathbf 1$); by \cref{res:P1.S5.R12}~(iv) a function has this property if and only if it agrees with the function $\ell$ above at every $\varphi\ne\mathbf 1$, and the value at $\mathbf 1$ enters none of (T0) to (T8). The conditions on $\mathcal D$ that tie it to the model are part of the formalization's definition; here they are built into the choice of $\mathcal D$. Condition (T4) asks the node bounds for all classes $u_0\in A$, whereas the size condition of \cref{res:P1.S5.R01} asks them only for $u_0\in\Azero$; with $f=\abs\Pl=2\abs A$, (T4), (T5), (T7) are the conditions (Size), (Thin), (Cost) of \cref{res:P1.S5.R01} for $\Thick^\circ$ (for all $u_0\in A$), and (T8) is (Rest) of \cref{res:P1.S5.R07} with $n_T=\abs\Top$, $n_2=\abs{S_2}$; (T3) is the budget bound of \cref{res:P14.S6.R01}.
+
+%=====================================================================
+\begin{lemma}[The sign characters of a host are Kronecker characters; host characters]\label{res:P14.S6.R03b}\Origin{F}
+Let $H$ be a host (\cref{res:P2.S5.R05}) with primes $q\equiv3\pmod 8$, $d\equiv7\pmod{16}$, modulus $N_H=Q_Sqd$ and Artin map $\mathrm{art}$, and let $\varphi$ be a character of $G$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\setcounter{enumi}{-1}
+\item Two primitive Dirichlet characters which agree on all integers $a\ge1$ prime to some integer $M\ge1$ are equal (same modulus, same values).
+\item $\xi_\varphi(a)=\varphi(\varpi(\mathrm{art}(a)))$ for every integer $a\ge1$ prime to $N_H$. Consequently $\xi_\varphi$ is the unique primitive Dirichlet character $\chi$ with $\chi(p)=\varphi(\varpi(\mathrm{gal}(\Frob_p)))$ for all primes $p\nmid N_H$, $\Frob_p$ the Frobenius element of $E$ at $p$; and $\xi_\varphi=1$ if and only if $\varphi=\mathbf 1$.
+\item For every integer $a\ge1$ prime to $N_H$: $\varphi_Q(\varpi(\mathrm{art}(a)))=\bigl(\frac{-q}a\bigr)$ and $\varphi_C(\varpi(\mathrm{art}(a)))=\bigl(\frac{-d}a\bigr)$ (Jacobi symbols). Consequently $\xi_{\varphi_Q}$, $\xi_{\varphi_C}$, $\xi_{\varphi_C\varphi_Q}$ agree, on all integers $a\ge1$ prime to $8qd$, with the Kronecker symbols $\bigl(\frac{-q}a\bigr)$, $\bigl(\frac{-d}a\bigr)$, $\bigl(\frac{-d}a\bigr)\bigl(\frac{-q}a\bigr)$.
+\item Every primitive Dirichlet character which agrees with $\bigl(\frac{-d}\cdot\bigr)$ on the integers prime to some $M\ge1$ is the character $\chid=\bigl(\frac\cdot d\bigr)$ modulo $d$, and $\LdL\chid$ is real. In particular $\xi_{\varphi_C}=\chid$ and $\LdL{\xi_{\varphi_C}}=\ell_d$.
+\item $\xi_\varphi$ is a host character of $H$ in the sense of (Ch5) of \cref{res:P3.S4.R12}: it is primitive, and $\xi_\varphi(a)=\vartheta(\mathrm{art}(a))$ for all integers $a\ge1$ prime to $N_H$, with the character $\vartheta=\varphi\circ\varpi$ of $\{\pm1\}^2\times A$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.GlobalTheoryTheory.ConductorDivisibility.jnt\_induces\_ch, Formalism.MainNotions.GlobalTheoryTheory.ConductorDivisibility.jnt\_induces\_ps, Formalism.MainNotions.GlobalTheoryTheory.ConductorDivisibility.jnt\_induces\_chps, Formalism.MainNotions.GlobalTheoryTheory.ConductorDivisibility.jnt\_reads\_apply, Formalism.MainNotions.GlobalTheoryTheory.ConductorDivisibility.jnt\_psC\_Phi, Formalism.MainNotions.GlobalTheoryTheory.ConductorDivisibility.jnt\_chC\_Phi, Formalism.MainNotions.GlobalTheoryTheory.ConductorDivisibility.jnt\_induces\_of, Formalism.MainNotions.GlobalTheoryTheory.ConductorDivisibility.jnt\_exists\_kron, Formalism.MainNotions.GlobalTheoryTheory.ConductorDivisibility.jnt\_prim\_isCharED, Formalism.MainNotions.GlobalTheoryTheory.log\_deriv\_L\_one\_eq\_of\_induces, Formalism.MainNotions.ZetaZeroFreeRegion.Lp\_chC\_eq, Formalism.MainNotions.LnkBr.prim\_both, Formalism.MainNotions.LnkBr.prim\_one\_iff}\par}
+\begin{proof}
+(0) Let $\chi_i$ be primitive modulo $N_i$ ($i=1,2$) and put $L=N_1N_2M$. Every class $u\in(\Z/L\Z)^\times$ contains an integer $a\ge1$, which is prime to $L$, hence to $M$, $N_1$, $N_2$; so the characters $u\mapsto\chi_i(u\bmod N_i)$ modulo $L$ induced by $\chi_1$ and $\chi_2$ coincide. A Dirichlet character is induced by exactly one primitive character (Montgomery--Vaughan, \emph{Multiplicative Number Theory I}, \S9.1); hence $\chi_1=\chi_2$.
+
+(i) The first statement holds because a primitive character inducing a character $\chi$ modulo $N_H$ agrees with $\chi$ on the integers prime to $N_H$. For a prime $p\nmid N_H$, $\mathrm{gal}(\Frob_p)=\mathrm{art}(p)$ (\cref{res:P2.S1.R06}~(iii)), so $\xi_\varphi(p)=\varphi(\varpi(\mathrm{gal}(\Frob_p)))$. If $\chi$ is primitive with the same values at all primes $p\nmid N_H$, then $\chi$ and $\xi_\varphi$ agree on all integers $a\ge1$ prime to $N_H$, both being completely multiplicative there; by (0), $\chi=\xi_\varphi$. The last statement is \cref{res:P1.S5.R12}.
+
+(ii) Write $\mathrm{art}(a)=(s_1,s_2,\gamma)$. By Convention~(2), $\varphi_Q(\varpi(\mathrm{art}(a)))=s_1$ and $\varphi_C(\varpi(\mathrm{art}(a)))=s_2$. By the field condition (F1) of \cref{res:P2.S5.R05}, $s_1=(\frac aq)$, and by \cref{res:P2.S1.R06}~(i), $s_2=(\frac ad)$. For a prime $r\equiv3\pmod 4$ and an odd integer $a\ge1$ prime to $r$, quadratic reciprocity for Jacobi symbols gives $(\frac{-r}a)=(\frac{-1}a)(\frac ra)=(-1)^{(a-1)/2}(-1)^{\frac{a-1}2\frac{r-1}2}(\frac ar)=(\frac ar)$, since $\frac{r-1}2$ is odd. This gives the two identities ($a$ is odd). For the consequence, let $\kappa_q=(\frac\cdot q)$ and $\kappa_d=(\frac\cdot d)$, primitive characters modulo the primes $q$, $d$ (non-trivial characters of prime modulus), and let $\kappa_{qd}$ be the primitive character inducing $a\mapsto(\frac aq)(\frac ad)$ modulo $qd$. By (i) and the first part, $\xi_{\varphi_Q}$ and $\kappa_q$, $\xi_{\varphi_C}$ and $\kappa_d$, $\xi_{\varphi_C\varphi_Q}$ and $\kappa_{qd}$ agree on the integers prime to $N_H$ (for the product use that $\varphi_C\varphi_Q(g)=\varphi_C(g)\varphi_Q(g)$); by (0) they are equal. For $a\ge1$ prime to $8qd$ (so $a$ odd and prime to $q$, $d$), $\kappa_q(a)=(\frac aq)=(\frac{-q}a)$, $\kappa_d(a)=(\frac{-d}a)$ and $\kappa_{qd}(a)=(\frac{-q}a)(\frac{-d}a)$, the Jacobi and Kronecker symbols agreeing at odd $a$.
+
+(iii) Let $a\ge1$ be prime to $d$ and write $a=2^va'$ with $a'$ odd. Since $d\equiv7\pmod 8$, the Kronecker symbol $(\frac{-d}2)$ is $1$ ($-d\equiv1\pmod8$) and $(\frac2d)=1$; with the reciprocity of (ii) for $a'$,
+\[
+\Bigl(\frac{-d}a\Bigr)=\Bigl(\frac{-d}2\Bigr)^v\Bigl(\frac{-d}{a'}\Bigr)=\Bigl(\frac{a'}d\Bigr)=\Bigl(\frac2d\Bigr)^v\Bigl(\frac{a'}d\Bigr)=\Bigl(\frac ad\Bigr).
+\]
+So a primitive $\chi$ agreeing with $(\frac{-d}\cdot)$ off $M$ agrees with the primitive character $\chid=\kappa_d$ on the integers prime to $Md$, and $\chi=\chid$ by (0). As $\chid$ is real and non-trivial, $L(\sigma,\chid)=\sum_n\chid(n)n^{-\sigma}$ and $L'(\sigma,\chid)=-\sum_n\chid(n)(\log n)n^{-\sigma}$ are real for real $\sigma>1$; since $L(s,\chid)$ is entire and $L(1,\chid)\ne0$ (\cref{res:P1.S2.R01}, $\chid$ being non-principal), $L(1,\chid)$ and $L'(1,\chid)$ are limits of real numbers, hence real, and so is their quotient. The last sentence follows from (ii) and the definition of $\ell_d$.
+
+(iv) $\xi_\varphi$ is primitive by definition, and the identity is (i).
+\end{proof}
+\noindent In the formalization the character of (i) is chosen among the primitive characters whose values at the primes not dividing the discriminant of $E$ are the values of $\varphi\circ\varpi$ at the Frobenius elements (rather than at the primes not dividing $N_H$, as in (i)); it is identified with $\xi_\varphi$ there. Only the form of (i) stated above is used in this paper.
+
+%=====================================================================
+\begin{lemma}[The record reads the arithmetic of the host (identification)]\label{res:P14.S6.R04}\Origin{F}
+Let $\Fam$ be a family of parameter $\eps$ and $x>\xF$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item \emph{(Common arithmetic.)} Any two members $P,P'$ of $\Fam$ at scale $x$ have the same frame, ranks, $q$, $d$, $Q_S$, hence the same modulus $N_H$, and their Artin maps agree on $(\Z/N_H\Z)^\times$; consequently $D_{H_P}=D_{H_{P'}}$. Moreover $P$ and $P'$ have the same scale, the same $m,f,k,n$, $\abs\Top$, $\eta_{\rm sz}$, and the same values of $\mathrm{La}$, $B_0$, $N_c$, $\ell_d$, $v=\rd_E/2$, $\log(g_0g_1)$, $\Gamma=\exp(C_\Gamma m^5f\Lx)$ and $\log\Om=\gamma+\log(2\pi/\rd_E)-\ell_d$.
+\item \emph{(The record reads the model.)} Let $\mathfrak M$ be a model of $\Fam$ at $x$ and $\mathcal D$ a record of $\mathfrak M$ with cut $N$. For $u_0\in A$, $P=\mathrm{pt}(u_0)$, a word $u$ of $P$, $1\le j\le m$ and $F\colon\R\to\R$:
+\begin{enumerate}[label=(b\arabic*)]
+\item $\sum_{\rho\in[f]}F(w_{u_0,j,\rho})=\sum_\tau F(e_j(\tau))$, the right-hand sum over the $f$ places $\tau$ of $P$;
+\item $\sum_{t\in\Top}F(a_t(P))=\sum_{t\in\Top}F(a_t)$;
+\item the main term of the division link at $P$ (\cref{res:P3.S4.R03}) is $\sum_{t\in\Top}\bigl(m(\mathrm{ph}(a_t)-a_t\log\Om)-a_t\log\Tu u\bigr)$, $\mathrm{ph}(y)=y\log y-y$, with $\log\Om=\gamma+\log(\pi/v)-\lambda_K$ formed with the entries of $\mathcal D$ (\cref{res:P3.S3.R02}~(1));
+\item $\sum_{j=1}^m\Ee_{u,j}=\Ee(u)$, the error total of $P$;
+\item if $\sum_u\rk\Nu u>0$, the mean slope $s(u_0)$ and the spread $\operatorname{sp}(u_0)$ of $\mathcal D$ (\cref{res:P3.S3.R02}~(3)) are the mean $s_{\mathcal W}$ (\cref{res:P3.S4.R18}) and the excess $u_F$ (\cref{res:P14.S5.R06}~(b)) of $P$;
+\item $\mathcal D$ reads $(D_{H_{i_0}},\ell,N,\Top,(a_t),(w_{h,j}))$ through $(\mathrm{id}_A,\mathrm{id}_\Top,e_P)$ in the sense of \cref{res:P14.S6.R01}, for every $\ell\colon\widehat G\to\C$ with $\re\ell(\varphi_C)=\ell_d$; $\ASK(u_0)=\ASK_N(\mathrm{pt}(u_0))$; $\mathcal D$ satisfies the budget bounds for $\Thick^\circ$, with equality; and if $w_{u'_0,j}>0$ on $\Pl$ for all $u'_0\in A$ and all $j$ (so that $\gap$ is defined), then $\gap(u_0)=\ASK(u_0)-\MAIN(u_0)$.
+\end{enumerate}
+\item \emph{(The function $\ell$.)} Let $P$ be a point with size data and host $H$, and let $\ell(\varphi)=\LdL{\xi_\varphi}$ for $\varphi\ne\mathbf 1$.
+\begin{enumerate}[label=(c\arabic*)]
+\item If $\varphi\ne\mathbf 1$ and $\chi$ is a primitive Dirichlet character with $\chi(n)=\varphi(n)$ for all $n\ge1$ (coefficients for $D_H$), then $\ell(\varphi)=\LdL\chi$.
+\item $\re\ell(\varphi_C)=\ell_d$.
+\item Let $x',\eps',c_6\in\R$, $x'>0$. If $\abs{\gch\chi(y)}\le y\exp(-c_6x'^{\eps'/8})$ for every host character $\chi$ of $H$ and every $y\ge\exp(x'^{\eps'/3})/3$, then $\abs{G_\varphi(y)}\le y\exp(-c_6x'^{\eps'/8})$ for every $\varphi\in\widehat G$ and every such $y$, $G_\varphi$ formed with $D_H$ and $\ell$.
+\item Let $x',\eps',C_5\in\R$, $x'>0$. If $\abs{\gch\chi(x')}\le x'^{1/2+\eps'}$ and $\abs{\LdL\chi}\le C_5\log x'$ for every primitive Dirichlet character $\chi$ which agrees on the integers prime to $8qd$ with $(\frac{-q}\cdot)$, with $(\frac{-d}\cdot)$ or with $(\frac{-d}\cdot)(\frac{-q}\cdot)$, then $\abs{G_\varphi(x')}\le x'^{1/2+\eps'}$ and $\abs{\ell(\varphi)}\le C_5\log x'$ for $\varphi\in\{\varphi_Q,\varphi_C,\varphi_C\varphi_Q\}$.
+\end{enumerate}
+In particular, if $\Fam$ satisfies the design choices $E(C_0,\CH)$ (\cref{res:P3.S4.R21}~(a)) with constants $C_5,c_6$, then there is $x_1$ such that at every $x\ge\max(x_1,\xF+1)$ and for every $i_0\in I(x)$ the conditions (T0), (T5) with $\theta=\exp(-c_6x^{\eps/8})$ and (T6) with $C_L=C_5$ of \cref{res:P14.S6.R03a} hold for $\ell=\ell_{i_0}$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.Lnk.Mod.hAD, Formalism.MainNotions.Lnk.arithOf\_heq, Formalism.MainNotions.Lnk.cftData\_congr, Formalism.MainNotions.Lnk.Mod.sum\_places, Formalism.MainNotions.Lnk.Mod.main\_eq, Formalism.MainNotions.Lnk.Mod.tiePts, Formalism.MainNotions.Lnk.Mod.tieGlobal, Formalism.MainNotions.Lnk.Mod.tieLocal, Formalism.MainNotions.Lnk.Mod.tieArith, Formalism.MainNotions.Lnk.Mod.ident, Formalism.MainNotions.Lnk.Mod.reads, Formalism.MainNotions.Lnk.char\_at, Formalism.MainNotions.Lnk.Char\_at, Formalism.MainNotions.Lnk.charF, Formalism.MainNotions.LnkBr.GPsi\_eq}\par}
+\begin{proof}
+(a) By (F3) of \cref{res:P3.S4.R09} the two members have the same ranks over the same frame, the same $q$, $d$, $Q_S$, $\rd_E$, $(g_0,g_1)$, top set, second set $S_2$ (in the form of (F3) stated in the remark after \cref{res:P14.S6.R03}), and the same values $\mathrm{art}(a)$ at all integers $a\ge1$ prime to $N_H$. Every class of $(\Z/N_H\Z)^\times$ contains such an integer, so the two homomorphisms $r=\varpi\circ\mathrm{art}$ coincide. The datum $D_H$ consists of $q$, $d$, the groups $I_p=r(U_p)$ and the elements $F_p=r(z_p)$, where $U_p\le(\Z/N_H\Z)^\times$ and $z_p$ depend only on $N_H$ and $p$ (\cref{res:P1.S5.R09}~(f)); hence the two data are equal. The scales are equal by (F2) ($x>\xF$), so are their derived sizes; $C_\Gamma$ is shared by (F6) and $\eta_{\rm sz}$ by (F13). Then $\mathrm{La}=\log(a\rd_E)$, $B_0=fmbx^\eps$, $N_c=\abs{S_2}kbx^{2\eps}/n^2$, $v=\rd_E/2$, $\log(g_0g_1)$, $\Gamma$ agree; $\ell_d$ depends only on $d$; hence $\log\Om$ agrees.
+
+(b1) $e_P$ is a bijection $[f]\to\Pl$ and $\rho\mapsto\varpi^{-1}(\rho)$ is a bijection of $\Pl$ onto the places of $P$ (Convention~(2), the frame of $P$ being that of $i_0$ by (a)); by Convention~(5), $w_{u_0,j,\rho}=e_j(\varpi^{-1}(e_P(\rho)))$. (b2) is the model axiom $a_t(P)=a_t$. (b3) By (b2) and \cref{res:P3.S4.R03} the main term at $P$ is $\sum_t(m(\mathrm{ph}(a_t)-a_t\log\Om_P)-a_t\log\Tu u)$, where $\log\Om_P=\gamma+\log(2\pi/\rd_E)-\ell_d$ is computed at $P$; by (a) it equals the value at $i_0$, which is $\gamma+\log(\pi/v)-\lambda_K$ because $v=\rd_E/2$ and $\lambda_K=\ell_d$. (b4) Both sides are $\sum_{j=1}^m\sum_{w\in S}\operatorname{sz}(w,E(u,j,w))$ (\cref{res:P3.S4.R03}). (b5) By \cref{res:P3.S3.R02}~(2), (3) and the entries $\rk_u=\rk\Nu u$, $s(u_0)=\sum_u\rk\Nu u(\slope(\Nu u)-\hu u)/\sum_u\rk\Nu u$ and $\operatorname{sp}(u_0)=\max_u(\mumax(\Nu u)-\hu u)-s(u_0)$, which, as $\sum_u\rk\Nu u>0$, are the definitions of $s_{\mathcal W}$ and $u_F$ at $P$ (\cref{res:P3.S4.R18}, \cref{res:P14.S5.R06}~(b)).
+
+(b6) (R1) and (R2) hold with $e_T=\mathrm{id}$ by the definition of the entries (ii); (R3) by (i); (R4) because $\lambda_K=\ell_d=\re\ell(\varphi_C)$; (R5) is the definition of $\ASK(u_0)$ with $\mathrm{tr}=\mathrm{id}$, $D=D_{H_{i_0}}$; $a_t>0$, since $a_t=a_t(\mathrm{pt}(u_0))\ge a>0$ by (S2) of \cref{res:P3.S4.R03}. Since $D_{H_{i_0}}=D_{H_{\mathrm{pt}(u_0)}}$ by (a), $a_t=a_t(\mathrm{pt}(u_0))$ and $w_{u_0,j}=w^{\mathrm{pt}(u_0)}_j$, the sum $\ASK(u_0)$ is the count $\ASK_N(\mathrm{pt}(u_0))$. The budget bounds hold with equality: $B_0=fmbx^\eps=2nmbx^\eps$, $N_c=\abs{S_2}kbx^{2\eps}/n^2$ with $\abs{\Thick^\circ}=\abs{S_2}$ and $\abs A=n$, and $x>\xF>1$. The last statement is \cref{res:P14.S6.R02}.
+
+(c1) By \cref{res:P1.S5.R12}~(iv), $\chi=\xi_\varphi$; so $\ell(\varphi)=\LdL\chi$. (c2) $\varphi_C\ne\mathbf 1$ (\cref{res:P1.S4.R04}~(ii)) and $\ell(\varphi_C)=\LdL{\xi_{\varphi_C}}=\ell_d$ by \cref{res:P14.S6.R03b}~(iii). (c3) By \cref{res:P1.S5.R12}~(iii) ($\ell$ agrees off $\mathbf 1$ with the function there, and $G_{\mathbf 1}$ does not involve $\ell$), $G_\varphi=\gch{\xi_\varphi}$ for every $\varphi$ (with $\gch1=\Gz$), and $\xi_\varphi$ is a host character by \cref{res:P14.S6.R03b}~(iv). (c4) Again $G_\varphi=\gch{\xi_\varphi}$ and $\ell(\varphi)=\LdL{\xi_\varphi}$; by \cref{res:P14.S6.R03b}~(ii), $\xi_\varphi$ is primitive and agrees off $8qd$ with the corresponding Kronecker symbol.
+
+For the last statement let $x_1$ exceed the thresholds of (Ch4) and (Ch5) of \cref{res:P3.S4.R12}, and let $x\ge\max(x_1,\xF+1)$, $i_0\in I(x)$. Clauses (Ch5) and (Ch4) at $i_0$ are the hypotheses of (c3) and (c4) with $x'=x$ and $\eps'=\eps$, the real number $x$ and the parameter of the family (remark after (Ch7)); $\exp(x^{\eps/3})=\Xfl$. So (c3) gives (T5), (c4) gives (T6), and (c2) gives (T0).
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Node conditions]\label{res:P14.S6.R05}\Origin{F}
+Let $\Fam$ be a family of parameter $\eps$ and $x\ge\max(\xF+1,3)$. Let $P$ be a member of $\Fam$ at scale $x$ with base class $u_0$. Then for $1\le j\le m$, $\rho\in\Pl$ and $t\in\Top$:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $w^P_j(\rho)\ge1$;
+\item if $\rho$ is thick at $u_0$, then $b\le w^P_j(\rho)\le b+\eta_{\rm sz}+1$;
+\item if $\rho$ is not thick at $u_0$, then $w^P_j(\rho)\le2b'$;
+\item $a\le a_t(P)\le2a$ and $\abs{a_t(P)/b-x}\le1$;
+\item $a_t(P)\le\ceil{2a}\,w^P_j(\rho)$; so $N=\ceil{2a}$ is admissible for $P$.
+\end{enumerate}
+In particular, for a model $\mathfrak M$ of $\Fam$ at $x$ the numbers $a_t$ of $\mathfrak M$ satisfy (iv), the weights $w_{u_0,j}$ satisfy (i) to (iii) at every $u_0\in A$, and $N=\ceil{2a}$ is admissible for every $\mathrm{pt}(u_0)$.
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.Lnk.nodes\_at, Formalism.MainNotions.Lnk.nodesF, Formalism.MainNotions.Lnk.Nodes\_at, Formalism.MainNotions.Lnk.thick\_iff, Formalism.MainNotions.Lnk.numN\_at, Formalism.MainNotions.Lnk.NumN\_at, Formalism.MainNotions.Lnk.Mod.av\_facts, Formalism.MainNotions.SizeBot, Formalism.MainNotions.SizeEta}\par}
+\begin{proof}
+As $x>\xF$, the scale of $P$ is $(x,\eps,J)$ and $P$ carries a parameter record and satisfies the size conditions (F9). \emph{Four numerical facts.} (N1) $1\le w_\flat$: $b=e^{\Lx}\ge1$ and $\sqrt b\le w_\flat$ by (Z18). (N2) $1\le b'$: $xn\ge1$, so $w_\flat=b'/(xn)\le b'$. (N3) $w_\flat+\eta_{\rm sz}\le2b'$: the step $t$ of the chain is odd, so $t\ge1$, and $\eta_{\rm sz}>0$, so $\eta_{\rm sz}\le t\eta_{\rm sz}\le w_\flat/x\le b'/x\le b'/3$ by (Q12) and $x\ge3$; with $w_\flat\le b'$ this gives $w_\flat+\eta_{\rm sz}\le\tfrac43b'$. (N4) $b_t(P)+b'/x+\eta_{\rm sz}\le2b'$ for every top element $t\in\Top$: by (Q3), $(4N^\ast x^\eps+C_\rho\log x)\mathrm{La}_G/k\le x^{-2}\le\tfrac19$, where $N^\ast=2n\dOne>0$, $\mathrm{La}_G\ge x^\eps>0$ (Z9), $C_\rho>0$ and $\log x\ge0$; so $N^\ast x^\eps\mathrm{La}_G/k\le\tfrac1{36}$, and (Q5) gives $b_t(P)\le b'+N^\ast x^\eps\mathrm{La}_Gb'/k\le\tfrac{37}{36}b'$. With $b'/x\le b'/3$ and $\eta_{\rm sz}\le b'/3$ the sum is at most $(\tfrac{37}{36}+\tfrac23)b'<2b'$.
+
+\emph{The node bounds.} Let $\tau=\varpi^{-1}(\rho)$, so $w^P_j(\rho)=w_j(\tau)$. The places of $P$ are the top places $\tau_1(\Top)$, the thick places $\tau_2(\Thick)$ and the thin places (\cref{res:P2.S5.R05}~(d)); $\tau$ is thick if and only if $\rho$ is thick at $u_0$ (\cref{res:P14.S6.R03}). By the weight windows (S17) of \cref{res:P3.S4.R03}: at a thick place $b\le w_j(\tau)\le b+\eta_{\rm sz}+1$, which is (ii), and $w_j(\tau)\ge b\ge1$; at a top place $\tau=\tau_1(t)$, $b_t+b'/x\le w_j(\tau)\le b_t+b'/x+\eta_{\rm sz}$, so $w_j(\tau)\ge b_t\ge b'\ge1$ by (S2) and (N2), and $w_j(\tau)\le2b'$ by (N4); at a thin place $w_\flat\le w_j(\tau)\le w_\flat+\eta_{\rm sz}$, so $w_j(\tau)\ge1$ by (N1) and $w_j(\tau)\le2b'$ by (N3). This proves (i) to (iii).
+
+(iv) By (S2), $a\le a_t(P)\le a+a/(kx^{13})$; as $k\ge1$ and $x\ge1$, $a/(kx^{13})\le a$, so $a_t(P)\le2a$. Since $a=xb$, $0\le a_t(P)/b-x\le x/(kx^{13})\le1$. (v) By (i) and (iv), $a_t(P)\le2a\le\ceil{2a}\le\ceil{2a}\,w^P_j(\rho)$, and $w^P_j(\rho)>0$. The last sentence applies (i) to (v) to the members $\mathrm{pt}(u_0)$, whose top weights are the $a_t$ of $\mathfrak M$ and whose base class is $u_0$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Size windows of the record]\label{res:P14.S6.R06}\Origin{F}
+Let $\Fam$ be a family of parameter $\eps$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Assume the \emph{thick density}: there is $x_T$ such that $x^{-\eps}\le\abs{S_2}/n$ at every member of $\Fam$ at every scale $x\ge x_T$, $x>\xF$. Let $c_6>0$ and
+\begin{gather*}
+x_0=\xF+3+\abs{x_T}+\sum_{i=1}^5y_i,\qquad y_1=\Bigl(\frac{30}\eps\Bigr)^{6/\eps},\quad y_2=\Bigl(\frac{112}{\eps c_6}\Bigr)^{16/\eps},\\
+y_3=\Bigl(\frac{18}\eps\Bigr)^{2/\eps},\quad y_4=\Bigl(\frac{20}\eps\Bigr)^{2/\eps},\quad y_5=2^{100/(79\eps)}.
+\end{gather*}
+Then for every $x\ge x_0$ every member $P$ of $\Fam$ at scale $x$ satisfies the following seventeen inequalities, with $\eK=5$:
+\begin{enumerate}[label=(W\arabic*)]
+\item $m\le x^{1/2+\eps/2}$;\quad (W2) $xm\le k$;\quad (W3) $k\le x^{\eK}$;\quad (W4) $k\le a$;
+\setcounter{enumii}{4}
+\item $0\le\mathrm{La}$;\quad (W6) $\mathrm{La}\le2x^\eps$;\quad (W7) $kb'\le a$;\quad (W8) $X''=xn\Xfl\le a$;
+\setcounter{enumii}{8}
+\item $a_t(P)\le2a$ for $t\in\Top$;\quad (W10) $\log\abs{\mathcal W(P)}\le(k-3)\log2$;
+\setcounter{enumii}{10}
+\item $2f(x+1)\exp(-c_6x^{\eps/8})\le1/x$;\quad (W12) $6f(x+1)(\eta_{\rm sz}+1)\le b/x$;
+\setcounter{enumii}{12}
+\item $x^{1/2-\eps}\le m$;\quad (W14) $k\le n^2x^{1/2-\eps}$;\quad (W15) $x^{-\eps}\le\abs{S_2}/n$;
+\setcounter{enumii}{15}
+\item $\abs{a_t(P)/b-x}\le1$ for $t\in\Top$;\quad (W17) $v=\rd_E/2>0$.
+\end{enumerate}
+\item Assume instead that the thick-set lower bound (Ch1) of \cref{res:P3.S4.R12} holds eventually, with threshold $x_C$ and the thick-set constant $C_{T_2}$ of $\Fam$ (F6). Put $C_T=\max(C_{T_2},0)+1$, $\kappa=\min(\eps/2,\ \eps^2/(12C_T^2))$ and $y_7=\exp((4/\kappa)^2)$. Then the thick density of (a) holds with $x_T=\max(x_C,\xF+1,3,y_7)$; hence so does the conclusion of (a).
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.Lnk.size\_windows\_of\_thick\_density, Formalism.MainNotions.Lnk.Win\_at, Formalism.MainNotions.Lnk.WinF, Formalism.MainNotions.Lnk.size\_window\_at\_five, Formalism.MainNotions.Lnk.XL, Formalism.MainNotions.Lnk.winE, Formalism.MainNotions.Lnk.winP, Formalism.MainNotions.Lnk.winJ, Formalism.MainNotions.Lnk.winK, Formalism.MainNotions.Lnk.winN', Formalism.MainNotions.Lnk.size\_windows\_of\_thick\_set, Formalism.MainNotions.Lnk.thick\_density\_of\_construction, Formalism.MainNotions.ThickSetDensityEventually, Formalism.MainNotions.Lnk.ev\_pow\_le\_exp}\par}
+\begin{proof}
+\emph{An elementary bound.} For $c,\delta>0$, $A\in\R$ and $x\ge\max\bigl(1,(2\abs A/(\delta c))^{2/\delta}\bigr)$ we have $x^A\le\exp(cx^\delta)$: from $\log y\le y$ ($y>0$) applied to $y=x^{\delta/2}$, $0\le\log x\le\frac2\delta x^{\delta/2}$; with $M=2\abs A/(\delta c)\le x^{\delta/2}$, $A\log x\le\abs A\log x\le cMx^{\delta/2}\le cx^\delta$. With $(c,\delta,A)=(1,\tfrac\eps3,5)$, $(c_6,\tfrac\eps8,7)$, $(1,\eps,9)$, $(\tfrac12,\eps,5)$ the thresholds are $y_1,\dots,y_4$; and $x^{79\eps/100}\ge2$ for $x\ge y_5$. Hence for $x\ge x_0$:
+\begin{equation}\label{eq:P14S6-XL}
+\begin{gathered}
+x\ge3,\quad x^5\le\Xfl,\quad x^7\le\exp(c_6x^{\eps/8}),\\
+x^9\le b,\quad 5\log x\le\tfrac12x^\eps,\quad 2x^{\eps/5+\eps/100}\le x^\eps .
+\end{gathered}
+\end{equation}
+
+Let $x\ge x_0$ and let $P$ be a member at scale $x$; $x>\xF$, so the size conditions (Z1) to (Z24) and the parameter record of $P$ are available (F9). Put $\theta_s=\eps/100$ and recall $0<\eps<\tfrac1{52}$ and $\sqrt{x\dOne}=x^{1/2-\eps/16}$. All comparisons of powers of $x$ below use $x\ge1$.
+(W1), (W13): by (Z2), $x^{1/2-\eps}\le x^{-\theta_s+1/2-\eps/16}\le m\le x^{\theta_s+1/2-\eps/16}\le x^{1/2+\eps/2}$.
+(W2): $xm\le x^{3/2+\theta_s-\eps/16}\le x^{9/2+10\eps-\theta_s}\le k$ by (Z3).
+(W3): $k\le x^{9/2+10\eps+\theta_s}\le x^5$ by (Z3), as $10\eps+\theta_s<\tfrac12$.
+(W4), (W7): $k\le x^5\le\Xfl\le b\le a$ by \eqref{eq:P14S6-XL}, $x^{\eps/3}\le x^\eps$ and $a=xb$; then $kb'=ka/\Xfl\le a$.
+(W5), (W6): $a\ge1$ and $\rd_E\ge1$ (Z7) give $\mathrm{La}\ge0$. By (Z7) and (S13), $\rd_E\le\tfrac12Q_S\sqrt{qd}\le2nx^{\theta_s}\sqrt{qd}$, so $\log\rd_E\le\log2+\log n+\theta_s\log x+\tfrac12(\log q+\log d)$; by (Z1), $\log n+\theta_s\log x\le(2+8\eps+2\theta_s)\log x\le3\log x$; by (Z7), $\log q,\log d\le x^{\eps/5+\theta_s}$; and $\log a=\log x+x^\eps$, $\log2\le\log x$. Hence, by \eqref{eq:P14S6-XL},
+\[
+\mathrm{La}=\log a+\log\rd_E\le x^\eps+5\log x+x^{\eps/5+\theta_s}\le x^\eps+\tfrac12x^\eps+\tfrac12x^\eps=2x^\eps .
+\]
+(W8): $X''=a/w_\flat\le a$, as $w_\flat\ge\sqrt b\ge1$ by (Z18) and $b=e^{\Lx}\ge1$.
+(W9), (W16): \cref{res:P14.S6.R05}~(iv), whose proof uses only (S2).
+(W10): $1\le\abs{\mathcal W(P)}\le2^{k-3}$ by (Q13), and $k\ge3$.
+(W11): $f=2n\le2x^3$ by (Z1), and $4(x+1)\le x^3$ as $x\ge3$; so $2f(x+1)x\le x^4\cdot4(x+1)\le x^7\le\exp(c_6x^{\eps/8})$ by \eqref{eq:P14S6-XL}, which is (W11).
+(W12): by (Z3), $k\ge x^4$, and the step of the chain satisfies $t\ge1$; with (Q3), $\eta_{\rm sz}\le b/(t^3fk^3)$, so $f\eta_{\rm sz}x^{12}\le f\eta_{\rm sz}t^3k^3\le b$. As $x\ge3$, $12x(x+1)=3x\cdot4(x+1)\le3x^4\le x^{12}$, hence $12x(x+1)f\eta_{\rm sz}\le b$; and $12x(x+1)f\le6x^4\cdot4(x+1)\le6x^7\le x^9\le b$. Adding, $6f(x+1)(\eta_{\rm sz}+1)\,x=\tfrac12\bigl(12x(x+1)f\eta_{\rm sz}+12x(x+1)f\bigr)\le b$.
+(W14): (Q2) gives $k\le x^{1/2}nR_0$ with $R_0=nx^{-\eps}$.
+(W15) is the hypothesis, and (W17) follows from $\rd_E\ge1$ (Z7).
+
+(b) Let $x\ge x_T$ and $P$ a member at scale $x$. Then $x\ge3>e$, so $\log x\ge1$; and $2\log\log x\le\kappa\log x$: with $y=\log x\ge(4/\kappa)^2$, $\log y=2\log\sqrt y\le2\sqrt y$, so $2\log y\le4\sqrt y\le\kappa y$. As $L_w\ge2$ (\cref{res:P2.S5.R05}~(C6)) and $L_w\le\log^2x$ (Z13), $0\le\log L_w\le\kappa\log x$. By (Z1), $1\le n_0\le n\le x^{9/4}$ ($2+8\eps+\theta_s\le\tfrac94$), so $0\le\log n_0\le\tfrac94\log x$. Put $Q=\sqrt{\log n_0\log L_w}\ge0$. Then $Q^2\le\tfrac94\kappa\log^2x$ and $C_T^2\cdot\tfrac94\kappa\le\tfrac3{16}\eps^2\le(\tfrac9{20}\eps)^2$, so $C_{T_2}Q\le C_TQ\le\tfrac9{20}\eps\log x$. Hence $C_{T_2}Q+\log L_w\le(\tfrac9{20}+\tfrac12)\eps\log x\le\tfrac{99}{100}\eps\log x$, that is $x^{-\eps+\theta_s}L_w\le\exp(-C_{T_2}Q)$. With $n=o\,n_0$ and $o\le x^{\theta_s}$ (S13), and (Ch1),
+\[
+x^{-\eps}n\le x^{-\eps+\theta_s}n_0\le\frac{n_0\exp(-C_{T_2}Q)}{L_w}\le\abs{\Thick}=\abs{S_2}.\qedhere
+\]
+\end{proof}
+\noindent The exponent $\eK=5$ is an absolute number (level 0 of the hierarchy of parameters); clauses (W1) to (W17) are the size conditions that enter (EW1) to (EW4) of \cref{res:P3.S3.R14} for the entries of the record of a model, and (T4), (T7), (T8) of \cref{res:P14.S6.R03a}; they are not all of these clauses (for instance $\abs\Top\ge1$, $L\ge0$ and the bounds of (T4) on the weights are not among them).
+
+%=====================================================================
+\begin{lemma}[The Sha hypothesis, Link N and the rank equality give the division in the norm]\label{res:P14.S6.R07}\Origin{F}
+Let $\Fam$ be a family of parameter $\eps>0$ which satisfies the Sha hypothesis, the congruence-length link $\LN$ with constant $C$ and the rank equality at small level (\cref{res:P3.S4.R20}~(a) to (c)). Then $\Fam$ satisfies the twisted-place budget (\cref{res:P3.S4.R18}~(b)) with the constant $\abs C+1$: there is $x_0$ such that for every $x\ge x_0$, every $i\in I(x)$ and every lift $1\le j\le m$,
+\[
+\eta\Sigma_j\le D_0\,(\abs C+1)\,x^{\eps}\,(B_0+N_c).
+\]
+One may take $x_0=\max\bigl(x_1,x_3,x_4,(16/\eps^2)^{2/\eps},\xF+1\bigr)$, where $x_1$, $x_3$, $x_4$ are the thresholds of the Sha hypothesis, of $\LN$ and of the rank equality.
+\end{lemma}
+{\raggedright\Lean{UpperTheory.Top.divinN\_of\_hypV, UpperTheory.Top.HypV, Formalism.MainNotions.SmallLevelRankEq, Formalism.MainNotions.DIVinN, UpperTheory.Top.divinN\_at, UpperTheory.Top.vvRecord, UpperTheory.Top.log\_sq\_le\_rpow, UpperTheory.Top.VVle; listed with this unit but a different statement (closedness of the rank equality on the designs): GlobalTheory.Top.link\_alt\_alt\_alt}\par}
+\begin{proof}
+Let $x\ge x_0$, $i\in I(x)$ and $1\le j\le m$; the scale of $P_{x,i}$ is $(x,\eps,J)$. By the Sha hypothesis all the cohomology groups of \cref{res:P3.S4.R20}~(b) of the host field are finite and $\VE t\le\sqrt b$; in particular $\VE t<\infty$, so $\LN$ applies and the rank equality gives $\dZ j=D_0$:
+\[
+\eta\Sigma_j\le D_0\bigl(C(f\,m\,b\,\Lx^2+(\log x)^2N_c)+\VE t\bigr).
+\]
+Put $y=x^\eps=\Lx\ge1$. Then $fmb\Lx^2=yB_0$. For $x\ge(16/\eps^2)^{2/\eps}$, $\log x=\frac4\eps\log x^{\eps/4}\le\frac4\eps x^{\eps/4}$, so $(\log x)^2\le\frac{16}{\eps^2}x^{\eps/2}\le x^\eps=y$. As $B_0,N_c\ge0$, $C(yB_0+(\log x)^2N_c)\le\abs C(yB_0+(\log x)^2N_c)\le\abs C\,y(B_0+N_c)$. Further $b\ge1$, so $\sqrt b\le b\le fmby=B_0\le y(B_0+N_c)$ ($f,m\ge1$). Hence the bracket is at most $(\abs C+1)y(B_0+N_c)$; multiply by $D_0\ge0$.
+\end{proof}
+\noindent\emph{Budget.} The bound $D_0(\abs C+1)x^\eps(B_0+N_c)$ is the input of the conditional division link (\cref{res:P3.S4.R18}~(c)); after division by $D_0$ it is paid by the term $m(B_0+N_c)$ of $\Brk$ with the factor $x^{\Cabs\eps}$ of (DIV7).
+
+%=====================================================================
+\begin{proposition}[Loss clause with $\eL=0$]\label{res:P14.S6.R08}\Origin{F}
+Let $\Fam$ be a family of parameter $\eps$. For a member $P$ at scale $x$ and reals $C,e$, say that $P$ \emph{has the loss bounds with $(C,e)$} if $\mathrm{IO}(P)\le C\abs\Top mbx^{e\eps}$ and $\ASK_N(P)-\Ga(P)\le C\abs\Top mbx^{e\eps}$ for every cut $N$ admissible for $P$ (\cref{res:P14.S6.R03}~(2)). For $x>\xF$, integers $(a_t,b_t)_{t\in\Top}$ are \emph{admissible at $x$} if $a\le a_t\le a+a/(kx^{13})$ and $b'\le b_t\le b_{\rm top}(x)$ for $t\in\Top$, with $b_{\rm top}$ of (F7).
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Assume that eventually $\tfrac12\dOne n\le\abs\Top\le2\dOne n$ at every member; that eventually at every member the \emph{bad-top bound} $\sum_{p\in\mathcal P}\frac{\log p}p\abs{\operatorname{Bad}(p)}\le\abs\Top x^{-2+\eps}$ holds, with $\mathcal P$ and $\operatorname{Bad}(p)$ as in (Ch3) of \cref{res:P3.S4.R12}; and that $\Fam$ satisfies the gain link $\LG$ (\cref{res:P3.S4.R17}). Then there are $C\ge0$ and $x_1$ such that for every $x\ge x_1$ every member of $\Fam$ at scale $x$ which satisfies the wall condition (the inequality of (D5) of \cref{res:P3.S4.R13} at that member) has the loss bounds with $(C,0)$.
+\item Assume the conclusion of (a) with $(C,x_1)$, and that there is $x_2>\xF$ such that for every $x\in\Win$ with $x\ge x_2$ there are $i_0\in I(x)$, integers $(a_t,b_t)_{t\in\Top}$ admissible at $x$ and $i_1\in I(x)$ with top weights $(a_t,b_t)$, such that every member at scale $x$ with top weights $(a_t,b_t)$ satisfies the wall condition (the \emph{selection hypothesis}). Then for every $x\in\Win$ with $x\ge\max(x_1,x_2)$ there are $i_0\in I(x)$, integers $(a_t,b_t)$ admissible at $x$ and $i_1\in I(x)$ with top weights $(a_t,b_t)$, such that every member at scale $x$ with top weights $(a_t,b_t)$ has the loss bounds with $(C,0)$ (the \emph{loss clause with $\eL=0$}).
+\item If the wall condition holds eventually at every member, with threshold $x_w$ (the duty (D5)), then the selection hypothesis of (b) holds with $x_2=\max(x_w,\xF+1)$.
+\item If $\Fam$ satisfies the design choices $E(\Czero,\CH)$ (\cref{res:P3.S4.R21}~(a)) with constants $C_5,c_6,C_b>0$ and the wall condition eventually, then, with the same $C_5$ and $c_6$, eventually at every member: the thick density $x^{-\eps}\le\abs{S_2}/n$, (Ch2), the bad-top bound of (a), (Ch4) with $C_5$, (Ch5) with $c_6$, the proviso (Ch6) with $\Czero$ and the code size (Ch7) with $(\Czero,\CH)$ hold; and the selection hypothesis of (b) holds. In particular (a), (b), (c) apply to every such family which satisfies $\LG$.
+\end{enumerate}
+\end{proposition}
+{\raggedright\Lean{Formalism.L2.GlobalTheoryTheory.Loss7.stLoss7, Formalism.MainNotions.Lnk.lossF\_of\_7, Formalism.MainNotions.chosenWS\_of\_wall, Formalism.L2.GlobalTheoryTheory.Loss7.loss\_requirements\_of\_small\_shares, Formalism.MainNotions.Lnk.LossesSmallShares, Formalism.MainNotions.Lnk.LossFS, Formalism.MainNotions.Lnk.Loss\_at, Formalism.MainNotions.Lnk.Reads, Formalism.MainNotions.ChosenWS, Formalism.MainNotions.ChosenBadp, Formalism.MainNotions.Lnk.chosenBadp\_of\_old, Formalism.MainNotions.WeightVectorSmallSharesSeven}\par}
+\begin{proof}
+(a) This is \cref{res:P7.S8.R09}: its conclusion bounds $\mathrm{IO}$ and, for every cut $N$ with $a_t/w_j\le N$ on $\Top\times\Pl$, the count formed with the host datum, the top weights $a_t$ of the member on $\Top$ and its lift weights on $\Pl$, minus $\Ga$; that count is $\ASK_N(P)$ of \cref{res:P14.S6.R03}~(2), and every admissible $N$ satisfies $a_t/w_j\le N$.
+
+(b) Let $x\in\Win$, $x\ge\max(x_1,x_2)$. The selection hypothesis gives $i_0$, $(a_t,b_t)$ and $i_1$; every member $P$ at scale $x$ with top weights $(a_t,b_t)$ satisfies the wall condition, and as $x\ge x_1$ it has the loss bounds with $(C,0)$ by (a).
+
+(c) Let $x\in\Win$, $x\ge x_2$. Then $x>\xF$ and $I(x)\ne\emptyset$ (F1); choose $i_0\in I(x)$, let $(a_t,b_t)$ be its top weights and $i_1=i_0$. They are admissible at $x$: $a\le a_t\le a+a/(kx^{13})$ and $b_t\ge b'$ by (S2) of \cref{res:P3.S4.R03}, and $b_t\le b_{\rm top}(x)$ by (F7). As $x\ge x_w$, every member at scale $x$ satisfies the wall condition.
+
+(d) The thick density holds eventually by \cref{res:P14.S6.R06}~(b) applied to (Ch1). (Ch2) and (Ch4) to (Ch7) are clauses of $E(\Czero,\CH)$, and the selection hypothesis is (c). For the bad-top bound let $x$ exceed $\xF+1$, the thresholds of (Ch2) and (Ch3), $(\log4+4)^{3/\eps}$ and $(16C_b)^{3/(2\eps)}$, and let $P$ be a member at scale $x$. Every $p\in\mathcal P$ is a prime $\le\Xfl$, so by \cref{res:P1.S4.R08}~(ii) with $M=\floor\Xfl\ge1$,
+\[
+\sum_{p\in\mathcal P}\frac{\log p}p\le\sum_{n\le\floor\Xfl}\frac{\vM(n)}n\le\log\Xfl+\log4+4=x^{\eps/3}+\log4+4\le2x^{\eps/3}.
+\]
+With $\dOne n\le2\abs\Top$ (Ch2) and $16C_b\le x^{2\eps/3}$, (Ch3) gives
+\[
+\sum_{p\in\mathcal P}\frac{\log p}p\abs{\operatorname{Bad}(p)}\le4C_bx^{-2}\dOne n\cdot2x^{\eps/3}\le16C_b\abs\Top x^{-2+\eps/3}\le\abs\Top x^{-2+\eps}.\qedhere
+\]
+\end{proof}
+\noindent\emph{Budget.} The loss bound $C\abs\Top mb$ enters the skeleton through (S8) as $\Lo_P$ with $e_{\rm Loss}=0$; since $m\le x$ (W1), $C\abs\Top mb\le C\abs\Top a$, paid by the term $\abs\Top a$ of $\Brk$.
+
+%=====================================================================
+\begin{theorem}[Master Theorem: design existence, the Sha hypothesis and the closed links give a tied family]\label{res:P14.S6.R08a}\Origin{F}
+Let $\cls'$, $\cls$, $\mathcal E$ be classes of families (\cref{res:P3.S4.R10}) with $\cls'\subseteq\cls\cap\mathcal E$, and let $\Cabs,\Czero,\eD,\eL\in\R$. For a family $\Fam$ and $\CH\in\R$ say that $\Fam$ satisfies the \emph{global link} $\LGLOB(\Cabs,\CH,\Czero,\eD,\eL)$ if, whenever $\Fam$ satisfies the design choices $E(\Czero,\CH)$ and the five links $\LG$, $\LS(\Czero)$, $\LIRR$, $\LDIV(\Cabs,\CH)$ and $\Lmu$ (\cref{res:P3.S4.R17,res:P3.S4.R18,res:P3.S4.R19,res:P3.S4.R25}), it is tied with exponents $(\eD,\eL)$ at all large $x$ of its window set (\cref{res:P14.S6.R03a}). Assume:
+\begin{enumerate}[label=(\Alph*),leftmargin=*]
+\item designs exist in $(\cls'^{\rm sm})^{\rm tw}$ with $\Czero$ (\cref{res:P3.S4.R12}~(d), (e));
+\item every family of $\mathcal E$ satisfies the Sha hypothesis (\cref{res:P3.S4.R20}~(b));
+\end{enumerate}
+and that the following eight properties of $(\Fam,\CH)$ are closed on the class $\operatorname{Des}(\cls,\Czero)$ of the designs of $\cls$ with $\Czero$ (\cref{res:P3.S4.R12}~(e)):
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item $\LN$;
+\setcounter{enumi}{2}
+\item $\LIRR$;
+\item the rank equality at small level;
+\item if $\Fam$ has level primes and $D_\Gamma$ of the right size, then $L^t_{\rm DIV}(\Cabs,\CH)$ (\cref{res:P3.S4.R18}~(c));
+\item if $\Fam$ satisfies $E(\Czero,\CH)$, then eventually every $\Nu u$ is finitely generated and spans $V(\Nu u)$, and eventually $\rk\Nu u>0$ for all words $u$;
+\item $\LG$;
+\item if $\Fam$ has level primes of the right size, then $\LS(\Czero)$;
+\item if $\Fam$ has level primes and $D_\Gamma$ of the right size, then $\LGLOB(\Cabs,\CH,\Czero,\eD,\eL)$.
+\end{enumerate}
+Then there is $\eps_1>0$ such that for every $\eps\in(0,\eps_1)$ some family $\Fam\in\mathcal E$ of parameter $\eps$ is tied with the exponents $(\eD,\eL)$ at all large $x$ of its window set. One may take $\eps_1=\min(\eps_{\rm links},\eps_{\rm DE})$, where $\eps_{\rm links}$ is given by the closedness of the conjunction of (1) to (9) and $\eps_{\rm DE}$ by (A).
+\end{theorem}
+{\raggedright\Lean{UpperTheory.Top.topDesWin, Formalism.MainNotions.J.linkMu\_of\_linkDIV}\par}
+\begin{proof}
+By \cref{res:P3.S4.R11}~(i) the conjunction of (1) and (3) to (9) is closed on $\operatorname{Des}(\cls,\Czero)$: there are $\eps_{\rm links}>0$ and, for every $\eps\in(0,\eps_{\rm links}]$, a threshold $\mathbf K(\eps)$ such that the eight properties hold at $(\Fam,\CH)$ for every $\Fam\in\operatorname{Des}(\cls,\Czero)$ of parameter $\eps$ and every $\CH$ at which $\Fam$ is $\mathbf K(\eps)$-large. Let $\eps_{\rm DE}>0$ be the number of (A), and $0<\eps<\eps_1=\min(\eps_{\rm links},\eps_{\rm DE})$. By (A), applied with $\eps\le\eps_{\rm DE}$ and the threshold $\mathbf K(\eps)$, there are $\Fam\in(\cls'^{\rm sm})^{\rm tw}$ of parameter $\eps$ and $\CH\ge0$ such that $\Fam$ is $\mathbf K(\eps)$-large at $\CH$, satisfies $E(\Czero,\CH)$, and has level primes and $D_\Gamma$ of the right size. As $\cls'\subseteq\cls$, $\Fam\in(\cls^{\rm sm})^{\rm tw}$, so $\Fam\in\operatorname{Des}(\cls,\Czero)$, and since $\eps\le\eps_{\rm links}$ the eight properties hold at $(\Fam,\CH)$. As $\cls'\subseteq\mathcal E$, $\Fam\in\mathcal E$, and $\Fam$ satisfies the Sha hypothesis by (B).
+
+\emph{Division.} By (B), (1), (4) and \cref{res:P14.S6.R07} ($\eps>0$), $\Fam$ satisfies the twisted-place budget; by (5) and the two size conditions, $L^t_{\rm DIV}(\Cabs,\CH)$ holds; hence $\LDIV(\Cabs,\CH)$.
+
+\emph{Slope shift.} By (6) and $E(\Czero,\CH)$, eventually every $\Nu u$ is finitely generated, spans $V(\Nu u)$ and has positive rank. Together with the level primes and $D_\Gamma$ of the right size, \cref{res:P3.S4.R25}~(C) gives $\Lmu$ (the vanishing of the ledgers above $X''$ used there is \cref{res:P3.S4.R16}; the formalization takes it instead from clause (DIV3) of $\LDIV$).
+
+\emph{Tying.} By (7), $\LG$ holds; by (8) and the level primes, $\LS(\Czero)$; by (3), $\LIRR$. So $\Fam$ satisfies $E(\Czero,\CH)$ and the five links $\LG$, $\LS(\Czero)$, $\LIRR$, $\LDIV(\Cabs,\CH)$, $\Lmu$, and (9) with the two size conditions gives that $\Fam$ is tied with exponents $(\eD,\eL)$ at all large $x$ of its window set.
+\end{proof}
+\begin{remark}\label{res:P14.S6.R08a.rem}
+The exponents $(\eD,\eL)$ are parameters of the theorem and are returned unchanged; in the application they are $(\Cabs,0)=(2,0)$ because the global link is proved in that form (\cref{res:P14.S7.R02}). In the formalization the theorem carries a ninth closed hypothesis, the covering condition on the twisted places (\cref{rem:P3.S4.R18.eta}), which enters only as a premise of (5) in the formalization's form of the conditional division link; with (5) stated as above it is not needed, and the proof of (5) used in the application discards it. The theorem above contains the formal one: if $L_\eta$ and the weaker form of (5) (level primes and $D_\Gamma$ of the right size imply that $L_\eta$ and the twisted-place budget together imply $\LDIV(\Cabs,\CH)$) are both closed on $\operatorname{Des}(\cls,\Czero)$, then so is (5) as stated, by \cref{res:P3.S4.R11}~(i) and (ii), since for every family the two properties together imply (5).
+\end{remark}

@@ -1,0 +1,30 @@
+[
+ {
+  "results_audited": 45,
+  "exact": 39,
+  "deviations": 3,
+  "wrong": 1,
+  "not_checked": 2,
+  "statements_corrected": 4,
+  "needs_proof_repair": [
+   {
+    "file_key": "P12_S6_a",
+    "unit": "P12.S6.R04.L4",
+    "issue": "Statement now assumes only the Lean hypotheses (F, G span Cot_{-1}, Cot_{-2} up to torsion; (M2); (M3)). The proof of (b) still cites '(M1)' where it uses this spanning property. A Ledger remark after the proof says to read the citation as the spanning hypothesis. The proof is otherwise valid."
+   }
+  ],
+  "summary": "Faults found are hypothesis mismatches, not totality conventions. One statement was wrong: P10.S8.R08.L3 omitted the Lean hypotheses J_X = I_n and J_W = δI_d. Three were deviations. P10.S8.R19.L2 required S finite and left 'abelian over E' implicit. P12.S6.R04.L4 and L6 assumed F_r ∈ I^(2) and full (M1), which Lean does not need. All four were corrected. Several EXACT results are correctly proved stronger forms (explicit constants, dropped Big(t), v-specific τ). Two composite results, P12.S8.R02.L2 and P12.S8.R02, are NOT CHECKED. Report: E:/Riemann Hypothesis/paper/tex/reviews/audit_SG_b.md",
+  "label": "audit:SG_b"
+ },
+ {
+  "results_audited": 46,
+  "exact": 38,
+  "deviations": 6,
+  "wrong": 2,
+  "not_checked": 0,
+  "statements_corrected": 8,
+  "needs_proof_repair": [],
+  "summary": "Faults found:\n- P4.S4.R03(a) omitted two of Lean's three seesaw clauses (ThetaClause).\n- P9.S7.R13.L4 dropped the hypothesis that K_n(τ) is locally free (Lean Good₂ ranges over all i∈ℕ).\n- P9.S8.R06c.D2 required the compatible nabla at all levels k∈ℤ; Lean IsNab constrains only k∈ℕ.\n- Totality leaks made two statements ill-defined: \"(or any j∈N)\" in P9.S5.R02.L2, and rt(…;h) allowing h=0 in P9.S7.R13.L3.\n- Letter clashes (k as product index and integer; e as section and in e^C) in P9.S2.R12.L1, R12.L2 and R12.\n\nAll 8 statements were corrected and rebuilt with 0 undefined control sequences; no proof needs repair. Several sub-items were not unfolded; the report lists them.",
+  "label": "audit:SG_a"
+ }
+]

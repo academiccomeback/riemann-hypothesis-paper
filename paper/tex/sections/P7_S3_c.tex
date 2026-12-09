@@ -1,0 +1,257 @@
+% P7_S3_c.tex -- Part VII, Section 3 (chunk 3 of 4): The Gaussian class, jet valuations.
+% Body only. Units P7.S3.R11 to P7.S3.R14 of blueprint/results_part7.jsonl, in file order.
+
+\medskip\noindent\emph{Conventions for \cref{res:P7.S3.R11} to \cref{res:P7.S3.R14}.}
+The conventions of this section stay in force: $p$ is a prime, an absolute value on $K$ is ultrametric with $\abs p=p^{-1}$ (so $K$ has characteristic $0$ and $\abs N=p^{-v_p(N)}$ for integers $N\ne0$, \eqref{eq:P7S3a-normN}), and integral series, congruences modulo $p$, the order $\operatorname{ord}$ and substitutions of series without constant term are as defined there; in particular $F(\varphi)$ is integral if $F$ and all $\varphi_y$ are, and $\operatorname{ord}F(\varphi)\ge\operatorname{ord}F$. Where a statement below says only ``let $K$ be a field'', no absolute value is assumed. For a finite set $\mathscr V$ and $\mathsf n\in\N^{\mathscr V}$ we write $\abs{\mathsf n}=\sum_y\mathsf n_y$, $\mathsf n!=\prod_y\mathsf n_y!$, $X^{\mathsf n}=\prod_yX_y^{\mathsf n_y}$, $\mathbf 1_y$ for the multi-index with entry $1$ at $y$ and $0$ elsewhere, and $\mathsf n\le\mathsf n'$ for the coordinatewise order. For $F\in K[[X_{\mathscr V}]]$, $[X^{\mathsf n}]F$ is the coefficient of $X^{\mathsf n}$; for a polynomial $P$, $\operatorname{supp}P$ is the finite set of $\mathsf n$ with $[X^{\mathsf n}]P\ne0$. We say that $F$ has \emph{order at least $M$} if $\operatorname{ord}F\ge M$, that is, $[X^{\mathsf n}]F=0$ whenever $\abs{\mathsf n}<M$. The function $\operatorname{lg}_p$ is that of \cref{res:P7.S3.R02} ($\operatorname{lg}_p(0)=0$ and $\operatorname{lg}_p(N)=\floor{\log_pN}+1$ for $N\ge1$); it is non-decreasing. As there, $\gamma_p=p/(p^2-1)$ and $\rho_p=1/(p^2-1)$, so that $\gamma_p+\rho_p=1/(p-1)$. For $hh$ with $hh(0)=0$, the class $\Gcls p{hh}$ is that of \cref{res:P7.S3.R04}: $F\in\Gcls p{hh}$ if and only if there are integral series $U_0,U_1,U_2,\dots$ with $[X^{\mathsf n}]F=\sum_{i=0}^{\abs{\mathsf n}}p^{-i}\,[X^{\mathsf n}](hh^iU_i)$ for all $\mathsf n$. For $N\in\N$, $[N]=\{1,\dots,N\}$.
+
+%=====================================================================
+\begin{lemma}[Jet pairing, directional Hasse derivatives, minors]\label{res:P7.S3.R11}\Origin{F}
+Let $K$ be a field and let $\mathscr V,\mathscr V',\mathscr K$ be finite sets.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item \emph{Jet pairing.} For $P\in K[X_{\mathscr V}]$ and $F\in K[[X_{\mathscr V}]]$ put
+\[
+\langle P,F\rangle=\sum_{\mathsf n\in\operatorname{supp}P}[X^{\mathsf n}]P\cdot\mathsf n!\cdot[X^{\mathsf n}]F .
+\]
+It is bilinear, depends on $F$ only through the coefficients $[X^{\mathsf n}]F$ with $\mathsf n\in\operatorname{supp}P$, and for $y\in\mathscr V$
+\[
+\langle PX_y,F\rangle=\langle P,\partial_yF\rangle,\qquad \langle P,X_yF\rangle=\langle\partial_yP,F\rangle .
+\]
+Moreover $\langle P,F\rangle=(P(\partial)F)(0)$, where $P(\partial)$ is $P$ with each $X_y$ replaced by $\partial_y$.
+\item \emph{Linear changes of variables.} Let $A=(A_{y,y'})\in K^{\mathscr V\times\mathscr V'}$, $F\in K[[X_{\mathscr V'}]]$ and $P\in K[X_{\mathscr V}]$. Let $F^A\in K[[X_{\mathscr V}]]$ be $F$ with $X_{y'}$ replaced by $\sum_yA_{y,y'}X_y$, and $P_A\in K[X_{\mathscr V'}]$ be $P$ with $X_y$ replaced by $\sum_{y'}A_{y,y'}X_{y'}$. Then $\langle P,F^A\rangle=\langle P_A,F\rangle$.
+\item \emph{Directional Hasse derivatives.} Let $\delta=(\delta_\kappa)_{\kappa\in\mathscr K}$ be vectors $\delta_\kappa\in K^{\mathscr V}$, put $L_{\delta_\kappa}=\sum_y\delta_{\kappa,y}X_y$, and let $\mathsf t=(\mathsf t_\kappa)_{\kappa\in\mathscr K}$ be new variables. For $Q\in K[X_{\mathscr V}]$ let $Q^\sharp=Q\bigl(X+\sum_\kappa\mathsf t_\kappa\delta_\kappa\bigr)\in K[X_{\mathscr V}][\mathsf t]$ ($X_y\mapsto X_y+\sum_\kappa\delta_{\kappa,y}\mathsf t_\kappa$), and for $\beta\in\N^{\mathscr K}$ let $\partial^{[\beta]}_\delta Q\in K[X_{\mathscr V}]$ be the coefficient of $\mathsf t^\beta$ in $Q^\sharp$. Then for every $G\in K[[X_{\mathscr V}]]$
+\[
+\Bigl\langle Q,\ \prod_\kappa L_{\delta_\kappa}^{\beta_\kappa}\cdot G\Bigr\rangle=\beta!\,\bigl\langle\partial^{[\beta]}_\delta Q,\ G\bigr\rangle .
+\]
+\item \emph{Integrality and degrees.} If $K$ is ultrametric and $Q$ and all $\delta_\kappa$ are integral, then $\partial^{[\beta]}_\delta Q$ is integral. If $Q$ is homogeneous of degree $N$, then $\partial^{[\beta]}_\delta Q$ is homogeneous of degree $N-\abs\beta$ if $\abs\beta\le N$ and is $0$ if $\abs\beta>N$. Every $\mathsf n\in\operatorname{supp}\partial^{[\beta]}_\delta Q$ satisfies $\mathsf n\le\mathsf n_0$ and $\abs{\mathsf n}+\abs\beta=\abs{\mathsf n_0}$ for some $\mathsf n_0\in\operatorname{supp}Q$.
+\item \emph{Products.} Let $S\subseteq\mathscr K$, $Q_1,\dots,Q_C\in K[X_{\mathscr V}]$ and $\mathsf m_1,\dots,\mathsf m_C\in\N$ be such that $\partial^{[\beta']}_\delta Q_c=0$ for every $c$ and every $\beta'$ with $\sum_{\kappa\in S}\beta'_\kappa>\mathsf m_c$. Then $\partial^{[\beta]}_\delta(Q_1\cdots Q_C)=0$ for every $\beta$ with $\sum_{\kappa\in S}\beta_\kappa>\sum_c\mathsf m_c$.
+\item \emph{Minors.} Let $\mathscr S$ be a finite set (of \emph{letters}), $\mathsf r_0,\mathsf r_1\in\N$, and take $\mathscr V=\mathscr S\times[\mathsf r_0]\times[\mathsf r_1]$, writing $z_{s,v,w}$ for the variables. For $s\in\mathscr S$, $l\in\N$, $\Gamma\in K^{l\times\mathsf r_0}$ and $I:[l]\to[\mathsf r_1]$ the \emph{minor} is
+\[
+M_s(\Gamma,I)=\det\Bigl(\sum_{v=1}^{\mathsf r_0}\Gamma_{i,v}\,z_{s,v,I(i')}\Bigr)_{i,i'\in[l]}\qquad(=1\text{ if }l=0).
+\]
+For $s\in\mathscr S$, $\eta\in K^{\mathsf r_0}$ and $w\in[\mathsf r_1]$ the \emph{column direction} $\delta(s,\eta,w)\in K^{\mathscr V}$ has entry $\eta_v$ at $(s,v,w)$ ($v\in[\mathsf r_0]$) and $0$ elsewhere, so $L_{\delta(s,\eta,w)}=\sum_v\eta_vz_{s,v,w}$. Let $\mathscr K$ carry maps $\kappa\mapsto\operatorname{pos}\kappa\in\mathscr S$, $\kappa\mapsto\eta_\kappa\in K^{\mathsf r_0}$, $\kappa\mapsto\operatorname{col}\kappa\in[\mathsf r_1]$, and put $\delta_\kappa=\delta(\operatorname{pos}\kappa,\eta_\kappa,\operatorname{col}\kappa)$.
+\begin{enumerate}[label=(f\arabic*),leftmargin=*]
+\item $\partial^{[\beta]}_\delta M_s(\Gamma,I)=0$ if (i) $\beta_\kappa\ge2$ for some $\kappa$; or (ii) there are $\kappa\ne\kappa'$ with $\beta_\kappa,\beta_{\kappa'}\ge1$, $\operatorname{pos}\kappa=\operatorname{pos}\kappa'$, and $\eta_\kappa=\eta_{\kappa'}$ or $\operatorname{col}\kappa=\operatorname{col}\kappa'$; or (iii) $\beta_\kappa\ge1$ for some $\kappa$ with $\operatorname{pos}\kappa\ne s$ or $\operatorname{col}\kappa\notin I([l])$.
+\item Let $M_c=M_{s_c}(\Gamma_c,I_c)$ for $c\in[C]$, with $s_c\in\mathscr S$, $\Gamma_c\in K^{l_c\times\mathsf r_0}$, $I_c:[l_c]\to[\mathsf r_1]$. Let $s_\ast\in\mathscr S$ and $S\subseteq\mathscr K$ with $\operatorname{pos}\kappa=s_\ast$ for all $\kappa\in S$. If $\eta_\kappa$ is the same vector for all $\kappa\in S$ and $\sum_{\kappa\in S}\beta_\kappa>\#\{c:s_c=s_\ast\}$, then $\partial^{[\beta]}_\delta\prod_cM_c=0$. If $J\subseteq[\mathsf r_1]$ contains $\operatorname{col}\kappa$ for all $\kappa\in S$ and $\sum_{\kappa\in S}\beta_\kappa>\sum_{c:\,s_c=s_\ast}\#(I_c([l_c])\cap J)$, then $\partial^{[\beta]}_\delta\prod_cM_c=0$.
+\item With $M_c$ as in (f2), every $\mathsf n\in\operatorname{supp}\prod_cM_c$ satisfies $\sum_{v,w}\mathsf n_{s,v,w}=\sum_{c:\,s_c=s}l_c$ for every $s\in\mathscr S$.
+\end{enumerate}
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.DworkPowerSeriesWeights.jet\_pair\_linearity, Formalism.DworkPowerSeriesWeights.JetPairLin, Formalism.DworkPowerSeriesWeights.jetPair, Formalism.DworkPowerSeriesWeights.mfact, Formalism.DworkPowerSeriesWeights.jetPair\_mul\_X, Formalism.DworkPowerSeriesWeights.jetPair\_poly, Formalism.InvariantFactorPaths.G7.jetPair\_X\_mul, Formalism.InvariantFactorPaths.G7.JetPairingHasseIdentity, Formalism.InvariantFactorPaths.G7.Top.e\_one\_identity, Formalism.InvariantFactorPaths.G7.e\_one\_identity\_of, Formalism.InvariantFactorPaths.G7.HasseDerivIntegralHomogeneous, Formalism.InvariantFactorPaths.G7.Top.e\_one\_integral, Formalism.InvariantFactorPaths.G7.e\_one\_integral\_of, Formalism.InvariantFactorPaths.G7.HasseDegree, Formalism.InvariantFactorPaths.G7.Top.hasseDegree, Formalism.InvariantFactorPaths.G7.hasseDerivSupport, Formalism.InvariantFactorPaths.G7.HasseDerivProdVanish, Formalism.InvariantFactorPaths.G7.Top.e\_one\_vanish, Formalism.InvariantFactorPaths.G7.e\_one\_vanish\_of, Formalism.InvariantFactorPaths.G7.MinorHits, Formalism.InvariantFactorPaths.G7.Top.minorHits, Formalism.InvariantFactorPaths.G7.minor\_hits, Formalism.InvariantFactorPaths.G7.hits\_col, Formalism.InvariantFactorPaths.G7.hits\_row, Formalism.InvariantFactorPaths.G7.HitsCapPos, Formalism.InvariantFactorPaths.G7.Top.hitsCapPos, Formalism.InvariantFactorPaths.G7.HitsCapPos\_of, Formalism.InvariantFactorPaths.G7.HitsColumnsPos, Formalism.InvariantFactorPaths.G7.Top.hitsColumnsPos, Formalism.InvariantFactorPaths.G7.HitsColumnsPos\_of, Formalism.InvariantFactorPaths.G7.MinorProdDegree, Formalism.InvariantFactorPaths.G7.Top.minorProdDegree, Formalism.InvariantFactorPaths.G7.minorProdBlockDegree, Formalism.InvariantFactorPaths.G7.hasseDir, Formalism.InvariantFactorPaths.G7.shiftPoly, Formalism.InvariantFactorPaths.G7.linS, Formalism.InvariantFactorPaths.G7.colDir, Formalism.InvariantFactorPaths.G7.minorAt}}
+\begin{proof}
+(a) Bilinearity and the dependence on the coefficients are read off the definition. Since $[X^{\mathsf n}](PX_y)=[X^{\mathsf n-\mathbf 1_y}]P$ if $\mathsf n_y\ge1$ and $0$ otherwise, writing $\mathsf n=\mathsf m+\mathbf 1_y$ gives
+\begin{align*}
+\langle PX_y,F\rangle&=\sum_{\mathsf m}[X^{\mathsf m}]P\,(\mathsf m+\mathbf 1_y)!\,[X^{\mathsf m+\mathbf 1_y}]F\\
+&=\sum_{\mathsf m}[X^{\mathsf m}]P\,\mathsf m!\,(\mathsf m_y+1)[X^{\mathsf m+\mathbf 1_y}]F=\langle P,\partial_yF\rangle,
+\end{align*}
+because $[X^{\mathsf m}]\partial_yF=(\mathsf m_y+1)[X^{\mathsf m+\mathbf 1_y}]F$. In the same way $\langle P,X_yF\rangle=\sum_{\mathsf m}[X^{\mathsf m+\mathbf 1_y}]P\,(\mathsf m+\mathbf 1_y)!\,[X^{\mathsf m}]F=\sum_{\mathsf m}[X^{\mathsf m}](\partial_yP)\,\mathsf m!\,[X^{\mathsf m}]F$. Finally, $\partial^{\mathsf n}X^{\mathsf m}=\prod_y\mathsf m_y(\mathsf m_y-1)\cdots(\mathsf m_y-\mathsf n_y+1)\,X^{\mathsf m-\mathsf n}$ if $\mathsf n\le\mathsf m$ and $0$ otherwise, so $(\partial^{\mathsf n}X^{\mathsf m})(0)$ equals $\mathsf n!$ if $\mathsf m=\mathsf n$ and $0$ otherwise, in every characteristic; the last claim follows by linearity (only the finitely many coefficients of $F$ of degree $\le\deg P$ enter).
+
+(b) Put $\ell_{y'}=\sum_yA_{y,y'}X_y$ and $\ell'_y=\sum_{y'}A_{y,y'}X_{y'}$. First let $F=G$ be a polynomial; we prove $\langle P,G^A\rangle=\langle P_A,G\rangle$ for all $G$ by induction on $P$, built from constants by sums and by multiplication by variables. For $P=c$ constant, $\langle c,G^A\rangle=c\,G^A(0)=c\,G(0)=\langle c,G\rangle$, as the $\ell_{y'}$ have no constant term, and $c_A=c$. Both sides are additive in $P$. If the identity holds for $P$ and all $G$, then by (a), the chain rule $\partial_y(G^A)=\sum_{y'}A_{y,y'}(\partial_{y'}G)^A$, the induction hypothesis applied to $\partial_{y'}G$, and (a) again,
+\begin{align*}
+\langle PX_y,G^A\rangle&=\sum_{y'}A_{y,y'}\langle P,(\partial_{y'}G)^A\rangle=\sum_{y'}A_{y,y'}\langle P_A,\partial_{y'}G\rangle\\
+&=\sum_{y'}A_{y,y'}\langle P_AX_{y'},G\rangle=\langle P_A\,\ell'_y,G\rangle=\langle(PX_y)_A,G\rangle .
+\end{align*}
+For a general series $F$, let $N=\deg P$ and let $G$ be the sum of the terms of $F$ of degree $\le N$. Each $\ell_{y'}$ is homogeneous of degree $1$, so $(F-G)^A$ has order at least $N+1$ and $\langle P,F^A\rangle=\langle P,G^A\rangle$; and $P_A$ has degree $\le N$, so $\langle P_A,F\rangle=\langle P_A,G\rangle$.
+
+(c) Let $D_\kappa Q=\sum_y\delta_{\kappa,y}\partial_yQ$. By (a), $\langle Q,L_{\delta_\kappa}H\rangle=\sum_y\delta_{\kappa,y}\langle Q,X_yH\rangle=\langle D_\kappa Q,H\rangle$ for every series $H$. By the chain rule, $\partial Q^\sharp/\partial\mathsf t_\kappa=(D_\kappa Q)^\sharp$; comparing the coefficients of $\mathsf t^\beta$ gives $\partial^{[\beta]}_\delta(D_\kappa Q)=(\beta_\kappa+1)\,\partial^{[\beta+\mathbf 1_\kappa]}_\delta Q$. Also $\partial^{[0]}_\delta Q=Q^\sharp|_{\mathsf t=0}=Q$, which is the case $\beta=0$. Write $\prod L^\beta=\prod_\kappa L_{\delta_\kappa}^{\beta_\kappa}$. If the identity holds for $\beta$ (and all $Q$, $G$), then
+\begin{align*}
+\Bigl\langle Q,L_{\delta_\kappa}\cdot\prod L^{\beta}\,G\Bigr\rangle&=\Bigl\langle D_\kappa Q,\prod L^{\beta}\,G\Bigr\rangle=\beta!\,\langle\partial^{[\beta]}_\delta D_\kappa Q,G\rangle\\
+&=\beta!(\beta_\kappa+1)\langle\partial^{[\beta+\mathbf 1_\kappa]}_\delta Q,G\rangle=(\beta+\mathbf 1_\kappa)!\,\langle\partial^{[\beta+\mathbf 1_\kappa]}_\delta Q,G\rangle ,
+\end{align*}
+which is the identity for $\beta+\mathbf 1_\kappa$; induction on $\abs\beta$ concludes.
+
+(d) We have $Q^\sharp=\sum_{\mathsf n}[X^{\mathsf n}]Q\,\prod_y\bigl(X_y+\sum_\kappa\delta_{\kappa,y}\mathsf t_\kappa\bigr)^{\mathsf n_y}$. By the multinomial theorem, every monomial $X^{\mathsf m}\mathsf t^\beta$ occurring in $\prod_y(X_y+\sum_\kappa\delta_{\kappa,y}\mathsf t_\kappa)^{\mathsf n_y}$ has $\mathsf m\le\mathsf n$ and $\abs{\mathsf m}+\abs\beta=\abs{\mathsf n}$, with a coefficient that is an integer times a product of entries $\delta_{\kappa,y}$. Hence, if $[X^{\mathsf m}]\partial^{[\beta]}_\delta Q\ne0$, some $\mathsf n\in\operatorname{supp}Q$ contributes to the coefficient of $X^{\mathsf m}\mathsf t^\beta$, and $\mathsf m\le\mathsf n$, $\abs{\mathsf m}+\abs\beta=\abs{\mathsf n}$. If $Q$ is homogeneous of degree $N$, only $\abs{\mathsf n}=N$ occurs, so $\partial^{[\beta]}_\delta Q$ is homogeneous of degree $N-\abs\beta$, and it is $0$ if $\abs\beta>N$. In the ultrametric case, integers have absolute value $\le1$, so the coefficients of $\partial^{[\beta]}_\delta Q$ are sums of elements of absolute value $\le1$.
+
+(e) Say that $H\in K[X_{\mathscr V}][\mathsf t]$ has \emph{$S$-degree at most $\mathsf m$} if every monomial $X^{\mathsf n}\mathsf t^\beta$ with nonzero coefficient in $H$ has $\sum_{\kappa\in S}\beta_\kappa\le\mathsf m$. The hypothesis says that $Q_c^\sharp$ has $S$-degree at most $\mathsf m_c$. Every monomial of a product is a product of monomials of the factors, so the $S$-degree of a product is at most the sum of the $S$-degrees of the factors; as $Q\mapsto Q^\sharp$ is a ring homomorphism, $(Q_1\cdots Q_C)^\sharp=\prod_cQ_c^\sharp$ has $S$-degree at most $\sum_c\mathsf m_c$, which is the claim. (For $C=0$ the product is $1$ and $\partial^{[\beta]}_\delta1=0$ for $\beta\ne0$.)
+
+(f) Let $M=M_s(\Gamma,I)$. Since $\delta_\kappa$ has entry $\eta_{\kappa,v}$ at $(\operatorname{pos}\kappa,v,\operatorname{col}\kappa)$, $M^\sharp=\det(N_{i,i'})$ with
+\[
+N_{i,i'}=\sum_v\Gamma_{i,v}\Bigl(z_{s,v,I(i')}+\sum_{\kappa:\ \operatorname{pos}\kappa=s,\ \operatorname{col}\kappa=I(i')}\mathsf t_\kappa\,\eta_{\kappa,v}\Bigr).
+\]
+The coefficient of $\mathsf t^\beta$ in $M^\sharp$ is $\partial^{[\beta]}_\delta M$; it vanishes as soon as $\sum_{\kappa\in W}\beta_\kappa$ exceeds a bound for the $W$-degree (defined as in (e)) of $M^\sharp$. Two such bounds are needed.
+
+\emph{Claim 1.} Let $W\subseteq\mathscr K$ and $J\subseteq[\mathsf r_1]$ with $\operatorname{col}\kappa\in J$ for every $\kappa\in W$ with $\operatorname{pos}\kappa=s$. Then $M^\sharp$ has $W$-degree at most $\#(I([l])\cap J)$. If $I$ is not injective, two columns of the matrix defining $M$ coincide and $M=0$. If $I$ is injective: column $i'$ of $(N_{i,i'})$ has $W$-degree at most $1$, and $W$-degree $0$ if $I(i')\notin J$, since a variable $\mathsf t_\kappa$ with $\kappa\in W$ occurs in column $i'$ only if $\operatorname{pos}\kappa=s$ and $\operatorname{col}\kappa=I(i')$, which forces $I(i')\in J$. Each term of the Leibniz expansion of $\det(N_{i,i'})$ is $\pm$ a product of one entry from each column, so it has $W$-degree at most $\#\{i':I(i')\in J\}=\#(I([l])\cap J)$.
+
+\emph{Claim 2.} Let $W\subseteq\mathscr K$ and $\eta^0\in K^{\mathsf r_0}$ with $\eta_\kappa=\eta^0$ for all $\kappa\in W$. Then $M^\sharp$ has $W$-degree at most $1$. Indeed $N_{i,i'}=N'_{i,i'}+g_ih_{i'}$ with $g_i=\sum_v\Gamma_{i,v}\eta^0_v$, $h_{i'}=\sum_{\kappa\in W:\,\operatorname{pos}\kappa=s,\,\operatorname{col}\kappa=I(i')}\mathsf t_\kappa$, and $N'_{i,i'}$ of $W$-degree $0$. If $g=0$, then $\det N=\det N'$ has $W$-degree $0$. Otherwise choose $i_0$ with $g_{i_0}\ne0$ and subtract $g_i/g_{i_0}$ times row $i_0$ from row $i$ for every $i\ne i_0$. This does not change the determinant; the new row $i\ne i_0$ is $N'_{i,\cdot}-(g_i/g_{i_0})N'_{i_0,\cdot}$, of $W$-degree $0$, and row $i_0$ has $W$-degree at most $1$. By the Leibniz expansion, $\det N$ has $W$-degree at most $1$.
+
+(f1) In case (i), Claim 2 with $W=\{\kappa\}$, $\eta^0=\eta_\kappa$ bounds the $W$-degree by $1<\beta_\kappa$. In case (ii) with $\eta_\kappa=\eta_{\kappa'}$, Claim 2 with $W=\{\kappa,\kappa'\}$ gives the bound $1<\beta_\kappa+\beta_{\kappa'}$; with $\operatorname{col}\kappa=\operatorname{col}\kappa'$, Claim 1 with $W=\{\kappa,\kappa'\}$ and $J=\{\operatorname{col}\kappa\}$ gives the bound $\#(I([l])\cap J)\le1$. In case (iii) with $\operatorname{pos}\kappa\ne s$, Claim 1 with $W=\{\kappa\}$ and $J=\emptyset$ (its hypothesis is empty) gives the bound $0$; with $\operatorname{col}\kappa\notin I([l])$, Claim 1 with $W=\{\kappa\}$ and $J=\{\operatorname{col}\kappa\}$ gives the bound $\#(I([l])\cap J)=0$.
+
+(f2) For the first statement apply (e) to $Q_c=M_c$ with $\mathsf m_c=1$ if $s_c=s_\ast$ and $\mathsf m_c=0$ otherwise, so that $\sum_c\mathsf m_c=\#\{c:s_c=s_\ast\}$. Its hypothesis holds: if $s_c=s_\ast$ and $\sum_{\kappa\in S}\beta'_\kappa\ge2$, then either $\beta'_\kappa\ge2$ for some $\kappa$, or there are $\kappa\ne\kappa'$ in $S$ with $\beta'_\kappa,\beta'_{\kappa'}\ge1$, and these have the same position $s_\ast$ and the same $\eta$; in both cases $\partial^{[\beta']}_\delta M_c=0$ by (f1). If $s_c\ne s_\ast$ and $\sum_{\kappa\in S}\beta'_\kappa\ge1$, some $\kappa\in S$ has $\beta'_\kappa\ge1$ and $\operatorname{pos}\kappa=s_\ast\ne s_c$, and (f1)(iii) applies. For the second statement take $\mathsf m_c=\#(I_c([l_c])\cap J)$ if $s_c=s_\ast$ and $\mathsf m_c=0$ otherwise. The case $s_c\ne s_\ast$ is as before. If $s_c=s_\ast$ and $\partial^{[\beta']}_\delta M_c\ne0$, then by (f1): $\beta'_\kappa\le1$ for all $\kappa$; on $S'=\{\kappa\in S:\beta'_\kappa=1\}$ the map $\kappa\mapsto\operatorname{col}\kappa$ is injective (elements of $S'$ share the position $s_\ast$, so (ii) applies); and $\operatorname{col}\kappa\in I_c([l_c])$ for $\kappa\in S'$ by (iii), while $\operatorname{col}\kappa\in J$ by hypothesis. Hence $\sum_{\kappa\in S}\beta'_\kappa=\#S'\le\#(I_c([l_c])\cap J)=\mathsf m_c$. So (e) applies.
+
+(f3) Every entry of the matrix defining $M_c$ is a linear combination of the variables $z_{s_c,v,w}$. By the Leibniz expansion, every monomial of $M_c$ has degree $l_c$ in the variables of letter $s_c$ and degree $0$ in the variables of every other letter, and these partial degrees add under products.
+\end{proof}
+
+%=====================================================================
+\medskip\noindent\emph{The variables of the substitution theorem.} In \cref{res:P7.S3.R12} and \cref{res:P7.S3.R14}, $\nu\ge1$ and $\mathsf r_0,\mathsf r_1\in\N$ are integers; the \emph{letters} are the elements $s\in\Z/2\nu$, whose parity is well defined. The \emph{low variables} are $z_{s,v,w}$ ($s\in\Z/2\nu$, $v\in[\mathsf r_0]$, $w\in[\mathsf r_1]$) and the \emph{top variables} are $T_{s,w}$ ($s\in\Z/2\nu$, $w\in[\mathsf r_1]$). For $\mathsf u:\Z/2\nu\to K$ we use the series of \cref{res:P7.S3.R10},
+\[
+hh_S=\sum_{s\in\Z/2\nu}\mathsf u_s\sum_{v,w}\varsigma_{s,v,w}^{\,p}\,\varsigma_{s+1,v,w},\qquad \varsigma_{s,v,w}=\sum_{l\ge0}(-1)^l z_{s-2l,v,w}^{\,p^{2l}},
+\]
+in the low variables; each monomial $z_{s-2l,v,w}^{p^{2l}}$ occurs in $\varsigma_{s,v,w}$ for exactly one $l$, since $l\mapsto p^{2l}$ is injective, so $\varsigma_{s,v,w}$ is a well-defined series without constant term, and so is $hh_S$.
+
+\begin{lemma}[Decomposition of $hh_S$ along top directions]\label{res:P7.S3.R12}\Origin{F}
+Let $p>2$ be a prime, $K$ ultrametric with $\abs p=p^{-1}$, $\mathsf u:\Z/2\nu\to K$ with $\abs{\mathsf u_s}\le1$ for all $s$, $\Top\subseteq\Z/2\nu$ (the \emph{top letters}) and $\xi:\Z/2\nu\times[\mathsf r_0]\to K$ with $\abs{\xi_s(v)}\le1$. Let $\theta_{s,v,w}=\xi_s(v)T_{s,w}$ if $s\in\Top$ and $\theta_{s,v,w}=0$ otherwise, and let $hh_S^\natural$ be the series in the top and low variables obtained from $hh_S$ by the substitution $z_{s,v,w}\mapsto z_{s,v,w}+\theta_{s,v,w}$. Let $\mathsf D,\mathsf E\in\N$ with $\mathsf D<p^{2\mathsf E}$, and let
+\[
+\mathcal I^A_{\mathsf E}=\Z/2\nu\times\{0,\dots,\mathsf E-1\}^2\times[\mathsf r_0]\times[\mathsf r_1],\qquad \mathcal I^B_{\mathsf E}=\Z/2\nu\times\{0,\dots,\mathsf E-1\}\times[\mathsf r_1].
+\]
+For $\varphi=(s,i,i',v,w)\in\mathcal I^A_{\mathsf E}$ the \emph{letters of $\varphi$} are $s-2i$ and $s+1-2i'$; put
+\[
+\mathsf d^A_\varphi=p^{1+2i}\,\mathbf 1_{(s-2i,w)}+p^{2i'}\,\mathbf 1_{(s+1-2i',w)}\in\N^{\Z/2\nu\times[\mathsf r_1]},
+\]
+and let $\mathsf a^A_\varphi=\mathsf u_s(-1)^{i+i'}\,\xi_{s-2i}(v)^{p^{1+2i}}\,\xi_{s+1-2i'}(v)^{p^{2i'}}$ if both letters of $\varphi$ lie in $\Top$, and $\mathsf a^A_\varphi=0$ otherwise.
+For $\kappa=(s,i,w)\in\mathcal I^B_{\mathsf E}$ the \emph{letter of $\kappa$} is $s$; put $\mathsf d^B_\kappa=p^{2i+1}\mathbf 1_{(s,w)}$, $\mathsf a^B_\kappa=\mathsf u_{s+2i}(-1)^i$ if $s\in\Top$ and $\mathsf a^B_\kappa=0$ otherwise, and let $\delta_\kappa=\delta\bigl(s+2i+1,\,(\xi_s(v)^{p^{2i+1}})_v,\,w\bigr)$ be the column direction of \cref{res:P7.S3.R11}~(f), so that
+\[
+\ell_\kappa:=L_{\delta_\kappa}=\sum_{v=1}^{\mathsf r_0}\xi_s(v)^{p^{2i+1}}\,z_{s+2i+1,v,w}
+\]
+is a linear form in the variables of the letter $s+2i+1$.
+Then there are integral series $Z,Y$ in the top and low variables such that every monomial of $Z$ has degree at least $p$ in the low variables, and $hh_S^\natural$ has the same coefficients in total degree $\le\mathsf D$ as
+\[
+\sum_{\varphi\in\mathcal I^A_{\mathsf E}}\mathsf a^A_\varphi\,T^{\mathsf d^A_\varphi}+\sum_{\kappa\in\mathcal I^B_{\mathsf E}}\mathsf a^B_\kappa\,T^{\mathsf d^B_\kappa}\,\ell_\kappa+Z+pY .
+\]
+All $\mathsf a^A_\varphi$, $\mathsf a^B_\kappa$ and all entries of the $\delta_\kappa$ have absolute value at most $1$.
+\end{lemma}
+{\raggedright\Lean{Formalism.InvariantFactorPaths.G7.decomposition\_of\_hh, Formalism.InvariantFactorPaths.G7.HhDecomp, Formalism.InvariantFactorPaths.G7.Top.hhDecomp, Formalism.InvariantFactorPaths.G7.zSub, Formalism.InvariantFactorPaths.G7.aAof, Formalism.InvariantFactorPaths.G7.dAof, Formalism.InvariantFactorPaths.G7.aBof, Formalism.InvariantFactorPaths.G7.dBof, Formalism.InvariantFactorPaths.G7.bBof, Formalism.InvariantFactorPaths.G7.pairFirst, Formalism.InvariantFactorPaths.G7.pairSecond, Formalism.InvariantFactorPaths.G7.hhS, Formalism.InvariantFactorPaths.G7.sPos, Formalism.InvariantFactorPaths.G7.EDec.low\_hh\_sub, Formalism.InvariantFactorPaths.G7.EDec.cg\_first, Formalism.InvariantFactorPaths.G7.EDec.cg\_second, Formalism.InvariantFactorPaths.G7.EDec.exists\_of\_cg, Formalism.InvariantFactorPaths.G7.EDec.sort\_prod, Formalism.InvariantFactorPaths.G7.EDec.A\_eq, Formalism.InvariantFactorPaths.G7.EDec.B\_eq}}
+\begin{proof}
+The last sentence holds because $\abs{\mathsf u_s}\le1$, $\abs{\xi_s(v)}\le1$ and $\abs{\pm1}=1$. Write $G\mapsto G^\natural$ for the substitution $z\mapsto z+\theta$ applied to any series $G$ in the low variables; it is a ring homomorphism, and the substituted series $z_{s,v,w}+\theta_{s,v,w}$ are integral and have no constant term.
+
+\emph{Step 1 (truncation).} Let
+\[
+\varsigma^{\mathsf E}_{s,v,w}=\sum_{l=0}^{\mathsf E-1}(-1)^lz_{s-2l,v,w}^{p^{2l}},\qquad hh_T=\sum_s\mathsf u_s\sum_{v,w}(\varsigma^{\mathsf E}_{s,v,w})^p\,\varsigma^{\mathsf E}_{s+1,v,w}.
+\]
+The series $\varsigma_{s,v,w}-\varsigma^{\mathsf E}_{s,v,w}$ consists of the monomials $z^{p^{2l}}$ with $l\ge\mathsf E$, so it has order at least $p^{2\mathsf E}$. If $G_1-G_1'$ and $G_2-G_2'$ have order at least $M$, so does $G_1G_2-G_1'G_2'=G_1(G_2-G_2')+(G_1-G_1')G_2'$; applied repeatedly, $hh_S-hh_T$ has order at least $p^{2\mathsf E}$. Substitution of series without constant term preserves this (Conventions), so $hh_S^\natural$ and $hh_T^\natural$ have the same coefficients in degrees $<p^{2\mathsf E}$, in particular in degrees $\le\mathsf D$.
+
+\emph{Step 2 (Frobenius congruences).} For integral series $G_1,G_2$: (1) $(G_1+G_2)^p\equiv G_1^p+G_2^p\pmod p$, since $(G_1+G_2)^p-G_1^p-G_2^p=\sum_{0<h<p}\binom ph G_1^hG_2^{p-h}$ and $\abs{\binom ph}\le p^{-1}$; (2) if $G_1\equiv G_1'$ and $G_2\equiv G_2'$ with $G_1,G_2'$ integral, then $G_1G_2\equiv G_1'G_2'$, since $G_1G_2-G_1'G_2'=G_1(G_2-G_2')+(G_1-G_1')G_2'$; in particular $G_1\equiv G_1'$ with $G_1,G_1'$ integral gives $G_1^N\equiv G_1'^N$; (3) by induction on $N_1$, $(G_1+G_2)^{p^{N_1}}\equiv G_1^{p^{N_1}}+G_2^{p^{N_1}}$, since $(G_1+G_2)^{p^{N_1+1}}=((G_1+G_2)^{p^{N_1}})^p\equiv(G_1^{p^{N_1}}+G_2^{p^{N_1}})^p\equiv G_1^{p^{N_1+1}}+G_2^{p^{N_1+1}}$ by (2) and (1); (4) by induction on the number of terms, $(\sum_lF_l)^p\equiv\sum_lF_l^p$ for integral $F_l$. Now $(\varsigma^{\mathsf E}_{s,v,w})^\natural=\sum_{l<\mathsf E}(-1)^l(z_{s-2l,v,w}+\theta_{s-2l,v,w})^{p^{2l}}$. As $p$ is odd, $((-1)^l)^p=(-1)^l$, so by (4), (3) and (2),
+\begin{gather*}
+\bigl((\varsigma^{\mathsf E}_{s,v,w})^\natural\bigr)^p\equiv\sum_{l<\mathsf E}(-1)^l(z_{s-2l,v,w}+\theta_{s-2l,v,w})^{p^{1+2l}}\equiv Z^{(1)}_{s,v,w}+T^{(1)}_{s,v,w},\\
+(\varsigma^{\mathsf E}_{s+1,v,w})^\natural\equiv Z^{(2)}_{s,v,w}+T^{(2)}_{s,v,w},
+\end{gather*}
+where $Z^{(1)}_{s,v,w}=\sum_{l<\mathsf E}(-1)^lz_{s-2l,v,w}^{p^{1+2l}}$, $T^{(1)}_{s,v,w}=\sum_{l<\mathsf E}(-1)^l\theta_{s-2l,v,w}^{p^{1+2l}}$, $Z^{(2)}_{s,v,w}=\sum_{l<\mathsf E}(-1)^lz_{s+1-2l,v,w}^{p^{2l}}$ and $T^{(2)}_{s,v,w}=\sum_{l<\mathsf E}(-1)^l\theta_{s+1-2l,v,w}^{p^{2l}}$. All series here are integral. By (2), multiplication by $\mathsf u_s$ ($\abs{\mathsf u_s}\le1$) and summation,
+\[
+hh_T^\natural\equiv H_0:=\sum_s\mathsf u_s\sum_{v,w}\bigl(Z^{(1)}_{s,v,w}+T^{(1)}_{s,v,w}\bigr)\bigl(Z^{(2)}_{s,v,w}+T^{(2)}_{s,v,w}\bigr)\pmod p .
+\]
+Put $Y=p^{-1}(hh_T^\natural-H_0)$; its coefficients have absolute value $\le p\cdot p^{-1}=1$, and $hh_T^\natural=H_0+pY$.
+
+\emph{Step 3 (sorting).} If $\mathsf E\ge1$, the term $l=0$ of $Z^{(2)}_{s,v,w}$ is $z_{s+1,v,w}$; let $Z'_{s,v,w}=Z^{(2)}_{s,v,w}-z_{s+1,v,w}$ (the terms $l\ge1$). If $\mathsf E=0$, all of $Z^{(1)},T^{(1)},Z^{(2)},T^{(2)}$ vanish and we put $Z'=0$. In both cases $T^{(1)}Z^{(2)}=T^{(1)}z_{s+1,v,w}+T^{(1)}Z'$, so
+\[
+(Z^{(1)}+T^{(1)})(Z^{(2)}+T^{(2)})=T^{(1)}T^{(2)}+T^{(1)}z_{s+1,v,w}+\bigl[Z^{(1)}(Z^{(2)}+T^{(2)})+T^{(1)}Z'\bigr],
+\]
+with the indices $s,v,w$ suppressed. Let $Z=\sum_s\mathsf u_s\sum_{v,w}[Z^{(1)}(Z^{(2)}+T^{(2)})+T^{(1)}Z']_{s,v,w}$. It is integral. The monomials of $Z^{(1)}$ have low degree $p^{1+2l}\ge p$ and those of $Z'$ have low degree $p^{2l}\ge p^2$ ($l\ge1$); a monomial of a product is a product of monomials of the factors, so its low degree is at least that of each factor; hence every monomial of $Z$ has low degree at least $p$.
+
+\emph{Step 4 (the top-top and top-linear terms).} Expanding the product of the two sums over $i,i'<\mathsf E$,
+\[
+\sum_s\mathsf u_s\sum_{v,w}T^{(1)}_{s,v,w}T^{(2)}_{s,v,w}=\sum_{(s,i,i',v,w)}\mathsf u_s(-1)^{i+i'}\,\theta_{s-2i,v,w}^{p^{1+2i}}\,\theta_{s+1-2i',v,w}^{p^{2i'}} .
+\]
+If both letters $s-2i$, $s+1-2i'$ lie in $\Top$, the term equals
+\[
+\mathsf u_s(-1)^{i+i'}\xi_{s-2i}(v)^{p^{1+2i}}\xi_{s+1-2i'}(v)^{p^{2i'}}\,T_{s-2i,w}^{p^{1+2i}}\,T_{s+1-2i',w}^{p^{2i'}}=\mathsf a^A_\varphi T^{\mathsf d^A_\varphi}
+\]
+with $\varphi=(s,i,i',v,w)$; otherwise one factor is $0$ raised to a positive power and $\mathsf a^A_\varphi=0$. So this sum is $\sum_\varphi\mathsf a^A_\varphi T^{\mathsf d^A_\varphi}$. Similarly
+\begin{align*}
+\sum_s\mathsf u_s\sum_{v,w}T^{(1)}_{s,v,w}z_{s+1,v,w}&=\sum_{i<\mathsf E}\sum_{s,v,w}\mathsf u_s(-1)^i\,\theta_{s-2i,v,w}^{p^{1+2i}}\,z_{s+1,v,w}\\
+&=\sum_{i<\mathsf E}\sum_{s',v,w}\mathsf u_{s'+2i}(-1)^i\,\theta_{s',v,w}^{p^{2i+1}}\,z_{s'+2i+1,v,w},
+\end{align*}
+by the change of summation variable $s=s'+2i$, a bijection of $\Z/2\nu$. For $s'\in\Top$ the inner sum over $v$ equals $\mathsf u_{s'+2i}(-1)^iT_{s',w}^{p^{2i+1}}\sum_v\xi_{s'}(v)^{p^{2i+1}}z_{s'+2i+1,v,w}=\mathsf a^B_\kappa T^{\mathsf d^B_\kappa}\ell_\kappa$ with $\kappa=(s',i,w)$; for $s'\notin\Top$ both sides vanish. So this sum is $\sum_\kappa\mathsf a^B_\kappa T^{\mathsf d^B_\kappa}\ell_\kappa$.
+
+By Steps 2 to 4, $hh_T^\natural=\sum_\varphi\mathsf a^A_\varphi T^{\mathsf d^A_\varphi}+\sum_\kappa\mathsf a^B_\kappa T^{\mathsf d^B_\kappa}\ell_\kappa+Z+pY$, and by Step 1 it has the same coefficients as $hh_S^\natural$ in total degree $\le\mathsf D$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Term bound]\label{res:P7.S3.R13}\Origin{F}
+Let $K$ be ultrametric with $\abs p=p^{-1}$. Let $\mathscr T$ and $\mathscr L$ be finite sets, with \emph{top variables} $T_\tau$ ($\tau\in\mathscr T$) and \emph{low variables} $z_y$ ($y\in\mathscr L$); the \emph{low degree} of $T^ez^{\mathsf n}$ is $\abs{\mathsf n}$. Let $\mathcal I^A,\mathcal I^B$ be finite sets, and let $\mathsf a^A_\varphi\in K$, $\mathsf d^A_\varphi\in\N^{\mathscr T}$ ($\varphi\in\mathcal I^A$) and $\mathsf a^B_\kappa\in K$, $\mathsf d^B_\kappa\in\N^{\mathscr T}$, $\delta_\kappa\in K^{\mathscr L}$ ($\kappa\in\mathcal I^B$) with $\abs{\mathsf a^A_\varphi}\le1$, $\abs{\mathsf a^B_\kappa}\le1$ and $\abs{\delta_{\kappa,y}}\le1$ for all $\varphi,\kappa,y$; put $\ell_\kappa=\sum_y\delta_{\kappa,y}z_y$. Let $Z,Y\in K[[T,z]]$ be integral, every monomial of $Z$ having low degree at least $p$. Let $\mathsf D\in\N$ and $h\in K[[T,z]]$ with $h(0)=0$ be such that $h$ has the same coefficients in total degree $\le\mathsf D$ as
+\[
+H=\sum_{\varphi}\mathsf a^A_\varphi\,T^{\mathsf d^A_\varphi}+\sum_\kappa\mathsf a^B_\kappa\,T^{\mathsf d^B_\kappa}\,\ell_\kappa+Z+pY,
+\]
+and let $g\in\Gcls ph$. Let $e\in\N^{\mathscr T}$ and let $Q\in K[z]$ be integral and homogeneous of degree $\mathsf D-\abs e\ge0$. Then either $\langle T^eQ,g\rangle=0$, or there are $\alpha\in\N^{\mathcal I^A}$, $\beta\in\N^{\mathcal I^B}$, $i_2\in\N$ and $\mathsf n\in\N^{\mathscr L}$ such that
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item $\mathsf n\in\operatorname{supp}\partial^{[\beta]}_\delta Q$ (directional Hasse derivative of \cref{res:P7.S3.R11}~(c) in the directions $\delta_\kappa$);
+\item $\mathsf a^A_\varphi\ne0$ whenever $\alpha_\varphi\ne0$, and $\mathsf a^B_\kappa\ne0$ whenever $\beta_\kappa\ne0$;
+\item $\sum_\varphi\alpha_\varphi\mathsf d^A_\varphi+\sum_\kappa\beta_\kappa\mathsf d^B_\kappa\le e$ coordinatewise;
+\item $p\,i_2\le\abs{\mathsf n}$;
+\item $\abs{\langle T^eQ,g\rangle}\le p^{\abs\alpha+\abs\beta+i_2}\,\abs{e!}\,\abs{(\abs\beta)!}\,\abs{\mathsf n!}$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.InvariantFactorPaths.G7.TermBound\_of, Formalism.InvariantFactorPaths.G7.TermBound, Formalism.InvariantFactorPaths.G7.Top.termBound, Formalism.InvariantFactorPaths.G7.ETerm.term\_bound, Formalism.InvariantFactorPaths.G7.ETerm.jetPair\_topLow, Formalism.InvariantFactorPaths.G7.ETerm.hasseDir\_topLow, Formalism.InvariantFactorPaths.G7.ETerm.prod\_piece, Formalism.InvariantFactorPaths.G7.ETerm.fact\_dvd, Formalism.InvariantFactorPaths.G7.ETerm.closure\_sum, Formalism.InvariantFactorPaths.G7.InClass}}
+\begin{proof}
+Write $P=T^eQ$. Its support consists of the multi-indices $(e,\mathsf n)$ with $\mathsf n\in\operatorname{supp}Q$, all of total degree $\abs e+(\mathsf D-\abs e)=\mathsf D$, and $\langle P,G\rangle=\sum_{\mathsf n\in\operatorname{supp}Q}[z^{\mathsf n}]Q\cdot e!\,\mathsf n!\cdot[T^ez^{\mathsf n}]G$ for every series $G$.
+
+\emph{Step 1 (reduction to $H$).} Let $U_0,U_1,\dots$ be integral series with $[X^{\mathsf m}]g=\sum_{i=0}^{\abs{\mathsf m}}p^{-i}[X^{\mathsf m}](h^iU_i)$ for every monomial $X^{\mathsf m}$ in $(T,z)$ (\cref{res:P7.S3.R04}). A coefficient of degree $\mathsf D$ of a product depends only on the coefficients of degree $\le\mathsf D$ of the factors; hence $[X^{\mathsf m}](h^iU_i)=[X^{\mathsf m}](H^iU_i)$ for $\abs{\mathsf m}=\mathsf D$. As $\langle P,\cdot\rangle$ only involves coefficients of degree $\mathsf D$ (\cref{res:P7.S3.R11}~(a)),
+\[
+\langle P,g\rangle=\sum_{i=0}^{\mathsf D}p^{-i}\langle P,H^iU_i\rangle .
+\]
+\emph{Step 2 (multinomial expansion).} Let $\mathcal J=\mathcal I^A\sqcup\mathcal I^B\sqcup\{\mathrm Z,\mathrm Y\}$ and $H_\varphi=\mathsf a^A_\varphi T^{\mathsf d^A_\varphi}$, $H_\kappa=\mathsf a^B_\kappa T^{\mathsf d^B_\kappa}\ell_\kappa$, $H_{\mathrm Z}=Z$, $H_{\mathrm Y}=pY$, so $H=\sum_{\iota\in\mathcal J}H_\iota$. By the multinomial theorem $H^i=\sum_{\mathbf k}\binom i{\mathbf k}\prod_\iota H_\iota^{\mathbf k_\iota}$, the sum over $\mathbf k\in\N^{\mathcal J}$ with $\abs{\mathbf k}=i$, where $\binom i{\mathbf k}=i!/\mathbf k!$. Write $\mathbf k=(\alpha,\beta,\mathbf k_{\mathrm Z},\mathbf k_{\mathrm Y})$ with $\alpha\in\N^{\mathcal I^A}$, $\beta\in\N^{\mathcal I^B}$. Then
+\[
+\prod_\iota H_\iota^{\mathbf k_\iota}\,U_i=\prod_\kappa\ell_\kappa^{\beta_\kappa}\cdot c_{\mathbf k}\,T^{\mathsf d_{\mathbf k}}\,V_{\mathbf k},
+\]
+where
+\[
+c_{\mathbf k}=\prod_\varphi(\mathsf a^A_\varphi)^{\alpha_\varphi}\prod_\kappa(\mathsf a^B_\kappa)^{\beta_\kappa}\,p^{\mathbf k_{\mathrm Y}},\qquad \mathsf d_{\mathbf k}=\sum_\varphi\alpha_\varphi\mathsf d^A_\varphi+\sum_\kappa\beta_\kappa\mathsf d^B_\kappa,
+\]
+with $V_{\mathbf k}=Z^{\mathbf k_{\mathrm Z}}Y^{\mathbf k_{\mathrm Y}}U_i$, an integral series.
+
+\emph{Step 3 (one term).} Apply \cref{res:P7.S3.R11}~(c) on the variable set $\mathscr T\sqcup\mathscr L$ with the directions $\tilde\delta_\kappa=(0,\delta_\kappa)$, so that $L_{\tilde\delta_\kappa}=\ell_\kappa$. The shift $z\mapsto z+\sum_\kappa\mathsf t_\kappa\delta_\kappa$ fixes the top variables, so $\partial^{[\beta]}_{\tilde\delta}(T^eQ)=T^eR$ with $R=\partial^{[\beta]}_\delta Q$. Hence
+\begin{align*}
+\Bigl\langle P,\prod_\kappa\ell_\kappa^{\beta_\kappa}\,c_{\mathbf k}T^{\mathsf d_{\mathbf k}}V_{\mathbf k}\Bigr\rangle&=\beta!\,c_{\mathbf k}\,\langle T^eR,T^{\mathsf d_{\mathbf k}}V_{\mathbf k}\rangle\\
+&=\beta!\,c_{\mathbf k}\sum_{\mathsf n\in\operatorname{supp}R}[z^{\mathsf n}]R\cdot e!\,\mathsf n!\cdot[T^ez^{\mathsf n}](T^{\mathsf d_{\mathbf k}}V_{\mathbf k}),
+\end{align*}
+and $[T^ez^{\mathsf n}](T^{\mathsf d_{\mathbf k}}V_{\mathbf k})$ is $[T^{e-\mathsf d_{\mathbf k}}z^{\mathsf n}]V_{\mathbf k}$ if $\mathsf d_{\mathbf k}\le e$ and $0$ otherwise. Altogether $\langle P,g\rangle$ is the finite sum of the numbers
+\[
+\Theta(i,\mathbf k,\mathsf n)=p^{-i}\binom i{\mathbf k}\,\beta!\,c_{\mathbf k}\,[z^{\mathsf n}]R\;e!\,\mathsf n!\;[T^{e-\mathsf d_{\mathbf k}}z^{\mathsf n}]V_{\mathbf k}
+\]
+over $0\le i\le\mathsf D$, $\abs{\mathbf k}=i$ with $\mathsf d_{\mathbf k}\le e$, and $\mathsf n\in\operatorname{supp}\partial^{[\beta]}_\delta Q$.
+
+\emph{Step 4 (bound for a nonzero term).} Let $\Theta(i,\mathbf k,\mathsf n)\ne0$, and put $i_2=\mathbf k_{\mathrm Z}$. Then (1) holds by the range of $\mathsf n$, and (3) by the range of $\mathbf k$. As $c_{\mathbf k}\ne0$, no $\mathsf a^A_\varphi$ with $\alpha_\varphi\ne0$ and no $\mathsf a^B_\kappa$ with $\beta_\kappa\ne0$ vanishes: this is (2). As $[T^{e-\mathsf d_{\mathbf k}}z^{\mathsf n}]V_{\mathbf k}\ne0$ and every monomial of $V_{\mathbf k}=Z^{\mathbf k_{\mathrm Z}}\cdot(Y^{\mathbf k_{\mathrm Y}}U_i)$ has low degree at least $p\,\mathbf k_{\mathrm Z}$ (a product of $\mathbf k_{\mathrm Z}$ monomials of $Z$ and one monomial of $Y^{\mathbf k_{\mathrm Y}}U_i$), we get $p\,i_2\le\abs{\mathsf n}$, which is (4). For (5): $\abs{p^{-i}p^{\mathbf k_{\mathrm Y}}}=p^{i-\mathbf k_{\mathrm Y}}=p^{\abs\alpha+\abs\beta+i_2}$. Next, $\binom i{\mathbf k}\beta!=i!/(\alpha!\,\mathbf k_{\mathrm Z}!\,\mathbf k_{\mathrm Y}!)=(\abs\beta)!\cdot i!/(\alpha!\,(\abs\beta)!\,\mathbf k_{\mathrm Z}!\,\mathbf k_{\mathrm Y}!)$, and the second factor is a multinomial coefficient, an integer, since $\abs\alpha+\abs\beta+\mathbf k_{\mathrm Z}+\mathbf k_{\mathrm Y}=i$; integers have absolute value $\le1$, so $\abs{\binom i{\mathbf k}\beta!}\le\abs{(\abs\beta)!}$. Finally $\abs{c_{\mathbf k}p^{-\mathbf k_{\mathrm Y}}}\le1$, $\abs{[z^{\mathsf n}]R}\le1$ by \cref{res:P7.S3.R11}~(d), and $\abs{[T^{e-\mathsf d_{\mathbf k}}z^{\mathsf n}]V_{\mathbf k}}\le1$. Hence $\abs{\Theta(i,\mathbf k,\mathsf n)}\le p^{\abs\alpha+\abs\beta+i_2}\abs{e!}\,\abs{(\abs\beta)!}\,\abs{\mathsf n!}$.
+
+\emph{Step 5 (the sum).} If $\langle P,g\rangle\ne0$, the finite sum of Step 3 is nonempty, and by the ultrametric inequality there is a term $\Theta_0=\Theta(i,\mathbf k,\mathsf n)$ with $\abs{\langle P,g\rangle}\le\abs{\Theta_0}$; then $\Theta_0\ne0$, and Step 4 applied to $\Theta_0$ gives $\alpha,\beta,i_2,\mathsf n$ with (1) to (5).
+\end{proof}
+
+%=====================================================================
+\begin{theorem}[Jet valuation in the Gaussian class]\label{res:P7.S3.R14}\Origin{F}
+Let $p>2$ be a prime and $K$ ultrametric with $\abs p=p^{-1}$. Let $\nu\ge1$, $\mathsf r_0,\mathsf r_1\in\N$, $\mathsf u:\Z/2\nu\to K$ with $\abs{\mathsf u_s}\le1$, and let $F\in\Gcls p{hh_S}$ be a power series in the low variables $z_{s,v,w}$, where $hh_S$ is the series defined before \cref{res:P7.S3.R12}. Let $\Top\subseteq\Z/2\nu$, $\xi:\Z/2\nu\times[\mathsf r_0]\to K$ with $\abs{\xi_s(v)}\le1$, and $e:\Z/2\nu\times[\mathsf r_1]\to\N$ with $e_{s,w}=0$ for $s\notin\Top$. Let $C\in\N$ and, for $c\in[C]$, let $l_c\in\N$, $s_c\in\Z/2\nu$, $\Gamma_c\in K^{l_c\times\mathsf r_0}$ with entries of absolute value $\le1$, and $I_c:[l_c]\to[\mathsf r_1]$; let $M_c=M_{s_c}(\Gamma_c,I_c)$ be the minors of \cref{res:P7.S3.R11}~(f). Put
+\[
+Q=\prod_{s,w}\Bigl(\sum_{v}\xi_s(v)\,z_{s,v,w}\Bigr)^{e_{s,w}}\cdot\prod_{c=1}^CM_c,\qquad \mathrm{al}_s=\sum_we_{s,w},\qquad \mathrm{ls}_s=\sum_{c:\,s_c=s}l_c,
+\]
+\[
+\Lambda=\sum_{s\in\Z/2\nu}\bigl(\mathsf r_1\operatorname{lg}_p(\mathrm{al}_s)+\mathsf r_0\mathsf r_1\operatorname{lg}_p(\mathrm{ls}_s)\bigr)+\sum_{s\in\Top}\operatorname{lg}_p(\mathrm{al}_s)^2 .
+\]
+Then $\langle Q,F\rangle=(Q(\partial)F)(0)$ is $0$, or there are $\mathsf E\in\N$, $\alpha\in\N^{\mathcal I^A_{\mathsf E}}$ and $\beta\in\N^{\mathcal I^B_{\mathsf E}}$ (index sets, exponents $\mathsf d^A,\mathsf d^B$ and directions $\delta_\kappa$ of \cref{res:P7.S3.R12}, formed with $\xi$) such that
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item both letters of $\varphi$ lie in $\Top$ whenever $\alpha_\varphi\ne0$, and the letter of $\kappa$ lies in $\Top$ whenever $\beta_\kappa\ne0$;
+\item $\sum_\varphi\alpha_\varphi\mathsf d^A_\varphi+\sum_\kappa\beta_\kappa\mathsf d^B_\kappa\le e$ coordinatewise on $\Z/2\nu\times[\mathsf r_1]$;
+\item $\partial^{[\beta]}_\delta\bigl(\prod_cM_c\bigr)\ne0$;
+\item $\abs{\langle Q,F\rangle}\le p^{-\mathcal G}$ with
+$\mathcal G=\gamma_p\sum_{s\in\Top}\mathrm{al}_s-\abs\alpha-\abs\beta-\Lambda+\rho_p\sum_{s\in\Z/2\nu}(\mathrm{al}_s+\mathrm{ls}_s)$;
+that is, $v_p(\langle Q,F\rangle)\ge\mathcal G$.
+\end{enumerate}
+\end{theorem}
+{\raggedright\Lean{Formalism.InvariantFactorPaths.G7.Top.entryStar, Formalism.InvariantFactorPaths.G7.EntryStar, Formalism.InvariantFactorPaths.G7.EntryStar\_of, Formalism.InvariantFactorPaths.G7.EntryHyp, Formalism.InvariantFactorPaths.G7.entryOp, Formalism.InvariantFactorPaths.G7.topForm, Formalism.InvariantFactorPaths.G7.lowOp, Formalism.InvariantFactorPaths.G7.alN, Formalism.InvariantFactorPaths.G7.lsN, Formalism.InvariantFactorPaths.G7.deLoss, Formalism.InvariantFactorPaths.G7.lgN, Formalism.GrowthSums.gamP, Formalism.GrowthSums.rhoP, Formalism.InvariantFactorPaths.G7.StarEntryOperators.star\_norm, Formalism.InvariantFactorPaths.G7.StarEntryOperators.aeval\_entry, Formalism.InvariantFactorPaths.G7.StarEntryOperators.lowOp\_deg, Formalism.InvariantFactorPaths.G7.StarArith, Formalism.InvariantFactorPaths.G7.Top.starArith, Formalism.InvariantFactorPaths.G7.gainFactorialInequality, Formalism.InvariantFactorPaths.G7.sum\_lgN\_le, Formalism.InvariantFactorPaths.G7.sum\_factorial\_ge, Formalism.InvariantFactorPaths.G7.ClassSubst, Formalism.DworkPowerSeriesWeights.JetPairLin, Formalism.InvariantFactorPaths.G7.HhDecomp, Formalism.InvariantFactorPaths.G7.HasseDegree}}
+\begin{proof}
+Let $\mathsf D=\abs e+\sum_s\mathrm{ls}_s$ and $\mathsf E=\mathsf D+1$; then $\mathsf D<2^{\mathsf D}\le p^{\mathsf D}<p^{2\mathsf E}$. Write $Q_{\mathrm{low}}=\prod_cM_c$. By \cref{res:P7.S3.R11}~(a), $\langle Q,F\rangle=(Q(\partial)F)(0)$.
+
+\emph{Step 1 (moving to top variables).} Let $F^\natural$ and $hh_S^\natural$ be obtained from $F$ and $hh_S$ by the substitution $z_{s,v,w}\mapsto z_{s,v,w}+\theta_{s,v,w}$ of \cref{res:P7.S3.R12}. The substituted series are integral without constant term and $hh_S$ has no constant term, so $hh_S^\natural$ has no constant term and $F^\natural\in\Gcls p{hh_S^\natural}$ by the stability of the class under integral substitutions without constant term (\cref{res:P7.S3.R04}). The substitution is the linear change of variables $F\mapsto F^A$ of \cref{res:P7.S3.R11}~(b), from the low variables to the top and low variables, with $A_{z_{s',v',w'},z_{s,v,w}}=1$ if $(s',v',w')=(s,v,w)$ and $0$ otherwise, and $A_{T_{s',w'},z_{s,v,w}}=\xi_s(v)$ if $(s',w')=(s,w)$ and $s\in\Top$, and $0$ otherwise. For $P=T^eQ_{\mathrm{low}}$ the polynomial $P_A$ is obtained by $z_{s,v,w}\mapsto z_{s,v,w}$ and $T_{s,w}\mapsto\sum_vA_{T_{s,w},z_{s,v,w}}z_{s,v,w}$, which is $\sum_v\xi_s(v)z_{s,v,w}$ if $s\in\Top$ and $0$ otherwise. Since $e_{s,w}=0$ for $s\notin\Top$, $P_A=Q$, and \cref{res:P7.S3.R11}~(b) gives
+\[
+\langle T^eQ_{\mathrm{low}},F^\natural\rangle=\langle Q,F\rangle .
+\]
+\emph{Step 2 (applying the term bound).} By \cref{res:P7.S3.R12} with $\mathsf D,\mathsf E$ (here $p>2$ is used), $hh_S^\natural$ agrees in total degree $\le\mathsf D$ with $\sum_\varphi\mathsf a^A_\varphi T^{\mathsf d^A_\varphi}+\sum_\kappa\mathsf a^B_\kappa T^{\mathsf d^B_\kappa}\ell_\kappa+Z+pY$, with $Z,Y$ as there and all coefficients and directions of absolute value $\le1$. The polynomial $Q_{\mathrm{low}}$ is integral (the Leibniz expansion of each $M_c$ has coefficients that are sums of $\pm$ products of entries of $\Gamma_c$) and, by \cref{res:P7.S3.R11}~(f3), homogeneous of degree $\sum_s\mathrm{ls}_s=\mathsf D-\abs e$. So \cref{res:P7.S3.R13} applies to $\mathscr T=\Z/2\nu\times[\mathsf r_1]$, $\mathscr L=\Z/2\nu\times[\mathsf r_0]\times[\mathsf r_1]$, $h=hh_S^\natural$ (without constant term by Step~1), $g=F^\natural$, $e$ and $Q_{\mathrm{low}}$. If $\langle T^eQ_{\mathrm{low}},F^\natural\rangle=0$, then $\langle Q,F\rangle=0$. Otherwise we obtain $\alpha,\beta,i_2,\mathsf n$ with properties (1) to (5) of \cref{res:P7.S3.R13}. Property (2) and the definitions of $\mathsf a^A_\varphi,\mathsf a^B_\kappa$ in \cref{res:P7.S3.R12} give (i); property (3) is (ii); property (1) gives $\partial^{[\beta]}_\delta Q_{\mathrm{low}}\ne0$, which is (iii). It remains to show that the right-hand side of (5) is at most $p^{-\mathcal G}$.
+
+\emph{Step 3 (the data entering the bound).} By \cref{res:P7.S3.R11}~(d) and (1) there is $\mathsf n_0\in\operatorname{supp}Q_{\mathrm{low}}$ with $\mathsf n\le\mathsf n_0$ and $\abs{\mathsf n}+\abs\beta=\abs{\mathsf n_0}$, and by \cref{res:P7.S3.R11}~(f3), $\sum_{v,w}(\mathsf n_0)_{s,v,w}=\mathrm{ls}_s$ for every $s$. Hence, with $\mathrm A=\sum_s\mathrm{al}_s$ and $\mathrm L=\sum_s\mathrm{ls}_s$,
+\[
+\textstyle\sum_{v,w}\mathsf n_{s,v,w}\le\mathrm{ls}_s\ \ (s\in\Z/2\nu),\qquad \abs{\mathsf n}+\abs\beta=\mathrm L,\qquad p\,i_2\le\abs{\mathsf n}\le\mathrm L .
+\]
+For $s\in\Z/2\nu$ and $0\le i<\mathsf E$ let $\beta_{s,i}=\sum_w\beta_{(s,i,w)}$. Then $\abs\beta=\sum_{s,i}\beta_{s,i}$, $\beta_{s,i}=0$ for $s\notin\Top$ by (i), and evaluating (ii) at the coordinate $(s,w)$, where the term $\beta_{(s,i,w)}\mathsf d^B_{(s,i,w)}$ contributes $p^{2i+1}\beta_{(s,i,w)}$, gives $p^{2i+1}\beta_{(s,i,w)}\le e_{s,w}$; summing over $w$, $p^{2i+1}\beta_{s,i}\le\mathrm{al}_s$. Also $\mathrm{al}_s=0$ for $s\notin\Top$, so $\mathrm A=\sum_{s\in\Top}\mathrm{al}_s$.
+
+\emph{Step 4 (factorials).} For $N\in\N$, $v_p(N!)\ge N/(p-1)-\operatorname{lg}_p(N)$ by \cref{res:P7.S3.R02}~(a). As $\abs{N'}=p^{-v_p(N')}$ for integers $N'\ne0$, it suffices to prove
+\[
+v_p(e!)+v_p(\mathsf n!)+v_p((\abs\beta)!)\ \ge\ \abs\alpha+\abs\beta+i_2+\mathcal G .\tag{$\ast$}
+\]
+(B1) As $e_{s,w}\le\mathrm{al}_s$ and $\operatorname{lg}_p$ is non-decreasing, $v_p(e!)=\sum_{s,w}v_p(e_{s,w}!)\ge\sum_s\bigl(\mathrm{al}_s/(p-1)-\mathsf r_1\operatorname{lg}_p(\mathrm{al}_s)\bigr)$.
+(B2) As $\mathsf n_{s,v,w}\le\mathrm{ls}_s$, $v_p(\mathsf n!)\ge\sum_s\bigl(\sum_{v,w}\mathsf n_{s,v,w}/(p-1)-\mathsf r_0\mathsf r_1\operatorname{lg}_p(\mathrm{ls}_s)\bigr)=\abs{\mathsf n}/(p-1)-\mathsf r_0\mathsf r_1\sum_s\operatorname{lg}_p(\mathrm{ls}_s)$.
+(B3) $\prod_{s,i}\beta_{s,i}!$ divides $(\sum_{s,i}\beta_{s,i})!=(\abs\beta)!$ (multinomial coefficients are integers), so $v_p((\abs\beta)!)\ge\sum_{s,i}v_p(\beta_{s,i}!)\ge\abs\beta/(p-1)-\sum_{s,i}\operatorname{lg}_p(\beta_{s,i})$. Fix $s\in\Top$. If $\operatorname{lg}_p(\beta_{s,i})\ne0$ then $\beta_{s,i}\ge1$, so $p^{2i+1}\le\mathrm{al}_s$, hence $2i+1\le\floor{\log_p\mathrm{al}_s}$ and $i<\operatorname{lg}_p(\mathrm{al}_s)$; and $\operatorname{lg}_p(\beta_{s,i})\le\operatorname{lg}_p(\mathrm{al}_s)$ as $\beta_{s,i}\le\mathrm{al}_s$. So $\sum_i\operatorname{lg}_p(\beta_{s,i})\le\operatorname{lg}_p(\mathrm{al}_s)^2$, and for $s\notin\Top$ the sum is $0$. Thus $v_p((\abs\beta)!)\ge\abs\beta/(p-1)-\sum_{s\in\Top}\operatorname{lg}_p(\mathrm{al}_s)^2$.
+(B4) $i_2\le\mathrm L/p\le\gamma_p\mathrm L$, since $1/p\le p/(p^2-1)$.
+
+Adding (B1) to (B3), using $\abs{\mathsf n}+\abs\beta=\mathrm L$ and $1/(p-1)=\gamma_p+\rho_p$, and then (B4),
+\[
+\begin{aligned}
+v_p(e!)+v_p(\mathsf n!)+v_p((\abs\beta)!)&\ge\frac{\mathrm A+\mathrm L}{p-1}-\Lambda=\gamma_p\mathrm A+\gamma_p\mathrm L+\rho_p(\mathrm A+\mathrm L)-\Lambda\\
+&\ge\gamma_p\mathrm A+i_2+\rho_p(\mathrm A+\mathrm L)-\Lambda .
+\end{aligned}
+\]
+Since $\gamma_p\mathrm A+\rho_p(\mathrm A+\mathrm L)-\Lambda=\mathcal G+\abs\alpha+\abs\beta$, this is $(\ast)$. Hence, by (5), $\abs{\langle Q,F\rangle}\le p^{\abs\alpha+\abs\beta+i_2-v_p(e!)-v_p((\abs\beta)!)-v_p(\mathsf n!)}\le p^{-\mathcal G}$.
+\end{proof}

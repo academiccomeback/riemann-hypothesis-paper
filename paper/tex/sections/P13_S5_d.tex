@@ -1,0 +1,58 @@
+% P13_S5_d.tex -- Part XIII, Section 5 (chunk 4 of 4): the row lattice of the column side.
+% Body only. Unit P13.S5.R12 of blueprint/results_part13.jsonl.
+
+\begin{corollary}[Row lattice of the column side]\label{res:P13.S5.R12}\Origin{F}
+Let $\mathbb K$ be a totally complex number field with an involution, $\mathrm{Bs}$ a base and $\mathrm{Df}_0,\mathrm{Df}_1$ well formed sides over $\mathrm{Bs}$ satisfying positivity \textup{(}\cref{res:P13.S1.R03}~(a), (b)\textup{)}. Let $S_0$ be an indefinite datum on $\mathrm{Df}_0$ and $S_1$ one on $\mathrm{Df}_1$, each satisfying \textup{(I1)}, \textup{(I2)} and \textup{(I4)}, such that $(S_0,S_1)$ satisfies \textup{(LL)} of \cref{res:P13.S1.R03}~(f): they have the same labels $\mu(w)$, the same numbers $\lambda_j(\tau,\varpi,v)$ and the same numbers $\kappa_v$ \textup{(}$v\in S_\infty$\textup{)}, which are $>0$ by \textup{(I4)}. \textup{(}The row side and the column side of a core on well formed sides, \cref{res:P13.S1.R03}~(g), are such data.\textup{)} Let $\Rrow_0$ and $\Rrow$ be the glued row lattices of $S_0$ and $S_1$. By \cref{res:P13.S1.R03}~(e) they are non-zero lattices. The slopes $\mumax(\Rrow_0)$ and $\mumax(\Rrow)$ are taken in the frames of the two data, and $\slope(\Rrow_0^\vee)$, $\slope(\Rdual)$ with the dual bases and the dual frames, as in \cref{res:P13.S3.R05}. Let $\beta,\lambda_a,\mathsf H$ be real numbers such that:
+\begin{enumerate}[leftmargin=*]
+\item[(P)] \textup{(}passage: condition \textup{(Pas)} of \cref{res:P13.S1.R03}~(f) for $(S_0,S_1)$ with $de=\beta$, $la=\lambda_a$\textup{)} if $0\le\beta\le\frac13$, then for every real $H_0\ge\mumax(\Rrow_0)$
+\[
+\mumax(\Rrow)\le H_0+14\lambda_a,\qquad\slope(\Rdual)\le\slope(\Rrow_0^\vee)+3\beta\bigl(\slope(\Rrow_0^\vee)+H_0+28\lambda_a\bigr)+28\lambda_a;
+\]
+\item[(F)] \textup{(}functional row: condition \textup{(FUN)} for $S_0$ with $hh=\mathsf H$\textup{)} $\mumax(\Rrow_0)\le\mathsf H-\operatorname{mean}_v\log\kappa_v$.
+\end{enumerate}
+Assume that $S_0$ satisfies the hypotheses of \cref{res:P13.S3.R05}, for the data of \cref{res:P13.S3.R04} that it determines as in the paragraph after \cref{res:P13.S3.R05}. Let $l_{3,j}$, $F_j(w)$, $\mathcal E_0$, $\mathcal E_{1,j}$, $\mathcal E_{2,j}$, $\mathcal E_3$ be the numbers and $\mathrm{Tw}$ the twisted set of that proposition, and let
+\[
+\mathcal B=\sum_jl_{3,j}+2\sum_j\sum_{w\in\mathrm{Tw}}\ell_we_wF_j(w)+\mathcal E_0+\sum_j(\mathcal E_{1,j}+\mathcal E_{2,j})+\mathcal E_3
+\]
+be the right side of \cref{res:P13.S3.R05} minus $\operatorname{mean}_v\log\kappa_v$. Let $Q$, $\lambda_0$, $C_0$ and $m$ be real numbers \textup{(}here $C_0$ is a number of the numerical record, not the design constant $\Czero=3$ of the conventions\textup{)} such that:
+\begin{enumerate}[leftmargin=*]
+\item[(Q1)] $Q\ge1$ and $Q\ge\mathcal B+\mathsf H+28\lambda_a$;
+\item[(Q2)] $\beta\ge0$ and $3\beta Q\le1$;
+\item[(Q3)] $\lambda_a\le\lambda_0$, $\lambda_0\ge0$, $C_0\ge28$ and $m\ge1$.
+\end{enumerate}
+Put $\mu_0=\slope(\Rrow_0^\vee)-\operatorname{mean}_v\log\kappa_v$, a real number. \textup{(}The base tuple of \cref{res:P13.S1.R03}~(a), which has the same name, does not occur in this corollary.\textup{)} Then $0\le\beta\le\frac13$, $\mu_0\le\mathcal B$, and:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $\slope(\Rdual)-\operatorname{mean}_v\log\kappa_v\le\mu_0+3\beta\bigl(\mu_0+\mathsf H+28\lambda_a\bigr)+28\lambda_a\le\mu_0+1+C_0m\lambda_0$;
+\item $\mumax(\Rrow)+\operatorname{mean}_v\log\kappa_v\le\mathsf H+14\lambda_a$. Its proof uses only \textup{(P)}, \textup{(F)}, the equality of the numbers $\kappa_v$ of $S_0$ and $S_1$, and $0\le\beta\le\frac13$.
+\end{enumerate}
+Moreover, without any of the hypotheses above:
+\begin{enumerate}[label=(\alph*),leftmargin=*,start=3]
+\item if $f,r,g,Q'$ are real numbers with $f,r\ge0$, $g>0$, $Q'\ge1$ and $24frQ'\le g$, then $\beta'=8fr/g$ satisfies $0\le\beta'\le\frac13$ and $3\beta'Q'\le1$. In particular \textup{(Q2)} holds if $Q\ge1$ and $\beta=8fr/g$ with such $f,r,g$ and $24frQ\le g$.
+\end{enumerate}
+\end{corollary}
+{\raggedright\Lean{Formalism.\allowbreak{}L2.\allowbreak{}Indef.\allowbreak{}IndefCoreR.\allowbreak{}fun1, Formalism.\allowbreak{}L2.\allowbreak{}DIV.\allowbreak{}passage\_sizes, Formalism.\allowbreak{}L2.\allowbreak{}DIV.\allowbreak{}DivInputs0R (fields Q, de0, deQ, Q1, Qb, la\_le, constant\_ge\_twenty\_eight); third clause of Formalism.\allowbreak{}L2.\allowbreak{}DIV.\allowbreak{}divClausesR\_of (steps hpass, hC); also Formalism.\allowbreak{}L2.\allowbreak{}Indef.\allowbreak{}Passage, Formalism.\allowbreak{}L2.\allowbreak{}Indef.\allowbreak{}IndefData.\allowbreak{}FUN, Formalism.\allowbreak{}L2.\allowbreak{}Indef.\allowbreak{}LevelLink, Formalism.\allowbreak{}L2.\allowbreak{}Indef.\allowbreak{}IndefExtraR, Formalism.\allowbreak{}L2.\allowbreak{}DIV.\allowbreak{}boundBR, Formalism.\allowbreak{}L2.\allowbreak{}DIV.\allowbreak{}FoOfR, Formalism.\allowbreak{}L2.\allowbreak{}DIV.\allowbreak{}RecNums (fields p14, p35, c1)}\par}
+\begin{proof}
+Since $\beta\ge0$ and $Q\ge1$, (Q2) gives $3\beta\le3\beta Q\le1$, so $0\le\beta\le\frac13$. Subtracting $\operatorname{mean}_v\log\kappa_v$ from the inequality of \cref{res:P13.S3.R05} gives $\mu_0\le\mathcal B$.
+
+Put $H_0=\mathsf H-\operatorname{mean}_v\log\kappa_v$. By (F), $H_0\ge\mumax(\Rrow_0)$, and $0\le\beta\le\frac13$, so (P) applies to $H_0$. Its first inequality is $\mumax(\Rrow)\le\mathsf H-\operatorname{mean}_v\log\kappa_v+14\lambda_a$. This is (b), because by (LL) the numbers $\kappa_v$ of $S_1$ are those of $S_0$; this step used only (P), (F), (LL) for the $\kappa_v$, and $0\le\beta\le\frac13$. Since $\slope(\Rrow_0^\vee)+H_0=\mu_0+\mathsf H$, the second inequality of (P) reads $\slope(\Rdual)\le\slope(\Rrow_0^\vee)+3\beta(\mu_0+\mathsf H+28\lambda_a)+28\lambda_a$. Subtracting $\operatorname{mean}_v\log\kappa_v$ gives the first inequality of (a).
+
+For the second inequality of (a), $\mu_0\le\mathcal B$ and (Q1) give $\mu_0+\mathsf H+28\lambda_a\le\mathcal B+\mathsf H+28\lambda_a\le Q$. Multiplying by $3\beta\ge0$ and using (Q2), $3\beta(\mu_0+\mathsf H+28\lambda_a)\le3\beta Q\le1$. By (Q3),
+\[
+28\lambda_a\le28\lambda_0\le C_0\lambda_0\le C_0m\lambda_0,
+\]
+where the second step is $(C_0-28)\lambda_0\ge0$ and the third is $C_0(m-1)\lambda_0\ge0$ (all three factors are $\ge0$). Adding the two bounds gives $3\beta(\mu_0+\mathsf H+28\lambda_a)+28\lambda_a\le1+C_0m\lambda_0$.
+
+(c) As $fr\ge0$ and $g>0$, $\beta'=8fr/g\ge0$ and $3\beta'Q'=24frQ'/g\le1$. As $24fr\ge0$ and $Q'\ge1$, $24fr\le24frQ'\le g$, so $\beta'=8fr/g\le\frac13$. The last sentence of (c) is the case $Q'=Q$, $\beta'=\beta$.
+\end{proof}
+
+\begin{remark}[The application]\label{rem:P13.S5.R12.app}
+In the formalization the corollary is applied to the base-level and the sharp-level indefinite data of a realised point. There $\beta,\lambda_a,\mathsf H$ are the numbers $de,la,hh$ of the numbers $\mathsf N(C,\CH)$ of the point.
+\begin{itemize}[leftmargin=*]
+\item By definition of the scale of the realisation, $\beta=8fr/\min(g_0,g_1)$, and $\lambda_a=\log\abs G$ for the level group $G$ (remark after \cref{res:P13.S3.R10}).
+\item (P) is \cref{res:P13.S3.R09} at the base and the sharp level pairs (remark after \cref{res:P13.S3.R09}), with the multiplicity hypotheses supplied by \cref{res:P13.S3.R10}.
+\item (F) is \cref{res:P13.S5.R11}, with $\mathsf H=x^{\CH}b$.
+\item (Q2) follows from (c) with $g=\min(g_0,g_1)$ once $24frQ\le\min(g_0,g_1)$. The formalization does this computation in a separate lemma with the same content.
+\item $\lambda_a\le\lambda_0$ is the hypothesis $\log\abs G\le\lambda_0$ of the result that assembles the division inputs. In a second assembly $\lambda_0=\log\abs G$, and the inequality is an equality.
+\item $m$ is the number of lifts, and $C_0$, $\lambda_0$ are the numbers of the numerical record used in \cref{res:P13.S6.R01}.
+\end{itemize}
+\end{remark}

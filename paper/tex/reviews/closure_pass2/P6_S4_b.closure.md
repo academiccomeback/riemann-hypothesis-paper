@@ -1,0 +1,47 @@
+# Closure report: P6_S4_b (unit P6.S4.R05) -- second closing pass
+
+Closing editor, job P6_S4_b, 2026-12-02 (second pass; the first-pass report is kept in `reviews/closure_pass1/`). Build
+`P6_S4_b_close`: 25 pages (16 after the first pass), 0 undefined control sequences, 73 undefined references (all to labels of other
+files present in `label_index.tsv`, plus the equation label eq:P4S5.stepPar of P4_S5.tex, unchanged since pass 1), 8 overfull boxes
+> 10pt (max 49pt). Ledger remarks: 1 before (3 items), 1 after (only the definitional part of item (iii)).
+
+## ITEMS
+
+| Ledger label | item | kind | action |
+|---|---|---|---|
+| res:P6.S4.R05.ledger | (i) local generation: every clean level-type theta function lies in the span of the translates of finite-like theta functions (Lean `T.thetaFunction_levelType_mem_span_translates`, 407 declarations) | (4) | written: new res:P6.S4.R05.L8 (invariant functions on matrices: (a) unramified, by row modules and Moebius inversion; (b) principal level, by a residue annihilator, absorption into K_1, support and decomposition; (c) twisted level, by an averaging operator), res:P6.S4.R05.L9 (one place at a time: inheritance of the away-from-v relations, local models (lattice decomposition at non-split places, Schroedinger coefficient functions at split places), transfer of the vacuum relations, assembly (S3), the four cases; Howe's lemma res:P4.S5.R01 (a) at inert places), res:P6.S4.R05.L10 (induction on the place set); proof of L5 (ii) now cites L10 |
+| res:P6.S4.R05.ledger | (ii) good types: c_{P,v,tr,s} * e^good = 0 (Lean `T.goodProjector_conv_mirabolicAvg_eq_zero` with `GoodTypeNoChi.seriesKillsAvg`) | (4) | written: (G5) unfolded; new res:P6.S4.R05.L11 (series idempotents kill twisted mirabolic averages: trace criterion, reduction to a coordinate vector, Harish-Chandra restriction, Frobenius reciprocity, uniqueness of cuspidal support); proof of L5 (iv) rewritten (transport by the clause (record) of the group law, (G5), condition (G4) of res:P8.S7.R03 (c), L11) |
+| res:P6.S4.R05.ledger | (ii) Harish-Chandra theory of GL_r(F_g) used in L11 (adjunction, transitivity, cuspidal supports, Mackey formula for cuspidal data) | (2) | cited (Harish-Chandra; Digne-Michel; Zelevinsky) at the place of use, noted as proved in the Lean (`GLq.IpCuspProd.ip_hcL_cusp`); Appendix A request 1 |
+| res:P6.S4.R05.ledger | (iii) (G1) axioms of the level-and-twist datum | (1) | cited res:P4.S3.R11c |
+| res:P6.S4.R05.ledger | (iii) (G3) parameter choice | (1) | cited res:P3.S4.R03, res:P3.S4.R04a, res:P0.S2.R04d |
+| res:P6.S4.R05.ledger | (iii) (G5) good types, (G6) guard, clause (record) of the group law in (G2); (G7) r-tuple | (4) definitions written | stated in full in the Standing conditions from `CommutingLevelOperators.GoodTypes`, `FWT.QGuard`/`QHalf`, `RealDat.grp_record`, `NTheta.lamAt` |
+| res:P6.S4.R05.ledger | (iii) chain laws, model laws beyond the paragraph Real data, "test vector of theta type", four group-law clauses, explicit (W3) formula | (5) | STILL OPEN; Ledger rewritten to exactly this (same gap as rem:P6.S4.R03.ledger (ii), kept open by the P6_S4_a editor of this pass) |
+
+## CHANGED OR ADDED RESULTS
+
+- res:P6.S4.R05.L8 -- added: Schwartz functions on M_{(r+t) x r}(K) over a DVR with finite residue field: GL_{r+t}(O)-invariant ones are combinations of translates of 1_{M(O)}; K_1-invariant ones with vanishing hyperplane averages are combinations of translates of 1_B; those transforming under I like Phi_xi (xi != 1) are combinations of translates of Phi_xi.
+- res:P6.S4.R05.L9 -- added: local generation at one place v of Sigma (level type on Sigma, clean on Sigma, vacuum-like off Sigma => span of W(1,g)-translates of theta functions with the three properties for Sigma minus v), under (G), (W) and Howe's lemma res:P4.S5.R01 (a).
+- res:P6.S4.R05.L10 -- added: every level-type theta function annihilated by all level averages lies in the span of the W(1,g')-translates of finite-like theta functions, under (G), (W), res:P4.S5.R01 (a).
+- res:P6.S4.R05.L11 -- added: for a label datum with a labelling, c in F_g^x, theta with theta(gamma_1) = te(c): if neither c nor c^{-1} is a root of f, then e(f) m_{a,tr}(theta) = 0 in C[GL_r(F_g)] (stated for any labelling relative to the label datum; the Lean statement is the Green labelling, a special case).
+- res:P6.S4.R05.L5 -- changed: assumed Howe's lemma now cited as res:P4.S5.R01 (a) instead of (b) (the Lean hypothesis `Hk3.HoweUnram` is part (a); see the evidence file, AUDIT REPAIR NOTE); also changed (definition only) through (G).
+- res:P6.S4.R05.L3, res:P6.S4.R05.L4, res:P6.S4.R05.L6, res:P6.S4.R05 -- changed (definition only): the standing conditions (G) they assume are now stated with (G1) cited to res:P4.S3.R11c, (G3) to res:P3.S4.R03/R04a and res:P0.S2.R04d, (G5) good types and (G6) guard in full, the clause (record) of the group law in (G2), and the r-tuple of (G7) defined; printed statement text unchanged. The auditor should compare (G5) with `GlobalTheory.IndefiniteRowSideFullHecke.CommutingLevelOperators.GoodTypes`, (G6) with `Formalism.IndefR.FWT.QGuard`, (record) with `Formalism.IndefR.Links.RealDat.grp_record`.
+
+## STILL OPEN
+
+- res:P6.S4.R05.ledger; definitional only: the laws in (G2) not stated in the paper -- the chain laws (`Formalism.IndefR.Links.RealDat.IsChain`, 11 clauses), the model laws beyond the paragraph Real data of P6_S4_a (`RealDat.IsModels`, 21 clauses), the shape conditions of "test vector of theta type" in the theta-pair laws (`RealDat.IsThP`, 7 clauses), the clauses `grp_red_R`, `grp_red_L`, `grp_levels`, `grp_chiW` of `RealDat.IsGrp`, and the explicit Fock-model formula of (W3) (`Formalism.IndefR.WeilFull.RealAtO`); assembled in `GlobalTheory.Hk3.Core`, `GlobalTheory.LiftRows.Given`. Every argument of the file is on the page; the clauses used are stated where used.
+
+## APPENDIX A REQUESTS
+
+1. Harish-Chandra theory for GL_n over a finite field (used in res:P6.S4.R05.L11). Let F_q be a finite field, G = GL_n(F_q), and for a composition n = n_1 + ... + n_s let P = LU be the standard parabolic subgroup of block upper triangular matrices, L = GL_{n_1} x ... x GL_{n_s}. Harish-Chandra induction R_L^G(sigma) is the induction to G of the inflation of a representation sigma of L to P; Harish-Chandra restriction is (*R_L^G chi)(l) = |U|^{-1} sum_{u in U} chi(lu). An irreducible representation of GL_d(F_q) is cuspidal if it has no non-zero vector fixed by the unipotent radical of a proper standard parabolic subgroup. Then: (a) (adjunction) <R_L^G sigma, chi>_G = <sigma, *R_L^G chi>_L for class functions; (b) (transitivity) R_M^G o R_L^M = R_L^G for standard Levi subgroups L in M; (c) (cuspidal support) every irreducible character of G is a constituent of R_L^G(tau_1 x ... x tau_s) for some composition and cuspidal irreducible tau_c of GL_{n_c}(F_q); (d) (Mackey formula for cuspidal data) if (tau_c) and (tau'_c) are families of cuspidal irreducible characters with the same total degree n, then <R(tau_1 x ... x tau_s), R(tau'_1 x ... x tau'_{s'})>_G = 0 unless s = s' and (tau'_c) is a permutation of (tau_c) up to isomorphism, and R(tau_1 x ... x tau_s) is irreducible when the tau_c are pairwise non-isomorphic. References: Harish-Chandra, Eisenstein series over finite fields (1970); F. Digne and J. Michel, Representations of finite groups of Lie type, LMS Student Texts 21, Cambridge Univ. Press (1991), the chapters on Harish-Chandra induction and restriction and on the Mackey formula; R. B. Howlett and G. I. Lehrer, Induced cuspidal representations and generalised Hecke rings, Invent. Math. 58 (1980) (irreducibility in (d)); A. V. Zelevinsky, Representations of finite classical groups, Lecture Notes in Math. 869 (1981). The formalization proves these (`GlobalTheory.GLq.IpCuspProd.ip_hcL_cusp` and the lemmas behind `GlobalTheory.T.exists_irr_harishChandraInduction_thetaInv_det`).
+
+## REQUESTS TO OTHER FILES
+
+- P6_S4_a (rem:P6.S4.R03.ledger (ii)): a defining unit for real data with all laws (chain laws, all model laws, the theta-type shape of the test vector, all clauses of the group law, the (W3) formula); res:P6.S4.R05.ledger is the same gap seen from this file.
+- P4_S5 (res:P4.S5.R01): state (a) also for the rho-cyclic span of a lattice vacuum in a module satisfying (i)-(iii) (the form `GlobalTheory.Hk3.howe_on_span` already in its Lean line); res:P6.S4.R05.L9 Step 4 (D) uses it in this form.
+- P6_S5_a (realisation hypotheses paragraph and rem:P6S5a.ledgerR05) and P6_S8_d (conditions (S4), (S5) and rem:P6.S8.R09.ledger (3)): the good types and the guard are now stated in full as (G5), (G6) in the Standing conditions of P6_S4_b; those files can cite them instead of recording them as not unfolded.
+- audit_FA6_01 item 12 (report, not a section): the reference added to res:P6.S4.R05.L5 should be res:P4.S5.R01 (a) (Lean `Hk3.HoweUnram`), not (b); corrected in the section.
+
+## EDITORS' ITEMS
+
+- Evidence lines 74, 138 (forward reference to P14.S4.O00b for the bundle): dismissed, already removed by the referee (F2) and recorded in pass 1.
+- Evidence line 192 ("Not repairable here: the laws inside (G), (W2)/(W3) details and the Satake dictionary"): applied further in this pass -- (G1), (G3) cited, (G5), (G6), the clause (record) of (G2) and the r-tuple of (G7) stated in full; the Satake dictionary was cited in pass 1; what remains (chain and model laws, theta-type test vector, four group-law clauses, (W3) formula) is the Ledger.

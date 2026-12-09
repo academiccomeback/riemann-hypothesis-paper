@@ -1,0 +1,318 @@
+% P12_S2_b.tex -- Part XII, Section 2 (The crude bound (Lemma K)), chunk 2 of 6:
+% units P12.S2.R07 (with helper lemmas P12.S2.R07.L1 to P12.S2.R07.L6) and P12.S2.R08, in file order.
+% Body only.
+
+\noindent This subsection constructs the homology class on $\GL_N(\cO_L)$ detecting a Kummer element in a cyclotomic layer (\cref{res:P12.S2.R07}, preceded by its helper lemmas \cref{res:P12.S2.R07.L1,res:P12.S2.R07.L2,res:P12.S2.R07.L3,res:P12.S2.R07.L4,res:P12.S2.R07.L5,res:P12.S2.R07.L6}) and establishes the Chebotarev power-detection criterion (\cref{res:P12.S2.R08}).
+
+\medskip\noindent\emph{Conventions.} Throughout, for a number field $F$ we identify its finite places with the nonzero prime ideals $P\subset\cO_F$ and write $\operatorname{ord}_P\colon F^\times\to\Z$ for the normalised $P$-adic valuation; a \emph{divisor} on $\cO_F$ is a finitely supported map $\mathfrak d$ sending nonzero prime ideals $P\subset\cO_F$ to $\Z$, and $\mathfrak I(\mathfrak d):=\{y\in F:\operatorname{ord}_P(y)\ge\mathfrak d(P)\text{ for all }P\}$ (with $\operatorname{ord}_P(0)=+\infty$) is the associated fractional ideal. Given an extension of number fields $L\subseteq F$, $\sigma\in\Gal(F/L)$ acts on divisors via $\sigma(P)$ and on $F^\times$ via $\sigma(\alpha)$. For a ring homomorphism $\varrho\colon\cO_F\to\F$ into a field $\F$, $y\in F$, and $w\in\F$, we write $\mathrm{Res}_\varrho(y,w)$ if there exist $\mathsf a,\mathsf c\in\cO_F$ with $\varrho(\mathsf c)\ne0$, $y\mathsf c=\mathsf a$ in $F$, and $\varrho(\mathsf a)=w\,\varrho(\mathsf c)$ in $\F$ (extending the unit-valued relation of \cref{res:P12.S2.R03.D1}). For a prime $\ell$ and $c,\nu\in\N$, a \emph{layer datum} $(L\subseteq F,\ell,c,\nu,\zeta,\gamma)$ (\cref{res:P12.S2.R03.D1}) means that $L\subseteq F$ is a finite Galois extension of number fields, $1\le c\le\nu$ with $c\ge2$ if $\ell=2$, $\zeta\in\cO_F^\times$ is a primitive $\ell^\nu$-th root of unity, and $\gamma\in\Gal(F/L)$ generates $\Gal(F/L)$, has order $\ell^{\nu-c}$, and satisfies $\gamma(\zeta)=\zeta^{1+\ell^c}$. For $\kappa_0\in\N$ and $\alpha\in F^\times$ we write $\operatorname{nrm}(\gamma,\kappa_0,\alpha):=\prod_{s=0}^{\operatorname{ord}(\gamma)-1}\gamma^s(\alpha)^{\kappa_0^s}\in F^\times$ (\cref{res:P12.S2.R03.D1}). For a commutative ring $A$, a group $G$ and $h\in\N$, $\mathrm{Ch}(A,G,h)$ is the $A$-module of bar-type $h$-chains with boundary $\partial$, cycles $\mathrm{Cyc}$, boundaries $\mathrm{Bd}$, functorial pushforward $f_*$ and prism operator $P_g$ (\cref{res:P12.S2.R04.D1}); for an abelian group $G$, $[z]\in\Z[G]$ denotes the standard basis element of $z\in G$. For $Q\in\N_{\ge1}$, $C_Q$ denotes the multiplicative cyclic group $\Z/Q\Z$, $z_c(Q,e)\in\mathrm{Ch}(\Z/Q\Z,C_Q,2e+2)$ the standard cycle (\cref{res:P12.S2.R04.D1}), $\phi_s\colon C_Q\to C_Q\times C_Q$ the homomorphism $c\mapsto(c,c^s)$, and $\mathrm{Fam}$, additive families and $\mathrm{HasVal}$ are as in \cref{res:P12.S2.R05.D1}, writing $C_Q$ additively as $\Z/Q\Z$ when evaluating functionals. For $z\in\Z/Q\Z$, $\bar z\in\{0,\dots,Q-1\}$ is its canonical residue representative. For a ring homomorphism $\varrho_0\colon\mathcal R\to\F$ into a field $\F$ and $N\in\N$, $\mathrm{red}_{\varrho_0,N}\colon\GL_N(\mathcal R)\to\mathrm{Aut}_\F(\F^N)$ denotes entrywise reduction followed by the standard action on $\F^N$; for an $\F$-linear isomorphism $\varphi\colon V\xrightarrow{\sim}W$, $\mathrm{cj}\,\varphi\colon\mathrm{Aut}_\F(V)\to\mathrm{Aut}_\F(W)$ denotes conjugation $g\mapsto\varphi\circ g\circ\varphi^{-1}$; and for group representations $\mu,\sigma$ of $H$ on $V,W$, $\mu\oplus\sigma\colon H\to\mathrm{Aut}_\F(V\times W)$ is $(\mu\oplus\sigma)(h)(v,w):=(\mu(h)v,\sigma(h)w)$.
+
+% ======================================================================
+\begin{lemma}[Group-ring interpolation]\label{res:P12.S2.R07.L1}\Origin{F}
+Let $\ell$ be a prime, let $c,\nu,M\in\N$ satisfy $M<\ell^c$ and $c\le\nu$, and fix $s_0\in\{0,\dots,M\}$. For $0\le s\le M$ let $\pi_s\colon\Z/\ell^\nu\Z\times\Z/\ell^\nu\Z\to\Z/\ell^\nu\Z$ be the homomorphism $(z_1,z_2)\mapsto z_1+s z_2$, and write
+\[
+\prod_{h=0}^{M-1}\bigl(X-(1+\ell^c)^h\bigr)=\sum_{i=0}^M c_i X^i\in\Z[X].
+\]
+Then there exists $\eta\in\Z[\Z/\ell^\nu\Z\times\Z/\ell^\nu\Z]$ such that in $\Z[\Z/\ell^\nu\Z]$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $(\pi_s)_*(\eta)=0$ for every $s\in\{0,\dots,M\}$ with $s\ne s_0$;
+\item $(\pi_{s_0})_*(\eta)=\sum_{i=0}^M c_i\bigl[(1+\ell^c)^i\bigr]$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}SEta, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}sEta}\par}
+
+\begin{proof}
+Set $w:=\ell^c$. Let $E_w\colon\Z[X]\to\Z[X]$ be the $\Z$-algebra endomorphism $E_w(g)(X):=g(X^{1+w})$. Since $X^{h(1+w)}-X^h=X^h\bigl((X^w)^h-1\bigr)$ is divisible by $X^w-1$ for every $h\in\N$, $\Z$-linearity gives $(X^w-1)\mid\bigl(E_w(g)-g\bigr)$ for every $g\in\Z[X]$. We claim that for every $h\in\N$ and $g\in\Z[X]$,
+\[
+(X^w-1)^h\mid g\implies(X^w-1)^{h+1}\mid\bigl(E_w(g)-(1+w)^h g\bigr).
+\]
+Indeed, writing $g=(X^w-1)^h y$, one has $E_w(X^w-1)=(X^w-1)\sum_{i=0}^w X^{wi}$, and since $\sum_{i=0}^w X^{wi}-(1+w)=\sum_{i=0}^w\bigl((X^w)^i-1\bigr)$ is divisible by $X^w-1$, so is $\bigl(\sum_{i=0}^w X^{wi}\bigr)^h-(1+w)^h$; expanding
+\begin{align*}
+E_w(g)-(1+w)^h g=(X^w-1)^h\Bigl(&\Bigl(\Bigl(\sum_{i=0}^w X^{wi}\Bigr)^h-(1+w)^h\Bigr)E_w(y)\\
+&+(1+w)^h\bigl(E_w(y)-y\bigr)\Bigr)
+\end{align*}
+gives the claim. Viewing $E_w$ as a $\Z$-linear endomorphism of $\Z[X]$, we have $E_w^i(X)=X^{(1+w)^i}$ for all $i\in\N$. Applying the claim inductively for $h=0,\dots,M-1$ to the polynomial $P_M(X):=\prod_{h=0}^{M-1}\bigl(X-(1+w)^h\bigr)=\sum_{i=0}^M c_i X^i$ evaluated at $E_w$ on $X$ yields
+\[
+(X^w-1)^M\;\Big|\;\sum_{i=0}^M c_i X^{(1+w)^i}\qquad\text{in }\Z[X].
+\]
+Evaluating via the ring homomorphism $\Z[X]\to\Z[\Z/\ell^\nu\Z]$ sending $X\mapsto[1]$ shows that in $\Z[\Z/\ell^\nu\Z]$,
+\begin{equation}\label{eq:P12.S2.R07.L1.div}
+([w]-1)^M\;\Big|\;\sum_{i=0}^M c_i\bigl[(1+w)^i\bigr].
+\end{equation}
+
+Next, for any $s\in\{0,\dots,M\}$ with $s\ne s_0$, we have $0<\abs{s_0-s}<\ell^c$. Writing $\abs{s_0-s}=\ell^h w_0$ with $h\in\N$ and $\ell\nmid w_0$, we get $h\le c$ and $\gcd(w_0,\ell^\nu)=1$, so $w_0$ is invertible in $\Z/\ell^\nu\Z$ and hence $(s_0-s)\mid w$ in $\Z/\ell^\nu\Z$. Since $z_1\mid z_2$ in $\Z/\ell^\nu\Z$ implies $([z_1]-1)\mid([z_2]-1)$ in $\Z[\Z/\ell^\nu\Z]$ (write $z_2=\bar z_3 z_1$ and factor $[z_1]^{\bar z_3}-1$), it follows that $([s_0-s]-1)\mid([w]-1)$ for every $s\in S':=\{0,\dots,M\}\setminus\{s_0\}$. Taking the product over the $M$ elements of $S'$ and combining with \eqref{eq:P12.S2.R07.L1.div}, we find $Q\in\Z[\Z/\ell^\nu\Z]$ such that
+\[
+\Bigl(\prod_{s\in S'}\bigl([s_0-s]-1\bigr)\Bigr)Q=\sum_{i=0}^M c_i\bigl[(1+w)^i\bigr].
+\]
+Let $\iota\colon\Z[\Z/\ell^\nu\Z]\to\Z[\Z/\ell^\nu\Z\times\Z/\ell^\nu\Z]$ be induced by $z\mapsto(z,0)$, so that $(\pi_s)_*\circ\iota=\mathrm{id}$ for every $s$, and set
+\[
+\eta:=\Bigl(\prod_{s\in S'}\bigl([(0,1)]-[(s,0)]\bigr)\Bigr)\cdot\iota\Bigl(\Bigl[-\sum_{s\in S'}s\Bigr]\,Q\Bigr).
+\]
+For $s\in S'$, $(\pi_s)_*\bigl([(0,1)]-[(s,0)]\bigr)=[s]-[s]=0$, so $(\pi_s)_*(\eta)=0$. For $s=s_0$, we have $(\pi_{s_0})_*\bigl([(0,1)]-[(s',0)]\bigr)=[s_0]-[s']=[s']\bigl([s_0-s']-1\bigr)$ for each $s'\in S'$, and $\bigl(\prod_{s'\in S'}[s']\bigr)\bigl[-\sum_{s'\in S'}s'\bigr]=1$, whence $(\pi_{s_0})_*(\eta)=\bigl(\prod_{s'\in S'}([s_0-s']-1)\bigr)Q=\sum_{i=0}^M c_i\bigl[(1+w)^i\bigr]$.
+\end{proof}
+
+% ======================================================================
+\begin{lemma}[Prescribed-divisor automorphisms of ideal products]\label{res:P12.S2.R07.L2}\Origin{F}
+Let $F$ be a number field, let $I$ be a finite set, let $\mathfrak a,\mathfrak b$ be families of divisors on $\cO_F$ indexed by $I$, and let $\beta\in F^\times$ satisfy ($I\ne\emptyset$ or $\beta=1$) and
+\[
+\operatorname{ord}_P(\beta)=\sum_{i\in I}\bigl(\mathfrak b_i(P)-\mathfrak a_i(P)\bigr)\qquad\text{for every nonzero prime ideal }P\subset\cO_F.
+\]
+Then there exists an $F$-linear automorphism $g\colon F^I\xrightarrow{\sim} F^I$ with $\det(g)=\beta$ such that for every $y\in F^I$,
+\[
+y\in\prod_{i\in I}\mathfrak I(\mathfrak a_i)\iff g(y)\in\prod_{i\in I}\mathfrak I(\mathfrak b_i).
+\]
+\end{lemma}
+{\raggedright\Lean{UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}SStein, LateralTheory.\allowbreak{}Fin.\allowbreak{}SStein.\allowbreak{}intersectionNumber\_baseChange, LateralTheory.\allowbreak{}Q.\allowbreak{}SSteinT.\allowbreak{}SStein\_of}\par}
+
+\begin{proof}
+Write $\mathfrak a\rightsquigarrow_\beta\mathfrak b$ if the conclusion holds for $(\mathfrak a,\mathfrak b,\beta)$. Evidently $\mathfrak a\rightsquigarrow_1\mathfrak a$, and $\mathfrak a\rightsquigarrow_\beta\mathfrak b$ together with $\mathfrak b\rightsquigarrow_{\beta'}\mathfrak c$ yields $\mathfrak a\rightsquigarrow_{\beta'\beta}\mathfrak c$ by composition. If $I=\emptyset$, then $\beta=1$ and $\mathfrak a=\mathfrak b$, so $g=\mathrm{id}$ suffices.
+
+Assume now that $i_0\in I$. Scaling the $i_0$-th coordinate by $\beta$ has determinant $\beta$ and satisfies $\mathfrak a\rightsquigarrow_\beta\mathfrak a+\delta_{i_0}\operatorname{div}(\beta)$, where $\delta_{i_0}$ is the Kronecker delta at $i_0$ and $\operatorname{div}(\beta)(P):=\operatorname{ord}_P(\beta)$. Since $\operatorname{div}(\beta)=\sum_{i\in I}(\mathfrak b_i-\mathfrak a_i)$, the new family $\mathfrak a':=\mathfrak a+\delta_{i_0}\operatorname{div}(\beta)$ satisfies $\sum_{i\in I}\mathfrak a'_i=\sum_{i\in I}\mathfrak b_i$. By induction on the size of $S:=\{i\in I:\mathfrak a'_i\ne\mathfrak b_i\}$ (removing one index $i\ne i_0$ at a time by shifting $\mathfrak a'_i\mapsto\mathfrak b_i$ and compensating at $i_0$), it suffices to establish $\mathfrak a\rightsquigarrow_1\mathfrak a+\delta_i\mathfrak d-\delta_{i_0}\mathfrak d$ for any $i\ne i_0$ and any divisor $\mathfrak d$.
+
+Put $\mathfrak d_1:=\mathfrak d$ and $\mathfrak d_2:=\mathfrak a_i+\mathfrak d-\mathfrak a_{i_0}$, and let $I_1:=\mathfrak I(\mathfrak d_1)$ and $I_2:=\mathfrak I(\mathfrak d_2)$ be the corresponding nonzero fractional ideals of $\cO_F$. Choose a nonzero element $y_1\in I_1\cap\cO_F$; then $y_1 I_1^{-1}\subseteq\cO_F$ is a nonzero integral ideal. Since $\cO_F$ is a Dedekind domain, by the Chinese remainder theorem applied to the finitely many prime ideals dividing $y_1 I_1^{-1}$ we may choose $y_2\in I_2$ with $\operatorname{ord}_P(y_2)=\mathfrak d_2(P)$ at every prime $P\mid y_1 I_1^{-1}$, so that $y_1 I_1^{-1}+y_2 I_2^{-1}=\cO_F$ (formalized as \LeanRef{LateralTheory.\allowbreak{}Q.\allowbreak{}SSteinT.\allowbreak{}exists\_sl2\_with\_valuation\_bounds}). Thus there exist $y_4\in I_1^{-1}$ and $y_3\in I_2^{-1}$ with $y_1 y_4-y_2 y_3=1$, and every prime $P\subset\cO_F$ satisfies
+\begin{align*}
+\operatorname{ord}_P(y_1)&\ge\mathfrak d_1(P), & \operatorname{ord}_P(y_2)&\ge\mathfrak d_2(P),\\
+\operatorname{ord}_P(y_3)&\ge-\mathfrak d_2(P), & \operatorname{ord}_P(y_4)&\ge-\mathfrak d_1(P).
+\end{align*}
+Since $y_1\ne0$ and $y_1 y_4-y_2 y_3=1$, the automorphism $M\in\mathrm{Aut}_F(F^I)$ acting as $\bigl(\begin{smallmatrix}y_1 & y_2\\ y_3 & y_4\end{smallmatrix}\bigr)$ on the coordinates $(i,i_0)$ and as the identity on all other coordinates factors as $E_{i_0 i}(y_3/y_1)\operatorname{diag}(y_1,y_1^{-1})E_{i i_0}(y_2/y_1)$ (with $1$ on remaining diagonal entries, where $E_{rs}(c):=I+c\,e_{rs}$ denotes the elementary transvection adding $c$ times the $s$-th coordinate to the $r$-th) and hence has $\det(M)=1$. By the ultrametric inequality for $\operatorname{ord}_P$, the four valuation bounds ensure that $y\in\prod_{h\in I}\mathfrak I(\mathfrak a_h)$ implies $M y\in\prod_{h\in I}\mathfrak I\bigl((\mathfrak a+\delta_i\mathfrak d-\delta_{i_0}\mathfrak d)_h\bigr)$, and applying the same estimate to $M^{-1}$, which acts as $\bigl(\begin{smallmatrix}y_4 & -y_2\\ -y_3 & y_1\end{smallmatrix}\bigr)$ on $(i,i_0)$, gives the converse implication.
+\end{proof}
+
+% ======================================================================
+\begin{lemma}[Lifting homology relations to stabilisers and $\GL_N$]\label{res:P12.S2.R07.L3}\Origin{F}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $A$ be a commutative ring, $C,D,G$ groups, $H\le G$ a subgroup, $\mathcal I$ a finite set with $s_0\in\mathcal I$, and $h\in\N$. Let $\rho\colon D\to G$ and $\tau_s\colon C\to D$ ($s\in\mathcal I$) be homomorphisms, $\mathsf n_s\in A$, $g_s\in G$ ($s\in\mathcal I$), and $z\in\mathrm{Ch}(A,C,h+1)$ a cycle such that $\sum_{s\in\mathcal I}\mathsf n_s(\tau_s)_* z\in\mathrm{Bd}$ in $\mathrm{Ch}(A,D,h+1)$, $g_s$ commutes with $\rho(\tau_s(c))$ for all $s\in\mathcal I$ and $c\in C$, $\rho(D)\subseteq H$, $g_{s_0}^{-1}\rho(D)g_{s_0}\subseteq H$, and $g_s^{-1}g_{s_0}\in H$ for all $s\in\mathcal I$. Then there exists a cycle $y\in\mathrm{Ch}(A,H,h+2)$ such that, writing $\iota^H\colon H\hookrightarrow G$,
+\[
+\iota^H_* y-\sum_{s\in\mathcal I}\mathsf n_s\,P_{g_s}\bigl((\rho\circ\tau_s)_* z\bigr)\in\mathrm{Bd}\qquad\text{in }\mathrm{Ch}(A,G,h+2).
+\]
+\item Let $\mathcal R$ be a commutative ring, $\mathcal M$ a finitely generated projective $\mathcal R$-module, $H$ a group, and $\alpha\colon H\to\mathrm{Aut}_{\mathcal R}(\mathcal M)$ a homomorphism. Then there exist $N\in\N$ and a homomorphism $\lambda\colon H\to\GL_N(\mathcal R)$ with the following property: for every field $\F$, every surjective ring homomorphism $\varrho_0\colon\mathcal R\twoheadrightarrow\F$, every $\F$-vector space $V$, every homomorphism $\mu\colon H\to\mathrm{Aut}_\F(V)$, and every surjective additive map $\pi\colon\mathcal M\twoheadrightarrow V$ satisfying $\pi(cy)=\varrho_0(c)\pi(y)$ ($c\in\mathcal R$, $y\in\mathcal M$), $\ker\pi\subseteq(\ker\varrho_0)\mathcal M$, and $\pi\circ\alpha(h)=\mu(h)\circ\pi$ ($h\in H$), there exist an $\F$-subspace $P_0\subseteq\F^N$ and an $\F$-linear isomorphism $\varphi\colon V\times P_0\xrightarrow{\sim}\F^N$ such that
+\[
+\mathrm{red}_{\varrho_0,N}\circ\lambda=(\mathrm{cj}\,\varphi)\circ(\mu\oplus 1_{P_0}).
+\]
+\item In the setting of \textup{(b)} with $\F$ finite (so $V$ is finite-dimensional over $\F$, being finitely generated via $\pi\colon\mathcal M\twoheadrightarrow V$, and hence $V$ and $P_0\subseteq\F^N$ are finite), for every additive family $\theta$ of degree $h+1$ over $\F$ with values in $A$ (\cref{res:P12.S2.R05.D1}) and every cycle $z\in\mathrm{Ch}(A,H,h+1)$,
+\[
+\theta_{\F^N}\bigl((\mathrm{red}_{\varrho_0,N}\circ\lambda)_* z\bigr)=\theta_V(\mu_* z).
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}CChain, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cChain, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}CFree, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cFree, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}CTriv, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cTriv}\par}
+
+\begin{proof}
+(a) Write $\sum_{s\in\mathcal I}\mathsf n_s(\tau_s)_* z=\partial y_0$ for some $y_0\in\mathrm{Ch}(A,D,h+2)$. By assumption, $\rho$ and $\sigma:=c_{g_{s_0}^{-1}}\circ\rho$ (where $c_g(w):=gwg^{-1}$) take values in $H$, so we may regard them as homomorphisms $\rho_H,\sigma_H\colon D\to H$, and we set $h_s:=(g_s^{-1}g_{s_0})^{-1}=g_{s_0}^{-1}g_s\in H$ for each $s\in\mathcal I$. Since $g_s$ commutes with $\rho(\tau_s(c))$, conjugation by $h_s^{-1}$ maps $\sigma_H\circ\tau_s$ to $\rho_H\circ\tau_s$. Put
+\[
+y:=(\sigma_H)_* y_0-(\rho_H)_* y_0+\sum_{s\in\mathcal I}\mathsf n_s\,P_{h_s}\bigl((\sigma_H\circ\tau_s)_* z\bigr)\in\mathrm{Ch}(A,H,h+2).
+\]
+By \cref{res:P12.S2.R04} (functoriality of $\partial$ and the prism identity $\partial P_g+P_g\partial=(c_{g^{-1}})_*-1$), since $(\sigma_H\circ\tau_s)_* z$ is a cycle, $\partial P_{h_s}\bigl((\sigma_H\circ\tau_s)_* z\bigr)=(\rho_H\circ\tau_s)_* z-(\sigma_H\circ\tau_s)_* z$, while $\partial(\sigma_H)_* y_0=\sum_s\mathsf n_s(\sigma_H\circ\tau_s)_* z$ and $\partial(\rho_H)_* y_0=\sum_s\mathsf n_s(\rho_H\circ\tau_s)_* z$; hence $\partial y=0$. In $\mathrm{Ch}(A,G,h+2)$, writing $\iota^H_*\sigma_H=c_{g_{s_0}^{-1}}\circ\rho$, $\iota^H_* h_s=g_{s_0}^{-1}g_s$, and $\iota^H_*(\sigma_H\circ\tau_s)=c_{g_{s_0}^{-1}}\circ\rho\circ\tau_s$, the multiplicativity of prisms on cycles (\cref{res:P12.S2.R04} with $k=g_{s_0}$ and $k'=g_{s_0}^{-1}g_s$) gives boundaries $e_s\in\mathrm{Ch}(A,G,h+2)$ with
+\[
+\partial e_s=P_{g_s}\bigl((\rho\circ\tau_s)_* z\bigr)-P_{g_{s_0}}\bigl((\rho\circ\tau_s)_* z\bigr)-P_{g_{s_0}^{-1}g_s}\bigl((c_{g_{s_0}^{-1}}\circ\rho\circ\tau_s)_* z\bigr),
+\]
+while the prism identity for $P_{g_{s_0}}$ on $\rho_* y_0$ gives
+\[
+\partial P_{g_{s_0}}(\rho_* y_0)+P_{g_{s_0}}\Bigl(\sum_{s\in\mathcal I}\mathsf n_s(\rho\circ\tau_s)_* z\Bigr)=(c_{g_{s_0}^{-1}}\circ\rho)_* y_0-\rho_* y_0.
+\]
+Subtracting $\sum_s\mathsf n_s\,\partial e_s$ from $\partial P_{g_{s_0}}(\rho_* y_0)$ yields
+\[
+\iota^H_* y-\sum_{s\in\mathcal I}\mathsf n_s\,P_{g_s}\bigl((\rho\circ\tau_s)_* z\bigr)=\partial\Bigl(P_{g_{s_0}}(\rho_* y_0)-\sum_{s\in\mathcal I}\mathsf n_s e_s\Bigr)\in\mathrm{Bd}.
+\]
+
+(b) Since $\mathcal M$ is finitely generated projective over $\mathcal R$, there exist $N\in\N$, an $\mathcal R$-linear surjection $s'\colon\mathcal R^N\twoheadrightarrow\mathcal M$, and an $\mathcal R$-linear section $i'\colon\mathcal M\to\mathcal R^N$ with $s'\circ i'=\mathrm{id}_{\mathcal M}$. Define $\lambda\colon H\to\GL_N(\mathcal R)$ by letting $\lambda(h)$ be the matrix, in the standard basis $e_1,\dots,e_N$ of $\mathcal R^N$, of $i'\circ\alpha(h)\circ s'+(\mathrm{id}_{\mathcal R^N}-i'\circ s')$ (this is a homomorphism because $s'\circ i'=\mathrm{id}_{\mathcal M}$). Given $\varrho_0,V,\mu,\pi$ as stated, write $\bar\varrho_0\colon\mathcal R^N\to\F^N$ for coordinatewise application of $\varrho_0$. The condition $\ker\pi\subseteq(\ker\varrho_0)\mathcal M$ ensures that $\pi(y_1)=\pi(y_2)\implies\bar\varrho_0(i'(y_1))=\bar\varrho_0(i'(y_2))$ for $y_1,y_2\in\mathcal M$, so choosing preimages under $\pi$ defines an $\F$-linear map $\bar i\colon V\to\F^N$ with $\bar i(\pi(y_1))=\bar\varrho_0(i'(y_1))$; similarly, defining $\bar s\colon\F^N\to V$ on the standard basis of $\F^N$ by $\bar s(\bar\varrho_0(e_s)):=\pi(s'(e_s))$ ($1\le s\le N$) gives $\bar s(\bar\varrho_0(y))=\pi(s'(y))$ for all $y\in\mathcal R^N$. Thus $\bar s\circ\bar i=\mathrm{id}_V$, whence $\varphi\colon V\times\ker\bar s\to\F^N$, $(v,w)\mapsto\bar i(v)+w$, is an $\F$-linear isomorphism with inverse $z\mapsto(\bar s(z),z-\bar i(\bar s(z)))$. For any $z=\bar\varrho_0(y)\in\F^N$ ($y\in\mathcal R^N$), writing $v:=\bar s(z)=\pi(s'(y))$ and $w:=z-\bar i(v)$, we have $z=\bar i(v)+w$ and $\mathrm{red}_{\varrho_0,N}(\lambda(h))(z)=\bar i(\mu(h)(v))+w=\varphi\bigl(\mu(h)(v),w\bigr)$, giving $\mathrm{red}_{\varrho_0,N}\circ\lambda=(\mathrm{cj}\,\varphi)\circ(\mu\oplus 1_{P_0})$ with $P_0:=\ker\bar s$.
+
+(c) By \cref{res:P12.S2.R04}, $\mu_* z$ and $(\mu\oplus 1_{P_0})_* z$ are cycles. By the conjugation invariance and additivity of $\theta$ (\cref{res:P12.S2.R05}),
+\[
+\theta_{\F^N}\bigl((\mathrm{red}_{\varrho_0,N}\circ\lambda)_* z\bigr)=\theta_{V\times P_0}\bigl((\mu\oplus 1_{P_0})_* z\bigr)=\theta_V(\mu_* z)+\theta_{P_0}(1_* z).
+\]
+Here $1\colon H\to\mathrm{Aut}_\F(P_0)$ factors through the trivial group $\{1\}$, on which every $(h+1)$-cycle is a boundary (\cref{res:P12.S2.R04}), so $1_* z\in\mathrm{Bd}$ and hence $\theta_{P_0}(1_* z)=0$ by the boundary vanishing of $\theta$.
+\end{proof}
+
+% ======================================================================
+\begin{lemma}[Reduction modulo $\varrho$ of $\mathsf b$-local automorphisms]\label{res:P12.S2.R07.L4}\Origin{F}
+Let $L\subseteq F$ be a finite Galois extension of number fields with $\Gamma:=\Gal(F/L)$, and let $I$ be a finite set. For $\mathsf b\in\cO_L\setminus\{0\}$, put $\cO_{F,\mathsf b}:=\{y\in F:\operatorname{ord}_P(y)\ge0\text{ for all }P\nmid\mathsf b\cO_F\}$, let $U_{\mathsf b}:=\cO_{F,\mathsf b}^\times$, let $G_{\mathrm{loc}}(\mathsf b)\le\mathrm{Aut}_L(F^I)$ be the subgroup of $L$-linear automorphisms $g$ satisfying $g\bigl((\cO_{F,\mathsf b})^I\bigr)=(\cO_{F,\mathsf b})^I$, and let $H_0(\mathsf b):=\{g\in G_{\mathrm{loc}}(\mathsf b):g(\cO_F^I)=\cO_F^I\}$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item There exists $\mathsf b_0\in\cO_L\setminus\{0\}$ such that for every finite field $\F$ and every ring homomorphism $\varrho\colon\cO_F\to\F$ with $\varrho(\cO_L)=\F$ and $\varrho(\mathsf b_0)\ne0$, the map $\cO_F\to\F^\Gamma$, $y\mapsto(\varrho(\sigma(y)))_{\sigma\in\Gamma}$, is surjective with kernel $(\ker\varrho_0)\cO_F$, where $\varrho_0:=\varrho|_{\cO_L}$.
+\item Let $\varrho\colon\cO_F\to\F$ be a ring homomorphism into a field $\F$ and $\mathsf b\in\cO_L$ with $\varrho(\mathsf b)\ne0$. For every $z\in F$ there is at most one $w\in\F$ with $\mathrm{Res}_\varrho(z,w)$; every $z\in\cO_{F,\mathsf b}$ admits a unique such $w$, denoted $\mathrm{Res}_\varrho(z)$, and $z\mapsto\mathrm{Res}_\varrho(z)$ is a ring homomorphism $\cO_{F,\mathsf b}\to\F$ sending $U_{\mathsf b}$ to $\F^\times$. For every $g'\in\mathrm{Aut}_F(F^I)$ satisfying $g'\bigl((\cO_{F,\mathsf b})^I\bigr)=(\cO_{F,\mathsf b})^I$, one has $\det(g')\in U_{\mathsf b}$, and for every $\sigma\in\Gamma$ there exists $\bar g'_\sigma\in\mathrm{Aut}_\F(\F^I)$ with $\det(\bar g'_\sigma)=\mathrm{Res}_\varrho(\sigma(\det g'))$ and $\mathrm{Res}_\varrho(\sigma(g'(y)_i))=(\bar g'_\sigma(\bar y))_i$ whenever $y\in(\cO_{F,\mathsf b})^I$ and $\bar y_i=\mathrm{Res}_\varrho(\sigma(y_i))$ for all $i\in I$.
+\item Suppose $\varrho\colon\cO_F\to\F$ is a ring homomorphism into a field $\F$ satisfying $\varrho(\cO_L)=\F$ and the surjectivity and kernel properties of \textup{(a)}, and let $\mathsf b\in\cO_L\setminus\{0\}$ satisfy $\varrho(\mathsf b)\ne0$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item there is a homomorphism $\mu\colon G_{\mathrm{loc}}(\mathsf b)\to\mathrm{Aut}_\F(\F^{\Gamma\times I})$ such that for every $g\in G_{\mathrm{loc}}(\mathsf b)$, every $y\in(\cO_{F,\mathsf b})^I$, and every $v\in\F^{\Gamma\times I}$ with $v(\sigma,i)=\mathrm{Res}_\varrho(\sigma(y_i))$, one has $\mu(g)(v)(\sigma,i)=\mathrm{Res}_\varrho(\sigma(g(y)_i))$;
+\item $\cO_F^I$ is a finitely generated projective $\cO_L$-module on which $H_0(\mathsf b)$ acts $\cO_L$-linearly by restriction; moreover, the map $\pi\colon\cO_F^I\to\F^{\Gamma\times I}$ defined by $\pi(y)(\sigma,i):=\varrho(\sigma(y_i))$ is a surjective $\varrho_0$-semilinear map with $\ker\pi=(\ker\varrho_0)\cO_F^I$ and $\pi(h(y))=\mu(h)(\pi(y))$ for all $h\in H_0(\mathsf b)$ and $y\in\cO_F^I$.
+\end{enumerate}
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}CSplit, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cSplit, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}CRes, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cRes, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}CMu, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cMu, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}CInt, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cInt, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}CMat, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cMat}\par}
+
+\begin{proof}
+(a) Let $B=(B_h)_{h}$ be an $L$-basis of $F$ with trace-dual basis $(B_h^\vee)_h$, and choose $0\ne D_0\in\Z$ clearing denominators so that $e_h:=D_0 B_h^\vee\in\cO_F$ and $e'_h:=D_0 B_h\in\cO_F$; put $\mathsf b_0:=D_0^2\in\cO_L\setminus\{0\}$. Then $\mathsf b_0 y=\sum_h\operatorname{Tr}_{F/L}(y e'_h)e_h$ for all $y\in F$. By Dedekind's lemma on linear independence of automorphisms, comparing the actions on $y\in F$ after applying $\sigma\in\Gamma$ yields $\sum_h\tau(e'_h)\sigma(e_h)=\delta_{\tau,\sigma}\mathsf b_0$ in $\cO_F$ for all $\tau,\sigma\in\Gamma$. Given $\varrho$ with $\varrho(\cO_L)=\F$ and $\varrho(\mathsf b_0)\ne0$, choose a section $s\colon\F\to\cO_L$ of $\varrho_0$. For any $v\colon\Gamma\to\F$, setting $y:=\sum_h s\bigl(\varrho(\mathsf b_0)^{-1}\sum_\tau v(\tau)\varrho(\tau(e'_h))\bigr)e_h\in\cO_F$ gives $\varrho(\sigma(y))=v(\sigma)$ for all $\sigma\in\Gamma$. Likewise, if $\varrho(\sigma(y))=0$ for all $\sigma\in\Gamma$ with $y\in\cO_F$, then $\varrho_0(\operatorname{Tr}_{F/L}(y e'_h))=\sum_\sigma\varrho(\sigma(y))\varrho(\sigma(e'_h))=0$, so picking $c'\in\cO_L$ with $\varrho_0(c')=\varrho(\mathsf b_0)^{-1}$ gives $y=(1-c'\mathsf b_0)y+c'\sum_h\operatorname{Tr}_{F/L}(y e'_h)e_h\in(\ker\varrho_0)\cO_F$.
+
+(b) Uniqueness on $F$ and compatibility of $\mathrm{Res}_\varrho$ with $+,\cdot$ follow by clearing denominators from $z\mathsf c=\mathsf a$ (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cRes}). For $z\in\cO_{F,\mathsf b}$, write $z=\mathsf a/\mathsf c$ with $\mathsf a,\mathsf c\in\cO_F$ and $\mathsf c\ne0$; then $T:=\{y\in\cO_F:yz\in\cO_F\}\ne(0)$ (as $\mathsf c\in T$) cannot lie in any prime $P\nmid\mathsf b\cO_F$ (writing $\mathsf c\cO_F=P^h J_0$ with $P\nmid J_0$ and choosing $s_1\in J_0\setminus P$, $\operatorname{ord}_P(z)\ge0$ gives $P^h\mid\mathsf a$, hence $\mathsf a s_1\in\mathsf c\cO_F$ and $s_1\in T\setminus P$), so $\mathsf b\in\sqrt{T}$ and $\mathsf b^h z\in\cO_F$ for some $h\in\N$, yielding $\mathrm{Res}_\varrho(z)=\varrho(\mathsf b^h z)\varrho(\mathsf b)^{-h}\in\F$; if $z\in U_{\mathsf b}$, then $z^{-1}\in\cO_{F,\mathsf b}$ as well, so $\mathrm{Res}_\varrho(z)\in\F^\times$. For $g'\in\mathrm{Aut}_F(F^I)$ with $g'\bigl((\cO_{F,\mathsf b})^I\bigr)=(\cO_{F,\mathsf b})^I$, the matrices $A,B\in M_I(F)$ of $g'$ and $(g')^{-1}$ in the standard basis have entries in $\cO_{F,\mathsf b}$ and $AB=BA=1$, so $\det(g')=\det(A)\in U_{\mathsf b}$. Moreover, for each $\sigma\in\Gamma$, the map $z\mapsto\mathrm{Res}_\varrho(\sigma(z))$ is a well-defined ring homomorphism $\varrho_\sigma\colon\cO_{F,\mathsf b}\to\F$ (since $\sigma(\mathsf b)=\mathsf b$, whence $\sigma(P)\mid\mathsf b\cO_F\iff P\mid\mathsf b\cO_F$), and taking $\bar g'_\sigma$ to be the matrix $\varrho_\sigma(A)$ (with inverse $\varrho_\sigma(B)$) satisfies both properties.
+
+(c) Using the surjectivity of $y\mapsto(\varrho(\sigma(y)))_{\sigma\in\Gamma}$ in (a), choose for each $v\in\F^{\Gamma\times I}$ a lift $\mathrm{lf}(v)\in\cO_F^I$ with $\varrho(\sigma(\mathrm{lf}(v)_i))=v(\sigma,i)$. For any $y\in(\cO_{F,\mathsf b})^I$ and $\sigma\in\Gamma$, $\sigma(y_i)\in\cO_{F,\mathsf b}$ by $\Gamma$-invariance of $\mathsf b\cO_F$, so $y$ has a unique residue vector $\mathrm{rd}(y)\in\F^{\Gamma\times I}$ with $\mathrm{rd}(y)(\sigma,i)=\mathrm{Res}_\varrho(\sigma(y_i))$. Notice that if $y\in(\cO_{F,\mathsf b})^I$ satisfies $\mathrm{rd}(y)=0$, then writing $y_i=\mathsf b^{-h}\mathsf a_i$ with $\mathsf a_i\in\cO_F$ and a common $h\in\N$ (since $I$ is finite, by (b)) gives $\varrho(\sigma(\mathsf a_i))=0$ for all $\sigma$, so $\mathsf a_i\in(\ker\varrho_0)\cO_F$ by hypothesis; since $\mathsf b\in U_{\mathsf b}$ implies $\mathsf b^{-h}\cO_F^I\subseteq(\cO_{F,\mathsf b})^I$, and $g\in G_{\mathrm{loc}}(\mathsf b)$ is $\cO_L$-linear and maps $(\cO_{F,\mathsf b})^I$ onto itself, expanding each $\mathsf a_i$ in $(\ker\varrho_0)\cO_F$ shows $\mathrm{rd}(g(y))=0$ as well. Consequently, defining $\mu(g)(v):=\mathrm{rd}\bigl(g(\mathrm{lf}(v))\bigr)$ gives $\mu(g)(\mathrm{rd}(y))=\mathrm{rd}(g(y))$ for all $y\in(\cO_{F,\mathsf b})^I$ (comparing $y$ with $\mathrm{lf}(\mathrm{rd}(y))$). By uniqueness of residues and $\varrho(\cO_L)=\F$, $\mu(g)$ is $\F$-linear and $g\mapsto\mu(g)$ is a homomorphism $G_{\mathrm{loc}}(\mathsf b)\to\mathrm{Aut}_\F(\F^{\Gamma\times I})$, proving (i).
+
+For (ii), $\cO_F$ is finitely generated and torsion-free (hence flat, hence projective) over the Dedekind domain $\cO_L$, so $\cO_F^I$ is finitely generated projective over $\cO_L$. Because $h\in H_0(\mathsf b)$ is $L$-linear and preserves $\cO_F^I$, it restricts to an $\cO_L$-linear automorphism of $\cO_F^I$. The map $\pi(y)(\sigma,i):=\varrho(\sigma(y_i))$ is surjective and has kernel $(\ker\varrho_0)\cO_F^I$ by the hypothesis from (a), is $\varrho_0$-semilinear because $\sigma$ fixes $\cO_L$, and satisfies $\pi(h(y))=\mathrm{rd}(h(y))=\mu(h)(\mathrm{rd}(y))=\mu(h)(\pi(y))$ by (i).
+\end{proof}
+
+% ======================================================================
+\begin{lemma}[Block-diagonal evaluation of additive families]\label{res:P12.S2.R07.L5}\Origin{F}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $\F$ be a finite field, $Q\in\N_{\ge1}$, $e\in\N$, $\zeta_0\in\F^\times$ with $\zeta_0^Q=1$, $v\colon\F^\times\to C_Q$ a homomorphism, and $\theta$ an additive family of degree $2e+3$ over $\F$ with values in $\Z/Q\Z$ satisfying $\mathrm{HasVal}(Q,e,\zeta_0,v,\theta)$ (\cref{res:P12.S2.R05.D1}). Let $B$ be a finite set, let $\varphi\colon V\xrightarrow{\sim}\prod_{b'\in B}U_{b'}$ be an $\F$-linear isomorphism of finite-dimensional $\F$-vector spaces, and let $\sigma_0\colon C_Q\to\mathrm{Aut}_\F(V)$, $g\in\mathrm{Aut}_\F(V)$, $h\colon B\to\N$, and $g'_{b'}\in\mathrm{Aut}_\F(U_{b'})$ satisfy $\varphi(\sigma_0(c)(w))_{b'}=\zeta_0^{h(b')\bar c}\,\varphi(w)_{b'}$ and $\varphi(g(w))_{b'}=g'_{b'}(\varphi(w)_{b'})$ for all $c\in C_Q$, $w\in V$, and $b'\in B$. Then
+\[
+\theta_V\bigl(P_g((\sigma_0)_* z_c(Q,e))\bigr)=\sum_{b'\in B} h(b')^{e+1}\,v(\det g'_{b'})\in\Z/Q\Z.
+\]
+\item For a finite Galois extension of number fields $L\subseteq F$ with $\Gamma:=\Gal(F/L)$, a finite set $I$, $Q\in\N_{\ge1}$, $\zeta_1\in\cO_F^\times$, $\chi\colon I\to\Z/Q\Z$, a family $\mathfrak b$ of divisors on $\cO_F$ indexed by $I$, and $\delta\colon\Z/Q\Z\to F^\times$, we say that $g\in\mathrm{Aut}_L(F^I)$ \emph{carries} $(\chi,\mathfrak b,\delta)$ \emph{with respect to $\zeta_1$} if $g(\cO_F^I)=\prod_{i\in I}\mathfrak I(\mathfrak b_i)$ and there exist $s\colon I\to\Gamma$ (writing $s_i:=s(i)$), $\beta\colon I\to\Z/Q\Z$, and $g'_z\in\mathrm{Aut}_F(F^{I_z})$ ($I_z:=\{i\in I:\beta(i)=z\}$) such that
+\begin{equation}\label{eq:P12.S2.R07.L5.carries}
+s_i\bigl(g(y)_i\bigr)=\Bigl(g'_{\beta(i)}\bigl((s_{i'}(y_{i'}))_{i'\in I_{\beta(i)}}\bigr)\Bigr)_i,\qquad s_i\bigl(\zeta_1^{\overline{\chi(i)}}\bigr)=\zeta_1^{\overline{\beta(i)}},\qquad \det(g'_z)=\delta(z)
+\end{equation}
+for all $y\in F^I$, $i\in I$, and $z\in\Z/Q\Z$. Now in the setting of \cref{res:P12.S2.R07.L4}\textup{(c)} with $\F$ finite, let $Q\in\N_{\ge1}$, $e\in\N$, $\zeta\in\cO_F^\times$ with $\zeta^Q=1$, and $\kappa\colon\Gamma\to\N$ with $\sigma(\zeta)=\zeta^{\kappa(\sigma)}$ for all $\sigma\in\Gamma$. Let $v\colon\F^\times\to C_Q$ be a homomorphism, $\theta$ an additive family of degree $2e+3$ over $\F$ with values in $\Z/Q\Z$ satisfying $\mathrm{HasVal}(Q,e,\varrho(\zeta),v,\theta)$, and $\vartheta\colon F^\times\to\Z/Q\Z$ a map with $\vartheta(y)=v(w)$ whenever $w\in\F^\times$ and $\mathrm{Res}_\varrho(y,w)$. Let $\chi\colon I\to\Z/Q\Z$, $\mathfrak b$, $\delta$ be as above, and suppose $g\in G_{\mathrm{loc}}(\mathsf b)$ carries $(\chi,\mathfrak b,\delta)$ with respect to $\zeta$. Let $\rho_{C,\chi}\colon C_Q\to G_{\mathrm{loc}}(\mathsf b)$ be the homomorphism $\rho_{C,\chi}(c)(y)_i:=\zeta^{\overline{\chi(i)}\bar c}y_i$. Then
+\[
+\theta_{\F^{\Gamma\times I}}\Bigl(\mu_*\bigl(P_g\bigl((\rho_{C,\chi})_* z_c(Q,e)\bigr)\bigr)\Bigr)=\sum_{\sigma\in\Gamma}\sum_{z\in\Z/Q\Z}\bigl(\kappa(\sigma)\,\bar z\bigr)^{e+1}\,\vartheta\bigl(\sigma(\delta(z))\bigr)\in\Z/Q\Z.
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}CBlockVal, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cBlockVal, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}CVal, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cVal}\par}
+
+\begin{proof}
+(a) Consider the action $R\colon C_Q\times\prod_{b'\in B}\mathrm{Aut}_\F(U_{b'})\to\mathrm{Aut}_\F(V)$ transported via $\varphi^{-1}$, whose $b'$-th component is $R_{b'}(c,\tilde g):=\zeta_0^{h(b')\bar c}\tilde g_{b'}$. Since $1\in C_Q$ corresponds to $0\in\Z/Q\Z$ (so $\bar 1=0$), we have $R(1,g')=g$ and $R|_{C_Q\times\{1\}}=\sigma_0$, so by functoriality of chains and prisms (\cref{res:P12.S2.R04})
+\[
+P_g\bigl((\sigma_0)_* z_c(Q,e)\bigr)=R_*\Bigl(P_{(1,g')}\bigl(\mathrm{inl}_* z_c(Q,e)\bigr)\Bigr),
+\]
+where $\mathrm{inl}\colon C_Q\to C_Q\times\prod_{b'}\mathrm{Aut}_\F(U_{b'})$. Because $(1,g')$ commutes with $\mathrm{inl}(C_Q)$ and $z_c(Q,e)$ is a cycle (\cref{res:P12.S2.R04}), $z':=P_{(1,g')}(\mathrm{inl}_* z_c(Q,e))$ is a cycle by the prism identity. By induction on $\# B$ using the conjugation invariance, additivity and boundary vanishing of $\theta$ (\cref{res:P12.S2.R05.D1}; the empty product has trivial automorphism group, on which every positive-degree cycle is a boundary by \cref{res:P12.S2.R04}),
+\[
+\theta_V(R_* z')=\sum_{b'\in B}\theta_{U_{b'}}\bigl((R_{b'})_* z'\bigr).
+\] Finally,
+\[
+(R_{b'})_* z'=P_{g'_{b'}}\bigl((\mathrm{scal}_{U_{b'}}\circ\chi_{\zeta_0,h(b')})_* z_c(Q,e)\bigr),
+\]
+on which $\mathrm{HasVal}$ evaluates to $h(b')^{e+1}v(\det g'_{b'})$.
+
+(b) Because $g\in G_{\mathrm{loc}}(\mathsf b)$, each block $g'_z\in\mathrm{Aut}_F(F^{I_z})$ satisfies $g'_z\bigl((\cO_{F,\mathsf b})^{I_z}\bigr)=(\cO_{F,\mathsf b})^{I_z}$ (testing $g$ on vectors supported on $I_z$ and using $\Gamma$-invariance of $\cO_{F,\mathsf b}$; formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cBlock}). By \cref{res:P12.S2.R07.L4}(b), for each $(\sigma,z)\in\Gamma\times\Z/Q\Z$ there is $\bar g'_{\sigma,z}\in\mathrm{Aut}_\F(\F^{I_z})$ with $\det(\bar g'_{\sigma,z})=\mathrm{Res}_\varrho(\sigma(\delta(z)))$ and $\mathrm{Res}_\varrho(\sigma(g'_z(y)_i))=(\bar g'_{\sigma,z}(\bar y))_i$ for $y\in(\cO_{F,\mathsf b})^{I_z}$. Consider the $\F$-linear isomorphism
+\[
+\varphi\colon \F^{\Gamma\times I}\xrightarrow{\sim}\prod_{(\sigma,z)\in\Gamma\times\Z/Q\Z}\F^{I_z},\qquad \varphi(\tilde v)(\sigma,z)(i):=\tilde v(\sigma s_i, i)\quad(i\in I_z),
+\]
+with inverse $\varphi^{-1}(w)(\sigma,i)=w(\sigma s_i^{-1},\beta(i))(i)$. By functoriality of chains and prisms (\cref{res:P12.S2.R04}), $\mu_*$ maps $P_g\bigl((\rho_{C,\chi})_* z_c(Q,e)\bigr)$ to $P_{\mu(g)}\bigl((\mu\circ\rho_{C,\chi})_* z_c(Q,e)\bigr)$. For any $y\in\cO_F^I$ lifting $\tilde v\in\F^{\Gamma\times I}$ via $\pi$ (\cref{res:P12.S2.R07.L4}(c)(ii)), the definition of $\mu$ and \eqref{eq:P12.S2.R07.L5.carries} give
+\[
+\varphi\bigl(\mu(g)(\tilde v)\bigr)(\sigma,z)(i)=\mathrm{Res}_\varrho\bigl(\sigma(s_i(g(y)_i))\bigr)=\Bigl(\bar g'_{\sigma,z}\bigl(\varphi(\tilde v)(\sigma,z)\bigr)\Bigr)_i,
+\]
+and since $\sigma\bigl(s_i(\zeta^{\overline{\chi(i)}})\bigr)=\sigma\bigl(\zeta^{\overline{\beta(i)}}\bigr)=\zeta^{\kappa(\sigma)\overline{\beta(i)}}$, we obtain
+\[
+\varphi\bigl(\mu(\rho_{C,\chi}(c))(\tilde v)\bigr)(\sigma,z)(i)=\varrho\bigl(\sigma(s_i(\zeta^{\overline{\chi(i)}\bar c}y_i))\bigr)=\varrho(\zeta)^{\kappa(\sigma)\bar z\bar c}\,\varphi(\tilde v)(\sigma,z)(i).
+\]
+Applying part (a) with $B:=\Gamma\times\Z/Q\Z$, $U_{(\sigma,z)}:=\F^{I_z}$, $h(\sigma,z):=\kappa(\sigma)\bar z$, and $g'_{(\sigma,z)}:=\bar g'_{\sigma,z}$ yields
+\[
+\theta_{\F^{\Gamma\times I}}\Bigl(\mu_*\bigl(P_g\bigl((\rho_{C,\chi})_* z_c(Q,e)\bigr)\bigr)\Bigr)=\sum_{\sigma\in\Gamma}\sum_{z\in\Z/Q\Z}\bigl(\kappa(\sigma)\,\bar z\bigr)^{e+1}\,v\bigl(\mathrm{Res}_\varrho(\sigma(\delta(z)))\bigr),
+\]
+and $v(\mathrm{Res}_\varrho(\sigma(\delta(z))))=\vartheta(\sigma(\delta(z)))$ by assumption on $\vartheta$.
+\end{proof}
+
+% ======================================================================
+\begin{lemma}[Carrying automorphisms from divisors and twisted norms]\label{res:P12.S2.R07.L6}\Origin{F}
+Let $(L\subseteq F,\ell,c,\nu,\zeta,\gamma)$ be a layer datum with $\Gamma:=\Gal(F/L)$, and let $\kappa\colon\Gamma\to\N$ satisfy $\sigma(\zeta)=\zeta^{\kappa(\sigma)}$ for all $\sigma\in\Gamma$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $M,e'\in\N$ with $e'<M$, let $\kappa_0\in\N$, and put
+\begin{gather*}
+P_{e'}(X):=\prod_{\substack{0\le s<M\\ s\ne e'}}(X-\kappa_0^s)=\sum_{i=0}^{M-1}c'_i X^i\in\Z[X],\\
+(X-\kappa_0^{e'})P_{e'}(X)=\sum_{i=0}^M c_i X^i.
+\end{gather*}
+Let $\alpha\in F^\times$ and let $\mathfrak d$ be a divisor on $\cO_F$ satisfying $\operatorname{ord}_P(\alpha)=\mathfrak d(\gamma(P))-\kappa_0^{e'}\mathfrak d(P)$ for every nonzero prime ideal $P\subset\cO_F$. Set $\beta:=\prod_{i=0}^{M-1}\gamma^{-i}(\alpha)^{c'_i}\in F^\times$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\operatorname{ord}_P(\beta)=\sum_{i=0}^M c_i\,\mathfrak d(\gamma^i(P))$ for every nonzero prime ideal $P\subset\cO_F$;
+\item if $\kappa_0=1+\ell^c$, $U\le F^\times$ is a $\Gamma$-invariant subgroup with $\alpha\in U$, and $\vartheta\colon U\to\Z/\ell^\nu\Z$ is a group homomorphism, then
+\[
+\sum_{\sigma\in\Gamma}\kappa(\sigma)^{e'}\,\vartheta\bigl(\sigma(\beta)\bigr)=P_{e'}\bigl((1+\ell^c)^{e'}\bigr)\,\vartheta\bigl(\operatorname{nrm}(\gamma,(1+\ell^c)^{e'},\alpha)\bigr)\in\Z/\ell^\nu\Z.
+\]
+\end{enumerate}
+\item Let $I$ be a finite set, $Q\in\N_{\ge1}$, $\zeta_1\in\cO_F^\times$, $\chi\colon I\to\Z/Q\Z$, $\eta\colon I\to\Z$, and $\mathfrak d$ a divisor on $\cO_F$. If $\sum_{i\in\chi^{-1}(z)}\eta_i=0$ for every $z\in\Z/Q\Z$, then there exists $g\in\mathrm{Aut}_L(F^I)$ carrying $(\chi,(\eta_i\mathfrak d)_{i\in I},z\mapsto1)$ with respect to $\zeta_1$ in the sense of \cref{res:P12.S2.R07.L5}\textup{(b)}.
+\item Let $I$ be a finite set, $M\in\N$, $\chi\colon I\to\Z/\ell^\nu\Z$ with $1\in\chi(I)$, $\eta\colon I\to\Z$, $p_0,\dots,p_M\in\Z$, $\mathfrak d$ a divisor on $\cO_F$, and $\beta\in F^\times$ such that $\sum_{i\in I}\eta_i[\chi(i)]=\sum_{h=0}^M p_h\bigl[(1+\ell^c)^h\bigr]$ in $\Z[\Z/\ell^\nu\Z]$ and $\operatorname{ord}_P(\beta)=\sum_{h=0}^M p_h\,\mathfrak d(\gamma^h(P))$ for all nonzero primes $P\subset\cO_F$. Then there exists $g\in\mathrm{Aut}_L(F^I)$ carrying $(\chi,(\eta_i\mathfrak d)_{i\in I},\delta)$ with respect to $\zeta$ in the sense of \cref{res:P12.S2.R07.L5}\textup{(b)}, where $\delta(1)=\beta$ and $\delta(z)=1$ for $z\ne1$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}CBetaDiv, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cBetaDiv, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}CBetaVal, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cBetaVal, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}CGtNe, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cGtNe, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}CGtEq, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cGtEq}\par}
+
+\begin{proof}
+(a)(i) By Galois invariance of valuations (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cAct}), $\operatorname{ord}_P(\gamma^{-i}(\alpha))=\operatorname{ord}_{\gamma^i(P)}(\alpha)=\mathfrak d(\gamma^{i+1}(P))-\kappa_0^{e'}\mathfrak d(\gamma^i(P))$. Hence
+\[
+\operatorname{ord}_P(\beta)=\sum_{i=0}^{M-1}c'_i\bigl(\mathfrak d(\gamma^{i+1}(P))-\kappa_0^{e'}\mathfrak d(\gamma^i(P))\bigr)=\sum_{i=0}^M c_i\,\mathfrak d(\gamma^i(P))
+\]
+because $c_i=c'_{i-1}-\kappa_0^{e'}c'_i$ (with $c'_{-1}=c'_M=0$).
+
+(a)(ii) Since $\zeta$ has exact order $\ell^\nu$, we have $\kappa(\sigma\tau)\equiv\kappa(\sigma)\kappa(\tau)\pmod{\ell^\nu}$ and $\kappa(\gamma)\equiv1+\ell^c\pmod{\ell^\nu}$, whence $\kappa(\gamma^h)\equiv(1+\ell^c)^h\pmod{\ell^\nu}$ for all $h\in\N$. Since $\gamma$ generates $\Gamma$, $\Gamma=\{\gamma^h:0\le h<\operatorname{ord}(\gamma)\}$, so
+\[
+S:=\sum_{\tau\in\Gamma}\kappa(\tau)^{e'}\vartheta(\tau(\alpha))=\sum_{h=0}^{\operatorname{ord}(\gamma)-1}(1+\ell^c)^{he'}\vartheta(\gamma^h(\alpha))=\vartheta\bigl(\operatorname{nrm}(\gamma,(1+\ell^c)^{e'},\alpha)\bigr).
+\]
+Substituting $\tau=\sigma\gamma^{-i}$ in $\sum_{\sigma\in\Gamma}\kappa(\sigma)^{e'}\vartheta(\sigma(\gamma^{-i}(\alpha)))$ gives $(1+\ell^c)^{ie'}S$, and summing against $c'_i$ yields $\sum_{\sigma\in\Gamma}\kappa(\sigma)^{e'}\vartheta(\sigma(\beta))=\bigl(\sum_{i=0}^{M-1}c'_i(1+\ell^c)^{ie'}\bigr)S=P_{e'}\bigl((1+\ell^c)^{e'}\bigr)S$.
+
+(b) For each $z\in\Z/Q\Z$ we have $\sum_{i\in\chi^{-1}(z)}\eta_i\mathfrak d(P)=0$ for all $P$. Applying \cref{res:P12.S2.R07.L2} on each fibre $I_z:=\chi^{-1}(z)$ to $\mathfrak a_i=0$, $\mathfrak b_i=\eta_i\mathfrak d$, and determinant $1$ gives $g'_z\in\mathrm{Aut}_F(F^{I_z})$ with $\det(g'_z)=1$ carrying $\cO_F^{I_z}$ to $\prod_{i\in I_z}\mathfrak I(\eta_i\mathfrak d)$. Defining $g(y)_i:=g'_{\chi(i)}\bigl((y_{i'})_{i'\in I_{\chi(i)}}\bigr)_i$ (taking $s_i=\mathrm{id}$ and $\beta=\chi$; formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cBlock}) satisfies all conditions.
+
+(c) Since $\ell$ is prime, $c\ge1$ (and $c\ge2$ if $\ell=2$), and $c\le\nu$, binomial expansion shows that $1+\ell^c$ has exact order $\ell^{\nu-c}=\operatorname{ord}(\gamma)$ in $(\Z/\ell^\nu\Z)^\times$ (lifting the exponent). Therefore, whenever $(1+\ell^c)^h\equiv(1+\ell^c)^{h'}\pmod{\ell^\nu}$ ($h,h'\in\N$), one has $h\equiv h'\pmod{\operatorname{ord}(\gamma)}$ and hence $\gamma^h=\gamma^{h'}$. Thus there are well-defined maps $T\colon\Z/\ell^\nu\Z\to\Gamma$ and $B\colon\Z/\ell^\nu\Z\to\Z/\ell^\nu\Z$ given by $T(z)=\gamma^h$, $B(z)=1$ when $z=(1+\ell^c)^h\pmod{\ell^\nu}$, and $T(z)=\mathrm{id}$, $B(z)=z$ otherwise. By induction on $h$, $\gamma^h(\zeta)=\zeta^{(1+\ell^c)^h}$, so $T(z)^{-1}(\zeta^{\bar z})=\zeta^{\overline{B(z)}}$ for every $z\in\Z/\ell^\nu\Z$.
+
+Set $\mathfrak c_i(P):=\eta_i\mathfrak d(T(\chi(i))(P))$ for $i\in I$. Since $\sum_{i\in I}\eta_i[\chi(i)]=\sum_{h=0}^M p_h[(1+\ell^c)^h]$, evaluating the linear functional $z\mapsto\delta_{B(z),z'}\,\mathfrak d(T(z)(P))$ on both sides gives, for every $z'\in\Z/\ell^\nu\Z$ and every prime $P\subset\cO_F$,
+\[
+\sum_{i\in I_{z'}}\mathfrak c_i(P)=\begin{cases}\sum_{h=0}^M p_h\,\mathfrak d(\gamma^h(P))=\operatorname{ord}_P(\beta), & z'=1,\\ 0=\operatorname{ord}_P(1), & z'\ne1,\end{cases}
+\]
+where $I_{z'}:=\{i\in I:B(\chi(i))=z'\}$. Notice that $1\in\chi(I)$ implies $I_1\ne\emptyset$. Applying \cref{res:P12.S2.R07.L2} on each block $I_{z'}$ yields $g'_{z'}\in\mathrm{Aut}_F(F^{I_{z'}})$ with $\det(g'_{z'})=\delta(z')$ carrying $\cO_F^{I_{z'}}$ to $\prod_{i\in I_{z'}}\mathfrak I(\mathfrak c_i)$. Putting $s_i:=T(\chi(i))^{-1}\in\Gamma$ and $\beta'(i):=B(\chi(i))$, and defining $g\in\mathrm{Aut}_L(F^I)$ via
+\[
+s_i\bigl(g(y)_i\bigr):=\Bigl(g'_{\beta'(i)}\bigl((s_{i'}(y_{i'}))_{i'\in I_{\beta'(i)}}\bigr)\Bigr)_i
+\]
+(formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cBlock}), we obtain $s_i(\zeta^{\overline{\chi(i)}})=\zeta^{\overline{\beta'(i)}}$ and
+\[
+g(\cO_F^I)=\prod_{i\in I}\mathfrak I(\eta_i\mathfrak d),
+\]
+because $\operatorname{ord}_{\sigma(P)}(\sigma(w))=\operatorname{ord}_P(w)$ and $\mathfrak c_i(s_i(P))=\eta_i\mathfrak d(P)$.
+\end{proof}
+
+% ======================================================================
+\begin{proposition}[From a Kummer element to a cycle on $\GL_N(\cO_L)$]\label{res:P12.S2.R07}\Origin{F}
+Let $(L\subseteq F,\ell,c,\nu,\zeta,\gamma)$ be a layer datum, and let $e\in\N$ satisfy $2e+3<\ell^c$. Let $\alpha\in F^\times$ and let $\mathfrak d$ be a divisor on $\cO_F$ satisfying, for every nonzero prime ideal $P\subset\cO_F$,
+\[
+\operatorname{ord}_P(\alpha)=\mathfrak d(\gamma(P))-(1+\ell^c)^{e+1}\mathfrak d(P).
+\]
+Then there exist $N\in\N$, a cycle $y\in\mathrm{Ch}(\Z/\ell^\nu\Z,\GL_N(\cO_L),2e+3)$, and a nonzero element $\mathsf b\in\cO_F$ with the following property: for every finite field $\F$, every ring homomorphism $\varrho\colon\cO_F\to\F$ with $\varrho(\cO_L)=\F$ and $\varrho(\mathsf b)\ne0$, every homomorphism $v\colon\F^\times\to C_{\ell^\nu}$, and every additive family $\theta$ of degree $2e+3$ over $\F$ with values in $\Z/\ell^\nu\Z$ satisfying $\mathrm{HasVal}(\ell^\nu,e,\varrho(\zeta),v,\theta)$ (\cref{res:P12.S2.R05.D1}), there exists $w\in\F^\times$ such that $\mathrm{Res}_\varrho\bigl(\operatorname{nrm}(\gamma,(1+\ell^c)^{e+1},\alpha),w\bigr)$ holds and
+\[
+\theta_{\F^N}\bigl((\mathrm{red}_{\varrho|_{\cO_L},N})_* y\bigr)=p_{e+1}(1+\ell^c,2e+3)\cdot v(w)\in\Z/\ell^\nu\Z,
+\]
+where $p_{e+1}(\kappa_0,M):=\prod_{0\le s<M,\,s\ne e+1}(\kappa_0^{e+1}-\kappa_0^s)\in\Z$.
+\end{proposition}
+{\raggedright\Lean{UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}SClass, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}SClassOf, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}sClassOf, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}DivDel, UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cJoin}\par}
+
+\begin{proof}
+Set $Q:=\ell^\nu$, $\Gamma:=\Gal(F/L)$, $I:=\Z/Q\Z\times\Z/Q\Z$, and $M:=2e+3$. Choose $\mathsf b_0\in\cO_L\setminus\{0\}$ as in \cref{res:P12.S2.R07.L4}(a), and put
+\[
+\mathsf b':=\mathsf b_0\prod_{P\in\operatorname{supp}(\mathfrak d)}N_{F/\Q}(P)\in\cO_L\setminus\{0\},
+\]
+so that $\mathsf b_0\mid\mathsf b'$ in $\cO_L$ and $\mathsf b'\in P$ for every $P$ with $\mathfrak d(P)\ne0$ (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cSupp}). By \cref{res:P12.S2.R04} (the standard relation on $C_Q$), there exist coefficients $\mathsf n_0,\dots,\mathsf n_M\in\Z/Q\Z$ and an index $s_0\in\{0,\dots,M\}$ with $\mathsf n_{s_0}\in(\Z/Q\Z)^\times$ such that $\sum_{s=0}^M\mathsf n_s(\phi_s)_* z_c(Q,e)\in\mathrm{Bd}$ in $\mathrm{Ch}(\Z/Q\Z,C_Q\times C_Q,2e+2)$. Let $\eta\in\Z[I]$ be the element provided by \cref{res:P12.S2.R07.L1} for $M<\ell^c$, $c\le\nu$, and $s_0$, and let $c_0,\dots,c_M\in\Z$ be the coefficients of $\prod_{h=0}^{M-1}(X-(1+\ell^c)^h)$.
+
+Since $e+1<M$, \cref{res:P12.S2.R07.L6}(a)(i) applied with $\kappa_0=1+\ell^c$ and $e'=e+1$ constructs $\beta\in F^\times$ with $\operatorname{ord}_P(\beta)=\sum_{h=0}^M c_h\,\mathfrak d(\gamma^h(P))$ for all $P$. For each $s\in\{0,\dots,M\}$, let $\pi_s\colon I\to\Z/Q\Z$ be $(z_1,z_2)\mapsto z_1+s z_2$. For $s\ne s_0$, $(\pi_s)_*(\eta)=0$ so \cref{res:P12.S2.R07.L6}(b) yields $g_s\in\mathrm{Aut}_L(F^I)$ carrying $(\pi_s,(\eta_i\mathfrak d)_{i\in I},z\mapsto1)$; for $s=s_0$, $(\pi_{s_0})_*(\eta)=\sum_{h=0}^M c_h[(1+\ell^c)^h]$ and $1=(1,0)\in\pi_{s_0}(I)$, so \cref{res:P12.S2.R07.L6}(c) yields $g_{s_0}\in\mathrm{Aut}_L(F^I)$ carrying $(\pi_{s_0},(\eta_i\mathfrak d)_{i\in I},\delta)$ with $\delta(1)=\beta$ and $\delta(z)=1$ ($z\ne1$). Because $\mathfrak d(P)\ne0\implies\mathsf b'\in P$ and every $g_s$ maps $\cO_F^I$ onto $\prod_i\mathfrak I(\eta_i\mathfrak d)$, multiplying by sufficiently high powers of $\mathsf b'$ shows that every $g_s$ satisfies $g_s\bigl((\cO_{F,\mathsf b'})^I\bigr)=(\cO_{F,\mathsf b'})^I$, i.e.\ $g_s\in G_{\mathrm{loc}}(\mathsf b')$ (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cLatLoc}).
+
+Let $\rho_D\colon C_Q\times C_Q\to G_{\mathrm{loc}}(\mathsf b')$ be the diagonal action $\rho_D(c_1,c_2)(y)_{(z_1,z_2)}:=\zeta^{\bar z_1\bar c_1+\bar z_2\bar c_2}y_{(z_1,z_2)}$; then $\rho_D\circ\phi_s=\rho_{C,\pi_s}$ commutes with $g_s$ for every $s$, and $\rho_D(C_Q\times C_Q)$ preserves $\prod_i\mathfrak I(\mathfrak a_i)$ for every $\mathfrak a$, because $\zeta\in\cO_F^\times$ has valuation $0$ at every $P$ (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cRep}). In particular, writing $H_0:=H_0(\mathsf b')\le G_{\mathrm{loc}}(\mathsf b')$, $\rho_D$ takes values in $H_0$, conjugation by $g_{s_0}^{-1}$ maps $\rho_D(C_Q\times C_Q)$ into $H_0$ (since $g_{s_0}$ maps $\cO_F^I$ bijectively onto $\prod_i\mathfrak I(\eta_i\mathfrak d)$, which $\rho_D(C_Q\times C_Q)$ preserves), and $g_s^{-1}g_{s_0}\in H_0$ for every $s$ (since $g_s$ and $g_{s_0}$ both map $\cO_F^I$ bijectively onto $\prod_i\mathfrak I(\eta_i\mathfrak d)$). Applying \cref{res:P12.S2.R07.L3}(a) gives a cycle $y_0\in\mathrm{Ch}(\Z/Q\Z,H_0,2e+3)$ whose pushforward to $G_{\mathrm{loc}}(\mathsf b')$ is homologous to $\sum_{s=0}^M\mathsf n_s\,P_{g_s}((\rho_D\circ\phi_s)_* z_c(Q,e))$. Applying \cref{res:P12.S2.R07.L3}(b) to the finitely generated projective $\cO_L$-module $\cO_F^I$ (\cref{res:P12.S2.R07.L4}(c)(ii)) gives $N\in\N$ and $\lambda\colon H_0\to\GL_N(\cO_L)$. Put $y:=\mathsf n_{s_0}^{-1}\cdot\lambda_*(y_0)\in\mathrm{Ch}(\Z/Q\Z,\GL_N(\cO_L),2e+3)$ (still a cycle by \cref{res:P12.S2.R04}) and $\mathsf b:=\mathsf b'\in\cO_F\setminus\{0\}$ (strictly speaking, the image of $\mathsf b'$ in $\cO_F$).
+
+To verify the evaluation property, let $\F$, $\varrho$, $v$, and $\theta$ be as in the statement, with $\varrho(\mathsf b')\ne0$ and $\varrho(\cO_L)=\F$. Since $\mathsf b_0\mid\mathsf b'$ in $\cO_L$, we have $\varrho(\mathsf b_0)\ne0$, so \cref{res:P12.S2.R07.L4}(a),(c) give the representation $\mu\colon G_{\mathrm{loc}}(\mathsf b')\to\mathrm{Aut}_\F(\F^{\Gamma\times I})$ and the compatible surjection $\pi\colon\cO_F^I\twoheadrightarrow\F^{\Gamma\times I}$. Since $\mathfrak d(P)=0$ and $\mathfrak d(\gamma(P))=0$ whenever $\mathsf b'\notin P$ (as $\sigma(P)\mid\mathsf b'\cO_F\iff P\mid\mathsf b'\cO_F$), the relation for $\operatorname{ord}_P(\alpha)$ implies $\alpha\in U_{\mathsf b'}$; since $U_{\mathsf b'}$ is a $\Gamma$-invariant subgroup of $F^\times$, $\operatorname{nrm}(\gamma,(1+\ell^c)^{e+1},\alpha)\in U_{\mathsf b'}$ as well. By \cref{res:P12.S2.R07.L4}(b), $w:=\mathrm{Res}_\varrho\bigl(\operatorname{nrm}(\gamma,(1+\ell^c)^{e+1},\alpha)\bigr)\in\F^\times$ exists, and defining $\vartheta\colon F^\times\to\Z/Q\Z$ by $\vartheta(z):=v(w')$ (viewed additively in $\Z/Q\Z$) when $\mathrm{Res}_\varrho(z,w')$ holds for a (necessarily unique) $w'\in\F^\times$, and $\vartheta(z):=0$ otherwise, gives a map satisfying \cref{res:P12.S2.R07.L5}(b) whose restriction to $U_{\mathsf b'}$ is a group homomorphism (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cUnit}).
+
+By \cref{res:P12.S2.R07.L3}(c), the congruence for $y_0$ from \cref{res:P12.S2.R07.L3}(a), and the vanishing of $\theta$ on boundaries (\cref{res:P12.S2.R05.D1}),
+\begin{align*}
+\theta_{\F^N}\bigl((\mathrm{red}_{\varrho|_{\cO_L},N})_* y\bigr)
+&=\mathsf n_{s_0}^{-1}\,\theta_{\F^{\Gamma\times I}}(\mu_* y_0)\\
+&=\mathsf n_{s_0}^{-1}\sum_{s=0}^M \mathsf n_s\,\theta_{\F^{\Gamma\times I}}\Bigl(\mu_*\bigl(P_{g_s}\bigl((\rho_D\circ\phi_s)_* z_c(Q,e)\bigr)\bigr)\Bigr).
+\end{align*}
+Choose $\kappa\colon\Gamma\to\N$ with $\sigma(\zeta)=\zeta^{\kappa(\sigma)}$ (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}Cl.\allowbreak{}cRep}). Since $\rho_D\circ\phi_s=\rho_{C,\pi_s}$, \cref{res:P12.S2.R07.L5}(b) evaluates the $s$-th summand to $0$ when $s\ne s_0$ (because $v(1)=0$) and, when $s=s_0$, to $\sum_{\sigma\in\Gamma}\kappa(\sigma)^{e+1}\vartheta(\sigma(\beta))$ (since only $z=1$ has $\delta(z)\ne1$). Applying \cref{res:P12.S2.R07.L6}(a)(ii) with $U=U_{\mathsf b'}$ and $e'=e+1$ yields
+\begin{align*}
+\theta_{\F^N}\bigl((\mathrm{red}_{\varrho|_{\cO_L},N})_* y\bigr)
+&=\mathsf n_{s_0}^{-1}\mathsf n_{s_0}\,P_{e+1}\bigl((1+\ell^c)^{e+1}\bigr)\\
+&\qquad\cdot\vartheta\bigl(\operatorname{nrm}(\gamma,(1+\ell^c)^{e+1},\alpha)\bigr)\\
+&=p_{e+1}(1+\ell^c,2e+3)\,v(w).\qedhere
+\end{align*}
+\end{proof}
+
+% ======================================================================
+\begin{lemma}[Detection of $\ell^\nu$-th powers]\label{res:P12.S2.R08}\Origin{R}
+Let $L\subseteq F$ be an extension of number fields, $\ell$ a prime, $\nu\in\N$, $\zeta\in\cO_F^\times$ a primitive $\ell^\nu$-th root of unity, $\beta\in F^\times$, and $\mathsf b\in\cO_F\setminus\{0\}$. Assume that for every nonzero prime ideal $P\subset\cO_F$ with $\mathsf b\notin P$ such that the induced map $\cO_L\to\cO_F/P$ is surjective, there exists $s\in(\cO_F/P)^\times$ satisfying $\mathrm{Res}_{\varrho_P}(\beta,s^{\ell^\nu})$, where $\varrho_P\colon\cO_F\to\cO_F/P$ is the quotient homomorphism. Then there exists $\delta\in F^\times$ such that $\beta=\delta^{\ell^\nu}$.
+\end{lemma}
+{\raggedright\Lean{UpperTheory.\allowbreak{}V.\allowbreak{}ZK.\allowbreak{}SDetect, LateralTheory.\allowbreak{}Fin.\allowbreak{}SDetect.\allowbreak{}intersectionNumber\_baseChange, LateralTheory.\allowbreak{}Q.\allowbreak{}SDetectCut.\allowbreak{}goal}\par}
+
+\begin{proof}
+Set $Q:=\ell^\nu\ge1$. Fix an algebraic closure $\Omega$ of $F$ and choose $\xi\in\Omega$ with $\xi^Q=\beta$. Since $\zeta\in F$ is a primitive $Q$-th root of unity, the extension $M:=F(\xi)\subseteq\Omega$ is the splitting field of the separable polynomial $X^Q-\beta$ over $F$, hence finite and Galois over $F$. Let $g\in\Gal(M/F)$ be arbitrary, and consider the finite set $S:=\{P\subset\cO_F\text{ nonzero prime}:\mathsf b Q\in P\}$. By Chebotarev's density theorem in the form \cref{res:A.4.2} (there exists a prime of degree one outside any finite set realising any element of $\Gal(M/F)$ as a Frobenius; cf.\ Neukirch, \emph{Algebraic Number Theory}, VII.13), there exist a nonzero prime ideal $P\notin S$ of $\cO_F$ of residue degree $[\cO_F/P:\F_p]=1$ over $\Q$ (where $p$ is the rational prime below $P$), a valuation ring $B\subset\Omega$ lying over $P$ whose inertia group fixes $M$, and a Frobenius element $\sigma\in\Gal(\Omega/F)$ at $B$ whose restriction to $M$ equals $g$ (in the formalization, density in $\Gal(\Omega/F)$ is used to fix $\xi$ for every element of $\Gal(\Omega/F)$).
+
+Because $[\cO_F/P:\F_p]=1$, the residue field $\cO_F/P$ has prime order $p$, so $\Z\to\cO_L\to\cO_F/P$ is surjective; moreover $P\notin S$ gives $\mathsf b\notin P$ and $Q\notin P$. By hypothesis there exist $s\in(\cO_F/P)^\times$ and $\mathsf a,\mathsf c\in\cO_F$ with $\mathsf c\notin P$, $\beta\mathsf c=\mathsf a$ in $F$, and $\varrho_P(\mathsf a)=s^Q\varrho_P(\mathsf c)$. Lifting $s$ to $y_0\in\cO_F\setminus P$, we have $\mathsf a-y_0^Q\mathsf c\in P$.
+
+Let $v_B$ be the valuation of $B$ on $\Omega$, written multiplicatively with value group $\le1$ on $B$ and $<1$ on the maximal ideal $\mathfrak m_B$ of $B$; since $B$ lies over $P$, we have $\mathfrak m_B\cap\cO_F=P$, so $v_B(y)=1$ for $y\in\cO_F\setminus P$ and $v_B(y)<1$ for $y\in P$. From $(\xi^Q-y_0^Q)\mathsf c=\mathsf a-y_0^Q\mathsf c\in P$ and $v_B(\mathsf c)=1$ we get $v_B(\xi^Q-y_0^Q)<1$. Factoring $\xi^Q-y_0^Q=\prod_{i=0}^{Q-1}(\xi-\zeta^i y_0)$ yields some $i$ with $v_B(\xi-\zeta^i y_0)<1$. Put $y_1:=\zeta^i y_0\in\cO_F\setminus P$ (since $\zeta\in\cO_F^\times$); then $v_B(\xi)=v_B(y_1)=1$. Since $\sigma$ fixes $F$ (hence $y_1$) and is a Frobenius at $B$ (so $v_B(\sigma(z)-z^p)<1$ for all $z\in B$), we obtain
+\begin{align*}
+v_B\bigl(\sigma(\xi)-\xi\bigr)
+&=v_B\bigl(\sigma(\xi-y_1)-(\xi-y_1)\bigr)\\
+&\le\max\Bigl(v_B\bigl(\sigma(\xi-y_1)-(\xi-y_1)^p\bigr),\\
+&\qquad\qquad v_B\bigl((\xi-y_1)^p\bigr),\,v_B(\xi-y_1)\Bigr)<1.
+\end{align*}
+On the other hand, $(\sigma(\xi)/\xi)^Q=\sigma(\beta)/\beta=1$, so $\sigma(\xi)=\zeta^h\xi$ for some $h\in\N$. Then $(\zeta^h-1)\xi=\sigma(\xi)-\xi\in\mathfrak m_B$, and $v_B(\xi)=1$ forces $\zeta^h-1\in\mathfrak m_B\cap\cO_F=P$. If $\zeta^h\ne1$, then $0=(\zeta^h)^Q-1=(\zeta^h-1)\sum_{i=0}^{Q-1}\zeta^{hi}$ in $\cO_F$ implies $\sum_{i=0}^{Q-1}\zeta^{hi}=0$, and reducing modulo $P$ (where $\zeta^h\equiv1$) gives $Q\equiv0\pmod P$, contradicting $P\notin S$. Thus $\zeta^h=1$, so $g(\xi)=\sigma(\xi)=\xi$. As $g\in\Gal(M/F)$ was arbitrary, $\xi\in F$, and $\xi\ne0$ since $\xi^Q=\beta\in F^\times$.
+\end{proof}

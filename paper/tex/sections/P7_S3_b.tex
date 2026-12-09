@@ -1,0 +1,427 @@
+% P7_S3_b.tex -- Part VII, Section 3 (chunk 2 of 4): the Gaussian class.
+% Body only. Units P7.S3.R08 (with its lemmas P7.S3.R08.L1--L11) and P7.S3.R10 (with its lemmas P7.S3.R10.L1--L3)
+% of blueprint/results_part7.jsonl, in file order.
+
+\paragraph{Conventions for \cref{res:P7.S3.R08} and \cref{res:P7.S3.R10}.}
+In these results $K$, $p$ and $\cO$ are as in the conventions of this section: $K$ is a field of characteristic $0$ with an ultrametric absolute value $\abs{\cdot}$ and $\abs p=p^{-1}$, complete only where this is said, and $\abs N=p^{-v_p(N)}$ for non-zero integers $N$ by \eqref{eq:P7S3a-normN}. For a finite set $I$ of indices, $K[[X_I]]$ is the ring of power series in variables $X_i$ ($i\in I$); for $e\in\N^I$ we write $X^e=\prod_iX_i^{e_i}$, $\abs e=\sum_ie_i$ and $[X^e]h$ for the coefficient of $X^e$ in $h$, and $h(0)$ for the constant term. A series is \emph{integral} if all its coefficients lie in $\cO$, and $h\equiv h'\pmod p$, or simply $h\equiv h'$, means that every coefficient of $h-h'$ has absolute value at most $p^{-1}$, that is $h-h'\in p\,\cO[[X_I]]$. If $\varphi=(\varphi_i)_{i\in I}$ are power series in some other variables with $\varphi_i(0)=0$, the composite $h(\varphi)$ is defined coefficientwise by finite sums, since only the $e$ with $\abs e$ at most the degree of the monomial considered contribute. The ultrametric inequality gives the following rules, used without comment: sums, products and composites of integral series are integral; if $h\equiv h'$ and the $\varphi_i$ are integral then $h(\varphi)\equiv h'(\varphi)$; if $h\equiv h'$, $g\equiv g'$ and $h,g'$ are integral then $hg\equiv h'g'$, hence $h^w\equiv h'^w$ for integral $h\equiv h'$ and $w\ge0$; for integral $h_1,\dots,h_N$ one has $(h_1+\dots+h_N)^p\equiv h_1^p+\dots+h_N^p$, because $p$ divides $\binom pw$ for $0<w<p$; for $\alpha,\alpha'\in\cO$ with $\abs{\alpha-\alpha'}\le p^{-1}$ and $w\ge0$, $\abs{\alpha^w-\alpha'^w}\le p^{-1}$, because $\alpha-\alpha'$ divides $\alpha^w-\alpha'^w$ in $\cO$.
+
+For $h(0)=0$ we put $\exp(h)=\sum_{w\ge0}h^w/w!$, and, as in \cref{res:P7.S3.R03}, $h\simeq h'$ means that $(h-h')(0)=0$ and $\exp(h-h')$ is integral; clearly $h\simeq h'$ if and only if $h-h'\simeq0$. By \cref{res:P7.S3.R03}(c), $\simeq$ is an equivalence relation, $h\simeq h'$ and $g\simeq g'$ imply $h+g\simeq h'+g'$, and $h\simeq h'$ implies $h(\varphi)\simeq h'(\varphi)$ for integral $\varphi_i$ with $\varphi_i(0)=0$ (finitely many variables). A \emph{Frobenius lift} of $K$ is a ring endomorphism $\sigma$ of $K$ with $\abs{\sigma(\alpha)-\alpha^p}\le p^{-1}$ for every $\alpha\in\cO$; then $\sigma$ fixes $\Q$, and $\sigma(\cO)\subseteq\cO$ because $\abs{\sigma(\alpha)}\le\max(\abs{\sigma(\alpha)-\alpha^p},\abs\alpha^p)$. For a series $h$ we write $h^\sigma$ for the series obtained by applying $\sigma$ to the coefficients, and $h^{(p)}$ for $h$ with every variable $X_i$ replaced by $X_i^p$.
+
+\emph{Frobenius congruence.} If $\sigma$ is a Frobenius lift and $h$ is integral in finitely many variables, then $h^p\equiv(h^\sigma)^{(p)}$. Indeed, for $D\ge0$ let $h_D$ be the sum of the monomials of $h$ of degree at most $D$; the series $h^p-h_D^p$ and $(h^\sigma)^{(p)}-(h_D^\sigma)^{(p)}$ have no monomial of degree at most $D$, and $h_D^p\equiv\sum_{\abs e\le D}([X^e]h)^pX^{pe}\equiv(h_D^\sigma)^{(p)}$ by the rules above; as $D$ is arbitrary, the claim follows.
+
+\emph{Dwork's lemma} (\cref{res:P7.S3.R03}(a)). If $\sigma$ is a Frobenius lift and $\Psi$ is a power series in finitely many variables with $\Psi(0)=0$, then $\exp(\Psi)$ is integral if and only if $(\Psi^\sigma)^{(p)}\equiv p\Psi\pmod p$.
+
+\emph{The series of \cref{res:P7.S3.R05}.} We use
+\begin{gather*}
+\mathcal L(X)=\sum_{i\ge0}p^{-i}X^{p^{2i}},\qquad g_0(X)=\sum_{i\ge0}p^{-i-1}X^{p^{2i+1}},\\
+A(X,Y)=\sum_{0\le i\le l}p^{-i-l-1}X^{p^{2i}}Y^{p^{2l+1}},
+\end{gather*}
+$A'(X,Y)=A(Y,X)$ and $G_{c,c'}=cA-c'A'$ for $c,c'\in K$. These series have rational coefficients, so $\mathcal L^\sigma=\mathcal L$, $g_0^\sigma=g_0$ and $G_{c,c'}^\sigma=G_{\sigma(c),\sigma(c')}$ for every ring endomorphism $\sigma$. By \cref{res:P7.S3.R05}(a) and (c),
+\begin{equation}\label{eq:P7S3b.g0}
+g_0(X)=p^{-1}\mathcal L(X^p),\qquad g_0(X^p)=\mathcal L(X)-X,
+\end{equation}
+\begin{equation}\label{eq:P7S3b.frobG}
+G_{c',c}^{(p)}-p\,G_{c,c'}=p\,\big(c'\,g_0(X)\mathcal L(Y)-c\,\mathcal L(X)g_0(Y)\big)\qquad(c,c'\in K).
+\end{equation}
+We write $\mathcal L_w=[X^w]\mathcal L$ and $g_{0,w}=[X^w]g_0$; thus $\mathcal L_w=p^{-i}$ if $w=p^{2i}$, $g_{0,w}=p^{-i-1}$ if $w=p^{2i+1}$, and both vanish otherwise. Since $\mathcal L=X+(\text{terms of degree}\ge p^2)$, $\mathcal L$ has a compositional inverse, so $\mathcal L(B)=\mathcal L(B')$ with $B(0)=B'(0)=0$ implies $B=B'$. The derivative $\mathcal L'(X)=\sum_{i\ge0}p^iX^{p^{2i}-1}$ is integral with $\mathcal L'(0)=1$. Finally $p^{2i}\equiv1$ and $p^{2i+1}\equiv p\pmod{p^2-1}$, while $1\not\equiv p\pmod{p^2-1}$ because $0<p-1<p^2-1$.
+
+\paragraph{Notation for \cref{res:P7.S3.R08}.}
+Let $F\in K[[X,Y]]$ with $F(0)=0$. For $h\in K[[X]]$, $H\in K[[X,Y]]$, a ring endomorphism $\sigma$ of $K$ and $\gamma,\gamma'\in K$ put
+\begin{gather*}
+\operatorname{cob}_Fh=h(F(X,Y))-h(X)-h(Y)\in K[[X,Y]],\quad H^\top(X,Y)=H(Y,X),\\
+\delta_FH=H(F(X_0,X_1),X_2)-H(X_0,X_2)-H(X_1,X_2)\in K[[X_0,X_1,X_2]],\\
+\Delta_\sigma H=p^{-1}(H^\sigma)^{(p)}-H,\qquad
+\mathsf H_{\gamma,\gamma'}H=\Delta_\sigma H-\gamma\,g_0(X)\mathcal L(Y)-\gamma'\,\mathcal L(X)g_0(Y).
+\end{gather*}
+The map $\delta_F$ is $K$-linear, $\delta_F(h_1(X)h_2(Y))=(\operatorname{cob}_Fh_1)(X_0,X_1)\,h_2(X_2)$ for $h_1,h_2\in K[[X]]$, and
+\[
+\delta_F(H^\top)=H(X_2,F(X_0,X_1))-H(X_2,X_0)-H(X_2,X_1).
+\]
+Clearly $(H^\top)^\top=H$, $(\Delta_\sigma H)^\top=\Delta_\sigma(H^\top)$, $(\mathsf H_{\gamma,\gamma'}H)^\top=\mathsf H_{\gamma',\gamma}(H^\top)$, and $H^\top$ is integral if $H$ is. We consider the support conditions:
+\begin{enumerate}[label=(\textup{D}),leftmargin=*]
+\item every monomial $X^iY^l$ with non-zero coefficient in $H$ has $i\ge1$ and $l\ge1$;
+\end{enumerate}
+\begin{enumerate}[label=(\textup{S}),leftmargin=*]
+\item every monomial $X^iY^l$ with non-zero coefficient in $H$ has $i\ge1$, $l\ge1$ and $i\equiv pl\pmod{p^2-1}$.
+\end{enumerate}
+(S) implies (D), and both pass from $H$ to $H^\top$ (if $i\equiv pl$ then $l\equiv p^2l\equiv pi$). For $\beta\in K[[X,Y]]$ we consider the conditions:
+\begin{enumerate}[label=(\textup{$\beta$\arabic*}),leftmargin=*]
+\item $\beta$ satisfies (D): no monomial in $X$ alone, in $Y$ alone, or constant;
+\item $\delta_F\beta\simeq0$, that is $\beta(F(X_0,X_1),X_2)-\beta(X_0,X_2)-\beta(X_1,X_2)\simeq0$;
+\item $\delta_F(\beta^\top)\simeq0$, that is $\beta(X_2,F(X_0,X_1))-\beta(X_2,X_0)-\beta(X_2,X_1)\simeq0$;
+\item $\beta(\zeta X,Y)\simeq\beta(X,\zeta^pY)$ for every $\zeta\in K$ with $\zeta^{p^2-1}=1$.
+\end{enumerate}
+The \emph{law equation} for $F$ is $\mathcal L(F(X,Y))=\mathcal L(X)+\mathcal L(Y)$, that is $\operatorname{cob}_F\mathcal L=0$.
+
+\begin{lemma}[The law of $\mathcal L$]\label{res:P7.S3.R08.L1}\Origin{F}
+Let $F\in K[[X,Y]]$ satisfy $F(0)=0$ and the law equation. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $F$ is the only power series with these two properties;
+\item $F^\tau=F$ for every ring endomorphism $\tau$ of $K$;
+\item $F(\zeta X,\zeta Y)=\zeta F(X,Y)$ for every $\zeta\in K$ with $\zeta^{p^2-1}=1$;
+\item $F-X-Y$ has no monomial of degree $\le1$; hence, for every $w\ge0$, $F^w-(X+Y)^w$ has no monomial of degree $\le w$;
+\item $F(X,0)=X$.
+\end{enumerate}
+\end{lemma}
+{\raggedright
+\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}LawSymm, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}formal\_law\_symmetric, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}IsLawOfLog, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}LawExists, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}formal\_law\_exists, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}FormalGroupLaws.\allowbreak{}law\_unique, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}FormalGroupLaws.\allowbreak{}lgF\_subst\_inj, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}FormalGroupLaws.\allowbreak{}map\_law, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}FormalGroupLaws.\allowbreak{}lgF\_subst\_C\_mul, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}LemOne.\allowbreak{}coeff\_pow\_top}
+}
+\begin{proof}
+(a) If $F'(0)=0$ and $\mathcal L(F')=\mathcal L(X)+\mathcal L(Y)=\mathcal L(F)$, then $F'=F$ by the injectivity of $B\mapsto\mathcal L(B)$ on series without constant term. (b) The coefficients of $\mathcal L$ are rational, so $\mathcal L(F^\tau)=\mathcal L(F)^\tau=\mathcal L(X)+\mathcal L(Y)$ and $F^\tau(0)=0$; apply (a). (c) As $p^{2i}\equiv1\pmod{p^2-1}$ we have $\zeta^{p^{2i}}=\zeta$, hence $\mathcal L(\zeta B)=\zeta\mathcal L(B)$ for every $B$ with $B(0)=0$. Therefore $\mathcal L(F(\zeta X,\zeta Y))=\mathcal L(\zeta X)+\mathcal L(\zeta Y)=\zeta\mathcal L(F)=\mathcal L(\zeta F)$, and injectivity gives the claim. (d) Since $F(0)=0$ and $\mathcal L(Z)-Z$ has only terms of degree $\ge p^2\ge2$, the parts of degree $\le1$ of $\mathcal L(F)$ and of $F$ coincide; that of $\mathcal L(X)+\mathcal L(Y)$ is $X+Y$. Then $F^w-(X+Y)^w=(F-X-Y)\sum_{v=0}^{w-1}F^v(X+Y)^{w-1-v}$ is a product of a series of order $\ge2$ and a series of order $\ge w-1$. (e) $\mathcal L(F(X,0))=\mathcal L(X)+\mathcal L(0)=\mathcal L(X)$; apply injectivity.
+\end{proof}
+
+\begin{remark}[Existence of the law]\label{rem:P7S3b.lawexists}
+Such an $F$ exists and is integral: $F=\mathcal L^{-1}(\mathcal L(X)+\mathcal L(Y))$ has rational coefficients, and these are $p$-integral by Hazewinkel's functional-equation lemma, since $\mathcal L(X)-p^{-1}\mathcal L(X^{p^2})=X$ (\cref{res:A.8.3}). The archive applies that lemma over $\Q_p$ and transports the result to $K$ by (a) and (b). The results below assume $F$ integral, so this remark is not used in any proof.
+\end{remark}
+{\raggedright
+\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}FormalGroupLaws.\allowbreak{}law\_exists, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}FormalGroupLaws.\allowbreak{}law\_integral}
+}
+
+\begin{lemma}[Divided differences]\label{res:P7.S3.R08.L2}\Origin{F}
+Let $I$ be finite, $i_0\in I$, and $\Phi\in K[[X_I]]$ with $\partial_{X_{i_0}}\Phi$ integral. Let $\varphi_i$ ($i\in I$) and $Z$ be integral power series in some set of variables, all with constant term $0$, and let $\varphi'$ be the family $\varphi$ with $\varphi_{i_0}$ replaced by $\varphi_{i_0}+pZ$. Then $\Phi(\varphi')\equiv\Phi(\varphi)\pmod p$.
+\end{lemma}
+{\raggedright
+\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}DivDeriv, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}divided\_derivative, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}DividedPowerNorms.\allowbreak{}bd\_pow\_incr}
+}
+\begin{proof}
+Write $\Phi=\sum_ec_eX^e$ and $N=e_{i_0}$. The contribution of $e$ to $\Phi(\varphi')-\Phi(\varphi)$ is
+\[
+c_e\big((\varphi_{i_0}+pZ)^N-\varphi_{i_0}^N\big)\prod_{i\ne i_0}\varphi_i^{e_i}
+=\sum_{w=1}^{N}c_e\binom Nw p^w\,Z^w\varphi_{i_0}^{N-w}\prod_{i\ne i_0}\varphi_i^{e_i}.
+\]
+If $N\ge1$, then $Nc_e$ is the coefficient of $X^{e-1_{i_0}}$ in $\partial_{X_{i_0}}\Phi$ (here $1_{i_0}$ is the unit multi-index at $i_0$), so $\abs{Nc_e}\le1$. For $1\le w\le N$ we have $c_e\binom Nwp^w=Nc_e\binom{N-1}{w-1}p^w/w$ and $\abs{p^w/w}=p^{-w+v_p(w)}\le p^{-1}$, as $p^{v_p(w)}\le w$ forces $v_p(w)\le w-1$. Hence every coefficient of the contribution of $e$ has absolute value $\le p^{-1}$. A given coefficient of $\Phi(\varphi')-\Phi(\varphi)$ receives contributions from finitely many $e$ only, so the ultrametric inequality concludes.
+\end{proof}
+
+\begin{lemma}[The coboundary of $g_0$]\label{res:P7.S3.R08.L3}\Origin{F}
+Let $\sigma$ be a Frobenius lift of $K$ and let $F\in\cO[[X,Y]]$ satisfy $F(0)=0$ and the law equation. Then $\operatorname{cob}_Fg_0$ is integral.
+\end{lemma}
+{\raggedright
+\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}DeIntegral, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}DeIntegral\_of, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}DividedPowerNorms.\allowbreak{}integral\_pderiv\_lgF, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}DworkIntegrality.\allowbreak{}frob\_congr}
+}
+\begin{proof}
+By \eqref{eq:P7S3b.g0}, $g_0(B)=p^{-1}\mathcal L(B^p)$ for every $B$ with $B(0)=0$. Applying $h\mapsto h^{(p)}$ to the law equation gives $\mathcal L(F^{(p)})=\mathcal L(X^p)+\mathcal L(Y^p)$, where $F^{(p)}=F(X^p,Y^p)$. Hence
+\[
+\operatorname{cob}_Fg_0=p^{-1}\big(\mathcal L(F^p)-\mathcal L(X^p)-\mathcal L(Y^p)\big)=-p^{-1}\big(\mathcal L(F^{(p)})-\mathcal L(F^p)\big).
+\]
+By \cref{res:P7.S3.R08.L1}(b), $F^{(p)}=(F^\sigma)^{(p)}$, and the Frobenius congruence gives $F^{(p)}\equiv F^p$. Thus $F^{(p)}=F^p+pZ$ with $Z=p^{-1}(F^{(p)}-F^p)$ integral and $Z(0)=0$. \Cref{res:P7.S3.R08.L2}, applied to $\Phi=\mathcal L$ (one variable; $\mathcal L'$ is integral), $\varphi=F^p$ and $Z$, gives $\mathcal L(F^{(p)})\equiv\mathcal L(F^p)$, so $\operatorname{cob}_Fg_0$ is integral.
+\end{proof}
+
+\begin{lemma}[Integral coboundaries in one variable]\label{res:P7.S3.R08.L4}\Origin{F}
+Let $K$ be complete, $\sigma$ a Frobenius lift of $K$, and $F\in\cO[[X,Y]]$ with $F(0)=0$ satisfying the law equation. Let $h\in K[[X]]$ with $h(0)=0$ and $\operatorname{cob}_Fh$ integral. Then there are $\alpha\in\cO$, $\eta\in K$ and an integral $V\in K[[X]]$ with
+\[
+h=\alpha\,g_0+\eta\,\mathcal L+V.
+\]
+\end{lemma}
+{\raggedright
+\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}LemmaOne, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}lemmaOne, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}LemmaOne\_of, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}LemOne.\allowbreak{}exists\_limit, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}LemOne.\allowbreak{}good\_succ, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}LemOne.\allowbreak{}norm\_coeff\_mul\_choose, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}LemOne.\allowbreak{}low\_up}
+}
+\begin{proof}
+For $h\in K[[X]]$ write $h_w=[X^w]h$. Say that $h$ is \emph{integral below $N$} if $h_w\in\cO$ for all $w<N$.
+
+\emph{Step 1.} Let $h(0)=0$ with $\operatorname{cob}_Fh$ integral, let $N\ge2$, and let $h$ be integral below $N$. Then $\abs{\binom Ni h_N}\le1$ for $0<i<N$. Indeed, $X^iY^{N-i}$ occurs neither in $h(X)$ nor in $h(Y)$, and $F^w$ has no monomial of degree $<w$, so
+\[
+[X^iY^{N-i}]\operatorname{cob}_Fh=\sum_{w<N}h_w\,[X^iY^{N-i}]F^w+h_N\binom Ni,
+\]
+by \cref{res:P7.S3.R08.L1}(d), which gives $[X^iY^{N-i}]F^N=[X^iY^{N-i}](X+Y)^N$. The sum over $w<N$ lies in $\cO$, and so does the left side. Two consequences:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item if $N$ is not a power of $p$, then $h_N\in\cO$: write $N=p^vN'$ with $p\nmid N'$, so $N'\ge2$ and $0<p^v<N$; by Lucas's theorem $\binom{N}{p^v}\equiv\binom{N'}{1}=N'\not\equiv0\pmod p$, so $\abs{\binom N{p^v}}=1$;
+\item if $N=p^{w+1}$ with $w\ge0$, then $\abs{p\,h_N}\le1$: by Kummer's theorem $v_p\binom{p^{w+1}}{p^w}=1$ (one carry in the base-$p$ addition $p^w+(p-1)p^w$), so $\abs{\binom N{p^w}}=p^{-1}$.
+\end{enumerate}
+
+\emph{Step 2.} If $h$ is as in Step 1 and $h_w\in\cO$ for $w\le p^e$, then $h$ is integral below $p^{e+1}$. Indeed, every $w$ with $p^e<w<p^{e+1}$ satisfies $w\ge2$ and is not a power of $p$, so (a) applies by induction on $w$.
+
+\emph{Step 3.} For $\alpha\in\cO$ and $\eta\in K$ put $V_{\alpha,\eta}=h-\alpha g_0-\eta\mathcal L$. Since $\operatorname{cob}_F\mathcal L=0$, $\operatorname{cob}_FV_{\alpha,\eta}=\operatorname{cob}_Fh-\alpha\operatorname{cob}_Fg_0$ is integral by \cref{res:P7.S3.R08.L3}, and $V_{\alpha,\eta}(0)=0$. Call $(\alpha,\eta)$ \emph{good at level $e$} if $V_{\alpha,\eta}$ is integral below $p^{2e+1}$. The pair $(0,h_1)$ is good at level $0$: the coefficients of $V_{0,h_1}=h-h_1\mathcal L$ in degrees $0$ and $1$ vanish, and Step 2 with $e=0$ applies.
+
+Let $(\alpha,\eta)$ be good at level $e$ and $V=V_{\alpha,\eta}$. By Step 1(b) with $N=p^{2e+1}$, $\kappa=pV_{p^{2e+1}}\in\cO$. Put $\alpha'=\alpha+\kappa p^e\in\cO$ and $V'=V_{\alpha',\eta}=V-\kappa p^eg_0$. Then $V'_{p^{2e+1}}=V_{p^{2e+1}}-\kappa p^ep^{-e-1}=0$, and for $w<p^{2e+1}$ the coefficient $\kappa p^eg_{0,w}$ is $0$ or $\kappa p^{e-i-1}$ with $w=p^{2i+1}$, $i<e$, hence lies in $\cO$. So $V'_w\in\cO$ for $w\le p^{2e+1}$, and Step 2 makes $V'$ integral below $p^{2e+2}$. By Step 1(b) with $N=p^{2e+2}$, $\kappa'=pV'_{p^{2e+2}}\in\cO$. Put $\eta'=\eta+\kappa'p^e$ and $V''=V_{\alpha',\eta'}=V'-\kappa'p^e\mathcal L$. Then $V''_{p^{2e+2}}=0$, and for $w<p^{2e+2}$ the coefficient $\kappa'p^e\mathcal L_w$ is $0$ or $\kappa'p^{e-i}$ with $w=p^{2i}$, $i\le e$. So $V''_w\in\cO$ for $w\le p^{2e+2}$, and Step 2 makes $V''$ integral below $p^{2e+3}$. Thus $(\alpha',\eta')$ is good at level $e+1$, and $\abs{\alpha'-\alpha}\le p^{-e}$, $\abs{\eta'-\eta}\le p^{-e}$.
+
+\emph{Step 4.} Starting from $(0,h_1)$ and iterating Step 3 we obtain pairs $(\alpha_e,\eta_e)$ good at level $e$ with $\abs{\alpha_{e+1}-\alpha_e},\abs{\eta_{e+1}-\eta_e}\le p^{-e}$. These are Cauchy sequences; as $K$ is complete they converge to $\alpha\in\cO$ ($\cO$ is closed) and $\eta\in K$. For fixed $w$ the coefficient $[X^w]V_{\alpha_e,\eta_e}=h_w-\alpha_eg_{0,w}-\eta_e\mathcal L_w$ tends to $[X^w]V_{\alpha,\eta}$, and it lies in $\cO$ as soon as $p^{2e+1}>w$. Hence $V=V_{\alpha,\eta}$ is integral.
+\end{proof}
+
+\begin{lemma}[Integral coboundaries in two variables]\label{res:P7.S3.R08.L5}\Origin{F}
+Let $K$, $\sigma$ and $F$ be as in \cref{res:P7.S3.R08.L4}. Let $H\in K[[X,Y]]$ satisfy \textup{(D)}, with $\delta_FH$ and $\delta_F(H^\top)$ integral. Then there are $\eta\in K$ and an integral $V\in K[[X,Y]]$ with $H=\eta\,\mathcal L(X)\mathcal L(Y)+V$.
+\end{lemma}
+{\raggedright
+\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}LemmaTwo, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}lemmaTwo, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}LemmaTwo\_of, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}LemTwo.\allowbreak{}sl, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}LemTwo.\allowbreak{}coeff\_partial\_coboundary}
+}
+\begin{proof}
+Write $H_{i,l}=[X^iY^l]H$ and, for $i,l\ge0$, $H_{\bullet,l}(X)=\sum_iH_{i,l}X^i$ and $H_{i,\bullet}(X)=\sum_lH_{i,l}X^l$; by (D) both have constant term $0$. The coefficient of $X_2^l$ in $\delta_FH$ is $(\operatorname{cob}_FH_{\bullet,l})(X_0,X_1)$, and the coefficient of $X_2^i$ in $\delta_F(H^\top)=H(X_2,F(X_0,X_1))-H(X_2,X_0)-H(X_2,X_1)$ is $(\operatorname{cob}_FH_{i,\bullet})(X_0,X_1)$; both are integral. By \cref{res:P7.S3.R08.L4} there are $\alpha_l,\alpha'_i\in\cO$, $\eta_l,\eta'_i\in K$ and integral $V_l,V'_i$ with $H_{\bullet,l}=\alpha_lg_0+\eta_l\mathcal L+V_l$ and $H_{i,\bullet}=\alpha'_ig_0+\eta'_i\mathcal L+V'_i$. Comparing the two expressions of $H_{i,l}$,
+\begin{equation}\label{eq:P7S3b.star}
+\abs{\alpha_lg_{0,i}+\eta_l\mathcal L_i-\alpha'_ig_{0,l}-\eta'_i\mathcal L_l}\le1\qquad(i,l\ge0).
+\end{equation}
+We use repeatedly: if $\abs{\vartheta}\,p^{w}\le M$ for some $M$ and infinitely many $w$, then $\vartheta=0$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $\eta'_i=0$ for $i=p^{2e+1}$: take $l=p^{2w}$ in \eqref{eq:P7S3b.star}; then $\mathcal L_i=g_{0,l}=0$, $g_{0,i}=p^{-e-1}$, $\mathcal L_l=p^{-w}$, and $\abs{\alpha_lp^{-e-1}}\le p^{e+1}$, so $\abs{\eta'_i}p^w\le p^{e+1}$ for all $w$.
+\item $\alpha_l=0$ for all $l$: take $i=p^{2w+1}$; by (i) and $\mathcal L_i=0$, $\abs{\alpha_lp^{-w-1}-\alpha'_ig_{0,l}}\le1$, so $\abs{\alpha_l}p^{w+1}\le\max(1,\abs{g_{0,l}})$ for all $w$.
+\item $\eta_l=0$ if $l$ is not a power of $p^2$: take $i=p^{2w}$; then $g_{0,i}=\mathcal L_l=0$ and $\abs{\eta_lp^{-w}-\alpha'_ig_{0,l}}\le1$, so $\abs{\eta_l}p^w\le\max(1,\abs{g_{0,l}})$ for all $w$.
+\item $\eta_{l}=\eta_1p^{-e}$ for $l=p^{2e}$: take $i=p^{2w}$. With $l=p^{2e}$, \eqref{eq:P7S3b.star} gives $\abs{\eta_lp^{-w}-\eta'_ip^{-e}}\le1$; with $l=1$ (where $\alpha_1=0$, $g_{0,1}=0$, $\mathcal L_1=1$) it gives $\abs{\eta_1p^{-w}-\eta'_i}\le1$. Hence $(\eta_l-\eta_1p^{-e})p^{-w}=(\eta_lp^{-w}-\eta'_ip^{-e})-p^{-e}(\eta_1p^{-w}-\eta'_i)$ has absolute value $\le p^e$ for all $w$.
+\end{enumerate}
+By (iii) and (iv), $\eta_l=\eta_1\mathcal L_l$ for all $l$, and by (ii) $H_{i,l}=\eta_l\mathcal L_i+[X^i]V_l=\eta_1\mathcal L_i\mathcal L_l+[X^i]V_l$. Put $\eta=\eta_1$ and $V=H-\eta\mathcal L(X)\mathcal L(Y)$; then $[X^iY^l]V=[X^i]V_l\in\cO$.
+\end{proof}
+
+\begin{lemma}[Normalisation of the support]\label{res:P7.S3.R08.L6}\Origin{F}
+Let $\sigma$ be a Frobenius lift of $K$, let $\zeta_0\in K$ be a primitive $(p^2-1)$-th root of unity, let $F$ satisfy $F(0)=0$ and the law equation, and let $\beta\in K[[X,Y]]$ satisfy \textup{($\beta$1)}--\textup{($\beta$4)}. Put $N=p^2-1$ and
+\[
+G=N^{-1}\sum_{w=0}^{N-1}\beta(\zeta_0^wX,\zeta_0^{-pw}Y).
+\]
+Then $G$ satisfies \textup{(S)}, $G\simeq\beta$, $\delta_FG\simeq0$ and $\delta_F(G^\top)\simeq0$.
+\end{lemma}
+{\raggedright
+\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}StepZero, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}zeroCondition, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}StepZero\_of, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}LamModule, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}LamModule\_of, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}TwoVariableSwapLemmas.\allowbreak{}partial\_coboundary\_subst\_scale}
+}
+\begin{proof}
+Since $p\nmid N$, $\abs N=1$; roots of unity have absolute value $1$, so all substitutions $X_i\mapsto\zeta_0^{w}X_i$ below are integral. Put $\beta_w=\beta(\zeta_0^wX,\zeta_0^{-pw}Y)$.
+
+\emph{Averaging.} If $h\simeq0$ in finitely many variables then $N^{-1}h\simeq0$. Indeed, by Dwork's lemma $(h^\sigma)^{(p)}\equiv ph$; as $\sigma(N^{-1})=N^{-1}$ and $\abs{N^{-1}}=1$, $((N^{-1}h)^\sigma)^{(p)}-pN^{-1}h=N^{-1}\big((h^\sigma)^{(p)}-ph\big)\equiv0$, and Dwork's lemma applies again.
+
+\emph{$G\simeq\beta$.} By ($\beta$4) for $\zeta_0^w$, $\beta(\zeta_0^wX,Y)\simeq\beta(X,\zeta_0^{pw}Y)$; substituting $(X,Y)\mapsto(X,\zeta_0^{-pw}Y)$ gives $\beta_w\simeq\beta$. By additivity $\sum_w(\beta_w-\beta)\simeq0$, and $G-\beta=N^{-1}\sum_w(\beta_w-\beta)\simeq0$ by averaging.
+
+\emph{Support.} $[X^iY^l]G=[X^iY^l]\beta\cdot N^{-1}\sum_{w=0}^{N-1}(\zeta_0^{i-pl})^w$. As $\zeta_0$ is primitive, the geometric sum is $N$ if $N\mid i-pl$ and $0$ otherwise. Together with ($\beta$1) this gives (S).
+
+\emph{Coboundaries.} By \cref{res:P7.S3.R08.L1}(c), $F(\zeta_0^wX_0,\zeta_0^wX_1)=\zeta_0^wF(X_0,X_1)$, hence $\delta_F\beta_w=(\delta_F\beta)(\zeta_0^wX_0,\zeta_0^wX_1,\zeta_0^{-pw}X_2)\simeq0$ by ($\beta$2) and stability under substitution. By linearity, additivity and averaging, $\delta_FG=N^{-1}\sum_w\delta_F\beta_w\simeq0$. Likewise $G^\top=N^{-1}\sum_w\beta^\top(\zeta_0^{-pw}X,\zeta_0^wY)$, and \cref{res:P7.S3.R08.L1}(c) with the root of unity $\zeta_0^{-pw}$ gives $\delta_F\big(\beta^\top(\zeta_0^{-pw}X,\zeta_0^wY)\big)=(\delta_F\beta^\top)(\zeta_0^{-pw}X_0,\zeta_0^{-pw}X_1,\zeta_0^wX_2)\simeq0$ by ($\beta$3); so $\delta_F(G^\top)\simeq0$.
+\end{proof}
+
+\begin{lemma}[The first derivative]\label{res:P7.S3.R08.L7}\Origin{F}
+Let $K$ be complete, $\sigma$ a Frobenius lift of $K$, and $F\in\cO[[X,Y]]$ with $F(0)=0$ satisfying the law equation. Let $G\in K[[X,Y]]$ satisfy \textup{(S)}, $\delta_FG\simeq0$ and $\delta_F(G^\top)\simeq0$. Then there is $c\in\cO$ such that $\partial_XG-c\,\mathcal L'(X)g_0(Y)$ is integral.
+\end{lemma}
+{\raggedright
+\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}StepI, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}stepI, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}StepI\_of, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}FirstDeriv, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}FirstDeriv\_of, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}CobLin, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}CobLin\_of, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}GramFrameCompositionLinFacts.\allowbreak{}integral\_lin}
+}
+\begin{proof}
+\emph{(i) A principle.} Let $D$ be a power series in finitely many variables with $D\simeq0$, and let $\varphi=(\varphi_i)$ be integral series with $\varphi_i(0)=0$ and $D(\varphi)=0$. Then $(\partial_{X_i}D)(\varphi)$ is integral for every $i$. Indeed $\partial_{X_i}\exp(D)=\exp(D)\,\partial_{X_i}D$ and $\exp(D)(\varphi)=\exp(D(\varphi))=1$, so $(\partial_{X_i}D)(\varphi)=(\partial_{X_i}\exp D)(\varphi)$; the derivative of the integral series $\exp D$ is integral, because $[X^e]\partial_{X_i}h=(e_i+1)[X^{e+1_i}]h$, and composites of integral series are integral.
+
+Let $\ell(Y)=\sum_{l\ge0}[XY^l]G\cdot Y^l$; by (D), $\ell(0)=0$ and $(\partial_XG)(0,Y)=\ell(Y)$.
+
+\emph{(ii) $\partial_XG-\mathcal L'(X)\ell(Y)$ is integral.} Apply (i) to $D=\delta_FG$ and $\varphi=(X,0,Y)$ (for $(X_0,X_1,X_2)$). By \cref{res:P7.S3.R08.L1}(e) and (D), $D(\varphi)=G(X,Y)-G(X,Y)-G(0,Y)=0$. Moreover $\partial_{X_1}D=(\partial_XG)(F(X_0,X_1),X_2)\,(\partial_YF)(X_0,X_1)-(\partial_XG)(X_1,X_2)$, whose value at $\varphi$ is $(\partial_XG)(X,Y)\,\phi(X)-\ell(Y)$ with $\phi(X)=(\partial_YF)(X,0)$. Differentiating the law equation in $Y$ gives $\mathcal L'(F)\,\partial_YF=\mathcal L'(Y)$, and at $Y=0$, by \cref{res:P7.S3.R08.L1}(e), $\mathcal L'(X)\phi(X)=\mathcal L'(0)=1$. Hence $\partial_XG-\mathcal L'(X)\ell(Y)=\mathcal L'(X)\big((\partial_XG)\phi(X)-\ell(Y)\big)$ is integral, $\mathcal L'$ being integral.
+
+\emph{(iii) $\operatorname{cob}_F\ell$ is integral.} Apply (i) to $D=\delta_F(G^\top)=G(X_2,F(X_0,X_1))-G(X_2,X_0)-G(X_2,X_1)$ and $\varphi=(X,Y,0)$. By (D), $D(\varphi)=0$, and $(\partial_{X_2}D)(\varphi)=\ell(F(X,Y))-\ell(X)-\ell(Y)=\operatorname{cob}_F\ell$.
+
+\emph{(iv) Choice of $c$.} By (iii) and \cref{res:P7.S3.R08.L4}, $\ell=\alpha g_0+\eta\mathcal L+V$ with $\alpha\in\cO$ and $V$ integral. Put $c=\alpha$; we show $[Y^l](\ell-cg_0)\in\cO$ for every $l$. If $l\equiv p\pmod{p^2-1}$, then $\mathcal L_l=0$ (as $p^{2i}\equiv1\not\equiv p$), so $[Y^l](\ell-cg_0)=[Y^l]V$. Otherwise $[XY^l]G=0$ by (S), since $1\equiv pl$ would give $p\equiv p^2l\equiv l$, and $g_{0,l}=0$ (as $p^{2i+1}\equiv p$). Hence $\partial_XG-c\mathcal L'(X)g_0(Y)=\big(\partial_XG-\mathcal L'(X)\ell(Y)\big)+\mathcal L'(X)(\ell-cg_0)(Y)$ is integral.
+\end{proof}
+
+\begin{lemma}[The Frobenius defect of a cocycle]\label{res:P7.S3.R08.L8}\Origin{F}
+Let $\sigma$ be a Frobenius lift of $K$ and $F\in\cO[[X,Y]]$ with $F(0)=0$ satisfying the law equation. Let $G\in K[[X,Y]]$ with $\delta_FG\simeq0$, and let $c\in\cO$ be such that $\partial_XG-c\,\mathcal L'(X)g_0(Y)$ is integral. Then
+\[
+\delta_F(\Delta_\sigma G)-\sigma(c)\,(\operatorname{cob}_Fg_0)(X_0,X_1)\,\mathcal L(X_2)
+\]
+is integral.
+\end{lemma}
+{\raggedright
+\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}StepII, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}stepII, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}StepII\_of}
+}
+\begin{proof}
+Put $P=F(X_0,X_1)$ and $P^{(p)}=F(X_0^p,X_1^p)$, series in $X_0,X_1,X_2$. By \cref{res:P7.S3.R08.L1}(b), $(\delta_FG)^\sigma=G^\sigma(P,X_2)-G^\sigma(X_0,X_2)-G^\sigma(X_1,X_2)$, hence
+\[
+\big((\delta_FG)^\sigma\big)^{(p)}=G^\sigma(P^{(p)},X_2^p)-G^\sigma(X_0^p,X_2^p)-G^\sigma(X_1^p,X_2^p),
+\]
+while $\delta_F\big((G^\sigma)^{(p)}\big)=G^\sigma(P^p,X_2^p)-G^\sigma(X_0^p,X_2^p)-G^\sigma(X_1^p,X_2^p)$. Therefore
+\begin{equation}\label{eq:P7S3b.II}
+p\,\delta_F(\Delta_\sigma G)=B_1-\big(G^\sigma(P^{(p)},X_2^p)-G^\sigma(P^p,X_2^p)\big),
+\end{equation}
+where $B_1=\big((\delta_FG)^\sigma\big)^{(p)}-p\,\delta_FG$.
+By Dwork's lemma and $\delta_FG\simeq0$, $B_1\equiv0$. Let $\Phi(X,Y)=G^\sigma-\sigma(c)\mathcal L(X)g_0(Y)$. Then $\partial_X\Phi=\big(\partial_XG-c\mathcal L'(X)g_0(Y)\big)^\sigma$ is integral, as $\sigma(\cO)\subseteq\cO$. As in the proof of \cref{res:P7.S3.R08.L3}, $P^{(p)}=P^p+pZ$ with $Z$ integral and $Z(0)=0$. \Cref{res:P7.S3.R08.L2} (variable $X$ of $\Phi$; $\varphi=(P^p,X_2^p)$) gives $B_2:=\Phi(P^{(p)},X_2^p)-\Phi(P^p,X_2^p)\equiv0$. Now
+\[
+G^\sigma(P^{(p)},X_2^p)-G^\sigma(P^p,X_2^p)=B_2+\sigma(c)\big(\mathcal L(P^{(p)})-\mathcal L(P^p)\big)g_0(X_2^p).
+\]
+By the law equation and \eqref{eq:P7S3b.g0}, $\mathcal L(P^{(p)})=\mathcal L(X_0^p)+\mathcal L(X_1^p)=p\,g_0(X_0)+p\,g_0(X_1)$ and $\mathcal L(P^p)=p\,g_0(P)$, so $\mathcal L(P^{(p)})-\mathcal L(P^p)=-p\,(\operatorname{cob}_Fg_0)(X_0,X_1)$; and $g_0(X_2^p)=\mathcal L(X_2)-X_2$. Inserting this in \eqref{eq:P7S3b.II},
+\begin{multline*}
+\delta_F(\Delta_\sigma G)-\sigma(c)(\operatorname{cob}_Fg_0)(X_0,X_1)\mathcal L(X_2)\\
+=p^{-1}(B_1-B_2)-\sigma(c)(\operatorname{cob}_Fg_0)(X_0,X_1)\,X_2 .
+\end{multline*}
+The first term is integral since $B_1,B_2\equiv0$, and the second since $\abs{\sigma(c)}\le1$ and $\operatorname{cob}_Fg_0$ is integral (\cref{res:P7.S3.R08.L3}).
+\end{proof}
+
+\begin{lemma}[The Frobenius defect is $\mathcal L(X)\mathcal L(Y)$ plus integral]\label{res:P7.S3.R08.L9}\Origin{F}
+Let $K$ be complete, $\sigma$ a Frobenius lift of $K$, and $F\in\cO[[X,Y]]$ with $F(0)=0$ satisfying the law equation. Let $G$ satisfy \textup{(S)} and let $\gamma,\gamma'\in K$ be such that
+\begin{gather*}
+\delta_F(\Delta_\sigma G)-\gamma\,(\operatorname{cob}_Fg_0)(X_0,X_1)\mathcal L(X_2)\qquad\text{and}\\
+\delta_F(\Delta_\sigma G^\top)-\gamma'\,(\operatorname{cob}_Fg_0)(X_0,X_1)\mathcal L(X_2)
+\end{gather*}
+are integral (here $\Delta_\sigma G^\top=\Delta_\sigma(G^\top)$). Then $\mathsf H_{\gamma,\gamma'}G$ is integral.
+\end{lemma}
+{\raggedright
+\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}StepH, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}stepH, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}StepH\_of, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}SwapRules, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}swap\_rules, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}CoboundarySeries.\allowbreak{}suppOK\_Hser, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}CoboundarySeries.\allowbreak{}partial\_coboundary\_h\_series, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}CoboundarySeries.\allowbreak{}coeff\_lg\_lg\_eq\_zero}
+}
+\begin{proof}
+Let $H=\mathsf H_{\gamma,\gamma'}G=p^{-1}(G^\sigma)^{(p)}-G-\gamma\,g_0(X)\mathcal L(Y)-\gamma'\,\mathcal L(X)g_0(Y)$. \emph{$H$ satisfies} (S): the monomials of $G$ satisfy (S) by hypothesis; the monomials of $(G^\sigma)^{(p)}$ are $X^{pi}Y^{pl}$ with $X^iY^l$ in $G$, and $i\equiv pl$ implies $pi\equiv p\cdot pl$; the monomials of $g_0(X)\mathcal L(Y)$ are $X^{p^{2i+1}}Y^{p^{2l}}$, with $p^{2i+1}\equiv p\equiv p\cdot p^{2l}$; those of $\mathcal L(X)g_0(Y)$ are $X^{p^{2i}}Y^{p^{2l+1}}$, with $p^{2i}\equiv1\equiv p\cdot p^{2l+1}$; all exponents are $\ge1$. \emph{Coboundaries}: since $\delta_F(h_1(X)h_2(Y))=(\operatorname{cob}_Fh_1)(X_0,X_1)h_2(X_2)$ and $\operatorname{cob}_F\mathcal L=0$,
+\[
+\delta_FH=\delta_F(\Delta_\sigma G)-\gamma(\operatorname{cob}_Fg_0)(X_0,X_1)\mathcal L(X_2),
+\]
+which is integral. As $H^\top=\mathsf H_{\gamma',\gamma}(G^\top)$, the same computation gives $\delta_F(H^\top)=\delta_F(\Delta_\sigma G^\top)-\gamma'(\operatorname{cob}_Fg_0)(X_0,X_1)\mathcal L(X_2)$, integral. By \cref{res:P7.S3.R08.L5}, $H=\eta\mathcal L(X)\mathcal L(Y)+V$ with $V$ integral. If $X^iY^l$ has a non-zero coefficient in $H$, then $i\equiv pl$; but $[X^iY^l]\mathcal L(X)\mathcal L(Y)\ne0$ forces $i=p^{2w}$, $l=p^{2w'}$, hence $i\equiv1$ and $pl\equiv p$, which is impossible. So every coefficient of $H$ is $0$ or a coefficient of $V$.
+\end{proof}
+
+\begin{lemma}[The relation $c+\sigma(c')=0$]\label{res:P7.S3.R08.L10}\Origin{F}
+Let $\sigma$ be a ring endomorphism of $K$, $G\in K[[X,Y]]$ and $c,c'\in\cO$. If $\partial_XG-c\,\mathcal L'(X)g_0(Y)$ and $\mathsf H_{\sigma(c),\sigma(c')}G$ are integral, then $c+\sigma(c')=0$.
+\end{lemma}
+{\raggedright
+\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}StepIII, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}stepIII, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}c\_add\_sigma\_c\_eq\_zero}
+}
+\begin{proof}
+Fix $i\ge0$ and let $M=p^{2i+1}$. The coefficient of $Y^M$ in $\partial_XG-c\mathcal L'(X)g_0(Y)$ is $[XY^M]G-c\,p^{-i-1}$, since $\mathcal L'(0)=1$. In $\mathsf H_{\sigma(c),\sigma(c')}G$, the monomial $XY^M$ does not occur in $(G^\sigma)^{(p)}$ ($p\nmid1$), nor in $g_0(X)\mathcal L(Y)$ ($g_{0,1}=0$), and has coefficient $\mathcal L_1g_{0,M}=p^{-i-1}$ in $\mathcal L(X)g_0(Y)$; so its coefficient is $-[XY^M]G-\sigma(c')p^{-i-1}$. Adding, $\abs{(c+\sigma(c'))p^{-i-1}}\le1$ for every $i$, hence $c+\sigma(c')=0$.
+\end{proof}
+
+\begin{lemma}[Closing by Dwork's lemma]\label{res:P7.S3.R08.L11}\Origin{F}
+Let $\sigma$ be a Frobenius lift of $K$, let $G\in K[[X,Y]]$ satisfy \textup{(D)}, and let $c\in K$ with $\sigma(\sigma(c))=c$ and $\mathsf H_{\sigma(c),-c}G$ integral. Then $G\simeq G_{c,\sigma(c)}$.
+\end{lemma}
+{\raggedright
+\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}StepIV, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}stepIV, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}StepIV\_of, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}CoboundarySeries.\allowbreak{}map\_Gser}
+}
+\begin{proof}
+Let $D=G-G_{c,\sigma(c)}$; $D(0)=0$ by (D). Since $G_{c,\sigma(c)}^\sigma=G_{\sigma(c),c}$, \eqref{eq:P7S3b.frobG} (with $c'=\sigma(c)$) gives
+\begin{align*}
+(D^\sigma)^{(p)}-pD&=\big((G^\sigma)^{(p)}-pG\big)-\big(G_{\sigma(c),c}^{(p)}-pG_{c,\sigma(c)}\big)\\
+&=p\big(\Delta_\sigma G-\sigma(c)g_0(X)\mathcal L(Y)+c\,\mathcal L(X)g_0(Y)\big)=p\,\mathsf H_{\sigma(c),-c}G\equiv0 .
+\end{align*}
+By Dwork's lemma, $\exp(D)$ is integral, that is $G\simeq G_{c,\sigma(c)}$.
+\end{proof}
+
+\begin{theorem}[Cocycles for the Lubin--Tate law are Gaussian]\label{res:P7.S3.R08}\Origin{F}
+Let $K$ be a complete field of characteristic $0$ with a non-archimedean absolute value, $p>2$ a prime with $\abs p=p^{-1}$ and $\abs\alpha\in p^{\Z}$ for every non-zero $\alpha\in K$, and $\sigma$ a Frobenius lift of $K$. Assume that $K$ contains a primitive $(p^2-1)$-th root of unity. Let $F\in\cO[[X,Y]]$ satisfy $F(0)=0$ and $\mathcal L(F(X,Y))=\mathcal L(X)+\mathcal L(Y)$, and let $\beta\in K[[X,Y]]$ satisfy:
+\begin{enumerate}[label=(\textup{$\beta$\arabic*}),leftmargin=*]
+\item every monomial $X^iY^l$ with non-zero coefficient in $\beta$ has $i\ge1$ and $l\ge1$;
+\item $\beta(F(X_0,X_1),X_2)-\beta(X_0,X_2)-\beta(X_1,X_2)\simeq0$;
+\item $\beta(X_2,F(X_0,X_1))-\beta(X_2,X_0)-\beta(X_2,X_1)\simeq0$;
+\item $\beta(\zeta X,Y)\simeq\beta(X,\zeta^pY)$ for every $\zeta\in K$ with $\zeta^{p^2-1}=1$.
+\end{enumerate}
+Then there is $c\in\cO$ with $\sigma(\sigma(c))=c$ and $\beta\simeq G_{c,\sigma(c)}$.
+\end{theorem}
+{\raggedright
+\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}betaIsG, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}BetaIsG, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}BetaIsG\_of, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}Top.\allowbreak{}FrP.\allowbreak{}UnrOK, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}UnrOK, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}IsLawOfLog, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}BetaHyp, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}LawExists, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}LawSymm, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}DivDeriv, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}DeIntegral, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}DerivA}
+}
+\begin{proof}
+By \cref{res:P7.S3.R08.L6} there is $G$ satisfying (S) with $G\simeq\beta$, $\delta_FG\simeq0$ and $\delta_F(G^\top)\simeq0$. Since $(G^\top)^\top=G$ and (S) passes to $G^\top$, \cref{res:P7.S3.R08.L7} applies to $G$ and to $G^\top$: there are $c,c'\in\cO$ such that $\partial_XG-c\mathcal L'(X)g_0(Y)$ and $\partial_XG^\top-c'\mathcal L'(X)g_0(Y)$ are integral. By \cref{res:P7.S3.R08.L8} (for $(G,c)$ and $(G^\top,c')$), the hypotheses of \cref{res:P7.S3.R08.L9} hold with $(\gamma,\gamma')=(\sigma(c),\sigma(c'))$, so $\mathsf H_{\sigma(c),\sigma(c')}G$ is integral, and so is $(\mathsf H_{\sigma(c),\sigma(c')}G)^\top=\mathsf H_{\sigma(c'),\sigma(c)}G^\top$. \Cref{res:P7.S3.R08.L10}, applied to $(G,c,c')$ and to $(G^\top,c',c)$, gives $c+\sigma(c')=0$ and $c'+\sigma(c)=0$. Hence $\sigma(c')=-c$ and $\sigma(c')=-\sigma(\sigma(c))$, so $\sigma(\sigma(c))=c$, and $\mathsf H_{\sigma(c),-c}G=\mathsf H_{\sigma(c),\sigma(c')}G$ is integral. By \cref{res:P7.S3.R08.L11}, $G\simeq G_{c,\sigma(c)}$, and by transitivity $\beta\simeq G_{c,\sigma(c)}$.
+\end{proof}
+
+\begin{remark}[Uniqueness of $c$; unused hypotheses]\label{rem:P7S3b.unique}
+(1) The element $c$ is unique: if $\sigma(\sigma(c_i))=c_i$ ($i=1,2$) and $G_{c_1,\sigma(c_1)}\simeq G_{c_2,\sigma(c_2)}$, then $c_1=c_2$. Indeed, with $c=c_1-c_2$ we have $G_{c,\sigma(c)}\simeq0$ and $G_{c,\sigma(c)}^\sigma=G_{\sigma(c),c}$, so Dwork's lemma and \eqref{eq:P7S3b.frobG} give $p\big(\sigma(c)g_0(X)\mathcal L(Y)-c\,\mathcal L(X)g_0(Y)\big)\equiv0$; the coefficient of $XY^{p^{2i+1}}$ in the bracket is $-c\,\mathcal L_1g_{0,p^{2i+1}}=-c\,p^{-i-1}$ (as $g_{0,1}=0$), so $\abs{c\,p^{-i-1}}\le1$ for all $i$ and $c=0$. (2) In the proof above, the hypothesis $\abs{K^\times}\subseteq p^{\Z}$ is not used, and $p>2$ is used only through $p\ge2$; completeness enters only through \cref{res:P7.S3.R08.L4}. (3) By \cref{res:P7.S3.R08.L1}(a) and \cref{rem:P7S3b.lawexists}, $F$ exists and is unique; it is the Lubin--Tate law with logarithm $\mathcal L$.
+\end{remark}
+{\raggedright
+\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}GcUnique, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}GcUnique\_of, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}g\_c\_unique, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}gcUnique}
+}
+
+\begin{remark}[The derivative of the prototype]\label{rem:P7S3b.derivA}
+The series $\partial_XA-\mathcal L'(X)g_0(Y)$ and $\partial_XA'$ are integral; hence, for $c,c'\in\cO$, $\partial_XG_{c,c'}-c\,\mathcal L'(X)g_0(Y)=c\,(\partial_XA-\mathcal L'(X)g_0(Y))-c'\,\partial_XA'$ is integral, so $G_{c,c'}$ satisfies the conclusion of \cref{res:P7.S3.R08.L7} with the same $c$. Indeed, distinct pairs $(i,l)$ give distinct monomials below, and
+\begin{gather*}
+\partial_XA=\sum_{0\le i\le l}p^{i-l-1}X^{p^{2i}-1}Y^{p^{2l+1}},\qquad \mathcal L'(X)g_0(Y)=\sum_{i,l\ge0}p^{i-l-1}X^{p^{2i}-1}Y^{p^{2l+1}},\\
+\partial_XA-\mathcal L'(X)g_0(Y)=-\sum_{i>l\ge0}p^{i-l-1}X^{p^{2i}-1}Y^{p^{2l+1}},\\
+\partial_XA'=\sum_{0\le i\le l}p^{l-i}X^{p^{2l+1}-1}Y^{p^{2i}},
+\end{gather*}
+and all exponents $i-l-1$ in the third sum and $l-i$ in the fourth are $\ge0$. This remark is not used in the proof of \cref{res:P7.S3.R08}.
+\end{remark}
+{\raggedright
+\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}DerivA, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}derivative\_a, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}derivA}
+}
+
+\paragraph{Notation for \cref{res:P7.S3.R10}.}
+Fix integers $\mathsf N\ge1$ and $N_0,N_1\ge0$. \emph{Letters} are elements $s\in\Z/2\mathsf N\Z$; the parity of $s$ is that of its representative in $\{0,\dots,2\mathsf N-1\}$, which is well defined, and $s+1$ has the parity opposite to that of $s$ because $2\mathsf N$ is even. Put $\Theta=\{0,\dots,N_0-1\}\times\{0,\dots,N_1-1\}$ and $\mathcal E=\{0,\dots,\mathsf N-1\}\times\Theta$. We use variables $z_{s,\theta}$ ($s\in\Z/2\mathsf N\Z$, $\theta\in\Theta$) and $X_e,Y_e$ ($e\in\mathcal E$). Let $\omega,\omega^*\colon\{0,\dots,\mathsf N-1\}\times\Z/2\mathsf N\Z\to K$, $(v,s)\mapsto\omega_v(s),\omega^*_v(s)$, satisfy:
+\begin{enumerate}[label=(\textup{$\Omega$\arabic*}),leftmargin=*]
+\item $\abs{\omega_v(s)}\le1$ and $\abs{\omega^*_v(s)}\le1$;
+\item $\abs{\omega_v(s+1)-\omega_v(s)^p}\le p^{-1}$ and $\abs{\omega^*_v(s+1)-\omega^*_v(s)^p}\le p^{-1}$;
+\item $\sum_{v=0}^{\mathsf N-1}\omega^*_v(s)\,\omega_v(s')=1$ if $s=s'$ and $=0$ otherwise, for all letters $s,s'$ of the same parity.
+\end{enumerate}
+For $e=(v,\theta)\in\mathcal E$ put
+\[
+L^X_e=\sum_{s\ \mathrm{even}}\omega^*_v(s)\,z_{s,\theta},\qquad L^Y_e=\sum_{s\ \mathrm{odd}}\omega_v(s)\,z_{s,\theta},\qquad
+\mathfrak s_{s,\theta}=\sum_{l\ge0}(-1)^l\,z_{s-2l,\theta}^{\,p^{2l}};
+\]
+the series $\mathfrak s_{s,\theta}$ is well defined and integral, with $\mathfrak s_{s,\theta}(0)=0$, since its monomials have the distinct degrees $p^{2l}$. For $c,c'\in K$ let $c_s=c$ for $s$ odd and $c_s=-c'$ for $s$ even, and put
+\[
+hh_S=\sum_{s\in\Z/2\mathsf N\Z}c_s\sum_{\theta\in\Theta}\mathfrak s_{s,\theta}^{\,p}\,\mathfrak s_{s+1,\theta},\qquad hh_1=\sum_{e\in\mathcal E}\big(c\,X_eY_e^p-c'\,X_e^pY_e\big);
+\]
+both depend on $(c,c')$, which is always specified. For $\varpi\in K$ and $\mu\in K[[X]]$ with $\mu(0)=0$, $\mathrm{sub}_{\varpi,\mu}$ denotes the substitution $X_e\mapsto\varpi\,\mu(L^X_e)$, $Y_e\mapsto\varpi\,\mu(L^Y_e)$ ($e\in\mathcal E$), and $\mathrm{sub}_\mu=\mathrm{sub}_{1,\mu}$. If $\varpi^{p^2-1}=p$, then $\lambda$ is the series of \cref{res:P7.S3.R01}, defined by $\varpi\lambda(X)=\mathcal L(\varpi X)$. Finally, as in \cref{res:P7.S3.R04}, for $hh$ with $hh(0)=0$ a series $\Psi$ lies in $\Gcls{p}{hh}$ if there are integral series $V_i$ ($i\ge0$) with $[Z^\gamma]\Psi=\sum_{i=0}^{\abs\gamma}p^{-i}[Z^\gamma](hh^iV_i)$ for every multi-index $\gamma$. By \cref{res:P7.S3.R04}, if $\Psi\in\Gcls{p}{hh}$ then $\Psi U\in\Gcls{p}{hh}$ for integral $U$, $\Psi\in\Gcls{p}{hh+pH}$ for integral $H$ with $H(0)=0$, and $\Psi(\varphi)\in\Gcls{p}{hh(\varphi)}$ for integral $\varphi_i$ with $\varphi_i(0)=0$ (finitely many variables).
+
+\begin{lemma}[The substituted $hh_1$ is $hh_S$ modulo $p$]\label{res:P7.S3.R10.L1}\Origin{F}
+Assume \textup{($\Omega$1)}--\textup{($\Omega$3)}, let $c,c'\in\cO$, and let $\mu\in K[[X]]$ satisfy $\mu(0)=0$ and $\mu\equiv\sum_{l\ge0}(-1)^lX^{p^{2l}}\pmod p$. Then the series $\mu(L^X_e)$, $\mu(L^Y_e)$ ($e\in\mathcal E$) are integral with constant term $0$, and
+\[
+hh_1(\mathrm{sub}_\mu)=hh_S+p\,H_S
+\]
+with $H_S$ integral and $H_S(0)=0$ (both $hh_1$ and $hh_S$ formed with $(c,c')$).
+\end{lemma}
+{\raggedright
+\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}TwoSums, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}two\_sums, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}twoSums, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}TwoS.\allowbreak{}cg\_two\_sums, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}TwoS.\allowbreak{}hhS\_eq, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}TwoS.\allowbreak{}sum\_dual, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}TwoS.\allowbreak{}cg\_mu\_lin, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}TwoS.\allowbreak{}cg\_mu\_lin\_pow, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}TwoS.\allowbreak{}cg\_altF\_lin, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}TwoS.\allowbreak{}cg\_lin\_pow, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}TwoS.\allowbreak{}integral\_sSub, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}OmOK, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}hhS, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}uS, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}zLin, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}sPos, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}sSub}
+}
+\begin{proof}
+Fix $\theta\in\Theta$. For $\varkappa\colon\Z/2\mathsf N\Z\to\cO$ put $\Lambda_\varkappa=\sum_s\varkappa(s)z_{s,\theta}$ and $P_\varkappa=\sum_s\varkappa(s)\mathfrak s_{s,\theta}$.
+
+\emph{Step 1.} If $\abs{\varkappa(s+2)-\varkappa(s)^{p^2}}\le p^{-1}$ for all $s$, then $\mu(\Lambda_\varkappa)\equiv P_\varkappa$. First, $\Lambda_\varkappa^{p^{2l}}\equiv\sum_s\varkappa(s+2l)z_{s,\theta}^{p^{2l}}$ for $l\ge0$, by induction on $l$: raising the congruence for $l$ to the power $p^2$ and applying the rule for $p$-th powers of sums twice gives $\Lambda_\varkappa^{p^{2l+2}}\equiv\sum_s\varkappa(s+2l)^{p^2}z_{s,\theta}^{p^{2l+2}}\equiv\sum_s\varkappa(s+2l+2)z_{s,\theta}^{p^{2l+2}}$. Next, $\Lambda_\varkappa$ is integral with $\Lambda_\varkappa(0)=0$, so $\mu(\Lambda_\varkappa)\equiv\sum_l(-1)^l\Lambda_\varkappa^{p^{2l}}$: for a multi-index $\gamma$ of degree $D$, the coefficient $[z^\gamma]$ of the difference is $\sum_{w\le D}[X^w]\big(\mu-\sum_l(-1)^lX^{p^{2l}}\big)\cdot[z^\gamma]\Lambda_\varkappa^w$, a finite sum of terms of absolute value $\le p^{-1}$. Finally, in each degree only finitely many $l$ contribute, so
+\[
+\sum_l(-1)^l\Lambda_\varkappa^{p^{2l}}\equiv\sum_l(-1)^l\sum_s\varkappa(s+2l)z_{s,\theta}^{p^{2l}}=\sum_s\varkappa(s)\sum_l(-1)^lz_{s-2l,\theta}^{p^{2l}}=P_\varkappa,
+\]
+where we replaced $s$ by $s-2l$ for each $l$.
+
+\emph{Step 2.} Let $\upsilon\colon\Z/2\mathsf N\Z\to\cO$ with $\abs{\upsilon(s+1)-\upsilon(s)^p}\le p^{-1}$ for all $s$, and let $\rho\in\{0,1\}$. Let $\varkappa_\rho(s)=\upsilon(s)$ and $\varkappa'_\rho(s)=\upsilon(s+1)$ if $s$ has parity $\rho$, and $\varkappa_\rho(s)=\varkappa'_\rho(s)=0$ otherwise. Since $s+2$ has the parity of $s$ and $\upsilon(s+2)\equiv\upsilon(s+1)^p\equiv\upsilon(s)^{p^2}$ (rule for powers of congruent elements of $\cO$), $\varkappa_\rho$ satisfies the hypothesis of Step 1; also $\varkappa_\rho(s)^p\equiv\varkappa'_\rho(s)$. Hence $\mu(\Lambda_{\varkappa_\rho})\equiv P_{\varkappa_\rho}$, so $\mu(\Lambda_{\varkappa_\rho})$ is integral, and
+\[
+\mu(\Lambda_{\varkappa_\rho})^p\equiv P_{\varkappa_\rho}^p\equiv\sum_s\varkappa_\rho(s)^p\mathfrak s_{s,\theta}^p\equiv\sum_s\varkappa'_\rho(s)\,\mathfrak s_{s,\theta}^p .
+\]
+
+\emph{Step 3.} For $e=(v,\theta)$, $L^X_e=\Lambda_{\varkappa_0}$ for $\upsilon=\omega^*_v$, and $L^Y_e=\Lambda_{\varkappa_1}$ for $\upsilon=\omega_v$; by ($\Omega$1), ($\Omega$2), Step 2 applies. So $\mu(L^X_e)$ and $\mu(L^Y_e)$ are integral, their constant terms vanish, and
+\begin{gather*}
+\mu(L^X_e)\equiv\sum_{s\ \mathrm{even}}\omega^*_v(s)\mathfrak s_{s,\theta},\qquad\mu(L^X_e)^p\equiv\sum_{s\ \mathrm{even}}\omega^*_v(s+1)\mathfrak s_{s,\theta}^p,\\
+\mu(L^Y_e)\equiv\sum_{s\ \mathrm{odd}}\omega_v(s)\mathfrak s_{s,\theta},\qquad\mu(L^Y_e)^p\equiv\sum_{s\ \mathrm{odd}}\omega_v(s+1)\mathfrak s_{s,\theta}^p .
+\end{gather*}
+All four right-hand sides are integral. Since $\abs c,\abs{c'}\le1$, the product rule gives
+\[
+hh_1(\mathrm{sub}_\mu)=\sum_{e}\big(c\,\mu(L^X_e)\mu(L^Y_e)^p-c'\mu(L^X_e)^p\mu(L^Y_e)\big)\equiv\sum_{\theta}\big(c\,T_\theta-c'\,T'_\theta\big),
+\]
+where
+\begin{gather*}
+T_\theta=\sum_{s\ \mathrm{even}}\ \sum_{s'\ \mathrm{odd}}\Big(\sum_v\omega^*_v(s)\omega_v(s'+1)\Big)\mathfrak s_{s,\theta}\mathfrak s_{s',\theta}^p,\\
+T'_\theta=\sum_{s'\ \mathrm{even}}\ \sum_{s\ \mathrm{odd}}\Big(\sum_v\omega^*_v(s'+1)\omega_v(s)\Big)\mathfrak s_{s',\theta}^p\mathfrak s_{s,\theta}.
+\end{gather*}
+In $T_\theta$ the letters $s$ and $s'+1$ are both even, and in $T'_\theta$ the letters $s'+1$ and $s$ are both odd; by ($\Omega$3) the inner sums are $1$ if $s=s'+1$ and $0$ otherwise. Hence $T_\theta=\sum_{s'\ \mathrm{odd}}\mathfrak s_{s',\theta}^p\mathfrak s_{s'+1,\theta}$ and $T'_\theta=\sum_{s'\ \mathrm{even}}\mathfrak s_{s',\theta}^p\mathfrak s_{s'+1,\theta}$, and $\sum_\theta(cT_\theta-c'T'_\theta)=hh_S$. Put $H_S=p^{-1}\big(hh_1(\mathrm{sub}_\mu)-hh_S\big)$; it is integral, and $H_S(0)=0$ because $hh_1$, the series $\mu(L^X_e),\mu(L^Y_e)$ and the $\mathfrak s_{s,\theta}$ have constant term $0$.
+\end{proof}
+
+\begin{lemma}[The substitution theorem for the prototype]\label{res:P7.S3.R10.L2}\Origin{F}
+Let $\varpi\in K$ with $\varpi^{p^2-1}=p$, assume \textup{($\Omega$1)}--\textup{($\Omega$3)}, let $c,c'\in\cO$, let $\mu\in K[[X]]$ satisfy $\mu(0)=0$ and $\lambda(\mu(X))=X$, and let $U\in K[[X_{\mathcal E},Y_{\mathcal E}]]$ be integral. Then
+\[
+\Big(\exp\Big(-\sum_{e\in\mathcal E}G_{c,c'}(X_e,Y_e)\Big)\,U\Big)(\mathrm{sub}_{\varpi,\mu})\in\Gcls{p}{hh_S},
+\]
+with $hh_S$ formed with $(c,c')$.
+\end{lemma}
+{\raggedright
+\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}ThmSCore, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}thmSCore, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}ThmSCore\_of, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}TwoS.\allowbreak{}subst\_exp\_Gtot, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Gtot, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}hh1}
+}
+\begin{proof}
+By \cref{res:P7.S3.R01} there is $\mu_0$ with $\mu_0(0)=0$ and $\lambda(\mu_0(X))=X$ which is integral with $\mu_0\equiv\sum_l(-1)^lX^{p^{2l}}\pmod p$, and such a series is unique; hence $\mu=\mu_0$. Also $\abs\varpi^{p^2-1}=\abs p<1$, so $\abs\varpi\le1$. The substitution $\mathrm{sub}_{\varpi,\mu}$ is the composite of $X_e\mapsto\varpi X_e$, $Y_e\mapsto\varpi Y_e$ followed by $\mathrm{sub}_\mu$. Since $G_{c,c'}(0)=0$ and substitution commutes with $\exp$,
+\begin{multline*}
+\Big(\exp\Big(-\sum_eG_{c,c'}(X_e,Y_e)\Big)U\Big)(\varpi X_{\mathcal E},\varpi Y_{\mathcal E})\\
+=\exp\Big(-\sum_eG_{c,c'}(\varpi X_e,\varpi Y_e)\Big)\cdot U(\varpi X_{\mathcal E},\varpi Y_{\mathcal E}).
+\end{multline*}
+By \cref{res:P7.S3.R05}(e) (here $\abs c,\abs{c'}\le1$), $\exp(-\sum_eG_{c,c'}(\varpi X_e,\varpi Y_e))\in\Gcls{p}{hh_1}$, and $U(\varpi X_{\mathcal E},\varpi Y_{\mathcal E})$ is integral; by \cref{res:P7.S3.R04} the product lies in $\Gcls{p}{hh_1}$. By \cref{res:P7.S3.R10.L1}, the series $\mu(L^X_e)$, $\mu(L^Y_e)$ are integral without constant term, so by \cref{res:P7.S3.R04} the composite with $\mathrm{sub}_\mu$ lies in $\Gcls{p}{hh_1(\mathrm{sub}_\mu)}$. Again by \cref{res:P7.S3.R10.L1}, $hh_1(\mathrm{sub}_\mu)+p(-H_S)=hh_S$ with $-H_S$ integral and $H_S(0)=0$, and \cref{res:P7.S3.R04} gives the class $\Gcls{p}{hh_S}$.
+\end{proof}
+
+\begin{lemma}[From the prototype to $\Phi$]\label{res:P7.S3.R10.L3}\Origin{F}
+In the situation of \cref{res:P7.S3.R10.L2}, let $U_0\in K[[X_{\mathcal E},Y_{\mathcal E}]]$ be integral, let $\beta\in K[[X,Y]]$ with $\beta\simeq G_{c,c'}$, and let $\Phi\in K[[X_{\mathcal E},Y_{\mathcal E}]]$ with $\Phi(0)=0$ and
+\[
+\Phi\simeq\sum_{e\in\mathcal E}\beta(X_e,Y_e).
+\]
+Then $\big(\exp(-\Phi)U_0\big)(\mathrm{sub}_{\varpi,\mu})\in\Gcls{p}{hh_S}$.
+\end{lemma}
+{\raggedright
+\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}CyclicPowerClassOfExpEquiv, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}theorem\_s\_from\_k\_one, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}theorem\_s\_from\_k\_one\_of}
+}
+\begin{proof}
+Let $\Gamma=\sum_eG_{c,c'}(X_e,Y_e)$. Substituting $(X,Y)\mapsto(X_e,Y_e)$ in $\beta\simeq G_{c,c'}$ and adding over $e$ gives $\sum_e\beta(X_e,Y_e)\simeq\Gamma$, hence $\Gamma\simeq\Phi$; so $\exp(\Gamma-\Phi)$ is integral. As $\Phi(0)=\Gamma(0)=0$, $\exp(-\Phi)=\exp(-\Gamma)\exp(\Gamma-\Phi)$, and \cref{res:P7.S3.R10.L2} with the integral series $U=\exp(\Gamma-\Phi)U_0$ concludes.
+\end{proof}
+
+\begin{theorem}[Substitution theorem]\label{res:P7.S3.R10}\Origin{F}
+Let $K_0$, $p$, $\sigma$, $F$ and $\beta$ satisfy the hypotheses of \cref{res:P7.S3.R08} (with $K_0$ in place of $K$, and $\cO_{K_0}$ its ring of integers). Then there is $c\in K_0$ with $\abs c\le1$, $\sigma(\sigma(c))=c$ and $\beta\simeq G_{c,\sigma(c)}$, such that the following holds. Let $K$ be a field of characteristic $0$ with a non-archimedean absolute value and $\iota\colon K_0\to K$ a ring homomorphism with $\abs{\iota(\alpha)}=\abs\alpha$ for all $\alpha\in K_0$; let $\mathsf N\ge1$, $N_0,N_1\ge0$ and $\omega,\omega^*$ with values in $K$ satisfy \textup{($\Omega$1)}--\textup{($\Omega$3)}; let $\varpi\in K$ with $\varpi^{p^2-1}=p$, $\mu\in K[[X]]$ with $\mu(0)=0$ and $\lambda(\mu(X))=X$, $U_0\in K[[X_{\mathcal E},Y_{\mathcal E}]]$ integral, and $\Phi\in K[[X_{\mathcal E},Y_{\mathcal E}]]$ with $\Phi(0)=0$ and $\Phi\simeq\sum_{e\in\mathcal E}\beta^\iota(X_e,Y_e)$, where $\beta^\iota$ is $\beta$ with $\iota$ applied to the coefficients. Then
+\[
+\big(\exp(-\Phi)\,U_0\big)(\mathrm{sub}_{\varpi,\mu})\in\Gcls{p}{hh_S},
+\]
+where $hh_S=\sum_{s}c_s\sum_{\theta}\mathfrak s_{s,\theta}^{\,p}\,\mathfrak s_{s+1,\theta}$ with $c_s=\iota(c)$ for odd $s$ and $c_s=-\iota(\sigma(c))$ for even $s$.
+In particular $c$ depends only on $(K_0,\sigma,F,\beta)$, not on $K$, $\iota$ and the data $(\mathsf N,N_0,N_1,\omega,\omega^*,\varpi,\mu,U_0,\Phi)$; it is unique by \cref{rem:P7S3b.unique}.
+\end{theorem}
+{\raggedright
+\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}theorem\_s\_uniform, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}ThmSUniform, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}ThmSUniform\_of, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}ThmSCore, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}OmOK, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}thmSCore, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}CyclicPowerClassOfExpEquiv, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}theorem\_s\_from\_k\_one, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}TwoSums, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}two\_sums, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}TraceDual, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}ThmSFull, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}MapSimeq, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}mapSimeq\_statement, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}norm\_lift\_le\_one}
+}
+\begin{proof}
+Let $c$ be given by \cref{res:P7.S3.R08}. As $\sigma(\cO_{K_0})\subseteq\cO_{K_0}$ (conventions), $\abs{\sigma(c)}\le1$. Since $\iota$ is isometric, $\abs{p}_K=\abs{\iota(p)}=p^{-1}$, so the conventions apply to $K$, and $\abs{\iota(c)},\abs{\iota(\sigma(c))}\le1$. Applying $\iota$ to the coefficients preserves $\simeq$: $\iota$ preserves integrality, constant terms and differences, and $\iota(\exp(h))=\exp(h^\iota)$ coefficientwise, because each coefficient of $\exp(h)$ is a polynomial with rational coefficients in finitely many coefficients of $h$. Moreover $G_{c,\sigma(c)}^\iota=G_{\iota(c),\iota(\sigma(c))}$, since $A$ and $A'$ have rational coefficients. Hence $\beta^\iota\simeq G_{\iota(c),\iota(\sigma(c))}$, and \cref{res:P7.S3.R10.L3} over $K$, with $(c,c')$ replaced by $(\iota(c),\iota(\sigma(c)))$ and $\beta$ by $\beta^\iota$, gives the assertion; for this pair $c_s=\iota(c)$ for odd and $c_s=-\iota(\sigma(c))$ for even letters.
+\end{proof}
+
+\begin{remark}[Trace-dual bases; a variant]\label{rem:P7S3b.tracedual}
+(1) Let $\mathbb K_1/\mathbb K_0$ be a finite Galois extension of fields, $(\vartheta_v)_v$ a basis of $\mathbb K_1$ over $\mathbb K_0$ and $(\vartheta^*_v)_v$ its dual basis for the trace form, $\operatorname{Tr}_{\mathbb K_1/\mathbb K_0}(\vartheta^*_v\vartheta_{v'})=1$ if $v=v'$ and $0$ otherwise. Then for $\tau,\tau'\in\Gal(\mathbb K_1/\mathbb K_0)$ we have $\sum_v\tau(\vartheta^*_v)\,\tau'(\vartheta_v)=1$ if $\tau=\tau'$ and $0$ otherwise. Indeed, the square matrices $P=(\tau(\vartheta_v))_{\tau,v}$ and $P^*=(\tau(\vartheta^*_v))_{\tau,v}$ satisfy $(P^{*\top}P)_{v,v'}=\sum_\tau\tau(\vartheta^*_v\vartheta_{v'})=\operatorname{Tr}_{\mathbb K_1/\mathbb K_0}(\vartheta^*_v\vartheta_{v'})$, so $P^{*\top}P=1$, hence $PP^{*\top}=1$, which is the claim. Thus Galois conjugates of a basis and of its trace-dual basis, $\omega_v(s)=\tau_s(\vartheta_v)$ and $\omega^*_v(s)=\tau_s(\vartheta^*_v)$ with $s\mapsto\tau_s$ injective on each parity class, satisfy \textup{($\Omega$3)}. This is not used in this section.
+(2) The archive also records the weaker variant of \cref{res:P7.S3.R10} in which $K$, $\iota$, $\mathsf N$, $N_0$, $N_1$ are fixed before $c$ is chosen and the clause $\beta\simeq G_{c,\sigma(c)}$ is omitted; it follows from \cref{res:P7.S3.R10} at once.
+\end{remark}
+{\raggedright
+\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}TraceDual, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}ThmSFull, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}ThmSFull\_of}
+}

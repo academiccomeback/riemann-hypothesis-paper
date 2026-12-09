@@ -1,0 +1,114 @@
+[
+ {
+  "results_audited": 43,
+  "exact": 39,
+  "deviations": 4,
+  "wrong": 0,
+  "not_checked": 0,
+  "statements_corrected": 4,
+  "needs_proof_repair": [],
+  "summary": "Batch CL13_a: 43 changed or added results, none wrong, 4 deviations corrected. (1) R39.D1 used \"algebraic integral framed point\" without defining it; Lean IsAlg means a finite residue field. Local depth was also defined only at algebraic points, though L14(a) uses it at every point. (2) R05.L15 covered only CM fields; the Lean root covers every number field. (3) R06.L3 assumed all hypotheses of R11.L4; Lean needs only (Q4), (Q6), (Q7). (4) R06.L2 was the inner proof step of its root; the root's conclusion was added. All three rebuilt files compile with 0 undefined control sequences. Report: E:/Riemann Hypothesis/paper/tex/reviews/audit_CL13_a.md",
+  "label": "audit:CL13_a"
+ },
+ {
+  "results_audited": 26,
+  "exact": 24,
+  "deviations": 2,
+  "wrong": 0,
+  "not_checked": 0,
+  "statements_corrected": 1,
+  "needs_proof_repair": [],
+  "summary": "Two deviations were found and no false statements. P7.S7.R13a.L4(a) carried a trivial-stabiliser hypothesis that Lean's mna_finite does not need. It now applies to (b) only; the proofs still hold and P7_S7_h recompiles with 0 undefined control sequences. P11.S5.R10b.Scope still names Lean identifiers (JumpsCard, hypO) for notions the paper never defines. The remark says so itself, and it was left unedited as too large for a minimal fix. Several added lemmas are correctly proved stronger forms. Some parts were not checked: L9 items other than (viii), and the size-condition citations in the R41c.L5 proof. Report: E:/Riemann Hypothesis/paper/tex/reviews/audit_CL7_13_11.md",
+  "label": "audit:CL7_13_11"
+ },
+ {
+  "results_audited": 36,
+  "exact": 33,
+  "deviations": 2,
+  "wrong": 1,
+  "not_checked": 0,
+  "statements_corrected": 3,
+  "needs_proof_repair": [
+   {
+    "file_key": "P8_S5_b",
+    "unit": "P8.S5.R24.L8",
+    "issue": "Statement (i) now covers every function A >= 0, measurable or not, with lower integrals, as in Lean OmDecomp; Step 2 of L5's proof needs this, since its A comes from an arbitrary section. The proof's closing Tonelli step covers only measurable A. The two inequalities via measurable minorants (exists_measurable_le_lintegral_eq, as in omega_decomposition_holds) still have to be written. A Ledger remark rem:P8.S5.R24.L8.ledger was added after the proof."
+   }
+  ],
+  "summary": "Fault (b), statement weaker than its first Lean root: R24.L8 (i) allowed only measurable A, though L5 applies it with a non-measurable section; R12.L1 (a) assumed tangent points are exactly c·v0, Lean only every point is a multiple. Fault of definition order: R05.L9 used D_b(t) before its definition, which covers only relevant degenerate terms (ill-defined; definition inlined). R24.L8 (ii) cited L5's conventions before L5 states them (now inlined). The other 33 match Lean or are correctly proved stronger forms. Six unchanged statements checked at top level only. No totality-convention or letter-reuse faults found. Three files changed; all compile with 0 undefined control sequences.",
+  "label": "audit:CL8_10"
+ },
+ {
+  "results_audited": 34,
+  "exact": 28,
+  "deviations": 3,
+  "wrong": 3,
+  "statements_corrected": 6,
+  "not_checked": 0,
+  "needs_proof_repair": [
+   {
+    "file_key": "P12_S8_b",
+    "unit": "res:P12.S8.R18.L5",
+    "issue": "After the correction, K_1(D_0), K_2, K_3 in (c) are over A_x = K_x[[t]] as in Lean (`K1`, `K2`, `K3`). The proof says they 'are' the Laurent (F_x, bounded-denominator) hypotheses of (b), but it has to show they imply them (clearing powers of t: k1F, k2F, k3F). The proof of (a) also never argues the last assertion, Ann(N) contained in every non-semisimple Q (now in Lean's NonSS form). A Ledger remark, rem:P12.S8.R18.L5.ledger, records both points."
+   }
+  ],
+  "summary": "Three results were wrong. P12.S7.R07.L1 claimed the tower exists for every algebraically closed extension of Q; Lean has algebraic closures only, and the claim is false for C. P12.S8.R18.L5(c) labelled the power-series conditions K1-K3 'Laurent', its Laurent groups were undefined, and (b) dropped 'modulo boundaries'. A.6.3 let C be independent of c_0. Three deviations, all corrected: P12.S8.R40.L17 and L20 dropped the locality and continuity that Lean's Small requires, and R40.R2's gloss of a core module was incomplete. Noted, not changed: A.6.1(b) and A.6.2(a) add classical clauses that are not in Lean, and A.6.5(b) is a stronger form proved in Part VI.",
+  "label": "audit:CL12_15"
+ },
+ {
+  "results_audited": 48,
+  "exact": 39,
+  "deviations": 8,
+  "wrong": 1,
+  "not_checked": 0,
+  "statements_corrected": 9,
+  "needs_proof_repair": [],
+  "summary": "One WRONG: S7.R06.L4(i) claimed the full Hodge-Tate co-lattice bundle condition; Lean StTie and the proof give only the restricted one. Now narrowed; the host-prime d / dimension d clash is also fixed. Letters with two meanings fixed in S6.R11.L8 (B), S6.R11.L5 (q), S7.R06.D1 (beta), S7.R08.L1 (a). R08.L1(c) now has Lean's uniform a'. Weaker than Lean, now aligned: S7.R06.L8(iii) (all relevant primes, polynomials) and S4.R12.L4 (any subfield). Totality: S1.R23.L5(d) now states log 0 := 0. S6.R12.L1: \"the\" Appell-Humbert bundle is now \"an\". Forward-reference notes in the report. All builds clean.",
+  "label": "audit:CL9_a"
+ },
+ {
+  "results_audited": 45,
+  "exact": 36,
+  "deviations": 9,
+  "wrong": 0,
+  "not_checked": 0,
+  "statements_corrected": 9,
+  "needs_proof_repair": [
+   {
+    "file_key": "P11_S1",
+    "unit": "P11.S1.R12.L1",
+    "issue": "Statement now also asserts the first Lean root (LocSepTie.main): under the Hecke tie (T1),(T2) and the three laws (local parameters independent of the local index, equal mu-parts, character laws), hypothesis (D) of R12 holds. The proof covers only the core (T1),(T2),(P) => i=i'; deriving (P) from the laws (induction on parts, isoLoc_twist_of_laws) is outlined in res:P11.S1.R12.ledger but not in the proof. Ledger rem:P11.S1.R12.L1.ledger added."
+   }
+  ],
+  "summary": "Nine deviations, no wrong statements. One neighbouring-statement fault: R12.L1 printed only the core of LocSepTie.main, so the root's conclusion was added and a Ledger opened. Two results printed only part of their root without saying so (R14.L23 gives 3 of 7 clauses; R10.L12 only the case nu=0); both are now labelled as parts. Extra or stronger hypotheses than Lean: R26.L7(c), R10.L14 (no unit entries), R07.L5 (residual irreducibility instead of residual span). Undefined or incomplete wording: R14.L19 (N undeclared), R07.D1 (list of omitted fields), R07.steps ('bridge degree tie'). All nine statements were corrected.",
+  "label": "audit:CL11_a"
+ },
+ {
+  "results_audited": 48,
+  "exact": 42,
+  "deviations": 6,
+  "wrong": 0,
+  "statements_corrected": 6,
+  "not_checked": 0,
+  "needs_proof_repair": [],
+  "summary": "No result is mathematically wrong. Four deviations reuse a letter with two meanings: in R04.L7 the subspace W_u collided with the standing function W_u; in R27.L12 the bounds c,c' collided with the integration variable c; in D7 and the D4.RR remark, i was both a level and the imaginary unit, and D4.RR also used b for two things. R05.L4 used a basis defined only in its proof. The R06.L4.form remark named the wrong tie components (Lean uses level normalisation and WuDecay, not integrability of ph). All are fixed and recompile cleanly. Parts of R06.L1(a) and the local statements behind R07.L9-L14 were only partly checked.",
+  "label": "audit:CL8_a"
+ },
+ {
+  "results_audited": 43,
+  "exact": 38,
+  "deviations": 5,
+  "wrong": 0,
+  "not_checked": 0,
+  "statements_corrected": 4,
+  "needs_proof_repair": [
+   {
+    "file_key": "P7_S5_a",
+    "unit": "P7.S5.R07.L17",
+    "issue": "The statement omitted the first conjunct of the Lean root (Formalism.L2.Th1.B.CurveHyp3): the identity wp_W'(log_W X) = 2y(X) + a_1 x(X) + a_3, proved in Lean as Formalism.L2.Th1.A.weierstrass_p_prime_unit and used in the proofs of L18 and L19. It was added to the statement; the printed proof derives only the determinant relation. Remark res:P7.S5.R07.L17.ledger placed after the proof says what remains: differentiate P7.S5.R07.L4(b) and show that omega_W dX of P7.S5.R07.L2(a) is the expansion of dx/(2y+a_1x+a_3)."
+   }
+  ],
+  "summary": "No wrong statements. Five deviations: a conjunct of the first root dropped (S5_a L17, added, proof repair); a hypothesis differing from Lean, \"unit discriminant\" for discriminant 1 (S5_c P1, corrected); a disclosure misdescribing Lean, a characteristic 0 hypothesis Lean lacks (S5_a L15, corrected); two partial forms of the root (S6_c L6, accurately disclosed, kept; S7_b L19, status note made precise). Letter reuse: fixed in S5_d L12, left unfixed in S6_c L7 (letter b, symbol used outside scope). Four files rebuilt, 0 undefined control sequences. Report: E:/Riemann Hypothesis/paper/tex/reviews/audit_CL7_a.md",
+  "label": "audit:CL7_a"
+ }
+]

@@ -1,0 +1,596 @@
+% P9_S2_c.tex -- Part IX, Section 2 (chunk 3 of 6):
+% Units P9.S2.R08, P9.S2.R14, P9.S2.R09, P9.S2.R10, P9.S2.R11, P9.S2.R12, P9.S2.R13 (in file order),
+% together with helper lemmas P9.S2.R08.L1--L3, P9.S2.R09.L1--L2, P9.S2.R11.L1--L3,
+% P9.S2.R12.L1--L2, and P9.S2.R13.L1--L3.
+% Body only: no \documentclass, no \begin{document}, no \section.
+\begingroup\setlength{\emergencystretch}{3em}%
+
+% ==================================================================
+% Unit 1: P9.S2.R08
+% ==================================================================
+
+We begin by establishing the $L^2$ arithmetic Hilbert--Samuel asymptotic on projective space $\mathbb{P}^D_\Z$ through a self-similarity argument applied to its second Veronese embedding, and then deduce the block-form theorem for arbitrary multiprojective arithmetic varieties.
+
+% ------------------------------------------------------------------ P9.S2.R08.L1
+\begin{lemma}[Little-$o$ criterion from doubling and unit-increment bounds]\label{res:P9.S2.R08.L1}\Origin{F}
+Let $D\in\N$ and let $f\colon\N\to\R$ be a sequence satisfying:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item there exists $C\in\R$ such that $\abs{f(n)}\le C n^{D+1}$ for all $n\in\N$;
+\item $f(2n)-2^D f(n)=o(n^{D+1})$ as $n\to\infty$;
+\item $f(n+1)-f(n)=o(n^{D+1})$ as $n\to\infty$.
+\end{enumerate}
+Then $f(n)=o(n^{D+1})$ as $n\to\infty$.
+\end{lemma}
+{\raggedright\sloppy\Lean{ReciprocityTheory.\allowbreak{}GeometryOfNumbersTheory.\allowbreak{}isLittleO\_\allowbreak{}pow\_\allowbreak{}of\_\allowbreak{}doubling\_\allowbreak{}and\_\allowbreak{}increment\_\allowbreak{}bounds}\par}
+
+\begin{proof}
+Replacing $C$ by $\abs{C}$, we may assume $C\ge 0$. We first show that for every $A\ge 0$ and every $\delta>0$, if $\abs{f(2n)-2^D f(n)}\le \delta n^{D+1}$, $\abs{f(n+1)-f(n)}\le \delta n^{D+1}$, and $\abs{f(n)}\le A n^{D+1}$ hold for all sufficiently large $n$, then $\abs{f(m)}\le (\tfrac{A}{2}+2\delta)m^{D+1}$ for all sufficiently large $m$ (formalized as \LeanRef{ReciprocityTheory.\allowbreak{}GeometryOfNumbersTheory.\allowbreak{}eventually\_\allowbreak{}abs\_\allowbreak{}le\_\allowbreak{}half\_\allowbreak{}add\_\allowbreak{}of\_\allowbreak{}doubling\_\allowbreak{}bounds}). Indeed, let $N_0\in\N$ be a threshold beyond which all three hypotheses hold. For any $n\ge N_0$, the triangle inequality gives
+\[
+\abs{f(2n)}\le 2^D\abs{f(n)}+\delta n^{D+1}\le (2^D A+\delta)n^{D+1}.
+\]
+Since $(2n)^{D+1}=2^{D+1}n^{D+1}$ and $2^D\ge 1$, this yields
+\[
+\abs{f(2n)}\le \Bigl(\frac{A}{2}+\frac{\delta}{2^{D+1}}\Bigr)(2n)^{D+1}\le \Bigl(\frac{A}{2}+2\delta\Bigr)(2n)^{D+1}.
+\]
+For the odd integer $2n+1$, adding the increment bound at $2n$ gives
+\[\begin{aligned}
+\abs{f(2n+1)}
+&\le \abs{f(2n)}+\delta(2n)^{D+1} \\
+&\le \Bigl(\frac{A}{2}+\frac{\delta}{2^{D+1}}+\delta\Bigr)(2n)^{D+1}
+\le \Bigl(\frac{A}{2}+2\delta\Bigr)(2n+1)^{D+1},
+\end{aligned}\]
+which holds for all $m\ge 2N_0+1$.
+
+Given $\eps>0$, apply this step inductively starting from $A_0=C$ with $\delta=\eps/6$ to obtain, for every $k\in\N$,
+\[
+\abs{f(n)}\le \Bigl(\frac{C}{2^k}+\frac{2\eps}{3}\Bigr)n^{D+1}
+\]
+for all sufficiently large $n$. Choosing $k$ so large that $C/2^k\le \eps/3$ gives $\abs{f(n)}\le \eps n^{D+1}$ eventually, so $f(n)=o(n^{D+1})$.
+\end{proof}
+
+% ------------------------------------------------------------------ P9.S2.R08.L2
+\begin{lemma}[Linear growth and sub-polynomial increments for $\delta_{\mathbb{P}^D,\mathrm{FS}}$]\label{res:P9.S2.R08.L2}\Origin{F}
+Let $D\in\N$ and $\hat h\in\R$, and recall from \cref{res:P9.S2.R01} the projective-space quantities
+\[
+\chi_{\mathbb{P}}(D,n)=-\frac{1}{2}\sum_{\alpha\in\N^{D+1},\,\abs{\alpha}=n}\log\mu_\alpha,
+\qquad
+\mu_\alpha:=\frac{D!\prod_{i=0}^D\alpha_i!}{(\abs{\alpha}+D)!},
+\]
+and $\delta_{\mathbb{P}^D,\mathrm{FS}}(n;\hat h):=\chi_{\mathbb{P}}(D,n)-\hat h\,n^{D+1}/(D+1)!$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item there exists $C\in\R$ such that $\abs{\delta_{\mathbb{P}^D,\mathrm{FS}}(n;\hat h)}\le C n^{D+1}$ for all $n\in\N$;
+\item $\delta_{\mathbb{P}^D,\mathrm{FS}}(n+1;\hat h)-\delta_{\mathbb{P}^D,\mathrm{FS}}(n;\hat h)=o(n^{D+1})$ as $n\to\infty$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{ReciprocityTheory.\allowbreak{}GeometryOfNumbersTheory.\allowbreak{}hilbertSamuelDefect\_\allowbreak{}projectiveSpace\_\allowbreak{}abs\_\allowbreak{}le, ReciprocityTheory.\allowbreak{}GeometryOfNumbersTheory.\allowbreak{}hilbertSamuelDefect\_\allowbreak{}projectiveSpace\_\allowbreak{}succ\_\allowbreak{}sub\_\allowbreak{}isLittleO, ReciprocityTheory.\allowbreak{}GeometryOfNumbersTheory.\allowbreak{}exists\_\allowbreak{}chiP\_\allowbreak{}le, ReciprocityTheory.\allowbreak{}GeometryOfNumbersTheory.\allowbreak{}exists\_\allowbreak{}chiP\_\allowbreak{}succ\_\allowbreak{}sub\_\allowbreak{}le}\par}
+
+\begin{proof}
+For every $\alpha\in\N^{D+1}$ of weight $n=\abs{\alpha}=\sum_{i=0}^D\alpha_i$, the divisibilities $\bigl(\prod_{i=0}^D\alpha_i!\bigr)\mid n!$ and $n!D!\mid (n+D)!$ give $0<\mu_\alpha\le 1$, so $\chi_{\mathbb{P}}(D,n)\ge 0$ (formalized as \LeanRef{ReciprocityTheory.\allowbreak{}GeometryOfNumbersTheory.\allowbreak{}chiP\_\allowbreak{}nonneg}). Conversely, by the multinomial inequality $\binom{n}{\alpha}\le (D+1)^n$ and $(n+D)!\le n!(n+D)^D$, we have $(n+D)!\le (D+1)^n (n+D)^D \prod_{i=0}^D \alpha_i!$, hence
+\[
+-\log\mu_\alpha \le n\log(D+1) + D\log(n+D)
+\]
+(formalized as \LeanRef{ReciprocityTheory.\allowbreak{}GeometryOfNumbersTheory.\allowbreak{}chiPAux\_\allowbreak{}neg\_\allowbreak{}log\_\allowbreak{}monoNormSq\_\allowbreak{}le}). For $n\ge 1$, $\log(n+D)\le n+D\le n(1+D)$ and the number of tuples $\alpha\in\N^{D+1}$ with $\abs{\alpha}=n$ is at most $(n+1)^D\le 2^D n^D$ (since $(\alpha_1,\dots,\alpha_D)\in\{0,\dots,n\}^D$ determines $\alpha_0$). Summing over all $\alpha$ yields $\chi_{\mathbb{P}}(D,n)\le 2^D K\,n^{D+1}$ with $K=\log(D+1)+D(1+D)$, while at $n=0$ one has $\chi_{\mathbb{P}}(D,0)=0$. Since $\abs{\hat h}\,n^{D+1}/(D+1)!\le \abs{\hat h}\,n^{D+1}$, part~(i) holds with $C=2^D K+\abs{\hat h}$.
+
+For~(ii), split the tuples $\beta\in\N^{D+1}$ with $\abs{\beta}=n+1$ into those with $\beta_0\ge 1$ (which have the form $\alpha+e_0$ with $\abs{\alpha}=n$) and those with $\beta_0=0$. Since $\mu_{\alpha+e_0}=\mu_\alpha\frac{\alpha_0+1}{n+D+1}$, taking logarithms gives
+\[
+\chi_{\mathbb{P}}(D,n+1)-\chi_{\mathbb{P}}(D,n)
+=\frac{1}{2}\sum_{\abs{\alpha}=n}-\log\frac{\alpha_0+1}{n+D+1}
++\frac{1}{2}\sum_{\substack{\abs{\beta}=n+1\\\beta_0=0}}-\log\mu_\beta
+\]
+(formalized as \LeanRef{ReciprocityTheory.\allowbreak{}GeometryOfNumbersTheory.\allowbreak{}chiP\_\allowbreak{}succ\_\allowbreak{}sub\_\allowbreak{}eq}). For $n\ge 1$, put $\ell:=\log(n+1)\ge\log 2$, $c_0:=\log(D+1)$, and $L:=c_0/\log 2$, so that $\log(n+D+1)\le \ell+c_0\le (1+L)\ell$. In the first sum, each term satisfies $0\le -\log\frac{\alpha_0+1}{n+D+1}\le \log(n+D+1)\le (1+L)\ell$ and there are at most $2^D n^D$ terms. In the second sum, $\beta_0=0$ places $\beta$ in $\N^D$ of weight $n+1$, so there are at most $(n+2)^{D-1}\le 3^{D-1} n^{D-1}$ terms (and $0$ if $D=0$), and since $n+1\le 2n$ each term satisfies $-\log\mu_\beta\le (n+1)c_0+D\log(n+D+1)\le 2n L\ell+D(1+L)\ell\le n(2+D)(1+L)\ell$. Hence
+\[
+0\le \chi_{\mathbb{P}}(D,n+1)-\chi_{\mathbb{P}}(D,n)\le C' n^D \log(n+1) = o(n^{D+1}).
+\]
+Since $(n+1)^{D+1}-n^{D+1}=O(n^D)=o(n^{D+1})$, subtracting $\hat h((n+1)^{D+1}-n^{D+1})/(D+1)!$ proves~(ii).
+\end{proof}
+
+% ------------------------------------------------------------------ P9.S2.R08.L3
+\begin{lemma}[Second Veronese Hilbert--Samuel datum]\label{res:P9.S2.R08.L3}\Origin{F}
+Let $D\ge 1$. There exists a one-block Hilbert--Samuel datum $d_2$ \textup(\cref{res:P9.S2.R01}\textup) of dimension $D+1$, over a projective space of dimension $\binom{D+2}{2}-1$, such that:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $\hat\chi_{d_2}(n)=\chi_{\mathbb{P}}(D,2n)$ for every $n\in\N$;
+\item for every arithmetic intersection system $I$ \textup(\cref{res:P9.S1.R21}\textup), the top self-intersection of the hermitian line bundle of $d_2$ equals $2^{D+1}\hat h_D$, where $\hat h_D:=I(\mathbb{P}^D_\Z;\bar{\cO}(1)_{\mathrm{FS}},\dots,\bar{\cO}(1)_{\mathrm{FS}})$;
+\item the generic algebraic degree of the variety of $d_2$ with respect to $\cO(1)$ equals $2^D$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SecondVeronese.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SecondVeronese.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}VeroneseArith.\allowbreak{}full, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}VeroneseSemipos.\allowbreak{}full, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}VeroneseResolution.\allowbreak{}full, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}VeroneseChi.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}VeroneseGramMono.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}VeroneseTop.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}VeroneseGenDeg.\allowbreak{}proof}\par}
+
+\begin{proof}
+Let $\Omega:=\Q(t_0,\dots,t_D)$ be the rational function field in $D+1$ indeterminates, and let $\mathrm{Idx}_D:=\{(i,j)\in\{0,\dots,D\}^2 : i\le j\}$ index the quadratic monomials $x_{i,j}:=t_i t_j\in\Omega$. Because distinct monomials $t_i t_j$ ($i\le j$) are $\Z$-linearly independent in $\Omega$, the coordinates $x=(x_{i,j})$ are $\Z$-linearly independent; moreover, their coordinate ideal $\mathfrak p_x$ defines an arithmetic variety of dimension $D+1$ in $\mathbb{P}^{\abs{\mathrm{Idx}_D}-1}_\Z$ (since $x_{i,i}=t_i^2\ne 0$ shows relevance, and the projection onto the diagonal squares $(x_{0,0},x_{1,1},\dots,x_{D,D})=(t_0^2,\dots,t_D^2)$ satisfies $x_{i,j}^2=x_{i,i}x_{j,j}$, giving a finite integral Noether frame of Krull dimension $D+2$; formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}VeroneseArith.\allowbreak{}proof}).
+
+Set $w_{i,j}:=1$ if $i=j$ and $w_{i,j}:=2$ if $i<j$, and define the smooth conjugation-invariant cone metric
+\[
+m(z):=\Bigl(\sum_{(i,j)\in\mathrm{Idx}_D} w_{i,j}\abs{z_{i,j}}^2\Bigr)^{1/2}
+\]
+for $z\in\C^{\mathrm{Idx}_D}\setminus\{0\}$. Because $m$ is the pullback of the Fubini--Study metric under the linear scaling $z_{i,j}\mapsto \sqrt{w_{i,j}}\,z_{i,j}$, its Levi form $\operatorname{dd}^c\log m$ is semipositive on all ambient tangent directions (relative to $\mathfrak p_0=(0)$; formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}VeroneseSemipos.\allowbreak{}proof}). Taking the Veronese map $\nu_2\colon\mathbb{P}^D(\C)\to V(\mathfrak p_x)(\C)$ given by $w\mapsto (w_i w_j)_{i\le j}$ with the normalised Fubini--Study probability measure $\mathrm{d}V_{\mathrm{FS}}$ on $\mathbb{P}^D(\C)$ gives an analytic resolution for $d_2$ with boundary ideal equal to the unit ideal $J=(1)$, so $V(J)^{\mathrm{cone}}=\emptyset$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}VeroneseResolution.\allowbreak{}proof}). Notice that for $w\in\C^{D+1}\setminus\{0\}$,
+\[
+m(\nu_2(w))^2=\sum_{i\le j} w_{i,j}\abs{w_i}^2\abs{w_j}^2=\Bigl(\sum_{i=0}^D\abs{w_i}^2\Bigr)^2=\norm{w}_2^4,
+\]
+so $m(\nu_2(w))=\norm{w}_2^2$.
+
+To prove~(i), note that the monomials $\prod_{i=0}^D t_i^{\alpha_i}$ of degree $2n$ form a $\Z$-basis of $M_n(x)$: every degree-$n$ polynomial in $x_{i,j}=t_i t_j$ is an integer combination of such monomials, and conversely every monomial $t^\alpha$ with $\abs{\alpha}=2n$ factors as a product of $n$ quadratic monomials $t_i t_j$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}VeroneseMonoBasis.\allowbreak{}proof}). Under the pullback along $\nu_2$, the monomials $w^\alpha$ ($\abs{\alpha}=2n$) are mutually orthogonal with respect to the Fubini--Study inner product on $\mathbb{P}^D(\C)$ with squared $L^2$-norms $\mu_\alpha$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}VeroneseGramMono.\allowbreak{}integral\_\allowbreak{}pairVal}). If $b=(b_k)$ is any $\Z$-basis of $M_n(x)$ expressed by an integer matrix $A$ in the monomial basis, then the real conjugation-symmetrised Gram matrix of $b$ equals $A\operatorname{diag}(\mu_\alpha)A^\mathsf{T}$. Changing between any two $\Z$-bases $b$ and $b'$ multiplies the Gram matrix by an integer matrix of determinant $\pm 1$, leaving $\det$ unchanged; hence $\hat\chi_{d_2}(n)=-\frac{1}{2}\sum_{\abs{\alpha}=2n}\log\mu_\alpha=\chi_{\mathbb{P}}(D,2n)$.
+
+For~(ii), the graph of the rational map $\nu_2\colon\mathbb{P}^D\to V(\mathfrak p_x)$ carries both the pulled-back bundle $\nu_2^*\bar{\cO}(1)_m$ and $\bar{\cO}(2)_{\mathrm{FS}}=\bar{\cO}(1)_{\mathrm{FS}}^{\otimes 2}$, which are isometric on the cone since $m(\nu_2(w))=\norm{w}_2^2$. Since $\nu_2$ has generic degree $1$ onto $V(\mathfrak p_x)$, the projection and change-of-model formula (\cref{res:P9.S1.R23}) together with multilinearity of $I$ (\cref{res:P9.S1.R21}) give
+\[
+I(V(\mathfrak p_x);\bar{\cO}(1)_m^{D+1})=I(\mathbb{P}^D_\Z;\bar{\cO}(2)_{\mathrm{FS}}^{D+1})=2^{D+1}\hat h_D.
+\]
+
+For~(iii), the Hilbert function $j\mapsto \rk_\Z M_j(x)=\binom{2j+D}{D}$ coincides for all $j\ge 0$ with the polynomial $P(T):=\prod_{s=1}^D(2T+s)/D!$, whose $D$-th forward difference is identically $2^D$. By the definition of the generic algebraic degree via the Hilbert polynomial (\cref{res:P9.S1.R16}), $\deg_{\cO(1)}(V(\mathfrak p_x)_\Q)=2^D$.
+\end{proof}
+
+% ------------------------------------------------------------------ P9.S2.R08
+\begin{theorem}[Hilbert--Samuel for $\mathbb{P}^D$ by self-similarity]\label{res:P9.S2.R08}\Origin{F}
+Let $D\in\N$ and let $I$ be any arithmetic intersection system \textup(\cref{res:P9.S1.R21}\textup), with $\hat h_D:=I(\mathbb{P}^D_\Z;\bar{\cO}(1)_{\mathrm{FS}},\dots,\bar{\cO}(1)_{\mathrm{FS}})$. Then the Hilbert--Samuel defect of $(\mathbb{P}^D_\Z,\bar{\cO}(1)_{\mathrm{FS}})$ satisfies
+\[
+\delta_{\mathbb{P}^D,\mathrm{FS}}(n)=\chi_{\mathbb{P}}(D,n)-\hat h_D\frac{n^{D+1}}{(D+1)!}=o(n^{D+1})\qquad\text{as }n\to\infty.
+\]
+\end{theorem}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}HilbertSamuelProjective.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}HilbertSamuelProjective.\allowbreak{}proof, ReciprocityTheory.\allowbreak{}GeometryOfNumbersTheory.\allowbreak{}hilbertSamuelDefect\_\allowbreak{}projectiveSpace\_\allowbreak{}isLittleO, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}PointHeightFS.\allowbreak{}proof}\par}
+
+\begin{proof}
+If $D=0$, the variety $\mathbb{P}^0_\Z$ has a single point $[1]$, so applying the recursion of $I$ (\cref{res:P9.S1.R21}) to the coordinate section $x_0$ of $\bar{\cO}(1)_{\mathrm{FS}}$ (whose divisor is empty and whose norm at $[1]$ is $1$) yields $\hat h_0=0$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}PointHeightFS.\allowbreak{}proof}). Moreover $\chi_{\mathbb{P}}(0,n)=-\tfrac{1}{2}\log(0!n!/n!)=0$ for all $n$, so $\delta_{\mathbb{P}^0,\mathrm{FS}}(n)=0$ identically.
+
+Suppose $D\ge 1$, and let $d_2$ be the second Veronese datum of \cref{res:P9.S2.R08.L3}. Applying the projective reduction theorem (\cref{res:P9.S2.R07}) to $d_2$ and $I$ gives
+\[
+\delta_{d_2}(n)-\deg(X_{d_2,\Q})\,\delta_{\mathbb{P}^D,\mathrm{FS}}(n)=o(n^{D+1}).
+\]
+By \cref{res:P9.S2.R08.L3}\,(i)--(iii), $\hat\chi_{d_2}(n)=\chi_{\mathbb{P}}(D,2n)$, $I(d_2)=2^{D+1}\hat h_D$, and $\deg(X_{d_2,\Q})=2^D$. Since
+\[
+\chi_{\mathbb{P}}(D,2n)-2^{D+1}\hat h_D\frac{n^{D+1}}{(D+1)!}
+=\chi_{\mathbb{P}}(D,2n)-\hat h_D\frac{(2n)^{D+1}}{(D+1)!}
+=\delta_{\mathbb{P}^D,\mathrm{FS}}(2n),
+\]
+this reads $\delta_{\mathbb{P}^D,\mathrm{FS}}(2n)-2^D\delta_{\mathbb{P}^D,\mathrm{FS}}(n)=o(n^{D+1})$. Combining this doubling asymptotic with the linear bound and increment bound of \cref{res:P9.S2.R08.L2}, \cref{res:P9.S2.R08.L1} concludes that $\delta_{\mathbb{P}^D,\mathrm{FS}}(n)=o(n^{D+1})$.
+\end{proof}
+
+% ==================================================================
+% Unit 2: P9.S2.R14
+% ==================================================================
+
+We next collect the five lattice-point counting and covolume comparison tools used both in the block-form metric-change argument and in the volume bounds below.
+
+% ------------------------------------------------------------------ P9.S2.R14
+\begin{proposition}[Lattice-point counting tools]\label{res:P9.S2.R14}\Origin{F}
+The following five estimates hold:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \textup{($L^2$-Gram lattice embedding.)} Let $E$ be a finite free $\Z$-module of rank $r$, $(X,\mu)$ a finite measure space, and $w\colon E\to (X\to\C)$ an additive map taking values in $\mu$-measurable, $\mu$-essentially bounded functions. Suppose that whenever $x_1,\dots,x_m\in E$ are $\Z$-linearly independent and $c_1,\dots,c_m\in\R$ satisfy $\sum_{i=1}^m c_i w(x_i)=0$ $\mu$-almost everywhere, one has $c=0$. Then there exists an injective additive map $\varphi\colon E\hookrightarrow \R^r$ whose image is a discrete full-rank $\Z$-lattice in $\R^r$ and such that $\norm{\varphi(s)}_2=\norm{w(s)}_{L^2(\mu)}$ for all $s\in E$.
+
+\item \textup{(Supremum-to-$L^2$ lattice-point lower bound.)} Let $d$ be a block Hilbert--Samuel datum of dimension $D+1$ \textup(\cref{res:P9.S2.R01}\textup), let $n\in\N$, and let $c>0$ be such that for every multihomogeneous form $f\in\Z[x_{k,i}]$ of degree $ne_{k_0}$ and every $z\in X(\C)^{\mathrm{cone}}$,
+\[
+\frac{\abs{f(z)}}{h_A(z)^n}\le c\,\norm{f}_{L^2,n}.
+\]
+Set $M_n:=M_{ne_{k_0}}(y)$ and $r_n:=\rk_\Z M_n$ \textup(so $r_n\ge 1$ by relevance of $\mathfrak p_y$\textup). Then $r_n\le 2c^2$ and
+\[
+\hat\chi_d(n)-r_n\log(c\sqrt{r_n})\le \log\#\{s\in M_n : s\text{ is small of level }n\}.
+\]
+
+\item \textup{(Covolume comparison for sublattices.)} Let $\varphi\colon E\hookrightarrow \R^R$ and $\varphi'\colon E'\hookrightarrow \R^{R'}$ be injective additive maps with discrete cocompact images $\Lambda=\varphi(E)$ and $\Lambda'=\varphi'(E')$. Let $\psi\colon E'\hookrightarrow E$ be an injective additive map satisfying $\norm{\varphi(\psi(x))}_2\le \norm{\varphi'(x)}_2$ for all $x\in E'$, and suppose that $E$ is generated as a group by a subset $S\subseteq E$ with $\norm{\varphi(s)}_2\le C$ for all $s\in S$, where $C\ge 1$. Then
+\[
+-\log\covol(\Lambda')\le -\log\covol(\Lambda)+R\log C.
+\]
+
+\item \textup{(Nonzero small powers.)} In the setting of \cref{res:P9.S1.R01,res:P9.S1.R02,res:P9.S1.R05}, let $X=V(\mathfrak p_y)\subseteq\prod_{k\in K}\mathbb{P}^{n_k}_\Z$ be an arithmetic variety of dimension $D+1$ with birational generic point $y$, let $\mathfrak p_0\subseteq\mathfrak p_y$, and let $\bar A=(a,h_A)$ be a hermitian line bundle on $X$ that is semipositive relative to $\mathfrak p_0$ with $\deg_a(X_\Q)>0$. Suppose that $\cO(a)$ is generated on $X$ by finitely many sections $w_1,\dots,w_q\in\Gamma_1(y,a)$ that are small of level $1$ for $\bar A$ \textup(meaning that on every chart $c$ with $y_{k,c_k}\ne 0$, the elements $w_i\prod_k y_{k,c_k}^{-a_k}$ generate the unit ideal of $\Z[y_p/y_{k,c_k}]$\textup). Then for every $j\in\N$ there exists $0\ne t\in\Gamma_j(y,a)$ that is small of level $j$ for $\bar A$.
+
+\item \textup{(Number-field box count.)} Let $F$ be a number field and let $B\subset F$ be a finitely generated full-rank $\Z$-submodule \textup(so every $x\in F$ has $nx\in B$ for some integer $n\ge 1$\textup). There exists $C=C(F,B)\in\R$ such that for every finitely generated full-rank $\Z$-submodule $L\subset F$ and every conjugation-invariant function $\rho\colon\Hom(F,\C)\to (0,\infty)$,
+\[\begin{aligned}
+\sum_{\sigma\colon F\hookrightarrow \C}\log\rho(\sigma)&+\log[L:B]_{\mathrm{gen}}-C \\
+&\le \log\#\bigl\{x\in L : \forall\sigma\colon F\hookrightarrow\C,\,\abs{\sigma(x)}\le \rho(\sigma)\bigr\},
+\end{aligned}\]
+where $[L:B]_{\mathrm{gen}}:=[L:L\cap B]/[B:L\cap B]$ \textup(note $0\in L$, so the counted set is non-empty\textup).
+\end{enumerate}
+\end{proposition}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SupBoundCount.\allowbreak{}full, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SupBoundCount.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Targets.\allowbreak{}SublatticeDegree.\allowbreak{}full, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SmallSectionsNonzero.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Targets.\allowbreak{}NumberFieldBoxCount.\allowbreak{}proof\_\allowbreak{}closed, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}L2GramLattice.\allowbreak{}proof}\par}
+
+\begin{proof}
+\emph{Part~(a).} Choose a $\Z$-basis $b_1,\dots,b_r$ of $E$. Since each $w(b_i)$ is bounded and measurable on the finite measure space $(X,\mu)$, it lies in $L^2(X,\mu;\C)$. Define $\psi\colon \R^r\to L^2(X,\mu;\C)$ by $\psi(c)=\sum_{i=1}^r c_i w(b_i)$. By hypothesis, $\psi$ is injective, so its image $W:=\psi(\R^r)$ is an $r$-dimensional real subspace of the Hilbert space $L^2(X,\mu;\C)$ (equipped with the real inner product $\re\langle f,g\rangle_{L^2}$). Choosing an orthonormal basis of $W$ yields a linear isometry $T\colon \R^r\xrightarrow{\sim}\R^r$ (identifying $W$ with $\R^r$) with $\norm{T(c)}_2=\norm{\psi(c)}_{L^2(\mu)}$ for all $c\in\R^r$. Composing $E\xrightarrow{\sim}\Z^r\hookrightarrow\R^r$ with $T$ gives an injective homomorphism $\varphi\colon E\hookrightarrow\R^r$ sending $b_1,\dots,b_r$ to an $\R$-basis of $\R^r$; hence $\varphi(E)$ is a discrete full-rank $\Z$-lattice and $\norm{\varphi(s)}_2=\norm{w(s)}_{L^2(\mu)}$ for all $s\in E$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}L2GramLattice.\allowbreak{}proof}).
+
+\emph{Part~(b).} By relevance of $\mathfrak p_y$, there exists $i_0\in\iota_{k_0}$ with $y_{k_0,i_0}\ne 0$, so $0\ne y_{k_0,i_0}^n\in M_n$ and $r:=r_n\ge 1$. Fix a $\Z$-basis of $M_n$ given by multihomogeneous integer forms $f_1,\dots,f_r\in\Z[x_{k,i}]$ of degree $n e_{k_0}$, and let $G$ be the real Gram matrix of $f_1,\dots,f_r$ with respect to the conjugation-symmetrised $L^2$-inner product $\langle\cdot,\cdot\rangle_n$ on $\mathcal{R}$ (\cref{res:P9.S2.R01}). By the supremum hypothesis, $\norm{f}_{L^2,n}=0$ for an $\R$-linear combination $f=\sum_{k=1}^r a_k f_k$ ($a_k\in\R$) forces $f(z)=0$ for all $z\in X(\C)^{\mathrm{cone}}$; multiplying by a coordinate monomial non-vanishing at $y$ in each block gives $\Q$-linearly independent forms of one multidegree whose $\R$-linear combination vanishes on $X(\C)^{\mathrm{cone}}$, forcing $a=0$ by Zariski density of $X(\C)^{\mathrm{cone}}$ over $\Q$ (\cref{res:P9.S1.R01}). Hence $G$ is positive definite. Note that for any $z\in X(\C)^{\mathrm{cone}}$ and any $a\in\R^r$, the real and imaginary parts of $\sum_k a_k f_k(z)/h_A(z)^n$ satisfy
+\[
+\Bigl(\sum_{k=1}^r a_k \frac{\re f_k(z)}{h_A(z)^n}\Bigr)^2
+\le c^2 (a^\mathsf{T} G a),
+\qquad
+\Bigl(\sum_{k=1}^r a_k \frac{\im f_k(z)}{h_A(z)^n}\Bigr)^2
+\le c^2 (a^\mathsf{T} G a),
+\]
+by linearity and the definition of $\norm{\cdot}_{L^2,n}$ (and the fact that $\operatorname{conj}(z)\in X(\C)^{\mathrm{cone}}$ with $h_A(\bar z)=h_A(z)$). Taking $a=G^{-1}x$ and $a=G^{-1}y'$ for $x_k:=\re f_k(z)/h_A(z)^n$ and $y'_k:=\im f_k(z)/h_A(z)^n$ gives $x^\mathsf{T} G^{-1} x\le c^2$ and $y'^\mathsf{T} G^{-1} y'\le c^2$, hence
+\[
+\sum_{k,l=1}^r G^{-1}_{k,l}\frac{\re(f_l(z)\overline{f_k(z)})}{h_A(z)^{2n}}
+=x^\mathsf{T} G^{-1}x+y'^\mathsf{T} G^{-1}y' \le 2c^2.
+\]
+Averaging this pointwise bound over $z$ and $\bar z$ with respect to the probability measure $\mathrm{d}V$ on $\mathcal{R}$ yields $r=\operatorname{Tr}(G^{-1}G)\le 2c^2$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SupBoundCount.\allowbreak{}rank\_\allowbreak{}le}).
+
+Next, write $G=B^\mathsf{T} B$ for a basis $B=(B_1,\dots,B_r)$ of $\R^r$, so that $m\in\Z^r$ has Euclidean norm $\norm{\sum_k m_k B_k}_2=\sqrt{m^\mathsf{T} G m}$ and lattice covolume $\sqrt{\det G}$. By the supremum hypothesis, every $m\in\Z^r$ with $\norm{\sum_k m_k B_k}_2\le 1/c$ yields a section $s=\sum_k m_k f_k(y)\in M_n$ satisfying $\abs{s(z)}\le c\,h_A(z)^n\sqrt{m^\mathsf{T} G m}\le h_A(z)^n$, i.e.\ $s$ is small of level $n$. Applying Minkowski's theorem / Blichfeldt's pigeonhole argument (\cref{res:A.3.1}) to the ball of radius $1/(2c)$ in $\R^r$ (and the lower bound $\vol(B_r(1))\ge (2/\sqrt{r})^r$ from the inscribed cube $(-r^{-1/2},r^{-1/2})^r$, formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}MinkowskiCount.\allowbreak{}cube\_\allowbreak{}le\_\allowbreak{}unitBallVolume}) gives
+\[\begin{aligned}
+\#\{s\in M_n : s\text{ small of level }n\}
+&\ge \#\Bigl\{m\in\Z^r : \Bigl\|\sum_{k=1}^r m_k B_k\Bigr\|_2\le 1/c\Bigr\} \\
+&\ge \frac{\vol(B_r(1))}{(2c)^r\sqrt{\det G}}
+\ge \frac{1}{(c\sqrt{r})^r\sqrt{\det G}}
+\end{aligned}\]
+(formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SupBoundCount.\allowbreak{}count\_\allowbreak{}of\_\allowbreak{}gram}). Since $r\ge 1$ and $c>0$, taking logarithms and recalling $\hat\chi_d(n)=-\tfrac{1}{2}\log\det G$ yields the stated inequality.
+
+\emph{Part~(c).} Choosing a $\Z$-basis $b'_1,\dots,b'_{R'}$ of $\Lambda'$, we have $\covol(\Lambda')=\sqrt{\det\operatorname{Gram}(b'_1,\dots,b'_{R'})}$. The linear map $\Psi\colon\R^{R'}\to\R^R$ sending $b'_i$ to $\varphi(\psi(e'_i))$ (where $\varphi'(e'_i)=b'_i$) satisfies $\Psi(\varphi'(x))=\varphi(\psi(x))$ on $E'$, hence $\norm{\Psi(y)}_2\le\norm{y}_2$ on $\R^{R'}$ by $\Q$-homogeneity and continuity (density of $\Q\Lambda'$ in $\R^{R'}$), and $\Psi$ is injective because $\Lambda$ is discrete and $\psi$ is injective (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SublatticeExtension.\allowbreak{}proof}). In particular $R'\le R$, and the vectors $\Psi(b'_i)\in\Lambda$ are $\R$-linearly independent. Since $\varphi(S)$ spans $\R^R$, we can extend $(\Psi(b'_1),\dots,\Psi(b'_{R'}))$ by $R-R'$ vectors $w_1,\dots,w_{R-R'}\in\varphi(S)$ to an $\R$-basis of $\R^R$ contained in $\Lambda$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SpanningExtension.\allowbreak{}proof}). Any full-rank sublattice of $\Lambda$ has covolume at least $\covol(\Lambda)$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}CovolumeLeGram.\allowbreak{}proof}), so
+\[
+\covol(\Lambda)\le \sqrt{\det\operatorname{Gram}(\Psi(b'_1),\dots,\Psi(b'_{R'}),w_1,\dots,w_{R-R'})}.
+\]
+Writing $b'_i=\sum_{j=1}^{R'} U_{i,j} e_j$ in the standard orthonormal basis $e_1,\dots,e_{R'}$ of $\R^{R'}$, we have $\det\operatorname{Gram}(b'_1,\dots,b'_{R'})=(\det U)^2$ and
+\[\begin{aligned}
+\det\operatorname{Gram}&\bigl(\Psi(b'_1),\dots,\Psi(b'_{R'}),w_1,\dots,w_{R-R'}\bigr) \\
+&=(\det U)^2\det\operatorname{Gram}\bigl(\Psi(e_1),\dots,\Psi(e_{R'}),w_1,\dots,w_{R-R'}\bigr).
+\end{aligned}\]
+Because $\Psi$ is a linear contraction ($\norm{\Psi}_{\mathrm{op}}\le 1$), each $\norm{\Psi(e_j)}_2\le\norm{e_j}_2=1$, so applying Hadamard's inequality (\cref{res:A.3.6}) to $(\Psi(e_1),\dots,\Psi(e_{R'}),w_1,\dots,w_{R-R'})$ gives
+\[\begin{aligned}
+\det\operatorname{Gram}&\bigl(\Psi(b'_1),\dots,\Psi(b'_{R'}),w_1,\dots,w_{R-R'}\bigr) \\
+&\le \det\operatorname{Gram}(b'_1,\dots,b'_{R'})\prod_{j=1}^{R-R'}\norm{w_j}_2^2
+\le \covol(\Lambda')^2 C^{2R}
+\end{aligned}\]
+since $\norm{w_j}_2\le C$ and $C\ge 1$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}GramContraction.\allowbreak{}proof}). Taking square roots and logarithms yields $-\log\covol(\Lambda')\le -\log\covol(\Lambda)+R\log C$.
+
+\emph{Part~(d).} If $j=0$, taking $t:=1\in\Gamma_0(y,a)$ is nonzero and trivially small of level $0$. For $j\ge 1$, by relevance of $\mathfrak p_y$ there exists a chart $c\colon K\to\prod_k \iota_k$ with $y_{k,c_k}\ne 0$ for all $k\in K$. Since the elements $w_i\prod_k y_{k,c_k}^{-a_k}$ generate the unit ideal of $\Z[y_p/y_{k,c_k}]$, not all $w_i$ can vanish. Choosing $i$ with $w_i\ne 0$, the power $t:=w_i^j$ is nonzero, belongs to $\Gamma_j(y,a)$, and is small of level $j$ for $\bar A$ by multiplicativity of the norm bound (only relevance of $\mathfrak p_y$ and the generating hypothesis are needed here).
+
+\emph{Part~(e).} Note first that $0\in L$ satisfies $\abs{\sigma(0)}=0<\rho(\sigma)$ for all $\sigma$, so the counted set is non-empty and its logarithm is well-defined. Under the Minkowski embedding $\iota\colon F\hookrightarrow \R^{r_1}\times\C^{r_2}=:V_\R$, every finitely generated full-rank $\Z$-submodule $L\subset F$ maps to a discrete full-rank $\Z$-lattice $\iota(L)\subset V_\R$ (since clearing denominators places $N\cdot L$ inside $\cO_F$; formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Targets.\allowbreak{}LatticeImageZLattice.\allowbreak{}proof}). Using $L\cap B$ as an intermediate lattice, covolumes satisfy $\covol(\iota(B))/\covol(\iota(L))=[L:L\cap B]/[B:L\cap B]=[L:B]_{\mathrm{gen}}$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Targets.\allowbreak{}CovolumeRelIndex.\allowbreak{}proof}). Applying Blichfeldt's volume-counting principle (\cref{res:A.3.1}) to the symmetric convex box $K_{\rho/2}:=\{z\in V_\R : \forall v\mid\infty,\ \abs{z_v}_v < \rho(v)/2\}$ (whose difference set $K_{\rho/2}-K_{\rho/2}$ lies in $\{z : \forall v,\ \abs{z_v}_v\le \rho(v)\}$, formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Targets.\allowbreak{}MixedBoxCount.\allowbreak{}proof} and \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Targets.\allowbreak{}LatticeCountVolume.\allowbreak{}proof}) gives
+\[
+\#\{x\in L : \forall \sigma,\,\abs{\sigma(x)}\le \rho(\sigma)\}
+\ge \frac{\vol(K_{\rho/2})}{\covol(\iota(L))}
+=\frac{c_F\,2^{-[F:\Q]}\prod_{\sigma\colon F\hookrightarrow\C}\rho(\sigma)}{\covol(\iota(L))},
+\]
+where $c_F>0$ is the archimedean volume factor of $V_\R$. Taking logarithms and substituting $\log\covol(\iota(L))=\log\covol(\iota(B))-\log[L:B]_{\mathrm{gen}}$ yields the claimed bound with $C=[F:\Q]\log 2+\log\covol(\iota(B))-\log c_F$.
+\end{proof}
+
+% ==================================================================
+% Unit 3: P9.S2.R09
+% ==================================================================
+
+We now prove the $L^2$ arithmetic Hilbert--Samuel theorem in its block form, combining the projective reduction (\cref{res:P9.S2.R07}) and the projective space asymptotic (\cref{res:P9.S2.R08}) with metric change and the passage from a block datum to a one-block datum.
+
+% ------------------------------------------------------------------ P9.S2.R09.L1
+\begin{lemma}[Change of metric, resolution, and volume for block data]\label{res:P9.S2.R09.L1}\Origin{F}
+Let $d$ and $d'$ be two block Hilbert--Samuel data \textup(\cref{res:P9.S2.R01}\textup) of dimension $D+1$ ($D\ge 1$) with the same generic point $y$ and the same active block index $k_0\in K$. Then for every arithmetic intersection system $I$ \textup(\cref{res:P9.S1.R21}\textup),
+\[
+\delta_{d'}(n)-\delta_d(n)=o(n^{D+1})\qquad\text{as }n\to\infty.
+\]
+\end{lemma}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockMetricChange.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockMetricChange.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockMeasureChange.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockDefectMetricChange.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockRealGramComparison.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockComplexGramMetricChange.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockResolutionDegree.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockResolutionMixedIntegral.\allowbreak{}proof}\par}
+
+\begin{proof}
+Write $d=(y,k_0,\bar A,\mathfrak p_0,J,\mathcal{R},\mathrm{d}V)$ and $d'=(y,k_0,\bar A',\mathfrak p_0',J',\mathcal{R}',\mathrm{d}V')$, and introduce the intermediate block datum $d^\#=(y,k_0,\bar A',\mathfrak p_0',J,\mathcal{R},\mathrm{d}V)$ sharing the metric $\bar A'$ of $d'$ and the resolution and measure $(\mathcal{R},\mathrm{d}V)$ of $d$. We bound $\delta_{d'}(n)-\delta_{d^\#}(n)$ and $\delta_{d^\#}(n)-\delta_d(n)$ separately.
+
+\emph{Step 1: Resolution and measure change.} Because $d^\#$ and $d'$ share $(y,k_0,\bar A')$, their top self-intersections are identical, so $\delta_{d'}(n)-\delta_{d^\#}(n)=\hat\chi_{d'}(n)-\hat\chi_{d^\#}(n)$. Fix a $\Z$-basis of $M_n$ and let $G^\#, G'$ be the corresponding real Gram matrices for $d^\#$ and $d'$. By the sup--$L^2$ comparison (\cref{res:P9.S2.R04}) applied to $d^\#$ and $d'$, there is $L\ge 1$ such that for all $n\ge 1$ and all forms $f$ of degree $n e_{k_0}$,
+\[
+\sup_{X(\C)^{\mathrm{cone}}}\frac{\abs{f(z)}}{h_{A'}(z)^n}\le L\,n^{D/2}\min(\norm{f}_{L^2,d^\#,n},\,\norm{f}_{L^2,d',n}).
+\]
+\begin{sloppypar}\noindent
+Since $\mathrm{d}V$ and $\mathrm{d}V'$ are probability measures, averaging the pointwise sup bound yields $a^\mathsf{T} G' a\le (L n^{D/2})^2 (a^\mathsf{T} G^\# a)$ and $a^\mathsf{T} G^\# a\le (L n^{D/2})^2 (a^\mathsf{T} G' a)$ for all $a\in\R^{r_n}$, whence $\abs{\log\det G'-\log\det G^\#}\le 2r_n\log(L n^{D/2})$. By \cref{res:P9.S2.R14}\,(b), $r_n=\rk_\Z M_n\le 2L^2 n^D$, so
+\[
+\abs{\hat\chi_{d'}(n)-\hat\chi_{d^\#}(n)}\le 2L^2 n^D (\log L + D\log n)=o(n^{D+1})
+\]
+(formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockMeasureChange.\allowbreak{}proof}).
+\end{sloppypar}
+
+\emph{Step 2: Metric change on the fixed resolution $(\mathcal{R},\mathrm{d}V)$.} Let $\hat\chi^{\C}_{d}(n)$ and $\hat\chi^{\C}_{d^\#}(n)$ denote the complex (un-symmetrised) log-Gram determinants built from the single integral $\int_{\mathcal{R}} f\bar g\,h^{-2n}\,\mathrm{d}V$. Comparing the conjugation-symmetrised norm with the unsymmetrised one via \cref{res:P9.S2.R04} on $X(\C)^{\mathrm{cone}}$ and the dense open locus where $\mathcal{R}$ lifts bijectively (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockResolutionSupBound.\allowbreak{}proof}), together with the rank bound $r_n=O(n^D)$ from \cref{res:P9.S2.R14}\,(b), gives $\abs{\hat\chi_d(n)-\hat\chi^\C_d(n)}=O(n^D\log n)$ and likewise for $d^\#$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockRealGramComparison.\allowbreak{}proof}).
+
+On the compact complex manifold $\mathcal{R}$ of dimension $D$, the pulled-back bundles and weights $W_0, W_1$ corresponding to $2\log h_A$ and $2\log h_{A'}$ are smooth and semipositive (using semipositivity of $\bar A$ relative to $\mathfrak p_0\subseteq\mathfrak p_y$ and the holomorphic lift to $\mathcal{R}$), with $a(\bar A)=a(\bar A')=e_{k_0}$. Pulling back $M_n\otimes\C$ gives subspaces $V_n\subseteq H^0(\mathcal{R},L^n)$ whose dimension equals $\rk_\Z M_n$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockResolutionDegree.\allowbreak{}proof}) and satisfies
+\[
+\dim V_n = \frac{\deg_{e_{k_0}}(X_\Q)}{D!}n^D + O(n^{D-1})
+=\Bigl(\int_{\mathcal{R}}\frac{c_1(L,W_t)^D}{D!}\Bigr)n^D + O(n^{D-1})
+\]
+for every $t\in[0,1]$, by \cref{res:P9.S1.R12} and the degree computation on the block resolution \textup(where $W_t:=(1-t)W_0+tW_1$, so $c_1(L,W_t)=(1-t)c_1(\bar A)+t c_1(\bar A')$\textup). \begin{sloppypar}\noindent
+Applying the analytic metric-change formula (\cref{res:P9.S2.R03}) to $(V_n, W_0, W_1, \mathrm{d}V)$ on $\mathcal{R}$ yields
+\[\begin{aligned}
+\hat\chi^\C_{d^\#}(n)&-\hat\chi^\C_d(n) \\
+&=\frac{n^{D+1}}{D!}\int_0^1\!\int_{\mathcal{R}}\log\frac{h_{A'}}{h_A}\,c_1(L,W_t)^D\,\mathrm{d}t + o(n^{D+1})
+\end{aligned}\]
+(formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockComplexGramMetricChange.\allowbreak{}proof}). Expanding $c_1(L,W_t)=(1-t)c_1(\bar A)+t c_1(\bar A')$ binomially and integrating $t\in[0,1]$ expresses this integral as $\frac{1}{D+1}\sum_{i=0}^D\int_{\mathcal{R}}\log(h_{A'}/h_A)\,c_1(\bar A')^i\wedge c_1(\bar A)^{D-i}$, which by \cref{res:P9.S2.R03} (\LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockResolutionMixedIntegral.\allowbreak{}proof}) and the telescoping formula of \cref{res:P9.S1.R22}\,(b) equals
+\[
+\frac{I(X;\bar A'^{D+1})-I(X;\bar A^{D+1})}{(D+1)!}\,n^{D+1}.
+\]
+\end{sloppypar}
+Combining Steps~1 and~2 gives $\delta_{d'}(n)-\delta_d(n)=o(n^{D+1})$.
+\end{proof}
+
+% ------------------------------------------------------------------ P9.S2.R09.L2
+\begin{lemma}[Block-image reduction to a one-block datum]\label{res:P9.S2.R09.L2}\Origin{F}
+Let $d=(y,k_0,\bar A,\mathfrak p_0,J,\mathcal{R},\mathrm{d}V)$ be a block Hilbert--Samuel datum of dimension $D+1$ ($D\ge 1$). Then there exist a block datum $d_0=(y,k_0,\bar A_{\mathrm{FS}},\dots)$ with the Fubini--Study metric on block $k_0$, an integer $r\ge 1$, integer matrices $M\in\mathrm{Mat}_{r\times \abs{\iota_{k_0}}}(\Z)$ and $N\in\mathrm{Mat}_{\abs{\iota_{k_0}}\times r}(\Z)$, and a one-block Hilbert--Samuel datum $d'$ over $\mathbb{P}^{r-1}_\Z$ with generic point $x\in\Omega^r$ such that:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $x_j=\sum_i M_{j,i} y_{k_0,i}$, $y_{k_0,i}=\sum_j N_{i,j} x_j$, and $x_1,\dots,x_r$ are $\Z$-linearly independent;
+\item $\mathfrak p_x$ defines an arithmetic variety of dimension $D+1$ and $h_{\bar A_{\mathrm{FS}}}(z)=m'(\pi_M(z))$ on $X(\C)^{\mathrm{cone}}$, where $\pi_M(z)_j:=\sum_i M_{j,i}z_{k_0,i}$ and $m'(u)=\norm{Nu}_2$ is the pulled-back Fubini--Study metric;
+\item $\hat\chi_{d_0}(n)=\hat\chi_{d'}(n)$ for all $n\in\N$;
+\item for every intersection system $I$, $I(X;\bar A_{\mathrm{FS}}^{D+1})=I(X';\bar m'^{D+1})$ and $\deg_{e_{k_0}}(X_\Q)=\deg_{\cO(1)}(X'_\Q)$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockImageDatum.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockImageDatum.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockImageArith.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockImageInverse.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockImageMetrics.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockImageChi.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockImageTop.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockImageGenDeg.\allowbreak{}full}\par}
+
+\begin{proof}
+Choose a maximal $\Z$-linearly independent subset $x=(x_1,\dots,x_r)$ of the $\Z$-span of $\{y_{k_0,i}\}$ (or an integral basis of this finite-rank torsion-free $\Z$-module; $r\ge 1$ by relevance of $\mathfrak p_y$), giving integer matrices $M,N$ with $x=My_{k_0}$ and $y_{k_0}=Nx$. Since $y$ is block-birational at $k_0$, the ratio field generated by $x$ equals the ratio field of $y$, so they have the same transcendence degree $D$ over $\Q$; hence $\mathfrak p_x$ defines an arithmetic variety $X'$ of dimension $D+1$ in $\mathbb{P}^{r-1}_\Z$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockImageArith.\allowbreak{}proof}).
+
+To equip $X'$ with an analytic resolution using the same manifold $\mathcal{R}$, one constructs a single homogeneous form $F$ on $\mathbb{P}^{r-1}$ (vanishing outside the Zariski open locus where $\pi_M$ admits a regular inverse from the other blocks of $X$): using block-birationality at $k_0$, a non-vanishing form $g\in J$ normalised by a coordinate monomial, together with every ratio $y_{k,i}/y_{k,c_k}$ ($k\ne k_0$), can be written as ratios of degree-$n e_{k_0}$ forms; multiplying the resulting numerator of $g$, the coordinate $x_{k_0,c_{k_0}}$, and all denominators into a single product form $B_f$ pulled back via $N$ yields $F\notin\mathfrak p_x$ such that $\pi_M\colon X(\C)^{\mathrm{cone}}\setminus V(B_f)\to X'(\C)^{\mathrm{cone}}\setminus V(F)$ is bijective on projective orbits (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockImageInverse.\allowbreak{}proof}). Composing $\mathcal{R}\to X(\C)^{\mathrm{cone}}$ with $\pi_M$ therefore yields an analytic resolution $\mathcal{R}'$ of $(X',F)$ with the same manifold and measure $(\mathcal{R},\mathrm{d}V)$.
+
+Taking $d_0$ with $\bar A_{\mathrm{FS}}$ the Fubini--Study metric on block $k_0$ and $d'$ with $m'(u):=\norm{Nu}_2$ gives semipositivity of both metrics via linear pullbacks (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockImageMetrics.\allowbreak{}proof}), and $h_{\bar A_{\mathrm{FS}}}(z)=\norm{z_{k_0}}_2=\norm{N\pi_M(z)}_2=m'(\pi_M(z))$ on $X(\C)^{\mathrm{cone}}$. Because $M,N$ identify the $\Z$-modules of degree-$n e_{k_0}$ forms on $y$ and degree-$n$ forms on $x$ isometrically under $\mathrm{d}V$, their Gram determinants coincide, giving~(iii) (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockImageChi.\allowbreak{}proof}). Finally, the graph of $\pi_M$ has generic degree $1$ over $X'$ (by \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockGraphDeg.\allowbreak{}proof}), so \cref{res:P9.S1.R23} identifies the top self-intersections, while comparing Hilbert polynomials identifies the generic algebraic degrees (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockImageGenDeg.\allowbreak{}full}).
+\end{proof}
+
+% ------------------------------------------------------------------ P9.S2.R09
+\begin{theorem}[$L^2$ arithmetic Hilbert--Samuel, block form]\label{res:P9.S2.R09}\Origin{F}
+Let $d=(y,k_0,\bar A,\mathfrak p_0,J,\mathcal{R},\mathrm{d}V)$ be a block Hilbert--Samuel datum of dimension $D+1$ with $D\ge 1$ \textup(\cref{res:P9.S2.R01}\textup), and let $I$ be any arithmetic intersection system \textup(\cref{res:P9.S1.R21}\textup). Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $\delta_{X,\bar A}(n)=\hat\chi(n)-\hat A^{D+1}\,\dfrac{n^{D+1}}{(D+1)!}=o(n^{D+1})$ as $n\to\infty$;
+\item there exists $C>0$ such that for all $n\ge 1$, every multihomogeneous form $f\in\Z[x_{k,i}]$ of degree $ne_{k_0}$, and every $z\in X(\C)^{\mathrm{cone}}$,
+\[
+\frac{\abs{f(z)}}{h_A(z)^n}\le C\,n^{D/2}\norm{f}_{L^2,n}.
+\]
+\end{enumerate}
+\end{theorem}
+{\raggedright\sloppy\Lean{PositivityTheory.\allowbreak{}LocalParametersCuspidal.\allowbreak{}MB.\allowbreak{}HSM.\allowbreak{}theoremHSMBlock, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}TheoremHSMBlock.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}TheoremHSMBlock.\allowbreak{}of\_\allowbreak{}open, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}TheoremHSMBlock.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}ReductionToProjectiveBlock.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}ReductionToProjectiveBlock.\allowbreak{}proof}\par}
+
+\begin{proof}
+Part~(ii) is the sup--$L^2$ comparison already proved in \cref{res:P9.S2.R04}. For~(i), by \cref{res:P9.S2.R09.L2} there exist a block datum $d_0$ on $(y,k_0)$ and a one-block datum $d'$ over $\mathbb{P}^{r-1}_\Z$ with $\hat\chi_{d_0}(n)=\hat\chi_{d'}(n)$, $I(X;\bar A_{\mathrm{FS}}^{D+1})=I(X';\bar m'^{D+1})$, and $\deg_{e_{k_0}}(X_\Q)=\deg_{\cO(1)}(X'_\Q)$. By \cref{res:P9.S2.R09.L1}, $\delta_{d_0}(n)-\delta_d(n)=o(n^{D+1})$. Applying the projective reduction (\cref{res:P9.S2.R07}) to the one-block datum $d'$ yields
+\[
+\delta_{d'}(n)-\deg_{\cO(1)}(X'_\Q)\,\delta_{\mathbb{P}^D,\mathrm{FS}}(n)=o(n^{D+1}).
+\]
+Since $\delta_{d_0}(n)=\delta_{d'}(n)$ and $\deg_{\cO(1)}(X'_\Q)=\deg_{e_{k_0}}(X_\Q)$, subtracting gives
+\[
+\delta_{X,\bar A}(n)-\deg_{e_{k_0}}(X_\Q)\,\delta_{\mathbb{P}^D,\mathrm{FS}}(n)=o(n^{D+1}).
+\]
+Since $\delta_{\mathbb{P}^D,\mathrm{FS}}(n)=o(n^{D+1})$ by \cref{res:P9.S2.R08}, we conclude that $\delta_{X,\bar A}(n)=o(n^{D+1})$.
+\end{proof}
+
+% ==================================================================
+% Unit 4: P9.S2.R10
+% ==================================================================
+
+We turn next to the algebraic positivity inputs needed to construct ample twists and birational models from fibre-nef data. Let $S$ be a commutative ring and $V\subseteq S[x_{k,i}]$ a multihomogeneous ideal defining a closed subscheme $Y=V(V)\subseteq\prod_{k\in K}\mathbb{P}^{n_k}_S$. Recall that a multidegree $N\in\Z^K$ is *globally generated* on $Y$ if on each standard affine open chart $U_c=\{\prod_{k\in K} x_{k,c_k}\ne 0\}$ there exist finitely many \v{C}ech $0$-cocycles (global sections of $\cO_Y(N)$) whose restrictions to $U_c$ generate the unit ideal of $\cO_Y(N)(U_c)$; and $N$ is *ample* on $Y$ if there exists $q\ge 1$ such that $qN$ is globally generated on $Y$ and for every $e\in\Z^K$ there exists $c_1\in\N$ such that the first \v{C}ech cohomology $H^1_{\text{\v{C}ech}}(Y,\cO_Y(e+cqN))$ on the standard affine open cover vanishes for all $c\ge c_1$.
+
+% ------------------------------------------------------------------ P9.S2.R10
+\begin{theorem}[Kleiman-type ampleness on multiprojective schemes over a field]\label{res:P9.S2.R10}\Origin{C}
+Let $F$ be a field and $V\subseteq F[x_{k,i}]$ a multihomogeneous ideal defining a closed subscheme $Y=V(V)\subseteq\prod_{k\in K}\mathbb{P}^{n_k}_F$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \textup{(Kleiman's criterion.)} Suppose $\alpha\in\Z^K$ is nef on $Y$ \textup(meaning that $(\alpha\cdot W)\ge 0$ for every $1$-dimensional closed multiprojective subvariety $W\subseteq Y$ over $F$\textup). Then for all integers $a,b\ge 1$, the multidegree $b\alpha+a\mathbf{1}$ \textup(where $\mathbf{1}=(1,\dots,1)\in\Z^K$\textup) is ample on $Y$ in the \v{C}ech sense above.
+
+\item \textup{(Special fibres of arithmetic varieties.)} Let $X=V(\mathfrak p_y)\subseteq\prod_{k\in K}\mathbb{P}^{n_k}_\Z$ be an arithmetic variety of dimension $D+1$ \textup(\cref{res:P9.S1.R01}\textup) and let $\alpha\in\Z^K$ be fibre-nef on $X$ \textup(\cref{res:P9.S1.R03}\textup). Then for every prime $\ell$ and all integers $a,b\ge 1$, $b\alpha+a\mathbf{1}$ is ample on the fibre $X_\ell=X\times_{\operatorname{Spec}\Z}\operatorname{Spec}\F_\ell$.
+
+\item \textup{(Generic fibre from semipositivity.)} Let $X=V(\mathfrak p_y)$ be an arithmetic variety of dimension $D+1$, let $\mathfrak p_0\subseteq\mathfrak p_y$, and let $\bar M$ be a hermitian line bundle on $X$ that is semipositive relative to $\mathfrak p_0$. Then for all integers $a,b\ge 1$, $b\,a(\bar M)+a\mathbf{1}$ is ample on the generic fibre $X_\Q$.
+
+\item \textup{(Positivity of top degrees.)} In the setting of~\textup{(a)}, if $W\subseteq\prod_{k\in K}\mathbb{P}^{n_k}_F$ is an $e$-dimensional multiprojective variety over $F$ \textup($e\ge 0$\textup) and $\alpha_1,\dots,\alpha_e\in\Z^K$ are nef on $W$, then $(\alpha_1\cdots\alpha_e\cdot W)\ge 0$. Consequently, for any arithmetic variety $X=V(\mathfrak p_y)$ of dimension $D+1$ and any $\alpha\in\Z^K$ that is nef on $X_\Q$ \textup(in particular $\alpha=a(\bar M)$ in the setting of~\textup{(c)}\textup), one has $\deg_{q\alpha+\mathbf{1}}(X_\Q)>0$ for every $q\ge 0$.
+\end{enumerate}
+\end{theorem}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}KleimanScheme.\allowbreak{}proof, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}ArakelovGeometry.\allowbreak{}KH.\allowbreak{}AmpleV, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}KleimanScheme.\allowbreak{}Statement, PositivityTheory.\allowbreak{}KAmp.\allowbreak{}kAmp, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}NefAmpleFibre.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}NefAmpleFibre.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}NefAmpleGeneric.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}KleimanNefF.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}NefPlusAmpleDegree.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}NefPlusAmpleDegree.\allowbreak{}proof}\par}
+
+\begin{proof}
+\emph{Part~(a).} When $Y=\emptyset$ ($V$ is irrelevant), the conditions hold vacuously; assume $Y\ne\emptyset$. Since $\mathbf{1}=(1,\dots,1)$ corresponds to the very ample Segre line bundle on $\prod_{k\in K}\mathbb{P}^{n_k}_F$, Kleiman's criterion (\cref{res:A.9.2}, Kleiman 1966, ch.~III, \S2, Thm.~1) implies that $b\alpha+a\mathbf{1}$ is ample on $Y$ for all $a,b\ge 1$. Because each standard chart $U_c$ is affine and $Y$ is separated, \v{C}ech cohomology on the standard affine open cover computes coherent sheaf cohomology; by Serre's cohomological characterisation of ampleness and Serre's finiteness and vanishing theorems (\cref{res:A.9.2}, EGA~III, Prop.~2.6.1 and Thm.~2.2.1), a positive multiple $q(b\alpha+a\mathbf{1})$ is globally generated and $H^1_{\text{\v{C}ech}}(Y,\cO_Y(e+cq(b\alpha+a\mathbf{1})))=0$ for every $e\in\Z^K$ and all $c\gg 0$.
+
+\emph{Part~(b).} For any prime $\ell$, a $1$-dimensional closed multiprojective subvariety $W\subseteq X_\ell$ corresponds to a characteristic-$\ell$ multiprojective prime containing $\mathfrak p_y$ of Krull dimension $1+\abs{K}$; by fibre-nefness of $\alpha$ and the equality of vertical degrees with intersection numbers over $\F_\ell$ (\cref{res:P9.S1.R16}), $\alpha$ is nef on $X_\ell$, so~(a) applies.
+
+\emph{Part~(c).} For any $1$-dimensional closed multiprojective subvariety $W\subseteq X_\Q$, its closure $\overline{W}\subset X$ is an arithmetic surface containing $\mathfrak p_0$, so $\bar M|_{\overline{W}}$ is smooth and semipositive. By \cref{res:P9.S1.R12} (\LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}NefAmpleGeneric.\allowbreak{}proof}), $(a(\bar M)\cdot W)=\int_{\overline{W}(\C)}c_1(\bar M)\ge 0$. Thus $a(\bar M)$ is nef on $X_\Q$, and~(a) gives ampleness of $b\,a(\bar M)+a\mathbf{1}$ on $X_\Q$.
+
+\emph{Part~(d).} Let $H:=\mathbf{1}$. Any globally generated multidegrees $B_1,\dots,B_e\in\Z^K$ on $W$ satisfy $(B_1\cdots B_e\cdot W)\ge 0$ by induction on $e$: at $e=0$ the degree is a dimension, while for $e\ge 1$ a global $0$-cocycle of $B_e$ non-vanishing on a chart yields an effective rational section $f/t$ on $W$, and cutting via \cref{res:P9.S1.R16} reduces to lower dimension (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}GeneratedProductNonneg.\allowbreak{}proof}). For any integer $q\ge 1$, part~(a) supplies $p_j\ge 1$ such that $B_j:=p_j(q\alpha_j+H)$ is globally generated on $W$ ($1\le j\le e$), so expanding $(B_1\cdots B_e\cdot W)\ge 0$ by multilinearity (\cref{res:P9.S1.R16}) gives
+\[
+0\le \Bigl(\prod_{j=1}^e p_j\Bigr)\sum_{S\subseteq\{1,\dots,e\}} q^{\abs{S^c}}\,(\tilde\alpha_{1,S}\cdots\tilde\alpha_{e,S}\cdot W),
+\qquad
+\tilde\alpha_{j,S}:=\begin{cases} H & \text{if }j\in S,\\ \alpha_j & \text{if }j\notin S,\end{cases}
+\]
+as a polynomial in $q\ge 1$ whose leading coefficient \textup($S=\emptyset$\textup) is $(\alpha_1\cdots\alpha_e\cdot W)$; hence $(\alpha_1\cdots\alpha_e\cdot W)\ge 0$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}KleimanNefF.\allowbreak{}proof}).
+
+Now let $\alpha\in\Z^K$ be nef on $X_\Q$ (in particular $\alpha=a(\bar M)$ by the proof of~(c)). Because $\mathbf{1}$ is very ample under the Segre embedding of $X_\Q$, its top degree satisfies $\deg_{\mathbf{1}}(X_\Q)>0$ (\cref{res:P9.S1.R16}; formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}GenDegAmple.\allowbreak{}full}). For $q=0$ this already gives $\deg_{\mathbf{1}}(X_\Q)>0$, and for $q\ge 1$ expanding $\deg_{q\alpha+\mathbf{1}}(X_\Q)=\sum_{S\subseteq\{1,\dots,D\}} q^{\abs{S}}\,(\beta_{1,S}\cdots\beta_{D,S}\cdot X_\Q)$ (where $\beta_{j,S}=\alpha$ for $j\in S$ and $\beta_{j,S}=\mathbf{1}$ for $j\notin S$, noting $\mathbf{1}$ is nef on $X_\Q$ by positivity of $\deg_{\mathbf{1}}$ on curves) makes every term $\ge 0$ by the first part of~(d), while the $S=\emptyset$ term is $\deg_{\mathbf{1}}(X_\Q)>0$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}NefPlusAmpleDegree.\allowbreak{}proof}).
+\end{proof}
+
+% ==================================================================
+% Unit 5: P9.S2.R11
+% ==================================================================
+
+We now prove that an integral multidegree $N\in\Z^K$ that is ample on $X_\Q$ and on every special fibre $X_\ell$, with $cN-\mathbf{1}$ ample on $X_\Q$, admits a positive multiple $aN$ generated globally over $\Z$ by sections that define a birational embedding into a single projective space. We isolate the three lifting ingredients as preliminary lemmas.
+
+% ------------------------------------------------------------------ P9.S2.R11.L1
+\begin{lemma}[Spreading a generic-fibre generating family]\label{res:P9.S2.R11.L1}\Origin{F}
+Let $X=V(\mathfrak p_y)\subseteq\prod_{k\in K}\mathbb{P}^{n_k}_\Z$ be an arithmetic variety of dimension $D+1$ and let $N\in\Z^K$ be ample on $X_\Q$ \textup(\cref{res:P9.S2.R10}\textup). Then there exist integers $q_1\ge 1$ and $m\ge 1$ such that for all $t\in\N$ there exist finitely many sections $s_1,\dots,s_{r_1}\in\Gamma_1(y, tq_1 N)$ such that on every standard affine chart $c$ \textup(with $y_{k,c_k}\ne 0$ for all $k$\textup), there exist $e\in\N$ and elements $u_1,\dots,u_{r_1}\in\Z[y_p/y_{k,c_k}]$ satisfying
+\[
+\sum_{j=1}^{r_1} u_j\Bigl(s_j\prod_{k\in K} y_{k,c_k}^{-tq_1 N_k}\Bigr) = m^e.
+\]
+\end{lemma}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}LiftSpread.\allowbreak{}proof}\par}
+
+\begin{proof}
+By ampleness of $N$ on $X_\Q$, there exists $q_1\ge 1$ such that $q_1 N$ is globally generated on $X_\Q$, yielding finitely many sections $\sigma_1,\dots,\sigma_l\in\Gamma^{\Q}_1(y,q_1 N)$ that generate the unit ideal of $\Q[y_p/y_{k,c_k}]$ on every non-vanishing chart $c$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}GenRead.\allowbreak{}exists\_\allowbreak{}sections\_\allowbreak{}of\_\allowbreak{}generatedV}). By clearing denominators across the finitely many charts (as in \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}ChartDenominator.\allowbreak{}proof}), there exists an integer $M\ge 1$ such that $M\sigma_i\in\Gamma_1(y,q_1 N)$ for all $1\le i\le l$, and there exists an integer $\Delta\ge 1$ such that for every chart $c$, the coefficients $v_{c,i}\in\Q[y_p/y_{k,c_k}]$ in the partition of unity $\sum_{i=1}^l v_{c,i}(\sigma_i\prod_k y_{k,c_k}^{-q_1 N_k})=1$ satisfy $\Delta v_{c,i}\in\Z[y_p/y_{k,c_k}]$.
+
+Set $m:=\Delta M\ge 1$. For any $t\in\N$, take the finite family of $t$-fold products $\prod_{r=1}^t (M\sigma_{i_r})\in\Gamma_1(y,tq_1 N)$ indexed by $(i_1,\dots,i_t)\in\{1,\dots,l\}^t$. On each non-vanishing chart $c$, multiplying by the corresponding products $\prod_{r=1}^t (\Delta v_{c,i_r})\in\Z[y_p/y_{k,c_k}]$ and summing over $\{1,\dots,l\}^t$ yields
+\[
+\Bigl(\sum_{i=1}^l (\Delta v_{c,i})\cdot (M\sigma_i)\prod_{k\in K} y_{k,c_k}^{-q_1 N_k}\Bigr)^t = (\Delta M)^t = m^t.
+\]
+\end{proof}
+
+% ------------------------------------------------------------------ P9.S2.R11.L2
+\begin{lemma}[Lifting sections and relations from prime fibres]\label{res:P9.S2.R11.L2}\Origin{F}
+Let $X=V(\mathfrak p_y)\subseteq\prod_{k\in K}\mathbb{P}^{n_k}_\Z$ be an arithmetic variety of dimension $D+1$, let $\ell$ be a prime, and suppose $N\in\Z^K$ is ample on the fibre $X_\ell$. Then there exist $q_\ell\ge 1$ and $t_\ell\in\N$ such that for every $t\ge t_\ell$ there exist finitely many sections $s_1,\dots,s_r\in\Gamma_1(y,tq_\ell N)$ such that on every non-vanishing chart $c$, there exist $u_1,\dots,u_r,v\in\Z[y_p/y_{k,c_k}]$ satisfying
+\[
+\sum_{j=1}^r u_j\Bigl(s_j\prod_{k\in K} y_{k,c_k}^{-tq_\ell N_k}\Bigr) + \ell v = 1.
+\]
+\end{lemma}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}LiftAtPrime.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}FibreSectionLift.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}FibreRelLift.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}GeneratedPow.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}ReductionComplex.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}ZeroCocycleSection.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SecCochReduce.\allowbreak{}proof}\par}
+
+\begin{proof}
+By ampleness on $X_\ell$, there exist $q_\ell\ge 1$ and $t_\ell\in\N$ such that $q_\ell N$ is globally generated on $X_\ell$ and $H^1_{\text{\v{C}ech}}(X_\ell,\cO_{X_\ell}(tq_\ell N))=0$ for all $t\ge t_\ell$. Since tensor powers of globally generated bundles are globally generated (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}GeneratedPow.\allowbreak{}proof}), $tq_\ell N$ is also globally generated on $X_\ell$ for every $t\ge t_\ell$.
+
+We claim that every \v{C}ech $0$-cocycle $z\in Z^0_{\text{\v{C}ech}}(X_\ell,\cO_{X_\ell}(tq_\ell N))$ lifts to a global section $s\in\Gamma_1(y,tq_\ell N)$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}FibreSectionLift.\allowbreak{}proof}). Indeed, let $C^\bullet_\Z$ be the \v{C}ech complex of $\cO_X(tq_\ell N)$ over $\Z$, and let $\mathrm{red}_\ell\colon C^\bullet_\Z\to C^\bullet_{\F_\ell}$ be reduction modulo $\ell$. Because $X$ is integral and horizontal ($\mathfrak p_y\cap\Z=(0)$), each localisation $\Z[x_{k,i}]/\mathfrak p_y$ at chart monomials is $\ell$-torsion-free, $\mathrm{red}_\ell$ is surjective on cochains, and $\ker(\mathrm{red}_\ell)=\ell\,C^\bullet_\Z$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}ReductionComplex.\allowbreak{}proof}). By Serre finiteness on $X$ (\cref{res:A.9.2}), $H^1_{\text{\v{C}ech}}(X,\cO_X(tq_\ell N))$ is a finitely generated $\Z$-module. The surjectivity of $\mathrm{red}_\ell$ and vanishing of $H^1_{\text{\v{C}ech}}(X_\ell,\cO_{X_\ell}(tq_\ell N))$ imply that multiplication by $\ell$ on $H^1_{\text{\v{C}ech}}(X,\cO_X(tq_\ell N))$ is surjective: given a $1$-cocycle $x_1\in Z^1(C^\bullet_\Z)$, its reduction $\mathrm{red}_\ell(x_1)$ is a coboundary $\mathrm{d}(\mathrm{red}_\ell u)$ for some $u\in C^0_\Z$, so $x_1-\mathrm{d}u=\ell x'_1$ for some $x'_1\in C^1_\Z$; $\ell$-torsion-freeness forces $\mathrm{d}x'_1=0$, so $[x_1]=\ell[x'_1]$ in $H^1$. Since a surjective endomorphism of a finitely generated module over a commutative ring is injective (Orzech's property), multiplication by $\ell$ on $H^1_{\text{\v{C}ech}}(X,\cO_X(tq_\ell N))$ is injective. Now lift $z\in Z^0(C^\bullet_{\F_\ell})$ to $w\in C^0_\Z$; then $\mathrm{d}w=\ell w'$ for a $1$-cocycle $w'\in Z^1(C^\bullet_\Z)$ satisfying $\ell[w']=0$ in $H^1$, hence $[w']=0$ by injectivity, so $w'=\mathrm{d}v$ for some $v\in C^0_\Z$. Then $w-\ell v\in Z^0(C^\bullet_\Z)$ reduces to $z$. By \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}ZeroCocycleSection.\allowbreak{}proof}, every integral \v{C}ech $0$-cocycle is represented by a global section $s\in\Gamma_1(y,tq_\ell N)$, whose \v{C}ech evaluation commutes with $\mathrm{red}_\ell$ (\LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SecCochReduce.\allowbreak{}proof}).
+
+Collecting lifts of all local generating $0$-cocycles of $\cO_{X_\ell}(tq_\ell N)$ across the finitely many $0$-cells gives finitely many sections $s_1,\dots,s_r\in\Gamma_1(y,tq_\ell N)$ whose images modulo $\ell$ generate the unit ideal on every non-vanishing chart $c$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}FibreRelLift.\allowbreak{}proof}), giving the desired relation modulo $\ell$.
+\end{proof}
+
+% ------------------------------------------------------------------ P9.S2.R11.L3
+\begin{lemma}[Birational tuples from an ample twist $cN-\mathbf{1}$]\label{res:P9.S2.R11.L3}\Origin{F}
+Let $X=V(\mathfrak p_y)\subseteq\prod_{k\in K}\mathbb{P}^{n_k}_\Z$ be an arithmetic variety of dimension $D+1$ with birational generic point $y$, and assume $cN-\mathbf{1}$ is ample on $X_\Q$ for some $c\ge 1$. Then there exist $q_3\ge 1$ and $t_3\in\N$ such that for all $t\ge t_3$ there exist finitely many sections $x'_1,\dots,x'_r\in\Gamma_1(y,tq_3 N)$ whose point $(x'_1:\dots:x'_r)$ is birational \textup(\cref{res:P9.S1.R01}\textup) with function field $\Omega$.
+\end{lemma}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}LiftBirationalAmple.\allowbreak{}full, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}LiftBirationalAmple.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}GeneratedNonzeroSection.\allowbreak{}proof}\par}
+
+\begin{proof}
+Since $cN-\mathbf{1}$ is ample on $X_\Q$, there exists $q'\ge 1$ such that $q'(cN-\mathbf{1})$ is globally generated on $X_\Q$, which furnishes a nonzero section $s\in\Gamma_1(y,q'(cN-\mathbf{1}))$ (after clearing denominators; formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}GeneratedNonzeroSection.\allowbreak{}proof}). Choose a chart $c_0$ with $y_{k,c_0(k)}\ne 0$ for all $k\in K$. Set $q_3:=q'c\ge 1$ and $t_3:=1$. For any $t\ge 1$, put $E_p(k):=tq'-1$ if $k=p_1$ and $E_p(k):=tq'$ if $k\ne p_1$ for each coordinate index $p=(p_1,p_2)$, and define
+\[
+x'_p := s^t \, y_p \prod_{k\in K} y_{k,c_0(k)}^{E_p(k)}.
+\]
+The multidegree of $x'_p$ is $t q'(cN-\mathbf{1})+\mathbf{e}_{p_1}+\sum_k E_p(k)\mathbf{e}_k = tq'c N = tq_3 N$, so $x'_p\in\Gamma_1(y,tq_3 N)$. Moreover, $x'_{(p_1,c_0(p_1))}=s^t\prod_k y_{k,c_0(k)}^{tq'}\ne 0$ and $x'_p/x'_{(p_1,c_0(p_1))} = y_p/y_{p_1,c_0(p_1)}$ for every $p=(p_1,p_2)$, so the ratio ring generated by $x'$ contains $\Z[y_q/y_{k,c_0(k)}]$. Since $y$ is birational, every element of $\Omega$ is a quotient of elements of $\Z[y_q/y_{k,c_0(k)}]$, hence a ratio of homogeneous linear forms in $x'$, proving that $x'$ is birational.
+\end{proof}
+
+% ------------------------------------------------------------------ P9.S2.R11
+\begin{proposition}[Lifting sections from fibres; birational models generated by small-degree sections]\label{res:P9.S2.R11}\Origin{F}
+Let $X=V(\mathfrak p_y)\subseteq\prod_{k\in K}\mathbb{P}^{n_k}_\Z$ be an arithmetic variety of dimension $D+1$ with birational generic point $y$, and let $N\in\Z^K$. Assume that $N$ is ample on $X_\Q$, that $N$ is ample on $X_\ell$ for every prime $\ell$, and that $cN-\mathbf{1}$ is ample on $X_\Q$ for some $c\ge 1$. Then there exist an integer $a\ge 1$ and finitely many sections $x'_1,\dots,x'_r\in\Gamma_1(y,aN)$ that generate $\cO(aN)$ on $X$ \textup(in the sense of \cref{res:P9.S2.R14}\,(d)\textup) and such that $(x'_1:\dots:x'_r)$ is birational with function field $\Omega$ \textup(thus giving a birational single-projective-space model of $X$\textup).
+\end{proposition}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}LiftModel.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}LiftModel.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}LiftModel.\allowbreak{}core, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}LiftModel.\allowbreak{}combine, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}LiftModel.\allowbreak{}birational\_\allowbreak{}of\_\allowbreak{}subfamily, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}ArakelovGeometry.\allowbreak{}KH.\allowbreak{}GeneratesOn}\par}
+
+\begin{proof}
+Let $(q_1,m)$ be given by \cref{res:P9.S2.R11.L1}, let $(q_\ell,t_\ell)$ be given by \cref{res:P9.S2.R11.L2} for each prime $\ell\mid m$, and let $(q_3,t_3)$ be given by \cref{res:P9.S2.R11.L3}. Put
+\[
+Q:=q_1 q_3 \prod_{\ell\mid m} q_\ell \ge 1,
+\qquad
+t:= t_3 + 1 + \sum_{\ell\mid m} t_\ell \ge 1,
+\qquad
+a:=tQ\ge 1.
+\]
+Note that $a$ is a multiple $t^{(1)} q_1$ with $t^{(1)}\ge 1$, a multiple $t^{(\ell)} q_\ell$ with $t^{(\ell)}\ge t_\ell$ for every prime $\ell\mid m$, and a multiple $t^{(3)} q_3$ with $t^{(3)}\ge t_3$. Applying \cref{res:P9.S2.R11.L1,res:P9.S2.R11.L2,res:P9.S2.R11.L3} at these respective multiples produces finite subsets $F_1$, $F_\ell$ ($\ell\mid m$), and $F_3$ of $\Gamma_1(y,aN)$, and we take $F:=F_1\cup \bigcup_{\ell\mid m} F_\ell\cup F_3=\{x'_1,\dots,x'_r\}$.
+
+On every non-vanishing chart $c$, let $I_c\subseteq \Z[y_p/y_{k,c_k}]$ be the ideal generated by $\{f\prod_k y_{k,c_k}^{-a N_k} : f\in F\}$. By \cref{res:P9.S2.R11.L1}, $I_c$ contains $m^e$ for some $e\in\N$, while by \cref{res:P9.S2.R11.L2}, $I_c+(\ell)=(1)$ for every prime $\ell\mid m$. Hence $I_c$ is not contained in any prime ideal of $\Z[y_p/y_{k,c_k}]$ (any prime containing $I_c$ would contain $m^e$, hence some $\ell\mid m$, contradicting $I_c+(\ell)=(1)$), so $I_c=(1)$. Thus $F$ generates $\cO(aN)$ on $X$. Finally, since $F_3\subseteq F$ and $F_3$ generates $\Omega$ by ratios of degree-$1$ homogeneous forms, the larger tuple $F$ is also birational with function field $\Omega$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}LiftModel.\allowbreak{}birational\_\allowbreak{}of\_\allowbreak{}subfamily}).
+\end{proof}
+
+% ==================================================================
+% Unit 6: P9.S2.R12
+% ==================================================================
+
+We next prove a Kodaira-type existence lemma for a nonzero integral section of $kM-\mathbf{1}$ together with a uniform norm bound.
+
+% ------------------------------------------------------------------ P9.S2.R12.L1
+\begin{lemma}[Rational Kodaira section on the generic fibre]\label{res:P9.S2.R12.L1}\Origin{F}
+Let $X=V(\mathfrak p_y)\subseteq\prod_{k'\in K}\mathbb{P}^{n_{k'}}_\Z$ be an arithmetic variety of dimension $D+1$ ($D\ge 1$) with birational generic point $y$, and let $\alpha\in\Z^K$ be nef on $X_\Q$ with $\deg_\alpha(X_\Q)>0$. Then there exist an integer $k\ge 1$ and a nonzero rational section $e\in\Gamma^\Q_1(y,k\alpha-\mathbf{1})$, i.e.\ $e\in\Omega\setminus\{0\}$ such that $e\prod_{k'\in K} y_{k',c_{k'}}^{-(k\alpha_{k'}-1)}\in \Q[y_p/y_{k',c_{k'}}]$ for every non-vanishing chart $c$.
+\end{lemma}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}KodairaGeneric.\allowbreak{}Statement, GlobalTheory.\allowbreak{}T.\allowbreak{}kodaira\_\allowbreak{}generic\_\allowbreak{}of\_\allowbreak{}ample\_\allowbreak{}section\_\allowbreak{}count, PositivityTheory.\allowbreak{}HtPt.\allowbreak{}Siua.\allowbreak{}siu\_\allowbreak{}kodaira, PositivityTheory.\allowbreak{}HtPt.\allowbreak{}Siua.\allowbreak{}siu\_\allowbreak{}num, PositivityTheory.\allowbreak{}HtPt.\allowbreak{}Siub.\allowbreak{}siu\_\allowbreak{}segre, PositivityTheory.\allowbreak{}HtPt.\allowbreak{}Siub.\allowbreak{}siu\_\allowbreak{}segre\_\allowbreak{}of\_\allowbreak{}base, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}Kleiman.\allowbreak{}SectionCount.\allowbreak{}assembled}\par}
+
+\begin{proof}
+Set $d:=D-1\ge 0$, so $\dim X_\Q=d+1$. Replacing $X_\Q$ by its Segre join $\mathbb{P}^{N_0}_\Q\times X_\Q$ leaves generic intersection numbers invariant (\cref{res:P9.S1.R16}), where $H_0$ is the hyperplane class $\cO(1)$ on $\mathbb{P}^{N_0}_\Q$ restricting to $\mathbf{1}$ on $X_\Q$. To prove the lemma, it suffices to construct positive integers $a,m\ge 1$ and a nonzero rational section $\sigma\in\Gamma^\Q_1(y,a\alpha-m\mathbf{1})$, since choosing $i_k\in\iota_k$ with $y_{k,i_k}\ne 0$ for all $k\in K$ (by relevance of $\mathfrak p_y$) and multiplying $\sigma$ by $(\prod_{k\in K} y_{k,i_k})^{m-1}$ places it in $\Gamma^\Q_1(y,a\alpha-\mathbf{1})$ without vanishing.
+
+Let $f$ be the symmetric multi-additive intersection form on $X_\Q$ (\cref{res:P9.S1.R16}). Because $f(\alpha,\dots,\alpha)=\deg_\alpha(X_\Q)>0$, evaluating the polynomial $t\mapsto f(\alpha+t\mathbf{1},\dots,\alpha+t\mathbf{1})-(d+1)f(\alpha+t\mathbf{1},\dots,\alpha+t\mathbf{1},2t\mathbf{1})$ at $t=0$ yields $\deg_\alpha(X_\Q)>0$; by continuity there exists a rational $t>0$ where this difference is strictly positive (formalized as \LeanRef{PositivityTheory.\allowbreak{}HtPt.\allowbreak{}Siua.\allowbreak{}siu\_\allowbreak{}num}). Since $\alpha$ is nef on $X_\Q$ and $\mathbf{1}$ is ample, Kleiman's criterion (\cref{res:P9.S2.R10}\,(a)) implies that $\alpha+t\mathbf{1}$ is ample on $X_\Q$, so some positive integer multiple $A_1:=a\alpha+m\mathbf{1}$ ($a,m\ge 1$ with $m/a=t$) is very ample (\cref{res:A.9.2}). Setting $B_1:=2m\mathbf{1}$, homothety of $f$ by $a^{d+1}>0$ gives
+\[
+(d+1)\,(A_1^d\cdot B_1) < (A_1^{d+1}).
+\]
+
+We now establish Siu's asymptotic Riemann--Roch lower bound
+\[
+\dim_\Q H^0\bigl(X_\Q,\cO(n(A_1-B_1))\bigr)\ge \bigl((A_1^{d+1})-(d+1)(A_1^d\cdot B_1)\bigr)\frac{n^{d+1}}{(d+1)!}-C n^d
+\]
+for all sufficiently large $n$. Embedding $X_\Q$ via the very ample bundle $A_1$ gives $\dim_\Q H^0(X_\Q,\cO(n A_1))\ge (A_1^{d+1})\frac{n^{d+1}}{(d+1)!}-C_1 n^d$ from its Hilbert polynomial (\cref{res:P9.S1.R16}). Pick a nonzero global section $\beta\in H^0(X_\Q,\cO(B_1))$. Filtering the quotient sheaf $\cO_{X_\Q}/(\beta)$ by finitely many closed integral subvarieties $Z_j\subseteq X_\Q$ of dimension $e_j\le d$ (whose $d$-dimensional components occur with multiplicities summing with $\deg_{A_1}(Z_j)$ to $(A_1^d\cdot B_1)$ by cutting, \cref{res:P9.S1.R16}), multiplication by $\beta$ injects $H^0(X_\Q,\cO(nA_1-(i+1)B_1))$ into $H^0(X_\Q,\cO(nA_1-iB_1))$ with cokernel embedded into $\bigoplus_j H^0(Z_j,\cO(nA_1+c_j))$ for fixed shifts $c_j\in\Z$. Choosing $c_0\in\N$ such that $c_0 A_1-c_j$ admits a nonzero global section on every $Z_j$ (\cref{res:P9.S2.R10}\,(a)) embeds $H^0(Z_j,\cO(nA_1+c_j))$ into $H^0(Z_j,\cO((n+c_0)A_1))$, whose dimension is $\deg_{A_1}(Z_j)\frac{n^d}{d!}+O(n^d/n)$ if $e_j=d$ and $O(n^d/n)$ if $e_j<d$ (\cref{res:P9.S1.R16,res:A.9.2}). Hence there exists $C_2\ge 0$ such that for all sufficiently large $n$ and every $0\le i<n$,
+\[\begin{aligned}
+\dim_\Q H^0\bigl(X_\Q,\cO(nA_1-iB_1)\bigr)&-\dim_\Q H^0\bigl(X_\Q,\cO(nA_1-(i+1)B_1)\bigr) \\
+&\le (A_1^d\cdot B_1)\frac{n^d}{d!}+C_2 \frac{n^d}{n}.
+\end{aligned}\]
+Telescoping over $0\le i<n$ (since $n\cdot n^d/d!=(d+1)n^{d+1}/(d+1)!$ and $n\cdot n^d/n=n^d$) and subtracting from the lower bound for $\dim_\Q H^0(X_\Q,\cO(n A_1))$ yields the displayed inequality with $C=C_1+C_2$. Since $(A_1^{d+1})-(d+1)(A_1^d\cdot B_1)>0$, taking $n\gg 0$ produces a nonzero global section in $\Gamma^\Q_1(y,n(A_1-B_1))=\Gamma^\Q_1(y,na\alpha-nm\mathbf{1})$, proving the lemma with $k:=na\ge 1$.
+\end{proof}
+
+% ------------------------------------------------------------------ P9.S2.R12.L2
+\begin{lemma}[Clearing denominators and uniform sup-norm bounds]\label{res:P9.S2.R12.L2}\Origin{F}
+Let $X=V(\mathfrak p_y)\subseteq\prod_{k\in K}\mathbb{P}^{n_k}_\Z$ be an arithmetic variety, let $b\in\Z^K$, and let $\tau\in\N$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item For every $e\in\Gamma^\Q_\tau(y,b)$, there exists an integer $n\ge 1$ such that $ne\in\Gamma_\tau(y,b)$.
+\item Let $\bar A=(a,h_A)$ be a hermitian line bundle on $X$ with $h_A$ continuous on the cone $\{z:\forall k,\,z_k\ne 0\}$. Then for every $e\in\Gamma_\tau(y,a)$, there exists $C\ge 0$ such that $e$ is $\exp(C)$-bounded of level $\tau$ for $\bar A$ \textup(\cref{res:P9.S1.R05}\textup).
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}ChartDenominator.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SectionSupBound.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SectionSupBound.\allowbreak{}proof}\par}
+
+\begin{proof}
+For~(i), on each of the finitely many non-vanishing charts $c$, the element $e\prod_k y_{k,c_k}^{-\tau b_k}\in\Q[y_p/y_{k,c_k}]$ is a finite $\Q$-linear combination of monomials in the ratios $y_p/y_{k,c_k}$, so there is an integer $N_c\ge 1$ multiplying it into $\Z[y_p/y_{k,c_k}]$. Taking $n:=\prod_c N_c\ge 1$ gives $ne\in\Gamma_\tau(y,b)$.
+
+For~(ii), on each non-vanishing chart $c$, write $e\prod_k y_{k,c_k}^{-\tau a_k}=P_c(y_p/y_{k,c_k})$ for a polynomial $P_c$ with integer coefficients. On the locus $\{z\in X(\C)^{\mathrm{cone}} : \forall k\,\forall i,\,\abs{z_{k,i}}\le\abs{z_{k,c_k}}\}$, every ratio satisfies $\abs{z_{k,i}/z_{k,c_k}}\le 1$, so any representation $g(y)=e\,h_0(y)$ with $\deg g=\deg h_0+\tau a$ evaluates on $z$ to satisfy $\abs{g(z)}\le B_c\abs{h_0(z)}\prod_k\abs{z_{k,c_k}}^{\tau a_k}$ for a constant $B_c\ge 0$ depending on $P_c$. On the other hand, by compactness of the polydisc/unit-sphere product $\{\forall k,\,\max_i\abs{z_{k,i}}=1\}$ and continuity and positivity of $h_A$, there is $M_c>0$ with $\prod_k\abs{z_{k,c_k}}^{a_k}\le M_c h_A(z)$ whenever $\abs{z_{k,c_k}}=\max_i\abs{z_{k,i}}$ for all $k$. Setting $S:=\sum_{c\text{ non-vanishing}} B_c M_c^\tau\ge 0$ and $C:=\log(1+S)\ge 0$, for any $z\in X(\C)^{\mathrm{cone}}$ we choose $c$ maximising $\abs{z_{k,c_k}}$ in each block $k$ (so $z_{k,c_k}\ne 0$ and $y_{k,c_k}\ne 0$ since $X_{k,c_k}\notin\mathfrak p_y$) and obtain $\abs{g(z)}\le B_c M_c^\tau h_A(z)^\tau\abs{h_0(z)}\le e^C\abs{h_0(z)}h_A(z)^\tau$.
+\end{proof}
+
+% ------------------------------------------------------------------ P9.S2.R12
+\begin{proposition}[A Kodaira-type lemma with a bounded section]\label{res:P9.S2.R12}\Origin{F}
+Let $X=V(\mathfrak p_y)\subseteq\prod_{k'\in K}\mathbb{P}^{n_{k'}}_\Z$ be an arithmetic variety of dimension $D+1$ ($D\ge 1$) with birational generic point $y$, let $\mathfrak p_0\subseteq\mathfrak p_y$, and let $\bar M$ be a conjugation-invariant hermitian line bundle on $X$ that is semipositive relative to $\mathfrak p_0$, fibre-nef, and satisfies $\deg_{a(\bar M)}(X_\Q)>0$. Then there exist $k\ge 1$, $C\ge 0$, and $0\ne e\in\Gamma_1(y,k\,a(\bar M)-\mathbf{1})$ that is $\exp(C)$-bounded of level $1$ for the metric $\bar M^{\otimes k}\otimes \bar{\cO}(1,\dots,1)_{\mathrm{FS}}^{-1}$.
+\end{proposition}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}KodairaSection.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}KodairaSection.\allowbreak{}proof}\par}
+
+\begin{proof}
+Because $\bar M$ is smooth and semipositive relative to $\mathfrak p_0\subseteq\mathfrak p_y$, \cref{res:P9.S1.R12} shows that $a(\bar M)$ is nef on $X_\Q$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}NefOnGenericOfSemipos.\allowbreak{}proof}). Since $\deg_{a(\bar M)}(X_\Q)>0$, \cref{res:P9.S2.R12.L1} produces $k\ge 1$ and $0\ne e_0\in\Gamma^\Q_1(y,k\,a(\bar M)-\mathbf{1})$. By \cref{res:P9.S2.R12.L2}\,(i), there is an integer $n\ge 1$ such that $e:=n e_0\in\Gamma_1(y,k\,a(\bar M)-\mathbf{1})$ (with $e\ne 0$ as $\operatorname{char}\Omega=0$). Since the metric of $\bar M^{\otimes k}\otimes \bar{\cO}(1,\dots,1)_{\mathrm{FS}}^{-1}$ is continuous on the cone, \cref{res:P9.S2.R12.L2}\,(ii) supplies $C\ge 0$ such that $e$ is $e^C$-bounded of level $1$.
+\end{proof}
+
+% ==================================================================
+% Unit 7: P9.S2.R13
+% ==================================================================
+
+Finally, we prove the polynomial packing bound for small sections in the integral-closure section lattices $\Gamma^\nu_\tau(y,a)$. We prepare the rank bound for $\Gamma^\nu_\tau(y,a)$, the construction of an exponentially well-separated evaluation grid on $X(\C)^{\mathrm{cone}}$, and the elementary normed-space packing lemma.
+
+% ------------------------------------------------------------------ P9.S2.R13.L1
+\begin{lemma}[Finite generation and polynomial rank bound for $\Gamma^\nu_\tau$]\label{res:P9.S2.R13.L1}\Origin{F}
+Let $X=V(\mathfrak p_y)\subseteq\prod_{k\in K}\mathbb{P}^{n_k}_\Z$ be an arithmetic variety of dimension $D+1$ with birational generic point $y$, and let $a\in\Z^K$. Then for every $\tau\in\N$, $\Gamma^\nu_\tau(y,a)$ is a finitely generated free $\Z$-module, and there exists $C_1\ge 0$ \textup(independent of $\tau$\textup) such that
+\[
+\rk_\Z\Gamma^\nu_\tau(y,a)\le C_1(\tau+1)^D\qquad\text{for all }\tau\in\N.
+\]
+\end{lemma}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}NmSectionsRankBound.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}NmSectionsFinite.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}Conductor.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SecEq.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SecMRankBound.\allowbreak{}full, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SecMRankBound.\allowbreak{}proof}\par}
+
+\begin{proof}
+By relevance of $\mathfrak p_y$, fix a coordinate index $i_k\in\iota_k$ with $y_{k,i_k}\ne 0$ for each $k\in K$. Set $b_k:=\max(a_k,0)+1\ge 1$ for $k\in K$, so $a_k\le b_k$. Once we establish finite generation and the bound $\rk_\Z\Gamma^\nu_{\tau'}(y,b)\le C'_1(\tau'+1)^D$ for all $\tau'\ge\tau_1$, multiplying $\Gamma^\nu_\tau(y,a)$ by $\prod_{k\in K} y_{k,i_k}^{\tau_0(\tau) b_k - \tau a_k}$ \textup(where $\tau_0(\tau):=\max(\tau,\tau_1)$\textup) embeds $\Gamma^\nu_\tau(y,a)$ injectively into $\Gamma^\nu_{\tau_0(\tau)}(y,b)$; since $\tau_0(\tau)+1\le (\tau_1+1)(\tau+1)$, this yields $\rk_\Z\Gamma^\nu_\tau(y,a)\le C'_1(\tau_1+1)^D(\tau+1)^D$ for all $\tau\in\N$.
+
+First, for any positive multidegree $b\in\N_{\ge 1}^K$, the equality $\Gamma_\tau(y,b)=M_{\tau b}(y)$ holds for all sufficiently large $\tau\ge\tau_0$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SecEq.\allowbreak{}proof}, using Serre's vanishing/generation on a single projective space after Segre embedding in degree $b$). Second, on each non-vanishing chart $c$, the chart ring $A_c:=\Z[y_p/y_{k,c_k}]$ is a finitely generated $\Z$-algebra with fraction field $\Omega$ (as $y$ is birational), so its integral closure in $\Omega$ is a finite $A_c$-module and admits a nonzero chart conductor in $A_c$. Representing each chart conductor as $g_c(y)\prod_k y_{k,c_k}^{-\delta_c(k)}$ and taking a common product $\Phi(y)\in M_{k' b}(y)\setminus\{0\}$ yields a global conductor: $\Phi(y)\,\Gamma^\nu_\tau(y,b)\subseteq \Gamma_{\tau+k'}(y,b)=M_{(\tau+k')b}(y)$ for all $\tau\in\N$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}Conductor.\allowbreak{}proof}).
+
+Third, inside the polynomial ring $\Omega[T_k : k\in K]$ over the Noetherian ring $R:=\mathrm{im}(\Z[x_{k,i}]\to\Omega[T_k])$, multiplying the graded module $\bigoplus_{\tau\ge 0}\Gamma^\nu_\tau(y,b)\prod_{k\in K} T_k^{\tau b_k}$ by $\Phi(y)\prod_{k\in K} T_k^{k' b_k}$ embeds it into the cyclic $R$-module $R\cdot 1$. \begin{sloppypar}\noindent
+By Noetherianity of $R$, the graded module is finitely generated over $R$ by finitely many elements $e_j\in\Gamma^\nu_{d_j}(y,b)$ ($j\in J$), so for $\tau'\ge\tau_1:=\max_j d_j$,
+\[
+\Gamma^\nu_{\tau'}(y,b)\subseteq \sum_{j\in J} e_j\,M_{(\tau'-d_j)b}(y)
+\]
+(formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}NmSectionsFinite.\allowbreak{}proof}). Finally, the rank of $M_{mb}(y)$ is bounded by the dimension of the $mb$-graded piece of $\Q[x_{k,i}]/(\mathfrak p_y)_\Q$, which by the Hilbert polynomial bound on a projective variety of dimension $D$ over $\Q$ is at most $C(m+1)^D$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SecMRankBound.\allowbreak{}proof}). Summing over $j\in J$ yields $\rk_\Z\Gamma^\nu_{\tau'}(y,b)\le \abs{J}C(\tau'+1)^D$ for all $\tau'\ge\tau_1$, and hence the stated bound for $\Gamma^\nu_\tau(y,a)$ with $C_1:=\abs{J}C(\tau_1+1)^D$.
+\end{sloppypar}
+\end{proof}
+
+% ------------------------------------------------------------------ P9.S2.R13.L2
+\begin{lemma}[Evaluation grid separation]\label{res:P9.S2.R13.L2}\Origin{F}
+Let $X=V(\mathfrak p_y)\subseteq\prod_{k\in K}\mathbb{P}^{n_k}_\Z$ be an arithmetic variety of dimension $D+1$ with birational generic point $y$, and let $\bar A=(a,h)$ be a smooth hermitian line bundle on $X$. Then there exists $C\ge 0$ and, for every $\tau\in\N$, a finite subset $Z_\tau\subset X(\C)^{\mathrm{cone}}$ together with an additive evaluation map $\mathrm{ev}\colon \Gamma^\nu_\tau(y,a)\to\C^{Z_\tau}$ such that:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item for every $s\in\Gamma^\nu_\tau(y,a)$ and every $z\in Z_\tau$, there exist multihomogeneous forms $g,h_0\in\Z[x_{k,i}]$ with $\deg g=\deg h_0+\tau a$, $g(y)=s\,h_0(y)$, $h_0(z)\ne 0$, and $\mathrm{ev}(s)(z)=g(z)/h_0(z)$;
+\item if $s\in\Gamma^\nu_\tau(y,a)$ is small of level $\tau$ for $\bar A$, then $\abs{\mathrm{ev}(s)(z)}/h(z)^\tau\le 1$ for all $z\in Z_\tau$;
+\item for every nonzero $u\in\Gamma^\nu_\tau(y,a)$, there exists $z\in Z_\tau$ such that $\abs{\mathrm{ev}(u)(z)}/h(z)^\tau\ge e^{-C(\tau+1)}$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SmallSectionsSeparated.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SmallSectionsSeparated.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}GridSeparation.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}GridSeparation.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}NormalLocusRep.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}FibreNormBound.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}FibreNormMax.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}FibreNormPullback.\allowbreak{}proof\_\allowbreak{}dehom, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}RootGridLower.\allowbreak{}proof, MultiProjectiveCoordinates.\allowbreak{}grid\_\allowbreak{}separation}\par}
+
+\begin{proof}
+Using the chart conductors of \cref{res:P9.S2.R13.L1}, construct a single multihomogeneous form $f\notin\mathfrak p_y$ (the product over all charts of the conductor forms) such that for every $z\in X(\C)^{\mathrm{cone}}$ with $f(z)\ne 0$, picking a chart $c$ with $z_{k,c_k}\ne 0$ for all $k\in K$ yields for every $s\in\Gamma^\nu_\tau(y,a)$ a representation $g(y)=s\,h_0(y)$ with $\deg g=\deg h_0+\tau a$ and $h_0(z)\ne 0$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}NormalLocusRep.\allowbreak{}proof}). The value $g(z)/h_0(z)$ is independent of the choice of $(g,h_0)$ (since $g_1 h_2 - g_2 h_1\in\mathfrak p_y$ vanishes on $X(\C)^{\mathrm{cone}}$) and is additive in $s$.
+
+Next, apply a rational Noether projection on the Segre embedding of $X$ (\cref{res:P9.S2.R06.L1}) to obtain $D+1$ integer multihomogeneous forms $L_0,\dots,L_D$ of equal degree $e\in\N_{\ge 1}^K$ with no common zero on $X(\C)^{\mathrm{cone}}$ and algebraically independent evaluations $L_0(y),\dots,L_D(y)$. Taking a nonzero norm polynomial multiple of $f$ over the base ring produces a nonzero integer polynomial $G\in\Z[T_0,\dots,T_D]$ such that every point $z\in X(\C)^{\mathrm{cone}}$ lying over $\zeta\in\C^{D+1}\setminus V(G)$ satisfies $f(z)\ne 0$. Let $P:=\Q(L_i(y)/L_k(y) : L_k(y)\ne 0)$ and put $n:=[\Omega : P]\ge 1$. Comparing $h$ with the max-norm metric $\prod_k\norm{z_k}_\infty^{a_k}$ on the compact sphere product (\LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}MetricMaxComparison.\allowbreak{}proof}) and multiplying $u\in\Gamma^\nu_\tau(y,a)$ by $W^\tau$ for a fixed coordinate monomial $W$ of degree $qe-a$ ($q\ge 1$) passes from $a$ to a positive multiple $qe$. Fixing an index $j$ with $L_j(y)\ne 0$, the element $(uW^\tau)/L_j(y)^{q\tau}$ is integral over the affine coordinate ring away from the finitely many primes where $L_0,\dots,L_D$ share a zero modulo $p$. The constant term of its characteristic polynomial over $P$ defines a nonzero homogeneous polynomial in $\Q[L_0(y)/L_j(y),\dots,L_D(y)/L_j(y)]$; homogenising in $L_0,\dots,L_D$ of degree $nq\tau$, clearing denominators at the finitely many bad primes by a fixed power $M_0^\tau$, and bounding the roots via splitting over $\C$ gives a nonzero homogeneous integer polynomial $F\in\Z[T_0,\dots,T_D]$ of degree $nq\tau$ (hence $\deg_{T_i} F\le c(\tau+1)$ with $c=nq$) such that for every $\zeta\in(S^1)^{D+1}\setminus V(G)$ and every $M\ge 0$: if $\abs{\mathrm{ev}(u)(z)}/h(z)^\tau\le M$ on a finite set $\mathrm{Fib}(\zeta)\subset X(\C)^{\mathrm{cone}}$ of representatives of the projective fibre over $\zeta$, then $\abs{F(\zeta)}\le B^{\tau+1} M^n$ for a fixed constant $B\ge 1$ independent of $\tau$ and $u$.
+
+For a given $\tau\in\N$, put $m:=\deg G+c(\tau+1)+1$ and $S_G:=1+\sum_d\abs{\operatorname{coeff}_d(G)}$, and set $C:=\log(2BS_G)\ge 0$. Define $Z_\tau$ to be the union of $\mathrm{Fib}(\zeta)$ over all $m$-th roots-of-unity tuples $\zeta\in\mu_m^{D+1}$ with $G(\zeta)\ne 0$; then $Z_\tau$ is finite, contained in $X(\C)^{\mathrm{cone}}\setminus V(f)$, and satisfies~(i) and~(ii). Suppose for contradiction that $0\ne u\in\Gamma^\nu_\tau(y,a)$ had $\abs{\mathrm{ev}(u)(z)}/h(z)^\tau<e^{-C(\tau+1)}$ for all $z\in Z_\tau$. Since $\deg_{T_i}(GF)<m$ for every $i$, summing $(GF)(\zeta)\zeta^{-\nu}$ over $\zeta\in\mu_m^{D+1}$ extracts $m^{D+1}\operatorname{coeff}_\nu(GF)$ by root-of-unity orthogonality (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}RootGridLower.\allowbreak{}proof}); picking a multi-index $\nu$ with $\abs{\operatorname{coeff}_\nu(GF)}\ge 1$ therefore yields some $\zeta\in\mu_m^{D+1}$ with $\abs{G(\zeta)F(\zeta)}\ge 1$. In particular $G(\zeta)\ne 0$, so $\mathrm{Fib}(\zeta)\subseteq Z_\tau$ and the bound $M=e^{-C(\tau+1)}\le 1$ applies (with $n\ge 1$), giving
+\[
+1\le \abs{G(\zeta)}\,\abs{F(\zeta)} \le S_G\cdot B^{\tau+1} e^{-nC(\tau+1)} \le S_G B^{\tau+1} (2BS_G)^{-(\tau+1)} \le \frac{1}{2},
+\]
+a contradiction. This proves~(iii).
+\end{proof}
+
+% ------------------------------------------------------------------ P9.S2.R13.L3
+\begin{lemma}[Packing bound in finite-dimensional normed spaces]\label{res:P9.S2.R13.L3}\Origin{F}
+Let $V$ be a real normed vector space, $L\subseteq V$ a finitely generated $\Z$-submodule of rank $r$, and $S\subseteq L$ a finite subset. Suppose $b\ge 0$ is such that $\norm{x}\le 1$ for all $x\in S$ and $\norm{x-y}\ge e^{-b}$ for all distinct $x,y\in S$. Then
+\[
+\#S \le (3e^b)^r,
+\]
+and in particular, whenever $S\ne\emptyset$, $\log\#S\le r\,(b+\log 3)$.
+\end{lemma}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}Packing.\allowbreak{}proof}\par}
+
+\begin{proof}
+If $S=\emptyset$, then $0\le (3e^b)^r$ holds trivially. Assume $S\ne\emptyset$ and let $W:=\operatorname{span}_\R(L)\subseteq V$; then $\dim_\R W\le r$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}finrank\_\allowbreak{}span\_\allowbreak{}le\_\allowbreak{}finrank\_\allowbreak{}int}). Choosing an additively invariant Haar measure $\mu$ on $W$, the open balls $B_W(x,\frac{1}{2}e^{-b})$ for $x\in S$ are pairwise disjoint and contained in $B_W(0, 1+\frac{1}{2}e^{-b})$. Comparing $\mu$-volumes via scaling gives
+\[
+\#S\cdot \Bigl(\frac{1}{2}e^{-b}\Bigr)^{\dim W} \le \Bigl(1+\frac{1}{2}e^{-b}\Bigr)^{\dim W},
+\]
+whence $\#S\le (1+2e^b)^{\dim W}\le (3e^b)^r$ (since $b\ge 0$ implies $1+2e^b\le 3e^b$ and $3e^b\ge 1$; formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}card\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}separated\_\allowbreak{}of\_\allowbreak{}norm\_\allowbreak{}le}). Taking logarithms yields $\log\#S\le r(b+\log 3)$ whenever $S\ne\emptyset$.
+\end{proof}
+
+% ------------------------------------------------------------------ P9.S2.R13
+\begin{proposition}[Packing bound]\label{res:P9.S2.R13}\Origin{F}
+Let $X=V(\mathfrak p_y)\subseteq\prod_{k\in K}\mathbb{P}^{n_k}_\Z$ be an arithmetic variety of dimension $D+1$ with birational generic point $y$, let $\bar A=(a,h)$ be a smooth hermitian line bundle on $X$, and let $(\Lambda_\tau)_{\tau\in\N}$ be a sequence of additive subgroups $\Lambda_\tau\subseteq \Gamma^\nu_\tau(y,a)$. Then for every $\tau\in\N$, the set $\{s\in\Lambda_\tau : s\text{ is small of level }\tau\text{ for }\bar A\}$ is finite, and there exists $C\in\R$ \textup(independent of $\tau$\textup) such that
+\[
+\log\#\{s\in\Lambda_\tau : s\text{ is small of level }\tau\text{ for }\bar A\} \le C\,(\tau+1)^{D+1}\qquad\text{for all }\tau\in\N.
+\]
+\end{proposition}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}packing', ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}Geo.\allowbreak{}PackingStatement, MultiProjectiveCoordinates.\allowbreak{}packing\_\allowbreak{}statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SmallPacking.\allowbreak{}proof}\par}
+
+\begin{proof}
+By \cref{res:P9.S2.R13.L1}, $\Gamma^\nu_\tau(y,a)$ is a finitely generated free $\Z$-module of rank at most $C_1(\tau+1)^D$ for some $C_1\ge 0$. By \cref{res:P9.S2.R13.L2}, there exist $C_2\ge 0$ and, for each $\tau\in\N$, a finite set $Z_\tau\subset X(\C)^{\mathrm{cone}}$ and an additive map $\mathrm{ev}\colon \Gamma^\nu_\tau(y,a)\to\C^{Z_\tau}$. Define $\varphi_\tau\colon \Gamma^\nu_\tau(y,a)\to\C^{Z_\tau}$ by $\varphi_\tau(s)(z):=\mathrm{ev}(s)(z)/h(z)^\tau$, equipping $\C^{Z_\tau}$ with the supremum norm $\norm{\cdot}_\infty$.
+
+By \cref{res:P9.S2.R13.L2}\,(iii), $\varphi_\tau$ is injective on $\Gamma^\nu_\tau(y,a)$ (hence on $\Lambda_\tau$) and satisfies $\norm{\varphi_\tau(s)-\varphi_\tau(t)}_\infty\ge e^{-C_2(\tau+1)}$ for all distinct $s,t\in\Lambda_\tau$. By \cref{res:P9.S2.R13.L2}\,(ii), every small section $s\in\Lambda_\tau$ satisfies $\norm{\varphi_\tau(s)}_\infty\le 1$. Applying \cref{res:P9.S2.R13.L3} to the $\Z$-submodule $L:=\varphi_\tau(\Lambda_\tau)\subseteq \C^{Z_\tau}$ (whose rank satisfies $\rk_\Z L\le \rk_\Z \Gamma^\nu_\tau(y,a)\le C_1(\tau+1)^D$) and any finite subset $T$ of small sections in $\Lambda_\tau$ gives
+\[
+\#T \le \exp\Bigl(C_1(\tau+1)^D \bigl(C_2(\tau+1)+\log 3\bigr)\Bigr) \le \exp\bigl(C_1(C_2+\log 3)(\tau+1)^{D+1}\bigr).
+\]
+In particular, the set $T$ of all small sections in $\Lambda_\tau$ is finite. Since $0\in\Lambda_\tau$ is trivially small of level $\tau$, we have $T\ne\emptyset$, so taking logarithms yields $\log\#T\le C(\tau+1)^{D+1}$ with $C:=C_1(C_2+\log 3)$.
+\end{proof}
+
+\endgroup

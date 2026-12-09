@@ -1,0 +1,348 @@
+% P3_S2.tex -- Part III, Section 2: The joint slope inequality (Theorem F).
+% Body only. Units P3.S2.R01 to P3.S2.R09 of blueprint/results_part3.jsonl, in file order.
+
+\section{The joint slope inequality (Theorem F)}
+
+This section proves the joint slope inequality, Theorem F (\cref{res:P3.S2.R08}), and the form in which it is applied, \cref{res:P3.S2.R09}. A finitely generated lattice $L$ over a totally complex number field receives maps $B_i$ from a finite family of lattices $N_i$; Theorem F bounds the slope of $L$ from below by any lower bound $s$ of the weighted mean of the numbers $\slope(N_i)-h_i$ (where $h_i$ bounds the height of $B_i$), up to an error controlled by the excess of the maximal slopes over $s$ and by how far the matrices of the maps at one infinite place are from a tight frame. The first subsection turns bounds on Gram blocks, of the kind provided by the near-orthogonality link, into the two frame conditions (F1), (F2) and shows that a tight frame misses little; the second proves Theorem F from these facts, from the canonical steps of \cref{res:P3.S1.R10d} and from the slope inequality \cref{res:P3.S1.R12}. The corollary is used in Part XIV, in the proof of the frame clause of the global link.
+
+\medskip\noindent\emph{Conventions.} A \emph{Hermitian space} is a finite-dimensional complex vector space with a positive definite Hermitian inner product $\langle\cdot,\cdot\rangle$, conjugate-linear in the first variable. For a finite set $S$, $\C^S$ carries the standard inner product ($\C^{\emptyset}=0$). A matrix $A\in M_{S\times S'}(\C)$, with rows indexed by $S$ and columns by $S'$, is identified with the linear map $\C^{S'}\to\C^{S}$, $y\mapsto Ay$; its adjoint is the conjugate transpose $A^*$, and $M_{p\times p'}(\C)$ is the case $S=\{1,\dots,p\}$, $S'=\{1,\dots,p'\}$. A matrix $V$ with $V^*V=1$ is an \emph{isometry}. For a linear map $A:E\to F$ of Hermitian spaces, $\norm{A}_{\HS}^2=\operatorname{tr}(A^*A)=\sum_l\norm{Ae_l}^2$ for every orthonormal basis $(e_l)$ of $E$; for a matrix $A\in M_{S\times S'}(\C)$, $\norm A_{\HS}^2=\sum_{(s,s')\in S\times S'}\abs{A_{ss'}}^2$. We use three standard facts: the Cauchy--Schwarz inequality $\abs{\operatorname{tr}(XY)}\le\norm X_{\HS}\norm Y_{\HS}$ for $X:E\to F$, $Y:F\to E$; the triangle inequality for $\norm\cdot_{\HS}$; and Bessel's inequality $\sum_l\norm{Ag_l}^2\le\norm A_{\HS}^2$ for every orthonormal family $(g_l)$ in $E$ (extend it to an orthonormal basis).
+
+\emph{Weighted families and the frame conditions.} A \emph{weighted family} on a Hermitian space $H$ is a finite family $(B_i,\gamma_i)_{i\in I}$ of linear maps $B_i:V_i\to H$ from Hermitian spaces $V_i$ and of real numbers $\gamma_i\ge0$. Its \emph{Gram blocks}, \emph{frame operator} and \emph{total rank} are
+\[
+\Kuu{i}{i'}=\sqrt{\gamma_i\gamma_{i'}}\,B_i^*B_{i'}:V_{i'}\to V_i,\qquad Q=\sum_{i\in I}\gamma_iB_iB_i^*:H\to H,
+\]
+and $\mathcal R=\sum_{i\in I}\dim V_i$.
+Thus $\Kuu ii=\gamma_iB_i^*B_i$, and $Q$ is Hermitian and positive semidefinite, so that $\operatorname{tr}Q$ and $\operatorname{tr}(Q^2)$ are real and non-negative. For real numbers $\eta$, $e$ the family satisfies
+\begin{align*}
+&\text{(F1)}_\eta: && (\dim H)\operatorname{tr}(Q^2)\le(1+\eta)(\operatorname{tr}Q)^2,\\
+&\text{(F2)}_e: && \textstyle\sum_{i\in I}\norm{\Kuu ii-1}_{\HS}^2\le e\,\mathcal R .
+\end{align*}
+If $\dim H>0$, (F1)$_\eta$ reads $\operatorname{tr}(Q^2)\le(1+\eta)(\operatorname{tr}Q)^2/\dim H$; if $\dim H=0$ both sides vanish. A family of matrices $B_i\in M_{S\times S_i}(\C)$ with weights $\gamma_i\ge0$ is regarded as a weighted family on $\C^{S}$ with $V_i=\C^{S_i}$.
+
+%=====================================================================
+\subsection{Tight frames from Gram bounds}
+
+\begin{lemma}[Trace identities for a weighted family]\label{res:P3.S2.R01}
+\Origin{F}
+Let $\mathcal U$ be a finite set, $D\ge0$ an integer, and for $u\in\mathcal U$ let $\du u\ge0$ be an integer, $B_u\in M_{D\times\du u}(\C)$ and $\gamma_u\ge0$; let $\Kuu u{u'}$ and $Q$ be the Gram blocks and the frame operator of the weighted family $(B_u,\gamma_u)_{u\in\mathcal U}$. Then:
+\begin{itemize}[leftmargin=2.2em]
+\item[(a)] $\operatorname{tr}Q=\sum_{u}\operatorname{tr}\Kuu uu$, and each $\operatorname{tr}\Kuu uu$ is real;
+\item[(b)] $\operatorname{tr}(Q^2)=\sum_{u,u'\in\mathcal U}\norm{\Kuu u{u'}}_{\HS}^2$;
+\item[(c)] for every integer $p\ge0$ and every $Z\in M_{p\times p}(\C)$: $\ \re\operatorname{tr}Z\ge p-\sqrt p\,\norm{Z-1}_{\HS}\ $ and $\ \norm Z_{\HS}\le\sqrt p+\norm{Z-1}_{\HS}$.
+\end{itemize}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}HilbertSchmidtNormSquare.\allowbreak{}trace\_Qm, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}HilbertSchmidtNormSquare.\allowbreak{}trace\_Qm\_sq, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}HilbertSchmidtNormSquare.\allowbreak{}traceLowerBound, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}HilbertSchmidtNormSquare.\allowbreak{}hsSq\_le\_of\_sub\_one, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}HilbertSchmidtNormSquare.\allowbreak{}TraceIdentities, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}HilbertSchmidtNormSquare.\allowbreak{}TraceLower}}
+\begin{proof}
+(a) As $\gamma_u\ge0$, the matrix $\Kuu uu=\gamma_uB_u^*B_u$ is Hermitian, and $\operatorname{tr}(\gamma_uB_uB_u^*)=\gamma_u\operatorname{tr}(B_u^*B_u)$; sum over $u$.
+(b) $Q^2=\sum_{u,u'}\gamma_u\gamma_{u'}B_uB_u^*B_{u'}B_{u'}^*$, and by cyclicity of the trace $\operatorname{tr}(B_uB_u^*B_{u'}B_{u'}^*)=\operatorname{tr}\bigl((B_u^*B_{u'})^*(B_u^*B_{u'})\bigr)=\norm{B_u^*B_{u'}}_{\HS}^2$; finally $\gamma_u\gamma_{u'}\norm{B_u^*B_{u'}}_{\HS}^2=\norm{\Kuu u{u'}}_{\HS}^2$.
+(c) $\operatorname{tr}Z=p+\operatorname{tr}\bigl(1\cdot(Z-1)\bigr)$ and $\abs{\operatorname{tr}(1\cdot(Z-1))}\le\norm1_{\HS}\norm{Z-1}_{\HS}=\sqrt p\,\norm{Z-1}_{\HS}$ by Cauchy--Schwarz; take real parts. The second inequality is the triangle inequality applied to $Z=1+(Z-1)$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Gram bounds give a tight frame (unramified form)]\label{res:P3.S2.R02}
+\Origin{F}
+In the notation of \cref{res:P3.S2.R01}, put $\mathcal R=\sum_u\du u$ and let $\Dstar,\varsigma,\eta_0,\eta_1,e_0$ be real numbers with
+\begin{equation}\label{eq:P3S2-num}
+\begin{gathered}
+\Dstar>0,\qquad 0<\varsigma\le\tfrac14,\qquad \Dstar/\varsigma\le\mathcal R,\\
+-1\le\eta_0\le\tfrac\varsigma2,\qquad \eta_1\le\tfrac\varsigma2,\qquad e_0\ge0,\qquad \sqrt{e_0}\le\tfrac\varsigma2 ,
+\end{gathered}
+\end{equation}
+such that the \emph{Gram bounds} hold:
+\begin{equation}\label{eq:P3S2-gram}
+\begin{gathered}
+\norm{\Kuu u{u'}}_{\HS}^2\le(1+\eta_0)\frac{\du u\du{u'}}{\Dstar}\quad(u\ne u'),\\
+\norm{\Kuu uu-1}_{\HS}^2\le e_0\,\du u\quad(u\in\mathcal U),\qquad D\le(1+\eta_1)\Dstar .
+\end{gathered}
+\end{equation}
+Then:
+\begin{itemize}[leftmargin=2.2em]
+\item[(a)] $\mathcal R>0$, $D\ge1$, $1+\eta_1>0$, $\operatorname{tr}Q\ge(1-\sqrt{e_0})\mathcal R$, and
+\[
+\operatorname{tr}(Q^2)\ \le\ (1+\eta_0)\frac{\mathcal R^2}{\Dstar}+(1+\sqrt{e_0})^2\mathcal R\ \le\ \frac{\mathcal R^2}{\Dstar}\Bigl((1+\eta_0)+(1+\sqrt{e_0})^2\varsigma\Bigr);
+\]
+\item[(b)] the family $(B_u,\gamma_u)_u$ satisfies (F1)$_{5\varsigma}$ and (F2)$_{e_0}$, and $e_0\le\tfrac14$.
+\end{itemize}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}MatrixLatticeEstimates.\allowbreak{}CorLin, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}HilbertSchmidtNormSquare.\allowbreak{}TraceSquareAndDiagBounds, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}HilbertSchmidtNormSquare.\allowbreak{}CorBounds, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}HilbertSchmidtNormSquare.\allowbreak{}trQ\_lower, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}HilbertSchmidtNormSquare.\allowbreak{}trQsq\_upper, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}HilbertSchmidtNormSquare.\allowbreak{}cor\_common, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}HilbertSchmidtNormSquare.\allowbreak{}num\_main, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}HilbertSchmidtNormSquare.\allowbreak{}num\_step}}
+\begin{proof}
+Write $y_0=\sqrt{e_0}$; by \eqref{eq:P3S2-num}, $0\le y_0\le\varsigma/2\le\frac18$.
+
+(a) $\mathcal R\ge\Dstar/\varsigma>0$. By \cref{res:P3.S2.R01}~(c) and \eqref{eq:P3S2-gram}, $\re\operatorname{tr}\Kuu uu\ge\du u-\sqrt{\du u}\,\sqrt{e_0\du u}=(1-y_0)\du u$; by \cref{res:P3.S2.R01}~(a), $\operatorname{tr}Q\ge(1-y_0)\mathcal R>0$. If $D=0$ then $Q$ is the empty matrix and $\operatorname{tr}Q=0$; hence $D\ge1$, and $(1+\eta_1)\Dstar\ge D\ge1$ gives $1+\eta_1>0$. For $u\ne u'$ the term $\norm{\Kuu u{u'}}_{\HS}^2$ is bounded by \eqref{eq:P3S2-gram}. For $u=u'$, \cref{res:P3.S2.R01}~(c) and \eqref{eq:P3S2-gram} give $\norm{\Kuu uu}_{\HS}\le\sqrt{\du u}+\sqrt{e_0\du u}$, so $\norm{\Kuu uu}_{\HS}^2\le(1+y_0)^2\du u\le(1+\eta_0)\du u^2/\Dstar+(1+y_0)^2\du u$, since $1+\eta_0\ge0$. Summing over all pairs and using \cref{res:P3.S2.R01}~(b),
+\[
+\operatorname{tr}(Q^2)\le\sum_{u,u'}(1+\eta_0)\frac{\du u\du{u'}}{\Dstar}+\sum_u(1+y_0)^2\du u=(1+\eta_0)\frac{\mathcal R^2}{\Dstar}+(1+y_0)^2\mathcal R .
+\]
+The last inequality of (a) follows from $\Dstar\le\varsigma\mathcal R$, that is $\mathcal R\le\varsigma\mathcal R^2/\Dstar$.
+
+(b) Put $X=(1+\eta_0)+(1+y_0)^2\varsigma\ge0$ and $\Lambda_1=1+\eta_1$. We first show
+\begin{equation}\label{eq:P3S2-N1}
+\Lambda_1X\le(1+5\varsigma)(1-y_0)^2 .
+\end{equation}
+Since $X\ge0$ and $\Lambda_1\le1+\varsigma/2$, $\Lambda_1X\le(1+\varsigma/2)X$; since $\eta_0\le\varsigma/2$ and $y_0\le\varsigma/2$, $X\le(1+\varsigma/2)+(1+\varsigma/2)^2\varsigma$; and since $0\le y_0\le\varsigma/2<1$, $(1-\varsigma/2)^2\le(1-y_0)^2$. So it suffices that $(1+\varsigma/2)^2(1+\varsigma+\varsigma^2/2)\le(1+5\varsigma)(1-\varsigma/2)^2$. Expanding, the left side is $1+2\varsigma+\frac74\varsigma^2+\frac34\varsigma^3+\frac18\varsigma^4$ and the right side is $1+4\varsigma-\frac{19}4\varsigma^2+\frac54\varsigma^3$; their difference is $\varsigma\bigl(2-\frac{13}2\varsigma+\frac12\varsigma^2-\frac18\varsigma^3\bigr)\ge\varsigma\bigl(2-\frac{13}8-\frac1{512}\bigr)>0$ for $0<\varsigma\le\frac14$. This proves \eqref{eq:P3S2-N1}.
+
+Now put $T_1=\operatorname{tr}Q$ and $T_2=\operatorname{tr}(Q^2)$. By (a), $T_2\le(\mathcal R^2/\Dstar)X$ and $0\le(1-y_0)\mathcal R\le T_1$. Using $D\le\Lambda_1\Dstar$, $X\ge0$ and \eqref{eq:P3S2-N1},
+\[
+D\,T_2\le\frac{\mathcal R^2}{\Dstar}X\,\Lambda_1\Dstar=\mathcal R^2\Lambda_1X\le(1+5\varsigma)(1-y_0)^2\mathcal R^2\le(1+5\varsigma)T_1^2,
+\]
+which is (F1)$_{5\varsigma}$. Summing the diagonal bounds of \eqref{eq:P3S2-gram} gives (F2)$_{e_0}$, and $e_0=y_0^2\le\frac1{64}$.
+\end{proof}
+
+\begin{remark}\label{rem:P3S2-R02}
+Only part (a) and the inequality \eqref{eq:P3S2-N1} of the proof are used later, in the proof of \cref{res:P3.S2.R03}. Part (b) is the analogue of \cref{res:P3.S2.R03}~(d) for $V_u=1$ (and $\alpha=0$), under the weaker hypothesis $\varsigma\le\frac14$ and with (F2)$_{e_0}$ in place of (F2)$_{2e_0}$; it is not a special case of that lemma. The formalization states this lemma (the first three declarations of the Lean line) without proving these statements as such; the proof above is assembled from the remaining declarations of the Lean line, which are proved there and are the ingredients of the proof of \cref{res:P3.S2.R03}.
+\end{remark}
+
+%=====================================================================
+\begin{lemma}[Compression to isometrically embedded subspaces (ramified form)]\label{res:P3.S2.R03}
+\Origin{F}
+Keep the notation and the hypotheses \eqref{eq:P3S2-num}, \eqref{eq:P3S2-gram} of \cref{res:P3.S2.R02}, and assume moreover $\varsigma\le\frac1{20}$. For $u\in\mathcal U$ let $\mathsf r_u\ge0$ be an integer and $V_u\in M_{\du u\times\mathsf r_u}(\C)$ an isometry, and let $\alpha$ be a real number with
+\[
+0\le\alpha\le\tfrac14,\qquad \sum_{u}(\du u-\mathsf r_u)\le\alpha\,\mathcal R .
+\]
+Let $K'(u,u')$ and $Q'$ be the Gram blocks and the frame operator of the \emph{compressed family} $(B_uV_u,\gamma_u)_{u\in\mathcal U}$, $B_uV_u\in M_{D\times\mathsf r_u}(\C)$, and put $\mathcal R'=\sum_u\mathsf r_u$. Then:
+\begin{itemize}[leftmargin=2.2em]
+\item[(a)] $K'(u,u')=V_u^*\Kuu u{u'}V_{u'}$ and $K'(u,u)-1=V_u^*(\Kuu uu-1)V_u$; hence $\norm{K'(u,u')}_{\HS}\le\norm{\Kuu u{u'}}_{\HS}$ and $\norm{K'(u,u)-1}_{\HS}\le\norm{\Kuu uu-1}_{\HS}$;
+\item[(b)] $\mathsf r_u\le\du u$ for every $u$, and $\operatorname{tr}Q'\ge\operatorname{tr}Q-(\alpha+\sqrt{\alpha e_0})\,\mathcal R$;
+\item[(c)] $(1-\alpha)\mathcal R\le\mathcal R'$; in particular $\mathcal R'>0$;
+\item[(d)] the compressed family satisfies (F1)$_{5\varsigma+3\sqrt\alpha}$ and (F2)$_{2e_0}$ (the latter relative to its total rank $\mathcal R'$), and $2e_0\le\frac14$.
+\end{itemize}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}MatrixLatticeEstimates.\allowbreak{}ramification\_linear\_case\_holds, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}MatrixLatticeEstimates.\allowbreak{}RamLin, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}HilbertSchmidtNormSquare.\allowbreak{}compressTraceSquareBound, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}HilbertSchmidtNormSquare.\allowbreak{}compressDiagDefectBound, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}HilbertSchmidtNormSquare.\allowbreak{}compressTraceLowerBound, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}HilbertSchmidtNormSquare.\allowbreak{}ram\_gap, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}HilbertSchmidtNormSquare.\allowbreak{}Kp\_ram, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}HilbertSchmidtNormSquare.\allowbreak{}Kd\_ram\_sub, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}HilbertSchmidtNormSquare.\allowbreak{}hsSq\_compress, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}HilbertSchmidtNormSquare.\allowbreak{}num\_ram, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}HilbertSchmidtNormSquare.\allowbreak{}num\_main, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}HilbertSchmidtNormSquare.\allowbreak{}num\_step}}
+\begin{proof}
+(a) $K'(u,u')=\sqrt{\gamma_u\gamma_{u'}}(B_uV_u)^*(B_{u'}V_{u'})=V_u^*\Kuu u{u'}V_{u'}$, and with $V_u^*V_u=1$ this gives $K'(u,u)-1=V_u^*(\Kuu uu-1)V_u$. If $V$ is an isometry, $P=VV^*$ satisfies $P^*=P=P^2$, so for every matrix $M$ with as many rows as $V$,
+\[
+\norm M_{\HS}^2=\operatorname{tr}(M^*PM)+\operatorname{tr}\bigl(M^*(1-P)M\bigr)=\norm{V^*M}_{\HS}^2+\norm{(1-P)M}_{\HS}^2,
+\]
+which is $\ge\norm{V^*M}_{\HS}^2$.
+Applying this to $M$ and to $(V^*M)^*$, for isometries $V,V'$ we get $\norm{V^*MV'}_{\HS}\le\norm M_{\HS}$; this gives the two inequalities.
+
+(b) Fix $u$ and write $K=\Kuu uu$, $V=V_u$, $P=VV^*$. Then $1-P$ is an orthogonal projection with $\operatorname{tr}(1-P)=\du u-\operatorname{tr}(V^*V)=\du u-\mathsf r_u$, so $\norm{1-P}_{\HS}^2=\operatorname{tr}(1-P)=\du u-\mathsf r_u$; in particular $\mathsf r_u\le\du u$. Next $\operatorname{tr}K-\operatorname{tr}(V^*KV)=\operatorname{tr}\bigl(K(1-P)\bigr)=(\du u-\mathsf r_u)+\operatorname{tr}\bigl((K-1)(1-P)\bigr)$, so by Cauchy--Schwarz and \eqref{eq:P3S2-gram}
+\[
+\begin{aligned}
+\re\bigl(\operatorname{tr}K-\operatorname{tr}K'(u,u)\bigr)&\le(\du u-\mathsf r_u)+\norm{K-1}_{\HS}\norm{1-P}_{\HS}\\
+&\le(\du u-\mathsf r_u)+\sqrt{e_0\du u}\,\sqrt{\du u-\mathsf r_u}.
+\end{aligned}
+\]
+Summing over $u$, using \cref{res:P3.S2.R01}~(a) for both families and the Cauchy--Schwarz inequality for sums,
+\[
+\operatorname{tr}Q-\operatorname{tr}Q'\le\sum_u(\du u-\mathsf r_u)+\sqrt{e_0}\Bigl(\sum_u(\du u-\mathsf r_u)\Bigr)^{1/2}\mathcal R^{1/2}\le\alpha\mathcal R+\sqrt{e_0}\sqrt{\alpha}\,\mathcal R ,
+\]
+which is $(\alpha+\sqrt{\alpha e_0})\mathcal R$.
+
+(c) $\mathcal R-\mathcal R'=\sum_u(\du u-\mathsf r_u)\le\alpha\mathcal R$, and $\mathcal R>0$ by \cref{res:P3.S2.R02}~(a), $\alpha\le\frac14$.
+
+(d) \emph{(F2).} By (a) and \eqref{eq:P3S2-gram}, $\sum_u\norm{K'(u,u)-1}_{\HS}^2\le\sum_ue_0\du u=e_0\mathcal R\le2e_0\mathcal R'$, since $\mathcal R\le\mathcal R'/(1-\alpha)\le2\mathcal R'$ by (c). Moreover $e_0\le\varsigma^2/4\le\frac1{1600}$.
+
+\emph{(F1).} Write $y_0=\sqrt{e_0}\in[0,\frac1{40}]$ and $y_1=\sqrt\alpha\in[0,\frac12]$, and let $X$ and $\Lambda_1=1+\eta_1$ be as in the proof of \cref{res:P3.S2.R02}. By \cref{res:P3.S2.R01}~(b), (a) and \cref{res:P3.S2.R02}~(a),
+\[
+\operatorname{tr}(Q'^2)=\sum_{u,u'}\norm{K'(u,u')}_{\HS}^2\le\sum_{u,u'}\norm{\Kuu u{u'}}_{\HS}^2=\operatorname{tr}(Q^2)\le\frac{\mathcal R^2}{\Dstar}X .
+\]
+By (b) and \cref{res:P3.S2.R02}~(a), $\operatorname{tr}Q'\ge(1-y_0)\mathcal R-(y_1^2+y_1y_0)\mathcal R=c_1\mathcal R$ with $c_1=1-y_0-y_1^2-y_1y_0$; since $y_1^2\le y_1/2$ and $y_1y_0\le y_0/2$, $c_1\ge1-\frac32y_0-\frac12y_1\ge1-\frac3{80}-\frac14>0$. We claim
+\begin{equation}\label{eq:P3S2-N2}
+(1+5\varsigma)(1-y_0)^2\le(1+5\varsigma+3y_1)\,c_1^2 .
+\end{equation}
+Put $c_2=1+5\varsigma+3y_1$, $c_0=1-y_0$ and $z=y_1(y_1+y_0)$, so that $c_1=c_0-z$. Then
+\[
+c_2c_1^2-(1+5\varsigma)c_0^2=3y_1c_0^2-2c_2c_0z+c_2z^2\ge y_1c_0\bigl(3c_0-2c_2(y_1+y_0)\bigr),
+\]
+and, as $\varsigma\le\frac1{20}$, $y_1\le\frac12$, $y_0\le\frac1{40}$: $2c_2(y_1+y_0)\le2\cdot\frac{11}4\cdot\frac{21}{40}=\frac{231}{80}<\frac{234}{80}=3\bigl(1-\frac1{40}\bigr)\le3c_0$. Since $y_1,c_0\ge0$, \eqref{eq:P3S2-N2} follows. As $\varsigma\le\frac14$, \eqref{eq:P3S2-N1} holds, and with \eqref{eq:P3S2-N2} it gives $\Lambda_1X\le c_2c_1^2$. Using $D\le\Lambda_1\Dstar$ (\eqref{eq:P3S2-gram}), $X\ge0$ and $0\le c_1\mathcal R\le\operatorname{tr}Q'$,
+\[
+D\operatorname{tr}(Q'^2)\le\frac{\mathcal R^2}{\Dstar}X\,\Lambda_1\Dstar\le c_2c_1^2\mathcal R^2\le(1+5\varsigma+3\sqrt\alpha)(\operatorname{tr}Q')^2 .
+\qedhere
+\]
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[A tight frame misses little]\label{res:P3.S2.R04}
+\Origin{F}
+Let $(B_i,\gamma_i)_{i\in I}$ be a weighted family on a Hermitian space $H$ of dimension $D$, with $\gamma_i>0$ for all $i$ and total rank $\mathcal R>0$. Let $e,\eta,\vartheta$ be real numbers such that the family satisfies (F2)$_e$ with $0\le e\le\frac14$ and (F1)$_\eta$ with $\eta\ge0$, and let $N_i\subseteq V_i$ be complex subspaces with $\sum_i(\dim V_i-\dim N_i)\le\vartheta\mathcal R$. Then
+\[
+\dim\Bigl(\sum_{i\in I}B_i(N_i)\Bigr)^{\perp}\ \le\ \bigl(\eta+4\vartheta+4\sqrt e\bigr)\,D .
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}HN.\allowbreak{}frame\_linear\_algebra\_first, Formalism.\allowbreak{}HN.\allowbreak{}FrameLA1, Formalism.\allowbreak{}HN.\allowbreak{}PframeLA1.\allowbreak{}final\_real1, Formalism.\allowbreak{}CorankShareLayerCake.\allowbreak{}FR.\allowbreak{}Pgsn2pfrla.\allowbreak{}fam\_bound, Formalism.\allowbreak{}CorankShareLayerCake.\allowbreak{}FR.\allowbreak{}Pgsn2pfrla.\allowbreak{}sum\_re\_inner\_bound, Formalism.\allowbreak{}CorankShareLayerCake.\allowbreak{}FR.\allowbreak{}Pgsn2pfrla.\allowbreak{}W\_upper, Formalism.\allowbreak{}CorankShareLayerCake.\allowbreak{}FR.\allowbreak{}Pgsn2pfrla.\allowbreak{}tQ\_eq, Formalism.\allowbreak{}CorankShareLayerCake.\allowbreak{}FR.\allowbreak{}Pgsn2pfrla.\allowbreak{}re\_inner\_Q, Formalism.\allowbreak{}CorankShareLayerCake.\allowbreak{}FR.\allowbreak{}Pgsn2pfrla.\allowbreak{}trace\_frame\_sq\_eq\_sum}}
+\begin{proof}
+Write $K_i=\Kuu ii=\gamma_iB_i^*B_i$, $\mathcal W=(\sum_iB_i(N_i))^\perp$ and $D_{\mathcal W}=\dim\mathcal W\le D$. If $D=0$ there is nothing to prove; let $D\ge1$. Since $\sum_i(\dim V_i-\dim N_i)\ge0$ and $\mathcal R>0$, the hypothesis forces $\vartheta\ge0$.
+
+\emph{Step 1.} For a linear map $A$ of a Hermitian space $E$ into itself and an orthonormal family $g_1,\dots,g_p$ in $E$,
+\[
+\Bigl\lvert\sum_{l=1}^p\re\langle g_l,Ag_l\rangle\Bigr\rvert\le\sum_l\norm{Ag_l}\le\sqrt p\Bigl(\sum_l\norm{Ag_l}^2\Bigr)^{1/2}\le\sqrt p\,\norm A_{\HS},
+\]
+by Cauchy--Schwarz (twice) and Bessel's inequality. For $A=K_i-1$ on $V_i$ we have $\langle g_l,(K_i-1)g_l\rangle=\gamma_i\norm{B_ig_l}^2-1$, hence
+for every orthonormal family $(g_l)_{l\le p}$ in $V_i$
+\begin{equation}\label{eq:P3S2-fam}
+\Bigl\lvert\gamma_i\sum_{l=1}^p\norm{B_ig_l}^2-p\Bigr\rvert\le\sqrt p\,\norm{K_i-1}_{\HS} .
+\end{equation}
+
+\emph{Step 2 (the trace of $Q$).} Taking for $(g_l)$ an orthonormal basis of $V_i$ in \eqref{eq:P3S2-fam}, $\gamma_i\operatorname{tr}(B_i^*B_i)\ge\dim V_i-\sqrt{\dim V_i}\,\norm{K_i-1}_{\HS}$. Summing over $i$, with $\operatorname{tr}(B_iB_i^*)=\operatorname{tr}(B_i^*B_i)$, Cauchy--Schwarz and (F2)$_e$,
+\[
+T_1:=\operatorname{tr}Q\ge\mathcal R-\mathcal R^{1/2}\Bigl(\sum_i\norm{K_i-1}_{\HS}^2\Bigr)^{1/2}\ge\mathcal R-\sqrt{\mathcal R}\sqrt{e\mathcal R}=(1-\sqrt e)\mathcal R .
+\]
+
+\emph{Step 3 (upper bound on $\mathcal W$).} Let $g_1,\dots,g_{D_{\mathcal W}}$ be an orthonormal basis of $\mathcal W$ and $T_{\mathcal W}=\sum_l\langle g_l,Qg_l\rangle=\sum_i\gamma_i\sum_l\norm{B_i^*g_l}^2$. For $y\in N_i$, $\langle y,B_i^*g_l\rangle=\langle B_iy,g_l\rangle=0$, so $B_i^*g_l\in N_i^\perp$. Let $g'_1,\dots,g'_{c_i}$ be an orthonormal basis of $N_i^\perp\subseteq V_i$, $c_i=\dim V_i-\dim N_i$. Then, by Bessel's inequality in $H$,
+\[
+\sum_l\norm{B_i^*g_l}^2=\sum_l\sum_{l'}\abs{\langle g'_{l'},B_i^*g_l\rangle}^2=\sum_{l'}\sum_l\abs{\langle g_l,B_ig'_{l'}\rangle}^2\le\sum_{l'}\norm{B_ig'_{l'}}^2,
+\]
+and \eqref{eq:P3S2-fam} for the family $(g'_{l'})$ gives $\gamma_i\sum_{l'}\norm{B_ig'_{l'}}^2\le c_i+\sqrt{c_i}\,\norm{K_i-1}_{\HS}$. Summing over $i$ and using Cauchy--Schwarz, $\sum_ic_i\le\vartheta\mathcal R$ and (F2)$_e$:
+\[
+T_{\mathcal W}\le\vartheta\mathcal R+\sqrt{\vartheta\mathcal R}\,\sqrt{e\mathcal R}=\bigl(\vartheta+\sqrt{\vartheta e}\bigr)\mathcal R .
+\]
+
+\emph{Step 4 (lower bound on $\mathcal W$).} Put $\bar T=T_1/D$ and $A=Q-\bar T\cdot1_H$. Then $\sum_l\re\langle g_l,Ag_l\rangle=T_{\mathcal W}-\bar TD_{\mathcal W}$, so Step 1 gives $T_{\mathcal W}\ge(T_1/D)D_{\mathcal W}-\sqrt{D_{\mathcal W}}\sqrt X$ with $X=\norm A_{\HS}^2\ge0$. As $Q$ is Hermitian, $X=\operatorname{tr}(A^2)=\operatorname{tr}(Q^2)-2\bar TT_1+\bar T^2D=\operatorname{tr}(Q^2)-T_1^2/D$, and (F1)$_\eta$ gives $X\le\eta T_1^2/D$.
+
+\emph{Step 5 (conclusion).} Since $\sqrt e\le\frac12$, Step 2 gives $T_1\ge\mathcal R/2>0$. If $\vartheta\ge\frac14$ then $D_{\mathcal W}\le D\le(\eta+4\vartheta+4\sqrt e)D$. Let $\vartheta<\frac14$; then $\sqrt{\vartheta e}\le\sqrt e$. Put $y=(D/T_1)\sqrt X$, so that $y^2=D^2X/T_1^2\le\eta D$. Steps 3 and 4 give $(T_1/D)D_{\mathcal W}-\sqrt{D_{\mathcal W}}\sqrt X\le(\vartheta+\sqrt{\vartheta e})\mathcal R\le2T_1(\vartheta+\sqrt{\vartheta e})$; multiplying by $D/T_1>0$,
+\[
+D_{\mathcal W}-\sqrt{D_{\mathcal W}}\,y\le2D(\vartheta+\sqrt{\vartheta e}).
+\]
+With $\sqrt{D_{\mathcal W}}\,y\le\frac12(D_{\mathcal W}+y^2)$ this yields $D_{\mathcal W}\le4D(\vartheta+\sqrt{\vartheta e})+y^2\le4\vartheta D+4\sqrt e\,D+\eta D$.
+\end{proof}
+
+%=====================================================================
+\subsection{Theorem F}
+
+\medskip\noindent\emph{Lattices.} In this subsection $\mathbb K$ is a totally complex number field with an involution, $n_{\mathbb K}=[\mathbb K:\Q]$, and $c_{\mathbb K}=\frac12\log2-\log\abs{d_{\mathbb K}}/(2n_{\mathbb K})$ is the constant of \cref{res:P3.S1.R16}~(e). We use the framed spaces $(V,\beta,X)$ and the good framed lattices $(V,\beta,X,L)$ of \cref{res:P3.S1.R01}: the frame matrices $X_v$ are invertible, and \emph{good} means that $L$ is finitely generated and $\mathbb KL=V$. We use the notation of that definition: $\rk L=\dim_{\mathbb K}\mathbb KL$; $\slope(L)$, $\mumax(L)$, $\mumin(L)$ ($L\ne0$); $\hgt(\varphi)$ for the height of a $\mathbb K$-linear map of framed spaces; $\rho=\rho_{\beta,X}$ for the realisation; and the fixed embeddings $\sigma_v$, $v\in S_\infty$. For a finite-dimensional $\mathbb K$-vector space $V$ with a basis $\beta$ indexed by a finite set $\iota$ (a frame is not needed here) and $y\in V$, $\sigma_v(y)\in\C^{\iota}$ is the image under $\sigma_v$ of the coordinate vector of $y$, as in \cref{res:P3.S1.R01}~(ii). For a $\mathbb K$-linear map $\varphi:V\to W$ into a space with a basis $\beta'$ indexed by $\kappa$, $[\varphi]\in M_{\kappa\times\iota}(\mathbb K)$ is its matrix (\cref{res:P3.S1.R01}~(v)) and $\sigma_v([\varphi])\in M_{\kappa\times\iota}(\C)$ its image under $\sigma_v$; thus $\sigma_v(\varphi(y))=\sigma_v([\varphi])\,\sigma_v(y)$, since the coordinate vector of $\varphi(y)$ is $[\varphi]$ times that of $y$ and $\sigma_v$ is a ring homomorphism. By \cref{res:P3.S1.R10}~(iv), in terms of the notions of \cref{res:P3.S1.R10} for the ring $\cO_{\mathbb K}$ and the realisation $\rho$, and since $-\log2+\log\abs{d_{\mathbb K}}/n_{\mathbb K}=-2c_{\mathbb K}$,
+\begin{equation}\label{eq:P3S2-norm}
+\begin{gathered}
+\slope(L)=2\bigl(\operatorname{slope}_\rho(L)-c_{\mathbb K}\bigr),\\
+\mumax(L)=2\bigl(\mumax^\rho(L)-c_{\mathbb K}\bigr),\qquad \mumin(L)=2\bigl(\mumin^\rho(L)-c_{\mathbb K}\bigr).
+\end{gathered}
+\end{equation}
+If $L$ is finitely generated, then $L$ is a $\rho$-lattice and $\rk_\rho L=n_{\mathbb K}\rk L$ (\cref{res:P3.S1.R16}~(a)); $\lambda_1(L),\dots,\lambda_{\rk_\rho L}(L)$ denotes its slope list and $L_{\ge\theta}$ its canonical steps (\cref{res:P3.S1.R10}~(iii)).
+
+%=====================================================================
+\begin{lemma}[Markov count for shifted HN slopes]\label{res:P3.S2.R05}
+\Origin{F}
+Let $I$ be a finite set; for $i\in I$ let $p_i\ge0$ be an integer and $y_{i,1},\dots,y_{i,p_i}$ real numbers; let $s,\mathsf u,\tau$ be real numbers with $\mathsf u\ge0$ and $\tau\ge0$ such that
+\[
+s\sum_{i}p_i\le\sum_{i}\sum_{l=1}^{p_i}y_{i,l},\qquad y_{i,l}\le s+\mathsf u\ \text{ for all }i,l .
+\]
+Let $C=\#\{(i,l):\ y_{i,l}<s-\tau\}$. If $\mathsf u=0$ then $C=0$; if $\mathsf u>0$ then $C\le\frac{\mathsf u}{\mathsf u+\tau}\sum_ip_i$. In both cases $C\le\omega_{\mathsf u}(\tau)\sum_ip_i$, where $\omega_{\mathsf u}(\tau)=\mathsf u/(\mathsf u+\tau)$ for $\mathsf u>0$ and $\omega_0(\tau)=0$.
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}HN.\allowbreak{}thmF\_share, Formalism.\allowbreak{}HN.\allowbreak{}frameB\_share}}
+\begin{proof}
+Let $\mathsf u>0$, and for $i\in I$ let $C_i=\#\{l:\ y_{i,l}<s-\tau\}$. Bounding the $C_i$ terms with $y_{i,l}<s-\tau$ by $s-\tau$ and the other $p_i-C_i$ terms by $s+\mathsf u$, $\sum_ly_{i,l}\le C_i(s-\tau)+(p_i-C_i)(s+\mathsf u)$. Summing over $i$, with $P=\sum_ip_i$ and $C=\sum_iC_i$: $sP\le P(s+\mathsf u)-C(\mathsf u+\tau)$, that is $C(\mathsf u+\tau)\le P\mathsf u$, and $\mathsf u+\tau>0$. Let $\mathsf u=0$. Then every $s-y_{i,l}\ge0$ while $\sum_{i,l}(s-y_{i,l})\le0$; hence $y_{i,l}=s$ for all $(i,l)$, and no $y_{i,l}$ is $<s-\tau$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Transfer to one infinite place]\label{res:P3.S2.R06}
+\Origin{F}
+Let $W$ and $V_i$ ($i\in I$, a finite set) be finite-dimensional $\mathbb K$-vector spaces with bases $\beta'$ indexed by a finite set $\kappa$ and $\beta_i$ indexed by finite sets $\iota_i$, and let $B_i:V_i\to W$ be $\mathbb K$-linear maps, with matrices $[B_i]$ in these bases. Let $v$ be an infinite place of $\mathbb K$, let $Y_i\in M_{\iota_i\times\iota_i}(\C)$ and $Y'\in M_{\kappa\times\kappa}(\C)$ be invertible, let $\kappa_1$ be a finite set and $\widehat B_i\in M_{(\kappa\sqcup\kappa_1)\times\iota_i}(\C)$ matrices whose rows indexed by $\kappa$ form the matrix $Y'^{-1}\sigma_v([B_i])Y_i$. Let $\gamma_i>0$, assume $\sum_i\#\iota_i>0$, and let $e,\eta,\vartheta$ be real numbers such that the weighted family $(\widehat B_i,\gamma_i)_{i\in I}$ on $\C^{\kappa\sqcup\kappa_1}$ satisfies (F2)$_e$ with $0\le e\le\frac14$ and (F1)$_\eta$ with $\eta\ge0$. Let $N_i\subseteq V_i$ be $\cO_{\mathbb K}$-submodules with $\sum_i(\#\iota_i-\rk N_i)\le\vartheta\sum_i\#\iota_i$. Then
+\[
+\#\kappa-\rk\Bigl(\sum_{i\in I}B_i(N_i)\Bigr)\le\bigl(\eta+4\vartheta+4\sqrt e\bigr)\,\#(\kappa\sqcup\kappa_1).
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}HN.\allowbreak{}thmF\_place, Formalism.\allowbreak{}HN.\allowbreak{}PlaceDecomposition.\allowbreak{}finrank\_span\_complex, Formalism.\allowbreak{}HN.\allowbreak{}PlaceOperatorNorms.\allowbreak{}fcoord\_map}}
+\begin{proof}
+\emph{Rank at a place.} Let $U$ be a $\mathbb K$-space with a basis $\beta$ indexed by $\iota$, $Y\in M_{\iota\times\iota}(\C)$ invertible, $N\subseteq U$ an $\cO_{\mathbb K}$-submodule and $N^{v}=\operatorname{span}_\C\{Y^{-1}\sigma_v(y):y\in N\}\subseteq\C^\iota$. We claim $\dim_\C N^v=\rk N$. Choose $z_1,\dots,z_{s'}\in N$ forming a $\mathbb K$-basis of $\mathbb KN$ ($s'=\rk N$) and put $N_0=\sum_l\cO_{\mathbb K}z_l\subseteq N$, a finitely generated submodule with $\rk N_0=\rk N$; let $N_0^v$ be defined as $N^v$ with $N_0$ in place of $N$. The map $y\mapsto Y^{-1}\sigma_v(y)$ is additive and sends $cy$ to $\sigma_v(c)Y^{-1}\sigma_v(y)$ for $c\in\mathbb K$; as every $y\in N$ is a sum $\sum_lc_lz_l$ with $c_l\in\mathbb K$, the space $N^v$ is spanned by the vectors $Y^{-1}\sigma_v(z_l)$, so $N^v=N_0^v$. With the constant frame $X_w=Y$ ($w\in S_\infty$), $(U,\beta,X)$ is a framed space in which $Y^{-1}\sigma_v(y)$ is the frame coordinate vector $[y]_v$ of \cref{res:P3.S1.R01}~(ii), and \cref{res:P3.S1.R16}~(b) for the finitely generated $N_0$ gives $\dim_\C N_0^v=\rk N_0=\rk N$.
+
+\emph{Proof of the lemma.} Let $M=\sum_iB_i(N_i)$, $N_i^v=\operatorname{span}_\C\{Y_i^{-1}\sigma_v(y):y\in N_i\}\subseteq\C^{\iota_i}$ (coordinates in $\beta_i$) and $T=\operatorname{span}_\C\{Y'^{-1}\sigma_v(y'):y'\in M\}\subseteq\C^{\kappa}$ (coordinates in $\beta'$); by the previous paragraph $\dim N_i^v=\rk N_i$ and $\dim T=\rk M$. With $A_i=Y'^{-1}\sigma_v([B_i])Y_i$ we have $Y'^{-1}\sigma_v(B_iy)=Y'^{-1}\sigma_v([B_i])\sigma_v(y)=A_i\bigl(Y_i^{-1}\sigma_v(y)\bigr)$ for $y\in N_i$, so $A_i(N_i^v)\subseteq T$. Let $P:\C^{\kappa\sqcup\kappa_1}\to\C^{\kappa}$ be the restriction to the coordinates in $\kappa$; it is onto with kernel of dimension $\#\kappa_1$, and $P\widehat B_i=A_i$ by the hypothesis on the rows. For $S=\sum_i\widehat B_i(N_i^v)$ we get $P(S)=\sum_iA_i(N_i^v)\subseteq T$, hence $\dim S\le\dim P(S)+\#\kappa_1\le\rk M+\#\kappa_1$. Apply \cref{res:P3.S2.R04} to the family $(\widehat B_i,\gamma_i)$ on $H=\C^{\kappa\sqcup\kappa_1}$ (total rank $\sum_i\#\iota_i>0$) and the subspaces $N_i^v$, for which $\sum_i(\#\iota_i-\dim N_i^v)=\sum_i(\#\iota_i-\rk N_i)\le\vartheta\sum_i\#\iota_i$: it gives $\dim S^\perp\le(\eta+4\vartheta+4\sqrt e)\,\#(\kappa\sqcup\kappa_1)$. Finally $\#\kappa-\rk M\le\#\kappa+\#\kappa_1-\dim S=\dim S^\perp$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Layer cake]\label{res:P3.S2.R07}
+\Origin{F}
+\begin{itemize}[leftmargin=2.2em]
+\item[(a)] Let $p\ge1$ be an integer, $z_1,\dots,z_p$ and $s$ real numbers and $\mathcal H\ge0$ with $z_l\ge s-\mathcal H$ for all $l$. Let $w:[0,\mathcal H]\to\R$ be a function such that $\tau\mapsto\min(1,w(\tau))$ is integrable on $[0,\mathcal H]$ and $\#\{l:\ z_l<s-\tau\}\le w(\tau)\,p$ for every $\tau\in[0,\mathcal H]$. Then
+\[
+\frac1p\sum_{l=1}^pz_l\ \ge\ s-\int_0^{\mathcal H}\min\bigl(1,w(\tau)\bigr)\,d\tau .
+\]
+\item[(b)] For $\mathsf u>0$ and $\mathcal H\ge0$: $\displaystyle\int_0^{\mathcal H}\frac{4\mathsf u}{\mathsf u+\tau}\,d\tau=4\mathsf u\log\Bigl(1+\frac{\mathcal H}{\mathsf u}\Bigr)$.
+\end{itemize}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}CorankShareLayerCake.\allowbreak{}FR.\allowbreak{}layer\_cake\_formula, Formalism.\allowbreak{}CorankShareLayerCake.\allowbreak{}FR.\allowbreak{}LayerCake, Formalism.\allowbreak{}HN.\allowbreak{}frameB\_integral}}
+\begin{proof}
+(a) For each $l$, $s-z_l\le\int_0^{\mathcal H}\mathbf 1[\tau<s-z_l]\,d\tau$: if $s-z_l\le0$ the right side is $\ge0$, and otherwise $0<s-z_l\le\mathcal H$ and the integral equals $s-z_l$. The function $\tau\mapsto\sum_l\mathbf 1[\tau<s-z_l]=\#\{l:\ z_l<s-\tau\}$ is a non-increasing step function, and for $\tau\in[0,\mathcal H]$ it is at most $\min(p,w(\tau)p)=p\min(1,w(\tau))$. Summing the $p$ inequalities (a finite sum of integrals of step functions) and using monotonicity of the integral, $ps-\sum_lz_l\le\int_0^{\mathcal H}\#\{l:\ z_l<s-\tau\}\,d\tau\le p\int_0^{\mathcal H}\min(1,w(\tau))\,d\tau$; divide by $p$.
+(b) $\tau\mapsto4\mathsf u\log(\mathsf u+\tau)$ is an antiderivative on $[0,\mathcal H]$, and $\log(\mathsf u+\mathcal H)-\log\mathsf u=\log(1+\mathcal H/\mathsf u)$.
+\end{proof}
+
+%=====================================================================
+\begin{theorem}[Joint slope inequality (Theorem F and its sharp form)]\label{res:P3.S2.R08}
+\Origin{F}
+Let $\mathbb K$ be a totally complex number field with an involution, and let the following data be given.
+\begin{itemize}[leftmargin=2.6em]
+\item[(L1)] A good framed lattice $(W,\beta',X',L)$ over $\mathbb K$, the basis $\beta'$ being indexed by a finite set $\kappa$.
+\item[(L2)] A finite non-empty set $I$ and, for each $i\in I$, a good framed lattice $(V_i,\beta_i,X_i,N_i)$ over $\mathbb K$, with $\beta_i$ indexed by a finite set $\iota_i$; put $\mathsf r_i=\#\iota_i=\dim_{\mathbb K}V_i=\rk N_i$, and assume $\sum_i\mathsf r_i>0$.
+\item[(L3)] $\mathbb K$-linear maps $B_i:V_i\to W$ with $B_i(N_i)\subseteq L$, and real numbers $h_i$ with $\hgt(B_i)\le h_i$ for every $i$ with $B_i\ne0$, the height being taken with respect to the frames $X_i$ and $X'$.
+\item[(P1)] An infinite place $v$ of $\mathbb K$, invertible matrices $Y_i\in M_{\iota_i\times\iota_i}(\C)$ and $Y'\in M_{\kappa\times\kappa}(\C)$, a finite set $\kappa_1$, and matrices $\widehat B_i\in M_{(\kappa\sqcup\kappa_1)\times\iota_i}(\C)$ whose rows indexed by $\kappa$ form the matrix $Y'^{-1}\sigma_v([B_i])Y_i$, where $[B_i]$ is the matrix of $B_i$ in the bases $\beta_i$, $\beta'$.
+\item[(P2)] Weights $\gamma_i>0$ and real numbers $e,\eta$ with $0\le e\le\frac14$ and $\eta\ge0$ such that the weighted family $(\widehat B_i,\gamma_i)_{i\in I}$ on $\C^{\kappa\sqcup\kappa_1}$ satisfies (F2)$_e$ and (F1)$_\eta$.
+\item[(P3)] A real number $\delta$ with $0\le\delta<1$ and $(1-\delta)\,\#(\kappa\sqcup\kappa_1)\le\#\kappa$.
+\end{itemize}
+Then $W\ne0$; in particular $L\ne0$, and $\slope(L)$, $\mumin(L)$ are defined. Let moreover $s$, $\mathsf u$, $\mathcal H$ be real numbers such that
+\begin{itemize}[leftmargin=2.6em]
+\item[(N1)] $s\sum_{i\in I}\mathsf r_i\le\sum_{i\in I,\ \mathsf r_i>0}\mathsf r_i\bigl(\slope(N_i)-h_i\bigr)$;
+\item[(N2)] $\mathsf u\ge0$, and $\mumax(N_i)-h_i\le s+\mathsf u$ for every $i$ with $\mathsf r_i>0$;
+\item[(N3)] $\mathcal H\ge0$ and $s-\mumin(L)\le\mathcal H$.
+\end{itemize}
+Then, with the convention $\mathsf u\log(1+\mathcal H/\mathsf u)=0$ for $\mathsf u=0$,
+\[
+\slope(L)\ \ge\ s-(1-\delta)^{-1}\Bigl(4\mathsf u\log\Bigl(1+\frac{\mathcal H}{\mathsf u}\Bigr)+\bigl(\eta+4\sqrt e\bigr)\mathcal H\Bigr)\tag{F$^\sharp$}
+\]
+and a fortiori
+\[
+\slope(L)\ \ge\ s-\log\#I-(1-\delta)^{-1}\Bigl(4\mathsf u\log\Bigl(1+\frac{\mathcal H}{\mathsf u}\Bigr)+\bigl(\eta+4\sqrt e\bigr)\mathcal H\Bigr).\tag{F}
+\]
+\end{theorem}
+{\raggedright\Lean{Formalism.\allowbreak{}HN.\allowbreak{}theoremFSharp\_of, Formalism.\allowbreak{}HN.\allowbreak{}frame\_theorem\_sharp, Formalism.\allowbreak{}HN.\allowbreak{}theoremF\_of\_sharp, Formalism.\allowbreak{}HN.\allowbreak{}theoremF, Formalism.\allowbreak{}HN.\allowbreak{}TheoremFSharp, Formalism.\allowbreak{}HN.\allowbreak{}TheoremF, Formalism.\allowbreak{}HN.\allowbreak{}frameB\_hnStep, Formalism.\allowbreak{}HN.\allowbreak{}frameB\_count\_lt, Formalism.\allowbreak{}HN.\allowbreak{}frameB\_sum\_sl, Formalism.\allowbreak{}HN.\allowbreak{}frameB\_muDef, Formalism.\allowbreak{}HN.\allowbreak{}frameB\_muMaxDef, Formalism.\allowbreak{}HN.\allowbreak{}frameB\_muMinDef, Formalism.\allowbreak{}HN.\allowbreak{}frameB\_rkK\_top, Formalism.\allowbreak{}HN.\allowbreak{}polygon\_extreme\_slopes}}
+\begin{proof}
+Let $\rho_i$ and $\rho'$ be the realisations of $(V_i,\beta_i,X_i)$ and $(W,\beta',X')$. By (L1), (L2) and \cref{res:P3.S1.R16}~(a), $N_i$ is a $\rho_i$-lattice with $\rk_{\rho_i}N_i=n_{\mathbb K}\mathsf r_i$, and $L$ is a $\rho'$-lattice with $\rk_{\rho'}L=n_{\mathbb K}\#\kappa$ (as $\mathbb KL=W$); likewise, every $\cO_{\mathbb K}$-submodule $S$ of $N_i$ (resp.\ of $L$) is finitely generated (as $\cO_{\mathbb K}$ is Noetherian), hence is a $\rho_i$-lattice with $\rk_{\rho_i}S=n_{\mathbb K}\rk S$ (resp.\ a $\rho'$-lattice with $\rk_{\rho'}S=n_{\mathbb K}\rk S$).
+
+\emph{Step 0 ($W\ne0$).} If $\#\kappa=0$, (P3) gives $(1-\delta)\#(\kappa\sqcup\kappa_1)\le0$, hence $\kappa\sqcup\kappa_1=\emptyset$ as $1-\delta>0$. Then every $\widehat B_i$ is the zero map into $\C^{\emptyset}=0$, its Gram block $\Kuu ii$ is $0$ and $\norm{\Kuu ii-1}_{\HS}^2=\mathsf r_i$; (F2)$_e$ reads $\sum_i\mathsf r_i\le e\sum_i\mathsf r_i\le\frac14\sum_i\mathsf r_i$, contradicting $\sum_i\mathsf r_i>0$. So $\#\kappa\ge1$, $W\ne0$ and $L\ne0$ (since $\mathbb KL=W$).
+
+\emph{Step A (extreme slopes bound the slope list).} Let $\rho$ be an additive map from a left module over a ring to a finite-dimensional real inner product space, as in \cref{res:P3.S1.R10}~(ii), and $L_0$ a non-zero $\rho$-lattice with slope list $\lambda_1,\dots,\lambda_{\mathsf q}$, $\mathsf q=\rk_\rho L_0\ge1$ (\cref{res:P3.S1.R10a}~(a)). Then $\mumin^\rho(L_0)\le\lambda_l\le\mumax^\rho(L_0)$ for all $l$. For the upper bound fix $l$ and put $S=(L_0)_{\ge\lambda_l}$. By \cref{res:P3.S1.R10e}~(b), $\rk_\rho S=\#\{l':\lambda_{l'}\ge\lambda_l\}\ge1$, so $S\ne0$; $S\subseteq L_0$ is a $\rho$-lattice (\cref{res:P3.S1.R10d}~(a), \cref{res:P3.S1.R10a}~(a)), and $\lambda_l\le\mumin^\rho(S)\le\operatorname{slope}_\rho(S)$ by \cref{res:P3.S1.R10d}~(b) and \cref{res:P3.S1.R10c}~(b) (last assertion, applied to $S$). By \cref{res:P3.S1.R10c}~(b) with $\theta=\mumax^\rho(L_0)$, $\deg_\rho S\le\mumax^\rho(L_0)\rk_\rho S$, that is $\operatorname{slope}_\rho(S)\le\mumax^\rho(L_0)$. For the lower bound put $\theta_0=\mumin^\rho(L_0)$; by \cref{res:P3.S1.R10d}~(c) applied to $N=L_0$, $L_0\subseteq(L_0)_{\ge\theta_0}\subseteq L_0$, so $\rk_\rho(L_0)_{\ge\theta_0}=\mathsf q$, and by \cref{res:P3.S1.R10e}~(b) all $\mathsf q$ slopes are $\ge\theta_0$.
+
+\emph{Step 1 (most of each $N_i$ lies in a high canonical step).} For $\tau\ge0$ and $i\in I$ put
+\[
+\theta_i(\tau)=\tfrac12\bigl(s-\tau+h_i\bigr)+c_{\mathbb K},\qquad N_i^\tau=(N_i)_{\ge\theta_i(\tau)}\ \ (\text{canonical step for }\rho_i),
+\]
+an $\cO_{\mathbb K}$-submodule of $N_i$ (\cref{res:P3.S1.R10d}~(a)). We claim
+\begin{equation}\label{eq:P3S2-cor}
+\sum_{i\in I}\bigl(\mathsf r_i-\rk N_i^\tau\bigr)\le\omega_{\mathsf u}(\tau)\sum_{i\in I}\mathsf r_i ,
+\end{equation}
+with $\omega_{\mathsf u}$ as in \cref{res:P3.S2.R05}. Put $p_i=n_{\mathbb K}\mathsf r_i$ and, for $\mathsf r_i>0$ and $1\le l\le p_i$, $y_{i,l}=2\bigl(\lambda_l(N_i)-c_{\mathbb K}\bigr)-h_i$. By \cref{res:P3.S1.R10e}~(c) and \eqref{eq:P3S2-norm}, $\sum_ly_{i,l}=2\deg_{\rho_i}N_i-p_i(2c_{\mathbb K}+h_i)=p_i\bigl(2(\operatorname{slope}_{\rho_i}N_i-c_{\mathbb K})-h_i\bigr)=p_i\bigl(\slope(N_i)-h_i\bigr)$, so (N1) gives $\sum_{i,l}y_{i,l}\ge n_{\mathbb K}s\sum_i\mathsf r_i=s\sum_ip_i$. By Step A, \eqref{eq:P3S2-norm} and (N2), $y_{i,l}\le2\bigl(\mumax^{\rho_i}(N_i)-c_{\mathbb K}\bigr)-h_i=\mumax(N_i)-h_i\le s+\mathsf u$. Now $y_{i,l}<s-\tau$ if and only if $\lambda_l(N_i)<\theta_i(\tau)$, and by \cref{res:P3.S1.R10e}~(b) the number of such $l$ is $\rk_{\rho_i}N_i-\rk_{\rho_i}N_i^\tau=n_{\mathbb K}(\mathsf r_i-\rk N_i^\tau)$; for $\mathsf r_i=0$ both $N_i$ and $N_i^\tau$ are $0$. \Cref{res:P3.S2.R05} gives $n_{\mathbb K}\sum_i(\mathsf r_i-\rk N_i^\tau)\le\omega_{\mathsf u}(\tau)\,n_{\mathbb K}\sum_i\mathsf r_i$, which is \eqref{eq:P3S2-cor}.
+
+\emph{Step 2 (the images lie in a canonical step of $L$).} For $\tau\ge0$ put $\theta'(\tau)=\frac12(s-\tau)+c_{\mathbb K}$, $L^\tau=L_{\ge\theta'(\tau)}$ (canonical step for $\rho'$) and $M^\tau=\sum_iB_i(N_i^\tau)$. We claim $M^\tau\subseteq L^\tau$. It suffices that $B_i(N_i^\tau)\subseteq L^\tau$ for each $i$ with $B_i(N_i^\tau)\ne0$. For such $i$, $B_i\ne0$ and $N_i^\tau\ne0$. By \cref{res:P3.S1.R10d}~(b) and \eqref{eq:P3S2-norm}, $\mumin(N_i^\tau)\ge2\bigl(\theta_i(\tau)-c_{\mathbb K}\bigr)=s-\tau+h_i$. The slope inequality \cref{res:P3.S1.R12}~(a), applied to the finitely generated $N_i^\tau$ and the map $B_i$ (frames $X_i$, $X'$), and (L3) give
+\[
+\mumin\bigl(B_i(N_i^\tau)\bigr)\ge\mumin(N_i^\tau)-\hgt(B_i)\ge s-\tau+h_i-h_i=s-\tau,
+\]
+so $\mumin^{\rho'}(B_i(N_i^\tau))\ge\theta'(\tau)$ by \eqref{eq:P3S2-norm}. As $0\ne B_i(N_i^\tau)\subseteq B_i(N_i)\subseteq L$, \cref{res:P3.S1.R10d}~(c) gives $B_i(N_i^\tau)\subseteq L^\tau$. Consequently $\rk M^\tau\le\rk L^\tau$.
+
+\emph{Step 3 (few slopes of $L$ are low).} Put
+\[
+w(\tau)=(1-\delta)^{-1}\bigl(\eta+4\omega_{\mathsf u}(\tau)+4\sqrt e\bigr)\ge0\qquad(\tau\ge0).
+\]
+By \eqref{eq:P3S2-cor}, \cref{res:P3.S2.R06} applies with $N_i:=N_i^\tau$ and $\vartheta:=\omega_{\mathsf u}(\tau)$ (its remaining hypotheses are (P1), (P2) and $\sum_i\#\iota_i>0$), and gives $\#\kappa-\rk M^\tau\le(\eta+4\omega_{\mathsf u}(\tau)+4\sqrt e)\,\#(\kappa\sqcup\kappa_1)\le w(\tau)\#\kappa$, using (P3). With Step 2, $\#\kappa-\rk L^\tau\le w(\tau)\#\kappa$. Let $p=\rk_{\rho'}L=n_{\mathbb K}\#\kappa\ge1$ and $z_l=2\bigl(\lambda_l(L)-c_{\mathbb K}\bigr)$ ($1\le l\le p$). Then $z_l<s-\tau$ if and only if $\lambda_l(L)<\theta'(\tau)$, and by \cref{res:P3.S1.R10e}~(b)
+\[
+\#\{l:\ z_l<s-\tau\}=\rk_{\rho'}L-\rk_{\rho'}L^\tau=n_{\mathbb K}\bigl(\#\kappa-\rk L^\tau\bigr)\le w(\tau)\,p\qquad(\tau\ge0).
+\]
+
+\emph{Step 4 (layer cake).} By Step A, \eqref{eq:P3S2-norm} and (N3), $z_l\ge2\bigl(\mumin^{\rho'}(L)-c_{\mathbb K}\bigr)=\mumin(L)\ge s-\mathcal H$. The function $w$ is continuous on $[0,\mathcal H]$ (if $\mathsf u=0$ it is constant; if $\mathsf u>0$, $\omega_{\mathsf u}(\tau)=\mathsf u/(\mathsf u+\tau)$ with $\mathsf u+\tau>0$), hence so is $\min(1,w)$. \Cref{res:P3.S2.R07}~(a) and $\min(1,w)\le w$ give
+\[
+\frac1p\sum_lz_l\ge s-\int_0^{\mathcal H}w(\tau)\,d\tau .
+\]
+By \cref{res:P3.S1.R10e}~(c) and \eqref{eq:P3S2-norm}, $\frac1p\sum_lz_l=\frac2p\deg_{\rho'}L-2c_{\mathbb K}=2\bigl(\operatorname{slope}_{\rho'}(L)-c_{\mathbb K}\bigr)=\slope(L)$. Finally $\int_0^{\mathcal H}w=(1-\delta)^{-1}\bigl((\eta+4\sqrt e)\mathcal H+\int_0^{\mathcal H}4\omega_{\mathsf u}\bigr)$, and $\int_0^{\mathcal H}4\omega_{\mathsf u}=4\mathsf u\log(1+\mathcal H/\mathsf u)$ by \cref{res:P3.S2.R07}~(b) if $\mathsf u>0$, while it is $0$ if $\mathsf u=0$. This proves (F$^\sharp$). Since $\#I\ge1$, $\log\#I\ge0$, and (F) follows.
+\end{proof}
+
+\begin{remark}\label{rem:P3S2-R08}
+Only (F) is used later, through \cref{res:P3.S2.R09}; the sharp form shows that the term $-\log\#I$ is given away. The frames $Y_i$, $Y'$ at the place $v$ are arbitrary invertible matrices, unrelated to the frames $X_i$, $X'$ that define the slopes: at $v$ only ranks are used (\cref{res:P3.S2.R06}). In Part XIV the theorem is applied, through \cref{res:P3.S2.R09}, with $L=\Rdual$.
+\end{remark}
+
+%=====================================================================
+\begin{corollary}[Joint slope inequality from Gram bounds]\label{res:P3.S2.R09}
+\Origin{F}
+\begin{itemize}[leftmargin=2.2em]
+\item[(a)] Let the data (L1), (L2), (L3), (P1), (P3) of \cref{res:P3.S2.R08} and weights $\gamma_i>0$ be given. Assume that for each $i$ there are a finite set $\iota^{\mathrm f}_i$ and matrices $B^{\mathrm f}_i\in M_{(\kappa\sqcup\kappa_1)\times\iota^{\mathrm f}_i}(\C)$ and $V^{\mathrm r}_i\in M_{\iota^{\mathrm f}_i\times\iota_i}(\C)$ with $(V^{\mathrm r}_i)^*V^{\mathrm r}_i=1$ and $\widehat B_i=B^{\mathrm f}_iV^{\mathrm r}_i$. Assume that the weighted family $(B^{\mathrm f}_i,\gamma_i)_{i\in I}$ on $\C^{\kappa\sqcup\kappa_1}$, with $D=\#(\kappa\sqcup\kappa_1)$, $\du i=\#\iota^{\mathrm f}_i$ and $\mathcal R^{\mathrm f}=\sum_i\#\iota^{\mathrm f}_i$, satisfies the Gram bounds \eqref{eq:P3S2-gram} for real numbers $\Dstar,\varsigma,\eta_0,\eta_1,e_0$ satisfying \eqref{eq:P3S2-num} (with $\mathcal R=\mathcal R^{\mathrm f}$) and $\varsigma\le\frac1{20}$, and let $\alpha$ be a real number with $0\le\alpha\le\frac14$ and $\sum_i(\#\iota^{\mathrm f}_i-\#\iota_i)\le\alpha\mathcal R^{\mathrm f}$. Then $W\ne0$ (so $L\ne0$, and $\slope(L)$, $\mumin(L)$ are defined). Let moreover $s,\mathsf u,\mathcal H$ be real numbers satisfying (N1), (N2), (N3) of \cref{res:P3.S2.R08}. Then
+\[
+\slope(L)\ \ge\ s-(1-\delta)^{-1}\Bigl(4\mathsf u\log\Bigl(1+\frac{\mathcal H}{\mathsf u}\Bigr)+\bigl(5\varsigma+3\sqrt\alpha+4\sqrt{2e_0}\bigr)\mathcal H\Bigr),
+\]
+with the convention of \cref{res:P3.S2.R08} for $\mathsf u=0$, and a fortiori the same lower bound diminished by $\log\#I$.
+\item[(b)] (Word count.) Let $\Dstar,\varsigma,C',\Gamma$ be positive real numbers, $I$ a finite set and $\iota^{\mathrm f}_i$ ($i\in I$) finite sets with $C'\Gamma^2/\varsigma\le\#I$ and $\Dstar\Gamma^{-2}/C'\le\#\iota^{\mathrm f}_i$ for all $i$. Then $\Dstar/\varsigma\le\sum_i\#\iota^{\mathrm f}_i$.
+\end{itemize}
+\end{corollary}
+{\raggedright\Lean{Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}MatrixLatticeEstimates.\allowbreak{}joint\_a\_ramified\_holds, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}MatrixLatticeEstimates.\allowbreak{}JointARam, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}MatrixLatticeEstimates.\allowbreak{}ramification\_condition\_holds, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}MatrixLatticeEstimates.\allowbreak{}flat\_lattice\_theorem\_holds, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}MatrixLatticeEstimates.\allowbreak{}sharp\_flat\_lattice\_theorem\_holds, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}MatrixLatticeEstimates.\allowbreak{}LatGeom, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}MatrixLatticeEstimates.\allowbreak{}LatNum, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}MatrixLatticeEstimates.\allowbreak{}InputSG, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}MatrixLatticeEstimates.\allowbreak{}word\_count\_bound\_holds, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}MatrixLatticeEstimates.\allowbreak{}WordsR}}
+\begin{proof}
+(a) Choose bijections of $\kappa\sqcup\kappa_1$, of each $\iota^{\mathrm f}_i$ and of each $\iota_i$ with $\{1,\dots,D\}$, $\{1,\dots,\#\iota^{\mathrm f}_i\}$, $\{1,\dots,\#\iota_i\}$. Re-indexing multiplies the matrices $B^{\mathrm f}_i$, $V^{\mathrm r}_i$, $\widehat B_i$ on the left and on the right by permutation matrices, which are unitary; so it preserves the relations $(V^{\mathrm r}_i)^*V^{\mathrm r}_i=1$ and $\widehat B_i=B^{\mathrm f}_iV^{\mathrm r}_i$ (with the re-indexed matrices), and it changes no Hilbert--Schmidt norm of a Gram block or of $\Kuu ii-1$ and no trace of $Q$ or of $Q^2$. Hence (F1), (F2) and \eqref{eq:P3S2-gram} hold for the original families if and only if they hold for the re-indexed ones, and we may apply \cref{res:P3.S2.R03} with $\mathcal U=I$, the matrices $B^{\mathrm f}_i$ (so $\du i=\#\iota^{\mathrm f}_i$), the weights $\gamma_i$ and the isometries $V^{\mathrm r}_i$ (so $\mathsf r_i=\#\iota_i$). The compressed family is $(\widehat B_i,\gamma_i)_{i\in I}$, and by \cref{res:P3.S2.R03}~(d) it satisfies (F1)$_\eta$ with $\eta=5\varsigma+3\sqrt\alpha\ge0$ and (F2)$_e$ with $e=2e_0$, relative to its total rank $\sum_i\#\iota_i$, where $0\le e\le\frac14$. Thus (P2) holds, so \cref{res:P3.S2.R08} yields $W\ne0$ (hence $L\ne0$) and, under (N1)--(N3), its conclusions (F$^\sharp$) and (F) are the two inequalities.
+(b) Summing the lower bounds, $\#I\cdot\Dstar\Gamma^{-2}/C'\le\sum_i\#\iota^{\mathrm f}_i$; and $\Dstar/\varsigma=(C'\Gamma^2/\varsigma)\cdot(\Dstar\Gamma^{-2}/C')\le\#I\cdot\Dstar\Gamma^{-2}/C'$ since $\Dstar\Gamma^{-2}/C'\ge0$.
+\end{proof}
+
+\begin{remark}[Budget]\label{rem:P3S2-budget}
+The inequalities of this section are statements about arbitrary lattices and families of matrices; they involve no term of the bracket $\Brk$. The budget lines for the error terms of (F), namely $\log\#I$, $4\mathsf u\log(1+\mathcal H/\mathsf u)$ and $(5\varsigma+3\sqrt\alpha+4\sqrt{2e_0})\mathcal H$ together with the factor $(1-\delta)^{-1}$, belong to the application of \cref{res:P3.S2.R09} in Part XIV, where $s$, $\mathsf u$, $\mathcal H$, $\varsigma$, $\alpha$, $e_0$ and $\delta$ are specified.
+\end{remark}

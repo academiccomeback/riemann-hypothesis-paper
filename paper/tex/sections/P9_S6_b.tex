@@ -1,0 +1,441 @@
+% P9_S6_b.tex -- Part IX, section 6 (chunk 2 of 4: Good towers):
+% Units P9.S6.R06 (with L1..L4) and P9.S6.R08 (with L1..L4), in file order. Body only.
+\begingroup\setlength{\emergencystretch}{3em}%
+
+% ======================================================================
+% Helper lemmas for P9.S6.R06
+% ======================================================================
+
+Before establishing the convergence, coefficient, agreement, and semipositivity properties of regularised metrics on realisations of root towers (\cref{res:P9.S6.R06}), we prove the four analytic and intersection-theoretic building blocks on which they rest: uniform tail mass and tail logarithm bounds for regularised singular plurisubharmonic potentials (\cref{res:P9.S6.R06.L1}), convergence of mixed Monge--Amp\`ere integrals off a divisor (\cref{res:P9.S6.R06.L2}), quantitative Cauchy convergence and agreement (\cref{res:P9.S6.R06.L3}), and height independence for vertically close realisations (\cref{res:P9.S6.R06.L4}).
+
+% ---------------------------------------------------------------------- P9.S6.R06.L1
+\begin{lemma}[Regularised exhaustion and tail bounds for singular potentials]\label{res:P9.S6.R06.L1}\Origin{F}
+Let $X$ be a compact Hausdorff complex manifold of dimension $e\in\N$ equipped with a finite holomorphic atlas $\mathcal A$, and let $\Theta$ be a smooth local potential on $(X,\mathcal A)$ with pointwise strictly positive Levi form $dd^c\Theta > 0$ corresponding to a K\"ahler form $\Omega$ on $X$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=2pt,topsep=2pt]
+\item \emph{Tail mass bound.} Let $(L,s)$ be a smooth local potential and holomorphic section on $(X,\mathcal A)$ satisfying $\norm{s(y)}_{L}\le 1$ for all $y\in X$ such that the non-vanishing locus $Y_o:=\{y\in X : s(y)\ne 0\}$ is dense in $X$, and set $r_{L,s}(y):=\exp(1) - 2\log\norm{s(y)}_{L}\ge \exp(1)$ for $y\in Y_o$. Then for every $C_1\ge 0$, there exists $C_E\ge 0$ such that for every $e$-tuple $(u_1,\dots,u_e)$ of real functions on $X$ that are smooth on $Y_o$ and satisfy, for each $i\in\{1,\dots,e\}$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=1pt,topsep=1pt]
+\item $dd^c(\Theta + u_i)\ge 0$ on $Y_o$;
+\item $-C_1\log r_{L,s}(x)\le u_i(x)\le 0$ for all $x\in Y_o$;
+\item either $u_i$ is globally smooth on $X$, or $u_i(x)\to-\infty$ as $x\to y$ along $Y_o$ for every $y\in X\setminus Y_o$;
+\end{enumerate}
+and for every $R_0\ge\exp(1)$, the mixed Monge--Amp\`ere measure $\bigwedge_{i=1}^e dd^c(\Theta+u_i)$ is locally integrable in every chart against $\mathbf{1}_{\{y\in Y_o : r_{L,s}(y)\ge R_0\}}$ and satisfies
+\[
+\int_{\{y\in Y_o : r_{L,s}(y)\ge R_0\}} \bigwedge_{i=1}^e dd^c(\Theta+u_i)
+\;\le\; \frac{C_E\,(\log R_0)^e}{R_0}.
+\]
+
+\item \emph{Regularising section and uniform tail logarithm bound.} Suppose we are given a \emph{regular chart datum} on $(X,\mathcal A)$: namely, a finite family of charts $(U_j,\psi_j)$ compatible with $\mathcal A$ with nested open sets $\mathrm{inner}_j,\mathrm{mid}_j\subseteq U_j$ satisfying $\psi_j(U_j)\subseteq B(0,1)\subset\C^e$, $\overline{\mathrm{inner}_j}\subseteq \mathrm{mid}_j$, $\overline{\mathrm{mid}_j}\subseteq U_j$, and $X=\bigcup_j\mathrm{inner}_j$; a smooth local potential $P_0$ represented locally on each $\psi_j(U_j)$ by $q_j\in C^\infty(\psi_j(U_j),\R)$ differing from $P_0\circ\psi_j^{-1}$ locally by the real part of a holomorphic function; coordinate index sets $S_j\subseteq\{1,\dots,e\}$ defining $Y_o\subseteq X$ inside each $U_j$ by $x\in Y_o\iff (\psi_j(x))_\nu\ne 0$ for all $\nu\in S_j$; a function $r\colon X\to\R$ with $r\ge 1$ on $Y_o$ together with uniformly bounded $h_j\in C^\infty(\psi_j(U_j),\R)$ satisfying $r(\psi_j^{-1}(z)) = \exp(1) + h_j(z) - \sum_{\nu\in S_j}\log\abs{z_\nu}^2$ on $\psi_j(U_j\cap Y_o)$; and constants $C_{\log},C_{\mathrm{ph}},C_{\mathrm{grad}}\in\R$ and a function $\varphi\colon X\to\R$ smooth on $Y_o$ such that each $q_j + \varphi\circ\psi_j^{-1}$ is plurisubharmonic on $\psi_j(U_j\cap Y_o)$, $\varphi(x)\le C_{\mathrm{ph}}$ and $-C_{\log}\log r(x)\le \varphi(x)$ on $Y_o$, and $\norm{D(q_j+\varphi\circ\psi_j^{-1})(z)}\le C_{\mathrm{grad}}\,r(\psi_j^{-1}(z))^{C_{\mathrm{grad}}}\exp(r(\psi_j^{-1}(z))/2)$ on $\psi_j(U_j\cap Y_o)$.
+
+Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=1pt,topsep=1pt]
+\item there exist a smooth local potential $L$, a holomorphic section $s$ of $L$ with $\norm{s(y)}_L\le 1$ on $X$, $\{s\ne 0\}=Y_o$ dense in $X$, $r$ and $r_{L,s}$ continuous on $Y_o$, and a constant $B\ge 0$ such that $\abs{r(y)-r_{L,s}(y)}\le B$ for all $y\in Y_o$ (and this construction also holds under the weaker assumption that each $h_j$ is continuous and bounded on a neighbourhood of $\overline{\mathrm{mid}_j}$ inside $U_j$);
+\item for every $e$-tuple of smooth local potentials $(P_1,\dots,P_e)$ on $(X,\mathcal A)$ and every $C\in\R$, there exists $C_E'\ge 0$ such that for all globally smooth functions $f_1,\dots,f_e\colon X\to\R$ satisfying $dd^c(P_i+f_i)\ge 0$ on $X$, $\abs{f_i(x)}\le C + C\log r(x)$, and $f_i(x)\le C$ for all $x\in Y_o$ and $1\le i\le e$, one has for every $R_0\ge\exp(1)$ that $\log r$ is locally integrable in every chart on $\{y\in Y_o : r(y)\ge R_0\}$ against $\bigwedge_{i=1}^e dd^c(P_i+f_i)$ with
+\[
+\int_{\{y\in Y_o : r(y)\ge R_0\}} \log r(y)\,\bigwedge_{i=1}^e dd^c(P_i+f_i)
+\;\le\; \frac{C_E'\,(\log R_0)^{e+1}}{R_0}.
+\]
+\end{enumerate}
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Giv.\allowbreak{}lemmaETailMass, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}AnalyticLimit.\allowbreak{}LemmaETailMass.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}AnalyticLimit.\allowbreak{}LemmaETrunc.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}AnalyticLimit.\allowbreak{}LemmaETruncMass.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}AnalyticLimit.\allowbreak{}LemmaETruncTail.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}AnalyticLimit.\allowbreak{}LemmaEScale.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}AnalyticLimit.\allowbreak{}LemmaEEnergy.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}AnalyticLimit.\allowbreak{}LemmaEWeight.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}ForSecondHalf.\allowbreak{}RegSection.\allowbreak{}full, GlobalTheory.\allowbreak{}T.\allowbreak{}mixed\_\allowbreak{}energy\_\allowbreak{}uniform\_\allowbreak{}bound}\par}
+
+\begin{proof}
+\emph{(i)} Let $V_\Omega := \int_X \Omega^e\ge 0$ be the K\"ahler volume of $(X,\Omega)$ (when $e=0$, the empty wedge product evaluates to $1$ and both sides reduce to the discrete mass $V_\Omega$). We combine four steps.
+
+\emph{Step 1: Truncation.} Fix any $R\ge \exp(1)$ and set $c := -(C_1\log R + 2) + 1 \le -1$. Using a smooth regularised maximum $m_1$ on $\R^2$ (satisfying $\max(a,b)\le m_1(a,b)\le\max(a,b)+1$, $m_1(a,b)=a$ when $a\ge b+1$, and $m_1(a,b)=b$ when $a+1\le b$), define $v_{R,i}(x) := m_1(u_i(x), c) - 1$ on $Y_o$, extended by $c-1$ on $X\setminus Y_o$ when $u_i$ tends to $-\infty$ along $X\setminus Y_o$. When $u_i$ is globally smooth on $X$, density of $Y_o$ forces $u_i\le 0$ everywhere and $dd^c(\Theta+u_i)\ge 0$ globally; when $u_i\to-\infty$ at $X\setminus Y_o$, $u_i\le c-1$ in a neighbourhood of every point of $X\setminus Y_o$, so $v_{R,i}$ is locally constant equal to $c-1$ near $X\setminus Y_o$. In both cases, $v_{R,i}$ is globally smooth on $X$, $\Omega$-plurisubharmonic (because regularised maxima preserve $\Omega$-plurisubharmonicity), satisfies $-(C_1\log R + 2)\le v_{R,i}(x)\le 0$ everywhere, and satisfies $v_{R,i}(x)=u_i(x)-1$ whenever $x\in Y_o$ and $r_{L,s}(x)<R$ (since $-C_1\log r_{L,s}(x)\ge -C_1\log R = c+1$).
+
+\emph{Step 2: Exhaustion and mass transfer.} For $R_0\ge\exp(1)$ and $n\in\N$, put $O(R) := \{x\in Y_o : r_{L,s}(x) < R\}$, which is open since $r_{L,s}$ is continuous on $Y_o$. On $O(R_0+n)\setminus O(R_0)$, $u_i$ differs from $v_{R_0+n,i}$ by the constant $1$, so the local Monge--Amp\`ere densities of $\bigwedge_i dd^c(\Theta+u_i)$ and $\bigwedge_i dd^c(\Theta+v_{R_0+n,i})$ agree there. Because each $v_{R,i}$ is globally smooth and $\Omega$-plurisubharmonic, its Monge--Amp\`ere density is non-negative and $\int_X \bigwedge_i dd^c(\Theta+v_{R,i}) = V_\Omega$ is independent of $R$. Consequently, for every $n\in\N$,
+\begin{align*}
+\int_{O(R_0+n)\setminus O(R_0)} \bigwedge_{i=1}^e dd^c(\Theta+u_i)
+&= \int_{O(R_0+n)\setminus O(R_0)} \bigwedge_{i=1}^e dd^c(\Theta+v_{R_0+n,i}) \\
+&= V_\Omega - \int_{O(R_0)} \bigwedge_{i=1}^e dd^c(\Theta+v_{R_0+n,i}) \\
+&\qquad - \int_{O(R_0+n)^c} \bigwedge_{i=1}^e dd^c(\Theta+v_{R_0+n,i}) \\
+&\le V_\Omega - \int_{O(R_0)} \bigwedge_{i=1}^e dd^c(\Theta+v_{R_0,i}) \\
+&= \int_{O(R_0)^c} \bigwedge_{i=1}^e dd^c(\Theta+v_{R_0,i}),
+\end{align*}
+since the densities of $u_i$ and $v_{R,i}$ also agree on $O(R_0)$ for every $R\ge R_0$. Letting $n\to\infty$ by monotone convergence (applied against a partition of unity on $\mathcal A$) establishes local integrability of $\bigwedge_i dd^c(\Theta+u_i)$ on $\{y\in Y_o : r_{L,s}(y)\ge R_0\}$ and bounds its integral by $\int_{O(R_0)^c} \bigwedge_i dd^c(\Theta+v_{R_0,i})$.
+
+\emph{Step 3: Auxiliary barrier weight.} By constructing a smooth $\Omega$-plurisubharmonic function from a regularised logarithm of $\norm{s}_L^2$, there exists $c_0>0$ (depending only on $X,\mathcal A,\Omega,L,s$) such that for every $l\ge 1$ there is a smooth $\Omega$-plurisubharmonic function $w_l\colon X\to\R$ satisfying $-w_l(x) \ge \min(c_0 r_{L,s}(x),\, l)$ and $c_0 r_{L,s}(x) + 1 + w_l(x)\ge 0$ for all $x\in Y_o$, and $-w_l(x)\ge l$ for all $x\in X\setminus Y_o$. Applying this with $l := \max(1, c_0 R_0)$ gives $-w_l\ge 0$ everywhere and $-w_l\ge c_0 R_0$ on $O(R_0)^c = (X\setminus Y_o)\cup \{x\in Y_o : r_{L,s}(x)\ge R_0\}$. Hence
+\[
+\int_{O(R_0)^c} \bigwedge_{i=1}^e dd^c(\Theta+v_{R_0,i})
+\;\le\; \frac{1}{c_0 R_0} \int_X (-w_l)\,\bigwedge_{i=1}^e dd^c(\Theta+v_{R_0,i}).
+\]
+
+\emph{Step 4: Rescaling and energy telescoping.} Put $M := C_1\log R_0 + 2 \ge 1$ (as $\log R_0\ge 1$). Adding $(M-1)\Omega\ge 0$ to each slot increases the Monge--Amp\`ere measure against $-w_l\ge 0$, yielding
+\[
+\int_X (-w_l)\,\bigwedge_{i=1}^e dd^c(\Theta+v_{R_0,i})
+\;\le\; M^e \int_X (-w_l)\,\bigwedge_{i=1}^e dd^c\bigl(\Theta + M^{-1} v_{R_0,i}\bigr),
+\]
+where each $M^{-1}v_{R_0,i}$ is $\Omega$-plurisubharmonic and lies in $[-1,0]$. Replacing the slots $i=1,\dots,e$ by $0$ one at a time via Stokes's theorem (each single-slot swap from $-1\le v\le 0$ to $0$ changes $\int_X (-w_l)\,dd^c(\Theta+v)\wedge T$ by at most $\int_X dd^c(\Theta+w_l)\,(-v)\wedge T \le V_\Omega$ because $\Theta+w_l$ is plurisubharmonic and $-v\le 1$) yields
+\[
+\int_X (-w_l)\,\bigwedge_{i=1}^e dd^c\bigl(\Theta + M^{-1} v_{R_0,i}\bigr)
+\;\le\; \int_X (-w_l)\,\Omega^e + e\,V_\Omega.
+\]
+Finally, integrating $c_0 r_{L,s} + 1 + w_l \ge 0$ against $\Omega^e$ (using density of $Y_o$ and integrability of $\log\norm{s}_L$) bounds $\int_X (-w_l)\,\Omega^e \le c_0\int_X r_{L,s}\,\Omega^e + V_\Omega$. Thus the tail integral is bounded by $M^e K / R_0$ where $K := (c_0\int_X r_{L,s}\,\Omega^e + (e+1)V_\Omega)/c_0 \ge 0$. Since $M = C_1\log R_0 + 2 \le (C_1+2)\log R_0$, setting $C_E := (C_1+2)^e K \ge 0$ completes the proof of~\textup{(i)}.
+
+\emph{(ii)} For~\textup{(a)}, on each chart domain $U_j$ (or the nested chart neighbourhoods $W_j:=\psi_j(\mathrm{mid}_j)$ in the $C^0$-bounded variant), form the local holomorphic coordinate monomial $s_j(y) := \prod_{\nu\in S_j} (\psi_j(y))_\nu$, whose zero locus in $U_j$ is precisely $U_j\setminus Y_o$. Since each component $\psi_j(y)_\nu$ vanishes to order $1$ along a smooth divisor inside $\psi_j(U_j)$ and $Y_o$ is dense in $X$ (as each coordinate hyperplane has measure zero and therefore empty interior), dividing $s_j$ by $s_k$ on $U_j\cap U_k$ yields nowhere-vanishing holomorphic transition functions $g_{jk}$ satisfying the cocycle law $g_{jl}=g_{jk}g_{kl}$ on triple overlaps (by density of $Y_o$). Choosing a smooth partition of unity $\{\chi_l\}$ subordinate to the open cover yields positive smooth chart weights $w_j(y) := \sum_l \mathbf{1}_{U_l}(y)\chi_l(y)\abs{g_{jl}(y)}^2$ satisfying $w_j = \abs{g_{jk}}^2 w_k$ on overlaps; taking local potentials $\frac{1}{2}\log w_j + c$ with $c:=\log\max\bigl(\sup_X \norm{s_{\mathrm{loc}}}_0, 1\bigr)$ and gluing $s(x,y) := s_j(y)/s_j(x)$ when $y\in U_j$ defines a smooth potential $L$ and holomorphic section $s$ with $\norm{s(y)}_L\le 1$, $\{s\ne 0\}=Y_o$ dense in $X$, and $r, r_{L,s}$ continuous on $Y_o$. On the covering inner sets $\mathrm{inner}_j$, both $h_j$ and $\frac{1}{2}\log w_j$ are bounded, while the singular terms $-\sum_{\nu\in S_j}\log\abs{(\psi_j(y))_\nu}^2$ cancel in $r(y)-r_{L,s}(y)$, giving $\abs{r(y)-r_{L,s}(y)}\le B$ for a constant $B\ge 0$.
+
+For~\textup{(b)}, given $P_1,\dots,P_e$ and $C\in\R$, compactness of $X$ and strict positivity $dd^c\Theta>0$ provide $K\ge 1$ such that the scaled K\"ahler potential $\Omega := K\Theta$ satisfies $\pm dd^c(P_i+C)\le dd^c\Omega$ everywhere on $X$. Shifting $\tilde r := r + (\exp(1)-1) \ge \exp(1)$ on $Y_o$ and $u_i := f_i - C \le 0$ gives $dd^c(\Omega+u_i)\ge 0$ and $-3\abs{C}\log\tilde r \le u_i \le 0$ on $Y_o$ (since $\abs{C}\le\abs{C}\log\tilde r$). Part~\textup{(i)} applied with $(L,s)$ from~\textup{(a)} (or after absorbing $B$ into the radius shift) and $C_1 := 3\abs{C}$ yields the tail mass decay $\le C_E(\log R)^e / R$ for all $R\ge\exp(1)$. Decomposing $\{y\in Y_o : \tilde r(y)\ge R_0\}$ into the dyadic shells $2^k R_0 \le \tilde r(y) < 2^{k+1}R_0$ ($k\in\N$), on each shell one has $\log\tilde r(y)\le (k+2)\log R_0$, so summing against the convergent series $\sum_{k=0}^\infty (k+2)^{e+1} 2^{-k} < \infty$ bounds the tail $\log\tilde r$-integral by $C_E'(\log R_0)^{e+1}/R_0$; since $r\le\tilde r$ on $Y_o$, replacing $\tilde r$ by $r$ preserves the bound (taking $C_E'\ge 0$ by monotonicity / $\max(C_E',0)$).
+\end{proof}
+
+% ---------------------------------------------------------------------- P9.S6.R06.L2
+\begin{lemma}[Convergence of mixed Monge--Amp\`ere integrals off a divisor]\label{res:P9.S6.R06.L2}\Origin{F}
+Let $X$ be a compact Hausdorff complex manifold of dimension $e\in\N$ with finite holomorphic atlas $\mathcal A$, let $\mathcal R$ be a regular chart datum on $(X,\mathcal A)$ with open locus $Y_o$ and radial function $r$ (as in \cref{res:P9.S6.R06.L1}~\textup{(ii)}), and let $\Theta$ be a smooth local potential with pointwise strictly positive Levi form $dd^c\Theta>0$. Let $P_1,\dots,P_e$ be smooth local potentials on $(X,\mathcal A)$, let $f_1,\dots,f_e\colon X\to\R$ be smooth on $Y_o$, let $f_{1,t},\dots,f_{e,t}\colon X\to\R$ ($t>0$) be families of functions, let $G\colon X\to\R$ and $G_t\colon X\to\R$ ($t>0$) be functions, and let $C\in\R$. Suppose that:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=1pt,topsep=1pt]
+\item for all sufficiently small $t>0$ and all $i\in\{1,\dots,e\}$, $f_{i,t}$ is globally smooth on $X$, $P_i + f_{i,t} + \Theta$ is plurisubharmonic on $X$, and $\abs{f_{i,t}(x)}\le C + C\log r(x)$ and $f_{i,t}(x)\le C$ for all $x\in Y_o$;
+\item for every $i$, every chart $(U_j,\psi_j)$ of $\mathcal A$, and every compact subset $K'\subseteq \psi_j(U_j\cap Y_o)$, $f_{i,t}\circ\psi_j^{-1}$ and its first and second real Fr\'echet derivatives converge uniformly on $K'$ to those of $f_i\circ\psi_j^{-1}$ as $t\to 0^+$;
+\item for all sufficiently small $t>0$, $\mathbf{1}_{Y_o} G_t$ is Borel measurable and $\abs{G_t(x)}\le C + C\log r(x)$ for all $x\in Y_o$, and $G_t\to G$ uniformly on every compact subset of $Y_o$ as $t\to 0^+$.
+\end{enumerate}
+Then $(P_i+f_i)_{i=1}^e$ is $G$-integrable on $X$ and $(P_i+f_{i,t})_{i=1}^e$ is $G_t$-integrable for all sufficiently small $t>0$ (meaning that in every chart of $\mathcal A$, the product of the integrand with the local Monge--Amp\`ere density is Lebesgue integrable on every compact subset of the chart target), and
+\[
+\lim_{t\to 0^+} \int_X G_t\,\bigwedge_{i=1}^e dd^c(P_i + f_{i,t})
+\;=\; \int_X G\,\bigwedge_{i=1}^e dd^c(P_i + f_i).
+\]
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}mixed\_\allowbreak{}integral\_\allowbreak{}tendsto\_\allowbreak{}off\_\allowbreak{}divisor, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Giv.\allowbreak{}mixed\_\allowbreak{}integral\_\allowbreak{}tendsto\_\allowbreak{}of\_\allowbreak{}C2\_\allowbreak{}off\_\allowbreak{}divisor, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Giv.\allowbreak{}conv\_\allowbreak{}chart\_\allowbreak{}integral, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Giv.\allowbreak{}Conv.\allowbreak{}position\_\allowbreak{}tail}\par}
+
+\begin{proof}
+For each subset $T\subseteq\{1,\dots,e\}$ and any tuple $g=(g_1,\dots,g_e)$ smooth on $Y_o$, write $P^{(T)}(g)_i := \mathbf{1}_{i\in T}(P_i + g_i) + \Theta$. Because $dd^c$ is multilinear, inclusion--exclusion on $Y_o$ expresses the mixed Monge--Amp\`ere density of $(P_i + g_i)$ as
+\[
+\bigwedge_{i=1}^e dd^c(P_i + g_i)
+\;=\; \sum_{T\subseteq\{1,\dots,e\}} (-1)^{e-\abs T}\,\bigwedge_{i=1}^e dd^c\bigl(P^{(T)}(g)_i\bigr)
+\]
+pointwise on $Y_o$, hence almost everywhere in every chart of $\mathcal A$ since $X\setminus Y_o$ has measure zero (being locally a finite union of coordinate hyperplanes). For $g_i = f_{i,t}$ with $t>0$ sufficiently small, each slot $P^{(T)}(f_{\cdot,t})_i$ is plurisubharmonic (equal to $P_i+f_{i,t}+\Theta$ if $i\in T$ by~\textup{(a)}, and equal to $\Theta$ if $i\notin T$). Applying \cref{res:P9.S6.R06.L1}~\textup{(ii)(b)} to $\mathcal R$, $\Theta$, and the potential tuple $(\mathbf{1}_{i\in T}P_i+\Theta)$ yields, for each subset $T$, a uniform constant $C_E(T)\ge 0$ (independent of $t$) such that $P^{(T)}(f_{\cdot,t})$ satisfies the tail logarithm bound with constant $C_E(T)$ for all small $t>0$.
+
+Choose a smooth partition of unity $\{\chi_j\}$ subordinate to the finite atlas $\mathcal A$, and fix a chart $(U_j,\psi_j)$ and a compact subset $S\subseteq\psi_j(U_j)$ containing $\psi_j(\operatorname{supp}\chi_j)$. It suffices to prove integrability and convergence for each $T$ on $S$ against $c(x) G_t(x)$ where $0\le c\le 1$ is bounded measurable. Exhaust $S\cap\psi_j(U_j\cap Y_o)$ by the increasing sequence of compact sets
+\[
+E_n := \bigl\{y\in S : \psi_j^{-1}(y)\in Y_o \text{ and } r(\psi_j^{-1}(y))\le \exp(1)+n\bigr\} \qquad (n\in\N),
+\]
+whose union has full measure in $S$. On each $E_n$:
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=1pt]
+\item by hypothesis~\textup{(b)}, the local complex Hessians of $P^{(T)}(f_{\cdot,t})_i\circ\psi_j^{-1}$ converge uniformly on $E_n$ to those of $P^{(T)}(f)_i\circ\psi_j^{-1}$, so the local Monge--Amp\`ere densities converge uniformly on $E_n$ (verified via continuity of the mixed determinant in \LeanRef{GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Giv.\allowbreak{}conv\_\allowbreak{}dens\_\allowbreak{}of\_\allowbreak{}open});
+\item by~\textup{(c)}, $G_t\to G$ uniformly on $E_n$, while $\abs{c(x)G_t(x)}\le\abs{G_t(x)}\le 2\abs{C}\log r(x)$ on $E_0^c\cap Y_o$ (since $\log r\ge 1$ outside $E_0$) and the limit density and $G$ are bounded on each $E_n$.
+\end{itemize}
+Meanwhile, on the complement $S\setminus E_n$, the non-negativity of the plurisubharmonic Monge--Amp\`ere densities and the uniform tail bound give
+\begin{align*}
+\int_{S\setminus E_n} \log r\bigl(\psi_j^{-1}(y)\bigr)\,\bigwedge_{i=1}^e dd^c\bigl(P^{(T)}(f_{\cdot,t})_i\bigr)
+&\le \frac{C_E(T)\,\bigl(\log(\exp(1)+n)\bigr)^{e+1}}{\exp(1)+n} \\
+&\xrightarrow{n\to\infty}\; 0
+\end{align*}
+uniformly for small $t>0$. An exhaustion dominated-convergence argument over $(E_n)_{n\in\N}$ therefore yields integrability of the $t$-integrand (for small $t>0$) and of the limit integrand on $S$, together with convergence of the chart integrals as $t\to 0^+$. Summing over $T\subseteq\{1,\dots,e\}$ via the inclusion--exclusion identity and over the finite partition of unity $\{\chi_j\}$ proves integrability and the stated limit.
+\end{proof}
+
+% ---------------------------------------------------------------------- P9.S6.R06.L3
+\begin{lemma}[Quantitative Cauchy convergence and agreement for analytic systems]\label{res:P9.S6.R06.L3}\Origin{F}
+Assume the foundational resolution, arithmetic intersection, Kleiman--Siu bigness, and log-singular regularisation properties (\cref{res:P9.S1.R14,res:P9.S1.R21,res:P9.S1.R22,res:P9.S2.R10,res:P9.S2.R24,res:P9.S2.R25,res:A.9.14}; in particular the $L^1$ Monge--Amp\`ere regularisation convergence rate $O((\log\log(1/t))^2/\log(1/t))$ for log-bounded singular families, metric locality, and projection-integral compatibility). Let $D\in\N$, let $\sigma$ be a finite index set, let $S$ be an analytic system of dimension $D$ over $\sigma$ (\cref{res:P9.S6.R01.D2}\textup{(a)}: a compact Hausdorff complex manifold $X_S$ of dimension $D$ with finite holomorphic atlas, smooth potential $\Theta$ with strictly positive Levi form, log-singular bundle $(L,\mathsf s_S)$ with simple normal crossings boundary, and singular potentials $\theta_a + \phi_a$ with smooth regularisations $\theta_a + \phi_{a,t}$ for $0<t\le t_0$, where $t_0>0$), and let $\Lambda_1\in\R$. Then there exist constants $C_3>0$ and $s_0>0$ such that for every full arithmetic intersection system $I$ (\cref{res:P9.S1.R21}), every arithmetic variety $X=V(\fp)$ of dimension $D+1$ (\cref{res:P9.S1.R01}), and every realisation $\mathrm{Re}$ of $S$ on $X$ (\cref{res:P9.S6.R01.D2}\textup{(b)}: consisting of a multihomogeneous ideal $J_{\mathrm{Re}}\not\subseteq\fp$, an analytic log-resolution $R_{\mathrm{Re}}$ of $(X,J_{\mathrm{Re}})$, a holomorphic map $\pi\colon X_R\to X_S$ of generic degree $\deg(\mathrm{Re})\ge 1$, smooth Hermitian reference bundles $\mathrm{ref}_a$, and regularised smooth Hermitian bundles $\mathrm{line}_{a,t}$ satisfying $\log h_{\mathrm{line}_{a,t}}(\mathrm{lift}_R(x,x)) = \log h_{\mathrm{ref}_a}(\mathrm{lift}_R(x,x)) + \phi_{a,t}(\pi(x))$ for all $x\in X_R$ and $0<t\le t_0$):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=2pt,topsep=2pt]
+\item for every word $w\in\sigma^{D+1}$, the normalised regularised intersection numbers
+\[
+\mathrm{num}_I(t,w) := \frac{1}{\deg(\mathrm{Re})}\,I\bigl(X;\,\mathrm{line}_{w_0,t},\dots,\mathrm{line}_{w_D,t}\bigr)
+\]
+converge as $t\to 0^+$ to a finite limit $\mathrm{limNum}_I(w)\in\R$;
+\item for every $s\in(0,s_0]$, setting $t := \exp(-1/s^2)$, we have $t\le t_0$ and, for every coefficient vector $c\in\R^\sigma$ with $\sum_{a\in\sigma}\abs{c_a}\le \Lambda_1$,
+\[
+\abs{\mathrm{FT}_I(t)(c) - \mathrm{PB}_I(c)} \;\le\; C_3\,s,
+\]
+where $\mathrm{FT}_I(t), \mathrm{PB}_I\in\R[x_a : a\in\sigma]$ are the homogeneous polynomials of degree $D+1$ defined by $\mathrm{FT}_I(t) := \sum_{w\in\sigma^{D+1}}\mathrm{num}_I(t,w)\prod_{r=0}^D x_{w_r}$ and $\mathrm{PB}_I := \sum_{w\in\sigma^{D+1}}\mathrm{limNum}_I(w)\prod_{r=0}^D x_{w_r}$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}agreement\_\allowbreak{}positive, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}PB.\allowbreak{}AgreementPos, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}PB.\allowbreak{}Agreement, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}PB.\allowbreak{}agreementPos, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}PB.\allowbreak{}agree\_\allowbreak{}cauchy, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}PB.\allowbreak{}signed\_\allowbreak{}rate, GlobalTheory.\allowbreak{}T.\allowbreak{}monge\_\allowbreak{}ampere\_\allowbreak{}regularization\_\allowbreak{}log\_\allowbreak{}log\_\allowbreak{}bound, GlobalTheory.\allowbreak{}T.\allowbreak{}intersection\_\allowbreak{}difference\_\allowbreak{}telescoping\_\allowbreak{}integral, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}PB.\allowbreak{}num\_\allowbreak{}sub\_\allowbreak{}num, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}PB.\allowbreak{}limRate}\par}
+
+\begin{proof}
+For $0<t'\le t\le t_0$ and $w\in\sigma^{D+1}$, define intermediate tuples $W_m(j) := \mathrm{line}_{w_j,t}$ for $j<m$ and $\mathrm{line}_{w_j,t'}$ for $j\ge m$ ($0\le m\le D+1$). Applying symmetry of $I$, metric locality (\cref{res:P9.S1.R22}~\textup{(c)}), and the metric-change and projection-integral compatibility of $\mathrm{Re}$ to each step $W_{r+1}-W_r$ yields the telescoping formula
+\[
+\mathrm{num}_I(t,w) - \mathrm{num}_I(t',w)
+\;=\; \sum_{r=0}^D \int_{X_S} \bigl(\phi_{w_r,t}-\phi_{w_r,t'}\bigr)\,\bigwedge_{i\ne r} dd^c\bigl(\theta_{w_i}+\phi_{w_i,t_{i,r}}\bigr),
+\]
+where $t_{i,r}=t$ if $i<r$ and $t_{i,r}=t'$ if $i>r$.
+
+Next, we bound each summand using the $L^1$ regularisation convergence-rate property. Pass to $t_s := \min(t_0, \exp(-\exp(1)))$ and enlarge the singularity and regularity constants $(C_5,C)$ of $S$ so that they simultaneously cover the zero potential $(0,0,0)$ and every $(\theta_a,\phi_a,\phi_{a,t})$ of $S$. By inclusion--exclusion over subsets $T\subseteq\{1,\dots,D\}$ (putting $0$ in slots outside $T$, adding $\Theta$ to every slot, and using plurisubharmonicity of $\theta_a + \phi_{a,\tau} + \Theta$ once the regularisation error parameter satisfies $\varepsilon_T(C_s,\tau)\le 1$ for $\tau\le t_1$), applying the $L^1$ convergence-rate bound (\cref{res:A.9.14}) to each resulting Monge--Amp\`ere measure gives
+\[
+\abs{\int_{X_S} \bigl(\phi_{a,t}-\phi_{a,t'}\bigr)\,\bigwedge_{i=1}^D dd^c\bigl(\theta_{u_i}+\phi_{u_i,t_i}\bigr)}
+\;\le\; C'\,\frac{\bigl(\log\log(1/t)\bigr)^2}{\log(1/t)}
+\]
+for all $0<t'\le t\le t_1$ (for suitable $C'\ge 0$ and $0<t_1\le t_s$ independent of $I$, $X$, $\mathrm{Re}$, and $w$, whenever $t_i\in\{t,t'\}$). Summing over the $D+1$ slots $r$ gives the uniform Cauchy estimate
+\[
+\abs{\mathrm{num}_I(t,w) - \mathrm{num}_I(t',w)}
+\le (D+1)\abs{C'}\,\frac{(\log\log(1/t))^2}{\log(1/t)}
+\quad (0<t'\le t\le t_1).
+\]
+
+Since $(\log\log(1/t))^2 / \log(1/t)\to 0$ as $t\to 0^+$, the Cauchy criterion yields the limit $\mathrm{limNum}_I(w)$ in~\textup{(i)}, and letting $t'\to 0^+$ preserves the upper bound for $\abs{\mathrm{num}_I(t,w)-\mathrm{limNum}_I(w)}$ for all $0<t\le t_1$. Choose $s_0 := \min(1, t_1)$ and $C_3 := \max\bigl(\abs{\Lambda_1}^{D+1}\cdot 4(D+1)\abs{C'},\, 1\bigr) > 0$. For $0<s\le s_0$ and $t=\exp(-1/s^2)$, elementary estimates give $t\le s^2 \le t_1 \le t_0$ and
+\[
+\frac{\bigl(\log\log(1/t)\bigr)^2}{\log(1/t)}
+\;=\; \frac{(2\log(1/s))^2}{s^{-2}}
+\;=\; 4s\cdot \bigl(s(\log s)^2\bigr) \;\le\; 4s
+\]
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}PB.\allowbreak{}limRate}). Finally, expanding $\mathrm{FT}_I(t)(c) - \mathrm{PB}_I(c)$ over $w\in\sigma^{D+1}$ and bounding $\sum_w \prod_{r=0}^D\abs{c_{w_r}} = (\sum_{a\in\sigma}\abs{c_a})^{D+1}\le \abs{\Lambda_1}^{D+1}$ gives~\textup{(ii)}.
+\end{proof}
+
+% ---------------------------------------------------------------------- P9.S6.R06.L4
+\begin{lemma}[Height independence and coefficient bounds for realisations]\label{res:P9.S6.R06.L4}\Origin{F}
+Assume the foundational resolution, arithmetic intersection, Kleiman--Siu bigness, and log-singular regularisation properties (\cref{res:P9.S1.R14,res:P9.S1.R21,res:P9.S1.R22,res:P9.S2.R10,res:P9.S2.R24,res:P9.S2.R25,res:A.9.14}). Let $D, N\in\N$, let $\Psi$ be a finite set, put $\sigma := (\Psi\times\{0,\dots,N-1\})\sqcup\{\ast\}$, let $S$ be an analytic system of dimension $D$ over $\sigma$ with threshold $t_0>0$, and let $\theta_H$ be a smooth local potential on $(X_S,\mathcal A_S)$. Then there exists a constant $C_2\ge 0$ such that for every full intersection system $I$, every arithmetic variety $X=V(\fp)$ of dimension $D+1$ (\cref{res:P9.S1.R01}), and any two realisations $\mathrm{Re},\mathrm{Re}'$ of $S$ on $X$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=2pt,topsep=2pt]
+\item the weighted root polynomials $\mathrm{PBs}_I(\mathrm{Re})\in\R[x_a : a\in\sigma]$ and $\mathrm{PBwt}_I(\mathrm{Re})\in\R[x_r : r\in\Psi\times\{0,\dots,N-1\}]$ (obtained from $\mathrm{PB}_I(\mathrm{Re})$ and $\mathrm{PB}_I(\mathrm{Re}|_{\Psi\times\{0,\dots,N-1\}})$ by the linear change of variables from cumulative sums to individual root weights) are homogeneous of degree $D+1$ and satisfy $\mathrm{PBs}_I(\mathrm{Re})|_{x_{\ast}=0} = \mathrm{PBwt}_I(\mathrm{Re})$;
+\item whenever $\deg(\mathrm{Re}') = \deg(\mathrm{Re})$, $T$ is a finite set of primes with weights $\alpha_p\ge 0$ ($p\in T$), $H$ is a smooth Hermitian line bundle on $X$ whose metric potential on the analytic resolution manifold $X_R$ of $\mathrm{Re}$ (with projection $\pi\colon X_R\to X_S$) differs locally from $\pi^*\theta_H$ by the real part of a holomorphic function, the bundles $\mathrm{line}_{a,t}$ and $\mathrm{line}'_{a,t}$ are \emph{vertically close} with respect to $(T,\alpha)$ for all $a\in\sigma$ and $0<t\le t_0$ \textup{(}meaning there exist multihomogeneous $f,g\in\Z[\mathsf x]\setminus\fp$ of multidegrees $d_f,d_g\in\N^K$ with $d_f - d_g = \mathsf{a}(\mathrm{line}_{a,t}) - \mathsf{a}(\mathrm{line}'_{a,t})$ such that $\abs{f(z)}\,h_{\mathrm{line}'_{a,t}}(z) = \abs{g(z)}\,h_{\mathrm{line}_{a,t}}(z)$ on $X(\C)^{\mathrm{cone}}$, $v_W(f) = v_W(g)$ at every prime $W\supseteq\fp$ with $\operatorname{char}(W)\notin T$, and $\abs{v_W(f)-v_W(g)}\le\alpha_p v_W(p)$ at every prime $W\supseteq\fp$ of characteristic $p\in T$\textup{)}, and $H$, $\mathrm{ref}_a\otimes H$, $\mathrm{ref}'_a\otimes H$ are fibrewise nef (\cref{res:P9.S1.R03}) at every $p\in T$, we have for every monomial $\mathfrak m$,
+\[
+\abs{\mathrm{coeff}_{\mathfrak m}\bigl(\mathrm{PBs}_I(\mathrm{Re})\bigr) - \mathrm{coeff}_{\mathfrak m}\bigl(\mathrm{PBs}_I(\mathrm{Re}')\bigr)} \;\le\; C_2 \sum_{p\in T} \alpha_p \log p,
+\]
+and the same bound holds for the coefficients of $\mathrm{PBwt}_I(\mathrm{Re}) - \mathrm{PBwt}_I(\mathrm{Re}')$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}coefficients', GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}PB.\allowbreak{}Coefficients, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}PB.\allowbreak{}Top.\allowbreak{}coefficients, GlobalTheory.\allowbreak{}T.\allowbreak{}realisation\_\allowbreak{}height\_\allowbreak{}independence, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}PB.\allowbreak{}abs\_\allowbreak{}num\_\allowbreak{}sub\_\allowbreak{}num\_\allowbreak{}le, GlobalTheory.\allowbreak{}T.\allowbreak{}intersection\_\allowbreak{}vertical\_\allowbreak{}perturbation\_\allowbreak{}bound}\par}
+
+\begin{proof}
+Part~\textup{(i)} holds directly by homogeneity of the formal intersection polynomial in degree $D+1$ and the linear change of variables relating the augmented and unaugmented root polynomials.
+
+For~\textup{(ii)}, first note the general vertical perturbation inequality: if $A, B, L_1,\dots,L_D$ are smooth Hermitian bundles on $X$ with $A, B$ vertically close with respect to $(T,\alpha)$ via $(f,g)$ and each $L_j$ fibrewise nef at all $p\in T$, then introducing the auxiliary smooth bundle $M := \overline{\cO}_{\mathrm{FS}}(d_g)\otimes B^{-1}$ (of multidegree $d_g - \mathsf a(B)$, so $\mathsf a(A\otimes M) = d_f$ and $\mathsf a(B\otimes M) = d_g$), adding and subtracting $M$ via multilinearity of $I$ (\cref{res:P9.S1.R21}), and applying the section recursion (\cref{res:P9.S1.R22}~\textup{(a)}) to $(L_1,\dots,L_D, A\otimes M; f)$ and $(L_1,\dots,L_D, B\otimes M; g)$ cancels the archimedean integrals identically (since $\abs{f(z)}h_B(z) = \abs{g(z)}h_A(z)$ implies $\log\norm{f}_{A\otimes M} = \log\norm{g}_{B\otimes M}$ on $X(\C)^{\mathrm{cone}}$ off the zero locus) and leaves only vertical primes $W\supseteq\fp$ of characteristic $p\in T$. Because each $L_j$ is fibrewise nef at $p\in T$, the vertical degrees $\deg_{L_1,\dots,L_D}(W)$ are non-negative (\cref{res:P9.S2.R10}), and summing $\abs{v_W(f)-v_W(g)}\le\alpha_p v_W(p)$ over vertical components gives
+\begin{multline*}
+\abs{I(X; L_1,\dots,L_D,A) - I(X; L_1,\dots,L_D,B)} \\
+\;\le\; \Bigl(\sum_{p\in T}\alpha_p\log p\Bigr)\int_{X(\C)} c_1(L_1)\wedge\dots\wedge c_1(L_D)
+\end{multline*}
+by degree conservation (\cref{res:P9.S1.R12}).
+
+Now fix $0<t\le t_0$ and a word $w\in\sigma^{D+1}$. Telescoping $\mathrm{line}_{w_j,t}$ to $\mathrm{line}'_{w_j,t}$ across the $D+1$ slots expresses $I(X;\mathrm{line}_{w_j,t}) - I(X;\mathrm{line}'_{w_j,t})$ as a sum of $D+1$ differences differing in one slot. Expanding each intermediate $D$-tuple $(E_i)$ via multilinearity of $I$ in terms of $E_i\otimes H$ and $H$ yields $2^D$ terms, in each of which every slot is fibrewise nef at all $p\in T$. Applying the vertical perturbation bound above to each term bounds its absolute value by $(\sum_{p\in T}\alpha_p\log p)$ times $\int_{X(\C)} c_1(L_1)\wedge\dots\wedge c_1(L_D)$, where each $L_i$ equals $H$, $\mathrm{line}_{a,t}\otimes H$, or $\mathrm{line}'_{a,t}\otimes H$. Any factor $\mathrm{line}'_{a,t}\otimes H$ is vertically close to $\mathrm{line}_{a,t}\otimes H$, so metric vertical-invariance of top Chern integrals leaves the archimedean integral unchanged when $\mathrm{line}'_{a,t}\otimes H$ is replaced by $\mathrm{line}_{a,t}\otimes H$. Since $H$ and $\mathrm{line}_{a,t}\otimes H$ have potentials differing locally on $X_R$ from $\pi^*(\theta_H)$ and $\pi^*(\theta_a+\phi_{a,t}+\theta_H)$ by real parts of holomorphic functions, projection-integral compatibility expresses every resulting Chern integral as $\deg(\mathrm{Re})$ times a quantity bounded uniformly by a constant depending only on $S$ and $\theta_H$. Dividing by $\deg(\mathrm{Re})=\deg(\mathrm{Re}')$ gives
+\[
+\abs{\mathrm{num}_I(\mathrm{Re}; t,w) - \mathrm{num}_I(\mathrm{Re}'; t,w)} \;\le\; C_2' \sum_{p\in T} \alpha_p\log p
+\]
+for all $0<t\le t_0$. Passing $t\to 0^+$ via \cref{res:P9.S6.R06.L3}~\textup{(i)} preserves this bound for $\abs{\mathrm{limNum}_I(\mathrm{Re}; w) - \mathrm{limNum}_I(\mathrm{Re}'; w)}$, and transferring from the formal intersection polynomial coefficients to those of $\mathrm{PBs}_I$ and $\mathrm{PBwt}_I$ multiplies by the fixed combinatorial constant of the linear change of variables (yielding a non-negative constant $C_2\ge 0$).
+\end{proof}
+
+% ======================================================================
+% Main Unit P9.S6.R06
+% ======================================================================
+
+% ---------------------------------------------------------------------- P9.S6.R06
+\begin{proposition}[Regularised metrics: convergence, coefficients, agreement, semipositivity]\label{res:P9.S6.R06}\Origin{F}
+Let $T$ be a root tower (\cref{res:P9.S6.R01}) for $(\Psi, N)$, equipped with a real-analytic realisation $R$ (assigning to each component $c$ of $T$ an analytic system $S_c$ of dimension $d_{Fl} := \abs{\Psi}\binom{N}{2}$ over $\sigma := (\Psi\times\{0,\dots,N-1\})\sqcup\{\ast\}$, identifying $\ast$ with the auxiliary index $\mathrm{none}$ of \cref{res:P9.S6.R01}, and a multiplicity $n_c\in\N$, together with a realisation $\mathrm{Re}_{B,c}$ of $S_c$ on $M(B,c)$ for each $B\in\N$ and $c$ with resolution manifold $X_{R_{B,c}}$ and projection $\pi_{B,c}\colon X_{R_{B,c}}\to X_{S_c}$ such that $\delta_{M(B,c)} = n_c \deg(\mathrm{Re}_{B,c})$, the reference and regularised metrics satisfy the cumulative-sum rule and identify $\mathrm{ref}_{\ast}=A$ on $M(B,c)(\C)^{\mathrm{cone}}$, the auxiliary perturbation $\phi_{\ast,t}$ vanishes identically, and $k_A$ is independent of $B$), and let $I$ be a full arithmetic intersection system satisfying the foundational resolution, intersection, Kleiman--Siu, and regularisation hypotheses (\cref{res:P9.S1.R14,res:P9.S1.R21,res:P9.S1.R22,res:P9.S2.R10,res:P9.S2.R24,res:P9.S2.R25,res:A.9.14}). As in \cref{res:P9.S6.R01,res:P9.S6.R12,res:P9.S7.R01}, we identify the formal linear combination of Hermitian line bundles $L(\mu)+\frac{s}{k_A}A$ with the polynomial $L(\mu)+s\,x_{\ast}\in RPA$ (since $\mathrm{ar}_{B,c,t}$ and $PP_{B,c}$ divide by $k_A$ for each power of $x_{\ast}$). Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=2pt,topsep=2pt]
+\item \emph{\textup{(Conv)} Convergence.} For every $B\in\N$ and every component $c$ of $T$, the regularised intersection numbers of $M(B,c)$ converge as $t\to 0^+$, so the limit functional $PP_{B,c}$ is defined on $RPA$.
+
+\item \emph{\textup{(I2)} Quantitative agreement.} For every $\Lambda_1\in\R$, there exist $s_0>0$ and $C\ge 0$ such that for every integer $B\ge 2$, every component $c$ of $T$, every weight $\lambda\in\R^{\Psi\times\{0,\dots,N-1\}}$ with $\norm{\lambda}_1\le \Lambda_1$, and every $s\in(0,s_0]$ such that $\lambda-s\nu$ is dominant, setting $t := \exp(-1/s^2)$,
+\[
+\abs{\bar m^{\mathrm{top}}(B,c,\lambda,s) - PP_{B,c}\Bigl(\bigl(L(\lambda-s\nu)+s\,x_{\ast}\bigr)^{d_{Fl}+1}\Bigr)} \;\le\; C\,s.
+\]
+
+\item \emph{\textup{(I1)} Logarithmic bound on monomials.} Suppose $R$ is reference-linked with respect to $I$: there exist a constant $C'\in\R$, smooth local potentials $\theta_H(c)$ on $(X_{S_c},\mathcal A_{S_c})$, and fixed polynomials $P_{\mathrm{fix}}(c)\in RPA$ such that for every $B\ge 2$ and $c$ there are realisations $\mathrm{Re},\mathrm{Re}'$ of $S_c$ on a common arithmetic variety with $\mathrm{PBs}_I(\mathrm{Re})=\mathrm{PBs}_I(\mathrm{Re}_{B,c})$, $\mathrm{PBs}_I(\mathrm{Re}')=P_{\mathrm{fix}}(c)$, $\deg(\mathrm{Re}') = \deg(\mathrm{Re})$, a smooth bundle $H$ whose metric potential on the resolution manifold $X_{R_{\mathrm{Re}}}$ of $\mathrm{Re}$ differs locally from $\pi_{\mathrm{Re}}^*\theta_H(c)$ by the real part of a holomorphic function, $\mathrm{line}_{a,t}$ and $\mathrm{line}'_{a,t}$ vertically close at a finite set $T_{\mathrm{pr}}$ of primes with weights $\alpha_p\ge 0$ satisfying $\sum_{p\in T_{\mathrm{pr}}}\alpha_p\log p \le C'\log B$, and $H$, $\mathrm{ref}_a\otimes H$, $\mathrm{ref}'_a\otimes H$ fibrewise nef at all $p\in T_{\mathrm{pr}}$. Then there exists $C\ge 0$ such that for every $B\ge 2$, every component $c$ of $T$, and every monomial $\mathfrak m\in RPA$,
+\[
+\abs{PP_{B,c}(\mathfrak m)} \;\le\; C\,\log B.
+\]
+
+\item \emph{\textup{(A1)} Semipositivity.} Suppose $R$ has smooth generic fibres on each $M(B,c)$ (with trivial boundary ideal in the log-resolution of $\mathrm{Re}_{B,c}$), pluriharmonic top-block regularised potentials (both $\pm(\theta_{(\tau,N-1)}+\phi_{(\tau,N-1),t})$ are plurisubharmonic on $X_{S_c}$ for all $\tau,t$), and a strictly positive auxiliary potential ($\theta_{\ast}$ has pointwise strictly positive Levi form $dd^c\theta_{\ast}>0$ on $X_{S_c}$). Then for every $\Lambda_1\in\R$ there exists $s_0>0$ such that for every $B\ge 2$, every component $c$ of $T$, every $\lambda$ with $\norm{\lambda}_1\le\Lambda_1$, and every $s\in(0,s_0]$ such that $\lambda-s\nu$ is dominant, the regularised weight of $L(\lambda-s\nu)+\frac{s}{k_A}A$ at level $t=\exp(-1/s^2)$ is semipositive on $M(B,c)(\C)^{\mathrm{cone}}$ (\cref{res:P9.S1.R02}~\textup{(c)}).
+\end{enumerate}
+In particular, if $T$ arises from a good origin $o$ on a model $Y$ (\cref{res:P9.S6.R01}), then $o$ automatically gives smoothness, flatness, and positivity of $\theta_{\ast}$ for the induced realisation $R$, so \textup{(Conv)}, \textup{(I2)}, and \textup{(A1)} hold for $T$.
+\end{proposition}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}real\_\allowbreak{}tower\_\allowbreak{}conv\_\allowbreak{}I2, GlobalTheory.\allowbreak{}T.\allowbreak{}real\_\allowbreak{}tower\_\allowbreak{}I1, GlobalTheory.\allowbreak{}T.\allowbreak{}real\_\allowbreak{}tower\_\allowbreak{}A1, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}RootTower.\allowbreak{}Conv, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}RootTower.\allowbreak{}I1, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}RootTower.\allowbreak{}I2, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}RootTower.\allowbreak{}A1, GlobalTheory.\allowbreak{}T.\allowbreak{}real\_\allowbreak{}tower\_\allowbreak{}arith\_\allowbreak{}agreement, RootFieldNumerics.\allowbreak{}real\_\allowbreak{}tower\_\allowbreak{}mean\_\allowbreak{}slope\_\allowbreak{}condition, RootFieldNumerics.\allowbreak{}A1.\allowbreak{}comp\_\allowbreak{}psh, RootFieldNumerics.\allowbreak{}A1.\allowbreak{}psh\_\allowbreak{}sum\_\allowbreak{}potentials\_\allowbreak{}small\_\allowbreak{}parameter, RootFieldNumerics.\allowbreak{}Levi.\allowbreak{}levi\_\allowbreak{}nonneg}\par}
+
+\begin{proof}
+First, fix $\lambda\in\R^{\Psi\times\{0,\dots,N-1\}}$, $s\in\R$, and $0<t\le t_0(c)$. Because $\mathrm{ref}_{\ast} = A$ on $M(B,c)(\C)^{\mathrm{cone}}$ and $\phi_{\ast,t}=0$, we have $h_{\mathrm{line}_{\ast,t}}=h_A$ on the cone; together with the cumulative-sum identity
+\[
+\log h_{\mathrm{line}_{(\tau,i),t}}(z) = -\sum_{k\le i}\log h_{x_t(\tau,k)}(z)
+\]
+on $M(B,c)(\C)^{\mathrm{cone}}$, metric locality and multilinearity of $I$ (\cref{res:P9.S1.R21,res:P9.S1.R22}~\textup{(c)}) along with summation by parts over $i$ and $\delta_{M(B,c)} = n_c \deg(\mathrm{Re}_{B,c})$ ($n_c\ge 1$) yield the arithmetic agreement identity
+\begin{equation*}
+n_c\,\mathrm{ar}_{B,c,t}\Bigl(\bigl(L(\lambda)+s\,x_{\ast}\bigr)^{d_{Fl}+1}\Bigr)
+\;=\; \mathrm{FT}_I(\mathrm{Re}_{B,c}, t)\bigl(\gamma(\lambda, s/k_A)\bigr),
+\end{equation*}
+where $\gamma(\lambda, u)\in\R^\sigma$ evaluates to $u$ at $\ast$ and to $\lambda_{\tau,i}-\lambda_{\tau,i+1}$ (or $\lambda_{\tau,N-1}$ for $i=N-1$) at $(\tau,i)$. Similarly, for any monomial $\mathfrak m\in RPA$, $\mathrm{ar}_{B,c,t}(\mathfrak m) = 0$ if $\deg(\mathfrak m)\ne d_{Fl}+1$, while if $\deg(\mathfrak m)=d_{Fl}+1$ then representing $\mathfrak m$ via a word permutation of $d_{Fl}+1$ lines divides by $\delta_{M(B,c)}k_A^{\mathfrak m(\ast)}$ and expresses $\mathrm{ar}_{B,c,t}(\mathfrak m)$ as a finite linear combination of $\mathrm{num}_I(\mathrm{Re}_{B,c},t,w)$; hence whenever $\mathrm{num}_I(\mathrm{Re}_{B,c},t,w)\to \mathrm{limNum}_I(\mathrm{Re}_{B,c},w)$ as $t\to 0^+$ for all $w$, the model $M(B,c)$ converges on every monomial of $RPA$ and $n_c\,PP_{B,c}((L(\lambda)+s\,x_{\ast})^{d_{Fl}+1}) = \mathrm{PB}_I(\mathrm{Re}_{B,c})(\gamma(\lambda, s/k_A))$.
+
+\emph{(a) and (b).} For each component $c$, \cref{res:P9.S6.R06.L3}~\textup{(i)} gives convergence of $\mathrm{num}_I(\mathrm{Re}_{B,c}, t, w)$, which implies~\textup{(a)} for $M(B,c)$ by the agreement identity above. To prove~\textup{(b)}, apply \cref{res:P9.S6.R06.L3}~\textup{(ii)} for each component $c$ with bound $\Lambda_1' := 2(\Lambda_1 + \norm{\nu}_1) + 1$, obtaining $C_3(c)>0$ and $s_0(c)>0$. Since the set of components is finite and non-empty, put $s_0 := \min\bigl(1, \min_{c} s_0(c)\bigr) > 0$ and $C := \sum_{c} \abs{C_3(c)}$. For $0<s\le s_0$ and $\norm{\lambda}_1\le\Lambda_1$, we have $\norm{\lambda-s\nu}_1 \le \norm{\lambda}_1 + s\norm{\nu}_1 \le \Lambda_1 + \norm{\nu}_1$, and since $k_A\ge 1$ and $s\le 1$, $\abs{s/k_A}\le 1$; hence $\norm{\gamma(\lambda-s\nu, s/k_A)}_1 \le 2\norm{\lambda-s\nu}_1 + 1 \le \Lambda_1'$. Applying \cref{res:P9.S6.R06.L3}~\textup{(ii)} to $\mathrm{Re}_{B,c}$ at $t=\exp(-1/s^2)$ and dividing by $n_c\ge 1$ gives
+\[
+\abs{\bar m^{\mathrm{top}}(B,c,\lambda,s) - PP_{B,c}\Bigl(\bigl(L(\lambda-s\nu)+s\,x_{\ast}\bigr)^{d_{Fl}+1}\Bigr)}
+\;\le\; \frac{C_3(c)}{n_c}\,s \;\le\; C\,s.
+\]
+
+\emph{(c)} If $\deg(\mathfrak m)\ne d_{Fl}+1$, then $PP_{B,c}(\mathfrak m)=0$ by definition. Suppose $\deg(\mathfrak m)=d_{Fl}+1$. Let $P_\ell\in RPA$ be the homogeneous polarisation polynomial of degree $d_{Fl}+1$ satisfying $P_\ell(c) = PP_{B,c}((-\sum_{a\in\sigma} c_a x_a)^{d_{Fl}+1})$ for all $c\in\R^\sigma$, so $\mathrm{coeff}_{\mathfrak m}(P_\ell) = (-1)^{d_{Fl}+1} \binom{d_{Fl}+1}{\mathfrak m}\,PP_{B,c}(\mathfrak m)$ (\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}polarization\_\allowbreak{}polynomial\_\allowbreak{}coeff\_\allowbreak{}bound}). Setting $u := -k_A^{-1}$ (so $\abs{u}\le 1$ since $k_A\ge 1$), comparing the arithmetic agreement identity $n_c P_\ell(c) = \mathrm{PBs}_I(\mathrm{Re}_{B,c})(c|_{x_\ast\mapsto u x_\ast})$ at monomial $\mathfrak m$ gives $n_c\mathrm{coeff}_{\mathfrak m}(P_\ell) = u^{\mathfrak m(\ast)}\mathrm{coeff}_{\mathfrak m}(\mathrm{PBs}_I(\mathrm{Re}_{B,c}))$. Because $n_c\ge 1$, $\binom{d_{Fl}+1}{\mathfrak m}\ge 1$, and $\abs{u}^{\mathfrak m(\ast)}\le 1$, it follows that $\abs{PP_{B,c}(\mathfrak m)} \le \abs{\mathrm{coeff}_{\mathfrak m}(\mathrm{PBs}_I(\mathrm{Re}_{B,c}))}$. Applying \cref{res:P9.S6.R06.L4} to each component $c$ with potential $\theta_H(c)$ yields constants $C_2(c)\ge 0$ such that for all $B\ge 2$ and $c$,
+\[
+\abs{\mathrm{coeff}_{\mathfrak m}\bigl(\mathrm{PBs}_I(\mathrm{Re}_{B,c})\bigr) - \mathrm{coeff}_{\mathfrak m}\bigl(P_{\mathrm{fix}}(c)\bigr)}
+\;\le\; \abs{C_2(c)}\,\abs{C'}\,\log B.
+\]
+Letting $A_0 := \sum_{c}\sum_{\mathfrak m'} \abs{\mathrm{coeff}_{\mathfrak m'}(P_{\mathrm{fix}}(c))}$, we have $\abs{\mathrm{coeff}_{\mathfrak m}(P_{\mathrm{fix}}(c))}\le A_0 \le (A_0/\log 2)\log B$ for $B\ge 2$, whence $\abs{PP_{B,c}(\mathfrak m)} \le \bigl(A_0/\log 2 + \sum_c \abs{C_2(c)}\abs{C'}\bigr)\log B$.
+
+\emph{(d)} Fix a component $c$ and put $b := \Lambda_1 + \norm{\nu}_1$, so $\abs{(\lambda-s\nu)_{\tau,i}}\le b$ for $s\in(0,1]$ whenever $\norm{\lambda}_1\le\Lambda_1$. Because $\theta_{\ast}$ has a pointwise strictly positive Levi form on the compact manifold $X_{S_c}$, compactness yields $c_0>0$ such that $\theta_{\ast} - c_0\Theta$ is plurisubharmonic on $X_{S_c}$. Since $\phi_{\ast,t}$ vanishes identically, $\theta_{\ast}+\phi_{\ast,t}-c_0\Theta$ is plurisubharmonic for all $t$. Meanwhile, by the top-block flatness hypothesis, both $\pm(\theta_{(\tau,N-1)}+\phi_{(\tau,N-1),t})$ are plurisubharmonic for all $\tau,t$, so their complex Hessians (Levi forms) vanish along all tangent vectors of $X_{S_c}$. Consider the $k_A$-rescaled coefficients $c' := k_A\cdot \gamma(\lambda-s\nu, s/k_A)$: then $c'_{\ast} = s$, $\sum_{a\in\sigma}\abs{c'_a} \le 1 + 2bk_A\abs{\Psi}N$, and $c'_a\ge 0$ for every index $a\in\sigma$ outside the top-block set $Fl = \{(\tau,N-1):\tau\in\Psi\}$ because $\lambda-s\nu$ is dominant. Choosing $s_1(c)>0$ small enough that for $0<s\le s_1(c)$ and $t=\exp(-1/s^2)$ one has $t\le t_0(c)$ and the regularisation error parameter satisfies $\abs{\varepsilon_T(C,t)} \le \frac{c_0}{2(\abs{1+2bk_A\abs{\Psi}N}+1)}\,s$, the weighted sum $\sum_{a\in\sigma} c'_a(\theta_a+\phi_{a,t}) - \frac{s c_0}{2}\Theta$ is plurisubharmonic on $X_{S_c}$. Dividing by $k_A>0$ (using $dd^c\Theta\ge 0$ and independence of $k_A$ from $B$) shows that $\sum_{a\in\sigma} \gamma(\lambda-s\nu,s/k_A)_a(\theta_a+\phi_{a,t})$ is plurisubharmonic on $X_{S_c}$ for all $0<s\le s_0 := \min(1,\min_c s_1(c))$.
+
+Finally, fix $B\ge 2$ and $z\in M(B,c)(\C)^{\mathrm{cone}}$. Using smoothness of the generic fibre of $M(B,c)$ and triviality of the boundary ideal in the analytic log-resolution of $\mathrm{Re}_{B,c}$, together with the cumulative-sum identity for $\log h_{\mathrm{line}_{a,t}}$ on $M(B,c)(\C)^{\mathrm{cone}}$, the regularised weight function $w_{s}(z) := \sum_a \mathrm{coef}(\lambda-s\nu,s)(a)\log h_{\mathrm{line}_t(a)}(z)$ of $L(\lambda-s\nu)+\frac{s}{k_A}A$ agrees on the image of the resolution with the pullback of $\sum_{a\in\sigma} \gamma(\lambda-s\nu,s/k_A)_a(\theta_a+\phi_{a,t})$ up to pluriharmonic terms. Because every cone-tangent vector $w$ to $M(B,c)(\C)^{\mathrm{cone}}$ at $z$ decomposes into the pushforward of a tangent vector on the resolution plus an infinitesimal torus-scaling vector, and the weight $w_s$ transforms logarithmically under $(\C^\times)^K$, its Levi form at $(z,w)$ is bounded below by the Levi form on the analytic base, which is $\ge 0$.
+
+For a good origin $o$ on $Y$, smoothness and top-block flatness are part of the definition of a good origin, while strict positivity of $\theta_{\ast}$ is part of the underlying fixed component data, so \textup{(a)}, \textup{(b)}, and \textup{(d)} apply immediately to the induced realisation $R$ of $o$.
+\end{proof}
+
+
+% ======================================================================
+% Helper lemmas for P9.S6.R08
+% ======================================================================
+
+We now prepare the proof of fibrewise nefness (\cref{res:P9.S6.R08}) with four helper lemmas: the characteristic-$p$ slope bound for conjugate eigen-flags (\cref{res:P9.S6.R08.L1}), the curve Lie-lattice conjugation datum and function-field degree identity (\cref{res:P9.S6.R08.L2}), global nefness on Hodge compactifications at unramified primes outside $S$ (\cref{res:P9.S6.R08.L3}), and fibrewise nefness at primes in $S$ via Hodge--Tate integral structures (\cref{res:P9.S6.R08.L4}).
+
+% ---------------------------------------------------------------------- P9.S6.R08.L1
+\begin{lemma}[Slope bound for conjugate eigen-flags over curves in characteristic $p$]\label{res:P9.S6.R08.L1}\Origin{F}
+Let $p>2$ be a prime, let $K$ be a field of characteristic $p$ equipped with an abstract curve $C$ (a collection of discrete valuations satisfying the finite-support and product-formula axioms), and let $k$ be a field equipped with a field embedding $k\hookrightarrow K$ such that $v(c)\le 1$ (in multiplicative valuation notation, with $v(0)=0$) for every place $v$ of $C$ and every $c\in k$. Let $\cO$ be a commutative ring with involution $\star$, let $S$ and $T$ be finite sets with a bijection $\iota\sqcup\kappa\colon T\sqcup T\xrightarrow{\sim} S$, and let $\chi\colon S\to\Hom_{\mathrm{ring}}(\cO,k)$ be a split set of characters ($k\otimes_\Z\cO\xrightarrow{\sim}k^S$) satisfying $\chi(\kappa(\tau),a) = \chi(\iota(\tau),a^\star)$ for all $\tau\in T$ and $a\in\cO$. Suppose we are given a conjugation datum of rank $d\in\N$ on $C$: vector bundles $\mathcal L$ and $\mathcal H$ on $C$ in $K^d$ and $K^d\times K^d$ with $\cO$-actions $\rho\colon\cO\to M_d(K)$ and $\rho_{\mathcal H}\colon\cO\to\End_K(K^d\times K^d)$, a Hodge short exact sequence
+\[
+0 \;\longrightarrow\; \mathcal L^\vee \;\xrightarrow{\iota_\vee}\; \mathcal H \;\xrightarrow{\mathrm{pr}_1}\; \mathcal L \;\longrightarrow\; 0
+\qquad \bigl(\iota_\vee(u):=(0,u),\ \mathrm{pr}_1(u,v):=u\bigr)
+\]
+compatible with $a\mapsto\rho(a^\star)^T$ on $\mathcal L^\vee$ and $\rho(a)$ on $\mathcal L$, and a Frobenius-conjugate short exact sequence
+\[
+0 \;\longrightarrow\; \mathrm{Frob}_p^*\mathcal L \;\xrightarrow{\alpha}\; \mathcal H \;\xrightarrow{\beta}\; \mathrm{Frob}_p^*(\mathcal L^\vee) \;\longrightarrow\; 0
+\]
+(where $\mathrm{Frob}_p^*\mathcal M$ denotes the lattice span at each place of componentwise $p$-th powers $x^{(p)}$ of elements of $\mathcal M$) compatible with $a\mapsto\rho(a)^{(p)}$ on $\mathrm{Frob}_p^*\mathcal L$ and $a\mapsto (\rho(a^\star)^T)^{(p)}$ on $\mathrm{Frob}_p^*(\mathcal L^\vee)$. Let $j,q\ge 1$, let $\mu\colon T\times\{1,\dots,j+q\}\to\R$ satisfy the gap condition for some real numbers $M$ and $g$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=1pt,topsep=1pt]
+\item $\mu_\tau(i+1)\le \mu_\tau(i)$ for $1\le i<j+q$, and $\abs{\mu_\tau(i)}\le M$ for all $\tau\in T$, $1\le i\le j+q$;
+\item $\mu_\tau(j)-\mu_\tau(j+1)\ge g$ for all $\tau\in T$, with $4\abs{T}M \le (p-2)g$;
+\end{enumerate}
+and let $W_\tau(i), L_\tau(i)\subseteq K^d$ be $K$-subspaces ($\tau\in T$, $i\in\N$) with $W_\tau(0)=L_\tau(0)=0$, $W_\tau(j)=\mathrm{eig}(\rho,\chi(\iota(\tau)))$, and $L_\tau(q)=\mathrm{eig}(\rho,\chi(\kappa(\tau)))$ (the $\chi(\iota(\tau))$- and $\chi(\kappa(\tau))$-eigenspaces of $\rho$ in $K^d$). Then, writing $\deg_{\mathcal L}(U)$ for the degree of the induced subbundle of $\mathcal L$ on $U\subseteq K^d$,
+\begin{multline*}
+-\sum_{\tau\in T} \Biggl(\sum_{i=0}^{j-1}\mu_\tau(i+1)\bigl(\deg_{\mathcal L} W_\tau(i+1)-\deg_{\mathcal L} W_\tau(i)\bigr) \\
++\; \sum_{m=0}^{q-1}\mu_\tau(j+m+1)\bigl(\deg_{\mathcal L} L_\tau(q-m-1)-\deg_{\mathcal L} L_\tau(q-m)\bigr)\Biggr) \;\ge\; 0.
+\end{multline*}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}eigen\_\allowbreak{}flag\_\allowbreak{}slope\_\allowbreak{}bound, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Crv.\allowbreak{}LmuDeg.\allowbreak{}lmuNum\_\allowbreak{}nonneg\_\allowbreak{}of\_\allowbreak{}conjData, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Crv.\allowbreak{}Chain.\allowbreak{}lmuNum\_\allowbreak{}nonneg, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Crv.\allowbreak{}FrobEst.\allowbreak{}frob\_\allowbreak{}estimate, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Crv.\allowbreak{}ConjEq.\allowbreak{}subDeg\_\allowbreak{}eig\_\allowbreak{}conj, GlobalTheory.\allowbreak{}T.\allowbreak{}lie\_\allowbreak{}sub\_\allowbreak{}degree\_\allowbreak{}bound\_\allowbreak{}by\_\allowbreak{}dual, GlobalTheory.\allowbreak{}T.\allowbreak{}conjugate\_\allowbreak{}eigen\_\allowbreak{}sub\_\allowbreak{}degree\_\allowbreak{}eq, GlobalTheory.\allowbreak{}T.\allowbreak{}sub\_\allowbreak{}degree\_\allowbreak{}bot\_\allowbreak{}and\_\allowbreak{}max\_\allowbreak{}exists, GlobalTheory.\allowbreak{}T.\allowbreak{}degree\_\allowbreak{}sum\_\allowbreak{}eigen\_\allowbreak{}sub\_\allowbreak{}degrees, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Crv.\allowbreak{}SubFrob.\allowbreak{}subDeg\_\allowbreak{}frob}\par}
+
+\begin{proof}
+We divide the argument into four steps.
+
+\emph{Step 1: Frobenius slope bound.} Because $\mathcal L$ is a bundle on $C$, $\deg_{\mathcal L}(0)=0$ and there exists a subspace $W_0\subseteq K^d$ maximising $P := \deg_{\mathcal L}(W_0)\ge 0$. By semilinearity of the Frobenius pullback over $\mathrm{Frob}_p\colon K\to K$, $\deg_{\mathrm{Frob}_p^*\mathcal L}(\mathrm{Frob}_p^* W_0) = p\deg_{\mathcal L}(W_0) = pP$. Pushing $\mathrm{Frob}_p^*W_0$ forward along $\alpha$ into $\mathcal H$ and applying the Hodge short exact sequence yields
+\begin{align*}
+pP \;\le\; \deg_{\mathcal H}\bigl(\alpha(\mathrm{Frob}_p^* W_0)\bigr)
+&\le \deg_{\mathcal L^\vee}\bigl(\iota_\vee^{-1}(\alpha(\mathrm{Frob}_p^* W_0))\bigr) \\
+&\qquad + \deg_{\mathcal L}\bigl(\mathrm{pr}_1(\alpha(\mathrm{Frob}_p^* W_0))\bigr).
+\end{align*}
+By duality, $\deg_{\mathcal L^\vee}(U) = \deg(\mathcal L^\vee) + \deg_{\mathcal L}(U^\perp) \le \deg(\mathcal L^\vee) + P$ for every $U\subseteq K^d$, while the second term is at most $P$. Hence $(p-2)P \le \deg(\mathcal L^\vee)$; since $P\ge 0$ and $p>2$, we also have $e_{\vee} := \deg(\mathcal L^\vee)\ge 0$ and $(p-2)\deg_{\mathcal L}(W)\le e_{\vee}$ for every $W\subseteq K^d$.
+
+\emph{Step 2: Conjugate eigenspace degree equality.} For any $s,t\in S$ with $\chi(t) = \chi(s)\circ\star$, taking $\chi(s)$-eigenspaces in the Hodge short exact sequence (using $\mathrm{eig}(\rho^T, \chi(s)) = \mathrm{eig}(\rho, \chi(t))^\perp$) gives
+\[
+\deg_{\mathcal H}\bigl(\mathrm{eig}_{\mathcal H}(\chi(s))\bigr)
+\;=\; \deg_{\mathcal L}\bigl(\mathrm{eig}_{\mathcal L}(\chi(s))\bigr) - \deg_{\mathcal L}\bigl(\mathrm{eig}_{\mathcal L}(\chi(t))\bigr).
+\]
+Similarly, if $u\in S$ satisfies $\chi(u) = \chi(s)^p$ (which exists because $\chi$ is split), taking $\chi(u)$-eigenspaces in the Frobenius short exact sequence and using Frobenius degree scaling on both $\mathcal L$ and $\mathcal L^\vee$ gives
+\begin{align*}
+\deg_{\mathcal H}\bigl(\mathrm{eig}_{\mathcal H}(\chi(u))\bigr)
+&= p\,\Bigl(\deg_{\mathcal L}\bigl(\mathrm{eig}_{\mathcal L}(\chi(s))\bigr) - \deg_{\mathcal L}\bigl(\mathrm{eig}_{\mathcal L}(\chi(t))\bigr)\Bigr) \\
+&= p\,\deg_{\mathcal H}\bigl(\mathrm{eig}_{\mathcal H}(\chi(s))\bigr).
+\end{align*}
+Iterating $s\mapsto u$ on the finite set $S$ (since $p>2$) forces $\deg_{\mathcal H}(\mathrm{eig}_{\mathcal H}(\chi(s))) = 0$ for all $s\in S$. Thus $\deg_{\mathcal L}(W_\tau(j)) = \deg_{\mathcal L}(L_\tau(q))$ for every $\tau\in T$.
+
+\emph{Step 3: Total degree.} Since $\chi$ is split and its values satisfy $v(c)\le 1$ at all places of $C$, the eigenspace projection idempotents are integral everywhere on $C$, so $\mathcal L$ decomposes integrally at every place into its $\chi(s)$-eigenspaces and $\deg(\mathcal L) = \sum_{s\in S}\deg_{\mathcal L}(\mathrm{eig}_{\mathcal L}(\chi(s))) = 2\sum_{\tau\in T}\deg_{\mathcal L}(W_\tau(j))$. By duality, $e_{\vee} = \deg(\mathcal L^\vee) = -\deg(\mathcal L) = -2\sum_{\tau\in T}\deg_{\mathcal L}(W_\tau(j))$.
+
+\emph{Step 4: Abel summation.} If $T=\emptyset$ the sum is $0$. Otherwise $P\ge 0$ and $M\ge 0$; also $g\ge 0$ since $4\abs{T}M\le(p-2)g$ and $p>2$. For any non-increasing sequence $(\nu_i)_{i=1}^n$ and sequence $(v_i)_{i=0}^n$ with $v_i\le P$, induction gives the Abel bound
+\[
+\sum_{i=0}^{n-1}\nu_{i+1}(v_{i+1}-v_i) \;\le\; \nu_n v_n - \nu_1 v_0 + P(\nu_1-\nu_n)
+\]
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Crv.\allowbreak{}Chain.\allowbreak{}abel\_\allowbreak{}bound}). Applying this to $v_i = \deg_{\mathcal L} W_\tau(i)$ ($0\le i\le j$) with $\nu_i = \mu_\tau(i)$, and to $v'_m = \deg_{\mathcal L} L_\tau(q-m)$ ($0\le m\le q$) with $\nu'_m = \mu_\tau(j+m)$, using $W_\tau(0)=L_\tau(0)=0$, $\deg_{\mathcal L}W_\tau(j) = \deg_{\mathcal L}L_\tau(q)$, $\mu_\tau(j)-\mu_\tau(j+1)\ge g$, and $\abs{\mu_\tau(1)-\mu_\tau(j+q)}\le 2M$, yields for each $\tau\in T$
+\begin{align*}
+&\sum_{i=0}^{j-1}\mu_\tau(i+1)\bigl(\deg_{\mathcal L} W_\tau(i+1)-\deg_{\mathcal L} W_\tau(i)\bigr) \\
+&\qquad + \sum_{m=0}^{q-1}\mu_\tau(j+m+1)\bigl(\deg_{\mathcal L} L_\tau(q-m-1)-\deg_{\mathcal L} L_\tau(q-m)\bigr) \\
+&\quad\le\; g\deg_{\mathcal L}W_\tau(j) + 2MP.
+\end{align*}
+Summing over $\tau\in T$ and substituting $\sum_\tau \deg_{\mathcal L}W_\tau(j) = -e_{\vee}/2$ gives the upper bound $-g e_{\vee}/2 + 2\abs{T}MP$. Multiplying by $p-2>0$ and using $(p-2)P\le e_{\vee}$ and $4\abs{T}M\le (p-2)g$ gives
+\[
+(p-2)\bigl(-g e_{\vee}/2 + 2\abs{T}MP\bigr)
+\;\le\; e_{\vee}\,\Bigl(2\abs{T}M - \frac{p-2}{2}g\Bigr) \;\le\; 0,
+\]
+and dividing by $p-2>0$ yields the desired non-negativity.
+\end{proof}
+
+% ---------------------------------------------------------------------- P9.S6.R08.L2
+\begin{lemma}[Curve Lie-lattice conjugation datum and function-field vertical degree]\label{res:P9.S6.R08.L2}\Origin{F}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=2pt,topsep=2pt]
+\item \emph{Curve Lie-lattice conjugation datum.} Let $E$ be a CM number field with host $H$ and complex conjugation $a\mapsto\bar a$ on $\cO_E$, let $X_0$ be a scheme, let $\mathsf t=(G,P)$ be a semi-abelian $\cO_E$-scheme over $X_0$ satisfying the generic power-freeness condition (\cref{res:P9.S6.R01.D1}), let $K$ be a field of prime characteristic $p$, and let $C$ be a non-empty abstract curve over $K$. Suppose we are given a $K$-point $z\colon\operatorname{Spec} K\to X_0$ and a curve lift $Y$ into $X_0$: morphisms $x_i\colon\operatorname{Spec}\cO_{C,i}\to X_0$ for all places $i$ of $C$ such that each generic composite $\operatorname{Spec} K\to\operatorname{Spec}\cO_{C,i}\to X_0$ equals $z$, for every open neighbourhood $U\subseteq X_0$ of the centre of $z$ the set $\{i : \operatorname{centre}(x_i)\notin U\}$ is finite, and $t$ has a power-free fibre at $\operatorname{centre}(x_i)$ for every place $i$. Then for every Lie-algebra model $(V,M,r)$ of $G$ at $z$ equipped with a compatible $\cO_E$-representation $r\colon\cO_E\to\End_K(V)$ inducing the $\cO_E$-action of $\mathsf t$ via $M$, there exist $d\in\N$, a conjugation datum of rank $d$ on $C$ for $(p,\cO_E)$ (\cref{res:P9.S6.R08.L1}), and a $K$-linear isomorphism $e\colon V\xrightarrow{\sim} K^d$ matching at every place $i$ of $C$ the curve's Lie lattice $\Lambda_Y(M,i)\subseteq V$ (the additive subgroup of $V$ generated by tangent vectors at $z$ extending to tangent vectors along $x_i\colon\operatorname{Spec}\cO_{C,i}\to X_0$) with the bundle lattice $\mathcal L_i\subseteq K^d$ of the conjugation datum, and intertwining $r$ with $\rho$.
+
+\item \emph{Function-field degree equality.} Let $p$ be a prime, let $K$ be a function field over $\F_p$, let $C$ be an abstract curve over $K$ matching all places of $K/\F_p$ (there is a bijection from places of $C$ to places of $K/\F_p$ preserving valuations and place degrees), let $B$ be a finite set of projective blocks with finite coordinate sets $(\iota_k)_{k\in B}$, and let $w=(w_{k,c})\in K^{\Sigma_{k\in B}\iota_k}$ be a birational generic coordinate tuple (every element of $K$ is a quotient of equal-multidegree polynomials in $w$ over $\Z$) having at least one non-zero entry in every block $k\in B$. Then for every multidegree $a\in\Z^B$, the vertical degree (\cref{res:P9.S1.R03}) of the multiprojective prime $\fp_w$ equals the coordinate degree on $C$:
+\[
+\deg_a(\fp_w) \;=\; \operatorname{coordDeg}_C(w, a) \;:=\; \sum_{k\in B} a_k \sum_{v\in C} \deg(v)\,\max_{\substack{c\in\iota_k\\ w_{k,c}\ne 0}} \bigl(-\operatorname{ord}_v(w_{k,c})\bigr),
+\]
+where $\operatorname{ord}_v = -\log_v\circ v$ on $K^\times$ (so the inner maximum equals $\log_v\bigl(\sup_{c\in\iota_k} v(w_{k,c})\bigr)$ in multiplicative valuation notation).
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}curve\_\allowbreak{}lie\_\allowbreak{}eigen\_\allowbreak{}degree, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Conj.\allowbreak{}TopH2.\allowbreak{}lieLat\_\allowbreak{}conjData, GlobalTheory.\allowbreak{}T.\allowbreak{}function\_\allowbreak{}field\_\allowbreak{}degree\_\allowbreak{}eq, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}GeoDeg.\allowbreak{}geoNum\_\allowbreak{}one\_\allowbreak{}eq\_\allowbreak{}coordDeg}\par}
+
+\begin{proof}
+\emph{(i)} At each place $i$ of $C$, the power-free fibre property of $\mathsf t$ at $\operatorname{centre}(x_i)$ together with generic power-freeness of $\mathsf t$ produces a formal germ for the de Rham / Hodge cohomology and Frobenius/Verschiebung morphisms across all places of $C$. From this formal germ, one obtains the conjugation datum of rank $d$ on $C$ together with the Hodge and Frobenius short exact sequences for the Lie lattice and de Rham cohomology, while the formal-germ Lie basis provides the $K$-linear isomorphism $e\colon V\xrightarrow{\sim} K^d$ intertwining $r$ with $\rho$. Compatibility of tangent-space bases at each valuation ring $\cO_{C,i}\subseteq K$ with the formal chart isomorphisms and generic compatibility $\operatorname{Spec}K\to\operatorname{Spec}\cO_{C,i}\to X_0 = z$ identifies the curve's Lie lattice $\Lambda_Y(M,i)$ with $\mathcal L_i$ at every place $i$.
+
+\emph{(ii)} Since $W=\fp_w$ is a vertical prime of characteristic $p$ of Krull dimension $1+\abs{B}$, its degree $\deg_a(\fp_w)$ is linear in $a\in\Z^B$ and equals $\sum_{k\in B} a_k\,\deg_{e_k}(\fp_w)$. Fix a block $k\in B$ and a non-zero coordinate $w_{k,c}\ne 0$. The divisor $\operatorname{div}_{\fp_w}(\mathsf x_{k,c})$ partitions the places $v$ of $C$ where $v(w_{k,c})<\sup_{c'} v(w_{k,c})$ according to the vertical primes $W_0$ lying over $\fp_w + (\mathsf x_{k,c})$ (identifying each $v$ with its centre $W_0$, where a dominating local chart tuple $c'$ picks $v(w_{k',c'_{k'}})=\sup_{i}v(w_{k',i})$). At each such $W_0$, the local ring $\cO_{\fp_w, W_0}$ is a Noetherian domain with fraction field $K$ by birationality of $w$, so localisation lengths satisfy $\len(\cO_{\fp_w, W_0}/(x_{k,c}/x_{k,c'_k}))\cdot \deg_0(W_0) = \sum_{v\mid W_0}\deg(v)\operatorname{ord}_v(w_{k,c}/w_{k,c'_k})$. Summing over all $W_0$ and applying the product formula $\sum_{v\in C}\deg(v)\operatorname{ord}_v(w_{k,c})=0$ on $C$ cancels the $\operatorname{ord}_v(w_{k,c})$ terms and yields $\sum_{v\in C}\deg(v)\max_{c':w_{k,c'}\ne 0}(-\operatorname{ord}_v(w_{k,c'}))$, matching $\operatorname{coordDeg}_C(w,a)$.
+\end{proof}
+
+% ---------------------------------------------------------------------- P9.S6.R08.L3
+\begin{lemma}[Global nefness on Hodge compactifications at unramified primes outside $S$]\label{res:P9.S6.R08.L3}\Origin{F}
+Let $E$ be a CM host field with absolute discriminant $d_E:=\abs{\operatorname{disc}(E)}$ and CM type $\Psi$, let $H$ be a PEL host for $E$, let $D$ be a PEL datum for $H$ with signature $(p,q)$ satisfying $p,q\ge 1$ ($N:=p+q$), let $l$ be a level good at all primes with coefficient field $c=F$, and let $Y$ be a model over $\cO_F$ of $X_o(l)$ that dominates (via $\cO_F\hookrightarrow W\cap F$) local systems $Y_{p',W}(l,c)$ having split fibres and property $N_3$ for every prime $p'$ and every valuation subring $W\subset\C$ with $p'\in\mathfrak m_W$. Let $S$ be a finite set of primes, let $M$ be a root model of rank $N$ with generic coordinate tuple $y_M$ and root multidegrees $\mathrm{xdeg}_M$, let $\mathfrak M$ be a Hodge compactification of $(Y, S, y_M)$, and let $\mathrm{Fl}$ be a flag on $\mathfrak M$ whose root lines match $\mathrm{xdeg}_M$ with generators $e$ (\cref{res:P9.S6.R01.D3,res:P9.S6.R01}). Then for every prime $p'>2$ with $p'\notin S$ and $p'\nmid d_E$, and every dominant weight $\mu\in\R^{\Psi\times\{0,\dots,N-1\}}$ satisfying the threshold
+\[
+4\abs{\Psi}\norm{\mu}_\infty \;\le\; (p'-2)\,\gap_p(\mu,\tau) \qquad \text{for all }\tau\in\Psi
+\]
+\textup{(}where $p$ in $\gap_p$ is the first signature parameter of $D=(p,q,\dots)$\textup{)}, the bundle $L(\mu)$ is nef on the characteristic-$p'$ fibres of $M$ (\cref{res:P9.S1.R03}).
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}hodge\_\allowbreak{}cpt\_\allowbreak{}global\_\allowbreak{}nef\_\allowbreak{}bound, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Conj.\allowbreak{}hodge\_\allowbreak{}cpt\_\allowbreak{}global\_\allowbreak{}nefness, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Conj.\allowbreak{}HcptTie.\allowbreak{}drTie\_\allowbreak{}of\_\allowbreak{}hodgeCpt, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Conj.\allowbreak{}m2Model\_\allowbreak{}holds, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Conj.\allowbreak{}m2Model\_\allowbreak{}of\_\allowbreak{}m2Curve, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Conj.\allowbreak{}CurveDegreeNonneg.\allowbreak{}m2Curve\_\allowbreak{}holds, GlobalTheory.\allowbreak{}T.\allowbreak{}global\_\allowbreak{}model\_\allowbreak{}power\_\allowbreak{}free, GlobalTheory.\allowbreak{}T.\allowbreak{}root\_\allowbreak{}lines\_\allowbreak{}unramified\_\allowbreak{}primes, GlobalTheory.\allowbreak{}T.\allowbreak{}rootLineDeRhamModel\_\allowbreak{}holds}\par}
+
+\begin{proof}
+First, because $Y$ dominates the local systems $Y_{p',W}(l,c)$ with split fibres and property $N_3$ (choosing a valuation subring $W\subset\C$ above any given prime of $\cO_F$ over $p'$), pulling back along the domination morphisms yields power-free fibres on $Y$ at every prime $p'$. Second, because $p'\notin S$ and $p'\nmid d_E$, the patched bundles of $\mathfrak M$ coincide with the de Rham eigen-lattices on the characteristic-$p'$ fibre, and the root-line degree conditions on $\mathrm{Fl}$ package into a de Rham tie datum of rank $p$ at $p'$.
+
+Now let $W$ be a vertical curve prime of characteristic $p'$ containing $\fp_{y_M}$, with Krull dimension $1+\abs{K_M}$. Choose a function-field curve $C/\F_{p'}$ over a function field $K$ mapping to $W$ with birational coordinate tuple $w$, and lift $C$ to a curve in $X_{\mathfrak M}$ passing through a point $z\colon\operatorname{Spec} K\to X_{\mathfrak M}$. Because $p'\nmid d_E$, the $2\abs{\Psi}=[E:\Q]$ embeddings $\sigma\colon\cO_E\to\cO_{X_{\mathfrak M},z}$ reduce modulo the maximal ideals of $C$ to split characters $\chi\colon \Psi\sqcup\Psi\to\Hom(\cO_E, k)$ into an algebraic closure $k$ of $\F_{p'}$, matching the conjugation relation $\chi(\iota_-(\tau),a)=\chi(\iota_+(\tau),\bar a)$ on the two summands $\iota_\pm\colon\Psi\hookrightarrow \Psi\sqcup\Psi$. Constructing the corresponding eigen-flags $W_\tau(i)$ ($0\le i\le p$) and $L_\tau(i)$ ($0\le i\le q$) in the Lie-algebra model $V_z$ over $C$, choosing chart-dominating indices $c_i(k)$ at every place $x_i$ of $C$ via the coordinate-tie property on $X_{\mathfrak M}$ so that $y_{M,k,j}/y_{M,k,c_i(k)}$ is integral at $x_i$, forming the rational ratio $\prod_k (w_{k,c_i(k)}/w_{k,c_0(k)})^{a_k}$ generating the curve-pullback line bundle, and applying the product formula on $C$ identifies its lattice degree on $C$ with $\operatorname{coordDeg}_C(w,a)$. Combining this with \cref{res:P9.S6.R08.L2}~\textup{(ii)} expresses the vertical degrees $x(\tau,i) := \deg_{\mathrm{xdeg}_M(\tau,i)}(W)$ as
+\begin{align*}
+x(\tau,i) &= \deg W_\tau(i+1) - \deg W_\tau(i) && (0\le i<p), \\
+x(\tau,i) &= -\bigl(\deg L_\tau(N-i) - \deg L_\tau(N-1-i)\bigr) && (p\le i<N).
+\end{align*}
+By the threshold assumption $4\abs{\Psi}\norm{\mu}_\infty\le (p'-2)\gap_p(\mu,\tau)$, the non-increasing weights $\mu_\tau$ satisfy the gap condition of \cref{res:P9.S6.R08.L1} with $M=\norm{\mu}_\infty$ and $g=\min_\tau\gap_p(\mu,\tau)$, and the curve degree of $L(\mu)$ on $W$ equals the negative-signed Abel sum in \cref{res:P9.S6.R08.L1} (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}nef\_\allowbreak{}threshold\_\allowbreak{}gap\_\allowbreak{}condition}). Applying \cref{res:P9.S6.R08.L2}~\textup{(i)} to pass from $(V_z, M_z, r_z)$ to a conjugation datum on $C$ and then invoking \cref{res:P9.S6.R08.L1} shows that the curve degree of $L(\mu)$ on $W$ is non-negative.
+\end{proof}
+
+% ---------------------------------------------------------------------- P9.S6.R08.L4
+\begin{lemma}[Fibrewise nefness at primes in $S$ via Hodge--Tate structures]\label{res:P9.S6.R08.L4}\Origin{F}
+Assume Fargues's Hodge--Tate exact sequence (\cref{res:A.9.11}). Let $E$ be a CM host field with CM type $\Psi$, let $H$ be a PEL host for $E$, let $D$ be a PEL datum for $H$ of signature $(p,q)$ ($N:=p+q$), let $l$ be a level with coefficient field $c=F$, let $Y$ be a model of $X_o(l)$ over a commutative ring $\cO$ with a ring homomorphism $\cO\to F$ (\cref{res:P9.S6.R01.D1}; for instance $\cO=\cO_F$), let $S$ be a finite set of primes, let $M$ be a root model of rank $N$ with generic coordinate tuple $y_M$ and root multidegrees $\mathrm{xdeg}_M$, let $\mathfrak M$ be a Hodge compactification of $(Y,S,y_M)$ (so every $p'\in S$ is prime with torsion exponent $R_{\mathfrak M}(p')\ge 4$), and let $\mathrm{Fl}$ be a flag on $\mathfrak M$ whose root lines match $\mathrm{xdeg}_M$ with generators $e$ (\cref{res:P9.S6.R01.D3}). If $p'\in S$ satisfies the Hodge--Tate co-lattice bundle condition at level $(p')^{R_{\mathfrak M}(p')}$ (both $\Lambda^{\mathrm{HT},\vee}_{(p')^{R_{\mathfrak M}(p')}}$ and all its dual restrictions to the generic eigenspaces $V_{\mathrm{gen}}(s)^\vee$ are vector bundles of ranks $\dim\mathrm{Li}$ and $\mathsf r_D(s)$ on the characteristic-$p'$ fibre), then $L(\mu)$ is nef on the characteristic-$p'$ fibres of $M$ (\cref{res:P9.S1.R03}) for every dominant weight $\mu\in\R^{\Psi\times\{0,\dots,N-1\}}$.
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}root\_\allowbreak{}lines\_\allowbreak{}weight\_\allowbreak{}bound\_\allowbreak{}of\_\allowbreak{}free, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}HT.\allowbreak{}rootModel\_\allowbreak{}nefAt\_\allowbreak{}of\_\allowbreak{}hodgeCpt, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}HT.\allowbreak{}trivFlagMod\_\allowbreak{}rootLines\_\allowbreak{}model, PositivityTheory.\allowbreak{}HtPt.\allowbreak{}Ge.\allowbreak{}triv\_\allowbreak{}flag\_\allowbreak{}mod\_\allowbreak{}of\_\allowbreak{}hodge\_\allowbreak{}tate\_\allowbreak{}free\_\allowbreak{}of\_\allowbreak{}root\_\allowbreak{}lines, GlobalTheory.\allowbreak{}T.\allowbreak{}hodge\_\allowbreak{}tate\_\allowbreak{}free\_\allowbreak{}flag\_\allowbreak{}lattice\_\allowbreak{}lower, GlobalTheory.\allowbreak{}T.\allowbreak{}pointHT\_\allowbreak{}of\_\allowbreak{}fargues\_\allowbreak{}hodge\_\allowbreak{}tate, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}HT.\allowbreak{}trivflag\_\allowbreak{}nef\_\allowbreak{}fibre, PositivityTheory.\allowbreak{}HtPt.\allowbreak{}Gf.\allowbreak{}trivflag\_\allowbreak{}nef, PositivityTheory.\allowbreak{}HtPt.\allowbreak{}Gf.\allowbreak{}trivflag\_\allowbreak{}deg, PositivityTheory.\allowbreak{}HtPt.\allowbreak{}Gf.\allowbreak{}curve\_\allowbreak{}sec\_\allowbreak{}nef}\par}
+
+\begin{proof}
+If $N=0$, the sum defining the curve degree is empty, hence $0$. Suppose $N>0$. By deducing the pointwise Hodge--Tate comparison from \cref{res:A.9.11} and constructing compatible Hodge--Tate charts over the standard affine open cover of $y_M$ over $\Z_{(p')}$, the Hodge--Tate co-lattice bundle hypothesis yields dual maps and chart transition matrices comparing the de Rham/patched flag $\mathrm{Fl}$ with the Hodge--Tate flag at level $(p')^{R_{\mathfrak M}(p')-2}$. Since $R_{\mathfrak M}(p')\ge 4$ by definition of a Hodge compactification, $p'\mid (p')^{R_{\mathfrak M}(p')-2}$, so for each $\tau\in\Psi$ we obtain a trivialising flag matrix model modulo $p'$ for the root-line multidegrees $(\mathrm{xdeg}_M(\tau,i))_{i<N}$.
+
+Let $W$ be any vertical curve prime of characteristic $p'$ containing $\fp_{y_M}$. For each $\tau\in\Psi$, extracting non-zero leading minors and the determinant of the flag matrices on a chart where $W$ is non-vanishing produces regular rational sections modulo $p'$ that force
+\begin{align*}
+\sum_{l=0}^{i-1} \deg_{\mathrm{xdeg}_M(\tau,l)}(W) &\;\le\; 0 \qquad (0\le i\le N), \\
+\sum_{l=0}^{N-1} \deg_{\mathrm{xdeg}_M(\tau,l)}(W) &\;=\; 0.
+\end{align*}
+Since $\mu_\tau$ is dominant (non-increasing in $l$), Abel summation (\LeanRef{PositivityTheory.\allowbreak{}HtPt.\allowbreak{}Gf.\allowbreak{}abel\_\allowbreak{}sum}) gives
+\[
+\sum_{l=0}^{N-1} \mu_{\tau,l}\bigl(-\deg_{\mathrm{xdeg}_M(\tau,l)}(W)\bigr) \;\ge\; 0
+\]
+for every $\tau\in\Psi$. Summing over $\tau\in\Psi$ shows that the curve degree of $L(\mu)$ on $W$ is non-negative.
+\end{proof}
+
+% ======================================================================
+% Main Unit P9.S6.R08
+% ======================================================================
+
+% ---------------------------------------------------------------------- P9.S6.R08
+\begin{proposition}[Fibrewise nefness (M1, M2, ANef, I7, I3)]\label{res:P9.S6.R08}\Origin{F}
+Let $E$ be an abelian CM host field, $H$ a host for $E$ with CM type $\Psi$, $D$ a PEL datum with signature $(p,q)$ satisfying $p,q\ge 1$, $l$ a level with coefficient field $c=F$, $Y$ a global model over $\cO_F$ of $X_o(l)$ (\cref{res:P9.S6.R01.D1}), $T$ a root tower of cut index $j$ and bad-prime set $B_{\mathrm{bad}}$ with good origin $o$ on $Y$ (\cref{res:P9.S6.R01,res:P9.S6.R04}), and $I$ a full arithmetic intersection system satisfying the foundational resolution, arithmetic intersection, Kleiman--Siu, and regularisation hypotheses (\cref{res:P9.S1.R14,res:P9.S1.R21,res:P9.S1.R22,res:P9.S2.R10,res:P9.S2.R24,res:P9.S2.R25,res:A.9.14}) together with Fargues's Hodge--Tate exact sequence (\cref{res:A.9.11}) and the regularised semipositivity of \cref{res:P9.S6.R06}. Set $S_B := \{p'\le B \text{ prime}\} \cup B_{\mathrm{bad}}$ and $N := p+q$. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=2pt,topsep=2pt]
+\item \emph{\textup{(M1)} Fibrewise nefness at $S_B$.} For every $B\in\N$, every component $c$ of $T$, every prime $p'\in S_B$, and every dominant weight $\mu\in\R^{\Psi\times\{0,\dots,N-1\}}$, $L(\mu)$ is nef on the characteristic-$p'$ fibres of $M(B,c)$.
+
+\item \emph{\textup{(M2)} Fibrewise nefness outside $S_B$.} For every $B\in\N$, every component $c$ of $T$, every prime $p'\notin S_B$, and every dominant weight $\mu$ satisfying
+\[
+4\abs{\Psi}\norm{\mu}_\infty \;\le\; (p'-2)\,\gap_{j}(\mu,\tau) \qquad \text{for all }\tau\in\Psi,
+\]
+$L(\mu)$ is nef on the characteristic-$p'$ fibres of $M(B,c)$.
+
+\item \emph{\textup{(ANef)} Auxiliary fibrewise nefness.} For every $B\in\N$ and every component $c$ of $T$, the auxiliary bundle $A$ is nef on all prime fibres of $M(B,c)$.
+
+\item \emph{\textup{(I7)} Generic nefness and effective difference.} For every $B\in\N$ and every component $c$ of $T$, $L(\lambda)$ is generically nef on $M(B,c)$ for every dominant weight $\lambda$ (i.e.\ $\sum_{r=(\tau,i)} (-\lambda_r)\deg_{\mathrm{xdeg}(r)}(W_\Q)\ge 0$ for every horizontal arithmetic surface $W\subseteq M(B,c)$) and $A$ is generically nef on $M(B,c)$. Moreover, assuming the extra origin conditions of \cref{res:P9.S6.R01,res:P9.S6.R04} on $o$ (local projective immersions of the base holomorphic maps and $R_{\mathfrak M}(p')=4$ for $p'\in S_B$), the difference weight $\nu$ is effective on $M(B,c)$ (there exist $q_+\in\N_{>0}$ — specifically $q_+ = k_A q_0$ — an integer tuple $n$ satisfying $n_{\ast} = -q_+/k_A = -q_0$ and $n_{r} = -q_+\nu_r$ for $r\in\Psi\times\{0,\dots,N-1\}$ so that $n_a = q_+\,\mathrm{coef}(\nu,-1)(a)$, and a non-zero element of the integral-closure lattice $\Gamma^{\mathrm{int}}_1\bigl(y_{M(B,c)},\sum_a n_a\,\mathsf{a}(\mathrm{line}_{a,1})\bigr)$).
+
+\item \emph{\textup{(I3)} Perturbed fibrewise nefness and semipositivity.} For every $\Lambda_1\in\R$, there exists $s_0>0$ such that for every integer $B\ge 2$, every component $c$ of $T$, every weight $\lambda$ with $\norm{\lambda}_1\le\Lambda_1$, and every $s\in(0,s_0]$ such that $\lambda-s\nu$ is dominant and satisfies $4\abs{\Psi}\norm{\lambda-s\nu}_\infty \le (B-2)\,\gap_{j}(\lambda-s\nu,\tau)$ for all $\tau\in\Psi$, the line $L(\lambda-s\nu)+\frac{s}{k_A}A$ is nef on all prime fibres of $M(B,c)$ and its regularised metric at $t=\exp(-1/s^2)$ is semipositive on $M(B,c)(\C)^{\mathrm{cone}}$.
+\end{enumerate}
+\end{proposition}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}good\_\allowbreak{}tower\_\allowbreak{}M1\_\allowbreak{}nef, GlobalTheory.\allowbreak{}T.\allowbreak{}good\_\allowbreak{}tower\_\allowbreak{}M2, GlobalTheory.\allowbreak{}T.\allowbreak{}root\_\allowbreak{}model\_\allowbreak{}nef\_\allowbreak{}fibres, GlobalTheory.\allowbreak{}T.\allowbreak{}real\_\allowbreak{}tower\_\allowbreak{}nef\_\allowbreak{}general, GlobalTheory.\allowbreak{}T.\allowbreak{}good\_\allowbreak{}tower\_\allowbreak{}real\_\allowbreak{}conditions, GlobalTheory.\allowbreak{}T.\allowbreak{}tower\_\allowbreak{}I3\_\allowbreak{}of\_\allowbreak{}semipositive\_\allowbreak{}nef, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}RootTower.\allowbreak{}ModelNefStatement, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}RootTower.\allowbreak{}M2, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}RootTower.\allowbreak{}ANef, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}RootTower.\allowbreak{}I7, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}RootTower.\allowbreak{}I3, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}PB.\allowbreak{}nefPol}\par}
+
+\begin{proof}
+\emph{(a)} By definition of a good origin, for every $B$, $c$, and $p'\in S_B$, the Hodge--Tate co-lattice bundle condition holds on the Hodge compactification of $(B,c)$ at $p'$. Hence \cref{res:P9.S6.R08.L4} immediately gives fibrewise nefness of $L(\mu)$ at $p'$.
+
+\emph{(b)} Let $p'$ be a prime with $p'\notin S_B$. Because $2\in B_{\mathrm{bad}}\subseteq S_B$, we have $p'>2$. Moreover, by the characterisation of $B_{\mathrm{bad}}$ in a tower origin, every prime dividing $\operatorname{disc}(E)$ belongs to $B_{\mathrm{bad}}\subseteq S_B$, so $p'\nmid d_E$. Since $j = p$ and $Y$ is global, \cref{res:P9.S6.R08.L3} yields fibrewise nefness of $L(\mu)$ at $p'$.
+
+\emph{(c)} By the auxiliary degree condition in the root origin of $(B,c)$, the multidegree of the auxiliary bundle $A$ on $M(B,c)$ equals $1$ at a single projective factor $k_0$ and $0$ at all other factors, hence has non-negative entries everywhere. For any vertical curve prime $W$, a non-negative multidegree has non-negative vertical degree on $W$, and the auxiliary coefficient is $1/k_A>0$ while root coefficients vanish, whence $A$ is nef on all prime fibres of $M(B,c)$ (formalized as \LeanRef{RootFieldNumerics.\allowbreak{}root\_\allowbreak{}model\_\allowbreak{}nef\_\allowbreak{}fibres\_\allowbreak{}base}).
+
+\emph{(d)} Let $R$ be the real-analytic realisation induced by $o$, which satisfies the smoothness and top-block flatness properties by definition of a good origin. For any horizontal arithmetic surface $W\subseteq M(B,c)$, its base change $W_\Q$ is a projective curve over $\Q$ whose rational intersection functional $d(\mathsf a) := I_\Q(W_\Q;\mathsf a)$ computes generic degrees (\cref{res:P9.S1.R16}). By positivity of top Chern integrals of plurisubharmonic potentials on $X_{S_c}$ and projection-integral compatibility along $R_{\mathrm{Re}_{B,c}}$, $d$ is non-negative on every combination $\sum_a n_a \mathsf{a}(\mathrm{ref}_a)$ with $n_a\ge 0$ away from the top-block set $Fl = \{(\tau,N-1):\tau\in\Psi\}$, and vanishes on $\mathsf{a}(\mathrm{ref}_a)$ for $a\in Fl$ because both $\pm(\theta_a+\phi_{a,t})$ are plurisubharmonic so $d(\pm\mathsf{a}(\mathrm{ref}_a))\ge 0$. Writing $\mathsf{a}(\mathrm{ref}_{(\tau,i)}) = -\sum_{l\le i} \mathrm{xdeg}(\tau,l)$ from the cumulative-sum rule and applying Abel summation (\LeanRef{RootFieldNumerics.\allowbreak{}abel\_\allowbreak{}nonneg}) gives generic nefness of $L(\lambda)$ for every dominant $\lambda$, while $d(\mathsf{a}(\mathrm{ref}_{\ast}))\ge 0$ gives generic nefness of $A$.
+
+For effectiveness of $\nu$ under the extra origin conditions, write $y := y_{M(B,c)}$ for the coordinate tuple of $M(B,c)$, set $q_+ := k_A q_0 > 0$ from the fixed component data of $o$ where $(k_A q_0)\nu_r = \mathsf n_r \in \Z$ for every $r$, and define the integer tuple $n_0(\ast) := -q_0 = -q_+/k_A$ and $n_0(r) := -\mathsf n_r = -q_+\nu_r$. Let $s_0 := g(s_E)\prod_r e(r)^{\mathsf n_r}\in\Omega_{M(B,c)}^\times$. Using the multidegree identity $\sum_a n_0(a)\mathsf a(\mathrm{line}_{a,1}) = \sum_r (-\mathsf n_r)\mathrm{xdeg}(r) - q_0\mathsf a(A)$, the algebraic identity on any non-vanishing chart tuple $c'$ gives
+\[
+s_0 \prod_k y_{k,c'_k}^{-\sum_a n_0(a)\mathsf a(\mathrm{line}_{a,1})_k}
+\;=\; \frac{g(s_E)\,g(y_{f, \mathrm{ix}^{-1}(c'_{k_0})})^{q_0}}{\prod_r \bigl(e(r)\prod_k y_{k,c'_k}^{\mathrm{xdeg}(r)_k}\bigr)^{-\mathsf n_r}}.
+\]
+By the effectiveness condition of the root origin, this ratio is regular at every characteristic-$0$ specialisation of $\mathfrak M$ in chart $c'$; prime-ideal avoidance via the coordinate-tie property therefore shows that it is integral over $\Q$ in the affine chart ring of $c'$ and hence integral over the chart ring after clearing a common positive integer denominator $N_0\ge 1$ across the finitely many charts. Thus $N_0 s_0 \ne 0$ lies in the generic chart lattice of $\sum_a n_0(a)\,\mathrm{line}_{a,1}$, proving effectiveness of $\nu$ (packaged into $\mathrm{EffDiff}(\nu)$ as \LeanRef{GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}effDiff\_\allowbreak{}of\_\allowbreak{}goodOrigin}).
+
+\emph{(e)} By \cref{res:P9.S6.R06}~\textup{(d)} applied to the realisation $R$ induced by $o$, there exists $s_0>0$ giving semipositivity for all $B\ge 2$, $c$, $\lambda$ with $\norm{\lambda}_1\le\Lambda_1$, and $0<s\le s_0$ with $\lambda-s\nu$ dominant. For fibrewise nefness at any prime $p'$: if $p'\in S_B$, part~\textup{(a)} gives fibrewise nefness of $L(\lambda-s\nu)$ at $p'$. If $p'\notin S_B$, then $p'>B$, and since $\lambda-s\nu$ is dominant we have $\gap_{j}(\lambda-s\nu,\tau)\ge 0$, so the threshold at $B$ implies $4\abs{\Psi}\norm{\lambda-s\nu}_\infty \le (B-2)\gap_{j}(\lambda-s\nu,\tau)\le (p'-2)\gap_{j}(\lambda-s\nu,\tau)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}RootTower.\allowbreak{}nefFib\_\allowbreak{}of\_\allowbreak{}nefThreshold}); part~\textup{(b)} then gives fibrewise nefness of $L(\lambda-s\nu)$ at $p'$. Combining this with part~\textup{(c)} by linearity of the curve degree in $(\lambda,s)$ for $s>0$ (\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}curve\_\allowbreak{}degree\_\allowbreak{}linear\_\allowbreak{}nef\_\allowbreak{}cone}) yields fibrewise nefness of $L(\lambda-s\nu)+\frac{s}{k_A}A$ at every prime $p'$.
+\end{proof}
+
+\endgroup

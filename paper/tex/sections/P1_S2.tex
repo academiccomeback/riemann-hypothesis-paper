@@ -1,0 +1,479 @@
+% Part I, Section 2: Ramp sums, the detector, and its pole data.
+% Units P1.S2.R01 to P1.S2.R13 (blueprint/results_part1.jsonl), in file order. Final text after review P1_S2.review.md (base: draft Y).
+\section{Ramp sums, the detector, and its pole data}
+
+This section defines the functions on which the analytic part of the proof rests and computes their Laplace transforms. \Cref{res:P1.S2.R01,res:P1.S2.R02} define the ramp sums, the normalised sums $\gch{\chi}$ and $\Gz$, the detector $G_{(K,\ord,\xi^*)}$ of a level $(K,\ord,\xi^*)$ and, as the case used in the proof of the Main Theorem, the detector $\Gdet$ of a primitive character $\psi$ (it is the detector of \cref{res:P0.S1.R03}); \cref{res:P1.S2.R03} places the detectors among the functions $G_F=\sum_i\alpha_i\re\gch{\chi_i}$ attached to weighted families of characters. The main result is \cref{res:P1.S2.R13}: the Laplace transform of $v\mapsto G_F(e^{v})$, which converges for $\re s>2$, continues to a function that is holomorphic on the half-plane $\{\re s>0\}$ except for simple poles at the zeros of the functions $L(\cdot,\chi_i)$ and at their complex conjugates, and the residue at such a point $\rho$ is $S_\rho/(\rho(1-\rho))$ with $S_\rho>0$. Since the weights are positive, the contributions of different $L$-functions to a residue cannot cancel, and the residue at a real point is positive. The steps are: the Mellin transforms of the normalised sums (\cref{res:P1.S2.R04,res:P1.S2.R05,res:P1.S2.R06}); the local shape of these transforms at a zero, and the removal of the singularity at $s=1$ by the normalisation (\cref{res:P1.S2.R07,res:P1.S2.R08,res:P1.S2.R09}); conjugation symmetry and the absence of zeros on $\re s\ge1$ (\cref{res:P1.S2.R10,res:P1.S2.R11}). The conclusion is expressed through the notion of pole data (\cref{res:P1.S2.R12}), the hypothesis of the windowed Landau criterion (\cref{res:P1.S3.R13}), which is applied to weighted families in \cref{res:P1.S3.R15} and to detectors in \cref{res:P1.S3.R16}. The function $\Gz$ occurs again in the balance identity (\cref{res:P1.S4.R02,res:P1.S4.R07}), and \cref{res:P1.S5.R12} identifies the detectors of a host with the normalised sums defined here.
+
+\smallskip
+\noindent\emph{Conventions of this section.} Dirichlet characters, the conductor, the primitive character $\chi^*$ inducing a Dirichlet character $\chi$, the trivial character $1$ modulo $1$ and the functions $L(\cdot,\chi)$ are as in \cref{res:P1.S1.R02}. We recall what is used. A Dirichlet character $\chi$ modulo $N$ satisfies $\abs{\chi(l)}\le1$ for all integers $l$, with equality if $\gcd(l,N)=1$; it is principal, written $\chi=1$, if $\chi(l)=1$ whenever $\gcd(l,N)=1$; the trivial character modulo $1$ is the only primitive principal character (\cref{res:P1.S1.R02}~(2)(ii)). Under multiplication of values the Dirichlet characters modulo $N$ form a finite abelian group whose neutral element is the principal character (the product of the homomorphisms $(\Z/N\Z)^\times\to\C^\times$ attached to two characters is again such a homomorphism); since $\chi(l)\bar\chi(l)=\abs{\chi(l)}^2=1$ for $\gcd(l,N)=1$, the inverse of $\chi$ is the conjugate character $\bar\chi$, and $\bar\chi=1$ if and only if $\chi=1$. The function $L(\cdot,\chi)$ equals $\sum_{l\ge1}\chi(l)l^{-s}$ for $\re s>1$, is entire if $\chi\ne1$ and holomorphic on $\C\setminus\{1\}$ if $\chi=1$, and $\zeta=L(\cdot,1)$; a statement ``$L(s,\chi)=0$'' or ``$L(s,\chi)\ne0$'' is made only at points where $L(\cdot,\chi)$ is holomorphic. We use \cref{res:A.1.2} in the following form: \emph{for every Dirichlet character $\chi$ modulo any $N\ge1$ and every $s\in\C$ with $\re s\ge1$ and \textup{(}$\chi\ne1$ or $s\ne1$\textup{)}, $L(s,\chi)\ne0$.}
+
+The letter $l$ denotes a positive integer; $\vM$ is von Mangoldt's function, so that $\vM(l)=\log p$ if $l$ is a power of a prime $p$ with positive exponent and $\vM(l)=0$ otherwise, whence $0\le\vM(l)\le\log l$; and $\gamma$ is Euler's constant. For real $y>0$ and $z\in\C$, $y^{z}=e^{z\log y}$ as in \cref{res:P1.S1.R02}, so that $\abs{y^{z}}=y^{\re z}$. For a real number $c$ we write $\pos{c}=\max(c,0)$. Integrals are Lebesgue integrals, and a function is \emph{absolutely integrable} on a set if it is measurable there and the integral of its absolute value is finite. If a function $\varphi$ is holomorphic in a neighbourhood of a point $\rho\in\C$ and is not identically zero in any neighbourhood of $\rho$, then there are an integer $M\ge0$ and a function $\varphi_0$, holomorphic near $\rho$, with $\varphi_0(\rho)\ne0$ and $\varphi(s)=(s-\rho)^{M}\varphi_0(s)$ near $\rho$ (\cref{res:A.1.6}~(h), applied on a disc centred at $\rho$ on which $\varphi$ is holomorphic). The integer $M$ is determined by $\varphi$ and $\rho$: by the product rule, $\varphi$ and its derivatives of orders less than $M$ vanish at $\rho$, while its derivative of order $M$ has the value $M!\,\varphi_0(\rho)\ne0$ there, so that $M$ is the least order of a derivative of $\varphi$ (the function itself counted as the derivative of order $0$) that does not vanish at $\rho$. It is the \emph{order of vanishing} $\operatorname{ord}_\rho\varphi\ge0$ of $\varphi$ at $\rho$; thus $\varphi(s)=(s-\rho)^{\operatorname{ord}_\rho\varphi}\varphi_0(s)$ near $\rho$, with $\varphi_0$ holomorphic near $\rho$ and $\varphi_0(\rho)\ne0$. We write $\operatorname{ord}_\rho L(\cdot,\chi)$ for $\varphi=L(\cdot,\chi)$.
+
+The formal statements named in the Lean lines of this section concern total functions: the formal zeta function has a conventional finite value at $s=1$, which is not zero, a quotient with denominator $0$ is $0$, and functions of a real variable are defined on all of $\R$. The statements below carry explicit domains and exclude the point $s=1$ for principal characters instead.
+
+% ------------------------------------------------------------------ P1.S2.R01
+\begin{definition}[Ramp sums and normalised sums]\label{res:P1.S2.R01}\Origin{F}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{Ramp sums.} For a function $\beta\colon\{1,2,3,\dots\}\to\C$ and a real number $y>0$ put
+\[
+\Sramp{\beta}(y)=\sum_{l\le y}\vM(l)\,\beta(l)\Bigl(\frac yl-1\Bigr),
+\]
+the sum being over the positive integers $l\le y$; it is empty, and $\Sramp{\beta}(y)=0$, if $y<1$. Since $\pos{y/l-1}$ equals $y/l-1$ if $l\le y$ and equals $0$ if $l>y$,
+\begin{equation}\label{eq:P1S2-ramp}
+\Sramp{\beta}(y)=\sum_{l\ge1}\vM(l)\,\beta(l)\,\pos{y/l-1}\qquad(y>0),
+\end{equation}
+where only terms with $l<y$ can be different from $0$. For a Dirichlet character $\chi$ we write $\Sramp{\chi}$ for the ramp sum of the function $l\mapsto\chi(l)$; thus $\Sramp{1}$, for the trivial character, is the ramp sum of the constant function $1$.
+\item \emph{The normalised sum of $\zeta$.} For $y>0$,
+\[
+\Gz(y)=\Sramp{1}(y)-y\log y+(1+\gamma)\,y .
+\]
+It is real valued.
+\item \emph{Normalised sums of characters.} Let $\chi$ be a non-principal Dirichlet character modulo $N$. Then $L(\cdot,\chi)$ is entire (\cref{res:P1.S1.R02}~(3)) and $L(1,\chi)\ne0$ (\cref{res:A.1.2}); we put, for $y>0$,
+\[
+\gch{\chi}(y)=\Sramp{\chi}(y)+y\,\LdL{\chi}\ \in\C .
+\]
+For the trivial character we put $\gch{1}=\Gz$.
+\end{enumerate}
+Thus $\gch{\chi}$ is defined for the Dirichlet characters $\chi$ modulo $N$ with $N=1$ or $\chi\ne1$, and for no others.
+\end{definition}
+{\raggedright\Lean{Formalism.Sz, Formalism.Gz, Formalism.HC.An.sumLamChi, Formalism.HC.An.logDerivativeAtOne, Formalism.HC.An.G, Formalism.HC.An.gChi, Deduction.ramp, Deduction.Gchi, Deduction.G, UpperTheory.Comparison\textsubscript{2}.Gz\_eq, UpperTheory.Comparison\textsubscript{2}.gChi\_eq}}
+
+\begin{remark}\label{rem:P1S2-copies}
+The formalization carries three copies of $\Gz$ and two copies of $\gch{\chi}$; it proves that the copies of $\Gz$ coincide for every real $y$, and that the two copies of $\gch{\chi}$ coincide for primitive $\chi$, by the passage from the sum over $l\le y$ to the sum \eqref{eq:P1S2-ramp}. For a principal character $\chi$ of a modulus $N>1$ its two expressions for $\gch{\chi}$ differ: one is $\Gz$, the other has $\Sramp{\chi}$ in the place of $\Sramp{1}$. That case is excluded from the definition above, and it does not occur: every character to which $\gch{\chi}$ is applied below is of modulus $1$ or non-principal. The formal definitions are total in $y$; only $y>0$ is used.
+\end{remark}
+
+% ------------------------------------------------------------------ P1.S2.R02
+\begin{definition}[Levels, weights, detector; the cyclic level]\label{res:P1.S2.R02}\Origin{F}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item A \emph{level} is a triple $(K,\ord,\xi^*)$ in which $K$ is a finite set of primitive Dirichlet characters, each with its modulus, such that the trivial character $1$ belongs to $K$ and $\bar\xi\in K$ for every $\xi\in K$ (the character $\bar\xi$ is primitive of the same modulus as $\xi$ by \cref{res:P1.S1.R02}~(2)(i)); $\ord\ge0$ is an integer, subject to no further condition; and $\xi^*$ is either absent or an element of $K$ that is odd, $\xi^*(-1)=-1$, and real valued. The star is part of the name of this element; since $\xi^*$ is primitive, it is also the primitive character inducing $\xi^*$, in agreement with the notation of \cref{res:P1.S1.R02}.
+\item The \emph{weight} of $\xi\in K$ is $w_\xi=1$ if $\xi^*$ is present and $\xi=\xi^*$, and $w_\xi=(3\ord+1)^{-1}$ otherwise. In both cases $w_\xi>0$.
+\item Every $\xi\in K$ with $\xi\ne1$ is non-principal, because the trivial character is the only primitive principal character; so $\gch{\xi}$ is defined (\cref{res:P1.S2.R01}). The \emph{detector} of the level is the real function
+\[
+G_{(K,\ord,\xi^*)}(y)=\Gz(y)+\sum_{\xi\in K,\ \xi\ne1}w_\xi\,\re\gch{\xi}(y)\qquad(y>0).
+\]
+\item \emph{The cyclic level.} Let $\psi$ be a primitive Dirichlet character modulo $\cond$, let $\langle\psi\rangle$ be the subgroup generated by $\psi$ in the group of Dirichlet characters modulo $\cond$, and let $\ord=\abs{\langle\psi\rangle}$ be the order of $\psi$. Put
+\[
+\Lev=\{\chi^*:\chi\in\langle\psi\rangle\},
+\]
+the set of primitive characters inducing the powers of $\psi$. The triple consisting of $\Lev$, of $\ord$ and of no element $\xi^*$ is a level, the \emph{cyclic level} of $\psi$, and $\psi\in\Lev$ (this is proved below). As the other two entries of this triple are determined by $\psi$, the set $\Lev$ itself is also called the cyclic level of $\psi$, as in \cref{res:P0.S1.R03}. All its weights are $(3\ord+1)^{-1}$, and its detector is the \emph{detector of $\psi$}:
+\[
+\Gdet(y)=\Gz(y)+\frac1{3\ord+1}\sum_{\xi\in\Lev,\ \xi\ne1}\re\gch{\xi}(y)\qquad(y>0).
+\]
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{Formalism.HC.PChar, Formalism.HC.PChar.one, Formalism.HC.PChar.inv, Formalism.HC.PChar.of, Formalism.HC.PChar.IsReal, Formalism.HC.KSet, Formalism.HC.Level, Formalism.HC.Level.Nt, Formalism.HC.Level.wt, Formalism.HC.Level.Gm, Formalism.HC.Level.ofSub, Formalism.HC.Level.cyc, Formalism.HC.Level.mem\_ofSub, Formalism.HC.Level.mem\_cyc, Formalism.HC.PChar.of\_self, Formalism.HC.PChar.of\_one, Formalism.HC.PChar.of\_inv}}
+\begin{proof}[Proof of the assertions in \textup{(4)}]
+The group of Dirichlet characters modulo $\cond$ is finite, hence so are $\langle\psi\rangle$ and $\Lev$, and every element of $\Lev$ is primitive.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item \emph{$1\in\Lev$.} The principal character modulo $\cond$ lies in $\langle\psi\rangle$, and the primitive character inducing it is the trivial character (\cref{res:P1.S1.R02}~(2)(ii)).
+\item \emph{$\Lev$ is stable under conjugation.} Let $\chi\in\langle\psi\rangle$, with conductor $N^*$. Then $\bar\chi=\chi^{-1}\in\langle\psi\rangle$. By \cref{res:P1.S1.R02}~(2)(i), $\bar\chi$ has the conductor $N^*$, and $\overline{\chi^*}$, a character modulo $N^*$, induces $\bar\chi$ because $\chi^*$ induces $\chi$. By the uniqueness of the character modulo the conductor that induces $\bar\chi$, $(\bar\chi)^*=\overline{\chi^*}$. Hence $\bar\xi\in\Lev$ for $\xi=\chi^*\in\Lev$.
+\item \emph{$\psi\in\Lev$.} Since $\psi$ is primitive, its conductor is $\cond$, and $\psi$ induces itself; by uniqueness $\psi^*=\psi$, and $\psi\in\langle\psi\rangle$.
+\end{enumerate}
+Finally $\xi^*$ is absent, so every weight equals $(3\ord+1)^{-1}$, and the detector of the cyclic level is given by the displayed formula.
+\end{proof}
+
+% ------------------------------------------------------------------ P1.S2.R03
+\begin{lemma}[Weighted families; a level is a family]\label{res:P1.S2.R03}\Origin{F}
+A \emph{weighted family} $F$ consists of a finite set $I$ and, for every $i\in I$, an integer $N_i\ge1$, a Dirichlet character $\chi_i$ modulo $N_i$ such that $N_i=1$ or $\chi_i\ne1$, and a real number $\alpha_i>0$. For a weighted family $F$ put
+\[
+G_F(y)=\sum_{i\in I}\alpha_i\,\re\gch{\chi_i}(y)\quad(y>0),\qquad g_F(v)=G_F(e^{v})\quad(v\in\R),
+\]
+\begin{multline*}
+Z_F=\bigl\{\rho\in\C:\ \re\rho>0,\ \text{and there is } i\in I \text{ with } (N_i>1\text{ or }\rho\ne1)\\
+\text{such that } L(\rho,\chi_i)=0\ \text{or}\ L(\bar\rho,\chi_i)=0\bigr\},
+\end{multline*}
+and, for $\theta\in\R$, say that $F$ is \emph{zero-free to the right of $\theta$} if $L(s,\chi_i)\ne0$ for every $i\in I$ and every $s\in\C$ with $\re s>\theta$ and \textup{(}$N_i>1$ or $s\ne1$\textup{)}.
+
+Let $(K,\ord,\xi^*)$ be a level. Let $F_K$ have the index set $I=K$, the character $\chi_\xi=\xi$ with its modulus $N_\xi$ for $\xi\in K$, and the numbers $\alpha_1=1$ and $\alpha_\xi=w_\xi$ for $\xi\in K$, $\xi\ne1$. Then $F_K$ is a weighted family, $G_{F_K}(y)=G_{(K,\ord,\xi^*)}(y)$ for all $y>0$, and for every $\theta\in\R$ the weighted family $F_K$ is zero-free to the right of $\theta$ if and only if $K$ is zero-free to the right of $\theta$ in the sense of \cref{res:P1.S1.R02}, that is, $L(s,\xi)\ne0$ for all $\xi\in K$ and all $s\in\C$ with $\re s>\theta$ and \textup{(}$\xi\ne1$ or $s\ne1$\textup{)}.
+\end{lemma}
+{\raggedright\Lean{UpperTheory.Comparison\textsubscript{2}.level\_family, Deduction.CharFamily, Deduction.Gm, Deduction.ZeroFree, Deduction.gm, Deduction.zeroSet, UpperTheory.Comparison\textsubscript{2}.level\_family\_wt, UpperTheory.Comparison\textsubscript{2}.level\_family\_wt\_pos, UpperTheory.Comparison\textsubscript{2}.level\_family\_adm, UpperTheory.Comparison\textsubscript{2}.level\_family\_sum}}
+\begin{proof}
+The set $K$ is finite. Let $\xi\in K$. If $\xi$ is principal, then it is the trivial character, because it is primitive (\cref{res:P1.S1.R02}~(2)(ii)), and $N_\xi=1$; conversely, the only character modulo $1$ is the trivial one. So $N_\xi=1$ holds exactly for $\xi=1$, and in particular $N_\xi=1$ or $\xi\ne1$. The numbers $\alpha_\xi$ are positive, because $1>0$ and $w_\xi>0$. Hence $F_K$ is a weighted family. Since $\gch{1}=\Gz$ is real valued and $\alpha_1=1$,
+\[
+G_{F_K}(y)=\re\gch{1}(y)+\sum_{\xi\in K,\ \xi\ne1}w_\xi\,\re\gch{\xi}(y)=G_{(K,\ord,\xi^*)}(y).
+\]
+Finally, as $N_\xi>1$ if and only if $\xi\ne1$, the condition ``$N_\xi>1$ or $s\ne1$'' is the condition ``$\xi\ne1$ or $s\ne1$'', and the two notions of zero-freeness are the same statement about the functions $L(\cdot,\xi)$, $\xi\in K$.
+\end{proof}
+
+\begin{remark}\label{rem:P1S2-families}
+The word ``family'' without qualification is reserved for the families of points of the later Parts; the objects of \cref{res:P1.S2.R03} are always called weighted families. The index set of a weighted family may be empty; then $G_F=0$ and $Z_F=\emptyset$. The formal notions of zero-freeness of a weighted family and of the zero set $Z_F$ have no exclusion of the point $1$ for $N_i=1$; they are equivalent to the ones above, because the conventional value of the formal zeta function at $1$ is not zero.
+\end{remark}
+
+% ------------------------------------------------------------------ P1.S2.R04
+\begin{lemma}[Mellin transform of a ramp]\label{res:P1.S2.R04}\Origin{F}
+Let $l\ge1$ be an integer and let $s\in\C$ with $\re s>1$. Then the function $y\mapsto\pos{y/l-1}\,y^{-s-1}$ is absolutely integrable on $(1,\infty)$, and
+\begin{align*}
+\int_1^\infty\pos{y/l-1}\,y^{-s-1}\,dy&=\frac{l^{-s}}{s(s-1)},\\
+\int_1^\infty\Bigl\lvert\pos{y/l-1}\,y^{-s-1}\Bigr\rvert\,dy&=\frac{l^{-\re s}}{\re s\,(\re s-1)} .
+\end{align*}
+\end{lemma}
+{\raggedright\Lean{Deduction.mellin\_ramp, Deduction.mellin\_Gchi\_of\_ne\_one\_norm}}
+\begin{proof}
+For $w\in\C$ with $\re w>0$ the function $y\mapsto y^{-w-1}$ is absolutely integrable on $(l,\infty)$, since $\abs{y^{-w-1}}=y^{-\re w-1}$, and
+\begin{equation}\label{eq:P1S2-power}
+\int_l^\infty y^{-w-1}\,dy=\lim_{Y\to\infty}\Bigl[-\frac{y^{-w}}{w}\Bigr]_{y=l}^{y=Y}=\frac{l^{-w}}{w},
+\end{equation}
+because $\abs{Y^{-w}}=Y^{-\re w}\to0$ as $Y\to\infty$ (the integrals over $(l,Y)$ converge to the integral over $(l,\infty)$ by dominated convergence, \cref{res:A.1.6}~(b)). As $l\ge1$, the integrand $\pos{y/l-1}\,y^{-s-1}$ vanishes for $1<y\le l$, and for $y>l$ it equals $(y/l-1)\,y^{-s-1}=l^{-1}y^{-s}-y^{-s-1}$. Both terms are absolutely integrable on $(l,\infty)$ by \eqref{eq:P1S2-power} with $w=s-1$ and with $w=s$, and
+\[
+\int_1^\infty\pos{y/l-1}\,y^{-s-1}\,dy=\frac1l\cdot\frac{l^{-(s-1)}}{s-1}-\frac{l^{-s}}{s}=l^{-s}\Bigl(\frac1{s-1}-\frac1s\Bigr)=\frac{l^{-s}}{s(s-1)} .
+\]
+The absolute value of the integrand is $\pos{y/l-1}\,y^{-\re s-1}$, which is the integrand for the real exponent $\re s>1$ in place of $s$; the second formula is therefore the first one applied to $\re s$.
+\end{proof}
+
+% ------------------------------------------------------------------ P1.S2.R05
+\begin{lemma}[A priori growth, measurability]\label{res:P1.S2.R05}\Origin{F}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Let $\beta\colon\{1,2,3,\dots\}\to\C$ satisfy $\abs{\beta(l)}\le1$ for all $l$. Then $\Sramp{\beta}$ is continuous on $(0,\infty)$ and $\abs{\Sramp{\beta}(y)}\le2y^2$ for all $y\ge1$.
+\item Let $\chi$ be a Dirichlet character modulo $N$ with $N=1$ or $\chi\ne1$. Then $\gch{\chi}$ is continuous on $(0,\infty)$, in particular Borel measurable, and
+\[
+\abs{\gch{\chi}(y)}\le C_\chi\,y^2\quad\text{for all }y\ge1,
+\]
+where $C_1=3+\abs{1+\gamma}$ for the trivial character and $C_\chi=2+\bigl\lvert\LdL{\chi}\bigr\rvert$ for $\chi\ne1$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Deduction.Gchi\_growth\_ramp, Deduction.Gchi\_growth, Deduction.measurable\_Gchi\_floor, Deduction.measurable\_Gchi\_ramp, Deduction.measurable\_Gchi}}
+\begin{proof}
+(a) Let $Y>0$. By \eqref{eq:P1S2-ramp}, for $0<y<Y$ the number $\Sramp{\beta}(y)$ is the sum of the finitely many terms $\vM(l)\beta(l)\pos{y/l-1}$ with $l<Y$, each of which is a continuous function of $y$. So $\Sramp{\beta}$ is continuous on $(0,Y)$ for every $Y$, hence on $(0,\infty)$. Let $y\ge1$ and let $l\le y$ be a positive integer. Then $0\le\vM(l)\le\log l\le l$ and $0\le y/l-1\le y/l$, so
+\[
+\Bigl\lvert\vM(l)\,\beta(l)\Bigl(\frac yl-1\Bigr)\Bigr\rvert\le l\cdot1\cdot\frac yl=y .
+\]
+There are at most $y$ positive integers $l\le y$. Hence $\abs{\Sramp{\beta}(y)}\le y\cdot y\le2y^2$.
+
+(b) The functions $y\mapsto y\log y$ and $y\mapsto y$ are continuous on $(0,\infty)$, and so is $\Sramp{\chi}$ by (a), which applies because $\abs{\chi(l)}\le1$. Hence $\Gz$ and, for $\chi\ne1$, $\gch{\chi}$ are continuous on $(0,\infty)$. Let $y\ge1$. Then $0\le\log y\le y$ and $y\le y^2$, so $\abs{y\log y}\le y^2$ and $\abs{(1+\gamma)y}\le\abs{1+\gamma}\,y^2$, and with (a)
+\[
+\abs{\Gz(y)}\le2y^2+y^2+\abs{1+\gamma}\,y^2=C_1\,y^2 .
+\]
+For $\chi\ne1$, (a) and $y\le y^2$ give $\abs{\gch{\chi}(y)}\le2y^2+y\,\bigl\lvert\LdL{\chi}\bigr\rvert\le C_\chi\,y^2$.
+\end{proof}
+
+\begin{remark}\label{rem:P1S2-measurable}
+The formal statement asserts the Borel measurability of the normalised sums, not their continuity, and proves it by cutting the real line into the intervals on which the integer part of $y$ is constant. Continuity on $(0,\infty)$ is stronger and is proved above.
+\end{remark}
+
+% ------------------------------------------------------------------ P1.S2.R06
+\begin{lemma}[Mellin transforms of the normalised sums]\label{res:P1.S2.R06}\Origin{F}
+Let $s\in\C$ with $\re s>1$. Then $L(s,\chi)\ne0$ for every Dirichlet character $\chi$; in particular $\zeta(s)\ne0$. The function $y\mapsto\Gz(y)\,y^{-s-1}$ and, for every non-principal Dirichlet character $\chi$, the function $y\mapsto\gch{\chi}(y)\,y^{-s-1}$ are absolutely integrable on $(1,\infty)$, and
+\begin{align}
+\int_1^\infty\Gz(y)\,y^{-s-1}\,dy&=-\frac{\dfrac{\zeta'}{\zeta}(s)+\dfrac1{s-1}+1-(1+\gamma)s}{s(s-1)},\label{eq:P1S2-mellin-zeta}\\
+\int_1^\infty\gch{\chi}(y)\,y^{-s-1}\,dy&=-\frac{\dfrac{L'}{L}(s,\chi)-s\,\LdL{\chi}}{s(s-1)}\qquad(\chi\ne1).\label{eq:P1S2-mellin-chi}
+\end{align}
+\end{lemma}
+{\raggedright\Lean{Deduction.mellin\_Gchi\_modOne, Deduction.mellin\_Gchi\_modOne\_sum, Deduction.mellin\_Gchi\_modOne\_int, Deduction.mellin\_Gchi\_modOne\_term, Deduction.mellin\_Gchi\_modOne\_log\_int, Deduction.mellin\_Gchi\_modOne\_log, Deduction.mellin\_Gchi\_of\_ne\_one, Deduction.mellin\_Gchi\_of\_ne\_one\_ne, Deduction.mellin\_Gchi\_of\_ne\_one\_int, Deduction.mellin\_Gchi\_of\_ne\_one\_hasSum, Deduction.mellin\_Gchi\_of\_ne\_one\_ramp}}
+\begin{proof}
+Since $\re s>1$, $s\ne0$ and $s\ne1$. Put $\vartheta=(\re s-1)/2>0$, so that $\re s-\vartheta=(\re s+1)/2>1$.
+
+\emph{Step 1: two bounds.} For every real $c>0$ one has $\log c\le c-1<c$. Applied to $c=y^{\vartheta}$ with $y\ge1$ this gives
+\begin{equation}\label{eq:P1S2-log}
+0\le\log y\le\frac{y^{\vartheta}}{\vartheta}\qquad(y\ge1).
+\end{equation}
+In particular $\vM(l)\le\log l\le l^{\vartheta}/\vartheta$, and therefore
+\begin{equation}\label{eq:P1S2-summable}
+\sum_{l\ge1}\vM(l)\,l^{-\re s}\le\sum_{l\ge1}(\log l)\,l^{-\re s}\le\frac1\vartheta\sum_{l\ge1}l^{-(\re s+1)/2}<\infty .
+\end{equation}
+
+\emph{Step 2: ramp sums.} Let $\beta\colon\{1,2,3,\dots\}\to\C$ with $\abs{\beta(l)}\le1$ for all $l$. We claim that $y\mapsto\Sramp{\beta}(y)\,y^{-s-1}$ is absolutely integrable on $(1,\infty)$ and
+\begin{equation}\label{eq:P1S2-termwise}
+\int_1^\infty\Sramp{\beta}(y)\,y^{-s-1}\,dy=\frac1{s(s-1)}\sum_{l\ge1}\vM(l)\,\beta(l)\,l^{-s},
+\end{equation}
+the series converging absolutely. Put $\Theta_l(y)=\vM(l)\beta(l)\pos{y/l-1}\,y^{-s-1}$ for $y>1$. By \cref{res:P1.S2.R04} each $\Theta_l$ is absolutely integrable on $(1,\infty)$ with
+\[
+\int_1^\infty\abs{\Theta_l(y)}\,dy\le\frac{\vM(l)\,l^{-\re s}}{\re s\,(\re s-1)},\qquad\int_1^\infty\Theta_l(y)\,dy=\frac{\vM(l)\,\beta(l)\,l^{-s}}{s(s-1)} .
+\]
+By \eqref{eq:P1S2-summable}, $\sum_l\int_1^\infty\abs{\Theta_l}<\infty$. By the theorem on termwise integration of a series of integrable functions with $\sum_l\int\abs{\Theta_l}<\infty$ (\cref{res:A.1.6}~(c)), the function $\sum_l\Theta_l$ is absolutely integrable and $\int_1^\infty\sum_l\Theta_l=\sum_l\int_1^\infty \Theta_l$. By \eqref{eq:P1S2-ramp}, $\sum_l\Theta_l(y)=\Sramp{\beta}(y)\,y^{-s-1}$ for every $y>1$, the sum having only finitely many non-zero terms. This proves the claim; the series in \eqref{eq:P1S2-termwise} converges absolutely by \eqref{eq:P1S2-summable}.
+
+\emph{Step 3: two integrals.} By \eqref{eq:P1S2-power} with $l=1$ and $w=s-1$, the function $y^{-s}$ is absolutely integrable on $(1,\infty)$ and $\int_1^\infty y^{-s}\,dy=1/(s-1)$. By \eqref{eq:P1S2-log}, $\abs{y^{-s}\log y}\le\vartheta^{-1}y^{-(\re s+1)/2}$ for $y\ge1$, so $y^{-s}\log y$ is absolutely integrable on $(1,\infty)$; and $\abs{y^{1-s}\log y}\le\vartheta^{-1}y^{-\vartheta}\to0$ as $y\to\infty$. Since
+\[
+\frac{d}{dy}\bigl(y^{1-s}\log y\bigr)=(1-s)\,y^{-s}\log y+y^{-s},
+\]
+integration over $[1,Y]$ and passage to the limit $Y\to\infty$ (by dominated convergence, \cref{res:A.1.6}~(b)) give $0-0=(1-s)\int_1^\infty y^{-s}\log y\,dy+1/(s-1)$, that is,
+\begin{equation}\label{eq:P1S2-logint}
+\int_1^\infty y^{-s}\log y\,dy=\frac1{(s-1)^2} .
+\end{equation}
+
+\emph{Step 4: the Dirichlet series of the logarithmic derivative.} Let $\chi$ be a Dirichlet character. As $\re s>1$, \cref{res:A.1.2} gives $L(s,\chi)\ne0$; for the trivial character this is $\zeta(s)\ne0$. We show
+\begin{equation}\label{eq:P1S2-logder}
+\sum_{l\ge1}\vM(l)\,\chi(l)\,l^{-s}=-\frac{L'}{L}(s,\chi),
+\end{equation}
+the series converging absolutely by \eqref{eq:P1S2-summable}. Let $1<\sigma_0<\re s$. On $\{\re w>\sigma_0\}$ the series $\sum_l\chi(l)l^{-w}$, whose sum is $L(w,\chi)$, converges uniformly, since $\abs{\chi(l)l^{-w}}\le l^{-\sigma_0}$; its terms are entire with derivatives $-\chi(l)(\log l)\,l^{-w}$. By Weierstrass's theorem (\cref{res:A.1.6}~(j)) it may be differentiated termwise: $L'(s,\chi)=-\sum_l\chi(l)(\log l)\,l^{-s}$. Next, let $l\ge1$ and write $l=\prod_pp^{e_p}$. For each prime $p$ the divisors $p,p^2,\dots,p^{e_p}$ of $l$ have $\vM=\log p$, so together they contribute $e_p\log p$ to $\sum_{l_1\mid l}\vM(l_1)$; the divisors of $l$ that are not powers of a prime with positive exponent contribute $0$; hence $\sum_{l_1\mid l}\vM(l_1)=\sum_pe_p\log p=\log l$. With the complete multiplicativity of $\chi$ this gives
+\[
+\sum_{l_1l_2=l}\vM(l_1)\chi(l_1)\chi(l_2)=\chi(l)\sum_{l_1\mid l}\vM(l_1)=\chi(l)\log l .
+\]
+The series $\sum_{l_1}\vM(l_1)\chi(l_1)l_1^{-s}$ and $\sum_{l_2}\chi(l_2)l_2^{-s}$ converge absolutely, so their product is the sum of the absolutely convergent double series
+\[
+\sum_{l_1,l_2\ge1}\vM(l_1)\chi(l_1)\chi(l_2)\,(l_1l_2)^{-s}\qquad\bigl(l_1^{-s}l_2^{-s}=(l_1l_2)^{-s}\bigr),
+\]
+which may be summed by grouping the pairs with $l_1l_2=l$. Hence
+\[
+\Bigl(\sum_{l\ge1}\vM(l)\chi(l)l^{-s}\Bigr)L(s,\chi)=\sum_{l\ge1}\chi(l)(\log l)\,l^{-s}=-L'(s,\chi),
+\]
+and division by $L(s,\chi)\ne0$ gives \eqref{eq:P1S2-logder}. For the trivial character it reads $\sum_l\vM(l)l^{-s}=-\zeta'(s)/\zeta(s)$.
+
+\emph{Step 5: proof of \eqref{eq:P1S2-mellin-zeta}.} For $y>1$,
+\[
+\Gz(y)\,y^{-s-1}=\Sramp{1}(y)\,y^{-s-1}-y^{-s}\log y+(1+\gamma)\,y^{-s},
+\]
+and the three terms are absolutely integrable on $(1,\infty)$ by Steps~2 and~3. By \eqref{eq:P1S2-termwise} with $\beta=1$, \eqref{eq:P1S2-logder}, \eqref{eq:P1S2-logint} and $\int_1^\infty y^{-s}dy=1/(s-1)$,
+\[
+\int_1^\infty\Gz(y)\,y^{-s-1}\,dy=-\frac{1}{s(s-1)}\,\frac{\zeta'}{\zeta}(s)-\frac1{(s-1)^2}+\frac{1+\gamma}{s-1} .
+\]
+Now
+\[
+\frac1{(s-1)^2}=\frac{1+(s-1)}{s(s-1)^2}=\frac1{s(s-1)}\Bigl(\frac1{s-1}+1\Bigr),\qquad\frac{1+\gamma}{s-1}=\frac{(1+\gamma)s}{s(s-1)},
+\]
+and \eqref{eq:P1S2-mellin-zeta} follows.
+
+\emph{Step 6: proof of \eqref{eq:P1S2-mellin-chi}.} Let $\chi\ne1$. For $y>1$, $\gch{\chi}(y)\,y^{-s-1}=\Sramp{\chi}(y)\,y^{-s-1}+\LdL{\chi}\,y^{-s}$, and both terms are absolutely integrable on $(1,\infty)$. By \eqref{eq:P1S2-termwise} with $\beta=\chi$ and \eqref{eq:P1S2-logder},
+\[
+\int_1^\infty\gch{\chi}(y)\,y^{-s-1}\,dy=-\frac1{s(s-1)}\,\frac{L'}{L}(s,\chi)+\frac1{s-1}\,\LdL{\chi},
+\]
+and the right-hand side equals that of \eqref{eq:P1S2-mellin-chi}, because $1/(s-1)=s/(s(s-1))$.
+\end{proof}
+
+% ------------------------------------------------------------------ P1.S2.R07
+\begin{lemma}[Local form of a logarithmic derivative]\label{res:P1.S2.R07}\Origin{F}
+Let $\rho\in\C$ and let $\varphi$ be a function that is holomorphic in a neighbourhood of $\rho$ and not identically zero in any neighbourhood of $\rho$. Then there are a real number $\eta>0$ and a function $h$ holomorphic on the disc $\abs{s-\rho}<\eta$ such that $\varphi$ is holomorphic on this disc, $\varphi(s)\ne0$ for $0<\abs{s-\rho}<\eta$, and
+\[
+\frac{\varphi'(s)}{\varphi(s)}=\frac{\operatorname{ord}_\rho\varphi}{s-\rho}+h(s)\qquad(0<\abs{s-\rho}<\eta).
+\]
+Moreover $\operatorname{ord}_\rho\varphi=0$ if and only if $\varphi(\rho)\ne0$.
+\end{lemma}
+{\raggedright\Lean{Deduction.logDeriv\_local}}
+\begin{proof}
+Put $M=\operatorname{ord}_\rho\varphi$. By the definition of the order there is a function $\varphi_0$, holomorphic in a neighbourhood of $\rho$, with $\varphi_0(\rho)\ne0$ and $\varphi(s)=(s-\rho)^{M}\varphi_0(s)$ in that neighbourhood. Since $\varphi_0$ is continuous, there is $\eta>0$ such that $\varphi$ and $\varphi_0$ are holomorphic on the disc $\abs{s-\rho}<\eta$, the factorisation holds there, and $\varphi_0$ has no zero there. Then $h=\varphi_0'/\varphi_0$ is holomorphic on the disc. Let $0<\abs{s-\rho}<\eta$. Then $\varphi(s)=(s-\rho)^M\varphi_0(s)\ne0$. If $M=0$, then $\varphi=\varphi_0$ on the disc and $\varphi'(s)/\varphi(s)=h(s)$. If $M\ge1$, then $\varphi'(s)=M(s-\rho)^{M-1}\varphi_0(s)+(s-\rho)^M\varphi_0'(s)$, and division by $\varphi(s)$ gives $\varphi'(s)/\varphi(s)=M/(s-\rho)+h(s)$. Finally $\varphi(\rho)=\varphi_0(\rho)\ne0$ if $M=0$, and $\varphi(\rho)=0$ if $M\ge1$.
+\end{proof}
+
+% ------------------------------------------------------------------ P1.S2.R08
+\begin{lemma}[The correction terms remove the singularity at $1$; simple poles elsewhere]\label{res:P1.S2.R08}\Origin{F}
+Let $\varphi$ be an entire function with $\varphi(1)\ne0$ and let $c_0\in\C$. Put $U=\{s\in\C:\varphi(s)\ne0\}$ and
+\[
+B(s)=\frac{\varphi'(s)}{\varphi(s)}-s\,\frac{\varphi'(1)}{\varphi(1)}+c_0\,(1-s)\qquad(s\in U).
+\]
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item For every $z\in\C$ there is $\eta>0$ such that $\varphi(s)\ne0$ for $0<\abs{s-z}<\eta$. In particular the zeros of $\varphi$ are isolated, $U$ is open, and $\varphi$ is not identically zero in any neighbourhood of any point.
+\item The function $B$ is holomorphic on $U$, and $B(1)=0$. There is exactly one function $\Phi\colon\C\to\C$ that is holomorphic on $U\setminus\{0\}$, vanishes on $\C\setminus(U\setminus\{0\})$, and satisfies
+\[
+\Phi(s)=-\frac{B(s)}{s(s-1)}\qquad\text{for all }s\in U\setminus\{0,1\}.
+\]
+\item For every $\rho\in\C\setminus\{0,1\}$ there are $\eta>0$ and a function $h$ holomorphic on the disc $\abs{s-\rho}<\eta$ such that every $s$ with $0<\abs{s-\rho}<\eta$ lies in $U\setminus\{0,1\}$ and satisfies
+\[
+\Phi(s)=\frac{\operatorname{ord}_\rho\varphi}{\rho(1-\rho)}\cdot\frac1{s-\rho}+h(s).
+\]
+Here $\operatorname{ord}_\rho\varphi=0$ if and only if $\varphi(\rho)\ne0$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Deduction.poleData\_abstract, Deduction.poleData\_dslope}}
+\begin{proof}
+We use the following fact. \emph{Let $V\subset\C$ be open, $z_0\in V$ and $\Xi$ holomorphic on $V$. Then there is a holomorphic function $\Xi_1$ on $V$ with $\Xi(s)=\Xi(z_0)+(s-z_0)\Xi_1(s)$ for all $s\in V$.} Indeed, put $\Xi_1(s)=(\Xi(s)-\Xi(z_0))/(s-z_0)$ for $s\in V\setminus\{z_0\}$ and $\Xi_1(z_0)=\Xi'(z_0)$. Then $\Xi_1$ is holomorphic on $V\setminus\{z_0\}$ and continuous at $z_0$, hence holomorphic on $V$ by Riemann's theorem on removable singularities (\cref{res:A.1.6}~(i)).
+
+(a) The function $\varphi$ is holomorphic on the connected open set $\C$ and is not identically zero, because $\varphi(1)\ne0$. By \cref{res:A.1.6}~(h) its zero set has no accumulation point in $\C$. This is the first assertion, and the other three follow from it: a zero $z$ has a punctured neighbourhood without zeros; a point $z\in U$ has, by the first assertion and $\varphi(z)\ne0$, a neighbourhood contained in $U$; and if $\varphi$ vanished identically in a neighbourhood of $z$, it would have zeros in every punctured neighbourhood of $z$.
+
+(b) On the open set $U$ the quotient $\varphi'/\varphi$ is holomorphic, hence so is $B$. Put $c=\varphi'(1)/\varphi(1)$. Then $B(1)=c-c+c_0\cdot0=0$. By the fact above, applied on $V=U$ at $z_0=1$, there is a holomorphic function $B_1$ on $U$ with $B(s)=(s-1)B_1(s)$ for all $s\in U$. Put
+\[
+\Phi(s)=-\frac{B_1(s)}{s}\quad(s\in U\setminus\{0\}),\qquad\Phi(s)=0\quad(s\in\C\setminus(U\setminus\{0\})).
+\]
+This function is holomorphic on the open set $U\setminus\{0\}$, and for $s\in U\setminus\{0,1\}$ it equals $-B(s)/(s(s-1))$. If $\widetilde\Phi$ is a second function with the three properties, then $\Phi$ and $\widetilde\Phi$ agree off $U\setminus\{0\}$ and on $U\setminus\{0,1\}$; since both are continuous at the point $1$ of the open set $U\setminus\{0\}$, and $1$ is a limit of points of $U\setminus\{0,1\}$, they agree at $1$ as well. The values of $\Phi$ off $U\setminus\{0\}$ are fixed only in order to have a function on $\C$; they are used nowhere.
+
+(c) Let $\rho\in\C\setminus\{0,1\}$. By (a), \cref{res:P1.S2.R07} applies to $\varphi$ at $\rho$: there are $\eta>0$ and $h_0$ holomorphic on the disc $\abs{s-\rho}<\eta$ such that $\varphi(s)\ne0$ and $\varphi'(s)/\varphi(s)=M/(s-\rho)+h_0(s)$ for $0<\abs{s-\rho}<\eta$, where $M=\operatorname{ord}_\rho\varphi$, and $M=0$ if and only if $\varphi(\rho)\ne0$. Decreasing $\eta$ we may assume $\eta\le\abs{\rho}$ and $\eta\le\abs{\rho-1}$; then the disc contains neither $0$ nor $1$, and every $s$ with $0<\abs{s-\rho}<\eta$ lies in $U\setminus\{0,1\}$. The function $\Psi(s)=1/(s(s-1))$ is holomorphic on the disc; by the fact above there is a holomorphic function $\Psi_1$ on the disc with $\Psi(s)=\Psi(\rho)+(s-\rho)\Psi_1(s)$. For $0<\abs{s-\rho}<\eta$ we obtain from (b)
+\begin{align*}
+\Phi(s)&=-B(s)\Psi(s)=-\Bigl(\frac{M}{s-\rho}+h_0(s)-cs+c_0(1-s)\Bigr)\Psi(s)\\
+&=-\frac{M}{s-\rho}\bigl(\Psi(\rho)+(s-\rho)\Psi_1(s)\bigr)-\bigl(h_0(s)-cs+c_0(1-s)\bigr)\Psi(s)\\
+&=\frac{-M\,\Psi(\rho)}{s-\rho}+h(s),
+\end{align*}
+where
+\[
+h(s)=-M\,\Psi_1(s)-\bigl(h_0(s)-cs+c_0(1-s)\bigr)\Psi(s).
+\]
+The function $h$ is holomorphic on the disc $\abs{s-\rho}<\eta$, and $-\Psi(\rho)=-1/(\rho(\rho-1))=1/(\rho(1-\rho))$.
+\end{proof}
+
+% ------------------------------------------------------------------ P1.S2.R09
+\begin{proposition}[Pole data of one character]\label{res:P1.S2.R09}\Origin{F}
+Let $\chi$ be a Dirichlet character modulo $N$ with $N=1$ or $\chi\ne1$. Put
+\[
+U_\chi=\begin{cases}\{s\in\C\setminus\{0\}:L(s,\chi)\ne0\}&\text{if }\chi\ne1,\\[2pt] \{1\}\cup\{s\in\C\setminus\{0,1\}:\zeta(s)\ne0\}&\text{if }N=1,\end{cases}
+\]
+and, for $s\in U_\chi\setminus\{1\}$,
+\[
+B_\chi(s)=\begin{cases}\dfrac{L'}{L}(s,\chi)-s\,\LdL{\chi}&\text{if }\chi\ne1,\\[8pt] \dfrac{\zeta'}{\zeta}(s)+\dfrac1{s-1}+1-(1+\gamma)s&\text{if }N=1.\end{cases}
+\]
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item The set $U_\chi$ is open and contains the half-plane $\{\re s>1\}$. There is exactly one function $\Phi_\chi\colon\C\to\C$ that is holomorphic on $U_\chi$, vanishes on $\C\setminus U_\chi$, and satisfies $\Phi_\chi(s)=-B_\chi(s)/(s(s-1))$ for all $s\in U_\chi\setminus\{1\}$.
+\item For every $s\in\C$ with $\re s>2$ the function $v\mapsto\gch{\chi}(e^{v})\,e^{-sv}$ is absolutely integrable on $(0,\infty)$ and
+\[
+\Phi_\chi(s)=\int_0^\infty\gch{\chi}(e^{v})\,e^{-sv}\,dv .
+\]
+\item For every $\rho\in\C\setminus\{0,1\}$ there are $\eta>0$ and a function $h$ holomorphic on the disc $\abs{s-\rho}<\eta$ such that every $s$ with $0<\abs{s-\rho}<\eta$ lies in $U_\chi\setminus\{1\}$ and satisfies
+\[
+\Phi_\chi(s)=\frac{\operatorname{ord}_\rho L(\cdot,\chi)}{\rho(1-\rho)}\cdot\frac1{s-\rho}+h(s).
+\]
+Here $\operatorname{ord}_\rho L(\cdot,\chi)=0$ if and only if $L(\rho,\chi)\ne0$.
+\item Every $z\in\C$ has a punctured neighbourhood on which $L(\cdot,\chi)$ is holomorphic and has no zero. In particular $\operatorname{ord}_\rho L(\cdot,\chi)$ is defined at every point $\rho$ at which $L(\cdot,\chi)$ is holomorphic.
+\end{enumerate}
+\end{proposition}
+{\raggedright\Lean{Deduction.poleData\_char, Deduction.poleData\_integrable, Deduction.poleData\_change}}
+\begin{proof}
+The uniqueness in (a) is proved as in \cref{res:P1.S2.R08}~(b), once $U_\chi$ is known to be open: two such functions agree off $U_\chi$ and on $U_\chi\setminus\{1\}$, and, by continuity, at $1$ if $1\in U_\chi$.
+
+\emph{The case $\chi\ne1$.} The function $\varphi=L(\cdot,\chi)$ is entire and $\varphi(1)=L(1,\chi)\ne0$ by \cref{res:A.1.2}. Apply \cref{res:P1.S2.R08} to $\varphi$ and $c_0=0$. Its set $U$ is $\{s:L(s,\chi)\ne0\}$, so $U\setminus\{0\}=U_\chi$, and its function $B$ coincides with $B_\chi$ on $U_\chi\setminus\{1\}$. The set $U_\chi$ is open by part~(a) of that lemma (and $\C\setminus\{0\}$ is open), and contains $\{\re s>1\}$ by \cref{res:P1.S2.R06}. The function $\Phi$ of part~(b) of the lemma has the three properties required in (a), so $\Phi_\chi=\Phi$; then (c) is part~(c) of the lemma, and (d) is its part~(a).
+
+\emph{The case $N=1$.} Then $\chi$ is the trivial character and $L(\cdot,\chi)=\zeta$. The function $\zeta$ is holomorphic on $\C\setminus\{1\}$, and $\zeta(s)-1/(s-1)$ tends to $\gamma$ as $s\to1$ (\cref{res:A.1.1}~(g)). Define $\varphi(s)=(s-1)\zeta(s)$ for $s\ne1$ and $\varphi(1)=1$. For $s\ne1$,
+\begin{equation}\label{eq:P1S2-E}
+\varphi(s)-1=(s-1)\Bigl(\zeta(s)-\frac1{s-1}\Bigr).
+\end{equation}
+Hence $\varphi$ is continuous at $1$; being holomorphic on $\C\setminus\{1\}$, it is entire by Riemann's theorem on removable singularities (\cref{res:A.1.6}~(i)). Dividing \eqref{eq:P1S2-E} by $s-1$ and letting $s\to1$ gives $\varphi'(1)=\gamma$, so that $\varphi'(1)/\varphi(1)=\gamma$. For $s\ne1$ we have $\varphi(s)=0$ if and only if $\zeta(s)=0$, and $\operatorname{ord}_s\varphi=\operatorname{ord}_s\zeta$ when $\zeta$ is not identically zero near $s$, because the factor $s-1$ is holomorphic and without zero near such a point. Therefore the set $U=\{s:\varphi(s)\ne0\}$ equals $\{1\}\cup\{s\ne1:\zeta(s)\ne0\}$, and $U\setminus\{0\}=U_\chi$. For $s\in U\setminus\{1\}$ we have $\varphi'(s)=\zeta(s)+(s-1)\zeta'(s)$, hence
+\[
+\frac{\varphi'(s)}{\varphi(s)}=\frac1{s-1}+\frac{\zeta'}{\zeta}(s).
+\]
+Apply \cref{res:P1.S2.R08} to $\varphi$ and $c_0=1$. For $s\in U\setminus\{1\}$ its function $B$ is
+\[
+B(s)=\frac1{s-1}+\frac{\zeta'}{\zeta}(s)-\gamma s+(1-s)=B_\chi(s).
+\]
+Now (a) follows from parts (a) and (b) of the lemma, with $\Phi_\chi=\Phi$, together with $\zeta(s)\ne0$ for $\re s>1$ (\cref{res:P1.S2.R06}); and (c) is part~(c) of the lemma, since for $\rho\ne1$ the orders of $\varphi$ and of $\zeta$ at $\rho$ agree and $\varphi(\rho)\ne0$ if and only if $\zeta(\rho)\ne0$. For (d) let $z\in\C$. By part~(a) of the lemma there is $\eta>0$ with $\varphi(s)\ne0$ for $0<\abs{s-z}<\eta$; if $z\ne1$ we take $\eta\le\abs{z-1}$. Then every $s$ with $0<\abs{s-z}<\eta$ is different from $1$, so $\zeta$ is holomorphic at $s$ and $\zeta(s)=\varphi(s)/(s-1)\ne0$.
+
+\emph{Proof of \textup{(b)} in both cases.} Let $\re s>2$. Then $s\in U_\chi\setminus\{1\}$ by (a), so $\Phi_\chi(s)=-B_\chi(s)/(s(s-1))$, and by \cref{res:P1.S2.R06} (formula \eqref{eq:P1S2-mellin-chi} if $\chi\ne1$, formula \eqref{eq:P1S2-mellin-zeta} if $N=1$)
+\[
+\Phi_\chi(s)=\int_1^\infty\gch{\chi}(y)\,y^{-s-1}\,dy,
+\]
+the integral converging absolutely. The map $v\mapsto e^{v}$ is a continuously differentiable bijection of $(0,\infty)$ onto $(1,\infty)$ with derivative $e^{v}>0$. By the change of variables $y=e^{v}$ (\cref{res:A.1.6}~(d), with $I=(0,\infty)$ and $J=(1,\infty)$), and since $(e^{v})^{-s-1}e^{v}=e^{-sv}$, the function $v\mapsto\gch{\chi}(e^{v})\,e^{-sv}$ is absolutely integrable on $(0,\infty)$ and its integral equals $\int_1^\infty\gch{\chi}(y)y^{-s-1}dy$. This proves (b).
+\end{proof}
+
+% ------------------------------------------------------------------ P1.S2.R10
+\begin{lemma}[Conjugation symmetry]\label{res:P1.S2.R10}\Origin{R}
+Let $\chi$ be a Dirichlet character modulo $N$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item For every $s\in\C$, with $s\ne1$ if $\chi=1$, one has $L(\bar s,\bar\chi)=\overline{L(s,\chi)}$.
+\item Assume $N=1$ or $\chi\ne1$. Then $\overline{\gch{\chi}(y)}=\gch{\bar\chi}(y)$ for all $y>0$, and consequently $\re\gch{\chi}(y)=\tfrac12\bigl(\gch{\chi}(y)+\gch{\bar\chi}(y)\bigr)$.
+\item For every $\rho\in\C$, with $\rho\ne1$ if $\chi=1$, one has $L(\rho,\bar\chi)=0$ if and only if $L(\bar\rho,\chi)=0$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Deduction.LFunction\_conj, Deduction.LFunctionConjugation.ofReal\_cpow\_conj, Deduction.LFunctionConjugation.Gamma$\R$\_conj, Deduction.LFunctionConjugation.hurwitz\_conj\_of\_re, Deduction.LFunctionConjugation.reg, Deduction.LFunctionConjugation.differentiable\_reg, Deduction.LFunctionConjugation.pole\_conj, Deduction.LFunctionConjugation.hurwitz\_conj\_real, Deduction.LFunctionConjugation.hurwitz\_conj, Deduction.Gchi\_conj\_ramp, Deduction.Gchi\_conj\_LFunction, Deduction.deriv\_conj\_comp\_conj, Deduction.Gchi\_conj, Deduction.poleData\_inv\_zero}}
+\begin{proof}
+(a) This is \cref{res:A.1.3}. We recall the argument. Let $D=\C$ if $\chi\ne1$ and $D=\C\setminus\{1\}$ if $\chi=1$; the character $\bar\chi$ is principal if and only if $\chi$ is, so $L(\cdot,\chi)$ and $L(\cdot,\bar\chi)$ are holomorphic on $D$. The set $D$ is open, connected and stable under complex conjugation. If $\varphi$ is holomorphic on $D$, then so is $\varphi^{\dagger}(s)=\overline{\varphi(\bar s)}$, with derivative
+\begin{equation}\label{eq:P1S2-dagger}
+(\varphi^{\dagger})'(s)=\overline{\varphi'(\bar s)},
+\end{equation}
+because $\bigl(\varphi^{\dagger}(s+w)-\varphi^{\dagger}(s)\bigr)/w$ is the complex conjugate of $\bigl(\varphi(\bar s+\bar w)-\varphi(\bar s)\bigr)/\bar w$, which tends to $\varphi'(\bar s)$ as $w\to0$. Take $\varphi=L(\cdot,\chi)$. For $\re s>1$ and a positive integer $l$ we have $\overline{l^{-\bar s}}=\overline{e^{-\bar s\log l}}=e^{-s\log l}=l^{-s}$, since $\log l$ is real; hence
+\[
+\varphi^{\dagger}(s)=\overline{\sum_{l\ge1}\chi(l)\,l^{-\bar s}}=\sum_{l\ge1}\overline{\chi(l)}\,l^{-s}=L(s,\bar\chi)\qquad(\re s>1).
+\]
+The holomorphic functions $\varphi^{\dagger}$ and $L(\cdot,\bar\chi)$ on the connected open set $D$ agree on the non-empty open subset $\{\re s>1\}$, hence on $D$ by the identity theorem (\cref{res:A.1.6}~(h)). So $L(s,\bar\chi)=\overline{L(\bar s,\chi)}$ for all $s\in D$; replacing $s$ by $\bar s$ gives (a).
+
+(b) If $N=1$, then $\bar\chi=\chi$ is the trivial character and $\gch{\chi}=\Gz$ is real valued, so the claim holds. Let $\chi\ne1$; then $\bar\chi\ne1$. The numbers $\vM(l)$ and $y/l-1$ are real, hence $\overline{\Sramp{\chi}(y)}=\Sramp{\bar\chi}(y)$. By the proof of (a), $L(\cdot,\bar\chi)=\varphi^{\dagger}$ with $\varphi=L(\cdot,\chi)$; evaluating this identity and \eqref{eq:P1S2-dagger} at $s=1$ gives $L(1,\bar\chi)=\overline{L(1,\chi)}$ and $L'(1,\bar\chi)=\overline{L'(1,\chi)}$, hence $\LdL{\bar\chi}=\overline{\LdL{\chi}}$, the denominators being non-zero by \cref{res:A.1.2}. As $y$ is real,
+\[
+\overline{\gch{\chi}(y)}=\overline{\Sramp{\chi}(y)}+y\,\overline{\LdL{\chi}}=\Sramp{\bar\chi}(y)+y\,\LdL{\bar\chi}=\gch{\bar\chi}(y).
+\]
+The second assertion follows from $\re c=\tfrac12(c+\bar c)$ for $c\in\C$.
+
+(c) By (a) with $s=\bar\rho$, $L(\rho,\bar\chi)=\overline{L(\bar\rho,\chi)}$, and a complex number vanishes if and only if its conjugate does.
+\end{proof}
+
+\begin{remark}\label{rem:P1S2-hurwitz}
+The proof printed for (a) is not the formal one. The formalization expresses $L(s,\chi)$ as a finite combination of Hurwitz zeta functions, proves the conjugation symmetry of the Hurwitz zeta function for $\re s>1$ from its series, and extends it by the identity theorem (\cref{res:A.1.6}~(h)) to the entire function obtained by subtracting $1/\bigl((s-1)\Gamma_{\R}(s)\bigr)$, with $\Gamma_{\R}$ as in \cref{res:P1.S1.R06}; its statement includes the conventional point $s=1$ for $\chi=1$, which is excluded in (a). Parts (b) and (c) follow the formalization.
+\end{remark}
+
+% ------------------------------------------------------------------ P1.S2.R11
+\begin{lemma}[No zeros on $\re s\ge1$]\label{res:P1.S2.R11}\Origin{R}
+Let $F$ be a weighted family \textup{(\cref{res:P1.S2.R03})}, let $i\in I$, and let $s\in\C$ with $\re s\ge1$, and with $s\ne1$ if $N_i=1$. Then $L(s,\chi_i)\ne0$.
+\end{lemma}
+{\raggedright\Lean{Deduction.charFamily\_LFunction\_ne\_zero\_of\_one\_le\_re}}
+\begin{proof}
+By the definition of a weighted family, $N_i=1$ or $\chi_i\ne1$. If $N_i=1$, then $\chi_i$ is the trivial character, $L(s,\chi_i)=\zeta(s)$, and $s\ne1$ by hypothesis; so ``$\chi_i\ne1$ or $s\ne1$'' holds. If $\chi_i\ne1$, the same condition holds trivially. In both cases \cref{res:A.1.2}, in the form stated in the conventions of this section, gives $L(s,\chi_i)\ne0$.
+\end{proof}
+
+% ------------------------------------------------------------------ P1.S2.R12
+\begin{definition}[Pole data]\label{res:P1.S2.R12}\Origin{F}
+Let $g\colon\R\to\R$ and $\Phi\colon\C\to\C$ be functions and let $Z\subset\C$. The triple $(g,\Phi,Z)$ is called \emph{pole data} if the following seven conditions hold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item The function $g$ is Borel measurable.
+\item There is a real number $C$ such that $\abs{g(v)}\le C\,e^{2v}$ for all $v\ge0$ \textup{(}necessarily $C\ge0$\textup{)}.
+\item For every $s\in\C$ with $\re s>2$,
+\[
+\Phi(s)=\int_0^\infty g(v)\,e^{-sv}\,dv ;
+\]
+the integral converges absolutely by \textup{(i)} and \textup{(ii)}, since for $v\ge0$ the integrand is bounded in absolute value by $C\,e^{-(\re s-2)v}$.
+\item Every $\rho\in Z$ satisfies $\re\rho>0$.
+\item The function $\Phi$ is holomorphic on the set $\{\re s>0\}\setminus Z$, which is open by \textup{(vi)}.
+\item Every $z\in\C$ with $\re z>0$ has a punctured disc $\{w:0<\abs{w-z}<\eta\}$, $\eta>0$, disjoint from $Z$.
+\item For every $\rho\in Z$ there are a complex number $c_\rho\ne0$, a real number $\eta>0$ and a function $h$ holomorphic on the disc $\abs{s-\rho}<\eta$ such that
+\[
+\Phi(s)=\frac{c_\rho}{s-\rho}+h(s)\qquad(0<\abs{s-\rho}<\eta);
+\]
+and if $\rho$ is real, then $c_\rho$ is a positive real number.
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{Deduction.PoleData}}
+
+\begin{remark}\label{rem:P1S2-poledata}
+(1) By (vi), the set $\{\re s>0\}\setminus Z$ is open: a point $z$ of it has a punctured disc disjoint from $Z$, and $z\notin Z$, so a disc around $z$ of radius at most $\re z$ lies in it. Together with (iv), (vi) says that $Z$ is a closed subset of the half-plane $\{\re s>0\}$ without accumulation point in it.
+(2) The number $c_\rho$ in (vii) is determined by $\Phi$ and $\rho$, since $c_\rho=\lim_{s\to\rho}(s-\rho)\Phi(s)$; it is the \emph{residue} of $\Phi$ at $\rho$, and each point of $Z$ is a simple pole of $\Phi$.
+(3) The formal version of (vii) asks for the expansion on some punctured neighbourhood of $\rho$, with $h$ holomorphic in a neighbourhood of $\rho$; a disc centred at $\rho$ inside both neighbourhoods gives (vii), and conversely. The formal version of (v) asks for complex differentiability of $\Phi$ relative to the set $\{\re s>0\}\setminus Z$, which is the same as holomorphy on it because the set is open. The conditions involve the values of $\Phi$ only on $\{\re s>2\}$ and on $\{\re s>0\}\setminus Z$ (in (vii) after decreasing $\eta$, by (iv) and (vi)).
+\end{remark}
+
+% ------------------------------------------------------------------ P1.S2.R13
+\begin{proposition}[Pole data of a family: positive residues, no cancellation]\label{res:P1.S2.R13}\Origin{F}
+Let $F$ be a weighted family \textup{(\cref{res:P1.S2.R03})}, with index set $I$, characters $\chi_i$ modulo $N_i$ and weights $\alpha_i>0$. With the notation of \cref{res:P1.S2.R09} put
+\[
+U_F=\bigcap_{i\in I}\bigl(U_{\chi_i}\cap U_{\bar\chi_i}\bigr),\qquad\Phi_F(s)=\sum_{i\in I}\frac{\alpha_i}2\bigl(\Phi_{\chi_i}(s)+\Phi_{\bar\chi_i}(s)\bigr)\quad(s\in\C),
+\]
+where $U_F=\C$ and $\Phi_F=0$ if $I$ is empty. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $Z_F\subset\{s\in\C:0<\re s<1\}$, and $U_F\cap\{\re s>0\}=\{\re s>0\}\setminus Z_F$. The set $U_F$ is open and contains $\{\re s\ge1\}$, and $\Phi_F$ is holomorphic on $U_F$, in particular at $s=1$.
+\item The triple $(g_F,\Phi_F,Z_F)$ is pole data in the sense of \cref{res:P1.S2.R12}.
+\item For every $\rho\in Z_F$ the residue of $\Phi_F$ at $\rho$ is
+\[
+c_\rho=\frac{S_\rho}{\rho(1-\rho)},\qquad S_\rho=\sum_{i\in I}\frac{\alpha_i}2\Bigl(\operatorname{ord}_\rho L(\cdot,\chi_i)+\operatorname{ord}_\rho L(\cdot,\bar\chi_i)\Bigr),
+\]
+and $S_\rho$ is a positive real number: $S_\rho\ge\alpha_{i}/2$ for every $i\in I$ with $L(\rho,\chi_i)=0$ or $L(\bar\rho,\chi_i)=0$. If $\rho$ is real, then $0<\rho<1$ and $c_\rho>0$.
+\end{enumerate}
+\end{proposition}
+{\raggedright\Lean{Deduction.poleData, Deduction.poleData\_change, Deduction.poleData\_integrable, Deduction.Gchi\_conj, Deduction.Gchi\_growth}}
+\begin{proof}
+For every $i\in I$ the character $\bar\chi_i$ is a Dirichlet character modulo $N_i$ with $N_i=1$ or $\bar\chi_i\ne1$, so \cref{res:P1.S2.R09} applies to $\chi_i$ and to $\bar\chi_i$; if $N_i=1$ then $\bar\chi_i=\chi_i$. If $I$ is empty, then $g_F=0$, $\Phi_F=0$, $U_F=\C$ and $Z_F=\emptyset$, and all assertions hold trivially; so let $I$ be non-empty. Write $H=\{s\in\C:\re s>0\}$.
+
+(a) Let $\rho\in Z_F$. Then $\re\rho>0$, and there is $i\in I$ with ($N_i>1$ or $\rho\ne1$) such that $L(\rho,\chi_i)=0$ or $L(\bar\rho,\chi_i)=0$. Since $\re\bar\rho=\re\rho$ and $\bar\rho\ne1$ if $\rho\ne1$, \cref{res:P1.S2.R11} applied to $\rho$ or to $\bar\rho$ shows that $\re\rho\ge1$ is impossible. Hence $Z_F\subset\{0<\re s<1\}$.
+
+Let $s\in H$, so that $s\ne0$, and fix $i\in I$. We show that $s\in U_{\chi_i}\cap U_{\bar\chi_i}$ if and only if it is not the case that ($N_i>1$ or $s\ne1$) and ($L(s,\chi_i)=0$ or $L(\bar s,\chi_i)=0$). If $\chi_i\ne1$, then $N_i>1$, and by the definition of $U_\chi$ in \cref{res:P1.S2.R09}, $s\in U_{\chi_i}\cap U_{\bar\chi_i}$ if and only if $L(s,\chi_i)\ne0$ and $L(s,\bar\chi_i)\ne0$; by \cref{res:P1.S2.R10}~(c) the second condition is equivalent to $L(\bar s,\chi_i)\ne0$. If $N_i=1$, then $U_{\chi_i}\cap U_{\bar\chi_i}=U_{\chi_i}$, and $s\in U_{\chi_i}$ if and only if $s=1$, or $s\ne1$ and $\zeta(s)\ne0$; for $s\ne1$, $\zeta(s)\ne0$ is equivalent to $\zeta(\bar s)\ne0$ by \cref{res:P1.S2.R10}~(c). This proves the claim. Taking all $i\in I$ together and comparing with the definition of $Z_F$, $s\in U_F$ if and only if $s\notin Z_F$. This proves $U_F\cap H=H\setminus Z_F$; with the first part, $\{\re s\ge1\}\subset H\setminus Z_F\subset U_F$. Each $U_\chi$ is open and each $\Phi_\chi$ is holomorphic on it (\cref{res:P1.S2.R09}~(a)); hence the finite intersection $U_F$ is open and $\Phi_F$ is holomorphic on $U_F$, in particular at $s=1$.
+
+(b) We verify the seven conditions of \cref{res:P1.S2.R12}.
+
+\textup{(i)} By \cref{res:P1.S2.R05}~(b) each $\gch{\chi_i}$ is continuous on $(0,\infty)$. Hence $g_F(v)=\sum_i\alpha_i\re\gch{\chi_i}(e^{v})$ is a continuous function of $v\in\R$, and so Borel measurable.
+
+\textup{(ii)} Let $v\ge0$. Then $e^{v}\ge1$, and by \cref{res:P1.S2.R05}~(b)
+\[
+\abs{g_F(v)}\le\sum_{i\in I}\alpha_i\,\abs{\gch{\chi_i}(e^{v})}\le C\,e^{2v},\qquad C=\sum_{i\in I}\alpha_i\,C_{\chi_i}.
+\]
+
+\textup{(iii)} Let $\re s>2$. By \cref{res:P1.S2.R10}~(b), for every $v\in\R$,
+\[
+g_F(v)\,e^{-sv}=\sum_{i\in I}\frac{\alpha_i}2\Bigl(\gch{\chi_i}(e^{v})\,e^{-sv}+\gch{\bar\chi_i}(e^{v})\,e^{-sv}\Bigr).
+\]
+By \cref{res:P1.S2.R09}~(b), applied to $\chi_i$ and to $\bar\chi_i$, each of the finitely many terms on the right is absolutely integrable on $(0,\infty)$, with integrals $\Phi_{\chi_i}(s)$ and $\Phi_{\bar\chi_i}(s)$. Integrating term by term,
+\[
+\int_0^\infty g_F(v)\,e^{-sv}\,dv=\sum_{i\in I}\frac{\alpha_i}2\bigl(\Phi_{\chi_i}(s)+\Phi_{\bar\chi_i}(s)\bigr)=\Phi_F(s).
+\]
+
+\textup{(iv)} This is part of the definition of $Z_F$.
+
+\textup{(v)} By (a), $\Phi_F$ is holomorphic on $U_F\supset H\setminus Z_F$.
+
+\textup{(vi)} Let $z\in H$. By \cref{res:P1.S2.R09}~(d), applied to the finitely many characters $\chi_i$ and $\bar\chi_i$, there is $\eta>0$ such that for every $w$ with $0<\abs{w-z}<\eta$ and every $i\in I$ the functions $L(\cdot,\chi_i)$ and $L(\cdot,\bar\chi_i)$ are holomorphic at $w$ and do not vanish at $w$. For such $w$ and $i$, $L(w,\chi_i)\ne0$, and $L(\bar w,\chi_i)\ne0$ by \cref{res:P1.S2.R10}~(c). Hence no $w$ with $0<\abs{w-z}<\eta$ belongs to $Z_F$.
+
+\textup{(vii)} This follows from (c), which is proved next: the number $c_\rho$ given there is different from $0$, and is positive if $\rho$ is real.
+
+(c) Let $\rho\in Z_F$. By (a), $0<\re\rho<1$; in particular $\rho\notin\{0,1\}$, the functions $L(\cdot,\chi_i)$ and $L(\cdot,\bar\chi_i)$ are holomorphic at $\rho$, and their orders at $\rho$ are defined by \cref{res:P1.S2.R09}~(d). For every $i\in I$, \cref{res:P1.S2.R09}~(c) applied to $\chi_i$ and to $\bar\chi_i$ at $\rho$ gives radii and holomorphic functions $h_i$, $h_i'$. Let $\eta>0$ be smaller than all these finitely many radii. Then for $0<\abs{s-\rho}<\eta$ and all $i\in I$,
+\begin{align*}
+\Phi_{\chi_i}(s)&=\frac{\operatorname{ord}_\rho L(\cdot,\chi_i)}{\rho(1-\rho)}\cdot\frac1{s-\rho}+h_i(s),\\
+\Phi_{\bar\chi_i}(s)&=\frac{\operatorname{ord}_\rho L(\cdot,\bar\chi_i)}{\rho(1-\rho)}\cdot\frac1{s-\rho}+h_i'(s),
+\end{align*}
+with $h_i$, $h_i'$ holomorphic on the disc $\abs{s-\rho}<\eta$. Multiplying by $\alpha_i/2$ and summing over $i\in I$,
+\[
+\Phi_F(s)=\frac{S_\rho}{\rho(1-\rho)}\cdot\frac1{s-\rho}+h(s)\qquad(0<\abs{s-\rho}<\eta),\qquad h=\sum_{i\in I}\frac{\alpha_i}2\,(h_i+h_i'),
+\]
+and $h$ is holomorphic on the disc. So the expansion of \cref{res:P1.S2.R12}~(vii) holds with $c_\rho=S_\rho/(\rho(1-\rho))$.
+
+All terms of the sum $S_\rho$ are $\ge0$, because $\alpha_i>0$ and the orders are non-negative integers. Let $i\in I$ be such that $L(\rho,\chi_i)=0$ or $L(\bar\rho,\chi_i)=0$; such an index exists because $\rho\in Z_F$. In the first case $\operatorname{ord}_\rho L(\cdot,\chi_i)\ge1$. In the second case $L(\rho,\bar\chi_i)=0$ by \cref{res:P1.S2.R10}~(c), so $\operatorname{ord}_\rho L(\cdot,\bar\chi_i)\ge1$. In both cases the term of index $i$ is at least $\alpha_i/2$, whence $S_\rho\ge\alpha_i/2>0$. Since $\rho\ne0$ and $\rho\ne1$, it follows that $c_\rho\ne0$. If $\rho$ is real, then $0<\rho<1$ by (a), so $\rho(1-\rho)>0$ and $c_\rho=S_\rho/(\rho(1-\rho))$ is a positive real number.
+\end{proof}
+
+\begin{remark}\label{rem:P1S2-residue}
+The residue $c_\rho$ in \cref{res:P1.S2.R13} is the sum of the contributions of the single functions $L(\cdot,\chi_i)$ and $L(\cdot,\bar\chi_i)$, and each contribution is a non-negative multiple of the same number $1/(\rho(1-\rho))$; this is why a zero of one of these functions cannot be hidden by the others. The formal statement asserts only that pole data exist, with $\Phi_F$ as witness; the residue formula of (c) and the inequality $\re\rho<1$ for real $\rho$ are established in its proof, where the integers in the residue are known only to vanish exactly when the $L$-value does not. That they are orders of vanishing comes from \cref{res:P1.S2.R08}~(c); only ``at least $1$ at a zero'' is used.
+\end{remark}

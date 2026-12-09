@@ -1,0 +1,234 @@
+[
+ {
+  "label": "audit:FA6_01",
+  "results_audited": 46,
+  "exact": 31,
+  "deviations": 7,
+  "wrong": 8,
+  "not_checked": 0,
+  "statements_corrected": 15,
+  "needs_proof_repair": [
+   {
+    "file_key": "P6_S2",
+    "issue": "Added the homogeneity clause sgStar (c * L) (c * z) = c * sgStar L z (c != 0) and addition formula from GlobalTheory.OddTheta.sgStar_laws; the printed proof leaves homogeneity unproved and defers the addition formula to res:P6.S2.R06b.L4(ii) (Ledger remark res:P6.S2.R06b.L1.ledger added).",
+    "unit": "res:P6.S2.R06b.L1"
+   },
+   {
+    "file_key": "P6_S2",
+    "issue": "Added entireness of U^{T_{c,delta}}_{tau''} B^chi_{N,N',L,L'} in part (iii) from Formalism.L2.Ker.TransAlg / GlobalTheory.ThLoc.Alg.algTAll; entireness remains open alongside the algebraicity steps in res:P6.S2.R08.ledger (Ledger remark res:P6.S2.R08.iii.ledger added).",
+    "unit": "res:P6.S2.R08"
+   },
+   {
+    "file_key": "P6_S4_a",
+    "issue": "Corrected (Gap) in the statement to 1 <= l < m (CuspAlongSmoothLifts.Sizes); step (C2) of the proof cites out-of-scope res:P6.S4.R02.L7, whose printed (Gap) must likewise be read with 1 <= l < m (Ledger remark rem:P6.S4.R02.L5.ledger added).",
+    "unit": "res:P6.S4.R02.L5"
+   }
+  ],
+  "summary": "Fault kinds across 15 corrected statements (7 DEVIATION, 8 WRONG): (1) Lean totality and regularity omissions (missing tau not-in Lambda where th0 divides by zero; missing entireness before Taylor expansion at 0); (2) 0-based vs 1-based range errors (block 0 included in chi_L; 1<=l+1<m instead of 1<=l<m in (Gap)); (3) dropped clauses or hypotheses (sgStar_laws addition/homogeneity, admJ, SigOK, Cartan/majorant compatibility, HeckeLPartialContinuation, HoweUnram, over-scoped twist w); (4) undefined or mis-typed objects (U_{J_0}(E), U(A)_Z, (lambda_0,...,lambda_{r-1})); (5) letter collisions (c,f,F,r,t)."
+ },
+ {
+  "label": "audit:FA6_02",
+  "results_audited": 42,
+  "exact": 29,
+  "deviations": 7,
+  "wrong": 6,
+  "not_checked": 0,
+  "statements_corrected": 13,
+  "needs_proof_repair": [
+   {
+    "file_key": "P6_S6_a",
+    "issue": "Parts (i) and (ii) of the printed proof write \\mu_{N-1}, leaving the N = 0 case (\\U(0) = \\{1\\}, \\nabla_0(\\mu) = \\C with determinant shift 0) to be noted separately.",
+    "unit": "res:P6.S6.R05.L1"
+   },
+   {
+    "file_key": "P6_S6_b",
+    "issue": "The printed proof writes unextended \\langle\\xi,\\mathrm{col}(\\mathfrak i)\\rangle on G_\\A(V^{\\rm top}_0) instead of \\langle\\xi,\\mathrm{ext}^+\\mathrm{col}(\\mathfrak i)\\rangle, has the typo \\kappa_p=\\mathrm{pt}^{\\rm top}_n(g) for \\mathrm{pt}^{\\rm top}_p(g), and leaves the swapped pair argument \\omega_p(\\mathrm{pt}_{i+1}(g),\\mathrm{pt}_i(g)) along column m implicit.",
+    "unit": "res:P6.S6.R11"
+   }
+  ],
+  "summary": "Dropped hypotheses (NodeGap D in P6.S5.R04 and P6.S5.R05.L1; unitarity of \\chi in P6.S5.R03.L4; R \\subseteq \\mathcal P_{r,N} in P6.S5.R03.L5; N = 0 in P6.S6.R05.L1); ill-typed or undefined expressions (unswapped \\omega(\\mathrm{pt}_i,\\mathrm{pt}_{i+1}) on (-V_{i+1,m},V_{i,m}) in P6.S6.R09 and P6.S6.R11; unextended \\langle\\xi,\\mathrm{col}(\\mathfrak i)\\rangle on G_\\A(V^{\\rm top}_0) in P6.S6.R11; missing (\\mathfrak c,\\mathfrak w) in P6.S5.R04.L3; undefined \\varpi^{\\rm pol}\\otimes\\varpi in P6.S6.R10a); mislisted ThetaLocalInputs fields in P6.S6.R10b.Inputs; reused letters (s, y in P6.S5.R03.L5; t, q in P6.S5.R08); omitted quantifiers (P6.S5.R11.L3, P6.S6.R10b)."
+ },
+ {
+  "label": "audit:FA6_03",
+  "results_audited": 49,
+  "exact": 41,
+  "deviations": 4,
+  "wrong": 4,
+  "not_checked": 0,
+  "statements_corrected": 8,
+  "needs_proof_repair": [],
+  "summary": "Faults found across 8 corrected statements (4 WRONG, 4 DEVIATION): (1) vacuous support at a split idempotent instead of its underlying place, dropped hermitian-space structure, and 0- vs 1-based index collisions (R13); (2) single-place transposed polynomial rings Pol(a,b) instead of multi-place Pol_Phi(b,a) (R26.L1, R27, R32.L1); (3) letters reused with two meanings inside one statement (z in R26.L1, P in R32.L1) and off-by-one BiOp indexing (R32.L1); (4) preamble hypotheses bleeding into independent subclauses (R16, R21.L2, R28.L5) and inaccurate Lean proof/hypothesis attribution (R32.rem)."
+ },
+ {
+  "label": "audit:FA6_04",
+  "results_audited": 50,
+  "exact": 36,
+  "deviations": 4,
+  "wrong": 10,
+  "not_checked": 0,
+  "statements_corrected": 14,
+  "needs_proof_repair": [
+   {
+    "file_key": "P6_S6_e",
+    "issue": "Proof sketch (and Step (1) of the proof of res:P6.S6.R42) still writes 'identity Gram matrix' for X_m = X' perp L_z instead of the corrected first-matrix condition (i_1)_{l,l'} = delta_{l,l'}.",
+    "unit": "res:P6.S6.R42.L9"
+   },
+   {
+    "file_key": "P6_S6_e",
+    "issue": "Step (1) of the proof still has to cite the separate hypothesis that for j < m the definite kernel operator kappa*omega_j is a Weil datum with splitting characters unramified at P_T(v) (UnrK), alongside restriction of UnrOn to P_T(v).",
+    "unit": "res:P6.S6.R42.L12"
+   },
+   {
+    "file_key": "P6_S6_f",
+    "issue": "Proof still has to note that Off(s) is a subgroup of G_s(A) containing the open subgroup A_s, hence is open and Borel measurable.",
+    "unit": "res:P6.S6.R42a.L2"
+   },
+   {
+    "file_key": "P6_S6_g",
+    "issue": "Part (3) of the proof cites the level conditions for K_2 subseteq K_f instead of citing the definition of K_2 in res:P6.S6.R43a(C7) directly.",
+    "unit": "res:P6.S6.R43f.L1"
+   },
+   {
+    "file_key": "P6_S6_g",
+    "issue": "Without hypothesis (b) of res:P6.S6.R43e, Step 1 of the proof still has to verify int_{F_u} |Ph_T| dmu_A < infty directly from (W4), compactness of S^rat(u)\\S(u)(A), and compactness of x_u*cl(K_2), rather than via res:P6.S6.R43f.L4(e).",
+    "unit": "res:P6.S6.R43g"
+   },
+   {
+    "file_key": "P6_S6_g",
+    "issue": "Steps 2 and 4 of the proof still write v_0 in place of the chosen embedding sigma_{v_0}: L -> C of the base place v_0.",
+    "unit": "res:P6.S6.R44"
+   }
+  ],
+  "summary": "Found 10 WRONG and 4 DEVIATION statements among 50 audited results (36 EXACT). Faults included: misstated orthogonal-decomposition hypothesis/conclusion (identity Gram matrix instead of first-matrix Kronecker delta); omitted or over-strong hypotheses (missing stage tie for c, Hausdorff T2Space, classical inputs A.6.1-A.6.3, or unnecessary level/L1/decay hypotheses); omitted definite-kernel unramifiedness UnrK at T-places and measurability of Off(s); conflicting or omitted Hilbert inner-product linearity conventions; untyped natural-number indices risking division by zero; circular/unspecified scalars and bi-operators; and symbols (h, v_0, P_u) reused with two meanings inside one statement."
+ },
+ {
+  "label": "audit:FA6_05",
+  "results_audited": 39,
+  "exact": 22,
+  "deviations": 7,
+  "wrong": 10,
+  "not_checked": 0,
+  "statements_corrected": 17,
+  "needs_proof_repair": [
+   {
+    "file_key": "P6_S7_a",
+    "issue": "Steps 2 and 4 invoke out-of-scope res:P6.S7.R03.L1 (GlobalTheory.NormExact.exists_isExact) to feed into the corrected res:P6.S7.R02; R03.L1 still has to state the supplemented exactness clauses of R02 (standard character of sign -1, admissible archimedean family, finite parts, scale relation r_X conj(r_X) N(ccK) = 1, reading of F_P, and period formula).",
+    "unit": "res:P6.S7.R03"
+   },
+   {
+    "file_key": "P6_S7_b",
+    "issue": "Added part (a) stating the first two Lean roots given_opposite_gridPaths_and_determined_by_edges and gridPath_cut_at_square_swap_route (determination of grid paths by their edge lists, edge lists of given/opposite paths including m = 0, and cutting/swapping any grid path through the small route of (i,j)); the printed proof proves part (b) directly and only cites part (a).",
+    "unit": "res:P6.S7.R13.L1"
+   }
+  ],
+  "summary": "Faults found: (1) omitted Pair (oddE0, HeckeU, WeilO, vacuum normalisation) and IsExact (IsScale, Reads, IsInfFam, standard character, period) hypotheses, falsifying norm and bottom-kernel formulas (R02, R03, R05.L1, R05.L2, R05.L2.rem, R05); (2) restricting SumOK to its finiteness clauses Fin, omitting HasVec (R18.L11, R18, R19); (3) Lean 0⁻¹=0 totality in (z_t c_tot(t))⁻¹ without c_tot(t)≠0 (R13); (4) neighbouring or incomplete root statements (R13.L1, R18, R22.use); (5) dropped/misplaced quantifiers, ranges, or over-specialised hypotheses (R05.L2, R06, R13.L2, R14.L4, R18.L2, R21.L5)."
+ },
+ {
+  "label": "audit:FA6_06",
+  "results_audited": 49,
+  "exact": 38,
+  "deviations": 8,
+  "wrong": 3,
+  "not_checked": 0,
+  "statements_corrected": 11,
+  "needs_proof_repair": [
+   {
+    "file_key": "P6_S8_c",
+    "issue": "Proof covers only the first seven clauses of IsCuspidalOp and does not deduce the four added spectral clauses (finiteness of cuspidal multiplicities, trace-class property of irreducible summands, and absolute convergence of the cuspidal spectral trace sum) from the assumed trace-class property of R(phi)|_{L^2_cusp} alone (cf. cuspDiscreteDecomposition_of_traceClass and hasSum_cuspidalMultiplicity_trace).",
+    "unit": "res:P6.S8.R05.L2"
+   }
+  ],
+  "summary": "Found 3 WRONG and 8 DEVIATION statements across 49 audited results: (1) Lean totality conventions carried silently (x/0=0 in the Weyl denominator of Theta_rho on R^n; MvPolynomial.totalDegree 0=0 in shape spaces); (2) ill-defined or out-of-order expressions (torus embedding iota_phi evaluated outside T_P(k); bespoke notation SO(P;phi) used before its definition; P_N cited without N>=1); (3) four spectral clauses of IsCuspidalOp omitted; (4) extra test-data hypotheses added in R05.L1/L3, pseudo-coefficient reference shifted from R04 to R02, and Green's parametrisation restricted to fixed rank r; (5) reserved prime letter q reused in U(p,q)."
+ },
+ {
+  "label": "audit:FA6_07",
+  "results_audited": 52,
+  "exact": 44,
+  "deviations": 8,
+  "wrong": 0,
+  "not_checked": 0,
+  "statements_corrected": 8,
+  "needs_proof_repair": [],
+  "summary": "Eight deviations and zero wrong statements among 52 audited results, of two kinds: (a) Lean totality conventions carried into statements—\\log^+ used before definition at possibly zero norm in P6.S9.R02.rem (relying on Real.log 0 = 0) and x_1 > 1 omitted in P6.S9.R06a.L1(a) for \\log x and x^{\\vartheta_1}; (d) letter collisions—\\U(p,q) with host prime q (P6.S9.R06.L2), flag index i with imaginary unit i plus implicit complex domain of c_l (P6.S9.R06.L9), character frame f with degree f=2n (P6.S9.R07), and vector x with scale x (P6.S10.R09, R14, R14.L1)."
+ },
+ {
+  "label": "audit:FC7_01",
+  "results_audited": 44,
+  "exact": 31,
+  "deviations": 10,
+  "wrong": 3,
+  "not_checked": 0,
+  "statements_corrected": 13,
+  "needs_proof_repair": [
+   {
+    "file_key": "P7_S5_f",
+    "issue": "Proof of item (3) cites lattice attachment without noting that attachment to (c', delta') also supplies g is good (g.Ok) for attachment to (c, delta), with phi_0(c) in Delta and Lambda_g.",
+    "unit": "res:P7.S5.R20.L1"
+   },
+   {
+    "file_key": "P7_S7_d",
+    "issue": "Proof of (a) writes v(t_i) >= 1/2 = v(w) (assuming w^2 = p); for general 0 != p in w O, v(w) = 1/ord_w(p) > 0 replaces 1/2.",
+    "unit": "res:P7.S7.R21.L23"
+   },
+   {
+    "file_key": "P7_S7_e",
+    "issue": "Proof of (c) and (f) cites L1(a), which assumes h, n >= 1; the trivial h*n = 0 cases and s >= h in (d) remain to be stated inline.",
+    "unit": "res:P7.S7.R40.L20"
+   },
+   {
+    "file_key": "P7_S7_e",
+    "issue": "Steps 1 and 3 cite L1(a), which assumes h, n >= 1; the trivial n = 0 case (Delta_O(()) = nabla_O(()) = O) remains to be stated inline.",
+    "unit": "res:P7.S7.R40.L23"
+   }
+  ],
+  "summary": "Found four kinds of fault across 13 of 44 audited items: (1) Lean totality conventions carried into empty or zero edge cases (Nat.log at n<=1 in R40.L22, sSup of the empty set at n=1 in R40.L32); (2) undefined lattice attachment dropping g.Ok and phi_0 in R20.L1; (3) restricted domains, over-strong preamble hypotheses, or unbound parameters relative to the first Lean root (R09.L5, R09.L6, R21.L23, R21.L24, R40.L20, R40.L23); and (4) the letter v reused for variable indices and valuation inside R09.L7, L10, L11, L12."
+ },
+ {
+  "label": "audit:FC7_02",
+  "results_audited": 16,
+  "exact": 9,
+  "deviations": 6,
+  "wrong": 1,
+  "not_checked": 0,
+  "statements_corrected": 7,
+  "needs_proof_repair": [],
+  "summary": "Found six deviations and one wrong statement across the 16 results: (1) L12 restricted frame systems to 1 <= rho < k, leaving L13 undefined for k <= rho, while L13 also carried unused local-datum and prime/setting hypotheses absent in frames_of; (2) letter reuse and shadowing/unbound scoping inside statements (c in L20; M_s, lambda, g in L9); (3) variable-ring conflation between y_s and y in L10(i); (4) thresholds C_Lambda, C_F > 0 instead of >= 1 needed by L17 in L20 and L21; (5) inaccurate symbol cross-references to L17 in L19."
+ },
+ {
+  "label": "audit:FC13_01",
+  "results_audited": 30,
+  "exact": 16,
+  "deviations": 6,
+  "wrong": 8,
+  "not_checked": 0,
+  "statements_corrected": 14,
+  "needs_proof_repair": [
+   {
+    "file_key": "P13_S2_a",
+    "issue": "Printed proof invokes res:P6.S2.R04 (iv) (stated for 1 <= a <= b); the case a = 0 needs a direct check.",
+    "unit": "res:P13.S2.R10.L4"
+   },
+   {
+    "file_key": "P13_S2_a",
+    "issue": "Printed proof invokes res:P6.S2.R04 (v) and res:P6.S2.R08.L1 (stated for 1 <= a <= b); the cases a = 0, b = 0, and a > b remain to be covered.",
+    "unit": "res:P13.S2.R10.L5"
+   },
+   {
+    "file_key": "P13_S2_b",
+    "issue": "Deduction of the added bundle-level consequence (and bundle inputs (K4), (K5)) is given in res:P13.S2.R03.rem rather than inside the proof environment.",
+    "unit": "res:P13.S2.R03"
+   },
+   {
+    "file_key": "P13_S4_a",
+    "issue": "Printed proof treats 1 <= j < m; the added tautological j = m implication of Conclusion1OfComb4 needs one sentence by modus ponens.",
+    "unit": "res:P13.S4.R15"
+   },
+   {
+    "file_key": "P13_S4_c",
+    "issue": "Proof of (ii) writes X^+_j instead of general X and stops at the four-part inputs without citing res:P13.S4.R02.L6 (ii) for the added index-bound conjunct.",
+    "unit": "res:P13.S4.R02.L5"
+   }
+  ],
+  "summary": "Found six deviations and eight wrong statements across 30 units: (a) undeclared Lean totality conventions log 0 = 0 and mls(0) = 0 in P13_S4_b and P13_S4_c (R23.L1, R23.L2, R23.L8, R23.L11, R23, R02.L6, R02.L5, R02) leaving clauses ill-defined at zero counts or vanishing generators; (b) dropped integrality or codomain hypotheses (R23.L1), inverted quantifier order (R02.L5), and restricted parameter ranges (R10.L4, R10.L5, R15, R23.L2, R02.L5, R02); (c) omitted conjuncts or intermediate bounds and inner vs. bundle root (R12.L6, R03, R15.L19, R02.L5); and (d) letter reuse (a,b) colliding with scale b (R02)."
+ }
+]

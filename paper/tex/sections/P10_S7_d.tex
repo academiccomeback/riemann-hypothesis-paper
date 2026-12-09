@@ -1,0 +1,375 @@
+% Section P10.S7 (chunk 4 of 4): P10.S7.R13 to P10.S7.R16
+
+\subsection*{Continuity of crystalline Frobenius traces and odd-rank descent}
+
+\begin{lemma}[Integral Galois-lattice cover of a trace-approximated representation]\label{res:P10.S7.R13.L1}\Origin{F}
+Let $\ell$ be a prime, let $\Gamma$ be a compact topological group, let $a \ge 1$ be an integer, and let $L_0 / \Ql$ be a finite extension inside $\Qlbar$. Let $r : \Gamma \to \GL_a(\Qlbar)$ be a continuous semisimple representation, let $\mathcal{C}$ be a set of continuous representations $\rho : \Gamma \to \GL_a(\Qlbar)$, let $p : \mathcal{C} \to \Qlbar$ be any function, and let $\theta \in \Qlbar$. Suppose that for every $\varepsilon > 0$ there exist a finite subset $t \subseteq \mathcal{C}$ and coefficients $c_\rho \in \Qlbar$ ($\rho \in t$) such that
+\[
+\norm[\Big]{\operatorname{tr} r(g) - \sum_{\rho \in t} c_\rho \operatorname{tr} \rho(g)} \le \varepsilon \quad (\forall g \in \Gamma)
+\qquad\text{and}\qquad
+\norm[\Big]{\theta - \sum_{\rho \in t} c_\rho p(\rho)} \le \varepsilon.
+\]
+Then there exist:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item an integer $d \ge 1$, a continuous representation $\rho_0 : \Gamma \to \GL_d(\Zl)$, matrices $b_1,\dots,b_d \in M_a(\Qlbar)$, and weights $e = (e_1,\dots,e_d) \in \Zl^d$ reading $r$, in the sense that
+\[
+r(g) b_j = \sum_{i=1}^d \rho_0(g)_{ij} b_i \quad (\forall g \in \Gamma,\ 1 \le j \le d)
+\qquad\text{and}\qquad
+\sum_{i=1}^d e_i b_i = I_a;
+\]
+\item for every $m \ge 0$, an integer $d'_m \ge 0$, a continuous representation $\rho'_m : \Gamma \to \GL_{d'_m}(\Zl)$, a finite tuple $(\rho_{m,1},\dots,\rho_{m,k_m})$ ($k_m \ge 0$) of elements of $\mathcal{C}$ with finite extensions $L_{m,k}/\Ql$ inside $\Qlbar$ containing $L_0$ and all matrix entries of $\rho_{m,k}(\Gamma)$, a $\Ql$-linearly independent family $b'_{m,j} = (b'_{m,j,k})_{1 \le k \le k_m}$ ($1 \le j \le d'_m$) in $\prod_{k=1}^{k_m} M_a(L_{m,k})$ spanning $\prod_{k=1}^{k_m} M_a(L_{m,k})$ over $\Ql$, weights $e'_m = (e'_{m,1},\dots,e'_{m,d'_m}) \in \Zl^{d'_m}$ reading each $\rho_{m,k}$ via $(b'_{m,j,k})_{1 \le j \le d'_m}$ and $\rho'_m$, and coefficients $c_{m,1},\dots,c_{m,k_m} \in \Qlbar$;
+\item matrices $\Pi_m \in M_{d \times d'_m}(\Zl)$ and $f_m \in M_{d'_m \times d'_{m+1}}(\Zl)$ ($m \ge 0$) such that $\Pi_m \rho'_m(g) \equiv \rho_0(g) \Pi_m \pmod{\ell^m}$ for all $g \in \Gamma$, $\Pi_m$ admits a right inverse modulo $\ell^m$ over $\Zl$, $f_m \rho'_{m+1}(g) = \rho'_m(g) f_m$ for all $g \in \Gamma$, $\Pi_m f_m \equiv \Pi_{m+1} \pmod{\ell^m}$, $\Pi_m e'_m \equiv e \pmod{\ell^m}$, and for all $m \ge 0$ and $1 \le j \le d'_m$,
+\begin{gather*}
+\norm[\Big]{\theta - \sum_{k=1}^{k_m} c_{m,k} p(\rho_{m,k})} \le \ell^{-m}, \\
+\norm[\Big]{\operatorname{tr}\!\Bigl(\sum_{i=1}^d (\Pi_m)_{ij} b_i\Bigr) - \sum_{k=1}^{k_m} c_{m,k} \operatorname{tr}(b'_{m,j,k})} \le \ell^{-m}.
+\end{gather*}
+\end{enumerate}
+\end{lemma}
+\Lean{UpperTheory.Gal.ClosedPhiFromClosedTrace.coverJ\_holds}
+\begin{proof}
+Because $\Gamma$ is compact and $r$ is semisimple and continuous, Step~1 of the proof of \cref{res:P10.S7.R11.L1} yields a $\Ql$-linearly independent $\Zl$-basis $b_1,\dots,b_d$ of the $\Zl$-span of $r(\Gamma)$ in $M_a(\Qlbar)$, together with a continuous representation $\rho_0 : \Gamma \to \GL_d(\Zl)$ and weights $e \in \Zl^d$ reading $r$ (since $a \ge 1$ gives $I_a \ne 0$, the identity $\sum_{i=1}^d e_i b_i = I_a$ forces $d \ge 1$), as well as an integer $c \ge 0$ such that any $\Zl$-linear combination $M$ of $r(\Gamma)$ satisfying $\norm{\operatorname{tr}(M r(g))} \le \ell^{-(n+c)}$ for all $g \in \Gamma$ is divisible by $\ell^n$ in the $\Zl$-span of $r(\Gamma)$. Choose $K \ge 0$ such that $\norm{\operatorname{tr}(\sum_{i=1}^d w_i b_i)} \le \ell^K$ for all $w \in \Zl^d$; then $\norm{\operatorname{tr}(\ell^{n+K} \sum_i w_i b_i)} \le \ell^{-n}$.
+
+For each continuous $\rho' : \Gamma \to \GL_a(\Qlbar)$, compactness of $\Gamma$ implies that the entries of $\rho'(\Gamma)$ generate a finite extension of $\Ql$, which we enlarge by compositum with $L_0$ to a finite extension $L(\rho')/\Ql$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}finiteExtension\_\allowbreak{}entries\_\allowbreak{}of\_\allowbreak{}compact\_\allowbreak{}rep}). Because $\operatorname{span}_{\Zl}(\rho'(\Gamma))$ is a finitely generated $\Zl$-module inside $M_a(L(\rho'))$, there exists a finite subset $T_0 \subseteq \Gamma$ (containing $1$) whose image spans it over $\Zl$; multiplying a $\Ql$-basis of $M_a(L(\rho'))$ (adjoining $I_a$) on the left by $\rho'(T_0)$ produces a finite $\Ql$-spanning set $S(\rho') \subset M_a(L(\rho'))$ whose $\Zl$-span is $\rho'(\Gamma)$-stable and contains $I_a$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}stable\_\allowbreak{}spanning\_\allowbreak{}finset\_\allowbreak{}matrices}).
+
+For each $n \ge 0$, apply the joint-approximation hypothesis with precision $\ell^{-(n+K+c)}$ to obtain a finite subset $t_n \subseteq \mathcal{C}$ and coefficients $c^{(n)}_\rho \in \Qlbar$ ($\rho \in t_n$). Put $U_n = \bigcup_{\nu=0}^n t_\nu$, enumerate $U_n = \{\rho_{n,1},\dots,\rho_{n,k_n}\}$ ($k_n \ge 0$), and extend $c^{(n)}$ by $0$ outside $t_n$ to $c_{n,k}$. By Step~3 of the proof of \cref{res:P10.S7.R11.L1} at modulus $\ell^{n+K}$, for sufficiently large threshold $M_0(n)$ and any $M \ge M_0(n)$ there exist $d'_n \ge 0$ ($d'_n = 0$ if $U_n = \emptyset$), a continuous $\rho'_n : \Gamma \to \GL_{d'_n}(\Zl)$, a $\Ql$-basis $b'_{n,j}$ ($1 \le j \le d'_n$) in the $\Gamma$-stable lattice at level $M$, weights $e'_n \in \Zl^{d'_n}$, and a matrix $\Pi_n \in M_{d \times d'_n}(\Zl)$ realising the congruence modulo $\ell^n$, right invertibility modulo $\ell^n$, $\Pi_n e'_n \equiv e \pmod{\ell^n}$, and the trace approximation
+\[
+\norm[\Big]{\operatorname{tr}\!\Bigl(\sum_{i=1}^d (\Pi_n)_{ij} b_i\Bigr) - \sum_{k=1}^{k_n} c_{n,k} \operatorname{tr}(b'_{n,j,k})} \le \ell^{-n}.
+\]
+Setting $M(n) = \sum_{\nu=0}^n M_0(\nu)$ makes $M(n)$ non-decreasing with $M(n) \ge M_0(n)$, and comparing the layer $n$ and layer $n+1$ covers as in Step~4 of the proof of \cref{res:P10.S7.R11.L1} along the natural inclusion $U_n \hookrightarrow U_{n+1}$ yields the equivariant transition matrix $f_n \in M_{d'_n \times d'_{n+1}}(\Zl)$ with $\Pi_n f_n \equiv \Pi_{n+1} \pmod{\ell^n}$. Finally, the scalar bound $\norm{\theta - \sum_{k=1}^{k_n} c_{n,k} p(\rho_{n,k})} \le \ell^{-(n+K+c)} \le \ell^{-n}$ completes the proof.
+\end{proof}
+
+\begin{lemma}[Matrix Frobenius-intertwining lift and Breuil--Kisin sections]\label{res:P10.S7.R13.L2}\Origin{F}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let $\ell \in \N$, let $R$ be an $\ell$-torsion-free, $\ell$-adically complete commutative ring, let $\varphi : R \to R$ be a ring endomorphism, and let $u \in R$ satisfy $\varphi(u) = u^q$ for an integer $q > 0$. Let $d, N \ge 0$, and let $\alpha, \alpha', \beta, \beta', \Gamma \in M_d(R)$ satisfy
+\[
+\alpha \alpha' = \ell^{2N} I_d, \qquad \beta \beta' = \ell^{2N} I_d, \qquad \ell(\alpha - \beta) = u^q \Gamma.
+\]
+Suppose $n_0 \in \N$ is such that $\ell^{(2N+1)(n+1)+1} \mid u^{q^{n+1}-1}$ in $R$ for all $n \ge n_0$. Then there exist $Q, Q' \in M_d(R)$ such that
+\begin{gather*}
+Q Q' = \ell^{2(n_0 + 2N n_0)} I_d, \qquad Q \beta = \alpha \varphi(Q), \\
+Q \equiv Q' \equiv \ell^{n_0 + 2N n_0} I_d \pmod{u M_d(R)}.
+\end{gather*}
+\item Consequently, for any prime $\ell$, any finite extension $K / \Ql$ inside $\Qlbar$, any Breuil--Kisin datum $(E_{\mathfrak{p}}, \mathfrak{S}, \mathrm{ev})$ over $K$ with $\mathfrak{S} = W(k_K)[\![ X ]\!]$, and any integer $N \ge 0$, there exists $k \ge 0$ such that for every $d \ge 0$ and all $A, A' \in M_d(\mathfrak{S})$ with $A A' = E_{\mathfrak{p}}^{2N} I_d$, there exist matrices $Q, Q' \in M_d(A_{\mathrm{cris}})$ satisfying
+\begin{gather*}
+Q Q' = \ell^{2k} I_d, \qquad Q \equiv Q' \equiv \ell^k I_d \pmod{u_c M_d(A_{\mathrm{cris}})}, \\
+f_A(E_{\mathfrak{p}})^N Q f_0(A) = f_0(E_{\mathfrak{p}})^N f_A(A) \varphi(Q),
+\end{gather*}
+where $u_c = \iota_A(\mathrm{ev}(X)) = \iota_A([\varpi_{\mathrm{flat}}]) \in A_{\mathrm{cris}}$ is the image of $X$, $f_A : \mathfrak{S} \to A_{\mathrm{cris}}$ is $\iota_A \circ \mathrm{ev} \circ \varphi_{\mathfrak{S}}$, and $f_0(s) = f_A(c_0(s))$ evaluates at the constant term $c_0(s) \in W(k_K)$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{UpperTheory.Gal.\allowbreak{}ClosedPhiFromClosedTrace.\allowbreak{}coreU\_holds, UpperTheory.Gal.\allowbreak{}ClosedPhiFromClosedTrace.\allowbreak{}secU\_holds}\par}
+\begin{proof}
+For \textup{(i)}, note first that since $\ell$ is a non-zerodivisor in $R$ and $\beta \beta' = \ell^{2N} I_d$, taking determinants gives $\det(\beta)\det(\beta') = \ell^{2Nd}$, so $\det(\beta)$ is also a non-zerodivisor; multiplying $\det(\beta)(\beta'\beta) = \beta^{\mathrm{adj}}\beta\beta'\beta = \det(\beta)\ell^{2N} I_d$ and cancelling $\det(\beta)$ gives $\beta'\beta = \ell^{2N} I_d$ (and similarly $\alpha'\alpha = \ell^{2N} I_d$).
+
+Define $P_n, P'_n \in M_d(R)$ recursively by $P_0 = P'_0 = I_d$ and
+\[
+P_{n+1} = \alpha \varphi(P_n) \beta', \qquad P'_{n+1} = \beta \varphi(P'_n) \alpha'.
+\]
+We claim by induction on $n \ge 0$ that there exist $M_n \in M_d(R)$ with $\ell(P_{n+1} - \ell^{2N} P_n) = u^{q^{n+1}} M_n$. For $n = 0$,
+\[
+\ell(P_1 - \ell^{2N} I_d) = \ell(\alpha \beta' - \beta \beta') = \ell(\alpha - \beta)\beta' = u^q (\Gamma \beta').
+\]
+For the inductive step, using $\varphi(\ell) = \ell$ and $\varphi(u) = u^q$,
+\begin{align*}
+\ell(P_{n+2} - \ell^{2N} P_{n+1})
+&= \alpha \varphi\bigl(\ell(P_{n+1} - \ell^{2N} P_n)\bigr) \beta' \\
+&= \alpha \varphi(u^{q^{n+1}} M_n) \beta' = u^{q^{n+2}} \bigl(\alpha \varphi(M_n) \beta'\bigr).
+\end{align*}
+From this and $u^{q^{n+1}} = u \cdot u^{q^{n+1}-1}$ ($q > 0$), a second induction on $n$ shows that $\ell^n (P_n - \ell^{2Nn} I_d) \in u M_d(R)$ for all $n \ge 0$: the base case $n = 0$ is $0$, and at $n + 1$,
+\begin{multline*}
+\ell^{n+1}(P_{n+1} - \ell^{2N(n+1)} I_d) \\
+= \ell^n \cdot \ell(P_{n+1} - \ell^{2N} P_n) + \ell^{2N+1} \cdot \ell^n(P_n - \ell^{2Nn} I_d) \in u M_d(R).
+\end{multline*}
+Furthermore, for $n \ge n_0$, writing $u^{q^{n+1}-1} = \ell^{(2N+1)(n+1)+1} w_n$ and cancelling $\ell$ (a non-zerodivisor) from $\ell(P_{n+1} - \ell^{2N} P_n) = u \cdot \ell^{(2N+1)(n+1)+1} w_n M_n$ gives
+\[
+P_{n+1} - \ell^{2N} P_n = \ell^{(2N+1)(n+1)} u C_n \qquad (n \ge n_0)
+\]
+for $C_n = w_n M_n \in M_d(R)$.
+
+Now set $T = \sum_{j=0}^\infty \ell^{j + n_0 + 2N n_0 + 1} C_{n_0 + j} \in M_d(R)$, which converges in the $\ell$-adic completion $R$, and define $S = P_{n_0} + u T$ and its partial approximations $S_m = P_{n_0} + u \sum_{j=0}^{m-1} \ell^{j + n_0 + 2N n_0 + 1} C_{n_0 + j}$. By induction on $m$, using $P_{n_0 + m + 1} - \ell^{2N} P_{n_0 + m} = \ell^{(2N+1)(n_0+m+1)} u C_{n_0+m}$, one has $P_{n_0+m} = \ell^{2Nm} S_m$ for all $m \ge 0$, while $S - S_m \in \ell^m u M_d(R)$ and $\ell^{n_0}(S - \ell^{2Nn_0} I_d) \in u M_d(R)$. Repeating the same construction with $(\beta, \beta', \alpha, \alpha', -\Gamma)$ in place of $(\alpha, \alpha', \beta, \beta', \Gamma)$ produces $S'$ and $S'_m$ with $P'_{n_0+m} = \ell^{2Nm} S'_m$, $S' - S'_m \in \ell^m u M_d(R)$, and $\ell^{n_0}(S' - \ell^{2Nn_0} I_d) \in u M_d(R)$.
+
+By induction on $n$, using $\beta'\beta = \ell^{2N} I_d$ and $\alpha\alpha' = \ell^{2N} I_d$, we have $P_n P'_n = \ell^{4Nn} I_d$ for all $n \ge 0$. Cancelling $\ell^{4Nm}$ from $\ell^{4Nm} (S_m S'_m) = P_{n_0+m} P'_{n_0+m} = \ell^{4N(n_0+m)} I_d$ yields $S_m S'_m = \ell^{4Nn_0} I_d$ for every $m$, and passing to the $\ell$-adic limit gives $S S' = \ell^{4Nn_0} I_d$. Similarly, cancelling $\ell^{2N(m+1)}$ from
+\[
+\ell^{2N(m+1)} (S_{m+1} \beta) = P_{n_0+m+1} \beta = \alpha \varphi(P_{n_0+m}) \beta'\beta = \ell^{2N(m+1)} \alpha \varphi(S_m)
+\]
+gives $S_{m+1} \beta = \alpha \varphi(S_m)$ for every $m$, so in the $\ell$-adic limit $S \beta = \alpha \varphi(S)$. Setting $Q = \ell^{n_0} S$ and $Q' = \ell^{n_0} S'$ gives $Q Q' = \ell^{2(n_0 + 2N n_0)} I_d$, $Q - \ell^{n_0+2Nn_0} I_d = \ell^{n_0}(S - \ell^{2Nn_0} I_d) \in u M_d(R)$ (and likewise for $Q'$), and $Q \beta = \alpha \varphi(Q)$.
+
+For \textup{(ii)}, $A_{\mathrm{cris}}$ is $\ell$-torsion-free and $\ell$-adically complete, $\varphi(u_c) = u_c^\ell$, and there is a unit $v \in A_{\mathrm{cris}}^\times$ such that $f_A(E_{\mathfrak{p}}) = \ell v$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}AcrisFrobE.\allowbreak{}main}), while the Eisenstein constant-term relation $E_{\mathfrak{p}}(0) = \ell u_0$ ($u_0 \in W(k_K)^\times$) gives $f_0(E_{\mathfrak{p}}) = \ell w_0$ for a unit $w_0 \in A_{\mathrm{cris}}^\times$. Moreover, an $\ell$-adic divisibility estimate in $A_{\mathrm{cris}}$ supplies $n_0 \in \N$ (depending only on the Breuil--Kisin datum and $N$) such that $\ell^{(2N+1)m+1} \mid u_c^{\ell^m - 1}$ for all $m \ge n_0$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}AcrisPow.\allowbreak{}main}), hence $\ell^{(2N+1)(n+1)+1} \mid u_c^{\ell^{n+1}-1}$ for all $n \ge n_0$ (applying the estimate at $m = n+1$). Setting $a = v^{-1}$, $b = w_0^{-1}$, $\alpha = a^N f_A(A)$, $\alpha' = a^N f_A(A')$, $\beta = b^N f_0(A)$, and $\beta' = b^N f_0(A')$, we have $\alpha \alpha' = \beta \beta' = \ell^{2N} I_d$. Since every $s \in \mathfrak{S}$ satisfies $s - c_0(s) \in X \mathfrak{S}$, we have $f_A(s) - f_0(s) \in u_c^\ell A_{\mathrm{cris}}$; combined with $v^N - w_0^N \in (v - w_0) A_{\mathrm{cris}}$ and $\ell(v - w_0) \in u_c^\ell A_{\mathrm{cris}}$, this gives $\ell(\alpha - \beta) = u_c^\ell \Gamma$ for an explicit $\Gamma \in M_d(A_{\mathrm{cris}})$. Applying \textup{(i)} with $q = \ell$ and $k = n_0 + 2N n_0$ yields $Q, Q'$ satisfying $Q Q' = \ell^{2k} I_d$, the congruences modulo $u_c$, and $b^N Q f_0(A) = a^N f_A(A) \varphi(Q)$; multiplying by $f_A(E_{\mathfrak{p}})^N w_0^N = (\ell v)^N w_0^N$ and using $a v = b w_0 = 1$ gives $f_A(E_{\mathfrak{p}})^N Q f_0(A) = f_0(E_{\mathfrak{p}})^N f_A(A) \varphi(Q)$.
+\end{proof}
+
+\begin{lemma}[Compatible Frobenius operators on period invariants of a Breuil--Kisin tower]\label{res:P10.S7.R13.L3}\Origin{F}
+Let $\ell$ be a prime, let $K / \Ql$ be a finite extension inside $\Qlbar$, let $(E_{\mathfrak{p}}, \mathfrak{S}, \mathrm{ev})$ be a Breuil--Kisin datum over $K$ with Frobenius period element $\tau \in A_{\mathrm{inf}}$ (satisfying $\varphi(\tau) = \mathrm{ev}(E_{\mathfrak{p}}) \tau$ and $\varphi(\tau) = \eta([\varepsilon] - 1)$ for a unit $\eta \in A_{\mathrm{inf}}^\times$, where $\mathrm{ev}(E_{\mathfrak{p}})$ generates $\ker \theta$), and let $(P, \mathrm{AI}, T)$ be an admissible period datum. Let $n_1, n_2 \in \N$ be such that $\varphi_{\mathrm{ur}}^{n_1}$ and $\varphi_{\mathrm{ur}}^{n_2}$ fix $K \cap \Q_\ell^{\mathrm{ur}}$ pointwise, where $\varphi_{\mathrm{ur}}$ is the arithmetic Frobenius automorphism of the maximal unramified extension $\Q_\ell^{\mathrm{ur}} \subseteq \Qlbar$ \textup(so $\varphi_{\mathrm{ur}}$ acts on $\Q_\ell^{\mathrm{ur}}$ only, not on $K$\textup). Let $\rho : G_K \to \GL_d(\Zl)$ ($d \ge 0$) be a continuous representation with tower $(\rho'_m, \Pi_m)_{m \ge 0}$ ($\rho'_m : G_K \to \GL_{d'_m}(\Zl)$, $d'_m \ge 0$) and crystalline Breuil--Kisin frames $F_0 = (T_0, A_0, A'_0, \varepsilon_0)$ for $\rho$ and $F_m = (T_m, A_m, A'_m, \varepsilon_m)$ for $\rho'_m$ ($m \ge 0$) of pole bound $N \ge 0$, linked by $\Pi_m$ in the sense that for every $n' \ge 0$ there exist $m \ge n'$, $R_m \in M_{d \times d'_m}(\mathfrak{S})$, and $G_m \in M_{d'_m \times d}(\mathfrak{S})$ with
+\[
+\Pi_m T_m \equiv T_0 \mathrm{ev}_W(R_m) \pmod{\ell^{n'}}, \qquad R_m G_m \equiv \ell^r I_d \pmod{\ell^{n'}}
+\]
+for a fixed $r \ge 0$. Then there exist an element $s \in A_{\mathrm{cris}}$ whose image in $B_{\mathrm{cris}}$ is a unit, matrices $V \in M_d(A_{\mathrm{cris}})$ and $V'_m \in M_{d'_m}(A_{\mathrm{cris}})$ ($m \ge 0$), and period matrices $U \in \GL_d(B_{\mathrm{cris}})$ and $U'_m \in \GL_{d'_m}(B_{\mathrm{cris}})$ ($m \ge 0$) such that (identifying $s, V, V'_m$ with their images in $B_{\mathrm{cris}}$):
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $U$ and $U'_m$ are Galois-invariant periods for $\rho$ and $\rho'_m$, i.e., $\rho(g) g(U) = U$ and $\rho'_m(g) g(U'_m) = U'_m$ for all $g \in G_K$ and $m \ge 0$;
+\item $V \varphi^{n_2}(U) = s \varphi^{n_1}(U)$ in $M_d(B_{\mathrm{cris}})$ and $V'_m \varphi^{n_2}(U'_m) = s \varphi^{n_1}(U'_m)$ in $M_{d'_m}(B_{\mathrm{cris}})$ for all $m \ge 0$;
+\item for every $M \ge 0$, there exists $m \ge M$ such that $\ell^M \mid (V \Pi_m - \Pi_m V'_m)$ entrywise in $A_{\mathrm{cris}}$.
+\end{enumerate}
+\end{lemma}
+\Lean{UpperTheory.Gal.ClosedPhiFromClosedTrace.opEx\_holds}
+\begin{proof}
+Note first that each Breuil--Kisin pre-frame $(T, A, A', \varepsilon)$ of pole bound $N$ has lifts $Y, Y' \in M(A_{\mathrm{inf}})$ satisfying $\overline{Y} = \overline{\tau}^N T$ over $W(\C_\ell^\flat)$ and $Y Y' = \tau^{2N} I$ (by Frobenius-integrality lifting from $W(\C_\ell^\flat)$ to $A_{\mathrm{inf}}$, formalized as \LeanRef{GlobalTheory.T.\allowbreak{}breuilKisinPreframe\_\allowbreak{}bounded\_\allowbreak{}poles}). Set $\tau_1 = f_I(\tau) := \iota_A(\varphi(\tau)) \in A_{\mathrm{cris}}$; since $\varphi(\tau) = \eta([\varepsilon] - 1)$, its image in $B_{\mathrm{cris}}$ is a unit. By \cref{res:P10.S7.R13.L2}\textup{(ii)}, choose $k \ge 0$ producing matrices $(Q_0, Q'_0)$ for $F_0$ and $(Q_m, Q'_m)$ for each $F_m$.
+
+\emph{Step 1: Galois invariance of $Q$ and construction of $U, U'_m$.}
+For any crystalline frame $F = (T, A, A', \varepsilon)$ with section $(Q, Q')$ and any $g \in G_K$, lifting the Frobenius and Galois frame equations from $W(\C_\ell^\flat)$ to $A_{\mathrm{inf}}$ gives the $A_{\mathrm{inf}}$ Frobenius-Galois identities for $Y$ and $\varepsilon(g)$ (formalized as \LeanRef{GlobalTheory.T.\allowbreak{}frame\_\allowbreak{}ainf\_\allowbreak{}matrix\_\allowbreak{}frobenius\_\allowbreak{}galois\_\allowbreak{}eqs}). Because $\varepsilon(g) \equiv I \pmod{\mathrm{ev}(X)}$ by crystallinity and $f_I(\mathrm{ev}(X)) = u_c^\ell$ is divisible by $u_c$, we have $f_I(\varepsilon(g)) \equiv I \pmod{u_c}$; likewise $Q \equiv Q' \equiv \ell^k I \pmod{u_c}$ and $u_c \mid g(u_c)$ in $A_{\mathrm{cris}}$ (since $g$ multiplies $[\varpi_{\mathrm{flat}}]$ by a Teichm\"uller root of unity in $A_{\mathrm{inf}}$) give $g(Q) \equiv \ell^k I \pmod{u_c}$, and therefore $D := Q' f_I(\varepsilon(g)) g(Q) - \ell^{2k} I \equiv 0 \pmod{u_c}$. Algebraic manipulation of the twisted cocycle identity shows that
+\[
+f_0(E_{\mathfrak{p}})^{2N} D = f_0(A) \varphi(D) f_0(A')
+\]
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}frobenius\_\allowbreak{}equation\_\allowbreak{}of\_\allowbreak{}twisted\_\allowbreak{}cocycle\_\allowbreak{}defect}), and using $f_0(E_{\mathfrak{p}}) = \ell w_0$ ($w_0 \in A_{\mathrm{cris}}^\times$) turns this into $\ell^{2N} D = f_0(A) \varphi(D) F'$ with $F' := w_0^{-2N} f_0(A')$. Because $u_c \mid D$ entrywise and $\varphi(u_c) = u_c^\ell$, iterating $\ell^{2N} D = f_0(A) \varphi(D) F'$ produces matrices $N_n \in M_d(A_{\mathrm{cris}})$ with $\ell^{2Nn} D = u_c^{\ell^n} N_n$ for every $n \ge 0$; for any $M \ge 0$, choosing $n_0$ with $\ell^{2N n_0 + M} \mid u_c^{\ell^{n_0}-1}$ (by \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}primePow\_\allowbreak{}dvd\_\allowbreak{}tilt\allowbreak{}Uniform\allowbreak{}izer\_\allowbreak{}pow\_\allowbreak{}acris\_\allowbreak{}eventually}) yields $\ell^{2N n_0 + M} \mid \ell^{2N n_0} D$, cancelling $\ell^{2N n_0}$ (since $A_{\mathrm{cris}}$ is $\ell$-torsion-free) gives $\ell^M \mid D$ for every $M$, and $\ell$-adic Hausdorffness forces $D = 0$ (formalized as \LeanRef{GlobalTheory.T.\allowbreak{}acris\_\allowbreak{}frobenius\_\allowbreak{}matrix\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}dvd}). Left-multiplying $Q' f_I(\varepsilon(g)) g(Q) = \ell^{2k} I$ by $Q$ and cancelling $\ell^{2k}$ yields $f_I(\varepsilon(g)) g(Q) = Q$. Over $B_{\mathrm{cris}}$, set $U := \tau_1^{-N} f_I(Y) Q \in M(B_{\mathrm{cris}})$ (using the unit $\tau_1$ in $B_{\mathrm{cris}}$). Since $Y Y' = \tau^{2N} I$ and $Q Q' = \ell^{2k} I$, $U$ is invertible over $B_{\mathrm{cris}}$; combining the Galois equivariance of $Y$ with $f_I(\varepsilon(g)) g(Q) = Q$ gives $\rho(g) g(U) = U$, and by definition $\tau_1^N U = f_I(Y) Q$ in $B_{\mathrm{cris}}$. Applying this to $F_0$ and each $F_m$ gives $U$ and $U'_m$ satisfying \textup{(i)}.
+
+\emph{Step 2: Construction of $(s, V, V'_m)$.}
+Put $y = f_I(Y_0)$ and $y' = f_I(Y'_0)$ (so $y y' = f_I(Y_0 Y'_0) = \tau_1^{2N} I_d$) and define
+\begin{align*}
+s &:= \varphi^{n_2}(\tau_1)^{3N} \ell^{4k} \varphi^{n_1}(\tau_1)^N \in A_{\mathrm{cris}}, \\
+V &:= \varphi^{n_2}(\tau_1^{2N} \ell^{2k}) \cdot \varphi^{n_1}(y Q_0) \, \varphi^{n_2}(Q'_0 y') \in M_d(A_{\mathrm{cris}}),
+\end{align*}
+and analogously $V'_m \in M_{d'_m}(A_{\mathrm{cris}})$ from $(Y_m, Y'_m, Q_m, Q'_m)$ with the \emph{same} scalar $s$. Since $\tau_1$ and $\ell$ are units in $B_{\mathrm{cris}}$ and $\varphi$ is an automorphism of $B_{\mathrm{cris}}$, $s$ is a unit in $B_{\mathrm{cris}}$. Writing $Z_0 = y Q_0$ and $Z_0^\ast = Q'_0 y'$, we have $Z_0 Z_0^\ast = Z_0^\ast Z_0 = (\tau_1^{2N}\ell^{2k}) I_d$ (the reverse order follows from invertibility over $B_{\mathrm{cris}}$ and injectivity of $A_{\mathrm{cris}} \to B_{\mathrm{cris}}$) and $\tau_1^N U = Z_0$ in $B_{\mathrm{cris}}$. Multiplying $V \varphi^{n_2}(U)$ by $\varphi^{n_2}(\tau_1)^N$ in $B_{\mathrm{cris}}$ gives
+\begin{align*}
+\varphi^{n_2}(\tau_1)^N V \varphi^{n_2}(U)
+&= \varphi^{n_2}(\tau_1^{2N}\ell^{2k}) \, \varphi^{n_1}(Z_0) \, \varphi^{n_2}(Z_0^\ast Z_0) \\
+&= \varphi^{n_2}(\tau_1^{2N}\ell^{2k})^2 \, \varphi^{n_1}(\tau_1)^N \varphi^{n_1}(U)
+= \varphi^{n_2}(\tau_1)^N s \varphi^{n_1}(U);
+\end{align*}
+cancelling the unit $\varphi^{n_2}(\tau_1)^N$ yields $V \varphi^{n_2}(U) = s \varphi^{n_1}(U)$, and identically $V'_m \varphi^{n_2}(U'_m) = s \varphi^{n_1}(U'_m)$, proving \textup{(ii)}.
+
+\emph{Step 3: Propagation of congruences along $\Pi_m$.}
+For any $M \ge 0$, we first show that if $\ell^n \mid (\Pi_m T_m - T_0 \mathrm{ev}_W(R))$ over $W(\C_\ell^\flat)$ for sufficiently large $n = n(M)$, then $\ell^M \mid (\Pi_m f_I(Y_m) Q_m - f_I(Y_0) Q_0 f_0(R))$ in $A_{\mathrm{cris}}$. Indeed:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Lifting $\ell^n \mid (\Pi_m T_m - T_0 \mathrm{ev}_W(R))$ via $\overline{Y} = \overline{\tau}^N T$ yields $\ell^n \mid (\Pi_m Y_m - Y_0 \mathrm{ev}(R))$ over $A_{\mathrm{inf}}$ and (using unit invertibility of $T_0$ and the frame Frobenius equations) $\ell^n \mid (R A_m - A_0 \varphi_{\mathfrak{S}}(R))$ over $\mathfrak{S}$.
+\item Applying the intertwining equations of $Q_0, Q_m$ and $R$ modulo $\ell^n$, direct matrix bookkeeping constructs $F, F' \in M(A_{\mathrm{cris}})$ such that $\ell^n$ divides $\ell^{3N}(f_A(R) Q_m - Q_0 f_0(R)) - F \varphi(f_A(R) Q_m - Q_0 f_0(R)) F'$ (formalized as \LeanRef{UpperTheory.\allowbreak{}Gal.\allowbreak{}ClosedPhi\allowbreak{}From\allowbreak{}ClosedTrace.\allowbreak{}linkRec\_\allowbreak{}holds}).
+\item Since $f_A(R) - f_0(R) \equiv 0 \pmod{u_c}$ and $Q_0 \equiv Q_m \equiv \ell^k I \pmod{u_c}$, the difference $D_R := f_A(R) Q_m - Q_0 f_0(R)$ is divisible by $u_c$. Choosing $n_0$ such that $\ell^{3N n_0 + M} \mid u_c^{\ell^{n_0}-1}$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}primePow\_\allowbreak{}dvd\_\allowbreak{}tilt\allowbreak{}Uniform\allowbreak{}izer\_\allowbreak{}pow\_\allowbreak{}acris\_\allowbreak{}eventually}) and taking $n \ge 3N n_0 + M$, iterating the $\varphi$-congruence $n_0$ times gives $\ell^{3N n_0} D_R \equiv u_c^{\ell^{n_0}} N_{n_0} \equiv 0 \pmod{\ell^{3N n_0 + M}}$; cancelling $\ell^{3N n_0}$ proves $\ell^M \mid D_R$. Combining \textup{(a)} and \textup{(c)} yields $\ell^M \mid (\Pi_m f_I(Y_m) Q_m - f_I(Y_0) Q_0 f_0(R))$.
+\end{enumerate}
+Now choose $m \ge \max(n(M), M)$ from the linking hypothesis so that $\ell^M \mid (\Pi_m Z_m - Z_0 f_0(R))$ with $Z_0 = f_I(Y_0) Q_0$ and $Z_m = f_I(Y_m) Q_m$. By Galois invariance of $W(k_K)$ under $G_K$ in the Breuil--Kisin datum, the image of $W(k_K)$ under $f_0$ lies in $B_{\mathrm{cris}}^{G_K} \subseteq K \cap \Ql^{\mathrm{ur}}$ (via the tied period core), and the hypothesis that $\varphi_{\mathrm{ur}}^{n_i}$ fixes $K \cap \Ql^{\mathrm{ur}}$ pointwise shows that it is fixed by $\varphi^{n_i}$ (formalized as \LeanRef{UpperTheory.\allowbreak{}Gal.\allowbreak{}ClosedPhi\allowbreak{}From\allowbreak{}ClosedTrace.\allowbreak{}fixW\_\allowbreak{}holds}); likewise the canonical embedding $\Zl \to A_{\mathrm{cris}}$ fixes $\Zl$ under $\varphi^{n_i}$. Applying $\varphi^{n_1}$ and $\varphi^{n_2}$ to $\ell^M \mid (\Pi_m Z_m - Z_0 f_0(R))$ therefore preserves $\Pi_m$ and $f_0(R)$, giving $\ell^M \mid (\Pi_m \varphi^{n_i}(Z_m) - \varphi^{n_i}(Z_0) f_0(R))$ for $i = 1, 2$. Using $Z_0^\ast Z_0 = \tau_1^{2N}\ell^{2k} I$ and $Z_m Z_m^\ast = \tau_1^{2N}\ell^{2k} I$ with $s_0 = \varphi^{n_2}(\tau_1^{2N}\ell^{2k})$, a direct matrix expansion expresses $V \Pi_m - \Pi_m V'_m$ as
+\begin{multline*}
+\varphi^{n_1}(Z_0)\varphi^{n_2}(Z_0^\ast)\bigl(\Pi_m \varphi^{n_2}(Z_m) - \varphi^{n_2}(Z_0) f_0(R)\bigr)\varphi^{n_2}(Z_m^\ast) \\
+- s_0 \bigl(\Pi_m \varphi^{n_1}(Z_m) - \varphi^{n_1}(Z_0) f_0(R)\bigr)\varphi^{n_2}(Z_m^\ast)
+\end{multline*}
+(formalized as \LeanRef{UpperTheory.\allowbreak{}Gal.\allowbreak{}ClosedPhi\allowbreak{}From\allowbreak{}ClosedTrace.\allowbreak{}linkOp\_\allowbreak{}holds}), which is divisible by $\ell^M$ entrywise in $A_{\mathrm{cris}}$.
+\end{proof}
+
+\begin{lemma}[Weil-group trace formula via period matrices]\label{res:P10.S7.R13.L4}\Origin{F}
+Let $\ell$ be a prime, let $\iota : \Qlbar \xrightarrow{\sim} \C$, let $K_{\mathrm{ur}} := \Ql^{\mathrm{ur}} \subset \Qlbar$, and let $(P, \mathrm{AI}, T)$ be an admissible period datum. Let $E$ be a number field with valuation subring $A \subset \overline{E}$ over $w \mid \ell$ (of residue degree $f_w := [\kappa_w : \F_\ell]$), and let $B_w$ be a local bridge identifying $\mathrm{Dec}(A) \simeq G_K$ ($K/\Ql$ finite inside $\Qlbar$) and inducing $A$. Let $g \in W_w$ with $\alpha(\ell, g) := f_w \deg(g) = n_2 - n_1$ ($n_1, n_2 \in \N$). Let $r : \mathrm{Dec}(A) \to \GL_a(\Qlbar)$ be crystalline (relative to $P, B_w$), let $\rho : G_K \to \GL_d(\Zl)$, $b \in M_a(\Qlbar)^d$, and $e \in \Zl^d$ read $r$ along $B_w$, and suppose $s \in B_{\mathrm{cris}}$ and $V \in M_d(B_{\mathrm{cris}})$ satisfy $V \varphi^{n_2}(U) = s \varphi^{n_1}(U)$ for some $U \in \GL_d(B_{\mathrm{cris}})$ with $\rho(h) h(U) = U$ ($\forall h \in G_K$). Then for every $K_{\mathrm{ur}}$-linear map $\lambda : \Qlbar \to K_{\mathrm{ur}}$,
+\[
+\sum_{i=1}^d (V e)_i \cdot u_B\bigl(\lambda(\operatorname{tr} b_i)\bigr) = s \cdot u_B\bigl(\lambda(t_g(r))\bigr),
+\]
+where $u_B : K_{\mathrm{ur}} \to B_{\mathrm{cris}}$ is the canonical embedding (via $T$) and $t_g(r) := \iota^{-1}\bigl(\operatorname{tr}(w_g \mid \WD(D_{\mathrm{pst}}(r)))\bigr)$ is the inverse $\iota$-image of the trace of $w_g$ on the Weil--Deligne representation attached to $D_{\mathrm{pst}}(r)$ (equivalently, minus the coefficient of $X^{a-1}$ in $\chi_{\WD(D_{\mathrm{pst}}(r))}(g)$ when $a \ge 1$).
+\end{lemma}
+\Lean{UpperTheory.Gal.ClosedPhiFromClosedTrace.tie\_holds}
+\begin{proof}
+Since $b_1,\dots,b_d \in M_a(\Qlbar)$ generate $I_a = \sum_i e_i b_i$ and $r$ has a model over a finite extension of $\Ql$, enlarging the finite extension $L/\Ql$ inside $\Qlbar$ gives a model $r' : \mathrm{Dec}(A) \to \GL_a(L)$ with $b_1,\dots,b_d \in M_a(L)$ whose transported $G_K$-representation $\varrho_K : G_K \to \GL_a(L)$ is crystalline. Every crystalline representation is potentially semistable (formalized as \LeanRef{GlobalTheory.\allowbreak{}PstOfCrys.\allowbreak{}isPst\_\allowbreak{}of\_\allowbreak{}isCrys}). By coefficient-field invariance of Weil--Deligne characteristic polynomials, $\dim_\C \WD(\varrho_K) = a$ and $t_g(r) = \iota^{-1}(\operatorname{tr}(w_g \mid \WD(\varrho_K)))$ (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}Loc.\allowbreak{}PstExact.\allowbreak{}charPol\_\allowbreak{}model}).
+
+For each $1 \le j \le d$ and $1 \le k \le a$, denote by $v^{(k)}_j \in L^a$ the $k$-th column of $b_j$. By the equivariance of $b$, $\varrho_K(h) v^{(k)}_j = \sum_{i=1}^d \rho(h)_{ij} v^{(k)}_i$ for all $h \in G_K$. Form the elements
+\[
+m_{j,k} := \sum_{i=1}^d v^{(k)}_i \otimes_{\Ql} U_{ij} \in L^a \otimes_{\Ql} B_{\mathrm{st}}
+\]
+(identifying $B_{\mathrm{cris}} \subseteq B_{\mathrm{st}}$ via $T$). Because $\rho(h) h(U) = U$ for all $h \in G_K$, $m_{j,k}$ is $G_K$-invariant (hence lies in $D_{\mathrm{st}}(\varrho_K)$), and $\varphi^n(m_{j,k}) = \sum_{i=1}^d v^{(k)}_i \otimes \varphi^n(U_{ij})$ for every $n \ge 0$. Next, because $\alpha(\ell, g) = n_2 - n_1$, on $D_{\mathrm{pst}}(\varrho_K)$ we have $w_g = g_0 \circ \varphi^{-(n_2 - n_1)}$ where $g_0 \in G_K$ acts trivially on $m_{j,k} \in D_{\mathrm{st}}(\varrho_K)$ and commutes with $\varphi$. Setting $z_{j,k} := \varphi^{n_2}(m_{j,k}) \in D_{\mathrm{pst}}(\varrho_K)$, it follows that $w_g(z_{j,k}) = \varphi^{n_1}(m_{j,k})$.
+
+Consider the canonical coordinate map $\psi_0 : L^a \otimes_{\Ql} B_{\mathrm{st}} \to (\Qlbar \otimes_{K_{\mathrm{ur}}} B_{\mathrm{st}})^a$ sending $v \otimes z \mapsto (v_i \otimes z)_{i=1}^a$. Because $\psi_0$ intertwines the $L$-action and $K_{\mathrm{ur}}$-action on $D_{\mathrm{pst}}(\varrho_K)$ with the scalar action on $\Qlbar \otimes_{K_{\mathrm{ur}}} B_{\mathrm{st}}$ via $\iota^{-1} : \C \to \Qlbar$, it descends along the construction of $\WD(\varrho_K)$ to a $\C$-semilinear map $\psi : \WD(\varrho_K) \to (\Qlbar \otimes_{K_{\mathrm{ur}}} B_{\mathrm{st}})^a$ satisfying $\psi(c \cdot y) = (\iota^{-1}(c) \otimes 1)\psi(y)$ and $\psi|_{D_{\mathrm{pst}}(\varrho_K)} = \psi_0$.
+
+Since $U$ is invertible over $B_{\mathrm{cris}}$, so is $\varphi^{n_2}(U)$; put $\eta_0 := \varphi^{n_2}(U)^{-1} e \in B_{\mathrm{cris}}^d$. Then $\varphi^{n_2}(U) \eta_0 = e$, and the intertwining relation $V \varphi^{n_2}(U) = s \varphi^{n_1}(U)$ yields $V e = s \varphi^{n_1}(U) \eta_0$. Define weights $\beta_j := 1 \otimes (\eta_0)_j \in \Qlbar \otimes_{K_{\mathrm{ur}}} B_{\mathrm{st}}$. Using $\sum_{i=1}^d e_i b_i = I_a$, we compute for all $1 \le i, k \le a$:
+\begin{align*}
+\sum_{j=1}^d \beta_j \, \psi(z_{j,k})_i
+&= \sum_{j=1}^d \sum_{i_2=1}^d (b_{i_2})_{ik} \otimes \varphi^{n_2}(U)_{i_2 j} (\eta_0)_j \\
+&= \sum_{i_2=1}^d (b_{i_2})_{ik} \otimes e_{i_2}
+= \Bigl(\sum_{i_2=1}^d e_{i_2} b_{i_2}\Bigr)_{ik} \otimes 1 = \delta_{ik} \cdot 1.
+\end{align*}
+Hence $(z_{j,k}, \beta_j)$ forms a dual frame for $\WD(\varrho_K)$ over the commutative ring $\Qlbar \otimes_{K_{\mathrm{ur}}} B_{\mathrm{st}}$ with respect to $\kappa : \C \xrightarrow{\iota^{-1}} \Qlbar \to \Qlbar \otimes_{K_{\mathrm{ur}}} B_{\mathrm{st}}$. Choosing a $\C$-basis of $\WD(\varrho_K)$ (of cardinality $a$), let $T \in M_a(\C)$ be the matrix of $w_g$, let $X \in M_a(\Qlbar \otimes_{K_{\mathrm{ur}}} B_{\mathrm{st}})$ have columns given by $\psi$ on that basis, and let $X'$ have columns $\sum_{j=1}^d \beta_j [z_{j,k}]$ in that basis; then the identity above reads $X X' = I_a$, so $X' X = I_a$ (as $X, X'$ are square matrices over a commutative ring) and $\operatorname{tr}(X \kappa(T) X') = \operatorname{tr}(X' X \kappa(T)) = \operatorname{tr}(\kappa(T))$, which gives
+\begin{align*}
+\iota^{-1}\bigl(\operatorname{tr}(w_g \mid \WD(\varrho_K))\bigr) \otimes 1
+&= \sum_{i=1}^a \sum_{j=1}^d \beta_j \, \psi\bigl(w_g(z_{j,i})\bigr)_i \\
+&= \sum_{i_2=1}^d (\operatorname{tr} b_{i_2}) \otimes \bigl(\varphi^{n_1}(U) \eta_0\bigr)_{i_2}
+\end{align*}
+(formalized as \LeanRef{UpperTheory.\allowbreak{}Gal.\allowbreak{}ClosedPhi\allowbreak{}From\allowbreak{}ClosedTrace.\allowbreak{}trLin\_\allowbreak{}holds}). Multiplying by $s$ and using $s (\varphi^{n_1}(U) \eta_0) = V e$, we obtain $\sum_{i=1}^d (\operatorname{tr} b_i) \otimes (V e)_i = t_g(r) \otimes s$ in $\Qlbar \otimes_{K_{\mathrm{ur}}} B_{\mathrm{st}}$. Evaluating the composite of multiplication with $\lambda \otimes \mathrm{id}$ (noting that $V e$ and $s$ lie in $B_{\mathrm{cris}}$) yields
+\[
+\sum_{i=1}^d (V e)_i \, u_B\bigl(\lambda(\operatorname{tr} b_i)\bigr) = s \, u_B\bigl(\lambda(t_g(r))\bigr)
+\]
+(formalized as \LeanRef{UpperTheory.\allowbreak{}Gal.\allowbreak{}ClosedPhi\allowbreak{}From\allowbreak{}ClosedTrace.\allowbreak{}testTr\_\allowbreak{}holds}).
+\end{proof}
+
+\begin{lemma}[Passage to the limit via $\ell$-adic linear functionals]\label{res:P10.S7.R13.L5}\Origin{F}
+In the setting of \cref{res:P10.S7.R13.L1}, with base lattice $(d, \rho_0, b, e)$ and layer data $(d'_m, \rho'_m, \rho_{m,k}, \allowbreak b'_{m,j,k}, e'_m, c_{m,k}, \Pi_m, f_m)_{m \ge 0}$, let $K_{\mathrm{ur}} := \Ql^{\mathrm{ur}} \subset \Qlbar$, let $(P, \mathrm{AI}, T)$ be an admissible period datum with canonical embedding $u_B : K_{\mathrm{ur}} \to B_{\mathrm{cris}}$, let $s \in A_{\mathrm{cris}}$ be a unit in $B_{\mathrm{cris}}$, let $V \in M_d(A_{\mathrm{cris}})$ and $V'_m \in M_{d'_m}(A_{\mathrm{cris}})$ ($m \ge 0$), and let $p, \theta \in \Qlbar$ and $p'_{m,k} \in \Qlbar$ ($m \ge 0$, $1 \le k \le k_m$) satisfy (identifying $s, V, V'_m$ with their images in $B_{\mathrm{cris}}$):
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item for every $K_{\mathrm{ur}}$-linear map $\lambda : \Qlbar \to K_{\mathrm{ur}}$ and all $m \ge 0$, $1 \le k \le k_m$,
+\begin{gather*}
+\sum_{i=1}^d (V e)_i \, u_B\bigl(\lambda(\operatorname{tr} b_i)\bigr) = s \, u_B(\lambda(p)), \\
+\sum_{j=1}^{d'_m} (V'_m e'_m)_j \, u_B\bigl(\lambda(\operatorname{tr} b'_{m,j,k})\bigr) = s \, u_B(\lambda(p'_{m,k}));
+\end{gather*}
+\item for every $M \ge 0$ there exists $m \ge M$ with $\ell^M \mid (V \Pi_m - \Pi_m V'_m)$ entrywise in $A_{\mathrm{cris}}$;
+\item $\norm{\theta - \sum_{k=1}^{k_m} c_{m,k} p'_{m,k}} \le \ell^{-m}$ for all $m \ge 0$.
+\end{enumerate}
+Then $p = \theta$.
+\end{lemma}
+\Lean{UpperTheory.Gal.ClosedPhiFromClosedTrace.trLim\_holds}
+\begin{proof}
+Suppose for contradiction that $p \ne \theta$. Choose an integer $c_1 \ge 0$ large enough that $\ell^{c_1}(p - \theta)$ and all $\ell^{c_1} \operatorname{tr}(b_i)$ ($1 \le i \le d$) have norm $\le 1$ in $\Qlbar$, and then choose $c_2 \ge 0$ with $\ell^{-c_2} \le \norm{\ell^{c_1}(p - \theta)}$. We will prove that $\ell^M \mid \ell^{c_2} s$ in $A_{\mathrm{cris}}$ for every $M \ge 0$.
+
+Fix $M \ge 0$ and choose $m \ge M$ satisfying \textup{(ii)}. By \cref{res:P10.S7.R13.L1}\textup{(iii)}, $\ell^M \mid (\Pi_m e'_m - e)$ in $\Zl^d$, $\norm{\theta - \sum_k c_{m,k} p'_{m,k}} \le \ell^{-m} \le \ell^{-M}$, and for each $1 \le j \le d'_m$, setting $\delta_j := \sum_{i=1}^d (\Pi_m)_{ij} \operatorname{tr}(b_i) - \sum_{k=1}^{k_m} c_{m,k} \operatorname{tr}(b'_{m,j,k})$, we have $\norm{\delta_j} \le \ell^{-m} \le \ell^{-M}$. Writing $\eta := \theta - \sum_k c_{m,k} p'_{m,k}$, all elements in the finite set
+\[
+\{\ell^{c_1} \operatorname{tr}(b_i) : 1 \le i \le d\} \cup \{\ell^{-M} \delta_j : 1 \le j \le d'_m\} \cup \{\ell^{-M} \eta\} \cup \{\ell^{c_1}(p - \theta)\}
+\]
+have norm $\le 1$ in $\Qlbar$.
+
+\emph{Step 1: Construction of the bounded $K_{\mathrm{ur}}$-linear functional.}
+Over any intermediate field $F / \Ql$ (here $F = K_{\mathrm{ur}}$), any finite family $y_1,\dots,y_n \in \Qlbar$ of norm $\le 1$ admits a finite $F$-linearly independent family $u_1,\dots,u_h$ of norm $\le 1$ such that every $y_\nu$ is an $F$-linear combination of $u_1,\dots,u_h$ with coefficients of norm $\le 1$: indeed, proceeding by induction on $n$, if $y_{n+1} \notin \operatorname{span}_F(u_1,\dots,u_h)$ we append $y_{n+1}$; otherwise write $y_{n+1} = \sum_\mu a_\mu u_\mu$, keep $(u_\mu)$ if all $\norm{a_\mu} \le 1$, and if $\max_\mu \norm{a_\mu} = \norm{a_{\mu_0}} > 1$, replacing $u_{\mu_0}$ by $y_{n+1}$ preserves $F$-linear independence and keeps the coefficients of all previous $y_\nu$ of norm $\le 1$ by the ultrametric triangle inequality. Applying this to the finite set above together with $z := \ell^{c_1}(p - \theta)$, choosing a coordinate $\mu_0$ where $z = \sum_\mu a_\mu u_\mu$ achieves $\norm{z} \le \max_\mu \norm{a_\mu} \norm{u_\mu} \le \norm{a_{\mu_0}}$, and extending the $\mu_0$-coordinate functional along a $K_{\mathrm{ur}}$-linear retraction $\Qlbar \to \operatorname{span}_{K_{\mathrm{ur}}}(u_1,\dots,u_h)$ gives a $K_{\mathrm{ur}}$-linear functional $\lambda : \Qlbar \to K_{\mathrm{ur}}$ mapping the finite set into $\cO_{K_{\mathrm{ur}}}$ and satisfying $\norm{z} \le \norm{\lambda(z)} \le 1$.
+
+\emph{Step 2: Trace identity and divisibility.}
+Every element $c \in \cO_{K_{\mathrm{ur}}}$ lies in a finite unramified subextension $\Ql(c) \subset K_{\mathrm{ur}}$ and hence lifts under $u_B : K_{\mathrm{ur}} \to B_{\mathrm{cris}}$ to $A_{\mathrm{cris}}$ by expanding in roots of unity and taking Teichm\"uller lifts (formalized via \LeanRef{GlobalTheory.\allowbreak{}ExpImage.\allowbreak{}exists\_\allowbreak{}lifts\_\allowbreak{}of\_\allowbreak{}norm\_\allowbreak{}le\_\allowbreak{}one}). Applying \textup{(i)} to $\lambda$ and to $y \mapsto \lambda(c_{m,k} y)$ and rearranging the double sums yields the identity
+\begin{align*}
+s \, u_B\bigl(\lambda(p - \theta)\bigr)
+&= \sum_{i=1}^d \Bigl((V \Pi_m - \Pi_m V'_m) e'_m - V(\Pi_m e'_m - e)\Bigr)_i u_B\bigl(\lambda(\operatorname{tr} b_i)\bigr) \\
+&\quad + \sum_{j=1}^{d'_m} (V'_m e'_m)_j u_B\bigl(\lambda(\delta_j)\bigr) - s \, u_B\bigl(\lambda(\eta)\bigr)
+\end{align*}
+(formalized as \LeanRef{UpperTheory.\allowbreak{}Gal.\allowbreak{}ClosedPhiFromClosedTrace.\allowbreak{}trId\_\allowbreak{}holds}). Multiplying by $\ell^{c_1}$ and writing $\varpi_1 := \lambda(\ell^{c_1}(p - \theta)) \in \cO_{K_{\mathrm{ur}}}$: every term on the right-hand side lies in $\ell^M A_{\mathrm{cris}}$ (since $\ell^M \mid (V\Pi_m - \Pi_m V'_m)$, $\ell^M \mid (\Pi_m e'_m - e)$, and $\lambda(\ell^{-M}\delta_j), \lambda(\ell^{-M}\eta) \in \cO_{K_{\mathrm{ur}}}$), whereas the left-hand side is $s \, u_B(\varpi_1)$. Since $0 < \ell^{-c_2} \le \norm{\varpi_1}$, we have $\varpi_1 \ne 0$ and $\ell^{c_2}/\varpi_1 \in \cO_{K_{\mathrm{ur}}}$; multiplying by a lift in $A_{\mathrm{cris}}$ of $u_B(\ell^{c_2}/\varpi_1)$ and using injectivity of $A_{\mathrm{cris}} \to B_{\mathrm{cris}}$ yields $\ell^M \mid \ell^{c_2} s$ in $A_{\mathrm{cris}}$.
+
+Since $M \ge 0$ was arbitrary and $A_{\mathrm{cris}}$ is $\ell$-adically Hausdorff and $\ell$-torsion-free, it follows that $\ell^{c_2} s = 0$ and hence $s = 0$, contradicting the assumption that $s$ is a unit in $B_{\mathrm{cris}}$.
+\end{proof}
+
+\begin{theorem}[Continuity of crystalline Frobenius traces]\label{res:P10.S7.R13}\Origin{F}
+Let $E$ be a number field with algebraic closure $\overline{E}$ and Galois group $G_E = \Gal(\overline{E}/E)$, let $\ell$ be a prime, let $\iota : \Qlbar \xrightarrow{\sim} \C$ be a ring isomorphism, and let $a \ge 1$ be an integer. Let $(P, \mathrm{AI}, T)$ be an admissible period datum, let $w \mid \ell$ be a finite place of $E$, let $A \subset \overline{E}$ be a valuation subring over $w$ with decomposition group $D_w = \mathrm{Dec}(A)$ and Weil group $W_w$, and let $B_w$ be a local bridge identifying $D_w \simeq G_{K_w}$ ($K_w/\Ql$ finite inside $\Qlbar$) and inducing $A$. Let $J : (E \to \Qlbar) \to \mathrm{Multiset}(\Z)$ assign Hodge--Tate multisets to embeddings. Let $r : G_E \to \GL_a(\Qlbar)$ be continuous and semisimple, and let $\mathcal{C}$ be a set of continuous representations $\rho : G_E \to \GL_a(\Qlbar)$ such that for every $\rho \in \mathcal{C}$, $\rho|_{D_w}$ is crystalline (relative to $P, B_w$) and has $\tau$-Hodge--Tate multiset $J(\tau)$ for every $\tau : E \to \Qlbar$ induced by an embedding $K_w \to \Qlbar$. Let $\sigma \in W_w$ and $S : \N \to \Qlbar$. Suppose that for every $n \in \N$ and $\varepsilon > 0$ there exist a finite subset $t \subseteq \mathcal{C}$ and coefficients $c_\rho \in \Qlbar$ ($\rho \in t$) such that
+\begin{align*}
+\norm[\Big]{\operatorname{tr} r(g) - \sum_{\rho \in t} c_\rho \operatorname{tr} \rho(g)} &\le \varepsilon \quad (\forall g \in G_E), \\
+\norm[\Big]{S(j) - \sum_{\rho \in t} c_\rho s_j(\rho)} &\le \varepsilon \quad (\forall 0 \le j \le n),
+\end{align*}
+where $s_j(\rho) = \iota^{-1}(\sum_\alpha \alpha^j)$ is the $j$-th power sum of the roots of the polynomial $\chi_{\WD(D_{\mathrm{pst}}(\rho|_{D_w}))}(\sigma)$. Then for every $n \in \N$, the $n$-th power sum of the roots of $\chi_{\WD(D_{\mathrm{pst}}(r|_{D_w}))}(\sigma)$ equals $\iota(S(n))$.
+\end{theorem}
+\Lean{UpperTheory.Gal.ClosedPhiFromClosedTrace.\allowbreak{}congPhi\_holds}
+\begin{proof}
+Because the characteristic polynomial of the $n$-th power of a matrix has roots equal to the $n$-th powers of the original roots (formalized as \LeanRef{GlobalTheory.AboveL.\allowbreak{}eig\_pow\_of\_rep}), the $n$-th power sum of the roots of $\chi_{\WD(D_{\mathrm{pst}}(\rho|_{D_w}))}(\sigma)$ equals $\iota(t_{\sigma^n}(\rho|_{D_w}))$, where $t_g(\rho|_{D_w}) := \iota^{-1}\bigl(\operatorname{tr}(w_g \mid \WD(D_{\mathrm{pst}}(\rho|_{D_w})))\bigr)$ as in \cref{res:P10.S7.R13.L4}. Specialising the joint approximation hypothesis at $j = n$ therefore reduces the theorem to proving the single-element trace-continuity statement: for any $g \in W_w$ and $\theta \in \Qlbar$ such that $(r, \mathcal{C}, \rho \mapsto t_g(\rho|_{D_w}), \theta)$ satisfies the trace and scalar approximation hypothesis, one has $t_g(r|_{D_w}) = \theta$.
+
+Note first that every crystalline $\rho|_{D_w}$ is semistable, so \cref{res:P10.S7.R11} applies to $(r, \mathcal{C})$ and shows that $r|_{D_w}$ is crystalline (relative to $P, B_w$). Let $L_0 := L_{B_w} / \Ql$ be the finite extension inside $\Qlbar$ attached to $B_w$, containing $\tau'(K_w)$ for all $\Ql$-embeddings $\tau' : K_w \hookrightarrow \Qlbar$ (so every $\Ql$-embedding of $K_w$ factors through $L_0$). Apply \cref{res:P10.S7.R13.L1} to $(r, \mathcal{C}, \rho \mapsto t_g(\rho|_{D_w}), \theta)$ over $\Gamma = G_E$ and base field $L_0$ to obtain a cover $(\rho_0, b, e, (\rho'_m, \Pi_m, \rho_{m,k}, b'_{m,j,k}, e'_m, c_{m,k}))$. Restricting along $j_\ell : G_{K_w} \xrightarrow{\sim} D_w \hookrightarrow G_E$ transfers this cover to $G_{K_w}$ (as in \cref{res:P10.S7.R11.L1}).
+
+Choose a Breuil--Kisin datum $(E_{\mathfrak{p}}, \mathfrak{S}, \mathrm{ev})$ over $K_w$ with Frobenius period element $\tau \in A_{\mathrm{inf}}$ as in \cref{res:A.10.5} and \cref{res:P10.S7.R11}. Write $j_E : E \hookrightarrow K_w$ for the embedding induced by $B_w$, set $J'(\tau'') := J(\tau'' \circ j_E)$ for each $\Ql$-embedding $\tau'' : K_w \hookrightarrow \Qlbar$, and set $N := \max_{\tau''} \max_{z \in J'(\tau'')} \abs{z}$ ($0$ if empty). Because every $\rho_{m,k}|_{D_w}$ is crystalline with $\tau$-Hodge--Tate weights in $[-N, N]$, \cref{res:P10.S7.R11.L5}\textup{(i)} and \cref{res:P10.S7.R11.L3}\textup{(b)} equip each layer representation $\rho'_m|_{G_{K_w}}$ with a crystalline Breuil--Kisin frame $F_m$ of pole bound $N$, and \cref{res:P10.S7.R11.L4} yields a crystalline Breuil--Kisin frame $F_0$ of pole bound $N$ for $\rho_0|_{G_{K_w}}$ linked to $(F_m)_{m \ge 0}$ via $(\Pi_m)_{m \ge 0}$ (extracting $F_m$ and $F_0$ from the tower construction of \cref{res:P10.S7.R11} is direct bookkeeping, formalized as \LeanRef{UpperTheory.Gal.\allowbreak{}ClosedPhiFromClosedTrace.\allowbreak{}frEx\_holds}).
+
+Write $\alpha(\ell, g) = n_2 - n_1$ with $n_1, n_2 \in \N$ (taking $n_2 = \max(\alpha(\ell, g), 0)$ and $n_1 = \max(-\alpha(\ell, g), 0)$). Unfolding the definition of $\alpha(\ell, g)$ shows that $g \in W_w \subseteq G_{K_w}$ fixes $K_w \cap K_{\mathrm{ur}}$ pointwise and acts on $K_{\mathrm{ur}}$ by $\varphi_{\mathrm{ur}}^{\alpha(\ell, g)}$; since one of $n_1, n_2$ is $0$ and the other is $\abs{\alpha(\ell, g)}$, both $\varphi_{\mathrm{ur}}^{n_1}$ and $\varphi_{\mathrm{ur}}^{n_2}$ fix $K_w \cap K_{\mathrm{ur}}$ pointwise (formalized as \LeanRef{UpperTheory.\allowbreak{}Gal.\allowbreak{}ClosedPhiFromClosedTrace.\allowbreak{}fixOf\_holds}). Thus \cref{res:P10.S7.R13.L3} produces period data $(s, V, V'_m, U, U'_m)$ satisfying the Galois-invariance, Frobenius-intertwining, and congruence conditions. \cref{res:P10.S7.R13.L4} then establishes the $K_{\mathrm{ur}}$-linear trace identities for $p := t_g(r|_{D_w})$ and $p'_{m,k} := t_g(\rho_{m,k}|_{D_w})$. Finally, \cref{res:P10.S7.R13.L5} concludes that $t_g(r|_{D_w}) = \theta$.
+\end{proof}
+
+\begin{theorem}[Odd rank, one pair of auxiliary places]\label{res:P10.S7.R14}\Origin{F}
+Let $E$ be a CM field, let $\ell$ be a prime, let $\iota : \Qlbar \xrightarrow{\sim} \C$ be a ring isomorphism, and let $a \ge 1$ be an odd integer. Let $d > 0$ be an integer such that $-d$ is a square in $E$ and in $\Ql$, $[E^+ : \Q]$ is even, and every non-split place of $E$ is prime to $\ell$ and unramified over $E^+$. Let $T$ be a finite set of non-split places of $E$, let $U$ be an automorphic representation of $\U_a(\A_{E^+})$ unramified at all non-split places $w \notin T$, and let $w_0, v' \mid \ell$ be split places of $E$ lying over distinct places of $E^+$. Then there exists a continuous semisimple representation $r : G_E \to \GL_a(\Qlbar)$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item for every place $w \nmid \ell$ of $E$ that is split over $E^+$, satisfies $-d \in (\Q_q^\times)^2$ for every rational prime $q$ lying below $w$, and at which $U$ is unramified with Satake multiset $B$, the representation $r$ is unramified at $w$ and for every Frobenius $\Frob_w$ at $w$,
+\[
+\iota\det\bigl(X - r(\Frob_w^{-1})\bigr) = \prod_{\alpha \in B} \bigl(X - q_w^{(a-1)/2}\alpha\bigr);
+\]
+\item for every place $w \mid \ell$ of $E$ lying over a different place of $E^+$ from both $w_0$ and $v'$ at which $U$ is unramified, $r|_{D_w}$ is crystalline and de Rham (relative to every admissible period datum and local bridge $B_w$ over $w$) with $\tau$-Hodge--Tate multiset
+\[
+\Bigl\{\frac{a-1}{2} - z : z \in \mathrm{HC}_{\iota\tau}(U)\Bigr\}
+= \{k - \lambda_{\iota\tau, k} : 0 \le k < a\}
+\]
+for every induced embedding $\tau : E \to \Qlbar$ and every dominant weight $\lambda_{\iota\tau} = (\lambda_{\iota\tau, 0} \ge \dots \ge \lambda_{\iota\tau, a-1})$ of $U$ at $\iota\tau$, where $\mathrm{HC}_{\iota\tau}(U) := \{\lambda_{\iota\tau, k} + \frac{a-1}{2} - k : 0 \le k < a\}$ is the associated infinitesimal character;
+\item for every $w \mid \ell$ lying over a different place of $E^+$ from both $w_0$ and $v'$, every Satake multiset $B$ of $U$ at $w$, every admissible period datum $(P, \mathrm{AI}, T)$, every valuation subring $A \subset \overline{E}$ over $w$ and local bridge $B_w$ inducing $A$, and every $\sigma \in W_w$, there exist a set $\mathcal{C}$ of continuous representations $\rho : G_E \to \GL_a(\Qlbar)$ and an assignment $J : (E \to \Qlbar) \to \mathrm{Multiset}(\Z)$ such that every $\rho \in \mathcal{C}$ is crystalline at $w$ with $\tau$-Hodge--Tate multiset $J(\tau)$ for every induced $\tau$, and $(r, \mathcal{C}, S, s)$ satisfies the joint trace and power-sum approximation hypothesis of \cref{res:P10.S7.R13} with
+\[
+S(n) = \iota^{-1}\!\Bigl(\sum_{\alpha \in B} \bigl(q_w^{(1-a)/2} \alpha^{-1}\bigr)^{n \deg\sigma}\Bigr),
+\qquad
+s_n(\rho) = \iota^{-1}\!\Bigl(\sum_{\beta} \beta^n\Bigr),
+\]
+where $\beta$ runs over the roots of $\chi_{\WD(D_{\mathrm{pst}}(\rho|_{D_w}))}(\sigma)$.
+\end{enumerate}
+\end{theorem}
+\Lean{UpperTheory.Gal.Lim.limFinOdd\_of}
+\begin{proof}
+Note first that by the field hypothesis, every place $w \mid \ell$ of $E$ is split over $E^+$. Picking a non-zero vector in $U$ fixed by an open compact subgroup of $\U_a(\A_{E^+,f})$ yields a finite set $S_0$ of split places of $E$ outside which $U$ is unramified (formalized as \LeanRef{GlobalTheory.CongL.UnitLim.\allowbreak{}finite\_not\_sph}). Applying the simultaneous congruence theorem (\cref{res:P10.S7.R07}) to $(U, w_0, v')$ yields an open compact level family $K_w$ at split places $w$ apart from $w_0$ (equal to the hyperspecial subgroup $\GL_a(\cO_{E_w})$ wherever $w$ is apart from $w_0, v'$ and $U$ is unramified at $w$).
+
+Let $W_0$ be the set of split places $w \nmid \ell$ where $U$ is unramified. For every split place $w$ and $n \in \Z$, Newton's identities and the standard spherical Hecke operators on $\GL_a(E_w)$ construct a finitely supported spherical Hecke operator $f_{w,n}$ valued in $\Z[q_w^{-1}] \subset \Q$ acting on any spherical irreducible with Satake multiset $B$ by $\sum_{\alpha \in B}(q_w^{(a-1)/2}\alpha)^n$, and every irreducible smooth representation of $\GL_a(E_w)$ with a non-zero $\GL_a(\cO_{E_w})$-fixed vector admits a Satake multiset (formalized as \LeanRef{GlobalTheory.Cong.SphOpsProof.\allowbreak{}sphOps}). Since every $w \in W_0$ satisfies $w \nmid \ell$, we have $\ell \nmid q_w$, so the coefficients in $\Z[q_w^{-1}] \subset \Q$ satisfy $\norm{\iota^{-1}(f_{w,n}(g))} \le 1$ (as required by \cref{res:P10.S7.R07}). Indexing these operators over places in $W_0$ produces an index set $J$, local spherical Hecke operators $(T_j)_{j \in J}$ with rational $\ell$-integral coefficients at places in $W_0$, and elements $x_j = \mathrm{fr}_j^{-n_j} \in G_E$ ($n_j \ge 1$) such that every Frobenius element $\mathrm{fr}$ at $w \in W_0$ occurs as $\mathrm{fr}_j$ with $n_j = 1$ (so $x_j = \mathrm{fr}^{-1}$), and an unramified representation $r$ has Frobenius characteristic polynomial $\prod_{\alpha \in B}(X - q_w^{(a-1)/2}\alpha)$ at $w$ if and only if $\operatorname{tr} r(x_j) = \iota^{-1}(z_j(\sigma_w))$ for all $j$ lying over $w$ (formalized as \LeanRef{GlobalTheory.FrobOpsIdx.\allowbreak{}frobOpsIdx}). Because the local component $\sigma_w$ of $U$ at each split place $w$ exists and is unique up to isomorphism (formalized as \LeanRef{GlobalTheory.SplitComp.\allowbreak{}exists\_comp\_and\_unique}), $U$ has a well-defined eigensystem $\theta : J \to \Qlbar$ on $(T_j)_{j \in J}$, and by \cref{res:P10.S7.R07}\textup{(b)} (since the $T_j$ are $\Q$-valued) $\theta$ takes values in a finite extension $L / \Ql$.
+
+For each finite set $Y$ of places of $E$, \cref{res:P10.S6.R11} yields a finite set $Z_0(Y)$ of usable places disjoint from $\ell$, $w_0$, and $S_0$ (up to conjugation over $E^+$). Set
+\begin{align*}
+Z_s(Y) &:= Z_0(Y) \cup \{w \in Y : w \text{ split},\ w \nmid \ell,\ U \text{ unramified at } w\}, \\
+W_s(Y) &:= \{w \in Y : w \mid \ell,\ w \text{ apart from } w_0, v',\ U \text{ unramified at } w\}.
+\end{align*}
+By \cref{res:P10.S7.R07}\textup{(a)}, for each $Y$ there are non-zero constants $c_Y(w, n) \in \C^\times$ ($w \in W_s(Y)$, $n \in \Z$) such that, setting $P_w(U', n) := \sum_{\alpha \in B_w(U')} (q_w^{(a-1)/2} \alpha)^n$, the extended vector
+\[
+\Bigl(\theta,\ \bigl(\iota^{-1}(c_Y(w, n) P_w(U, n))\bigr)_{w \in W_s(Y),\, n \in \Z}\Bigr)
+\]
+is a polynomial-approximation limit over $\Qlbar$ of the extended vectors
+\[
+\Bigl(\eta_{U'},\ \bigl(\iota^{-1}(c_Y(w, n) P_w(U', n))\bigr)_{w \in W_s(Y),\, n \in \Z}\Bigr)
+\] as $i = (Y, U', \eta_{U'})$ ranges over the set $\mathcal{I}_Y$ of triples for which $U'$ is an automorphic representation unramified at non-split places outside $T$, has level $(K_w)$ away from $\{w_0, v'\}$, is unramified at $v'$, has elliptic type at $w_0$, has the same weights as $U$ off $\{w_0, v'\}$, satisfies the gap weight condition at $v'$, has generic Satake parameters at every place in $Z_s(Y) \cup W_s(Y)$, and $\eta_{U'}$ is an eigensystem of $U'$ on $(T_j)_{j \in J}$. Notice that any split place $w$ apart from $w_0$ and $S_0$ is either conjugate to $v'$ (so $U'$ is unramified at $w$ by \cref{res:P10.S6.R10}\textup{(d)(ii)}) or apart from $v'$ with $U$ unramified at $w$ (so $K_w = \GL_a(\cO_{E_w})$ by \cref{res:P10.S7.R07}\textup{(iii)} and $U'$ is unramified at $w$); similarly, by \cref{res:P10.S6.R10}\textup{(d)(ii)}, every split place where $U$ is unramified is apart from $S_0$. Hence \cref{res:P10.S6.R11} applies to every $i = (Y_i, U'_i, \eta_i) \in \mathcal{I} := \bigsqcup_Y \mathcal{I}_Y$ and produces a continuous semisimple representation $\rho_i : G_E \to \GL_a(\Qlbar)$ satisfying the seed conclusions on $Y_i$ and having Frobenius eigenvalues matching $U'_i$ on a dense open subset $V_i \subseteq G_E$ outside a finite set $X_i$ of places.
+
+For each $i \in \mathcal{I}$, let $D_i := \{j \in J : \eta_i(j) = \operatorname{tr} \rho_i(x_j)\}$. For any finite subset $F \subseteq \mathcal{I}$, the intersection $\bigcap_{i \in F} V_i$ is open and dense in $G_E$. Let $\mathcal{P}_{\mathrm{ram}}$ be the finite set of places of $E$ ramified over $\Q$, and apply Chebotarev's density theorem (\cref{res:A.4.2}) outside $\mathcal{P}_{\mathrm{ram}}$ and the prime divisors of $\ell (2d) \prod_{u \in S_0 \cup \bigcup_{i \in F} X_i} N(u)$. Every degree-one place $w$ outside this finite set has prime norm $q \nmid 2d$, is unramified over $\Q$, and is apart from $S_0 \cup \bigcup_{i \in F} X_i$; by Hensel's lemma (as in Step~1 of \cref{res:P10.S6.R09}), $w$ is $d$-usable, so the set of Frobenius elements at $d$-usable places $w \nmid \ell$ outside and apart from $S_0 \cup \bigcup_{i \in F} X_i$ is dense in $G_E$ (formalized as \LeanRef{GlobalTheory.CongL.UnitLim.\allowbreak{}dense\_frob\_usable\_off}). Intersecting this dense set with the open dense set $\bigcap_{i \in F} V_i$, applying the homeomorphism $g \mapsto g^{-1}$ of $G_E$, and using \cref{res:P10.S6.R11}\textup{(i)} together with the Frobenius-trace dictionary shows that $\{x_j : j \in \bigcap_{i \in F} D_i\}$ is dense in $G_E$.
+
+Applying \cref{res:P10.S7.R08}\textup{(b)} yields a function $t : G_E \to L$ such that:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item whenever a finite subset $F \subseteq \mathcal{I}$, coefficients $c_i \in \Qlbar$ ($i \in F$), and $\varepsilon \ge 0$ satisfy $\norm{P(\theta) - \sum_{i \in F} c_i P(\eta_i)} \le \varepsilon$ for all $P \in \Z[X_j]_{j \in J}$, one has $\norm{t(g) - \sum_{i \in F} c_i \operatorname{tr}\rho_i(g)} \le \varepsilon$ for all $g \in G_E$; and
+\item for every subset $\mathcal{A} \subseteq \mathcal{I}$ for which $\theta$ is a polynomial-approximation limit of $\{\eta_i : i \in \mathcal{A}\}$, $t$ is a polynomial-approximation limit of $\{\operatorname{tr} \rho_i : i \in \mathcal{A}\}$ on $G_E$ and $t(x_j) = \theta_j$ for every $j \in \bigcap_{i \in \mathcal{A}} D_i$.
+\end{enumerate}
+Taking $\mathcal{A} = \mathcal{I}$ (using $\mathcal{I}_\emptyset$), \cref{res:P10.S7.R08}\textup{(a)} applied to $t$ and $\{\rho_i : i \in \mathcal{I}\}$ along $\mathrm{id}_{G_E}$ produces a continuous semisimple representation $r : G_E \to \GL_a(\Qlbar)$ with $\operatorname{tr} r = t$. Specialising polynomial approximation to linear polynomials shows that $r$ is a uniform linear trace limit of $\{\rho_i : i \in \mathcal{A}\}$ whenever $\theta$ is a polynomial-approximation limit of $\{\eta_i : i \in \mathcal{A}\}$ (formalized as \LeanRef{GlobalTheory.Cong.\allowbreak{}linApprox\_of\_polyApprox\_trc}).
+
+We verify the three assertions for $r$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let $w \nmid \ell$ be usable with $U$ unramified at $w$, and take $\mathcal{A} = \{i \in \mathcal{I} : Y_i = \{w\}\}$. Since $\theta$ is a polynomial-approximation limit of $\{\eta_i : i \in \mathcal{A}\}$, $r$ is a linear trace limit of $\{\rho_i : i \in \mathcal{A}\}$. Every $\rho_i$ ($i \in \mathcal{A}$) is unramified at $w$, so for any $s \in I_w$ and all $g \in G_E$, $\operatorname{tr}(r(s) r(g)) = \operatorname{tr} r(sg) = \operatorname{tr} r(g)$; by semisimplicity of $r$, this forces $r(s) = I_a$ (formalized as \LeanRef{GlobalTheory.Cong.\allowbreak{}ker\_of\_linApprox}), so $r$ is unramified at $w$. Because every $i \in \mathcal{A}$ has $Y_i = \{w\}$ and generic Satake parameters at $w \in Z_s(\{w\})$, \cref{res:P10.S6.R11}\textup{(ii)} gives matching Frobenius traces for $\rho_i$ at $w$, whence every $j \in J$ over $w$ lies in $\bigcap_{i \in \mathcal{A}} D_i$. Applying~\textup{(2)} to $\mathcal{A}$ gives $\operatorname{tr} r(x_j) = t(x_j) = \theta_j$ for all $j$ over $w$, and the Hecke-trace dictionary gives the required Frobenius characteristic polynomial at $w$.
+\item Let $w \mid \ell$ be apart from $w_0, v'$ with $U$ unramified at $w$, and take $\mathcal{A} = \{i \in \mathcal{I} : Y_i = \{w\}\}$. Every $U'_i$ ($i \in \mathcal{A}$) has the same dominant weights as $U$ at all complex embeddings over $w$ (since $w$ is apart from $w_0, v'$ and any embedding inducing $w$ induces no other place of $E$), so every $\rho_i$ ($i \in \mathcal{A}$) is crystalline at $w$ with the Hodge--Tate multisets predicted by $U$ at embeddings over $w$; \cref{res:P10.S7.R11} then implies that $r|_{D_w}$ is crystalline and de Rham with those Hodge--Tate multisets (formalized as \LeanRef{GlobalTheory.CongL.\allowbreak{}crysDRU\_of\_linApprox}).
+\item In the same notation, choose a dominant weight $\lambda_{\iota\tau}$ of $U$ at each complex embedding and take $\mathcal{C} = \{\rho_i : i \in \mathcal{A}\}$ and $J(\tau) = \{\frac{a-1}{2} - z : z \in \mathrm{HC}_{\iota\tau}(U)\}$. Every $\rho_i \in \mathcal{C}$ is crystalline at $w$ with Hodge--Tate multisets $J$, and by \cref{res:P10.S6.R11}\textup{(iv)} the $n$-th power sum of the roots of $\chi_{\WD(D_{\mathrm{pst}}(\rho_i|_{D_w}))}(\sigma)$ equals the $n$-th power sum of the roots of
+\[
+\chi_{\mathrm{sat}(B'_i)}(\sigma)
+= \prod_{\alpha \in B'_i}\Bigl(X - \bigl(q_w^{(1-a)/2} \alpha^{-1}\bigr)^{\deg\sigma}\Bigr),
+\]
+which by direct calculation equals $P_w\bigl(U'_i, -(\deg \sigma) n\bigr)$ (formalized as \LeanRef{UpperTheory.\allowbreak{}Gal.\allowbreak{}Lim.\allowbreak{}phiSum\_\allowbreak{}satWD}). For each $j \ge 0$, define the rescaling scalar
+\[
+u_j := \iota^{-1}\!\bigl(c_{\{w\}}(w, -(\deg \sigma) j)\bigr)^{-1} \in \Qlbar^\times.
+\]
+Given $n \in \N$ and $\varepsilon > 0$, put $M := 1 + \sum_{j=0}^n \norm{u_j} \ge 1$ and apply the extended polynomial approximation on $\mathcal{I}_{\{w\}}$ at precision $\varepsilon / M$ to obtain a finite subset $F \subseteq \mathcal{I}_{\{w\}}$ and coefficients $c_i \in \Qlbar$. Restricting to polynomials in $\Z[X_j]_{j \in J}$ and applying~\textup{(1)} gives $\norm{\operatorname{tr} r(g) - \sum_{i \in F} c_i \operatorname{tr}\rho_i(g)} \le \varepsilon / M \le \varepsilon$ for all $g \in G_E$, while evaluating at the coordinate indeterminate $X_{(w, -(\deg\sigma) j)}$ ($0 \le j \le n$) and multiplying by $u_j$ (using $\norm{u_j} \le M$) yields $\norm{S(j) - \sum_{i \in F} c_i s_j(\rho_i)} \le \norm{u_j}(\varepsilon / M) \le \varepsilon$. Grouping the coefficients $c_i$ over the fibres of $i \mapsto \rho_i$ gives the required joint approximation hypothesis of \cref{res:P10.S7.R13} (formalized as \LeanRef{UpperTheory.\allowbreak{}Gal.\allowbreak{}Lim.\allowbreak{}joint}). \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}[Power sums determine the characteristic polynomial; independence of auxiliary places]\label{res:P10.S7.R15}\Origin{F}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $F$ be a number field, let $\ell$ be a prime, let $\iota : \Qlbar \xrightarrow{\sim} \C$, and let $r, r' : G_F \to \GL_a(\Qlbar)$ be continuous semisimple representations. If for all but finitely many finite places $w$ of $F$ of prime norm there exists a multiset $S$ of complex numbers such that both $r$ and $r'$ are unramified at $w$ with $\iota \det(X - r(\Frob_w^{-1})) = \iota \det(X - r'(\Frob_w^{-1})) = \prod_{\alpha \in S}(X - \alpha)$ for all Frobenius elements $\Frob_w$, then $r \simeq r'$.
+\item Let $F$ be a number field, let $w$ be a finite place of $F$, let $X_1, X_2 \in \WD_w$, and let $\sigma \in W_w$. If for every $n \in \N$ the $n$-th power sums of the roots of $\chi_{X_1}(\sigma)$ and $\chi_{X_2}(\sigma)$ are equal, then $\chi_{X_1}(\sigma) = \chi_{X_2}(\sigma)$.
+\item Let $E$ be a CM field and let $d > 0$ be an integer such that $-d$ is a square in $E$. Then for all but finitely many finite places $w$ of $E$, if the norm $N(w)$ is prime then $w$ is split over $E^+$ and $-d \in (\Q_q^\times)^2$ where $q = N(w)$.
+\item Let $E$ be a CM field, let $\ell$ be a prime, and let $\iota : \Qlbar \xrightarrow{\sim} \C$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For continuous $r \simeq r' : G_E \to \GL_a(\Qlbar)$, any finite place $w$, finite multiset $S$ of complex numbers, and weight assignment $J : (E \to \Qlbar) \to \mathrm{Multiset}(\Z)$, the combined spherical clause at $w$ (requiring Frobenius compatibility at $w$ for $S$ when $w \nmid \ell$, and when $w \mid \ell$ requiring crystallinity, de Rhamness with Hodge--Tate multisets $J$, and $\chi_{\WD(D_{\mathrm{pst}}(r|_{D_w}))}(g) = \prod_{z \in S}(X - z^{-\deg g})$ for all admissible period data, local bridges over $w$, and $g \in W_w$, where $r|_{D_w}$ is potentially semistable by crystallinity) holds for $r$ if and only if it holds for $r'$.
+\item When $w \nmid \ell$, this combined spherical clause is equivalent to Frobenius compatibility at $w$ for $S$.
+\item For any automorphic representation $U$ of $\U_a(\A_{E^+})$, for all but finitely many finite places $w$ of $E$, if $w$ is split over $E^+$ then $U$ is unramified at $w$.
+\end{enumerate}
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{UpperTheory.Gal.Int.\allowbreak{}Core.\allowbreak{}isoOne\_holds, UpperTheory.Gal.Int.\allowbreak{}Core.\allowbreak{}phiPol\_holds, UpperTheory.Gal.Int.\allowbreak{}Core.\allowbreak{}oneUs\_holds, UpperTheory.Gal.TP.\allowbreak{}Sub.\allowbreak{}clConj, UpperTheory.Gal.TP.\allowbreak{}Sub.\allowbreak{}clAway\_holds, UpperTheory.Gal.TP.\allowbreak{}Sub.\allowbreak{}satAE\_holds}\par}
+\begin{proof}
+For \textup{(a)}, exclude the finite set of places where the Frobenius hypothesis fails; by Chebotarev's density theorem (\cref{res:A.4.2}), the set of Frobenius elements $\Frob_w$ at degree-one primes outside this finite set is dense in $G_F$. Since inversion is a homeomorphism of $G_F$ and $\iota$ is injective, $\det(X - r(g)) = \det(X - r'(g))$ on a dense subset of $G_F$, hence everywhere on $G_F$ by continuity of $r$ and $r'$. By the Brauer--Nesbitt theorem (\cref{res:A.4.11}), equality of characteristic polynomials everywhere on $G_F$ implies $r \simeq r'$ (formalized as \LeanRef{GlobalTheory.SplitAttUniq.\allowbreak{}repIso\_of\_dense}).
+
+For \textup{(b)}, the $n = 0$ equality equates the number of roots of the monic polynomials $\chi_{X_1}(\sigma)$ and $\chi_{X_2}(\sigma)$ over $\C$; in characteristic $0$, Newton's identities determine all elementary symmetric polynomials inductively from the power sums, giving $\chi_{X_1}(\sigma) = \chi_{X_2}(\sigma)$ (formalized as \LeanRef{GlobalTheory.CharpolyNewton.\allowbreak{}prod\_eq\_of\_psum\_eq}).
+
+For \textup{(c)}, let $\xi \in E$ satisfy $\xi^2 = -d$. Then $\xi \in \cO_E$, and under any complex embedding $\varphi : E \hookrightarrow \C$ we have $\varphi(\xi)^2 = -d < 0$, so $\re \varphi(\xi) = 0$ and complex conjugation $c$ on $E$ satisfies $c(\xi) = -\xi$. Let $w$ be any finite place of $E$ not dividing $2d \cO_E$ whose norm $q = N(w)$ is prime (excluding finitely many places). Because $\cO_E / w \simeq \F_q$ is generated by $1$, there exists $n \in \Z$ with $\xi - n \in w$. If $c(w) = w$, then $-\xi - n = c(\xi - n) \in w$, whence $2\xi = (\xi - n) - (-\xi - n) \in w$ and $2d = -2\xi^2 \in w$, a contradiction; thus $c(w) \ne w$, so $w$ is split over $E^+$. Moreover, $n^2 + d = -(\xi - n)(\xi + n) \in w \cap \Z = q\Z$, while $q \nmid 2n$ (otherwise $2d = 2(n^2 + d) - 2n \cdot n \in q\Z \subseteq w$, contradicting $w \nmid 2d$). Therefore the polynomial $g(X) := X^2 + d \in \Z_q[X]$ satisfies $g(n) = n^2 + d \in q\Z_q$ and $g'(n) = 2n \in \Z_q^\times$, so Hensel's lemma (\cref{res:A.4.16}) gives a root $z \in \Z_q \subset \Q_q$ (with $z \ne 0$ since $z^2 = -d \ne 0$), i.e., $-d \in (\Q_q^\times)^2$.
+
+For \textup{(d)}, \textup{(i)} follows by conjugating the local representations, their finite-extension models, and (using \cref{res:A.10.4} so de Rham models are potentially semistable) their $D_{\mathrm{pst}}$ Weil--Deligne classes by the intertwining matrix $P \in \GL_a(\Qlbar)$ (formalized as \LeanRef{UpperTheory.\allowbreak{}Gal.\allowbreak{}TP.\allowbreak{}Sub.\allowbreak{}clConj}); \textup{(ii)} holds because no valuation subring over $w \nmid \ell$ can carry a $\Ql$-compatible local bridge into $\C_\ell$, so the $\ell$-adic clauses are vacuous at $w \nmid \ell$ (formalized as \LeanRef{UpperTheory.\allowbreak{}Gal.\allowbreak{}TP.\allowbreak{}Sub.\allowbreak{}clAway\_\allowbreak{}holds}); and \textup{(iii)} follows by picking a non-zero vector $\varphi \in U$ fixed by an open subgroup $L \le \U_a(\A_{E^+,f})$, which contains the local integral points at all but finitely many split places (formalized as \LeanRef{UpperTheory.\allowbreak{}Gal.\allowbreak{}TP.\allowbreak{}Sub.\allowbreak{}satAE\_\allowbreak{}holds}).
+\end{proof}
+
+\begin{theorem}[Odd rank, all forms]\label{res:P10.S7.R16}\Origin{F}
+Let $m \ge 1$ be an odd integer, let $\ell$ be a prime, let $\iota : \Qlbar \xrightarrow{\sim} \C$ be a ring isomorphism, and let $E$ be a CM field satisfying:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item there exists $d_0 > 0$ such that $-d_0$ is a square in $E$;
+\item $[E^+ : \Q]$ is even;
+\item $E/E^+$ is unramified at all finite places;
+\item every place $w \mid \ell$ of $E$ is split over $E^+$;
+\item there exist three places $w_1, w_2, w_3 \mid \ell$ of $E$ lying over three pairwise distinct places of $E^+$.
+\end{enumerate}
+Fix any integer $d > 0$ such that $-d$ is a square in $E$ and in $\Ql$. Then for every automorphic representation $U$ of $\U_m(\A_{E^+})$ and every family $\lambda = (\lambda_\tau)_{\tau : E \hookrightarrow \C}$ of dominant weights of $U$ at all complex embeddings $\tau : E \hookrightarrow \C$, there exists a continuous semisimple representation $r : G_E \to \GL_m(\Qlbar)$ such that at every place $w$ of $E$ that is split over $E^+$, satisfies $-d \in (\Q_q^\times)^2$ for every rational prime $q$ lying below $w$, and at which $U$ is unramified with Satake multiset $B$, the representation $r$ satisfies all four spherical clauses:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item if $w \nmid \ell$, $r$ is unramified at $w$ and $\iota\det(X - r(\Frob_w^{-1})) = \prod_{\alpha \in B}(X - q_w^{(m-1)/2}\alpha)$ for every Frobenius $\Frob_w$;
+\item if $w \mid \ell$, then for every admissible period datum $(P, \mathrm{AI}, T)$, every valuation subring $A \subset \overline{E}$ over $w$ (with decomposition group $D_w$ and Weil group $W_w$), and every local bridge $B_w$ inducing $A$, $r|_{D_w}$ is de Rham with $\tau$-Hodge--Tate multiset
+\[
+\Bigl\{\frac{m-1}{2} - z : z \in \mathrm{HC}_{\iota\tau}(\lambda_{\iota\tau})\Bigr\}
+= \{k - \lambda_{\iota\tau, k} : 0 \le k < m\}
+\]
+for every induced $\tau : E \to \Qlbar$, where $\mathrm{HC}_{\iota\tau}(\lambda_{\iota\tau}) := \{\lambda_{\iota\tau, k} + \frac{m-1}{2} - k : 0 \le k < m\}$;
+\item if $w \mid \ell$, then for every $(P, \mathrm{AI}, T)$, $A$, and $B_w$ as in~\textup{(b)}, $r|_{D_w}$ is crystalline;
+\item if $w \mid \ell$, then for every $(P, \mathrm{AI}, T)$, $A$, and $B_w$ as in~\textup{(b)}, and every $\sigma \in W_w$,
+\[
+\chi_{\WD(D_{\mathrm{pst}}(r|_{D_w}))}(\sigma) = \prod_{\alpha \in B}\Bigl(X - \bigl(q_w^{(1-m)/2}\alpha^{-1}\bigr)^{\deg \sigma}\Bigr).
+\]
+\end{enumerate}
+\end{theorem}
+{\raggedright\sloppy\Lean{UpperTheory.Gal.Int.Core.\allowbreak{}joinU\_holds, UpperTheory.Gal.Int.Core.\allowbreak{}CoreUd, UpperTheory.Gal.Int.Core.\allowbreak{}joinU\_of, UpperTheory.Gal.Int.Core.\allowbreak{}limU\_of\_limOdd}\par}
+\begin{proof}
+First, hypotheses \textup{(ii)}--\textup{(iv)} together with the fixed integer $d > 0$ satisfy the field hypotheses of \cref{res:P10.S7.R14}. Combining \cref{res:P10.S7.R14} and \cref{res:P10.S7.R13} yields the odd-rank single-pair theorem with the full characteristic polynomial at $\ell$: for any pair $(u, v)$ of places above $\ell$ lying over distinct places of $E^+$ and any finite set $T$ of non-split places outside which $U$ is unramified, there exists $r_{u,v} : G_E \to \GL_m(\Qlbar)$ continuous semisimple satisfying \textup{(a)} at all usable $w \nmid \ell$ where $U$ is unramified, and \textup{(b)}, \textup{(c)}, and \textup{(d)} at all $w \mid \ell$ lying over a different place of $E^+$ from both $u$ and $v$ where $U$ is unramified; indeed, \cref{res:P10.S7.R14}\textup{(iii)} and \cref{res:P10.S7.R13} equate all power sums of $\chi_{\WD(D_{\mathrm{pst}}(r_{u,v}|_{D_w}))}(\sigma)$ and $\prod_{\alpha \in B}(X - (q_w^{(1-m)/2}\alpha^{-1})^{\deg \sigma})$ for every $\sigma \in W_w$ (formalized as \LeanRef{UpperTheory.Gal.Int.Core.\allowbreak{}limU\_of\_limOdd}), and \cref{res:P10.S7.R15}\textup{(b)} upgrades equality of power sums to equality of characteristic polynomials.
+
+Picking a non-zero vector $\varphi \in U$ fixed by an open subgroup of $\U_m(\A_{E^+,f})$ gives a finite set $T$ of non-split places outside which $U$ is unramified (formalized as \LeanRef{UpperTheory.Gal.Int.Core.\allowbreak{}autT\_holds}). By hypothesis \textup{(v)}, we have three places $w_1, w_2, w_3 \mid \ell$ pairwise apart over $E^+$; define $r := r_{w_2, w_1}$.
+
+Let $w$ be any usable place at which $U$ is unramified with Satake multiset $B$. If $w \nmid \ell$, then $r$ already satisfies \textup{(a)} by construction, and \textup{(b)}--\textup{(d)} are vacuous at $w \nmid \ell$ by \cref{res:P10.S7.R15}\textup{(d)(ii)}. Suppose instead that $w \mid \ell$. Since the underlying places of $w_1, w_2, w_3$ in $E^+$ are pairwise distinct, the underlying place of $w$ in $E^+$ can coincide with at most one of them, so at least one of the three pairs $(u, v) \in \{(w_3, w_2), (w_3, w_1), (w_2, w_1)\}$ satisfies that $w$ lies over a different place of $E^+$ from both $u$ and $v$. Take $s := r_{u,v}$; then $s$ satisfies \textup{(b)}, \textup{(c)}, and \textup{(d)} at $w$, while \textup{(a)} is vacuous at $w \mid \ell$.
+
+By \cref{res:P10.S7.R15}\textup{(c)} and \cref{res:P10.S7.R15}\textup{(d)(iii)}, for all but finitely many finite places $v$ of $E$ of prime norm, $v \nmid \ell$, $v$ is usable for $d$, and $U$ is unramified at $v$; hence $s$ and $r$ have the same Frobenius characteristic polynomial at almost all prime-norm places. By \cref{res:P10.S7.R15}\textup{(a)}, $s \simeq r$. Setting $S := \{q_w^{(m-1)/2}\alpha : \alpha \in B\}$, the unramified Weil--Deligne characteristic polynomial $\prod_{\alpha \in B}(X - (q_w^{(1-m)/2}\alpha^{-1})^{\deg \sigma})$ agrees with $\prod_{z \in S}(X - z^{-\deg \sigma})$ (formalized as \LeanRef{UpperTheory.Gal.TP.Sub.\allowbreak{}satPol\_holds}), so $s$ satisfies the combined spherical clause at $w$ for $S$ (matching the four spherical clauses with the combined clause, formalized as \LeanRef{UpperTheory.Gal.TP.\allowbreak{}sphG\_iff\_cl}); finally, \cref{res:P10.S7.R15}\textup{(d)(i)} transports the combined spherical clause at $w$ from $s$ to $r$, giving \textup{(a)}--\textup{(d)} for $r$ at $w$.
+\end{proof}

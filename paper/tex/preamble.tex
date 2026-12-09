@@ -1,0 +1,35 @@
+% preamble.tex -- shared preamble of the paper (loaded by main.tex and by the per-section build harness).
+% Section files contain BODY ONLY (no \documentclass, no \begin{document}); they may use everything loaded here
+% and the macros of macros.tex, and nothing else.
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{enumitem,booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+% Numbered results: one counter, numbered within sections.
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{construction}{Construction}{Constructions}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+
+% Unicode characters typed directly in a few section files, which the T1 fonts lack (added 30 Nov 2026).
+\usepackage{newunicodechar}
+\newunicodechar{₀}{\textsubscript{0}}
+\newunicodechar{₁}{\textsubscript{1}}
+\newunicodechar{₂}{\textsubscript{2}}
+\newunicodechar{–}{--}
+\newunicodechar{—}{---}
+\newunicodechar{Č}{\v{C}}
+
+\input{macros}

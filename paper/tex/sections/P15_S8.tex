@@ -1,0 +1,364 @@
+\section{Appendix A.8: CM elliptic curves and formal groups (Parts V, VII)}
+
+This section records the classical theorems on CM elliptic curves, formal groups, integral Weyl modules, hermitian mass formulas, unitary adelic volumes, and abelian-scheme key formulas used in Parts~V and~VII (and Parts~IV, VI, VIII--XIV), tailored to their formalisation interfaces.
+
+\begin{theorem}[Kronecker's first limit formula, class number formula, and Chowla--Selberg]\label{res:A.8.1}\Origin{C}
+\textup{(i)} Set $E(\tau, s) := \sum_{(m,n) \in \Z^2 \setminus \{(0,0)\}} (\im \tau)^s \abs{m\tau + n}^{-2s}$ for $\tau \in \mathbb{H}$ and $s > 1$. Then
+\[
+\lim_{s \to 1^+} \left( E(\tau, s) - \frac{\pi}{s - 1} \right) = 2\pi(\gamma - \log 2) - \pi \log(\im \tau) - 2\pi \log \abs{\eta(\tau)}^2,
+\]
+where $\gamma$ is Euler's constant and $\eta$ is the Dedekind eta function.
+
+\textup{(ii)} Let $K$ be an imaginary quadratic field of discriminant $-d$ ($d > 4$), class number $h_K$, and Kronecker character $\chi$ modulo $d$ ($\chi(n) = \bigl(\frac{-d}{n}\bigr)$ for odd $n$). For any $\sigma : K \hookrightarrow \C$ and class points $\tau_c \in \mathbb{H}$ ($c \in \mathrm{Cl}(\cO_K)$, meaning $\sigma(\mathfrak{a}_c) = \omega_c(\Z\tau_c + \Z)$ for an invertible fractional ideal $\mathfrak{a}_c \in c$ and $\omega_c \in \C^\times$), one has $L(1, \chi) = \pi h_K / \sqrt{d}$ and
+\[
+\frac{1}{h_K} \sum_{c \in \mathrm{Cl}(\cO_K)} \log\bigl(4\pi (\im \tau_c) \abs{\eta(\tau_c)}^4\bigr) = \gamma + \log\frac{2\pi}{\sqrt{d}} - \LdL{\chi}.
+\]
+
+\textup{(iii)} Let $d$ be a prime with $d \equiv 7 \pmod{16}$, let $\Kd = \Q(\sqrt{-d})$ with Kronecker character $\chi$, and let $E/\Kd$ be an abelian CM extension endowed with an embedding $\varphi_0 : E \hookrightarrow \C$, the induced CM type $\Psi = \{\tau : E \hookrightarrow \C : \tau|_{\Kd} = \varphi_0|_{\Kd}\}$, and a splitting $\mathfrak{D}_{E/\Kd} = \mathfrak{b}\overline{\mathfrak{b}}$ of the relative different into coprime ideals $\mathfrak{b}, \overline{\mathfrak{b}} \subset \cO_E$ stable under $\Gal(E/\Kd)$ (as in a host datum). For a lattice $\Lambda \subset \C$, write $g_2(\Lambda) = 60\sum_{z \in \Lambda \setminus \{0\}} z^{-4}$, $g_3(\Lambda) = 140\sum_{z \in \Lambda \setminus \{0\}} z^{-6}$, $\Delta(\Lambda) = g_2(\Lambda)^3 - 27 g_3(\Lambda)^2$, and $\operatorname{area}(\Lambda)$ for its Euclidean covolume. For any nonzero ideal $\mathfrak{c} \subset \cO_{\Kd}$ with $(N\mathfrak{c}, 2d) = 1$, $\delta \in \C$ with $\delta^{12} = \Delta(\varphi_0(\mathfrak{c}))$, $\Lambda = \delta\,\varphi_0(\mathfrak{c})$ (so $\Delta(\Lambda) = 1$), any number field $M \subset \C$ containing $g_2(\Lambda), g_3(\Lambda)$ and $\tau(E)$ for all $\tau \in \Psi$, and each $\tau \in \Psi$, define the line
+\[
+\ell_\tau := \bigl\{s \in M : s\,e_\tau \in \cO_M\text{-span of } \{(\tau'(a))_{\tau' \in \Psi} : a \in \mathfrak{b}^{-1}\} \subset M^\Psi\bigr\};
+\]
+then for any nonzero $s \in \ell_\tau$, the mean log-period of $\ell_\tau$ satisfies
+\begin{align*}
+\frac{1}{[M:\Q]}\left(2\log[\ell_\tau : \cO_M s] - \sum_{\rho : M \hookrightarrow \C} \log \frac{\pi \abs{\rho(s)}^2}{\operatorname{area}(\Lambda^\rho)}\right)
+&= \gamma + \log\frac{2\pi}{\rd_E} - \re \LdL{\chi} \\
+&= \log\Om,
+\end{align*}
+where $\Lambda^\rho \subset \C$ denotes the lattice with invariants $\rho(g_2(\Lambda)), \rho(g_3(\Lambda))$. Moreover, for every squarefree $d \ge 7$ with $d \equiv 3 \pmod 4$, $\Kd = \Q(\sqrt{-d})$, and Kronecker character $\chi$, there exist a number field $M_0 \subset \C$ containing $w = (1 + i\sqrt{d})/2$ and a principally polarised elliptic curve $P/\cO_{M_0}$ with $\cO_{M_0}$-basis $v$ of $\Lie(P)$ whose generic fibre $P_0/M_0$ admits an endomorphism $W \in \End(P_0)$ satisfying $W^2 - W + \frac{1+d}{4}\mathrm{id} = 0$ and acting on $\Lie(P_0)$ as multiplication by $w$, and whose complex fibre along the inclusion $M_0 \hookrightarrow \C$ has period lattice homothetic to $\Z + \Z w$, such that for each embedding $s : M_0 \hookrightarrow \C$ the normalised Hermitian Lie norm $n(s) := \pi \re H_s(w_s, w_s) > 0$ (where $(H_s, \chi_s)$ is the Appell--Humbert datum of a holomorphic uniformisation $\C/\Lambda_s \xrightarrow{\sim} P_s(\C)$ of the base-changed fibre along $s$ and $w_s \in \C$ represents the base-changed Lie vector $v_s$, independent of the choice of uniformisation) satisfies
+\[
+-\frac{1}{[M_0:\Q]} \sum_{s : M_0 \hookrightarrow \C} \log n(s) = \gamma + \log\frac{2\pi}{\sqrt{d}} - \LdL{\chi};
+\]
+and for every CM field $E' \supset \Kd$, every nonzero fractional ideal $\mathfrak{A}$ of $\cO_{E'}$ with $\mathfrak{A}\overline{\mathfrak{A}} = \mathfrak{D}_{E'/\Kd}^{-1}$, and every number field $L$ with embeddings $\iota_0 : M_0 \hookrightarrow L$ and $\varsigma : E' \hookrightarrow L$, setting $\mathfrak{c}_L := \cO_L\,\varsigma(\mathfrak{A}\mathfrak{D}_{E'/\Kd})$, twice its normalised Arakelov degree satisfies
+\[
+-\frac{2}{[L:\Q]}\log N(\mathfrak{c}_L) - \frac{1}{[L:\Q]} \sum_{s : L \hookrightarrow \C} \log n(s \circ \iota_0) = \gamma + \log\frac{2\pi}{\rd_{E'}} - \LdL{\chi}.
+\]
+\end{theorem}
+\Lean{GlobalTheory.\allowbreak tendsto\_\allowbreak realEisenstein\_\allowbreak sub\_\allowbreak pole, GlobalTheory.\allowbreak LFunction\_\allowbreak one\_\allowbreak and\_\allowbreak mean\_\allowbreak log\_\allowbreak eta, GlobalTheory.\allowbreak chowla\_\allowbreak selberg\_\allowbreak eta, GlobalTheory.\allowbreak MeanPeriodClosed.\allowbreak meanPeriod, GlobalTheory.\allowbreak chowla\_\allowbreak selberg\_\allowbreak lie\_\allowbreak lines}
+\begin{proof}
+Part~(i) is Kronecker's first limit formula (Kronecker 1863; Weil, \emph{Elliptic Functions}, ch.~IX; citation from memory; primary text to verify). Part~(ii) is Lerch (1897; citation from memory; primary text to verify) and Chowla--Selberg (A.~Selberg and S.~Chowla, J.~Reine Angew.\ Math.\ 227 (1967), 86--110, \S12): since $d > 4$ gives $\cO_K^\times = \{\pm 1\}$, $\zeta_K(s) = \frac{1}{2}(2/\sqrt{d})^s \sum_c E(\tau_c, s)$ ($s > 1$); comparing Laurent expansions at $s = 1$ with $\zeta_K(s) = \zeta(s)L(s, \chi)$ via~(i) gives~(ii) (and since $\chi$ is real-valued, $\LdL{\chi} \in \R$). Part~(iii) is the Faltings-height Chowla--Selberg formula (Deligne, S\'em.\ Bourbaki 616 (1985); Nakkajima--Taguchi 1991; Colmez 1993): using $\Delta(a(\Z\tau+\Z)) = (2\pi/a)^{12}\eta(\tau)^{24}$, a double count via unit-discriminant models and integral isogenies equates the Galois average with the class-group average, and passing from $\Kd$ to $E$ (or $E'$) via $\mathfrak{D}_{E/\Kd} = \mathfrak{b}\bar{\mathfrak{b}}$ (or $\mathfrak{A}\overline{\mathfrak{A}} = \mathfrak{D}_{E'/\Kd}^{-1}$) gives the Part~V mean-period and Lie-line identities. In the formalisation, the Lie-line statement assumes the existence package for unit-discriminant CM curves, which is supplied unconditionally from complex theta uniformisation, base-change, and extension laws.
+\end{proof}
+
+\begin{theorem}[Good reduction of CM curves, N\'eron--Ogg--Shafarevich, Serre--Tate, and $j$-valuations]\label{res:A.8.2}\Origin{C}
+\textup{(i)} Let $R$ be a DVR with fraction field $F$, residue field $k_R$, separable closure $\Omega \supset F$, valuation subring $V \subset \Omega$ lying over $R$, and $A/F$ an abelian scheme. \textup{(a)} If $k_R$ is perfect, the following are equivalent: $A$ has good reduction over $R$; $A[m](\Omega)$ is unramified at $V$ for all $m \ge 1$ invertible in $k_R$; $A[m](\Omega)$ is unramified at $V$ for infinitely many $m \ge 1$ invertible in $k_R$; $T_\ell A$ is unramified at $V$ for some prime $\ell$ invertible in $k_R$. \textup{(b)} If $k_R$ is perfect and $\ell$ is a prime invertible in $k_R$, $A$ has potential good reduction over $R$ iff inertia at $V$ acts through a finite quotient on $T_\ell A$. \textup{(c)} If $k_R$ is finite and $A$ has CM by an order in a number field $K'$ with $[K' : \Q] = 2 \dim A$, then $A$ has potential good reduction over $R$.
+
+\textup{(ii)} For every prime $p > 3$ with $p \equiv 3 \pmod 4$, there exist a number field $F \subset \C$ and an elliptic curve $A/F$ with $F = \Q(j(\Lambda))$ ($\Lambda = \cO_{\Q(\sqrt{-p})}$), $j(A) = j(\Lambda)$, good reduction outside $p$, and minimal discriminant $-p^3$ up to a local unit at every finite place of $F$.
+
+\textup{(iii)} Let $d \ge 1$ be squarefree with $d \equiv 3 \pmod 4$, $\Lambda \subset \C$ a lattice with CM by $\cO_{\Q(\sqrt{-d})}$, $\ell \ge 5$ a prime with $\ell \nmid d$, and $\iota : \C \xrightarrow{\sim} \C_\ell$. If $\iota(j(\Lambda)) \in \widehat{\Q_\ell^{\mathrm{unr}}}$, $\abs{\iota(j(\Lambda))}_\ell \le 1$, and $\iota(j(\Lambda)) \neq 0$, then $\abs{\iota(j(\Lambda))}_\ell = \ell^{3m}$ for some $m \in \Z$.
+\end{theorem}
+\Lean{ReciprocityTheory.\allowbreak ChartRestriction.\allowbreak L1.\allowbreak valDiv3, GlobalTheory.\allowbreak Published.\allowbreak IsGoodCMCurve, GlobalTheory.\allowbreak Published.\allowbreak CMCurveGoodOutsidePrimeSt, GlobalTheory.\allowbreak Published.\allowbreak SerreTateGoodReductionSt}
+\begin{proof}
+Part~(i) is N\'eron--Ogg--Shafarevich and Serre--Tate (Ann.\ of Math.\ 88 (1968), 492--517, Thms.~1--2, and for (c) Thm.~6 with Cor.~3; citation from memory; primary text to verify). Part~(ii) is due to Deuring (1941) and Gross (LNM 776 (1980), \S\S11--13 and Ch.~5 (\S\S21, 23); see also Compositio Math.\ 45 (1982), \S3, Prop.~3.2). For Part~(iii) (Silverman, \emph{Advanced Topics}, II.4--II.6): since $d \equiv 3 \pmod 4$ and $j(\Lambda) \neq 0$, we have $d \ge 7$, so $K = \Q(\sqrt{-d})$ satisfies $\cO_K^\times = \{\pm 1\}$; since $\ell \nmid d$, $K$ embeds into $F_0 := \widehat{\Q_\ell^{\mathrm{unr}}}$. Choosing an elliptic curve $E/F_0$ with $j(E) = \iota(j(\Lambda)) \in \cO_{F_0}$, all its $\cO_K$-endomorphisms are defined over $F_0$, and $E$ acquires good reduction over a totally ramified finite extension $L/F_0$ with special fibre $\bar{E}_0$ over $\overline{\F}_\ell$. For a prime $p \neq \ell$, $\Gal(L/F_0)$ acts on $T_p E$ via automorphisms of $\bar{E}_0$ centralising $\cO_K \subset \End(\bar{E}_0)$; since $\ell \ge 5$ and $K \neq \Q(\sqrt{-1}), \Q(\sqrt{-3})$, that centraliser is $\cO_K^\times = \{\pm 1\}$ in both the ordinary and supersingular cases. Hence the quadratic twist $\tilde{E}/F_0$ cutting out this inertia character has unramified $T_p \tilde{E}$, hence good reduction over $\cO_{F_0}$ by~(i)(a). On a minimal good Weierstrass model over $\cO_{F_0}$, $\abs{\Delta(\tilde{E})}_\ell = 1$ and $c_4(\tilde{E}) \in \cO_{F_0}$, so $\abs{\iota(j(\Lambda))}_\ell = \abs{1728 c_4(\tilde{E})^3 / \Delta(\tilde{E})}_\ell = \abs{c_4(\tilde{E})}_\ell^3 \in \ell^{3\Z}$ (as $\ell \ge 5$). The formalisation instead proves~(iii) directly via unit-product relations of $\wp$-values over torsion points of order prime to $3$.
+\end{proof}
+
+\begin{theorem}[Honda theory, Lubin--Tate groups, Hazewinkel's lemma, and Dwork's lemma]\label{res:A.8.3}\Origin{C}
+\textup{(i)} Let $F$ be an ultrametric normed field of characteristic $0$ with $\abs{2} = 1$, and $g_2, g_3 \in F$ with $\abs{g_2}, \abs{g_3} \le 1$. The logarithm $f$ and exponential $e$ of the formal group of $y^2 = 4x^3 - g_2 x - g_3$ (equivalently $Y^2 = x^3 - \tfrac{g_2}{4}x - \tfrac{g_3}{4}$ with $y = 2Y$) in the parameter $t = -2x/y = -x/Y$ form an integral Honda pair: $f(0) = 0$, $f'(0) = 1$, $e(0) = 0$, $f(e(X)) = e(f(X)) = X$, and $f'(X)$ and $e(f(X) + f(Y))$ have coefficients of norm at most $1$.
+
+\textup{(ii)} Let $F$ be an ultrametric normed field of characteristic $0$, $p > 2$ an odd prime with $\abs{p} < 1$ generating the maximal ideal of $\cO_F$ ($\abs{a} < 1 \implies \abs{a} \le \abs{p}$), and $\sigma : F \to F$ an isometric endomorphism ($\abs{\sigma(a)} = \abs{a}$ for all $a \in F$) lifting Frobenius ($\abs{\sigma(a) - a^p} < 1$ for $\abs{a} \le 1$).
+\textup{(a)} Suppose $F$ is complete with algebraically closed residue field, and $(f, e)$ is an integral Honda pair over $F$ (formal inverses with $f(0) = 0$, $f'(0) = 1$, $e(0) = 0$, and both $f'(X)$ and $e(f(X) + f(Y))$ integral). If $w \in F$ satisfies $\sigma^2(w) = w$, $\abs{\sigma(w) - w} = 1$, $e(wf(X))$ is integral, and $e(pf(X))$ has a coefficient of norm $1$ in degree at most $p^2$, then there exists $\eps \in F$ with $\abs{\eps} = 1$ such that $e\bigl(\eps \sum_{j \ge 0} p^{-j} X^{p^{2j}}\bigr)$ is integral.
+\textup{(b)} Without assuming completeness, algebraically closed residue field, or integrality of $f'$ or the formal group law, if $f, e \in F[[X]]$ satisfy $f(0) = 0$, $f'(0) = 1$, $e(0) = 0$, $f(e(X)) = e(f(X)) = X$, and $c, \eps \in F$ satisfy $\abs{\eps} = 1$, $\eps = c\,\sigma^2(\eps)$, and all coefficients of $p f(X) - c (\sigma^2 f)(X^{p^2})$ have norm at most $\abs{p}$, then $e\bigl(\eps \sum_{j \ge 0} p^{-j} X^{p^{2j}}\bigr)$ is integral.
+
+\textup{(iii)} Let $F$ be an ultrametric normed field of characteristic $0$, $p$ a prime with $\abs{p} = p^{-1}$, and $\sigma : F \to F$ an endomorphism with $\abs{\sigma(a) - a^p} \le p^{-1}$ for $\abs{a} \le 1$. For $\Psi \in F[[X_1, \dots, X_r]]$ with $\Psi(0) = 0$, $\exp(\Psi)$ has coefficients of norm at most $1$ iff $\Psi^\sigma(X_1^p, \dots, X_r^p) - p\Psi(X_1, \dots, X_r)$ has coefficients of norm at most $p^{-1}$.
+\end{theorem}
+\Lean{GlobalTheory.\allowbreak T.\allowbreak isIntegralHondaLogarithmPair\_\allowbreak shortWeierstrass, GlobalTheory.\allowbreak T.\allowbreak heightTwo\_\allowbreak formalGroup\_\allowbreak unramified\_\allowbreak multiplier, GlobalTheory.\allowbreak T.\allowbreak honda\_\allowbreak functional\_\allowbreak equation\_\allowbreak one\_\allowbreak term\_\allowbreak type, Formalism.\allowbreak InvariantFactorPaths.\allowbreak G7.\allowbreak Top.\allowbreak dworkMv}
+\begin{proof}
+Parts~(i) and~(ii) are Lubin--Tate theory, Honda's classification of formal groups by logarithms, and Hazewinkel's functional-equation lemma (Lubin--Tate, Ann.\ of Math.\ 81 (1965); Honda, J.~Math.\ Soc.\ Japan 22 (1970), Thms.~1--4; Hazewinkel, \emph{Formal Groups}, \S\S2, 10; citation from memory; primary text to verify). Part~(iii) is Dwork's lemma (Dwork, Amer.\ J.~Math.\ 82 (1960), Lemma~1; citation from memory; primary text to verify). All match the classical statements in characteristic~$0$.
+\end{proof}
+
+\begin{theorem}[The $p$-adic sigma cocycle and the Frobenius--Stickelberger isogeny formula]\label{res:A.8.4}\Origin{C}
+\textup{(i)} Let $F$ be an ultrametric normed field of characteristic $0$, $g_2, g_3, s_2, c_0, a_1, a_3 \in F$, $P(X) \in F[[X]]$ the regular part of the Weierstrass $\wp$-series ($P(0) = 0$, $P$ even, $(-2 + X^3 P')^2 = 4(1 + X^2 P)^3 - g_2 X^4(1 + X^2 P) - g_3 X^6$), and $\mathcal{F}(X, Y) \in \cO_F[[X, Y]]$ an integral formal power series with $\mathcal{F}(0,0) = 0$, logarithm $l(X) \in F[[X]]$ ($l(0) = 0$, $l'(0) = 1$, $l(\mathcal{F}(X, Y)) = l(X) + l(Y)$), and formal inverse $i(X) \in \cO_F[[X]]$ ($i(0) = 0$, $l(i(X)) = -l(X)$). Suppose there exists $\epsilon(X) \in \cO_F[[X]]$ with $\epsilon(0) = 1$ satisfying
+\begin{align*}
+X^2(1 + l^2(P \circ l)) &= l^2(\epsilon + c_0 X^2), \\
+X^3(-2 + l^3(P' \circ l)) &= l^3(-2\epsilon + a_1 X \epsilon + a_3 X^3), \\
+\epsilon(X_0) X_1^2 - \epsilon(X_1) X_0^2 &= c(X_0, X_1)\,\mathcal{F}(X_0, X_1)\,\mathcal{F}(X_0, i(X_1))
+\end{align*}
+for some $c \in \cO_F[[X_0, X_1]]$ with $c(0,0) = -1$, together with
+\[
+\begin{aligned}
+\det\bigl(X_j^3,\; X_j\epsilon(X_j),\; &-\epsilon(X_j)\bigr)_{j=0,1,2} \\
+&= e(X_0, X_1, X_2)\,\mathcal{F}(\mathcal{F}(X_0, X_1), X_2)\prod_{0 \le a < b \le 2}(X_a - X_b)
+\end{aligned}
+\]
+(where $j = 0, 1, 2$ indexes the rows of the $3 \times 3$ matrix) for some $e \in \cO_F[[X_0, X_1, X_2]]$ with $e(0,0,0) = -1$. Setting
+\begin{align*}
+\Sigma_P(Z) &:= -\int_0^Z \int_0^u P(t)\,dt\,du, &
+\phi_0(X) &:= -\Sigma_P(l(X)) + \frac{s_2}{2}l(X)^2 - \log\frac{l(X)}{X},
+\end{align*}
+and $H(X_0, X_1) := \phi_0(\mathcal{F}(X_0, X_1)) - \phi_0(X_0) - \phi_0(X_1)$, one has: \textup{(a)} $H$ is symmetric ($H(X_1, X_0) = H(X_0, X_1)$) and divisible by $X_0 X_1$; \textup{(b)} both three-variable coboundaries $H(\mathcal{F}(X_0, X_1), X_2) - H(X_0, X_2) - H(X_1, X_2)$ and $H(X_2, \mathcal{F}(X_0, X_1)) - H(X_2, X_0) - H(X_2, X_1)$ have zero constant term and integral exponentials; \textup{(c)} for every $n \ge 3$, the constant term of $\bigl(l'(X)^{-1} \frac{d}{dX}\bigr)^n \phi_0(X)$ has norm at most $1$.
+
+\textup{(ii)} Let $\Lambda \subset \C$ be a lattice, $\alpha \in \C^\times$ with $\alpha \Lambda \subseteq \Lambda$, and $S \subset \C \setminus \Lambda$ a finite set of representatives for $(\alpha^{-1}\Lambda / \Lambda) \setminus \{0\}$. With $\sigma^*(z) := \sigma_\Lambda(z) \exp(-s_2(\Lambda) z^2/2)$, where $s_2(\Lambda) = (\eta_1 \overline{\omega}_2 - \eta_2 \overline{\omega}_1)/(\omega_1 \overline{\omega}_2 - \omega_2 \overline{\omega}_1)$ for a $\Z$-basis $(\omega_1, \omega_2)$ of $\Lambda$ with quasi-periods $\eta_i = 2\zeta_\Lambda(\omega_i/2)$, one has for all $z \in \C \setminus \Lambda$:
+\[
+\sigma^*(\alpha z)^2 = \alpha^2\,\sigma^*(z)^{2(\abs{S}+1)} \prod_{P \in S} \bigl(\wp_\Lambda(z) - \wp_\Lambda(P)\bigr).
+\]
+\end{theorem}
+\Lean{Formalism.\allowbreak L2.\allowbreak Th1.\allowbreak B.\allowbreak first\_\allowbreak level\_\allowbreak all\_\allowbreak formal\_\allowbreak groups, Formalism.\allowbreak L2.\allowbreak Th1.\allowbreak F.\allowbreak isogenySigma}
+\begin{proof}
+Part~(i) is a formal-group form of the Mazur--Tate / Bernardi properties of the $p$-adic sigma function, proved directly in Part~VII: for the Weierstrass formal group, the cocycle integrality of~(b) is proved at every prime in \cref{res:P7.S5.R07.L17,res:P7.S5.R07.L18} and when $\abs{2} = 1$ via halving in \cref{res:P7.S5.R08.L6,res:P7.S5.R08.L7,res:P7.S5.R08.L8}, and the higher-jet integrality of~(c) follows in \cref{res:P7.S5.R08.L1}~\textup{(a)}; the same formal-series derivation applies verbatim under the abstract hypotheses of~(i). Since $\exp(-\phi_0(X)) = \sigma^*(l(X)) / X$, $H = \delta_{\mathcal{F}}\phi_0$ is the logarithm of the normalised cubical cocycle of $\sigma^* \circ l$; the Weierstrass and determinant relations encode the parallelogram and Frobenius--Stickelberger identities, giving~(a)--(b) and integrality of higher invariant derivatives in~(c). Part~(ii) is a classical $\sigma$-function isogeny product formula (cf.\ Whittaker--Watson, \emph{A Course of Modern Analysis}, Ch.~XX, \S20.53, on expressing elliptic functions as quotients of $\sigma$-functions; see also Frobenius--Stickelberger, J.~Reine Angew.\ Math.\ 83 (1877), 175--179, for the related determinant and multiplication identities), transferred directly to $\sigma^*$ by comparing divisors, quasi-periodicity multipliers, and leading behaviour at $z = 0$.
+\end{proof}
+
+\begin{theorem}[Standard monomial theory and integral duality of Weyl modules]\label{res:A.8.5}\Origin{C}
+\textup{(i)} Let $R$ be an integral domain, $k, n \in \N$, and $\nu : \{0, \dots, n-1\} \to \N$. Define the dual Weyl module $\nabla_R(k, n, \nu) \subset R[z_{ab}]_{0 \le a < k,\, 0 \le b < n}$ to be the $R$-submodule of polynomials homogeneous of degree $\nu_b$ in the $b$th column $\{z_{ab} : 0 \le a < k\}$ for each $b$ and invariant under all column additions $\mathrm{col}_j \mapsto \mathrm{col}_j + T\,\mathrm{col}_l$ ($0 \le l < j < n$) in $R[z_{ab}][T]$. A bideterminant of column multidegree $\nu$ is a product $\prod_{i=0}^{K-1} \det(z_{I_i(p), q})_{0 \le p, q < s_i}$ with $s_i \le n$, $I_i : \{0, \dots, s_i - 1\} \to \{0, \dots, k-1\}$ strictly increasing, and $\#\{i : q < s_i\} = \nu_q$ for all $q$. An interlaced exponent matrix of column sums $\nu$ is an array $m = (m_{ab}) \in \N^{k \times n}$ with $\sum_{a < k} m_{ab} = \nu_b$ and $\sum_{i \le a} m_{i, l+1} \le \sum_{i < a} m_{i, l}$ for all $0 \le l < n - 1$ and $0 \le a < k$ (such arrays are indexed by semistandard Young tableaux of transpose shape when $\nu$ is non-increasing, and are empty otherwise). Endow $\N^{k \times n}$ with the column-lexicographic order (comparing column by column $b = 0, \dots, n-1$, and top to bottom $a = 0, \dots, k-1$ within each column). Then $\nabla_R(k, n, \nu)$ is free over $R$ with a basis indexed by the interlaced exponent matrices $m$ of column sums $\nu$, each basis element being a bideterminant of column multidegree $\nu$, homogeneous of row weight $\bigl(\sum_{b < n} m_{ab}\bigr)_{0 \le a < k}$, and having leading monomial $z^m$ with coefficient $1$ in column-lexicographic order.
+
+\textup{(ii)} Let $r, n \in \N$ with $n \le r$ and $\nu : \{0, \dots, n-1\} \to \N$ non-increasing (with $\nu_n := 0$). On $\Q[z_{ab}]$ ($0 \le a < r$, $0 \le b < n$), define the Fock bilinear form $\langle \sum_\alpha c_\alpha z^\alpha, \sum_\beta d_\beta z^\beta \rangle := \sum_\alpha c_\alpha d_\alpha \alpha!$ ($\alpha! = \prod_{a,b} \alpha_{ab}!$), and set $\langle x, y \rangle_{\mathrm{std}} := \langle x, y \rangle / \langle hw_\nu, hw_\nu \rangle$, where $hw_\nu := \prod_{s=0}^{n-1} \det(z_{ab})_{0 \le a,b \le s}^{\nu_s - \nu_{s+1}}$. Let $\Delta_\Z(r, n, \nu) \subset \Z[z_{ab}]$ be the $\Z$-span of all words in the divided-power row operators $E_{ab}^{(c)}$ (the coefficient of $T^c$ in $z_{b,\cdot} \mapsto z_{b,\cdot} + T\,z_{a,\cdot}$) applied to $hw_\nu$, and let $\iota : \Z[z_{ab}] \hookrightarrow \Q[z_{ab}]$ be the canonical inclusion. Then
+\[
+\iota\bigl(\nabla_\Z(r, n, \nu)\bigr) = \bigl\{ x \in \nabla_\Q(r, n, \nu) : \langle x, \iota(y) \rangle_{\mathrm{std}} \in \Z \text{ for all } y \in \Delta_\Z(r, n, \nu) \bigr\}.
+\]
+\end{theorem}
+\Lean{Formalism.\allowbreak L2.\allowbreak DIV.\allowbreak nabla\_\allowbreak eq\_\allowbreak dual\_\allowbreak weyl\_\allowbreak holds, Formalism.\allowbreak GradedWeylDivisibility.\allowbreak sSBasis}
+\begin{proof}
+Part~(i) is standard monomial theory (Doubilet--Rota--Stein 1974; De Concini--Eisenbud--Procesi, Invent.\ Math.\ 56 (1980); Akin--Buchsbaum--Weyman, Adv.\ Math.\ 44 (1982)). Part~(ii) is contravariant integral duality of Weyl and Schur modules (Jantzen, \emph{Representations of Algebraic Groups}, II.8; citation from memory; primary text to verify): since transposed words in the divided-power row operators extract leading-word evaluation coefficients on $hw_\nu$ under the Fock pairing, integrality of $\langle x, \iota(y)\rangle_{\mathrm{std}}$ for all $y \in \Delta_\Z(r, n, \nu)$ forces all lower-triangular coefficients of $x \in \nabla_\Q(r, n, \nu)$ to lie in $\Z$, whence the column-triangularity of the semistandard bideterminants of~(i) yields $x \in \iota(\nabla_\Z(r, n, \nu))$.
+\end{proof}
+
+\begin{theorem}[Siegel's mass formula for hermitian lattices and quadric point counts]\label{res:A.8.6}\Origin{C}
+\textup{(i)} Let $E$ be a CM number field unramified over its maximal totally real subfield $\Ep$ (meaning that for every maximal ideal $\mathfrak{P} \subset \cO_E$ there exists $\theta \in \cO_E$ with $\theta - \bar{\theta} \notin \mathfrak{P}$), with $f := [\Ep : \Q]$, absolute discriminant $d_E := \operatorname{disc}(E/\Q)$, and $v := \abs{d_E}^{1/(2f)}/2 = \rd_E / 2$. For every $M \ge 3$ and any orthonormal $\cO_E$-lattices $L$ of rank $M$ and $L'$ of rank $M - 1$ (each possessing an $\cO_E$-basis $(e_i)$ with $h(e_i, e_j) = \delta_{ij}$ in its hermitian space over $E$, which is necessarily totally positive definite), with $\operatorname{mass}(L) := \sum_{[\Lambda'] \in \mathrm{gen}(L)} \abs{\mathrm{Aut}(\Lambda')}^{-1}$ over the isometry classes in the genus of $L$,
+\[
+\frac{\operatorname{mass}(L)}{\operatorname{mass}(L')} = \left((M-1)!\left(\frac{v}{\pi}\right)^M\right)^f (2v)^{-f/2} \prod_{\mathfrak{P} \subset \cO_E \text{ maximal}} e_M(\mathfrak{P}),
+\]
+where $e_M(\mathfrak{P}) = \bigl(1 - (-1)^M (N\mathfrak{P})^{-M/2}\bigr)^{-1}$ if $\overline{\mathfrak{P}} = \mathfrak{P}$ and $\bigl(1 - (N\mathfrak{P})^{-M}\bigr)^{-1/2}$ otherwise.
+
+\textup{(ii)} Let $k = \F_q$ be a finite field of characteristic $\neq 2$, $M \ge 1$, $B \in M_{2M}(k)$ symmetric and invertible, and $s \in k$. Then $\bigl\lvert \#\{ x \in k^{2M} : \tfrac{1}{2} x^{\mathsf{T}} B x = s \} - q^{2M - 1} \bigr\rvert \le q^M$.
+\end{theorem}
+\Lean{GlobalTheory.\allowbreak Mass.\allowbreak massRatio\_\allowbreak all\_\allowbreak unramified\_\allowbreak cmFields, GlobalTheory.\allowbreak Mass.\allowbreak siegelMassRatio\_\allowbreak holds, GlobalTheory.\allowbreak CompanionTheory.\allowbreak SW.\allowbreak QuadricCount.\allowbreak card\_\allowbreak quadric\_\allowbreak even}
+\begin{proof}
+Part~(i) reduces to Siegel's mass formula for hermitian lattices (Siegel, Ann.\ of Math.\ 36 (1935); Braun 1941; Shimura 1997; Gan--Hanke--Yu, Duke Math.\ J.\ 107 (2001)): for unramified $E/\Ep$, $\operatorname{mass}(I_M) = c_1(E)\prod_{j=2}^M R(j)$ with $c_1(E)$ independent of $M$ and $R(j)$ given by the right-hand side above; dividing rank $M$ by rank $M-1$ for $M \ge 3$ cancels $c_1(E)$ and the lower factors. Part~(ii) is a classical character-sum estimate (Lidl--Niederreiter, \emph{Finite Fields}, ch.~6), verified directly via additive-character orthogonality and Gauss sums (formalised as \LeanRef{GlobalTheory.\allowbreak CompanionTheory.\allowbreak SW.\allowbreak QuadricCount.\allowbreak card\_\allowbreak quadric\_\allowbreak even}).
+\end{proof}
+
+\begin{theorem}[Volume of unitary adelic quotients equals mass]\label{res:A.8.7}\Origin{C}
+Let $E/F$ be an unramified CM extension as in \cref{res:A.8.6} (in the formalisation, $E/\Kd$ is a host extension with $\Kd = \Q(\sqrt{-d})$, $d \equiv 7 \pmod{16}$ prime, and $F = \Ep$), and let $W$ be a nondegenerate hermitian space over $E$ of rank $P + Q$ containing a self-dual $\cO_E$-lattice $L_0$ and having constant signature $(P, Q)$ at all infinite places of $F$. Normalise the archimedean Haar measures $c_{P,Q}$ on $\U(P, Q)$ by taking $c_{N,0}$ to be the probability Haar measure on the compact group $\U(N, 0)$ and matching the infinitesimal density of $c_{P,Q}$ at the identity on $\mathfrak{u}(P,Q)$ with that of $c_{P+Q,0}$ on $\mathfrak{u}(P+Q, 0)$ relative to the Lebesgue-normalised Lie-algebra measure $\lambda_{P,Q}$ defined by $(\lambda_{P,Q} \times \lambda_{P,Q})_*(X + iY) = dx\,dy$ on $M_{P+Q}(\C)$. Let $\mu$ be the Haar measure on $\U(W)(\A_F)$ normalised by $\mu\bigl(\mathrm{Stab}(\widehat{L}_0) \times \prod_\tau B_\tau\bigr) = \prod_\tau c_{P,Q}(B_\tau)$, and let $\vol(W) := \mu(\mathcal{F})$ for a fundamental domain $\mathcal{F}$ of $\U(W)(F)\backslash \U(W)(\A_F)$. Then $\vol(W) = \operatorname{mass}(I_{P+Q})$ for all $(P, Q)$. In the formalisation, conditional on the measure-compatibility hypothesis equating the assigned volume with $\mu(\mathcal{F})$ and on the one-vector Siegel--Weil hyperplane volume-ratio identity ($\vol(W)/\vol(W') = R(P+Q)$ for $P + Q \ge 3$, where $R(M)$ is the right-hand side of \cref{res:A.8.6}\textup{(i)}), this equality is proved for all $(P, Q)$ (and, in the restricted form for $Q = 0$ or $P \ge 2$, from the corresponding rank-inductive volume-ratio hypothesis).
+\end{theorem}
+\Lean{GlobalTheory.\allowbreak Glob.\allowbreak vol\_\allowbreak eq\_\allowbreak massI\_\allowbreak all\_\allowbreak sig, GlobalTheory.\allowbreak Mem.\allowbreak VolMass.\allowbreak volumes\_\allowbreak eq\_\allowbreak masses\_\allowbreak of\_\allowbreak unfold, GlobalTheory.\allowbreak VolRatioFromSiegelWeil.\allowbreak volumeRatio}
+\begin{proof}
+Classically, this follows from $\tau(\U(W)) = 2$ (Weil, \emph{Adeles and Algebraic Groups}, 1982; Kottwitz, Ann.\ of Math.\ 127 (1988); Prasad, Publ.\ Math.\ IH\'ES 69 (1989)) together with \cref{res:A.8.6}: matching $c_{P,Q}$ against the Tamagawa measure at $\infty$ via the compact-inner-form comparison and matching $\mathrm{Stab}(\widehat{L}_0)$ at finite places gives $\mu(\mathcal{F}) = \operatorname{mass}(I_{P+Q})$. In Part~V, the formalisation instead establishes the definite case ($Q = 0$) directly, flips signature $(0,1)$ to $(1,0)$, and induces on $Q$ via the one-vector Siegel--Weil volume ratio derived from the convergent Siegel--Weil formula.
+\end{proof}
+
+\begin{theorem}[Moret-Bailly's key formula; Lefschetz and Appell--Humbert for abelian schemes]\label{res:A.8.8}\Origin{C}
+\textup{(i)} Under the standard laws of abelian schemes, complex theta uniformisation, theta-character inversion and holomorphy axioms, and algebraic realisation of principally polarised complex tori, there exist $N : \N \to \N$ ($N(g) \ge 1$) and a rule $\kappa$ sending each key datum $x = (P, \mathrm{rig}, \theta, v)$ over a field $K$ of characteristic $0$ (principally polarised abelian scheme $P/K$ of dimension $g \ge 1$, trivialisation $\mathrm{rig}$ of $e^*L$, generating theta section $\theta$ of the cubical bundle $\Theta_{P,L}$, and basis $v = (v_1, \dots, v_g)$ of $\Lie(P)$) to $\kappa(K, x) \in K^\times$ such that:
+\textup{(a)} scaling $\theta$ by $\lambda \in K^\times$ and changing $v$ to $v'$ ($v'_i = \sum_{k=1}^g M_{ik} v_k$, $M \in \GL_g(K)$) gives $\lambda^{8N(g)} \kappa(K, x') = (\det M)^{4N(g)} \kappa(K, x)$;
+\textup{(b)} $\kappa$ commutes with base change along field homomorphisms $K \to K'$;
+\textup{(c)} for any datum $x$ over a DVR $R$ with characteristic-$0$ fraction field $K$, $\kappa(K, x_K)$ is the image of some $u \in R^\times$ whose image under any surjection $R \twoheadrightarrow k$ onto a characteristic-$0$ field $k$ equals $\kappa(k, x_k)$;
+\textup{(d)} over $\C$, if $x$ admits a holomorphic uniformisation $\C^g/(\Z^g + \tau\Z^g)$ ($\tau = \tau^{\mathsf{T}} \in M_g(\C)$, $\im \tau > 0$) matching $\mathrm{rig}$, under which $\theta$ corresponds to the theta function $\vartheta_{a,b}(z, \tau) = \sum_{n \in \Z^g} \exp\bigl(\pi i (n+a)^{\mathsf{T}}\tau(n+a) + 2\pi i (n+a)^{\mathsf{T}}(z+b)\bigr)$ with half-integer characteristic $a, b \in \{0, \tfrac12\}^g$ and $v_j$ corresponds to $(2\pi i)^{-1}\partial_{z_j}$, then $\kappa(\C, x) = 1$.
+
+\textup{(ii)} Let $X$ be the unitary PEL moduli scheme of signature $(p, q)$ over its reflex cyclotomic field, $F_c \subset \C$ a finite coefficient field containing all embeddings of $E$ and the required roots of unity, and $Y \to \operatorname{Spec} F_c$ a normal projective flat compactification containing $X_{F_c}$ as a dense open subscheme over which the universal abelian scheme extends to a semi-abelian scheme $G/Y$ of relative dimension $g = \frac{1}{2}[E:\Q](p+q)$. For an odd level $m \ge 3$ invertible on a base ring $o$, $n + 1 = m^{4g}$, a theta morphism $f : X_{F_c} \to \mathbb{P}^n_o$ extending to $\tilde{f} : Y \to \mathbb{P}^n_o$, and any separated finite-type integral open subscheme $U \subset Y$ over $F_c$ (with function field $\Omega/F_c$), one has $(\tilde{f}^*\mathcal{O}(1))^{\otimes 8(n+1)!}\big|_U \cong \omega^{\otimes 4((n+1)!)^2}\big|_U$, where $\omega = \det\Lie(G/Y)^\vee$.
+
+\textup{(iii)} Over $\C$, a line bundle $M$ on an abelian variety $A$ with a holomorphic uniformisation $\C^g/\Lambda \xrightarrow{\sim} A$ and an Appell--Humbert datum $(H, \chi)$ ($H$ positive-definite hermitian, $\abs{\chi} = 1$ on $\Lambda$, and a trivialising holomorphic frame $f_i$ of $M$ satisfies $f_i(z) = \chi(\lambda)\exp\bigl(\pi H(z, \lambda) + \tfrac{\pi}{2}H(\lambda, \lambda)\bigr) f_i(z + \lambda)$ for all $\lambda \in \Lambda$, which forces $\im H(\Lambda \times \Lambda) \subseteq \Z$) is ample. Assume in addition the abelian-scheme laws, base-change and section-extension laws, existence of generating sections on theta cubical bundles, and complex theta uniformisation; let $(A, L)$ and $(A_0, L_0)$ be principally polarised complex abelian varieties with holomorphic uniformisations $u : \C^g/\Lambda \xrightarrow{\sim} A$ and $u_0 : \C^{g_0}/\Lambda_0 \xrightarrow{\sim} A_0$ and Appell--Humbert data $(H, \chi)$ for $L$ and $(H_0, \chi_0)$ for $L_0$, let $\mathrm{pr}_i : A \to A_0$ ($1 \le i \le 8$) be homomorphisms with induced $\C$-linear Lie-algebra maps $R_i : \C^g \to \C^{g_0}$ ($u_0(R_i z) = \mathrm{pr}_i(u(z))$), and let $W \in M_8(\Z)$ satisfy $H(z,w) = \sum_{i,j} (W + W^{\mathsf{T}})_{ij} H_0(R_i z, R_j w)$ and $\chi(\lambda) = \exp\bigl(\pi i \sum_{i,j} W_{ij} \im H_0(R_i \lambda, R_j \lambda)\bigr)$. Then $L \cong \bigotimes_{i,j=1}^8 (\mathrm{pr}_i \times \mathrm{pr}_j)^* \mathcal{P}_0^{\otimes W_{ij}}$, where $\mathcal{P}_0 := m^* L_0 \otimes p_1^* L_0^{-1} \otimes p_2^* L_0^{-1} \otimes (0^* L_0)$ is the cubical Poincar\'e bundle on $A_0 \times A_0$.
+\end{theorem}
+\Lean{GlobalTheory.\allowbreak KeyTop.\allowbreak exists\_\allowbreak keyRule\_\allowbreak charHalf, GlobalTheory.\allowbreak UMin.\allowbreak KeyOne.\allowbreak lbIso\_\allowbreak pull\_\allowbreak O1\_\allowbreak hodge, GlobalTheory.\allowbreak LefschetzAmple.\allowbreak relAmple\_\allowbreak of\_\allowbreak isAH, GlobalTheory.\allowbreak T.\allowbreak lbIso\_\allowbreak linComb\_\allowbreak lam\_\allowbreak of\_\allowbreak appellHumbert\_\allowbreak alt}
+\begin{proof}
+Parts~(i) and~(ii) reduce to Moret-Bailly's key formula (Ast\'erisque 129 (1985), Thm.~0.2, VIII.3.2; citation from memory; primary text to verify): $(\vartheta^*\mathcal{O}(1))^{\otimes 8} \cong \omega^{\otimes 4}$ up to torsion (absorbed into $N(g)$ and $(n+1)!$) gives $\kappa$ with the stated homogeneity, base-change, DVR-integrality, and half-characteristic normalisation properties, and specialisation of rational theta coordinates over a normal open subscheme descends the line-bundle isomorphism after raising to $(n+1)!$. Part~(iii) is Appell--Humbert and Lefschetz (Mumford, \emph{Abelian Varieties}, \S\S2, 17; citation from memory; primary text to verify) applied to the eightfold Poincar\'e-bundle combinations in Part~IX.
+\end{proof}
+
+% ===== entries added in the merge of 2 Dec 2026 =====
+
+% ---------------------------------------------------------------- A.8.9 Weierstrass functions
+\begin{theorem}[Weierstrass functions: quasi-periodicity, Legendre's relation, the differential equation, the addition and Frobenius--Stickelberger formulas]\label{res:A.8.9}\Origin{C}
+Let $\Lambda=\Z\omega_1+\Z\omega_2\subset\C$ be a lattice, with $\omega_1,\omega_2$ linearly independent over $\R$ and numbered so that $\im(\omega_2/\omega_1)>0$. Put $g_2=60\sum_{\omega\in\Lambda\setminus\{0\}}\omega^{-4}$, $g_3=140\sum_{\omega\in\Lambda\setminus\{0\}}\omega^{-6}$, and let
+\[
+\sigma(z)=z\prod_{\omega\in\Lambda\setminus\{0\}}\Bigl(1-\frac z\omega\Bigr)\exp\Bigl(\frac z\omega+\frac{z^2}{2\omega^2}\Bigr),\qquad\zeta=\frac{\sigma'}{\sigma},\qquad\wp=-\zeta'
+\]
+be the Weierstrass functions of $\Lambda$. An \emph{elliptic function} for $\Lambda$ is a meromorphic function $G$ on $\C$ with $G(z+\omega)=G(z)$ for all $\omega\in\Lambda$. For $\omega\in\Lambda$ put $\operatorname{sg}_\Lambda(\omega)=1$ if $\omega/2\in\Lambda$ and $\operatorname{sg}_\Lambda(\omega)=-1$ otherwise.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $\sigma$ is entire and odd, $\sigma'(0)=1$, and its zeros are the points of $\Lambda$, all simple. $\wp$ is an even elliptic function whose poles are the points of $\Lambda$, with $\wp(z)=z^{-2}+\tfrac{g_2}{20}z^2+O(z^4)$ at $z=0$; and near $z=0$, $\sigma(z)=z\exp\bigl(-\int_0^z\!\int_0^u(\wp(t)-t^{-2})\,dt\,du\bigr)$.
+\item There is an additive map $\eta\colon\Lambda\to\C$ such that $\zeta(z+\omega)=\zeta(z)+\eta(\omega)$ for all $\omega\in\Lambda$ and $z\in\C\setminus\Lambda$, and $\sigma(z+\omega)=\operatorname{sg}_\Lambda(\omega)\,e^{\eta(\omega)(z+\omega/2)}\sigma(z)$ for all $\omega\in\Lambda$ and $z\in\C$; and \emph{Legendre's relation} $\eta(\omega_1)\omega_2-\eta(\omega_2)\omega_1=2\pi i$ holds.
+\item $\wp'^2=4\wp^3-g_2\wp-g_3$, $\wp''=6\wp^2-\tfrac{g_2}2$, and $g_2^3-27g_3^2\ne0$.
+\item \textup{(Addition formula.)} $\sigma(u+v)\,\sigma(u-v)=\sigma(u)^2\sigma(v)^2\bigl(\wp(v)-\wp(u)\bigr)$ for all $u,v\in\C\setminus\Lambda$.
+\item \textup{(Frobenius--Stickelberger.)} For $u_0,u_1,u_2\in\C\setminus\Lambda$, the rows of the matrix being indexed by $j=0,1,2$,
+\begin{multline*}
+\det\bigl(1,\ \wp(u_j),\ \wp'(u_j)\bigr)_{j=0,1,2}\\
+=\frac{-2\,\sigma(u_0+u_1+u_2)\,\sigma(u_0-u_1)\,\sigma(u_0-u_2)\,\sigma(u_1-u_2)}{\bigl(\sigma(u_0)\,\sigma(u_1)\,\sigma(u_2)\bigr)^3}.
+\end{multline*}
+\item An elliptic function without poles is constant, and the residues of an elliptic function at its poles in a fundamental parallelogram of $\Lambda$ \textup{(}counting each coset modulo $\Lambda$ once\textup{)} sum to $0$; in particular no elliptic function has, modulo $\Lambda$, exactly one pole, this pole being simple.
+\end{enumerate}
+\end{theorem}
+{\raggedright\Lean{(none: cited from the literature at the places of use)}\par}
+\begin{proof}
+Parts~(a)--(d) and~(f) are classical: K.~Chandrasekharan, \emph{Elliptic Functions}, Grundlehren 281, Springer, 1985, Chapters~I--IV (elliptic functions, $\wp$, $\zeta$ and $\sigma$, quasi-periodicity and Legendre's relation); E.~T.~Whittaker and G.~N.~Watson, \emph{A Course of Modern Analysis}, Chapter~XX (the addition formula~(d) in \S20.53); J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, Chapter~VI, \S\S2--3 and Exercise~6.4 (number to verify in the primary text). Part~(e) is the three-point case of the determinant formula of G.~Frobenius and L.~Stickelberger, \emph{Zur Theorie der elliptischen Functionen}, J.~Reine Angew.\ Math.\ 83 (1877), 175--179, eq.~(3); see also Whittaker--Watson, Chapter~XX, Miscellaneous Examples. The sign in~(e) agrees with the leading terms as $u_0,u_1,u_2\to0$, where both sides are $-2(u_0+u_1+u_2)(u_0-u_1)(u_0-u_2)(u_1-u_2)/(u_0u_1u_2)^3$ up to terms of higher order. The formalization proves the formal-power-series forms of~(d) and~(e) used in Part~VII from the differential equation of $\wp$ (formalized as \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}B.\allowbreak{}addSgStar} and \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}B.\allowbreak{}frobStickLog}).
+\end{proof}
+
+% ---------------------------------------------------------------- A.8.10 Torsion, division values, CM over the field of invariants
+\begin{theorem}[Torsion points, division values and complex multiplication over the field of invariants]\label{res:A.8.10}\Origin{C}
+Let $\Lambda\subset\C$ be a lattice with invariants $g_2,g_3$ and Weierstrass function $\wp$ \textup{(}\cref{res:A.8.9}\textup{)}, let $\mathcal E$ be the elliptic curve $Y^2=4X^3-g_2X-g_3$ over $\C$ \textup{(}non-singular by \cref{res:A.8.9}~\textup{(c))}, with point at infinity $O$, and put $F_\Lambda=\Q(g_2,g_3)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item The map sending $z\in\C\setminus\Lambda$ to $(\wp(z),\wp'(z))$ and $\Lambda$ to $O$ induces a group isomorphism $\C/\Lambda\to\mathcal E(\C)$, under which $dz$ corresponds to $dX/Y$; the addition law of $\mathcal E$ is given by rational functions with coefficients in $F_\Lambda$.
+\item For every integer $l\ge1$ the subgroup $\mathcal E(\C)[l]$ of points killed by $l$ has $l^2$ elements, and the $X$-coordinates of its points other than $O$ are roots of a non-zero polynomial in $F_\Lambda[X]$ \textup{(}obtained from the $l$-th division polynomial\textup{)}.
+\item Let $\alpha\in\C^\times$ with $\alpha\Lambda\subseteq\Lambda$. There is a unique endomorphism $[\alpha]$ of $\mathcal E$ with $[\alpha](\wp(z),\wp'(z))=(\wp(\alpha z),\wp'(\alpha z))$ for $z\notin\alpha^{-1}\Lambda$; it is given by rational functions with coefficients in $F_\Lambda(\alpha)$, and $[\alpha]^*(dX/Y)=\alpha\,dX/Y$. Conversely, if $\phi$ is an endomorphism of $\mathcal E$ and $\alpha\in\C^\times$ satisfies $\phi^*(dX/Y)=\alpha\,dX/Y$, then $\alpha\Lambda\subseteq\Lambda$ and $\phi=[\alpha]$.
+\end{enumerate}
+\end{theorem}
+{\raggedright\Lean{(none: cited from the literature at the places of use)}\par}
+\begin{proof}\sloppy
+J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, Proposition~VI.3.6 and \S VI.4 (the uniformisation of~(a) and the endomorphisms of~(c) over $\C$), \S III.2 (the addition law), Corollary~III.6.4 (the order of $\mathcal E(\C)[l]$) and Exercise~3.7 (division polynomials; item numbers to verify in the primary text); J.~H.~Silverman, \emph{Advanced Topics in the Arithmetic of Elliptic Curves}, Chapter~II, \S\S1--2 (the field of definition of the endomorphisms of a curve with complex multiplication). The coefficients in~(c) lie in $F_\Lambda(\alpha)$ because the rational function $R$ with $\wp(\alpha z)=R(\wp(z))$ is determined by finitely many linear equations, with coefficients in $F_\Lambda(\alpha)$, between the Laurent coefficients of $\wp$, which are polynomials over $\Q$ in $g_2,g_3$.
+\end{proof}
+
+% ---------------------------------------------------------------- A.8.11 Euler's addition theorem
+\begin{theorem}[Euler's addition theorem for the quartic]\label{res:A.8.11}\Origin{C}
+Let $\beta,\kappa\in\C$, and let $s$ be the holomorphic function on a neighbourhood of $0$ with $s(0)=0$, $s'(0)=1$ and $s'^2=1+\beta s^2+\kappa s^4$ \textup{(}it exists and is unique, $s'$ being the branch of $(1+\beta s^2+\kappa s^4)^{1/2}$ with value $1$ at $0$\textup{)}. Then, for $u,v$ in a neighbourhood of $0$,
+\[
+s(u+v)\bigl(1-\kappa\,s(u)^2s(v)^2\bigr)=s(u)\,s'(v)+s(v)\,s'(u).
+\]
+The Taylor coefficients of $s$ at $0$ are polynomials over $\Q$ in $\beta,\kappa$; consequently, for $\beta,\kappa$ in a field $\Bbbk$ of characteristic $0$, the unique $s\in u\Bbbk[[u]]$ with $s'(0)=1$ and $s'^2=1+\beta s^2+\kappa s^4$ satisfies the same identity in $\Bbbk[[u,v]]$.
+\end{theorem}
+{\raggedright\Lean{(none: cited from the literature at the places of use)}\par}
+\begin{proof}
+For $\kappa\ne0$ and $\beta^2\ne4\kappa$, after a rescaling of $s$ and of the variable, $s$ is Jacobi's function $\mathrm{sn}$ with $\mathrm{sn}'^2=(1-\mathrm{sn}^2)(1-k^2\mathrm{sn}^2)$, and the identity is the addition theorem of $\mathrm{sn}$ (E.~T.~Whittaker and G.~N.~Watson, \emph{A Course of Modern Analysis}, Chapter~XXII, \S22.2, the addition theorem for the Jacobian elliptic functions), which goes back to Euler's addition theorem for elliptic integrals. Both sides are power series in $(u,v)$ whose coefficients are polynomials over $\Q$ in $(\beta,\kappa)$, so the identity extends to all $(\beta,\kappa)$ (for $\kappa=0$ it is the addition formula of $\sinh$, for $\beta^2=4\kappa\ne0$ that of $\tan$) and to every field of characteristic $0$. The formalization proves the squared form used in Part~VII, for $w=s^2$, directly (formalized as \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}B.\allowbreak{}wAdd}).
+\end{proof}
+
+% ---------------------------------------------------------------- A.8.12 Twelfth roots of the discriminant
+\begin{theorem}[Twelfth roots of the discriminant in the $12$-torsion field]\label{res:A.8.12}\Origin{C}
+Let $F\subseteq\C$ be a subfield and $A$ an elliptic curve over $F$, given by a Weierstrass equation $y^2+a_1xy+a_3y=x^3+a_2x^2+a_4x+a_6$ with $a_1,\dots,a_6\in F$ and discriminant $\Delta(A)\ne0$. Let $F(A[12])\subseteq\C$ be the field generated over $F$ by the coordinates of the points $P\ne O$ of $A(\C)$ with $12P=O$. Then $F(A[12])$ contains every $z\in\C$ with $z^{12}=\Delta(A)$; in particular it contains the twelfth roots of unity.
+\end{theorem}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}Mem.\allowbreak{}DiscRoot.\allowbreak{}discField\_\allowbreak{}eq\_\allowbreak{}torsionField}\par}
+\begin{proof}
+Classical: $F(A[2])$ contains a square root of $\Delta(A)$, since $\Delta(A)$ is $16$ times the discriminant of the monic cubic whose roots are the $x$-coordinates of the points of order~$2$ (after completing the square in $y$); $F(A[3])$ contains a cube root and $F(A[4])$ a fourth root of $\Delta(A)$, and $F(A[m])$ contains the $m$-th roots of unity by the Weil pairing (J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, \S III.8); for $z^{12}=\Delta(A)$, $z=z^4/z^3$ with $z^4$ a cube root and $z^3$ a fourth root of $\Delta(A)$. See J.-P.~Serre, \emph{Propri\'et\'es galoisiennes des points d'ordre fini des courbes elliptiques}, Invent.\ Math.\ 15 (1972), \S5 (reference from memory; section to verify in the primary text). The formalization proves the statement directly for every subfield $F$ of $\C$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}Mem.\allowbreak{}DiscRoot.\allowbreak{}discField\_\allowbreak{}eq\_\allowbreak{}torsionField}).
+\end{proof}
+
+% ---------------------------------------------------------------- A.8.13 Theta constants, eta and Weber functions
+\begin{theorem}[Theta constants, the eta function and Weber's functions]\label{res:A.8.13}\Origin{C}
+For $\tau\in\mathbb H$ let $\eta(\tau)=e^{\pi i\tau/12}\prod_{n\ge1}(1-e^{2\pi in\tau})$ be the Dedekind eta function; for $a,b\in\{0,1\}$ and $z\in\C$ let
+\[
+\vartheta_{a,b}(z,\tau)=\sum_{n\in\Z}\exp\Bigl(\pi i\bigl(n+\tfrac a2\bigr)^{2}\tau+2\pi i\bigl(n+\tfrac a2\bigr)\bigl(z+\tfrac b2\bigr)\Bigr);
+\]
+let $\mathfrak f(\tau)=e^{-\pi i/24}\,\eta(\frac{\tau+1}2)/\eta(\tau)$, $\mathfrak f_1(\tau)=\eta(\frac\tau2)/\eta(\tau)$ and $\mathfrak f_2(\tau)=\sqrt2\,\eta(2\tau)/\eta(\tau)$ be Weber's functions; and, with $\wp_\tau$ and $g_2,g_3$ the Weierstrass function and the invariants of the lattice $\Z+\Z\tau$ \textup{(}\cref{res:A.8.9}\textup{)}, let $e_1(\tau)=\wp_\tau(\frac12)$, $e_2(\tau)=\wp_\tau(\frac{\tau+1}2)$, $e_3(\tau)=\wp_\tau(\frac\tau2)$ and $j(\tau)=1728\,g_2^3/(g_2^3-27g_3^2)$. Then for every $\tau\in\mathbb H$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item the zeros of $z\mapsto\vartheta_{0,0}(z,\tau)$ are the points of $\frac{\tau+1}2+\Z+\Z\tau$, all simple;
+\item $\vartheta_{0,0}(0,\tau)=\eta(\tau)\mathfrak f(\tau)^2$, $\vartheta_{0,1}(0,\tau)=\eta(\tau)\mathfrak f_1(\tau)^2$, $\vartheta_{1,0}(0,\tau)=\eta(\tau)\mathfrak f_2(\tau)^2$, $\mathfrak f(\tau)\mathfrak f_1(\tau)\mathfrak f_2(\tau)=\sqrt2$, and $\vartheta_{0,0}(0,\tau)\,\vartheta_{0,1}(0,\tau)\,\vartheta_{1,0}(0,\tau)=2\eta(\tau)^3$;
+\item $e_1(\tau)-e_3(\tau)=\pi^2\vartheta_{0,0}(0,\tau)^4$, $e_1(\tau)-e_2(\tau)=\pi^2\vartheta_{0,1}(0,\tau)^4$ and $e_2(\tau)-e_3(\tau)=\pi^2\vartheta_{1,0}(0,\tau)^4$;
+\item $(X-16)^3-j(\tau)X=\bigl(X-\mathfrak f(\tau)^{24}\bigr)\bigl(X+\mathfrak f_1(\tau)^{24}\bigr)\bigl(X+\mathfrak f_2(\tau)^{24}\bigr)$ in $\C[X]$.
+\end{enumerate}
+\end{theorem}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}ThetaWeberRoad.\allowbreak{}thetaWeberStatement\_\allowbreak{}of, GlobalTheory.\allowbreak{}ThetaWeberObj.\allowbreak{}thetaWeberStatement}\par}
+\begin{proof}
+Classical: K.~Chandrasekharan, \emph{Elliptic Functions}, Grundlehren 281, Springer, 1985, Chapter~V (theta functions, their zeros and Jacobi's triple product) and Chapter~VIII (Dedekind's $\eta$-function); E.~T.~Whittaker and G.~N.~Watson, \emph{A Course of Modern Analysis}, Chapter~XXI (the differences $e_i-e_k$ as fourth powers of theta constants, here with periods $1$ and $\tau$); H.~Weber, \emph{Lehrbuch der Algebra}, Band~III, \S34 (Weber's functions) and \S54 (the cubic of~(iv), via eqs.~(5) and~(8)); D.~A.~Cox, \emph{Primes of the Form $x^2+ny^2$}, \S12 (Weber's functions; number to verify in the primary text). Part~(iv) says that $\mathfrak f(\tau)^{24}$, $-\mathfrak f_1(\tau)^{24}$ and $-\mathfrak f_2(\tau)^{24}$ are the roots, with multiplicity, of $(X-16)^3-j(\tau)X$; in particular $j(\tau)=(\mathfrak f(\tau)^{24}-16)^3/\mathfrak f(\tau)^{24}=(\mathfrak f_1(\tau)^{24}+16)^3/\mathfrak f_1(\tau)^{24}=(\mathfrak f_2(\tau)^{24}+16)^3/\mathfrak f_2(\tau)^{24}$ (at $\tau=i$: $\mathfrak f^{24}=64$, $\mathfrak f_1^{24}=\mathfrak f_2^{24}=8$, $j=1728$). The formalization proves~(ii)--(iv) from Jacobi's triple product and the addition formula of the normalised $\sigma$-function (formalized as \LeanRef{GlobalTheory.\allowbreak{}ThetaWeberRoad.\allowbreak{}thetaWeberStatement\_\allowbreak{}of}, with the inputs supplied in \LeanRef{GlobalTheory.\allowbreak{}ThetaWeberObj.\allowbreak{}thetaWeberStatement}).
+\end{proof}
+
+% ---------------------------------------------------------------- A.8.14 Height of the formal group in characteristic p
+\begin{theorem}[Height of the formal group of an elliptic curve in characteristic $p$]\label{res:A.8.14}\Origin{C}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Let $R$ be a commutative ring and $W$ a Weierstrass equation $y^2+a_1xy+a_3y=x^3+a_2x^2+a_4x+a_6$ over $R$. The formal group law $\mathcal F_W(X,Y)$ of $W$ in the parameter $t=-x/y$ and its multiplication-by-$m$ series $[m]_W(T)$ \textup{(}$m\in\Z$\textup{)} have coefficients which are polynomials with integer coefficients in $a_1,\dots,a_6$, independent of $R$; so a ring homomorphism $R\to R'$ maps them to the formal group law and the multiplication-by-$m$ series of the image of $W$ over $R'$.
+\item Let $\Bbbk$ be a field of characteristic $p>0$ and $W$ a Weierstrass equation over $\Bbbk$ with non-zero discriminant. Then $[p]_W(T)=g(T^{p^h})$ for some $g\in\Bbbk[[T]]$ with $g(0)=0$ and $g'(0)\ne0$ and some $h\in\{1,2\}$, the height of $\mathcal F_W$; and $h=2$ if and only if the curve is supersingular.
+\end{enumerate}
+\end{theorem}
+{\raggedright\Lean{(none: cited from the literature at the places of use)}\par}
+\begin{proof}
+J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, Chapter~IV, \S\S1--2 for~(a) (the formal group law of a Weierstrass equation is defined over $\Z[a_1,\dots,a_6]$), Chapter~IV, \S7 for~(b) (formal groups over fields of characteristic $p$, the height, and the height $1$ or $2$ of the formal group of an elliptic curve), and Chapter~V, \S3 for the characterisation of supersingular curves. The theorem complements \cref{res:A.8.3}, which does not state the height. The formalization does not use~(b): it proves the consequence needed in Part~VII (a unit coefficient of $[p]$ in degree at most $p^2$) by a different route.
+\end{proof}
+
+% ---------------------------------------------------------------- A.8.15 The Gauss norm
+\begin{theorem}[The Gauss norm]\label{res:A.8.15}\Origin{C}
+Let $\Bbbk$ be a field with an ultrametric absolute value $\abs\cdot$, $I$ a finite set, $\mathbf X=(X_i)_{i\in I}$ a family of indeterminates, and for $P=\sum_{\mathbf e}c_{\mathbf e}\mathbf X^{\mathbf e}\in\Bbbk[\mathbf X]$ put $\abs P=\max_{\mathbf e}\abs{c_{\mathbf e}}$ \textup{(}the Gauss norm\textup{)}.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $\abs{PQ}=\abs P\,\abs Q$ and $\abs{P+Q}\le\max(\abs P,\abs Q)$ for $P,Q\in\Bbbk[\mathbf X]$.
+\item Consequently $\abs{P/Q}:=\abs P/\abs Q$ \textup{(}$Q\ne0$\textup{)} is a well-defined ultrametric absolute value on the field $\Bbbk(\mathbf X)$, which extends the absolute value of $\Bbbk$ and the Gauss norm of $\Bbbk[\mathbf X]$.
+\item If $\Bbbk$ has characteristic $0$ and $\abs p<1$ for a prime $p$, then $\abs m=1$ for every integer $m$ prime to $p$; hence every $P\in\Z[\mathbf X]$ whose reduction modulo $p$ is non-zero has $\abs P=1$.
+\end{enumerate}
+\end{theorem}
+{\raggedright\Lean{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}residuallyGenericExists}\par}
+\begin{proof}
+Part~(a) is Gauss's lemma for ultrametric absolute values (S.~Bosch, U.~G\"untzer, R.~Remmert, \emph{Non-Archimedean Analysis}, Grundlehren 261, Springer, 1984, \S5.1, where it is proved for the Tate algebra, which contains the polynomial ring with the same norm); (b) follows as for any multiplicative ultrametric norm on an integral domain. For~(c): an ultrametric absolute value is at most $1$ on $\Z$, and $\abs m<1$ for an $m$ prime to $p$ would give $1=\abs{am+bp}<1$ for integers $a,b$ with $am+bp=1$. The formalization constructs this valued field for $\Bbbk=\C_p$ and proves the properties used directly (formalized as \LeanRef{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}residuallyGenericExists}).
+\end{proof}
+
+% ---------------------------------------------------------------- A.8.16 The p-adic logarithm
+\begin{theorem}[The $p$-adic logarithm on $1+p\Z_p$]\label{res:A.8.16}\Origin{C}
+Let $p$ be a prime. For $x\in\Q_p$ with $\abs{x-1}_p<1$, that is $x\in1+p\Z_p$, the series
+\[
+\log_px=\sum_{k\ge0}(-1)^k\frac{(x-1)^{k+1}}{k+1}
+\]
+converges in $\Q_p$, and $\log_p(xy)=\log_px+\log_py$ for all $x,y\in1+p\Z_p$; hence $\log_p\prod_{i\in S}x_i=\sum_{i\in S}\log_px_i$ for every finite family $(x_i)_{i\in S}$ in $1+p\Z_p$.
+\end{theorem}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}G.\allowbreak{}Joints.\allowbreak{}F1.\allowbreak{}plog\_\allowbreak{}mul, Formalism.\allowbreak{}MainNotions.\allowbreak{}G.\allowbreak{}Joints.\allowbreak{}F1.\allowbreak{}plog\_\allowbreak{}prod}\par}
+\begin{proof}
+N.~Koblitz, \emph{$p$-adic Numbers, $p$-adic Analysis, and Zeta-Functions}, Graduate Texts in Mathematics 58, Springer, Chapter~IV, \S1 (the elementary functions; the logarithm and its functional equation). The formalization proves the statement from scratch (formalized as \LeanRef{Formalism.\allowbreak{}MainNotions.\allowbreak{}G.\allowbreak{}Joints.\allowbreak{}F1.\allowbreak{}plog\_\allowbreak{}mul} and \LeanRef{Formalism.\allowbreak{}MainNotions.\allowbreak{}G.\allowbreak{}Joints.\allowbreak{}F1.\allowbreak{}plog\_\allowbreak{}prod}).
+\end{proof}
+
+% ---------------------------------------------------------------- A.8.17 Multiplicative representatives, strict p-rings, Witt vectors
+\begin{theorem}[Multiplicative representatives, strict $p$-rings and Witt vectors]\label{res:A.8.17}\Origin{C}
+Let $p$ be a prime. A \emph{$p$-ring} is a commutative ring $A$, separated and complete for the $p$-adic topology, such that $A/pA$ is a perfect ring of characteristic $p$; it is \emph{strict} if moreover $p$ is not a zero divisor in $A$. Every complete discrete valuation ring with uniformiser $p$ and perfect residue field is a strict $p$-ring.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Let $A$ be a $p$-ring. For every $y\in A/pA$ there is a unique $\tau(y)\in A$ which lifts $y$ and has a $p^m$-th root in $A$ for every $m\ge0$ \textup{(}the \emph{multiplicative}, or \emph{Teichm\"uller}, representative of $y$\textup{)}; $\tau(yy')=\tau(y)\tau(y')$, and $\tau(y)=\lim_m\hat y_m^{\,p^m}$ for any lifts $\hat y_m\in A$ of $y^{p^{-m}}$. If $y^{p^n}=y$ for some $n\ge1$, then $\tau(y)=\lim_m\hat y^{\,p^{nm}}$ for any lift $\hat y$ of $y$, and $\tau(y)^{p^n}=\tau(y)$.
+\item If $A$ is a strict $p$-ring, every $x\in A$ can be written uniquely as $x=\sum_{i\ge0}p^i\tau(x_i)$ with $x_i\in A/pA$.
+\item Let $A$ be a strict $p$-ring and $A'$ a $p$-ring. Every ring homomorphism $f\colon A/pA\to A'/pA'$ lifts to a unique ring homomorphism $g\colon A\to A'$, namely $g(\sum_ip^i\tau(x_i))=\sum_ip^i\tau(f(x_i))$; if $A'$ is strict and $f$ is an isomorphism, then $g$ is an isomorphism.
+\item For a perfect field $\Bbbk$ of characteristic $p$, the ring $\mathbf W(\Bbbk)$ of Witt vectors is a complete discrete valuation ring with uniformiser $p$, hence a strict $p$-ring, with residue field $\Bbbk$; the Witt vector Frobenius $\mathrm F$ is the unique ring endomorphism of $\mathbf W(\Bbbk)$ inducing $y\mapsto y^p$ on $\Bbbk$, and it is an automorphism. By~\textup{(c)}, every complete discrete valuation ring with uniformiser $p$ and residue field isomorphic to $\Bbbk$ is isomorphic to $\mathbf W(\Bbbk)$, by a unique isomorphism lifting a given isomorphism of the residue fields.
+\item Let $\mathsf W$ be a complete discrete valuation ring with uniformiser $p$ and finite residue field with $p^n$ elements, and $\sigma_{\mathsf W}$ its Frobenius, the unique ring endomorphism lifting $y\mapsto y^p$ \textup{(}by~\textup{(c))}. Let $\C_p$ be the completion of an algebraic closure of $\Q_p$, $W(\overline\F_p)\subseteq\C_p$ the closure of the ring of integers of the maximal unramified extension $\Q_p^{\mathrm{unr}}$ of $\Q_p$ in $\C_p$ \textup{(}a complete discrete valuation ring with uniformiser $p$ and residue field $\overline\F_p$\textup{)}, and $\mathrm{Fr}$ its Frobenius, the continuous extension of the Frobenius automorphism of $\Q_p^{\mathrm{unr}}$ over $\Q_p$, with $\mathrm{Fr}(\xi)=\xi^p$ for the roots of unity $\xi$ of order prime to $p$. Then every ring homomorphism $\iota\colon\mathsf W\to\C_p$ with $\abs{\iota(x)}\le1$ for all $x\in\mathsf W$ takes its values in $W(\overline\F_p)$, and $\iota\circ\sigma_{\mathsf W}=\mathrm{Fr}\circ\iota$.
+\end{enumerate}
+\end{theorem}
+{\raggedright\Lean{(none: cited from the literature at the places of use)}\par}
+\begin{proof}
+J.-P.~Serre, \emph{Local Fields}, Graduate Texts in Mathematics 67, Springer, Chapter~II, \S\S4--6 (multiplicative representatives, $p$-rings and strict $p$-rings with the existence, uniqueness and functoriality of lifts, Witt vectors), and Chapter~III, \S5 for the maximal unramified extension and its Frobenius. Part~(e) follows from~(a) and~(b): $\iota$ is continuous for the $p$-adic topologies, as $\abs{\iota(p^mx)}\le\abs p^m$; it maps every $\tau(y)$ to a root of $Z^{p^n}=Z$, that is to $0$ or to a root of unity of order prime to $p$, which lies in $\Q_p^{\mathrm{unr}}$; and $\sigma_{\mathsf W}(\tau(y))=\tau(y^p)=\tau(y)^p$, while $\mathrm{Fr}$ raises those roots of unity to the power $p$.
+\end{proof}
+
+% ---------------------------------------------------------------- A.8.18 Simplicity of H^0(lambda) in the closed lowest alcove
+\begin{theorem}[Simplicity of the induced module in the closed lowest alcove]\label{res:A.8.18}\Origin{C}
+Let $p$ be a prime, $\Bbbk$ a field of characteristic $p$, $N\ge1$, $G=\GL_N$ over $\Bbbk$, and $\lambda=(\lambda_0\ge\lambda_1\ge\dots\ge\lambda_{N-1})\in\Z^N$ a dominant weight with
+\[
+\lambda_a-\lambda_b+(b-a)\le p\qquad(0\le a<b<N),
+\]
+that is, $\langle\lambda+\rho,\alpha^\vee\rangle\le p$ for every positive root $\alpha$: $\lambda$ lies in the closure of the lowest $p$-alcove. Then the induced module $H^0(\lambda)=\operatorname{ind}_B^G(\lambda)$ is non-zero and simple. In the form used: let $\nu=(\lambda_b-\lambda_{N-1})_{0\le b<N}\in\N^N$, let $\nabla=\nabla_\Bbbk(N,N,\nu)\subseteq\Bbbk[z_{ab}]_{0\le a,b<N}$ be the dual Weyl module of \cref{res:A.8.5}~\textup{(i)} \textup{(}a realisation of $H^0(\lambda)$\textup{)}, and for a commutative $\Bbbk$-algebra $A$ let $g\in\GL_N(A)$ act on $A[z_{ab}]$ by $(g\cdot f)(Z)=\det(g)^{\lambda_{N-1}}f(g^{\mathsf T}Z)$, where $Z=(z_{ab})$. Then $\nabla\ne0$, and if $M\subseteq\nabla$ is a $\Bbbk$-subspace such that $g\cdot f$ lies in the $A$-span of $M$ in $A[z_{ab}]$ for every commutative $\Bbbk$-algebra $A$, every $g\in\GL_N(A)$ and every $f\in M$, then $M=0$ or $M=\nabla$.
+\end{theorem}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}Alc.\allowbreak{}inducedSimpleLowestAlcove, GlobalTheory.\allowbreak{}T.\allowbreak{}weylModule\_\allowbreak{}simple\_\allowbreak{}closedLowestAlcove, GlobalTheory.\allowbreak{}Published.\allowbreak{}InducedSimpleLowestAlcove, GlobalTheory.\allowbreak{}Published.\allowbreak{}IsGLSubmodule}\par}
+\begin{proof}
+J.~C.~Jantzen, \emph{Representations of Algebraic Groups}, 2nd ed., Mathematical Surveys and Monographs 107, American Mathematical Society, 2003, Part~II, Chapters~5 and~6 (the corollary of the linkage principle that $H^0(\lambda)=L(\lambda)$ for dominant $\lambda$ in the closure of the bottom alcove; number to verify in the primary text). The subspaces $M$ of the statement are exactly the $G$-submodules of $\nabla$ (Jantzen, \emph{loc.\ cit.}, Part~I, Chapter~2). The formalization proves the statement from scratch (formalized as \LeanRef{GlobalTheory.\allowbreak{}Alc.\allowbreak{}inducedSimpleLowestAlcove}).
+\end{proof}
+
+% ---------------------------------------------------------------- A.8.19 Irreducibility of dual Weyl modules in characteristic 0
+\begin{theorem}[Irreducibility of dual Weyl modules in characteristic $0$]\label{res:A.8.19}\Origin{C}
+Let $\Bbbk$ be a field of characteristic $0$, $n\le r$ natural numbers, $\nu\in\N^n$ non-increasing, $\nabla=\nabla_\Bbbk(r,n,\nu)\subseteq\Bbbk[z_{ab}]_{0\le a<r,\,0\le b<n}$ the dual Weyl module and $hw_\nu\in\nabla$ the product of leading principal minors of \cref{res:A.8.5}, and for $a,c<r$ let $E_{ac}=\sum_{b<n}z_{ab}\,\partial/\partial z_{cb}$ \textup{(}the polarisation operators, which map $\nabla$ into itself\textup{)}. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item the only subspaces of $\nabla$ mapped into themselves by all $E_{ac}$ are $0$ and $\nabla$;
+\item the elements of $\nabla$ killed by all $E_{ac}$ with $a<c$ are the multiples of $hw_\nu$;
+\item the elements of $\nabla$ of row weight $(\nu_0,\dots,\nu_{n-1},0,\dots,0)\in\N^r$ are the multiples of $hw_\nu$.
+\end{enumerate}
+That is, $\nabla$ is the irreducible polynomial representation of $\mathfrak{gl}_r(\Bbbk)$, and of $\GL_r$, with highest weight $(\nu,0^{r-n})$ and highest weight vector $hw_\nu$.
+\end{theorem}
+{\raggedright\Lean{Formalism.\allowbreak{}GradedWeylDivisibility.\allowbreak{}hwInClosed, Formalism.\allowbreak{}GradedWeylDivisibility.\allowbreak{}closedEqNabla, Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LR.\allowbreak{}top\_\allowbreak{}of\_\allowbreak{}stable}\par}
+\begin{proof}\sloppy
+J.~C.~Jantzen, \emph{Representations of Algebraic Groups}, Part~II, Chapter~2 (the modules $H^0(\lambda)$ and their socles $L(\lambda)$) and Chapter~5 (Weyl's character formula; in characteristic $0$, $H^0(\lambda)=L(\lambda)$; numbers to verify in the primary text); W.~Fulton and J.~Harris, \emph{Representation Theory: A First Course}, Lectures~6 and~15 (the Schur functors as the irreducible polynomial representations of $\GL_r$). Part~(iii) is also the row-weight count of the basis of \cref{res:A.8.5}~(i). The formalization proves~(i) from scratch, over $\Q$ and for subspaces stable under the divided-power row operators (formalized as \LeanRef{Formalism.\allowbreak{}GradedWeylDivisibility.\allowbreak{}hwInClosed} and \LeanRef{Formalism.\allowbreak{}GradedWeylDivisibility.\allowbreak{}closedEqNabla}; the case used in Part~XIII is \LeanRef{Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LR.\allowbreak{}top\_\allowbreak{}of\_\allowbreak{}stable}).
+\end{proof}
+
+% ---------------------------------------------------------------- A.8.20 Casimir value and Pieri's rule for gl_N
+\begin{theorem}[The Casimir value and Pieri's rule for $\mathfrak{gl}_N$ in characteristic $0$]\label{res:A.8.20}\Origin{C}
+Let $\Bbbk$ be a field of characteristic $0$, $N\ge1$, and $M\ne0$ a finite-dimensional $\Bbbk$-vector space with endomorphisms $T_{ab}$ \textup{(}$0\le a,b<N$\textup{)} such that $T_{ab}T_{cd}-T_{cd}T_{ab}=\delta_{bc}T_{ad}-\delta_{da}T_{cb}$ for all $a,b,c,d$ and every $T_{aa}$ is diagonalisable over $\Bbbk$. Call $h\in M$ a \emph{highest weight vector of weight $\mu\in\Bbbk^N$} if $T_{ab}h=0$ for $a<b$ and $T_{aa}h=\mu_ah$ for all $a$. Let $\kappa\in\N^N$ be non-increasing, and assume that every non-zero highest weight vector of $M$ has weight $\kappa$ \textup{(}for instance, $M$ irreducible, i.e.\ without subspaces other than $0$ and $M$ stable under all $T_{ab}$, and containing a non-zero highest weight vector of weight $\kappa$\textup{)}. For $\mu\in\Z^N$ put $\operatorname{cas}(\mu)=\sum_{a<N}\mu_a(\mu_a+N-1-2a)$, and let $e_0,\dots,e_{N-1}$ be the unit vectors of $\Z^N$ and $e_{ab}$ the matrix units acting on $\Bbbk^N$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item The Casimir operator $\sum_{a,b}T_{ab}T_{ba}$ commutes with every $T_{cd}$ and acts on $M$ as multiplication by $\operatorname{cas}(\kappa)$.
+\item \textup{(Pieri.)} With the operators $T_{ab}\otimes1+1\otimes e_{ab}$, $M\otimes\Bbbk^N$ is the direct sum of non-zero stable subspaces $M_c$, one for each $c<N$ such that $\kappa+e_c$ is non-increasing, every non-zero highest weight vector of $M_c$ having weight $\kappa+e_c$; if $M$ is irreducible, so is every $M_c$.
+\item Let $i\in\N$, $U$ a $\Bbbk$-vector space and $M_i=M\otimes(\Bbbk^N)^{\otimes i}\otimes U$. For $0\le s\le i$ let $D^{(s)}_{ab}=T_{ab}\otimes1+\sum_{s'<s}e^{(s')}_{ab}$, where $e^{(s')}_{ab}$ acts as $e_{ab}$ on the $(s'+1)$-st factor $\Bbbk^N$ and as the identity on the other factors, and $C_s=\sum_{a,b}D^{(s)}_{ab}D^{(s)}_{ba}$. Call a \emph{path} of length $i$ from $\kappa$ a sequence $\kappa=\sigma^{(0)},\sigma^{(1)},\dots,\sigma^{(i)}$ of non-increasing elements of $\N^N$ with $\sigma^{(s+1)}-\sigma^{(s)}\in\{e_0,\dots,e_{N-1}\}$. Then $M_i$ is the sum, over the paths of length $i$ from $\kappa$, of the subspaces $\{v\in M_i:C_sv=\operatorname{cas}(\sigma^{(s)})v\text{ for }0\le s\le i\}$.
+\end{enumerate}
+\end{theorem}
+{\raggedright\Lean{Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LPR.\allowbreak{}pieri\_\allowbreak{}real\_\allowbreak{}form, Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LP.\allowbreak{}pieri\_\allowbreak{}rule, Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LP.\allowbreak{}tower\_\allowbreak{}pieri, Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LP.\allowbreak{}completeReducibility\_\allowbreak{}holds, Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LP.\allowbreak{}highestWeightDominant\_\allowbreak{}holds}\par}
+\begin{proof}
+Complete reducibility and highest weight theory for $\mathfrak{gl}_N=\mathfrak{sl}_N\oplus\Bbbk$ in characteristic $0$ (J.~E.~Humphreys, \emph{Introduction to Lie Algebras and Representation Theory}, \S6 and \S\S20--21) give $M\cong L(\kappa)^{\oplus m}$ with $m\ge1$; Pieri's formula $L(\kappa)\otimes\Bbbk^N\cong\bigoplus_cL(\kappa+e_c)$ is in W.~Fulton and J.~Harris, \emph{Representation Theory: A First Course}, Lectures~6 and~15, and, for Schur functions, I.~G.~Macdonald, \emph{Symmetric Functions and Hall Polynomials}, Chapter~I, \S5. Part~(a) is a computation on a highest weight vector with the commutation relations, $\operatorname{cas}(\mu)=\sum_a\mu_a^2+\sum_{a<b}(\mu_a-\mu_b)$; part~(c) follows from~(a) and~(b) by induction on $i$, the operators $D^{(s)}_{ab}$ satisfying the same relations and $U$ being a trivial factor. The formalization proves~(c) from scratch over an ordered field, using in place of the complete reducibility theorem a positive definite symmetric form $B$ with $B(T_{ab}x,y)=B(x,T_{ba}y)$ (at the place of use the normalised Fock form) (formalized as \LeanRef{Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LP.\allowbreak{}pieri\_\allowbreak{}rule}; the case used in Part~XIII is \LeanRef{Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LPR.\allowbreak{}pieri\_\allowbreak{}real\_\allowbreak{}form}).
+\end{proof}
+
+% ---------------------------------------------------------------- A.8.21 Restricted products of measures
+\begin{theorem}[Restricted products of measures]\label{res:A.8.21}\Origin{C}
+Let $I$ be a countable set, and for $v\in I$ let $(W_v,m_v)$ be a $\sigma$-finite measure space and $L_v\subseteq W_v$ a measurable set with $m_v(L_v)<\infty$. Assume that for every finite $T\subseteq I$ the product $\prod_{v\in I\setminus T}m_v(L_v)$ converges unconditionally to a finite limit. Then there is a $\sigma$-finite measure $\rho$ on $\prod_vW_v$ \textup{(}with the product $\sigma$-algebra\textup{)} such that:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $\rho$ is carried by the families $(x_v)_v$ with $x_v\in L_v$ for all but finitely many $v$;
+\item for every $v$ and every measurable $C\subseteq W_v$ with $m_v(W_v\setminus C)=0$, $\rho$-almost every family has $x_v\in C$;
+\item for every family of $m_v$-integrable functions $f_v\colon W_v\to\C$ with $f_v=\mathbf 1_{L_v}$ for all but finitely many $v$, the function $(x_v)_v\mapsto\prod_vf_v(x_v)$ \textup{(}a product with finitely many factors different from $1$, $\rho$-almost everywhere\textup{)} is $\rho$-integrable, the product $\prod_v\int f_v\,dm_v$ converges unconditionally, and
+\[
+\int\prod_vf_v(x_v)\,d\rho=\prod_v\int_{W_v}f_v\,dm_v .
+\]
+\end{enumerate}
+\end{theorem}
+{\raggedright\Lean{PI.\allowbreak{}VolStabS.\allowbreak{}rpAbs\_\allowbreak{}holds}\par}
+\begin{proof}
+On the families with $x_v\in L_v$ for $v\notin T$, $\rho$ is the product of the measures $m_v$, $v\in T$, with the convergent product of the masses $m_v(L_v)$, $v\notin T$, times the infinite product of the probability measures $m_v|_{L_v}/m_v(L_v)$ (taking this piece to be $0$ whenever $\prod_{v\notin T}m_v(L_v)=0$, in particular if $m_v(L_v)=0$ for some $v\notin T$), and these pieces are compatible as $T$ grows; each such piece is $\sigma$-finite and their countable union over finite $T\subseteq I$ carries $\rho$, so $\rho$ is $\sigma$-finite. The existence of infinite products of probability measures is in P.~R.~Halmos, \emph{Measure Theory}, Chapter~VII (infinite-dimensional product spaces); restricted products of local measures in this sense are those of Tate's thesis (J.~W.~S.~Cassels and A.~Fr\"ohlich, eds., \emph{Algebraic Number Theory}, Chapter~XV). The formalization proves the statement from scratch with $s$-finiteness of $\rho$ (formalized as \LeanRef{PI.\allowbreak{}VolStabS.\allowbreak{}rpAbs\_\allowbreak{}holds}), while the same disjoint-piece decomposition makes $\rho$ $\sigma$-finite.
+\end{proof}
+
+% ---------------------------------------------------------------- A.8.22 Weil's integration formula
+\begin{theorem}[Weil's integration formula for homogeneous spaces and orbits]\label{res:A.8.22}\Origin{C}
+Let $G$ be a locally compact, second countable Hausdorff group, $H\subseteq G$ a closed subgroup and $\mu$ a left Haar measure on $G$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item If $G/H$ \textup{(}with the quotient topology and its Borel $\sigma$-algebra\textup{)} carries a non-zero left $G$-invariant Radon measure $\nu$, then the modular functions of $G$ and $H$ agree on $H$, and there is a unique left Haar measure $\mu'$ on $H$ such that
+\[
+\int_Gf\,d\mu=\int_{G/H}\int_Hf(gh)\,d\mu'(h)\,d\nu(gH)
+\]
+for every Borel function $f\colon G\to[0,\infty]$ \textup{(}the inner integral depends only on $gH$\textup{)}.
+\item Let $G$ act on a set $X$ endowed with a topology and a $\sigma$-algebra \textup{(}no continuity or measurability of the action being assumed\textup{)}, let $x_0\in X$ have closed stabiliser $H$, and assume that the orbit map $G/H\to X$, $gH\mapsto gx_0$, is continuous and a measurable embedding \textup{(}for the quotient topology and Borel $\sigma$-algebra on $G/H$: injective, with measurable image, measurable together with its inverse on the image\textup{)}. Let $\nu_X$ be a non-zero measure on $X$, left $G$-invariant in the sense that $\nu_X^*(g^{-1}S)=\nu_X(S)$ for all $g\in G$ and measurable $S\subseteq X$ \textup{(}$g^{-1}S=\{y:gy\in S\}$, and $\nu_X^*$ the outer measure, which is $\nu_X$ on measurable sets\textup{)}, finite on compact measurable sets and carried by the orbit $Gx_0$. Then there is a unique left Haar measure $\mu'$ on $H$ such that
+\[
+\int_Gf\,d\mu=\int_{Gx_0}\int_Hf(s(y)h)\,d\mu'(h)\,d\nu_X(y)
+\]
+for every Borel function $f\colon G\to[0,\infty]$ and every map $s\colon Gx_0\to G$ with $s(y)x_0=y$ for all $y$.
+\end{enumerate}
+\end{theorem}
+{\raggedright\Lean{PI.\allowbreak{}VolStabS.\allowbreak{}weil\_\allowbreak{}orbit\_\allowbreak{}u}\par}
+\begin{proof}
+Part~(a) is Weil's theorem on invariant measures on homogeneous spaces: N.~Bourbaki, \emph{Int\'egration}, Chapter~VII, \S2 (quotient measures and invariant measures on homogeneous spaces); A.~Weil, \emph{L'int\'egration dans les groupes topologiques et ses applications}, Hermann, 1940; G.~B.~Folland, \emph{A Course in Abstract Harmonic Analysis}, \S2.6 (numbers to verify in the primary text). Part~(b) follows from~(a): transported to $G/H$ by the orbit map, $\nu_X$ is a non-zero left $G$-invariant Borel measure, finite on compact sets (images of compact Borel sets of $G/H$ being compact and measurable in $X$), hence Radon on the locally compact second countable Hausdorff space $G/H$ (whose quotient and Borel $\sigma$-algebras coincide, ensuring measurability of the inner integral in~$y$). The formalization proves the existence of $\mu'$ in~(b) for $\nu_X$ finite on compact sets (formalized as \LeanRef{PI.\allowbreak{}VolStabS.\allowbreak{}weil\_\allowbreak{}orbit\_\allowbreak{}u}); uniqueness of $\mu'$ follows directly from~(a) (or from uniqueness of left Haar measure on~$H$ applied to a compact neighbourhood of~$1$ in~$G$).
+\end{proof}

@@ -1,0 +1,637 @@
+% P13_S3_a.tex -- Part XIII, Section 3 (chunk 1 of 2): covolume of the base row lattice; the passage.
+% Body only. Units P13.S3.R01 to P13.S3.R08 of blueprint/results_part13.jsonl, in file order.
+
+\section{Covolume of the base row lattice; the passage}
+
+This section proves the covolume bound for the glued row lattice $\Rrow$ of a side and the comparison of the row lattices of the two level structures. The covolume of $\Rrow$ is computed from local data: at a pair of conjugate places $\{w,\bar w\}$ the index of $\Rrow$ in the image of the base lattice is expressed by an exact identity in terms of Gram determinants of local bases and of the local indices of the lifted lattices (\cref{res:P13.S3.R03}); the product formula turns these identities into the global covolume inequality (\cref{res:P13.S3.R04}) and the bound for $\slope(\Rrow_0^\vee)$ (\cref{res:P13.S3.R05}). The integrality $\Bu u(\Nu u)\subseteq\Rdual$ is \cref{res:P13.S3.R05a}; the local hypotheses for lattices of lifted forms are collected in \cref{res:P13.S3.R06}. The second part compares, inside a lattice with an action of a finite group, the lattices cut out by two level characters (\cref{res:P13.S3.R07,res:P13.S3.R08}). These results are used in the passage inequality and in the division link (the remaining results of this Part).
+
+\smallskip
+\noindent\emph{Conventions of this section.} $\mathbb K$ is a totally complex number field with an involution $\alpha\mapsto\alpha^*$ (a field automorphism of order dividing $2$), $\cO$ its ring of integers, $S_\infty$ its set of infinite places with the embeddings $\sigma_v$ of \cref{res:P3.S1.R01}, and $[\mathbb K:\Q]=2\abs{S_\infty}$. For a vector or matrix $y$ over $\mathbb K$, $y^*$ is the transpose with $*$ applied to the entries; for a complex matrix, ${}^*$ is the conjugate transpose. A \emph{CM subfield} is a subfield $K_0\subseteq\mathbb K$ with $\sigma(\alpha^*)=\overline{\sigma(\alpha)}$ for every embedding $\sigma\colon\mathbb K\to\C$ and every $\alpha\in K_0$; $v_0\in S_\infty$ is a place with $\sigma_{v_0}(\alpha^*)=\overline{\sigma_{v_0}(\alpha)}$ for all $\alpha\in\mathbb K$; both are fixed. For finite places we use $v_w$, $\ell_w$, $e_w$, $p_w$, the conjugate place $\bar w$, the localisations $A_{(w)}$ and $A_{(w,\bar w)}$, the index $\operatorname{idx}_w(A,B)$, the dual $A^{\#}$ of $A$ for a matrix $H$, $j_w(H,A)=\operatorname{idx}_w(A,A^\#)$ and local bases at $w$, all as in \cref{res:P3.S1.R01,res:P3.S1.R17,res:P3.S1.R08a}; $S_{w}:=\cO\smallsetminus(\fp_w\cup\fp_{\bar w})$, a multiplicative set with $S_w^*=S_w$, so that $A_{(w,\bar w)}=\{y:\ sy\in A\ \text{for some}\ s\in S_w\}$. Tuples are written $\mathfrak t$, as in \cref{res:P3.S1.R17}~(c) (in \cref{res:P13.S1.R03} they are written $\tau$, with $\mathfrak t_0=\mu_0$ and $\mathfrak t(w)=\mu(w)$). A \emph{frame} $X$ on $\mathbb K^{\mathsf d}$ means the standard basis with a family $(X_v)_{v\in S_\infty}$ of invertible complex matrices (\cref{res:P3.S1.R01}); $h^X_v(y,z)=\sigma_v(y)^*\mathsf m_v(X)\sigma_v(z)$ with $\mathsf m_v(X)=(X_v^{-1})^*X_v^{-1}$, $\abs y^X_v=h^X_v(y,y)^{1/2}$, and for $e_1,\dots,e_c\in\mathbb K^{\mathsf d}$ the Gram matrix $G^X_v(e)=(h^X_v(e_{\mathsf a},e_{\mathsf c}))_{\mathsf a,\mathsf c}$; a superscript or subscript names the frame in which $\lcv$, $\slope$, $\mumax$, $\operatorname{dr}$ (\cref{res:P3.S1.R10m}) or an operator norm is computed. $e^\circ$ is the standard basis. For $\Gamma\in M_{\mathsf d}(\mathbb K)$ and $e_1,\dots,e_c\in\mathbb K^{\mathsf d}$ put $\operatorname{gr}_\Gamma(e)=\det(e_{\mathsf a}^*\Gamma e_{\mathsf c})_{\mathsf a,\mathsf c}$. A pair $(H,X)$ with $H\in M_{\mathsf d}(\mathbb K)$ and $X$ a frame on $\mathbb K^{\mathsf d}$ is \emph{hermitian at $v_0$} if $\mathsf m_{v_0}(X)=\sigma_{v_0}(H)$, and \emph{$K_0$-rational hermitian} if $H\in M_{\mathsf d}(K_0)$ and $\mathsf m_v(X)=\sigma_v(H)$ for every $v$. For $H\in M_{D'}(K_0)$ with all $\sigma_v(H)$ positive definite and $P\in M_{D\times D'}(\mathbb K)$ of rank $D$, the \emph{quotient metric} is a frame $X$ on $\mathbb K^D$ with $\mathsf m_v(X)=(\sigma_v(P)\sigma_v(H)^{-1}\sigma_v(P)^*)^{-1}$ for every $v$ (\cref{res:P3.S1.R08a}~(d)). Finally $\operatorname{mean}_v\log\kappa_v=\abs{S_\infty}^{-1}\sum_v\log\kappa_v$ for positive reals $(\kappa_v)_{v\in S_\infty}$.
+
+% ------------------------------------------------------------------ R01
+\begin{lemma}[Gram determinants of quotient metrics]\label{res:P13.S3.R01}\Origin{F}
+Let $D,D'\ge0$, $H\in M_{D'}(K_0)$ with $\sigma_v(H)$ positive definite for every $v$, $P\in M_{D\times D'}(\mathbb K)$ of rank $D$, $X$ the quotient metric on $\mathbb K^D$, and $Q=(PH^{-1}P^*)^{-1}$ \textup{(}it exists by \cref{res:P3.S1.R08a}~(d)\textup{)}.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item For all $e_1,\dots,e_D\in\mathbb K^D$: $\operatorname{gr}_Q(e)^*=\operatorname{gr}_Q(e)$ and $\sigma_{v_0}(\operatorname{gr}_Q(e))=\det G^X_{v_0}(e)$.
+\item Let $M\subseteq\mathbb K^{D'}$ be a lattice and $l\ge1$, $g\ge0$ integers with $l^gM^\#\subseteq M$ \textup{(}$M^\#$ for $H$\textup{)}. Then for every finite place $w$ and every local basis $e$ of $PM$ at $w$: $v_w(\operatorname{gr}_Q(e))\le gD\,v_w(l)$.
+\end{enumerate}
+\end{lemma}
+{\raggedright
+\Lean{Formalism.DivisionValues.gram\_determinant\_quotient\_metric, Formalism.DivisionValues.GramDeterminantQuotientMetric, Formalism.DivisionValues.R0.conjTranspose\_eq\_of\_posDef, Formalism.DivisionValues.R0.gramMat\_conjTranspose, Formalism.DivisionValues.LemmaRa, Formalism.DivisionValues.reduction\_lemma\_first, Formalism.DivisionValues.ReductionFirst.main, UpperTheory.Reformulated.B.SelectionLemmas.main, UpperTheory.Reformulated.B.SelectionLemmas.core, UpperTheory.Reformulated.B.SelectionLemmas.exists\_uniform}
+}
+\begin{proof}
+(a) Since $\sigma_{v_0}\circ*=\overline{\sigma_{v_0}}$, $\sigma_{v_0}(H^*)=\sigma_{v_0}(H)^*=\sigma_{v_0}(H)$ (a positive definite matrix is hermitian), so $H^*=H$ by injectivity of $\sigma_{v_0}$. Hence $(PH^{-1}P^*)^*=PH^{-1}P^*$ and $Q^*=Q$, so the matrix $(e_{\mathsf a}^*Qe_{\mathsf c})_{\mathsf a,\mathsf c}$ equals its own transpose with $*$ applied to the entries, and so does its determinant. Next, $\sigma_{v_0}$ commutes with products and inverses of matrices and $\sigma_{v_0}(P^*)=\sigma_{v_0}(P)^*$, so $\sigma_{v_0}(Q)=\mathsf m_{v_0}(X)$, and $h^X_{v_0}(e_{\mathsf a},e_{\mathsf c})=\sigma_{v_0}(e_{\mathsf a})^*\sigma_{v_0}(Q)\sigma_{v_0}(e_{\mathsf c})=\sigma_{v_0}(e_{\mathsf a}^*Qe_{\mathsf c})$. Take determinants.
+
+(b) If $D=0$ then $\operatorname{gr}_Q(e)=1$. Let $D\ge1$ and let $E\in\GL_D(\mathbb K)$ have the columns $e_i$; then $\operatorname{gr}_Q(e)=\det(E^*QE)\ne0$. The module $PM$ is finitely generated and contained in $(\sum_i\cO e_i)_{(w,\bar w)}$; multiplying the elements of $S_w$ attached to finitely many generators we find $s\in S_w$ with $s\,PM\subseteq\sum_i\cO e_i$, i.e.\ $sE^{-1}Py\in\cO^D$ for $y\in M$. Let $B=E^{-1}P$ with rows $B_1,\dots,B_D$. For fixed $\mathsf c$ put $z=s^*H^{-1}B_{\mathsf c}^*\in\mathbb K^{D'}$. For $y\in M$, $y^*Hz=s^*(B_{\mathsf c}y)^*=(sB_{\mathsf c}y)^*\in\cO$, since $\cO^*=\cO$. So $z\in M^\#$, $l^gz\in M$, and $sB(l^gz)\in\cO^D$: every entry of $\Pi=ss^*l^g\,BH^{-1}B^*$ is in $\cO$, and $\alpha_0=\det\Pi\in\cO$. Now $BH^{-1}B^*=E^{-1}Q^{-1}(E^*)^{-1}=(E^*QE)^{-1}$, so $\alpha_0\operatorname{gr}_Q(e)=(ss^*l^g)^D$; in particular $\alpha_0\ne0$. By \cref{res:P3.S1.R08a}~(a), $v_w(s)=0$ (as $s\notin\fp_w$) and $v_w(s^*)=v_{\bar w}(s)=0$ (as $s\notin\fp_{\bar w}$), so $v_w(\alpha_0)+v_w(\operatorname{gr}_Q(e))=gD\,v_w(l)$ with $v_w(\alpha_0)\ge0$.
+\end{proof}
+
+% ------------------------------------------------------------------ R02
+\begin{lemma}[Spectral determinant formula]\label{res:P13.S3.R02}\Origin{F}
+Let $v\in S_\infty$, $D\ge0$, $X_Q,X_E$ frames on $\mathbb K^D$, $\iota\in\GL_D(\mathbb K)$; let $\mathcal J$ be a finite set and, for $j\in\mathcal J$, $D_j\ge0$, frames $X_{T,j},X_{W,j}$ on $\mathbb K^{D_j}$ and $\theta_j\in\GL_{D_j}(\mathbb K)$. Let $\mathcal I$ be a finite set, $\mathbb K^D=\bigoplus_{\mathsf p\in\mathcal I}\mathcal Q_{\mathsf p}$ and $\mathbb K^{D_j}=\bigoplus_{\mathsf p\in\mathcal I}\mathcal T_{j,\mathsf p}$ direct sum decompositions with $\dim\mathcal Q_{\mathsf p}=\dim\mathcal T_{j,\mathsf p}$, and $s,\lambda_j(\mathsf p)$ real numbers with
+\begin{gather*}
+h^{X_E}_v(\iota y,\iota z)=s\prod_j\lambda_j(\mathsf p)\,h^{X_Q}_v(y,z)\qquad(y\in\mathcal Q_{\mathsf p},\ z\in\mathbb K^D),\\
+h^{X_{W,j}}_v(\theta_jy,\theta_jz)=\lambda_j(\mathsf p)\,h^{X_{T,j}}_v(y,z)\qquad(y\in\mathcal T_{j,\mathsf p},\ z\in\mathbb K^{D_j}).
+\end{gather*}
+Then $\operatorname{dr}_{X_Q,X_E}(\iota;v)=s^D\prod_j\operatorname{dr}_{X_{T,j},X_{W,j}}(\theta_j;v)$.
+\end{lemma}
+{\raggedright
+\Lean{Formalism.DivisionValues.spectral\_determinant\_formula, Formalism.DivisionValues.SpecDet, Formalism.DivisionValues.det\_of\_scalar, Formalism.DivisionValues.detRatio\_of\_scalar, Formalism.DivisionValues.detRatio\_eq, Formalism.L2.Indef.IndefRows.detId, Formalism.L2.Indef.specDet\_rect}
+}
+\begin{proof}
+\emph{Claim.} Let $D'\ge0$, $X_S,X_T$ frames on $\mathbb K^{D'}$, $\varphi\in\GL_{D'}(\mathbb K)$, $\mathbb K^{D'}=\bigoplus_{\mathsf p}\mathcal Q_{\mathsf p}$ and $c_{\mathsf p}\in\R$ with $h^{X_T}_v(\varphi y,\varphi z)=c_{\mathsf p}h^{X_S}_v(y,z)$ for $y\in\mathcal Q_{\mathsf p}$ and all $z$. Then $\operatorname{dr}_{X_S,X_T}(\varphi;v)=\prod_{\mathsf p}c_{\mathsf p}^{\dim\mathcal Q_{\mathsf p}}$. Indeed, let $\beta_1,\dots,\beta_{D'}$ be a basis formed by bases of the $\mathcal Q_{\mathsf p}$, $\beta_{\mathsf a}\in\mathcal Q_{\mathsf p(\mathsf a)}$, $B$ its matrix, $N_1=\sigma_v(\varphi)^*\mathsf m_v(X_T)\sigma_v(\varphi)=G^{X_T}_v(\varphi e^\circ)$ and $N_2=\mathsf m_v(X_S)=G^{X_S}_v(e^\circ)$. The hypothesis gives
+\[
+(\sigma_v(B)^*N_1\sigma_v(B))_{\mathsf a\mathsf c}=h^{X_T}_v(\varphi\beta_{\mathsf a},\varphi\beta_{\mathsf c})=c_{\mathsf p(\mathsf a)}(\sigma_v(B)^*N_2\sigma_v(B))_{\mathsf a\mathsf c},
+\]
+so $\sigma_v(B)^*N_1\sigma_v(B)=\operatorname{diag}(c_{\mathsf p(\mathsf a)})\,\sigma_v(B)^*N_2\sigma_v(B)$. Taking determinants and cancelling $\abs{\det\sigma_v(B)}^2\ne0$ gives $\det N_1=\prod_{\mathsf a}c_{\mathsf p(\mathsf a)}\det N_2$; both determinants are positive (\cref{res:P3.S1.R16}~(d)), and $\operatorname{dr}_{X_S,X_T}(\varphi;v)=\det N_1/\det N_2$.
+
+Apply the claim to $\iota$ with $c_{\mathsf p}=s\prod_j\lambda_j(\mathsf p)$ and to $\theta_j$ with $c_{\mathsf p}=\lambda_j(\mathsf p)$. Since $\sum_{\mathsf p}\dim\mathcal Q_{\mathsf p}=D$ and $\dim\mathcal T_{j,\mathsf p}=\dim\mathcal Q_{\mathsf p}$,
+\begin{align*}
+\operatorname{dr}_{X_Q,X_E}(\iota;v)&=\prod_{\mathsf p}\Bigl(s\prod_j\lambda_j(\mathsf p)\Bigr)^{\dim\mathcal Q_{\mathsf p}}=s^D\prod_j\prod_{\mathsf p}\lambda_j(\mathsf p)^{\dim\mathcal T_{j,\mathsf p}}\\
+&=s^D\prod_j\operatorname{dr}_{X_{T,j},X_{W,j}}(\theta_j;v).\qedhere
+\end{align*}
+\end{proof}
+
+For a row side $S$ on a well formed side (\cref{res:P13.S1.R03}~(g); notation of \cref{res:P13.S1.R03}, with $\mathcal I$ the set of Hecke types $\varpi$) the lemma applies at every pair $(\tau,v)$ with $\tau=\mu_0$ or $v=v_0$, with $\iota=\iota_\tau$, $\theta_j=\theta_{j,\tau}$, $X_Q=X^Q_\tau$, $X_E=X^E$, $X_{T,j}=X^T_{j,\tau}$, $X_{W,j}=X^W_j$, $\mathcal Q_\varpi=Q^S_\tau(\varpi)=\iota_\tau^{-1}(E_\varpi)$, $\mathcal T_{j,\varpi}=Z^S_{j,\tau}(\varpi)=\theta_{j,\tau}^{-1}(W_j(\varpi))$, $s=\kappa_v$ and $\lambda_j(\varpi)=\lambda_j(\tau,\varpi,v)$. Indeed $\iota_\tau$, $\theta_{j,\tau}$ are bijective by (I4$^+$); $E_\varpi=\iota_{\mu_0}(Q_{\mu_0}(\varpi))$ by (I3), so the $E_\varpi$ form a direct sum decomposition of $\mathbb K^D$ by (W3), and so do the $\iota_\tau^{-1}(E_\varpi)$; $W_j(\varpi)=\theta_{j,\mu_0}(Z_{j,\mu_0}(\varpi))$ by (I3$^+$), so the $W_j(\varpi)$, and hence the $\theta_{j,\tau}^{-1}(W_j(\varpi))$, form direct sum decompositions by (W4) and the condition on types; the dimensions agree by (I5) and bijectivity; and the two scalar conditions are those of (I4), (I4$^+$). So the lemma gives the determinant relations (vi) of \cref{res:P13.S3.R04} with $\rho_{\mathfrak t}=1$.
+
+% ------------------------------------------------------------------ R03.L1
+\begin{lemma}[Local bases, index change, Gram valuations]\label{res:P13.S3.R03.L1}\Origin{F}
+Let $D\ge0$ and $w$ a finite place.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Every lattice $L\subseteq\mathbb K^D$ has a local basis at $w$.
+\item For lattices $A,B,C\subseteq\mathbb K^D$ and every finite place $w'$: $\operatorname{idx}_{w'}(A,B)$ depends only on $A_{(w')}$, $B_{(w')}$, and $\operatorname{idx}_{w'}(A,C)=\operatorname{idx}_{w'}(A,B)+\operatorname{idx}_{w'}(B,C)$.
+\item Let $A,B\subseteq\mathbb K^D$ be lattices with local bases $e$, $e'$ at $w$, and $\gamma\in\GL_D(\mathbb K)$ with $e'_i=\sum_{i'}\gamma_{i'i}e_{i'}$. Then $\operatorname{idx}_w(A,B)=v_w(\det\gamma)$ and $\operatorname{idx}_{\bar w}(A,B)=v_{\bar w}(\det\gamma)$.
+\item Let $H\in M_D(\mathbb K)$ be invertible with $H^*=H$, $T\subseteq\mathbb K^D$ a lattice and $e$ a local basis of $T$ at $w$. Then $T^\#$ is a lattice, $\operatorname{gr}_H(e)\ne0$ and $j_w(H,T)=-v_w(\operatorname{gr}_H(e))$.
+\item For a frame $X$ on $\mathbb K^D$, $v\in S_\infty$, $e_1,\dots,e_c\in\mathbb K^D$ and $\gamma\in M_c(\mathbb K)$: $\det G^X_v(e\gamma)=\abs{\sigma_v(\det\gamma)}^2\det G^X_v(e)$ and $\operatorname{gr}_\Gamma(e\gamma)=(\det\gamma)^*\det\gamma\operatorname{gr}_\Gamma(e)$ for $\Gamma\in M_D(\mathbb K)$, where $(e\gamma)_i=\sum_{i'}\gamma_{i'i}e_{i'}$. For frames $X_S,X_T$, $\varphi\in\GL_D(\mathbb K)$ and a basis $e$ of $\mathbb K^D$: $\det G^{X_T}_v(\varphi e)=\operatorname{dr}_{X_S,X_T}(\varphi;v)\det G^{X_S}_v(e)$.
+\end{enumerate}
+\end{lemma}
+{\raggedright
+\Lean{Formalism.DivisionValues.LocBasisEx, Formalism.DivisionValues.semilocal\_basis\_exists, Formalism.DivisionValues.IdxChange, Formalism.DivisionValues.index\_change\_formula, Formalism.DivisionValues.StepBAux.lidx\_add, Formalism.DivisionValues.StepBAux.lidx\_congr, Formalism.DivisionValues.StepBAux.idx\_change\_img, Formalism.DivisionValues.JwGram, Formalism.DivisionValues.jwGram\_of, Formalism.DivisionValues.JwGramW, Formalism.DivisionValues.jwGramW\_of, Formalism.DivisionValues.GramChange, Formalism.DivisionValues.StepBAux.gram\_change, Formalism.DivisionValues.StepBAux.gram\_image, Formalism.DivisionValues.RationalHermitianForm.gramR\_eq\_std}
+}
+\begin{proof}
+(a) The ring $S_w^{-1}\cO$ is a Dedekind domain with at most two maximal ideals $\fp_w,\fp_{\bar w}$, hence a principal ideal domain: by the Chinese remainder theorem there is $\pi\in\fp_w\smallsetminus\fp_w^2$ lying outside $\fp_{\bar w}$ if $\bar w\ne w$, so $\fp_wS_w^{-1}\cO=\pi S_w^{-1}\cO$, similarly for $\bar w$, and every non-zero ideal is a product of these. The module $L_{(w,\bar w)}=S_w^{-1}L$ is finitely generated and torsion-free, hence free, and of rank $D$ as $L$ spans $\mathbb K^D$; a basis $e_1,\dots,e_D$ of it is a basis of $\mathbb K^D$, and $(\sum_i\cO e_i)_{(w,\bar w)}=\sum_iS_w^{-1}\cO e_i=L_{(w,\bar w)}$.
+
+(b) Localisation commutes with finite intersections, so $(A\cap B)_{(w')}=A_{(w')}\cap B_{(w')}$ and the definition of $\operatorname{idx}_{w'}$ (\cref{res:P3.S1.R08a}) involves only $A_{(w')}$ and $B_{(w')}$. Choose a lattice $Z\subseteq A\cap B\cap C$ (an integer multiple of $\cO^D$); by additivity of lengths, $\operatorname{idx}_{w'}(A,B)=\len(A_{(w')}/Z_{(w')})-\len(B_{(w')}/Z_{(w')})$, and similarly for the other pairs; add.
+
+(c) As $S_w\subseteq\cO\smallsetminus\fp_w$, localising $(\sum\cO e_i)_{(w,\bar w)}=A_{(w,\bar w)}$ further gives $A_{(w)}=\bigoplus_i\cO_{(w)}e_i$, and likewise $B_{(w)}=\bigoplus_i\cO_{(w)}e'_i$. By the elementary divisor theorem over the discrete valuation ring $\cO_{(w)}$, $\gamma=U\operatorname{diag}(\pi^{c_1},\dots,\pi^{c_D})U'$ with $U,U'\in\GL_D(\cO_{(w)})$ and $\pi$ a uniformiser; in the basis $eU$ of $A_{(w)}$ the module $B_{(w)}$ is $\bigoplus_i\pi^{c_i}\cO_{(w)}(eU)_i$, so by (b) $\operatorname{idx}_w(A,B)=\sum_ic_i=v_w(\det\gamma)$. The same argument at $\bar w$ (also $S_w\subseteq\cO\smallsetminus\fp_{\bar w}$) gives the second identity.
+
+(d) Let $E$ be the matrix with columns $e_i$ and $\Phi=E^*HE$. Then $\operatorname{gr}_H(e)=\det\Phi=(\det E)^*\det H\det E\ne0$. Put $e^\#=e\Phi^{-1}$, i.e.\ $E^\#=E\Phi^{-1}$, so that $e_{\mathsf a}^*He^\#_{\mathsf c}=\delta_{\mathsf a\mathsf c}$. Writing $z=\sum_{\mathsf c}c_{\mathsf c}e^\#_{\mathsf c}$, we have $e_{\mathsf a}^*Hz=c_{\mathsf a}$, and $y^*Hz=\sum_{\mathsf a}\alpha_{\mathsf a}^*c_{\mathsf a}$ for $y=\sum\alpha_{\mathsf a}e_{\mathsf a}$; as $\cO^*=\cO$, $(\sum_{\mathsf a}\cO e_{\mathsf a})^\#=\sum_{\mathsf c}\cO e^\#_{\mathsf c}$. As in the proof of \cref{res:P13.S3.R01}~(b) there are $s,s'\in S_w$ with $sT\subseteq\sum\cO e_{\mathsf a}$ and $s'\sum\cO e_{\mathsf a}\subseteq T$. If $z\in(\sum\cO e_{\mathsf a})^\#$ and $y\in T$, then $y^*H(s^*z)=s^*(y^*Hz)=(sy)^*Hz\in\cO$; so $s^*\sum\cO e^\#_{\mathsf c}\subseteq T^\#$, and symmetrically $s'^*T^\#\subseteq\sum\cO e^\#_{\mathsf c}$. Since $s^*,s'^*\in S_w$, $T^\#$ is a lattice and $e^\#$ is a local basis of $T^\#$ at $w$, with $e^\#=e\Phi^{-1}$. By (c), $j_w(H,T)=\operatorname{idx}_w(T,T^\#)=v_w(\det\Phi^{-1})=-v_w(\operatorname{gr}_H(e))$.
+
+(e) $h^X_v$ is conjugate-linear in the first and linear in the second variable, so $G^X_v(e\gamma)=\sigma_v(\gamma)^*G^X_v(e)\sigma_v(\gamma)$; similarly $((e\gamma)_{\mathsf a}^*\Gamma(e\gamma)_{\mathsf c})=\gamma^*(e_{\mathsf a}^*\Gamma e_{\mathsf c})\gamma$. Take determinants. For the last statement write $e=e^\circ\gamma_e$; then $\varphi e=(\varphi e^\circ)\gamma_e$, and by the first statement
+\[
+\frac{\det G^{X_T}_v(\varphi e)}{\det G^{X_S}_v(e)}=\frac{\det G^{X_T}_v(\varphi e^\circ)}{\det G^{X_S}_v(e^\circ)}=\operatorname{dr}_{X_S,X_T}(\varphi;v),
+\]
+the denominators being positive (\cref{res:P3.S1.R16}~(d)).
+\end{proof}
+
+% ------------------------------------------------------------------ R03
+\begin{lemma}[Local index identity at a pair of conjugate places]\label{res:P13.S3.R03}\Origin{F}
+Let $D\ge0$; frames $X^{\mathrm r}$, $X^{\mathrm q}_0$, $X^{\mathrm q}_1$ on $\mathbb K^D$; lattices $\Lambda_0,\Lambda_1\subseteq\mathbb K^D$; $\iota_0,\iota_1\in\GL_D(\mathbb K)$. Let $\mathcal J$ be a finite set and, for $j\in\mathcal J$: $D_j\ge0$, a frame $X^{\mathrm m}_j$ and a lattice $\mathsf M_j$ on $\mathbb K^{D_j}$, and for $l\in\{0,1\}$ a pair $(H_{j,l},X^{\mathrm l}_{j,l})$ hermitian at $v_0$, a lattice $\mathsf A_{j,l}\subseteq\mathbb K^{D_j}$ and $\theta_{j,l}\in\GL_{D_j}(\mathbb K)$. Let $\kappa>0$, $\rho\in\mathbb K$ with $\sigma_{v_0}(\rho)$ real and positive, and $w$ a finite place with $v_w(\rho)=0$. Assume
+\begin{gather*}
+\operatorname{dr}_{X^{\mathrm q}_0,X^{\mathrm r}}(\iota_0;v_0)=\kappa^D\prod_j\operatorname{dr}_{X^{\mathrm l}_{j,0},X^{\mathrm m}_j}(\theta_{j,0};v_0),\\
+\operatorname{dr}_{X^{\mathrm q}_1,X^{\mathrm r}}(\iota_1;v_0)=(\kappa\sigma_{v_0}(\rho))^D\prod_j\operatorname{dr}_{X^{\mathrm l}_{j,1},X^{\mathrm m}_j}(\theta_{j,1};v_0),
+\end{gather*}
+and let $e_l$ be a local basis of $\Lambda_l$ at $w$ and $\mathrm G_l\in\mathbb K$ with $\sigma_{v_0}(\mathrm G_l)=\det G^{X^{\mathrm q}_l}_{v_0}(e_l)$ \textup{(}$l=0,1$\textup{)}. Write $\Delta F=F(1)-F(0)$ for a quantity $F(l)$ depending on $l$. Then
+\begin{multline*}
+\operatorname{idx}_w(\iota_0\Lambda_0,\iota_1\Lambda_1)+\operatorname{idx}_{\bar w}(\iota_0\Lambda_0,\iota_1\Lambda_1)=v_w(\mathrm G_1)-v_w(\mathrm G_0)\\
++\sum_{j\in\mathcal J}\Bigl[\Delta\operatorname{idx}_w(\mathsf M_j,\theta_{j,l}\mathsf A_{j,l})+\Delta\operatorname{idx}_{\bar w}(\mathsf M_j,\theta_{j,l}\mathsf A_{j,l})+\Delta j_w(H_{j,l},\mathsf A_{j,l})\Bigr].
+\end{multline*}
+\end{lemma}
+{\raggedright
+\Lean{Formalism.DivisionValues.StepBAux.local\_id, Formalism.DivisionValues.ConjugateWeightGram.local\_idW, Formalism.DivisionValues.StepBAux.key\_alg, Formalism.DivisionValues.StepBAux.gram\_ratHerm, Formalism.DivisionValues.ConjugateWeightGram.gram\_hermAt, Formalism.DivisionValues.ConjugateWeightGram.herm\_of\_hermAt, Formalism.DivisionValues.ConjugateWeightGram.det\_ne\_of\_hermAt, Formalism.DivisionValues.ValBasic, Formalism.DivisionValues.IdxChange, Formalism.DivisionValues.JwGram}
+}
+\begin{proof}
+\emph{Preliminaries.} Since $\mathsf m_{v_0}(X^{\mathrm l}_{j,l})=\sigma_{v_0}(H_{j,l})$ is positive definite and $\sigma_{v_0}\circ*=\overline{\sigma_{v_0}}$, $H_{j,l}^*=H_{j,l}$ and $\det H_{j,l}\ne0$; and $\det G^{X^{\mathrm l}_{j,l}}_{v_0}(e')=\sigma_{v_0}(\operatorname{gr}_{H_{j,l}}(e'))$ for every family $e'$, as $\sigma_{v_0}(e'_{\mathsf a})^*=\sigma_{v_0}(e'^*_{\mathsf a})$. By \cref{res:P13.S3.R03.L1}~(a) choose local bases $\beta_{j,l}$ of $\mathsf A_{j,l}$ at $w$. An invertible matrix commutes with localisation, so $\iota_le_l$ is a local basis of $\iota_l\Lambda_l$ and $\theta_{j,l}\beta_{j,l}$ one of $\theta_{j,l}\mathsf A_{j,l}$ at $w$. Let $\gamma,\delta_j$ be the invertible matrices with $\iota_1e_1=(\iota_0e_0)\gamma$ and $\theta_{j,1}\beta_{j,1}=(\theta_{j,0}\beta_{j,0})\delta_j$. By \cref{res:P13.S3.R03.L1}~(c),(b), for $w'\in\{w,\bar w\}$:
+\begin{equation}\label{eq:P13S3-loc1}
+\begin{gathered}
+\operatorname{idx}_{w'}(\iota_0\Lambda_0,\iota_1\Lambda_1)=v_{w'}(\det\gamma),\\
+\Delta\operatorname{idx}_{w'}(\mathsf M_j,\theta_{j,l}\mathsf A_{j,l})=\operatorname{idx}_{w'}(\theta_{j,0}\mathsf A_{j,0},\theta_{j,1}\mathsf A_{j,1})=v_{w'}(\det\delta_j).
+\end{gathered}
+\end{equation}
+\emph{The identity at $v_0$.} All Gram matrices are taken at $v_0$, and $\sigma=\sigma_{v_0}$. Put $g^{\mathrm r}_l=\det G^{X^{\mathrm r}}(\iota_le_l)$, $g^{\mathrm m}_{j,l}=\det G^{X^{\mathrm m}_j}(\theta_{j,l}\beta_{j,l})$, $\operatorname{dr}^\iota_l=\operatorname{dr}_{X^{\mathrm q}_l,X^{\mathrm r}}(\iota_l;v_0)$, $\operatorname{dr}^\theta_{j,l}=\operatorname{dr}_{X^{\mathrm l}_{j,l},X^{\mathrm m}_j}(\theta_{j,l};v_0)$ (all positive) and $\mathrm g_{j,l}=\operatorname{gr}_{H_{j,l}}(\beta_{j,l})$. By \cref{res:P13.S3.R03.L1}~(e) and the preliminaries,
+\begin{gather*}
+g^{\mathrm r}_1=\abs{\sigma(\det\gamma)}^2g^{\mathrm r}_0,\qquad g^{\mathrm r}_l=\operatorname{dr}^\iota_l\,\sigma(\mathrm G_l),\\
+g^{\mathrm m}_{j,1}=\abs{\sigma(\det\delta_j)}^2g^{\mathrm m}_{j,0},\qquad g^{\mathrm m}_{j,l}=\operatorname{dr}^\theta_{j,l}\,\sigma(\mathrm g_{j,l}).
+\end{gather*}
+In particular $\sigma(\mathrm G_l)$ and $\sigma(\mathrm g_{j,l})$ are positive, and
+\[
+\operatorname{dr}^\theta_{j,1}\sigma(\mathrm g_{j,1})=\abs{\sigma(\det\delta_j)}^2\operatorname{dr}^\theta_{j,0}\sigma(\mathrm g_{j,0}).
+\]
+Inserting the determinant relations into $g^{\mathrm r}_1=\abs{\sigma(\det\gamma)}^2g^{\mathrm r}_0$ gives
+\[
+(\kappa\sigma(\rho))^D\prod_j\operatorname{dr}^\theta_{j,1}\,\sigma(\mathrm G_1)=\abs{\sigma(\det\gamma)}^2\kappa^D\prod_j\operatorname{dr}^\theta_{j,0}\,\sigma(\mathrm G_0);
+\]
+multiplying by $\prod_j\sigma(\mathrm g_{j,1})$, replacing $\operatorname{dr}^\theta_{j,1}\sigma(\mathrm g_{j,1})$ and cancelling $\kappa^D\prod_j\operatorname{dr}^\theta_{j,0}>0$,
+\[
+\sigma(\rho)^D\sigma(\mathrm G_1)\prod_j\abs{\sigma(\det\delta_j)}^2\sigma(\mathrm g_{j,0})=\abs{\sigma(\det\gamma)}^2\sigma(\mathrm G_0)\prod_j\sigma(\mathrm g_{j,1}).
+\]
+As $\abs{\sigma(\alpha)}^2=\sigma(\alpha^*\alpha)$ and $\sigma$ is injective, in $\mathbb K^\times$:
+\[
+\rho^D\,\mathrm G_1\prod_j(\det\delta_j)^*\det\delta_j\,\mathrm g_{j,0}=(\det\gamma)^*\det\gamma\,\mathrm G_0\prod_j\mathrm g_{j,1}.
+\]
+\emph{Valuations.} Apply $v_w$, using \cref{res:P3.S1.R08a}~(a) ($v_w(\alpha^*)=v_{\bar w}(\alpha)$) and $v_w(\rho)=0$:
+\begin{multline*}
+v_w(\mathrm G_1)+\sum_j\bigl[v_{\bar w}(\det\delta_j)+v_w(\det\delta_j)+v_w(\mathrm g_{j,0})\bigr]\\
+=v_{\bar w}(\det\gamma)+v_w(\det\gamma)+v_w(\mathrm G_0)+\sum_jv_w(\mathrm g_{j,1}).
+\end{multline*}
+By \cref{res:P13.S3.R03.L1}~(d), $v_w(\mathrm g_{j,l})=-j_w(H_{j,l},\mathsf A_{j,l})$, so $v_w(\mathrm g_{j,0})-v_w(\mathrm g_{j,1})=\Delta j_w(H_{j,l},\mathsf A_{j,l})$. Substituting \eqref{eq:P13S3-loc1} gives the assertion.
+\end{proof}
+
+% ------------------------------------------------------------------ R04.L1
+\begin{lemma}[Two covolume formulas]\label{res:P13.S3.R04.L1}\Origin{F}
+Let $D\ge0$ and $T,L\subseteq\mathbb K^D$ lattices.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item For frames $X_S,X_T$ on $\mathbb K^D$ and $\varphi\in\GL_D(\mathbb K)$: $\lcv_{X_T}(\varphi L)=\lcv_{X_S}(L)+\frac2{[\mathbb K:\Q]}\sum_v\log\operatorname{dr}_{X_S,X_T}(\varphi;v)$.
+\item If $(H,X)$ is $K_0$-rational hermitian, then $w\mapsto\ell_wj_w(H,T)$ has finite support and $\lcv_X(T)=-\sum_w\ell_wj_w(H,T)$.
+\end{enumerate}
+\end{lemma}
+{\raggedright
+\Lean{Formalism.DivisionValues.ImageLcv, Formalism.DivisionValues.imageLcv\_of, Formalism.DivisionValues.RatHermLcv, Formalism.DivisionValues.ratHermLcv\_of, Formalism.DivisionValues.RationalHermitianForm.herm\_entry, Formalism.DivisionValues.RationalHermitianForm.det\_ne\_zero, Formalism.DivisionValues.ProdFormula, Formalism.DivisionValues.LcvBasis}
+}
+\begin{proof}
+(a) The first formula of \cref{res:P3.S1.R08a}~(c), for $\varphi L$ with the basis $\varphi e^\circ$ and for $L$ with $e^\circ$, gives
+\begin{multline*}
+\lcv_{X_T}(\varphi L)-\lcv_{X_S}(L)=\frac2{[\mathbb K:\Q]}\sum_v\log\frac{\det G^{X_T}_v(\varphi e^\circ)}{\det G^{X_S}_v(e^\circ)}\\
++2\sum_w\ell_w\bigl(\operatorname{idx}_w(\varphi\cO^D,\varphi L)-\operatorname{idx}_w(\cO^D,L)\bigr),
+\end{multline*}
+and the last bracket vanishes because $\varphi$ is an $\cO$-linear automorphism of $\mathbb K^D$ commuting with localisation and intersection.
+
+(b) For $v\in S_\infty$, $\sigma_v(H_{\mathsf b\mathsf a})=\sigma_v(H)_{\mathsf b\mathsf a}=\overline{\sigma_v(H)_{\mathsf a\mathsf b}}=\sigma_v(H_{\mathsf a\mathsf b}^*)$ ($\sigma_v(H)=\mathsf m_v(X)$ is hermitian, $H_{\mathsf a\mathsf b}\in K_0$), so $H^*=H$; $\sigma_v(\det H)=\abs{\det X_v^{-1}}^2>0$. \Cref{res:P3.S1.R08a}~(c) with $e^\circ$ gives $\lcv_X(T)=\frac2{[\mathbb K:\Q]}\sum_v\log\abs{\sigma_v(\det H)}+2\sum_w\ell_w\operatorname{idx}_w(\cO^D,T)$, and by the product formula (as in the proof of \cref{res:P3.S1.R08a}~(d)) the first term is $\sum_w\ell_wv_w(\det H)$, a finite sum. For each $w$ let $e(w)=e^\circ E_w$ be a local basis of $T$ at $w$ (\cref{res:P13.S3.R03.L1}~(a)). By \cref{res:P13.S3.R03.L1}~(d),(e),(c) and \cref{res:P3.S1.R08a}~(a),
+\begin{align*}
+j_w(H,T)&=-v_w\bigl((\det E_w)^*\det H\det E_w\bigr)\\
+&=-\operatorname{idx}_{\bar w}(\cO^D,T)-v_w(\det H)-\operatorname{idx}_w(\cO^D,T).
+\end{align*}
+Each term times $\ell_w$ has finite support (\cref{res:P3.S1.R08a}~(c), composed with the bijection $w\mapsto\bar w$, and $\ell_{\bar w}=\ell_w$); summing over $w$ and re-indexing by $w\mapsto\bar w$ gives $-\sum_w\ell_wj_w(H,T)=2\sum_w\ell_w\operatorname{idx}_w(\cO^D,T)+\sum_w\ell_wv_w(\det H)=\lcv_X(T)$.
+\end{proof}
+
+% ------------------------------------------------------------------ R04
+\begin{proposition}[Global covolume inequality for a glued lattice]\label{res:P13.S3.R04}\Origin{F}
+Let the following data be given.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $D\ge0$ and a frame $X^{\mathrm r}$ on $\mathbb K^D$.
+\item A set $\mathfrak T$ of tuples, $\mathfrak t_0\in\mathfrak T$, and a map $w\mapsto\mathfrak t(w)$ on the finite places with $\mathfrak t(\bar w)=\mathfrak t(w)$ and $\mathfrak t(w)=\mathfrak t_0$ for all $w$ outside a finite set.
+\item For every $\mathfrak t\in\mathfrak T$: a frame $X^{\mathrm q}_{\mathfrak t}$ and a lattice $\Lambda_{\mathfrak t}$ on $\mathbb K^D$, $\iota_{\mathfrak t}\in\GL_D(\mathbb K)$, and for every finite $w$ a local basis $e_{\mathfrak t}(w)$ of $\Lambda_{\mathfrak t}$ at $w$ and $\mathrm G_{\mathfrak t}(w)\in\mathbb K$ with $\sigma_{v_0}(\mathrm G_{\mathfrak t}(w))=\det G^{X^{\mathrm q}_{\mathfrak t}}_{v_0}(e_{\mathfrak t}(w))$.
+\item A finite set $\mathcal J$; for $j\in\mathcal J$: $D_j\ge0$, a frame $X^{\mathrm m}_j$ and a lattice $\mathsf M_j$ on $\mathbb K^{D_j}$; for $j\in\mathcal J$, $\mathfrak t\in\mathfrak T$: a pair $(H_{j,\mathfrak t},X^{\mathrm l}_{j,\mathfrak t})$ hermitian at $v_0$, which is $K_0$-rational hermitian for $\mathfrak t=\mathfrak t_0$; a lattice $\mathsf A_{j,\mathfrak t}\subseteq\mathbb K^{D_j}$; $\theta_{j,\mathfrak t}\in\GL_{D_j}(\mathbb K)$.
+\item Positive reals $\kappa_v$ ($v\in S_\infty$), and $\rho_{\mathfrak t}\in\mathbb K$ with $\sigma_{v_0}(\rho_{\mathfrak t})$ real positive, $\rho_{\mathfrak t_0}=1$ and $v_w(\rho_{\mathfrak t(w)})=0$ for every finite $w$.
+\item For every $v\in S_\infty$ and every $\mathfrak t\in\mathfrak T$,
+\begin{gather*}
+\operatorname{dr}_{X^{\mathrm q}_{\mathfrak t_0},X^{\mathrm r}}(\iota_{\mathfrak t_0};v)=\kappa_v^D\prod_j\operatorname{dr}_{X^{\mathrm l}_{j,\mathfrak t_0},X^{\mathrm m}_j}(\theta_{j,\mathfrak t_0};v),\\
+\operatorname{dr}_{X^{\mathrm q}_{\mathfrak t},X^{\mathrm r}}(\iota_{\mathfrak t};v_0)=(\kappa_{v_0}\sigma_{v_0}(\rho_{\mathfrak t}))^D\prod_j\operatorname{dr}_{X^{\mathrm l}_{j,\mathfrak t},X^{\mathrm m}_j}(\theta_{j,\mathfrak t};v_0).
+\end{gather*}
+\item $\lcv_{X^{\mathrm q}_{\mathfrak t_0}}(\Lambda_{\mathfrak t_0})\le\sum_w\ell_wv_w(\mathrm G_{\mathfrak t_0}(w))$; the function $w\mapsto\ell_wv_w(\mathrm G_{\mathfrak t_0}(w))$ has finite support for any data as in (i) and (iii) (Step~2 of the proof).
+\item A lattice $\Rrow\subseteq\mathbb K^D$ with $\Rrow_{(w)}=(\iota_{\mathfrak t(w)}\Lambda_{\mathfrak t(w)})_{(w)}$ for every finite $w$.
+\end{enumerate}
+Put $I_{w'}(j)=\operatorname{idx}_{w'}(\mathsf M_j,\theta_{j,\mathfrak t(w)}\mathsf A_{j,\mathfrak t(w)})$ for $w'\in\{w,\bar w\}$ and
+\[
+\Sigma(w)=v_w(\mathrm G_{\mathfrak t(w)}(w))+\sum_{j\in\mathcal J}\bigl[I_w(j)+I_{\bar w}(j)+j_w(H_{j,\mathfrak t(w)},\mathsf A_{j,\mathfrak t(w)})\bigr].
+\]
+Then $w\mapsto\ell_w\Sigma(w)$ has finite support and
+\[
+\lcv_{X^{\mathrm r}}(\Rrow)\le D\operatorname{mean}_v\log\kappa_v+\sum_{j\in\mathcal J}\lcv_{X^{\mathrm m}_j}(\mathsf M_j)+\sum_w\ell_w\Sigma(w).
+\]
+Hypothesis (vii) holds when $\Lambda_{\mathfrak t_0}=PM$ for a lattice $M$, $X^{\mathrm q}_{\mathfrak t_0}$ is the quotient metric of $(H,P)$ and $\mathrm G_{\mathfrak t_0}(w)=\operatorname{gr}_Q(e_{\mathfrak t_0}(w))$ (\cref{res:P3.S1.R08a}~(d), \cref{res:P13.S3.R01}~(a)); a lattice as in (viii) exists by \cref{res:P3.S1.R17}~(c).
+\end{proposition}
+{\raggedright
+\Lean{Formalism.DivisionValues.reduction\_second\_step, Formalism.DivisionValues.StepB, Formalism.DivisionValues.stepB\_of, Formalism.DivisionValues.second\_step\_refined\_weak, Formalism.DivisionValues.StepBRW, Formalism.DivisionValues.weak\_form\_b, Formalism.DivisionValues.stepBW\_of, Formalism.DivisionValues.StepBW, Formalism.DivisionValues.StepBAux.G\_finite, Formalism.DivisionValues.FinsumConj, Formalism.DivisionValues.finite\_sum\_conjugation, Formalism.L2.Indef.IndefRows.stepB, Formalism.L2.Indef.IndefRows.RR\_spec}
+}
+\begin{proof}
+Write $0$ for $\mathfrak t_0$ and, for finite places $w,w'$, $I^0_{w'}(j)=\operatorname{idx}_{w'}(\mathsf M_j,\theta_{j,0}\mathsf A_{j,0})$ and $j^0_w(j)=j_w(H_{j,0},\mathsf A_{j,0})$.
+
+\emph{Step 1 (local identity).} Fix $w$ and let $\mathfrak t=\mathfrak t(w)$. By (viii) and $\mathfrak t(\bar w)=\mathfrak t$, $\Rrow_{(w')}=(\iota_{\mathfrak t}\Lambda_{\mathfrak t})_{(w')}$ for $w'\in\{w,\bar w\}$, so $\operatorname{idx}_{w'}(\iota_0\Lambda_0,\Rrow)=\operatorname{idx}_{w'}(\iota_0\Lambda_0,\iota_{\mathfrak t}\Lambda_{\mathfrak t})$ by \cref{res:P13.S3.R03.L1}~(b). \Cref{res:P13.S3.R03} applies to the tuples $0$ and $\mathfrak t$ with $\kappa=\kappa_{v_0}$, $\rho=\rho_{\mathfrak t}$, the local bases $e_0(w)$, $e_{\mathfrak t}(w)$ and $\mathrm G_0(w)$, $\mathrm G_{\mathfrak t}(w)$: its determinant relations are (vi) at $v_0$, and $v_w(\rho_{\mathfrak t})=0$ by (v). It gives
+\begin{multline}\label{eq:P13S3-star}
+\Sigma(w)=\operatorname{idx}_w(\iota_0\Lambda_0,\Rrow)+\operatorname{idx}_{\bar w}(\iota_0\Lambda_0,\Rrow)\\
++v_w(\mathrm G_0(w))+\sum_j\bigl[I^0_w(j)+I^0_{\bar w}(j)+j^0_w(j)\bigr].
+\end{multline}
+\emph{Step 2 (finite support).} Each term of the right side of \eqref{eq:P13S3-star}, multiplied by $\ell_w$, has finite support: $\ell_w\operatorname{idx}_w(\iota_0\Lambda_0,\Rrow)$ and $\ell_wI^0_w(j)$ by \cref{res:P3.S1.R08a}~(c); the terms at $\bar w$ by composition with the bijection $w\mapsto\bar w$ and $\ell_{\bar w}=\ell_w$; $\ell_wj^0_w(j)$ by \cref{res:P13.S3.R04.L1}~(b); and $\ell_wv_w(\mathrm G_0(w))$, by the following argument, which uses only (i) and (iii). Fix a finite place $w_1$, let $A_1=\sum_i\cO e_0(w_1)_i$ (a lattice, with the local basis $e_0(w_1)$ at every place) and let $\gamma_w\in\GL_D(\mathbb K)$ with $e_0(w)=e_0(w_1)\gamma_w$. By \cref{res:P13.S3.R03.L1}~(e) and $\sigma_{v_0}\circ*=\overline{\sigma_{v_0}}$, $\sigma_{v_0}(\mathrm G_0(w))=\sigma_{v_0}\bigl((\det\gamma_w)^*\det\gamma_w\,\mathrm G_0(w_1)\bigr)$, so $\mathrm G_0(w)=(\det\gamma_w)^*\det\gamma_w\,\mathrm G_0(w_1)$ by injectivity of $\sigma_{v_0}$; here $\mathrm G_0(w_1)\ne0$, as $\sigma_{v_0}(\mathrm G_0(w_1))>0$ (\cref{res:P3.S1.R16}~(d)). By \cref{res:P3.S1.R08a}~(a) and \cref{res:P13.S3.R03.L1}~(c) for $A_1$ and $\Lambda_0$,
+\[
+v_w(\mathrm G_0(w))=\operatorname{idx}_{\bar w}(A_1,\Lambda_0)+\operatorname{idx}_w(A_1,\Lambda_0)+v_w(\mathrm G_0(w_1));
+\]
+the first two terms times $\ell_w$ have finite support as above, and the last vanishes outside the finitely many prime factors of $\mathrm G_0(w_1)\cO$. Hence $\ell_w\Sigma(w)$ has finite support.
+
+\emph{Step 3 (summation).} Multiply \eqref{eq:P13S3-star} by $\ell_w$, sum over $w$ (finite sums) and re-index the terms at $\bar w$:
+\begin{multline*}
+\sum_w\ell_w\Sigma(w)=2\sum_w\ell_w\operatorname{idx}_w(\iota_0\Lambda_0,\Rrow)+\sum_w\ell_wv_w(\mathrm G_0(w))\\
++\sum_j\Bigl[2\sum_w\ell_wI^0_w(j)+\sum_w\ell_wj^0_w(j)\Bigr].
+\end{multline*}
+By \cref{res:P3.S1.R08a}~(c), $2\sum_w\ell_w\operatorname{idx}_w(\iota_0\Lambda_0,\Rrow)=\lcv_{X^{\mathrm r}}(\Rrow)-\lcv_{X^{\mathrm r}}(\iota_0\Lambda_0)$. Put $\Theta_j=\frac2{[\mathbb K:\Q]}\sum_v\log\operatorname{dr}_{X^{\mathrm l}_{j,0},X^{\mathrm m}_j}(\theta_{j,0};v)$. By \cref{res:P13.S3.R04.L1}~(a) and (vi) for $\mathfrak t_0$ (with $\frac2{[\mathbb K:\Q]}=\abs{S_\infty}^{-1}$),
+\[
+\lcv_{X^{\mathrm r}}(\iota_0\Lambda_0)=\lcv_{X^{\mathrm q}_0}(\Lambda_0)+D\operatorname{mean}_v\log\kappa_v+\textstyle\sum_j\Theta_j,
+\]
+and by \cref{res:P13.S3.R04.L1}~(a), \cref{res:P3.S1.R08a}~(c) and \cref{res:P13.S3.R04.L1}~(b) (for the $K_0$-rational hermitian pair at $\mathfrak t_0$),
+\[
+\Theta_j=\lcv_{X^{\mathrm m}_j}(\theta_{j,0}\mathsf A_{j,0})-\lcv_{X^{\mathrm l}_{j,0}}(\mathsf A_{j,0})=\lcv_{X^{\mathrm m}_j}(\mathsf M_j)+2\sum_w\ell_wI^0_w(j)+\sum_w\ell_wj^0_w(j).
+\]
+Substituting,
+\begin{multline*}
+\sum_w\ell_w\Sigma(w)=\lcv_{X^{\mathrm r}}(\Rrow)-D\operatorname{mean}_v\log\kappa_v-\sum_j\lcv_{X^{\mathrm m}_j}(\mathsf M_j)\\
++\Bigl(\sum_w\ell_wv_w(\mathrm G_0(w))-\lcv_{X^{\mathrm q}_0}(\Lambda_0)\Bigr),
+\end{multline*}
+and the bracket is $\ge0$ by (vii).
+\end{proof}
+
+% ------------------------------------------------------------------ R05.L1
+\begin{lemma}[A prime sum]\label{res:P13.S3.R05.L1}\Origin{F}
+For every finite set $\mathcal P$ of prime numbers, $\sum_{p\in\mathcal P}2\log p/p^2\le\frac{999}{1000}$. Consequently, for every number field and every finite set $S$ of finite places, $\sum_{w\in S}\ell_we_w\cdot2/p_w^2\le1$.
+\end{lemma}
+{\raggedright
+\Lean{Formalism.DivisionValues.prime\_mod\_six\_of\_large, Formalism.DivisionValues.PrimeSumSq, Formalism.DivisionValues.W5.prime\_sum\_le, Formalism.DivisionValues.W5.head\_num, Formalism.DivisionValues.W5.head\_sum, Formalism.DivisionValues.W5.tele, Formalism.DivisionValues.W5.blk, Formalism.DivisionValues.W5.anti, Formalism.DivisorInequality.ramified\_places\_weighted\_sum\_le\_one, Formalism.DivisorInequality.places\_ell\_weighted\_sum\_le\_one, Formalism.EigenvalueLevelCeiling.place\_sum, Formalism.EigenvalueLevelCeiling.ramified\_basic\_bound}
+}
+\begin{proof}
+Let $\phi(y)=\log y/y^2$ and $F(y)=(\log y+1)/y$ for $y>0$. Since $\phi'(y)=(1-2\log y)/y^3$, $\phi$ is decreasing on $[8,\infty)$. \emph{Telescoping bound:} if $h>0$, $y\ge2h$ and $\log y\ge2$, then $h\phi(y)\le F(y-h)-F(y)$. Indeed, with $y'=y-h$, $\log y'\ge\log y-h/y'$ (as $\log(y/y')\le y/y'-1$), and a direct computation gives
+\[
+\frac{\log y-h/y'+1}{y'}-F(y)-h\phi(y)=\frac{h^2(y'\log y-y)}{y^2y'^2}\ge0,
+\]
+because $y'\ge y/2$ and $\log y\ge2$. \emph{Tail.} For an integer $\mathsf K\ge40$ let $\Sigma_{\mathsf K}$ be the sum of $\phi(i)$ over the integers $240\le i<6\mathsf K$ with $i\equiv\pm1\pmod 6$. Then $\Sigma_{\mathsf K}\le\frac13(F(234)-F(6\mathsf K-6))$: for $\mathsf K=40$ both sides vanish, and passing from $\mathsf K$ to $\mathsf K+1$ adds $\phi(6\mathsf K+1)+\phi(6\mathsf K+5)\le2\phi(6\mathsf K)=\frac13\cdot6\phi(6\mathsf K)\le\frac13(F(6\mathsf K-6)-F(6\mathsf K))$, by monotonicity and the telescoping bound with $y=6\mathsf K\ge240>e^2$, $h=6$. As $F>0$ on $[1,\infty)$, $\Sigma_{\mathsf K}\le F(234)/3=(\log234+1)/702<0.0092$. Every prime $p\ge240$ is prime to $6$, so $\sum_{p\in\mathcal P,\,p\ge240}\phi(p)\le\Sigma_{\mathsf K}$ for $\mathsf K$ large. \emph{Head.} The $52$ primes $p<240$ give $\sum_{p<240}\phi(p)=0.48907\ldots<0.4891$, a finite evaluation (the formalization certifies the bound with rational upper bounds for $\log2,\log3,\log5,\log7$ and $\log p\le\log c+(p-c)/c$ for $\{2,3,5,7\}$-smooth integers $c$). Hence $\sum_{p\in\mathcal P}\phi(p)\le0.4983\le0.4995$, and doubling gives the first assertion.
+
+For the second, group $S$ by residue characteristic: by \cref{res:P3.S1.R03}, the sum of $\ell_we_w$ over the $w\in S$ with $p_w=p$ is at most $\log p$, so
+\[
+\textstyle\sum_{w\in S}\ell_we_w\cdot2/p_w^2\le\sum_{p\in\{p_w:\,w\in S\}}2\log p/p^2\le1.\qedhere
+\]
+\end{proof}
+
+% ------------------------------------------------------------------ R05
+\begin{proposition}[Bound for $\slope(\Rrow^\vee)$]\label{res:P13.S3.R05}\Origin{F}
+Assume the data (i)--(viii) of \cref{res:P13.S3.R04}, with $D\ge1$; let $\mathrm{Tw}=\{w:\mathfrak t(w)\ne\mathfrak t_0\}$ \textup{(}finite, stable under $w\mapsto\bar w$\textup{)} and $\Sigma(w)$, $I_{w'}(j)$ as there. Let $S\supseteq\mathrm{Tw}$ be a finite set of finite places, and let $F_j(w),\mathsf r_{wj},\mathsf J_{wj},\tilde\eta_{wj},\gamma_w,l_{3,j},\mathcal E_0,\mathcal E_{1,j},\mathcal E_{2,j},\mathcal E_3$ be real numbers \textup{(}$w$ finite, $j\in\mathcal J$\textup{)} such that:
+\begin{enumerate}[label=(B\arabic*),leftmargin=*]
+\item for $w\notin\mathrm{Tw}$ and all $j$: $I_w(j)+I_{\bar w}(j)+j_w(H_{j,\mathfrak t(w)},\mathsf A_{j,\mathfrak t(w)})=0$;
+\item $v_w(\mathrm G_{\mathfrak t(w)}(w))=0$ for $w\notin S$; $v_w(\mathrm G_{\mathfrak t(w)}(w))\le D\gamma_w$ for $w\in S$; and $\sum_{w\in S}\ell_w\gamma_w\le\mathcal E_0$;
+\item for $w\in\mathrm{Tw}$:
+\[
+\textstyle\sum_j(I_w(j)+I_{\bar w}(j))\le\bigl(\sum_j(2e_wF_j(w)+e_w\mathsf r_{wj})+2e_w/p_w^2\bigr)D;
+\]
+\item for $w\in\mathrm{Tw}$ and all $j$: $j_w(H_{j,\mathfrak t(w)},\mathsf A_{j,\mathfrak t(w)})\le e_w\mathsf J_{wj}D+\tilde\eta_{wj}$;
+\item for all $j$: $\sum_{w\in\mathrm{Tw}}\ell_we_w(\mathsf r_{wj}+\mathsf J_{wj})\le\mathcal E_{1,j}$, $\sum_{w\in\mathrm{Tw}}\ell_w\tilde\eta_{wj}/D\le\mathcal E_{2,j}$ and $\lcv_{X^{\mathrm m}_j}(\mathsf M_j)/D\le l_{3,j}$; and $\sum_{w\in S}\ell_we_w\cdot2/p_w^2\le\mathcal E_3$.
+\end{enumerate}
+Then, for the dual lattice $\Rrow^\vee$ with the dual basis and the dual frame of $X^{\mathrm r}$,
+\begin{multline*}
+\slope(\Rrow^\vee)\le\operatorname{mean}_v\log\kappa_v+\sum_jl_{3,j}+2\sum_j\sum_{w\in\mathrm{Tw}}\ell_we_wF_j(w)\\
++\mathcal E_0+\sum_j(\mathcal E_{1,j}+\mathcal E_{2,j})+\mathcal E_3 .
+\end{multline*}
+By \cref{res:P13.S3.R05.L1}, $\mathcal E_3=1$ is admissible; if $D_j=D$, then $\lcv_{X^{\mathrm m}_j}(\mathsf M_j)/D=-\slope(\mathsf M_j)$ (\cref{res:P3.S1.R02}~(a)).
+\end{proposition}
+{\raggedright
+\Lean{Formalism.DivisorInequality.slope\_bounds, Formalism.DivisorInequality.BoundsMu, Formalism.L2.Indef.IndefSide.boundsMu, Formalism.DivisionValues.divisor\_bounds\_chain\_weak, Formalism.DivisionValues.BoundsChainW, Formalism.DivisionValues.untwisted\_choice, Formalism.DivisionValues.UntwistedChoice, Formalism.DivisionValues.divisor\_bounds\_sum, Formalism.DivisionValues.BoundsSum, Formalism.L2.Indef.IndefData.Untwisted, Formalism.L2.Indef.IndefData.ON, Formalism.L2.Indef.IndefData.L3, Formalism.L2.Indef.IndefSide, Formalism.DivisionValues.dual\_lattice\_measure, Formalism.EigenvalueLevelCeiling.ramBasic, Formalism.EigenvalueLevelCeiling.RamBasic}
+}
+\begin{proof}
+By \cref{res:P13.S3.R04}, $\lcv(\Rrow)\le D\operatorname{mean}_v\log\kappa_v+\sum_j\lcv(\mathsf M_j)+\sum_w\ell_w\Sigma(w)$ (frames as there). Let $w$ be finite. If $w\notin S$, then $w\notin\mathrm{Tw}$ and $\Sigma(w)=0$ by (B1), (B2). If $w\in S\smallsetminus\mathrm{Tw}$, then $\Sigma(w)=v_w(\mathrm G_{\mathfrak t(w)}(w))\le D\gamma_w$ by (B1), (B2). If $w\in\mathrm{Tw}$, (B2)--(B4) give
+\[
+\Sigma(w)\le D\gamma_w+D\sum_j\bigl(2e_wF_j(w)+e_w\mathsf r_{wj}+e_w\mathsf J_{wj}\bigr)+D\,\frac{2e_w}{p_w^2}+\sum_j\tilde\eta_{wj}.
+\]
+Multiplying by $\ell_w\ge0$ and summing (all terms $\ell_we_w\cdot2/p_w^2$ are $\ge0$, and $\mathrm{Tw}\subseteq S$),
+\[
+\sum_w\ell_w\Sigma(w)\le D\Bigl(\mathcal E_0+2\sum_j\sum_{w\in\mathrm{Tw}}\ell_we_wF_j(w)+\sum_j\mathcal E_{1,j}+\sum_j\mathcal E_{2,j}+\mathcal E_3\Bigr)
+\]
+by (B5); also $\sum_j\lcv(\mathsf M_j)\le D\sum_jl_{3,j}$. Dividing by $D$ bounds $\lcv(\Rrow)/D$ by the right side of the assertion. Finally $\Rrow^\vee$ is a lattice of rank $D$ in $(\mathbb K^D)^*$ with $\operatorname{ht}(\Rrow^\vee)=\operatorname{ht}(\Rrow)^{-1}$ (\cref{res:P3.S1.R10l}), so $\lcv(\Rrow^\vee)=-\lcv(\Rrow)$ and $\slope(\Rrow^\vee)=-\lcv(\Rrow^\vee)/D=\lcv(\Rrow)/D$ (\cref{res:P3.S1.R02}~(a)).
+\end{proof}
+
+For a row side $S$ on a well formed side $\mathrm{Df}$ (notation of \cref{res:P13.S1.R03}) the hypotheses are met as follows. The data (i)--(viii) are: $\mathfrak T=\mathrm{Tup}$, $\mathfrak t_0=\mu_0$, $\mathfrak t(w)=\mu(w)$ (by (I1), the set $\mathrm{Tw}$ of the proposition is then the set $\mathrm{Tw}$ of the datum); $X^{\mathrm r}=X^E$; $X^{\mathrm q}_\tau=X^Q_\tau$, $\Lambda_\tau=P_\tau\mathcal M_\tau$, $\iota_\tau$, local bases $e_\tau(w)$ of $\Lambda_\tau$ (which exist by \cref{res:P13.S3.R03.L1}~(a)) and $\mathrm G_\tau(w)=G_\tau(e_\tau(w))$, by (W2), (I4) and \cref{res:P13.S3.R01}~(a); $\mathsf M_j=M_j$, $X^{\mathrm m}_j=X^W_j$, $(H_{j,\tau},X^{\mathrm l}_{j,\tau})=(H_{j,\tau},X^T_{j,\tau})$, $\mathsf A_{j,\tau}=\mathcal T_{j,\tau}$, $\theta_{j,\tau}$, by (W4), the proviso, (I2$^+$) and (I4$^+$); $\kappa_v$ and $\rho_\tau=1$; (vi) by \cref{res:P13.S3.R02} as explained after it; (vii) by \cref{res:P3.S1.R08a}~(d) and \cref{res:P13.S3.R01}~(a); and (viii) for $\Rrow=RR$ by \cref{res:P3.S1.R17}~(c). Then $I_w(j)=I_w(j,\mu(w))$ and the bracket of $\Sigma(w)$ is $A_w(j)$. Condition (B1) is (Unt); (B3) and the first inequality of (B5) are (ON); the third inequality of (B5) is (L3); $\mathcal E_3=1$ by \cref{res:P13.S3.R05.L1}. For lattices of lifted forms, \cref{res:P13.S3.R06} supplies the bound of (B2) on $S$ (part (a), with $\gamma_w=v_w(\abs Gs)$), (B4) (part (b)) and the second inequality of (B5) (part (c)); the vanishing $v_w(\mathrm G_{\mathfrak t(w)}(w))=0$ for $w\notin S$ in (B2) is a separate input.
+
+% ------------------------------------------------------------------ R05a
+\begin{proposition}[The divided period map is integral on the glued lattice]\label{res:P13.S3.R05a}\Origin{F}
+Let $\mathbb K$, $D$, $\mathfrak T$, $\mathfrak t_0$, $w\mapsto\mathfrak t(w)$ be as in \cref{res:P13.S3.R04}~(i),(ii); for $\mathfrak t\in\mathfrak T$ let $D'_{\mathfrak t}\ge0$, $\mathcal L_{\mathfrak t}\subseteq\mathbb K^{D'_{\mathfrak t}}$ a lattice, $\mathsf P_{\mathfrak t}\in M_{D\times D'_{\mathfrak t}}(\mathbb K)$ of rank $D$ and $\iota_{\mathfrak t}\in\GL_D(\mathbb K)$; let $\Rrow\subseteq\mathbb K^D$ be a lattice with $\Rrow_{(w)}=(\iota_{\mathfrak t(w)}\mathsf P_{\mathfrak t(w)}\mathcal L_{\mathfrak t(w)})_{(w)}$ for every $w$. Let $D^c\ge0$ be an integer, $\mathrm{Pt}_{\mathfrak t}\colon\mathbb K^{D^c}\times\mathbb K^{D'_{\mathfrak t}}\to\mathbb K$ bilinear, $B\colon\mathbb K^{D^c}\to(\mathbb K^D)^*$ linear and $\zeta_{\mathfrak t}\in\mathbb K^\times$ with
+\begin{gather*}
+\mathrm{Pt}_{\mathfrak t}(\phi,F)=\zeta_{\mathfrak t}\,B(\phi)(\iota_{\mathfrak t}\mathsf P_{\mathfrak t}F)\qquad(\phi\in\mathbb K^{D^c},\ F\in\mathbb K^{D'_{\mathfrak t}}),\\
+v_w(\zeta_{\mathfrak t(w)})=0\ \text{for every finite}\ w.
+\end{gather*}
+Let $N\subseteq\mathbb K^{D^c}$ be a lattice and $\varsigma$ a real function on the finite places with $\floor{\varsigma_w}=0$ for all $w$ outside a finite set, such that \textup{(Div)}: for all $w$, $\phi\in N$ and $F\in\mathcal L_{\mathfrak t(w)}$, $\mathrm{Pt}_{\mathfrak t(w)}(\phi,F)=0$ or $v_w(\mathrm{Pt}_{\mathfrak t(w)}(\phi,F))\ge\varsigma_w$. Then the shift $N'=\mathfrak J_{\floor\varsigma}N$ \textup{(}\cref{res:P3.S1.R08}\textup{)} is a lattice and $B(N')\subseteq\Rrow^\vee$.
+
+In particular, let $S$ be an indefinite datum on a well formed side $\mathrm{Df}$ satisfying (I1) and (I4), with glued row lattice $RR$, a column system and column data satisfying (C1) (\cref{res:P13.S1.R03}), and let $y$ be a member. Then the hypotheses on the data hold with $\mathfrak T=\mathrm{Tup}$, $\mathfrak t_0=\mu_0$, $\mathfrak t(w)=\mu(w)$, $\Rrow=RR$, $D^c=D^c_y$, $B=B_y$, $\mathrm{Pt}_{\mathfrak t}(\phi,F)=\mathrm{Pt}_{y,\mathfrak t}(\phi)(F)$, $\zeta_{\mathfrak t}=\zeta(y,\mathfrak t)$, $\mathcal L_{\mathfrak t}=\mathcal M_{\mathfrak t}$ and $\mathsf P_{\mathfrak t}=P_{\mathfrak t}$. If $u$ is a word with $y=y_u$ and $\varsigma_w=\floor{e_w\operatorname{sg}(u,w)}$ for $w$ in the support $S_P$ of the point and $\varsigma_w=0$ otherwise, then $\mathfrak J_{\floor\varsigma}N=I_uN$, and (Div) for $N$ is the conclusion of \cref{res:P13.S1.R05}~(c) under the hypotheses stated there. The passage to the divided period map $\Bu u$ of \cref{res:P13.S1.R02} is a change of coordinates: if $e_N\colon\mathbb K^{D^c}\to V_u$ and $e_R\colon\mathbb K^D\to V_R$ are $\mathbb K$-linear isomorphisms with $L_u=e_N(N')$, $L_R=e_R(\Rrow)$ and $\Bu u(e_N\phi)(e_Rz)=B(\phi)(z)$ for all $\phi$, $z$, then $\Bu u(L_u)\subseteq L_R^\vee$.
+\end{proposition}
+{\raggedright
+\Lean{Formalism.L2.DIV.divClausesR\_of, Formalism.L2.DIV.DivClausesR, Formalism.L2.Indef.IndefColsR.intoDual, Formalism.L2.Indef.ColData.PairingFactorsThroughPeriods, Formalism.L2.DIV.shiftLat, Formalism.L2.DIV.shiftZ, Formalism.L2.DIV.oneMap\_of\_coord, Formalism.BasicNotions.DivData.OneMapIntoCC}
+}
+\begin{proof}
+Apply \cref{res:P3.S1.R18} with $c=D^c$, $\Rrow$, the bilinear map $(\phi,z)\mapsto B(\phi)(z)$, and for every finite $w$: $M_w=\mathcal L_{\mathfrak t(w)}$, $\pi_w=\iota_{\mathfrak t(w)}\mathsf P_{\mathfrak t(w)}$, $\iota_w=1$, $\zeta_w=\zeta_{\mathfrak t(w)}$ (so $P_w=\mathrm{Pt}_{\mathfrak t(w)}$ by the factorisation), $\varsigma_w$ as given, $\tau_w=\floor{\varsigma_w}\le\lceil\varsigma_w\rceil$, and $N'$. Hypothesis (i) of \cref{res:P3.S1.R18} is (Div), (ii) is $\floor{\varsigma_w}\le\lceil\varsigma_w\rceil$, (iii) is \cref{res:P3.S1.R08}~(i) for the function $\floor\varsigma$ of finite support, and (iv) is the hypothesis on $\Rrow$. So $B(\phi)(z)\in\cO$ for all $\phi\in N'$, $z\in\Rrow$, i.e.\ $B(\phi)\in\Rrow^\vee$; $N'$ is a lattice by \cref{res:P3.S1.R08}~(ii). For the particular case: the data are as listed by (W2), (I1), (I4), (C1) and \cref{res:P3.S1.R17}~(c); $\mathfrak J_{\floor\varsigma}=\prod_{w\in S_P}\fp_w^{-\floor{e_w\operatorname{sg}(u,w)}}=I_u$ by \cref{res:P13.S1.R02}~(b); and for $\phi\in N'$, $z\in\Rrow$ we have $\Bu u(e_N\phi)(e_Rz)=B(\phi)(z)\in\cO$.
+\end{proof}
+
+% ------------------------------------------------------------------ R06.D1
+\begin{definition}[Lifted-form block data, level-cut lattices and spectral exponents]\label{res:P13.S3.R06.D1}\Origin{F}
+Let $\mathbb K,v_0,\cO$ be as in the section conventions, and put $K_0=\{\alpha\in\mathbb K:\sigma(\alpha^*)=\overline{\sigma(\alpha)}\text{ for all }\sigma\colon\mathbb K\to\C\}$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item \emph{Class-sum data and $s$-goodness.} Given a number field $\mathbb K$, finite index set $\mathrm{Cl}$, finite-dimensional $\mathbb K$-space $V$ with basis $\mathfrak b_V$ and pairing $\langle\ ,\ \rangle_V$, finite groups $\Gamma_c$ acting via $\varrho_c$, and $\cO$-submodules $\Lambda^{\mathrm{lo}}_c,\Lambda^{\mathrm{up}}_c\subseteq V$, a \emph{class-sum datum} $S=(\mathrm{Cl},V,\mathfrak b_V,\langle\ ,\ \rangle_V,(\Gamma_c,\varrho_c,\Lambda^{\mathrm{up}}_c,\Lambda^{\mathrm{lo}}_c)_{c\in\mathrm{Cl}})$ over $\mathbb K$ is as in \cref{res:P13.S2.R03.L2}, with space of equivariant maps $\mathcal F_S$, dimension $d_S=\dim_{\mathbb K}\mathcal F_S$, basis $(b_i)_{1\le i\le d_S}$ \textup{(}$K_0$-rational in $\mathfrak b_V$ whenever one exists\textup{)}, coordinate isomorphism $\Phi_S\colon\mathbb K^{d_S}\xrightarrow{\sim}\mathcal F_S$, class-sum pairing $\langle\ ,\ \rangle_S$, Gram matrix $H\in M_{d_S}(\mathbb K)$ and group-order least common multiple $\mathsf D_S=\operatorname{lcm}_{c\in\mathrm{Cl}}\abs{\Gamma_c}\ge1$. Put
+\begin{gather*}
+\Lambda^{\mathrm{up}}=\Phi_S^{-1}\bigl(\{f\in\mathcal F_S:f(c)\in\Lambda^{\mathrm{up}}_c\ \forall c\in\mathrm{Cl}\}\bigr),\\
+\Lambda^{\mathrm{lo}}=\Phi_S^{-1}\bigl(\{f\in\mathcal F_S:f(c)\in\Lambda^{\mathrm{lo}}_c\ \forall c\in\mathrm{Cl}\}\bigr).
+\end{gather*}
+Given an integer $s\ge1$, $S$ is \emph{$s$-good} if $\langle\ ,\ \rangle_V$ is conjugate-symmetric, non-degenerate and $\Gamma_c$-invariant; for every $c\in\mathrm{Cl}$, $\Lambda^{\mathrm{up}}_c$ is a lattice, $\Lambda^{\mathrm{lo}}_c\subseteq\Lambda^{\mathrm{up}}_c$ is $\Gamma_c$-stable, $s\,(\Lambda^{\mathrm{up}}_c)^\#\subseteq\Lambda^{\mathrm{lo}}_c$ and $s\,\Lambda^{\mathrm{lo}}_c\subseteq(\Lambda^{\mathrm{up}}_c)^\#$ \textup{(}duals for $\langle\ ,\ \rangle_V$\textup{)}.
+
+\item \emph{Block data and level hypotheses.} Let $G$ be a finite group and $\mathrm{Pl}_0$ a set. A \emph{block datum} $B=(S,\tau,\mathrm{Pl},\mathrm{pl},q_B,n_B,t_B,\mathrm{op}_B,\mathrm{bl}_B)$ over $(\mathbb K,G,\mathrm{Pl}_0)$ consists of a class-sum datum $S$, a $\mathbb K$-linear representation $\tau$ of $G$ on $\mathcal F_S$ \textup{(}with matrices $A_t\in M_{d_S}(\mathbb K)$ in $(b_i)$ and group-algebra map $\mathsf M(a)=\sum_t a_t A_t$\textup{)}, an index type $\mathrm{Pl}$ with a map $\mathrm{pl}\colon\mathrm{Pl}\to\mathrm{Pl}_0$ and integers $q_B(p)$, integers $n_B,t_B$, commuting linear endomorphisms $\mathrm{op}_B(p,r)$ of $\mathcal F_S$ \textup{(}$p\in\mathrm{Pl}$, $r\in\N$\textup{)} and a list $\mathrm{bl}_B$ of functions $\mathrm{Pl}\to\mathbb K$. A \emph{level datum} $\ell=(X,P,\psi)$ consists of a finite set $X$ of functions $G\to\mathbb K$, a subgroup $P\le G$ and a homomorphism $\psi\colon P\to\mathbb K^\times$. The pair $(B,\ell)$ satisfies the \emph{block hypothesis} at $(v_0,s)$ if $\sigma_{v_0}(\alpha^*)=\overline{\sigma_{v_0}(\alpha)}$ for all $\alpha\in\mathbb K$, every $\chi\in X$ is an absolutely irreducible character of $G$ over $\mathbb K$, $S$ is $s$-good, $H$ has entries in $K_0$ and $\sigma_v(H)$ is positive definite for all $v\in S_\infty$, $\tau$ preserves $\langle\ ,\ \rangle_S$, $\Lambda^{\mathrm{up}}$ and $\Lambda^{\mathrm{lo}}$ \textup{(}the last two via $f(c)\in\Lambda^{\mathrm{up}}_c\implies(\tau(t)f)(c)\in\Lambda^{\mathrm{up}}_c$, and likewise for $\Lambda^{\mathrm{lo}}_c$\textup{)} with $A_t\in M_{d_S}(K_0)$ for all $t\in G$, the operators $\mathrm{op}_B(p,r)$ commute pairwise, split over $\mathbb K$ \textup{(}generalised eigenspaces span $\mathcal F_S$\textup{)} and commute with $\tau(G)$, $t_B\ge1$, $\mathrm{bl}_B$ is non-empty and every $\nu\in\mathrm{bl}_B$ has $\nu(p)\ne0$ for all $p\in\mathrm{Pl}$, $q_B(p)>0$ for all $p$, and $\mathrm{pl}$ is injective.
+
+\item \emph{Cut, projected and lifted lattices.} Let $(B,\ell)$ satisfy the block hypothesis at $(v_0,s)$. As in \cref{res:P13.S2.R03.L2}, form $e_X,e_{P,\psi},e_{\mathrm{good}}=e_Xe_{P,\psi}\in\mathbb K[G]$, basis matrices $v_E\in M_{d_S\times d_{\mathrm{good}}}(\mathbb K)$ for $\operatorname{im}\mathsf M(e_{\mathrm{good}})$ and $e_{P,\psi}^{\mathrm{mat}}\in M_{d_S\times d_{P,\psi}}(\mathbb K)$ for $\operatorname{im}\mathsf M(e_{P,\psi})$ \textup{(}with $K_0$-entries\textup{)}, orthogonal projections $v_{\mathrm{Pr}}=(v_E^*Hv_E)^{-1}v_E^*H$ and $p_{P,\psi}=((e_{P,\psi}^{\mathrm{mat}})^*He_{P,\psi}^{\mathrm{mat}})^{-1}(e_{P,\psi}^{\mathrm{mat}})^*H$, good-part form $H_V=\abs P^{-1}v_E^*Hv_E$, level form $H_{\mathrm{lvl}}=\abs P^{-1}(e_{P,\psi}^{\mathrm{mat}})^*He_{P,\psi}^{\mathrm{mat}}$, good-part lattice $\mathrm{Mt}=\operatorname{cut}_{v_E}(\Lambda^{\mathrm{up}}):=\{y\in\mathbb K^{d_{\mathrm{good}}}:v_Ey\in\Lambda^{\mathrm{up}}\}$, and level lattices $\Lambda^{\mathrm{up}}_{\mathrm{lvl}}=\operatorname{cut}_{e_{P,\psi}^{\mathrm{mat}}}(\Lambda^{\mathrm{up}})$, $\Lambda^{\mathrm{lo}}_{\mathrm{lvl}}=\operatorname{cut}_{e_{P,\psi}^{\mathrm{mat}}}(\Lambda^{\mathrm{lo}})$ in $\mathbb K^{d_{P,\psi}}$. Given a $\mathbb K$-subspace $Z\subseteq\mathcal F_S$, let $Z_0=v_E^{-1}(\Phi_S^{-1}(Z))\subseteq\mathbb K^{d_{\mathrm{good}}}$ of dimension $d_Z$, let $z_E\in M_{d_{\mathrm{good}}\times d_Z}(\mathbb K)$ have columns forming a basis of $Z_0$ \textup{(}with $K_0$-entries if $Z_0$ has a $K_0$-basis\textup{)}, and define
+\begin{gather*}
+P_q=(z_E^*H_Vz_E)^{-1}z_E^*H_V,\qquad H_Z=z_E^*H_Vz_E,\qquad f_E=v_Ez_E,\\
+l_E=p_{P,\psi}f_E\in M_{d_{P,\psi}\times d_Z}(\mathbb K),\qquad l_{\mathrm{Pr}}=P_q v_{\mathrm{Pr}}e_{P,\psi}^{\mathrm{mat}}\in M_{d_Z\times d_{P,\psi}}(\mathbb K),
+\end{gather*}
+the quotient frame $X^Q(Z)$ of $(H_V,P_q)$ \textup{(}with $\mathsf m_v(X^Q(Z))=(\sigma_v(P_q)\sigma_v(H_V)^{-1}\sigma_v(P_q)^*)^{-1}$\textup{)}, and the three $\cO$-submodules of $\mathbb K^{d_Z}$
+\[
+\mathrm{Tl}=l_{\mathrm{Pr}}(\Lambda^{\mathrm{up}}_{\mathrm{lvl}}),\qquad C_Z=\operatorname{cut}_{f_E}(\Lambda^{\mathrm{up}}),\qquad \Delta_Z=\operatorname{cut}_{f_E}(\Lambda^{\mathrm{lo}}).
+\]
+Put $\mathsf D_B=\abs P\,\mathsf D_S\ge1$, and for each finite place $w$ put $\mathsf c_B(w)=\operatorname{locLen}_w(\mathrm{Tl}/C_Z)$ \textup{(}when $C_Z\subseteq\mathrm{Tl}$ are lattices\textup{)}, $\eta_{\mathrm{U}}(w)=\mathsf c_B(w)/e_w$, and
+\[
+J_Z(w)=\inf\bigl\{J\in\N:\alpha z\in(\Delta_Z)_{(w)}\text{ for all }\alpha\in\fp_w^J,\ z\in C_Z\bigr\}
+\]
+\textup{(}with $\inf\emptyset=0$, though \cref{res:P13.S3.R06.L2} shows the set is non-empty\textup{)}.
+
+\item \emph{Defining families.} A \emph{defining family} $F_3$ over $(\mathbb K,G,\mathrm{Pl}_0,I_0,\mathrm{Ty},\mathfrak T,\mathcal J)$ consists of $(v_0,\mathfrak t_0\in\mathfrak T,X)$, block data $B_{\mathrm{row}}(\mathfrak t)$ and $B_{\mathrm{lift}}(j,\mathfrak t)$ \textup{($j\in\mathcal J$, $\mathfrak t\in\mathfrak T$)}, shift maps $\mathrm{tr}_j$ \textup{(}extended to $\mathrm{tr}_j$ on inert-Hecke eigenvalue maps $I_0\times\mathrm{Ty}\to\mathbb K$\textup{)}, and commuting inert-Hecke operators at $(I_0,\mathrm{Ty})$ on every block \textup{(}given by an index set $\mathrm{Pl}_I$ with a map $\mathrm{pl}_I\colon\mathrm{Pl}_I\to I_0$ and endomorphisms $\mathrm{op}_I(p,y)$ for $p\in\mathrm{Pl}_I$, $y\in\mathrm{Ty}$\textup{)}, and satisfies $\mathrm{Ok}_3(s)$ if $v_0$ satisfies $\sigma_{v_0}(\alpha^*)=\overline{\sigma_{v_0}(\alpha)}$, $\mathfrak T$ is finite, $X$ consists of absolutely irreducible characters of $G$, every block satisfies the block hypothesis at $(v_0,s)$ and the inert-Hecke admissibility conditions \textup{(}on each block, all Hecke and inert-Hecke operators commute pairwise, the inert-Hecke operators split over $\mathbb K$ and commute with $\tau(G)$, and $\mathrm{pl}_I$ is injective\textup{)}. A subspace family $Z_{\mathrm{sub}}=(Z_{\mathfrak t},Z_{j,\mathfrak t})$ \textup{(}$Z_{\mathfrak t}\subseteq\mathcal F_{S(B_{\mathrm{row}}(\mathfrak t))}$, $Z_{j,\mathfrak t}\subseteq\mathcal F_{S(B_{\mathrm{lift}}(j,\mathfrak t))}$\textup{)} is \emph{stable} if each $Z_{\mathfrak t}$ and $Z_{j,\mathfrak t}$ is stable under $\tau(G)$, the Hecke operators $\mathrm{op}_B$ and the inert-Hecke operators $\mathrm{op}_I$, and is \emph{in-block} if each $Z_{\mathfrak t}$ and $Z_{j,\mathfrak t}$ lies in the good block eigenspace $\operatorname{im}\mathsf M(e_X)\cap\mathcal F_S^{\mathrm{block}}$ \textup{(}where $\mathcal F_S^{\mathrm{block}}$ is the span of the simultaneous eigenspaces of $\mathrm{op}_B$ whose characteristic polynomials are products of the block polynomials from $\mathrm{bl}_B$\textup{)}. The family $F_3$ satisfies \emph{type separation} if for distinct simultaneous eigenspace types $p\ne p'$ of the combined Hecke and inert-Hecke operators appearing in $\operatorname{im}\mathsf M(e_X)\cap\mathcal F_S^{\mathrm{block}}$ at $B_{\mathrm{row}}(\mathfrak t_0)$, their shifted types $\mathrm{tr}_j(p)\ne\mathrm{tr}_j(p')$ remain distinct at the active places of $B_{\mathrm{lift}}(j,\mathfrak t_0)$ for every $j\in\mathcal J$. Given $(P,\psi)$ and $Z_{\mathrm{sub}}=(Z_{\mathfrak t},Z_{j,\mathfrak t})$, setting $\ell_{P,\psi}=(X,P,\psi)$ on $B_{\mathrm{row}}(\mathfrak t)$ and $\ell_{P,\psi^{-1}}=(X,P,\psi^{-1})$ on $B_{\mathrm{lift}}(j,\mathfrak t)$ produces the side data $\mathsf S_{P,\psi}(F_3,Z_{\mathrm{sub}})$ of \cref{res:P13.S1.R03}: $D^V_{\mathfrak t}=d_{\mathrm{good}}(B_{\mathrm{row}}(\mathfrak t),\ell_{P,\psi})$, $H_V(\mathfrak t)$, $\mathcal M_{\mathfrak t}=\mathrm{Mt}(B_{\mathrm{row}}(\mathfrak t),\ell_{P,\psi})$, $D^Q_{\mathfrak t}=d_Z(B_{\mathrm{row}}(\mathfrak t),\ell_{P,\psi},Z_{\mathfrak t})$, $P_{\mathfrak t}=P_q(Z_{\mathfrak t})$, $X^Q_{\mathfrak t}=X^Q(Z_{\mathfrak t})$, $D^Z_{j,\mathfrak t}=d_Z(B_{\mathrm{lift}}(j,\mathfrak t),\ell_{P,\psi^{-1}},Z_{j,\mathfrak t})$, $H_{j,\mathfrak t}=H_Z(Z_{j,\mathfrak t})$, $X^T_{j,\mathfrak t}=X^Q(Z_{j,\mathfrak t})$ \textup{(}equal to the frame with $\mathsf m_v(X^T_{j,\mathfrak t})=\sigma_v(H_{j,\mathfrak t})$, \cref{res:P3.S1.R08a}~(d)\textup{)}, and $\mathcal T_{j,\mathfrak t}=\mathrm{Tl}(B_{\mathrm{lift}}(j,\mathfrak t),\ell_{P,\psi^{-1}},Z_{j,\mathfrak t})$, together with $\Delta_{j,\mathfrak t}=\Delta_Z(B_{\mathrm{lift}}(j,\mathfrak t),\ell_{P,\psi^{-1}},Z_{j,\mathfrak t})$, $C_{j,\mathfrak t}=C_Z(B_{\mathrm{lift}}(j,\mathfrak t),\ell_{P,\psi^{-1}},Z_{j,\mathfrak t})$, and $\mathsf D_{j,\mathfrak t}=\mathsf D_B(B_{\mathrm{lift}}(j,\mathfrak t),\ell_{P,\psi^{-1}})$.
+\end{enumerate}
+\end{definition}
+{\raggedright
+\Lean{Formalism.L2.DIV.BlockDat, Formalism.L2.DIV.Lvl, Formalism.L2.DIV.BlockHyp, Formalism.L2.DIV.DefFam, Formalism.L2.DIV.FamIn, Formalism.L2.DIV.FamIn3, Formalism.L2.DIV.DefFam3.side3, Formalism.L2.DIV.BlockDat.Mt, Formalism.L2.DIV.BlockDat.Tl, Formalism.L2.DIV.BlockDat.cutZ, Formalism.L2.DIV.BlockDat.delZ, Formalism.L2.DIV.BlockDat.DG, Formalism.L2.DIV.BlockDat.etaW, Formalism.L2.DIV.BlockDat.JexpW}
+}
+
+% ------------------------------------------------------------------ R06.L1
+\begin{lemma}[Class-sum duality and the quotient-cut dual inclusion]\label{res:P13.S3.R06.L1}\Origin{F}
+Let $(B,\ell)$ be a block datum and level datum over $(\mathbb K,G,\mathrm{Pl}_0)$ satisfying the block hypothesis at $(v_0,s)$ of \cref{res:P13.S3.R06.D1}. Then $\Lambda^{\mathrm{up}}$ and $\Lambda^{\mathrm{lo}}$ are lattices in $\mathbb K^{d_S}$ with $\Lambda^{\mathrm{lo}}\subseteq\Lambda^{\mathrm{up}}$, $\mathrm{Mt}$ is a lattice in $\mathbb K^{d_{\mathrm{good}}}$, and
+\[
+\abs G s\,\mathrm{Mt}^\#\subseteq\mathrm{Mt}\qquad\textup{(}\text{dual with respect to }H_V\textup{)}.
+\]
+\end{lemma}
+{\raggedright
+\Lean{Formalism.L2.DIV.BlockDat.Mt\_dual, Formalism.L2.DIV.local\_bounds\_first, Formalism.L2.DIV.boundsIAt\_of, Formalism.L2.DIV.level\_operator\_integral, Formalism.DivisionValues.bounds\_class\_field\_fixed, Formalism.DivisionValues.class\_sum\_dual\_le\_fixed, Formalism.DivisionValues.divisor\_bounds\_first, Formalism.DivisionValues.sectioned\_dual\_lattice}
+}
+\begin{proof}
+Because every $\Lambda^{\mathrm{up}}_c$ is a lattice and $\Phi_S\colon\mathbb K^{d_S}\xrightarrow{\sim}\mathcal F_S$ is a $\mathbb K$-linear isomorphism, $\Lambda^{\mathrm{up}}$ is finitely generated over $\cO$ (it embeds via $\Phi_S$ into $\bigoplus_{c\in\mathrm{Cl}}\Lambda^{\mathrm{up}}_c$, and $\cO$ is Noetherian) and spans $\mathbb K^{d_S}$ over $\mathbb K$ (for each $x\in\mathbb K^{d_S}$ and $c\in\mathrm{Cl}$ there is $0\ne s_c\in\cO$ with $s_c(\Phi_S x)(c)\in\Lambda^{\mathrm{up}}_c$; then $(\prod_c s_c)x\in\Lambda^{\mathrm{up}}$). Likewise each $\Lambda^{\mathrm{lo}}_c$ is a lattice: $s\,(\Lambda^{\mathrm{up}}_c)^\#\subseteq\Lambda^{\mathrm{lo}}_c\subseteq\Lambda^{\mathrm{up}}_c$ squeezes $\Lambda^{\mathrm{lo}}_c$ between two lattices ($(\Lambda^{\mathrm{up}}_c)^\#$ is a lattice as $\langle\ ,\ \rangle_V$ is conjugate-symmetric and non-degenerate), so $\Lambda^{\mathrm{lo}}\subseteq\Lambda^{\mathrm{up}}$ is a lattice. Since $v_E$ is injective (\cref{res:P13.S2.R03.L2}~(ii)), $\mathrm{Mt}=\operatorname{cut}_{v_E}(\Lambda^{\mathrm{up}})$ is finitely generated by Noetherianity and spans $\mathbb K^{d_{\mathrm{good}}}$, hence is a lattice.
+
+We next show $s\,(\Lambda^{\mathrm{up}})^\#\subseteq\Lambda^{\mathrm{lo}}$ (dual for $H$). Let $y\in(\Lambda^{\mathrm{up}})^\#$; put $f=\Phi_S y\in\mathcal F_S$ and $N_c=\abs{\Gamma_c}\ge1$. Fix $c_0\in\mathrm{Cl}$. For every $x_0\in(\Lambda^{\mathrm{up}}_{c_0})^{\Gamma_{c_0}}$, the map sending $c_0$ to $x_0$ and all $c\ne c_0$ to $0$ lies in $\mathcal F_S$, so its $\Phi_S^{-1}$-preimage lies in $\Lambda^{\mathrm{up}}$, giving $\langle x_0, N_{c_0}^{-1}f(c_0)\rangle_V=\langle\Phi_S^{-1}(\delta_{c_0}x_0),y\rangle_H\in\cO$. Hence $z_0=N_{c_0}^{-1}f(c_0)\in V^{\Gamma_{c_0}}$ lies in the dual of $(\Lambda^{\mathrm{up}}_{c_0})^{\Gamma_{c_0}}$ inside $V^{\Gamma_{c_0}}$. Averaging over $\Gamma_{c_0}$ ($x\mapsto N_{c_0}^{-1}\sum_{\gamma\in\Gamma_{c_0}}\varrho_{c_0}(\gamma)x$) is the $\langle\ ,\ \rangle_V$-orthogonal projection onto $V^{\Gamma_{c_0}}$ because $\langle\ ,\ \rangle_V$ is $\Gamma_{c_0}$-invariant and non-degenerate: since $V^{\Gamma_{c_0}}\oplus(V^{\Gamma_{c_0}})^\perp=V$, the dual of $(\Lambda^{\mathrm{up}}_{c_0})^{\Gamma_{c_0}}$ in $V^{\Gamma_{c_0}}$ equals the image under averaging of $(\Lambda^{\mathrm{up}}_{c_0})^\#$. Thus $z_0=N_{c_0}^{-1}\sum_{\gamma\in\Gamma_{c_0}}\varrho_{c_0}(\gamma)\delta$ for some $\delta\in(\Lambda^{\mathrm{up}}_{c_0})^\#$, whence $s\,f(c_0)=\sum_{\gamma\in\Gamma_{c_0}}\varrho_{c_0}(\gamma)(s\,\delta)\in\Lambda^{\mathrm{lo}}_{c_0}$ because $s\,\delta\in\Lambda^{\mathrm{lo}}_{c_0}$ and $\Lambda^{\mathrm{lo}}_{c_0}$ is $\Gamma_{c_0}$-stable. Thus $s\,y\in\Lambda^{\mathrm{lo}}$.
+
+Now let $N=\abs G\,\abs P$. By \cref{res:P13.S2.R03.L2}~(i), $(v_E,v_{\mathrm{Pr}})$ is $H$-orthogonal ($v_{\mathrm{Pr}}v_E=I$ and $(v_E^*Hv_E)^{-1}v_E^*H=v_{\mathrm{Pr}}$) with $v_Ev_{\mathrm{Pr}}=\mathsf M(e_{\mathrm{good}})$ and $\mathsf M(e_{\mathrm{good}})^*H=H\,\mathsf M(e_{\mathrm{good}})$. By the $H$-adjointness $\langle v_{\mathrm{Pr}}x,z\rangle_{v_E^*Hv_E}=\langle x,v_Ez\rangle_H$, duality commutes with $\operatorname{cut}$ and $\operatorname{mat}$ (\LeanRef{Formalism.\allowbreak DivisionValues.\allowbreak sectioned\_dual\_lattice}), so $(\mathrm{Mt})^\#_{v_E^*Hv_E}=v_{\mathrm{Pr}}\bigl((\Lambda^{\mathrm{up}})^\#\bigr)$. Next, for $e_{\mathrm{good}}=e_Xe_{P,\psi}$, the proof of \cref{res:P13.S2.R03.L2}~(i) shows that $N\,e_X=\sum_{\chi\in X}\chi(1)\sum_t\chi(t^{-1})t$ and $\abs P\,e_{P,\psi}=\sum_{h\in P}\psi(h^{-1})h$ have coefficients in $\cO$ (every $\chi(t)$ and $\psi(h)$ is a sum of roots of unity, hence in $\cO$); multiplying shows $N\,e_{\mathrm{good}}\in\cO[G]$. Since every $\tau(t)$ preserves $\Lambda^{\mathrm{lo}}\subseteq\Lambda^{\mathrm{up}}$, applying $N\,\mathsf M(e_{\mathrm{good}})$ maps $\Lambda^{\mathrm{lo}}$ into $\Lambda^{\mathrm{lo}}\subseteq\Lambda^{\mathrm{up}}$. Therefore, if $x\in\mathrm{Mt}^\#_{H_V}$, then $\abs P^{-1}x\in\mathrm{Mt}^\#_{v_E^*Hv_E}=v_{\mathrm{Pr}}\bigl((\Lambda^{\mathrm{up}})^\#\bigr)$, so $\abs P^{-1}x=v_{\mathrm{Pr}}y$ with $y\in(\Lambda^{\mathrm{up}})^\#$; hence $v_E\bigl((\abs Gs)x\bigr)=Nsv_Ev_{\mathrm{Pr}}y=N\,\mathsf M(e_{\mathrm{good}})(s\,y)\in\Lambda^{\mathrm{up}}$, so $\abs Gs\,x\in\mathrm{Mt}$.
+\end{proof}
+
+% ------------------------------------------------------------------ R06.L2
+\begin{lemma}[Lifted-form lattices, least spectral exponent and the fourth bound]\label{res:P13.S3.R06.L2}\Origin{F}
+Let $(B,\ell)$ satisfy the block hypothesis at $(v_0,s)$ and let $Z\subseteq\mathcal F_S$ be a subspace \textup{(\cref{res:P13.S3.R06.D1})}. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $\Delta_Z\subseteq C_Z\subseteq\mathrm{Tl}$ are lattices in $\mathbb K^{d_Z}$, $(e_{P,\psi}^{\mathrm{mat}},p_{P,\psi})$ is $H$-orthogonal, $l_{\mathrm{Pr}}l_E=I_{d_Z}$, $e_{P,\psi}^{\mathrm{mat}}l_E=f_E$, $(l_E,l_{\mathrm{Pr}})$ is $H_{\mathrm{lvl}}$-orthogonal \textup{(}$l_E^*H_{\mathrm{lvl}}(I-l_El_{\mathrm{Pr}})=0$\textup{)}, $l_E^*H_{\mathrm{lvl}}l_E=H_Z$, $C_Z=\operatorname{cut}_{l_E}(\Lambda^{\mathrm{up}}_{\mathrm{lvl}})$ and $\Delta_Z=\operatorname{cut}_{l_E}(\Lambda^{\mathrm{lo}}_{\mathrm{lvl}})$;
+\item for every finite place $w$, the set $\{J\in\N:\alpha z\in(\Delta_Z)_{(w)}\text{ for all }\alpha\in\fp_w^J,\ z\in C_Z\}$ is non-empty, so its least element $J_Z(w)$ satisfies $\fp_w^{J_Z(w)}C_Z\subseteq(\Delta_Z)_{(w)}$;
+\item $\mathsf D_B s\,\Lambda^{\mathrm{lo}}_{\mathrm{lvl}}\subseteq(\Lambda^{\mathrm{up}}_{\mathrm{lvl}})^\#_{H_{\mathrm{lvl}}}$, and for every finite place $w$ and every integer $J\ge J_Z(w)$,
+\[
+j_w(H_Z,\mathrm{Tl})\le\mathsf c_B(w)+d_Z\bigl(J+v_w(\mathsf D_B)+v_w(s)\bigr).
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright
+\Lean{Formalism.L2.DIV.lift\_lattices, Formalism.L2.DIV.expW\_nonempty, Formalism.L2.DIV.exponent\_weight\_spectral, Formalism.L2.DIV.boundsIVAt\_of, Formalism.L2.DIV.local\_bounds\_from\_exponent, Formalism.DivisionValues.bounds\_fourth\_class\_fixed, Formalism.DivisionValues.class\_sum\_dual\_ge\_fixed, Formalism.DivisionValues.bounds\_fourth, Formalism.DivisionValues.ValuationLatticeDual, Formalism.DivisionValues.exponent\_index\_local}
+}
+\begin{proof}
+\emph{(a)} By \cref{res:P13.S2.R03.L2}~(i), $(e_{P,\psi}^{\mathrm{mat}},p_{P,\psi})$ is $H$-orthogonal and $(v_E,v_{\mathrm{Pr}})$ is $H$-orthogonal, while $(z_E,P_q)$ is $H_V$-orthogonal. By \cref{res:P13.S2.R03.L2}~(iii), $e_{P,\psi}^{\mathrm{mat}}p_{P,\psi}v_E=v_E$, hence $e_{P,\psi}^{\mathrm{mat}}l_E=e_{P,\psi}^{\mathrm{mat}}p_{P,\psi}v_Ez_E=v_Ez_E=f_E$, and therefore $l_{\mathrm{Pr}}l_E=P_qv_{\mathrm{Pr}}(e_{P,\psi}^{\mathrm{mat}}l_E)=P_qv_{\mathrm{Pr}}v_Ez_E=P_qz_E=I_{d_Z}$; in particular $l_E$ is injective and $l_{\mathrm{Pr}}$ is surjective. A direct matrix expansion using $e_{P,\psi}^{\mathrm{mat}}p_{P,\psi}v_E=v_E$, $H$-orthogonality of $(v_E,v_{\mathrm{Pr}})$ and $H_V$-orthogonality of $(z_E,P_q)$ gives $l_E^*H_{\mathrm{lvl}}(I-l_El_{\mathrm{Pr}})=0$, and $l_E^*H_{\mathrm{lvl}}l_E=\abs P^{-1}(e_{P,\psi}^{\mathrm{mat}}l_E)^*H(e_{P,\psi}^{\mathrm{mat}}l_E)=\abs P^{-1}z_E^*(v_E^*Hv_E)z_E=z_E^*H_Vz_E=H_Z$. Moreover $\operatorname{cut}_{l_E}(\Lambda^{\mathrm{up}}_{\mathrm{lvl}})=\operatorname{cut}_{e_{P,\psi}^{\mathrm{mat}}l_E}(\Lambda^{\mathrm{up}})=\operatorname{cut}_{f_E}(\Lambda^{\mathrm{up}})=C_Z$, and similarly for $\Delta_Z$. Since $e_{P,\psi}^{\mathrm{mat}}$ and $f_E$ are injective and $\Lambda^{\mathrm{lo}}\subseteq\Lambda^{\mathrm{up}}$ are lattices, $\Lambda^{\mathrm{up}}_{\mathrm{lvl}}$, $C_Z$, $\Delta_Z$ and $\mathrm{Tl}=l_{\mathrm{Pr}}(\Lambda^{\mathrm{up}}_{\mathrm{lvl}})$ are lattices (\cref{res:P13.S3.R06.L1}), $\Delta_Z\subseteq C_Z$, and if $z\in C_Z$ then $l_Ez\in\Lambda^{\mathrm{up}}_{\mathrm{lvl}}$ and $z=l_{\mathrm{Pr}}(l_Ez)\in\mathrm{Tl}$, so $C_Z\subseteq\mathrm{Tl}$.
+
+\emph{(b)} Because $\Delta_Z$ spans $\mathbb K^{d_Z}$ and $C_Z$ is finitely generated, clearing denominators over a finite generating set yields $0\ne\delta\in\cO$ with $\delta C_Z\subseteq\Delta_Z$. Factor the non-zero ideal $\delta\cO=\fp_w^{m_0}\mathfrak b$ with $\fp_w\nmid\mathfrak b$ and choose $\beta\in\mathfrak b\smallsetminus\fp_w$. For any $\alpha\in\fp_w^{m_0}$ we have $\alpha\beta\in\delta\cO$, so $\beta(\alpha z)\in\delta C_Z\subseteq\Delta_Z$ for all $z\in C_Z$, giving $\fp_w^{m_0}C_Z\subseteq(\Delta_Z)_{(w)}$.
+
+\emph{(c)} Let $x\in\Lambda^{\mathrm{up}}_{\mathrm{lvl}}$ and $y\in\Lambda^{\mathrm{lo}}_{\mathrm{lvl}}$, so $\tilde x=\Phi_S(e_{P,\psi}^{\mathrm{mat}}x)$ and $\tilde y=\Phi_S(e_{P,\psi}^{\mathrm{mat}}y)$ satisfy $\tilde x(c)\in\Lambda^{\mathrm{up}}_c$ and $\tilde y(c)\in\Lambda^{\mathrm{lo}}_c$ for all $c\in\mathrm{Cl}$. For each $c$, $\mathsf D_S/\abs{\Gamma_c}\in\Z$ and $s\,\tilde y(c)\in(\Lambda^{\mathrm{up}}_c)^\#$, so $\frac{\mathsf D_S}{\abs{\Gamma_c}}\langle\tilde x(c),s\,\tilde y(c)\rangle_V\in\cO$. Since $\langle x,y\rangle_{H_{\mathrm{lvl}}}=\abs P^{-1}\sum_{c\in\mathrm{Cl}}\abs{\Gamma_c}^{-1}\langle\tilde x(c),\tilde y(c)\rangle_V$, summing over $c$ shows $\langle x,\mathsf D_B s\,y\rangle_{H_{\mathrm{lvl}}}=\sum_{c\in\mathrm{Cl}}\frac{\mathsf D_S}{\abs{\Gamma_c}}\langle\tilde x(c),s\,\tilde y(c)\rangle_V\in\cO$, proving $\mathsf D_B s\,\Lambda^{\mathrm{lo}}_{\mathrm{lvl}}\subseteq(\Lambda^{\mathrm{up}}_{\mathrm{lvl}})^\#_{H_{\mathrm{lvl}}}$.
+
+Fix a finite place $w$, a uniformiser $\varpi\in\fp_w$ with $v_w(\varpi)=1$, and an integer $J\ge J_Z(w)$. Then $\varpi^J\in\fp_w^{J_Z(w)}$, so for every $z\in C_Z$ there is $\beta\in\cO\smallsetminus\fp_w$ with $\beta\varpi^Jz\in\Delta_Z$, i.e.\ $\beta\varpi^J(l_Ez)\in\Lambda^{\mathrm{lo}}_{\mathrm{lvl}}$, whence $\beta(\varpi^J\mathsf D_B s)(l_Ez)\in(\Lambda^{\mathrm{up}}_{\mathrm{lvl}})^\#_{H_{\mathrm{lvl}}}$. By $H_{\mathrm{lvl}}$-orthogonality of $(l_E,l_{\mathrm{Pr}})$ and $l_E^*H_{\mathrm{lvl}}l_E=H_Z$, duality maps $(\Lambda^{\mathrm{up}}_{\mathrm{lvl}})^\#_{H_{\mathrm{lvl}}}$ via $\operatorname{cut}_{l_E}$ onto $\mathrm{Tl}^\#_{H_Z}$ \textup{(}\LeanRef{Formalism.\allowbreak DivisionValues.\allowbreak projection\_dual\_lattice}\textup{)}, so $\beta(\varpi^J\mathsf D_B s)z\in\mathrm{Tl}^\#_{H_Z}$ for all $z\in C_Z$. Hence $a C_Z\subseteq(\mathrm{Tl}^\#_{H_Z})_{(w)}$ for $a=\varpi^J\mathsf D_B s\ne0$; note $v_w(a)=J+v_w(\mathsf D_B)+v_w(s)$. Applying \cref{res:P13.S3.R03.L1}~(b) gives
+\begin{align*}
+j_w(H_Z,\mathrm{Tl})=\operatorname{idx}_w(\mathrm{Tl},\mathrm{Tl}^\#_{H_Z})
+&=\operatorname{idx}_w(\mathrm{Tl},C_Z)+\operatorname{idx}_w(C_Z,aC_Z)\\
+&\qquad+\operatorname{idx}_w(aC_Z,\mathrm{Tl}^\#_{H_Z}).
+\end{align*}
+Because $C_Z\subseteq\mathrm{Tl}$, $\operatorname{idx}_w(\mathrm{Tl},C_Z)=\operatorname{locLen}_w(\mathrm{Tl}/C_Z)=\mathsf c_B(w)$. Next, multiplication by $a$ scales local bases by $aI_{d_Z}$, so $\operatorname{idx}_w(C_Z,aC_Z)=d_Z\,v_w(a)$ by \cref{res:P13.S3.R03.L1}~(c). Finally $aC_Z\subseteq(\mathrm{Tl}^\#_{H_Z})_{(w)}$ means $(aC_Z)_{(w)}\subseteq(\mathrm{Tl}^\#_{H_Z})_{(w)}$, so $(aC_Z\cap\mathrm{Tl}^\#_{H_Z})_{(w)}=(aC_Z)_{(w)}$ and $\operatorname{idx}_w(aC_Z,\mathrm{Tl}^\#_{H_Z})=-\operatorname{locLen}_w(\mathrm{Tl}^\#_{H_Z}/(aC_Z\cap\mathrm{Tl}^\#_{H_Z}))\le0$. Adding the three terms yields $j_w(H_Z,\mathrm{Tl})\le\mathsf c_B(w)+d_Z\,v_w(a)$.
+\end{proof}
+
+% ------------------------------------------------------------------ R06.L3
+\begin{lemma}[Rank equality and the twisted-place $\eta$-sum comparison]\label{res:P13.S3.R06.L3}\Origin{F}
+Let $F_3$ be a defining family over $(\mathbb K,G,\mathrm{Pl}_0,I_0,\mathrm{Ty},\mathfrak T,\mathcal J)$ satisfying $\mathrm{Ok}_3(s)$ and type separation, let $Z_{\mathrm{sub}}=(Z_{\mathfrak t},Z_{j,\mathfrak t})$ be stable and in-block, and let $S$ be a row side on the side $\mathsf S_{P,\psi}(F_3,Z_{\mathrm{sub}})$ of \cref{res:P13.S3.R06.D1}~\textup{(iv)} \textup{(}notation of \cref{res:P13.S1.R03}, so that $\mathsf S_{P,\psi}(F_3,Z_{\mathrm{sub}})$ is well formed by \cref{res:P13.S2.R03.L2}~\textup{(ii)}, \cref{res:P13.S3.R06.L1,res:P13.S3.R06.L2}, and simultaneous eigenspace decomposition for the commuting split Hecke operators, formalized as \LeanRef{Formalism.\allowbreak L2.\allowbreak DIV.\allowbreak FamIn3.\allowbreak side\_well\_formed}\textup{)}. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $d_Z(j,\mathfrak t)=D$ for every $j\in\mathcal J$ and $\mathfrak t\in\mathfrak T$;
+\item suppose $\mathbb K=\LL$ is the coefficient field of a point with size data (\cref{res:P3.S4.R03}), $\mathcal J=\{1,\dots,m\}$, the numerical datum has $\etaj jw=\eta_{\mathrm{U}}(B_{\mathrm{lift}}(j,\mathfrak t(w)),\ell_{P,\psi^{-1}},Z_{j,\mathfrak t(w)};w)$ for $w\in\mathrm{Tw}$ and $\etaj jw=0$ for $w\notin\mathrm{Tw}$, and every $w\in\mathrm{Tw}$ lies in the support $S_{\mathrm{supp}}$ of the size data with label $\mu(w)\ne\mu_0$. Then for every $1\le j\le m$,
+\[
+\sum_{w\in\mathrm{Tw}}\ell_w\,\mathsf c_{B_{\mathrm{lift}}(j,\mathfrak t(w))}(w)\le\eta\Sigma_j,
+\]
+where $\eta\Sigma_j=\sum_{w\in S_{\mathrm{supp}},\,\mu(w)\ne\mu_0}\ell_we_w\,\etaj jw$ is the sum of the twisted-place budget \textup{(\cref{res:P3.S4.R18}~(b))}.
+\end{enumerate}
+\end{lemma}
+{\raggedright
+\Lean{Formalism.L2.Indef.IndefRows.rankZ, Formalism.L2.DIV.sum\_le\_etaSum\_num, Formalism.L2.DIV.FamIn3.side\_well\_formed, Formalism.L2.DIV.DefFam3.side\_well\_formed, Formalism.L2.DIV.NumTie, Formalism.L2.DIV.TieTwRec}
+}
+\begin{proof}
+\emph{(a)} By (I4) and (I4$^+$) of \cref{res:P13.S1.R03}, $\iota_{\mathfrak t}\colon\mathbb K^{D^Q_{\mathfrak t}}\to\mathbb K^D$ and $\theta_{j,\mathfrak t}\colon\mathbb K^{D^Z_{j,\mathfrak t}}\to\mathbb K^{D^W_j}$ are bijective, so $D^Q_{\mathfrak t}=D$ and $D^Z_{j,\mathfrak t}=D^W_j$. At $\mathfrak t=\mathfrak t_0$, (I3) and (I3$^+$) give $\iota_{\mathfrak t_0}(Q_{\mathfrak t_0}(\varpi))=E_\varpi$ and $\theta_{j,\mathfrak t_0}(Z_{j,\mathfrak t_0}(\varpi))=W_j(\varpi)$. Because the $Q_{\mathfrak t_0}(\varpi)$ give a direct sum decomposition of $\mathbb K^{D^Q_{\mathfrak t_0}}$ (well-formedness) and the $Z_{j,\mathfrak t_0}(\varpi)$ are independent and span $\mathbb K^{D^Z_{j,\mathfrak t_0}}$ (the types condition), bijectivity gives $\mathbb K^D=\bigoplus_\varpi E_\varpi$ and $\mathbb K^{D^W_j}=\bigoplus_\varpi W_j(\varpi)$. Since $\dim W_j(\varpi)=\dim E_\varpi$ for all $j,\varpi$ by (I5), summing dimensions over $\varpi$ yields $D^W_j=D$, hence $d_Z(j,\mathfrak t)=D^Z_{j,\mathfrak t}=D$.
+
+\emph{(b)} For every $w\in\mathrm{Tw}$, by definition $\mathsf c_{B_{\mathrm{lift}}(j,\mathfrak t(w))}(w)=e_w\,\etaj jw$, so the term $\ell_w\,\mathsf c_{B_{\mathrm{lift}}(j,\mathfrak t(w))}(w)=\ell_we_w\,\etaj jw$ agrees with the summand of $\eta\Sigma_j$ at $w$. Because $\mathrm{Tw}\subseteq\{w\in S_{\mathrm{supp}}:\mu(w)\ne\mu_0\}$ and all summands $\ell_we_w\,\etaj jw$ are non-negative ($\ell_w\ge0$, $e_w\ge0$, $\etaj jw\ge0$), extending the sum from $\mathrm{Tw}$ to $\{w\in S_{\mathrm{supp}}:\mu(w)\ne\mu_0\}$ preserves the inequality.
+\end{proof}
+
+% ------------------------------------------------------------------ R06
+\begin{lemma}[The local hypotheses of \cref{res:P13.S3.R05} for lattices of lifted forms]\label{res:P13.S3.R06}\Origin{F}
+Assume the data of \cref{res:P13.S3.R04} with $\Lambda_{\mathfrak t}=\mathsf P_{\mathfrak t}\mathcal L_{\mathfrak t}$, where for every $\mathfrak t$: $H_{\mathfrak t}\in M_{D'_{\mathfrak t}}(K_0)$ has positive definite images, $\mathsf P_{\mathfrak t}$ has rank $D$, $X^{\mathrm q}_{\mathfrak t}$ is the quotient metric, $\mathcal L_{\mathfrak t}$ is a lattice, and $\mathrm G_{\mathfrak t}(w)=\operatorname{gr}_{Q_{\mathfrak t}}(e_{\mathfrak t}(w))$, $Q_{\mathfrak t}=(\mathsf P_{\mathfrak t}H_{\mathfrak t}^{-1}\mathsf P_{\mathfrak t}^*)^{-1}$. Let $G$ be a finite group and $s\ge1$ an integer.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item If $\abs Gs\,\mathcal L_{\mathfrak t}^\#\subseteq\mathcal L_{\mathfrak t}$ \textup{(}dual for $H_{\mathfrak t}$\textup{)} for every $\mathfrak t$, then $v_w(\mathrm G_{\mathfrak t}(w))\le D\,v_w(\abs Gs)$ for all $\mathfrak t$ and $w$.
+\item Suppose that for all $j,\mathfrak t$ there are lattices $\Delta_{j,\mathfrak t}\subseteq C_{j,\mathfrak t}\subseteq\mathsf A_{j,\mathfrak t}$ and an integer $\mathsf D_{j,\mathfrak t}\ge1$ such that, for every finite $w$,
+\[
+j_w(H_{j,\mathfrak t},\mathsf A_{j,\mathfrak t})\le\mathsf c_{j,\mathfrak t}(w)+D_j\bigl(J_{j,\mathfrak t}(w)+v_w(\mathsf D_{j,\mathfrak t})+v_w(s)\bigr),\tag{BIV}
+\]
+where $\mathsf c_{j,\mathfrak t}(w)$ is the length of the $\cO_{(w)}$-module $(\mathsf A_{j,\mathfrak t})_{(w)}/(C_{j,\mathfrak t})_{(w)}$ and $J_{j,\mathfrak t}(w)$ is the least integer $J\ge0$ with $\alpha z\in(\Delta_{j,\mathfrak t})_{(w)}$ for all $\alpha\in\fp_w^J$, $z\in C_{j,\mathfrak t}$. Let $D_j=D$, $w\in\mathrm{Tw}$, and $\mathsf J_{wj}$ real with: there is an integer $0\le J^\circ\le e_w\mathsf J_{wj}$ such that $\fp_w^{J^\circ}C_{j,\mathfrak t(w)}\subseteq(\Delta_{j,\mathfrak t(w)})_{(w)}$ \textup{(}for instance $\mathsf J_{wj}=J_{j,\mathfrak t(w)}(w)/e_w$\textup{)}. Then
+\begin{gather*}
+j_w(H_{j,\mathfrak t(w)},\mathsf A_{j,\mathfrak t(w)})\le e_w\mathsf J_{wj}D+\tilde\eta_{wj},\\
+\tilde\eta_{wj}:=\mathsf c_{j,\mathfrak t(w)}(w)+D\bigl(v_w(\mathsf D_{j,\mathfrak t(w)})+v_w(s)\bigr).
+\end{gather*}
+\item Let $D\ge1$. If moreover $\sum_{w\in\mathrm{Tw}}\ell_w\mathsf c_{j,\mathfrak t(w)}(w)\le\beta_jD$ and $\mathsf D_{j,\mathfrak t}\mid\mathsf d$ for all $\mathfrak t$, for an integer $\mathsf d\ge1$, then $\sum_{w\in\mathrm{Tw}}\ell_w\tilde\eta_{wj}/D\le\beta_j+\log\mathsf d+\log s$.
+\item Let $j\in\mathcal J$ and let $\eta\Sigma_j$, $C$, $x_0$, $D_0$, $B_0$, $N_c$ be as in the twisted-place budget of \cref{res:P3.S4.R18}~(b), for a point at scale $x\ge x_0$ of a family that satisfies it. If $D=D_0$ and $\sum_{w\in\mathrm{Tw}}\ell_w\mathsf c_{j,\mathfrak t(w)}(w)\le\eta\Sigma_j$, then the first hypothesis of (c) holds with $\beta_j=C\,x^{\eps}(B_0+N_c)$.
+\end{enumerate}
+\end{lemma}
+{\raggedright
+\Lean{Formalism.L2.DIV.gram\_valuation\_le\_extended, Formalism.L2.DIV.DefFam.GmOf\_le, Formalism.L2.DIV.lift\_index\_bound\_extended, Formalism.L2.DIV.DefFam.jw\_le, Formalism.L2.DIV.BoundsIVAt, Formalism.L2.DIV.ExpWSpec, Formalism.L2.DIV.exponent\_weight\_spectral, Formalism.L2.DIV.LiftExponentAtTwisted, Formalism.L2.DIV.lift\_exponent\_of\_least, Formalism.L2.DIV.twisted\_place\_eta\_sum\_le\_extended, Formalism.L2.DIV.etaSumBound, Formalism.L2.DIV.etaYOf, Formalism.L2.DIV.lgDef, Formalism.L2.DIV.InEta, Formalism.L2.DIV.inEta3\_num, Formalism.L2.DIV.inEta\_num, Formalism.L2.DIV.divSize, Formalism.MainNotions.DIVinN, Formalism.MainNotions.DIVinN\_at, Formalism.MainNotions.etaSum, Formalism.L2.DIV.vw\_nat\_le\_of\_dvd, Formalism.DivisionValues.place\_sum\_natural}
+}
+
+\smallskip\noindent\emph{Relation to the formal roots.} The formalization proves parts~\textup{(a)}, \textup{(b)} and~\textup{(c)} directly for the concrete lifted-form family \textup{(}\texttt{gram\_valuation\_le\_extended}, \texttt{lift\_index\_bound\_extended} and \texttt{twisted\_place\_eta\_sum\_le\_extended}\textup{)}; \cref{res:P13.S3.R06} abstracts the intermediate lattice hypotheses verified in \cref{res:P13.S3.R06.L1,res:P13.S3.R06.L2,res:P13.S3.R06.L3}, and combining them yields \cref{res:P13.S3.R06.C1} below.
+\begin{proof}
+(a) \Cref{res:P13.S3.R01}~(b) with $l=\abs Gs$, $g=1$, $M=\mathcal L_{\mathfrak t}$, $P=\mathsf P_{\mathfrak t}$ and the local basis $e_{\mathfrak t}(w)$ of $\mathsf P_{\mathfrak t}\mathcal L_{\mathfrak t}$.
+
+(b) The set of $J\ge0$ in the definition of $J_{j,\mathfrak t}(w)$ is non-empty, since $\vartheta C_{j,\mathfrak t}\subseteq\Delta_{j,\mathfrak t}$ for an integer $\vartheta\ge1$ and $\fp_w^{v_w(\vartheta)}\subseteq\vartheta\cO_{(w)}$; and if $\fp_w^{J}C\subseteq\Delta_{(w)}$, then $\fp_w^{J'}C\subseteq\Delta_{(w)}$ for $J'\ge J$. So $J_{j,\mathfrak t(w)}(w)\le J^\circ\le e_w\mathsf J_{wj}$, and (BIV) with $D_j=D$ gives the bound. For $\mathsf J_{wj}=J_{j,\mathfrak t(w)}(w)/e_w$ take $J^\circ=J_{j,\mathfrak t(w)}(w)$.
+
+(c) Since $\mathsf D_{j,\mathfrak t}\mid\mathsf d$, $v_w(\mathsf D_{j,\mathfrak t})\le v_w(\mathsf d)$. For a positive integer $c=\prod_pp^{c_p}$ and a finite set $S$ of finite places, all terms being $\ge0$ and $v_w(c)=e_wc_{p_w}$,
+\[
+\textstyle\sum_{w\in S}\ell_wv_w(c)\le\sum_p c_p\sum_{w\mid p}\ell_we_w=\sum_pc_p\log p=\log c
+\]
+by \cref{res:P3.S1.R03}. Hence
+\begin{align*}
+\sum_{w\in\mathrm{Tw}}\ell_w\frac{\tilde\eta_{wj}}D&=\frac1D\sum_{w\in\mathrm{Tw}}\ell_w\mathsf c_{j,\mathfrak t(w)}(w)+\sum_{w\in\mathrm{Tw}}\ell_wv_w(\mathsf D_{j,\mathfrak t(w)})+\sum_{w\in\mathrm{Tw}}\ell_wv_w(s)\\
+&\le\beta_j+\log\mathsf d+\log s.
+\end{align*}
+(d) By the twisted-place budget, $\eta\Sigma_j\le D_0\,C\,x^{\eps}(B_0+N_c)=D\beta_j$; combine with the hypothesis.
+\end{proof}
+
+% ------------------------------------------------------------------ R06.C1
+\begin{corollary}[The concrete lifted-form bounds]\label{res:P13.S3.R06.C1}\Origin{F}
+Let $F_3$ be a defining family satisfying $\mathrm{Ok}_3(s)$, let $Z_{\mathrm{sub}}$ be a subspace family, and let $S$ be a row side on $\mathsf S_{P,\psi}(F_3,Z_{\mathrm{sub}})$ \textup{(\cref{res:P13.S3.R06.D1,res:P13.S3.R06.L3})} with local bases $e_{\mathfrak t}(w)$ of $P_{\mathfrak t}\mathcal M_{\mathfrak t}$ and $\mathrm G_{\mathfrak t}(w)=\operatorname{gr}_{Q_{\mathfrak t}}(e_{\mathfrak t}(w))$ \textup{($Q_{\mathfrak t}=(P_{\mathfrak t}H_V(\mathfrak t)^{-1}P_{\mathfrak t}^*)^{-1}$)}. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item if $\mathbb K$ is totally complex, then $v_w(\mathrm G_{\mathfrak t}(w))\le D\,v_w(\abs Gs)$ for every $\mathfrak t\in\mathfrak T$ and every finite place $w$;
+\item if moreover $F_3$ satisfies type separation and $Z_{\mathrm{sub}}$ is stable and in-block, then for every $w\in\mathrm{Tw}$, $j\in\mathcal J$, and real number $\mathsf J_{wj}$ for which there is $J^\circ\in\N$ with $J_Z(B_{\mathrm{lift}}(j,\mathfrak t(w)),\ell_{P,\psi^{-1}},Z_{j,\mathfrak t(w)};w)\le J^\circ\le e_w\mathsf J_{wj}$, one has $j_w(H_{j,\mathfrak t(w)},\mathcal T_{j,\mathfrak t(w)})\le e_w\mathsf J_{wj}D+\tilde\eta_{wj}$, where $\tilde\eta_{wj}=\mathsf c_{B_{\mathrm{lift}}(j,\mathfrak t(w))}(w)+D(v_w(\mathsf D_{j,\mathfrak t(w)})+v_w(s))$;
+\item for any $j\in\mathcal J$, real numbers $(\beta_{j'})_{j'\in\mathcal J}$, and integer $\mathsf d\ge1$ such that $\sum_{w\in\mathrm{Tw}}\ell_w\mathsf c_{B_{\mathrm{lift}}(j,\mathfrak t(w))}(w)\le\beta_jD$ and $\mathsf D_{j,\mathfrak t}\mid\mathsf d$ for all $\mathfrak t\in\mathfrak T$, one has $\sum_{w\in\mathrm{Tw}}\ell_w\tilde\eta_{wj}/D\le\beta_j+\log\mathsf d+\log s$; in particular, if moreover $F_3$ satisfies type separation and $Z_{\mathrm{sub}}$ is stable and in-block, then under the numerical hypotheses and twisted-place budget of \cref{res:P13.S3.R06.L3}~\textup{(b)} and \cref{res:P13.S3.R06}~\textup{(d)} at scale $x\ge x_0$ with $D=D_0$, this holds with $\beta_j=C\,x^\eps(B_0+N_c)$.
+\end{enumerate}
+\end{corollary}
+{\raggedright
+\Lean{Formalism.L2.DIV.gram\_valuation\_le\_extended, Formalism.L2.DIV.lift\_index\_bound\_extended, Formalism.L2.DIV.twisted\_place\_eta\_sum\_le\_extended, Formalism.L2.DIV.DefFam.GmOf\_le, Formalism.L2.DIV.DefFam.jw\_le}
+}
+\begin{proof}
+Part~(a) follows by applying \cref{res:P13.S3.R06}~(a) with $\mathcal L_{\mathfrak t}=\mathcal M_{\mathfrak t}$, $\mathsf P_{\mathfrak t}=P_{\mathfrak t}$, $H_{\mathfrak t}=H_V(\mathfrak t)$ and $X^{\mathrm q}_{\mathfrak t}=X^Q_{\mathfrak t}$, whose hypothesis $\abs Gs\,\mathcal M_{\mathfrak t}^\#\subseteq\mathcal M_{\mathfrak t}$ is \cref{res:P13.S3.R06.L1} \textup{(}with $H_V(\mathfrak t)$ $\mathbb K_{\max}$-rational and positive definite by \cref{res:P13.S2.R03.L2}~\textup{(ii)}, $P_{\mathfrak t}$ of rank $D$ by $P_{\mathfrak t}z_E=I$ and bijectivity of $\iota_{\mathfrak t}$, and $\mathcal M_{\mathfrak t}$ a lattice by \cref{res:P13.S3.R06.L1}\textup{)}.
+
+Part~(b) follows from \cref{res:P13.S3.R06}~(b) with $\mathsf A_{j,\mathfrak t}=\mathcal T_{j,\mathfrak t}$, using \cref{res:P13.S3.R06.L2} for $\Delta_{j,\mathfrak t}\subseteq C_{j,\mathfrak t}\subseteq\mathsf A_{j,\mathfrak t}$ and \textup{(BIV)}, and \cref{res:P13.S3.R06.L3}~(a), which applies under the additional hypotheses of~(b) \textup{(}type separation, $Z_{\mathrm{sub}}$ stable and in-block\textup{)}, for $D_j=d_Z(j,\mathfrak t)=D$.
+
+The first assertion of~(c) is a direct computation and uses none of the hypotheses added in~(b). On a row side, positivity and the bijectivity of $\iota_{\mathfrak t_0}$ give $D=D^Q_{\mathfrak t_0}>0$ \textup{(}\cref{res:P13.S1.R03}~(c)\textup{)}, so $D\ge1$; also $s\ge1$ (it is the integer of $\mathrm{Ok}_3(s)$) and $\ell_w\ge0$ for every $w$. Since $\mathsf D_{j,\mathfrak t}$ and $\mathsf d$ are positive integers with $\mathsf D_{j,\mathfrak t}\mid\mathsf d$, $v_w(\mathsf D_{j,\mathfrak t})\le v_w(\mathsf d)$ for every finite $w$. For a positive integer $c=\prod_pp^{c_p}$ and a finite set $S$ of finite places, all terms being $\ge0$ and $v_w(c)=e_wc_{p_w}$,
+\[
+\textstyle\sum_{w\in S}\ell_wv_w(c)\le\sum_pc_p\sum_{w\mid p}\ell_we_w=\sum_pc_p\log p=\log c
+\]
+by \cref{res:P3.S1.R03}. Dividing the definition of $\tilde\eta_{wj}$ in~(b) by $D$ and summing,
+\begin{align*}
+\sum_{w\in\mathrm{Tw}}\ell_w\frac{\tilde\eta_{wj}}D&=\frac1D\sum_{w\in\mathrm{Tw}}\ell_w\mathsf c_{B_{\mathrm{lift}}(j,\mathfrak t(w))}(w)+\sum_{w\in\mathrm{Tw}}\ell_wv_w(\mathsf D_{j,\mathfrak t(w)})+\sum_{w\in\mathrm{Tw}}\ell_wv_w(s)\\
+&\le\beta_j+\sum_{w\in\mathrm{Tw}}\ell_wv_w(\mathsf d)+\log s\le\beta_j+\log\mathsf d+\log s,
+\end{align*}
+where the first step bounds the first sum by $\beta_jD$ (the hypothesis; $D>0$) and uses $v_w(\mathsf D_{j,\mathfrak t(w)})\le v_w(\mathsf d)$, $\ell_w\ge0$ and the display with $c=s$, and the second step is the display with $c=\mathsf d$. For the \emph{in particular}: under type separation and with $Z_{\mathrm{sub}}$ stable and in-block, \cref{res:P13.S3.R06.L3}~(b) gives $\sum_{w\in\mathrm{Tw}}\ell_w\mathsf c_{B_{\mathrm{lift}}(j,\mathfrak t(w))}(w)\le\eta\Sigma_j$, and the twisted-place budget \textup{(}\cref{res:P3.S4.R18}~(b)\textup{)} gives $\eta\Sigma_j\le D_0\,C\,x^{\eps}(B_0+N_c)=\beta_jD$ for $D=D_0$ and $\beta_j=C\,x^{\eps}(B_0+N_c)$, as in \cref{res:P13.S3.R06}~(d); so the first assertion applies with this $\beta_j$.
+\end{proof}
+
+\begin{remark}[Supply in the division package and resolution of the lifted-form bounds]\label{res:P13.S3.R06.ledger}
+\raggedright
+\Cref{res:P13.S3.R06}, \cref{res:P13.S3.R06.D1}, \cref{res:P13.S3.R06.L1,res:P13.S3.R06.L2,res:P13.S3.R06.L3} and \cref{res:P13.S3.R06.C1} completely reconstruct the local lifted-form hypotheses and the concrete bounds \texttt{gram\_valuation\_le\_extended}, \texttt{lift\_index\_bound\_extended} and \texttt{twisted\_place\_eta\_sum\_le\_extended}. In the formalization these three conclusions are the components \textup{(B2)}, \textup{(B4)} and the second inequality of \textup{(B5)} of the division inputs assembled at the selected points \textup{(}Lean \texttt{Formalism.L2.DIV.DivInputsDef3.toDivInputs0R}, fields \texttt{bi}, \texttt{biv}, \texttt{borderedMinorImage}\textup{)}; in this paper they enter \cref{res:P13.S6.R07} as division inputs, and their supply at the selected points belongs to the division package of \cref{res:P14.S7.R07d}.
+\end{remark}
+
+% ------------------------------------------------------------------ R07
+\begin{definition}[Level pairs, ambient lattice, sandwich]\label{res:P13.S3.R07}\Origin{F}
+A \emph{level ambient} over $\mathbb K$ consists of the following data.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item A finite group $G$, an integer $D_{\mathrm{amb}}\ge0$, a representation $\varrho$ of $G$ on $\mathbb K^{D_{\mathrm{amb}}}$ (a homomorphism to $\GL_{D_{\mathrm{amb}}}(\mathbb K)$), a frame $X^{\mathrm{amb}}$ on $\mathbb K^{D_{\mathrm{amb}}}$ for which $\varrho$ is unitary, i.e.\ $h_v(\varrho(g)y,\varrho(g)z)=h_v(y,z)$ for all $v,g,y,z$ (frame $X^{\mathrm{amb}}$), and a lattice $R^{\mathrm{amb}}\subseteq\mathbb K^{D_{\mathrm{amb}}}$ with $\varrho(g)R^{\mathrm{amb}}\subseteq R^{\mathrm{amb}}$ for all $g$.
+\item Two \emph{level pairs} $(P_l,\alpha_l)$, $l\in\{0,1\}$: subgroups $P_l\le G$ and homomorphisms $\alpha_l\colon P_l\to\cO^\times$ (a homomorphism $P_l\to\mathbb K^\times$ takes values in the roots of unity, hence in $\cO^\times$). For a representation $\tau$ of $G$ on a finite-dimensional $\mathbb K$-space, the \emph{level projector} is
+\[
+\mathbf p_l(\tau)=\abs{P_l}^{-1}\textstyle\sum_{h\in P_l}\alpha_l(h^{-1})\tau(h),\qquad \mathbf p_l=\mathbf p_l(\varrho).
+\]
+\item A finite family $(\tau_s)_{s\in\mathcal S}$ of representations of $G$ on $\mathbb K$-spaces $T_s\ne0$, each irreducible with commutant $\mathbb K$ (every $\mathbb K$-linear endomorphism of $T_s$ commuting with $\tau_s(G)$ is a scalar), with pairwise distinct characters $\chi_s(g)=\operatorname{tr}\tau_s(g)$; equivalently, absolutely irreducible and pairwise non-isomorphic (Curtis--Reiner, \emph{Representation Theory of Finite Groups and Associative Algebras}, \S29). The \emph{central idempotents} are $\mathbf e_s=\frac{\chi_s(1)}{\abs G}\sum_{g\in G}\chi_s(g^{-1})\varrho(g)$, and it is required that $\sum_{s\in\mathcal S}\mathbf e_s=1$ on $\mathbb K^{D_{\mathrm{amb}}}$.
+\item The \emph{multiplicities} $\mathsf n_s=\dim\mathbf p_1(\tau_s)T_s$. \emph{Multiplicity one at level $0$} means $\dim\mathbf p_0(\tau_s)T_s=1$ for all $s$.
+\item The \emph{level lattices} $L_l=R^{\mathrm{amb}}\cap\mathbf p_l\mathbb K^{D_{\mathrm{amb}}}$ and the \emph{isotypic lattices} $R_s=R^{\mathrm{amb}}\cap\mathbf p_0\mathbf e_s\mathbb K^{D_{\mathrm{amb}}}$; their slopes, ranks and $\deg L=\rk(L)\,\slope(L)$ ($\deg0=0$) are computed in $(\mathbb K^{D_{\mathrm{amb}}},X^{\mathrm{amb}})$.
+\item \emph{Embeddings and sandwich} (for two sides): integers $D_l\ge0$, frames $X_l$ and lattices $R_l$ on $\mathbb K^{D_l}$, and injective $J_l\in M_{D_{\mathrm{amb}}\times D_l}(\mathbb K)$ with image $\mathbf p_l\mathbb K^{D_{\mathrm{amb}}}$ and $h^{X^{\mathrm{amb}}}_v(J_ly,J_lz)=\abs{P_l}\,h^{X_l}_v(y,z)$ for all $v,y,z$, such that $J_lR_l\subseteq L_l$ and $\abs{P_l}\,L_l\subseteq J_lR_l$ \textup{(}more generally, for integers $h_l$ with $0<h_l\le\abs G$ in place of $\abs{P_l}$, with $h_l=\abs{P_l}$ in the application\textup{)}.
+\end{enumerate}
+\end{definition}
+{\raggedright
+\Lean{Formalism.L2.GlobalTheoryTheory.DivPassage.LevelAmb, Formalism.L2.GlobalTheoryTheory.DivPassage.LevelAmb.partLat, Formalism.L2.GlobalTheoryTheory.DivPassage.LevelAmb.Rs, Formalism.L2.GlobalTheoryTheory.DivPassage.LevelAmb.EmbAt, Formalism.L2.GlobalTheoryTheory.DivPassage.LevelAmb.SandAt, Formalism.L2.GlobalTheoryTheory.DivPassage.LevelAmb.Sizes, Formalism.L2.GlobalTheoryTheory.DivPassage.LevelAmb.Ranks, Formalism.L2.GlobalTheoryTheory.DivPassage.LevelAmb.Deg0, Formalism.L2.GlobalTheoryTheory.DivPassage.LevelAmb.Deg1, Formalism.L2.GlobalTheoryTheory.DivPassage.LevelAmb.MaxT, Formalism.IndefR.TransferLatticeStatement.epP, Formalism.IndefR.TransferLatticeStatement.eS, Formalism.IndefR.TransferLatticeStatement.eGood, Formalism.IndefR.TransferLatticeStatement.nS, Formalism.IndefR.TransferLatticeStatement.IsGood, Formalism.IndefR.TransferLatticeStatement.M1, Formalism.IndefR.TransferLatticeStatement.IsUnitaryRep, Formalism.IndefR.TransferLatticeStatement.IsGLat, Formalism.IndefR.TransferLatticeStatement.cut, Formalism.IndefR.IndefiniteEpsilonOperator.nOf, Formalism.IndefR.CxPass.In3, Formalism.IndefR.CxPass.In.PRho, Formalism.IndefR.CxPass.In.PRange, Formalism.IndefR.CxPass.In.PMet, Formalism.IndefR.CxPass.In.PUni, Formalism.IndefR.CxPass.In.PGLat, Formalism.IndefR.CxPass.In.PSand, Formalism.BranchingDeterminantCap.scaleFrame, Formalism.BranchingDeterminantCap.degD, Formalism.IndefR.LatticeTransfer.LiftChar}
+}
+
+\smallskip
+In the formalization the metric condition of (vi) is written with the frame $\sqrt{h_l}\,X^{\mathrm{amb}}$, whose hermitian forms are $h_l^{-1}h^{X^{\mathrm{amb}}}_v$ \textup{(}the ambient record allows arbitrary integers $h_l$ with $0<h_l\le\abs G$, specialised to $h_l=\abs{P_l}$ in the application\textup{)}; and $\sum_s\mathbf e_s=1$ is the hypothesis that the sum of the isotypic projectors of the listed characters is the identity.
+
+% ------------------------------------------------------------------ R08 lemmas
+\begin{lemma}[Facts from the representation theory of finite groups]\label{res:P13.S3.R08.L1}\Origin{F}
+In a level ambient (\cref{res:P13.S3.R07}~(i)--(iii)), let $P\le G$, $\alpha\colon P\to\cO^\times$ and $\mathbf p=\mathbf p_{P,\alpha}(\varrho)$ as in (ii). For $s,s'\in\mathcal S$:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $\mathbf p^2=\mathbf p$, $\mathbf e_s^2=\mathbf e_s$, $\mathbf e_s\mathbf e_{s'}=0$ for $s\ne s'$, and $\mathbf e_s$ commutes with every $\varrho(g)$ and with $\mathbf p$;
+\item for every $\varrho(G)$-stable $\cO$-submodule $A$: $\abs G\,\mathbf pA\subseteq A$ and $\abs G\,\mathbf e_sA\subseteq A$;
+\item for every $v$: $h_v(\mathbf e_sy,z)=h_v(y,\mathbf e_sz)$, and $\norm{\mathbf p\varrho(g)}_v\le1$ for every $g\in G$;
+\item $\chi_s(g)\in\cO$, $\sigma(\chi_s(g^{-1}))=\overline{\sigma(\chi_s(g))}$ and $\abs{\sigma(\chi_s(g))}\le\dim T_s$ for every embedding $\sigma$; $(\dim T_s)^2\le\abs G$ and $(\dim\mathbf p(\tau_s)T_s)^2\le\abs G$;
+\item if $\omega$ lies in the group algebra $\mathbb K[G]$ and $\tau_s(\omega)=0$, then $\mathbf e_s\varrho(\omega)=0$; and $\frac{\chi_s(1)}{\abs G}\sum_g\chi_s(g^{-1})\tau_s(g)$ is the identity of $T_s$.
+\end{enumerate}
+\end{lemma}
+{\raggedright
+\Lean{Formalism.IndefR.LatticeTransfer.IdemE, Formalism.IndefR.LatticeTransfer.idemE, Formalism.IndefR.LatticeTransfer.IdemP, Formalism.IndefR.LatticeTransfer.idemP, Formalism.IndefR.LatticeTransfer.Metric, Formalism.IndefR.LatticeTransfer.metric, Formalism.IndefR.LatticeTransfer.CharFacts, Formalism.IndefR.LatticeTransfer.charFacts, Formalism.IndefR.LatticeTransfer.DimSq, Formalism.IndefR.LatticeTransfer.dimSq, Formalism.IndefR.LatticeTransfer.KeyZero, Formalism.IndefR.LatticeTransfer.keyZero, Formalism.IndefR.LatticeTransfer.Schur, Formalism.IndefR.LatticeTransfer.schur}
+}
+\begin{proof}
+We use the standard theory of complex characters (Serre, \emph{Linear Representations of Finite Groups}, \S\S2, 6). Fix an embedding $\sigma\colon\mathbb K\to\C$, extended to $\sigma\colon\mathbb K[G]\to\C[G]$ (injective). As $\tau_s$ is absolutely irreducible, $\tau_s\otimes_\sigma\C$ is irreducible with character $\sigma\circ\chi_s$, and these characters are pairwise distinct. Let $\mathbf E_s=\frac{\chi_s(1)}{\abs G}\sum_g\chi_s(g^{-1})g\in\mathbb K[G]$, so $\mathbf e_s=\varrho(\mathbf E_s)$; then $\sigma(\mathbf E_s)$ is the central idempotent of $\C[G]$ attached to $\sigma\circ\chi_s$ (Serre, \S6.3, Prop.~12 and \S2.6, Thm.~8).
+
+(a) In $\C[G]$ the elements $\sigma(\mathbf E_s)$ are central, idempotent and pairwise orthogonal; by injectivity of $\sigma$ the same holds for $\mathbf E_s$ in $\mathbb K[G]$, hence for $\mathbf e_s=\varrho(\mathbf E_s)$, which therefore commutes with every $\varrho(g)$ and so with $\mathbf p$. Since $\alpha$ is a homomorphism to a commutative group, $\mathbf p^2=\abs P^{-2}\sum_{h,h'}\alpha((hh')^{-1})\varrho(hh')$, and each $g\in P$ is $hh'$ for exactly $\abs P$ pairs, so $\mathbf p^2=\mathbf p$.
+
+(d) Each $\tau_s(g)$ has finite order dividing $\abs G$, so over an algebraic closure it is diagonalisable with roots of unity $\zeta_1,\dots,\zeta_{\dim T_s}$ on the diagonal; $\chi_s(g)=\sum\zeta_i$ is an algebraic integer in $\mathbb K$, so in $\cO$, $\abs{\sigma\chi_s(g)}\le\dim T_s$, and $\chi_s(g^{-1})=\sum\zeta_i^{-1}$ has $\sigma$-image $\overline{\sigma\chi_s(g)}$. The sum of the squares of the degrees of the irreducible complex characters of $G$ is $\abs G$ (Serre, \S2.4, Cor.~2), so $(\dim T_s)^2\le\abs G$; and $\mathbf p(\tau_s)T_s\subseteq T_s$.
+
+(b) $\abs G\mathbf p=[G:P]\sum_h\alpha(h^{-1})\varrho(h)$ and $\abs G\mathbf e_s=\chi_s(1)\sum_g\chi_s(g^{-1})\varrho(g)$ have coefficients in $\cO$ by (d).
+
+(c) Unitarity gives $h_v(\varrho(g)y,z)=h_v(y,\varrho(g^{-1})z)$; also $h_v(\lambda y,z)$ equals $\overline{\sigma_v(\lambda)}\,h_v(y,z)$ for $\lambda\in\mathbb K$. Hence, by (d) and the substitution $g\mapsto g^{-1}$,
+\begin{align*}
+h_v(\mathbf e_sy,z)&=\frac{\chi_s(1)}{\abs G}\sum_g\overline{\sigma_v\chi_s(g^{-1})}\,h_v(y,\varrho(g^{-1})z)\\
+&=\frac{\chi_s(1)}{\abs G}\sum_g\sigma_v\chi_s(g)\,h_v(y,\varrho(g^{-1})z)=h_v(y,\mathbf e_sz).
+\end{align*} For the norm, $\abs{\sigma_v\alpha(h)}=1$ ($\alpha(h)^{\abs P}=1$) and $\abs{\varrho(hg)y}_v=\abs y_v$, so $\abs{\mathbf p\varrho(g)y}_v\le\abs P^{-1}\sum_h\abs{\varrho(hg)y}_v=\abs y_v$.
+
+(e) By Wedderburn's theorem for $\C[G]$ (Serre, \S6.2, Prop.~10) the map $\C[G]\to\prod_i\End(W_i)$, $W_i$ running over the irreducible complex representations, is an isomorphism, and $\sigma(\mathbf E_s)$ acts as $1$ on $W=\tau_s\otimes_\sigma\C$ and as $0$ on the others. If $\tau_s(\omega)=0$, then $\sigma(\mathbf E_s\omega)$ acts as $0$ on every $W_i$, so $\sigma(\mathbf E_s\omega)=0$, $\mathbf E_s\omega=0$ and $\mathbf e_s\varrho(\omega)=\varrho(\mathbf E_s\omega)=0$. Also $\sigma(\mathbf E_s)$ acts as $1$ on $W$, so $\tau_s(\mathbf E_s)=1$.
+\end{proof}
+
+\begin{lemma}[Transfer elements]\label{res:P13.S3.R08.L2}\Origin{F}
+In a level ambient with multiplicity one at level $0$, fix $s\in\mathcal S$, write $\tau=\tau_s$, $T=T_s$, $\mathsf n=\mathsf n_s$, and let $W_l=\mathbf p_l\mathbf e_s\mathbb K^{D_{\mathrm{amb}}}$. There are $\gamma_1,\dots,\gamma_{\mathsf n},\delta_1,\dots,\delta_{\mathsf n}\in G$ and $c\in\GL_{\mathsf n}(\mathbb K)$ such that, with indices $i,i'\in\{1,\dots,\mathsf n\}$,
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $c_{ii'}=\operatorname{tr}\bigl(\mathbf p_0(\tau)\tau(\delta_i)\mathbf p_1(\tau)\tau(\gamma_{i'})\bigr)$, $\abs{\sigma(c_{ii'})}\le\dim T$ for every embedding $\sigma$, and $\abs G^2c_{ii'}\in\cO$;
+\item $\mathbf p_0\varrho(\delta_i)\mathbf p_1\varrho(\gamma_{i'})y=c_{ii'}y$ for $y\in W_0$, and $\sum_{i',i}(c^{-1})_{i'i}\,\mathbf p_1\varrho(\gamma_{i'})\mathbf p_0\varrho(\delta_i)z=z$ for $z\in W_1$;
+\item the maps $\mathsf X_{i'}=\mathbf p_1\varrho(\gamma_{i'})$ and $\mathsf Y_i=\mathbf p_0\varrho(\delta_i)$ satisfy $\mathsf X_{i'}W_0\subseteq W_1$, $\mathsf Y_iW_1\subseteq W_0$; $(y_{i'})_{i'}\mapsto\sum_{i'}\mathsf X_{i'}y_{i'}$ is injective on $W_0^{\mathsf n}$ and $z\mapsto(\mathsf Y_iz)_i$ is injective on $W_1$; and $\dim W_1=\mathsf n\dim W_0$.
+\end{enumerate}
+\end{lemma}
+{\raggedright
+\Lean{Formalism.IndefR.LatticeTransfer.Core, Formalism.IndefR.LatticeTransfer.CoreData, Formalism.IndefR.LatticeTransfer.core, Formalism.IndefR.LatticeTransfer.core\_of, Formalism.IndefR.LatticeTransfer.NormTraceLemmas.\allowbreak exists\_strictHenselian\_\allowbreak absolutely\_closed\_local\_ring, Formalism.IndefR.LatticeTransfer.NormTraceLemmas.trace\_formula, Formalism.IndefR.LatticeTransfer.NormTraceLemmas.norm\_trace\_le, Formalism.IndefR.LatticeTransfer.NormTraceLemmas.integral\_mem, Formalism.IndefR.LatticeTransfer.NormTraceLemmas.norm\_chi, Formalism.IndefR.LatticeTransfer.Lat.tr\_of\_core, Formalism.IndefR.LatticeTransfer.Lat.Tr.rank, Formalism.IndefR.LatticeTransfer.Lat.Tr.inj\_y, Formalism.IndefR.LatticeTransfer.Lat.pe\_facts}
+}
+\begin{proof}
+\emph{Linear algebra in $T$.} Write $\pi_l=\mathbf p_l(\tau)$; $\pi_0$ has rank $1$, so $\pi_0(z')=\lambda(z')z_0$ ($z'\in T$) for some $z_0\ne0$ and a linear form $\lambda\ne0$. Since $\tau$ is irreducible, the vectors $\tau(g)z_0$ span $T$, so the $\pi_1\tau(g)z_0$ span $\pi_1T$, of dimension $\mathsf n$: choose $\gamma_{i'}$ with $\mathsf b_{i'}=\pi_1\tau(\gamma_{i'})z_0$ a basis of $\pi_1T$. The common kernel of the forms $\lambda\circ\tau(g)$ is $\tau(G)$-stable and different from $T$, hence $0$; so these forms span $T^*$ and their restrictions span $(\pi_1T)^*$: choose $\delta_i$ with $\lambda_i=\lambda\circ\tau(\delta_i)|_{\pi_1T}$ a basis of $(\pi_1T)^*$. Put $c_{ii'}=\lambda_i(\mathsf b_{i'})$; $c$ is invertible. For $z'\in T$, $\pi_0\tau(\delta_i)\pi_1\tau(\gamma_{i'})\pi_0z'=\lambda(z')\lambda(\tau(\delta_i)\mathsf b_{i'})z_0=c_{ii'}\pi_0z'$, and $\operatorname{tr}(\pi_0B)=\lambda(Bz_0)$ for every endomorphism $B$ of $T$, which gives the trace formula in (a). For $z'\in T$ write $\pi_1z'=\sum_{i'}\beta_{i'}\mathsf b_{i'}$; then $\lambda_i(\pi_1z')=\sum_{i'}c_{ii'}\beta_{i'}$ and $\pi_1\tau(\gamma_{i'})\pi_0\tau(\delta_i)\pi_1z'=\lambda_i(\pi_1z')\mathsf b_{i'}$, so $\sum_{i',i}(c^{-1})_{i'i}\pi_1\tau(\gamma_{i'})\pi_0\tau(\delta_i)\pi_1z'=\sum_{i'}\beta_{i'}\mathsf b_{i'}=\pi_1z'$.
+
+\emph{Bounds.} Expanding the projectors,
+\[
+c_{ii'}=\frac1{\abs{P_0}\abs{P_1}}\sum_{h_0\in P_0,\,h_1\in P_1}\alpha_0(h_0^{-1})\alpha_1(h_1^{-1})\,\chi_s(h_0\delta_ih_1\gamma_{i'}).
+\]
+The $\sigma$-images of the $\alpha_l$ have modulus $1$, so $\abs{\sigma(c_{ii'})}\le\dim T$ by \cref{res:P13.S3.R08.L1}~(d); and $\abs G^2/(\abs{P_0}\abs{P_1})=[G:P_0][G:P_1]\in\Z$, so $\abs G^2c_{ii'}\in\cO$.
+
+\emph{Transfer to $\varrho$.} Let $\mathbf P_l=\abs{P_l}^{-1}\sum_{h\in P_l}\alpha_l(h^{-1})h\in\mathbb K[G]$, so $\tau(\mathbf P_l)=\pi_l$, $\varrho(\mathbf P_l)=\mathbf p_l$. The elements
+\[
+\omega_{ii'}=\mathbf P_0\delta_i\mathbf P_1\gamma_{i'}\mathbf P_0-c_{ii'}\mathbf P_0,\qquad\omega'=\textstyle\sum_{i',i}(c^{-1})_{i'i}\mathbf P_1\gamma_{i'}\mathbf P_0\delta_i\mathbf P_1-\mathbf P_1
+\]
+of $\mathbb K[G]$ satisfy $\tau(\omega_{ii'})=0$ and $\tau(\omega')=0$, so $\mathbf e_s\varrho(\omega_{ii'})=0$ and $\mathbf e_s\varrho(\omega')=0$ by \cref{res:P13.S3.R08.L1}~(e). The idempotents $\mathbf e_s$ and $\mathbf p_l$ commute (\cref{res:P13.S3.R08.L1}~(a)); hence an element $y\in W_0$ satisfies $y=\mathbf e_sy=\mathbf p_0y$, and $z\in W_1$ satisfies $z=\mathbf e_sz=\mathbf p_1z$. As $\mathbf e_s$ commutes with $\varrho(\omega_{ii'})$, $0=\mathbf e_s\varrho(\omega_{ii'})y=\varrho(\omega_{ii'})y=\mathbf p_0\varrho(\delta_i)\mathbf p_1\varrho(\gamma_{i'})y-c_{ii'}y$; similarly $\varrho(\omega')z=0$, which is (b).
+
+(c) For $y\in W_0$, $\mathbf p_1\mathbf e_s(\mathsf X_{i'}y)=\mathbf p_1\varrho(\gamma_{i'})\mathbf e_sy=\mathsf X_{i'}y$, so $\mathsf X_{i'}y\in W_1$; similarly $\mathsf Y_iW_1\subseteq W_0$. If $\sum_{i'}\mathsf X_{i'}y_{i'}=0$ with $y_{i'}\in W_0$, applying $\mathsf Y_i$ and (b) gives $\sum_{i'}c_{ii'}y_{i'}=0$ for all $i$, so all $y_{i'}=0$; if $\mathsf Y_iz=0$ for all $i$, then $z=0$ by (b). The two injections give $\dim W_1=\mathsf n\dim W_0$.
+\end{proof}
+
+\begin{lemma}[Degrees of lattices]\label{res:P13.S3.R08.L3}\Origin{F}
+Let $(V,X)$, $(V',X')$ be framed spaces over $\mathbb K$ and all modules finitely generated $\cO$-submodules.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item If $B\subseteq A\subseteq V$, $A\ne0$, and $NA\subseteq B$ for an integer $N\ge1$, then $\rk B=\rk A$, $\slope(B)\le\slope(A)\le\slope(B)+2\log N$ and $\mumax(B)\le\mumax(A)\le\mumax(B)+2\log N$.
+\item If $A_s\subseteq V$ \textup{(}$s$ in a finite set\textup{)} are pairwise orthogonal \textup{(}$h_v(y,z)=0$ for all $v$, $y\in A_s$, $z\in A_{s'}$, $s\ne s'$\textup{)}, then $\rk\sum_sA_s=\sum_s\rk A_s$, $\deg\sum_sA_s=\sum_s\deg A_s$, and if $\sum_sA_s\ne0$ and $\mumax(A_s)\le\theta$ for every $A_s\ne0$, then $\mumax(\sum_sA_s)\le\theta$.
+\item If the $A_s$ are as in (b), $A_s\subseteq A_0$ and $NA_0\subseteq\sum_sA_s$ for an integer $N\ge1$, then $\rk A_0=\sum_s\rk A_s$ and $\sum_s\deg A_s\le\deg A_0\le\sum_s\deg A_s+2\log N\rk A_0$.
+\item If $\varphi\colon V\to V'$ is $\mathbb K$-linear, $0\ne A\subseteq V$, $\varphi$ is injective on $A$, $\varphi(A)\subseteq B\subseteq V'$ and $\rk B=\rk A$, then $\slope(A)\le\slope(B)+\hgt(\varphi)$.
+\end{enumerate}
+\end{lemma}
+{\raggedright
+\Lean{Formalism.BranchingDeterminantCap.ScaleSandwich, Formalism.BranchingDeterminantCap.scaleSandwich, Formalism.BranchingDeterminantCap.OrthSum, Formalism.BranchingDeterminantCap.orthSum, Formalism.BranchingDeterminantCap.OrthSandwich, Formalism.BranchingDeterminantCap.orthSandwich, Formalism.BranchingDeterminantCap.MapMu, Formalism.BranchingDeterminantCap.mapMu, Formalism.BranchingDeterminantCap.map\_slope\_mu, Formalism.BranchingDeterminantCap.PowMu, Formalism.BranchingDeterminantCap.powMu}
+}
+\begin{proof}
+(a) $NA\subseteq B\subseteq A$ have equal ranks. $\slope(B)\le\slope(A)$ and $\slope(NA)\le\slope(B)$ by \cref{res:P3.S1.R05}; $\slope(NA)=\slope(A)-2\log N$ by \cref{res:P3.S1.R04}~(a) ($\mathfrak b=N\cO$, $\log\mathrm N\mathfrak b=[\mathbb K:\Q]\log N$). $\mumax(B)\le\mumax(A)$ by \cref{res:P3.S1.R06}~(a), and $\mumax(A)=\mumax(N^{-1}(NA))\le\mumax(NA)+2\log N\le\mumax(B)+2\log N$ by \cref{res:P3.S1.R04}~(c) and \cref{res:P3.S1.R06}~(a).
+
+(b) For the realisation $\rho$ of \cref{res:P3.S1.R01}, $\langle\rho(y),\rho(z)\rangle=\re\sum_vh_v(y,z)=0$ for $y\in A_s$, $z\in A_{s'}$, $s\ne s'$. By \cref{res:P3.S1.R10g}~(b) and induction on the number of summands, $\sum_sA_s$ is a direct sum, $\deg_\rho$ is additive and $\mumax^\rho(\sum_sA_s)$ is the maximum of the $\mumax^\rho(A_s)$ over the non-zero $A_s$. Ranks are additive, as the $\mathbb K$-spans $\mathbb KA_s$ are pairwise orthogonal for every $h_v$ and hence independent (a vector $y$ of $\mathbb KA_s\cap\sum_{s'\ne s}\mathbb KA_{s'}$ has $h_v(y,y)=0$); $\deg=\rk\cdot\slope=\frac2{[\mathbb K:\Q]}\deg_\rho+\rk\cdot(-\log2+\log\abs{d_{\mathbb K}}/[\mathbb K:\Q])$ is additive, and $\mumax$ is an increasing affine function of $\mumax^\rho$.
+
+(c) If $A_0=0$ everything vanishes. Otherwise, with $B=\sum_sA_s$, (a) gives $\rk A_0=\rk B=\sum_s\rk A_s$ (by (b)), $\deg B=\rk A_0\slope(B)\le\deg A_0\le\rk A_0(\slope(B)+2\log N)$, and $\deg B=\sum_s\deg A_s$.
+
+(d) $\varphi\ne0$ on $A$, so all $\norm\varphi_v>0$; $A\cap\ker\varphi=0$ and $\rk\varphi(A)=\rk A$. By \cref{res:P3.S1.R10j}~(a), $\operatorname{ht}(\varphi A)\le\prod_v\norm\varphi_v^{2\rk A}\operatorname{ht}(A)$, i.e.\ $\lcv(\varphi A)\le\lcv(A)+\rk A\cdot\hgt(\varphi)$, so $\slope(\varphi A)\ge\slope(A)-\hgt(\varphi)$ (\cref{res:P3.S1.R02}~(a)); and $\slope(\varphi A)\le\slope(B)$ by \cref{res:P3.S1.R05}.
+\end{proof}
+
+\begin{lemma}[Transfer of a part]\label{res:P13.S3.R08.L4}\Origin{F}
+Let $(V,X)$ be a framed space, $A,B\subseteq V$ finitely generated $\cO$-submodules with $A\ne0$, $\mathsf n\ge1$ and $c\ge1$ integers, and $\mathsf X_1,\dots,\mathsf X_{\mathsf n},\mathsf Y_1,\dots,\mathsf Y_{\mathsf n}$ $\mathbb K$-linear endomorphisms of $V$ with $c\mathsf X_{i'}(A)\subseteq B$, $c\mathsf Y_i(B)\subseteq A$, $\norm{\mathsf X_{i'}}_v\le1$, $\norm{\mathsf Y_i}_v\le1$ for all $v$, such that $(y_{i'})_{i'}\mapsto\sum_{i'}\mathsf X_{i'}y_{i'}$ is injective on $A^{\mathsf n}$, $z\mapsto(\mathsf Y_iz)_i$ is injective on $B$, and $\rk B=\mathsf n\rk A$. Then $\abs{\deg B-\mathsf n\deg A}\le(2\log c+\log\mathsf n)\,\mathsf n\rk A$.
+\end{lemma}
+{\raggedright
+\Lean{Formalism.BranchingDeterminantCap.TransferPart, Formalism.BranchingDeterminantCap.transferPart, Formalism.BranchingDeterminantCap.transferPart\_of, Formalism.BranchingDeterminantCap.PrismTransfer.opNormAt\_colMap}
+}
+\begin{proof}
+Give $V^{\mathsf n}$ the block-diagonal frame, so $\abs{(z_{i'})_{i'}}_v^2=\sum_{i'}\abs{z_{i'}}_v^2$; by \cref{res:P3.S1.R02}~(d), $\rk A^{\mathsf n}=\mathsf n\rk A$, $\slope(A^{\mathsf n})=\slope(A)$, $\mumax(A^{\mathsf n})=\mumax(A)$. The map $\Xi\colon V^{\mathsf n}\to V$, $(z_{i'})_{i'}\mapsto c\sum_{i'}\mathsf X_{i'}z_{i'}$, satisfies $\abs{\Xi(z)}_v\le c\sum_{i'}\abs{z_{i'}}_v\le c\sqrt{\mathsf n}\,\abs z_v$, so $\hgt(\Xi)\le\log(c^2\mathsf n)$; it is injective on $A^{\mathsf n}$ with $\Xi(A^{\mathsf n})\subseteq B$ and $\rk B=\rk A^{\mathsf n}$. The map $\Upsilon\colon V\to V^{\mathsf n}$, $z\mapsto(c\mathsf Y_iz)_i$, satisfies $\abs{\Upsilon(z)}_v^2=c^2\sum_i\abs{\mathsf Y_iz}_v^2\le c^2\mathsf n\abs z_v^2$, is injective on $B$, and $\Upsilon(B)\subseteq A^{\mathsf n}$. By \cref{res:P13.S3.R08.L3}~(d), $\slope(A)\le\slope(B)+2\log c+\log\mathsf n$ and $\slope(B)\le\slope(A)+2\log c+\log\mathsf n$. Multiply $\abs{\slope(B)-\slope(A)}$ by $\rk B=\mathsf n\rk A$.
+\end{proof}
+
+% ------------------------------------------------------------------ R08
+\begin{proposition}[Isotypic transfer in a $G$-lattice]\label{res:P13.S3.R08}\Origin{F}
+In a level ambient (\cref{res:P13.S3.R07}~(i)--(v)) with multiplicity one at level $0$:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $\rk L_0=\sum_s\rk R_s$ and $\rk L_1=\sum_s\mathsf n_s\rk R_s$;
+\item $\deg L_0\le\sum_s\deg R_s+2\log\abs G\,\rk L_0$;
+\item $\sum_s\mathsf n_s\deg R_s-\frac{17}2\log\abs G\,\rk L_1\le\deg L_1$ \textup{(}indeed $\abs{\deg L_1-\sum_s\mathsf n_s\deg R_s}\le\frac{17}2\log\abs G\,\rk L_1$\textup{)};
+\item if $L_1\ne0$, then $\mumax(L_1)\le\mumax(L_0)+\frac{17}2\log\abs G$.
+\end{enumerate}
+\end{proposition}
+{\raggedright
+\Lean{Formalism.IndefR.LatticeTransfer.levelAmb\_transfer, Formalism.IndefR.LatticeTransfer.all\_parts\_transfer\_holds, Formalism.IndefR.LatticeTransfer.AllPartsTransfer, Formalism.IndefR.LatticeTransfer.all\_parts\_transfer\_of\_facts, Formalism.IndefR.TransferLatticeStatement.TransferLatticeConditions, Formalism.IndefR.LatticeTransfer.Lat.sandwich, Formalism.IndefR.LatticeTransfer.Lat.smul\_mem\_cut, Formalism.IndefR.LatticeTransfer.Lat.cube\_mem, Formalism.IndefR.LatticeTransfer.Lat.log\_le\_half, Formalism.BranchingDeterminantCap.TransferMuMax, Formalism.BranchingDeterminantCap.transferMuMax\_of, Formalism.BranchingDeterminantCap.TransferDeg, Formalism.BranchingDeterminantCap.degreeTransferBound, Formalism.IndefR.LatticeTransfer.liftChar}
+}
+\begin{proof}
+Write $V=\mathbb K^{D_{\mathrm{amb}}}$, $N=\abs G$, $\Lambda^{\mathrm{la}}=\log N$, and $A^{(l)}_s=R^{\mathrm{amb}}\cap W^{(l)}_s$ with $W^{(l)}_s=\mathbf p_l\mathbf e_sV$, so $R_s=A^{(0)}_s$.
+
+\emph{Step 1 (sandwich).} For $l\in\{0,1\}$: (S1) $A^{(l)}_s\subseteq L_l$; (S2) $NL_l\subseteq\sum_sA^{(l)}_s$; (S3) $\mathbf e_sy=y$ for $y\in A^{(l)}_s$; (S4) $A^{(l)}_s$ and $A^{(l)}_{s'}$ are orthogonal for $s\ne s'$. Indeed (S1) holds as $\mathbf p_l\mathbf e_sV\subseteq\mathbf p_lV$. For (S3), $\mathbf p_l\mathbf e_s$ is idempotent and $y=\mathbf p_l\mathbf e_sy$, so $\mathbf e_sy=\mathbf p_l\mathbf e_s^2y=y$ (\cref{res:P13.S3.R08.L1}~(a)). For (S2), let $y=\mathbf p_lz\in L_l$; then $y=\sum_s\mathbf e_sy$ (as $\sum_s\mathbf e_s=1$) and $\mathbf e_sy=\mathbf p_l\mathbf e_sz\in W^{(l)}_s$, and $N\mathbf e_sy\in R^{\mathrm{amb}}$ by \cref{res:P13.S3.R08.L1}~(b), so $Ny=\sum_sN\mathbf e_sy\in\sum_sA^{(l)}_s$. For (S4), by (S3) and \cref{res:P13.S3.R08.L1}~(a),(c), $h_v(y,y')=h_v(\mathbf e_sy,\mathbf e_{s'}y')=h_v(y,\mathbf e_s\mathbf e_{s'}y')=0$ for $y\in A^{(l)}_s$, $y'\in A^{(l)}_{s'}$.
+
+\emph{Step 2 (ranks).} Since $R^{\mathrm{amb}}$ spans $V$, $\rk(R^{\mathrm{amb}}\cap W)=\dim W$ for every subspace $W$ (an integer multiple of each vector of $W$ lies in $R^{\mathrm{amb}}$). By \cref{res:P13.S3.R08.L2}~(c), $\rk A^{(1)}_s=\mathsf n_s\rk R_s$. By Step 1 and \cref{res:P13.S3.R08.L3}~(c) with $A_0=L_l$,
+\begin{equation}\label{eq:P13S3-orth}
+\rk L_l=\sum_s\rk A^{(l)}_s,\qquad\sum_s\deg A^{(l)}_s\le\deg L_l\le\sum_s\deg A^{(l)}_s+2\Lambda^{\mathrm{la}}\rk L_l .
+\end{equation}
+For $l=0$ this is (a), first part, and (b); for $l=1$ it gives the second part of (a).
+
+\emph{Step 3 (one part).} Fix $s$ and let $\mathsf X_{i'},\mathsf Y_i$ be as in \cref{res:P13.S3.R08.L2}. For $y\in R_s$, $\mathsf X_{i'}y\in W^{(1)}_s$ and $N\mathsf X_{i'}y=N\mathbf p_1(\varrho(\gamma_{i'})y)\in R^{\mathrm{amb}}$ (\cref{res:P13.S3.R08.L1}~(b), $\varrho(\gamma_{i'})y\in R^{\mathrm{amb}}$); so $N^3\mathsf X_{i'}(R_s)\subseteq A^{(1)}_s$, and likewise $N^3\mathsf Y_i(A^{(1)}_s)\subseteq R_s$. The norms are $\le1$ (\cref{res:P13.S3.R08.L1}~(c)), the injectivity conditions hold by \cref{res:P13.S3.R08.L2}~(c), and $\rk A^{(1)}_s=\mathsf n_s\rk R_s$. If $\mathsf n_s\ge1$ and $R_s\ne0$, \cref{res:P13.S3.R08.L4} with $c=N^3$ (the formalization uses this value; $c=N$ would do) and $\log\mathsf n_s\le\frac12\Lambda^{\mathrm{la}}$ (\cref{res:P13.S3.R08.L1}~(d)) give
+\begin{equation}\label{eq:P13S3-part}
+\abs{\deg A^{(1)}_s-\mathsf n_s\deg R_s}\le(6\Lambda^{\mathrm{la}}+\log\mathsf n_s)\mathsf n_s\rk R_s\le\tfrac{13}2\Lambda^{\mathrm{la}}\mathsf n_s\rk R_s ;
+\end{equation}
+if $\mathsf n_s=0$ or $R_s=0$, then $A^{(1)}_s$ has rank $0$, so it is $0$, and both sides vanish.
+
+\emph{Step 4 (degrees at level $1$).} Summing \eqref{eq:P13S3-part} over $s$ and using \eqref{eq:P13S3-orth} for $l=1$ and $\rk L_1=\sum_s\mathsf n_s\rk R_s$: $\deg L_1\ge\sum_s\deg A^{(1)}_s\ge\sum_s\mathsf n_s\deg R_s-\frac{13}2\Lambda^{\mathrm{la}}\rk L_1$ and $\deg L_1\le\sum_s\mathsf n_s\deg R_s+(\frac{13}2+2)\Lambda^{\mathrm{la}}\rk L_1$. This proves (c).
+
+\emph{Step 5 (maximal slopes).} Let $L_1\ne0$ and $B=\sum_sA^{(1)}_s$; $B\ne0$ since $NL_1\subseteq B$. By Step 1 and \cref{res:P13.S3.R08.L3}~(a), $\mumax(L_1)\le\mumax(B)+2\Lambda^{\mathrm{la}}$. Let $A^{(1)}_s\ne0$; then $\mathsf n_s\ge1$ (as $\rk A^{(1)}_s=\mathsf n_s\rk R_s$). The map $\Upsilon_s\colon V\to V^{\mathsf n_s}$, $z\mapsto(N^3\mathsf Y_iz)_i$, is injective on $A^{(1)}_s$ with $\Upsilon_s(A^{(1)}_s)\subseteq R_s^{\mathsf n_s}\subseteq L_0^{\mathsf n_s}$, and $\hgt(\Upsilon_s)\le6\Lambda^{\mathrm{la}}+\log\mathsf n_s$ (as in the proof of \cref{res:P13.S3.R08.L4}); in particular $L_0\ne0$. By \cref{res:P3.S1.R12}~(b) and \cref{res:P3.S1.R02}~(d),
+\[
+\mumax(A^{(1)}_s)\le\mumax(L_0^{\mathsf n_s})+6\Lambda^{\mathrm{la}}+\log\mathsf n_s\le\mumax(L_0)+\tfrac{13}2\Lambda^{\mathrm{la}}.
+\]
+By \cref{res:P13.S3.R08.L3}~(b) and Step 1 (S4), $\mumax(B)\le\mumax(L_0)+\frac{13}2\Lambda^{\mathrm{la}}$, and (d) follows.
+\end{proof}

@@ -1,0 +1,24 @@
+[
+ {
+  "results_audited": 46,
+  "exact": 44,
+  "deviations": 2,
+  "wrong": 0,
+  "statements_corrected": 2,
+  "not_checked": 0,
+  "needs_proof_repair": [],
+  "summary": "I checked 46 results against Lean: 44 exact, 2 deviations, none false. Two statements were corrected and both files rebuilt with 0 undefined control sequences; no proof needs repair. First, res:P6.S6.R10b.D1's list of unused Weil-datum axioms left out the two restriction axioms (resS/resT); they are now listed. Second, res:P6.S7.R13.L5 took L3's base-twist hypothesis through \"as in L3\", and its Lean root does not need it; the data are now restated without it. Several statements are correctly proved stronger forms (L1 without the node gap, L9 for any such Φ, R06/R07 without ccK = ⊤). Report: E:/Riemann Hypothesis/paper/tex/reviews/audit_CL6_c.md.",
+  "label": "audit:CL6_c"
+ },
+ {
+  "results_audited": 34,
+  "exact": 31,
+  "deviations": 3,
+  "wrong": 0,
+  "not_checked": 0,
+  "statements_corrected": 1,
+  "needs_proof_repair": [],
+  "summary": "I audited 34 results and found no WRONG statements. There are 3 deviations. One was corrected: in P14.S2.R31i.L7 (D_1 and D_0) hypothesis (vi) did not say whose L_0 must be Galois; Lean requires L_0 of D_1. The other two were left unchanged because the paper already declares them: P3.S4.R22c states (F1)-(F3) in place of Lean's ConcreteFormsLevelZero (a neighbouring statement), and P14.S2.R05g.L1 omits the crystalline clause. Three notes need no change: R05h.L2/L3 use 1≤j≤m against Lean's j∈ℕ; prose (PL2) omits a conjunct; a stray file sits outside scratch. P14_S2_l rebuilt with 0 undefined control sequences. Report: reviews/audit_CL3_6_14.md.",
+  "label": "audit:CL3_6_14"
+ }
+]

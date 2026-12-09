@@ -1,0 +1,306 @@
+% P9_S3_b.tex -- Part IX, section 3 (chunk 2 of 2): units P9.S3.R08 and P9.S3.R10, in file order.
+
+\begin{theorem}[Abstract slope inequality]\label{res:P9.S3.R08}\Origin{F}
+Let $F$ be a number field, let $A$ be an $F$-vector space equipped with a compatible $\cO_F$-module structure, and let $\mathcal{S}$ be a hermitian multiplication system on $A$ as in \cref{res:P9.S3.R07}, with dimensions $N, n, D, T$, frame $(w, (\mathrm{fr}_\sigma)_{\sigma\colon F\hookrightarrow\C})$ of bound $\Lambda_w\ge 1$, commuting linear action $\mathrm{mul}\colon F^N\to\End_F(A)$, subspaces $V_j\subseteq A$, $\cO_F$-submodules $M_j\subseteq V_j$, positive definite hermitian metric families $\norm{\cdot}_{j,\sigma}$, operator bound $\beta\ge 1$, and short-basis bounds $\Lambda_0,\Lambda_D,\Lambda_T\ge 1$. Assume that $\mathcal{S}$ satisfies the system hypotheses of \cref{res:P9.S3.R07}:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $D\ge 1$ and $T\ge D+1$;
+\item $(w,(\mathrm{fr}_\sigma)_\sigma,\Lambda_w)$ is a lattice frame as in \cref{res:P9.S3.R05} (in particular $N\ge 1$, the columns $w_{\cdot,0},\dots,w_{\cdot,n-1}\in F^N$ span $F^N$, $\det\mathrm{fr}_\sigma\ne 0$, and setting $\norm{u}_{\mathrm{fr}_\sigma}:=\norm{\mathrm{fr}_\sigma^{-1}u}_2$ for $u\in\C^N$, we have $\norm{\sigma(w_{\cdot,k})}_{\mathrm{fr}_\sigma}\le\Lambda_w$ for all $0\le k<n$ and $\sigma\colon F\hookrightarrow\C$);
+\item $M_j$ is a full $\cO_F$-lattice in $V_j$ for all $0\le j\le T$, and $\mathrm{mul}(w_{\cdot,k})(g)\in M_{j+1}$ for all $0\le j<T$, $0\le k<n$, and $g\in M_j$;
+\item writing $\mathbf{1}_0,\dots,\mathbf{1}_{N-1}$ for the standard basis of $F^N$ and $\norm{c;\, g}_{j,\sigma} := \Bigl\|\sum_{i=1}^{\mathsf{m}} c_i\otimes g_i\Bigr\|_{j,\sigma}$ for the induced norm on $V_j\otimes_{F,\sigma}\C$ (with empty sums equal to $0$), for every $\sigma\colon F\hookrightarrow\C$, $0\le j<T$, integer $\mathsf{m}\ge 0$, $u\in\C^N$, $c\in\C^{\mathsf{m}}$, $g=(g_1,\dots,g_{\mathsf{m}})\in V_j^{\mathsf{m}}$, and $g'_{k,i}\in V_{j+1}$ satisfying $g'_{k,i}=\mathrm{mul}(\mathbf{1}_k)(g_i)$ in $A$, we have
+\[
+  \norm{(u_k c_i)_{0\le k<N,\, 1\le i\le\mathsf{m}};\, (g'_{k,i})}_{j+1,\sigma}
+  \le \sqrt{\beta}\,\norm{u}_{\mathrm{fr}_\sigma}\,\norm{c;\, g}_{j,\sigma};
+\]
+\item for $j\in\{0,D,T\}$, $V_j$ admits an $F$-basis contained in $M_j$ whose elements all satisfy $\norm{\cdot}_{j,\sigma}\le \Lambda_j$ for every $\sigma\colon F\hookrightarrow\C$.
+\end{enumerate}
+Let $\delta\ge 1$ be an integer, let $f\in F[X_0,\dots,X_D]$ be a polynomial that is irreducible over $F$ and multihomogeneous of multidegree $(\delta,\dots,\delta)$ in $D+1$ blocks of $N$ variables, and let $Q\in F[X_0,\dots,X_{D-1}]$ be a non-zero polynomial in the first $D$ blocks of $N$ variables. Suppose that for every $s\in (F^N)^D$ with $Q(s)\ne 0$, the system $\mathcal{S}$ admits a flat structure of degree $\delta$ for $f$ at $s$ (\cref{res:P9.S3.R07}): there exist an extension field $E/F$, an $E$-vector space $A'$ with an $F$-semilinear map $\iota\colon A\to A'$ preserving $F$-linear independence on $V_T$, a commuting $E$-linear action $\mathrm{mul}_{A'}\colon E^N\to\End_E(A')$ compatible with $\iota$ ($\mathrm{mul}_{A'}(u)(\iota x)=\iota(\mathrm{mul}(u)(x))$ for $u\in F^N$, $x\in A$), non-zero vectors $y_1,\dots,y_\delta\in E^N$, an $E$-linear residue map $\mathrm{res}\colon A'\to E^\delta$ mapping $\operatorname{span}_E(\iota(V_0))$ onto $E^\delta$, a descending chain of $E$-subspaces $U_0\supseteq U_1\supseteq\dots\supseteq U_{T-D}$ in $A'$ with $E$-linear symbol maps $\mathrm{sym}_a\colon U_a\to E^{\operatorname{MonoDeg}(D,a)\times\{1,\dots,\delta\}}$ ($0\le a<T-D$) satisfying the kernel, monomial-product, and deepest-step axioms of \cref{res:P9.S3.R07}, and $c'\in E^\times$ such that
+\[
+  f(s,l) = c'\prod_{p=1}^\delta \sum_{r=0}^{N-1} l_r y_{p,r}
+\]
+as polynomials in $E[l_0,\dots,l_{N-1}]$.
+
+Then $d:=\dim_F V_T>0$. Moreover, setting
+\[
+  h := \frac{\mathrm{ht}(w,\mathrm{fr},f)}{(D+1)\delta},\qquad
+  c_{\mathrm{ht}} := \log(n\Lambda_w)+\frac{\log n+1}{2},\qquad
+  \rho := \frac{\binom{T-1}{D}\delta}{d},
+\]
+and letting $\widehat{\deg}(M_T)$ denote the normalised Arakelov degree of $(M_T,(\norm{\cdot}_{T,\sigma})_\sigma)$ (\cref{res:P9.S3.R06}), we have $0\le 1-\rho\le 1$ and
+\begin{multline}\label{eq:P9S3R08-claim}
+  \rho\Bigl(Th - D(D+1)c_{\mathrm{ht}} - \log\Lambda_0 - \frac{T}{2}\log\beta\Bigr)\\
+  - (1-\rho)\Bigl(Tc_{\mathrm{ht}} + \frac{T}{2}\log\beta + \log\Lambda_D + \log\Lambda_T\Bigr)
+  \le \frac{\widehat{\deg}(M_T)}{d}.
+\end{multline}
+\end{theorem}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}slopeLowerBound\_\allowbreak{}topLattice\_\allowbreak{}offHypersurface, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}SlopeBound, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}Sys.\allowbreak{}Hyp, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}ClaimS, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}SlopeTop.\allowbreak{}slopeBound, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}det\_\allowbreak{}isMultiHomogeneous, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}isMultiHomogeneous\_\allowbreak{}cofactor, GlobalTheory.\allowbreak{}T.\allowbreak{}coeff\_\allowbreak{}linearSubst\_\allowbreak{}column\_\allowbreak{}mem\_\allowbreak{}integralLattice, GlobalTheory.\allowbreak{}T.\allowbreak{}hermFamComplexTensorNorm\_\allowbreak{}column\_\allowbreak{}unitSpheres\_\allowbreak{}le, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}monomial\_\allowbreak{}counts, GlobalTheory.\allowbreak{}HSShortEnd.\allowbreak{}claimS\_\allowbreak{}of\_\allowbreak{}numbers}\par}
+
+\begin{proof}\sloppy
+\emph{Step 1: Basis, coordinate functionals, and maximal deep rank.}
+By hypothesis~(v) at level $T$, choose an $F$-basis $b_1,\dots,b_d$ of $V_T$ (so $d=\dim_F V_T$), and extend each coordinate functional $V_T\to F$ to an $F$-linear map $c_i\colon A\to F$ ($1\le i\le d$). Since $F$ is a number field (hence infinite) and $Q\ne 0$, there exists $s_1\in (F^N)^D$ with $Q(s_1)\ne 0$. For every $s\in (F^N)^D$ with $Q(s)\ne 0$, the flat structure at $s$ together with \cref{res:P9.S3.R07} implies that the deep rank
+\[
+  r_{\mathrm{deep}}(s) := \dim_F \sum_{\alpha\in\N^D,\,\abs{\alpha}=T-D}\mathrm{mul}(s)^\alpha(V_D)
+\]
+satisfies $r_{\mathrm{deep}}(s)=\dim_E U_{T-D}\le d$. Thus the finite non-empty set $\{r_{\mathrm{deep}}(s) : s\in(F^N)^D,\ Q(s)\ne 0\}\subseteq\{0,\dots,d\}$ attains a maximum $y_{\max}$ at some $s_0\in (F^N)^D$ with $Q(s_0)\ne 0$.
+
+\emph{Step 2: Extracting short columns and divisibility of the determinant.}
+Applying \cref{res:P9.S3.R07} to a flat structure $\Phi_0$ at $s_0$ yields $d$ short columns $\kappa_k=(j_k,t_k,\beta_k,x_k)$ ($1\le k\le d$) with $j_k\in\{0,D,T\}$, $t_k=T-j_k$, $\beta_k\colon\{1,\dots,t_k\}\to\{0,\dots,D\}$, and $x_k\in V_{j_k}$, together with elements $m_1,\dots,m_\delta\in V_0$ and an injection
+\[
+  \mathrm{ix}\colon \bigl\{(a,\alpha,p) : 0\le a<T-D,\ \alpha\in\N^D\text{ with }\abs{\alpha}=a,\ 1\le p\le\delta\bigr\} \hookrightarrow \{1,\dots,d\}
+\]
+satisfying the shape conditions of \cref{res:P9.S3.R07}:
+\begin{itemize}[leftmargin=*]
+\item for $k=\mathrm{ix}(a,\alpha,p)$, we have $j_k=0$ (hence $t_k=T$), $x_k=m_p$, and the multi-index counting occurrences of $\{0,\dots,D-1\}$ in $\beta_k$ equals $\alpha$;
+\item for $k\notin\mathrm{range}(\mathrm{ix})$, either $j_k=D$ (hence $t_k=T-D$) and $\beta_k$ never takes the value $D$, or $j_k=T$ (hence $t_k=0$);
+\item every column is short ($x_k\in M_{j_k}$ and $\norm{x_k}_{j_k,\sigma}\le\Lambda_{j_k}$ for all $\sigma$);
+\item $\#\{k : j_k=D\} = r_{\mathrm{deep}}(s_0) = y_{\max}$;
+\item setting
+\begin{multline*}
+  P_{i,k} := \sum_{e\colon\{1,\dots,t_k\}\to\{0,\dots,N-1\}}
+    c_i\bigl(\mathrm{mul}(\mathbf{1}_{e(1)})\cdots\mathrm{mul}(\mathbf{1}_{e(t_k)})(x_k)\bigr)\\
+    \times \prod_{q=1}^{t_k} X_{\beta_k(q),e(q)} \in F[X_0,\dots,X_D],
+\end{multline*}
+the determinant polynomial $\Delta := \det_{1\le i,k\le d}(P_{i,k})\in F[X_0,\dots,X_D]$ is non-zero.
+\end{itemize}
+Set $\operatorname{expo} := \sum_{a=0}^{T-D-1}\binom{a+D-1}{D-1}(T-a)$. Let $s\in(F^N)^D$ be any tuple with $Q(s)\ne 0$, with flat structure $(E,A',\Phi)$ and $c'\in E^\times$, $y_1,\dots,y_\delta\in E^N\setminus\{0\}$ satisfying $f(s,l)=c'\prod_{p=1}^\delta \sum_{r=0}^{N-1} l_r y_{p,r}$ in $E[l_0,\dots,l_{N-1}]$. By choice of $s_0$, we have $r_{\mathrm{deep}}(s)\le y_{\max}=\#\{k : j_k=D\}$. Hence \cref{res:P9.S3.R07}~(b) yields $\gamma\in E$ such that for all $l\in E^N$,
+\[
+  \Delta(s,l) = \gamma\Bigl(\prod_{p=1}^\delta \sum_{r=0}^{N-1} l_r y_{p,r}\Bigr)^{\operatorname{expo}}.
+\]
+Over $E$, for every $l\in F^N$ we therefore have $\Delta(s,l) = (\gamma/(c')^{\operatorname{expo}})f(s,l)^{\operatorname{expo}}$. Since $F$ has characteristic $0$, $f$ is irreducible over $F$ of multidegree $(\delta,\dots,\delta)$ with $\delta\ge 1$, and $Q\ne 0$, \cref{res:P9.S3.R06}~(b) shows that $f^{\operatorname{expo}}\mid\Delta$ in $F[X_0,\dots,X_D]$. Write $\Delta = f^{\operatorname{expo}} G'$ with $G'\ne 0$ (since $\Delta\ne 0$).
+
+\emph{Step 3: Multihomogeneity and multiform height estimates.}
+Expanding the determinant $\Delta$ shows that $\Delta$ is multihomogeneous of multidegree $\mathbf{a}=(a_0,\dots,a_D)\in\N^{D+1}$ with $\sum_{i=0}^D a_i = \sum_{k=1}^d t_k$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}HSShort.\allowbreak{}det\_\allowbreak{}isMultiHomogeneous}). Moreover, $f^{\operatorname{expo}}$ is multihomogeneous of multidegree $(\operatorname{expo}\cdot\delta,\dots,\operatorname{expo}\cdot\delta)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}HSShort.\allowbreak{}SlopeTop.\allowbreak{}mh\_\allowbreak{}pow}), so the non-zero cofactor $G'$ is multihomogeneous of multidegree $\mathbf{a}'=(a'_0,\dots,a'_D)$ with $a'_i = a_i - \operatorname{expo}\cdot\delta\ge 0$ for every $i$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}HSShort.\allowbreak{}isMultiHomogeneous\_\allowbreak{}cofactor}). By the additivity of the multiform height (\cref{res:P9.S3.R05}~(a); for powers, \LeanRef{GlobalTheory.\allowbreak{}HSShort.\allowbreak{}SlopeTop.\allowbreak{}ht\_\allowbreak{}pow}),
+\[
+  \mathrm{ht}(w,\mathrm{fr},\Delta) = \operatorname{expo}\cdot\mathrm{ht}(w,\mathrm{fr},f) + \mathrm{ht}(w,\mathrm{fr},G').
+\]
+Applying the multiform height lower bound (\cref{res:P9.S3.R05}~(b)) to $f$ and $G'$ gives
+\begin{equation}\label{eq:P9S3R08-htlow}
+  \mathrm{ht}(w,\mathrm{fr},f) \ge -c_{\mathrm{ht}}(D+1)\delta, \qquad
+  \mathrm{ht}(w,\mathrm{fr},G') \ge -c_{\mathrm{ht}}\sum_{i=0}^D a'_i.
+\end{equation}
+
+\emph{Step 4: Hadamard-type upper bound on $\mathrm{ht}(w,\mathrm{fr},\Delta)$.}
+Define positive column bounds $B_k := \sqrt{\beta}^{\,t_k}\Lambda_{j_k} > 0$ ($1\le k\le d$). We verify the two hypotheses of \cref{res:P9.S3.R06}~(a) for the matrix $P=(P_{i,k})$:
+\begin{itemize}[leftmargin=*]
+\item \emph{Integrality of substituted coefficients:} For each $k$ and each tuple $g\colon\{1,\dots,t_k\}\to\{0,\dots,n-1\}$, repeated application of axiom~(iii) (formalized as \LeanRef{GlobalTheory.\allowbreak{}HSShort.\allowbreak{}wordMem}) produces $Y_g\in M_T$ equal in $A$ to $\mathrm{mul}(w_{\cdot,g(1)})\cdots\mathrm{mul}(w_{\cdot,g(t_k)})(x_k)$. Substituting $X_{b,r}\mapsto \sum_{\ell=0}^{n-1} w_{r,\ell} Y_{b,\ell}$ into $P_{i,k}$ expresses each monomial coefficient $\sum_{i=1}^d \mathrm{coeff}_m\bigl(P_{i,k}(w\cdot)\bigr)b_i$ as a sum of those $Y_g$ whose monomial matches $m$, hence in $M_T$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}coeff\_\allowbreak{}linearSubst\_\allowbreak{}column\_\allowbreak{}mem\_\allowbreak{}integralLattice}).
+\item \emph{Unit-sphere norm bound:} Fix $\sigma\colon F\hookrightarrow\C$ and $u=(u_0,\dots,u_D)\in(\C^N)^{D+1}$ with $\norm{u_i}_{\mathrm{fr}_\sigma}=1$ for each $i$. Writing
+\begin{multline*}
+  P_{i,k}^\sigma(u) = \sum_{e\colon\{1,\dots,t_k\}\to\{0,\dots,N-1\}} \Bigl(\prod_{q=1}^{t_k} u_{\beta_k(q),e(q)}\Bigr)\\
+  \times \sigma\bigl(c_i(\mathrm{mul}(\mathbf{1}_{e(1)})\cdots\mathrm{mul}(\mathbf{1}_{e(t_k)})(x_k))\bigr)
+\end{multline*}
+and setting $g_e := \mathrm{mul}(\mathbf{1}_{e(1)})\cdots\mathrm{mul}(\mathbf{1}_{e(t_k)})(x_k)\in V_T$, the complex tensor norm of $(P_{i,k}^\sigma(u))_{i=1}^d$ against $(b_i)$ equals $\norm{\bigl(\prod_{q=1}^{t_k} u_{\beta_k(q),e(q)}\bigr)_e;\, (g_e)_e}_{T,\sigma}$. Induction on $t_k$ using axiom~(iv) bounds this norm by $\sqrt{\beta}^{\,t_k}\norm{x_k}_{j_k,\sigma}\le \sqrt{\beta}^{\,t_k}\Lambda_{j_k} = B_k$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}hermFamComplexTensorNorm\_\allowbreak{}column\_\allowbreak{}unitSpheres\_\allowbreak{}le}).
+\end{itemize}
+By \cref{res:P9.S3.R06}~(a), we obtain
+\begin{equation}\label{eq:P9S3R08-hadamard}
+  \mathrm{ht}(w,\mathrm{fr},\Delta) - \sum_{k=1}^d \log B_k \le \widehat{\deg}(M_T).
+\end{equation}
+
+\emph{Step 5: Column counts and arithmetic conclusion.}
+Since $D\ge 1$ and $T\ge D+1$, Pascal's identity gives the binomial identities
+\[
+  \sum_{a=0}^{T-D-1}\binom{a+D-1}{D-1} = \binom{T-1}{D}, \qquad
+  (D+1)\operatorname{expo} = \binom{T-1}{D}\bigl(T + D(D+1)\bigr)
+\]
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}HSShort.\allowbreak{}monomial\_\allowbreak{}counts}). Partition $\{1,\dots,d\}$ into the three pairwise disjoint sets $R_{\mathrm{pr}} := \mathrm{range}(\mathrm{ix})$, $Q_Y := \{k\notin R_{\mathrm{pr}} : j_k=D\}$, and $R_{\mathrm{top}} := \{k\notin R_{\mathrm{pr}} : j_k=T\}$. Their cardinalities are $\# R_{\mathrm{pr}} = \binom{T-1}{D}\delta$, $\# Q_Y = y_{\max}$, and $\# R_{\mathrm{top}} = d - \binom{T-1}{D}\delta - y_{\max}\ge 0$. In particular, $d \ge \binom{T-1}{D}\delta \ge 1 > 0$, so $0\le 1-\rho\le 1$. Splitting $\sum_{k=1}^d t_k$ and $\sum_{k=1}^d \log B_k$ over these three sets (formalized as \LeanRef{GlobalTheory.\allowbreak{}HSShort.\allowbreak{}SlopeTop.\allowbreak{}sum\_\allowbreak{}three}) gives
+\[
+  \sum_{k=1}^d t_k = \binom{T-1}{D}\delta T + y_{\max}(T-D)
+\]
+and
+\begin{align*}
+  \sum_{k=1}^d \log B_k
+  &= \binom{T-1}{D}\delta\Bigl(\frac{T}{2}\log\beta+\log\Lambda_0\Bigr)
+    + y_{\max}\Bigl(\frac{T-D}{2}\log\beta+\log\Lambda_D\Bigr) \\
+  &\qquad + \bigl(d-\tbinom{T-1}{D}\delta-y_{\max}\bigr)\log\Lambda_T.
+\end{align*}
+Comparing $\sum_{i=0}^D a_i = (D+1)\operatorname{expo}\,\delta + \sum_{i=0}^D a'_i$ with $\sum_{k=1}^d t_k$ yields
+\[
+  \sum_{i=0}^D a'_i = y_{\max}(T-D) - \binom{T-1}{D}\delta D(D+1) \le T\bigl(d - \tbinom{T-1}{D}\delta\bigr),
+\]
+since $y_{\max}\le d-\binom{T-1}{D}\delta$ and $D\ge 1$. Moreover, because the columns of $w$ span $F^N$ with $N\ge 1$, we have $n\ge 1$, so $c_{\mathrm{ht}}\ge 0$ (as $\Lambda_w\ge 1$). From \eqref{eq:P9S3R08-htlow}, $h\ge -c_{\mathrm{ht}}$ and $\mathrm{ht}(w,\mathrm{fr},G')\ge -c_{\mathrm{ht}}T(d-\binom{T-1}{D}\delta)$. Substituting $\operatorname{expo}\cdot\mathrm{ht}(w,\mathrm{fr},f) = \binom{T-1}{D}\delta(T+D(D+1))h$ and $\sum_{k=1}^d \log B_k$ into \eqref{eq:P9S3R08-hadamard}, using $\binom{T-1}{D}\delta D(D+1)h \ge -\binom{T-1}{D}\delta D(D+1)c_{\mathrm{ht}}$, and dropping the non-negative terms
+\[
+  \bigl(d-\tbinom{T-1}{D}\delta-y_{\max}\bigr)\Bigl(\frac{T}{2}\log\beta + \log\Lambda_D\Bigr) + y_{\max}\Bigl(\frac{D}{2}\log\beta + \log\Lambda_T\Bigr) \ge 0
+\]
+(since $d-\binom{T-1}{D}\delta-y_{\max}\ge 0$, $y_{\max}\ge 0$, and $\beta,\Lambda_D,\Lambda_T\ge 1$) produces
+\begin{multline*}
+  \binom{T-1}{D}\delta\Bigl(Th - D(D+1)c_{\mathrm{ht}} - \log\Lambda_0 - \frac{T}{2}\log\beta\Bigr)\\
+  - \bigl(d-\tbinom{T-1}{D}\delta\bigr)\Bigl(Tc_{\mathrm{ht}} + \frac{T}{2}\log\beta + \log\Lambda_D + \log\Lambda_T\Bigr)
+  \le \widehat{\deg}(M_T).
+\end{multline*}
+Dividing by $d>0$ gives \eqref{eq:P9S3R08-claim}.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Bertini theorem for simple \'etale linear sections]\label{res:P9.S3.R10.L1}\Origin{F}
+Let $F$ be a number field, let $p\colon Y\to\operatorname{Spec} F$ be a smooth projective geometrically connected morphism of relative dimension $D\ge 1$, let $L$ be a line bundle on $Y$ with base-point-free $F$-linearly independent global sections $b_0,\dots,b_{N-1}\in H^0(Y,L)$ whose induced morphism $Y\to\mathbb{P}^{N-1}_F$ is birational onto its image $V(I_{\mathrm{im}})\subseteq\mathbb{P}^{N-1}_F$, and let $B_{\mathrm{bd}}\subsetneq Y$ be a closed subset with non-empty open complement $U:=Y\setminus B_{\mathrm{bd}}$. Assume the nef Riemann--Roch asymptotic (\cref{res:A.9.6}) and Chow-form and proper-intersection-length inputs (\cref{res:A.9.5}). Let $\delta\in\N$ and let $f\in F[X_0,\dots,X_D]$ be a Chow form of $I_{\mathrm{im}}$ of multidegree $(\delta,\dots,\delta)$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $\delta = \deg_L(Y) := (L^D) > 0$ (so $\delta\ge 1$);
+\item there exists a non-zero polynomial $Q\in F[X_0,\dots,X_{D-1}]$ such that for every field extension $E/F$ (and in particular every finite extension $E/F$) and every $s\in (E^N)^D$ with $Q(s)\ne 0$, the zero subscheme $Z_s\subseteq Y_E$ of the sections $\sum_{r=0}^{N-1} s_{i,r}b_r$ ($0\le i<D$) is finite and \'etale over $\operatorname{Spec} E$, lies inside $U_E$, has exactly $\delta$ geometric points $Z_s(\overline{E})$, the coordinate vectors $b(z)\in\overline{E}^N\setminus\{0\}$ of distinct points $z\in Z_s(\overline{E})$ (with respect to fixed local trivialisations of $L$ at each $z$) are non-proportional, and there exists $c\in\overline{E}^\times$ such that
+\[
+  f(s,l) = c\prod_{z\in Z_s(\overline{E})}\sum_{r=0}^{N-1} l_r b_r(z)
+\]
+as polynomials in $\overline{E}[l_0,\dots,l_{N-1}]$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}BertiniTop.\allowbreak{}bertini, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}bertiniNumberField\_\allowbreak{}of\_\allowbreak{}hilbertSamuel, GlobalTheory.\allowbreak{}T.\allowbreak{}bertiniNumberField\_\allowbreak{}of\_\allowbreak{}hilbertSamuel\textsubscript{2}, GlobalTheory.\allowbreak{}T.\allowbreak{}bertini\_\allowbreak{}simple\_\allowbreak{}zeros\_\allowbreak{}generic\_\allowbreak{}sections, GlobalTheory.\allowbreak{}ImageDegree.\allowbreak{}degree\_\allowbreak{}image\_\allowbreak{}eq\_\allowbreak{}topSelf, GlobalTheory.\allowbreak{}ChowDegree.\allowbreak{}degree\_\allowbreak{}eq\_\allowbreak{}hilbertDegree\_\allowbreak{}of\_\allowbreak{}isChowForm, GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}form\_\allowbreak{}outside\_\allowbreak{}imageIdeal\_\allowbreak{}vanishing\_\allowbreak{}on\_\allowbreak{}boundary, GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}form\_\allowbreak{}finite\_\allowbreak{}fibres\_\allowbreak{}birational\_\allowbreak{}linearSystem, GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}eliminationForm\_\allowbreak{}generalLinearForms\_\allowbreak{}cone, GlobalTheory.\allowbreak{}PencilDisc.\allowbreak{}exists\_\allowbreak{}poly\_\allowbreak{}noSquare, GlobalTheory.\allowbreak{}T.\allowbreak{}linearSection\_\allowbreak{}finite\_\allowbreak{}inOpen\_\allowbreak{}off\_\allowbreak{}badForm, GlobalTheory.\allowbreak{}T.\allowbreak{}linearSection\_\allowbreak{}etale\_\allowbreak{}of\_\allowbreak{}squarefree\_\allowbreak{}chowForm}\par}
+
+\begin{proof}\sloppy
+\emph{Step 1: Identification of degrees.}
+By birationality, the homogeneous coordinate ring $R:=F[X_0,\dots,X_{N-1}]/I_{\mathrm{im}}$ is an integral domain of Krull dimension $D+1$, and for each $m\ge 0$ the evaluation map $g\mapsto g(b_0,\dots,b_{N-1})$ has kernel $I_{\mathrm{im}}\cap F[X]_m$, yielding $\dim_F R_m \le \dim_F H^0(Y, L^{\otimes m})$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}quotient\_\allowbreak{}piece\_\allowbreak{}finrank\_\allowbreak{}le\_\allowbreak{}h0}). For the reverse asymptotic bound, fix the generic point $\eta\in Y$; evaluating global sections at $\eta$ in a chosen trivialisation of $L$ gives an injection $H^0(Y, L^{\otimes m})\hookrightarrow F(Y)$. Pick $j_0$ with $b_{j_0}(\eta)\ne 0$. For every $s\in H^0(Y, L^{\otimes m})$, birationality implies that $s(\eta)/b_{j_0}(\eta)^m$ lies in the degree-$0$ homogeneous fraction field of $R$. Moreover, for any valuation ring $V\subseteq F(Y)$ containing $F$, properness of $Y/F$ extends $\operatorname{Spec} F(Y)\to Y$ to $\operatorname{Spec} V\to Y$; because $(b_0,\dots,b_{N-1})$ is base-point-free, some $b_i$ is non-vanishing at the image of the closed point of $V$, forcing $s(\eta)/b_i(\eta)^m\in V$. Intersecting over all valuation subrings of $F(Y)[T]$ dominating the graded cone subalgebra $\bigoplus_{k\ge 0}\operatorname{im}(R_k\to F(Y))T^k$ shows that $s(\eta)T^m$ is integral over that finite-type $F$-algebra. Since $\operatorname{char} F=0$, its integral closure is a finitely generated module and thus admits a non-zero conductor element of some degree $e\in\N$, whence multiplication by that conductor embeds $H^0(Y, L^{\otimes m})$ into the degree-$(m+e)$ piece of the cone algebra for all $m$. Therefore
+\[
+  \limsup_{m\to\infty} \frac{D!}{m^D}\dim_F H^0(Y, L^{\otimes m})
+  = \limsup_{m\to\infty} \frac{D!}{m^D}\dim_F R_m
+  = \deg(I_{\mathrm{im}}).
+\]
+Since $L$ is base-point-free, it is nef; by nef Riemann--Roch (\cref{res:A.9.6}), the left-hand side equals $(L^D)$, so $\deg(I_{\mathrm{im}}) = (L^D)$. Since $f$ is a Chow form of the prime homogeneous ideal $I_{\mathrm{im}}$ (\cref{res:A.9.5}), its degree $\delta$ equals $\deg(I_{\mathrm{im}})=(L^D)$. Because $b_{j_0}(\eta)\ne 0$, we have $X_{j_0}\notin I_{\mathrm{im}}$, which gives $\delta = \deg(I_{\mathrm{im}}) > 0$, proving~(i).
+
+\emph{Step 2: Avoiding the boundary and non-birational locus.}
+Because $Y$ is quasi-compact and $U\ne\emptyset$, covering $Y$ by open affines and expressing local defining equations of $B_{\mathrm{bd}}$ and local separating functions for birationality as quotients of homogeneous polynomials in $b_0,\dots,b_{N-1}$ (then taking products over finite subcovers) yields:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item a homogeneous form $g_1\notin I_{\mathrm{im}}$ vanishing at every point of $B_{\mathrm{bd}}$; and
+\item a homogeneous form $g_2\notin I_{\mathrm{im}}$ such that over every extension $K/F$ and every $y\in K^N$, only finitely many points $x\in Y(K)$ have $g_2(b(x))\ne 0$ and $b(x)$ proportional to $y$.
+\end{enumerate}
+Set $g:=g_1 g_2\notin I_{\mathrm{im}}$. Decomposing $I_{\mathrm{im}}+(g)$ into its relevant minimal primes $P$ (of Krull dimension $D$) and multiplying their Chow forms (\cref{res:A.9.5}) produces a non-zero polynomial $Q_1\in F[X_0,\dots,X_{D-1}]$ that vanishes at $s\in (\overline{F}^N)^D$ whenever there exists $y\in\overline{F}^N\setminus\{0\}$ on $V(I_{\mathrm{im}})\cap\{g=0\}$ with $\sum_{r=0}^{N-1} s_{i,r}y_r=0$ for all $0\le i<D$. By Nullstellensatz transfer via the Rabinowitsch trick (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}vanish\_\allowbreak{}transfer\_\allowbreak{}of\_\allowbreak{}vanish\_\allowbreak{}over\_\allowbreak{}algebraicClosure}), the same vanishing condition holds for $s\in(K^N)^D$ over any extension $K/F$.
+
+\emph{Step 3: Squarefree specialisation of the Chow form.}
+Substituting $X_D \mapsto a + Tb$ extends to an $F[s,b,T]$-algebra automorphism of $F[s,a,b,T]$. Since $f$ is irreducible over $F$, the generic pencil polynomial $P_{\mathrm{pen}}(T):=f(s, a + Tb)\in F[s,a,b][T]$ is irreducible in $F[s,a,b,T]$; its $T^\delta$-coefficient is $f(s,b)\ne 0$, so $P_{\mathrm{pen}}(T)$ is irreducible of degree $\delta\ge 1$ over $F(s,a,b)$. Because $\operatorname{char} F=0$, it is separable, so the resultant $\operatorname{Res}_T(P_{\mathrm{pen}}, P'_{\mathrm{pen}})$ is non-zero in $F[s,a,b]$. Specialising $(a,b)$ to a point in $F^{2N}$ where this resultant remains non-zero gives a non-zero polynomial $Q_2\in F[X_0,\dots,X_{D-1}]$ such that whenever $Q_2(s)\ne 0$, the specialised form $f(s,\cdot)$ is squarefree (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}not\_\allowbreak{}square\_\allowbreak{}linear\_\allowbreak{}factor\_\allowbreak{}of\_\allowbreak{}pencilLineDiscriminant\_\allowbreak{}ne\_\allowbreak{}zero}).
+
+\emph{Step 4: Conclusion off $Q:=Q_1 Q_2\ne 0$.}
+Let $E/F$ be an arbitrary field extension and $s\in(E^N)^D$ satisfy $Q(s)\ne 0$. Since $Q_2(s)\ne 0$, Step~3 guarantees $f(s,\cdot)\ne 0$ and $f(s,\cdot)$ squarefree. Because $Q_1(s)\ne 0$, every geometric point $z\in Z_s(\overline{E})$ satisfies $g(b(z))\ne 0$; in particular $z\notin B_{\mathrm{bd}}(\overline{E})$ (so $Z_s(\overline{E})\subseteq U(\overline{E})$), and by~(b) only finitely many points of $Y(\overline{E})$ lie above each point of $V(I_{\mathrm{im}})$, whence $Z_s(\overline{E})$ is finite (using that $f(s,\cdot)\ne 0$ vanishes on the dual hyperplanes to points of $Z_s(\overline{E})$, so only finitely many lines in $V(I_{\mathrm{im}})$ arise). Since $Y_E$ is of finite type over $E$ (hence a Jacobson space), finiteness of $Z_s(\overline{E})$ implies that the closed subset $Z_s$ is finite and $Z_s\subseteq U_E$. Writing $S_s:=\Gamma(Z_s,\mathcal{O}_{Z_s})$, proper intersection length on the smooth projective variety $Y_E$ (\cref{res:A.9.5}) gives $\dim_E S_s = (L^D) = \delta$, while $\# Z_s(\overline{E}) = \#\Hom_E(S_s,\overline{E})\le \dim_E S_s = \delta$. On the other hand, since $f(s,\cdot)$ is squarefree of degree $\delta$ and vanishes on a hyperplane $\xi\in\overline{E}^N$ if and only if $\sum_r \xi_r b_r(z)=0$ for some $z\in Z_s(\overline{E})$, picking one representative $z_q\in Z_s(\overline{E})$ per projective line $\overline{E}\cdot b(z)$ factors $f(s,\cdot)=c\prod_{q=1}^{\mathsf{m}} \sum_r X_r b_r(z_q)$ in $\overline{E}[X_0,\dots,X_{N-1}]$ with $\mathsf{m}=\delta$ distinct lines. Thus $\delta=\mathsf{m}\le \# Z_s(\overline{E})\le\delta$, forcing $\# Z_s(\overline{E})=\delta$, the $b(z)$ ($z\in Z_s(\overline{E})$) to be pairwise non-proportional, and $\dim_E S_s = \#\Hom_E(S_s,\overline{E})$, whence $Z_s$ is \'etale over $E$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}etale\_\allowbreak{}of\_\allowbreak{}finrank\_\allowbreak{}le\_\allowbreak{}card\_\allowbreak{}algHom}). Specialising $E/F$ to finite extensions is immediate (formalized as \LeanRef{GlobalTheory.\allowbreak{}HSShort.\allowbreak{}bertiniNF\_\allowbreak{}of\_\allowbreak{}bertini}).
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Splitting and coordinate factorisation on simple \'etale sections]\label{res:P9.S3.R10.L2}\Origin{F}
+In the setting of \cref{res:P9.S3.R10.L1}, equip $L$ with a conjugation-compatible frame $(w,(A_\sigma)_{\sigma\colon F\hookrightarrow\C})$ ($w\in M_{N\times n}(F)$ with columns spanning $F^N$, $\det A_\sigma\ne 0$, and $\norm{A_{\overline{\sigma}}^{-1}\overline{v}}_2 = \norm{A_\sigma^{-1}v}_2$ for all $\sigma$ and $v\in\C^N$), and let $L_2$ be an auxiliary base-point-free line bundle on $Y$, equipped with generating sections $b_2=(b_{2,0},\allowbreak\dots,\allowbreak b_{2,N_2-1})\in H^0(Y,L_2)^{N_2}$ that are linearly independent over $F$ and with a conjugation-compatible frame $(w_2,(A_{2,\sigma})_\sigma)$ ($w_2\in M_{N_2\times n_2}(F)$ with columns spanning $F^{N_2}$, $\det A_{2,\sigma}\ne 0$, and $\norm{A_{2,\overline{\sigma}}^{-1}\overline{v}}_2 = \norm{A_{2,\sigma}^{-1}v}_2$ for all $\sigma$ and $v\in\C^{N_2}$). Suppose $s\in (F^N)^D$ defines a good linear section ($Z_s\subseteq U$ is finite and \'etale over $\operatorname{Spec} F$). Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item there exists a finite extension $E/F$ that splits $Z_s$ (every $\overline{E}$-point of $Z_s$ is base-changed from an $E$-point of $Z_s$);
+\item if in addition the simple \'etale property of \cref{res:P9.S3.R10.L1}~\textup{(ii)} holds at $(E,s)$, then there exist an enumeration $Z_s(E)=\{x_1,\dots,x_\delta\}$ with coordinate vectors $y_q:=b(x_q)\in E^N\setminus\{0\}$ (with respect to fixed local trivialisations of $L$ at $x_q$), $E$-linear isomorphisms $\mathrm{ev}_j\colon H^0(Z_s, (L_2\otimes L^{\otimes j})|_{Z_s})\xrightarrow{\sim} E^\delta$ ($j\ge 0$) intertwining multiplication by $\sum_{r=0}^{N-1} u_r b_r$ with coordinatewise multiplication by $\sum_{r=0}^{N-1} u_r y_{q,r}$ ($1\le q\le\delta$), positive $\overline{\sigma}$-invariant scalars $c_2(\sigma,q)>0$ ($\sigma\colon E\hookrightarrow\C$) for which the pointwise Fubini--Study $L^2$-norm $\norm{\cdot;\,\cdot}_{Z_s,j,\sigma}$ on $H^0(Z_s,(L_2\otimes L^{\otimes j})|_{Z_s})\otimes_{E,\sigma}\C$ satisfies
+\[
+  \norm{\alpha;\, g}_{Z_s,j,\sigma}^2
+  = \sum_{q=1}^\delta \frac{\abs{\sum_{i=1}^{\mathsf{m}} \alpha_i\,\sigma(\mathrm{ev}_j(g_i)_q)}^2}{\bigl(c_2(\sigma,q)\,\norm{A_{\sigma|_{F}}^\top \sigma(y_q)}_2^j\bigr)^2}
+\]
+for all $\alpha\in\C^{\mathsf{m}}$ and $g=(g_1,\dots,g_{\mathsf{m}})$, and a scalar $c\in E^\times$ such that
+\[
+  f(s,l) = c\prod_{q=1}^\delta \sum_{r=0}^{N-1} l_r y_{q,r}
+\]
+as polynomials in $E[l_0,\dots,l_{N-1}]$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}HSCore.\allowbreak{}exists\_\allowbreak{}split, GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}coordinates\_\allowbreak{}specialisedForm\_\allowbreak{}prod\_\allowbreak{}linearForms, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}SplitCoord.\allowbreak{}exists\_\allowbreak{}coord\_\allowbreak{}spec\_\allowbreak{}eq}\par}
+
+\begin{proof}\sloppy
+Since $Z_s\to\operatorname{Spec} F$ is finite \'etale (in particular finite), taking a splitting field of the minimal polynomials of a finite $F$-generating set of $\Gamma(Z_s,\mathcal{O}_{Z_s})$ provides a finite extension $E/F$ over which every $\overline{E}$-point of $Z_s$ factors through an $E$-rational point $x_q\in Z_s(E)$. This proves~(i).
+
+In the situation of~(ii), because $Z_s$ is \'etale over $E$ and has $\delta$ geometric points, $Z_s(E)=\{x_1,\dots,x_\delta\}$ has cardinality $\delta$. Fixing local trivialisations of $L$ and $L_2$ at each $x_q$ yields the non-zero coordinate vectors $y_q=b(x_q)\in E^N\setminus\{0\}$ and evaluation isomorphisms $\mathrm{ev}_j\colon H^0(Z_s,(L_2\otimes L^{\otimes j})|_{Z_s})\xrightarrow{\sim} E^\delta$ that intertwine multiplication by $\sum_r u_r b_r$ with multiplication by $\sum_r u_r y_{q,r}$ on the $q$-th coordinate. Defining $c_2(\sigma,q):=\norm{A_{2,\sigma|_F}^\top \sigma(b_2(x_q))}_2 > 0$, conjugation compatibility of $A_2$ implies $c_2(\overline{\sigma},q)=c_2(\sigma,q)$, and expanding the pointwise Fubini--Study weight of $(L_2\otimes L^{\otimes j})|_{Z_s}$ at $x_q$ gives the stated $L^2$-norm formula. Finally, comparing the factorisation $f(s,l)=c'\prod_{z\in Z_s(\overline{E})} \sum_r l_r b_r(z)$ ($c'\in\overline{E}^\times$) over $\overline{E}$ with $\prod_{q=1}^\delta \sum_r l_r y_{q,r}\in E[l_0,\dots,l_{N-1}]$, each coordinate vector $b(z_q)$ is a non-zero $\overline{E}$-multiple of $y_q$, so evaluating a non-zero monomial coefficient descends the proportionality scalar from $\overline{E}^\times$ to $c\in E^\times$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}HSShort.\allowbreak{}SplitCoord.\allowbreak{}exists\_\allowbreak{}eq\_\allowbreak{}C\_\allowbreak{}mul\_\allowbreak{}prod}).
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Filtration and symbol maps at simple \'etale sections]\label{res:P9.S3.R10.L3}\Origin{F}
+Let $F$ be a totally complex number field and let $X$ be a geometric datum over $F$ satisfying the hypotheses of \cref{res:P9.S3.R10}, equipped in addition with an auxiliary generating datum $(b_2, w_2, (A_{2,\sigma})_\sigma)$ on $L_2$ as in \cref{res:P9.S3.R10.L2} and short-basis bound $\Lambda_0\ge 1$ at level $0$ (so $Y/F$ is smooth projective geometrically connected of dimension $D\ge 1$, $T\ge D+1$, $U=Y\setminus B_{\mathrm{bd}}$, $L_A$ and $L_2$ are nef and big on $Y$ with a section $e\in H^0(Y, L_A\otimes(L_2\otimes L^{\otimes D})^{-1})$ non-vanishing on $U$, $V_j\subseteq H^0(U, K_Y\otimes L_A\otimes L^{\otimes j})$ contains $H^0(Y, K_Y\otimes L_A\otimes L^{\otimes j})$ for $j\le T$ with $V_0=H^0(Y, K_Y\otimes L_A)$, and $M_j\subseteq V_j$ satisfy multiplicative stability). Assume Kawamata--Viehweg vanishing (\cref{res:A.9.3}) and the nef-product/bigness inputs (\cref{res:A.9.6}). Let $\delta\in\N$, let $f\in F[X_0,\dots,X_D]$, and let $Q\in F[X_0,\dots,X_{D-1}]$ be such that for every finite extension $E/F$ and every $s\in (E^N)^D$ with $Q(s)\ne 0$, the linear section $Z_s\subseteq U_E$ satisfies the simple \'etale property of \cref{res:P9.S3.R10.L1}~(ii). Then the lattice filtration system $\mathcal{S}(X,\Lambda_0)$ on $\prod_{j\ge 0} H^0(U, K_Y\otimes L_A\otimes L^{\otimes j})$ (placing $V_j$ in degree $j$) admits a flat structure of degree $\delta$ for $f$ at every $s\in (F^N)^D$ with $Q(s)\ne 0$.
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}HSShort.\allowbreak{}flatAt\_\allowbreak{}of\_\allowbreak{}simpleAt, GlobalTheory.\allowbreak{}HSKerRes.\allowbreak{}kerRes, GlobalTheory.\allowbreak{}HSCore.\allowbreak{}filMono\_\allowbreak{}of\_\allowbreak{}kerRes, GlobalTheory.\allowbreak{}HSResOnto.\allowbreak{}res\_\allowbreak{}onto, GlobalTheory.\allowbreak{}T.\allowbreak{}hilbertSamuelDegreeZeroResidues\_\allowbreak{}range\_\allowbreak{}eq\_\allowbreak{}top, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}totFil\_\allowbreak{}totSym\_\allowbreak{}ker, GlobalTheory.\allowbreak{}T.\allowbreak{}hilbertSamuelFiltrationSymbol\_\allowbreak{}monomial\_\allowbreak{}product, GlobalTheory.\allowbreak{}T.\allowbreak{}hilbertSamuelVanishingFiltration\_\allowbreak{}deepest\_\allowbreak{}step\_\allowbreak{}span, GlobalTheory.\allowbreak{}T.\allowbreak{}hilbertSamuelSectionBaseChange\_\allowbreak{}properties, GlobalTheory.\allowbreak{}T.\allowbreak{}hilbertSamuelSectionShift\_\allowbreak{}comm\_\allowbreak{}single\_\allowbreak{}monomial}\par}
+
+\begin{proof}\sloppy
+Fix $s\in(F^N)^D$ with $Q(s)\ne 0$. By hypothesis, $Z_s\subseteq U$ is finite \'etale over $F$. Applying \cref{res:P9.S3.R10.L2} yields a finite extension $E/F$ splitting $Z_s$, coordinate data $(y_1,\dots,y_\delta;\mathrm{ev}_j)$ on $Z_s$, and $c\in E^\times$ with $f(s,l)=c\prod_{q=1}^\delta \sum_{r=0}^{N-1} l_r y_{q,r}$ in $E[l_0,\dots,l_{N-1}]$. Base change from $F$ to $E$ preserves nefness and bigness of $L_A$ and $L_2$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}HSCore.\allowbreak{}nef\_\allowbreak{}big\_\allowbreak{}baseChange} and \LeanRef{GlobalTheory.\allowbreak{}HSShort.\allowbreak{}nef\_\allowbreak{}big\_\allowbreak{}second\_\allowbreak{}baseChange}), and $\cO_E$-bilinearity extends multiplicative stability from generators of $X.\mathrm{lattice}$ and $M_j$ to their base-changed $\cO_E$-spans (formalized as \LeanRef{GlobalTheory.\allowbreak{}HilbertSamuel.\allowbreak{}Data.\allowbreak{}MulStable.\allowbreak{}baseChange}).
+
+Set $A':=\prod_{j\ge 0} H^0(U_E, K_{Y_E}\otimes L_{A,E}\otimes L_E^{\otimes j})$ with the degree-shifting action $\mathrm{mul}_{A'}(u)$ multiplying degree-$j$ sections by $\sum_{r=0}^{N-1} u_r b_r$ into degree $j+1$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}hilbertSamuelSectionShift\_\allowbreak{}comm\_\allowbreak{}single\_\allowbreak{}monomial}), and let $\iota\colon \prod_{j\ge 0} H^0(U, K_Y\otimes L_A\otimes L^{\otimes j})\to A'$ be the base-change map, which preserves $F$-linear independence on $V_T$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}hilbertSamuelSectionBaseChange\_\allowbreak{}properties}). Writing $V_{j,E}:=\operatorname{span}_E(\iota(V_j))\subseteq A'$, define $\mathrm{res}\colon A'\to E^\delta$ by projecting to degree $0$, restricting to $Z_s$ (which lies in $U_E$, where $e$ is non-vanishing so division by $e$ identifies $K_{Y_E}\otimes L_{A,E}$ with $K_{Y_E}\otimes L_{2,E}\otimes L_E^{\otimes D}$, and the Poincaré/Koszul adjunction residue along the smooth complete-intersection subscheme $Z_s$ identifies $(K_{Y_E}\otimes L_E^{\otimes D})|_{Z_s}$ with $\cO_{Z_s}$), and applying $\mathrm{ev}_0\colon H^0(Z_s,L_{2,E}|_{Z_s})\xrightarrow{\sim} E^\delta$. We verify the remaining axioms for the resulting flat structure $\Phi=(y_1,\dots,y_\delta;\iota;\mathrm{mul}_{A'};\mathrm{res};(U_a);(\mathrm{sym}_a))$ (\cref{res:P9.S3.R07}):
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{Surjectivity of $\mathrm{res}$ at degree $0$:} Since $L_2$ is nef and big and $L$ is base-point-free (hence nef), $L_2\otimes L^{\otimes j}$ is nef and big over $\overline{E}$ for every $j\ge 0$ (\cref{res:A.9.6}). Kawamata--Viehweg vanishing (\cref{res:A.9.3}) over $\overline{E}$ and flat base change give $H^q(Y_E, K_{Y_E}\otimes L_{2,E}\otimes L_E^{\otimes j})=0$ for all $q>0$ and $j\ge 0$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}HSResOnto.\allowbreak{}vanishFrom\_\allowbreak{}adj\_\allowbreak{}of\_\allowbreak{}nef\_\allowbreak{}big}). Because $Z_s$ is finite, $E$ is infinite, and each successive quotient sheaf has only finitely many associated points, inductive prime avoidance chooses an invertible matrix $g\in\GL_D(E)$ whose rows yield linear combinations $t_i:=\sum_{j'=0}^{D-1} g_{i,j'} s_{j'}$ avoiding those associated points; by the Cohen--Macaulay property of smooth $Y_E$, $(t_0,\dots,t_{D-1})$ forms a regular sequence along $Z_s$. Inducting on the length of $(t_0,\dots,t_{D-1})$ via the short exact Koszul sequence at each cut and using the vanishing of $H^q$ ($q>0$) patches local lifts on an affine cover of $Y_E$ to a global section in $H^0(Y_E, K_{Y_E}\otimes L_{2,E}\otimes L_E^{\otimes D})$, whose image under multiplication by $e$ lies in $V_{0,E}=H^0(Y_E, K_{Y_E}\otimes L_{A,E})$ and maps onto $E^\delta$ under $\mathrm{res}$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}hilbertSamuelDegreeZeroResidues\_\allowbreak{}range\_\allowbreak{}eq\_\allowbreak{}top}).
+\item \emph{Vanishing filtration and symbol maps:} Inside degree $T$ of $A'$, consider $W_E := H^0(Y_E, K_{Y_E}\otimes L_{A,E}\otimes L_E^{\otimes T}) + \sum_{\abs{\alpha}=T-D}\mathrm{mul}_{A'}(s)^\alpha(V_{D,E})$; by global-section inclusion $H^0(Y_E, K_{Y_E}\otimes L_{A,E}\otimes L_E^{\otimes T})\subseteq V_{T,E}$ and base-changed multiplicative stability, $W_E\subseteq V_{T,E}$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}HSCore.\allowbreak{}mulPow\_\allowbreak{}mem\_\allowbreak{}and\_\allowbreak{}spaceV\_\allowbreak{}le}). Let $U_a\subseteq W_E\subseteq V_{T,E}$ ($0\le a\le T-D$) be the $E$-subspace of sections vanishing to order $\ge a$ along $Z_s$. Taking leading homogeneous jets along the \'etale subscheme $Z_s$ defines $E$-linear symbol maps $\mathrm{sym}_a\colon U_a\to E^{\mathcal{M}_a(D)\times \{1,\dots,\delta\}}$ (where $\mathcal{M}_a(D):=\{\alpha\in\N^D:\abs{\alpha}=a\}$) with $\ker(\mathrm{sym}_a)=U_{a+1}$ for $a<T-D$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}HSCore.\allowbreak{}filV\_\allowbreak{}symV\_\allowbreak{}ker} and \LeanRef{GlobalTheory.\allowbreak{}HSShort.\allowbreak{}totFil\_\allowbreak{}totSym\_\allowbreak{}ker}). By compatibility of multiplication with residues (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}productOfVectorMultiplications\_\allowbreak{}global\_\allowbreak{}residues}), for any $\alpha\in\mathcal{M}_a(D)$ ($a<T-D$), $l\in (E^N)^{T-a}$, and $m\in V_{0,E}$, the element $\mathrm{mul}_{A'}(s)^\alpha\,\mathrm{mul}_{A'}(l)(m)$ lies in $U_a$ and has $\mathrm{sym}_a$ equal to $\bigl(\prod_{q=1}^{T-a}\sum_{r=0}^{N-1} l_{q,r} y_{p,r}\bigr)\,\mathrm{res}(m)_p$ at $(\alpha,p)$ and $0$ at $(\alpha',p)$ for $\alpha'\ne\alpha$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}hilbertSamuelFiltrationSymbol\_\allowbreak{}monomial\_\allowbreak{}product}).
+\item \emph{Deepest step:} By Kawamata--Viehweg vanishing (\cref{res:A.9.3}) applied to $K_{Y_E}\otimes L_{A,E}\otimes L_E^{\otimes j}$ ($j\ge 0$, formalized as \LeanRef{GlobalTheory.\allowbreak{}HSCore.\allowbreak{}VanishNumberField.\allowbreak{}vanishFrom\_\allowbreak{}adj}) and the Koszul regular-sequence surjection on the quotient complexes for $(t_0,\dots,t_{D-1})$ above (changing basis back via $g^{-1}$), every global section in $H^0(Y_E, K_{Y_E}\otimes L_{A,E}\otimes L_E^{\otimes(\ell+1)})$ ($\ell\ge D-1$) vanishing on $Z_s$ is a sum $\sum_{i=0}^{D-1} \mathrm{mul}_{A'}(s_i)(m_i)$ with $m_i\in H^0(Y_E, K_{Y_E}\otimes L_{A,E}\otimes L_E^{\otimes\ell})$. Induction on $a$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}HSCore.\allowbreak{}filMono\_\allowbreak{}of\_\allowbreak{}kerRes}) shows that every global section vanishing to order $\ge T-D$ along $Z_s$ lies in $\sum_{\alpha\in\mathcal{M}_{T-D}(D)}\mathrm{mul}_{A'}(s)^\alpha(H^0(Y_E, K_{Y_E}\otimes L_{A,E}\otimes L_E^{\otimes D}))$, whence $U_{T-D} = \sum_{\alpha\in\mathcal{M}_{T-D}(D)}\mathrm{mul}_{A'}(s)^\alpha(V_{D,E})$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}hilbertSamuelVanishingFiltration\_\allowbreak{}deepest\_\allowbreak{}step\_\allowbreak{}span}).
+\end{enumerate}
+Hence $(E, A', \Phi)$ with scalar $c\in E^\times$ is a flat structure of degree $\delta$ for $f$ at $s$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[System axioms and arithmetic reduction for geometric data]\label{res:P9.S3.R10.L4}\Origin{F}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Let $X$ be a geometric datum over a totally complex number field $F$ satisfying the hypotheses of \cref{res:P9.S3.R10} together with auxiliary generating data on $L_2$ as in \cref{res:P9.S3.R10.L2} and short-basis bound $\Lambda_0\ge 1$ at level $0$. Then the associated lattice filtration system $\mathcal{S}(X,\Lambda_0)$ satisfies the system axioms \textup{(i)}--\textup{(v)} of \cref{res:P9.S3.R08}.
+\item Let $T,D\in\N$ with $D\ge 1$ and $T\ge D+1$, and let $n,\allowbreak \Lambda,\allowbreak \beta,\allowbreak \Lambda_0,\allowbreak \Lambda_D,\allowbreak \Lambda_T,\allowbreak \delta,\allowbreak h,\allowbreak h',\allowbreak d,\allowbreak \mathrm{deg}\in\R$ satisfy $n,\Lambda,\beta,\delta\ge 1$, $\Lambda_0,\Lambda_D,\Lambda_T>0$, $d>0$, and $h-\frac{1}{2}(\log n+1)\le h'$. Put
+\begin{gather*}
+  c_{\mathrm{ht}} := \log(n\Lambda)+\frac{\log n+1}{2},\qquad
+  \rho_0 := \frac{\binom{T-1}{D}\delta}{d},\\
+  z := 1-\rho_0,\qquad
+  g := \frac{(D+1)(\log n+1)}{2}+1,\\
+  \log\rho := \log\Lambda + 26\log\bigl(n D\delta(2+\abs{h}+\log\Lambda)\bigr).
+\end{gather*}
+If $0\le 1-\rho_0\le 1$ and
+\begin{multline*}
+  \rho_0\Bigl(Th' - D(D+1)c_{\mathrm{ht}} - \log\Lambda_0 - \frac{T}{2}\log\beta\Bigr)\\
+  - (1-\rho_0)\Bigl(Tc_{\mathrm{ht}} + \frac{T}{2}\log\beta + \log\Lambda_D + \log\Lambda_T\Bigr)
+  \le \frac{\mathrm{deg}}{d},
+\end{multline*}
+then $0\le z\le 1$ and
+\begin{multline*}
+  (1-z)\Bigl(Th - 3(D+1)\abs{h} - \log\Lambda_0 - 26 D^2(\log\rho+\log T)\\
+  - (T+D+1)\log\beta - (T+D^2)(g+2)\Bigr) \\
+  - z\Bigl(T\bigl(\log 2+\log\rho+\tfrac{1}{2}\log\beta\bigr) + \log\Lambda_D + \log\Lambda_T\Bigr)
+  \le \frac{\mathrm{deg}}{d}.
+\end{multline*}
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}hilbertSamuelLatticeSystem\_\allowbreak{}hyp, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}GeoHyp.\allowbreak{}sysOf\_\allowbreak{}hyp, GlobalTheory.\allowbreak{}T.\allowbreak{}hermitianSystemSlopeBound\_\allowbreak{}of\_\allowbreak{}determinantSlopeInequality, GlobalTheory.\allowbreak{}HSShortNum.\allowbreak{}claimS\_\allowbreak{}to\_\allowbreak{}hsClaimS}\par}
+
+\begin{proof}\sloppy
+For~(a), $\mathcal{S}(X,\Lambda_0)$ acts on $A=\prod_{j\ge 0} H^0(U,K_Y\otimes L_A\otimes L^{\otimes j})$ by multiplication on each graded component, placing $V_j$ in degree $j$. Because $(b_0,\dots,b_{N-1})$ is base-point-free on the non-empty variety $Y$, we have $N\ge 1$. Commutativity of the action follows from commutativity of multiplying local sections of $L$; fullness and short bases of $M_j$ transfer along the single-degree embedding (formalized as \LeanRef{GlobalTheory.\allowbreak{}HSShort.\allowbreak{}SysHyp.\allowbreak{}isFull} and \LeanRef{GlobalTheory.\allowbreak{}HSShort.\allowbreak{}SysHyp.\allowbreak{}short}); and axiom~(iii) is directly multiplicative stability. To establish axiom~(iv), fix $\sigma\colon F\hookrightarrow\C$ and $0\le j<T$. First, for arbitrary $a\in F^N$ and $f\in V_j$, since the columns of $w$ span $F^N$ and $M_j$ spans $V_j$ over $F$, there exist non-zero scalars $\alpha,\gamma\in\cO_F$ with $\alpha a\in \langle w_{\cdot,0},\dots,w_{\cdot,n-1}\rangle_{\cO_F}$ and $\gamma f\in M_j$; applying the operator norm hypothesis of \cref{res:P9.S3.R10}~(i) to $(\alpha a, \gamma f)$ and dividing by $\abs{\sigma(\alpha)}\abs{\sigma(\gamma)}>0$ using homogeneity yields
+\[
+  \norm{\mathrm{mul}(a)(f)}_{j+1,\sigma} \le \sqrt{\beta}\,\norm{A_\sigma^{-1}\sigma(a)}_2\,\norm{f}_{j,\sigma}
+\]
+for all $a\in F^N$ and $f\in V_j$. Next, given $\mathsf{m}\ge 0$, $a\in F^N$, $b\in F^{\mathsf{m}}$, and $g_1,\dots,g_{\mathsf{m}}\in V_j$, applying this bound to $f:=\sum_{i=1}^{\mathsf{m}} b_i g_i\in V_j$ expresses $\mathrm{mul}(a)(f)$ as $\sum_{k=0}^{N-1}\sum_{i=1}^{\mathsf{m}} a_k b_i\,\mathrm{mul}(\mathbf{1}_k)(g_i)$, giving the desired complex tensor norm inequality for all pairs $(u,c)=(\sigma(a),\sigma(b))\in \sigma(F)^N\times\sigma(F)^{\mathsf{m}}$. Finally, because $F$ is totally complex, no embedding $\sigma\colon F\hookrightarrow\C$ is real, so $\sigma(F)$ is dense in $\C$; since both $\norm{\cdot}_{\mathrm{fr}_\sigma}$ and the complex tensor norm on $V_{j+1}\otimes_{F,\sigma}\C$ and $V_j\otimes_{F,\sigma}\C$ depend continuously on the coefficients $(u,c)\in\C^N\times\C^{\mathsf{m}}$, the inequality extends by continuity to all $u\in\C^N$ and $c\in\C^{\mathsf{m}}$, proving axiom~(iv).
+
+For~(b), since $n\ge 1$, $D\ge 1$, $\delta\ge 1$, and $\Lambda\ge 1$, we have $\abs{h}+\log\Lambda\ge 0$, hence $2n\le n D\delta(2+\abs{h}+\log\Lambda)$, so $\log 2+\log n\le \log\bigl(n D\delta(2+\abs{h}+\log\Lambda)\bigr)$. As $\log 2 > \tfrac{1}{2}$ and $\log n\ge 0$, we get $26\log 2 + 26\log n > \tfrac{3}{2}\log n + \tfrac{1}{2}$, whence $0\le c_{\mathrm{ht}}\le\log\rho$. Furthermore, $T\ge D+1\ge 2$ gives $\log T > 0$, $D\ge 1$ gives $D(D+1)\le 2D^2\le 26 D^2$, $\log\beta\ge 0$ gives $\frac{T}{2}\log\beta\le(T+D+1)\log\beta$, and $\frac{1}{2}(\log n+1)\le g+2$ together with $T>0$ gives $Th'\ge Th - T(\log n+1)/2 \ge Th - (T+D^2)(g+2)$. Combining these bounds yields
+\begin{multline*}
+  Th - 3(D+1)\abs{h} - \log\Lambda_0 - 26 D^2(\log\rho+\log T)\\
+  - (T+D+1)\log\beta - (T+D^2)(g+2)
+  \le Th' - D(D+1)c_{\mathrm{ht}} - \log\Lambda_0 - \frac{T}{2}\log\beta
+\end{multline*}
+and
+\[
+  T\bigl(\log 2 + \log\rho + \tfrac{1}{2}\log\beta\bigr) + \log\Lambda_D + \log\Lambda_T
+  \ge Tc_{\mathrm{ht}} + \frac{T}{2}\log\beta + \log\Lambda_D + \log\Lambda_T.
+\]
+Since $0\le z\le 1$, we have $1-z\ge 0$ and $z\ge 0$; multiplying these two inequalities by $1-z$ and $z$ respectively and subtracting yields the target inequality from the assumed one.
+\end{proof}
+
+%=====================================================================
+\begin{theorem}[Geometric slope inequality for images of smooth projective varieties]\label{res:P9.S3.R10}\Origin{F}
+Let $F$ be a totally complex number field, and let $p\colon Y\to\operatorname{Spec} F$ be a smooth projective geometrically connected morphism of relative dimension $D\ge 1$. Let $L$ be a line bundle on $Y$ with base-point-free $F$-linearly independent global sections $b_0,\dots,b_{N-1}\in H^0(Y,L)$ whose induced morphism $Y\to\mathbb{P}^{N-1}_F$ is birational onto its image $V(I_{\mathrm{im}})\subseteq\mathbb{P}^{N-1}_F$ of degree $\delta:=\deg_L(Y)>0$, and let $(w, (A_\sigma)_{\sigma\colon F\hookrightarrow\C})$ be a conjugation-compatible frame ($w\in M_{N\times n}(F)$ with columns spanning $F^N$, $A_\sigma\in\GL_N(\C)$ satisfying $\norm{A_{\overline{\sigma}}^{-1}\overline{z}}_2 = \norm{A_\sigma^{-1} z}_2$ for all $\sigma\colon F\hookrightarrow\C$ and $z\in\C^N$, and $\norm{A_\sigma^{-1}\sigma(w_{\cdot,k})}_2\le\Lambda$ for all $0\le k<n$ and $\sigma$, with $\Lambda\ge 1$). Let $B_{\mathrm{bd}}\subsetneq Y$ be a closed subset with $U:=Y\setminus B_{\mathrm{bd}}$, let $L_2$ be an auxiliary nef and big base-point-free line bundle on $Y$, and let $L_A$ be a nef and big line bundle on $Y$ equipped with a global section $e\in H^0(Y, L_A\otimes(L_2\otimes L^{\otimes D})^{-1})$ non-vanishing on $U$.
+
+Let $T\ge D+1$, and for each $j\ge 0$ let $V_j\subseteq H^0(U, K_Y\otimes L_A\otimes L^{\otimes j})$ be an $F$-subspace containing $H^0(Y, K_Y\otimes L_A\otimes L^{\otimes j})$ for $j\le T$ (with $V_0=H^0(Y, K_Y\otimes L_A)$), equipped with a full $\cO_F$-lattice $M_j\subseteq V_j$ and a positive definite conjugation-invariant hermitian metric family $(\norm{\cdot}_{j,\sigma})_{\sigma\colon F\hookrightarrow\C}$. Assume that:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item multiplication by $\sum_{r=0}^{N-1} v_r b_r$ maps $M_j$ into $M_{j+1}$ for all $j<T$ and $v\in\langle w_{\cdot,0},\dots,w_{\cdot,n-1}\rangle_{\cO_F}$, and satisfies
+\[
+  \norm{v\cdot g}_{j+1,\sigma} \le \sqrt{\beta}\,\norm{A_\sigma^{-1}\sigma(v)}_2\,\norm{g}_{j,\sigma}
+\]
+for all $j<T$, $\sigma\colon F\hookrightarrow\C$, $v\in\langle w_{\cdot,0},\dots,w_{\cdot,n-1}\rangle_{\cO_F}$, and $g\in M_j$, for a constant $\beta\ge 1$;
+\item for $j\in\{0,D,T\}$, $V_j$ admits an $F$-basis contained in $M_j$ whose elements all have $\norm{\cdot}_{j,\sigma}\le\Lambda_j$ for every $\sigma$, where $\Lambda_0,\Lambda_D,\Lambda_T\ge 1$.
+\end{enumerate}
+Assume the standard algebraic and complex-geometric inputs: nefness, bigness, and nef Riemann--Roch (\cref{res:A.9.6}), Kawamata--Viehweg vanishing (\cref{res:A.9.3}), Serre finiteness and GAGA (\cref{res:A.9.2}), and Chow forms with proper intersection length (\cref{res:A.9.5}). Let $h\in\R$ be the Chow-form height of the image $V(I_{\mathrm{im}})\subseteq\mathbb{P}^{N-1}_F$ with respect to $(w,(A_\sigma)_\sigma)$, that is,
+\[
+  (D+1)\delta' h = \mathrm{ht}(w,A,f') + \frac{1}{2}(D+1)\delta' H_{N-1}
+\]
+for a Chow form $f'$ of $I_{\mathrm{im}}$ of multidegree $(\delta',\dots,\delta')$ ($\delta'\ge 1$), where $H_{N-1}:=\sum_{r=1}^{N-1} 1/r$. Then $d:=\mathrm{rk}_{\cO_F}(M_T)=\dim_F V_T$ is positive, and, setting
+\begin{gather*}
+  z := 1 - \frac{\binom{T-1}{D}\delta}{d}, \qquad
+  g := \frac{(D+1)(\log n+1)}{2}+1, \\
+  \log\rho := \log\Lambda + 26\log\bigl(n D\delta(2+\abs{h}+\log\Lambda)\bigr),
+\end{gather*}
+we have $0\le z\le 1$ and
+\begin{multline}\label{eq:P9S3R10-claim}
+  (1-z)\Bigl(Th - 3(D+1)\abs{h} - \log\Lambda_0 - 26 D^2(\log\rho+\log T)\\
+  - (T+D+1)\log\beta - (T+D^2)(g+2)\Bigr) \\
+  - z\Bigl(T\bigl(\log 2+\log\rho+\tfrac{1}{2}\log\beta\bigr) + \log\Lambda_D + \log\Lambda_T\Bigr)
+  \le \frac{\widehat{\deg}(M_T)}{d}.
+\end{multline}
+\end{theorem}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}HSShort.\allowbreak{}geoBound\_\allowbreak{}of\_\allowbreak{}quoted', GlobalTheory.\allowbreak{}HSShort.\allowbreak{}GeoBound, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}GeoHyp, Formalism.\allowbreak{}NormVectorIdentities.\allowbreak{}Items.\allowbreak{}HSClaimS, Formalism.\allowbreak{}NormVectorIdentities.\allowbreak{}Items.\allowbreak{}hsZ, Formalism.\allowbreak{}NormVectorIdentities.\allowbreak{}Items.\allowbreak{}hsLogRho, GlobalTheory.\allowbreak{}T.\allowbreak{}arithmeticHilbertSamuelBound, GlobalTheory.\allowbreak{}T.\allowbreak{}explicit\_\allowbreak{}arithmetic\_\allowbreak{}hilbertSamuel\_\allowbreak{}bound, GlobalTheory.\allowbreak{}HSShortTop.\allowbreak{}geoBound\_\allowbreak{}of\_\allowbreak{}abstract}\par}
+
+\begin{proof}\sloppy
+First construct auxiliary generating data on $L_2$ as required by \cref{res:P9.S3.R10.L2}: by Serre finiteness (\cref{res:A.9.2}), $H^0(Y,L_2)$ is finite-dimensional over $F$, and since $Y$ is geometrically connected smooth over $F$ (hence non-empty) and $L_2$ is base-point-free, $N_2:=\dim_F H^0(Y,L_2)\ge 1$. Picking an $F$-basis $b_2=(b_{2,0},\dots,b_{2,N_2-1})$ of $H^0(Y,L_2)$ gives $F$-linearly independent base-point-free generating sections, and taking $n_2:=N_2$ with the identity matrices $w_2:=I_{N_2}$ and $A_{2,\sigma}:=I_{N_2}$ satisfies the spanning, invertibility, and conjugation-compatibility conditions of \cref{res:P9.S3.R10.L2}.
+
+Let $f\in F[X_0,\dots,X_D]$ of degree $\delta'\ge 1$ be the Chow form of $I_{\mathrm{im}}$ computing $h$. By \cref{res:P9.S3.R10.L1}, we have $\delta'=\delta=\deg_L(Y)>0$ and there exists a non-zero polynomial $Q\in F[X_0,\dots,X_{D-1}]$ such that every $s\in(E^N)^D$ over any extension $E/F$ (in particular any finite extension) with $Q(s)\ne 0$ defines a simple \'etale linear section $Z_s\subseteq U_E$. Note that $f$ is irreducible over $F$ since it is geometrically irreducible by definition of a Chow form, and $n\ge 1$ since the $n$ columns of $w$ span $F^N$ with $N\ge 1$. By \cref{res:P9.S3.R10.L4}~(a), the associated lattice filtration system $\mathcal{S}(X,\Lambda_0)$ satisfies the system axioms of \cref{res:P9.S3.R08}; by \cref{res:P9.S3.R10.L3}, $\mathcal{S}(X,\Lambda_0)$ admits a flat structure of degree $\delta$ for $f$ at every $s\in(F^N)^D$ with $Q(s)\ne 0$.
+
+Applying \cref{res:P9.S3.R08} to $\mathcal{S}(X,\Lambda_0)$, $\delta$, $f$, and $Q$ shows that $V_T$ (which is isomorphic to the degree-$T$ component of $\mathcal{S}(X,\Lambda_0)$) has dimension $d>0$ and satisfies the abstract slope inequality of \cref{res:P9.S3.R08} with $h' := \mathrm{ht}(w,A,f)/((D+1)\delta)$ in place of $h$ and with $\widehat{\deg}(M_T)$ matching the Arakelov degree of the degree-$T$ lattice of $\mathcal{S}(X,\Lambda_0)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}IsoDeg.\allowbreak{}deg\_\allowbreak{}map\_\allowbreak{}eq}). Finally, by the height-tie comparison of \cref{res:P9.S3.R05}~(c) (using $N\le n$ and $H_{N-1}\le 1+\log n$),
+\[
+  h - \frac{\log n + 1}{2} \le \frac{\mathrm{ht}(w,A,f)}{(D+1)\delta} = h'.
+\]
+Since $n,\Lambda,\beta,\delta,\Lambda_0,\Lambda_D,\Lambda_T\ge 1$ and $d>0$, applying \cref{res:P9.S3.R10.L4}~(b) yields $0\le z\le 1$ and \eqref{eq:P9S3R10-claim}.
+\end{proof}

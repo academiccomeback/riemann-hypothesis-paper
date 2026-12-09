@@ -1,0 +1,53 @@
+# Closure report: P6_S9_b (closing editor, job P6_S9_b, third closing pass, 2026-12-06)
+
+This report lists what Pass 3 did. Untouched prior reports are kept in `reviews/closure_pass1/` and `reviews/closure_pass2/`.
+
+Ledger remarks before this pass: 4 (`res:P6.S9.R06.L3.Ledger`, `res:P6.S9.R06.L6.Ledger`, `res:P6.S9.R06.L7.Ledger`, `res:P6.S9.R06.Ledger`). After: 0. All four remaining Ledger remarks have been closed and deleted (grep across all `P*.tex` excluding generated `P16_S15.tex` confirmed that no other non-generated section file cites any of the four deleted Ledger labels).
+
+Build `P6_S9_b_close3`: `OK`, `pages=68` (49 pages before Pass 3; +19 added pages, within the ~34-page guide), `undefined control sequences: 0`, `multiply defined labels: 0`, `Missing character: 0`, `non-ASCII: 0`, CRLF preserved (891 lines), `overfull boxes > 10pt: 1 (max 12pt)` (solely the pre-existing 11.89pt box in D1 (b); 0 overfull boxes > 10pt in Pass 3 text). All 99 unique `\cref`/`\ref` targets exist in local labels or `label_index.tsv`; all 10 new labels `res:P6.S9.R06.L23` to `res:P6.S9.R06.L32` are free in `label_index.tsv`; every Lean identifier introduced in Pass 3 was verified to exist verbatim in the Lean declaration index.
+
+## ITEMS
+
+| Ledger label | item | kind | action |
+|---|---|---|---|
+| res:P6.S9.R06.L3.Ledger | Archimedean Rallis record (R0)–(R6), transport to (AR1)–(AR2), and global real Fock intertwiner for block-relation parameters ($\alpha=\gamma=\emptyset$, mirror-gapped) | (1) | Cited `res:P6.S3.R03.L3` (proved in `P6_S3.tex` in Pass 2), `res:P6.S3.R03` (T2)–(T3) and (c), `res:P6.S6.R10b.L10` Step 3, `res:A.6.2`, and `res:A.5.21` (a) in the rewritten proof of `res:P6.S9.R06.L3` |
+| res:P6.S9.R06.L3.Ledger | Smaller-member non-occurrence (`ArchimedeanRallisFourth`) in the mirror-gapped block relation | (4) | Written out directly in the proof of `res:P6.S9.R06.L3` using `res:P6.S3.R03.L2`, Step 1 of `res:P6.S3.R03.L3`, and `res:A.5.22` (d) ($\Lambda(\lambda)_j+\mathsf z\le -s<0$ on all $\abs\delta=\mathsf a''$ entries of the second block); deleted `res:P6.S9.R06.L3.Ledger` |
+| res:P6.S9.R06.L6.Ledger | Archimedean branching input for one pair of discrete series (`UpperTheory.Lit.realInputE_holds`, dom=960) | (4) | Added notation paragraph and chain of 6 numbered lemmas `res:P6.S9.R06.L23`–`L28` (interlacing arrowhead/Cauchy frames, asymptotic trial vectors and far branching via spectral Casimir cut and lowering descent, Zuckerman monotone descent to all interlaced gapped pairs, second moment and boost-disintegration projection lower bound, compact Hilbert-Schmidt convolution eigenvector and Riesz intertwiner, final archimedean branching package); updated proof of `res:P6.S9.R06.L16` (a) to invoke `res:P6.S9.R06.L28` |
+| res:P6.S9.R06.L6.Ledger | Reduction step (1) of `res:P6.S9.R06.L17` (`automorphicPoint_exists_isotropic_reduction_of_small_size`, dom=16) | (4) | Written in full in step (1) of the proof of `res:P6.S9.R06.L17` (canonical Harder-Narasimhan flag from `res:P8.S6.R11.L1`, pigeonhole ratio, strong approximation for $N_I$, 2-step Minkowski covering radius and 2-step BCH giving $(\frac{1}{4\sqrt2}+\frac{1}{16})\le\frac14$); deleted `res:P6.S9.R06.L6.Ledger` |
+| res:P6.S9.R06.L7.Ledger | Goodness (G1)–(G4) of the standard frames (`standardAuxiliaryFrames_good_row_grids`, `GoodStd.std_good`, dom=1300) | (4) | Added notation paragraph and chain of 4 numbered lemmas `res:P6.S9.R06.L29`–`L32` (abstract double mixed model localisation criterion, admissibility and splitting of standard BF/FB pieces via self-dual $\mathfrak s_{\mathcal G}=\mathfrak m\bar{\mathfrak m}^{-1}$, local Iwasawa/split-place one-coset decompositions and adelic assembly, product vacua and last seesaw lattices); updated proof of `res:P6.S9.R06.L22` to assemble (G1)–(G4); deleted `res:P6.S9.R06.L7.Ledger` |
+| res:P6.S9.R06.Ledger | Theorem-level pointer summary to L3, L6, L7 Ledgers | (1) | All three referenced Ledger remarks are closed; deleted `res:P6.S9.R06.Ledger` |
+
+Totals: 6 items (across 4 Ledger remarks); kind (1): 2; kind (2): 0; kind (3): 0; kind (4): 4; kind (5): 0.
+
+## CHANGED OR ADDED RESULTS
+
+No printed statement of any previously existing result was changed (statements of `res:P6.S9.R06.L3`, `res:P6.S9.R06.L16`, `res:P6.S9.R06.L17`, and `res:P6.S9.R06.L22` are untouched; only their proofs were updated to close the Ledger items). The 4 Ledger remarks `res:P6.S9.R06.L3.Ledger`, `res:P6.S9.R06.L6.Ledger`, `res:P6.S9.R06.L7.Ledger`, and `res:P6.S9.R06.Ledger` were deleted. Two notation paragraphs (before `L23` and before `L29`) and ten numbered lemmas were added:
+
+- res:P6.S9.R06.L23 (added): Interlacing frames for unitary embeddings: existence of $g\in\U(\epsilon)$ satisfying the trace-projection identity (a) and the squared Hilbert-Schmidt commutator lower bound (b). First Lean root `PositivityTheory.RgHe.FrameF.frame` (`PositivityTheory.RgHe.Frame`). Exact match (note `Formalism.REAL.hs` is squared HS norm $\norm{\cdot}_{\rm HS}^2$).
+- res:P6.S9.R06.L24 (added): Asymptotic trial vectors and far discrete branching occurrence along $t\to\infty$ with $\abs{\mu_a-td'_a}\le C\sqrt t$. First Lean root `PositivityTheory.RgHe3.far_closed` (`PositivityTheory.RgHe3.Far`). Auditor note: states $t_0\ge0$ (strictly stronger than Lean's $t_0\in\R$, proved in Step 3 since $t\ge1$, avoiding Lean's `Real.sqrt` convention on negative numbers).
+- res:P6.S9.R06.L25 (added): Discrete branching occurrence for interlaced discrete series of $\U(\epsilon)$ and $\U(\epsilon')$ with gaps $\ge200(\mathsf n+1)^3$. First Lean root `PositivityTheory.RgHe.occ` (`PositivityTheory.RgHe.Occ`). Exact match.
+- res:P6.S9.R06.L26 (added): (a) Second moment $\int\mathrm{col}_e(g^{-1})^2\abs{\langle P^*w,\pi(g)v\rangle}^2\le(8(\mathsf n+1)\mathsf B)^{8(\mathsf n+1)}\int\abs{\langle P^*w,\pi(g)v\rangle}^2$ (first Lean root `PositivityTheory.RgHe.A.Pf.momentP`, `MomentP`, exact match); (b) quantitative projection lower bound $1\le\mathrm{big}(100,\mathsf n,\mathsf B)\norm{P(\pi(g_0)v_0)}$ with $\norm{g_0}_{\rm HS}\le(8(\mathsf n+1)\mathsf B)^{10(\mathsf n+1)}$ (Lean `UpperTheory.Lit.Branch.projLarge_of`, `ProjLarge`, exact match; note `GlobalTheory.SepReal.hsn` is unsquared HS norm $\norm{\cdot}_{\rm HS}$).
+- res:P6.S9.R06.L27 (added): (a) Compact Hilbert-Schmidt convolution eigenvector $w\ne0$ with eigenvalue $c\ge\norm{i^*v}^2/(2d)$ (first Lean root `GlobalTheory.CompanionTheory.RgHeA.eigA`, `EigA`, exact match); (b) converse bounded $\Gamma$-intertwiner $T:B\to A$ with $Tv=w$ (Lean `GlobalTheory.CompanionTheory.RgHeA.TMapPf.tMap`, `TMap`, exact match); (c) smoothness preservation $T(\mathrm{Sm}(\pi))\subseteq\mathrm{Sm}(\sigma)$ (Lean `UpperTheory.Lit.Branch.mapSmooth`, `MapSmooth`, stated in the stronger form for any strongly continuous unitary representations).
+- res:P6.S9.R06.L28 (added): The archimedean branching input: absolute constant $C>0$ giving $(v_0,v,g_0,w',c)$ with (i)–(v) for every branching parameter tuple and discrete series pair. First Lean root `UpperTheory.Lit.realInputE_holds` (`UpperTheory.Lit.Branch.RealInputE`). Exact match (note $\norm{w'}=1$ simplifies $\langle w',w'\rangle\langle\mathsf b,w'\rangle$ to $\langle\mathsf b,w'\rangle$, and $\mathrm{col}_e(g)\ge1$, $\norm{g}_{\rm HS}\ge\sqrt{\mathsf n+1}$ on $\U(\epsilon)$ avoid zero denominators).
+- res:P6.S9.R06.L29 (added): Double mixed model criterion for localisations: admissibility of $p$ at full-column-rank $x_0$, splitting of $\Gamma$ along $(p;x_0,y)$, and (i)–(ii) for compact open $K$ imply $(\mathcal S(p;x_0,y),\Gamma_0,K)$ is a localisation and contained in $\Gamma$-vacua. First Lean root `GlobalTheory.AscFin.GoodStd.loc_cls`. Exact match.
+- res:P6.S9.R06.L30 (added): Admissibility and splitting of the standard pieces: (a) BF pieces $p^{\rm BF}_s$ at $(e_{J_s},y_{\rm BF}(s))$ (first Lean root `GlobalTheory.T.besselToFourierJacobi_mixedPieces_admissible`, exact match); (b) FB pieces $p^{\rm FB}_\sigma$ at $(x_{\rm FB}(\sigma),0)$ (Lean `GlobalTheory.T.fourierJacobi_step_pieces_admissible_splits`, exact match).
+- res:P6.S9.R06.L31 (added): Local and global one-coset decompositions for standard frames: (a) good finite places $v\notin S_0$ (Lean `GlobalTheory.T.goodPlace_oneCoset_of_besselLevel` + `goodPosition_and_incAdj_mem_latO_iff_mem_intAt`, and `fourierJacobiLevel_oneCoset_at_goodPlace` + `standard_frames_successive_levels`); (b) exceptional places $S_0$ (first Lean root `GlobalTheory.T.besselLevel_oneCoset_at_exceptionalPlaces` for BF, exact match, and `GlobalTheory.T.one_coset_decomposition_statement` for FB); (c) compact openness of $K^{\rm row}_i$ and adelic assembly (Lean `GlobalTheory.T.depthCongruenceSubgroup_compactOpen_places_to_adeles` + `GlobalTheory.AscFin.GoodStd.std_good` lines 136–183).
+- res:P6.S9.R06.L32 (added): Product vacua and last seesaw lattices for standard frames: (a) BF product vacua (first Lean root `GlobalTheory.T.boxDepthData_mul_lineVacua_besselLevel`, exact match); (b) FB product vacua (Lean `GlobalTheory.T.fourierJacobi_depthDatum_mul_lineVacuum_isVacuum`, exact match); (c) non-zero $\Gamma^L_s$-vacua and last seesaw conditions (ann), (ex) (Lean `GlobalTheory.T.last_seesaw_lattices_nonzero_line_vacua`, exact match; line lattice ideal $\mathfrak a^s\bar{\mathfrak a}^{-s}\mathfrak m^{s+1}\bar{\mathfrak m}^{-s-1}$ verified directly against `GlobalTheory.AscFin.lineLat`, `GlobalTheory.ChiGrid.Places.stA`, `stAbar`).
+
+## STILL OPEN
+
+none
+
+## APPENDIX A REQUESTS
+
+none (all classical inputs used in Pass 3 are already in Appendix A: `res:A.5.14`, `res:A.5.16`, `res:A.5.21`, `res:A.5.22`, `res:A.5.30`, `res:A.5.34`, `res:A.6.1`, `res:A.6.2`, `res:A.6.23`, `res:A.6.26`; Pass 2's optional context requests remain archived in `reviews/closure_pass2/P6_S9_b.closure.md`).
+
+## REQUESTS TO OTHER FILES
+
+- `P6_S6_b.tex` (`res:P6.S6.R10b.Ledger` (ii)(b)): can now be closed in the exact same way as `res:P6.S9.R06.L3` here, by citing `res:P6.S3.R03.L3` (already proved in `P6_S3.tex`) together with the 4-line mirror-case `ArchimedeanRallisFourth` argument via `res:P6.S3.R03.L2` and `res:A.5.22` (d).
+- `P16_S15.tex` (generated Ledger summary table): remove the four now-closed Ledger entries `res:P6.S9.R06.L3.Ledger`, `res:P6.S9.R06.L6.Ledger`, `res:P6.S9.R06.L7.Ledger`, and `res:P6.S9.R06.Ledger` on next regeneration.
+- Carry-over editorial suggestions from Pass 2 (non-blocking): `P6_S6_c.tex` (wide-sense unfolding remark without cocompactness; numbered existence of Weil data); `P6_S4_a.tex` (conventions alignment for row dependence lattices and Pass 1 referee finding F14 on the index range of (Gap)).
+
+## EDITORS' ITEMS
+
+none

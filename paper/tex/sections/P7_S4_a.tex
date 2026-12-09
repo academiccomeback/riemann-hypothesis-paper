@@ -1,0 +1,398 @@
+% P7_S4_a.tex -- Part VII, Section 4 (chunk 1 of 2): orbit bounds for theta steps.
+% Body only. Units P7.S4.R01 to P7.S4.R06 of blueprint/results_part7.jsonl, in file order,
+% with the lemmas P7.S4.R02.L1--L3 (before P7.S4.R02) and P7.S4.R04.L1--L2 (before P7.S4.R04).
+
+\section{Orbit bounds for theta steps}
+
+This section bounds from below the valuation of the jets of one theta step at a finite place $w$ of $\LL$ over a prime $p$ of inert class, one Frobenius orbit at a time and without the operator of \cref{res:P7.S3.R15}. \Cref{res:P7.S4.R01} fixes the local data, the expansions and the two kinds of Gaussians used in the rest of the Part. \Cref{res:P7.S4.R02} brings a series with an orbit theta expansion and a standard Gaussian into the normal form of the kernel engine of \cref{res:P7.S3.R16}; from it we obtain the orbit gain $g_A$ (\cref{res:P7.S4.R03}) and the integrality bound $0$ (\cref{res:P7.S4.R04}). Under the shape conditions of the chain $g_A$ dominates the ledger number $g_0$ (\cref{res:P7.S4.R05}), which gives the orbit bound without operator at all inert places (\cref{res:P7.S4.R06}). It is used for the entries of one lift in \cref{res:P7.S4.R11} and for the kernel conditions of the true columns in \cref{res:P7.S5.R13}.
+
+\medskip
+\noindent\emph{Conventions for this section.} $p$ is a prime and $\C_p$ the completion of an algebraic closure of $\Q_p$, with $\abs p=p^{-1}$. $\breve{\Q}_p\subset\C_p$ is the closure of the subfield generated over $\Q_p$ by the roots of unity of order prime to $p$ (the completion of the maximal unramified extension; it is complete, $\abs{\breve{\Q}_p^\times}=p^{\Z}$), and $\breve{\Z}_p$ is its unit ball. Power series have finitely many variables. A power series over $\C_p$ is \emph{integral} if all its coefficients have absolute value at most $1$. For series $g_1,g_2$ over $\C_p$ we write $g_1\simeq g_2$ if $g_1$ and $g_2$ have the same constant term and $\exp(g_1-g_2)$ is integral; by \cref{res:P7.S3.R03}~(c) this is an equivalence relation, compatible with finite sums, and stable under substitution of integral series without constant term. If $g=(g_v)$ is a family of series without constant term, $\Psi(g)$ denotes the substitution $v\mapsto g_v$ into a series $\Psi$. $\mathcal L(x)=\sum_{l\ge0}p^{-l}x^{p^{2l}}\in\Q[[x]]$ is the logarithm used in \cref{res:P7.S3.R01}, and $\mathcal E\in\Q[[x]]$ is its compositional inverse ($\mathcal L$ has no constant term and linear coefficient $1$). As in Section~3 of this Part, for an integer $\mathsf n\ge1$ the elements of $\Z/\mathsf n$ are called \emph{letters} (the elements of $\{0,1\}\times A$, called letters in \cref{res:P7.S1.R01}~(4), are called places here); $\bar s\in\{0,\dots,\mathsf n-1\}$ is the representative of $s$, and $s$ is called even or odd according to $\bar s$ (for even $\mathsf n$ this is compatible with addition). For a map $\sigma$ and a letter $s$ we put $\sigma^s=\sigma^{\bar s}$. The constant term of a series $g$ is $g(0)$, and $c_\mu(g)$ is its coefficient at the monomial with exponent $\mu$; for a multi-index $\mu$, $\mu!=\prod_v\mu_v!$ and $\abs\mu=\sum_v\mu_v$.
+
+% ------------------------------------------------------------------ P7.S4.R01
+\begin{definition}[Orbit data, orbit theta expansions, admissible Gaussians]\label{res:P7.S4.R01}\Origin{F}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{Local data.} A \emph{local datum} $\mathfrak D=(p,\mathsf n,N,N',\lambda,\mathsf T,\Theta)$ consists of a prime $p\ge5$, an even integer $\mathsf n\ge2$, integers $0\le N<N'$, for every letter $s\in\Z/\mathsf n$ a Young diagram $\lambda(s)$ with at most $N$ rows, a set $\mathsf T\subseteq\Z/\mathsf n$ of \emph{top letters}, and a power series $\Theta\in\C_p[[z]]$ in the variables $z_{s,\alpha,\alpha'}$ ($s\in\Z/\mathsf n$, $1\le\alpha\le N$, $1\le\alpha'\le N'$). We write $\lambda(s)_1\ge\lambda(s)_2\ge\dots$ for the row lengths, $\abs{\lambda(s)}$ for the number of cells and $h_{s,c}$ ($1\le c\le\lambda(s)_1$) for the column heights, and put
+\[
+\mathrm{al}_s=\begin{cases}\lambda(s)_1-\lambda(s)_2,&s\in\mathsf T,\\ 0,&s\notin\mathsf T,\end{cases}\qquad
+\mathrm{cap}(s)=\begin{cases}\lambda(s)_2,&s\in\mathsf T,\\ \lambda(s)_1,&s\notin\mathsf T.\end{cases}
+\]
+A \emph{one-letter datum} $(p,N,N',\lambda,\Theta)$ is the same object with $\Z/\mathsf n$ replaced by $\Z/1$ and without top letters.
+\item \emph{Jet valuation} (the notion of \cref{res:P7.S3.R17}~(a), recalled with rows and columns numbered from $1$). Let $\Theta$ be a series in variables $z_{s,\alpha,\alpha'}$ with $s$ in a finite set of letters, and let $\lambda(s)$ be diagrams with at most $N$ rows. A \emph{column choice} $I$ assigns to every $s$ and every column $c$ of $\lambda(s)$ a strictly increasing map $I_{s,c}:\{1,\dots,h_{s,c}\}\to\{1,\dots,N'\}$. In further variables $x_{s,\iota,\alpha}$ ($\iota\ge1$, $1\le\alpha\le N$) put
+\begin{gather*}
+G_I=\prod_s\prod_{c=1}^{\lambda(s)_1}\det\Big(\sum_{\alpha=1}^{N}x_{s,\iota,\alpha}\,z_{s,\alpha,I_{s,c}(\iota')}\Big)_{1\le\iota,\iota'\le h_{s,c}}\in\Z[x,z],\\
+G_I(x,\partial_z)\Theta\big|_{z=0}=\sum_{\mu}c_\mu(G_I)\,\mu_z!\,c_{\mu_z}(\Theta)\,x^{\mu_x},
+\end{gather*}
+where $\mu=(\mu_x,\mu_z)$ runs over the exponents of $G_I$, split into the $x$-part and the $z$-part. $\Theta$ \emph{has jet valuation $\ge B$} (along $\lambda$; $B\in\R$) if for every column choice $I$ every coefficient of $G_I(x,\partial_z)\Theta|_{z=0}$ has absolute value at most $p^{-B}$.
+\item \emph{The orbit logarithm.} For a finite set $J$ and variables $y_{s,v}$ ($s\in\Z/\mathsf n$, $v\in J$) put
+\[
+\mathbf L_{s,v}(y)=\sum_{e\ge0}p^{-e}\,y_{s-2e,v}^{\,p^{2e}} .
+\]
+Distinct $e$ give distinct monomials, so $\mathbf L_{s,v}$ is a power series; it has no constant term and linear part $y_{s,v}$. If $J$ is a point we write $\mathbf L_s$.
+\item \emph{Orbit theta expansions.} Let $\mathfrak D$ be a local datum, $\upsilon,\mathrm{sg}\in\C_p$, and $\beta\in\C_p[[y_s:s\in\Z/\mathsf n]]$ with $\beta(0)=0$. We say that $\Theta$ \emph{has an orbit theta expansion with unit $\upsilon$, sign $\mathrm{sg}$ and Gaussian $\beta$} if there is an integral $U\in\C_p[[z]]$ with
+\begin{equation}\label{eq:P7S4-orbexp}
+\Theta\big(\upsilon\,\mathbf L(z)\big)=U(z)\,\exp\Big(\mathrm{sg}\sum_{\alpha=1}^{N}\sum_{\alpha'=1}^{N'}\beta\big((\mathbf L_{s,(\alpha,\alpha')}(z))_{s\in\Z/\mathsf n}\big)\Big),
+\end{equation}
+where $\mathbf L$ is the orbit logarithm with $J=\{1,\dots,N\}\times\{1,\dots,N'\}$ and the left side is $\Theta$ with every $z_{s,\alpha,\alpha'}$ replaced by $\upsilon\,\mathbf L_{s,(\alpha,\alpha')}(z)$.
+\item \emph{Admissible Gaussians.} For $\theta\in\C_p$ with $\theta^{p^{\mathsf n}-1}=1$ let $\tau_\theta(s)=\theta^{p^{\bar s}}$ for even $s$ and $\tau_\theta(s)=\theta^{-p^{\bar s}}$ for odd $s$, and let $\mathrm{tw}_\theta$ be the substitution $y_s\mapsto\tau_\theta(s)y_s$. A series $\beta\in\C_p[[y_s:s\in\Z/\mathsf n]]$ is \emph{admissible} if:
+\begin{itemize}
+\item[(B1)] all coefficients of $\beta$ lie in $\breve{\Q}_p$;
+\item[(B2)] $\beta(\mathrm{tw}_\theta(y))=\beta(y)$ for every $\theta\in\C_p$ with $\theta^{p^{\mathsf n}-1}=1$;
+\item[(B3)] every monomial $y^\mu$ with $c_\mu(\beta)\ne0$ has positive degree $\deg_+\mu=\sum_{s\ \mathrm{even}}\mu_s$ in the even letters and positive degree $\deg_-\mu=\sum_{s\ \mathrm{odd}}\mu_s$ in the odd letters, and $(\deg_+\mu,\deg_-\mu)\ne(1,1)$; in particular $\beta(0)=0$;
+\item[(B4)] in variables $y_{s,0},y_{s,1}$ let $y^{(0)}_s=y_{s,0}$, let $y^{+}_s=y_{s,0}+y_{s,1}$, $y^{-}_s=y_{s,1}$ for even $s$ and $y^{+}_s=y^{-}_s=y_{s,0}$ for odd $s$, and let $\delta^+\beta=\beta(y^+)-\beta(y^{(0)})-\beta(y^-)$; let $\delta^-\beta$ be defined in the same way with the roles of even and odd letters exchanged. Then both series $\exp(\delta^\pm\beta)\big(\mathbf L(y)\big)$ (orbit logarithm with $J=\{0,1\}$) have all coefficients in $\breve{\Z}_p$ and constant term $1$.
+\end{itemize}
+\item \emph{Standard Gaussians.} Let $\mathsf n=2\nu$. \emph{Standard data} $(\sigma,F,\beta_0,\omega,\omega^*,\zeta)$ consist of:
+\begin{itemize}
+\item[(U)] a ring endomorphism $\sigma$ of $\breve{\Q}_p$ with $\abs{\sigma(y)-y^p}\le p^{-1}$ for all $y\in\breve{\Z}_p$ (and $p>2$);
+\item[(L)] a series $F\in\breve{\Z}_p[[x,y]]$ with $F(0)=0$ and $\mathcal L(F(x,y))=\mathcal L(x)+\mathcal L(y)$;
+\item[(F1)] a series $\beta_0\in\breve{\Q}_p[[x,y]]$ such that $c_{(\mu_0,\mu_1)}(\beta_0)=0$ whenever $\mu_0\mu_1=0$, and
+\begin{gather*}
+\beta_0(F(x,x'),y)-\beta_0(x,y)-\beta_0(x',y)\simeq0,\\
+\beta_0(y,F(x,x'))-\beta_0(y,x)-\beta_0(y,x')\simeq0;
+\end{gather*}
+\item[(F2)] for every $c\in\breve{\Z}_p$ with $\sigma^2(c)=c$ and all $e,e'\in\breve{\Q}_p[[x]]$ with $e(0)=e'(0)=0$, $\mathcal L(e(x))=c\,\mathcal L(x)$ and $\mathcal L(e'(x))=\sigma(c)\mathcal L(x)$: $\beta_0(e(x),y)\simeq\beta_0(x,e'(y))$;
+\item[(OW)] families $\omega=(\omega_r)$, $\omega^*=(\omega^*_r)$ ($1\le r\le\nu$) in $\breve{\Z}_p$ with $\sigma^{\mathsf n}(\omega_r)=\omega_r$, $\sigma^{\mathsf n}(\omega^*_r)=\omega^*_r$;
+\item[(TD)] $\sum_{s\ \mathrm{even}}\sigma^s(\omega_r\omega^*_{r'})=\delta_{rr'}$ for all $r,r'$ (the sum over the $\nu$ even letters);
+\item[(RU)] a primitive $(p^{\mathsf n}-1)$-th root of unity $\zeta\in\breve{\Q}_p$.
+\end{itemize}
+For $c\in\breve{\Q}_p$ and a family $L=(L_s)_{s\in\Z/\mathsf n}$ of series without constant term put $\ell^+_c(L)=\sum_{s\ \mathrm{even}}\sigma^s(c)L_s$, $\ell^-_c(L)=\sum_{s\ \mathrm{odd}}\sigma^s(c)L_s$ and $\mathrm{tw}_\theta(L)=(\tau_\theta(s)L_s)_s$, and
+\begin{gather*}
+\tilde\beta(y)=\sum_{r=1}^{\nu}\beta_0\Big(\mathcal E\big(\ell^+_{\omega^*_r}(y)\big),\ \mathcal E\big(\ell^-_{\omega_r}(y)\big)\Big),\\
+\beta_{\mathrm{std}}(y)=\frac1{p^{\mathsf n}-1}\sum_{l=0}^{p^{\mathsf n}-2}\tilde\beta\big(\mathrm{tw}_{\zeta^l}(y)\big)\ \in\breve{\Q}_p[[y_s:s\in\Z/\mathsf n]].
+\end{gather*}
+A series $\beta\in\C_p[[y_s]]$ is \emph{standard} if $\beta=\beta_{\mathrm{std}}$ for some standard data. By (F1), $\beta_0(0,0)=0$, so $\tilde\beta(0)=0$ and every standard Gaussian has no constant term.
+\item \emph{Orbit data of a point.} Let $\mathsf P$ be a point (\cref{res:P3.S4.R02}) with ranks $(k,m,t)$, $N_j=k+j(t+1)$ (\cref{res:P2.S4.R01b}), group $A$ and top set $\Top$. (The rank $t$ enters this item only through the numbers $N_j$; everywhere else in it, as in \cref{res:P7.S1.R01}, the letter $t$ denotes an element of $A$.) As in \cref{res:P7.S1.R01}~(4), $\Pl$ is identified with $\{0,1\}\times A$ by $(0,t)\mapsto\pl t$ and $(1,t)\mapsto\rho'_t$; the \emph{top places} are the $(0,t)$ with $t\in\Top$ (the tops of \cref{res:P7.S1.R01}~(4)). \emph{Entry diagrams} are a family $\lambda=(\lambda_{u,i}(\rho))$ of Young diagrams, indexed by words $u$, integers $i\ge0$ and places $\rho\in\Pl$, such that $\lambda_{u,i}(\rho)$ has at most $N_i$ rows. For a prime $p$ of signal or inert class let $h_p\in A$ and $n_p$ be as in \cref{res:P7.S1.R01}: $n_p=2\operatorname{ord}(2h_p)$ if $p$ is of signal class and $n_p=\operatorname{ord}(h_p)$ if $p$ is of inert class. For $\rho=(\rho_1,\rho_2)\in\{0,1\}\times A$ and $e\ge0$ let $\rho^{(e)}$ be the position $e$ steps after $\rho$ on its Frobenius orbit (\cref{res:P7.S1.R01}): its second coordinate is $\rho_2+eh_p$, and its first coordinate is $\rho_1$, changed modulo $2$ exactly when $p$ is of signal class and $e$ is odd. Then $\rho^{(e)}$ depends only on $e$ modulo $n_p$ (for signal $p$, $n_p$ is even and $n_ph_p=\operatorname{ord}(2h_p)\cdot2h_p=0$), and we put $\rho^{(s)}=\rho^{(\bar s)}$ for $s\in\Z/n_p$. For $p$ of inert class, $\rho^{(e)}=(\rho_1,\rho_2+eh_p)$. Assume
+\begin{itemize}
+\item[(O)] $p\ge5$, $n_p$ is even and $n_p\ge2$.
+\end{itemize}
+For a word $u$, $i\ge0$, $\rho\in\Pl$ and $\Theta\in\C_p[[z_{s,\alpha,\alpha'}:s\in\Z/n_p,\,1\le\alpha\le N_i,\,1\le\alpha'\le N_{i+1}]]$, the \emph{orbit datum} of $\rho$ at step $i$ is the local datum
+\[
+\mathfrak D_{u,i,\rho}(\Theta)=\big(p,\ n_p,\ N_i,\ N_{i+1},\ s\mapsto\lambda_{u,i}(\rho^{(s)}),\ \{s:\rho^{(s)}\ \text{is a top place}\},\ \Theta\big)
+\]
+(note $N_i<N_{i+1}$). For $p\ge5$ the \emph{one-letter datum} of $\rho$ at step $i$ is $(p,N_i,N_{i+1},\lambda_{u,i}(\rho),\Theta)$, $\Theta$ a series in $z_{0,\alpha,\alpha'}$.
+\item \emph{Expansions over all orbits.} Keep $p$ of signal or inert class. For $\rho\in\Pl$ and $e\ge0$ put $\rho^{(-e)}=\rho^{(e(n_p-1))}$, the position $e$ steps before $\rho$, and for variables $y_{\rho,v}$ ($\rho\in\Pl$, $v\in J$) put $\mathbf L^{\Pl}_{\rho,v}(y)=\sum_{e\ge0}p^{-e}y_{\rho^{(-2e)},v}^{\,p^{2e}}$. A set $R\subseteq\Pl$ is a \emph{set of orbit representatives} if every $\rho\in\Pl$ is of the form $r^{(e)}$ for exactly one $r\in R$. Let $R\subseteq\Pl$ be any subset (in the applications a set of orbit representatives; the definition does not require it), $\Theta\in\C_p[[z_{\rho,\alpha,\alpha'}:\rho\in\Pl,\,\alpha\le N,\,\alpha'\le N']]$, $\upsilon\in\C_p$, and for $r\in R$ let $\mathrm{sg}_r\in\C_p$ and $\beta_r\in\C_p[[y_s:s\in\Z/n_p]]$ with $\beta_r(0)=0$. Then $\Theta$ \emph{has a theta expansion over all orbits} with these data if there is an integral $U$ with
+\[
+\Theta\big(\upsilon\,\mathbf L^{\Pl}(z)\big)=U(z)\,\exp\Big(\sum_{r\in R}\mathrm{sg}_r\sum_{\alpha,\alpha'}\beta_r\big((\mathbf L^{\Pl}_{r^{(s)},(\alpha,\alpha')}(z))_{s\in\Z/n_p}\big)\Big).
+\]
+The data are \emph{admissible} if $\abs\upsilon=1$, $\mathrm{sg}_r\in\{\pm1\}$ and every $\beta_r$ is admissible (conditions (B1) to (B4) with $\mathsf n=n_p$). Finally $\Theta$ \emph{has a theta expansion at real places} if there are $\upsilon_0$ with $\abs{\upsilon_0}=1$ and, for every $\rho\in\Pl$, an admissible $\beta_\rho\in\C_p[[y_0,y_1]]$ (with $\mathsf n=2$), $\upsilon_\rho$ with $\abs{\upsilon_\rho}=1$ and $\mathrm{sg}_\rho\in\{\pm1\}$, and an integral $U$ with
+\[
+\Theta\big(\upsilon_0\,\mathbf L^{\Pl}(z)\big)=U(z)\,\exp\Big(\sum_{\rho\in\Pl}\frac{\mathrm{sg}_\rho}2\sum_{\alpha,\alpha'}\beta_\rho\big(\mathbf L^{\Pl}_{\rho,(\alpha,\alpha')}(z),\ \upsilon_\rho\,\mathbf L^{\Pl}_{\rho,(\alpha,\alpha')}(z)\big)\Big).
+\]
+(It is used for $p$ of inert class with $h_p=0$, where $n_p=1$ and $\mathbf L^{\Pl}_{\rho,v}(y)=\mathcal L(y_{\rho,v})$.)
+\end{enumerate}
+\end{definition}
+{\raggedright
+\Lean{Formalism.BasicNotions.jetLogG, Formalism.L2.Th1.D.beMean, Formalism.L2.Th1.D.OwOK, PI.OrbJet.ThetaExpansionAllPlaces, PI.OrbJet.ThetaExpansionRealPlaces, Formalism.MainNotions.OrbitPlaces.OrbitThetaExpansion, Formalism.MainNotions.OrbitPlaces.orbLoc, Formalism.MainNotions.OrbitPlaces.oneLoc, Formalism.MainNotions.OrbitPlaces.BeOK, Formalism.MainNotions.OrbitPlaces.ThetaExpansionAllPlaces, Formalism.MainNotions.OrbitPlaces.ThetaExpansionRealPlaces, Formalism.MainNotions.product\_zeroth\_first\_parts.Loc, Formalism.MainNotions.product\_zeroth\_first\_parts.Loc1, Formalism.MainNotions.product\_zeroth\_first\_parts.Loc.Tht, Formalism.MainNotions.product\_zeroth\_first\_parts.Loc.beSum, Formalism.MainNotions.product\_zeroth\_first\_parts.Loc.B0, Formalism.MainNotions.product\_zeroth\_first\_parts.B1, Formalism.MainNotions.product\_zeroth\_first\_parts.B2, Formalism.MainNotions.product\_zeroth\_first\_parts.B3, Formalism.MainNotions.product\_zeroth\_first\_parts.B4, GlobalTheory.KerStd.BeData, GlobalTheory.KerStd.BeStd, GlobalTheory.KerStd.beOf, Formalism.L2.Th1.D.beTil, Formalism.L2.Th1.D.F1, Formalism.L2.Th1.D.F2, Formalism.L2.Th1.D.TrDual}
+}
+
+\begin{remark}
+In the formalization the expansions are defined for every $\beta$; when $\beta(0)\neq0$ the exponential in \eqref{eq:P7S4-orbexp} is a conventional value. We require $\beta(0)=0$; this costs nothing, since admissible Gaussians (by (B3)) and standard Gaussians have no constant term. The conditions $\abs p=p^{-1}$ and $\abs{\breve{\Q}_p^\times}\subseteq p^{\Z}$, which the formalization lists with (U), hold automatically in $\breve{\Q}_p$. The field generated in (B1) (the closure of the $\Q_p$-algebra generated by the roots of unity of order prime to $p$) is $\breve{\Q}_p$, since that algebra is a union of finite field extensions of $\Q_p$. The formalization defines the field of the standard data as the closure of the subfield generated over $\Q$ by the same roots of unity; this is again $\breve{\Q}_p$, because the closure of a subfield of $\C_p$ is a subfield and the closure of $\Q$ is $\Q_p$.
+\end{remark}
+
+% ------------------------------------------------------------------ P7.S4.R02 and its lemmas
+\medskip
+\noindent\emph{Notation for \cref{res:P7.S4.R02.L1,res:P7.S4.R02.L2,res:P7.S4.R02.L3,res:P7.S4.R02}.} Let $\mathsf n=2\nu$ and let $(\sigma,F,\beta_0,\omega,\omega^*,\zeta)$ be standard data. For $g\in\breve{\Q}_p[[y]]$ let $\sigma^2g$ be $g$ with $\sigma^2$ applied to the coefficients and $g(y^{p^2})$ the substitution $y_v\mapsto y_v^{p^2}$. A series $g\in\breve{\Q}_p[[y]]$ is \emph{of logarithmic type} if $g(0)=0$ and $g-p^{-1}(\sigma^2g)(y^{p^2})$ is integral. In variables $x=(x_{\mathsf b,r})$ ($\mathsf b\in\{0,1\}$, $1\le r\le\nu$) put, for $s\in\Z/\mathsf n$,
+\begin{equation}\label{eq:P7S4-Z}
+Z_s(x)=\begin{cases}\sum_{r=1}^{\nu}\sigma^s(\omega_r)\,\mathcal L(x_{0,r}),& s\ \text{even},\\[2pt] \sum_{r=1}^{\nu}\sigma^s(\omega^*_r)\,\mathcal L(x_{1,r}),& s\ \text{odd},\end{cases}
+\end{equation}
+and in variables $y=(y_s)_{s\in\Z/\mathsf n}$ put $X_{0,r}(y)=\mathcal E\big(\ell^+_{\omega^*_r}(y)\big)$ and $X_{1,r}(y)=\mathcal E\big(\ell^-_{\omega_r}(y)\big)$. With matrix indices: for variables $z_{s,\alpha,\alpha'}$ and $x_{\mathsf b,r,\alpha,\alpha'}$ ($1\le\alpha\le N$, $1\le\alpha'\le N'$) write $z_{\alpha\alpha'}=(z_{s,\alpha,\alpha'})_s$ and $x_{\alpha\alpha'}=(x_{\mathsf b,r,\alpha,\alpha'})_{\mathsf b,r}$; let $X(z)$ be the family $X_{\mathsf b,r,\alpha,\alpha'}(z)=X_{\mathsf b,r}(z_{\alpha\alpha'})$, and for $\Psi\in\C_p[[x]]$ put $\vartheta(\Psi)=\Psi(X(z))\in\C_p[[z]]$ (the substitution of the kernel engine, \cref{res:P7.S3.R16}). Finally
+\[
+S(x)=\sum_{r=1}^{\nu}\sum_{\alpha=1}^{N}\sum_{\alpha'=1}^{N'}\beta_0\big(x_{0,r,\alpha,\alpha'},\,x_{1,r,\alpha,\alpha'}\big),\qquad A(x,y)=\beta_0\big(\mathcal E(x),\mathcal E(y)\big).
+\]
+
+\begin{lemma}[Teichm\"uller lifts, duality, the functional-equation lemma]\label{res:P7.S4.R02.L1}\Origin{F}
+Let $\sigma$ satisfy (U).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $\abs{\sigma(y)}\le1$ for $y\in\breve{\Z}_p$; every root of unity $\xi\ne1$ in $\C_p$ of order prime to $p$ satisfies $\abs{1-\xi}=1$; and $\sigma(\theta)=\theta^p$ for every $\theta\in\breve{\Q}_p$ with $\theta^M=1$ for some $M\ge1$ prime to $p$.
+\item If $\omega,\omega^*$ satisfy (OW) and (TD), then for letters $s,s'$ of the same parity
+\[
+\sum_{r=1}^{\nu}\sigma^s(\omega_r)\sigma^{s'}(\omega^*_r)=\delta_{ss'}=\sum_{r=1}^{\nu}\sigma^s(\omega^*_r)\sigma^{s'}(\omega_r),
+\]
+and $\sum_{s\ \mathrm{odd}}\sigma^s(y)=\sigma\big(\sum_{s\ \mathrm{even}}\sigma^s(y)\big)$ for every $y$ with $\sigma^{\mathsf n}(y)=y$.
+\item The series $\mathcal L(y_v)$ and $0$ are of logarithmic type; the series of logarithmic type are closed under sums and under multiplication by every $c\in\breve{\Z}_p$ with $\sigma^2(c)=c$. If $g$ is of logarithmic type, then $\mathcal E(g)$ is integral. In particular, for $c\in\breve{\Z}_p$ with $\sigma^2(c)=c$ the series $[c](x)=\mathcal E(c\,\mathcal L(x))$ is integral, without constant term, and $\mathcal L([c](x))=c\,\mathcal L(x)$.
+\item Under (OW) and (TD), $Z_s(X(y))=y_s$ for every letter $s$.
+\item Under (OW), there are integral $T_s\in\breve{\Z}_p[[x_{\mathsf b,r}]]$ ($s\in\Z/\mathsf n$) without constant term such that $\mathbf L_s\big((T_{s'})_{s'}\big)=Z_s$ for all $s$.
+\end{enumerate}
+\end{lemma}
+{\raggedright
+\Lean{Formalism.L2.Th1.D.bMinus1, Formalism.L2.Th1.D.BMinus1\_of', Formalism.L2.Th1.D.teichmuller\_sigma, Formalism.L2.Th1.D.TranslateJetMomentLawAnyIdempotentLevel.dual2, Formalism.L2.Th1.D.ipLemma, Formalism.L2.Th1.D.ipClosure, Formalism.L2.Th1.D.mulSpec, Formalism.FG.funEqHomV, GlobalTheory.KerStd.CofactorConverse.subst\_xOfZ\_zXY}
+}
+\begin{proof}
+(a) If $\abs y\le1$ then $\abs{\sigma(y)}\le\max(\abs{\sigma(y)-y^p},\abs{y}^p)\le1$. Let $\xi\ne1$ be an $M$-th root of unity in $\C_p$ with $p\nmid M$. Differentiating $X^M-1=\prod_{\eta^M=1}(X-\eta)$ at $X=1$ gives $M=\prod_{\eta\ne1}(1-\eta)$; as $\abs M=1$ and every factor has absolute value at most $1$, $\abs{1-\xi}=1$. Now let $\theta^M=1$ with $p\nmid M$. Then $\abs\theta=1$, $\sigma(\theta)^M=\sigma(\theta^M)=1$ and $\abs{\sigma(\theta)-\theta^p}\le p^{-1}<1$, so the $M$-th root of unity $\xi=\sigma(\theta)\theta^{-p}$ satisfies $\abs{1-\xi}<1$; hence $\xi=1$, that is $\sigma(\theta)=\theta^p$.
+
+(b) Let $Q$ and $R$ be the $\nu\times\nu$ matrices with rows indexed by the even letters, $Q_{s,r}=\sigma^s(\omega_r)$ and $R_{s,r}=\sigma^s(\omega^*_r)$. (TD) says $Q^{\mathsf T}R=1$; square matrices over a field, so $R=(Q^{\mathsf T})^{-1}$, hence $RQ^{\mathsf T}=1$ and, transposing, $QR^{\mathsf T}=1$. These are the two identities for even $s,s'$. For odd $s,s'$, $\bar s-1$ and $\bar s'-1$ are the representatives of the even letters $s-1,s'-1$, so $\sigma^s=\sigma\circ\sigma^{s-1}$ and the identities follow by applying the ring homomorphism $\sigma$ to those for $s-1,s'-1$. The same remark gives $\sum_{s\ \mathrm{odd}}\sigma^s(y)=\sigma(\sum_{s\ \mathrm{even}}\sigma^s(y))$ (for this one no fixed-point property is needed).
+
+(c) $\mathcal L$ has rational coefficients and $\mathcal L(y)-p^{-1}\mathcal L(y^{p^2})=y$, which is integral. The expression $g-p^{-1}(\sigma^2g)(y^{p^2})$ is additive in $g$, which gives closure under sums, and $c\,g-p^{-1}\sigma^2(c)(\sigma^2g)(y^{p^2})=c\,(g-p^{-1}(\sigma^2g)(y^{p^2}))$ if $\sigma^2(c)=c$, which is integral if $\abs c\le1$. Now let $g$ be of logarithmic type. By (a), $\sigma^2(\breve{\Z}_p)\subseteq\breve{\Z}_p$, and $\sigma^2(y)\equiv y^{p^2}$ modulo $p\breve{\Z}_p$ for $y\in\breve{\Z}_p$: writing $\sigma(y)=y^p+py'$ with $y'\in\breve{\Z}_p$ we get $\sigma(y)^p\equiv y^{p^2}$, and $\sigma^2(y)=\sigma(\sigma(y))\equiv\sigma(y)^p$, modulo $p$. Thus $(\breve{\Z}_p,p\breve{\Z}_p,\sigma^2,p^2)$ is a setting of Hazewinkel's functional-equation lemma (\cref{res:A.8.3}; Hazewinkel, \emph{Formal Groups and Applications}, \S2.2, and \S10.2 for the vector case), which we use in the following form: \emph{let $M$ be an $l\times l$ matrix over $\breve{\Z}_p$, let $\phi=(\phi_1,\dots,\phi_l)$ be series over $\breve{\Q}_p$ in $l$ variables $y$ with $\phi\equiv y$ modulo degree $2$, and let $g=(g_1,\dots,g_l)$ be series over $\breve{\Q}_p$ in any finite set of variables $x$ with $g(0)=0$; if $\phi-p^{-1}M\,(\sigma^2\phi)(y^{p^2})$ and $g-p^{-1}M\,(\sigma^2g)(x^{p^2})$ are integral, then there is an integral family $T$ without constant term with $\phi(T)=g$.} Apply it with $l=1$, $M=(1)$, $\phi=\mathcal L$: there is an integral $T$ without constant term with $\mathcal L(T)=g$, hence $T=\mathcal E(\mathcal L(T))=\mathcal E(g)$. For the last assertion apply this to $g=c\,\mathcal L(x)$; then $\mathcal L(\mathcal E(c\mathcal L(x)))=c\,\mathcal L(x)$ by definition of $\mathcal E$.
+
+(d) By definition of $\mathcal E$, $\mathcal L(X_{0,r}(y))=\sum_{s'\ \mathrm{even}}\sigma^{s'}(\omega^*_r)y_{s'}$ and $\mathcal L(X_{1,r}(y))=\sum_{s'\ \mathrm{odd}}\sigma^{s'}(\omega_r)y_{s'}$. For even $s$,
+\[
+Z_s(X(y))=\sum_{s'\ \mathrm{even}}\Big(\sum_r\sigma^s(\omega_r)\sigma^{s'}(\omega^*_r)\Big)y_{s'}=y_s
+\]
+by (b), and likewise for odd $s$ with the second identity of (b).
+
+(e) Let $M$ be the $\mathsf n\times\mathsf n$ matrix with $M_{s,s'}=1$ if $s'=s-2$ and $M_{s,s'}=0$ otherwise. Since $\mathbf L_s(y)=y_s+p^{-1}\mathbf L_{s-2}(y^{p^2})$ and the coefficients of $\mathbf L$ are rational, the family $\mathbf L=(\mathbf L_s)$ satisfies the vector functional equation $\mathbf L-p^{-1}M(\sigma^2\mathbf L)(y^{p^2})=y$ of the setting of (c), and $\mathbf L(y)\equiv y$ modulo degree $2$. The family $Z$ satisfies the same functional equation: $s$ and $s-2$ have the same parity, and $\sigma^2\sigma^{s-2}(\omega_r)=\sigma^{\overline{s-2}+2}(\omega_r)=\sigma^s(\omega_r)$ (if $\bar s\ge2$ then $\overline{s-2}=\bar s-2$; if $\bar s\le1$ then $\overline{s-2}=\bar s+\mathsf n-2$ and $\sigma^{\mathsf n}(\omega_r)=\omega_r$ by (OW)); the same holds for $\omega^*_r$. Hence, for even $s$,
+\[
+Z_s-p^{-1}(\sigma^2Z_{s-2})(x^{p^2})=\sum_r\sigma^s(\omega_r)\big(\mathcal L(x_{0,r})-p^{-1}\mathcal L(x_{0,r}^{p^2})\big)=\sum_r\sigma^s(\omega_r)x_{0,r},
+\]
+which is integral by (a) and (OW), and similarly for odd $s$; also $Z(0)=0$. The functional-equation lemma in the form stated in (c), with $l=\mathsf n$, $\phi=\mathbf L$ and $g=Z$, gives an integral family $T$ without constant term with $\mathbf L_s(T)=Z_s$ for all $s$.
+\end{proof}
+
+\begin{lemma}[Pair rules]\label{res:P7.S4.R02.L2}\Origin{F}
+Let $\sigma$ satisfy (U), $F$ satisfy (L) and $\beta_0$ satisfy (F1), and let $G,G',H,H'\in\breve{\Q}_p[[y]]$ be of logarithmic type. Then
+\begin{gather*}
+A(G+G',H)\simeq A(G,H)+A(G',H),\\
+A(G,H+H')\simeq A(G,H)+A(G,H'),\qquad A(0,H)=A(G,0)=0 .
+\end{gather*}
+If moreover $\beta_0$ satisfies (F2) and $c\in\breve{\Z}_p$ with $\sigma^2(c)=c$, then $A(cG,H)\simeq A(G,\sigma(c)H)$.
+\end{lemma}
+{\raggedright
+\Lean{Formalism.L2.Th1.D.pairRules, Formalism.L2.Th1.D.PairRules}
+}
+\begin{proof}
+By \cref{res:P7.S4.R02.L1}~(c) the series $g=\mathcal E(G)$, $g'=\mathcal E(G')$, $h=\mathcal E(H)$, $h'=\mathcal E(H')$ are integral and have no constant term. Since $\mathcal L(F(g,g'))=\mathcal L(g)+\mathcal L(g')=G+G'$ and $F(g,g')$ has no constant term, $\mathcal E(G+G')=F(g,g')$ ($\mathcal L$ is injective on series without constant term, having the compositional inverse $\mathcal E$). Substituting the integral series $(g,g',h)$ without constant term into the first relation of (F1) gives
+$A(G+G',H)-A(G,H)-A(G',H)=\beta_0(F(g,g'),h)-\beta_0(g,h)-\beta_0(g',h)\simeq0$; the second rule follows in the same way from the second relation of (F1). $A(0,H)=\beta_0(0,h)=0$ and $A(G,0)=0$ because $\beta_0$ has no monomial in one variable alone. For the last rule, $\sigma(c)\in\breve{\Z}_p$ and $\sigma^2(\sigma(c))=\sigma(c)$, so by \cref{res:P7.S4.R02.L1}~(c) $e=[c]$ and $e'=[\sigma(c)]$ satisfy the hypotheses of (F2) for this $c$; hence $\beta_0([c](x),y)\simeq\beta_0(x,[\sigma(c)](y))$. Moreover $\mathcal E(cG)=[c](g)$, as both sides have no constant term and $\mathcal L([c](g))=c\,\mathcal L(g)=cG$; similarly $\mathcal E(\sigma(c)H)=[\sigma(c)](h)$. Substituting $(g,h)$ gives $A(cG,H)\simeq A(G,\sigma(c)H)$.
+\end{proof}
+
+\begin{lemma}[The torus average in orbit coordinates]\label{res:P7.S4.R02.L3}\Origin{F}
+Let $(\sigma,F,\beta_0,\omega,\omega^*,\zeta)$ be standard data and $\beta=\beta_{\mathrm{std}}$. Then, in $\breve{\Q}_p[[x_{\mathsf b,r}]]$,
+\[
+\beta\big((Z_s(x))_{s\in\Z/\mathsf n}\big)\simeq\sum_{r=1}^{\nu}\beta_0(x_{0,r},x_{1,r}).
+\]
+\end{lemma}
+{\raggedright
+\Lean{Formalism.L2.Th1.D.meanSimeq, Formalism.L2.Th1.D.MeanSimeq\_of', Formalism.L2.Th1.D.MeanSimeqL\_of, Formalism.L2.Th1.D.TilInvariantL\_of, Formalism.L2.Th1.D.beTilXY, Formalism.L2.Th1.D.substTil, Formalism.L2.Th1.D.torusTil, Formalism.L2.Th1.D.dualExpand, Formalism.InvariantFactorPaths.G7.Top.lamModule}
+}
+\begin{proof}
+Write $Z=(Z_s)_s$. Every series below lies in $\breve{\Q}_p[[x_{\mathsf b,r}]]$.
+
+\emph{Step 1: $\tilde\beta(Z)=\sum_r\beta_0(x_{0,r},x_{1,r})$.} By definition $\tilde\beta(L)=\sum_rA(\ell^+_{\omega^*_r}(L),\ell^-_{\omega_r}(L))$ for every family $L$ without constant term. By \eqref{eq:P7S4-Z} and (TD),
+\[
+\ell^+_{\omega^*_r}(Z)=\sum_{r'}\Big(\sum_{s\ \mathrm{even}}\sigma^s(\omega^*_r\omega_{r'})\Big)\mathcal L(x_{0,r'})=\mathcal L(x_{0,r}),
+\]
+and by \cref{res:P7.S4.R02.L1}~(b) (applied to $y=\omega_r\omega^*_{r'}$, which is fixed by $\sigma^{\mathsf n}$) $\ell^-_{\omega_r}(Z)=\sum_{r'}\sigma(\delta_{rr'})\mathcal L(x_{1,r'})=\mathcal L(x_{1,r})$. As $A(\mathcal L(x),\mathcal L(y))=\beta_0(x,y)$, Step 1 follows.
+
+\emph{Step 2: torus invariance.} Let $\theta\in\breve{\Q}_p$ with $\theta^{p^{\mathsf n}-1}=1$. By \cref{res:P7.S4.R02.L1}~(a), $\sigma^l(\theta)=\theta^{p^l}$ for all $l\ge0$; so $\abs\theta=1$, $\sigma^{\mathsf n}(\theta)=\theta^{p^{\mathsf n}}=\theta$, and $\sigma^s(\theta c)=\tau_\theta(s)\sigma^s(c)$ for even $s$, $\sigma^s(\theta^{-1}c)=\tau_\theta(s)\sigma^s(c)$ for odd $s$. Hence $\ell^+_c(\mathrm{tw}_\theta(Z))=\ell^+_{\theta c}(Z)$, $\ell^-_c(\mathrm{tw}_\theta(Z))=\ell^-_{\theta^{-1}c}(Z)$ and
+\[
+\tilde\beta(\mathrm{tw}_\theta(Z))=\sum_rA\big(\ell^+_{\theta\omega^*_r}(Z),\,H_r\big),\qquad H_r:=\ell^-_{\theta^{-1}\omega_r}(Z).
+\]
+Put $c_{rr'}=\sum_{s\ \mathrm{even}}\sigma^s(\theta\,\omega^*_r\omega_{r'})$. Then $\abs{c_{rr'}}\le1$, and $\sigma^2(c_{rr'})=c_{rr'}$ because $\sigma^2$ permutes the terms of the sum ($\theta\omega^*_r\omega_{r'}$ is fixed by $\sigma^{\mathsf n}$). By \cref{res:P7.S4.R02.L1}~(b),
+\begin{gather*}
+\sum_{r'}c_{rr'}\omega^*_{r'}=\sum_{s\ \mathrm{even}}\sigma^s(\theta\omega^*_r)\sum_{r'}\sigma^s(\omega_{r'})\omega^*_{r'}=\theta\,\omega^*_r,\\
+\sum_{r}c_{rr'}\omega_{r}=\sum_{s\ \mathrm{even}}\sigma^s(\theta\omega_{r'})\sum_{r}\sigma^s(\omega^*_{r})\omega_{r}=\theta\,\omega_{r'},
+\end{gather*}
+since only $s=0$ contributes. As $\sigma^s(c_{rr'})=c_{rr'}$ for even $s$ and $\sigma^s(c_{rr'})=\sigma(c_{rr'})$ for odd $s$, these give, with $G_{r'}:=\ell^+_{\omega^*_{r'}}(Z)=\mathcal L(x_{0,r'})$ (Step 1),
+\[
+\ell^+_{\theta\omega^*_r}(Z)=\sum_{r'}c_{rr'}\,G_{r'},\qquad
+\sum_r\sigma(c_{rr'})H_r=\ell^-_{\omega_{r'}}(Z)=\mathcal L(x_{1,r'}).
+\]
+All series $G_{r'}$, $c_{rr'}G_{r'}$, $H_r$, $\sigma(c_{rr'})H_r$ and their finite sums are of logarithmic type: $H_r=\sum_{r''}c'_{rr''}\mathcal L(x_{1,r''})$ with $c'_{rr''}=\sum_{s\ \mathrm{odd}}\sigma^s(\theta^{-1}\omega_r\omega^*_{r''})$, and $\abs{c'_{rr''}}\le1$, $\sigma^2(c'_{rr''})=c'_{rr''}$ as before; now apply \cref{res:P7.S4.R02.L1}~(c). By \cref{res:P7.S4.R02.L2} (the additivity rules iterated over finite sums, with $A(0,H)=A(G,0)=0$ for empty sums, and the scalar rule) and the compatibility of $\simeq$ with finite sums,
+\begin{align*}
+\tilde\beta(\mathrm{tw}_\theta(Z))&=\sum_rA\Big(\sum_{r'}c_{rr'}G_{r'},H_r\Big)\simeq\sum_{r,r'}A(c_{rr'}G_{r'},H_r)\\
+&\simeq\sum_{r,r'}A(G_{r'},\sigma(c_{rr'})H_r)\simeq\sum_{r'}A\Big(G_{r'},\sum_r\sigma(c_{rr'})H_r\Big),
+\end{align*}
+and the last sum is $\sum_{r'}A(\mathcal L(x_{0,r'}),\mathcal L(x_{1,r'}))=\tilde\beta(Z)$ by Step 1. Thus $\tilde\beta(\mathrm{tw}_\theta(Z))\simeq\tilde\beta(Z)$.
+
+\emph{Step 3: averaging.} Let $N_\zeta=p^{\mathsf n}-1$. By definition $\beta(Z)-\tilde\beta(Z)=N_\zeta^{-1}h$ with $h=\sum_{l=0}^{N_\zeta-1}\big(\tilde\beta(\mathrm{tw}_{\zeta^l}(Z))-\tilde\beta(Z)\big)$, and $h\simeq0$ by Step 2 (with $\theta=\zeta^l$) and additivity. If $h\simeq0$ and $p\nmid N_\zeta$, then $N_\zeta^{-1}h\simeq0$: $h(0)=0$ and $\exp(h)=1+Y_1$ with $Y_1$ integral and $Y_1(0)=0$; the binomial series $W_1=\sum_{l\ge0}\binom{1/N_\zeta}{l}Y_1^l$ is integral because $1/N_\zeta\in\Z_p$ and the binomial polynomials map $\Z_p$ to $\Z_p$; and $W_1=\exp(h/N_\zeta)$, since both have constant term $1$ and $N_\zeta$-th power $\exp(h)$, and a series $1+Y$ with $(1+Y)^{N_\zeta}=1$ has $Y=0$ in characteristic $0$ (compare the lowest-degree terms: $N_\zeta Y_{\min}=0$). Hence $\beta(Z)\simeq\tilde\beta(Z)$, and Step 1 concludes.
+\end{proof}
+
+\begin{lemma}[From a standard expansion to the engine's normal form]\label{res:P7.S4.R02}\Origin{F}
+Let $\mathfrak D=(p,\mathsf n,N,N',\lambda,\mathsf T,\Theta)$ be a local datum, $\mathsf n=2\nu$, and $\upsilon\in\C_p$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Let $\beta$ be standard with standard data $(\sigma,F,\beta_0,\omega,\omega^*,\zeta)$, and let $X$, $\vartheta$, $S$ be as in the notation above. If $\Theta$ has an orbit theta expansion with unit $\upsilon$, sign $-1$ and Gaussian $\beta$, then there is an integral $U_0\in\C_p[[x_{\mathsf b,r,\alpha,\alpha'}]]$ with
+\[
+\Theta(\upsilon z)=\vartheta\big(\exp(-S)\,U_0\big)=\big(\exp(-S)\,U_0\big)\big(X(z)\big).
+\]
+\item If $\abs\upsilon=1$, $B\in\R$, and $\Theta(\upsilon z)$ has jet valuation $\ge B$ along $\lambda$, then so has $\Theta$. In particular (this is \cref{res:P7.S3.R17}~(b)): if every coefficient of every frame jet of $\Theta(\upsilon z)$ along $\lambda$ in the sense of \cref{res:P7.S3.R16} has absolute value at most $p^{-B}$, then $\Theta$ has jet valuation $\ge B$.
+\end{enumerate}
+\end{lemma}
+{\raggedright
+\Lean{GlobalTheory.T.exists\_integral\_orbit\_series, Formalism.L2.Th1.D.thetaInZ, Formalism.L2.Th1.D.sumE, GlobalTheory.KerStd.integral\_cofactor\_converse, GlobalTheory.KerStd.CofactorConverse.exists\_cofactor}
+}
+\begin{proof}
+(a) Let $T=(T_s)$ be the integral family of \cref{res:P7.S4.R02.L1}~(e), and in the variables $x_{\mathsf b,r,\alpha,\alpha'}$ let $T'_{s,\alpha,\alpha'}(x)=T_s(x_{\alpha\alpha'})$; it is integral without constant term. Let $g_{s,\alpha,\alpha'}(z)=T'_{s,\alpha,\alpha'}(X(z))=T_s\big(X(z_{\alpha\alpha'})\big)$, a family without constant term. For every $(s,\alpha,\alpha')$,
+\[
+\mathbf L_{s,(\alpha,\alpha')}(g(z))=\mathbf L_s\big((T_{s'})_{s'}\big)\big(X(z_{\alpha\alpha'})\big)=Z_s\big(X(z_{\alpha\alpha'})\big)=z_{s,\alpha,\alpha'}
+\]
+by \cref{res:P7.S4.R02.L1}~(e) and (d). Hence, for every $\Psi\in\C_p[[z]]$, substituting $g$ into $\Psi(\mathbf L(z))$ returns $\Psi$. Substituting $g$ into both sides of \eqref{eq:P7S4-orbexp} (with $\mathrm{sg}=-1$) therefore gives
+\begin{equation}\label{eq:P7S4-sub}
+\Theta(\upsilon z)=U(g(z))\,\exp\Big(-\sum_{\alpha,\alpha'}\beta(z_{\alpha\alpha'})\Big).
+\end{equation}
+Let $S'(x)=\sum_{\alpha,\alpha'}\beta\big(Z(x_{\alpha\alpha'})\big)$. By \cref{res:P7.S4.R02.L3}, substituting $x_{\mathsf b,r}\mapsto x_{\mathsf b,r,\alpha,\alpha'}$ and summing over $(\alpha,\alpha')$, $S'\simeq S$; in particular $S'(0)=S(0)=0$ ($\beta_0(0,0)=0$ by (F1)) and $\exp(S-S')$ is integral. By \cref{res:P7.S4.R02.L1}~(d), $S'(X(z))=\sum_{\alpha,\alpha'}\beta(z_{\alpha\alpha'})$. Put $U_0=U(T'(x))\exp(S-S')$; it is integral, as a product of integral series ($U$ integral and $T'$ integral without constant term). Then $\exp(-S)U_0=U(T')\exp(-S')$, and substituting $X(z)$,
+\begin{align*}
+\big(\exp(-S)U_0\big)(X(z))&=U\big(T'(X(z))\big)\exp\big(-S'(X(z))\big)\\
+&=U(g(z))\exp\Big(-\sum_{\alpha,\alpha'}\beta(z_{\alpha\alpha'})\Big)=\Theta(\upsilon z)
+\end{align*}
+by \eqref{eq:P7S4-sub}.
+
+(b) Every entry of the determinants in $G_I$ is linear in $z$, so every monomial of $G_I$ has $z$-degree $D_I=\sum_{s,c}h_{s,c}$. Since $c_{\mu_z}(\Theta(\upsilon z))=\upsilon^{\abs{\mu_z}}c_{\mu_z}(\Theta)$, we get $G_I(x,\partial_z)[\Theta(\upsilon z)]|_{z=0}=\upsilon^{D_I}\,G_I(x,\partial_z)\Theta|_{z=0}$, and $\abs{\upsilon^{D_I}}=1$. The frame jets of \cref{res:P7.S3.R16} are the polynomials $G_I(x,\partial_z)\Phi|_{z=0}$ up to a renaming of the variables $x$, which preserves coefficients (\cref{res:P7.S3.R17}).
+\end{proof}
+
+% ------------------------------------------------------------------ P7.S4.R03
+\begin{theorem}[Orbit gain of one theta step, without operator]\label{res:P7.S4.R03}\Origin{F}
+For a local datum $\mathfrak D$, with $\mathrm{lg}(y)$ the number of digits of $y\in\N$ in base $p$ (\cref{res:P7.S3.R02}: $\mathrm{lg}(0)=0$ and $\mathrm{lg}(y)=\floor{\log_py}+1$ for $y\ge1$), put
+\[
+g_A(\mathfrak D)=\sum_{s\in\mathsf T}\ \sum_{\substack{e\ge1\ \mathrm{odd}\\ \neg(e<\mathsf n\ \wedge\ s+e\in\mathsf T)}}\max\Big(\frac{\mathrm{al}_s}{p^{e}}-\mathrm{cap}(s+e),\,0\Big)-\mathrm{loss}(\mathfrak D),
+\]
+\[
+\mathrm{loss}(\mathfrak D)=\sum_{s\in\Z/\mathsf n}\Big(N'\,\mathrm{lg}(\mathrm{al}_s)+N N'\,\mathrm{lg}\big(\abs{\lambda(s)}-\mathrm{al}_s\big)\Big)+\sum_{s\in\mathsf T}\mathrm{lg}(\mathrm{al}_s)^2
+\]
+(the inner series converges, its terms being at most $\mathrm{al}_s\,p^{-e}$). Let $\upsilon\in\C_p$ with $\abs\upsilon=1$ and let $\beta$ be standard. If $\Theta$ has an orbit theta expansion with unit $\upsilon$, sign $-1$ and Gaussian $\beta$, then $\Theta$ has jet valuation $\ge g_A(\mathfrak D)$ along $\lambda$.
+\end{theorem}
+{\raggedright
+\Lean{GlobalTheory.T.kvalGe\_orbitGainWithoutOperator, GlobalTheory.KerGaussA.kvalGe\_gainA, GlobalTheory.KerGaussA.kernel\_bound, GlobalTheory.KerGaussA.card\_height\_one, GlobalTheory.KerGaussA.mem\_dSet, GlobalTheory.KerStd.gainA, GlobalTheory.KerStd.alLoc}
+}
+\begin{proof}
+Let $(\sigma,F,\beta_0,\omega,\omega^*,\zeta)$ be standard data with $\beta=\beta_{\mathrm{std}}$, and $\mathsf n=2\nu$. By \cref{res:P7.S4.R02}~(a) there is an integral $U_0$ with $\Theta(\upsilon z)=\vartheta(\exp(-S)U_0)$, and by \cref{res:P7.S4.R02}~(b) it suffices to show that $\Theta_1=\vartheta(\exp(-S)U_0)$ has jet valuation $\ge g_A(\mathfrak D)$ along $\lambda$.
+
+Fix a column choice $I$. We apply clause (1) of \cref{res:P7.S3.R16} with: $K_0=\breve{\Q}_p$ (complete) and the endomorphism $\sigma$, which satisfies (U); a primitive $(p^2-1)$-th root of unity of $\breve{\Q}_p$ (one exists by definition of $\breve{\Q}_p$); the law $F$ of (L) and the series $\beta_0$, which satisfies (F1) and (F2); $K=\C_p$ with the isometric inclusion $\breve{\Q}_p\subset\C_p$ and an element $\varpi\in\C_p$ with $\varpi^{p^2-1}=p$ ($\C_p$ is algebraically closed); the families $\omega,\omega^*$ with (OW) and (TD) and $\mathsf n=2\nu$; the integral series $U_0$; the series $S$ itself as the series $\Phi$ with $\Phi(0)=0$ and $\Phi\simeq S$ required there; the top letters $\mathsf T$; the column shape with $\lambda(s)_1$ columns at the letter $s$ and heights $h_{s,c}\le N$; and the column choice $I$. It gives: every coefficient of the frame jet of $\Theta_1$ for $I$, which is $G_I(x,\partial_z)\Theta_1|_{z=0}$ (\cref{res:P7.S3.R17}), has absolute value at most $p^{-E}$, where
+\begin{align*}
+E={}&\sum_{s\in\mathsf T}\sum_{\substack{e'\ge0\\ 2e'+1\notin D(s)}}\max\Big(\frac{\mathrm{al}^G_s}{p^{2e'+1}}-\mathrm{cap}^G(s+2e'+1),\,0\Big)\\
+&-\Big(\sum_{s}\big(N'\mathrm{lg}(\mathrm{al}^G_s)+NN'\mathrm{lg}(\mathrm{ls}^G_s)\big)+\sum_{s\in\mathsf T}\mathrm{lg}(\mathrm{al}^G_s)^2\Big),
+\end{align*}
+with $D(s)=\{\overline{s'-s}:\ s'\in\mathsf T,\ s'\ \text{and}\ s\ \text{of different parity}\}$, $\mathrm{al}^G_s=\#\{c:h_{s,c}=1\}$ for $s\in\mathsf T$ and $\mathrm{al}^G_s=0$ otherwise, $\mathrm{cap}^G(s)=\lambda(s)_1-\mathrm{al}^G_s$ and $\mathrm{ls}^G_s=\sum_ch_{s,c}-\mathrm{al}^G_s$. We show $E=g_A(\mathfrak D)$.
+
+(i) For $s\in\mathsf T$: every column has height at least $1$, and column $c$ has height at least $2$ exactly when $c\le\lambda(s)_2$; so $\#\{c:h_{s,c}=1\}=\lambda(s)_1-\lambda(s)_2$. Hence $\mathrm{al}^G_s=\mathrm{al}_s$ for all $s$. (ii) Consequently $\mathrm{cap}^G(s)=\lambda(s)_1-(\lambda(s)_1-\lambda(s)_2)=\lambda(s)_2$ for $s\in\mathsf T$ and $\mathrm{cap}^G(s)=\lambda(s)_1$ otherwise, i.e.\ $\mathrm{cap}^G=\mathrm{cap}$; and $\mathrm{ls}^G_s=\abs{\lambda(s)}-\mathrm{al}_s$, because $\sum_ch_{s,c}=\abs{\lambda(s)}$. So the subtracted term is $\mathrm{loss}(\mathfrak D)$. (iii) For $e'\ge0$: $2e'+1\in D(s)$ if and only if $2e'+1<\mathsf n$ and $s+(2e'+1)\in\mathsf T$. Indeed, if $s'\in\mathsf T$ and $\overline{s'-s}=2e'+1$, then $2e'+1<\mathsf n$ and $s'=s+(2e'+1)$. Conversely, if $2e'+1<\mathsf n$ and $s'=s+(2e'+1)\in\mathsf T$, then $\overline{s'-s}=2e'+1$, and $s'$ has the parity opposite to $s$ ($\bar s'\equiv\bar s+2e'+1$ modulo the even number $\mathsf n$). (iv) Writing the odd integers as $e=2e'+1$, (i) to (iii) turn the double sum in $E$ into the double sum in $g_A(\mathfrak D)$. Hence $E=g_A(\mathfrak D)$, for every column choice $I$.
+\end{proof}
+
+% ------------------------------------------------------------------ P7.S4.R04 and its lemmas
+\begin{lemma}[Hurwitz-integral series]\label{res:P7.S4.R04.L1}\Origin{F}
+Let $K$ be a field of characteristic $0$ with an ultrametric absolute value and unit ball $\cO$. For a finite set $V$, a series $\Psi\in K[[y_v:v\in V]]$ is \emph{Hurwitz-integral} if $\mu!\,c_\mu(\Psi)\in\cO$ for all $\mu$; $e_v$ denotes the multi-index with entry $1$ at $v$ and $0$ elsewhere.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Integral series and the series $\exp(y_v)$ are Hurwitz-integral. The Hurwitz-integral series form a ring, which is stable under each derivation $\partial_v=\partial/\partial y_v$, and $\mu!\,c_\mu(\partial_v\Psi)=(\mu+e_v)!\,c_{\mu+e_v}(\Psi)$ for all $\mu$.
+\item $\Psi$ is Hurwitz-integral if and only if $\Psi(0)\in\cO$ and every $\partial_v\Psi$ is Hurwitz-integral.
+\item If $\Psi\in K[[y_w:w\in W]]$ ($W$ finite) and $g_w\in K[[y_v:v\in V]]$ ($w\in W$) are Hurwitz-integral and $g_w(0)=0$, then $\Psi((g_w)_w)$ is Hurwitz-integral.
+\item If $\Psi$ is Hurwitz-integral and $\Psi(0)=1$, then $1/\Psi$ is Hurwitz-integral.
+\item If $L_0\in K[[y]]$ (one variable) has $L_0(0)=0$, $L_0'(0)=1$ and integral derivative $L_0'$, then its compositional inverse is Hurwitz-integral. In particular $\mathcal E$ is Hurwitz-integral.
+\item If $K=\breve{\Q}_p$ or $K=\C_p$ and $h\in K[[y_v:v\in V]]$ satisfies $h\simeq0$, then $h\big((\mathcal E(y_v))_{v\in V}\big)$ is Hurwitz-integral.
+\end{enumerate}
+\end{lemma}
+{\raggedright
+\Lean{Formalism.L2.KerInert.Jet.Hur, Formalism.L2.KerInert.Jet.hur\_subst, Formalism.L2.KerInert.Jet.hur\_mul, Formalism.L2.KerInert.Jet.hur\_substInv, GlobalTheory.KerZero.hur\_expF, GlobalTheory.KerZero.hur\_exp, GlobalTheory.AddJet.hur\_of\_simeq0}
+}
+\begin{proof}
+(a) $\mu!\in\Z$, and $\mu!/\mu!=1$ for $\exp(y_v)$ (multi-indices supported on $v$). For a product, $\mu!c_\mu(\Psi\Psi')=\sum_{\mu'\le\mu}\binom{\mu}{\mu'}\big(\mu'!c_{\mu'}(\Psi)\big)\big((\mu-\mu')!c_{\mu-\mu'}(\Psi')\big)$ with $\binom{\mu}{\mu'}=\prod_v\binom{\mu_v}{\mu'_v}\in\Z$; the ultrametric inequality gives the claim. The formula for $\partial_v$ follows from $c_\mu(\partial_v\Psi)=(\mu_v+1)c_{\mu+e_v}(\Psi)$, and it shows stability under $\partial_v$.
+(b) If $\mu\ne0$, choose $v$ with $\mu_v\ge1$; then $\mu!c_\mu(\Psi)=(\mu-e_v)!c_{\mu-e_v}(\partial_v\Psi)$ by (a). This gives "if"; "only if" is (a).
+(c) First, if $g$ is Hurwitz-integral with $g(0)=0$, then $g^e/e!$ is Hurwitz-integral for every $e\ge0$: for $e=0$ it is $1$; for $e\ge1$ it has no constant term and $\partial_v(g^e/e!)=(g^{e-1}/(e-1)!)\,\partial_vg$, which is Hurwitz-integral by induction on $e$ and (a), so (b) applies. Now $\Psi((g_w)_w)=\sum_\mu\big(\mu!c_\mu(\Psi)\big)\prod_w g_w^{\mu_w}/\mu_w!$, and since $g_w(0)=0$ only the finitely many $\mu$ with $\abs\mu\le\abs{\mu''}$ contribute to the coefficient at $\mu''$; each contribution is Hurwitz-integral, so $\Psi((g_w)_w)$ is.
+(d) $1/\Psi=\sum_{e\ge0}(1-\Psi)^e=\sum_ee!\,(1-\Psi)^e/e!$, and only $e\le\abs{\mu''}$ contribute at $\mu''$; apply the first step of (c) to $g=1-\Psi$.
+(e) Let $E_0$ be the inverse; $E_0(0)=0$ and $L_0(E_0(y))=y$, hence $E_0'=\varrho(E_0)$ by the chain rule, with $\varrho=1/L_0'$, which is integral ($L_0'$ is integral with constant term $1$), hence Hurwitz-integral. We show by induction on $M\ge1$ that $i!\,c_i(E_0)\in\cO$ for $i\le M$. For $M=1$: $c_0(E_0)=0$ and $c_1(E_0)=1$. If it holds for $M$, let $E_{\le M}$ be the truncation of $E_0$ in degrees $\le M$; it is Hurwitz-integral without constant term, so $\varrho(E_{\le M})$ is Hurwitz-integral by (c), and $\varrho(E_0)\equiv\varrho(E_{\le M})$ modulo $y^{M+1}$. Hence $M!c_M(E_0')\in\cO$, and $c_M(E_0')=(M+1)c_{M+1}(E_0)$ gives $(M+1)!c_{M+1}(E_0)\in\cO$. For $\mathcal E$ note $\mathcal L'(y)=\sum_{l\ge0}p^{l}y^{p^{2l}-1}$, which is integral with constant term $1$.
+(f) By (e) and (c), $\mathcal E(y_v)$ is Hurwitz-integral without constant term. Let $g=h((\mathcal E(y_v))_v)$; $g(0)=h(0)=0$. Since $\exp(h)$ is integral, it is Hurwitz-integral, so $\exp(g)=\exp(h)((\mathcal E(y_v))_v)$ is Hurwitz-integral by (c), and $\exp(-g)=1/\exp(g)$ by (d). Thus $\partial_vg=\partial_v(\exp(g))\exp(-g)$ is Hurwitz-integral by (a), and $g$ is Hurwitz-integral by (b).
+\end{proof}
+
+\begin{lemma}[The Gaussian in logarithmic coordinates is Hurwitz-integral]\label{res:P7.S4.R04.L2}\Origin{F}
+Let $\sigma$ satisfy (U), $F$ satisfy (L) and $\beta_0$ satisfy (F1) and (F2). Then $A(x,y)=\beta_0(\mathcal E(x),\mathcal E(y))$ is Hurwitz-integral: $\mu_0!\,\mu_1!\,c_{(\mu_0,\mu_1)}(A)\in\breve{\Z}_p$ for all $\mu_0,\mu_1\ge0$.
+\end{lemma}
+{\raggedright
+\Lean{GlobalTheory.T.addCoord\_exponent\_integral\_jets\_unramified, GlobalTheory.AddJet.addC\_integral\_jets, GlobalTheory.AddJet.hur\_addC, GlobalTheory.AddJet.law\_at\_exp, GlobalTheory.AddJet.exp\_mul\_root, GlobalTheory.AddJet.dd\_first, GlobalTheory.AddJet.dd\_second, GlobalTheory.AddJet.conj\_dd', GlobalTheory.AddJet.norm\_root\_sub\_pow}
+}
+\begin{proof}
+We use \cref{res:P7.S4.R04.L1} with $K=\breve{\Q}_p$, and write $\partial_1,\partial_2$ for the derivatives of a series in two variables with respect to its first and second variable.
+
+\emph{Second derivatives.} $F(\mathcal E(x_0),\mathcal E(x_1))=\mathcal E(x_0+x_1)$, since both sides have no constant term and $\mathcal L$ of either is $x_0+x_1$. Let $h_1=\beta_0(F(x_0,x_1),x_2)-\beta_0(x_0,x_2)-\beta_0(x_1,x_2)\simeq0$ (F1). Then
+\[
+D_1:=h_1(\mathcal E(x_0),\mathcal E(x_1),\mathcal E(x_2))=A(x_0+x_1,x_2)-A(x_0,x_2)-A(x_1,x_2)
+\]
+is Hurwitz-integral by \cref{res:P7.S4.R04.L1}~(f). Differentiating, $\partial_{x_0}\partial_{x_1}D_1=(\partial_1^2A)(x_0+x_1,x_2)$ (the second term does not involve $x_1$, the third not $x_0$), which is Hurwitz-integral by \cref{res:P7.S4.R04.L1}~(a); substituting $(x_0,x_1,x_2)\mapsto(y_0,0,y_1)$ and using \cref{res:P7.S4.R04.L1}~(c), $\partial_1^2A$ is Hurwitz-integral. The second relation of (F1) gives in the same way that $\partial_2^2A$ is Hurwitz-integral.
+
+\emph{The mixed coefficient.} Let $\zeta_2\in\breve{\Q}_p$ be a primitive $(p^2-1)$-th root of unity. By \cref{res:P7.S4.R02.L1}~(a), $\sigma(\zeta_2)=\zeta_2^p$, so $\sigma^2(\zeta_2)=\zeta_2^{p^2}=\zeta_2$ and $\abs{\zeta_2}=1$. Since $\zeta_2^{p^{2l}}=\zeta_2$ and $\sigma(\zeta_2)^{p^{2l}}=\sigma(\zeta_2)$ for all $l\ge0$, we have $\mathcal L(\zeta_2x)=\zeta_2\mathcal L(x)$ and $\mathcal L(\sigma(\zeta_2)x)=\sigma(\zeta_2)\mathcal L(x)$; hence (F2) with $c=\zeta_2$, $e=\zeta_2x$, $e'=\sigma(\zeta_2)x$ gives $h_3=\beta_0(\zeta_2x,y)-\beta_0(x,\sigma(\zeta_2)y)\simeq0$, and $\mathcal E(\zeta_2x)=\zeta_2\mathcal E(x)$, $\mathcal E(\sigma(\zeta_2)x)=\sigma(\zeta_2)\mathcal E(x)$. Therefore
+\[
+D_3:=h_3(\mathcal E(x),\mathcal E(y))=A(\zeta_2x,y)-A(x,\sigma(\zeta_2)y)
+\]
+is Hurwitz-integral, and its coefficient at $xy$, which is $(\zeta_2-\sigma(\zeta_2))\,c_{(1,1)}(A)$, lies in $\breve{\Z}_p$. Now $\abs{\zeta_2-\sigma(\zeta_2)}=\abs{1-\zeta_2^{p-1}}=1$: $\zeta_2^{p-1}\ne1$ (as $p-1<p^2-1$) is a root of unity of order prime to $p$, so $\abs{1-\zeta_2^{p-1}}=1$ by \cref{res:P7.S4.R02.L1}~(a). Hence $c_{(1,1)}(A)\in\breve{\Z}_p$.
+
+\emph{Conclusion.} By (F1), $\beta_0(x,0)=\beta_0(0,y)=0$, hence $A(x,0)=A(0,y)=0$ and $c_{(\mu_0,\mu_1)}(A)=0$ if $\mu_0\mu_1=0$. Let $\mu_0,\mu_1\ge1$. If $\mu_0\ge2$, then by \cref{res:P7.S4.R04.L1}~(a) applied twice, $\mu_0!\mu_1!c_{(\mu_0,\mu_1)}(A)=(\mu_0-2)!\,\mu_1!\,c_{(\mu_0-2,\mu_1)}(\partial_1^2A)\in\breve{\Z}_p$. If $\mu_1\ge2$ the same argument uses $\partial_2^2A$. The remaining case $(\mu_0,\mu_1)=(1,1)$ was treated above.
+\end{proof}
+
+\begin{lemma}[Standard orbit series are integral at the jet level]\label{res:P7.S4.R04}\Origin{F}
+Let $\mathfrak D$ be a local datum, $\upsilon\in\C_p$ with $\abs\upsilon=1$, and $\beta$ standard. If $\Theta$ has an orbit theta expansion with unit $\upsilon$, sign $-1$ and Gaussian $\beta$, then $\mu!\,c_\mu(\Theta)\in\cO_{\C_p}$ for every $\mu$, and $\Theta$ has jet valuation $\ge0$ along $\lambda$.
+\end{lemma}
+{\raggedright
+\Lean{GlobalTheory.T.standardOrbitSeries\_valuationBound\_zero, GlobalTheory.KerZero.kvalGe\_zero, GlobalTheory.KerZero.hur\_theta, GlobalTheory.KerZero.xOfZ\_spec, GlobalTheory.KerZero.hur\_pair, GlobalTheory.KerZero.subst\_sumE, GlobalTheory.KerZero.jets\_of\_scaled}
+}
+\begin{proof}
+Let $(\sigma,F,\beta_0,\omega,\omega^*,\zeta)$ be standard data for $\beta$. By \cref{res:P7.S4.R02}~(a), $\Theta(\upsilon z)=\Psi(X(z))$ with $\Psi=\exp(-S)U_0$ and $U_0$ integral. We show that $\Psi(X(z))$ is Hurwitz-integral over $\C_p$, using \cref{res:P7.S4.R04.L1} with $K=\C_p$. The linear forms $\ell^+_{\omega^*_r}(z_{\alpha\alpha'})$ and $\ell^-_{\omega_r}(z_{\alpha\alpha'})$ have integral coefficients ($\abs{\sigma^s(y)}\le1$ for $y\in\breve{\Z}_p$ by \cref{res:P7.S4.R02.L1}~(a)), hence are Hurwitz-integral without constant term; so each $X_{\mathsf b,r,\alpha,\alpha'}(z)$ is Hurwitz-integral without constant term, by \cref{res:P7.S4.R04.L1}~(e) and (c). Next,
+\[
+S(X(z))=\sum_{r,\alpha,\alpha'}\beta_0\big(X_{0,r}(z_{\alpha\alpha'}),X_{1,r}(z_{\alpha\alpha'})\big)=\sum_{r,\alpha,\alpha'}A\big(\ell^+_{\omega^*_r}(z_{\alpha\alpha'}),\ell^-_{\omega_r}(z_{\alpha\alpha'})\big)
+\]
+is Hurwitz-integral by \cref{res:P7.S4.R04.L2} and \cref{res:P7.S4.R04.L1}~(c), and has no constant term; so $\exp(-S)(X(z))=\exp(-S(X(z)))$ is Hurwitz-integral by \cref{res:P7.S4.R04.L1}~(a) and (c). $U_0$ is integral, hence Hurwitz-integral, so $U_0(X(z))$ is Hurwitz-integral by \cref{res:P7.S4.R04.L1}~(c), and the product $\Psi(X(z))$ is Hurwitz-integral by \cref{res:P7.S4.R04.L1}~(a).
+
+Since $c_\mu(\Theta(\upsilon z))=\upsilon^{\abs\mu}c_\mu(\Theta)$ and $\abs\upsilon=1$, $\abs{\mu!\,c_\mu(\Theta)}\le1$ for all $\mu$. Finally, for a column choice $I$ the coefficients of
+\[
+G_I(x,\partial_z)\Theta|_{z=0}=\sum_\mu c_\mu(G_I)\,\mu_z!\,c_{\mu_z}(\Theta)\,x^{\mu_x}
+\]
+are finite sums of products of integers $c_\mu(G_I)$ with elements of absolute value at most $1$, hence have absolute value at most $1=p^{-0}$.
+\end{proof}
+
+% ------------------------------------------------------------------ P7.S4.R05
+\begin{lemma}[Shape conditions give $g_0\le g_A$]\label{res:P7.S4.R05}\Origin{F}
+Let $\mathsf P$ be a point with size data $\mathsf L$ (\cref{res:P3.S4.R02}, \cref{res:P3.S4.R03}): ranks $(k,m,t)$ with $N_j=k+j(t+1)$, the host with group $A$, $n=\abs A$, and top set $\Top$, the top weights $a_t,b_t$ ($t\in\Top$), the derived sizes $a=xb$, $b$ and $X_{\flat\flat}(n)=xn\Xfl$ of the scale (\cref{res:P2.S4.R01a}), the numbers $\eta$ and $S_c$ of \cref{res:P3.S4.R03}~(S16), and $c_G=4S_c$. Let $\mathsf X$ be a gain instance on $(\mathsf P,\mathsf L)$ (\cref{res:P7.S1.R01}), with offsets $\mathrm{off}_j(\rho)$, fills $\mathrm{fill}_j$ formed with the standard weights ($\mathrm{fill}_j(\rho)=b_t+\mathrm{off}_j(\rho)$ if $\rho=(0,t)$ with $t\in\Top$, and $\mathrm{fill}_j(\rho)=\mathrm{off}_j(\rho)$ otherwise; \cref{res:P7.S1.R01}~(6)) and $\kappa_j=\tfrac12\big(N_{j-1}+N_j-k\big)$ (this is the number $\tfrac12\big(k+(2j-1)(t+1)\big)$ of \cref{res:P7.S1.R01}~(6), $t$ the rank; the rank $t$ enters this statement only through $N_j$ and $\kappa_j$, and everywhere else in it the letter $t$ denotes an element of $A$); let $\mathsf G$ be a system of gain constants, with the constants $K_{dl1},K_{dl2}$ of the loss $\mathrm{dl}(p,t_0)$ (\cref{res:P7.S1.R03}~(1)); and let $w_j(\rho)$ be the weight of lift $j$ at the place $\rho$ (the $j$-th component $e_j$ of the parameter at $\rho$, \cref{res:P3.S4.R03}~(S17)). Let $\lambda=(\lambda_{u,i}(\rho))$ be entry diagrams (\cref{res:P7.S4.R01}~(7)); write $\abs{\lambda}$, $\lambda_1$, $\lambda_2$ for the size and the first two row lengths, and $\mathrm{cap}_\rho(\lambda)=\lambda_2$ if $\rho$ is a top place, $\lambda_1$ otherwise. Assume the \emph{shape conditions}: for every word $u$, every $0\le i<m$ and every $\rho\in\Pl$, with $\lambda=\lambda_{u,i}(\rho)$ and $w=w_{i+1}(\rho)$,
+\begin{itemize}
+\item[(Sh1)] $w>0$;
+\item[(Sh2)] if $\rho$ is not a top place: $0\le\abs\lambda-(k-1)w\le4w$;
+\item[(Sh3)] if $\rho$ is a top place: $0\le\abs\lambda-\lambda_1-(k-3)w\le4w$;
+\item[(Sh4)] if $\rho$ is a top place: $2w\le\lambda_1$;
+\item[(Sh5)] $\abs\lambda\le a^2$;
+\item[(Sh6)] $2\log_5(a^2)+2\le k-1$;
+\item[(Sh7)] $X_{\flat\flat}(n)\le a$ and $a>1$;
+\item[(Sh8)] $\mathrm{cap}_\rho(\lambda)\le b+\eta+1+3S_c$;
+\item[(Sh9)] if $\rho=(0,t)$ with $t\in\Top$: $a_t-2c_G\le\lambda_1-\lambda_2$;
+\item[(Sh10)] $\mathrm{cap}_\rho(\lambda)\le\mathrm{fill}_{i+1}(\rho)-\kappa_{i+1}+c_G$;
+\end{itemize}
+and assume further
+\begin{itemize}
+\item[(R)] $\lambda_{u,i}(0,t)_1-\lambda_{u,i}(0,t)_2\le2a$ for all $u$, $0\le i<m$, $t\in\Top$;\quad and\quad $K_{dl1}\ge5$, $K_{dl2}\ge4$.
+\end{itemize}
+Let $p$ be a prime of inert class with (O) ($p\ge5$, $n_p$ even, $n_p\ge2$), $h_p\ne0$ and $p\le X_{\flat\flat}(n)$. Then for every word $u$, every $0\le i<m$, every $t_0\in\operatorname{reps}(p)$ (\cref{res:P7.S1.R01}~(7)) and every $\Theta$,
+\[
+g_0^{(i+1)}(p,t_0)\le g_A\big(\mathfrak D_{u,i,(0,t_0)}(\Theta)\big),
+\]
+where $g_0^{(i+1)}(p,t_0)$ is the orbit gain of \cref{res:P7.S1.R03}~(1) formed with $\mathsf X$, $\mathsf G$ and the standard weights $(\mathfrak a,\mathfrak b)$ of \cref{res:P7.S1.R01}~(6).
+\end{lemma}
+{\raggedright
+\Lean{GlobalTheory.KerStd.WordFree.wordFreeNumber\_le\_orbitBound, Formalism.MainNotions.OrbitPlaces.Shape, GlobalTheory.KerStd.WordFree.loss\_le, GlobalTheory.KerStd.WordFree.lgN\_le, GlobalTheory.KerStd.WordFree.sum\_topsOn, GlobalTheory.KerStd.WordFree.excl\_of\_top}
+}
+\begin{proof}
+Put $j=i+1$. As $p$ is of inert class, it is not of signal class, so $n_p=o_p=\operatorname{ord}(h_p)$ and $\operatorname{pt}_p(t,e)=(0,t+eh_p)$ (\cref{res:P7.S1.R01}~(3), (5)). By \cref{res:P7.S1.R03}~(1) with the standard weights, and by \cref{res:P7.S1.R03.rem}~(i) (for $p$ not of signal class an odd $e$ is excluded for $t$ if and only if $e<o_p$ and $t+eh_p\in\Top$),
+\[
+g_0^{(j)}(p,t_0)=\sum_{t\in\Top(p,t_0)}\ \sum_{\substack{e\ \mathrm{odd}\\ \neg(e<n_p\ \wedge\ t+eh_p\in\Top)}}\Big(\frac{a_t-2c_G}{p^e}-\mathrm{cap}_j(p,t,e)\Big)_+-\mathrm{dl}(p,t_0),
+\]
+with $\mathrm{cap}_j(p,t,e)=\mathrm{fill}_j(0,t+eh_p)-\kappa_j+c_G$ and $\mathrm{dl}(p,t_0)=K_{dl1}\,n_pN_m^2\log_p(2a)+K_{dl2}\,N_v(p,t_0)\log_p(2a)^2$. Since $t_0\in\operatorname{reps}(p)$, $\Top(p,t_0)=\Top\cap(t_0+\langle h_p\rangle)$ (\cref{res:P7.S1.R01.rem}~(ii)).
+
+Let $\mathfrak D=\mathfrak D_{u,i,(0,t_0)}(\Theta)$, with $\mathsf n=n_p$, $N=N_i$, $N'=N_{i+1}$ and $\lambda(s)=\lambda_{u,i}(0,t_0+\bar sh_p)$. The map $s\mapsto t_0+\bar sh_p$ is a bijection from $\Z/n_p$ onto $t_0+\langle h_p\rangle$, and maps $\mathsf T$ onto $\Top(p,t_0)$; in particular $\abs{\mathsf T}=N_v(p,t_0)$. Fix $s\in\mathsf T$ and let $t=t_0+\bar sh_p$. For $e\ge0$, $(0,t_0)^{(s+e)}=(0,t+eh_p)$; so $s+e\in\mathsf T$ if and only if $t+eh_p\in\Top$, $\mathrm{cap}(s+e)=\mathrm{cap}_{(0,t+eh_p)}(\lambda_{u,i}(0,t+eh_p))\le\mathrm{cap}_j(p,t,e)$ by (Sh10), and $\mathrm{al}_s=\lambda_{u,i}(0,t)_1-\lambda_{u,i}(0,t)_2\ge a_t-2c_G$ by (Sh9).
+
+\emph{The gain sums.} For odd $e$ the condition $\neg(e<n_p\wedge t+eh_p\in\Top)$ in $g_0^{(j)}(p,t_0)$ is therefore the condition $\neg(e<n_p\wedge s+e\in\mathsf T)$ in $g_A(\mathfrak D)$, and for these $e$, as $y\mapsto y_+$ is non-decreasing,
+\[
+\Big(\frac{a_t-2c_G}{p^e}-\mathrm{cap}_j(p,t,e)\Big)_+\le\max\Big(\frac{\mathrm{al}_s}{p^e}-\mathrm{cap}(s+e),0\Big).
+\]
+The right-hand terms are non-negative and at most $\mathrm{al}_sp^{-e}$; so both series converge, and the inner sum of $g_0^{(j)}(p,t_0)$ for $t$ is at most the inner sum of $g_A(\mathfrak D)$ for $s$. Summing over $s\in\mathsf T$, that is over $t\in\Top(p,t_0)$, the gain part of $g_0^{(j)}(p,t_0)$ is at most that of $g_A(\mathfrak D)$.
+
+\emph{The losses.} Let $M=N_m$. Then $N_i<N_{i+1}\le M$ (the $N_j$ increase with $j$, and $i+1\le m$), so $M\ge1$; and $\log_p(2a)\ge1$ because $p\le X_{\flat\flat}(n)\le a<2a$ by (Sh7). For integers $y\ge0$ and reals $Y\ge1$ with $y\le Y$ we have $\mathrm{lg}(y)\le\log_pY+1$ (trivial for $y=0$; otherwise $p^{\floor{\log_py}}\le y\le Y$). Now $\mathrm{al}_s\le2a$ (by (R) for $s\in\mathsf T$, and $\mathrm{al}_s=0$ otherwise) and $\abs{\lambda(s)}-\mathrm{al}_s\le\abs{\lambda(s)}\le a^2\le(2a)^2$ by (Sh5). Hence $\mathrm{lg}(\mathrm{al}_s)\le\log_p(2a)+1\le2\log_p(2a)$ and $\mathrm{lg}(\abs{\lambda(s)}-\mathrm{al}_s)\le2\log_p(2a)+1\le3\log_p(2a)$, so that, as $N'\le M$ and $NN'\le M^2$,
+\begin{align*}
+\mathrm{loss}(\mathfrak D)&\le\sum_{s\in\Z/n_p}\big(2M+3M^2\big)\log_p(2a)+\sum_{s\in\mathsf T}4\log_p(2a)^2\\
+&\le5\,n_pM^2\log_p(2a)+4\abs{\mathsf T}\log_p(2a)^2\le\mathrm{dl}(p,t_0),
+\end{align*}
+using $M\le M^2$, $K_{dl1}\ge5$, $K_{dl2}\ge4$ and $\abs{\mathsf T}=N_v(p,t_0)$. Together with the comparison of the gain sums this gives $g_0^{(j)}(p,t_0)\le g_A(\mathfrak D)$.
+\end{proof}
+
+\begin{remark}
+Of the shape conditions, the proof uses only (Sh5), (Sh7), (Sh9) and (Sh10); the hypothesis $h_p\ne0$ is not used (it follows from (O), since $n_p=\operatorname{ord}(h_p)\ge2$). The diagrams $\lambda_{u,i}(\rho)$ are arbitrary diagrams with at most $N_i$ rows: in the formalization the entry data also prescribe their row lengths and carry the kernel series, but neither is used here, so \cref{res:P7.S4.R05,res:P7.S4.R06} hold as stated.
+\end{remark}
+
+% ------------------------------------------------------------------ P7.S4.R06
+\begin{proposition}[Orbit bound without operator for the chain]\label{res:P7.S4.R06}\Origin{F}
+Let $\mathsf P$, $\mathsf L$, $n=\abs A$, the gain instance $\mathsf X$, the gain constants $\mathsf G$ and the entry diagrams $\lambda$ be as in \cref{res:P7.S4.R05}, and assume the shape conditions (Sh1) to (Sh10) and (R) of \cref{res:P7.S4.R05}. For every finite place $w$ of $\LL$ (\cref{res:P3.S4.R02}~(P3)), with residue characteristic $p_w$, let $\upsilon_w\in\C_{p_w}$, and for $\rho\in\Pl$ let $\mathrm{sg}_{w,\rho}\in\C_{p_w}$ and $\beta_{w,\rho}\in\C_{p_w}[[y_s:s\in\Z/n_{p_w}]]$. Assume:
+\begin{itemize}
+\item[(G1)] $\mathrm{sg}_{w,\rho}=-1$ for all $w$ and $\rho$;
+\item[(G2)] for every $w$ such that $p_w$ is of signal class, or of inert class with $\operatorname{ord}(h_{p_w})$ even: $\abs{\upsilon_w}=1$ and $\beta_{w,\rho}$ is standard for every $\rho\in\Pl$.
+\end{itemize}
+Let $w$ be a finite place of $\LL$ such that $p=p_w$ is of inert class, satisfies (O) ($p\ge5$, $n_p$ even, $n_p\ge2$), $h_p\ne0$ and $p\le X_{\flat\flat}(n)$. Let $u$ be a word, $0\le i<m$, and $t_0\in\operatorname{reps}(p)$. Then $\beta_{w,(0,t_0)}$ is standard (by (G2), as $n_p=\operatorname{ord}(h_p)$ is even), hence has no constant term, and every series $\Theta\in\C_p[[z_{s,\alpha,\alpha'}:s\in\Z/n_p,\,\alpha\le N_i,\,\alpha'\le N_{i+1}]]$ which has an orbit theta expansion for the orbit datum $\mathfrak D_{u,i,(0,t_0)}(\Theta)$ with unit $\upsilon_w$, sign $\mathrm{sg}_{w,(0,t_0)}$ and Gaussian $\beta_{w,(0,t_0)}$ has jet valuation
+\[
+\ge\max\big(g_0^{(i+1)}(p,t_0),\,0\big)
+\]
+along $s\mapsto\lambda_{u,i}(0,t_0+\bar sh_p)$, with $g_0^{(i+1)}(p,t_0)$ as in \cref{res:P7.S4.R05}.
+\end{proposition}
+{\raggedright
+\Lean{GlobalTheory.T.orbitBound\_standardSeries\_inertPlaces, GlobalTheory.OrbitBoundStdRec.orbit\_bound\_rec, GlobalTheory.OrbitBoundStdRec.kvalGe\_le, Formalism.MainNotions.OrbitPlaces.OrbitBoundWithoutOperator, Formalism.MainNotions.OrbitPlaces.OrbGe, Formalism.MainNotions.OrbitPlaces.Shape, Formalism.MainNotions.OrbitPlaces.OrbOK, Formalism.MainNotions.OrbitPlaces.Ent, GlobalTheory.KerStd.BeFam}
+}
+\begin{proof}
+Since $p$ is of inert class, it is not of signal class, so $n_p=\operatorname{ord}(h_p)$ (\cref{res:P7.S1.R01}), which is even by (O). By (G2), $\abs{\upsilon_w}=1$ and $\beta_{w,(0,t_0)}$ is standard, and by (G1) the sign is $-1$. Let $\mathfrak D=\mathfrak D_{u,i,(0,t_0)}(\Theta)$; its diagrams are $\lambda_{u,i}(0,t_0+\bar sh_p)$ (\cref{res:P7.S4.R01}~(7)). By \cref{res:P7.S4.R04}, $\Theta$ has jet valuation $\ge0$; by \cref{res:P7.S4.R03}, it has jet valuation $\ge g_A(\mathfrak D)$; and by \cref{res:P7.S4.R05}, $g_0^{(i+1)}(p,t_0)\le g_A(\mathfrak D)$. If $\Theta$ has jet valuation $\ge B$ and $B'\le B$, it has jet valuation $\ge B'$, since $p^{-B}\le p^{-B'}$. If $g_0^{(i+1)}(p,t_0)\le0$, the maximum is $0$ and the first bound applies; otherwise the maximum is $g_0^{(i+1)}(p,t_0)\le g_A(\mathfrak D)$ and the second bound applies.
+\end{proof}

@@ -1,0 +1,1366 @@
+[
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 0,
+  "entry_points_written": 1,
+  "entry_points_open": 0,
+  "still_open": [],
+  "inherited": [],
+  "changed_or_added": [],
+  "real_argument_written": 1,
+  "routine": 0,
+  "classical": 0,
+  "written_elsewhere": 0,
+  "appendix_requests": 0,
+  "pages_added": 1,
+  "notes": "No printed statement changed. Only the proof of res:A.6.19 changed (referee should read it): Vandermonde gives Alt_rho_K = Delta_K, and the transposition argument covers Delta_K(z)=0. Added one sentence on the Lean route (GT sums, weylGT/altBranch). rem:A.6.19.ledger removed; nothing cited it. Build OK: 31 pages, 0 undefined control sequences, 0 multiply defined labels.",
+  "label": "close4:P15_S6:run1"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "entry_points_written": 1,
+  "entry_points_open": 16,
+  "still_open": [
+   "rem:P11.S4.R04.ledger: Local Theorem B sub-engines B2, B3, B4 remainder and alternating arcs (6); Local Theorem C sub-engines extData_extTool, first/second lift, lemGA_rec, lemGB_rec, zTool_of, membership criterion (EC) expCrit_D', h2Bound, wach_basis_lemma, length_bound (10)"
+  ],
+  "inherited": [],
+  "changed_or_added": [
+   "res:P11.S4.R04.L22 (added: membership of determinant columns, from gMem_of/gE_mem)"
+  ],
+  "pages_added": 2,
+  "real_argument_written": 1,
+  "routine": 10,
+  "written_elsewhere": 0,
+  "classical": 0,
+  "appendix_requests": 0,
+  "notes": "Run 2 wrote gMem_of as L22, a stronger form: the expansion rules are derived from R01 (C4). The membership criterion (EC) is now a named open item. The run1 kept copy did not exist, so a copy was saved in the scratch directory. L16 proof and the Ledger were updated. The run2 report and the appended rows are written.",
+  "label": "close4:P11_S4_b:run2"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 0,
+  "entry_points_written": 4,
+  "entry_points_open": 0,
+  "still_open": [],
+  "inherited": [],
+  "changed_or_added": [
+   "res:A.5.27.L1 (added: functions with the theta law)",
+   "res:A.5.27.L2 (added: theta-law functions are uniform limits of theta functions)",
+   "res:A.5.27.L3 (added: approximation by sums of products on an orthogonal sum)"
+  ],
+  "pages_added": 6,
+  "real_argument_written": 3,
+  "routine": 2,
+  "classical": 1,
+  "written_elsewhere": 0,
+  "appendix_requests": 0,
+  "notes": "rem:A.5.27.ledger removed. The Heisenberg identities (source and target) are a routine computation. Density is written as L1-L3 plus the source and target paragraphs; the target case goes through the dagger exchange. Statement of A.5.27 unchanged, proof extended. Build clean: 36 pages. Two optional cite-requests are in the report for P6_S6_c and P6_S4_a.",
+  "label": "close4:P15_S5:run1"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "entry_points_written": 1,
+  "entry_points_open": 3,
+  "still_open": [
+   "rem:P7.S7.R33.ledger (B): three sub-engines of res:P7.S7.R33.L30 still open: restMEM_of_last (386), proposition5_holds (431), plane_gram_of_admitted via PlaneGram.stmt (544). restMEM_of_last was scoped (statement level only); nothing written"
+  ],
+  "inherited": [
+   "rem:P7.S7.R33.ledger (tool conclusions Adm1-Adm20 and field multidegree divisibility, via res:P7.S7.R13.L30) -> upstream res:P7.S7.R13.Ledger"
+  ],
+  "changed_or_added": [
+   "res:P7.S7.R33.L52 (added)",
+   "res:P7.S7.R33.L53 (added)",
+   "res:P7.S7.R33.L54 (added)",
+   "res:P7.S7.R33.L55 (added)",
+   "res:P7.S7.R33.L51 (changed: part (b) now unconditional)"
+  ],
+  "pages_added": 7,
+  "real_argument_written": 4,
+  "classical": 0,
+  "routine": 22,
+  "written_elsewhere": 1,
+  "appendix_requests": 0,
+  "notes": "Item (A), the bound (AT) (atypical_path_small_weight with lemma_t_one), is fully written as L52-L55; L51(b) is now unconditional. Item (B) is not written. The kept copy closure.run1.md did not exist, so closure.md was used as the run-1 report and run 2's rows were appended to it. Build is clean: 105 pages, 0 undefined control sequences, 0 multiply defined labels.",
+  "label": "close4:P7_S7_f:run2"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "entry_points_written": 4,
+  "entry_points_open": 2,
+  "still_open": [
+   "res:P7.S7.R13.Ledger: two auxiliary package clauses of L31, Top.b9 (global_sections_schur, dom 70) and Top.b10 (bracket_polynomial_span, dom 132); the proofs of L23 and R13 do not use them"
+  ],
+  "inherited": [],
+  "changed_or_added": [
+   "res:P7.S7.R13.L47 (added)",
+   "res:P7.S7.R13.L48 (added)",
+   "res:P7.S7.R13.L49 (added)",
+   "res:P7.S7.R13.L50 (added)",
+   "res:P7.S7.R13.L51 (added)",
+   "res:P7.S7.R13.L52 (added)",
+   "res:P7.S7.R13.L53 (added)",
+   "res:P7.S7.R13.L31 (changed: statement now says two unfolded aux clauses, third is L53)"
+  ],
+  "pages_added": 12,
+  "real_argument_written": 7,
+  "classical": 2,
+  "routine": 25,
+  "written_elsewhere": 0,
+  "appendix_requests": 0,
+  "notes": "(Adm9) is now proved (L47-L52), as is Top.b19 (L53). Only the unused b9 and b10 remain. The run1 copy closure.run1.md did not exist, so run 1 was read from closure.md (copy saved in scratch). L47-L53 still need to be added to label_index.tsv. Build: 92 pages, 0 undefined control sequences, 0 multiply defined labels.",
+  "label": "close4:P7_S7_g:run2"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 2,
+  "ledger_remarks_after": 2,
+  "entry_points_written": 4,
+  "entry_points_open": 3,
+  "still_open": [
+   "res:P7.S5.R13.L9.ledger: (RK) from (H2) via coefficientFieldCondition_of_standardKernelComparison/rho_jet_mem (~60 decl), and the pinning of the standard stabiliser datum via trueChain_stabilizers_eq_standardBaseLevel_points/stab_pin (40 decl)",
+   "res:P7.S5.R13.ledger: stabiliser kernel law for (K3), GlobalTheory.KerJ.term_law (242 decl), not reached"
+  ],
+  "inherited": [],
+  "changed_or_added": [
+   "res:P7.S5.R13.L42",
+   "res:P7.S5.R13.L43",
+   "res:P7.S5.R13.L44"
+  ],
+  "pages_added": 7,
+  "real_argument_written": 2,
+  "routine": 1,
+  "classical": 0,
+  "written_elsewhere": 0,
+  "appendix_requests": 0,
+  "notes": "The four closed entry points are hermitian_form_integral_values and rational_integrality_link (written as L42), standardKernelData_with_standardBaseLevels (written as L43 and L44), and trueChain_complexForms_stabiliser_law (routine, delegated in the proof of L10(d)). The proof of L10(c) used to read as immediate; it now says that deriving (RK) is open. Report: reviews/closure/P7_S5_d.closure.run2.md. Rows were appended to closure.md. The closure.run1.md copy did not exist, so a scratch copy was kept instead.",
+  "label": "close4:P7_S5_d:run2"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "entry_points_written": 0,
+  "entry_points_open": 4,
+  "still_open": [
+   "res:P9.S6.R09.Rem: (a) property (TOP), exists_fullLevelAmpleModel_of_semistableReduction (1,160), unchanged; (b) existence of arc points (res:P9.S6.R09.L32 (i)-(iv)): ArcPoint.exists_point (473), Ex.Trait.hasArcData_at_trait (75), OneBasis.exists_isFrame_pow_sq (166); item (i) reduced to (a),(b)"
+  ],
+  "inherited": [],
+  "changed_or_added": [
+   "res:P9.S6.R09.D3",
+   "res:P9.S6.R09.L27",
+   "res:P9.S6.R09.L28",
+   "res:P9.S6.R09.L29",
+   "res:P9.S6.R09.L30",
+   "res:P9.S6.R09.L31",
+   "res:P9.S6.R09.L32"
+  ],
+  "pages_added": 9,
+  "real_argument_written": 4,
+  "classical": 4,
+  "routine": 1,
+  "written_elsewhere": 0,
+  "appendix_requests": 4,
+  "notes": "arcFam's own argument is written as L32 with L27-L31; its named sub-steps (exists_point, hasArcData_at_trait, exists_isFrame_pow_sq) stay open, so 0 named entry points are fully written. TOP was not started. Referee should confirm that (Theta2) and (Theta3) count as classical. The kept copy closure.run1.md was absent and was not created.",
+  "label": "close4:P9_S6_c:run2"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 0,
+  "entry_points_written": 2,
+  "entry_points_open": 0,
+  "still_open": [],
+  "inherited": [],
+  "changed_or_added": [
+   "res:A.9.31.L1 (added: [a]^*M = M^N from Rosati + primitivity, cube theorem)",
+   "res:A.9.31.L2 (added: psi(ay) rig = psi(y)^N kappa_a(c(y)) rig^N, Lean exists_norm_form)",
+   "res:A.9.31.L3 (added: w-twist identity of the datum; drops the Lean's unused evenness hypothesis, stated as stronger form)",
+   "res:A.9.31.L4 (added: torsion bijection over every algebraically closed Omega, with addition, Weil pairing, O-linearity; Lean torsion_eq, OLinTors.main)"
+  ],
+  "pages_added": 7,
+  "real_argument_written": 2,
+  "classical": 1,
+  "routine": 0,
+  "written_elsewhere": 0,
+  "appendix_requests": 0,
+  "notes": "Proof of res:A.9.31 completed (statement unchanged); I also justified its 'In particular' clause (Neron-model citation). Build: OK, 0 errors. Requests: P9_S6_c and P9_S8_b should cite the w0-twist definition, res:P9.S4.R01(5)(a); res:P9.S6.R09.D1 is missing from the stale label_index. Unchanged (binding note): a raw 'é' on line 36 (res:A.9.3).",
+  "label": "close4:P15_S9:run1"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "entry_points_written": 6,
+  "entry_points_open": 15,
+  "still_open": [
+   "res:P12.S8.R18.R1 item (1): spectral properties (SE),(SS) of D6 (endoBlockG, specP 135, cuspReadI 90, stableGA, piTermA 92, cmbPiA, growthPiJ_holds 164, piFin_holds 93, piAdm_pf, twTrSum_pf; ~600 decls)",
+   "res:P12.S8.R18.R1 item (2): properties of D7: (TF) heckeTrace_weightForms 229, (PS) geomURat_eq_geomU 540, (LC) lattice counts 119+116, (SD) split descent match_ctMu 174"
+  ],
+  "inherited": [],
+  "changed_or_added": [
+   "res:P12.S8.R18.D7 (added)",
+   "res:P12.S8.R18.L25 (added)",
+   "res:P12.S8.R18.L26 (added)",
+   "res:P12.S8.R18.L27 (added)",
+   "res:P12.S8.R18.L28 (added)",
+   "res:P12.S8.R18.L29 (added)",
+   "res:P12.S8.R18.L30 (added)"
+  ],
+  "pages_added": 13,
+  "appendix_requests": 1,
+  "real_argument_written": 6,
+  "classical": 2,
+  "routine": 33,
+  "written_elsewhere": 0,
+  "notes": "Run 2 wrote item (2): geomTr, matchUnit, matchSplit, rFamMatch as reductions, and the sub-engines orbital factorisation (51) and ctEx (120, Satake request). Item (1) was not touched because its framework is not on the page. L10 proof now cites L26/L29. The run1 copy closure.run1.md was missing; a copy is saved in scratch. Build OK, 99 pages.",
+  "label": "close4:P12_S8_b:run2"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "entry_points_written": 2,
+  "entry_points_open": 15,
+  "still_open": [
+   "rem:P11.S4.R04.ledger: Local Theorem B arc engines (B2 134, B3 165, B4 rest 293, alternating arcs 72/53/251) and Local Theorem C sub-engines (extData_extTool 23, first_lift 43, second_lift 69, lemGA_rec 34, lemGB_rec 80, zTool_of 61, h2Bound 66, length_bound 22, tHor_of 31, newly named)"
+  ],
+  "inherited": [],
+  "changed_or_added": [
+   "res:P11.S4.R04.L23 (added: membership criterion for level expansions, closes (EC))",
+   "res:P11.S4.R04.L24 (added: content-level lifting, conditional on (G)=LemmaGs and (H)=THor instance)"
+  ],
+  "pages_added": 8,
+  "real_argument_written": 2,
+  "routine": 30,
+  "classical": 1,
+  "written_elsewhere": 0,
+  "appendix_requests": 0,
+  "notes": "Run 3 wrote L23 (EC, from expCritN_of/memCrit_of/mem_vanI_at) and L24 (wach_basis_lemma_of_admitted, conditional on THor instance (H)). The truncation clauses it needs were derived from R01b.L8. tHor_of (31) is now named as an open tool; zTool_of was narrowed. Combined report has run-3 rows; run-3 report is closure.run3.md. Build OK, 76 pages.",
+  "label": "close4:P11_S4_b:run3"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 0,
+  "entry_points_written": 5,
+  "entry_points_open": 0,
+  "still_open": [],
+  "inherited": [],
+  "changed_or_added": [
+   "res:P9.S7.R15.L20",
+   "res:P9.S7.R15.L21",
+   "res:P9.S7.R15.L22",
+   "res:P9.S7.R15.L23",
+   "res:P9.S7.R15.L24",
+   "res:P9.S7.R15.L25",
+   "res:P9.S7.R15.L26",
+   "res:P9.S7.R15.L27",
+   "res:P9.S7.R15.L28",
+   "res:P9.S7.R15.L29",
+   "res:P9.S7.R15.L30",
+   "res:P9.S7.R15.L31",
+   "res:P9.S7.R15.L32",
+   "res:P9.S7.R15.L33",
+   "res:P9.S7.R15.L17",
+   "res:P9.S7.R15.L17.Rem",
+   "res:P9.S7.R15.L8.Rem",
+   "res:P9.S7.R15.L6"
+  ],
+  "notes": "14 lemmas (L20-L33) and definitions (e)-(h) placed before L17; L17.Rem is now a Note (label kept). Build: 69 pages (was 53), clean. All 408 Lean names exist; all crefs resolve. Lemma labels are out of file order (cosmetic). Report written under reviews/closure.",
+  "pages_added": 16,
+  "appendix_requests": 0,
+  "classical": 4,
+  "real_argument_written": 14,
+  "routine": 0,
+  "written_elsewhere": 0,
+  "label": "close4:P9_S7_d:run1"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "entry_points_written": 4,
+  "entry_points_open": 0,
+  "still_open": [],
+  "inherited": [
+   "rem:P8.S4.R31.ledger (I1): upstream rem:P8.S4.R07.ledger (L1)-(L4), inputs of L10",
+   "rem:P8.S4.R31.ledger (I2): upstream rem:P8.S4.R27.L2.ledger item (3), the chain recursion (qx_chainAllBoth) used in L18(b)"
+  ],
+  "changed_or_added": [
+   "res:P8.S4.R31.L14 (added: Bessel transform of differential operators, criterion for a polynomial lift)",
+   "res:P8.S4.R31.L15 (added: Toda operators AA_r, AA^vee_r on the big cell = radial hats)",
+   "res:P8.S4.R31.L16 (added: polynomial lifts of Ahat(y), Ahat^vee(y))",
+   "res:P8.S4.R31.L17 (added: leading coefficients of conjugated Capelli operators)",
+   "res:P8.S4.R31.L18 (added: radial identities and polynomial lifts of rh(y), rh^vee(y))"
+  ],
+  "pages_added": 11,
+  "real_argument_written": 5,
+  "written_elsewhere": 0,
+  "classical": 0,
+  "routine": 0,
+  "appendix_requests": 0,
+  "notes": "All four lifts are written, so nothing is open in this unit. rem:P8.S4.R27.L2.ledger is missing from label_index.tsv, so the Ledger names it in \\texttt and does not \\cref it. P8_S4_f (R07.L19(iv), L21(ii)) also calls chain_recursion_all_levels; this is filed as a request to that file. Reports: reviews/closure/P8_S4_g.closure.run2.md; combined report updated.",
+  "label": "close4:P8_S4_g:run2"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 0,
+  "entry_points_written": 4,
+  "entry_points_open": 0,
+  "still_open": [],
+  "inherited": [],
+  "changed_or_added": [
+   "res:P7.S6.R15.L32",
+   "res:P7.S6.R15.L33",
+   "res:P7.S6.R15.L34",
+   "res:P7.S6.R15.L35",
+   "res:P7.S6.R15.L36",
+   "res:P7.S6.R15.L37",
+   "res:P7.S6.R15.L15 (proof)",
+   "res:P7.S6.R15.L17 (proof)",
+   "res:P7.S6.R15.Ledger (rewritten as pointer remark, label kept)"
+  ],
+  "appendix_requests": 0,
+  "classical": 0,
+  "routine": 0,
+  "written_elsewhere": 0,
+  "real_argument_written": 4,
+  "pages_added": 14,
+  "notes": "The Ledger label stays on a pointer remark that has no open items, because 4 files cite it. The fourth pass grew the section from 37 to 68 pages. L37 (T5) U_pt conditions are marked INFERRED: tie_of_forms was read only to its hypotheses. res:P14.S2.R30ba.D6 is missing from label_index; the request is in the run-2 report, which was written under reviews.",
+  "label": "close4:P7_S6_c:run2"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "entry_points_written": 4,
+  "entry_points_open": 11,
+  "still_open": [
+   "rem:P11.S4.R04.ledger: (1) Local Theorem B arc engines B2 (134), B3 (165), B4 remainder (293), alternating arcs (72, 53, 251); (2) Local Theorem C extData_extTool (23, needs QTool_of_open 11), first_lift_of_hypotheses (43), second_lift_at_situation (69), lemGB_rec (80), h2Bound_of_hypotheses (66)"
+  ],
+  "inherited": [],
+  "changed_or_added": [
+   "res:P11.S4.R04.L25 (added: Stage 1 of Step (II), from length_bound_of_hypotheses)",
+   "res:P11.S4.R04.L26 (added: expansion property of truncations THor, from tHor_of)",
+   "res:P11.S4.R04.L27 (added: Wach element of the odd-letter Frobenius lifting, from lemGA_rec)",
+   "res:P11.S4.R04.L28 (added: truncation matrix (Z1),(Z2), used part of zTool_of)"
+  ],
+  "pages_added": 11,
+  "real_argument_written": 4,
+  "routine": 35,
+  "classical": 0,
+  "written_elsewhere": 0,
+  "appendix_requests": 0,
+  "notes": "Four lemmas added (L25-L28); only proofs and notes changed elsewhere (L16 proof, L22/L24 notes). extData_extTool examined but left open: it needs QTool (QTool_of_open, 11). Build OK at 87 pages; 67/67 new Lean names resolve. Report is reviews/closure/P11_S4_b.closure.run4.md; rows appended to closure.md. P11_S2_a rem:P11.S2.R01b.bc should update its open list.",
+  "label": "close4:P11_S4_b:run4"
+ },
+ {
+  "compiled": true,
+  "ledger_remarks_before": 1,
+  "ledger_remarks_after": 1,
+  "entry_points_written": 3,
+  "entry_points_open": 12,
+  "still_open": [
+   "res:P12.S8.R18.R1: item (1) spectral expansion properties (SE),(SS) of D6 (endoBlockG, specP, cuspReadI, stableGA, piTermA, cmbPiA, growthPiJ_holds, piFin_holds, piAdm_pf, twTrSum_pf; ~600 decls); item (2) properties (TF) (229) and (PS) (540) of D7"
+  ],
+  "inherited": [],
+  "changed_or_added": [
+   "res:P12.S8.R18.L31",
+   "res:P12.S8.R18.L32",
+   "res:P12.S8.R18.L33",
+   "res:P12.S8.R18.L34",
+   "res:P12.S8.R18.L35",
+   "res:P12.S8.R18.L36",
+   "res:P12.S8.R18.L37",
+   "res:P12.S8.R18.L38",
+   "res:P12.S8.R18.L39",
+   "res:P12.S8.R18.L40",
+   "res:P12.S8.R18.L41",
+   "res:P12.S8.R18.L27",
+   "res:P12.S8.R18.L28",
+   "res:P12.S8.R18.L29",
+   "res:P12.S8.R18.D7"
+  ],
+  "appendix_requests": 1,
+  "pages_added": 18,
+  "real_argument_written": 3,
+  "classical": 1,
+  "routine": 22,
+  "written_elsewhere": 0,
+  "notes": "Run 3 proved properties (LC) and (SD) of D7 in new lemmas L31-L41 (117 pages; build clean). L27, L28(b) and L29 no longer assume (LC)/(SD), so their statements changed; D7 now forward-references L36/L41. Still open in R1: (SE),(SS) and (TF),(PS). Reports: reviews/closure/P12_S8_b.closure.run3.md, merged into P12_S8_b.closure.md.",
+  "label": "close4:P12_S8_b:run3"
+ },
+ {
+  "compiled": true,
+  "results_audited": 16,
+  "exact": 13,
+  "deviations": 2,
+  "wrong": 1,
+  "not_checked": 0,
+  "proofs_reviewed": 15,
+  "proofs_sound": 13,
+  "blockers": 0,
+  "majors": 2,
+  "minors": 4,
+  "outlines_found": 0,
+  "proofs_repaired": 2,
+  "statements_corrected": 4,
+  "needs_proof_repair": [],
+  "ledger_remarks_after": 0,
+  "ledger_restored": 0,
+  "inherited_resolved": 0,
+  "still_open": [],
+  "changed_by_referee": [
+   "res:P7.S6.R15.L16",
+   "res:P7.S6.R15.L18",
+   "res:P7.S6.R15.L21",
+   "rem:P7.S6.R15.cmp"
+  ],
+  "notes": "L24 and L25 had a major gap: chart equality needed the preferred representative's coupling cosets. Repaired using cosetIn_rep_up / prefRep_eq_of_normal. rem:cmp(2) had the divisibility reversed; corrected. L16's vague weakened hypothesis is now precise. L26 at i=m still rests on Step 2 of R26.L14's proof (stated only for i<m); request kept. Build OK, 0 undefined control sequences.",
+  "label": "referee4:P7_S6_c:1/2"
+ },
+ {
+  "compiled": true,
+  "results_audited": 23,
+  "exact": 11,
+  "deviations": 1,
+  "wrong": 0,
+  "not_checked": 11,
+  "proofs_reviewed": 22,
+  "proofs_sound": 17,
+  "blockers": 0,
+  "majors": 1,
+  "minors": 4,
+  "outlines_found": 0,
+  "proofs_repaired": 1,
+  "needs_proof_repair": [
+   {
+    "file_key": "P11_S4_b",
+    "unit": "res:P11.S4.R04.L12",
+    "issue": "(B2)-(B4) inner arc theorems open (134, 165, 382 of which 293 open); recorded in rem:P11.S4.R04.ledger (1)(i)"
+   },
+   {
+    "file_key": "P11_S4_b",
+    "unit": "res:P11.S4.R04.L13",
+    "issue": "(b) alternating arcs of length 2, 3 open (72, 53, 251 declarations); Ledger (1)(ii)"
+   },
+   {
+    "file_key": "P11_S4_b",
+    "unit": "res:P11.S4.R04.L15",
+    "issue": "Step (I) engines extData_extTool (23, +QTool_of_open 11), first_lift_of_hypotheses (43), second_lift_at_situation (69) open; Ledger (2)(i)"
+   },
+   {
+    "file_key": "P11_S4_b",
+    "unit": "res:P11.S4.R04.L16",
+    "issue": "(a) second odd-letter lift lemGB_rec (80) and (c) hypothesis (H2) h2Bound_of_hypotheses (66) open; Ledger (2)(ii),(iii)"
+   }
+  ],
+  "ledger_remarks_after": 1,
+  "ledger_restored": 0,
+  "inherited_resolved": 0,
+  "statements_corrected": 1,
+  "still_open": [
+   "rem:P11.S4.R04.ledger: (1) Local Theorem B arc theorems B2-B4 and alternating-arc lifts; (2) Local Theorem C extData_extTool/QTool, first_lift, second_lift, lemGB_rec, h2Bound"
+  ],
+  "changed_by_referee": [
+   "res:P11.S4.R04.L16"
+  ],
+  "notes": "Fourth-pass L18-L28 checked against Lean: statements exact (stronger forms), proofs sound. Repaired L14(c): Weierstrass/triangularity step had been hidden behind ninQbP_of. L16(c) hypothesis (H2) restated precisely. 11 statements (D1, D2, L11-L15, L17, L8, L9, L6) not unfolded field by field. Ledger accurate; sizes re-measured. Build OK, 88 pages.",
+  "label": "referee4:P11_S4_b"
+ },
+ {
+  "compiled": true,
+  "results_audited": 18,
+  "exact": 14,
+  "deviations": 3,
+  "wrong": 0,
+  "not_checked": 1,
+  "proofs_reviewed": 18,
+  "proofs_sound": 16,
+  "blockers": 0,
+  "majors": 2,
+  "minors": 4,
+  "outlines_found": 0,
+  "proofs_repaired": 3,
+  "needs_proof_repair": [],
+  "ledger_remarks_after": 0,
+  "ledger_restored": 0,
+  "inherited_resolved": 0,
+  "statements_corrected": 3,
+  "changed_by_referee": [
+   "res:P9.S7.R15.L8.Rem",
+   "res:P9.S7.R15.L6",
+   "res:P9.S7.R15.L22"
+  ],
+  "still_open": [],
+  "notes": "L20-L33 check out: statements exact, proofs sound, no outlines. Repaired: L22 used hw_p/am_p for all p in N but they were defined only for prime p (fixed in (e)); L30(iii) was missing the df=0 step; in L8.Rem and L6, cref L13--L33 printed a range that left out L17-L19 (now L13--L19). L17 statement NOT CHECKED (Model/CptOver not re-unfolded; unchanged). No Ledger remarks left.",
+  "label": "referee4c:P9_S7_d"
+ },
+ {
+  "compiled": true,
+  "results_audited": 13,
+  "exact": 12,
+  "deviations": 1,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 13,
+  "proofs_sound": 12,
+  "blockers": 0,
+  "majors": 2,
+  "minors": 4,
+  "outlines_found": 1,
+  "proofs_repaired": 0,
+  "needs_proof_repair": [
+   {
+    "file_key": "P8_S4_g",
+    "unit": "res:P8.S4.R31.L10",
+    "issue": "(b): single-place germ data (U(x), A(x), Gram positivity, limits for R07.L13(b), germ rates; top-level O(|x|^-1) bound is the single-place copy LatticeGerm.top_core) asserted, not derived; entry GlobalTheory.LatticeGerm.germAtPD_of_cptCoef (55 dom). Now Ledger item (L1)."
+   }
+  ],
+  "ledger_restored": 1,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "rem:P8.S4.R31.ledger: (L1) single-place germ data of L10(b), germAtPD_of_cptCoef (55 dom); inherited (I1) R07 ledger (L1)-(L4),(L6); (I2) R27.L2 ledger item 3; (I3) R27.L2 ledger item 1 via R27.L18(ii)"
+  ],
+  "changed_by_referee": [
+   "res:P8.S4.R31.L8"
+  ],
+  "inherited_resolved": 0,
+  "statements_corrected": 1,
+  "notes": "Pass 4 wrote L12-L18 soundly. The pass-4 claim that nothing in the unit is open is false: L10(b)'s germ data are unproved, and the top-level rate is a local copy, not the upstream item. Inherited inputs were under-listed (degree of plane wave, vector isomorphism, R07 (L6), R27.L18 item 1); all now recorded. Fixed L8(b): P^± uses arbitrary u_±. Build OK.",
+  "label": "referee4:P8_S4_g"
+ },
+ {
+  "compiled": true,
+  "results_audited": 10,
+  "exact": 9,
+  "deviations": 1,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 6,
+  "proofs_sound": 6,
+  "blockers": 0,
+  "majors": 0,
+  "minors": 1,
+  "outlines_found": 0,
+  "proofs_repaired": 0,
+  "needs_proof_repair": [],
+  "ledger_remarks_after": 1,
+  "ledger_restored": 0,
+  "inherited_resolved": 3,
+  "statements_corrected": 1,
+  "still_open": [
+   "rem:P14.S2.R31b.ledger: (1) interiors of NormChoiceConstructed, NAllCAlt, RealExpansionExtraData predicates, DV.Geo/ShimX/Mdl; (2) KFTie and KFTie.UnIs inside EntOk; (3) inherited from R30ba.ledger (B7): IndefiniteRealisation interior"
+  ],
+  "changed_by_referee": [
+   "res:P14.S2.R31b.L2",
+   "res:P14.S2.R31b.L3",
+   "res:P14.S2.R31b.L6"
+  ],
+  "notes": "The fourth pass's L6 checks out against the Lean. L2 (d)(6) said \"frame\" where the Lean has the basis, and the 1<=j<=m scope was missing; fixed. Ledger: theta adaptedness is resolved by (Ad) of P7.S5.R11, and the three inherited items are resolved upstream. Added KFTie.UnIs and the missing cone sizes. P16_S15 needs its ledger entry updated.",
+  "label": "referee4:P14_S2_j"
+ },
+ {
+  "compiled": true,
+  "results_audited": 14,
+  "exact": 13,
+  "deviations": 1,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 13,
+  "proofs_sound": 13,
+  "blockers": 0,
+  "majors": 0,
+  "minors": 3,
+  "outlines_found": 0,
+  "proofs_repaired": 0,
+  "needs_proof_repair": [],
+  "ledger_restored": 0,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "res:P7.S5.R13.L9.ledger: (RK) of L10(c) via coefficientFieldCondition_of_standardKernelComparison (6) and pinning (Pin) of L10(d) via trueChain_stabilizers_eq_standardBaseLevel_points (40)",
+   "res:P7.S5.R13.ledger: stabiliser kernel law for (K3), classSum_term_law_stabiliser_target = KerJ.term_law (242)"
+  ],
+  "changed_by_referee": [
+   "res:P7.S5.R13.D2",
+   "res:P7.S5.R13.L26",
+   "res:P7.S5.R13.L27"
+  ],
+  "inherited_resolved": 0,
+  "statements_corrected": 1,
+  "notes": "D2 was a deviation and is fixed: it used \"lies over a row point\" before L43 defines it, and L43 covers only the generic frame case; the sigma0/xi0 ties and the prime-datum validity were missing. L26 and L27 now say the C^W definitions are read on V. The L26(b) coset count is now written out. All 13 proofs are sound: no outlines, blockers or majors. 2 Ledger remarks remain, neither inherited.",
+  "label": "referee4:P7_S5_d:1/2"
+ },
+ {
+  "compiled": true,
+  "results_audited": 3,
+  "exact": 2,
+  "deviations": 1,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 1,
+  "proofs_sound": 1,
+  "blockers": 0,
+  "majors": 0,
+  "minors": 3,
+  "outlines_found": 0,
+  "proofs_repaired": 0,
+  "needs_proof_repair": [],
+  "ledger_remarks_after": 1,
+  "ledger_restored": 0,
+  "still_open": [
+   "rem:P14.S2.R14.ledger: one inherited item, interiors of column-data sub-records open in rem:P14.S2.R31b.ledger (NormChoiceConstructed, NAllCAlt, RealExpansionExtraData)"
+  ],
+  "changed_by_referee": [
+   "res:P14.S2.R14.D1",
+   "res:P14.S2.R14.D3"
+  ],
+  "statements_corrected": 1,
+  "inherited_resolved": 1,
+  "notes": "D1 used one-based lift indices while D3 and R31l.L11 use zero-based ones, so the clauses were off by one; a convention sentence now fixes this. D3 (a5) wording clarified. L7 proof sound; three minor fixes made. D15 ledger item now closed upstream. A false claim that the period-step builder is open was removed. One inherited R31b item stays open.",
+  "label": "referee4:P14_S2_e"
+ },
+ {
+  "compiled": true,
+  "results_audited": 17,
+  "exact": 11,
+  "deviations": 3,
+  "wrong": 0,
+  "not_checked": 3,
+  "proofs_reviewed": 15,
+  "proofs_sound": 13,
+  "blockers": 2,
+  "majors": 1,
+  "minors": 3,
+  "outlines_found": 2,
+  "proofs_repaired": 1,
+  "needs_proof_repair": [
+   {
+    "file_key": "P12_S8_b",
+    "unit": "res:P12.S8.R18.L6",
+    "issue": "Layer (4), the only proof of part (c), is an outline: the base change to an unramified O'/O (coreBC, 111 decls) and the removal of PL_l-triviality (raw_main, 69; raw 182 in all) are only named. Part (c) feeds P1 in L7. New Ledger res:P12.S8.R18.R2 records it."
+   }
+  ],
+  "ledger_restored": 1,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "res:P12.S8.R18.R1: spectral properties (SE), (SS) of D6 and (TF), (PS) of D7, inputs of L10(b) step (2)",
+   "res:P12.S8.R18.R2: L6(c) reductions (coefficient base change coreBC, PL_l quotient raw_main), on no earlier Ledger"
+  ],
+  "statements_corrected": 3,
+  "changed_by_referee": [
+   "res:P12.S8.R18.D5",
+   "res:P12.S8.R18.L6",
+   "res:P12.S8.R18.L16",
+   "res:P12.S8.R18.R2"
+  ],
+  "inherited_resolved": 0,
+  "notes": "L10 repaired: (a) now cites Steps 2-3 of P10.S8.R11's proof; step (2) of (b), previously an outline, rewritten from rIdent. New Ledger R2 for L6(c) (180 decls), an item missed by every earlier pass. Statements of L17(b), L18(b)-(d) and R18 not unfolded. label_index needs R2. Build OK: 120 pages, 0 undefined control sequences, 0 multiply defined labels.",
+  "label": "referee4:P12_S8_b:1/2"
+ },
+ {
+  "compiled": true,
+  "results_audited": 11,
+  "exact": 9,
+  "deviations": 1,
+  "wrong": 1,
+  "not_checked": 0,
+  "proofs_reviewed": 10,
+  "proofs_sound": 8,
+  "blockers": 1,
+  "majors": 2,
+  "minors": 3,
+  "outlines_found": 1,
+  "proofs_repaired": 1,
+  "needs_proof_repair": [
+   {
+    "file_key": "P14_S2_c",
+    "unit": "res:P14.S2.R03.L1",
+    "issue": "Step (P2) applies L9(b) to an initial column input I with all its conditions (incl. admissible own chart-index families) and depth-2m local constants that the page never constructs; Lean: first clause of InEx.lg_colIn via InEx.exists_colIn (292 decls) and Col2.exists_chIdx (244). Ledger restored."
+   }
+  ],
+  "ledger_restored": 1,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "rem:P14.S2.R03.L1.ledger: initial column input with its conditions and depth-2m local constants, input of L9(b) in step (P2) of R03.L1 (InEx.lg_colIn / exists_colIn, 292 decls; exists_chIdx, 244)"
+  ],
+  "changed_by_referee": [
+   "res:P14.S2.R26.L14",
+   "res:P14.S2.R26.L16",
+   "rem:P14.S2.R03.L1.ledger",
+   "rem:P14.S2.R03.scope"
+  ],
+  "statements_corrected": 1,
+  "inherited_resolved": 0,
+  "notes": "L14: statement now defines level charts/step levels at (D,T,bad) (were undefined); Step 3 was an outline (chart_of dom 153) and is written out. R03.L1: third pass's 'closed' claim was false; Ledger restored, scope remark corrected. L15(b)/L16/L17 checked against Lean, fourth-pass route claim holds. Requests: label_index title, P16_S15 row, P14_S2_h/l wording.",
+  "label": "referee4:P14_S2_c"
+ },
+ {
+  "compiled": true,
+  "results_audited": 14,
+  "exact": 10,
+  "deviations": 4,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 16,
+  "proofs_sound": 13,
+  "blockers": 0,
+  "majors": 1,
+  "minors": 5,
+  "outlines_found": 0,
+  "proofs_repaired": 1,
+  "needs_proof_repair": [
+   {
+    "file_key": "P13_S4_c",
+    "unit": "res:P13.S4.R02.L15",
+    "issue": "inherited: Step 1 uses property (TOP) (exists_fullLevelAmpleModel_of_semistableReduction, ~1,160 decls), item (a) of open res:P9.S6.R09.Rem; rest now cited to P9.S6.R09.L17, L18"
+   },
+   {
+    "file_key": "P13_S4_c",
+    "unit": "res:P13.S4.R02.L7",
+    "issue": "inherited: via L15 (TOP) and hypothesis (PM) of L14 (compactifiedModuli_partOne = partI_closed), depends on open res:P9.S6.R09.Rem"
+   }
+  ],
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "rem:P13.S4.R02.L15.ledger: property (TOP) open upstream (res:P9.S6.R09.Rem item (a))",
+   "rem:P13.S4.R02.L7.ledger: (TOP) and (PM) open upstream (res:P9.S6.R09.Rem)"
+  ],
+  "changed_by_referee": [
+   "res:P13.S4.R02.L13",
+   "res:P13.S4.R02.L14",
+   "res:P13.S4.R02.L9",
+   "res:P13.S4.R02.L17",
+   "res:P13.S4.R02.L12"
+  ],
+  "statements_corrected": 5,
+  "inherited_resolved": 0,
+  "ledger_restored": 0,
+  "notes": "Fixed four statement deviations (L13 undefined deg(a); L14 hypotheses named and miscited to A.9.9/A.9.29; L9 cover-field condition imprecise; L17 chi_base undefined) and L12, outside the list (dropped Lean hypotheses). L18(ii) twist-level step written out (major). L15 Ledger narrowed to (TOP) alone, since P9.S6.R09.L17/L18 prove the rest. Two inherited Ledgers remain. Build OK.",
+  "label": "referee4:P13_S4_c"
+ },
+ {
+  "compiled": true,
+  "results_audited": 13,
+  "exact": 13,
+  "deviations": 0,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 17,
+  "proofs_sound": 15,
+  "blockers": 0,
+  "majors": 0,
+  "minors": 8,
+  "outlines_found": 0,
+  "proofs_repaired": 2,
+  "statements_corrected": 0,
+  "inherited_resolved": 1,
+  "ledger_restored": 0,
+  "ledger_remarks_after": 1,
+  "needs_proof_repair": [],
+  "still_open": [
+   "rem:P7.S7.R33.ledger: item (B), signed-chain Gram clause of L30(i) and L30(ii) not proved on page (PlaneGram.stmt 544, restMEM_of_last 386, proposition5_holds 431)"
+  ],
+  "changed_by_referee": [],
+  "notes": "All 13 statements are exact; there are no blockers or majors. Minor repairs in L34(a),(c),(d) and L41. The inherited R13.Ledger item is resolved: the upstream file now proves Adm1-20 (R13.L30(b)) and divisibility (R13.L36(b)). Under the Ledger rule I also edited one parenthetical each in the status paragraphs of L23, L25 and L30, which belong to referee 2; referee 2 should confirm. Build is clean.",
+  "label": "referee4:P7_S7_f:1/2"
+ },
+ {
+  "compiled": true,
+  "results_audited": 14,
+  "exact": 11,
+  "deviations": 1,
+  "wrong": 1,
+  "not_checked": 1,
+  "proofs_reviewed": 18,
+  "proofs_sound": 12,
+  "blockers": 3,
+  "majors": 3,
+  "minors": 2,
+  "outlines_found": 2,
+  "proofs_repaired": 3,
+  "statements_corrected": 2,
+  "inherited_resolved": 2,
+  "ledger_restored": 3,
+  "ledger_remarks_after": 4,
+  "needs_proof_repair": [
+   {
+    "file_key": "P14_S2_h",
+    "unit": "res:P14.S2.R28.L6",
+    "issue": "Steps (2)-(3) are outlines. The series identity's four sub-identities (short series, harmonic phase, cover value, exact identity; entry exists_serOf_ofFive) are not stated or proved on the page, nor are equivalence (i) or one-map row (iii). Step (1) repaired; rem:P14.S2.R28.L6.ledger added"
+   },
+   {
+    "file_key": "P14_S2_h",
+    "unit": "res:P14.S2.R28.L11",
+    "issue": "(a): the exact series identities with a common scalar (SerAll.exists_common via its core variants) are asserted, not proved; rem:P14.S2.R28.L11.ledger"
+   },
+   {
+    "file_key": "P14_S2_h",
+    "unit": "res:P14.S2.R30.L2",
+    "issue": "(S2) row-lift package (rowPk_nonempty, dom 241) and the first transition of (S5) (exists_levelB1_carried_of_levelI_same_gal, dom 404, incl. multiplicity_pos_of_restricted_eigenform_copy_alt, dom 378) are outlines; rem:P14.S2.R30.L2.ledger"
+   }
+  ],
+  "still_open": [
+   "rem:P14.S2.R28.L6.ledger: series identity, equivalence and one-map row of R28.L6 not proved on page",
+   "rem:P14.S2.R28.L11.ledger: exact series identities in R28.L11 (a)",
+   "rem:P14.S2.R30.L2.ledger: (S2) row-lift package and (S5) first transition (multiplicity bound)",
+   "rem:P14.S2.R30.ledger: inherited items (1) exists_realDat_keep and (2) inGeo_and_lUnif_and_lIntegral, still open in P14_S2_k"
+  ],
+  "changed_by_referee": [
+   "res:P14.S2.R28.L7",
+   "res:P14.S2.R30.L10"
+  ],
+  "notes": "R28.L7 printed the wrong Hecke scalar (Lean gives N(P)^{-2 floor(i n_V/2)}; n_V is not always even); fixed in L7 and in the proof of R28.L2. R28.L6 and R30.L2 (S2)/(S5) were outlines; they are now recorded as open in new Ledgers. Inherited items (3) and (4) are dropped because they were closed upstream. P14_S2_k Ledger item (2) on ioExt conflicts with P6.S4.R03.L3.",
+  "label": "referee4:P14_S2_h"
+ },
+ {
+  "compiled": true,
+  "results_audited": 17,
+  "exact": 17,
+  "deviations": 0,
+  "wrong": 0,
+  "not_checked": 0,
+  "statements_corrected": 0,
+  "proofs_reviewed": 17,
+  "proofs_sound": 11,
+  "blockers": 0,
+  "majors": 5,
+  "minors": 4,
+  "outlines_found": 1,
+  "proofs_repaired": 5,
+  "needs_proof_repair": [
+   {
+    "file_key": "P13_S5_b",
+    "unit": "res:P13.S5.R06.L10",
+    "issue": "Still open after the Step 3 rewrite: Ledger items (1a) matching datum (inherited P6.S7.R05 ledger 3a), (1b) FlipMatch.finite_match (17), (1c) T.twisted_form_mem_regular_subspace (90, inside T.twist_regulariser_isGood 108), and (1d) the placewise seesaw triple (inherited 3b, about 25). Item (1d) was used but unrecorded; now recorded."
+   },
+   {
+    "file_key": "P13_S5_b",
+    "unit": "res:P13.S5.R06.L12",
+    "issue": "Ledger item (2) remains: the kappa propagation T.splitting_of_moved_kappa_twist (49) and T.rational_jet_move_exists (81). The decomposition citation was fixed to L21."
+   },
+   {
+    "file_key": "P13_S5_b",
+    "unit": "res:P13.S5.R06",
+    "issue": "Complete except the inner items of L10 and L12 recorded in rem:P13.S5.R06.ledger."
+   }
+  ],
+  "ledger_restored": 0,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "rem:P13.S5.R06.ledger: (1a) L10 matching datum, inherited from P6.S7.R05 ledger item 3a; (1b) FlipMatch.finite_match; (1c) regular-subspace membership; (1d) NEW placewise seesaw triple, inherited from item 3b; (2) kappa propagation inside L12"
+  ],
+  "inherited_resolved": 0,
+  "changed_by_referee": [
+   "res:P13.S5.R06.L21"
+  ],
+  "notes": "New lemma L21 proves the split-supported decomposition that L5, L16 and L12 had cited wrongly to A.4.4. L10 Step 3 is rewritten from the Lean. L15 Step 2 now states the transformation law it needs. The Ledger gains (1d), an inherited item (3b) that L10 used without recording it. L21 relies on the proof of P13.S4.R04.L5(i) being valid for any hermitian form. No statement changed. Report written to reviews/closure.",
+  "label": "referee4:P13_S5_b"
+ },
+ {
+  "compiled": true,
+  "results_audited": 3,
+  "exact": 3,
+  "deviations": 0,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 3,
+  "proofs_sound": 3,
+  "blockers": 0,
+  "majors": 0,
+  "minors": 1,
+  "outlines_found": 0,
+  "proofs_repaired": 0,
+  "needs_proof_repair": [],
+  "ledger_remarks_after": 0,
+  "ledger_restored": 0,
+  "inherited_resolved": 0,
+  "statements_corrected": 0,
+  "still_open": [],
+  "changed_by_referee": [],
+  "notes": "L1-L3 match the Lean exactly and their proofs follow it. One fix: L2 Step 1 said \"M large enough\" (false); now \"some M, e.g. m!\". Checked the removal of rem:A.5.27.ledger: its Heisenberg-identity and density items (source and target) are now proved in the A.5.27 proof, so nothing restored. Appendix D test build still lists rem:A.5.27.ledger and must drop it. Build OK.",
+  "label": "referee4c:P15_S5"
+ },
+ {
+  "compiled": true,
+  "results_audited": 11,
+  "exact": 8,
+  "deviations": 3,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 14,
+  "proofs_sound": 12,
+  "blockers": 0,
+  "majors": 2,
+  "minors": 2,
+  "outlines_found": 0,
+  "proofs_repaired": 2,
+  "needs_proof_repair": [],
+  "ledger_remarks_after": 1,
+  "ledger_restored": 0,
+  "inherited_resolved": 0,
+  "statements_corrected": 3,
+  "changed_by_referee": [
+   "res:P7.S7.R13.L34",
+   "res:P7.S7.R13.L35",
+   "res:P7.S7.R13.L38"
+  ],
+  "still_open": [
+   "res:P7.S7.R13.Ledger: unused package clauses Top.b9, Top.b10 in the statement of L31 (not on this referee's list; unchanged)"
+  ],
+  "notes": "Repaired L28(a): Smith step (pb_abs, 233 lines) written out: B=p^N B_0, kappa<=N from R40.L18(iii),(iv), w-to-p normalisation. Repaired L35(b): Kostant Z-form cited, V_mu fixed to V_lambda. Definitions added: hw_mu (L34), Iso/projectors/E^{L,S}/Pol (L35); L38(e) generality noted. Other proofs sound. Build OK, 94 pages. Report: reviews/closure/P7_S7_g.referee4.md.",
+  "label": "referee4:P7_S7_g:1/2"
+ },
+ {
+  "compiled": true,
+  "results_audited": 20,
+  "exact": 14,
+  "deviations": 6,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 17,
+  "proofs_sound": 15,
+  "blockers": 1,
+  "majors": 1,
+  "minors": 6,
+  "outlines_found": 1,
+  "proofs_repaired": 2,
+  "needs_proof_repair": [],
+  "ledger_remarks_after": 1,
+  "ledger_restored": 0,
+  "inherited_resolved": 0,
+  "statements_corrected": 6,
+  "still_open": [
+   "res:P9.S6.R09.Rem: (a) property (TOP), the top models with ample frames, entry exists_fullLevelAmpleModel_of_semistableReduction (1,160 declarations); (b) existence of arc points, entries exists_point (473), hasArcData_at_trait (75), exists_isFrame_pow_sq (166); item (i), integrality of the key invariant, reduces to (a) and (b)"
+  ],
+  "changed_by_referee": [
+   "res:P9.S6.R09.L7",
+   "res:P9.S6.R09.L8",
+   "res:P9.S6.R09.L9",
+   "res:P9.S6.R09.L12",
+   "res:P9.S6.R09.L13",
+   "res:P9.S6.R11.L9",
+   "res:P9.S6.R11.Rem",
+   "res:P9.S6.R09.D1"
+  ],
+  "notes": "Blocker repaired: R09.L8 Case 2 was an outline, wrongly saying N4 gives a complex arc; rewritten from integral_of_arcs_of_good. Major repaired: R09.L12 put Q(y) as val tau(y,y), not val psi(y); arc packaging rewritten. R11.Rem said no open items, but R11 assumes R09, which needs R09.Rem(i); one sentence now cites it. L8/L12 statements gained D1 cross-references only. Build clean.",
+  "label": "referee4:P9_S6_c:1/2"
+ },
+ {
+  "compiled": true,
+  "results_audited": 14,
+  "exact": 1,
+  "deviations": 7,
+  "wrong": 0,
+  "not_checked": 6,
+  "proofs_reviewed": 19,
+  "proofs_sound": 9,
+  "blockers": 4,
+  "majors": 3,
+  "minors": 3,
+  "outlines_found": 4,
+  "proofs_repaired": 3,
+  "statements_corrected": 7,
+  "inherited_resolved": 0,
+  "ledger_restored": 3,
+  "ledger_remarks_after": 10,
+  "needs_proof_repair": [
+   {
+    "file_key": "P13_S4_b",
+    "unit": "res:P13.S4.R23.L31",
+    "issue": "(b): the block-orthogonal lattice vectors and the coordinate Z are only named. latticeBoundAtMaximum_of_transference rests on Closed.approx (92 dominated declarations) and SmallOperatorExistence.exists_Z (100 lines)."
+   },
+   {
+    "file_key": "P13_S4_b",
+    "unit": "res:P13.S4.R23.L32",
+    "issue": "(b)-(d) are stated with objects the paper never defines (KeyIn, MLine, Step5Loc/Step5Arch, CM point objects). Proofs are sketches resting on cmLowerBound_of_coeffBound (26), LamT.exists_good_cmPt_at_frame via CM.ExObj.cmExists (44), step5Arch_cm (14) and others. L14 and L3 depend on this."
+   },
+   {
+    "file_key": "P13_S4_b",
+    "unit": "res:P13.S4.R23.L29",
+    "issue": "(c),(d) are outlines. The axioms of the abstract height datum are undefined on the page, and their verification is only named: HeightTop.heights_indefinite (89), HeightDefinite.heights_definite (57), height_H1_of_data, htLAM_of, htI2be_of and others."
+   },
+   {
+    "file_key": "P13_S4_b",
+    "unit": "res:P13.S4.R23.L41",
+    "issue": "(c)(ii): 'archimedean theta data' is undefined on the page. Its construction is only named: ArchInputs.archAt_nonempty (58) and archAt_nonempty_of_definite (20)."
+   },
+   {
+    "file_key": "P13_S4_b",
+    "unit": "res:P13.S4.R23.L36",
+    "issue": "(a),(b),(d): short-vector, unipotent-move, analytic-model and descent engines are open (L5 Ledger). The statement objects (splitting tuple, ucomp, aproj, arc inputs) are undefined on the page."
+   },
+   {
+    "file_key": "P13_S4_b",
+    "unit": "res:P13.S4.R23.L37",
+    "issue": "(c)(i)-(iii): CM arc integrality (332), norm bound (129) and length identity (25) are open (L5 Ledger)."
+   }
+  ],
+  "still_open": [
+   "rem:P13.S4.R23.L5.ledger: short-vector/descent engines of L36(a),(b),(d) and CM arc bounds of L37(c)",
+   "rem:P13.S4.R23.L6.ledger: short-theta spanning steps of L38(b), L39 (not my list)",
+   "rem:P13.S4.R23.L7.ledger: short harmonic family, jet non-vanishing, product-form bounds (not my list)",
+   "rem:P13.S4.R23.L8.ledger: base potential, margins, flat datum, interpolation, division, plus archimedean theta data of L41(c)(ii)",
+   "rem:P13.S4.R23.L9.ledger: small translates; inherited P9.S8.R06c.R1 items (4),(5) still open upstream",
+   "rem:P13.S4.R23.L29.ledger: verification of the axioms of the abstract height datum in L29(c),(d)",
+   "rem:P13.S4.R23.L11.ledger: height theory (1,245 declarations) and regularity/realisation arguments",
+   "rem:P13.S4.R23.L31.ledger: lattice approximation in L31(b) (Closed.approx, exists_Z)",
+   "rem:P13.S4.R23.L32.ledger: undefined objects and named arguments of L32(b)-(d)",
+   "rem:P13.S4.R23.ledger: summary, corrected (L3, L13, L14, L31, L32 no longer listed as complete)"
+  ],
+  "changed_by_referee": [
+   "res:P13.S4.R23.L49",
+   "res:P13.S4.R23.L30",
+   "res:P13.S4.R23.L34",
+   "res:P13.S4.R23.L17",
+   "res:P13.S4.R23.L44"
+  ],
+  "notes": "New definitions paragraph (lattice-model frame data, majorant, flows, FJ coefficients, Siegel subspace) and new lemma L49 (bounded-section frequencies are nonnegative). L49 repairs L30's decay step. L33(b) and L19's quotient estimate written out. The summary Ledger had wrongly listed L3, L13, L14, L31, L32 as complete. label_index needs L49 and the three new Ledger remarks.",
+  "label": "referee4:P13_S4_b:1/2"
+ },
+ {
+  "compiled": true,
+  "results_audited": 4,
+  "exact": 3,
+  "deviations": 1,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 4,
+  "proofs_sound": 2,
+  "blockers": 0,
+  "majors": 2,
+  "minors": 1,
+  "outlines_found": 0,
+  "proofs_repaired": 2,
+  "needs_proof_repair": [],
+  "ledger_remarks_after": 0,
+  "ledger_restored": 0,
+  "inherited_resolved": 0,
+  "statements_corrected": 1,
+  "changed_by_referee": [
+   "res:A.9.31.L4"
+  ],
+  "still_open": [],
+  "notes": "L2 Step 2: torus-invariance argument was wrong; I wrote the correct one. L4: expansion over Omega now defined in the Setting. L4(v): functoriality step now cited classically (Faltings--Chai, Lan) with its 57-declaration Lean pointer. L1 and L3 are sound. Unrefereed: the A.9.31 proof rewritten by pass 4. Pre-existing raw é remains at line 36. referee4.md does not exist.",
+  "label": "referee4c:P15_S9"
+ },
+ {
+  "compiled": true,
+  "results_audited": 16,
+  "exact": 16,
+  "deviations": 0,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 15,
+  "proofs_sound": 15,
+  "blockers": 0,
+  "majors": 0,
+  "minors": 4,
+  "outlines_found": 0,
+  "proofs_repaired": 0,
+  "needs_proof_repair": [],
+  "ledger_remarks_after": 2,
+  "ledger_restored": 0,
+  "inherited_resolved": 0,
+  "statements_corrected": 0,
+  "still_open": [
+   "res:P12.S8.R18.R1: properties (SE), (SS) of D6 and (TF), (PS) of D7 (step 2 of L10(b)); about 600 + 229 + 540 declarations",
+   "res:P12.S8.R18.R2: layer (4) of L6, i.e. part (c): coefficient base change (coreBC, 111) and PL_l descent (raw_main, 69)"
+  ],
+  "changed_by_referee": [],
+  "notes": "D7 and L27-L41 (fourth pass) were checked blind against the Lean. All statements are EXACT and all proofs SOUND, with no outlines. Two minor in-proof fixes: L32(g) now derives P(0)!=0 from constant coefficients, not leading ones; L27 gains pointers to classes_finite and regularTwistedOrbit_local_finiteness. Ledger R1 agrees with the file. Report: reviews/closure/P12_S8_b.referee4_2.md. Build OK, 120 pages.",
+  "label": "referee4:P12_S8_b:2/2"
+ },
+ {
+  "compiled": true,
+  "results_audited": 13,
+  "exact": 9,
+  "deviations": 4,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 13,
+  "proofs_sound": 5,
+  "blockers": 0,
+  "majors": 3,
+  "minors": 5,
+  "outlines_found": 0,
+  "proofs_repaired": 8,
+  "needs_proof_repair": [],
+  "ledger_remarks_after": 0,
+  "ledger_restored": 0,
+  "inherited_resolved": 0,
+  "statements_corrected": 4,
+  "changed_by_referee": [
+   "res:P7.S6.R15.L27",
+   "res:P7.S6.R15.L28",
+   "res:P7.S6.R15.L29",
+   "res:P7.S6.R15.L34"
+  ],
+  "still_open": [],
+  "notes": "L15 step m-1 asserted U_beta in J and the kernel claim with only a pointer (stepBefore_oneLevel, dom 27); I wrote the argument. L27(a)/L34(a) lattice clause was false read literally; restated as GLevH.fr_lat. L29 lacked the ValPTied.sg weight field; added. L28 cited (vi) for the character; corrected. Report: reviews/closure/P7_S6_c.referee4_2.md. Build OK, 69 pages.",
+  "label": "referee4:P7_S6_c:2/2"
+ },
+ {
+  "compiled": true,
+  "results_audited": 20,
+  "exact": 12,
+  "deviations": 8,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 24,
+  "proofs_sound": 13,
+  "blockers": 0,
+  "majors": 5,
+  "minors": 5,
+  "outlines_found": 4,
+  "proofs_repaired": 4,
+  "needs_proof_repair": [
+   {
+    "file_key": "P14_S2_k",
+    "unit": "res:P14.S2.R31e.L30",
+    "issue": "Step (4b) uses the split polynomial identity (eq:P14.S2.R31e.L24.poly) and its lift analogue, asserted in fact (S3) of the proof of L24 without argument; entry points GlobalTheory.Hk3.SplitChain.exists_transfer (94 lines; step_match, chain_poly, val_conj, constants) and GlobalTheory.ThetaPrimeHecke.transfer_and_heckePoly; recorded in rem:P14.S2.R31e.L24.ledger; L15 inherits it"
+   },
+   {
+    "file_key": "P14_S2_k",
+    "unit": "res:P14.S2.R31e.L24",
+    "issue": "fact (S3): polynomial identity not proved on the page (only its matched-pair half is used in L24 itself); new Ledger rem:P14.S2.R31e.L24.ledger"
+   }
+  ],
+  "ledger_remarks_after": 7,
+  "ledger_restored": 1,
+  "inherited_resolved": 5,
+  "statements_corrected": 8,
+  "still_open": [
+   "rem:P14.S2.R31e.L24.ledger: split polynomial identity of fact (S3), used in L30 Step (4b) and L15 (new)",
+   "rem:P14.S2.R31e.L16.ledger: four sub-engines of twisted scalar conjugation (dom 190 outline)",
+   "rem:P14.S2.R31e.L1.ledger: definite good-share bridge, stage assemblies, split identity, point_identity_core; upstream R14b items (1),(2), R28.L6, P6.S4.R03.L11, P9 laws, D06.L6",
+   "rem:P14.S2.R31e.L3.ledger: items (2),(4) of the L1 Ledger plus point_identity_core",
+   "rem:P14.S2.R31e.L17.ledger: uniformisation and marking-rule package exists_pkgLaws (dom 62)",
+   "rem:P14.S2.R31e.L19.ledger: five sub-engines of the unit-phase geometric half",
+   "rem:P14.S2.R31e.ledger: summary (L17, L19 Ledgers, exists_realDat_keep, local items, upstream)"
+  ],
+  "changed_by_referee": [
+   "res:P14.S2.R31e.L20",
+   "res:P14.S2.R31e.L24",
+   "res:P14.S2.R31e.L26",
+   "res:P14.S2.R31e.L27",
+   "res:P14.S2.R31e.L28",
+   "res:P14.S2.R31e.L30",
+   "res:P14.S2.R31e.L15",
+   "res:P14.S2.R31e.L16",
+   "rem:P14.S2.R31e.L24.ledger"
+  ],
+  "notes": "Fourth pass called the Hecke closure complete; the split polynomial identity in fact (S3) of L24 (essential for L30 step 4b, hence L15) was only asserted, so I added a Ledger for it. The L20 definition now defines the clauses used by L24-L30 and L15/L16. I fixed the L29 citation and the stale upstream pointers. Report: reviews/closure/P14_S2_k.referee4.md. The build is clean.",
+  "label": "referee4:P14_S2_k"
+ },
+ {
+  "compiled": true,
+  "results_audited": 14,
+  "exact": 10,
+  "deviations": 4,
+  "wrong": 0,
+  "not_checked": 0,
+  "statements_corrected": 4,
+  "proofs_reviewed": 13,
+  "proofs_sound": 11,
+  "blockers": 0,
+  "majors": 0,
+  "minors": 2,
+  "outlines_found": 0,
+  "proofs_repaired": 0,
+  "needs_proof_repair": [
+   {
+    "file_key": "P7_S5_d",
+    "unit": "res:P7.S5.R13.L10",
+    "issue": "Declared open: (RK) of (c) from (H2), coefficientFieldCondition_of_standardKernelComparison (6 decl, ~60 shared; needs induced theta functions thInd, undefined in paper); pinning of the standard stabiliser datum in (d), trueChain_stabilizers_eq_standardBaseLevel_points (40 decl; StabPin, twisted K1 groups undefined). Recorded in res:P7.S5.R13.L9.ledger."
+   },
+   {
+    "file_key": "P7_S5_d",
+    "unit": "res:P7.S5.R13",
+    "issue": "Declared open: stabiliser kernel law for (K3), classSum_term_law_stabiliser_target = KerJ.term_law (242 decl), plus the two L10 items. Recorded in res:P7.S5.R13.ledger."
+   }
+  ],
+  "ledger_restored": 0,
+  "ledger_remarks_after": 2,
+  "still_open": [
+   "res:P7.S5.R13.L9.ledger: (RK) of L10(c) from (H2), coefficientFieldCondition_of_standardKernelComparison (6; ~60 shared), and (Pin) of L10(d), trueChain_stabilizers_eq_standardBaseLevel_points (40)",
+   "res:P7.S5.R13.ledger: stabiliser kernel law for (K3), GlobalTheory.KerJ.term_law (242)"
+  ],
+  "inherited_resolved": 0,
+  "changed_by_referee": [
+   "res:P7.S5.R13.L9",
+   "res:P7.S5.R13",
+   "res:P7.S5.R13.L10",
+   "res:P7.S5.R13.L40",
+   "res:P7.S5.R13.L36",
+   "res:P7.S5.R13.L43",
+   "res:P7.S5.R13.L44"
+  ],
+  "notes": "No blocker or major among the 14. Fixed: undefined top twist depth in L9 (now 2M<=4m+1); imprecise (H2) of R13; undefined objects in L10(d) marked; mu_val indexing in L40; Q(mu) clash in L36; L43/L44 aligned with D2(b). Minor proof edits in L36 Step 1 and L40. Report written to reviews/closure/P7_S5_d.referee4_2.md. Requests: P14_S2_j and P13_S2_a should state one mu_0,j / mu_val indexing.",
+  "label": "referee4:P7_S5_d:2/2"
+ },
+ {
+  "compiled": true,
+  "results_audited": 13,
+  "exact": 13,
+  "deviations": 0,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 13,
+  "proofs_sound": 12,
+  "blockers": 0,
+  "majors": 0,
+  "minors": 7,
+  "outlines_found": 0,
+  "proofs_repaired": 0,
+  "statements_corrected": 0,
+  "inherited_resolved": 0,
+  "ledger_restored": 0,
+  "ledger_remarks_after": 1,
+  "needs_proof_repair": [
+   {
+    "file_key": "P7_S7_g",
+    "unit": "res:P7.S7.R13.L31",
+    "issue": "Package clauses Top.b9 (GlobalSectionsSchur via global_sections_schur, dom 70) and Top.b10 (BracketPolynomialSpan, dom 132) inside AdmT are asserted by L31/L24 but not proved on the page; proof is 'modulo' them; recorded in res:P7.S7.R13.Ledger (L1); unused by L23 and R13."
+   }
+  ],
+  "still_open": [
+   "res:P7.S7.R13.Ledger: Top.b9 (dom 70) and Top.b10 (dom 132), auxiliary AdmT clauses of L31, unused by L23 and R13"
+  ],
+  "changed_by_referee": [],
+  "notes": "All 13 statements EXACT (L50(a) proved for every commutative ring, stronger than Lean); proofs of L43-L53 and L30 sound. Three minor clarifications in the proofs of L43, L44 and L31 (sound before, so not counted as repairs). L31 is OPEN only for b9/b10, which are honestly in the Ledger. Build OK (0 undefined control sequences, 0 multiply defined labels). Report: reviews/closure/P7_S7_g.referee4_2.md.",
+  "label": "referee4:P7_S7_g:2/2"
+ },
+ {
+  "compiled": true,
+  "results_audited": 15,
+  "exact": 12,
+  "deviations": 0,
+  "wrong": 0,
+  "not_checked": 3,
+  "proofs_reviewed": 15,
+  "proofs_sound": 14,
+  "blockers": 0,
+  "majors": 0,
+  "minors": 6,
+  "outlines_found": 0,
+  "proofs_repaired": 2,
+  "needs_proof_repair": [
+   {
+    "file_key": "P7_S7_f",
+    "unit": "res:P7.S7.R33.L30",
+    "issue": "Already open and recorded in the Ledger, item (B): the signed-chain Gram clause of (i) and clause (ii) are not proved on the page. Entry points: PlaneGram.stmt (544 declarations), PairMembershipBlocks.restMEM_of_last (386), Proposition5Numerics.proposition5_holds (431). L21, L7 and Theorem R33 depend on this item."
+   }
+  ],
+  "ledger_restored": 0,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "rem:P7.S7.R33.ledger: item (B), three sub-engines of res:P7.S7.R33.L30 (PlaneGram.stmt 544, restMEM_of_last 386, proposition5_holds 431), about 1361 declarations"
+  ],
+  "inherited_resolved": 0,
+  "changed_by_referee": [],
+  "ledger_remarks_after_note_ignored": "0",
+  "notes": "15 unique results (L51 listed twice). L46-L55 checked against the Lean: all sound, with the bound (AT) now proved on the page. Two minor fixes: L49 \"below\" changed to \"above\"; L51 (D5) now states bb_i>0. Statements of L25, L30, L7 are from 2 Dec and were not checked. The formal remark's claim that two hypotheses are discarded is verified. Build is clean.",
+  "label": "referee4:P7_S7_f:2/2"
+ },
+ {
+  "compiled": true,
+  "results_audited": 20,
+  "exact": 16,
+  "deviations": 4,
+  "wrong": 0,
+  "not_checked": 0,
+  "proofs_reviewed": 18,
+  "proofs_sound": 17,
+  "blockers": 0,
+  "majors": 4,
+  "minors": 5,
+  "outlines_found": 1,
+  "proofs_repaired": 2,
+  "statements_corrected": 1,
+  "inherited_resolved": 0,
+  "needs_proof_repair": [
+   {
+    "file_key": "P9_S6_c",
+    "unit": "res:P9.S6.R09.Rem",
+    "issue": "item (c), new: the reduction of integrality (i) to the unit theorem (PositivityTheory.HtPt.Kftwo.key_isUnit, 49 decls: pair host, square, PEL datum, moduli point, CDVR, key_unit) is only sketched in the proof of L1; the Ledger previously claimed it was on the page"
+   },
+   {
+    "file_key": "P9_S6_c",
+    "unit": "res:P9.S6.R09.L29",
+    "issue": "uses the last clause of (Theta2), quoted as classical. It is the formalization's GlobalTheory.CosetCrit.exists_norm_tx_ge (8 decls; torsion twist plus character averaging), not on the page. Recorded as Rem item (d)"
+   }
+  ],
+  "ledger_restored": 0,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P9.S6.R09.Rem: (a) property (TOP), exists_fullLevelAmpleModel_of_semistableReduction 1,160; (b) arc points, exists_point 473, hasArcData_at_trait 75, exists_isFrame_pow_sq 166; (c) reduction of (i) to the unit theorem, key_isUnit 49; (d) last clause of (Theta2), exists_norm_tx_ge 8"
+  ],
+  "changed_by_referee": [
+   "res:P9.S6.R09.L17",
+   "res:P9.S6.R09.Rem"
+  ],
+  "notes": "Ledger overclaimed: key_isUnit (49) was only outlined in L1's proof. L1 now cites hypothesis (i), and the reduction is Rem(c). Last clause of (Theta2) judged non-classical (exists_norm_tx_ge): Rem(d), with a pointer added to the Theta paragraph. L17 gained the (LC) hypothesis. L16 fixed-point step completed. Tab typo fixed in L30. Build clean, 99 pages. Other files citing Rem should add (c) and (d).",
+  "label": "referee4:P9_S6_c:2/2"
+ },
+ {
+  "compiled": true,
+  "results_audited": 10,
+  "exact": 6,
+  "deviations": 3,
+  "wrong": 0,
+  "not_checked": 1,
+  "proofs_reviewed": 19,
+  "proofs_sound": 11,
+  "blockers": 2,
+  "majors": 3,
+  "minors": 2,
+  "outlines_found": 2,
+  "proofs_repaired": 2,
+  "needs_proof_repair": [
+   {
+    "file_key": "P13_S4_b",
+    "unit": "res:P13.S4.R23.L38",
+    "issue": "(a) chart independence of local depth: the relation of the formal biextension data of two integral charts (T.formal_biextensions_related_of_triple_map_over_id, 115 dominated) and the depth comparison (T.biextension_depth_le_of_related) are hidden behind nuLocC_le; earlier declared complete. Now in rem:P13.S4.R23.L38.ledger."
+   },
+   {
+    "file_key": "P13_S4_b",
+    "unit": "res:P13.S4.R23.L42",
+    "issue": "(c)(vi) containment: proof said 'via (ii)', but needs a higher-order division theorem, Containment.division_one (155; divCoreStatement_holds 126), assembled in division_all (160). Proof text corrected; item added to rem:P13.S4.R23.L8.ledger."
+   }
+  ],
+  "ledger_remarks_after": 11,
+  "ledger_restored": 1,
+  "inherited_resolved": 0,
+  "statements_corrected": 3,
+  "changed_by_referee": [
+   "res:P13.S4.R23.L46",
+   "res:P13.S4.R23.L40",
+   "res:P13.S4.R23.L43"
+  ],
+  "still_open": [
+   "rem:P13.S4.R23.L31.ledger: lattice approximation in L31(b)",
+   "rem:P13.S4.R23.L32.ledger: CM point, frame polynomial, height lower bound in L32(b)-(d)",
+   "rem:P13.S4.R23.L5.ledger: short-vector bounds, CM arc integrality/norm engines of L36, L37(c)",
+   "rem:P13.S4.R23.L38.ledger: comparison of two integral charts in L38(a) (new)",
+   "rem:P13.S4.R23.L6.ledger: short-theta spanning steps of L38(b), harmonic family and frame bound of L39(b)-(c); inherited P9.S8.R06c.R1(3)",
+   "rem:P13.S4.R23.L7.ledger: harmonic family, jet non-vanishing, product-form bounds in L40",
+   "rem:P13.S4.R23.L8.ledger: base potential, margins, flat datum, interpolation, division (now also L42(c)(vi) division_one)",
+   "rem:P13.S4.R23.L9.ledger: SmallTranslate.main; inherited P9.S8.R06c.R1(4),(5)",
+   "rem:P13.S4.R23.L29.ledger: abstract height-datum axioms in L29(c)-(d)",
+   "rem:P13.S4.R23.L11.ledger: height theory library and regularity/curve-model arguments",
+   "rem:P13.S4.R23.ledger: summary of the remarks above"
+  ],
+  "notes": "Two hidden real arguments found: L38(a) chart comparison (falsely declared complete) and L42(c)(vi) higher-order division (wrong 'via (ii)'); both now in Ledgers. Repaired L39(b) wrong L31(b) pointer and L40(b)(i) missing short-integers bound (via A.3.10). L6 Ledger now records inherited P9.S8.R06c.R1(3). Report: reviews/closure/P13_S4_b.referee4_2.md. Label index needs rem:P13.S4.R23.L38.ledger.",
+  "label": "referee4:P13_S4_b:2/2"
+ }
+]

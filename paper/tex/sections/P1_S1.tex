@@ -1,0 +1,158 @@
+% Part I, Section 1: The theorems and the classical reductions.
+% Units P1.S1.R02 to P1.S1.R06 (blueprint/results_part1.jsonl), in file order. Final text after review P1_S1.review.md.
+\section{The theorems and the classical reductions}
+
+This section reduces the theorems stated in the Introduction to a single statement about primitive characters. \Cref{res:P1.S1.R02} fixes the conventions on Dirichlet characters and their $L$-functions and names the statements that occur: the half-plane statement $\mathrm{HP}$ for all Dirichlet characters, which is the Main Theorem (\cref{res:P0.S1.R01}), its primitive form $\mathrm{HP}_{\mathrm{prim}}$, and the statements $\mathrm{RH}$, $\mathrm{GRH}$, $\mathrm{GRH}_{\mathrm{prim}}$ on the location of zeros. \Cref{res:P1.S1.R03,res:P1.S1.R04} show that $\mathrm{HP}_{\mathrm{prim}}$ implies $\mathrm{HP}$, by means of the finitely many Euler factors at the primes dividing the modulus; \cref{res:P1.S1.R05,res:P1.S1.R06} deduce $\mathrm{RH}$, $\mathrm{GRH}_{\mathrm{prim}}$ and $\mathrm{GRH}$ from $\mathrm{HP}$ by the functional equations. The arguments are classical and short. Part~0 carries out the same deductions in condensed form: the passage from primitive characters to all characters in the last step of the proof of \cref{res:P0.S1.R10}, and the passage from $\mathrm{HP}$ to $\mathrm{RH}$, $\mathrm{GRH}$ and $\mathrm{GRH}_{\mathrm{prim}}$ in the proof of the corollary of the Introduction (\cref{res:P0.S1.R02}). In Part~XIV the results of this section are used again, in the final assembly: in \cref{res:P14.S8.R02} and in \cref{res:P14.S8.R03a}. The notion of a set of primitive characters that is zero-free to the right of a real number is the form of the conclusion of the windowed Landau criterion (\cref{res:P1.S3.R16}).
+
+\smallskip
+\noindent\emph{How to read Part~I.} Each numbered definition, lemma, proposition, theorem and corollary of this Part and of Appendix~A.1 carries, at the beginning of its statement, an origin mark, \Origin{F}, \Origin{C} or \Origin{R}, and is followed by a line \textsc{Lean}; the remarks, which are numbered in the same sequence, carry neither. Both are explained in \cref{res:P0.S1.R12}~(b): \Origin{F} means that statement and proof follow the formalization, \Origin{C} that a classical theorem is cited, and \Origin{R} that the statement is the formal one while the printed proof is a reduction to cited theorems written for this exposition; the \textsc{Lean} line names the declarations of the formalization on which the result rests. The differences between a printed statement and the formal one that the comparison of the two brought out (an explicit constant, an explicit domain in place of a conventional value, another packaging) are stated after the statement or in a remark. Classical theorems are used in the form in which they are stated in Appendix~A.1; its opening paragraph names the editions of the books cited in this Part and says which theorem numbers could not be compared with the printed books. Where a \textsc{Lean} line, a remark or the appendix names a theorem of the library Mathlib, its statement was read in the public documentation of the library as it stood in November 2026 and compared with the place where the archive calls it; the library at the version pinned by the archive was not read.
+
+The notation is that of Part~0 (\cref{res:P0.S2.R01}). Some letters are used in Part~I in a meaning other than the one of the table of symbols of Part~0 (\cref{res:P0.S2.R06}); each is declared where it occurs, and the principal ones are these. $K$ is the set of characters of a level (\cref{res:P1.S1.R02,res:P1.S2.R02}), not the field $\Q(\sqrt{-d})$, which is always written out in Part~I. $N$ is a modulus in Sections~1 to~3 of this Part and the truncation parameter of the inert-prime count in Sections~4 and~5. In Section~3 the letters $k$, $l$, $r$, $\tau$, $\omega$, $R$, $M$, $C$ and $a_k$ have local meanings, stated there. In Sections~4 and~5, $H$ is a finite abelian group (a raw host is written $\mathcal H$), $n$ also serves as an index of summation, $c$ is an element of the group $G$ and, in \cref{res:P1.S5.R15}, also a real number, and $\ell$ (in Section~5 also $\ell_{\mathcal H}$) is a function on the characters of $G$, with values $\ell(\varphi)$; it never denotes a prime number in this Part. The letter $\kappa$ carries a character as index in Section~1 ($\kappa_\chi$, the parity of $\chi$), is a real number in Sections~3 and~5 and a function $\kappa(p^i,g)$ in Section~4; $\theta$ is the exponent of the windowed criterion in Sections~1 to~3 and the constant of the condition (Thin) in Section~5, which the Introduction writes $\vartheta$; and $\vartheta$ itself is a real parameter or variable in Sections~2 and~3, Chebyshev's function $\vartheta(y)$ in Section~4 and a character of a finite abelian group in Section~5.
+
+% ------------------------------------------------------------------ P1.S1.R02
+\begin{definition}[Half-plane statements]\label{res:P1.S1.R02}\Origin{F}
+Throughout, $N\ge1$ is an integer, $l,l'$ denote integers and $p$ denotes a prime number. For $z\in\C$ and a real number $y>0$ we put $y^{z}=e^{z\log y}$. Thus $z\mapsto y^z$ is entire and nowhere zero, $\abs{y^{z}}=y^{\re z}$, $y^{z}y^{z'}=y^{z+z'}$ and $(yy')^{z}=y^{z}y'^{z}$ for $z,z'\in\C$ and real $y,y'>0$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{Dirichlet characters.} A \emph{Dirichlet character modulo $N$} is a function $\chi\colon\Z\to\C$ for which there is a group homomorphism $\chi_0\colon(\Z/N\Z)^\times\to\C^\times$ with $\chi(l)=\chi_0(l\bmod N)$ if $\gcd(l,N)=1$ and $\chi(l)=0$ if $\gcd(l,N)>1$. Such a function is $N$-periodic, satisfies $\chi(1)=1$, and is completely multiplicative, that is, $\chi(ll')=\chi(l)\chi(l')$ for all $l,l'\in\Z$ (if $\gcd(l,N)=\gcd(l',N)=1$ this is the homomorphism property of $\chi_0$; otherwise $\gcd(ll',N)>1$ and both sides vanish). Since $\chi_0$ takes values in the group of $\abs{(\Z/N\Z)^\times}$-th roots of unity, $\abs{\chi(l)}\le1$ for all $l$. The character $\chi$ is \emph{principal}, written $\chi=1$, if $\chi(l)=1$ for every $l$ with $\gcd(l,N)=1$. The function $\bar\chi(l)=\overline{\chi(l)}$ is a Dirichlet character modulo $N$ (take $\overline{\chi_0}$). Since $\chi(-1)^2=\chi(1)=1$ we have $\chi(-1)\in\{1,-1\}$; put $\kappa_\chi=0$ if $\chi(-1)=1$ and $\kappa_\chi=1$ if $\chi(-1)=-1$. As $\chi(-1)$ is real, $\bar\chi(-1)=\chi(-1)$ and $\kappa_{\bar\chi}=\kappa_\chi$.
+\item \emph{Conductor and primitive characters.} Let $M\ge1$ divide $N$ and let $\phi$ be a Dirichlet character modulo $M$. The character modulo $N$ \emph{induced} by $\phi$ is the function equal to $\phi(l)$ if $\gcd(l,N)=1$ and to $0$ if $\gcd(l,N)>1$; it is a Dirichlet character modulo $N$ (its homomorphism is $\phi_0$ composed with reduction $(\Z/N\Z)^\times\to(\Z/M\Z)^\times$). The \emph{conductor} $N^*$ of a Dirichlet character $\chi$ modulo $N$ is the least positive divisor $M$ of $N$ such that $\chi$ is induced by a Dirichlet character modulo $M$, and $\chi$ is \emph{primitive} if $N^*=N$. There is exactly one Dirichlet character $\chi^*$ modulo $N^*$ that induces $\chi$, and $\chi^*$ is primitive (\cref{res:A.1.1}~(a); Davenport, \emph{Multiplicative Number Theory}, Chapter~5; Montgomery and Vaughan, \emph{Multiplicative Number Theory I}, \S9.1). We use two consequences.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Taking complex conjugates in the definition, $\phi$ induces $\chi$ if and only if $\bar\phi$ induces $\bar\chi$. Hence $\chi$ and $\bar\chi$ are induced from the same moduli, they have the same conductor, and $\bar\chi$ is primitive when $\chi$ is.
+\item The constant function $1$ is the only Dirichlet character modulo $1$; it is primitive and is denoted $1$ (the \emph{trivial character modulo $1$}). It induces the principal character modulo every $N$. Hence a principal character has conductor $1$ and $\chi^*=1$; conversely, if $\chi^*=1$ then $\chi(l)=1$ whenever $\gcd(l,N)=1$, so $\chi$ is principal. Thus $\chi=1$ if and only if $\chi^*=1$, and the trivial character modulo $1$ is the only primitive principal character.
+\end{enumerate}
+\item \emph{$L$-functions.} For $\re s>1$ the series $L(s,\chi)=\sum_{l\ge1}\chi(l)\,l^{-s}$ converges absolutely, since $\abs{\chi(l)l^{-s}}\le l^{-\re s}$. The function $L(\cdot,\chi)$ continues analytically to an entire function if $\chi\ne1$, and to a holomorphic function on $\C\setminus\{1\}$ if $\chi=1$ (\cref{res:A.1.1}~(b); Apostol, \emph{Introduction to Analytic Number Theory}, Chapter~12, through the Hurwitz zeta function; Davenport, Chapters~8 and~9). Throughout, $L(s,\chi)$ denotes this continuation, and $\zeta(s)=L(s,1)$, for the trivial character modulo $1$, is the Riemann zeta function. A statement ``$L(s,\chi)=0$'' or ``$L(s,\chi)\ne0$'' is made only at points where $L(\cdot,\chi)$ is holomorphic; in particular never at $s=1$ for principal $\chi$.
+\item \emph{The statements.}
+\begin{itemize}[leftmargin=*]
+\item $\mathrm{HP}$: for every $N\ge1$, every Dirichlet character $\chi$ modulo $N$ and every $s\in\C$ with $\re s>\tfrac12$ and ($\chi\ne1$ or $s\ne1$), $L(s,\chi)\ne0$.
+\item Let $K$ be a set of primitive Dirichlet characters (of arbitrary moduli) and $\theta\in\R$. The set $K$ is \emph{zero-free to the right of $\theta$} if $L(s,\xi)\ne0$ for every $\xi\in K$ and every $s\in\C$ with $\re s>\theta$ and ($\xi\ne1$ or $s\ne1$). A primitive character $\xi$ is zero-free to the right of $\theta$ if $\{\xi\}$ is.
+\item $\mathrm{HP}_{\mathrm{prim}}$: the set of all primitive Dirichlet characters is zero-free to the right of $\tfrac12$; that is, $L(s,\xi)\ne0$ for every primitive Dirichlet character $\xi$ and every $s\in\C$ with $\re s>\tfrac12$ and ($\xi\ne1$ or $s\ne1$).
+\item $\mathrm{RH}$: every $s\in\C\setminus\{1\}$ with $\zeta(s)=0$ and $s\notin\{-2,-4,-6,\dots\}$ satisfies $\re s=\tfrac12$.
+\item $\mathrm{GRH}$: for every $N\ge1$, every Dirichlet character $\chi$ modulo $N$ and every $s\in\C$ with $0<\re s<1$ and $L(s,\chi)=0$, $\re s=\tfrac12$.
+\item $\mathrm{GRH}_{\mathrm{prim}}$: the statement $\mathrm{GRH}$ restricted to primitive $\chi$.
+\end{itemize}
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{UpperTheory.EveryCharacter, Claim.HalfPlane, Formalism.HC.ZeroFreeAll, Formalism.HC.ZeroFreeOn, Formalism.HC.PChar.ZeroFreeAbove, Formalism.HC.Level.ZeroFreeAbove, Formalism.HC.Level.ZeroFreeLevel, Claim.Strip, Claim.Zeta}}
+
+In Part~0, $\mathrm{HP}$ is the Main Theorem (\cref{res:P0.S1.R01}), and $\mathrm{RH}$, $\mathrm{GRH}$ and $\mathrm{GRH}_{\mathrm{prim}}$ are the statements (i), (ii) and (iii) of its corollary (\cref{res:P0.S1.R02}); statement (i) is printed there without the condition $s\ne1$, which is implied by the convention of (3) above, since $\zeta$ is not holomorphic at $1$. The formalization states five end results, which \cref{res:P14.S8.R03a} lists as (i) to (v): $\mathrm{RH}$ twice, as (i) and (ii); $\mathrm{HP}$ as (iii); $\mathrm{GRH}$ as (iv); and $\mathrm{GRH}_{\mathrm{prim}}$ as (v).
+
+The formalization states $\mathrm{HP}$, $\mathrm{RH}$, $\mathrm{GRH}$ and $\mathrm{GRH}_{\mathrm{prim}}$ in the form above, for the zeta function and the $L$-functions of its reference library. According to the documentation of the library, and as the archive uses them, these coincide with the Dirichlet series on $\re s>1$ and are holomorphic on $\C\setminus\{1\}$, and on all of $\C$ when $\chi\ne1$; by the identity theorem (\cref{res:A.1.6}~(h)) they therefore coincide with ours at every point where ours are holomorphic. The formal notion of zero-freeness of a primitive character to the right of $\theta$, and hence the formal version of $\mathrm{HP}_{\mathrm{prim}}$, omits the clause ``$\xi\ne1$ or $s\ne1$''. This makes a difference only at the point $\xi=1$, $s=1$. There the library gives the zeta function a conventional finite value, and the formal statement asserts in addition that this value is non-zero; the archive obtains this from the library's non-vanishing of $\zeta$ on $\re s\ge1$, applied at $s=1$. The statements above exclude that point, as required by the general conventions (\cref{res:P0.S2.R01}).
+
+% ------------------------------------------------------------------ P1.S1.R03
+\begin{lemma}[Euler factors do not vanish]\label{res:P1.S1.R03}\Origin{F}
+Let $\chi$ be a Dirichlet character modulo $N\ge1$, let $p$ be a prime and let $s\in\C$ with $\re s>0$. Then $1-\chi(p)p^{-s}\ne0$.
+\end{lemma}
+{\raggedright\Lean{Claim.factor\_ne\_zero}}
+\begin{proof}
+Since $p>1$ and $\re s>0$, $\abs{p^{-s}}=p^{-\re s}=e^{-\re s\cdot\log p}<1$. By \cref{res:P1.S1.R02}~(1), $\abs{\chi(p)}\le1$. Hence $\abs{\chi(p)p^{-s}}\le p^{-\re s}<1$, so $\chi(p)p^{-s}\ne1$, that is, $1-\chi(p)p^{-s}\ne0$.
+\end{proof}
+
+% ------------------------------------------------------------------ P1.S1.R04
+\begin{proposition}[Reduction to primitive characters]\label{res:P1.S1.R04}\Origin{R}
+Let $\chi$ be a Dirichlet character modulo $N\ge1$, let $N^*$ be its conductor and $\chi^*$ the primitive character modulo $N^*$ inducing $\chi$ \textup{(\cref{res:P1.S1.R02}~(2))}.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every $s\in\C$ with ($\chi^*\ne1$ or $s\ne1$), equivalently ($\chi\ne1$ or $s\ne1$),
+\begin{equation}\label{eq:P1S1-changelevel}
+L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}\bigl(1-\chi^*(p)p^{-s}\bigr),
+\end{equation}
+the product being over the primes dividing $N$.
+\item $\mathrm{HP}_{\mathrm{prim}}$ implies $\mathrm{HP}$.
+\item If $s\in\C$, $0<\re s<1$ and $L(s,\chi)=0$, then $L(s,\chi^*)=0$.
+\end{enumerate}
+\end{proposition}
+{\raggedright\Lean{UpperTheory.Top.imprimitive, Claim.prim\_zero, Formalism.HC.PChar.of; Mathlib inputs: DirichletCharacter.LFunction\_changeLevel, DirichletCharacter.changeLevel\_primitiveCharacter, DirichletCharacter.changeLevel\_one}}
+\begin{proof}
+The two hypotheses in (a) are equivalent because $\chi=1$ if and only if $\chi^*=1$ (\cref{res:P1.S1.R02}~(2)(ii)).
+
+(a) This is the change-of-level identity of \cref{res:A.1.1}~(f); we derive it from the Dirichlet series. Let $P$ be the finite set of primes dividing $N$, and first let $\re s>1$. For a finite set $\mathscr P$ of primes put
+\[
+L^{\mathscr P}(s)=\sum_{\substack{l\ge1\\ p\nmid l\ \text{for all}\ p\in\mathscr P}}\chi^*(l)\,l^{-s},
+\]
+a subseries of the absolutely convergent series $L(s,\chi^*)$. We show by induction on the number of elements of $\mathscr P$ that
+\begin{equation}\label{eq:P1S1-partial}
+L^{\mathscr P}(s)=L(s,\chi^*)\prod_{p\in\mathscr P}\bigl(1-\chi^*(p)p^{-s}\bigr).
+\end{equation}
+For $\mathscr P=\emptyset$ both sides equal $L(s,\chi^*)$. Let $\mathscr P$ satisfy \eqref{eq:P1S1-partial} and let $p\notin\mathscr P$ be a prime. The integers $l\ge1$ divisible by no prime of $\mathscr P$ are of two kinds: those not divisible by $p$, which are exactly the integers $l\ge1$ divisible by no prime of $\mathscr P\cup\{p\}$, and those of the form $l=pl'$ with $l'\ge1$. In the second case $l'$ is divisible by no prime of $\mathscr P$, since a prime dividing $l'$ divides $l$. Conversely, if $l'\ge1$ is divisible by no prime of $\mathscr P$, then neither is $pl'$, because $p\notin\mathscr P$. Hence $l'\mapsto pl'$ is a bijection from the integers $l'\ge1$ divisible by no prime of $\mathscr P$ onto the integers of the second kind. Splitting the absolutely convergent series $L^{\mathscr P}(s)$ accordingly, and using $\chi^*(pl')=\chi^*(p)\chi^*(l')$ (complete multiplicativity, \cref{res:P1.S1.R02}~(1)) and $(pl')^{-s}=p^{-s}l'^{-s}$, we obtain
+\[
+L^{\mathscr P}(s)=L^{\mathscr P\cup\{p\}}(s)+\chi^*(p)p^{-s}\,L^{\mathscr P}(s),
+\]
+hence $L^{\mathscr P\cup\{p\}}(s)=\bigl(1-\chi^*(p)p^{-s}\bigr)L^{\mathscr P}(s)$, which together with \eqref{eq:P1S1-partial} is \eqref{eq:P1S1-partial} for $\mathscr P\cup\{p\}$. Now take $\mathscr P=P$. An integer $l\ge1$ is divisible by no prime of $P$ if and only if $\gcd(l,N)=1$, and then $\chi(l)=\chi^*(l)$ because $\chi^*$ induces $\chi$; for all other $l$, $\chi(l)=0$. Hence $L(s,\chi)=L^{P}(s)$, and \eqref{eq:P1S1-partial} for $\mathscr P=P$ is \eqref{eq:P1S1-changelevel} for $\re s>1$.
+
+Let $U=\C$ if $\chi\ne1$ and $U=\C\setminus\{1\}$ if $\chi=1$. Since $\chi^*\ne1$ if and only if $\chi\ne1$, \cref{res:P1.S1.R02}~(3) shows that $L(\cdot,\chi)$ and $L(\cdot,\chi^*)$ are holomorphic on $U$; the finite product in \eqref{eq:P1S1-changelevel} is entire. The set $U$ is open and connected and contains the half-plane $\re s>1$, on which the two sides of \eqref{eq:P1S1-changelevel} coincide. By the identity theorem for holomorphic functions (\cref{res:A.1.6}~(h)) they coincide on $U$. The hypothesis ($\chi\ne1$ or $s\ne1$) says exactly that $s\in U$.
+
+(b) Assume $\mathrm{HP}_{\mathrm{prim}}$. Let $N\ge1$, let $\chi$ be a Dirichlet character modulo $N$, and let $s\in\C$ with $\re s>\tfrac12$ and ($\chi\ne1$ or $s\ne1$). If $\chi\ne1$ then $\chi^*\ne1$ (\cref{res:P1.S1.R02}~(2)(ii)); hence ($\chi^*\ne1$ or $s\ne1$). Since $\chi^*$ is primitive, $\mathrm{HP}_{\mathrm{prim}}$ gives $L(s,\chi^*)\ne0$. By (a), $L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}(1-\chi^*(p)p^{-s})$, and every factor of the finite product is non-zero by \cref{res:P1.S1.R03}, applied to the character $\chi^*$ modulo $N^*$ and to $s$, since $\re s>\tfrac12>0$. A finite product of non-zero complex numbers is non-zero, so $L(s,\chi)\ne0$.
+
+(c) Since $\re s<1$, $s\ne1$, so (a) applies: $0=L(s,\chi)=L(s,\chi^*)\prod_{p\mid N}(1-\chi^*(p)p^{-s})$. Since $\re s>0$, every factor of the product is non-zero by \cref{res:P1.S1.R03}. Hence $L(s,\chi^*)=0$.
+\end{proof}
+
+% ------------------------------------------------------------------ P1.S1.R05
+\begin{proposition}[RH from non-vanishing right of $1/2$]\label{res:P1.S1.R05}\Origin{F}
+Suppose that $\zeta(s)\ne0$ for every $s\in\C$ with $\re s>\tfrac12$ and $s\ne1$. Then $\mathrm{RH}$ holds. In particular $\mathrm{HP}$ implies $\mathrm{RH}$.
+\end{proposition}
+{\raggedright\Lean{Formalism.VW.rh\_of\_right, Formalism.VW.rh\_of\_every, Claim.zeta; Mathlib inputs: riemannZeta\_one\_sub, riemannZeta\_zero, Complex.Gamma\_ne\_zero\_of\_re\_pos, Complex.cos\_eq\_zero\_iff, DirichletCharacter.LFunction\_modOne\_eq}}
+\begin{proof}
+We use three classical facts (\cref{res:A.1.1}~(c) and~(d)). First, the functional equation of $\zeta$ in the form
+\begin{equation}\label{eq:P1S1-zetaFE}
+\zeta(1-s')=2\,(2\pi)^{-s'}\,\Gamma(s')\cos\Bigl(\frac{\pi s'}2\Bigr)\zeta(s')\qquad\text{for } s'\in\C\setminus\{1,0,-1,-2,\dots\}
+\end{equation}
+(Riemann; Apostol, \emph{Introduction to Analytic Number Theory}, Chapter~12; Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, Chapter~II); for such $s'$ both sides are holomorphic near $s'$, because $1-s'\ne1$, $s'$ is not a pole of $\Gamma$ and $s'\ne1$. Second, $\zeta(0)=-\tfrac12$ (same references). Third, $\Gamma$ is meromorphic on $\C$ with poles exactly at $0,-1,-2,\dots$ and has no zeros, since $1/\Gamma$ is entire with zeros exactly at these points (Davenport, Chapter~10; Whittaker and Watson, \emph{A Course of Modern Analysis}, Chapter~XII).
+
+Let $s\in\C\setminus\{1\}$ with $\zeta(s)=0$ and $s\notin\{-2,-4,-6,\dots\}$. We distinguish three cases.
+
+\emph{Case $\re s>\tfrac12$.} Since $s\ne1$, the hypothesis gives $\zeta(s)\ne0$, a contradiction; this case does not occur.
+
+\emph{Case $\re s=\tfrac12$.} This is the assertion.
+
+\emph{Case $\re s<\tfrac12$.} We derive a contradiction. Since $\zeta(0)=-\tfrac12\ne0$, $s\ne0$. Put $s'=1-s$. Then $\re s'=1-\re s>\tfrac12$; $s'\ne1$ because $s\ne0$; and $s'\notin\{0,-1,-2,\dots\}$ because $\re s'>0$. By \eqref{eq:P1S1-zetaFE},
+\[
+0=\zeta(s)=\zeta(1-s')=2\,(2\pi)^{-s'}\,\Gamma(s')\cos\Bigl(\frac{\pi s'}2\Bigr)\zeta(s').
+\]
+We show that each of the five factors on the right is non-zero. The factor $2$ is non-zero, and $(2\pi)^{-s'}=e^{-s'\log(2\pi)}\ne0$. Since $\re s'>0$, $s'$ is not a pole of $\Gamma$, and $\Gamma(s')\ne0$ because $\Gamma$ has no zeros. Since $\re s'>\tfrac12$ and $s'\ne1$, the hypothesis gives $\zeta(s')\ne0$. Finally suppose $\cos(\pi s'/2)=0$. For $z\in\C$, $\cos z=\tfrac12(e^{\mathrm iz}+e^{-\mathrm iz})=0$ holds if and only if $e^{2\mathrm iz}=-1$, that is, $2\mathrm iz\in\mathrm i\pi+2\pi\mathrm i\Z$, that is, $z=(2l+1)\pi/2$ for some integer $l$ (here $\mathrm i$ is the imaginary unit). Hence $\pi s'/2=(2l+1)\pi/2$ for some $l\in\Z$, so $s'=2l+1$ and $s=1-s'=-2l$. If $l<0$ then $\re s=-2l\ge2>\tfrac12$, contradicting $\re s<\tfrac12$. If $l=0$ then $s=0$, contradicting $s\ne0$. If $l>0$ then $s=-2l\in\{-2,-4,-6,\dots\}$, contradicting the hypothesis on $s$. Hence $\cos(\pi s'/2)\ne0$. The product of the five non-zero factors is non-zero, contradicting $\zeta(s)=0$; this case does not occur.
+
+Hence $\re s=\tfrac12$, which proves $\mathrm{RH}$.
+
+For the last assertion assume $\mathrm{HP}$ and let $s\in\C$ with $\re s>\tfrac12$ and $s\ne1$. Apply $\mathrm{HP}$ with $N=1$ and $\chi$ the trivial character modulo $1$; this character is principal, so the condition ($\chi\ne1$ or $s\ne1$) is $s\ne1$, which holds. Hence $\zeta(s)=L(s,1)\ne0$ (\cref{res:P1.S1.R02}~(3)), and the first part gives $\mathrm{RH}$.
+\end{proof}
+
+% ------------------------------------------------------------------ P1.S1.R06
+\begin{proposition}[Zeros in the strip lie on the line]\label{res:P1.S1.R06}\Origin{F}
+Put $\Gamma_{\R}(s)=\pi^{-s/2}\Gamma(s/2)$ and, for a Dirichlet character $\chi$, $\Gamma_\chi(s)=\Gamma_{\R}(s+\kappa_\chi)$ \textup{(}$\kappa_\chi$ as in \cref{res:P1.S1.R02}~(1)\textup{)}.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every Dirichlet character $\chi$ and every $s\in\C$ with $\re s>0$, $\Gamma_\chi$ is holomorphic at $s$ and $\Gamma_\chi(s)\ne0$.
+\item Let $\chi$ be a primitive Dirichlet character modulo $N\ge1$ and let $s\in\C$ with $0<\re s<1$ and $L(s,\chi)=0$. Then $L(1-s,\bar\chi)=0$.
+\item $\mathrm{HP}$ implies $\mathrm{GRH}_{\mathrm{prim}}$, and $\mathrm{HP}$ implies $\mathrm{GRH}$.
+\end{enumerate}
+\end{proposition}
+{\raggedright\Lean{Formalism.VW.critLine, Formalism.VW.gammaFactor\_ne\_zero, Claim.prim\_reflect, Claim.gamma\_ne\_zero, Claim.strip; Mathlib inputs: DirichletCharacter.LFunction\_eq\_completed\_div\_gammaFactor, DirichletCharacter.IsPrimitive.completedLFunction\_one\_sub, DirichletCharacter.conductor\_inv}}
+\begin{proof}
+(a) Let $\re s>0$. If $\chi(-1)=1$ then $\Gamma_\chi(s)=\Gamma_{\R}(s)$, and if $\chi(-1)=-1$ then $\Gamma_\chi(s)=\Gamma_{\R}(s+1)$ with $\re(s+1)>1>0$. So it suffices to show that $\Gamma_{\R}$ is holomorphic and non-zero at every $s''$ with $\re s''>0$. For such $s''$, $\re(s''/2)>0$, so $s''/2$ is not one of the poles $0,-1,-2,\dots$ of $\Gamma$; hence $\Gamma$ is holomorphic at $s''/2$, and $\Gamma(s''/2)\ne0$ because $\Gamma$ has no zeros (\cref{res:A.1.1}~(c); Davenport, \emph{Multiplicative Number Theory}, Chapter~10). The factor $\pi^{-s''/2}=e^{-(s''/2)\log\pi}$ is entire and nowhere zero. Hence $\Gamma_{\R}$ is holomorphic and non-zero at $s''$.
+
+(b) Let $\phi$ be a primitive Dirichlet character modulo $N$ and put $\kappa=\kappa_\phi$, so that also $\kappa=\kappa_{\bar\phi}$ (\cref{res:P1.S1.R02}~(1)). Its completed $L$-function is the meromorphic function of $z\in\C$ given by $\widehat L(z,\phi)=\Gamma_\phi(z)L(z,\phi)$, and likewise $\widehat L(z,\bar\phi)=\Gamma_{\bar\phi}(z)L(z,\bar\phi)$ with $\Gamma_{\bar\phi}=\Gamma_\phi$. The functional equation of the $L$-function of a primitive character (\cref{res:A.1.1}~(e); Davenport, Chapter~9 for $\phi\ne1$ and Chapter~8 for $\phi=1$; Montgomery and Vaughan, \S10.1) states that there is a constant $\mathrm{rn}(\phi)\in\C$ of absolute value $1$ (in the usual terminology the root number of $\bar\phi$, which is the inverse of the root number of $\phi$; the formalization obtains it as the root number of the inverse character $\phi^{-1}=\bar\phi$ in its library) such that, as meromorphic functions of $z$ on $\C$,
+\begin{equation}\label{eq:P1S1-LFEcited}
+\Bigl(\frac N\pi\Bigr)^{\frac{1-z+\kappa}2}\Gamma\Bigl(\frac{1-z+\kappa}2\Bigr)L(1-z,\bar\phi)=\mathrm{rn}(\phi)\Bigl(\frac N\pi\Bigr)^{\frac{z+\kappa}2}\Gamma\Bigl(\frac{z+\kappa}2\Bigr)L(z,\phi);
+\end{equation}
+for $\phi=1$ (so $N=1$ and $\kappa=0$) this is Riemann's equation $\Gamma_{\R}(1-z)\zeta(1-z)=\Gamma_{\R}(z)\zeta(z)$, with $\mathrm{rn}(1)=1$. Since $\log(N/\pi)=\log N-\log\pi$, the convention of \cref{res:P1.S1.R02} gives $(N/\pi)^{z'}=N^{z'}\pi^{-z'}$ for $z'\in\C$; hence, as meromorphic functions of $z'\in\C$,
+\[
+\Bigl(\frac N\pi\Bigr)^{\frac{z'+\kappa}2}\Gamma\Bigl(\frac{z'+\kappa}2\Bigr)=N^{\frac{z'+\kappa}2}\,\Gamma_{\R}(z'+\kappa)=N^{\frac{z'+\kappa}2}\,\Gamma_\phi(z')=N^{\frac{z'+\kappa}2}\,\Gamma_{\bar\phi}(z').
+\]
+Applying this with $z'=1-z$ and with $z'=z$, we see that the left side of \eqref{eq:P1S1-LFEcited} is $N^{(1-z+\kappa)/2}\,\widehat L(1-z,\bar\phi)$ and the right side is $\mathrm{rn}(\phi)\,N^{(z+\kappa)/2}\,\widehat L(z,\phi)$. Dividing by the entire and nowhere vanishing function $N^{(1-z+\kappa)/2}$, and using $\tfrac{z+\kappa}2-\tfrac{1-z+\kappa}2=z-\tfrac12$, we obtain, as meromorphic functions of $z$ on $\C$,
+\begin{equation}\label{eq:P1S1-LFE}
+\widehat L(1-z,\bar\phi)=\mathrm{rn}(\phi)\,N^{z-1/2}\,\widehat L(z,\phi).
+\end{equation}
+Two meromorphic functions on $\C$ that are equal as meromorphic functions coincide off a discrete set, hence, by continuity, at every point at which both are holomorphic. The value of $\mathrm{rn}(\phi)$ plays no role below.
+
+Now let $\chi$ and $s$ be as in (b). Since $0<\re s<1$, also $0<\re(1-s)<1$, and $s\ne1$, $1-s\ne1$. By \cref{res:P1.S1.R02}~(3) the functions $L(\cdot,\chi)$ and $L(\cdot,\bar\chi)$ are holomorphic on the open strip $0<\re z<1$ (which does not contain $1$), and by (a) so are $\Gamma_\chi$ and $\Gamma_{\bar\chi}$. Hence $\widehat L(\cdot,\chi)$ and $\widehat L(\cdot,\bar\chi)$ are holomorphic on this strip, and
+\[
+\widehat L(s,\chi)=\Gamma_\chi(s)L(s,\chi)=0.
+\]
+Apply \eqref{eq:P1S1-LFE} to $\phi=\chi$: as meromorphic functions of $z$, $\widehat L(1-z,\bar\chi)=\mathrm{rn}(\chi)N^{z-1/2}\widehat L(z,\chi)$. Both sides are holomorphic at $z=s$, since $1-s$ and $s$ lie in the strip. Hence
+\[
+\widehat L(1-s,\bar\chi)=\mathrm{rn}(\chi)\,N^{s-1/2}\,\widehat L(s,\chi)=0.
+\]
+By (a), $\Gamma_{\bar\chi}(1-s)\ne0$, because $\re(1-s)>0$. Therefore $L(1-s,\bar\chi)=\widehat L(1-s,\bar\chi)/\Gamma_{\bar\chi}(1-s)=0$.
+
+(c) Assume $\mathrm{HP}$.
+
+\emph{$\mathrm{GRH}_{\mathrm{prim}}$.} Let $\chi$ be a primitive Dirichlet character modulo $N\ge1$ and $s\in\C$ with $0<\re s<1$ and $L(s,\chi)=0$. Then $s\ne0$ and $s\ne1$. Suppose that $\re s\ne\tfrac12$. If $\re s>\tfrac12$, then $\mathrm{HP}$, applied to $\chi$ and $s$ with the condition ($\chi\ne1$ or $s\ne1$) satisfied by $s\ne1$, gives $L(s,\chi)\ne0$, a contradiction. If $\re s<\tfrac12$, then (b) gives $L(1-s,\bar\chi)=0$; but $\bar\chi$ is a Dirichlet character modulo $N$, $\re(1-s)=1-\re s>\tfrac12$ and $1-s\ne1$ (as $s\ne0$), so $\mathrm{HP}$ gives $L(1-s,\bar\chi)\ne0$, a contradiction. Hence $\re s=\tfrac12$.
+
+\emph{$\mathrm{GRH}$.} Let $\chi$ be a Dirichlet character modulo $N\ge1$ and $s\in\C$ with $0<\re s<1$ and $L(s,\chi)=0$. Then $s\ne0$ and $s\ne1$. If $\re s>\tfrac12$, $\mathrm{HP}$ applied to $\chi$ and $s$ (with $s\ne1$) gives $L(s,\chi)\ne0$, a contradiction. If $\re s=\tfrac12$ there is nothing to prove. Let $\re s<\tfrac12$, and let $\chi^*$ be the primitive character modulo the conductor $N^*$ inducing $\chi$. By \cref{res:P1.S1.R04}~(c), $L(s,\chi^*)=0$. By (b) applied to $\chi^*$, $L(1-s,\overline{\chi^*})=0$. But $\overline{\chi^*}$ is a Dirichlet character modulo $N^*\ge1$, $\re(1-s)>\tfrac12$ and $1-s\ne1$, so $\mathrm{HP}$ gives $L(1-s,\overline{\chi^*})\ne0$, a contradiction. Hence $\re s=\tfrac12$.
+\end{proof}

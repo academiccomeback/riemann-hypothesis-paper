@@ -1,0 +1,37 @@
+% P7_S7_c.tex -- Part VII, Section 7 (chunk 3 of 11): unit P7.S7.R39 of blueprint/results_part7.jsonl.
+% Body only.
+
+% ---------------------------------------------------------------- R39
+\begin{theorem}[Smith normal form for an endomorphism over a PID]\label{res:P7.S7.R39}\Origin{C}
+\begin{enumerate}[label=(\roman*)]
+\item Let $\cO$ be a principal ideal domain, $M$ a free $\cO$-module of finite rank $\rho\ge0$, and $y\in\End_{\cO}(M)$. There are bases $(e_1,\dots,e_\rho)$ and $(e'_1,\dots,e'_\rho)$ of $M$ and elements $\alpha_1,\dots,\alpha_\rho\in\cO$ such that
+\[
+y(e_l)=\alpha_l\,e'_l\qquad(1\le l\le\rho).
+\]
+In particular this holds when $\cO$ is a discrete valuation ring.
+\item Let $p$ be a prime number and $\rho\ge0$ an integer. For every $Z\in\mathrm{Mat}_\rho(\Z_p)$ there are $U,V\in\mathrm{Mat}_\rho(\Z_p)$ with $\det U,\det V\in\Z_p^\times$ (so $U,V\in\GL_\rho(\Z_p)$) and $\alpha_1,\dots,\alpha_\rho\in\Z_p$ such that
+\[
+Z=U\operatorname{diag}(\alpha_1,\dots,\alpha_\rho)\,V.
+\]
+\end{enumerate}
+No divisibility relation among the $\alpha_l$ and no non-vanishing is asserted; the two bases in \textup{(i)} are in general different.
+\end{theorem}
+{\raggedright
+\Lean{Formalism.A.SmithData, Formalism.A.nonempty\_smith\_normal\_form, Formalism.A.SmithExists, Formalism.A.smith\_form\_exists, Formalism.GM.SmithZp, Formalism.GM.smith\_form\_p\_adic\_integers, Formalism.GM.Top.smithZp; anchor of the cited entry A.3.4 (stated there): Formalism.A.smithExists; consumer: Formalism.MainNotions.G.GramWindowAlt.gramWindow2\_proved}
+}
+
+\begin{proof}
+Both parts are the Smith normal form of a square matrix over a principal ideal domain (\cref{res:A.3.4}; N.~Jacobson, \emph{Basic Algebra I}, \S3.7, Theorem~3.8; equivalently the stacked-bases form, S.~Lang, \emph{Algebra}, Ch.~III, Theorem~7.8), of which only the following part is used: for every $Z\in\mathrm{Mat}_\rho(\cO)$ there are $U,V\in\GL_\rho(\cO)$ and $\alpha_1,\dots,\alpha_\rho\in\cO$ with
+\[
+Z=U\operatorname{diag}(\alpha_1,\dots,\alpha_\rho)\,V.
+\]
+(The published statement adds that the non-zero $\alpha_l$ come first and divide one another successively.)
+
+(ii) The ring $\Z_p$ is a discrete valuation ring with uniformiser $p$ (J.-P.~Serre, \emph{Local Fields}, Ch.~II, \S1), hence a principal ideal domain. So the displayed factorisation holds for $Z$, with $U$ and $V$ invertible over $\Z_p$. For $U\in\GL_\rho(\Z_p)$ we have $\det U\,\det(U^{-1})=1$, so $\det U\in\Z_p^\times$; conversely a square matrix with unit determinant is invertible, with inverse the adjugate divided by the determinant.
+
+(i) Fix a basis $(v_1,\dots,v_\rho)$ of $M$ and let $Z\in\mathrm{Mat}_\rho(\cO)$ be the matrix of $y$, so $y(v_l)=\sum_sZ_{sl}v_s$; then the coordinate vector of $y(w)$ is $Z$ times that of $w$, for every $w\in M$. Take $U$, $V$, $\alpha_l$ as in the display and put
+\[
+e_l=\sum_s(V^{-1})_{sl}\,v_s,\qquad e'_l=\sum_sU_{sl}\,v_s\qquad(1\le l\le\rho).
+\]
+Under the isomorphism $\cO^\rho\to M$, $c\mapsto\sum_sc_sv_s$, these are the images of the columns of $V^{-1}$ and of $U$, which form bases of $\cO^\rho$ because multiplication by an invertible matrix is an automorphism of $\cO^\rho$; hence $(e_l)$ and $(e'_l)$ are bases of $M$. The coordinate vector of $y(e_l)$ is the $l$-th column of $ZV^{-1}=U\operatorname{diag}(\alpha_1,\dots,\alpha_\rho)$, which is $\alpha_l$ times the $l$-th column of $U$, the coordinate vector of $\alpha_le'_l$. So $y(e_l)=\alpha_le'_l$. A discrete valuation ring is a principal ideal domain, which gives the last sentence of (i).
+\end{proof}

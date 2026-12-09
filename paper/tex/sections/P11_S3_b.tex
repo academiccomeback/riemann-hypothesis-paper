@@ -1,0 +1,405 @@
+% P11_S3_b.tex -- Part XI, section 3, chunk b: unit P11.S3.R09 (the abstract display inequality), with its lemmas.
+
+\noindent This subsection proves the abstract display inequality \cref{res:P11.S3.R09}: for block ring data the (unnormalised) congruence exponent at the point $\pi$ is bounded by a sum of local lengths at the places of a \emph{display} (row places, column places, tame places) and of global lengths, one for each block of the ring data. The proof runs as follows. By \cref{res:P11.S3.R06} the congruence exponent is at most $\sum_c\len\Hom_{R'}(\mathcal N,M_c)$ for every finitely generated $R'$-module $\mathcal N$ that maps non-trivially to the evaluation module at every point off $Z$; we apply this to the \emph{column module} $\mathcal N$ of \cref{res:P11.S3.R09.L2}, whose non-vanishing is \cref{res:P11.S3.R09.L6}. A homomorphism $\mathcal N\to M$ gives a $1$-cocycle through the universal cocycle $g\mapsto(\vartheta(g)-1)E$; the kernel of this map (\cref{res:P11.S3.R09.L8}) and its coboundary part (\cref{res:P11.S3.R09.L7}) are bounded explicitly, and its image in $H^1$ lies in a Selmer-type submodule cut out by local conditions at the row places (by a duality argument, \cref{res:P11.S3.R09.L11}), at the column places (\cref{res:P11.S3.R09.L10}) and at the tame places (\cref{res:P11.S3.R09.L12}). \Cref{res:P11.S3.R09.L13} gives one bound per block, and the display is their sum.
+
+\medskip\noindent\emph{Conventions.} Throughout, $\cO$ is a discrete valuation ring with fraction field $K$ and maximal ideal $\fp$, $v\colon K\to\Z\cup\{\infty\}$ is its normalised valuation ($v(0)=\infty$), $\overline{\N}:=\N\cup\{\infty\}$ with the usual order and addition and with the multiplication for which $0\cdot\infty=\infty\cdot0:=0$ (the convention of the formalization; it matters in the displayed bounds below when a factor $e_\cO$, $v(\delta_\cO)$ or $H_0$ is $\infty$ and its coefficient is $0$), and $\len=\len_\cO$ is the length of an $\cO$-module, with values in $\overline{\N}$; length is additive in short exact sequences and does not increase under passage to submodules and quotients [Atiyah--Macdonald, \emph{Introduction to commutative algebra}, Prop.~6.9]. For an $\cO$-module $P$ and $\varsigma\in\cO$ we write $P[\varsigma]:=\ker(\varsigma\colon P\to P)$. For $\varsigma\in\cO$ and $\mathsf n\in\N$ one has $\len\bigl((K/\cO)^{\mathsf n}[\varsigma]\bigr)=\mathsf n\,v(\varsigma)$ and $\len(\cO/\varsigma\cO)=v(\varsigma)$: both sides are $\infty$ if $\varsigma=0$, since $(K/\cO)[0]=K/\cO$, and for $\varsigma\ne0$, $(K/\cO)[\varsigma]=\varsigma^{-1}\cO/\cO\cong\cO/\varsigma\cO$ has length $v(\varsigma)$ (the first identity is formalized as \LeanRef{Formalism.\allowbreak{}NG.\allowbreak{}KernelLengthBounds.\allowbreak{}length\_ker\_smul\_pi}). For $\ell\in\N$ we put $e_\cO:=\len(\cO/\ell\cO)=v(\ell)$. For sets $S,P$, $\mathrm{Map}(S,P)$ is the set of all maps $S\to P$. Empty sums are $0$.
+
+\subsection*{The abstract setting}
+
+\begin{definition}[Twisted cochains]\label{res:P11.S3.R09.L1}\Origin{F}
+Let $A$ be a ring which is an algebra over $\cO$ and over a commutative ring $\mathbb T'$ (the structure maps have central image), let $G$ be a group, $\varrho\colon G\to A$ a homomorphism of monoids (so $\varrho(G)\subseteq A^\times$) and $\chi\colon G\to\mathbb T'^\times$ a homomorphism. Put
+\[
+\vartheta(g):=\chi(g)^{-1}\varrho(g)\in A\qquad(g\in G);
+\]
+then $\vartheta(gh)=\vartheta(g)\vartheta(h)$ and $\vartheta(1)=1$. Every left $A$-module $M$ is regarded as an $\cO$-module and a $\mathbb T'$-module through $A$, and $G$ acts on it $\cO$-linearly by $g\cdot\eta:=\vartheta(g)\eta$. For a subgroup $H\le G$:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $\partial_H\colon M\to\mathrm{Map}(H,M)$, $\partial_H(\eta)(g):=\vartheta(g)\eta-\eta$, and $M^H:=\ker\partial_H$;
+\item $Z^1(H,M):=\{z\colon H\to M\mid z(gh)=z(g)+\vartheta(g)z(h)\ \forall g,h\}$, $B^1(H,M):=\partial_H(M)\subseteq Z^1(H,M)$, and $H^1(H,M):=Z^1(H,M)/B^1(H,M)$ (all $\cO$-modules); $[z]$ is the class of $z$;
+\item for subgroups $H'\le H$, $\mathrm{res}_{H'}\colon H^1(H,M)\to H^1(H',M)$ is induced by restriction of maps; the source group ($G$, or a subgroup $D_w$ below) is always clear from the context;
+\item more generally, for an $\cO$-linear representation $\rho$ of $H$ on an $\cO$-module $\mathsf T$, $Z^1(H,\mathsf T;\rho)$ is the set of maps $\sigma\colon H\to\mathsf T$ with $\sigma(gh)=\sigma(g)+\rho(g)\sigma(h)$;
+\item for a homomorphism $\omega\colon H\to\cO^\times$ and an $\cO$-module $P$, a map $\Xi\colon H\times H\to P$ is a \emph{$2$-cocycle for $\omega$} if $\omega(g)\Xi(h,h')-\Xi(gh,h')+\Xi(g,hh')-\Xi(g,h)=0$ for all $g,h,h'\in H$, and for $c\colon H\to P$ we put $(\partial_\omega c)(g,h):=\omega(g)c(h)-c(gh)+c(g)$.
+\end{enumerate}
+No topology enters: cochains are arbitrary maps.
+\end{definition}
+{\raggedright\Lean{Formalism.\allowbreak NG.\allowbreak uElt, Formalism.\allowbreak NG.\allowbreak uRep, Formalism.\allowbreak NG.\allowbreak colDO, Formalism.\allowbreak NG.\allowbreak colD, Formalism.\allowbreak NG.\allowbreak coD0, Formalism.\allowbreak NG.\allowbreak coB1, Formalism.\allowbreak NG.\allowbreak coZ1s, Formalism.\allowbreak NG.\allowbreak H1z, Formalism.\allowbreak NG.\allowbreak resRep, Formalism.\allowbreak NG.\allowbreak resH1, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak unrH1, Formalism.\allowbreak NG.\allowbreak characterColumnKernelSet, Formalism.\allowbreak NG.\allowbreak characterColumnKernelPairSetVariant, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak twRep, Formalism.\allowbreak NG.\allowbreak KO}\par}
+
+\begin{definition}[Column data and the column module]\label{res:P11.S3.R09.L2}\Origin{F}
+In the setting of \cref{res:P11.S3.R09.L1} fix $E,e_1\in A$ and $\delta\in\mathbb T'$. A \emph{column datum} consists of a finite set $\mathsf I$, an injective map $\mathrm{col}\colon\mathsf I\to\N$, subgroups $D_w\le G$ and integers $\lambda_w,e'_w\ge0$ for $w\in\N$, and maps $\kappa_{l,\alpha}\colon G\to A$ ($l\in\mathsf I$, $1\le\alpha\le\lambda_l$) and $\kappa^0_l\colon G\to A$ ($l\in\mathsf I$), where $D_l:=D_{\mathrm{col}(l)}$, $\lambda_l:=\lambda_{\mathrm{col}(l)}$, $e'_l:=e'_{\mathrm{col}(l)}$. The set of \emph{column places} is $\mathcal V:=\mathrm{col}(\mathsf I)\subseteq\N$; $\#\mathcal V=\#\mathsf I$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The \emph{universal cocycle} is $y(g):=(\vartheta(g)-1)E\in A$, and $Y:=\sum_{g\in G}A\,y(g)$ is the left ideal of $A$ it generates.
+\item The \emph{column module} $\mathcal N$ is the quotient of the left $A$-module $Y\oplus\bigoplus_{l\in\mathsf I}\bigl(A\mathsf g_l\oplus\bigoplus_{\alpha=1}^{\lambda_l}A\mathsf s_{l,\alpha}\oplus A\mathsf s^0_l\bigr)$ (the second summand free on the symbols $\mathsf g_l,\mathsf s_{l,\alpha},\mathsf s^0_l$) by the submodule generated by the elements
+\begin{gather*}
+E\mathsf g_l,\qquad (1-e_1)\mathsf s_{l,\alpha},\qquad (\delta-E)\mathsf s^0_l,\\
+y(g)+(\vartheta(g)-1)\mathsf g_l-\delta\sum_{\alpha}\kappa_{l,\alpha}(g)\mathsf s_{l,\alpha}-\delta\kappa^0_l(g)\mathsf s^0_l\qquad(g\in D_l),
+\end{gather*}
+for $l\in\mathsf I$ and $1\le\alpha\le\lambda_l$. The images in $\mathcal N$ of elements of $Y$ and of the symbols are denoted by the same letters.
+\item For a left $A$-module $M$, $\Hom_A(\mathcal N,M)$ is an $\cO$-module ($\cO$ is central in $A$), and the \emph{cocycle map} is the $\cO$-linear map $\Psi_M\colon\Hom_A(\mathcal N,M)\to Z^1(G,M)$, $\Psi_M(\varphi)(g):=\varphi(y(g))$ (that it lands in $Z^1$ is \cref{res:P11.S3.R09.L3}~(a)).
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{Formalism.\allowbreak NG.\allowbreak ycoc, Formalism.\allowbreak NG.\allowbreak Ymod, Formalism.\allowbreak NG.\allowbreak ColFreeJ, Formalism.\allowbreak NG.\allowbreak colGenJ, Formalism.\allowbreak NG.\allowbreak colRelJ, Formalism.\allowbreak NG.\allowbreak ColNNJ, Formalism.\allowbreak NG.\allowbreak yGen, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak nuGen, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak sigGen, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak sigmaZeroColumnGenerator, Formalism.\allowbreak NG.\allowbreak colPsi}\par}
+
+\begin{lemma}[Presentation of the homomorphisms out of $\mathcal N$]\label{res:P11.S3.R09.L3}\Origin{F}
+In the setting of \cref{res:P11.S3.R09.L2}:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $y(gh)=y(g)+\vartheta(g)y(h)$ for $g,h\in G$; hence $\Psi_M(\varphi)\in Z^1(G,M)$.
+\item Let $V$ be a left $A$-module. The map
+\[
+\varphi\longmapsto\bigl(\varphi|_Y,(\varphi(\mathsf g_l))_l,(\varphi(\mathsf s_{l,\alpha}))_{l,\alpha},(\varphi(\mathsf s^0_l))_l\bigr)
+\]
+is a bijection from $\Hom_A(\mathcal N,V)$ onto the set of tuples $(\varphi_Y,(\eta_l),(s_{l,\alpha}),(s^0_l))$ with $\varphi_Y\in\Hom_A(Y,V)$ and $\eta_l,s_{l,\alpha},s^0_l\in V$ such that for all $l\in\mathsf I$ and $\alpha$:
+\begin{enumerate}[label=(P\arabic*),leftmargin=*]
+\item $E\eta_l=0$;
+\item $e_1s_{l,\alpha}=s_{l,\alpha}$;
+\item $\delta s^0_l=Es^0_l$;
+\item $\varphi_Y(y(g))+\vartheta(g)\eta_l-\eta_l=\delta\bigl(\sum_\alpha\kappa_{l,\alpha}(g)s_{l,\alpha}+\kappa^0_l(g)s^0_l\bigr)$ for every $g\in D_l$.
+\end{enumerate}
+\item $\ker\Psi_M=\{\varphi\mid\varphi|_Y=0\}$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak NG.\allowbreak ycoc\_mul, Formalism.\allowbreak NG.\allowbreak yGen\_mul, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak rel, Formalism.\allowbreak NG.\allowbreak ColumnGeneratorDecomposition.\allowbreak eq\_zero\_of\_gens, Formalism.\allowbreak NG.\allowbreak colPsiKer, Formalism.\allowbreak NG.\allowbreak kerY}\par}
+\begin{proof}
+(a) $y(gh)=(\vartheta(g)\vartheta(h)-1)E=(\vartheta(g)-1)E+\vartheta(g)(\vartheta(h)-1)E$; applying the $A$-linear map $\varphi$ gives the cocycle identity for $\Psi_M(\varphi)$.
+(b) Conditions (P1)--(P4) say that the homomorphism on the free module defined by the tuple kills the four kinds of generators of the relation module. So the image of the map satisfies them, and every such tuple comes from a homomorphism by the universal property of the quotient; injectivity holds because $\mathcal N$ is generated by the image of $Y$ and the symbols. This is bookkeeping with the presentation (formalized as \LeanRef{Formalism.\allowbreak{}RepresentationBoundsCohomology.\allowbreak{}BR.\allowbreak{}rel} for (P1)--(P4), and as \LeanRef{Formalism.\allowbreak{}NG.\allowbreak{}ColumnGeneratorDecomposition.\allowbreak{}eq\_zero\_of\_gens} for injectivity).
+(c) $Y$ is generated as an $A$-module by the $y(g)$, so $\Psi_M(\varphi)=0$ if and only if $\varphi|_Y=0$ (formalized as \LeanRef{Formalism.\allowbreak{}NG.\allowbreak{}colPsiKer}).
+\end{proof}
+
+\begin{definition}[The $\rho$-row condition]\label{res:P11.S3.R09.L4}\Origin{F}
+In the setting of \cref{res:P11.S3.R09.L2}, with a column datum fixed, let $M$ be a left $A$-module, $\ell\in\N$, $\mathcal W\subseteq\N$ a finite set (the \emph{row places}) and $s\in\overline{\N}$. \emph{$\rho$-row data for $M$} consist of:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item an $\cO$-module $\mathsf L$ which is also a left $A$-module, an $\cO$-linear map $\Upsilon\colon\mathsf L\to\Hom_\cO(K/\cO,M)$, an element $\mathsf l_1\in\mathsf L$, and maps $\tilde\kappa_{l,\alpha}\colon G\to\mathsf L$ ($l\in\mathsf I$, $1\le\alpha\le\lambda_l$);
+\item $\cO$-submodules $\mathcal H^{\mathrm{gl}}\subseteq H^1(G,M)$ and $\mathcal H_w,\mathcal F_w\subseteq H^1(D_w,M)$ ($w\in\N$);
+\item a family $(\Gamma_\beta)_{\beta\in\mathsf B}$ of subgroups of $G$;
+\item a homomorphism $\omega\colon G\to\cO^\times$, $\cO$-modules $\mathsf T_1,\mathsf T_2$ with $\cO$-linear representations $\rho_1,\rho_2$ of $G$, and $\cO$-linear maps $\iota\colon\mathsf T_1\to A$, $\varpi\colon\mathsf T_1\to\mathsf T_2$, $\gamma\colon\mathsf T_2\to\Hom_\cO(M,K/\cO)$, $\Theta\colon M\to K/\cO$;
+\item for every $w\in\N$: an $\cO$-module $\mathsf C_w$, a map of sets $\mathrm{cl}_w\colon\mathrm{Map}(D_w,\mathsf T_2)\to\mathsf C_w$, an $\cO$-bilinear pairing $\langle\ ,\ \rangle_w\colon\mathcal H_w\times\mathsf C_w\to K/\cO$, and $\cO$-submodules $\mathsf F^\flat_w,\mathsf F^\sharp_w\subseteq\mathsf C_w$.
+\end{enumerate}
+The \emph{$\rho$-row condition with bound $s$} holds for these data if:
+\begin{enumerate}[label=(R\arabic*),leftmargin=*]
+\item $\Upsilon(\varsigma\mathsf l)(\theta)=\varsigma\,\Upsilon(\mathsf l)(\theta)$ for $\varsigma\in A$, $\mathsf l\in\mathsf L$, $\theta\in K/\cO$;
+\item every $\eta\in M$ with $e_1\eta=\eta$ equals $\Upsilon(\mathsf l_1)(\theta)$ for some $\theta\in K/\cO$;
+\item $\kappa_{l,\alpha}(g)\,\mathsf l_1=\ell^{e'_l}\,\tilde\kappa_{l,\alpha}(g)$ for $l\in\mathsf I$, all $\alpha$, and $g\in D_l$;
+\item for $l\in\mathsf I$, $z\in Z^1(D_l,M)$ and $\theta\in(K/\cO)^{\lambda_l}$ with $z(g)=\sum_\alpha\Upsilon(\tilde\kappa_{l,\alpha}(g))(\theta_\alpha)$ for all $g\in D_l$: $[z]\in\mathcal F_{\mathrm{col}(l)}$;
+\item for $l\in\mathsf I$ and $\theta\in(K/\cO)^{\lambda_l}$: if the map $D_l\to M$, $g\mapsto\sum_\alpha\Upsilon(\tilde\kappa_{l,\alpha}(g))(\theta_\alpha)$, lies in $\partial_{D_l}(M)$, then $\theta=0$;
+\item $[\Psi_M(\varphi)]\in\mathcal H^{\mathrm{gl}}$ for every $\varphi\in\Hom_A(\mathcal N,M)$;
+\item $\mathrm{res}_{D_w}(\mathcal H^{\mathrm{gl}})\subseteq\mathcal H_w$ for $w\in\mathcal W$;
+\item $\varrho(g)=1$ and $\chi(g)=1$ for every $\beta\in\mathsf B$ and $g\in\Gamma_\beta$;
+\item $\iota(\rho_1(g)\varkappa)=\omega(g)\chi(g)\,\iota(\varkappa)\,\varrho(g^{-1})$ for $g\in G$ and $\varkappa\in\mathsf T_1$;
+\item $\varpi(\rho_1(g)\varkappa)=\rho_2(g)\varpi(\varkappa)$ and $\gamma(\varpi(\varkappa))(\eta)=\Theta(\iota(\varkappa)\eta)$ for $g\in G$, $\varkappa\in\mathsf T_1$, $\eta\in M$;
+\item for every $w\in\mathcal W$ the \emph{local row condition at $w$} holds: with $D:=D_w$ there are sets $\mathcal K^{(1)}\subseteq\mathrm{Map}(D,\mathsf T_1)$, $\mathcal K^{(2)}\subseteq\mathrm{Map}(D\times D,Y)$, $\mathcal K^{Y}\subseteq\mathrm{Map}(D,Y)$, $\mathcal K^{A}\subseteq\mathrm{Map}(D,A)$ and $\mathcal K^{P}\subseteq\mathrm{Map}(D,K/\cO)$ such that
+\begin{enumerate}[label=(W\arabic*),leftmargin=*]
+\item for $\sigma\in\mathcal K^{(1)}$: $\bigl((g,h)\mapsto\iota(\sigma(g))\vartheta(g)y(h)\bigr)\in\mathcal K^{(2)}$ and $\bigl(g\mapsto-\iota(\sigma(g))\vartheta(g)E\bigr)\in\mathcal K^{A}$;
+\item $\psi\circ c\in\mathcal K^{P}$ for every $c\in\mathcal K^{Y}$ and every $\cO$-linear $\psi\colon Y\to K/\cO$;
+\item (comparison in degree two) if $\Xi\in\mathcal K^{(2)}$ is a $2$-cocycle for $\omega|_D$ with values in $Y$, and $\Xi=\partial_\omega c_A$ as $A$-valued cochains for some $c_A\in\mathcal K^{A}$, then $\Xi=\partial_\omega c_Y$ for some $c_Y\in\mathcal K^{Y}$;
+\item (local reciprocity) if $\sigma\in Z^1(D,\mathsf T_1;\rho_1|_D)\cap\mathcal K^{(1)}$, $z\in Z^1(D,M)$ with $[z]\in\mathcal H_w$, and the $2$-cochain $(g,h)\mapsto\gamma(\varpi(\sigma(g)))(\vartheta(g)z(h))$ equals $\partial_\omega c_P$ for some $c_P\in\mathcal K^{P}$, then $\langle[z],\mathrm{cl}_w(\varpi\circ\sigma)\rangle_w=0$;
+\item every element of $\mathsf F^\flat_w$ is $\mathrm{cl}_w(\varpi\circ\sigma)$ for some $\sigma\in Z^1(D,\mathsf T_1;\rho_1|_D)\cap\mathcal K^{(1)}$;
+\item $\mathsf F^\flat_w\subseteq\mathsf F^\sharp_w$, and $\mathcal F_w=\{\xi\in\mathcal H_w\mid\langle\xi,\mathsf c\rangle_w=0\text{ for all }\mathsf c\in\mathsf F^\sharp_w\}$;
+\end{enumerate}
+\item $\len\Bigl(\mathcal H^{\mathrm{gl}}\cap\bigcap_{\beta\in\mathsf B}\ker\mathrm{res}_{\Gamma_\beta}\cap\bigcap_{w\in\mathcal W\cup\mathcal V}\mathrm{res}_{D_w}^{-1}(\mathcal F_w)\Bigr)\le s$.
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak InRho, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak InRowRho, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak yY, Formalism.\allowbreak NG.\allowbreak annih, Formalism.\allowbreak NG.\allowbreak IsEquivMap}\par}
+
+\begin{definition}[The character condition]\label{res:P11.S3.R09.L5}\Origin{F}
+In the setting of \cref{res:P11.S3.R09.L2}, with a column datum fixed, let $M$ be a left $A$-module, $\ell,c_B\in\N$, $\mathcal W,\mathcal Q\subseteq\N$ finite sets (row places and \emph{tame places}), $\mathrm{dg},\mathfrak c\colon\N\to\N$ and $s\in\overline{\N}$. \emph{Character data for $M$} consist of $\cO$-submodules $\mathcal H^{\mathrm{gl}}\subseteq H^1(G,M)$ and $\mathcal H_w,\mathcal F_w\subseteq H^1(D_w,M)$ ($w\in\N$), families $(\Gamma_\beta)_{\beta\in\mathsf B}$ and $(\Gamma'_\beta)_{\beta\in\mathsf B'}$ of subgroups of $G$, and, for every $w\in\N$, a subgroup $I_w\le D_w$, an element $g_w\in D_w$, elements $\zeta_w\in\mathbb T'$ and $\zeta^\cO_w\in\cO$, and a map $\mathrm{ex}_w\colon D_w\to\N$. The \emph{character condition with bound $s$} holds if:
+\begin{enumerate}[label=(X\arabic*),leftmargin=*]
+\item for $w\in\mathcal W$: $\mathcal F_w\subseteq\mathcal H_w$; $\mathfrak c(w)\le c_B$; for every $\cO$-linear $\psi\colon Y\to M$ with $\psi(\vartheta(g)y)=\vartheta(g)\psi(y)$ ($g\in D_w$, $y\in Y$) and every $z\in Z^1(D_w,M)$ with $z(g)=\psi(y(g))$ for $g\in D_w$, one has $\ell^{\mathfrak c(w)}[z]\in\mathcal F_w$; and
+\[
+\len\Bigl(\bigl(\mathcal H_w\cap\{\xi\mid\ell^{\mathfrak c(w)}\xi\in\mathcal F_w\}\bigr)\big/\mathcal F_w\Bigr)\le e_\cO\,\mathfrak c(w)\,(\mathrm{dg}(w)+1);
+\]
+\item for $w\in\mathcal Q$: $\mathcal F_w=\ker\bigl(\mathrm{res}_{I_w}\colon H^1(D_w,M)\to H^1(I_w,M)\bigr)$; $g_w\in I_w$; $(\varrho(g_w)-1)(\varrho(g_w)-\zeta_w)=0$ in $A$; $\chi(g_w)=\zeta_w$; $\varrho(g)=\varrho(g_w)^{\mathrm{ex}_w(g)}$ and $\chi(g)=\chi(g_w)^{\mathrm{ex}_w(g)}$ for $g\in I_w$; $\vartheta(g)$ acts trivially on $M$ for $g\in I_w$; and $\varrho(g_w)$ acts on $M$ as multiplication by $\zeta^\cO_w$;
+\item $[\Psi_M(\varphi)]\in\mathcal H^{\mathrm{gl}}$ for every $\varphi\in\Hom_A(\mathcal N,M)$;
+\item $\mathrm{res}_{D_w}(\mathcal H^{\mathrm{gl}})\subseteq\mathcal H_w$ for $w\in\mathcal W$;
+\item $\varrho(g)=1$ and $\chi(g)=1$ for $\beta\in\mathsf B$ and $g\in\Gamma_\beta$;
+\item for $\beta\in\mathsf B'$ and $g\in\Gamma'_\beta$ there is $\varsigma\in A$ with $\varsigma(\varrho(g)-\chi(g))E=0$ which acts injectively on $M$;
+\item $\len\Bigl(\mathcal H^{\mathrm{gl}}\cap\bigcap_{\beta\in\mathsf B}\ker\mathrm{res}_{\Gamma_\beta}\cap\bigcap_{\beta\in\mathsf B'}\ker\mathrm{res}_{\Gamma'_\beta}\cap\bigcap_{w\in\mathcal W\cup\mathcal Q\cup\mathcal V}\mathrm{res}_{D_w}^{-1}(\mathcal F_w)\Bigr)\le s$.
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak InChi, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak divBy}\par}
+
+\subsection*{The steps of the proof}
+
+\begin{lemma}[Non-vanishing at the points off $Z$]\label{res:P11.S3.R09.L6}\Origin{F}
+In the setting of \cref{res:P11.S3.R09.L2} let $V$ be a finite-dimensional vector space over a field $F$ which is a left $A$-module with $A$ acting $F$-linearly. Assume $E^2=\delta E$, $e_1^2=e_1$, that $\delta$ acts on $V$ as multiplication by some $\delta_V\in F^\times$, that $\dim_F EV=\dim_F e_1V=1$, and:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item for every $0\ne\eta\in EV$ there is $g\in G$ with $\vartheta(g)\eta\ne\eta$;
+\item for every $l\in\mathsf I$ there is an $F$-subspace $L_l\subseteq\mathrm{Map}(D_l,V)$ containing $\partial_{D_l}(V)$, the maps $g\mapsto\kappa_{l,\alpha}(g)\eta$ for all $\alpha$ and $\eta\in e_1V$, and the maps $g\mapsto\kappa^0_l(g)\eta$ for $\eta\in EV$, with $\dim_F\bigl(L_l/\partial_{D_l}(V)\bigr)\le\lambda_l+\dim_F V^{D_l}$.
+\end{enumerate}
+Then $\Hom_A(\mathcal N,V)\ne0$.
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak NG.\allowbreak columnJ, Formalism.\allowbreak NG.\allowbreak StatColumnJ}\par}
+\begin{proof}
+Choose $w_0,w_1\in V$ with $\eta_0:=Ew_0\ne0$ and $s_1:=e_1w_1\ne0$. Then $EV=F\eta_0$, $e_1V=Fs_1$, $E\eta_0=E^2w_0=\delta Ew_0=\delta_V\eta_0$ and $e_1s_1=s_1$. Scalars of $F$ commute with the action of $A$.
+
+\emph{Step 1: a local solution at each column.} Fix $l\in\mathsf I$. We claim there is $0\ne p_l=(\eta_l,(\xi_{l,\alpha})_\alpha,\xi^0_l)\in V\times F^{\lambda_l}\times F$ with
+\begin{equation}\label{eq:P11S3R09-local}
+\sum_\alpha\xi_{l,\alpha}\,\kappa_{l,\alpha}(g)s_1+\xi^0_l\,\kappa^0_l(g)\eta_0=\vartheta(g)\eta_l-\eta_l\qquad(g\in D_l).
+\end{equation}
+If $V^{D_l}\ne0$, take a non-zero $\eta_l\in V^{D_l}$ and $\xi_{l,\alpha}=\xi^0_l=0$. If $V^{D_l}=0$, then $\dim_F(L_l/\partial_{D_l}V)\le\lambda_l$, while the $\lambda_l+1$ maps $\psi_\alpha:=(g\mapsto\kappa_{l,\alpha}(g)s_1)$ and $\psi_0:=(g\mapsto\kappa^0_l(g)\eta_0)$ lie in $L_l$ by (b). Their images in $L_l/\partial_{D_l}V$ are linearly dependent, so there is $((\xi_{l,\alpha})_\alpha,\xi^0_l)\ne0$ with $\sum_\alpha\xi_{l,\alpha}\psi_\alpha+\xi^0_l\psi_0=\partial_{D_l}(\eta_l)$ for some $\eta_l\in V$; this is \eqref{eq:P11S3R09-local}. Since \eqref{eq:P11S3R09-local} is linear in $p_l$, we may rescale: if $E\eta_l\ne0$, write $E\eta_l=h_l\eta_0$ with $h_l\in F^\times$ and replace $p_l$ by $h_l^{-1}p_l$. After this, for every $l$ either $E\eta_l=0$ (and $p_l\ne0$) or $E\eta_l=\eta_0$.
+
+In both cases below a homomorphism is produced through \cref{res:P11.S3.R09.L3}~(b).
+
+\emph{Case A: $E\eta_{l_0}=0$ for some $l_0$.} Take $\varphi_Y=0$, and for $l=l_0$ the elements $\delta_V\eta_{l_0}$, $\xi_{l_0,\alpha}s_1$, $\xi^0_{l_0}\eta_0$ as the images of $\mathsf g_{l_0}$, $\mathsf s_{l_0,\alpha}$, $\mathsf s^0_{l_0}$, and $0$ for $l\ne l_0$. (P1): $E\delta_V\eta_{l_0}=0$. (P2): $e_1s_1=s_1$. (P3): $\delta\xi^0_{l_0}\eta_0=\delta_V\xi^0_{l_0}\eta_0=\xi^0_{l_0}E\eta_0$. (P4) at $l_0$ and $g\in D_{l_0}$: the left side is $\delta_V(\vartheta(g)\eta_{l_0}-\eta_{l_0})$, the right side is $\delta_V\bigl(\sum_\alpha\xi_{l_0,\alpha}\kappa_{l_0,\alpha}(g)s_1+\xi^0_{l_0}\kappa^0_{l_0}(g)\eta_0\bigr)$, and they agree by \eqref{eq:P11S3R09-local}; at $l\ne l_0$ both sides vanish. The resulting $\varphi$ is non-zero: as $p_{l_0}\ne0$, one of $\varphi(\mathsf g_{l_0})=\delta_V\eta_{l_0}$, $\varphi(\mathsf s_{l_0,\alpha})=\xi_{l_0,\alpha}s_1$, $\varphi(\mathsf s^0_{l_0})=\xi^0_{l_0}\eta_0$ is non-zero, because $\delta_V$, $s_1$, $\eta_0$ are non-zero.
+
+\emph{Case B: $E\eta_l=\eta_0$ for every $l$.} Let $\varphi_Y\colon Y\to V$ be $y\mapsto yw_0$; it is $A$-linear and $\varphi_Y(y(g))=(\vartheta(g)-1)Ew_0=\vartheta(g)\eta_0-\eta_0$. Take $\delta_V\eta_l-\eta_0$, $\xi_{l,\alpha}s_1$, $\xi^0_l\eta_0$ as the images of $\mathsf g_l$, $\mathsf s_{l,\alpha}$, $\mathsf s^0_l$. (P1): $E(\delta_V\eta_l-\eta_0)=\delta_V\eta_0-\delta_V\eta_0=0$. (P2), (P3) as in Case A. (P4): the left side is $(\vartheta(g)\eta_0-\eta_0)+\delta_V(\vartheta(g)\eta_l-\eta_l)-(\vartheta(g)\eta_0-\eta_0)=\delta_V(\vartheta(g)\eta_l-\eta_l)$, which equals the right side by \eqref{eq:P11S3R09-local}. By (a) there is $g$ with $\vartheta(g)\eta_0\ne\eta_0$, and then $\varphi(y(g))=\vartheta(g)\eta_0-\eta_0\ne0$.
+\end{proof}
+
+\noindent For the rest of this subsection (until ``The display inequality''), unless otherwise stated, $M=(K/\cO)^{\mathsf n}$ ($\mathsf n\in\N$) carries a left $A$-module structure commuting with the $\cO$-action, $\mathbb T'$ acts on $M$ through $A$, and $E=\sum_{g\in S_E}\beta_E(g)\varrho(g)$ for a finite set $S_E\subseteq G$ and a map $\beta_E\colon G\to\mathbb T'$; we put $\tau_E:=\sum_{g\in S_E}\beta_E(g)\chi(g)\in\mathbb T'$. (In particular this holds when $M$ is a left $A$-module through an $\cO$-algebra homomorphism $A\to M_{\mathsf n}(\cO)$, in which case $\cO$ also acts through $A$.) A column datum is fixed, and $H_M:=\Hom_A(\mathcal N,M)$.
+
+\begin{lemma}[Coboundaries in the image of the cocycle map]\label{res:P11.S3.R09.L7}\Origin{F}
+Let $M$ be any left $A$-module that is also an $\cO$-module (with commuting $A$- and $\cO$-actions) and a $\mathbb T'$-module through $A$. Assume $E^2=\delta E$, $EM=0$, and that $\delta$ and $\tau_E$ act on $M$ as multiplication by $\delta_\cO\in\cO$. If $\varphi\in H_M$ and $\eta\in M$ satisfy $\Psi_M(\varphi)=\partial_G(\eta)$, then $\delta_\cO^2\eta=0$. Consequently, when $M=(K/\cO)^{\mathsf n}$ with its standard $\cO$-action and a commuting $A$-action,
+\[
+\len\bigl(\Psi_M(H_M)\cap B^1(G,M)\bigr)\le 2\mathsf n\,v(\delta_\cO).
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak NG.\allowbreak cobColumn, Formalism.\allowbreak NG.\allowbreak StatCobColumn, Formalism.\allowbreak NG.\allowbreak IdempotentNormalFormsRhoFacts.\allowbreak mid\_bound, Formalism.\allowbreak NG.\allowbreak torsLen}\par}
+\begin{proof}
+Since $\beta_E(g)\chi(g)\vartheta(g)=\beta_E(g)\varrho(g)$, the element
+\[
+y_1:=\sum_{g\in S_E}\beta_E(g)\chi(g)\,y(g)=\sum_{g\in S_E}\bigl(\beta_E(g)\varrho(g)-\beta_E(g)\chi(g)\bigr)E=(E-\tau_E)E\in Y .
+\]
+On the one hand, $\varphi(y_1)=\sum_g\beta_E(g)\chi(g)(\vartheta(g)\eta-\eta)=E\eta-\tau_E\eta=-\delta_\cO\eta$, because $EM=0$. On the other hand, as $\tau_E$ and $\delta$ are central and $E^2=\delta E$,
+\[
+Ey_1=E^2E-\tau_EE^2=\delta E^2-\tau_E\delta E=\delta(E-\tau_E)E=\delta y_1 .
+\]
+Hence $0=E\varphi(y_1)=\varphi(Ey_1)=\varphi(\delta y_1)=\delta_\cO\varphi(y_1)=-\delta_\cO^2\eta$. For the length: every element of $\Psi_M(H_M)\cap B^1(G,M)$ is $\partial_G(\eta)$ with $\eta\in M[\delta_\cO^2]$, so this module is contained in $\partial_G(M[\delta_\cO^2])$, a quotient of $(K/\cO)^{\mathsf n}[\delta_\cO^2]$, which has length $2\mathsf n\,v(\delta_\cO)$.
+\end{proof}
+
+\begin{lemma}[The kernel of the cocycle map]\label{res:P11.S3.R09.L8}\Origin{F}
+Let $\ell\in\N$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item (Block $\rho$.) Assume $EM=0$, $\kappa^0_l(g)\in AE$ for all $l,g$, that $\delta$ acts on $M$ as $\delta_\cO\in\cO$, that $e_1M\cong K/\cO$ as $\cO$-modules, and the \emph{lifting property}: for every $l\in\mathsf I$ and $s\in(e_1M)^{\lambda_l}$ such that the map $g\mapsto\sum_\alpha\kappa_{l,\alpha}(g)s_\alpha$ ($g\in D_l$) lies in $\partial_{D_l}(M)$, one has $\ell^{e'_l}s_\alpha=0$ for all $\alpha$. Then
+\[
+\len\ker\Psi_M\le\sum_{l\in\mathsf I}\Bigl(\lambda_l\bigl(e_\cO e'_l+v(\delta_\cO)\bigr)+\len M^{D_l}\Bigr)+\#\mathsf I\cdot\mathsf n\,v(\delta_\cO).
+\]
+\item (Character blocks.) Assume $e_1M=0$, $EM=0$, $\kappa^0_l(g)\in AE$ for all $l,g$, and that $\delta$ acts as $\delta_\cO$. Then $\len\ker\Psi_M\le\sum_{l}\len M^{D_l}+\#\mathsf I\cdot\mathsf n\,v(\delta_\cO)$.
+\item (Trivial block.) Assume that $\vartheta(g)$ acts trivially on $M$ for all $g$, $e_1M=0$, that $E$ and $\delta$ act as $\delta_\cO$, and that for every $l$ there are $g_l\in D_l$ and $\upsilon^\times_l\in\cO^\times$ such that $\kappa^0_l(g_l)$ acts on $M$ as $\ell^{e'_l}\delta_\cO\upsilon^\times_l$. Then $\len\ker\Psi_M\le\sum_l\mathsf n\bigl(e_\cO e'_l+2v(\delta_\cO)\bigr)+\#\mathsf I\cdot\mathsf n\,v(\delta_\cO)$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak NG.\allowbreak colKer, Formalism.\allowbreak NG.\allowbreak StatColKer, Formalism.\allowbreak NG.\allowbreak colKerChiC, Formalism.\allowbreak NG.\allowbreak StatColKerChiC, Formalism.\allowbreak NG.\allowbreak colKerChiOne, Formalism.\allowbreak NG.\allowbreak StatColKerChiOne, Formalism.\allowbreak NG.\allowbreak KernelLengthBounds.\allowbreak length\_colData\_le}\par}
+\begin{proof}
+Let $\varphi\in\ker\Psi_M$, so $\varphi|_Y=0$ (\cref{res:P11.S3.R09.L3}~(c)), and write $\eta_l:=\varphi(\mathsf g_l)$, $s_{l,\alpha}:=\varphi(\mathsf s_{l,\alpha})$, $s^0_l:=\varphi(\mathsf s^0_l)$. By \cref{res:P11.S3.R09.L3}~(b), $\varphi$ is determined by these elements, and they satisfy (P1)--(P4) with $\varphi_Y=0$. In each case we map $\ker\Psi_M$ (or a submodule and the quotient by it) injectively into a module of known length.
+
+(a) By (P2), $s_{l,\alpha}\in e_1M$. By (P3), $\delta_\cO s^0_l=Es^0_l=0$. By (P4), writing $\kappa^0_l(g)=\varsigma E$ and using $EM=0$, for $g\in D_l$
+\begin{equation}\label{eq:P11S3R09-kerrho}
+\vartheta(g)\eta_l-\eta_l=\sum_\alpha\kappa_{l,\alpha}(g)\bigl(\delta_\cO s_{l,\alpha}\bigr).
+\end{equation}
+So the elements $\delta_\cO s_{l,\alpha}\in e_1M$ satisfy the hypothesis of the lifting property, whence $\ell^{e'_l}\delta_\cO s_{l,\alpha}=0$. Fix an isomorphism $e_1M\cong K/\cO$; then $\Phi\colon\varphi\mapsto\bigl((s_{l,\alpha})_{l,\alpha},(s^0_l)_l\bigr)$ is an $\cO$-linear map from $\ker\Psi_M$ to $\prod_l\bigl((K/\cO)[\ell^{e'_l}\delta_\cO]^{\lambda_l}\times M[\delta_\cO]\bigr)$, a module of length $\sum_l\bigl(\lambda_l(e'_lv(\ell)+v(\delta_\cO))+\mathsf n\,v(\delta_\cO)\bigr)$. If $\Phi(\varphi)=0$, \eqref{eq:P11S3R09-kerrho} shows $\eta_l\in M^{D_l}$, and $\varphi\mapsto(\eta_l)_l$ is injective on $\ker\Phi$ by \cref{res:P11.S3.R09.L3}~(b). Hence $\len\ker\Psi_M=\len\ker\Phi+\len\Phi(\ker\Psi_M)\le\sum_l\len M^{D_l}+\sum_l\bigl(\lambda_l(e_\cO e'_l+v(\delta_\cO))+\mathsf n\,v(\delta_\cO)\bigr)$.
+
+(b) Now $s_{l,\alpha}=e_1s_{l,\alpha}=0$, $\delta_\cO s^0_l=0$ as in (a), and (P4) gives $\vartheta(g)\eta_l=\eta_l$ for $g\in D_l$. Thus $\varphi\mapsto((\eta_l)_l,(s^0_l)_l)$ maps $\ker\Psi_M$ injectively into $\prod_l(M^{D_l}\times M[\delta_\cO])$, of length $\sum_l\len M^{D_l}+\#\mathsf I\cdot\mathsf n\,v(\delta_\cO)$.
+
+(c) Again $s_{l,\alpha}=0$. By (P1), $\delta_\cO\eta_l=E\eta_l=0$. (P4) at $g=g_l$, where $\vartheta(g_l)\eta_l=\eta_l$, reads $0=\delta_\cO\cdot\ell^{e'_l}\delta_\cO\upsilon^\times_l s^0_l$, so $\ell^{e'_l}\delta_\cO^2s^0_l=0$. Thus $\varphi\mapsto((s^0_l)_l,(\eta_l)_l)$ maps $\ker\Psi_M$ injectively into $\prod_l\bigl(M[\ell^{e'_l}\delta_\cO^2]\times M[\delta_\cO]\bigr)$, of length $\sum_l\bigl(\mathsf n(e'_lv(\ell)+2v(\delta_\cO))+\mathsf n\,v(\delta_\cO)\bigr)$.
+
+Since $v(\ell)=e_\cO$, the three bounds follow.
+\end{proof}
+
+\begin{lemma}[Abstract block bound]\label{res:P11.S3.R09.L9}\Origin{F}
+Let $\mathsf H$ be an $\cO$-module and $\Psi\colon\mathsf H\to Z^1(G,M)$ an $\cO$-linear map. Let $\mathcal W,\mathcal V\subseteq\N$ be finite, $\mathcal F_w\subseteq H^1(D_w,M)$ submodules ($w\in\mathcal W\cup\mathcal V$), $\mathcal H^\circ\subseteq H^1(G,M)$ a submodule, $\beta_w\in\overline{\N}$ ($w\in\mathcal W$) and $s\in\overline{\N}$. Assume:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item for $w\in\mathcal W$ there is a submodule $\mathcal B_w$ of $H^1(D_w,M)$ containing $\mathcal F_w$, with $\len(\mathcal B_w/\mathcal F_w)\le\beta_w$, such that $\mathrm{res}_{D_w}[\Psi(h)]\in\mathcal B_w$ for all $h\in\mathsf H$;
+\item $\mathrm{res}_{D_w}[\Psi(h)]\in\mathcal F_w$ for $w\in\mathcal V$ and $h\in\mathsf H$;
+\item $[\Psi(h)]\in\mathcal H^\circ$ for $h\in\mathsf H$;
+\item $\len\bigl(\mathcal H^\circ\cap\bigcap_{w\in\mathcal W\cup\mathcal V}\mathrm{res}_{D_w}^{-1}(\mathcal F_w)\bigr)\le s$.
+\end{enumerate}
+Then $\len\mathsf H\le\len\ker\Psi+\len\bigl(\Psi(\mathsf H)\cap B^1(G,M)\bigr)+s+\sum_{w\in\mathcal W}\beta_w$. If moreover $M=(K/\cO)^{\mathsf n}$ with an $\cO$-linear action of $G$, $\delta_\cO\in\cO$ satisfies $\delta_\cO^2\eta=0$ whenever $\Psi(h)=\partial_G(\eta)$ for $h\in\mathsf H$ and $\eta\in M$, $\ell\in\N$, $h^0_w\in\overline{\N}$ ($w\in\mathcal V$) are given, and $\len\ker\Psi\le\sum_{w\in\mathcal V}\bigl(\lambda_w(e_\cO e'_w+v(\delta_\cO))+h^0_w\bigr)+\#\mathcal V\cdot\mathsf n\,v(\delta_\cO)$, then
+\[
+\len\mathsf H\le\sum_{w\in\mathcal W}\beta_w+\sum_{w\in\mathcal V}\Bigl(\lambda_w\bigl(e_\cO e'_w+v(\delta_\cO)\bigr)+h^0_w\Bigr)+s+4\mathsf n(\#\mathcal V+1)v(\delta_\cO)
+\]
+(and both bounds hold for any finite index set in place of $\mathcal W,\mathcal V\subseteq\N$).
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak NG.\allowbreak blockRhoAbs, Formalism.\allowbreak NG.\allowbreak StatBlockRhoAbs, Formalism.\allowbreak NG.\allowbreak TrivialCharacterBlockLength.\allowbreak blockTrivAbs, Formalism.\allowbreak NG.\allowbreak lenChain, Formalism.\allowbreak NG.\allowbreak selRelax}\par}
+\begin{proof}
+Put $\mathcal A_w:=\mathcal B_w$ for $w\in\mathcal W$, $\mathcal A_w:=\mathcal F_w$ for $w\in\mathcal V\smallsetminus\mathcal W$, and $\mathcal S:=\mathcal H^\circ\cap\bigcap_{w\in\mathcal W\cup\mathcal V}\mathrm{res}_{D_w}^{-1}(\mathcal A_w)$. By (i)--(iii) the image of $\Psi(\mathsf H)$ in $H^1(G,M)$ lies in $\mathcal S$. Additivity of length gives $\len\mathsf H=\len\ker\Psi+\len\Psi(\mathsf H)$, and, applied to the map $\Psi(\mathsf H)\to H^1(G,M)$ whose kernel is $\Psi(\mathsf H)\cap B^1(G,M)$,
+\[
+\len\Psi(\mathsf H)\le\len\bigl(\Psi(\mathsf H)\cap B^1(G,M)\bigr)+\len\mathcal S .
+\]
+The map $\mathcal S\to\prod_{w\in\mathcal W\cup\mathcal V}\mathcal A_w/\mathcal F_w$, $\xi\mapsto(\mathrm{res}_{D_w}\xi\bmod\mathcal F_w)_w$, has kernel $\mathcal H^\circ\cap\bigcap_w\mathrm{res}_{D_w}^{-1}(\mathcal F_w)$ (as $\mathcal F_w\subseteq\mathcal A_w$), and the factors with $w\notin\mathcal W$ are zero; so $\len\mathcal S\le s+\sum_{w\in\mathcal W}\beta_w$ (formalized as \LeanRef{Formalism.\allowbreak{}NG.\allowbreak{}lenChain} and \LeanRef{Formalism.\allowbreak{}NG.\allowbreak{}selRelax}). Under the additional hypotheses on $M=(K/\cO)^{\mathsf n}$ and $\ker\Psi$, every element of $\Psi(\mathsf H)\cap B^1(G,M)$ has the form $\partial_G(\eta)$ with $\eta\in M[\delta_\cO^2]$, so $\len(\Psi(\mathsf H)\cap B^1(G,M))\le\len M[\delta_\cO^2]=2\mathsf n\,v(\delta_\cO)$ as in \cref{res:P11.S3.R09.L7}; inserting this and the assumed bound on $\len\ker\Psi$ and using $2+\#\mathcal V\le 4(\#\mathcal V+1)$ gives the second inequality (which works identically for an arbitrary finite index set).
+\end{proof}
+
+\begin{lemma}[Column places]\label{res:P11.S3.R09.L10}\Origin{F}
+Let $M$ be a left $A$-module that is also an $\cO$-module with commuting actions (in (d) $\cO$ may be any commutative ring), let $\varphi\in H_M$, $l\in\mathsf I$ and $\ell\in\N$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item (Lifting.) Assume $e_1^2=e_1$ and (R1), (R2), (R3), (R5) of \cref{res:P11.S3.R09.L4} (at the given index $l$) for some $\rho$-row data for $M$; here (R5) may be weakened to requiring only $\Upsilon(\mathsf l_1)(\theta_\alpha)=0$ for all $\alpha$ whenever $\theta\in(K/\cO)^{\lambda_l}$ is such that $g\mapsto\sum_\alpha\Upsilon(\tilde\kappa_{l,\alpha}(g))(\theta_\alpha)$ lies in $\partial_{D_l}(M)$. Then the lifting property of \cref{res:P11.S3.R09.L8}~(a) holds at $l$.
+\item (Column classes, block $\rho$.) Assume (R1)--(R4), $EM=0$, $\kappa^0_l(g)\in AE$ for all $g$, and that $\delta$ acts on $M$ as $\delta_\cO$. Then $\mathrm{res}_{D_l}[\Psi_M(\varphi)]\in\mathcal F_{\mathrm{col}(l)}$.
+\item (Character blocks.) If $e_1M=0$, $EM=0$ and $\kappa^0_l(g)\in AE$ for all $g$, then $\mathrm{res}_{D_l}[\Psi_M(\varphi)]=0$.
+\item (Trivial block.) Assume that $\vartheta(g)$ acts trivially on $M$ for all $g$, $e_1M=0$, that $E$ and $\delta$ act as $\delta_\cO$, and that $\kappa^0_l(g)$ acts on $M$ as $\ell^{e'_l}\delta_\cO\upsilon_l(g)$ for $g\in D_l$, for a map $\upsilon_l\colon G\to\cO$. Then $\delta_\cO\varphi(\mathsf g_l)=0$, $\varphi(y(g))=\delta_\cO^2\ell^{e'_l}\upsilon_l(g)\varphi(\mathsf s^0_l)$ for $g\in D_l$, and $\mathrm{res}_{I}\bigl(\mathrm{res}_{D_l}[\Psi_M(\varphi)]\bigr)=0$ for every subgroup $I\le D_l$ on which $\upsilon_l$ vanishes.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak liftBound, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak StatLiftBound, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak colRho, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak StatColRho, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak colChiC, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak colChiOne}\par}
+\begin{proof}
+Write $\eta_l,s_{l,\alpha},s^0_l$ for the images of $\mathsf g_l,\mathsf s_{l,\alpha},\mathsf s^0_l$ under $\varphi$; they satisfy (P1)--(P4) with $\varphi_Y=\varphi|_Y$.
+
+(a) Let $s\in(e_1M)^{\lambda_l}$ be such that $g\mapsto\sum_\alpha\kappa_{l,\alpha}(g)s_\alpha$ lies in $\partial_{D_l}(M)$. Since $e_1^2=e_1$, $e_1s_\alpha=s_\alpha$, so by (R2) $s_\alpha=\Upsilon(\mathsf l_1)(\theta_\alpha)$ for some $\theta_\alpha\in K/\cO$. By (R1), (R3) and the $\cO$-linearity of $\Upsilon$ and of its values, for $g\in D_l$,
+\begin{equation}\label{eq:P11S3R09-lift}
+\kappa_{l,\alpha}(g)s_\alpha=\Upsilon(\kappa_{l,\alpha}(g)\mathsf l_1)(\theta_\alpha)=\Upsilon\bigl(\ell^{e'_l}\tilde\kappa_{l,\alpha}(g)\bigr)(\theta_\alpha)=\Upsilon(\tilde\kappa_{l,\alpha}(g))(\ell^{e'_l}\theta_\alpha).
+\end{equation}
+So $g\mapsto\sum_\alpha\Upsilon(\tilde\kappa_{l,\alpha}(g))(\ell^{e'_l}\theta_\alpha)$ lies in $\partial_{D_l}(M)$, and (R5) (even in the weakened form) gives $\ell^{e'_l}s_\alpha=\Upsilon(\mathsf l_1)(\ell^{e'_l}\theta_\alpha)=0$.
+
+(b) By (P2) and (R2), $s_{l,\alpha}=\Upsilon(\mathsf l_1)(\theta_\alpha)$ for some $\theta_\alpha$. In (P4), $\kappa^0_l(g)s^0_l\in AEM=0$ and $\delta$ acts as $\delta_\cO$; with \eqref{eq:P11S3R09-lift} we obtain, for $g\in D_l$,
+\[
+\varphi(y(g))+\vartheta(g)\eta_l-\eta_l=\sum_\alpha\Upsilon(\tilde\kappa_{l,\alpha}(g))(\delta_\cO\ell^{e'_l}\theta_\alpha).
+\]
+The left side is the cocycle $z:=\Psi_M(\varphi)|_{D_l}+\partial_{D_l}(\eta_l)\in Z^1(D_l,M)$, so (R4) gives $[z]\in\mathcal F_{\mathrm{col}(l)}$, and $[z]=\mathrm{res}_{D_l}[\Psi_M(\varphi)]$.
+
+(c) Now $s_{l,\alpha}=e_1s_{l,\alpha}=0$ and $\kappa^0_l(g)s^0_l=0$, so (P4) says $\Psi_M(\varphi)|_{D_l}=\partial_{D_l}(-\eta_l)$.
+
+(d) (P1) gives $\delta_\cO\eta_l=E\eta_l=0$, and $s_{l,\alpha}=0$; (P4) with $\vartheta(g)\eta_l=\eta_l$ gives $\varphi(y(g))=\delta_\cO\kappa^0_l(g)s^0_l=\delta_\cO^2\ell^{e'_l}\upsilon_l(g)s^0_l$ for $g\in D_l$. On $I$ this cocycle is identically zero.
+\end{proof}
+
+\begin{lemma}[Row places]\label{res:P11.S3.R09.L11}\Origin{F}
+Let $w\in\mathcal W$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item (Block $\rho$.) Assume (R6), (R7), (R9), (R10) and the local row condition at $w$ of \cref{res:P11.S3.R09.L4}, for some $\rho$-row data for $M$. Put $\mathcal B_w:=\{\xi\in\mathcal H_w\mid\langle\xi,\mathsf c\rangle_w=0\ \text{for all }\mathsf c\in\mathsf F^\flat_w\}$. Then $\mathcal F_w\subseteq\mathcal B_w$, $\len(\mathcal B_w/\mathcal F_w)\le\len(\mathsf F^\sharp_w/\mathsf F^\flat_w)$, and $\mathrm{res}_{D_w}[\Psi_M(\varphi)]\in\mathcal B_w$ for every $\varphi\in H_M$.
+\item (Character blocks.) Assume (X1), (X3), (X4) of \cref{res:P11.S3.R09.L5} for some character data for $M$, and put $\mathcal B_w:=\mathcal H_w\cap\{\xi\mid\ell^{\mathfrak c(w)}\xi\in\mathcal F_w\}$. Then $\mathcal F_w\subseteq\mathcal B_w$, $\len(\mathcal B_w/\mathcal F_w)\le e_\cO c_B(\mathrm{dg}(w)+2)$, and $\mathrm{res}_{D_w}[\Psi_M(\varphi)]\in\mathcal B_w$ for every $\varphi\in H_M$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak rowCup, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak StatRowCup, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak key\_mul, Formalism.\allowbreak NG.\allowbreak cupKillAdm, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak rowRho, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak StatRowRho, Formalism.\allowbreak NG.\allowbreak annColength, Formalism.\allowbreak NG.\allowbreak matlis, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak rowTB, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak psiY}\par}
+\begin{proof}
+(a) Write $D:=D_w$; all cochains below are on $D$.
+
+\emph{Step 1 (the cup product with the universal cocycle is a coboundary).} Let $\varphi\in H_M$ and $\sigma\in Z^1(D,\mathsf T_1;\rho_1|_D)\cap\mathcal K^{(1)}$. We show that the $2$-cochain
+\[
+(g,h)\longmapsto\gamma(\varpi(\sigma(g)))\bigl(\vartheta(g)\varphi(y(h))\bigr)
+\]
+equals $\partial_\omega c_P$ for some $c_P\in\mathcal K^{P}$. First, (R9) gives, for $g\in G$, $\varkappa\in\mathsf T_1$ and $\varsigma\in A$,
+\begin{equation}\label{eq:P11S3R09-keymul}
+\iota(\rho_1(g)\varkappa)\,\vartheta(g)\,\varsigma=\omega(g)\chi(g)\iota(\varkappa)\varrho(g)^{-1}\chi(g)^{-1}\varrho(g)\varsigma=\omega(g)\,\iota(\varkappa)\,\varsigma,
+\end{equation}
+since the scalars $\omega(g)\in\cO$ and $\chi(g)\in\mathbb T'$ are central. Put $\Xi(g,h):=\iota(\sigma(g))\vartheta(g)y(h)\in Y$. Using $\sigma(gh)=\sigma(g)+\rho_1(g)\sigma(h)$, $y(hh')=y(h)+\vartheta(h)y(h')$ and \eqref{eq:P11S3R09-keymul},
+\begin{align*}
+\Xi(gh,h')&=\iota(\sigma(g))\vartheta(g)\vartheta(h)y(h')+\omega(g)\iota(\sigma(h))\vartheta(h)y(h'),\\
+\Xi(g,hh')&=\Xi(g,h)+\iota(\sigma(g))\vartheta(g)\vartheta(h)y(h'),
+\end{align*}
+so $\omega(g)\Xi(h,h')-\Xi(gh,h')+\Xi(g,hh')-\Xi(g,h)=0$: $\Xi$ is a $2$-cocycle for $\omega$ with values in $Y$. In $A$ one has $y(h)=\vartheta(h)E-E$; with $c_A(g):=-\iota(\sigma(g))\vartheta(g)E$ the same two identities give
+\begin{align*}
+(\partial_\omega c_A)(g,h)&=-\omega(g)\iota(\sigma(h))\vartheta(h)E+\iota(\sigma(g))\vartheta(g)\vartheta(h)E\\
+&\qquad+\omega(g)\iota(\sigma(h))\vartheta(h)E-\iota(\sigma(g))\vartheta(g)E\\
+&=\iota(\sigma(g))\vartheta(g)\bigl(\vartheta(h)E-E\bigr)=\Xi(g,h).
+\end{align*}
+By (W1), $\Xi\in\mathcal K^{(2)}$ and $c_A\in\mathcal K^{A}$, so (W3) gives $c_Y\in\mathcal K^{Y}$ with $\Xi=\partial_\omega c_Y$ in $Y$. Let $\psi:=\Theta\circ\varphi|_Y\colon Y\to K/\cO$, which is $\cO$-linear; by (W2), $c_P:=\psi\circ c_Y\in\mathcal K^{P}$, and $\psi\circ\partial_\omega c_Y=\partial_\omega(\psi\circ c_Y)$ because $\omega$ takes values in $\cO$. Finally, by (R10) and the $A$-linearity of $\varphi$,
+\begin{align*}
+\gamma(\varpi(\sigma(g)))\bigl(\vartheta(g)\varphi(y(h))\bigr)&=\Theta\bigl(\iota(\sigma(g))\vartheta(g)\varphi(y(h))\bigr)\\
+&=\Theta\bigl(\varphi(\Xi(g,h))\bigr)=(\partial_\omega c_P)(g,h).
+\end{align*}
+
+\emph{Step 2 (orthogonality).} Let $z:=\Psi_M(\varphi)|_D\in Z^1(D,M)$; by (R6) and (R7), $[z]=\mathrm{res}_D[\Psi_M(\varphi)]\in\mathcal H_w$. By (W5) every $\mathsf c\in\mathsf F^\flat_w$ is $\mathrm{cl}_w(\varpi\circ\sigma)$ with $\sigma$ as in Step 1, and Step 1 with (W4) gives $\langle[z],\mathsf c\rangle_w=0$. Hence $[z]\in\mathcal B_w$.
+
+\emph{Step 3 (duality).} By (W6), $\mathcal F_w$ is the annihilator in $\mathcal H_w$ of $\mathsf F^\sharp_w\supseteq\mathsf F^\flat_w$, so $\mathcal F_w\subseteq\mathcal B_w$. The $\cO$-linear map
+\[
+\mathcal B_w\longrightarrow\Hom_\cO\bigl(\mathsf F^\sharp_w/\mathsf F^\flat_w,K/\cO\bigr),\qquad\xi\longmapsto\langle\xi,\cdot\rangle_w,
+\]
+is well defined and has kernel $\mathcal F_w$. If $\mathsf F^\sharp_w/\mathsf F^\flat_w$ has finite length, its $K/\cO$-dual (the target of this map) has the same length, by Matlis duality over the discrete valuation ring $\cO$ [Matsumura, \emph{Commutative ring theory}, Thm.~18.6]; concretely, a module of finite length is a finite direct sum of modules $\cO/\fp^e$, and $\Hom_\cO(\cO/\fp^e,K/\cO)\cong\cO/\fp^e$. Otherwise the bound is trivial. Hence $\len(\mathcal B_w/\mathcal F_w)\le\len(\mathsf F^\sharp_w/\mathsf F^\flat_w)$ (formalized as \LeanRef{Formalism.\allowbreak{}NG.\allowbreak{}annColength}).
+
+(b) The map $\psi:=\varphi|_Y\colon Y\to M$ is $\cO$-linear with $\psi(\vartheta(g)y)=\vartheta(g)\psi(y)$, and $z:=\Psi_M(\varphi)|_{D_w}$ satisfies $z(g)=\psi(y(g))$; so (X1) gives $\ell^{\mathfrak c(w)}[z]\in\mathcal F_w$, and $[z]\in\mathcal H_w$ by (X3), (X4). Thus $\mathrm{res}_{D_w}[\Psi_M(\varphi)]\in\mathcal B_w$. Clearly $\mathcal F_w\subseteq\mathcal B_w$ (as $\mathcal F_w\subseteq\mathcal H_w$), and by (X1), $\len(\mathcal B_w/\mathcal F_w)\le e_\cO\mathfrak c(w)(\mathrm{dg}(w)+1)\le e_\cO c_B(\mathrm{dg}(w)+2)$.
+\end{proof}
+
+\begin{lemma}[Tame places and unramified subgroups]\label{res:P11.S3.R09.L12}\Origin{F}
+Let $\varphi\in H_M$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Let $w\in\N$ and assume the conditions listed in (X2) at $w$, for some character data for $M$. Let $\mathcal B_w\subseteq H^1(D_w,M)$ be the set of classes $\xi$ such that $\mathrm{res}_{I_w}\xi=[z]$ for some $z\in Z^1(I_w,M)$ with $(\zeta^\cO_w-1)z(g_w)=0$ and $z(g)=\mathrm{ex}_w(g)\,z(g_w)$ for all $g\in I_w$. Then $\mathcal B_w$ is a submodule containing $\ker\mathrm{res}_{I_w}$, $\len(\mathcal B_w/\ker\mathrm{res}_{I_w})\le\len M[\zeta^\cO_w-1]$, and $\mathrm{res}_{D_w}[\Psi_M(\varphi)]\in\mathcal B_w$.
+\item If $\Gamma\le G$ and $\varrho(g)=1=\chi(g)$ for $g\in\Gamma$, then $y(g)=0$ for $g\in\Gamma$ and $[\Psi_M(\varphi)]\in\ker\mathrm{res}_\Gamma$.
+\item If $\Gamma'\le G$ and for every $g\in\Gamma'$ there is $\varsigma\in A$ with $\varsigma(\varrho(g)-\chi(g))E=0$ which acts injectively on $M$, then $\varphi(y(g))=0$ for $g\in\Gamma'$ and $[\Psi_M(\varphi)]\in\ker\mathrm{res}_{\Gamma'}$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak qPlace, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak StatQPlace, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak qAlg, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak yGen\_congr, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak ycoc\_eq, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak unrOutside, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak unrS}\par}
+\begin{proof}
+For every $g\in G$, $y(g)=(\chi(g)^{-1}\varrho(g)-1)E=\chi(g)^{-1}(\varrho(g)-\chi(g))E$, by centrality of $\chi(g)$ (formalized as \LeanRef{Formalism.\allowbreak{}RepresentationBoundsCohomology.\allowbreak{}BR.\allowbreak{}ycoc\_eq}).
+
+(a) Write $I:=I_w$. By this identity, $\chi(g_w)=\zeta_w$ and the centrality of $\zeta_w$, $(\varrho(g_w)-1)y(g_w)=\zeta_w^{-1}(\varrho(g_w)-1)(\varrho(g_w)-\zeta_w)E=0$; applying $\varphi$, and since $\varrho(g_w)$ acts as $\zeta^\cO_w$, $(\zeta^\cO_w-1)\varphi(y(g_w))=0$. Next, $\varphi(y(g_w^e))=e\,\varphi(y(g_w))$ for $e\in\N$, by induction on $e$: $y(g_w^{e+1})=y(g_w^e)+\vartheta(g_w^e)y(g_w)$ by \cref{res:P11.S3.R09.L3}~(a), and $\vartheta(g_w^e)$ acts trivially on $M$ since $g_w^e\in I$. For $g\in I$, $\varrho(g)=\varrho(g_w^{\mathrm{ex}_w(g)})$ and $\chi(g)=\chi(g_w^{\mathrm{ex}_w(g)})$, and $y(g)$ depends only on $(\varrho(g),\chi(g))$; hence $\varphi(y(g))=\mathrm{ex}_w(g)\varphi(y(g_w))$. Thus $z:=\Psi_M(\varphi)|_I$ has the two properties in the definition of $\mathcal B_w$, and $\mathrm{res}_{D_w}[\Psi_M(\varphi)]\in\mathcal B_w$.
+
+The cocycles $z\in Z^1(I,M)$ with these two properties form a submodule, so $\mathcal B_w$, the preimage under $\mathrm{res}_I$ of its image in $H^1(I,M)$, is a submodule containing $\ker\mathrm{res}_I$. Coboundaries on $I$ vanish at $g_w$ (as $\vartheta(g_w)$ acts trivially), so $\mathrm{ev}\colon H^1(I,M)\to M$, $[z]\mapsto z(g_w)$, is well defined, and $\xi\mapsto\mathrm{ev}(\mathrm{res}_I\xi)$ maps $\mathcal B_w$ into $M[\zeta^\cO_w-1]$. Its kernel is $\ker\mathrm{res}_I$: if $\mathrm{res}_I\xi=[z]$ with $z$ as above and $z(g_w)=0$, then $z(g)=\mathrm{ex}_w(g)z(g_w)=0$ on $I$. Hence $\mathcal B_w/\ker\mathrm{res}_I$ embeds into $M[\zeta^\cO_w-1]$.
+
+(b) For $g\in\Gamma$, $\vartheta(g)=1$, so $y(g)=0$ and $\Psi_M(\varphi)|_\Gamma=0$.
+
+(c) For $g\in\Gamma'$, $\varsigma\,y(g)=\chi(g)^{-1}\varsigma(\varrho(g)-\chi(g))E=0$, so $\varsigma\varphi(y(g))=\varphi(\varsigma y(g))=0$ and $\varphi(y(g))=0$ by injectivity; hence $\Psi_M(\varphi)|_{\Gamma'}=0$.
+\end{proof}
+
+\begin{lemma}[The three block bounds]\label{res:P11.S3.R09.L13}\Origin{F}
+In the setting fixed before \cref{res:P11.S3.R09.L7}, assume that the $\cO$-action on $M$ factors through $A$ (for instance when $M$ is an $A$-module via an $\cO$-algebra homomorphism $A\to M_{\mathsf n}(\cO)$). Let $\ell,c_B\in\N$, let $\mathcal W,\mathcal Q\subseteq\N$ be finite and $\mathrm{dg}\colon\N\to\N$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item (Block $\rho$.) If $E^2=\delta E$, $e_1^2=e_1$, $\kappa^0_l(g)\in AE$ for all $l\in\mathsf I$ and $g\in G$, $EM=0$, $\delta$ and $\tau_E$ act on $M$ as $\delta_\cO\in\cO$, $e_1M\cong K/\cO$, and the $\rho$-row condition with bound $s$ holds for some $\rho$-row data for $M$, then
+\begin{multline*}
+\len H_M\le\sum_{w\in\mathcal W}\len(\mathsf F^\sharp_w/\mathsf F^\flat_w)+\sum_{w\in\mathcal V}\Bigl(\lambda_w\bigl(e_\cO e'_w+v(\delta_\cO)\bigr)+\len M^{D_w}\Bigr)\\
++s+4\mathsf n(\#\mathcal V+1)v(\delta_\cO).
+\end{multline*}
+\item (Character blocks.) If $\mathsf n=1$, $E^2=\delta E$, $\kappa^0_l(g)\in AE$ for all $l\in\mathsf I$ and $g\in G$, $e_1M=0$, $EM=0$, $\delta$ and $\tau_E$ act as $\delta_\cO$, $\len M^{D_w}\le H_0$ for $w\in\mathcal V$ (for some $H_0\in\overline{\N}$), and the character condition with bound $s$ holds for some character data for $M$, then
+\begin{multline*}
+\len H_M\le s+e_\cO c_B\sum_{w\in\mathcal W}(\mathrm{dg}(w)+2)+4(\#\mathcal V+1)v(\delta_\cO)\\
++\#\mathcal V\cdot H_0+\sum_{w\in\mathcal Q}v(\zeta^\cO_w-1).
+\end{multline*}
+\item (Trivial block.) Suppose $\mathsf n=1$, $\vartheta(g)$ acts trivially on $M$ for all $g$, $e_1M=0$, $E$ and $\delta$ act as $\delta_\cO$, and the character condition with bound $s$ holds for some character data for $M$; suppose further that for every $l\in\mathsf I$ there is $\upsilon_l\colon G\to\cO$ such that $\kappa^0_l(g)$ acts on $M$ as $\ell^{e'_l}\delta_\cO\upsilon_l(g)$ for $g\in D_l$, $\upsilon_l$ vanishes on $I_{\mathrm{col}(l)}$, $\upsilon_l(g)=1$ for some $g\in D_l$, and $\ker\mathrm{res}_{I_{\mathrm{col}(l)}}\subseteq\mathcal F_{\mathrm{col}(l)}$ in $H^1(D_l,M)$. Then
+\begin{multline*}
+\len H_M\le s+\sum_{w\in\mathcal V}\bigl(e_\cO e'_w+2v(\delta_\cO)\bigr)+e_\cO c_B\sum_{w\in\mathcal W}(\mathrm{dg}(w)+2)\\
++4(\#\mathcal V+1)v(\delta_\cO)+\sum_{w\in\mathcal Q}v(\zeta^\cO_w-1).
+\end{multline*}
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak bridgeRho, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak bridgeChiC, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak bridgeChiOne, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak OutRho, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak OutChi, Formalism.\allowbreak NG.\allowbreak blockRhoFull, Formalism.\allowbreak NG.\allowbreak blockRhoColumn, Formalism.\allowbreak NG.\allowbreak blockChiCFull, Formalism.\allowbreak NG.\allowbreak blockChiOneFull, Formalism.\allowbreak NG.\allowbreak blockChiCFull\_of, Formalism.\allowbreak NG.\allowbreak blockChiOneFull\_of, Formalism.\allowbreak NG.\allowbreak blockRhoLat, Formalism.\allowbreak NG.\allowbreak blockChiCLat, Formalism.\allowbreak NG.\allowbreak blockChiOneLat}\par}
+\begin{proof}
+In each case we apply \cref{res:P11.S3.R09.L9} to $\mathsf H=H_M$ and $\Psi=\Psi_M$. Since $\mathrm{col}$ is injective, sums over $l\in\mathsf I$ are sums over $w\in\mathcal V$, and $\#\mathsf I=\#\mathcal V$.
+
+(a) For the row places $w\in\mathcal W$ take the modules $\mathcal B_w$ of \cref{res:P11.S3.R09.L11}~(a), with $\beta_w:=\len(\mathsf F^\sharp_w/\mathsf F^\flat_w)$. The column places are handled by \cref{res:P11.S3.R09.L10}~(b). The module $\mathcal H^\circ:=\mathcal H^{\mathrm{gl}}\cap\bigcap_\beta\ker\mathrm{res}_{\Gamma_\beta}$ contains every class $[\Psi_M(\varphi)]$, by (R6), (R8) and \cref{res:P11.S3.R09.L12}~(b). Hypothesis (iv) of \cref{res:P11.S3.R09.L9} is (R12). The lifting property holds by \cref{res:P11.S3.R09.L10}~(a), so \cref{res:P11.S3.R09.L8}~(a) gives $\len\ker\Psi_M\le X_0+\#\mathcal V\,\mathsf n\,v(\delta_\cO)$ with $X_0:=\sum_{w\in\mathcal V}(\lambda_w(e_\cO e'_w+v(\delta_\cO))+\len M^{D_w})$, and \cref{res:P11.S3.R09.L7} bounds the coboundary term by $2\mathsf n\,v(\delta_\cO)$. Altogether $\len H_M\le\sum_{\mathcal W}\beta_w+X_0+s+(\#\mathcal V+2)\mathsf n\,v(\delta_\cO)$, and $\#\mathcal V+2\le4(\#\mathcal V+1)$.
+
+(b) Take as row places of \cref{res:P11.S3.R09.L9} the set $\mathcal W\cup\mathcal Q$, with $\mathcal B_w$ from \cref{res:P11.S3.R09.L11}~(b) for $w\in\mathcal W$ and from \cref{res:P11.S3.R09.L12}~(a) for $w\in\mathcal Q\smallsetminus\mathcal W$ (there $\mathcal F_w=\ker\mathrm{res}_{I_w}$ by (X2)), and $\beta_w:=[w\in\mathcal W]\,e_\cO c_B(\mathrm{dg}(w)+2)+[w\in\mathcal Q]\,v(\zeta^\cO_w-1)$ (Iverson brackets), using $\len M[\zeta^\cO_w-1]=v(\zeta^\cO_w-1)$ for $\mathsf n=1$. The column places are handled by \cref{res:P11.S3.R09.L10}~(c): the restriction is $0\in\mathcal F_w$. The module $\mathcal H^\circ:=\mathcal H^{\mathrm{gl}}\cap\bigcap_\beta\ker\mathrm{res}_{\Gamma_\beta}\cap\bigcap_\beta\ker\mathrm{res}_{\Gamma'_\beta}$ contains every $[\Psi_M(\varphi)]$ by (X3), (X5), (X6) and \cref{res:P11.S3.R09.L12}~(b), (c); hypothesis (iv) is (X7). By \cref{res:P11.S3.R09.L8}~(b), $\len\ker\Psi_M\le\#\mathcal V\cdot H_0+\#\mathcal V\,v(\delta_\cO)$, and by \cref{res:P11.S3.R09.L7} the coboundary term is at most $2v(\delta_\cO)$. Since $\sum_{w\in\mathcal W\cup\mathcal Q}\beta_w=e_\cO c_B\sum_{\mathcal W}(\mathrm{dg}(w)+2)+\sum_{\mathcal Q}v(\zeta^\cO_w-1)$ and $\#\mathcal V+2\le4(\#\mathcal V+1)$, the bound follows.
+
+(c) As in (b), except at the column places and for the coboundary term. For $l\in\mathsf I$, \cref{res:P11.S3.R09.L10}~(d) with $I=I_{\mathrm{col}(l)}$ gives $\mathrm{res}_{D_l}[\Psi_M(\varphi)]\in\ker\mathrm{res}_{I_{\mathrm{col}(l)}}\subseteq\mathcal F_{\mathrm{col}(l)}$. Since $\vartheta$ acts trivially, $B^1(G,M)=0$, so the coboundary term vanishes. Taking $g_l\in D_l$ with $\upsilon_l(g_l)=1$, \cref{res:P11.S3.R09.L8}~(c) gives $\len\ker\Psi_M\le\sum_{w\in\mathcal V}(e_\cO e'_w+2v(\delta_\cO))+\#\mathcal V\,v(\delta_\cO)$, and $\#\mathcal V\le4(\#\mathcal V+1)$.
+\end{proof}
+
+\subsection*{The display inequality}
+
+\noindent We now return to ring data. Recall from \cref{res:P11.S3.R04}~(b) the objects attached to a ring datum $\mathcal D$ over $\cO$, for family data on a set $X$ with Hecke algebra $\mathbb T\subseteq\cO^X$ and a point $\pi\in X$: a set $X'$ with a map $\mathrm{pr}\colon X'\to X$ and a point $\pi'\in X'$; the $\cO$-subalgebra $\mathbb T'\subseteq\cO^{X'}$; a finite index set $\Delta$ and the $\cO$-subalgebra $R'\subseteq\prod_{p'\in X'}M_\Delta(K)$, which is a $\mathbb T'$-algebra; a group $G$ with homomorphisms $\varrho\colon G\to R'$ and $\chi\colon G\to\mathbb T'^\times$; elements $E,e_1\in R'$ and $\delta\in\mathbb T'$, with $\delta_\cO:=\delta(\pi')\in\cO$; a finite set $S_E\subseteq G$ and a map $\beta_E\colon G\to\mathbb T'$; a decomposition $\Delta=\bigsqcup_{c=0}^t\Delta_c$ into blocks ($t\ge1$) with $\cO$-algebra homomorphisms $\rho_c\colon R'\to M_{\Delta_c}(\cO)$; the $R'$-modules $M_c:=(K/\cO)^{\Delta_c}$ ($R'$ acting through $\rho_c$) and, for $p'\in X'$, $V_{p'}:=K^\Delta$ ($R'$ acting through evaluation at $p'$). We write $N_0:=\abs{\Delta_0}$, $\tau_E:=\sum_{g\in S_E}\beta_E(g)\chi(g)$, and, for $Z\subseteq X$, we recall from \cref{res:P11.S3.R04}~(c)
+\[
+c_Z(\pi)=\inf\{v(h(\pi))\mid h\in\mathbb T,\ h|_{X\smallsetminus Z}=0\}\in\overline{\N},
+\]
+the unnormalised congruence exponent of $\pi$, that is, $\len(\cO/\mathrm{ev}_\pi(I_Z))$ for the congruence ideal $I_Z$ of \cref{res:P11.S1.R02}. The notions of \cref{res:P11.S3.R09.L1,res:P11.S3.R09.L2,res:P11.S3.R09.L4,res:P11.S3.R09.L5} are applied with $A=R'$ and this $\mathbb T'$, $\varrho$, $\chi$, $E$, $e_1$, $\delta$.
+
+\begin{theorem}[The abstract display inequality]\label{res:P11.S3.R09}\Origin{F}
+Let $X$ be finite, let family data on $X$ satisfying (I1)--(I4) of \cref{res:P11.S3.R04}~(a) be given, and let $\mathcal D$ be a ring datum for them (\cref{res:P11.S3.R04}~(b)) which satisfies the defining conditions (D), the condition (N) ($R'$ is a Noetherian ring) and the requirements (T) of \cref{res:P11.S3.R04}; the actions of $\cO$ and $\mathbb T'$ on the modules $M_c$ and of $\mathbb T'$ on the modules $V_{p'}$ are those of \cref{res:P11.S3.R04}~(b), and they factor through $R'$ (see (N) of \cref{res:P11.S3.R04}). Assume moreover that \emph{ring data exist} in the sense of \cref{res:P11.S3.R04}~(d) (a named hypothesis, see \cref{res:P11.S3.R09.L14}~(2)). Let $Z\subseteq X$.
+
+Let $(\mathsf I,\mathrm{col},(D_w),(\lambda_w),(e'_w),(\kappa_{l,\alpha}),(\kappa^0_l))$ be a column datum (\cref{res:P11.S3.R09.L2}), with column places $\mathcal V$, such that:
+\begin{enumerate}[label=(H\arabic*),leftmargin=*]
+\item for every $p'\in X'$ with $\mathrm{pr}(p')\notin Z$: (a) for every $0\ne\eta\in EV_{p'}$ there is $g\in G$ with $\vartheta(g)\eta\ne\eta$; and (b) for every $l\in\mathsf I$ there is a $K$-subspace $L_l\subseteq\mathrm{Map}(D_l,V_{p'})$ containing $\partial_{D_l}(V_{p'})$, the maps $g\mapsto\kappa_{l,\alpha}(g)\eta$ for all $\alpha$ and $\eta\in e_1V_{p'}$, and the maps $g\mapsto\kappa^0_l(g)\eta$ for $\eta\in EV_{p'}$, with $\dim_K(L_l/\partial_{D_l}(V_{p'}))\le\lambda_l+\dim_KV_{p'}^{D_l}$;
+\item $\kappa^0_l(g)\in R'E$ for all $l\in\mathsf I$ and $g\in G$.
+\end{enumerate}
+Let $\ell,c_B\in\N$, let $\mathcal W,\mathcal Q\subseteq\N$ be finite, $\mathrm{dg}\colon\N\to\N$, $s,v_{hE},H_0\in\overline{\N}$ and $\Sha\colon\N\to\overline{\N}$. Let $\rho$-row data for $M_0$ be given (\cref{res:P11.S3.R09.L4}), with submodules $\mathcal H^{\mathrm{gl}}_0$, $\mathcal H_{0,w}$, $\mathcal F_{0,w}$ and subgroups $(\Gamma_\beta)_{\beta\in\mathsf B}$, and for each $c\in\{1,\dots,t\}$ character data for $M_c$ (\cref{res:P11.S3.R09.L5}) with a function $\mathfrak c_c\colon\N\to\N$ and submodules $\mathcal H^{\mathrm{gl}}_c$, $\mathcal H_{c,w}$, $\mathcal F_{c,w}$, where the subgroups $(\Gamma_\beta)_{\beta\in\mathsf B}$ are those of the $\rho$-row data and the subgroups $(\Gamma'_\beta)_{\beta\in\mathsf B'}$, $I_w\le D_w$, the elements $g_w,\zeta_w,\zeta^\cO_w$ and the maps $\mathrm{ex}_w$ do not depend on $c$. Let $\upsilon_l\colon G\to\cO$ ($l\in\mathsf I$). Assume:
+\begin{enumerate}[label=(H\arabic*),leftmargin=*,start=3]
+\item the $\rho$-row condition with bound $s$ holds for $M_0$;
+\item for every $c$ with $2\le c\le t$: $\len M_c^{D_w}\le H_0$ for $w\in\mathcal V$, and the character condition with bound $\Sha(c-1)$ holds for $M_c$;
+\item for every $l\in\mathsf I$: $\kappa^0_l(g)$ acts on $M_1$ as $\ell^{e'_l}\delta_\cO\upsilon_l(g)$ for $g\in D_l$; $\upsilon_l$ vanishes on $I_{\mathrm{col}(l)}$; $\upsilon_l(g)=1$ for some $g\in D_l$; $\ker\bigl(\mathrm{res}_{I_{\mathrm{col}(l)}}\colon H^1(D_l,M_1)\to H^1(I_{\mathrm{col}(l)},M_1)\bigr)\subseteq\mathcal F_{1,\mathrm{col}(l)}$; and the character condition with bound $v_{hE}$ holds for $M_1$.
+\end{enumerate}
+Then, with $e_\cO:=\len(\cO/\ell\cO)$ and $h^0_w:=\len M_0^{D_w}$,
+\begin{multline*}
+c_Z(\pi)\le\sum_{w\in\mathcal W}\len\bigl(\mathsf F^\sharp_w/\mathsf F^\flat_w\bigr)+\sum_{w\in\mathcal V}\Bigl(e_\cO e'_w+\lambda_w\bigl(e_\cO e'_w+v(\delta_\cO)\bigr)+2v(\delta_\cO)+h^0_w\Bigr)\\
++s+\sum_{0<e<t}\Sha(e)+v_{hE}+t\,e_\cO c_B\sum_{w\in\mathcal W}(\mathrm{dg}(w)+2)\\
++4(N_0+t)(\#\mathcal V+1)\,v(\delta_\cO)+t\,\#\mathcal V\,H_0+t\sum_{w\in\mathcal Q}v(\zeta^\cO_w-1).
+\end{multline*}
+\end{theorem}
+{\raggedright\Lean{Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak ringDataObjects.\allowbreak displayFree, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak ringDataObjects.\allowbreak LocalToDisplayFree, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak ringDataObjects.\allowbreak free\_of\_bound, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak ringDataObjects.\allowbreak top\_length\_bound\_via\_splitting, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak ringDataObjects.\allowbreak length\_bound\_via\_splitting, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak ringDataObjects.\allowbreak LocalToDisplay, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak InRho, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak InChi, Formalism.\allowbreak RepresentationBoundsCohomology.\allowbreak BR.\allowbreak InRowRho, Formalism.\allowbreak NG.\allowbreak collectAlt, Formalism.\allowbreak NG.\allowbreak vcc, Formalism.\allowbreak NG.\allowbreak ccIdeal, Formalism.\allowbreak NG.\allowbreak EvalSp, Formalism.\allowbreak NG.\allowbreak blockRestrictedRepresentationType}\par}
+\begin{proof}
+\emph{The facts used about $\mathcal D$.} Of the requirements (T) of \cref{res:P11.S3.R04} we use only (T1)--(T6), which we recall:
+\begin{enumerate}[label=(T\arabic*),leftmargin=*]
+\item $E^2=\delta E$, $e_1^2=e_1$, and $E=\sum_{g\in S_E}\beta_E(g)\varrho(g)$;
+\item for every $p'\in X'$, $\delta$ acts on $V_{p'}$ as multiplication by some $\delta_{p'}\in K^\times$, and $\dim_KEV_{p'}=\dim_Ke_1V_{p'}=1$;
+\item $\abs{\Delta_c}=1$ for $c\ne0$;
+\item $EM_0=0$, $\delta$ and $\tau_E$ act on $M_0$ as $\delta_\cO$, and $e_1M_0\cong K/\cO$;
+\item for $2\le c\le t$: $e_1M_c=0$, $EM_c=0$, and $\delta$, $\tau_E$ act on $M_c$ as $\delta_\cO$;
+\item $\vartheta(g)$ acts trivially on $M_1$ for every $g\in G$, $e_1M_1=0$, and $E$, $\delta$ act on $M_1$ as $\delta_\cO$;
+\end{enumerate}
+and from the defining condition (D3), $\mathrm{pr}(\pi')=\pi$. Each $M_c$ is an $R'$-module through the $\cO$-algebra homomorphism $\rho_c$, so the setting fixed before \cref{res:P11.S3.R09.L7} applies to $A=R'$, $M=M_c$, $\mathsf n=\abs{\Delta_c}$, with $S_E,\beta_E$ as in (T1).
+
+\emph{Step 1 (reduction to the blocks).} The column module $\mathcal N$ is a finitely generated $R'$-module: $Y$ is a left ideal of the Noetherian ring $R'$, hence finitely generated, and $\mathcal N$ is a quotient of the direct sum of $Y$ and a finite free $R'$-module. Let $p'\in X'$ with $\mathrm{pr}(p')\notin Z$. The $K$-vector space $V_{p'}$ is finite-dimensional, $R'$ acts on it $K$-linearly, and by (T1), (T2) and (H1) \cref{res:P11.S3.R09.L6} applies with $F=K$, $V=V_{p'}$ and $\delta_V=\delta_{p'}$; hence $\Hom_{R'}(\mathcal N,V_{p'})\ne0$. Now \cref{res:P11.S3.R06}~(iv) applies: $X$ is finite, $\mathcal D$ satisfies (D) for family data satisfying (I1)--(I4), $R'$ is Noetherian, ring data exist by hypothesis, and $\mathcal N$ is a finitely generated $R'$-module admitting a non-zero $R'$-linear map to $V_{p'}$ for every $p'\in X'$ with $\mathrm{pr}(p')\notin Z$. It gives
+\begin{equation}\label{eq:P11S3R09-split}
+c_Z(\pi)\le\sum_{c=0}^t\mathcal L_c,\qquad \mathcal L_c:=\len\Hom_{R'}(\mathcal N,M_c).
+\end{equation}
+
+\emph{Step 2 (the blocks).} By (T1), (T4), (H2), (H3), \cref{res:P11.S3.R09.L13}~(a) with $\mathsf n=N_0$ gives
+\begin{multline*}
+\mathcal L_0\le\sum_{w\in\mathcal W}\len(\mathsf F^\sharp_w/\mathsf F^\flat_w)+\sum_{w\in\mathcal V}\bigl(\lambda_w(e_\cO e'_w+v(\delta_\cO))+h^0_w\bigr)\\
++s+4N_0(\#\mathcal V+1)\,v(\delta_\cO).
+\end{multline*}
+Put $\mathbf B:=e_\cO c_B\sum_{w\in\mathcal W}(\mathrm{dg}(w)+2)+4(\#\mathcal V+1)v(\delta_\cO)+\#\mathcal V\,H_0+\sum_{w\in\mathcal Q}v(\zeta^\cO_w-1)$. For $2\le c\le t$, (T1), (T3), (T5), (H2), (H4) and \cref{res:P11.S3.R09.L13}~(b) give $\mathcal L_c\le\Sha(c-1)+\mathbf B$. For $c=1$, (T1), (T3), (T6), (H2), (H5) and \cref{res:P11.S3.R09.L13}~(c) give $\mathcal L_1\le v_{hE}+\sum_{w\in\mathcal V}(e_\cO e'_w+2v(\delta_\cO))+\mathbf B$ (the term $\#\mathcal V H_0$ of $\mathbf B$ only enlarges the bound).
+
+\emph{Step 3 (summation).} Insert the bounds of Step 2 into \eqref{eq:P11S3R09-split}. The blocks $c=1,\dots,t$ contribute $t\,\mathbf B$, the term $v_{hE}+\sum_{\mathcal V}(e_\cO e'_w+2v(\delta_\cO))$, and $\sum_{c=2}^t\Sha(c-1)=\sum_{0<e<t}\Sha(e)$. Since $4N_0(\#\mathcal V+1)v(\delta_\cO)+4t(\#\mathcal V+1)v(\delta_\cO)=4(N_0+t)(\#\mathcal V+1)v(\delta_\cO)$, and the sums over $\mathcal V$ combine to $\sum_{w\in\mathcal V}(e_\cO e'_w+\lambda_w(e_\cO e'_w+v(\delta_\cO))+2v(\delta_\cO)+h^0_w)$, the total is exactly the right-hand side of the theorem (formalized as \LeanRef{Formalism.\allowbreak{}NG.\allowbreak{}collectAlt}).
+\end{proof}
+
+\begin{remark}[On the hypotheses]\label{res:P11.S3.R09.L14}
+(1) No condition on the size of the residue field of $\cO$ is imposed. Such a condition (the residue field has more than $\mathsf g\cdot\abs{\Delta}$ elements, $\mathsf g$ the number of generators of $\mathcal N$) occurs in the form of the display before base change; \cref{res:P11.S3.R06} removes it by passing to a finite free extension of $\cO$ with the same valuation and a large residue field. (2) The hypothesis that ring data exist (\cref{res:P11.S3.R04}~(d)) is needed only to apply \cref{res:P11.S3.R06}~(iv), whose proof constructs a ring datum for the family data base-changed to a larger discrete valuation ring; the given datum $\mathcal D$ does not provide one. It is proved in \cref{res:P11.S3.R05}, which comes later in the order of the results, and is therefore stated here as an explicit hypothesis; its formal proof does not use the present theorem. The formal statement of the theorem has no such hypothesis, because the formal proof of \cref{res:P11.S3.R06} invokes the existence theorem directly. (3) Of the requirements (T) of \cref{res:P11.S3.R04} the proof uses only (T1)--(T6); the conditions (I1)--(I4), (D) and the existence of ring data enter only through \cref{res:P11.S3.R06}~(iv) and through $\mathrm{pr}(\pi')=\pi$. (4) The pairings $\langle\ ,\ \rangle_w$, the maps $\mathrm{cl}_w$ and the sets $\mathcal K$ of \cref{res:P11.S3.R09.L4} are abstract here; they are instantiated in the proof of \cref{res:P11.S3.R14}, and nothing about them beyond (R1)--(R12) is used here.
+\end{remark}

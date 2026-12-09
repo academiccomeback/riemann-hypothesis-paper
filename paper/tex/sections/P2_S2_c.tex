@@ -1,0 +1,436 @@
+% P2_S2_c.tex -- Part II, Section 2 (chunk 3 of 3): exceptional sets, the explicit formula with the exceptional
+% zero, the short-interval prime theorem for L-families, the ray-class family of Q(sqrt(-d)), norm primes.
+% Body only. Units P2.S2.R17l, R17m, R17n, R17o, R17p, R20, R22 (with lemmas R22.L1 to R22.L3), R23 of
+% blueprint/results_part2.jsonl, in file order.
+
+% ---------------------------------------------------------------- R17l
+\begin{proposition}[The exceptional sets of an $L$-family]\label{res:P2.S2.R17l}\Origin{F}
+There are absolute constants $c_0$, $A_9$, $c_9$ with $0<c_0\le\frac1{20}$, $A_9>0$ and $0<c_9\le1$ such that for every $L$-family $\mathcal F=(\mathcal G,B,\kappa,\alpha,\lambda)$ \textup(\cref{res:P2.S2.R17a}\textup) there are finite sets $Z_\chi\subset\R$, one for each character $\chi$ of $\mathcal G$, with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $Z_\chi$ is an exceptional set of $\chi$ with constant $c_0$.
+\item If $\beta\in Z_\chi$ and $\beta'\in Z_{\chi'}$, then $\chi=\chi'$ and $\beta=\beta'$. Hence at most one of the sets $Z_\chi$ is non-empty, and a non-empty one has exactly one element.
+\item Every $\beta\in Z_\chi$ satisfies $\beta\ge\frac34$ and $1-\beta\ge c_9B^{-A_9}$; and $Z_\chi=\emptyset$ unless $\chi$ is real.
+\end{enumerate}
+One may take $A_9=46$, the exponent of \cref{res:P2.S2.R17k}.
+\end{proposition}
+\begingroup\raggedright
+\Lean{GlobalTheory.Hk.ShortInt.zeros, GlobalTheory.Hk.ShortInt.one\_le\_ell}
+\endgroup
+\begin{proof}
+Let $c_{\mathrm{zf}}$ be the constant of \cref{res:P2.S2.R17g}, $c_{\mathrm{ex}}$ that of \cref{res:P2.S2.R17h}, and $c_\beta$ that of \cref{res:P2.S2.R17k}. Put $c_0=\min(\frac1{20},c_{\mathrm{zf}},c_{\mathrm{ex}})$, $A_9=46$ and $c_9=\min(c_\beta,1)$. Fix $\mathcal F$, and recall that $\ell(t)>2$ for every real $t$ (\cref{res:P2.S2.R17a}).
+
+\emph{Step 1.} Let $s$ be a zero of $F_\chi$ with $\re s\ge1-c_0/\ell(\im s)$. Then $\re s\ge\frac34$, $\chi$ is real and $\im s=0$. Indeed $c_0/\ell(\im s)\le c_0\le\frac1{20}$, so $\re s\ge\frac{19}{20}$; if $\chi$ were not real or $\im s\ne0$, \cref{res:P2.S2.R17g}\,(ii) would give $\re s<1-c_{\mathrm{zf}}/\ell(\im s)\le1-c_0/\ell(\im s)$.
+
+\emph{Step 2.} Let $Z_\chi$ be the set of real $\beta\ge1-c_0/\ell(0)$ with $F_\chi(\beta)=0$. Let $\beta\in Z_\chi$ and $\beta'\in Z_{\chi'}$. Step 1, applied to $s=\beta$ and $s=\beta'$, gives $\beta,\beta'\ge\frac34$ and $\chi$, $\chi'$ real; moreover $\beta,\beta'\ge1-c_{\mathrm{ex}}/\ell(0)$ because $c_0\le c_{\mathrm{ex}}$. So \cref{res:P2.S2.R17h} gives $\chi=\chi'$, $\beta=\beta'$ and $F_\chi'(\beta)\ne0$. This is (ii); with $\chi=\chi'$ it shows $\abs{Z_\chi}\le1$.
+
+\emph{Step 3.} For $\beta\in Z_\chi$, $\chi$ is real and $\beta\ge\frac34$ by Step 1, so \cref{res:P2.S2.R17k} gives $1-\beta\ge c_\beta B^{-46}\ge c_9B^{-A_9}>0$; in particular $\beta<1$. With Step 1 this proves (iii).
+
+\emph{Step 4.} By Steps 2 and 3, $\abs{Z_\chi}\le1$ and every $\beta\in Z_\chi$ satisfies $1-c_0/\ell(0)\le\beta<1$, $F_\chi(\beta)=0$ and $F'_\chi(\beta)\ne0$. If $s$ is a zero of $F_\chi$ with $\re s\ge1-c_0/\ell(\im s)$, then $s$ is real by Step 1, so $\ell(\im s)=\ell(0)$ and $s\in Z_\chi$. Since $0<c_0\le1$, $Z_\chi$ is an exceptional set of $\chi$ with constant $c_0$ in the sense of \cref{res:P2.S2.R17a}; this is (i).
+\end{proof}
+
+% ---------------------------------------------------------------- R17m
+\begin{lemma}[$F_\chi'/F_\chi$ in the zero-free region, with the exceptional pole removed]\label{res:P2.S2.R17m}\Origin{F}
+For every real $c_0$ with $0<c_0\le\frac1{20}$ there is a constant $C=C(c_0)>0$ with the following property. Let $\mathcal F$ be an $L$-family \textup(\cref{res:P2.S2.R17a}\textup), $\chi$ a character of $\mathcal G$, $Z$ an exceptional set of $\chi$ with constant $c_0$, and $s\in\C\setminus Z$ with
+\[
+1-\frac{c_0/2}{\ell(\im s)}\ \le\ \re s\ \le\ 3 .
+\]
+Then $F_\chi(s)\ne0$ and
+\[
+\Bigl|\frac{F_\chi'(s)}{F_\chi(s)}-\sum_{\beta\in Z}\frac{1}{s-\beta}\Bigr|\ \le\ C\,\ell(\im s)^{2}.
+\]
+One may take $C=C_{\mathrm{loc}}+4C_{\mathrm{loc}}/c_0+C_\Lambda+13$, where $C_{\mathrm{loc}}$ is the constant of \cref{res:P2.S2.R17f} and $C_\Lambda=2\sum_{n\ge1}\vM(n)n^{-7/4}$.
+\end{lemma}
+\begingroup\raggedright
+\Lean{GlobalTheory.Hk.LogDerivHalf.logDeriv\_sub\_exceptional\_le, GlobalTheory.Hk.LogDerivHalf.ell\_le, GlobalTheory.Hk.LogDerivHalf.exists\_bound\_LSeries, GlobalTheory.Hk.LogDerivHalf.norm\_lamChi\_le, GlobalTheory.Hk.LogDerivHalf.order\_eq\_one, GlobalTheory.Hk.LogDerivHalf.norm\_one\_div\_le, GlobalTheory.Hk.LogDerivHalf.sum\_le\_of\_card\_le\_one, GlobalTheory.Hk.LogDerivHalf.one\_le\_ell}
+\endgroup
+\begin{proof}
+Write $t=\im s$ and $\ell=\ell(t)>2$. Since $\frac{c_0}{2\ell}\le\frac1{80}$, we have $\re s\ge1-c_0/\ell$ and $\re s\ge\frac34$. A zero of $F_\chi$ in the region $\re w\ge1-c_0/\ell(\im w)$ lies in $Z$ (definition of an exceptional set), and $s\notin Z$; so $F_\chi(s)\ne0$, and $F_\chi'(s)/F_\chi(s)$ is defined because $F_\chi$ is holomorphic on $\re w>\frac12$ (\cref{res:P2.S2.R17b}\,(i)). Two elementary facts are used. First, for every $n$, $\abs{\lambda_\chi(n)}\le\sum_g\lambda(g,n)\le2\vM(n)$ by (F5), since $\abs{\chi(g)}=1$. Second, if $\abs{t'-t}\le\frac35$ then $\ell(t')\le\frac43\ell$: indeed $\abs{t'}+2\le\abs t+\frac{13}5\le\frac{13}{10}(\abs t+2)$, so $\ell(t')\le\ell+\log\frac{13}{10}\le\ell+\frac3{10}\le\frac43\ell$ because $\ell>2$.
+
+\emph{Case $\re s\ge\frac74$.} By \cref{res:P2.S2.R17c}\,(iv), $F_\chi'(s)/F_\chi(s)=\delta_\chi/(s-1)-D_\chi(s)$. Here $\abs{\delta_\chi/(s-1)}\le\frac43$ and $\abs{1/(s-\beta)}\le\frac43$ for $\beta\in Z$, because $\re(s-1)\ge\frac34$ and $\beta<1$; and $\abs{D_\chi(s)}\le\sum_{n\ge1}2\vM(n)n^{-7/4}=C_\Lambda$. As $\abs Z\le1$, the left-hand side is at most $\frac83+C_\Lambda\le(C_\Lambda+3)\ell^2$.
+
+\emph{Case $\frac34\le\re s<\frac74$.} Put $s_t=\frac54+it$; then $\abs{s-s_t}=\abs{\re s-\frac54}\le\frac12$. Let $\mathcal Z_t$ be the finite set of zeros $w$ of $F_\chi$ with $\abs{w-s_t}\le\frac35$. By \cref{res:P2.S2.R17f}\,(ii),
+\begin{equation}\label{eq:P2S2c-loc}
+\Bigl|\frac{F_\chi'(s)}{F_\chi(s)}-\sum_{w\in\mathcal Z_t}\frac{\operatorname{ord}_wF_\chi}{s-w}\Bigr|\le C_{\mathrm{loc}}\ell .
+\end{equation}
+Let $w\in\mathcal Z_t\setminus Z$. Since $w$ is a zero not in $Z$, $\re w<1-c_0/\ell(\im w)$. Since $\abs{\im w-t}\le\abs{w-s_t}\le\frac35$, $\ell(\im w)\le\frac43\ell$, hence $c_0/\ell(\im w)\ge\frac{3c_0}{4\ell}$ and
+\[
+\re(s-w)>\Bigl(1-\frac{c_0}{2\ell}\Bigr)-\Bigl(1-\frac{3c_0}{4\ell}\Bigr)=\frac{c_0}{4\ell},\qquad\Bigl|\frac1{s-w}\Bigr|\le\frac{4\ell}{c_0}.
+\]
+By \cref{res:P2.S2.R17f}\,(i), therefore, for every subset $\mathcal Z'\subseteq\mathcal Z_t\setminus Z$,
+\begin{equation}\label{eq:P2S2c-far}
+\Bigl|\sum_{w\in\mathcal Z'}\frac{\operatorname{ord}_wF_\chi}{s-w}\Bigr|\le\frac{4\ell}{c_0}\sum_{w\in\mathcal Z_t}\operatorname{ord}_wF_\chi\le\frac{4C_{\mathrm{loc}}\ell^2}{c_0}.
+\end{equation}
+If $Z=\emptyset$, \eqref{eq:P2S2c-loc} and \eqref{eq:P2S2c-far} with $\mathcal Z'=\mathcal Z_t$ give the bound $C_{\mathrm{loc}}\ell+4C_{\mathrm{loc}}\ell^2/c_0$. Let $Z=\{\beta\}$. If $\beta\in\mathcal Z_t$, then $\operatorname{ord}_\beta F_\chi=1$ because $F_\chi(\beta)=0\ne F_\chi'(\beta)$, so
+\[
+\frac{F_\chi'(s)}{F_\chi(s)}-\frac1{s-\beta}=\Bigl(\frac{F_\chi'(s)}{F_\chi(s)}-\sum_{w\in\mathcal Z_t}\frac{\operatorname{ord}_wF_\chi}{s-w}\Bigr)+\sum_{w\in\mathcal Z_t\setminus\{\beta\}}\frac{\operatorname{ord}_wF_\chi}{s-w},
+\]
+which is at most $C_{\mathrm{loc}}\ell+4C_{\mathrm{loc}}\ell^2/c_0$. If $\beta\notin\mathcal Z_t$, then $\abs{\beta-s_t}>\frac35$ because $F_\chi(\beta)=0$, so $\abs{s-\beta}\ge\frac35-\frac12=\frac1{10}$; with \eqref{eq:P2S2c-loc} and \eqref{eq:P2S2c-far} for $\mathcal Z'=\mathcal Z_t$ the left-hand side is at most $C_{\mathrm{loc}}\ell+4C_{\mathrm{loc}}\ell^2/c_0+10$. Since $\ell\ge2$ gives $\ell\le\ell^2$ and $1\le\ell^2$, all the bounds obtained are at most $(C_{\mathrm{loc}}+4C_{\mathrm{loc}}/c_0+C_\Lambda+13)\ell^2$.
+\end{proof}
+
+% ---------------------------------------------------------------- R17n
+\begin{lemma}[Truncated Perron formula for coefficients bounded by $2\vM$]\label{res:P2.S2.R17n}\Origin{F}
+There is an absolute constant $C>0$ such that for every function $\gamma\colon\Z_{\ge0}\to\C$ with $\abs{\gamma(n)}\le2\vM(n)$ for all $n$ \textup(so $\gamma(0)=0$\textup), and all real $T,u$ with $2\le T\le u$, putting $\sigma_u=1+\frac1{\log u}$ and $D_\gamma(s)=\sum_{n\ge1}\gamma(n)n^{-s}$ \textup($\re s>1$\textup):
+\[
+\Bigl|\sum_{1\le n\le u}\gamma(n)-\frac1{2\pi}\int_{-T}^{T}D_\gamma(\sigma_u+it)\,\frac{u^{\sigma_u+it}}{\sigma_u+it}\,dt\Bigr|\ \le\ C\Bigl(\frac{u\log^2u}{T}+\log u\Bigr).
+\]
+One may take $C=768$.
+\end{lemma}
+\begingroup\raggedright
+\Lean{GlobalTheory.PerronCoeff.truncated\_perron\_of\_le\_two\_vonMangoldt, GlobalTheory.PerronPsi.kernel\_bound, GlobalTheory.PerronKernel.truncated\_perron\_kernel, GlobalTheory.PerronKernel.far\_neg, GlobalTheory.PerronKernel.far\_pos, GlobalTheory.PerronKernel.near, GlobalTheory.PerronKernel.rect\_right, GlobalTheory.PerronKernel.rect\_left, GlobalTheory.PerronKernel.hbound, GlobalTheory.PerronKernel.vbound, GlobalTheory.PerronPsi.interchange, GlobalTheory.PerronPsi.zeta\_bound, GlobalTheory.PerronPsi.harm, GlobalTheory.PerronPsi.half\_le\_log, GlobalTheory.PerronPsi.far\_term}
+\endgroup
+\begin{proof}
+Write $\sigma=\sigma_u$ and $L=\log u\ge\log2>\frac12$; note $u^{\sigma}=eu$. For $y>0$ put
+\[
+I(y)=\frac1{2\pi}\int_{-T}^{T}\frac{y^{\sigma+it}}{\sigma+it}\,dt,\qquad \Theta(y)=\bigl|I(y)-\mathbf 1[y\ge1]\bigr| .
+\]
+\emph{The kernel.} Fix $y>0$ and put $g(z)=y^z/z=e^{z\log y}/z$, a holomorphic function on $\C\setminus\{0\}$; then $2\pi I(y)=J(\sigma)$, where $J(\sigma')=\int_{-T}^Tg(\sigma'+it)\,dt$ for real $\sigma'\ne0$. For real $v$, $\abs{g(v\pm iT)}\le y^v/T$; so if $y\ne1$ and $\sigma_1<\sigma_2$, the integrals $H_\pm(\sigma_1,\sigma_2)=\int_{\sigma_1}^{\sigma_2}g(v\pm iT)\,dv$ satisfy
+\[
+\abs{H_\pm(\sigma_1,\sigma_2)}\le\frac1T\int_{\sigma_1}^{\sigma_2}y^v\,dv=\frac{\abs{y^{\sigma_2}-y^{\sigma_1}}}{T\abs{\log y}} ,
+\]
+and for real $\sigma'\ne0$, $\abs{g(\sigma'+it)}\le y^{\sigma'}/\abs{\sigma'}$, so $\abs{J(\sigma')}\le2Ty^{\sigma'}/\abs{\sigma'}$. The integral of $g$ over the positively oriented boundary of the rectangle $[\sigma_1,\sigma_2]\times[-T,T]$ is $H_-(\sigma_1,\sigma_2)-H_+(\sigma_1,\sigma_2)+iJ(\sigma_2)-iJ(\sigma_1)$, provided $g$ has no singularity on that boundary.
+
+\emph{(a) $0<y<1$.} Let $U>\sigma$. The rectangle $[\sigma,U]\times[-T,T]$ lies in $\{\re z>0\}$, where $g$ is holomorphic, so by the residue theorem for a rectangle (Ahlfors, \emph{Complex Analysis}, Chapter 4, \S5) the boundary integral vanishes, and
+\begin{align*}
+\abs{J(\sigma)}&\le\abs{J(U)}+\abs{H_-(\sigma,U)}+\abs{H_+(\sigma,U)}\\
+&\le\frac{2Ty^U}U+\frac{2(y^\sigma-y^U)}{T\abs{\log y}}\le\frac{2Ty^\sigma}U+\frac{2y^\sigma}{T\abs{\log y}} .
+\end{align*}
+Letting $U\to\infty$ gives $\abs{J(\sigma)}\le2y^\sigma/(T\abs{\log y})$.
+
+\emph{(b) $y>1$.} Let $U>0$. In the rectangle $[-U,\sigma]\times[-T,T]$ the only singularity of $g$ is the simple pole at the interior point $0$, with residue $y^0=1$; by the residue theorem the boundary integral is $2\pi i$, so $i(J(\sigma)-2\pi)=iJ(-U)-H_-(-U,\sigma)+H_+(-U,\sigma)$ and
+\[
+\abs{J(\sigma)-2\pi}\le\frac{2Ty^{-U}}U+\frac{2(y^\sigma-y^{-U})}{T\log y}\le\frac{2T}U+\frac{2y^\sigma}{T\log y} .
+\]
+Letting $U\to\infty$ gives $\abs{J(\sigma)-2\pi}\le2y^\sigma/(T\log y)$. With (a): $\Theta(y)\le y^\sigma/(\pi T\abs{\log y})$ for every $y\ne1$.
+
+\emph{(c) Every $y>0$.} For $\abs t\le T$, $g(\sigma+it)=y^\sigma\frac{e^{it\log y}-1}{\sigma+it}+\frac{y^\sigma}{\sigma+it}$, and $\abs{e^{iv}-1}\le\abs v$ for real $v$ gives $\bigl|\frac{e^{it\log y}-1}{\sigma+it}\bigr|\le\frac{\abs t\abs{\log y}}{\abs{\sigma+it}}\le\abs{\log y}$. Moreover $\int_{-T}^T\frac{dt}{\sigma+it}=\int_{-T}^T\frac{\sigma\,dt}{\sigma^2+t^2}=2\arctan\frac T\sigma\in(0,\pi)$, since the imaginary part of the integrand is odd. Hence $\abs{I(y)}\le y^\sigma\bigl(\frac{T\abs{\log y}}\pi+\frac12\bigr)$.
+
+\emph{(d) Combination.} Put $C_P=2$. If $T\abs{\log y}\le1$ (this includes $y=1$), then, as $\mathbf 1[y\ge1]\le y^\sigma$, (c) gives $\Theta(y)\le\abs{I(y)}+\mathbf 1[y\ge1]\le(\frac1\pi+\frac12+1)y^\sigma\le C_Py^\sigma$, and $\Theta(y)T\abs{\log y}\le\Theta(y)$. If $T\abs{\log y}>1$, then $y\ne1$ and (a) and (b) give $\Theta(y)\le y^\sigma/(\pi T\abs{\log y})<y^\sigma$ and $\Theta(y)T\abs{\log y}\le y^\sigma/\pi$. So for every $y>0$
+\begin{equation}\label{eq:P2S2c-K}
+\Theta(y)\le C_Py^{\sigma},\qquad \Theta(y)\,T\abs{\log y}\le C_Py^{\sigma}.
+\end{equation}
+\textup(This is the classical estimate of Perron's formula; compare Davenport, \emph{Multiplicative Number Theory}, Chapter 17, Lemma, where the constant is $1$.\textup)
+
+\emph{Interchange.} For $\abs t\le T$ and $n\ge1$ the modulus of $\gamma(n)n^{-\sigma-it}u^{\sigma+it}/(\sigma+it)$ is at most $2\vM(n)n^{-\sigma}u^{\sigma}/\sigma$, and $\sum_n\vM(n)n^{-\sigma}<\infty$ because $\sigma>1$. So the series $D_\gamma(\sigma+it)u^{\sigma+it}/(\sigma+it)=\sum_n\gamma(n)(u/n)^{\sigma+it}/(\sigma+it)$ of continuous functions of $t$ converges uniformly on $[-T,T]$ and may be integrated term by term:
+\[
+\frac1{2\pi}\int_{-T}^TD_\gamma(\sigma+it)\frac{u^{\sigma+it}}{\sigma+it}\,dt=\sum_{n\ge1}\gamma(n)I(u/n).
+\]
+Since $\sum_{1\le n\le u}\gamma(n)=\sum_{n\ge1}\gamma(n)\mathbf 1[u/n\ge1]$ and $\abs{\gamma(n)}\le2\vM(n)\le2\log n$, the difference $\Delta$ on the left-hand side of the lemma satisfies $\abs\Delta\le2\sum_{n\ge2}\log n\cdot\Theta(u/n)$. We split the sum.
+
+\emph{Far terms: $n\le u/2$ or $n\ge2u$.} Then $\abs{\log(u/n)}\ge\log2\ge\frac12$, so $\Theta(u/n)\le2C_P(u/n)^{\sigma}/T$ by \eqref{eq:P2S2c-K}. Put $\varsigma=1/(2L)$. From $\varsigma\log n\le n^{\varsigma}-1$ we get $\log n\le2Ln^{\varsigma}$, and $(u/n)^{\sigma}=eu\,n^{-1-2\varsigma}$. Hence $\log n\cdot\Theta(u/n)\le4eC_PLu\,T^{-1}n^{-1-\varsigma}\le12C_PLuT^{-1}n^{-1-\varsigma}$, and since $\sum_{n\ge1}n^{-1-\varsigma}\le1+1/\varsigma=1+2L$, the far terms contribute at most $12C_P(Lu/T)(1+2L)$ to $\sum_n\log n\cdot\Theta(u/n)$.
+
+\emph{Near terms: $u/2<n<2u$.} Here $\log n\le\log2+L\le2L$ and $(u/n)^{\sigma}\le2^{\sigma}=2e^{(\log2)/L}\le2e<6$, so $\Theta(u/n)\le6C_P$ and $\Theta(u/n)T\abs{\log(u/n)}\le6C_P$. Let $N=\floor u$. For $n\in\{N,N+1\}$, $\log n\cdot\Theta(u/n)\le12C_PL$. For $n\le N-1$ put $l=N-n\ge1$: since $\log y\ge1-1/y$ for $y>0$, $\log(u/n)\ge(u-n)/u\ge l/(2u)$. For $n\ge N+2$ put $l=n-N-1\ge1$: $\log(n/u)\ge(n-u)/n\ge l/(2u)$, because $u<N+1$ and $n<2u$. In both cases $\Theta(u/n)\le12C_Pu/(Tl)$, so $\log n\cdot\Theta(u/n)\le24C_PLu/(Tl)$. Each $l$ occurs at most once on each side, and $l\le N$ (on the right $l<2u-N-1<N+1$); as $\sum_{l\le N}1/l\le1+\log N\le1+L$, the near terms contribute at most $24C_PL+48C_P(Lu/T)(1+L)$.
+
+\emph{Total.} $\abs\Delta\le2C_P\bigl[(Lu/T)(60+72L)+24L\bigr]=C_P\bigl[(Lu/T)(120+144L)+48L\bigr]$. Since $1\le2L$, $120\,Lu/T\le240\,L^2u/T$, and $\abs\Delta\le384\,C_P(uL^2/T+L)=768\,(uL^2/T+L)$.
+\end{proof}
+
+\begin{remark}
+The formalization organises the near terms through a weight function and obtains the constant $480$ times its kernel constant; the bookkeeping above is different and gives another absolute constant. Only the existence of an absolute constant is used later.
+\end{remark}
+
+% ---------------------------------------------------------------- R17o
+\begin{lemma}[Shifting the Perron contour past the exceptional zero]\label{res:P2.S2.R17o}\Origin{F}
+Let $0<c_0\le\frac1{20}$ and $C>0$. Let $\mathcal F$ be an $L$-family \textup(\cref{res:P2.S2.R17a}\textup), $\chi$ a character of $\mathcal G$ and $Z$ an exceptional set of $\chi$ with constant $c_0$, and suppose that for all $s\in\C\setminus Z$ with $1-\frac{c_0/2}{\ell(\im s)}\le\re s\le3$
+\begin{equation}\label{eq:P2S2c-hyp}
+\Bigl|\frac{F_\chi'(s)}{F_\chi(s)}-\sum_{\beta\in Z}\frac{1}{s-\beta}\Bigr|\le C\,\ell(\im s)^2
+\end{equation}
+\textup(at these $s$, $F_\chi(s)\ne0$, since $\re s\ge1-c_0/\ell(\im s)$ and every zero of $F_\chi$ in that region lies in $Z$\textup). Let $u\ge2$ and $T\ge1$ be real, $\sigma_u=1+\frac1{\log u}$, $\eta=\dfrac{c_0}{8\,\ell(T)}$ and $M_T=C\,\ell(T)^2+\dfrac2\eta$. Then
+\begin{multline*}
+\Bigl|\frac1{2\pi}\int_{-T}^{T}D_\chi(\sigma_u+it)\,\frac{u^{\sigma_u+it}}{\sigma_u+it}\,dt-\delta_\chi\,u+\sum_{\beta\in Z}\frac{u^{\beta}}{\beta}\Bigr|\\
+\le\ 18\,\frac{M_T\,u}{T}+4\,T\,M_T\,u^{1-2\eta}+2\,u^{1-2\eta}.
+\end{multline*}
+\end{lemma}
+\begingroup\raggedright
+\Lean{GlobalTheory.Hk.PsiExc.contour, GlobalTheory.Hk.PsiExc.shift, GlobalTheory.Hk.PsiExc.exists\_line, GlobalTheory.Hk.PsiExc.logDeriv\_simple, GlobalTheory.Hk.PsiExc.norm\_term\_le, GlobalTheory.Hk.PsiExc.norm\_sum\_le\_of\_card, GlobalTheory.Hk.PsiExc.ell\_mono, GlobalTheory.Hk.PsiExc.one\_le\_ell, GlobalTheory.ResRect.residue\_rectangle}
+\endgroup
+\begin{proof}
+Since $\log u\ge\log2>\frac12$, we have $1<\sigma_u<3$ and $u^{\sigma_u}=eu\le3u$. Since $\ell(T)>2$ and $c_0\le\frac1{20}$, $\eta\le\frac1{320}$. Every $\beta\in Z$ satisfies $\frac12<1-c_0/\ell(0)\le\beta<1$.
+
+\emph{The left edge.} There is $\sigma\in[1-4\eta,1-2\eta]$ with $\abs{\sigma-\beta}\ge\eta$ for all $\beta\in Z$: take $\sigma=1-2\eta$ if $Z=\emptyset$ or $Z=\{\beta\}$ with $\beta\le1-3\eta$, and $\sigma=1-4\eta$ otherwise. Let $\mathcal R=[\sigma,\sigma_u]\times[-T,T]\subset\C$. For $s\in\mathcal R$, $\ell(\im s)\le\ell(T)$, hence $1-\frac{c_0/2}{\ell(\im s)}\le1-4\eta\le\sigma\le\re s\le3$ and also $\re s\ge1-c_0/\ell(\im s)$. Consequently a zero of $F_\chi$ in $\mathcal R$ is a point $\beta\in Z$ with $\beta\ge\sigma$, and $\beta\ne\sigma$; so the zeros of $F_\chi$ in $\mathcal R$ are the points of $Z'=\{\beta\in Z:\beta>\sigma\}$, which lie in the interior of $\mathcal R$ (as $\beta<1<\sigma_u$). In particular $F_\chi$ has no zero on $\partial\mathcal R$, hence none on an open neighbourhood of $\partial\mathcal R$; and $1$ is an interior point with $F_\chi(1)\ne0$ (because $1\notin Z$). As $\mathcal R\subset\{\re s>\frac12\}$, $F_\chi$ is holomorphic on a neighbourhood of $\mathcal R$ (\cref{res:P2.S2.R17b}\,(i)).
+
+\emph{The integrand.} Put $\Psi(s)=F_\chi'(s)/F_\chi(s)-\delta_\chi/(s-1)$. On an open set containing $\mathcal R$ it is holomorphic except at the points of $Z'\cup\{1\}$. At $\beta\in Z'$ it has a simple pole with residue $1$: $F_\chi(s)=(s-\beta)\widetilde F(s)$ with $\widetilde F$ holomorphic near $\beta$, $\widetilde F(\beta)=F_\chi'(\beta)\ne0$, so $F_\chi'/F_\chi=1/(s-\beta)+\widetilde F'/\widetilde F$ near $\beta$. At $1$, $F_\chi'/F_\chi$ is holomorphic, so $\Psi$ has residue $-\delta_\chi$ there. On the right edge, $-\Psi(\sigma_u+it)=D_\chi(\sigma_u+it)$ by \cref{res:P2.S2.R17c}\,(iv).
+
+\emph{Bound on the other edges.} Let $s\in\partial\mathcal R$ with $\re s=\sigma$ or $\abs{\im s}=T$. For real $y$ with $\abs{\sigma-y}\ge\eta$ we have $\abs{s-y}\ge\eta$: if $\re s=\sigma$ then $\abs{s-y}\ge\abs{\sigma-y}$, and if $\abs{\im s}=T$ then $\abs{s-y}\ge T\ge1>\eta$. In particular $s\notin Z$, and \eqref{eq:P2S2c-hyp} gives $\abs{F_\chi'(s)/F_\chi(s)-\sum_{Z}1/(s-\beta)}\le C\ell(\im s)^2\le C\ell(T)^2$. Moreover $\abs{\sum_Z1/(s-\beta)}\le1/\eta$ (as $\abs Z\le1$) and, since $\abs{1-\sigma}\ge2\eta$, $\abs{\delta_\chi/(s-1)}\le1/\eta$. Hence $\abs{\Psi(s)}\le M_T$.
+
+\emph{Residue theorem.} Let $h(s)=-\Psi(s)u^s/s$; since $\re s\ge\sigma>0$ on $\mathcal R$, $h$ is holomorphic on an open set containing $\mathcal R$ except at the interior points $Z'\cup\{1\}$, with residues $-u^\beta/\beta$ at $\beta\in Z'$ and $\delta_\chi u$ at $1$. By the residue theorem for the boundary of the rectangle $\mathcal R$ (Ahlfors, \emph{Complex Analysis}, Chapter 4, \S5),
+\[
+H_--H_++i\int_{-T}^{T}h(\sigma_u+it)\,dt-iV=2\pi i\Bigl(\delta_\chi u-\sum_{\beta\in Z'}\frac{u^\beta}{\beta}\Bigr),
+\]
+where $H_\pm=\int_\sigma^{\sigma_u}h(y\pm iT)\,dy$ and $V=\int_{-T}^Th(\sigma+it)\,dt$. As $h(\sigma_u+it)=D_\chi(\sigma_u+it)u^{\sigma_u+it}/(\sigma_u+it)$,
+\[
+\Bigl|\frac1{2\pi}\int_{-T}^{T}D_\chi(\sigma_u+it)\frac{u^{\sigma_u+it}}{\sigma_u+it}\,dt-\delta_\chi u+\sum_{\beta\in Z'}\frac{u^\beta}{\beta}\Bigr|\le\frac1{2\pi}\bigl(\abs{H_-}+\abs{H_+}+\abs V\bigr).
+\]
+On the horizontal edges $\abs{u^s}=u^{\re s}\le u^{\sigma_u}\le3u$ and $\abs s\ge T$, and $\sigma_u-\sigma\le3$, so $\abs{H_\pm}\le9M_Tu/T$. On the left edge $\abs{u^s}=u^\sigma$ and $\abs s\ge\sigma\ge\frac12$, so $\abs V\le4TM_Tu^\sigma$. Using $\frac1{2\pi}\le1$ and $u^\sigma\le u^{1-2\eta}$ (as $u>1$, $\sigma\le1-2\eta$), the right-hand side is at most $18M_Tu/T+4TM_Tu^{1-2\eta}$.
+
+\emph{The remaining zero.} The set $Z\setminus Z'$ has at most one element $\beta$, and $\frac12\le\beta\le\sigma\le1-2\eta$, so $\abs{u^\beta/\beta}\le2u^{1-2\eta}$. Adding it gives the claim.
+\end{proof}
+
+% ---------------------------------------------------------------- R17p
+\begin{proposition}[$\psi(u,\chi)$ for an $L$-family, with the exceptional zero]\label{res:P2.S2.R17p}\Origin{F}
+For every real $c_0$ with $0<c_0\le\frac1{20}$ there are constants $c=c(c_0)>0$ and $C=C(c_0)>0$ such that for every $L$-family $\mathcal F$ \textup(\cref{res:P2.S2.R17a}\textup), every character $\chi$ of $\mathcal G$, every exceptional set $Z$ of $\chi$ with constant $c_0$ and every real $u\ge2$ with $\log B\le\sqrt{\log u}$:
+\[
+\Bigl|\psi(u,\chi)-\delta_\chi\,u+\sum_{\beta\in Z}\frac{u^{\beta}}{\beta}\Bigr|\ \le\ C\,u\,\exp\bigl(-c\sqrt{\log u}\bigr).
+\]
+One may take $c=c_0/64$ and $C=18+24(64/c_0)^4(2P+22C_{\mathrm{sh}}+2)$, where $P$ is the constant of \cref{res:P2.S2.R17n}, $C_{\mathrm{sh}}=9C_m+48/c_0$, and $C_m=C(c_0)$ is the constant of \cref{res:P2.S2.R17m}.
+\end{proposition}
+\begingroup\raggedright
+\Lean{GlobalTheory.Hk.PsiExc.psi\_exceptional, GlobalTheory.T.rayClassFamily\_psi\_with\_exceptional\_zero, GlobalTheory.Hk.PsiExc.total\_le, GlobalTheory.Hk.PsiExc.const\_le, GlobalTheory.Hk.PsiExc.rpow\_le, GlobalTheory.Hk.PsiExc.pow\_four\_mul\_exp\_le, GlobalTheory.Hk.PsiExc.norm\_psi\_le, GlobalTheory.Hk.PsiExc.norm\_lamChi\_le, GlobalTheory.Mem.An.sum\_vonMangoldt\_le\_two\_mul}
+\endgroup
+\begin{proof}
+Put $\vartheta=c_0/32$ (so $c=\vartheta/2$ and $2/\vartheta=64/c_0$), $\mathcal W=\sqrt{\log u}\ge0$, and let $C$ be as stated. Recall $\abs{\lambda_\chi(n)}\le2\vM(n)$ (by (F5)) and $\frac12\le\beta<1$ for $\beta\in Z$.
+
+\emph{Case $\vartheta\mathcal W\le1$.} By \cref{res:P1.S4.R08}\,(i), $\sum_{1\le n\le u}\vM(n)\le3u$, so
+\[
+\abs{\psi(u,\chi)}\le\sum_{1\le n\le u}\abs{\lambda_\chi(n)}\le6u ;
+\]
+also $\abs{\delta_\chi u}\le u$, and $\abs{\sum_Zu^\beta/\beta}\le2u$ because $\abs Z\le1$, $\beta\ge\frac12$ and $u^\beta\le u$. As $e^{-c\mathcal W}\ge1-\frac{\vartheta\mathcal W}2\ge\frac12$, the left-hand side is at most $9u\le18ue^{-c\mathcal W}\le Cue^{-c\mathcal W}$.
+
+\emph{Case $\vartheta\mathcal W\ge1$.} Then $\mathcal W\ge1/\vartheta\ge1$. Put $T=e^{\vartheta\mathcal W}$. Then $T\ge1+\vartheta\mathcal W\ge2$, and $T\le u$ because $\vartheta\mathcal W\le\mathcal W^2=\log u$. Since $T+2\le2T$ and $\log B\le\mathcal W$, $\ell(T)\le\log B+\log2+\vartheta\mathcal W\le3\mathcal W$. Apply \cref{res:P2.S2.R17n} to $\gamma=\lambda_\chi$, and \cref{res:P2.S2.R17o} with the constant $C_m$ (its hypothesis \eqref{eq:P2S2c-hyp} is \cref{res:P2.S2.R17m}); by the triangle inequality the left-hand side is at most
+\[
+P\Bigl(\frac{u\mathcal W^4}{T}+\mathcal W^2\Bigr)+18\frac{M_Tu}{T}+4TM_TY+2Y,
+\]
+where $Y=u^{1-2\eta}$, $\eta=c_0/(8\ell(T))$ and $M_T=C_m\ell(T)^2+2/\eta$. Now $M_T\le9C_m\mathcal W^2+16\ell(T)/c_0\le9C_m\mathcal W^4+48\mathcal W^4/c_0=C_{\mathrm{sh}}\mathcal W^4$. Next, $2\eta\log u=c_0\mathcal W^2/(4\ell(T))\ge c_0\mathcal W/12\ge2\vartheta\mathcal W$ because $\ell(T)\le3\mathcal W$; hence $Y\le u/T^2$. Put $\mathcal H=\mathcal W^4u/T$. As $u/T\ge1$ and $\mathcal W\ge1$: $M_Tu/T\le C_{\mathrm{sh}}\mathcal H$, $TM_TY\le C_{\mathrm{sh}}\mathcal W^4u/T=C_{\mathrm{sh}}\mathcal H$, $Y\le u/T\le\mathcal H$, and $u\mathcal W^4/T+\mathcal W^2\le2\mathcal H$. So the left-hand side is at most $(2P+22C_{\mathrm{sh}}+2)\mathcal H$. Finally, $(\vartheta\mathcal W/2)^4/24\le e^{\vartheta\mathcal W/2}$ gives $\mathcal W^4e^{-\vartheta\mathcal W}\le24(2/\vartheta)^4e^{-\vartheta\mathcal W/2}$, i.e.\ $\mathcal H\le24(64/c_0)^4ue^{-c\mathcal W}$; so the left-hand side is at most $24(64/c_0)^4(2P+22C_{\mathrm{sh}}+2)ue^{-c\mathcal W}\le Cue^{-c\mathcal W}$.
+\end{proof}
+
+% ---------------------------------------------------------------- R20
+\begin{theorem}[Short-interval prime theorem for an abstract $L$-family]\label{res:P2.S2.R20}\Origin{F}
+There are absolute constants $A>0$, $c>0$ and $c'>0$ such that for every $L$-family $\mathcal F=(\mathcal G,B,\kappa,\alpha,\lambda)$ \textup(\cref{res:P2.S2.R17a}\textup) and all real numbers $X\ge1$ and $h$ with
+\[
+\log B\le c\sqrt{\log X}\qquad\text{and}\qquad e^{-c\sqrt{\log X}}\le h\le1 :
+\]
+\[
+\sum_{X<n\le X(1+h)}\lambda(0,n)\ \ge\ c'\,\frac{h\,X}{B^{A}} ,
+\]
+where $0$ is the neutral element of $\mathcal G$ and $B^A$ is a real power. The constants are of level $0$ in the hierarchy of parameters; one may take $A=A_9+1=47$ with $A_9=46$ as in \cref{res:P2.S2.R17l}.
+\end{theorem}
+\begingroup\raggedright
+\Lean{GlobalTheory.T.exists\_lam\_zero\_sum\_shortInterval\_ge, GlobalTheory.Hk.ShortInt.trivialClass\_shortInterval, GlobalTheory.Hk.ShortInt.sum\_psi, GlobalTheory.Hk.ShortInt.sum\_est, GlobalTheory.Hk.ShortInt.exc\_le, GlobalTheory.Hk.ShortInt.sum\_le\_of\_unique, GlobalTheory.Hk.ShortInt.err\_le}
+\endgroup
+\begin{proof}
+Let $(c_0,A_9,c_9)$ and the sets $Z_\chi$ be given by \cref{res:P2.S2.R17l}, and let $c_7=c(c_0)$, $C_7=C(c_0)$ be the constants of \cref{res:P2.S2.R17p} for this $c_0$. Put $A=A_9+1$,
+\[
+c=\min\Bigl(1,\ \frac{c_7}{2(A_9+2)},\ \frac{c_7c_9}{24C_7}\Bigr),\qquad c'=\frac{c_9}4 .
+\]
+Let $X$, $h$ be as in the statement and $\mathcal W=\sqrt{\log X}$. Since $B\ge4>e$, $1\le\log B\le c\mathcal W\le \mathcal W$; so $\mathcal W\ge1$, $X\ge e$, and $X\le X(1+h)\le2X$. We use \cref{res:P2.S2.R17p} at $u=X$ and $u=X(1+h)$; both are $\ge2$, and $\log B\le \mathcal W\le\sqrt{\log u}$. Put $\mathcal E=e^{-c_7\mathcal W}$; then $e^{-c_7\sqrt{\log X(1+h)}}\le \mathcal E$.
+
+\emph{Orthogonality.} For $u\ge0$, $\sum_\chi\psi(u,\chi)=\sum_{1\le n\le u}\sum_g\lambda(g,n)\sum_\chi\chi(g)=\abs{\mathcal G}\sum_{1\le n\le u}\lambda(0,n)$, the sum over the $\abs{\mathcal G}$ characters of $\mathcal G$, because $\sum_\chi\chi(g)$ is $\abs{\mathcal G}$ for $g=0$ and $0$ otherwise. Since $\sum_\chi\delta_\chi u=u$ and $\abs{\mathcal G}\le B$, summing \cref{res:P2.S2.R17p} over $\chi$ gives, with $\Sigma(u)=\sum_\chi\sum_{\beta\in Z_\chi}u^\beta/\beta$ (a real number),
+\begin{equation}\label{eq:P2S2c-sum}
+\begin{gathered}
+\Bigl|\abs{\mathcal G}\sum_{1\le n\le X}\lambda(0,n)-X+\Sigma(X)\Bigr|\le BC_7X\mathcal E,\\
+\Bigl|\abs{\mathcal G}\sum_{1\le n\le X(1+h)}\lambda(0,n)-X(1+h)+\Sigma(X(1+h))\Bigr|\le2BC_7X\mathcal E .
+\end{gathered}
+\end{equation}
+\emph{The exceptional term.} Put $\Delta_B=c_9B^{-A_9}$; then $0<\Delta_B\le1$. Let $\beta\in Z_\chi$; by \cref{res:P2.S2.R17l}\,(iii), $\beta\ge\frac34$ and $1-\beta\ge\Delta_B$. Bernoulli's inequality gives $(1+h)^\beta\le1+\beta h$, and $X^\beta=Xe^{-(1-\beta)\log X}\le Xe^{-\Delta_B}\le X(1-\Delta_B/2)$ (as $\log X\ge1$, and $e^{\Delta_B}(1-\frac{\Delta_B}2)\ge(1+\Delta_B)(1-\frac{\Delta_B}2)\ge1$ for $\Delta_B\le1$). Hence
+\[
+\frac{(X(1+h))^\beta}{\beta}-\frac{X^\beta}{\beta}=\frac{X^\beta((1+h)^\beta-1)}{\beta}\le hX^\beta\le hX\Bigl(1-\frac{\Delta_B}2\Bigr).
+\]
+By \cref{res:P2.S2.R17l}\,(ii) the double sum defining $\Sigma$ has at most one term, so $\Sigma(X(1+h))-\Sigma(X)\le hX(1-\Delta_B/2)$ (the right-hand side is $\ge0$).
+
+\emph{Conclusion.} Let $S=\sum_{X<n\le X(1+h)}\lambda(0,n)\ge0$. Subtracting the first inequality of \eqref{eq:P2S2c-sum} from the second,
+\[
+\abs{\mathcal G}\,S\ \ge\ hX-\bigl(\Sigma(X(1+h))-\Sigma(X)\bigr)-3BC_7X\mathcal E\ \ge\ \frac{hX\Delta_B}2-3BC_7X\mathcal E .
+\]
+We show $3BC_7\mathcal E\le h\Delta_B/4$, i.e.\ $12C_7B^{1+A_9}e^{-c_7\mathcal W}\le c_9h$. From $1\le c\mathcal W$ and $24C_7c\le c_7c_9$ we get $12C_7\le\frac12c_7c_9\mathcal W\le c_9e^{c_7\mathcal W/2}$. From $\log B\le c\mathcal W$, $B^{1+A_9}\le e^{c(1+A_9)\mathcal W}$, and $c(1+A_9)-c_7/2\le-c$ because $c(A_9+2)\le c_7/2$. Hence $12C_7B^{1+A_9}e^{-c_7\mathcal W}\le c_9e^{-c\mathcal W}\le c_9h$. Therefore $\abs{\mathcal G}S\ge hX\Delta_B/4$, and since $S\ge0$ and $\abs{\mathcal G}\le B$, $S\ge hX\Delta_B/(4B)=c'hX/B^{A}$.
+\end{proof}
+
+\begin{remark}
+\Cref{res:P2.S2.R20} is a form, uniform in the family, of the prime ideal theorem in short intervals in the presence of a possible exceptional zero; for the literature see \cref{res:A.2.9}. Beyond \cref{res:P2.S2.R17l} and \cref{res:P2.S2.R17p}, its proof uses of the axioms of an $L$-family only $\abs{\mathcal G}\le B$, $B\ge4$ and $\lambda\ge0$.
+\end{remark}
+
+% ---------------------------------------------------------------- R22.L1
+\begin{lemma}[Lattice points and theta sums of a shifted binary form]\label{res:P2.S2.R22.L1}\Origin{F}
+Let $\varrho_1,\varrho_2>0$ and $\tau,\theta_1,\theta_2\in\R$, and put $Q(v)=\varrho_1(v_1+\theta_1+\tau v_2)^2+\varrho_2(v_2+\theta_2)^2$ for $v=(v_1,v_2)\in\Z^2$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $\varrho_1,\varrho_2\ge1$, then for every real $y\ge1$ the set $\{v:Q(v)\le y\}$ is finite and
+\[
+\Bigl|\#\{v\in\Z^2:Q(v)\le y\}-\frac{\pi y}{\sqrt{\varrho_1\varrho_2}}\Bigr|\le10\sqrt y .
+\]
+\item For every real $t>0$ the series $\Theta_Q(t)=\sum_{v\in\Z^2}e^{-tQ(v)}$ converges and
+\[
+\Bigl|\Theta_Q(t)-\frac{\pi}{t\sqrt{\varrho_1\varrho_2}}\Bigr|\le\frac{\pi}{t\sqrt{\varrho_1\varrho_2}}\bigl((\varrho_1t)^2+(\varrho_2t)^2+(\varrho_1t)^2(\varrho_2t)^2\bigr).
+\]
+\end{enumerate}
+\end{lemma}
+\begingroup\raggedright
+\Lean{GlobalTheory.Hk.qForm, GlobalTheory.Hk.qForm\_count, GlobalTheory.T.abs\_ncard\_qForm\_le\_sub\_pi\_div\_sqrt\_mul\_le\_ten\_sqrt, GlobalTheory.Hk.row\_count, GlobalTheory.Hk.unimodal\_sum\_integral, GlobalTheory.Hk.integral\_ellipse\_width, GlobalTheory.Hk.theta\_qForm, GlobalTheory.T.summable\_and\_abs\_tsum\_exp\_neg\_qForm\_sub\_le, GlobalTheory.Hk.tsum\_prod\_weight\_approx, GlobalTheory.ShiftedTheta.shifted\_theta\_bound, GlobalTheory.ShiftedTheta.poisson, GlobalTheory.ShiftedTheta.exp\_neg\_le}
+\endgroup
+\begin{proof}
+(i) Put $z_0=\sqrt{y/\varrho_2}$ and $g(z)=2\sqrt{\pos{y-\varrho_2z^2}/\varrho_1}$ for $z\in\R$; $g$ is even, non-increasing in $\abs z$, vanishes for $\abs z\ge z_0$, and $0\le g\le g(0)=2\sqrt{y/\varrho_1}$. For $v_2\in\Z$ let $N(v_2)$ be the number of $v_1\in\Z$ with $Q(v_1,v_2)\le y$. If $y-\varrho_2(v_2+\theta_2)^2\ge0$, these $v_1$ are the integers in the closed interval of length $g(v_2+\theta_2)$ centred at $-\theta_1-\tau v_2$; otherwise there are none, and $g(v_2+\theta_2)=0$. A closed interval of length $\abs J\ge0$ contains between $\abs J-1$ and $\abs J+1$ integers, so $\abs{N(v_2)-g(v_2+\theta_2)}\le1$, and $N(v_2)=g(v_2+\theta_2)=0$ unless $\abs{v_2+\theta_2}\le z_0$. The latter $v_2$ lie in a closed interval of length $2z_0$, so there are at most $2z_0+1$ of them. Hence $\{Q\le y\}$ is finite and
+\[
+\Bigl|\#\{Q\le y\}-\sum_{v_2\in\Z}g(v_2+\theta_2)\Bigr|\le2z_0+1 .
+\]
+We compare the sum with the integral. Let $\mathcal V_+=\{v_2\in\Z:v_2+\theta_2\ge0\}$ and $z_+=\min_{v_2\in\mathcal V_+}(v_2+\theta_2)\in[0,1)$; the numbers $v_2+\theta_2$, $v_2\in\mathcal V_+$, are $z_++l$ with $l=0,1,2,\dots$. Since $g$ is non-increasing on $[0,\infty)$, $\int_{z_++l}^{z_++l+1}g\le g(z_++l)$ for $l\ge0$ and $g(z_++l)\le\int_{z_++l-1}^{z_++l}g$ for $l\ge1$; summing, $0\le\sum_{v_2\in\mathcal V_+}g(v_2+\theta_2)-\int_{z_+}^\infty g\le g(z_+)\le g(0)$, and as $0\le\int_0^{z_+}g\le g(0)$, $\abs{\sum_{v_2\in\mathcal V_+}g(v_2+\theta_2)-\int_0^\infty g}\le g(0)$. By the symmetry $z\mapsto-z$ the same argument (with a starting point in $(0,1]$) gives $\abs{\sum_{v_2\notin\mathcal V_+}g(v_2+\theta_2)-\int_{-\infty}^0g}\le g(0)$. Finally $\int_\R g=\frac{2\sqrt{\varrho_2}}{\sqrt{\varrho_1}}\int_{-z_0}^{z_0}\sqrt{z_0^2-z^2}\,dz=\frac{\pi\sqrt{\varrho_2}z_0^2}{\sqrt{\varrho_1}}=\frac{\pi y}{\sqrt{\varrho_1\varrho_2}}$. Altogether the error is at most $2z_0+1+2g(0)=2\sqrt{y/\varrho_2}+1+4\sqrt{y/\varrho_1}\le7\sqrt y\le10\sqrt y$, using $\varrho_1,\varrho_2\ge1$ and $\sqrt y\ge1$.
+
+(ii) For $s>0$ and $\theta\in\R$, Poisson summation applied to the Gaussian $y\mapsto e^{-s(y+\theta)^2}$ (\cref{res:A.1.10} for $\mathsf g=1$, applied to the $1\times1$ matrix $\sqrt{s/\pi}$ and the shift $\theta$; Stein and Shakarchi, \emph{Fourier Analysis}, Chapter 5, \S3) gives
+\[
+\sum_{l\in\Z}e^{-s(l+\theta)^2}=\sqrt{\pi/s}\,\sum_{z\in\Z}e^{-\pi^2z^2/s}e^{2\pi iz\theta},
+\]
+both series converging absolutely. For $z\in\Z\setminus\{0\}$, $e^{\pi^2z^2/s}\ge\frac12(\pi^2z^2/s)^2$ and $z^{-4}\le z^{-2}$, so
+\[
+e^{-\pi^2z^2/s}\le\frac{2s^2}{\pi^4z^4}\le\frac{2s^2}{\pi^4z^2},\qquad\text{hence}\qquad\sum_{z\ne0}e^{-\pi^2z^2/s}\le\frac{2s^2}{\pi^4}\cdot\frac{\pi^2}3\le s^2,
+\]
+because $\sum_{z\ne0}z^{-2}=\pi^2/3$. Therefore
+\begin{equation}\label{eq:P2S2c-theta1}
+\sum_{l\in\Z}e^{-s(l+\theta)^2}=\sqrt{\pi/s}\,\bigl(1+\varpi(s,\theta)\bigr),\qquad\abs{\varpi(s,\theta)}\le s^2 .
+\end{equation}
+All terms of $\Theta_Q(t)$ are positive, so we may sum first over $v_1$ (Tonelli): with $w(v_2)=e^{-\varrho_2t(v_2+\theta_2)^2}$,
+\begin{align*}
+\Theta_Q(t)&=\sum_{v_2\in\Z}w(v_2)\sum_{v_1\in\Z}e^{-\varrho_1t(v_1+\theta_1+\tau v_2)^2}\\
+&=\sqrt{\pi/(\varrho_1t)}\,\sum_{v_2\in\Z}w(v_2)\bigl(1+\varpi_1(v_2)\bigr),
+\end{align*}
+with $\varpi_1(v_2)=\varpi(\varrho_1t,\theta_1+\tau v_2)$, so $\abs{\varpi_1(v_2)}\le(\varrho_1t)^2$ by \eqref{eq:P2S2c-theta1}; and $\sum_{v_2}w(v_2)=\sqrt{\pi/(\varrho_2t)}(1+\varpi_2)$ with $\varpi_2=\varpi(\varrho_2t,\theta_2)$, $\abs{\varpi_2}\le(\varrho_2t)^2$. In particular $\Theta_Q(t)<\infty$. Put $\Pi=\sqrt{\pi/(\varrho_1t)}\,\sqrt{\pi/(\varrho_2t)}$, so that $\Pi=\pi/(t\sqrt{\varrho_1\varrho_2})$. Then
+\begin{align*}
+\abs{\Theta_Q(t)-\Pi}&\le\Pi\abs{\varpi_2}+\sqrt{\pi/(\varrho_1t)}\,(\varrho_1t)^2\sum_{v_2}w(v_2)\\
+&\le\Pi\bigl((\varrho_2t)^2+(\varrho_1t)^2(1+(\varrho_2t)^2)\bigr).\qedhere
+\end{align*}
+\end{proof}
+
+\medskip\noindent\emph{Notation for \cref{res:P2.S2.R22.L2} to \cref{res:P2.S2.R23}.} Let $d$ be a prime with $d\equiv3\pmod 4$ and $d\ge100$, and $M\ge3$ an integer. Let $K=\Q(\sqrt{-d})\subset\C$ with $\sqrt{-d}=i\sqrt d$, and $\cO_K$ its ring of integers. Since $-d\equiv1\pmod4$ is squarefree, $\cO_K=\Z+\Z\omega$ with $\omega=\frac{1+i\sqrt d}2$, the discriminant of $K$ is $-d$, and $N_{K/\Q}(w)=\abs w^2$ for $w\in K$. For a non-zero ideal $I$ of $\cO_K$, $N(I)=\abs{\cO_K/I}$; then $N(w\cO_K)=\abs w^2$ for $w\in\cO_K\setminus\{0\}$, $N$ is multiplicative, and $N(I)=1$ only for $I=\cO_K$. A non-zero ideal $I$ is \emph{coprime to $M$} if $I+M\cO_K=\cO_K$; congruences mod $M$ are taken in $\cO_K$. The \emph{ray class group} $\mathrm{Cl}_M$ of $K$ modulo $M$ is the quotient of the group of fractional ideals coprime to $M$ by the subgroup of principal ideals $(y/z)$ with $y,z\in\cO_K\setminus\{0\}$, $y\equiv z\equiv1\pmod M$; it is a finite abelian group (Neukirch, \emph{Algebraic Number Theory}, Chapter VI, \S1). We write $[I]$ for the class of an ideal $I$ coprime to $M$ and write $\mathrm{Cl}_M$ multiplicatively; its neutral element is $[\cO_K]$. Thus $[IJ]=[I][J]$; for non-zero integral $I,J$ coprime to $M$, $[I]=[J]$ if and only if $(z)I=(y)J$ for some non-zero $y,z\equiv1\pmod M$; and every class contains a non-zero integral ideal coprime to $M$ (loc.\ cit.). For a non-zero ideal $I$ let $\vM_K(I)=\log N(\mathfrak P)$ if $I=\mathfrak P^l$ with $\mathfrak P$ a non-zero prime ideal and $l\ge1$ an integer, and $\vM_K(I)=0$ otherwise. For $g\in\mathrm{Cl}_M$ and $n\ge0$ let $\mathcal I(g,n)$ be the (finite) set of non-zero integral ideals $I$ coprime to $M$ with $N(I)=n$ and $[I]=g$, and put
+\[
+\alpha(g,n)=\#\mathcal I(g,n),\qquad\lambda(g,n)=\sum_{I\in\mathcal I(g,n)}\vM_K(I).
+\]
+Finally, $\mathcal N_{d,M}$ is the set of integers $p\ge1$ for which there are $s_1,s_2\in\Z$ with $s_1^2+ds_2^2=4p$, $M\mid s_2$ and $2M\mid s_1-2-s_2$. Equivalently, $p=\pi\bar\pi$ for some $\pi\in\cO_K$ with $\pi\equiv1\pmod M$: given $s_1,s_2$, the element $\pi=\frac{s_1-s_2}2+s_2\omega$ has $\pi\bar\pi=\frac{s_1^2+ds_2^2}4$ and $\pi-1=\frac{s_1-s_2-2}2+s_2\omega\in M\cO_K$; the converse is shown in the proof of \cref{res:P2.S2.R22.L3}\,(v).
+
+% ---------------------------------------------------------------- R22.L2
+\begin{lemma}[Ideals of a ray class as values of a shifted binary form]\label{res:P2.S2.R22.L2}\Origin{F}
+For every $g\in\mathrm{Cl}_M$ there are real numbers $\varrho_1,\varrho_2\ge1$ with $\varrho_1\varrho_2=dM^4/4$ and $\tau,\theta_1,\theta_2\in\R$ such that the form $Q$ of \cref{res:P2.S2.R22.L1} takes only values in $\Z_{\ge1}$ on $\Z^2$ and
+\[
+\alpha(g,n)=\#\{v\in\Z^2:Q(v)=n\}\qquad\text{for every }n\ge0 .
+\]
+\end{lemma}
+\begingroup\raggedright
+\Lean{GlobalTheory.Hk.RayForm.aRay\_eq\_ncard\_qForm, GlobalTheory.T.rayClassIdealCount\_eq\_ncard\_shiftedBinaryForm, GlobalTheory.Hk.RayForm.exists\_qForm, GlobalTheory.Hk.RayForm.comb\_injective, GlobalTheory.Hk.RayForm.exists\_equiv, GlobalTheory.Hk.RayForm.unit\_eq\_one, GlobalTheory.Hk.RayForm.exists\_basis\_im, GlobalTheory.Mem.PartialZeta.gen\_bij, GlobalTheory.Mem.PartialZeta.cls\_iff, GlobalTheory.Mem.PartialZeta.lattice\_bij, GlobalTheory.Mem.PartialZeta.abs\_im\_eq, GlobalTheory.Mem.PartialZeta.normSq\_eq, GlobalTheory.plane\_lattice\_short\_basis, GlobalTheory.Mem.RayData, GlobalTheory.Mem.rayData, GlobalTheory.ringOfIntegers\_sqrt\_neg\_three\_mod\_four}
+\endgroup
+\begin{proof}
+\emph{Units.} $\cO_K^\times=\{\pm1\}$ since $d>3$, and $-1\not\equiv1\pmod M$: otherwise $2/M\in\cO_K\cap\Q=\Z$, impossible for $M\ge3$. So $1$ is the only unit $\equiv1\pmod M$.
+
+\emph{Generators.} Choose a non-zero integral ideal $\mathfrak b$ coprime to $M$ with $[\mathfrak b]=g^{-1}$, and let $X_{\mathfrak b}=\{w\in\mathfrak b:w\equiv1\pmod M\}$. For $w\in X_{\mathfrak b}$ we have $w\ne0$ (else $1\in M\cO_K$) and we put $I_w=w\mathfrak b^{-1}$. We claim that $w\mapsto I_w$ is a bijection from $X_{\mathfrak b}$ onto $\bigcup_n\mathcal I(g,n)$, with $N(I_w)=\abs w^2/N(\mathfrak b)$. Indeed: $w\in\mathfrak b$ makes $I_w$ integral; $w\equiv1$ gives $(w)+M\cO_K=\cO_K$, so $I_w$ is coprime to $M$; $[I_w][\mathfrak b]=[(w)]=[\cO_K]$ (take $y=w$, $z=1$), so $[I_w]=g$; and $N(I_w)N(\mathfrak b)=N(w\cO_K)=\abs w^2$. If $I$ is integral, coprime to $M$, with $[I]=g$, then $[I\mathfrak b]=[\cO_K]$, so $(z)I\mathfrak b=(y)$ with non-zero $y,z\equiv1\pmod M$; then $y\in z\cO_K$, $w=y/z\in\cO_K$ satisfies $(w)=I\mathfrak b\subseteq\mathfrak b$ and $w-1=(y-1)-w(z-1)\equiv0$, so $I=I_w$ with $w\in X_{\mathfrak b}$. If $I_w=I_{w'}$, then $(w)=(w')$, so $w'=w$ or $w'=-w$. In the second case $-2w=w'-w\in M\cO_K$, as $w\equiv w'\equiv1$; since $(w)+M\cO_K=\cO_K$, $w$ is invertible modulo $M\cO_K$, so $-2\in M\cO_K$, i.e.\ $-1\equiv1\pmod M$, which is false. So $w'=w$.
+
+\emph{A coset of a lattice.} As $\mathfrak b+M\cO_K=\cO_K$, there is $w_0\in\mathfrak b$ with $w_0\equiv1\pmod M$, and $X_{\mathfrak b}=w_0+(\mathfrak b\cap M\cO_K)=w_0+M\mathfrak b$, since the intersection of coprime ideals is their product. The lattice $\cO_K=\Z+\Z\omega\subset\C$ has covolume $\im\omega=\sqrt d/2$, and an ideal $J$ of index $N(J)$ has covolume $N(J)\sqrt d/2$; for a $\Z$-basis $(e_1,e_2)$ of a lattice its covolume is $\abs{\im(\bar e_1e_2)}$. So $M\mathfrak b$ has covolume $V=M^2N(\mathfrak b)\sqrt d/2$. Let $\beta_1$ be a non-zero element of $M\mathfrak b$ of least modulus. It is primitive, so it extends to a basis $(\beta_1,\beta_2')$ of $M\mathfrak b$; replacing $\beta_2'$ by $\beta_2=\beta_2'-l\beta_1$ with $l\in\Z$ nearest to $\re(\beta_2'/\beta_1)$ we get a basis $(\beta_1,\beta_2)$ with $\abs{\re(\beta_2/\beta_1)}\le\frac12$. As $\abs{\beta_2}\ge\abs{\beta_1}$, $\im(\beta_2/\beta_1)^2\ge1-\frac14$, so $V=\abs{\beta_1}^2\abs{\im(\beta_2/\beta_1)}\ge\frac{\sqrt3}2\abs{\beta_1}^2$ and $\abs{\beta_1}^2\le2V/\sqrt3\le2V$ (Lagrange--Gauss reduction; the argument applies to every lattice in $\C$).
+
+\emph{The form.} Write $\beta_2/\beta_1=\tau+i\eta_2$ and $w_0/\beta_1=\theta_1+i\eta_0$ with real $\tau,\eta_2,\theta_1,\eta_0$; $\eta_2\ne0$ and $\abs{\beta_1}^2\abs{\eta_2}=V$. For $v\in\Z^2$,
+\[
+\frac{\abs{w_0+v_1\beta_1+v_2\beta_2}^2}{N(\mathfrak b)}=\frac{\abs{\beta_1}^2}{N(\mathfrak b)}\Bigl((v_1+\theta_1+\tau v_2)^2+\eta_2^2\bigl(v_2+\tfrac{\eta_0}{\eta_2}\bigr)^2\Bigr)=Q(v)
+\]
+with $\varrho_1=\abs{\beta_1}^2/N(\mathfrak b)$, $\varrho_2=V^2/(\abs{\beta_1}^2N(\mathfrak b))$ and $\theta_2=\eta_0/\eta_2$. Then $\varrho_1\varrho_2=V^2/N(\mathfrak b)^2=dM^4/4$. Since $\beta_1\in M\mathfrak b\setminus\{0\}$, $N(M\mathfrak b)=M^2N(\mathfrak b)$ divides $N(\beta_1\cO_K)=\abs{\beta_1}^2$, so $\varrho_1\ge M^2\ge1$; and $\varrho_2\ge V^2/(2VN(\mathfrak b))=M^2\sqrt d/4\ge1$.
+
+\emph{Conclusion.} The map $v\mapsto w_0+v_1\beta_1+v_2\beta_2$ is a bijection $\Z^2\to X_{\mathfrak b}$; composed with $w\mapsto I_w$ it is a bijection from $\Z^2$ onto $\bigcup_n\mathcal I(g,n)$ under which $N(I)=Q(v)$. Hence $Q(v)=N(I)\in\Z_{\ge1}$ and $\alpha(g,n)=\#\{v:Q(v)=n\}$ for every $n$.
+\end{proof}
+
+% ---------------------------------------------------------------- R22.L3
+\begin{lemma}[Arithmetic of the coefficients $\alpha$, $\lambda$]\label{res:P2.S2.R22.L3}\Origin{F}
+In the notation above:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\abs{\mathrm{Cl}_M}\le4dM^2$;
+\item $\sum_{I:\,N(I)=n}\vM_K(I)\le2\vM(n)$ for every $n\ge0$, the sum running over all non-zero ideals of norm $n$;
+\item $\alpha(g,n)\log n=\sum_{g'\in\mathrm{Cl}_M}\sum_{n_1n_2=n}\lambda(g',n_1)\,\alpha(gg'^{-1},n_2)$ for all $g\in\mathrm{Cl}_M$ and $n\ge1$;
+\item for every character $\chi$ of $\mathrm{Cl}_M$ with values in $\{\pm1\}$ and every $n\ge1$, with $\alpha_1(n)=\sum_g\alpha(g,n)$ and $\alpha_\chi(n)=\sum_g\chi(g)\alpha(g,n)$,
+\[
+\sum_{n_1n_2=n}\alpha_1(n_1)\alpha_\chi(n_2)\ \ge\ 0\qquad\text{and}\qquad\alpha_1(n)\ \le\sum_{n_1n_2=n^2}\alpha_1(n_1)\alpha_\chi(n_2);
+\]
+\item if $p\ge1$ and $\mathcal I([\cO_K],p)\ne\emptyset$, then $p\in\mathcal N_{d,M}$.
+\end{enumerate}
+\end{lemma}
+\begingroup\raggedright
+\Lean{GlobalTheory.Hk.card\_ray\_le, GlobalTheory.Mem.RayNo.rayNo\_bounds, GlobalTheory.Mem.RayData.card\_eq\_rayNo, GlobalTheory.classNumber\_le\_four\_mul\_abs\_discr, GlobalTheory.classNumber\_le\_abs\_discr\_of\_finrank\_eq\_two, GlobalTheory.classNumber\_le\_sqrt\_discr\_mul\_pow\_pred, GlobalTheory.exists\_ideal\_in\_class\_of\_norm\_le\_sqrt\_discr, GlobalTheory.ncard\_ideal\_absNorm\_eq\_le, GlobalTheory.sum\_zeta\_pow\_le, GlobalTheory.Hk.LamRay.sum\_lamIdeal\_le, GlobalTheory.Hk.LamRay.pow\_prime\_norm, GlobalTheory.Hk.LamRay.lamRay\_props, GlobalTheory.Hk.LamRay.normOne\_span, GlobalTheory.Hk.LamRay.exists\_gen, GlobalTheory.Hk.aRay\_mul\_log, GlobalTheory.Hk.RayConv.sum\_lamIdeal, GlobalTheory.Hk.RaySq.conv\_real\_char, GlobalTheory.Hk.RaySq.conv\_aRay, GlobalTheory.Hk.RaySq.conv\_eq, GlobalTheory.Hk.RaySq.r\_bounds, GlobalTheory.Hk.RaySq.r\_pow, GlobalTheory.Hk.RaySq.chi\_mul}
+\endgroup
+\begin{proof}
+(i) The exact sequence $\cO_K^\times\to(\cO_K/M\cO_K)^\times\to\mathrm{Cl}_M\to\mathrm{Cl}(\cO_K)\to1$ (Neukirch, loc.\ cit.) gives $\abs{\mathrm{Cl}_M}\le h_K\abs{\cO_K/M\cO_K}=h_KM^2$, where $h_K$ is the order of the ideal class group $\mathrm{Cl}(\cO_K)$.
+
+\emph{Every class of $\mathrm{Cl}(\cO_K)$ contains an integral ideal of norm at most $\sqrt d$.} Let $C$ be a class and $\mathfrak a$ a non-zero integral ideal in the class $C^{-1}$ (if $\mathfrak e$ is a fractional ideal in $C^{-1}$, then $z\mathfrak e\subseteq\cO_K$ for a suitable non-zero integer $z$). The lattice $\mathfrak a\subset\C$ has covolume $N(\mathfrak a)\sqrt d/2$, so the reduction argument in the proof of \cref{res:P2.S2.R22.L2} gives a non-zero $\gamma\in\mathfrak a$ with $\abs\gamma^2\le\frac2{\sqrt3}N(\mathfrak a)\frac{\sqrt d}2\le N(\mathfrak a)\sqrt d$. As $\gamma\cO_K\subseteq\mathfrak a$, $\gamma\cO_K=\mathfrak a\mathfrak c$ with $\mathfrak c$ integral; $\mathfrak c$ lies in the class $C$, and $N(\mathfrak c)=\abs\gamma^2/N(\mathfrak a)\le\sqrt d$. (This is the two-dimensional case of Minkowski's bound, \cref{res:A.3.1}\,(c), which the formalization uses.)
+
+\emph{The number of ideals of norm $n\ge1$ is at most the number $\tau_0(n)$ of divisors of $n$.} Write $n=\prod_pp^{n_p}$. Every non-zero prime ideal $\mathfrak P$ contains exactly one rational prime $p$, and $N(\mathfrak P)$ is a power of $p$; grouping the prime factors of an ideal $I$ of norm $n$ accordingly, $I=\prod_pI_p$ with $I_p$ a product of prime ideals containing $p$ and $N(I_p)=p^{n_p}$. The prime ideals containing $p$ are those dividing $p\cO_K$, whose norm is $p^2$; their product divides $p\cO_K$, and each has norm at least $p$. So either there is only one, $\mathfrak P$, and $I_p$ is the unique power of $\mathfrak P$ of norm $p^{n_p}$, if any; or there are two, $\mathfrak P\ne\mathfrak P'$, each of norm $p$, and $I_p=\mathfrak P^i\mathfrak P'^{\,n_p-i}$ with $0\le i\le n_p$. Hence there are at most $\prod_p(n_p+1)=\tau_0(n)$ ideals of norm $n$.
+
+Choosing in each class an integral ideal of norm at most $\sqrt d$, distinct classes give distinct ideals, so $h_K\le\sum_{1\le n\le\sqrt d}\tau_0(n)$. For $w\ge1$, $\sum_{n\le w}\tau_0(n)=\sum_{e\le w}\floor{w/e}\le w\sum_{e\le w}\frac1e\le w(1+\log w)$; and $1+\log w\le w$. Hence $h_K\le\sqrt d(1+\log\sqrt d)\le d$ and $\abs{\mathrm{Cl}_M}\le dM^2\le4dM^2$.
+
+(ii) Let $T_n$ be the set of ideals of norm $n$ of the form $\mathfrak P^l$, $l\ge1$; only they contribute. If $T_n\ne\emptyset$, then $n$ is a power of a prime $p$ (as $N(\mathfrak P)$ is a power of the prime below $\mathfrak P$), and every $\mathfrak P$ occurring divides $p\cO_K$. Two distinct elements of $T_n$ have distinct primes $\mathfrak P$ (equal primes and equal norms force equal exponents). So the product of the distinct primes $\mathfrak P$ divides $p\cO_K$, whose norm is $p^2$, and $\sum_{T_n}\vM_K(I)=\sum\log N(\mathfrak P)\le\log p^2=2\vM(n)$. If $T_n=\emptyset$ the sum is $0\le2\vM(n)$.
+
+(iii) For a non-zero ideal $I=\prod\mathfrak P^{e_{\mathfrak P}}$, $\sum_{J\mid I}\vM_K(J)=\sum_{\mathfrak P}e_{\mathfrak P}\log N(\mathfrak P)=\log N(I)$. Hence $\alpha(g,n)\log n=\sum_{I\in\mathcal I(g,n)}\sum_{J\mid I}\vM_K(J)$. The map $(J,J')\mapsto(JJ',J)$ is a bijection from the pairs of non-zero ideals coprime to $M$ with $N(J)N(J')=n$ and $[J][J']=g$ onto the pairs $(I,J)$ with $I\in\mathcal I(g,n)$, $J\mid I$ (a product is coprime to $M$ if and only if both factors are). Grouping the pairs $(J,J')$ by $g'=[J]$ and $n_1=N(J)$ gives the right-hand side.
+
+(iv) For a non-zero ideal $I$ put $\chi^\flat(I)=\chi([I])$ if $I$ is coprime to $M$ and $\chi^\flat(I)=0$ otherwise, and $\mathbf 1_M(I)=1$ or $0$ according as $I$ is coprime to $M$ or not. Then $\chi^\flat$ is completely multiplicative with values in $\{0,\pm1\}$, $\alpha_1(n)=\sum_{N(I)=n}\mathbf 1_M(I)$ and $\alpha_\chi(n)=\sum_{N(I)=n}\chi^\flat(I)$. Since $\mathbf 1_M(I)\chi^\flat(J)=\mathbf 1_M(IJ)\chi^\flat(J)$, the bijection $(I,J)\mapsto(IJ,J)$ gives
+\[
+\sum_{n_1n_2=n}\alpha_1(n_1)\alpha_\chi(n_2)=\sum_{N(C)=n}\mathbf 1_M(C)\,\Sigma_\chi(C),\qquad \Sigma_\chi(C)=\sum_{J\mid C}\chi^\flat(J).
+\]
+By unique factorisation $\Sigma_\chi(\prod\mathfrak P^{e_{\mathfrak P}})=\prod_{\mathfrak P}\sum_{i=0}^{e_{\mathfrak P}}\chi^\flat(\mathfrak P)^i$. For $w_0\in\{0,1,-1\}$ and an integer $e\ge0$ \textup(with $0^0=1$\textup), $\sum_{i=0}^ew_0^i\ge0$ and $\sum_{i=0}^{2e}w_0^i\ge1$. So $\Sigma_\chi(C)\ge0$ and $\Sigma_\chi(D^2)\ge1$ for all $C,D$, which gives the first inequality, and the second because $D\mapsto D^2$ is injective and maps ideals of norm $n$ coprime to $M$ to ideals of norm $n^2$ coprime to $M$:
+\[
+\sum_{N(C)=n^2}\mathbf 1_M(C)\,\Sigma_\chi(C)\ \ge\ \sum_{N(D)=n}\mathbf 1_M(D)\,\Sigma_\chi(D^2)\ \ge\ \alpha_1(n).
+\]
+
+(v) Let $I\in\mathcal I([\cO_K],p)$. By the criterion for equality of classes, $(z)I=(y)$ with non-zero $y,z\equiv1\pmod M$; then $\pi=y/z\in\cO_K$, $I=(\pi)$, and $\pi-1=(y-1)-\pi(z-1)\equiv0\pmod M$. Write $\pi-1=M(z_1+z_2\omega)$ with $z_1,z_2\in\Z$; then $\pi=(1+Mz_1)+Mz_2\omega$, and since $4N_{K/\Q}(w_1+w_2\omega)=(2w_1+w_2)^2+dw_2^2$ for $w_1,w_2\in\Z$, the integers $s_1=2+2Mz_1+Mz_2$, $s_2=Mz_2$ satisfy $s_1^2+ds_2^2=4\abs\pi^2=4N(I)=4p$, $M\mid s_2$ and $s_1-2-s_2=2Mz_1$.
+\end{proof}
+
+% ---------------------------------------------------------------- R22
+\begin{proposition}[The ray-class family of $\Q(\sqrt{-d})$]\label{res:P2.S2.R22}\Origin{F}
+Let $d$ be a prime with $d\equiv3\pmod4$ and $d\ge100$, and $M\ge3$ an integer. With the notation above, the tuple
+\[
+\mathcal F_{d,M}=\Bigl(\mathrm{Cl}_M,\ 4dM^2,\ \frac{2\pi}{\sqrt d\,M^2},\ \alpha,\ \lambda\Bigr),
+\]
+with the group $\mathrm{Cl}_M$ written additively \textup(its neutral element, the class of $\cO_K$, being $0$\textup), is an $L$-family \textup(\cref{res:P2.S2.R17a}\textup) with $B=4dM^2$, and every prime $p$ with $\lambda(0,p)\ne0$ lies in $\mathcal N_{d,M}$: there are $s_1,s_2\in\Z$ with $s_1^2+ds_2^2=4p$, $M\mid s_2$ and $2M\mid s_1-2-s_2$.
+\end{proposition}
+\begingroup\raggedright
+\Lean{GlobalTheory.Hk.exists\_lFam\_ray, GlobalTheory.T.exists\_lFam\_normOne\_of\_mod\_four\_eq\_three, GlobalTheory.Hk.rayCountTheta, GlobalTheory.Hk.rayCountTheta\_fibre\_count, GlobalTheory.Hk.rayCountTheta\_fibre\_tsum, GlobalTheory.Hk.aRay, GlobalTheory.Hk.lamRay, GlobalTheory.Hk.idealsIn, GlobalTheory.Hk.lamIdeal, GlobalTheory.Hk.aRay\_norm\_zero, GlobalTheory.Hk.aRay\_one\_norm\_one, GlobalTheory.Hk.aRay\_norm\_one\_of\_ne, GlobalTheory.Hk.addChar\_eq\_one\_or\_neg\_one, GlobalTheory.Mem.An.NormOne, GlobalTheory.Mem.ImagQuad.exists\_imagQuad\_integers}
+\endgroup
+\begin{proof}
+Put $B=4dM^2$ and $\kappa=2\pi/(\sqrt dM^2)$. We check (F1) to (F7) of \cref{res:P2.S2.R17a}.
+
+(F1) $B\ge4\cdot100\cdot9\ge4$; $\abs{\mathrm{Cl}_M}\le B$ by \cref{res:P2.S2.R22.L3}\,(i); $\kappa\le2\pi/90<4$, and $\kappa\ge1/B$ because $8\pi d\ge\sqrt d$.
+
+(F2) $\alpha\ge0$; $\alpha(g,0)=0$ since non-zero ideals have norm $\ge1$; $\cO_K$ is the only ideal of norm $1$ and its class is $0$, so $\alpha(0,1)=1$ and $\alpha(g,1)=0$ for $g\ne0$.
+
+(F3), (F4) Fix $g$ and let $Q$, $\varrho_1,\varrho_2\ge1$ be as in \cref{res:P2.S2.R22.L2}; then $\pi/\sqrt{\varrho_1\varrho_2}=2\pi/(\sqrt dM^2)=\kappa$. Since $Q$ takes values in $\Z_{\ge1}$, $\sum_{1\le n\le y}\alpha(g,n)=\#\{v:Q(v)\le y\}$ for $y\ge1$, and (F3) is \cref{res:P2.S2.R22.L1}\,(i). Grouping the positive terms of $\Theta_Q(t)$ according to the value $n=Q(v)$ gives $\sum_{n\ge0}\alpha(g,n)e^{-tn}=\Theta_Q(t)$, so by \cref{res:P2.S2.R22.L1}\,(ii), for $0<t\le1$,
+\begin{align*}
+\Bigl|\sum_{n\ge0}\alpha(g,n)e^{-tn}-\frac\kappa t\Bigr|&\le\frac{\pi t}{\sqrt{\varrho_1\varrho_2}}\bigl(\varrho_1^2+\varrho_2^2+\varrho_1^2\varrho_2^2t^2\bigr)\\
+&\le3\pi(\varrho_1\varrho_2)^2t=\frac{3\pi}{16}d^2M^8t\le B^{10}t,
+\end{align*}
+using $\varrho_1,\varrho_2\le\varrho_1\varrho_2$ and $\sqrt{\varrho_1\varrho_2}\ge1$.
+
+(F5) $\lambda\ge0$, and $\sum_g\lambda(g,n)$ is the sum of $\vM_K(I)$ over the ideals of norm $n$ coprime to $M$, which is at most $2\vM(n)$ by \cref{res:P2.S2.R22.L3}\,(ii) (for $n=0$ the sum is empty).
+
+(F6) This is \cref{res:P2.S2.R22.L3}\,(iii), written additively.
+
+(F7) A real character of $\mathrm{Cl}_M$ takes values in $\{\pm1\}$; so (F7) is part (iv) of \cref{res:P2.S2.R22.L3}.
+
+Finally, if $\lambda(0,p)\ne0$ then $\mathcal I(0,p)\ne\emptyset$, where $0=[\cO_K]$ is the neutral element written additively, and $p\in\mathcal N_{d,M}$ by \cref{res:P2.S2.R22.L3}\,(v).
+\end{proof}
+
+% ---------------------------------------------------------------- R23
+\begin{theorem}[Norm primes $\pi\bar\pi$, $\pi\equiv1\ (M)$, in short intervals]\label{res:P2.S2.R23}\Origin{F}
+There are absolute constants $A,c,c'>0$ such that for every prime $d\equiv3\pmod4$ with $d\ge100$, every integer $M\ge3$ and all real $X\ge1$ and $h$ with
+\[
+\log(4dM^2)\le c\sqrt{\log X}\qquad\text{and}\qquad e^{-c\sqrt{\log X}}\le h\le1:
+\]
+\[
+\#\bigl\{p\ \text{prime}:\ X<p\le X(1+h),\ p\in\mathcal N_{d,M}\bigr\}\ \ge\ \frac{c'\,h\,X}{(4dM^2)^{A}\log X}.
+\]
+One may take for $A$ the exponent of \cref{res:P2.S2.R20}, and $c\le1$; the hypotheses then force $\log X\ge(\log(4dM^2))^2\ge1$, so that the right-hand side is defined.
+\end{theorem}
+\begingroup\raggedright
+\Lean{UpperTheory.T3.shortNorm, UpperTheory.T3.ShortNorm, GlobalTheory.Hk.normPrimes\_short\_interval\_lower, GlobalTheory.T.normPrimesImagQuad\_short\_interval\_lower\_bound, GlobalTheory.Hk.sum\_lam\_zero\_le\_card\_normPrimes, GlobalTheory.Hk.sqrt\_le\_short\_main, GlobalTheory.Mem.An.normPrimes, GlobalTheory.Hk.ShortInt.trivialClass\_shortInterval, Chebyshev.psi\_sub\_theta\_le\_mul\_sqrt}
+\endgroup
+\begin{proof}
+Let $(A,c_R,e_R)$ be the constants $(A,c,c')$ of \cref{res:P2.S2.R20}. By \cref{res:P1.S4.R08}\,(i), $\sum_{p\le w}\log p\le\sum_{1\le n\le w}\vM(n)\le3w$ for real $w\ge0$, the first sum running over primes. Let $Y\ge1$. Then $\sum_{n\le Y,\,n\text{ not prime}}\vM(n)=\sum_{l\ge2}\sum_{p\le Y^{1/l}}\log p$; the term $l=2$ is at most $3\sqrt Y$, and a term with $l\ge3$ vanishes unless $Y^{1/l}\ge2$, i.e.\ $l\le\log Y/\log2$, and is at most $3Y^{1/3}$. With $\log Y=6\log Y^{1/6}\le6Y^{1/6}$,
+\[
+\sum_{n\le Y,\,n\text{ not prime}}\vM(n)\le3\sqrt Y+3Y^{1/3}\,\frac{\log Y}{\log2}\le\Bigl(3+\frac{18}{\log2}\Bigr)\sqrt Y\le C_1\sqrt Y,
+\]
+with $C_1=30$.
+Put
+\[
+C_2=\frac{8(C_1+1)}{e_R},\qquad c=\min\Bigl(c_R,\frac1{2(1+A)+2+C_2}\Bigr),\qquad c'=\frac{e_R}8 .
+\]
+Let $d,M,X,h$ be as in the statement, $\mathcal F=\mathcal F_{d,M}$ the $L$-family of \cref{res:P2.S2.R22}, $B=4dM^2$, $s=\sqrt{\log X}$, and $N$ the number to be bounded.
+
+\emph{Size of $X$.} Since $B\ge3600$, $1\le\log B\le cs$, so $s\ge1/c\ge2(1+A)+2+C_2$; hence $c<1$, $s\ge1$ and $\log X=s^2\ge(\log B)^2\ge1$. Then $B^A\le e^{As}$, $h\ge e^{-cs}\ge e^{-s}$, and $C_2\le s\le s(\frac s2-(1+A))\le e^{s^2/2-(1+A)s}$. Hence
+\begin{equation}\label{eq:P2S2c-sqrt}
+C_2\sqrt X\,B^A\le e^{s^2/2-(1+A)s}e^{s^2/2}e^{As}=Xe^{-s}\le hX .
+\end{equation}
+\emph{Lower bound.} As $c\le c_R$, the hypotheses of \cref{res:P2.S2.R20} hold, and $S=\sum_{X<n\le X(1+h)}\lambda(0,n)\ge e_RhX/B^A$.
+
+\emph{Upper bound.} By (F5), $0\le\lambda(0,n)\le2\vM(n)$. If $n$ is prime and $\lambda(0,n)\ne0$, then $n\in\mathcal N_{d,M}$ by \cref{res:P2.S2.R22}, and $\lambda(0,n)\le2\log(X(1+h))\le2(\log X+h)\le4\log X$. Hence, with $Y=X(1+h)\le2X$,
+\[
+S\le4\log X\cdot N+2\sum_{n\le Y,\,n\text{ not prime}}\vM(n)\le4\log X\cdot N+2C_1\sqrt{2X},
+\]
+and $2C_1\sqrt{2X}\le4(C_1+1)\sqrt X$. By \eqref{eq:P2S2c-sqrt},
+\[
+4(C_1+1)\sqrt X=\frac{e_R}2\,C_2\sqrt X\le\frac{e_R}2\cdot\frac{hX}{B^A} .
+\]
+Combining with the lower bound, $e_RhX/B^A\le4\log X\cdot N+\frac{e_R}2hX/B^A$, so $\frac{e_R}2hX/B^A\le4\log X\cdot N$, that is, $N\ge c'hX/(B^A\log X)$.
+\end{proof}

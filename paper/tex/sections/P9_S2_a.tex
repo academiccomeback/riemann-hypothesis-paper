@@ -1,0 +1,310 @@
+% P9_S2_a.tex -- Part IX, section 2: Arithmetic Hilbert-Samuel and its consequences (units P9.S2.R01 to P9.S2.R04, file order).
+\section{Arithmetic Hilbert--Samuel and its consequences}\label{sec:P9.S2}
+\begingroup\setlength{\emergencystretch}{3em}%
+
+This section develops the $L^2$ arithmetic Hilbert--Samuel theorem in the multiprojective setting of \cref{res:P9.S1.R01,res:P9.S1.R02,res:P9.S1.R21} together with its consequences for arithmetic volumes, nef and big bundles, Zhang's successive-minima inequalities, an arithmetic Kleiman criterion, and an absolute Siegel lemma, which are used in Section~3 and in the covolume estimates of Part~IX and Part~XIV. In this first part we define Hilbert--Samuel data, conjugation-symmetrised Gram determinants, and defects (\cref{res:P9.S2.R01}), establish uniform bounds and $L^1$ convergence for Bergman densities of semipositive metrics (\cref{res:P9.S2.R02}), prove the metric-, volume-, and resolution-change asymptotics for $\hat\chi$ and the defect (\cref{res:P9.S2.R03.L1,res:P9.S2.R03.L2,res:P9.S2.R03.L3,res:P9.S2.R03}), and establish the sup--$L^2$ comparison inequalities (\cref{res:P9.S2.R04}).
+
+\paragraph{Conventions of this section.}
+Throughout this section, arithmetic varieties $X = V(\fp) \subseteq \prod_{k \in K} \mathbb P^{\abs{\iota_k}-1}_\Z$ of dimension $D+1$ ($D \ge 1$) and smooth conjugation-invariant Hermitian line bundles $\bar A = (\mathsf a(\bar A), h_A)$ follow \cref{res:P9.S1.R01,res:P9.S1.R02}, with pointwise norm $\norm{s}_{\bar A}(z) := \abs{s(z)}/h_A(z)$. On a complex manifold of dimension $D$ with local holomorphic coordinates $w = (w_1,\dots,w_D)$ and a smooth real function $\varphi$, we write $\partial\bar\partial \varphi$ via the complex Hessian $(\partial^2\varphi/\partial w_i \partial \bar w_j)_{1\le i,j\le D}$, and set $c_1(L,W) := \frac{\mathrm i}{2\pi}\partial\bar\partial W$ for an additive smooth weight $W$ on a holomorphic line bundle $L$; when $W = 2\log h_A$ locally, $\norm{s}_{W^{\otimes n}}^2 = \abs{s}^2 e^{-n W} = \abs{s}^2 / h_A^{2n}$ and $c_1(L,W) = \frac{\mathrm i}{\pi}\partial\bar\partial \log h_A = dd^c\log h_A = c_1(\bar A)$, matching the normalisation $\int_{\mathbb P^1} c_1(\overline{\mathcal O}(1)_{\mathrm{FS}}) = 1$ of \cref{res:P9.S1.R04}.
+
+%=====================================================================
+\begin{definition}[Hilbert--Samuel data, $\hat\chi$, $L^2$ norms, and defect]\label{res:P9.S2.R01}\Origin{F}
+Let $D \in \N$ (with $D \ge 1$ in~\textup{(b)}--\textup{(c)}), let $K$ be a finite non-empty set, and for each $k \in K$ let $\iota_k$ be a finite non-empty set; write $X(\C)^{\mathrm{cone}} \subseteq \C^{\bigsqcup_{k\in K}\iota_k}$ for the cone points of an arithmetic variety $X = V(\fp)$ of dimension $D+1$ (\cref{res:P9.S1.R01}).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{Analytic resolutions and smooth volumes.} Given a multihomogeneous ideal $J \subseteq \Z[x_{k,i}]$ with $J \not\subseteq \fp$, put $V(J)^{\mathrm{cone}} := \{z \in U_{\mathrm{cone}} : F(z) = 0\ \text{for all } F \in J\}$. An \emph{analytic resolution} of $(X, J)$ of dimension $D$ consists of a compact Hausdorff complex manifold $R$ of dimension $D$ equipped with a finite holomorphic atlas $\mathcal A = \{(U_\alpha, \varphi_\alpha)\}_{\alpha=1}^{N_{\mathcal A}}$ ($\varphi_\alpha \colon U_\alpha \xrightarrow{\sim} V_\alpha \subseteq \C^D$ onto open subsets $V_\alpha$), an open cover $\{U_w\}_{w \in R}$ of $R$ ($w \in U_w$), and maps $\tilde\ell_w \colon U_w \to X(\C)^{\mathrm{cone}}$ that are holomorphic in the charts of $\mathcal A$ and satisfy:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item on overlaps $w'' \in U_w \cap U_{w'}$, $\tilde\ell_w(w'')$ and $\tilde\ell_{w'}(w'')$ lie in the same $(\C^\times)^K$-orbit;
+\item writing $\gamma(w) := \tilde\ell_w(w) \in X(\C)^{\mathrm{cone}}$, every $z \in X(\C)^{\mathrm{cone}} \setminus V(J)^{\mathrm{cone}}$ lies in the $(\C^\times)^K$-orbit of $\gamma(w)$ for some $w \in R$, and if $\gamma(w) \notin V(J)^{\mathrm{cone}}$ then $\gamma(w) \in (\C^\times)^K \cdot \gamma(w')$ implies $w = w'$;
+\item for every chart $\alpha$, $\varphi_\alpha(\{w \in U_\alpha : \gamma(w) \in V(J)^{\mathrm{cone}}\})$ has Lebesgue measure zero in $\C^D$.
+\end{enumerate}
+A \emph{smooth probability volume} $dV$ on $(R, \mathcal A)$ is a Borel probability measure on $R$ which in each chart $\varphi_\alpha \colon U_\alpha \to V_\alpha$ is given by $\nu_\alpha(z)\,dz$ ($dz$ denoting Lebesgue measure on $\C^D$) with $\nu_\alpha \in C^\infty(V_\alpha, \R_{>0})$.
+
+\item \emph{One-block Hilbert--Samuel datum.} A \emph{one-block Hilbert--Samuel datum} $(D, \Omega, \kappa, x, m, \fp_0, J, R, dV)$ consists of an integer $D \ge 1$, a characteristic-$0$ field $\Omega$, a finite set $\kappa$, a $\Z$-linearly independent family $x \colon \kappa \to \Omega$ such that $X = V(\fp_x) \subseteq \mathbb P^{\abs{\kappa}-1}_\Z$ is an arithmetic variety of dimension $D+1$; a smooth conjugation-invariant cone metric $m \colon \C^\kappa \to \R$ of degree $1$ ($m(z) > 0$ for $z \neq 0$, $m(cz) = \abs{c}m(z)$, $m(\bar z) = m(z)$, $C^\infty$ on $\C^\kappa \setminus \{0\}$) whose associated degree-$1$ Hermitian line bundle $\bar A = (1, m)$ is semipositive on $X$ relative to an ideal $\fp_0 \subseteq \fp_x$ (\cref{res:P9.S1.R02}); and a homogeneous ideal $J \not\subseteq \fp_x$, an analytic resolution $R$ of $(X,J)$ of dimension $D$, and a smooth probability volume $dV$ on $R$.
+
+\item \emph{Block Hilbert--Samuel datum.} A \emph{block Hilbert--Samuel datum} $(D, K, (\iota_k)_{k\in K}, k_0, \Omega, y, \bar A, \fp_0, J, R, dV)$ consists of $D \ge 1$, $(K, \iota)$ as above, a distinguished block $k_0 \in K$, a characteristic-$0$ field $\Omega$, a generic point $y \colon \bigsqcup_{k\in K}\iota_k \to \Omega$ that is block-birational at $k_0$ (\cref{res:P9.S1.R01}) such that $X = V(\fp_y)$ is an arithmetic variety of dimension $D+1$; a smooth conjugation-invariant Hermitian line bundle $\bar A = (e_{k_0}, h)$ of multidegree $e_{k_0}$ (the $k_0$-th standard basis vector of $\Z^K$), semipositive on $X$ relative to an ideal $\fp_0 \subseteq \fp_y$; and a multihomogeneous ideal $J \not\subseteq \fp_y$, an analytic resolution $R$ of $(X, J)$ of dimension $D$, and a smooth probability volume $dV$ on $R$.
+
+\item \emph{Section lattices, Gram matrices, $\hat\chi$, and $L^2$ norms.} Given a one-block or block Hilbert--Samuel datum $d$ and $n \in \N$, let $M_n = M_n(d) \subseteq \Omega$ be the $\Z$-module spanned by the evaluations $f(x)$ of homogeneous polynomials $f \in \Z[x_i]$ of degree $n$ in the one-block case, and by $f(y)$ of multihomogeneous polynomials $f \in \Z[x_{k,i}]$ of multidegree $n e_{k_0}$ in the block case. A \emph{section basis} of degree $n$ is a finite family $(b_1,\dots,b_{\mathsf r})$ of homogeneous polynomials in $\Q[x_i]$ of degree $n$ (resp.\ multihomogeneous in $\Q[x_{k,i}]$ of multidegree $n e_{k_0}$), each of which is the rational image of an integral polynomial of the same degree, such that $(b_1(y),\dots,b_{\mathsf r}(y))$ is a $\Z$-basis of $M_n$ (where $y=x$ in the one-block case). Given such a basis, define the conjugation-symmetrised real $\mathsf r \times \mathsf r$ Gram matrix $G_n = (G_{n,pq})_{1\le p,q\le \mathsf r}$ by
+\[
+G_{n,pq} := \frac{1}{2}\re \int_R \left( \frac{b_p(\gamma(w))\overline{b_q(\gamma(w))}}{h(\gamma(w))^{2n}} + \frac{b_p(\overline{\gamma(w)})\overline{b_q(\overline{\gamma(w)})}}{h(\overline{\gamma(w)})^{2n}} \right) dV(w)
+\]
+(writing $h = m$ in the one-block case), and set
+\[
+\hat\chi_d(n) = \hat\chi(n) := -\frac{1}{2}\log \det G_n
+\]
+(if no section basis of degree $n$ exists, set $\hat\chi_d(n) := 0$; section bases in fact exist for every $n \in \N$ by finite generation of $M_n$, and once $G_n$ is shown to be positive definite in \cref{res:P9.S2.R03.L3}, $\hat\chi_d(n)$ is independent of the choice of $\Z$-basis since any unimodular change of basis scales $\det G_n$ by $(\det U)^2 = 1$). For any complex (and in particular integral) form $f \in \C[x_i]$ of degree $n$ (resp.\ $f \in \C[x_{k,i}]$ of multidegree $n e_{k_0}$), its \emph{$L^2$ norm} is
+\[
+\norm{f}_{L^2, d, n} = \norm{f}_{L^2, n} := \left( \frac{1}{2} \int_R \left( \frac{\abs{f(\gamma(w))}^2}{h(\gamma(w))^{2n}} + \frac{\abs{f(\overline{\gamma(w)})}^2}{h(\overline{\gamma(w)})^{2n}} \right) dV(w) \right)^{1/2}.
+\]
+
+\item \emph{Defect and projective space.} For a datum $d$ on $X$ with bundle $\bar A$ (taking $\bar A = (1, m)$ in the one-block case) and any arithmetic intersection system $I$ (\cref{res:P9.S1.R21}), write $\hat A^{D+1} := I(X; \bar A, \dots, \bar A)$ ($D+1$ arguments) and define the \emph{Hilbert--Samuel defect}
+\[
+\delta_d(n) = \delta_{X,\bar A}(n) := \hat\chi_d(n) - \frac{\hat A^{D+1}}{(D+1)!}\, n^{D+1} \qquad (n \in \N).
+\]
+For projective space $\mathbb P^D_\Z$ with the Fubini--Study metric $\overline{\mathcal O}(1)_{\mathrm{FS}}$, set $\hat h_D := I(\mathbb P^D_\Z; \overline{\mathcal O}(1)_{\mathrm{FS}}, \dots, \overline{\mathcal O}(1)_{\mathrm{FS}})$ and, for $n \in \N$,
+\begin{gather*}
+\chi_{\mathbb P}(D, n) := -\frac{1}{2}\sum_{\substack{\alpha \in \N^{D+1} \\ \alpha_0 + \dots + \alpha_D = n}} \log\left(\frac{D!\,\prod_{i=0}^D \alpha_i!}{(n+D)!}\right), \\
+\delta_{\mathbb P^D,\mathrm{FS}}(n) := \chi_{\mathbb P}(D,n) - \frac{\hat h_D}{(D+1)!}\, n^{D+1}.
+\end{gather*}
+\end{enumerate}
+\end{definition}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}AnRes, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}IsSmoothVolume, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}HSMDatum, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}HSMBlockDatum, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}resChi, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}blockChi, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}blockGram, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}blockL2Norm, ReciprocityTheory.\allowbreak{}GeometryOfNumbersTheory.\allowbreak{}hsDefect, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}ArakelovGeometry.\allowbreak{}hhOf, ReciprocityTheory.\allowbreak{}GeometryOfNumbersTheory.\allowbreak{}chiP, ReciprocityTheory.\allowbreak{}ChartRestriction.\allowbreak{}G.\allowbreak{}ArakelovGeometry.\allowbreak{}IsSecBasisM}\par}
+
+%=====================================================================
+\begin{theorem}[Bergman densities of semipositive metrics: uniform bound and $L^1$ convergence]\label{res:P9.S2.R02}\Origin{R}
+Let $D \in \N$, let $X$ be a compact Hausdorff complex manifold of dimension $D$ equipped with a finite holomorphic atlas $\mathcal A = \{(U_\alpha, \varphi_\alpha)\}_{\alpha=1}^{N_{\mathcal A}}$ ($\varphi_\alpha \colon U_\alpha \xrightarrow{\sim} V_\alpha \subseteq \C^D$ onto open subsets $V_\alpha$), let $L$ be a holomorphic line bundle on $X$ (specified by non-vanishing holomorphic transition functions $g_{\alpha\beta}$ on $U_\alpha \cap U_\beta$), and let $dV$ be a smooth probability volume on $(X, \mathcal A)$. For a smooth weight $W = (\phi_\alpha)_\alpha$ on $L$ ($\phi_\alpha \in C^\infty(U_\alpha, \R)$ with $\phi_\alpha = \phi_\beta + \log\abs{g_{\alpha\beta}}^2$ on $U_\alpha \cap U_\beta$), say that $W$ is \emph{semipositive} if $\phi_\alpha \circ \varphi_\alpha^{-1}$ is plurisubharmonic on $V_\alpha$ for every $\alpha$, and set
+\[
+\beta_W(x) := \frac{c_1(L,W)^D}{D!\, dV}(x) = \frac{\det\bigl(\frac{1}{\pi}\frac{\partial^2 (\phi_\alpha \circ \varphi_\alpha^{-1})}{\partial w_i \partial \bar w_j}(\varphi_\alpha(x))\bigr)}{\nu_\alpha(\varphi_\alpha(x))} \qquad (x \in U_\alpha)
+\]
+(noting that since $\phi_\alpha$ is real-valued, the complex Hessian is Hermitian and its determinant is real; when $D = 0$, the numerator is $1$ and $\beta_W(x) = 1/\nu_\alpha(\varphi_\alpha(x))$). For $n \in \N$ and any finite-dimensional subspace $V \subseteq H^0(X, L^{\otimes n})$, define the \emph{Bergman density}
+\[
+B_n(V, W, dV)(x) := \sup_{s \in V \setminus \{0\}} \frac{\norm{s(x)}_{W^{\otimes n}}^2}{\int_X \norm{s(y)}_{W^{\otimes n}}^2\, dV(y)} \qquad (x \in X),
+\]
+with the convention $B_n(\{0\}, W, dV)(x) := 0$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{Uniform bound.} If $W_0, W_1$ are smooth semipositive weights on $L$ and $W_t := (1-t)W_0 + t W_1$ for $t \in [0,1]$, then there exists $C > 0$ (depending on $X, \mathcal A, L, W_0, W_1, dV$) such that
+\[
+B_n(V, W_t, dV)(x) \le C\, n^D
+\]
+for all $n \ge 1$, all $t \in [0,1]$, all subspaces $V \subseteq H^0(X, L^{\otimes n})$, and all $x \in X$.
+\item \emph{$L^1$ convergence.} Let $W$ be a smooth semipositive weight on $L$, and let $V_n \subseteq H^0(X, L^{\otimes n})$ ($n \ge 1$) be subspaces such that for every $\varepsilon > 0$,
+\[
+\dim_\C V_n \ge \left(\int_X \beta_W \, dV - \varepsilon\right) n^D \qquad \text{for all sufficiently large } n.
+\]
+Then $n^{-D} B_n(V_n, W, dV) \to \beta_W$ in $L^1(X, dV)$ as $n \to \infty$.
+\end{enumerate}
+\end{theorem}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}UniformBergmanBound.\allowbreak{}full, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BergmanL1Convergence.\allowbreak{}full, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BergmanDensIntegrable.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BergmanIntegrable.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BergmanDensChartSum.\allowbreak{}proof}\par}
+
+\begin{proof}
+First note that for any finite-dimensional $V \subseteq H^0(X, L^{\otimes n})$ and any $L^2(W^{\otimes n}, dV)$-orthonormal basis $(e_a)_{a=1}^{\dim V}$ of $V$ (which exists because $dV$ has strictly positive smooth density in every chart, so $\int_X \norm{s}_{W^{\otimes n}}^2\,dV = 0$ implies $s = 0$), writing $s = \sum_a c_a e_a$ and applying Cauchy--Schwarz to the evaluation functional $s \mapsto s_\alpha(x) e^{-n\phi_\alpha(x)/2}$ gives
+\[
+B_n(V, W, dV)(x) = \sum_{a=1}^{\dim V} \norm{e_a(x)}_{W^{\otimes n}}^2,
+\]
+identifying $B_n$ with the standard Bergman kernel density (formalized in \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}IntegralOfBergman.\allowbreak{}iSup\_\allowbreak{}ratio\_\allowbreak{}eq}). In particular, $\int_X B_n(V, W, dV)\, dV = \dim_\C V$ (\LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}IntegralOfBergman.\allowbreak{}proof}).
+
+When $D \ge 1$, our curvature normalisation $c_1(L,W) = \frac{\mathrm i}{2\pi}\partial\bar\partial W$ matches $\beta_W = c_1(L,W)^D / (D!\, dV)$ directly in local coordinates (verified in \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BergmanDensChartSum.\allowbreak{}proof}), so both \textup{(a)} and \textup{(b)} follow immediately from \cref{res:A.9.4}~\textup{(c)}.
+
+When $D = 0$, since $\C^0 = \{0\}$ has counting measure $1$, each chart maps $U_\alpha$ injectively into $\{0\}$, so $X$ is a finite discrete set (non-empty because $dV(X)=1$) with $dV(\{x\}) = \nu_{\alpha(x)}(0) > 0$ and $\beta_W(x) = 1/\nu_{\alpha(x)}(0) = 1/dV(\{x\})$. For any $s \in V \setminus \{0\}$ and $x \in X$, if $s(x) = 0$ the ratio in $B_n$ vanishes and is at most $\beta_W(x)$, while if $s(x) \neq 0$ then $\int_X \norm{s}_{W^{\otimes n}}^2\,dV \ge \norm{s(x)}_{W^{\otimes n}}^2 dV(\{x\})$ gives
+\[
+\frac{\norm{s(x)}_{W^{\otimes n}}^2}{\int_X \norm{s}_{W^{\otimes n}}^2\, dV} \le \frac{1}{dV(\{x\})} = \beta_W(x),
+\]
+which proves~\textup{(a)} with $C = \max_{x \in X} \beta_W(x) > 0$ (as $n^0 = 1$). Moreover, choosing one chart index $\alpha(x)$ per $x \in X$ makes $s \mapsto (s_{\alpha(x)}(x))_{x \in X}$ injective from $H^0(X, L^{\otimes n})$ into $\C^X$, so $\dim_\C V_n \le \abs{X} = \int_X \beta_W\, dV$. Since $0 \le B_n(V_n, W, dV) \le \beta_W$ on $X$ and $\int_X B_n(V_n, W, dV)\, dV = \dim_\C V_n$, the hypothesis $\dim_\C V_n \ge \abs{X} - \varepsilon$ eventually forces $\int_X \abs{B_n(V_n, W, dV) - \beta_W}\, dV = \int_X (\beta_W - B_n(V_n, W, dV))\, dV = \abs{X} - \dim_\C V_n \to 0$, proving~\textup{(b)}.
+\end{proof}
+
+%=====================================================================
+We now split the proof of the metric-change asymptotic (\cref{res:P9.S2.R03}) into three helper lemmas: differentiation of the complex Gram determinant (\cref{res:P9.S2.R03.L1}), the analytic metric-change formula (\cref{res:P9.S2.R03.L2}), and the comparison between conjugation-symmetrised real and complex Gram determinants via pullback to the analytic resolution (\cref{res:P9.S2.R03.L3}).
+
+\begin{lemma}[Derivative of $\hat\chi$ along linear interpolation of weights]\label{res:P9.S2.R03.L1}\Origin{F}
+In the setting of \cref{res:P9.S2.R02}, let $W_0 = (\phi_{0,\alpha})_\alpha$ and $W_1 = (\phi_{1,\alpha})_\alpha$ be smooth weights on $L$, put $W_s := (1-s)W_0 + s W_1 = (\phi_{s,\alpha})_\alpha$ for $s \in \R$, and set $u(x) := W_1(x) - W_0(x) := \phi_{1,\alpha}(x) - \phi_{0,\alpha}(x)$ on $U_\alpha$ (which is independent of $\alpha$ by the cocycle compatibility condition and defines a continuous function on $X$). Let $n \in \N$, let $V \subseteq H^0(X, L^{\otimes n})$ be a finite-dimensional subspace with $\C$-basis $(e_a)_{a=1}^{\mathsf r}$, and let
+\[
+G(s) := \Bigl(\int_X \langle e_a(x), e_b(x)\rangle_{W_s^{\otimes n}}\, dV(x)\Bigr)_{1 \le a,b \le \mathsf r} \in M_{\mathsf r}(\C)
+\]
+be the corresponding Hermitian Gram matrix (where $\langle s_1(x), s_2(x)\rangle_{W_s^{\otimes n}} := s_{1,\alpha}(x)\overline{s_{2,\alpha}(x)}\, e^{-n\phi_{s,\alpha}(x)}$ on $U_\alpha$). Then for every $t \in \R$, $G(t)$ is positive definite (so $\det G(t) \in \R_{>0}$), and the function $\hat\chi^{\C}_{W_s}(n) := -\frac{1}{2}\log\re\det G(s)$ is differentiable at $t$ with
+\[
+\frac{d}{ds}\Big|_{s=t} \hat\chi^{\C}_{W_s}(n) = \frac{n}{2} \int_X u(x)\, B_n(V, W_t, dV)(x)\, dV(x).
+\]
+\end{lemma}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}GramChiDerivative.\allowbreak{}full, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}GramChiDerivative.\allowbreak{}proof}\par}
+
+\begin{proof}
+Since $dV$ has strictly positive smooth density in every chart and $e_1,\dots,e_{\mathsf r}$ are $\C$-linearly independent, for any $0 \neq c \in \C^{\mathsf r}$ the section $v = \sum_a \bar c_a e_a \in V$ is non-zero, so $c^* G(s) c = \int_X \norm{v}_{W_s^{\otimes n}}^2\, dV > 0$; thus $G(s)$ is Hermitian positive definite for all $s \in \R$, and $\det G(s) \in \R_{>0}$.
+
+In each chart, $\phi_{s,\alpha} = \phi_{0,\alpha} + s u$, so $\langle e_a, e_b\rangle_{W_s^{\otimes n}} = \langle e_a, e_b\rangle_{W_0^{\otimes n}} e^{-n s u}$. Since $X$ is compact, $\langle e_a, e_b\rangle_{W_0^{\otimes n}}$ and $u$ are bounded and continuous on $X$, and $dV$ is a probability measure; differentiating under the integral sign by dominated convergence shows that each entry $G_{ab}(s)$ is differentiable at $t$ with derivative
+\[
+G'_{ab}(t) = -n \int_X u(x)\, \langle e_a(x), e_b(x)\rangle_{W_t^{\otimes n}}\, dV(x).
+\]
+By Jacobi's formula for the derivative of the determinant of an invertible matrix-valued function (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}LogDetDerivative.\allowbreak{}intersectionNumber\_\allowbreak{}baseChange}),
+\begin{align*}
+\frac{d}{ds}\Big|_{s=t}\left(-\frac{1}{2}\log\re\det G(s)\right)
+&= -\frac{1}{2}\re \operatorname{tr}\bigl(G(t)^{-1} G'(t)\bigr) \\
+&= \frac{n}{2}\re \operatorname{tr}\bigl(G(t)^{-1} M(t)\bigr),
+\end{align*}
+where $M_{ab}(t) := \int_X u(x)\,\langle e_a(x), e_b(x)\rangle_{W_t^{\otimes n}}\, dV(x)$.
+
+Choose an $L^2(W_t^{\otimes n}, dV)$-orthonormal basis $(b_c)_{c=1}^{\mathsf r}$ of $V$, and write $e_a = \sum_c P_{ac} b_c$ with $P \in \GL_{\mathsf r}(\C)$. By sesquilinearity, $G(t) = P P^*$ and $M(t) = P \widetilde M(t) P^*$, where $\widetilde M_{cd}(t) = \int_X u(x)\,\langle b_c(x), b_d(x)\rangle_{W_t^{\otimes n}}\, dV(x)$. Using cyclicity of the trace,
+\begin{align*}
+\operatorname{tr}\bigl(G(t)^{-1} M(t)\bigr)
+&= \operatorname{tr}\bigl((P^*)^{-1} P^{-1} P \widetilde M(t) P^*\bigr) = \operatorname{tr}\widetilde M(t) \\
+&= \sum_{c=1}^{\mathsf r} \int_X u(x)\,\norm{b_c(x)}_{W_t^{\otimes n}}^2\, dV(x).
+\end{align*}
+\begin{sloppypar}\noindent
+By the Bergman kernel identity $B_n(V, W_t, dV)(x) = \sum_{c=1}^{\mathsf r} \norm{b_c(x)}_{W_t^{\otimes n}}^2$ from the proof of \cref{res:P9.S2.R02} (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}GramChiDerivative.\allowbreak{}trace\_\allowbreak{}eq}), this sum equals $\int_X u(x)\, B_n(V, W_t, dV)(x)\, dV(x)$, which is real.
+\end{sloppypar}
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Analytic metric-change formula for $\hat\chi$]\label{res:P9.S2.R03.L2}\Origin{F}
+In the setting of \cref{res:P9.S2.R02}, let $W_0, W_1$ be smooth semipositive weights on $L$, put $W_t := (1-t)W_0 + t W_1$ for $t \in [0,1]$, and set $u := W_1 - W_0$. Let $V_n \subseteq H^0(X, L^{\otimes n})$ ($n \ge 1$) be subspaces with $\C$-bases $e_n = (e_{n,1},\dots,e_{n,\mathsf r_n})$ ($\mathsf r_n = \dim_\C V_n$), and assume that for every $t \in [0,1]$ and every $\varepsilon > 0$,
+\[
+\dim_\C V_n \ge \left(\int_X \beta_{W_t}\, dV - \varepsilon\right) n^D \qquad \text{for all sufficiently large } n.
+\]
+Then, with $\hat\chi^{\C}_{W}(n) := -\frac{1}{2}\log\re\det G_{W,n}(e_n)$ as in \cref{res:P9.S2.R03.L1}, as $n \to \infty$,
+\[
+\hat\chi^{\C}_{W_1}(n) - \hat\chi^{\C}_{W_0}(n) = \frac{n^{D+1}}{2} \int_0^1 \int_X (W_1 - W_0)(x)\, \beta_{W_t}(x)\, dV(x)\, dt + o(n^{D+1}).
+\]
+\end{lemma}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}MetricChange.\allowbreak{}full, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}MetricChange.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}MetricChange.\allowbreak{}proof}\par}
+
+\begin{proof}
+Since $u$ is continuous on the compact space $X$, $\norm{u}_\infty := \sup_{x \in X}\abs{u(x)} < \infty$. For each $t \in [0,1]$, the complex Hessian of $W_t$ is $(1-t)\operatorname{Hess}_{\C} W_0 + t\operatorname{Hess}_{\C} W_1$, so $W_t$ is semipositive (\LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}MetricChange.\allowbreak{}lerp\_\allowbreak{}isSemipositive}). For $n \ge 1$ and $t \in [0,1]$, set
+\begin{gather*}
+F_n(t) := \int_X u(x)\, n^{-D} B_n(V_n, W_t, dV)(x)\, dV(x), \\
+f(t) := \int_X u(x)\, \beta_{W_t}(x)\, dV(x).
+\end{gather*}
+By \cref{res:P9.S2.R03.L1} and the Fundamental Theorem of Calculus (noting $F_n(t) = \bigl(\tfrac{n^{D+1}}{2}\bigr)^{-1} \tfrac{d}{dt}\hat\chi^{\C}_{W_t}(n)$ is measurable on $[0,1]$ and uniformly bounded as below),
+\[
+\hat\chi^{\C}_{W_1}(n) - \hat\chi^{\C}_{W_0}(n) = \frac{n^{D+1}}{2} \int_0^1 F_n(t)\, dt.
+\]
+By \cref{res:P9.S2.R02}~\textup{(a)}, there is $C > 0$ independent of $n, t, x$ such that $0 \le n^{-D} B_n(V_n, W_t, dV)(x) \le C$, and hence $\abs{F_n(t)} \le \norm{u}_\infty C$ for all $n \ge 1$ and $t \in [0,1]$. On the other hand, for each fixed $t \in [0,1]$, \cref{res:P9.S2.R02}~\textup{(b)} gives $n^{-D} B_n(V_n, W_t, dV) \to \beta_{W_t}$ in $L^1(X, dV)$, whence as $n \to \infty$,
+\[
+\abs{F_n(t) - f(t)} \le \norm{u}_\infty \int_X \abs{n^{-D} B_n(V_n, W_t, dV)(x) - \beta_{W_t}(x)}\, dV(x) \longrightarrow 0.
+\]
+Applying the dominated convergence theorem on $[0,1]$ gives $\int_0^1 F_n(t)\, dt \to \int_0^1 f(t)\, dt$, so $\hat\chi^{\C}_{W_1}(n) - \hat\chi^{\C}_{W_0}(n) - \frac{n^{D+1}}{2}\int_0^1 f(t)\, dt = o(n^{D+1})$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Resolution pullback and complex-to-real Gram comparison]\label{res:P9.S2.R03.L3}\Origin{F}
+Let $(D, K, (\iota_k)_{k\in K}, k_0, \Omega, y, \bar A, \fp_0, J, R, dV)$ be a block Hilbert--Samuel datum (or a one-block datum $(D, \Omega, \kappa, x, m, \fp_0, J, R, dV)$, viewed as a single-block datum with $K = \{0\}$, $k_0 = 0$, $\iota_0 = \kappa$, $y = x$, and $\bar A = (1, m)$, for which block-birationality holds automatically since every multidegree is a multiple of $e_0$).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{Pullback to $R$.} Let $\bar A' = (e_{k_0}, h')$ be a second smooth conjugation-invariant Hermitian line bundle on $X$ of the same multidegree, semipositive relative to an ideal $\fp'_0 \subseteq \fp_y$. Then there exist a finite holomorphic atlas $\mathcal A'$ on $R$ compatible with $\mathcal A$, a holomorphic line bundle $L$ on $(R, \mathcal A')$, smooth semipositive weights $W_0, W_1$ on $L$, the same smooth probability volume $dV$ on $(R, \mathcal A')$, and maps $\sigma_n$ sending polynomials $b$ of multidegree $n e_{k_0}$ to holomorphic sections $\sigma_n(b) \in H^0(R, L^{\otimes n})$ such that:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item at every $w \in R$, there exists $c = (c_k)_{k\in K} \in (\C^\times)^K$ such that $\sigma_n(b)_\alpha(w) = b(c \cdot \gamma(w))$ (where $\alpha$ is the chosen chart at $w$), $W_{0,\alpha}(w) = 2\log h(c \cdot \gamma(w))$, and $W_{1,\alpha}(w) = 2\log h'(c \cdot \gamma(w))$; consequently, for any $\Z$-basis $(b_1,\dots,b_{\mathsf r})$ of $M_n$, $\sigma_n(b_1),\dots,\sigma_n(b_{\mathsf r})$ are $\C$-linearly independent in $H^0(R, L^{\otimes n})$ and the complex Gram invariants satisfy $\hat\chi^{\C}_{W_0}(n) = \hat\chi^{\C}_{\bar A}(n)$ and $\hat\chi^{\C}_{W_1}(n) = \hat\chi^{\C}_{\bar A'}(n)$, where
+\[
+\hat\chi^{\C}_{\bar A}(n) := -\frac{1}{2}\log\re\det\Bigl(\int_R \frac{b_p(\gamma(w))\overline{b_q(\gamma(w))}}{h(\gamma(w))^{2n}}\, dV(w)\Bigr)_{1\le p,q\le \mathsf r};
+\]
+\item for every $t \in [0,1]$ and every $g \in C(R, \R)$, putting $\bar A_t := (e_{k_0}, h^{1-t}(h')^t)$ and $W_t := (1-t)W_0 + tW_1$, we have $\int_R g\,\beta_{W_t}\, dV = \frac{1}{D!}\int_R g\, c_1(\gamma^*\bar A_t)^D$ (where $\int_R g\, c_1(\gamma^*\bar A_t)^D$ is the intrinsic resolution integral defined in charts of $\mathcal A$ via the local lifts $\tilde\ell_w$), and in particular $\int_R \beta_{W_t}\, dV = \frac{1}{D!}\deg_{\mathsf a(\bar A)}(X_\Q)$ (\cref{res:P9.S1.R12}) and
+\[
+\frac{D!}{2}\int_0^1\!\!\int_R (W_1 - W_0)\,\beta_{W_t}\, dV\, dt = \frac{(\hat A')^{D+1} - \hat A^{D+1}}{D+1}.
+\]
+\end{enumerate}
+
+\item \emph{Semipositive sup--$L^2$ bound and real-to-complex comparison.} There exists $C > 0$ such that for all $n \ge 1$, all multihomogeneous $f \in \Z[x_{k,i}]$ of multidegree $n e_{k_0}$, and all $z \in X(\C)^{\mathrm{cone}}$,
+\[
+\frac{\abs{f(z)}}{h(z)^n} \le C\, n^{D/2}\, \left(\int_R \frac{\abs{f(\gamma(w))}^2}{h(\gamma(w))^{2n}}\, dV(w)\right)^{1/2} \le \sqrt{2}\, C\, n^{D/2}\, \norm{f}_{L^2, n}.
+\]
+Moreover, $\rk_\Z M_n \le C^2 n^D$ for all $n \ge 1$ (so $\rk_\Z M_n = O(n^D)$), and $\abs{\hat\chi(n) - \hat\chi^{\C}_{\bar A}(n)} = O(n^D \log n) = o(n^{D+1})$ as $n \to \infty$ (with the real Gram matrices $G_n$ positive definite).
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}ResolutionMetricPair.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockResolutionMetricPair.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}ResolutionFormsIndependent.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}ResolutionDegree.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}ResolutionMixedBridge.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}ResolutionMixedIntegral.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}RealGramComparison.\allowbreak{}full, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockRealGramComparison.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockRealGramComparison.\allowbreak{}abs\_\allowbreak{}sub\_\allowbreak{}le}\par}
+
+\begin{proof}
+\textup{(a)} Cover the compact manifold $R$ by finitely many open sets $U_{w_\alpha} \cap U'_\alpha$ ($\alpha = 1,\dots,r_0$), where $U'_\alpha$ is a chart domain of $\mathcal A$, and restrict the charts of $\mathcal A$ to these intersections to obtain a compatible finite holomorphic atlas $\mathcal A'$. On overlaps $(U_{w_\alpha} \cap U'_\alpha) \cap (U_{w_\beta} \cap U'_\beta)$, $\tilde\ell_{w_\alpha}(w)$ and $\tilde\ell_{w_\beta}(w)$ lie in the same $(\C^\times)^K$-orbit; near any point $w_0$ of the overlap, choosing $i \in \iota_{k_0}$ with $\tilde\ell_{w_\beta}(w_0)_{k_0, i} \neq 0$, the ratio $g_{\alpha\beta}(w) := \tilde\ell_{w_\alpha}(w)_{k_0, i} / \tilde\ell_{w_\beta}(w)_{k_0, i}$ is independent of $i$ by $(\C^\times)^K$-orbit compatibility and defines a non-vanishing holomorphic cocycle on $(U_{w_\alpha} \cap U'_\alpha) \cap (U_{w_\beta} \cap U'_\beta)$ giving a holomorphic line bundle $L$ on $(R, \mathcal A')$. Since $h$ and $h'$ are smooth and homogeneous of degree $1$ in the $k_0$-block, setting $W_{0,\alpha}(w) := 2\log h(\tilde\ell_{w_\alpha}(w))$ and $W_{1,\alpha}(w) := 2\log h'(\tilde\ell_{w_\alpha}(w))$ defines smooth weights on $L$; because $d\tilde\ell_{w_\alpha}(T_w R)$ consists of tangent vectors to $X(\C)^{\mathrm{cone}} \subseteq V(\fp_0)^{\mathrm{cone}}, V(\fp'_0)^{\mathrm{cone}}$ and $\bar A, \bar A'$ are semipositive relative to $\fp_0, \fp'_0$, both $W_0$ and $W_1$ are semipositive. Setting $\sigma_n(b)_\alpha(w) := b(\tilde\ell_{w_\alpha}(w))$ on $U_{w_\alpha} \cap U'_\alpha$ gives holomorphic sections in $H^0(R, L^{\otimes n})$, and at each $w \in R$ the compatibility $\tilde\ell_{w_\alpha}(w) = c \cdot \gamma(w)$ gives the three identities in~\textup{(i)}.
+
+To see that $\sigma_n(b_1),\dots,\sigma_n(b_{\mathsf r})$ are $\C$-linearly independent, suppose $\sum_{j=1}^{\mathsf r} a_j \sigma_n(b_j) = 0$ on $R$ ($a_j \in \C$). Then $F(z) := \sum_j a_j b_j(z)$ vanishes on $\gamma(R)$, hence by homogeneity on $X(\C)^{\mathrm{cone}} \setminus V(J)^{\mathrm{cone}}$. Choosing $g \in J \setminus \fp_y$, the non-vanishing locus $\{z \in X(\C)^{\mathrm{cone}} : g(z) \neq 0\}$ is dense in $X(\C)^{\mathrm{cone}}$ because $\fp_y \cap \Z = (0)$ implies $\fp_y \cdot \Q[x_{k,i}]$ is prime and $g \notin \fp_y \cdot \Q[x_{k,i}]$ (\LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}NonvanishingDense.\allowbreak{}proof}). By continuity, $F \equiv 0$ on $X(\C)^{\mathrm{cone}}$. Since $y$ satisfies $\fp_y = \ker(f \mapsto f(y\,T))$, $\Q$-linear independence of $b_1(y),\dots,b_{\mathsf r}(y)$ forces $a_j = 0$ for all $j$ (\LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}ResolutionFormsIndependent.\allowbreak{}proof}; the block case is \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockResolutionFormsIndependent.\allowbreak{}proof}). The Gram identities in~\textup{(i)} then follow directly from $b_p(c\cdot\gamma(w)) = c_{k_0}^n b_p(\gamma(w))$ and $h(c\cdot\gamma(w)) = \abs{c_{k_0}} h(\gamma(w))$ (\LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}ResolutionMetricPair.\allowbreak{}proof} and \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockResolutionMetricPair.\allowbreak{}proof}).
+
+For~\textup{(ii)}, on each refined chart of $\mathcal A'$ we have $W_{t,\alpha} = 2\log h_{\bar A_t}(\tilde\ell_{w_\alpha})$, so the Chern density $\beta_{W_t} dV$ agrees locally with $\frac{1}{D!} c_1(\gamma^*\bar A_t)^D$; by atlas compatibility, integrating against any $g \in C(R, \R)$ gives $\int_R g\,\beta_{W_t}\,dV = \frac{1}{D!}\int_R g\, c_1(\gamma^*\bar A_t)^D$. For the $(\C^\times)^K$-invariant cone functions $g = 1$ and $g = \frac{1}{2}(W_1 - W_0) = \log(h'/h)$, pushing forward along $\gamma$ via \cref{res:P9.S1.R08} (formalized for general analytic resolutions as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}AnResBridge.\allowbreak{}bridge}) identifies $\int_R g\, c_1(\gamma^*\bar A_t)^D$ with $\int_{X(\C)} g\, c_1(\bar A_t)^D$. Setting $g = 1$, \cref{res:P9.S1.R12} gives $\int_{X(\C)} c_1(\bar A_t)^D = \deg_{\mathsf a(\bar A)}(X_\Q)$. For $g = \log(h'/h)$, \cref{res:P9.S1.R22}~(b) (change of metric and telescoping, \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}top\_\allowbreak{}sub\_\allowbreak{}top\_\allowbreak{}mixPot} and \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}top\_\allowbreak{}sub\_\allowbreak{}top\_\allowbreak{}blockMixPot}) shows that
+\begin{align*}
+(\hat A')^{D+1} - \hat A^{D+1}
+&= \sum_{i=0}^D \int_{X(\C)} \log\frac{h'}{h}\, c_1(\bar A')^{\wedge i} \wedge c_1(\bar A)^{\wedge (D-i)} \\
+&= (D+1) \int_0^1 \int_{X(\C)} \log\frac{h'}{h}\, c_1(\bar A_t)^D\, dt,
+\end{align*}
+since $\int_0^1 t^i (1-t)^{D-i}\, dt = \frac{i!(D-i)!}{(D+1)!} = \frac{1}{(D+1)\binom{D}{i}}$ and $c_1(\bar A_t) = (1-t)c_1(\bar A) + t c_1(\bar A')$ expands by multilinearity (\LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}ResolutionMixedIntegral.\allowbreak{}proof}). Multiplying by $\frac{1}{(D+1)D!}$ yields the formula in~\textup{(ii)}.
+
+\textup{(b)} Applying \cref{res:P9.S2.R02}~\textup{(a)} (with $W_0 = W_1$ from part~\textup{(a)}) to the $1$-dimensional subspace $V = \C \cdot \sigma_n(f) \subseteq H^0(R, L^{\otimes n})$ gives $C_0 > 0$ such that
+\[
+\frac{\abs{f(\gamma(w))}^2}{h(\gamma(w))^{2n}} = \norm{\sigma_n(f)(w)}_{W_0^{\otimes n}}^2 \le C_0\, n^D \int_R \frac{\abs{f(\gamma(w'))}^2}{h(\gamma(w'))^{2n}}\, dV(w')
+\]
+\begin{sloppypar}\noindent
+for all $w \in R$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SupNormAgainstL2.\allowbreak{}proof}). Setting $C := \sqrt{C_0} > 0$, $(\C^\times)^K$-invariance of $\abs{f(z)}/h(z)^n$ and density of $X(\C)^{\mathrm{cone}} \setminus V(J)^{\mathrm{cone}}$ in $X(\C)^{\mathrm{cone}}$ extend the bound to all $z \in X(\C)^{\mathrm{cone}}$; the second inequality follows because the conjugation term in $\norm{f}_{L^2,n}^2$ is non-negative. Moreover, applying \cref{res:P9.S2.R02}~\textup{(a)} to $V_n = \sigma_n(M_n \otimes_\Z \C)$ and integrating over $(R, dV)$ gives
+\end{sloppypar}
+\[
+\rk_\Z M_n = \dim_\C V_n = \int_R B_n(V_n, W_0, dV)\, dV \le C_0\, n^D = C^2 n^D,
+\]
+so $\rk_\Z M_n = O(n^D)$.
+
+Finally, let $G^{\C}_n$ be the complex Gram matrix of $(b_1,\dots,b_{\mathsf r})$ as in~\textup{(i)}, and $G_n = \frac{1}{2}\bigl(G^{\C}_n + \overline{G^{\C}_n}\bigr)$ the conjugation-symmetrised real Gram matrix of \cref{res:P9.S2.R01}~\textup{(d)} (using conjugation-invariance $h(\bar z) = h(z)$). Both $G^{\C}_n$ and $G_n$ are Hermitian positive definite (indeed for $0 \neq c \in \C^{\mathsf r}$, $c^* G^\C_n c = \int_R \norm{\sigma_n(\sum_p \bar c_p b_p)}_{W_0^{\otimes n}}^2 dV > 0$ since $\sigma_n(b_1),\dots,\sigma_n(b_{\mathsf r})$ are linearly independent, and similarly $G_n > 0$). For every $c \in \C^{\mathsf r}$, writing $f_c = \sum_{p=1}^{\mathsf r} \bar c_p b_p$,
+\[
+c^* G^{\C}_n c = \int_R \frac{\abs{f_c(\gamma(w))}^2}{h(\gamma(w))^{2n}}\, dV(w) \le 2\, c^* G_n c,
+\]
+while applying \cref{res:P9.S2.R02}~\textup{(a)} to the $1$-dimensional subspace $\C \cdot \sigma_n(f_c) \subseteq H^0(R, L^{\otimes n})$ (together with density of $X(\C)^{\mathrm{cone}} \setminus V(J)^{\mathrm{cone}}$ in $X(\C)^{\mathrm{cone}}$) and integrating at both $\gamma(w)$ and $\overline{\gamma(w)}$ against the probability measure $dV$ gives
+\[
+c^* G_n c \le \sup_{z \in X(\C)^{\mathrm{cone}}} \frac{\abs{f_c(z)}^2}{h(z)^{2n}} \le C_0\, n^D\, c^* G^{\C}_n c.
+\]
+Comparing determinants of positive-definite Hermitian matrices satisfying $G^{\C}_n \le 2 G_n$ and $G_n \le \max(C_0,1) n^D G^{\C}_n$ gives
+\[
+\re\det G^{\C}_n \le 2^{\mathsf r} \det G_n \qquad \text{and} \qquad \det G_n \le \bigl(\max(C_0,1) n^D\bigr)^{\mathsf r} \re\det G^{\C}_n.
+\]
+Taking $-\frac{1}{2}\log$ yields $\abs{\hat\chi(n) - \hat\chi^{\C}_{\bar A}(n)} \le \frac{\mathsf r}{2}\bigl(\log 2 + \log\max(C_0,1) + D\log n\bigr) = O(n^D \log n) = o(n^{D+1})$.
+\end{proof}
+
+%=====================================================================
+\begin{proposition}[Change of metric, volume, and resolution for $\hat\chi$ and the defect]\label{res:P9.S2.R03}\Origin{F}
+Let $I$ be an arithmetic intersection system (\cref{res:P9.S1.R21}).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{Analytic form.} Under the hypotheses of \cref{res:P9.S2.R03.L2},
+\[
+\hat\chi^{\C}_{W_1}(n) - \hat\chi^{\C}_{W_0}(n) = \frac{n^{D+1}}{2}\int_0^1\!\!\int_X (W_1 - W_0)\,\beta_{W_t}\, dV\, dt + o(n^{D+1}) \qquad (n \to \infty).
+\]
+\item \emph{Change of metric.} Let $d$ and $d'$ be two one-block (resp.\ two block) Hilbert--Samuel data (\cref{res:P9.S2.R01}) sharing the same generic point $x$ (resp.\ generic point $y$ and distinguished block $k_0$), resolution $R$, and smooth probability volume $dV$, with smooth conjugation-invariant relatively semipositive Hermitian line bundles $\bar A$ and $\bar A'$ of degree $1$ (resp.\ multidegree $e_{k_0}$). Then
+\[
+\delta_{d'}(n) - \delta_{d}(n) = o(n^{D+1}) \qquad (n \to \infty).
+\]
+\item \emph{Change of resolution and volume.} Let $d$ and $d'$ be two block (or one-block) Hilbert--Samuel data sharing the same generic point $x$ and metric $m$ (resp.\ generic point $y$, distinguished block $k_0$, and bundle $\bar A$), possibly with different boundary ideals, analytic resolutions, and smooth probability volumes $(J, R, dV)$ and $(J', R', dV')$. Then $\abs{\hat\chi_d(n) - \hat\chi_{d'}(n)} = O(n^D \log n) = o(n^{D+1})$, and hence $\delta_d(n) - \delta_{d'}(n) = o(n^{D+1})$.
+\end{enumerate}
+\end{proposition}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}MetricChange.\allowbreak{}full, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}DefectMetricChange.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}ComplexGramMetricChange.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockMetricChange.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockDefectMetricChange.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockMeasureChange.\allowbreak{}proof}\par}
+
+\begin{proof}
+Part~\textup{(a)} is \cref{res:P9.S2.R03.L2}.
+
+For~\textup{(b)}, let $(\mathcal A', L, W_0, W_1, dV, \sigma_n)$ be the resolution pullback given by \cref{res:P9.S2.R03.L3}~\textup{(a)}, and let $V_n := \sigma_n(M_n \otimes_\Z \C) \subseteq H^0(R, L^{\otimes n})$. By the $\C$-linear independence of $\sigma_n(b_1),\dots,\sigma_n(b_{\mathsf r})$ in \cref{res:P9.S2.R03.L3}~\textup{(a)(i)}, $\dim_\C V_n = \rk_\Z M_n$. In the one-block case, $M_n \otimes_\Z \Q$ is the degree-$n$ graded piece of the homogeneous coordinate ring $\Q[x_i]/(\fp_x \cdot \Q[x_i])$ of the $D$-dimensional integral projective variety $X_\Q$, so by the Hilbert--Serre theorem (and \cref{res:P9.S1.R16} identifying the leading coefficient of the Hilbert polynomial with $\deg(X_\Q)/D!$),
+\[
+\dim_\C V_n = \rk_\Z M_n = \frac{\deg(X_\Q)}{D!}\, n^D + O(n^{D-1}).
+\]
+In the block case, block-birationality at $k_0$ implies that the projection to the $k_0$-block coordinates maps $X_\Q$ birationally onto a $D$-dimensional integral projective variety of degree $\deg_{e_{k_0}}(X_\Q) = \deg_{\mathsf a(\bar A)}(X_\Q)$ (\LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockSectionsRank.\allowbreak{}proof}), so $\dim_\C V_n = \rk_\Z M_n = \frac{\deg_{\mathsf a(\bar A)}(X_\Q)}{D!}\, n^D + O(n^{D-1})$ holds here as well. Since $\int_R \beta_{W_t}\, dV = \frac{1}{D!}\deg_{\mathsf a(\bar A)}(X_\Q)$ for all $t \in [0,1]$ by \cref{res:P9.S2.R03.L3}~\textup{(a)(ii)}, the dimension hypothesis of \cref{res:P9.S2.R03.L2} is satisfied. Applying \cref{res:P9.S2.R03.L2} and \cref{res:P9.S2.R03.L3}~\textup{(a)(i)--(ii)} yields
+\begin{align*}
+\hat\chi^{\C}_{\bar A'}(n) - \hat\chi^{\C}_{\bar A}(n)
+&= \frac{n^{D+1}}{2} \int_0^1\!\!\int_R (W_1 - W_0)\,\beta_{W_t}\, dV\, dt + o(n^{D+1}) \\
+&= \frac{(\hat A')^{D+1} - \hat A^{D+1}}{(D+1)!}\, n^{D+1} + o(n^{D+1}).
+\end{align*}
+By \cref{res:P9.S2.R03.L3}~\textup{(b)}, $\hat\chi_d(n) - \hat\chi^{\C}_{\bar A}(n) = o(n^{D+1})$ and $\hat\chi_{d'}(n) - \hat\chi^{\C}_{\bar A'}(n) = o(n^{D+1})$, so subtracting gives $\delta_{d'}(n) - \delta_d(n) = o(n^{D+1})$.
+
+For~\textup{(c)}, fix $n \ge 1$ and a section basis $(b_1,\dots,b_{\mathsf r})$ of $M_n$, with real Gram matrices $G_n$ (for $d$) and $G'_n$ (for $d'$). By \cref{res:P9.S2.R03.L3}~\textup{(b)} applied to both $d$ and $d'$, taking $L_0 := \max(\sqrt{2}\,C, \sqrt{2}\,C', 1) \ge 1$ (so $\mathsf r = \rk_\Z M_n \le C^2 n^D \le 2 L_0^2 n^D$) gives, for every multihomogeneous $f \in \Z[x_{k,i}]$ of multidegree $n e_{k_0}$ and $z \in X(\C)^{\mathrm{cone}}$,
+\[
+\frac{\abs{f(z)}}{h(z)^n} \le L_0 n^{D/2} \norm{f}_{L^2, d, n} \qquad \text{and} \qquad \frac{\abs{f(z)}}{h(z)^n} \le L_0 n^{D/2} \norm{f}_{L^2, d', n}.
+\]
+For $a \in \Q^{\mathsf r}$, clearing a positive integer denominator turns $\sum_p a_p b_p$ into an integral multihomogeneous form of multidegree $n e_{k_0}$, so dividing by that denominator and passing by continuity from $\Q^{\mathsf r}$ to $\R^{\mathsf r}$ gives $\abs{\sum_p a_p b_p(z)}/h(z)^n \le L_0 n^{D/2} (a^T G_n a)^{1/2}$ for all $a \in \R^{\mathsf r}$ and $z \in X(\C)^{\mathrm{cone}}$. Integrating the square at $\gamma'(w)$ and $\overline{\gamma'(w)}$ against the probability measure $dV'$ on $R'$ gives $a^T G'_n a \le L_0^2 n^D (a^T G_n a)$ for all $a \in \R^{\mathsf r}$, and symmetrically $a^T G_n a \le L_0^2 n^D (a^T G'_n a)$. Since $G_n, G'_n$ are real symmetric positive definite, comparing determinants gives
+\begin{align*}
+\abs{\hat\chi_d(n) - \hat\chi_{d'}(n)}
+&= \frac{1}{2}\abs{\log\det G_n - \log\det G'_n} \\
+&\le \frac{\mathsf r}{2}\bigl(2\log L_0 + D\log n\bigr) \le L_0^2 (2\log L_0 + D) n^D (1 + \log n),
+\end{align*}
+which is $O(n^D \log n) = o(n^{D+1})$. Since $\hat A^{D+1}$ depends only on $(X, \bar A)$ and not on $(J, R, dV)$, the defect difference is $o(n^{D+1})$. (Note that combining \textup{(b)} and \textup{(c)} gives $\delta_{d'}(n) - \delta_d(n) = o(n^{D+1})$ whenever $d, d'$ share $x$ (resp.\ $y$ and $k_0$) and differ in $\bar A, J, R, dV$, as in \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockMetricChange.\allowbreak{}proof}.)
+\end{proof}
+
+%=====================================================================
+\begin{proposition}[Sup--$L^2$ comparison]\label{res:P9.S2.R04}\Origin{F}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{Block form (semipositive).} For every block Hilbert--Samuel datum $(D, K, (\iota_k), k_0, \Omega, y, \bar A, \fp_0, J, R, dV)$ (\cref{res:P9.S2.R01}), there exists $C > 0$ such that for all $n \ge 1$, every multihomogeneous polynomial $f \in \Z[x_{k,i}]$ of multidegree $n e_{k_0}$, and every $z \in X(\C)^{\mathrm{cone}}$,
+\[
+\frac{\abs{f(z)}}{h(z)^n} \le C\, n^{D/2}\, \norm{f}_{L^2, n}.
+\]
+\item \emph{One-block form (without semipositivity).} Let $(D, \Omega, \kappa, x, m, \fp_0, J, R, dV)$ satisfy all axioms of a one-block Hilbert--Samuel datum except possibly semipositivity of $m$ (so $m$ need only be a smooth cone metric of degree $1$; indeed neither semipositivity, conjugation-invariance of $m$, nor $\Z$-linear independence of $x$ is used below). Then there exists $C > 0$ such that for all $n \ge 1$, every homogeneous $f \in \C[x_i]$ of degree $n$, and every $z \in X(\C)^{\mathrm{cone}}$,
+\[
+\frac{\abs{f(z)}}{m(z)^n} \le C\, n^{D/2}\, \left(\int_R \frac{\abs{f(\gamma(w))}^2}{m(\gamma(w))^{2n}}\, dV(w)\right)^{1/2} \le \sqrt{2}\, C\, n^{D/2}\, \norm{f}_{L^2, n}.
+\]
+\item \emph{Boundedness of chart-integral sections.} Let $y \colon \bigsqcup_{k\in K}\iota_k \to \Omega$ be a generic point of $X = V(\fp_y)$, let $\bar A = (\mathsf a(\bar A), h)$ be a Hermitian line bundle on $X$ with $h$ continuous on $U_{\mathrm{cone}} = \{z : \forall k,\, z_k \neq 0\}$, and let $\tau \in \N$. Then every section $s \in \Gamma_\tau(y, \mathsf a(\bar A))$ (\cref{res:P9.S1.R05}) is $e^C$-bounded of level $\tau$ (\cref{res:P9.S1.R05}~\textup{(b)}) for some $C \ge 0$.
+\end{enumerate}
+\end{proposition}
+{\raggedright\sloppy\Lean{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SupBoundBlock.\allowbreak{}full, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SupBoundBlock.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}ResolutionSupBound.\allowbreak{}full, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}ChartSupBound.\allowbreak{}full, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockResolutionImageSup.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SectionSupBound.\allowbreak{}proof}\par}
+
+\begin{proof}
+Part~\textup{(a)} is established in \cref{res:P9.S2.R03.L3}~\textup{(b)} via the resolution pullback and \cref{res:P9.S2.R02}~\textup{(a)} applied to $1$-dimensional subspaces (\LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}ResolutionPullback.\allowbreak{}proof}, \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SupNormAgainstL2.\allowbreak{}proof}, and \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SupBoundBlock.\allowbreak{}proof}).
+
+For~\textup{(b)}, endow $\C^D$ with the sup norm $\norm{z} := \norm{z}_\infty = \max_{1\le j\le D}\abs{z_j}$ so that closed balls $\overline{B}(0, \rho) \subseteq \C^D$ are polydiscs. We first prove the local chart bound (\LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}ChartSupBound.\allowbreak{}proof}): let $V \subseteq \C^D$ be open, $K \subseteq V$ compact non-empty, $\psi \in C^2(V, \R)$, and $\nu \in C^0(V, \R_{>0})$. Choose $r > 0$ such that the closed $r$-thickening $S := \{z \in \C^D : \operatorname{dist}(z, K) \le r\}$ is contained in $V$. By compactness of $S$, both $M := \sup_{z \in S} \norm{D^2\psi(z)}$ and $\nu_0 := \inf_{z \in S} \nu(z) > 0$ are finite. For any $w \in K$, $n \ge 1$, and holomorphic $F \colon V \to \C$, let $\Lambda \colon \C^D \to \C$ be the unique $\C$-linear functional with $\re \Lambda(z) = D\psi(w)(z)$ (given by $\Lambda(z) = D\psi(w)(z) - \mathrm i\, D\psi(w)(\mathrm i z)$), and define $G(z) := F(w+z) \exp(-\frac{n}{2}\Lambda(z))$ on the closed polydisc $\overline{B}(0, r/\sqrt{n}) \subseteq \C^D$ (which satisfies $w + \overline{B}(0, r/\sqrt{n}) \subseteq S \subseteq V$). By the polydisc mean-value inequality applied to $G$ on $\overline{B}(0, r/\sqrt{n})$ (iterating Cauchy's circle mean-value formula in each coordinate; \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}PolydiscSubmean.\allowbreak{}proof}),
+\[
+\abs{F(w)}^2 = \abs{G(0)}^2 \le \frac{n^D}{(\pi r^2)^D} \int_{\overline{B}(0, r/\sqrt{n})} \abs{G(z)}^2\, dz.
+\]
+By Taylor's theorem on $S$ (\LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}ChartTaylorCover.\allowbreak{}taylor\_\allowbreak{}le}), for all $z \in \overline{B}(0, r/\sqrt{n})$,
+\[
+\psi(w + z) \le \psi(w) + \re\Lambda(z) + M\norm{z}^2 \le \psi(w) + \re\Lambda(z) + \frac{M r^2}{n}.
+\]
+Hence $e^{-n\psi(w)} \abs{G(z)}^2 \le e^{M r^2} \abs{F(w+z)}^2 e^{-n\psi(w+z)}$, and multiplying by $\nu(w+z) \ge \nu_0$ yields
+\[
+\abs{F(w)}^2 e^{-n\psi(w)} \le \frac{e^{M r^2}}{\nu_0 (\pi r^2)^D}\, n^D \int_V \abs{F(y)}^2 e^{-n\psi(y)} \nu(y)\, dy.
+\]
+Now cover the compact manifold $R$ by finitely many open chart balls $N_i$ contained in $\varphi_{\alpha_i}^{-1}(V_{\alpha_i}) \cap U_{w_i}$ on which $\tilde\ell_{w_i}$ is holomorphic, and apply this chart bound to $\psi_i = 2\log(m \circ \tilde\ell_{w_i} \circ \varphi_{\alpha_i}^{-1})$ and $F_i = f \circ \tilde\ell_{w_i} \circ \varphi_{\alpha_i}^{-1}$ (\LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}ResolutionImageSup.\allowbreak{}proof}; the block analogue \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}BlockResolutionImageSup.\allowbreak{}proof} likewise yields~\textup{(a)} without semipositivity). By homogeneity $\abs{f(\gamma(w))}/m(\gamma(w))^n = \abs{f(\tilde\ell_{w_i}(w))}/m(\tilde\ell_{w_i}(w))^n$, this bounds $\abs{f(\gamma(w))}/m(\gamma(w))^n$ uniformly over $w \in R$; $\C^\times$-invariance extends the bound to $X(\C)^{\mathrm{cone}} \setminus V(J)^{\mathrm{cone}}$, and Zariski density of $\{z \in X(\C)^{\mathrm{cone}} : g(z) \neq 0\}$ ($g \in J \setminus \fp_x$) extends it by continuity to all of $X(\C)^{\mathrm{cone}}$ (\LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}ResolutionSupBound.\allowbreak{}proof}). Finally, non-negativity of the integral at $\overline{\gamma(w)}$ gives $\bigl(\int_R \abs{f(\gamma(w))}^2/m(\gamma(w))^{2n}\, dV(w)\bigr)^{1/2} \le \sqrt{2}\,\norm{f}_{L^2, n}$, proving the second inequality.
+
+For~\textup{(c)}, let $s \in \Gamma_\tau(y, \mathsf a(\bar A))$. For each chart tuple $c = (c_k)_{k\in K} \in \prod_k \iota_k$ with $y_{k,c_k} \neq 0$ for all $k$, $s \prod_k y_{k,c_k}^{-\tau \mathsf a(\bar A)_k}$ lies in $\Z[y_{k,i}/y_{k,c_k}]$. Clearing denominators represents it via a multihomogeneous integral form $G \in \Z[x_{k,i}]$ of multidegree $\delta = N + \tau\mathsf a(\bar A)$ ($N \in \N^K$) satisfying $G(y) = s \prod_k y_{k,c_k}^{N_k}$. For any $g, h_0 \in \Z[x_{k,i}]$ with $\deg g = \deg h_0 + \tau\mathsf a(\bar A)$ and $g(y) = s\, h_0(y)$, we have $G h_0 - g \prod_k x_{k,c_k}^{N_k} \in \fp_y$, so $G(z) h_0(z) = g(z) \prod_k z_{k,c_k}^{N_k}$ on $X(\C)^{\mathrm{cone}}$; setting $B_c := \sum_\mu \abs{\operatorname{coeff}_\mu(G)} \ge 0$ gives $\abs{G(z)} \le B_c \prod_k \abs{z_{k,c_k}}^{\delta_k}$ on $\{z \in X(\C)^{\mathrm{cone}} : \abs{z_{k,i}} \le \abs{z_{k,c_k}}\ \forall k,i\}$, and cancelling $\prod_k \abs{z_{k,c_k}}^{N_k} > 0$ yields $\abs{g(z)} \le B_c \abs{h_0(z)} \prod_k \abs{z_{k,c_k}}^{\tau \mathsf a(\bar A)_k}$ (\LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SectionBounded.\allowbreak{}exists\_\allowbreak{}upper}). Moreover, on the compact set $\{w \in \C^{\bigsqcup_k \iota_k} : \norm{w}_\infty \le 1,\ w_{k,c_k} = 1\ \forall k\}$, the continuous positive function $h^{-1}$ attains a finite maximum $M_c \ge 0$, so scaling by $(z_{k,c_k}^{-1})_k$ gives $\prod_k \abs{z_{k,c_k}}^{\mathsf a(\bar A)_k} \le M_c h(z)$ on that same chart locus. Covering $X(\C)^{\mathrm{cone}}$ by the finitely many chart loci (for each $z$ choose $c_k$ maximising $\abs{z_{k,i}}$; then $y_{k,c_k} \neq 0$ since $x_{k,c_k} \notin \fp_y$), we obtain $e^C$-boundedness of level $\tau$ with $C = \log\bigl(1 + \sum_{c:\, y_{k,c_k}\neq 0} B_c M_c^\tau\bigr) \ge 0$ (\LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}HilbertSamuel.\allowbreak{}SectionSupBound.\allowbreak{}proof}).
+\end{proof}
+\endgroup

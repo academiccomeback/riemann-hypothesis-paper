@@ -1,0 +1,35 @@
+[
+ {
+  "results_audited": 45,
+  "exact": 38,
+  "deviations": 7,
+  "wrong": 0,
+  "not_checked": 0,
+  "statements_corrected": 7,
+  "needs_proof_repair": [],
+  "summary": "I audited 45 results: 38 exact, 7 deviations, none wrong. Faults: (d) a letter reused in the doubling hypothesis (s_1 for both the section point and the regularity point; k, r already name ranks), affecting R04, R04.L5 and R04.L6. (b) In R03 and R03.L3 the family law left out the condition on the conjugate place (Lean SplitOff). R05.L9 added a rank hypothesis on eps that Lean does not have. rem:R09.standing described the guard condition (QHalf) wrongly. All 7 corrected; P6_S4_a, P6_S8_c and P6_S8_d recompile with 0 undefined control sequences. Not unfolded in full: R08(b) weight set; L18(b). Report: paper/tex/reviews/audit_CL6_a.md.",
+  "label": "audit:CL6_a"
+ },
+ {
+  "results_audited": 42,
+  "exact": 40,
+  "deviations": 2,
+  "wrong": 0,
+  "not_checked": 0,
+  "statements_corrected": 2,
+  "needs_proof_repair": [],
+  "summary": "No false statements. P6.S10.R16.L2 differs from its Lean root but is true and proved: Lean holds only for C_n at least max(3, C_T, C_YL+1), needs |ell_d| <= x^eps and has more clauses; the paper gives fewer clauses for all C_n >= 3. Statement kept, since R16 (d) uses C_n = 3; its remark wrongly called the Lean form stronger and was rewritten. D1.rem got a precise cross-reference. Many results are correctly proved stronger forms (dropped unused classical or TuSize/Large hypotheses, Delta' = Delta added). R14.L3 uses the transposed U, which is equivalent. R13.L7 cites A.5.1 rather than assuming it. Report: E:/Riemann Hypothesis/paper/tex/reviews/audit_CL6_4_14.md",
+  "label": "audit:CL6_4_14"
+ },
+ {
+  "results_audited": 48,
+  "exact": 41,
+  "deviations": 4,
+  "wrong": 3,
+  "needs_proof_repair": [],
+  "not_checked": 0,
+  "statements_corrected": 6,
+  "summary": "WRONG (R28.L1, R28.L2, R28): the real-side definition named only 5 of the 14 Char3 clauses, so it admitted a larger class than Lean; one edit fixes all three. DEVIATIONs fixed: R23.L1.conv named a Lean identifier (clsCrd) instead of defining Λ_c; R31n cited Weber to A.4.1 instead of A.4.5 (c); R07 (4) said \"field datum\" where Lean uses twist exponents. DEVIATION left unfixed: R31d.vocab uses undefined terms such as standard and row package. The 4 changed files compile with 0 undefined control sequences. Report: paper/tex/reviews/audit_CL14_a.md.",
+  "label": "audit:CL14_a"
+ }
+]

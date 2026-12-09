@@ -1,0 +1,585 @@
+% P0_S2_b.tex -- Part 0, Section 2 (Notation, conventions and the hierarchy of parameters), chunk 2 of 2.
+% Body only. Units P0.S2.R04d to P0.S2.R06 of blueprint/results_part0.jsonl, in file order.
+% Notation of Definitions P0.S2.R02 and P0.S2.R04a to P0.S2.R04c (chunk 1). The Harish-Chandra parameters are
+% written \mathsf u,\mathsf v,\mathsf b,\mathsf e (the letters u, b have fixed meanings); w_\flat=w_\flat(n),
+% X_{\flat\flat}=X_{\flat\flat}(n); \eta_{\mathrm{sz}} is the spacing, S_{\mathrm c} the cloud width.
+
+%=====================================================================
+\begin{definition}[The parameter choice of a point: $23$ constants and $65$ conditions (P)]\label{res:P0.S2.R04d}
+\Origin{F}
+Let $(\mathcal D,\mathcal L)$ be a point (\cref{res:P0.S2.R03}~(b)) whose size data have the scale $(x,\eps,J)$; we use the derived sizes of \cref{res:P0.S2.R02} and the notation of \cref{res:P0.S2.R04a,res:P0.S2.R04b}, in particular $N^{*}$, $R_0$, $\ell_A$, $\ell^{*}$, $h_0=\eta_{\mathrm{sz}}/m$, $\omega(C)$, $\rho_P(C)$, $\gap_S(C)$ of \cref{res:P0.S2.R04a}~(7), and $\varphi_\tau=\varphi_0\circ\mathrm{gal}^{-1}(\tau)$, the complex embedding of the host field $E$ attached to $\tau\in\Pl$ (\cref{res:P0.S2.R03}~(a3)). A \emph{parameter choice} for $(\mathcal D,\mathcal L)$ consists of $23$ real numbers, all $>0$,
+\begin{gather*}
+C_{k\mathrm{Low}},\ C_{k6},\ C_{fL},\ c_{LL},\ C_{nW},\ C_\rho,\ C_{\Delta G},\ C_{Lw},\ C_{j_0},\ C_w,\ c_w,\ C_\Delta,\\
+C_{\mathrm{Count}},\ C_{h_0r},\ C_{h_0k},\ C_{h_0N},\ C_{\mathrm{gap}},\ C_{\eta F},\ C_Y,\ C_{YL},\ C_{pde},\ C_{ccK},\ C_F,
+\end{gather*}
+such that the conditions (P1) to (P65) below hold. The conditions are grouped by subject; their numbers follow the order of the formalization. Here $C_t$ is the constant of the size data in (S13) of \cref{res:P0.S2.R04b}, $Q_Sqd$ is the conductor of the host, and $\tau$ runs over $\Pl$.
+
+\smallskip\noindent\emph{The primes $q$, $d$ and the conductor.}
+\begin{enumerate}[leftmargin=3.2em,itemsep=1pt]
+\item[(P1)] $x^{2C_t+5}<q$ and $x^{2C_t+5}<d$.
+\item[(P2)] $x^{\eps_z/6}\le\log q$.
+\item[(P3)] $\abs{\ell_1}\le x^{\eps}$.
+\item[(P15)] $(Q_Sqd)^{36}\,t^{150}\le b^{1/2}$.
+\end{enumerate}
+\emph{The ranks.}
+\begin{enumerate}[leftmargin=3.2em,itemsep=1pt]
+\item[(P4)] $C_{k\mathrm{Low}}\,m^{5}f\,\Lx\,x^{\eps}\le k$.
+\item[(P5)] $k\le x^{1/2}\,n\,R_0$.
+\item[(P6)] $\sqrt{k/m}\le R_0$.
+\item[(P7)] $m^{2}\Lx\le k$.
+\item[(P8)] $m\,x^{1/2}\log x\le k$.
+\item[(P9)] $C_{k6}\,m^{6}\Lx\le k\log k$.
+\item[(P10)] $\log f\le\sqrt{r_S}$.
+\item[(P11)] $(\log f)^{2}\le m^{2}\Lx$.
+\item[(P12)] $\log\log b\le c_{LL}\,r\,f\log r$.
+\item[(P13)] $C_{fL}\,\Lx\le f\log k$.
+\item[(P42)] $(4f+10)\,r\le\omega(C_{nW})$.
+\end{enumerate}
+\emph{The top set, the growth parameter and the top weights.}
+\begin{enumerate}[leftmargin=3.2em,itemsep=1pt]
+\item[(P16)] $\abs{\Top}\le N^{*}$.
+\item[(P17)] $\rho_P(C_\rho)\le x^{-2}$.
+\item[(P18)] $4S_{\mathrm c}\le\Lambda_G\,b'/k$.
+\item[(P19)] $4C_{\Delta G}\,k^{2}\Delta\le\Lambda_G\,b'$.
+\item[(P23)] $b_t\le b'+N^{*}x^{\eps}\Lambda_G\,b'/k$ for every $t\in\Top$.
+\item[(P24)] $\mathsf b_0(\tau)=b_t+\floor{b'/x}$ for every $t\in\Top$ and $\tau=\tau_1(t)$.
+\end{enumerate}
+\emph{The window length.}
+\begin{enumerate}[leftmargin=3.2em,itemsep=1pt]
+\item[(P20)] For every integer $l\ge11$ there is an integer $s\ge0$ with $\ell_A\le(l-1)^{s}$ and $2s+2\le L_w$.
+\item[(P21)] $L_w\le C_{Lw}\log x$.
+\item[(P22)] $j_0\le C_{j_0}\log x$.
+\end{enumerate}
+\emph{The spacing $\eta_{\mathrm{sz}}$.}
+\begin{enumerate}[leftmargin=3.2em,itemsep=1pt]
+\item[(P14)] $\eta_{\mathrm{sz}}\le b/(t^{3}fk^{3})$.
+\item[(P43)] $\log\eta_{\mathrm{sz}}\le x^{\eps/4}$.
+\item[(P44)] $t\le\eta_{\mathrm{sz}}$.
+\item[(P45)] $t\,\eta_{\mathrm{sz}}\le w_\flat/x$.
+\item[(P46)] $m(t+1)\,\eta_{\mathrm{sz}}\le w_\flat$.
+\item[(P47)] $m(S_{\mathrm c}+\eta_{\mathrm{sz}})\le w_\flat\,\Lx$.
+\item[(P48)] $N_m\,\eta_{\mathrm{sz}}\le\delta_2\,m\,w_\flat$.
+\item[(P49)] $\eta_{\mathrm{sz}}^{2}\,r\,\Lx\le\delta_2\,m\,w_\flat^{2}$.
+\item[(P50)] $r\,(b'+S_{\mathrm c})(\log x)\,\ell_A\le\delta_2\,m\,b$.
+\item[(P51)] $b'+S_{\mathrm c}+\eta_{\mathrm{sz}}+b/\ell^{*}<\ell^{*}$.
+\item[(P52)] $2\eta_{\mathrm{sz}}+t+8b/\ell^{*}+7<\ell^{*}$.
+\end{enumerate}
+\emph{The thin weight $w_\flat$.}
+\begin{enumerate}[leftmargin=3.2em,itemsep=1pt]
+\item[(P29)] $k^{C_w}\le w_\flat$ and $b^{c_w}\le w_\flat$.
+\item[(P33)] $k\,S_{\mathrm c}\le w_\flat$.
+\item[(P26)] $w_j(\tau)\le X_{\flat\flat}\,w_{j'}(\tau')$ for all $1\le j,j'\le m$ and all $\tau,\tau'\in\Pl$.
+\end{enumerate}
+\emph{The cloud unit $\Delta$.}
+\begin{enumerate}[leftmargin=3.2em,itemsep=1pt]
+\item[(P30)] $k^{C_\Delta}(C_\Delta m)^{3}\eta_F^{-C_\Delta}\le\Delta$ (the frame constant $\eta_F$ is positive by (P54)); $\ C_\Delta\,m\,N_m\le\Delta$; $\ k^{C_\Delta}(C_\Delta m^{4}\Lx)^{4}\le\Delta$; $\ N_m\,m^{10}\le\Delta$.
+\item[(P31)] $(N_m f\,\Lx)^{C_{\mathrm{Count}}}\le\Delta$.
+\item[(P32)] $\log\Delta\le\tfrac12x^{\eps/4}$.
+\end{enumerate}
+\emph{The node gap $h_0=\eta_{\mathrm{sz}}/m$.}
+\begin{enumerate}[leftmargin=3.2em,itemsep=1pt]
+\item[(P35)] (a) $12b/\ell^{*}+2t+8\le h_0$; (b) $k\,t\,\Lx\le h_0$; (c) $C_{h_0r}\,r^{19}f^{5}\Lx\le h_0$; (d) $(N_mf\,\Lx)^{C_{\mathrm{Count}}}\le h_0$; (e) $4N_m^{3}+2t+6\le h_0$; (f) $C_{h_0k}\,k\,m^{9/2}\le h_0$; (g) $2(r+mt)^{3}+t+3\le h_0$; (h) $120\,r\,m^{3/2}\le h_0$; (i) $N_m\,m^{10}\le h_0$; (j) $16\,m\,N_m\le h_0$.
+\item[(P36)] $t+2\bigl(k+m(t+r+7)\bigr)^{3}+1\le h_0$.
+\item[(P37)] $f\,N_m^{C_{h_0N}}\le h_0$.
+\end{enumerate}
+\emph{The Harish-Chandra parameters} (\cref{res:P0.S2.R04a}~(2)).
+\begin{enumerate}[leftmargin=3.2em,itemsep=1pt]
+\item[(P25)] $2b/\ell^{*}+\tfrac t2+3\le\abs{\mathsf b_i(\tau)-\mathsf e_j(\tau)}$ for all $\tau$ and $0\le i,j\le m-1$.
+\item[(P27)] $\mathsf u_0(\tau)-\mathsf v_0(\tau)\le2S_{\mathrm c}$ for every $\tau$ that is not a top place.
+\item[(P28)] $\mathsf u_{k-1}(\tau)=\mathsf v_{k-2}(\tau)-\tfrac12$ for every $\tau$ that is not a top place.
+\item[(P34)] $\mathsf b_{m-1}(\tau)\le2\,\mathsf b_0(\tau)$ for all $\tau$.
+\item[(P38)] $\bigl\lvert\mathsf e_{m-1}(\tau)-\mathsf b_{m-1}(\tau)-\tfrac{h_0}2\bigr\rvert\le2$ for all $\tau$.
+\item[(P39)] $h_0\le\mathsf b_{j+1}(\tau)-\mathsf b_j(\tau)\le h_0+1$ for all $\tau$ and $0\le j\le m-2$.
+\item[(P40)] $\bigl\lvert\mathsf e_j(\tau)-\mathsf b_j(\tau)-\tfrac{h_0}2\bigr\rvert\le2$ for all $\tau$ and $0\le j\le m-1$.
+\item[(P41)] For all $\tau$: $\gap_S(C_{\mathrm{gap}})<\mathsf v_i(\tau)-\mathsf v_{i+1}(\tau)$ for $0\le i\le k-3$; $\ \gap_S(C_{\mathrm{gap}})<\mathsf v_{k-2}(\tau)+\mathsf b_0(\tau)$; $\ \gap_S(C_{\mathrm{gap}})<\mathsf b_{j+1}(\tau)-\mathsf b_j(\tau)$ for $0\le j\le m-2$.
+\item[(P64)] For every $0\le j\le m-1$ and every root of unity $\zeta\in E$,
+\[
+\textstyle\prod_{\tau\in\Pl}\varphi_\tau(\zeta)^{\mathsf e_j(\tau)}=1;
+\]
+the exponents are integers by \cref{res:P0.S2.R04a}~(2).
+\end{enumerate}
+\emph{Words and the frame constant.}
+\begin{enumerate}[leftmargin=3.2em,itemsep=1pt]
+\item[(P53)] The number of words is at most $2^{k-3}$.
+\item[(P54)] $\eta_F=C_{\eta F}\,x^{-C_F}$.
+\end{enumerate}
+\emph{Level primes and the ideal $\mathfrak c_K$.}
+\begin{enumerate}[leftmargin=3.2em,itemsep=1pt]
+\item[(P55)] There is a real number $Y$ with $(kb)^{8}\le Y$, $\ N_m^{4}(Q_Sqd)^{C_Y}\le Y^{1/4}$, $\ \log Y\le C_{YL}\,\Lx$, and $Y\le g_i\le2Y$ for $i=0,1$.
+\item[(P56)] For $i=0,1$: $g_i=\pi\bar\pi$ for some $\pi\in\cO_E$ lying in $\Kd$.
+\item[(P57)] $g_i\equiv1\pmod{Q_Sqd}$ for $i=0,1$.
+\item[(P58)] $p_{de}\equiv p'_{de}\equiv1\pmod{15}$.
+\item[(P59)] $p_{de}$ and $p'_{de}$ split completely in $E$: the number of prime ideals of $\cO_E$ above each of them is $[E:\Q]$.
+\item[(P60)] $p_{de}\ne g_i$ and $p'_{de}\ne g_i$ for $i=0,1$.
+\item[(P61)] $\log p_{de}\le\Lx$ and $\log p'_{de}\le\Lx$.
+\item[(P62)] Every level prime $p$ of the host is of the class ``split in $\Kd$'': $p$ is not a prime factor of $Q_S$, $p\notin\{q,d\}$, and the Jacobi symbol $\bigl(\tfrac{-d}{p}\bigr)$ equals $1$.
+\item[(P63)] $\log N(\mathfrak c_K)\le\Lx$.
+\item[(P65)] $N(\mathfrak c_K)\le C_{ccK}\,d$.
+\end{enumerate}
+Given a parameter choice and a real number $C_0\ne0$, the point satisfies the \emph{window for $s_g$} if $x^{-C_F}/C_0^{2}\le s_g\le x^{-C_F}$, where $s_g=\Dstar/\sum_u\du{u}$ (\cref{res:P0.S2.R04a}~(4), with the convention stated there when every $\du u$ vanishes). (The formalization states the window for every real $C_0$ and reads the quotient by $C_0^{2}$ as $0$ when $C_0=0$, so that the window is then $0\le s_g\le x^{-C_F}$; this paper defines the window for $C_0\ne0$ only.)
+\end{definition}
+{\raggedright\Lean{Formalism.\allowbreak{}BasicNotions.\allowbreak{}ParameterChoice', Formalism.\allowbreak{}BasicNotions.\allowbreak{}ParameterChoice'.\allowbreak{}SgWin; the abbreviations Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}jG (the exponent $5$ in (P4)), Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}Nstar, Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}R0, Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}condE, Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}lA, Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}lStar, Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}h0, Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}qSig, Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}Mrt, Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}sgS, Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}gapS, Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}rhoP, Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}nW; Formalism.\allowbreak{}BasicNotions.\allowbreak{}Host.\allowbreak{}MuCond (P64); Formalism.\allowbreak{}MainNotions.\allowbreak{}parConsts (the list of the $23$ constants)}\par}
+
+The congruence (P57) is meaningful since $Q_Sqd\ge q>1$ (\cref{res:P0.S2.R01a}~(vi)); in the formalization it is stated as ``the remainder of $g_i$ on division by $Q_Sqd$ is $1$''. In (P62) the condition ``not a prime factor of $Q_S$'' excludes in particular $p=2$, since $2^{\pg+2}\mid Q_S$ (\cref{res:P0.S2.R03}~(a)); for an odd prime $p$ the Jacobi symbol is the Legendre symbol. The list is redundant, and we keep it as it is so that it matches the formalization item by item: (P38) is the case $j=m-1$ of (P40); the conditions (P2), (P3), (P5) to (P8), (P10), (P11), (P14) to (P16), (P18), (P23), (P26), (P32) to (P34), (P43) to (P53) and (P61), the clauses (a), (b), (e), (g), (i) of (P35) and the last clause of (P30) occur verbatim among the size conditions (Z) of \cref{res:P0.S2.R04c}; and (P58), (P60) repeat conditions in the definition of a host (\cref{res:P0.S2.R03}~(a)). The constant $C_{pde}$ occurs in none of the conditions; it is the constant $C_8$ of the explicit values (\cref{res:P0.S2.R04g}). The constants $C_{j_0}$, $C_{YL}$, $C_{ccK}$ occur only in (P22), (P55), (P65) respectively. That parameter choices exist at the points constructed in the proof, with the constants of a standard package, is part of \cref{res:P6.S9.R06a} (Part~VI: explicit values at a point yield a numerical record; see \cref{res:P0.S2.R04g}~(3)).
+
+%=====================================================================
+\begin{definition}[Block-length parameters of a point: $7$ constants and $35$ conditions (T)]\label{res:P0.S2.R04e}
+\Origin{F}
+Let $(\mathcal D,\mathcal L)$ be a point with scale $(x,\eps,J)$ and with a parameter choice (\cref{res:P0.S2.R04d}), whose constant $C_{nW}$ is used in (T6); notation as in \cref{res:P0.S2.R04a,res:P0.S2.R04b}, with $z=f\,r\,\Lx$ and $\binom r2=r(r-1)/2$. \emph{Block-length parameters} consist of integers
+\[
+T_O\ (\text{the \emph{order}}),\quad n_W\ (\text{the \emph{block length}}),\quad n_P,\quad D_p,\quad s_{*}\quad(\text{all}\ \ge0),
+\]
+a real number $P_{*}$ (the \emph{precision}) and seven real numbers
+\[
+C_P\ge1,\quad e_P\ge12,\quad C_p\ge1,\quad C_b\ge0,\quad c_{TO}\in\R,\quad C_{hT}\ge1,\quad C_{bN}\ge1,
+\]
+such that (T1) to (T35) hold. (The constants $C_P$ and $C_p$ are different.)
+
+\smallskip\noindent\emph{Definitions.}
+\begin{enumerate}[leftmargin=3.2em,itemsep=1pt]
+\item[(T1)] $P_{*}=C_P\,z^{e_P}$.
+\item[(T2)] $D_p=f\binom r2$.
+\item[(T12)] $n_P=8fr+4$.
+\item[(T13)] $T_O=\ceil{x^{c_{TO}}}$.
+\item[(T6)] $\omega(C_{nW})\le n_W<\omega(C_{nW})+8$.
+\item[(T7)] $8\mid n_W$.
+\item[(T11)] $r+t=n_P+T_O\,n_W$.
+\item[(T33)] $s_{*}$ is odd; \ (T34) $r+5<s_{*}$; \ (T35) $s_{*}\le r+7$.
+\end{enumerate}
+\emph{Polynomial bounds.} (T3) $P_{*}\le x^{C_t}$; \ (T4) $D_p\le x^{C_t}$; \ (T5) $T_O\le x^{C_t}$.
+
+\smallskip\noindent\emph{The block length.}
+\begin{enumerate}[leftmargin=3.2em,itemsep=1pt]
+\item[(T8)] $(2fm)^{4}\,n_W\le P_{*}$.
+\item[(T9)] $n_W\le P_{*}$.
+\item[(T10)] $f\,r\,(r+1)\le n_W$; $\ (k-1)f+2r\le n_W$; $\ n_P\le n_W$.
+\end{enumerate}
+\emph{The order $T_O$ from below.}
+\begin{enumerate}[leftmargin=3.2em,itemsep=1pt]
+\item[(T14)] $P_{*}^{4}D_p^{3}\,k\,f\,x^{C_p}/(m\,\delta_2)\le T_O$.
+\item[(T16)] $(D_p+2)\,n_W+2r\le T_O$.
+\item[(T17)] $40(D_p+2)\le T_O$.
+\item[(T18)] $11D_p^{2}\le T_O$.
+\item[(T19)] $r+2\,(2\cdot5^{4}\,r)(D_p+1)\le T_O$.
+\item[(T23)] $D_p\,k/m\le T_O$.
+\end{enumerate}
+\emph{The order against $b$.}
+\begin{enumerate}[leftmargin=3.2em,itemsep=1pt]
+\item[(T15)] $T_O\,P_{*}\,x^{C_b}\le b$; \ (T20) $T_O\,P_{*}\le b^{1/2}$.
+\item[(T21)] $P_{*}^{3}\,T_O^{2}\,x^{C_b}\le b$; \ (T22) $P_{*}^{3}\,T_O^{2}\le b^{1/2}$.
+\item[(T30)] $T_O\,D_p^{2}\,(\log b)\,x^{C_b}\le b$; \ (T31) $T_O\,D_p^{2}\log b\le b^{1/2}$.
+\item[(T32)] $C_{bN}\,r\,m\,k\,P_{*}^{2}D_p^{3}\le b$.
+\end{enumerate}
+\emph{The order against $\Delta$ and $h_0$.}
+\begin{enumerate}[leftmargin=3.2em,itemsep=1pt]
+\item[(T24)] $T_O^{2}\le\Delta$.
+\item[(T25)] $(T_O+D_p+2)(T_O+D_p+2+2N_m)\le\Delta$.
+\item[(T26)] $4T_O^{2}+2t\le h_0$.
+\item[(T27)] $P_{*}\,D_p\,f\,m^{2}N_m\,T_O\le h_0$.
+\item[(T28)] $P_{*}\,(f\,m\,k)^{3}\,k/m\le h_0$.
+\item[(T29)] $C_{hT}\,T_O\,N_m\,f^{2}m^{2}\,k\,D_p\,P_{*}\le h_0$.
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{Formalism.\allowbreak{}BasicNotions.\allowbreak{}ParamsT, Formalism.\allowbreak{}BasicNotions.\allowbreak{}zBase ($z$), Formalism.\allowbreak{}BasicNotions.\allowbreak{}LevelStarExponents.\allowbreak{}nW ($\omega$)}\par}
+
+The equation (T11) is the same equation as the one that determines $t$ for explicit ranks (\cref{res:P0.S2.R02}~(4)); since $C_{nW}=10$ in every family (\cref{res:P0.S2.R04f}~(2)), (T6) places $n_W$ within $8$ of $\omega(10)$. The values taken by these parameters at the points constructed in the proof are listed in \cref{res:P0.S2.R04g}~(4). The constant $C_b$ is an exponent of $x$ in (T15), (T21), (T30); it is not the constant $C_{\mathrm{bad}}$ of the bad-tops bound of a good host (\cref{res:P0.S2.R04h}~(1)).
+
+\begin{lemma}[Consequences of the block-length conditions]\label{res:P0.S2.R04e.L1}
+\Origin{F}
+In the situation of \cref{res:P0.S2.R04e}: $4D_p+4\le T_O$ and $D_p^{2}\le T_O$; $n_W\ge40$; $n_W$ is even; $4\mid n_P$; and $s_{*}=r+6$.
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}BasicNotions.\allowbreak{}ParamsT.\allowbreak{}order\_\allowbreak{}ge\_\allowbreak{}max\_\allowbreak{}linear\_\allowbreak{}square, Formalism.\allowbreak{}BasicNotions.\allowbreak{}ParamsT.\allowbreak{}nW\_\allowbreak{}40, Formalism.\allowbreak{}BasicNotions.\allowbreak{}ParamsT.\allowbreak{}nW\_\allowbreak{}even, Formalism.\allowbreak{}BasicNotions.\allowbreak{}ParamsT.\allowbreak{}four\_\allowbreak{}dvd\_\allowbreak{}nP}\par}
+\begin{proof}
+The first two inequalities follow from (T17) and (T18), since $4D_p+4\le40(D_p+2)$ and $D_p^{2}\le11D_p^{2}$ (formalized as \LeanRef{Formalism.\allowbreak{}BasicNotions.\allowbreak{}ParamsT.\allowbreak{}order\_\allowbreak{}ge\_\allowbreak{}max\_\allowbreak{}linear\_\allowbreak{}square}). By the rank axioms (\cref{res:P0.S2.R02}~(2), (3)), $f=2n\ge2$ and $r=k+m-1\ge(m+3)+m-1\ge6$ because $m\ge2$; hence $n_W\ge f\,r(r+1)\ge2\cdot6\cdot7=84\ge40$ by the first inequality of (T10) (formalized as \LeanRef{Formalism.\allowbreak{}BasicNotions.\allowbreak{}ParamsT.\allowbreak{}nW\_\allowbreak{}40}). By (T7) $n_W$ is a multiple of $8$, hence even, and $n_P=8fr+4=4(2fr+1)$ by (T12). Finally $k$ and $m$ are even, so $r=k+m-1$ is odd and $r+6$ is the only odd integer in the interval $(r+5,r+7]$; by (T33) to (T35), $s_{*}=r+6$.
+\end{proof}
+
+%=====================================================================
+\begin{definition}[The constants of a family: tiers, thresholds, fixed values, standard packages]\label{res:P0.S2.R04f}
+\Origin{F}
+\textbf{(1) The constants.} A family $\Fam$ of parameter $\eps$ (\cref{res:P0.S2.R03}~(c)) carries the following real numbers, none of which depends on the point:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,itemsep=1pt]
+\item $\xF>1$, $J\ge1$, $C_o$, $C_\Gamma$, $C_c$, $C_t$, $C_{T2}$ (items (F1) to (F3) of \cref{res:P0.S2.R03}~(c));
+\item the $23$ constants of its parameter choices (\cref{res:P0.S2.R04d}), in the order listed there;
+\item the $7$ constants $C_P,e_P,C_p,C_b,c_{TO},C_{hT},C_{bN}$ of its block-length parameters (\cref{res:P0.S2.R04e});
+\item $C_{Tu}$, the constant of the size of the level primes ($\log\Tu{u}\le C_{Tu}\,m\,\Lx$ is required of the designs, Part~III, \cref{res:P3.S4.R12}); $C_{sz}$, the constant of the explicit height $\hu{u}$ of the division datum (Part~III, \cref{res:P3.S4.R15}); and $C_r\ge1$, the width of the band $p<\Xfl(1+C_r\rho_B)$ in the description of the dropped primes (Part~III, \cref{res:P3.S4.R09});
+\item the fifteen \emph{growth constants}
+\[
+G_K=(\mathrm{La},\rho,\mathrm k_{\mathrm{II}},\mathrm t_{\mathrm{II}},\mathrm D_{\mathrm{II}},\mathrm{sz}_{\mathrm{II}},\mathrm k'_{\mathrm{II}},\mathrm D_{\mathrm I},\mathrm{kt}_1,\mathrm{kt}_2,\mathrm k_{\mathrm I},\mathrm{dl}_1,\mathrm{dl}_2,\mathrm{Pr}_1,C_N),
+\]
+all $\ge0$ (roman names, which are not the ranks $k$, $t$ or the tuples $\kappa$ of \cref{res:P0.S2.R04h}): the multiplicative constants of the explicit ledger functions of the gain link (Part~VII). Three of them enter the size records here: with the integer $N_1=N_1(x,\eps)\ge1$ of \cref{res:P0.S2.R03}~(F18) (the long-window bound $N_G$ of Part~II, \cref{res:P2.S5.R03a}; it depends on the scale only) put
+\[
+\Lambda=G_K.\mathrm{La}\cdot N_1^{2}\log a,\qquad \rho_B=\frac{4N^{*}x^{\eps}\Lambda}{k}+\frac{G_K.\rho\cdot G_K.C_N\,(\log x)\,\Lambda}{k};
+\]
+\item the four \emph{extra constants} $c_X=(C_e;\ c_{E,6},c_{E,\mathrm{dig}},c_{E,g})$: $C_e$ enters the definition of the local exponents and the other three enter the error ledger $E_{u,j}(w)$ (Part~VII), which requires $c_{E,6}\ge12$, $c_{E,\mathrm{dig}}\ge3$, $c_{E,g}\ge10$. These three inequalities are part of the extra data of every point with $x>\xF$ (\cref{res:P0.S2.R03}~(F7)); since a family has such points ($\Win$ is unbounded above and $I(x)\ne\emptyset$ for $x\in\Win$), they hold in every family.
+\end{enumerate}
+
+\textbf{(2) Fixed values.} In every family: $G_K.\mathrm{Pr}_1=1$, $G_K.\mathrm{dl}_1=5$, $G_K.\mathrm{dl}_2=4$, $C_e=1$, $c_{E,6}=12$, $c_{E,\mathrm{dig}}=3$, $C_r=1$, and at every point with $x>\xF$ the parameter choice has $C_{nW}=10$ and the block-length parameters have $e_P\ge12$ ((F17) of \cref{res:P0.S2.R03}~(c)).
+
+\textbf{(3) Tiers.} For $\CH\in\R$ put
+\begin{align*}
+c_{\mathrm{pre}}&=(C_P),\\
+c_{\mathrm{out}}&=\bigl(C_t,\ C_c,\ C_{T2},\ C_{Lw},\ C_{j_0},\ c_w,\ C_{YL},\ C_{pde},\ C_{ccK},\\
+&\qquad C_P,\ C_p,\ e_P,\ c_{TO},\ C_{Tu},\ C_{\eta F},\ \max(C_o,J)\bigr),\\
+c_{\mathrm{mid}}(\CH)&=\bigl(\CH,\ C_\Gamma,\ C_{sz},C_{sz},C_{sz},C_{sz},C_{sz},\ c_{E,g},\ G_K.\mathrm{La},\ C_F\bigr),\\
+c_{\mathrm{last}}&=\bigl(C_{k\mathrm{Low}},C_{k6},C_{fL},c_{LL}^{-1},C_\rho,C_\rho,C_{\Delta G},C_w,C_\Delta,C_{\mathrm{Count}},\\
+&\qquad C_{h_0r},C_{h_0k},C_{h_0N},C_{\mathrm{gap}},C_Y,C_b,C_{hT},C_{bN},\\
+&\qquad G_K.\rho,\ \mathrm k_{\mathrm{II}},\ \mathrm t_{\mathrm{II}},\ \mathrm D_{\mathrm{II}},\ \mathrm{sz}_{\mathrm{II}},\ \mathrm k'_{\mathrm{II}},\ \mathrm D_{\mathrm I},\ \mathrm{kt}_1,\ \mathrm{kt}_2,\ \mathrm k_{\mathrm I},\\
+&\qquad C_N,C_N,C_N,C_N\bigr),
+\end{align*}
+lists of lengths $1$, $16$, $10$, $32$ (the repetitions are part of the definition: the lists have fixed length). The constants $\xF$, $C_{nW}$, $C_r$, $C_e$, $c_{E,6}$, $c_{E,\mathrm{dig}}$, $\mathrm{Pr}_1$, $\mathrm{dl}_1$, $\mathrm{dl}_2$ belong to no tier.
+
+\textbf{(4) Thresholds and largeness.} A \emph{threshold} is a triple $\mathbf K=(K_{\mathrm{pre}},\allowbreak K_{\mathrm{mid}},\allowbreak K_{\mathrm{last}})$ of a real number $K_{\mathrm{pre}}$ and two functions $K_{\mathrm{mid}}$, $K_{\mathrm{last}}$ from finite lists of real numbers to $\R$, as in \cref{res:P0.S2.R03}~(d). Thresholds are written in bold; the components of $\mathbf K'$ are written $K'_{\mathrm{pre}}$, $K'_{\mathrm{mid}}$, $K'_{\mathrm{last}}$, and those of $\mathbf K_0$ are written $K_{0,\mathrm{pre}}$, $K_{0,\mathrm{mid}}$, $K_{0,\mathrm{last}}$. The letter $\Kd$ in roman type always denotes the field $\Q(\sqrt{-d})$. (The formalization carries a fourth function, which no condition uses.) The family $\Fam$ is \emph{$\mathbf K$-large at $\CH$} if
+\begin{gather*}
+K_{\mathrm{pre}}\le C_P,\qquad K_{\mathrm{mid}}(c_{\mathrm{out}})\le c\ \text{for every entry $c$ of } c_{\mathrm{mid}}(\CH),\\
+K_{\mathrm{last}}\bigl(c_{\mathrm{out}}\frown c_{\mathrm{mid}}(\CH)\bigr)\le c\ \text{for every entry $c$ of } c_{\mathrm{last}},
+\end{gather*}
+where $c_{\mathrm{out}}\frown c_{\mathrm{mid}}(\CH)$ is the concatenated list of $26$ entries; in \cref{res:P0.S2.R03}~(d) the same list is written as a pair. For two thresholds, $\max(\mathbf K,\mathbf K')$ is formed entrywise: $\max(K_{\mathrm{pre}},K'_{\mathrm{pre}})$ and the pointwise maxima of the functions; $\mathbf K\le\mathbf K'$ means $K_{\mathrm{pre}}\le K'_{\mathrm{pre}}$ and pointwise inequality of the functions. Thus ``$\Fam$ is large'' means: first $C_P$ is large; then $\CH$, $C_\Gamma$, $C_{sz}$, $c_{E,g}$, $G_K.\mathrm{La}$, $C_F$ are large in terms of $c_{\mathrm{out}}$; then the last constants are large, and $c_{LL}$ is small, in terms of $c_{\mathrm{out}}$ and $c_{\mathrm{mid}}(\CH)$.
+
+\textbf{(5) Packages.} A \emph{package} $C$ is a list of values for the constants $C_t$, $C_c$, $C_{T2}$, $C_\Gamma$ of (a), for all constants of (b) to (f), and for two further real numbers and a proposition, which belong to no tier and occur in no condition of this section. Its tiers $c_{\mathrm{pre}}(C)$, $c_{\mathrm{out}}(C)$, $c_{\mathrm{mid}}(C)(\CH)$, $c_{\mathrm{last}}(C)$ are defined as in (3), with $C_{pde}$ in place of $\max(C_o,J)$ as the last entry of $c_{\mathrm{out}}$, and largeness as in (4). The values of a package are arbitrary real numbers; the tier $c_{\mathrm{last}}(C)$, which contains $c_{LL}^{-1}$, and with it largeness, are defined for packages with $c_{LL}\ne0$. (The formalization reads the inverse of $0$ as $0$; in a family $c_{LL}>0$, by \cref{res:P0.S2.R04d}.) A package is \emph{standard} if $c_{LL}\ne0$, it has the fixed values of (2) (with $C_{nW}=10$ and $e_P\ge12$ for its own constants) and
+\begin{gather*}
+C_t=401,\ \ C_c=2,\ \ C_{Lw}=11\cdot405,\ \ C_{j_0}=405,\ \ c_w=\tfrac9{10},\ \ C_{YL}=9,\\
+C_{ccK}=1,\ \ C_p=1,\ \ e_P=12,\ \ c_{TO}=377,\ \ C_{Tu}=25,\ \ C_{\eta F}=6,\\
+C_{pde}\ge1,\qquad C_P\ge1000,\\
+\text{every entry of }c_{\mathrm{mid}}(C)(C_F)\text{ and of }c_{\mathrm{last}}(C)\text{ is }\ge1 .
+\end{gather*}
+(Since the entry $c_{LL}^{-1}$ of $c_{\mathrm{last}}$ is $\ge1$, a standard package has $0<c_{LL}\le1$; with the convention of the formalization the condition $c_{LL}\ne0$ is implied by the last line.) For real numbers $C_{T2}$, $C_8$, $p$, $\mathsf m$ and $\mathsf l\ne0$ let $\mathrm{St}(C_{T2},C_8,p,\mathsf m,\mathsf l)$ be the package with the fixed values of (2), the twelve values just displayed, $C_{nW}=10$, the two further numbers equal to $1$ and the proposition ``true'', and
+\[
+C_{pde}=C_8,\quad C_P=p,\quad C_\Gamma=C_{sz}=c_{E,g}=G_K.\mathrm{La}=C_F=\mathsf m,\quad c_{LL}=\mathsf l^{-1},
+\]
+the constant $C_{T2}$ equal to the given $C_{T2}$,
+and every other constant of $c_{\mathrm{last}}$ equal to $\mathsf l$. If $C_8\ge1$, $p\ge1000$, $\mathsf m\ge1$ and $\mathsf l\ge1$, then $\mathrm{St}(C_{T2},C_8,p,\mathsf m,\mathsf l)$ is standard: all its entries of $c_{\mathrm{mid}}(C_F)$ equal $\mathsf m$ and all its entries of $c_{\mathrm{last}}$ equal $\mathsf l$ (the entry $c_{LL}^{-1}$ is $(\mathsf l^{-1})^{-1}=\mathsf l$).
+
+\textbf{(6) Constants of the families of the proof.} The families of the proof are built from a standard package $C$ by \cref{res:P14.S3.R07} (Part~XIV: a family assembled from kits of points with numerical records). Such a family has the tiers $c_{\mathrm{pre}},c_{\mathrm{mid}},c_{\mathrm{last}}$ of $C$, the constant $C_{Tu}$ of $C$, $C_o=C_{pde}$, and $c_{\mathrm{out}}$ equal to that of $C$; since the last entry of $c_{\mathrm{out}}$ is then $\max(C_{pde},J)=C_{pde}$, also $J\le C_{pde}$. In the designs of \cref{res:P14.S3.R10} (Part~XIV: design choices in every supplied class) the constant $C_{Tu}$ is then replaced by $c_T(\eps,9)$, where $c_T$ is the function given to that theorem, and the family is taken with $\CH=C_F$; for the function $c_T(\eps,y)=\max\bigl(11,16+3\max(5,y+1)\bigr)$ used in the proof (level 2 of \cref{res:P0.S2.R04}), $c_T(\eps,9)=46$.
+\end{definition}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}FamP.\allowbreak{}cPre, Formalism.\allowbreak{}MainNotions.\allowbreak{}FamP.\allowbreak{}cOut, Formalism.\allowbreak{}MainNotions.\allowbreak{}FamP.\allowbreak{}cMid, Formalism.\allowbreak{}MainNotions.\allowbreak{}FamP.\allowbreak{}cLast, Formalism.\allowbreak{}MainNotions.\allowbreak{}FamP.\allowbreak{}Large, Formalism.\allowbreak{}MainNotions.\allowbreak{}TransportedAlt, Formalism.\allowbreak{}MainNotions.\allowbreak{}TransportedAlt.\allowbreak{}sup, Formalism.\allowbreak{}MainNotions.\allowbreak{}G.\allowbreak{}Consts, Formalism.\allowbreak{}MainNotions.\allowbreak{}G.\allowbreak{}La, Formalism.\allowbreak{}MainNotions.\allowbreak{}G.\allowbreak{}rhoB, Formalism.\allowbreak{}BasicNotions.\allowbreak{}ExtraC, Formalism.\allowbreak{}BasicNotions.\allowbreak{}ErrC, Formalism.\allowbreak{}BasicNotions.\allowbreak{}ErrC.\allowbreak{}Large, Formalism.\allowbreak{}MainNotions.\allowbreak{}Inhab.\allowbreak{}FC, Formalism.\allowbreak{}MainNotions.\allowbreak{}Inhab.\allowbreak{}PC, Formalism.\allowbreak{}MainNotions.\allowbreak{}Inhab.\allowbreak{}PTC, Formalism.\allowbreak{}MainNotions.\allowbreak{}Inhab.\allowbreak{}FC.\allowbreak{}Fixed, Formalism.\allowbreak{}MainNotions.\allowbreak{}Inhab.\allowbreak{}FC.\allowbreak{}Large, GlobalTheory.\allowbreak{}EX.\allowbreak{}Std, GlobalTheory.\allowbreak{}EX.\allowbreak{}stdConst, Formalism.\allowbreak{}MainNotions.\allowbreak{}parConsts; for (6): GlobalTheory.\allowbreak{}EX.\allowbreak{}exists\_\allowbreak{}famP\_\allowbreak{}of\_\allowbreak{}kits, GlobalTheory.\allowbreak{}EX.\allowbreak{}DC.\allowbreak{}setTu, UpperTheory.\allowbreak{}Top.\allowbreak{}designS, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}HarishChandraReduction.\allowbreak{}cTmin}\par}
+
+\begin{lemma}[Largeness for two thresholds; standard packages beyond two thresholds]\label{res:P0.S2.R04f.L1}
+\Origin{F}
+\textup{(i)} Let $\mathbf K,\mathbf K'$ be thresholds and $\CH\in\R$. A family (or a package with $c_{LL}\ne0$) is $\max(\mathbf K,\mathbf K')$-large at $\CH$ if and only if it is $\mathbf K$-large and $\mathbf K'$-large at $\CH$.
+
+\textup{(ii)} Let $\mathbf K$, $\mathbf K_0$ be thresholds and let $C_{T2}$, $C_8$ be real numbers with $C_8\ge1$. There are real numbers $p\ge1000$, $\mathsf m\ge1$, $\mathsf l\ge1$ such that the standard package $C=\mathrm{St}(C_{T2},C_8,p,\mathsf m,\mathsf l)$ is $\mathbf K$-large and $\mathbf K_0$-large at $\CH=C_F$, and its growth constants are $\ge0$. (Here $C_F$ is the constant $C_F=\mathsf m$ of the package $C$.)
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}FamP.\allowbreak{}large\_\allowbreak{}sup, GlobalTheory.\allowbreak{}Fc.\allowbreak{}large\_\allowbreak{}of\_\allowbreak{}sup (packages), GlobalTheory.\allowbreak{}EX.\allowbreak{}exists\_\allowbreak{}std\_\allowbreak{}large}\par}
+\begin{proof}
+(i) Each condition of largeness has the form $\alpha\le c$, where $c$ is an entry of a tier of the family (or of the package) and $\alpha$ is $K_{\mathrm{pre}}$, or $K_{\mathrm{mid}}$ or $K_{\mathrm{last}}$ evaluated at a list that does not depend on the threshold; the corresponding condition for $\max(\mathbf K,\mathbf K')$ is $\max(\alpha,\alpha')\le c$, which holds if and only if $\alpha\le c$ and $\alpha'\le c$ (formalized for families as \LeanRef{Formalism.\allowbreak{}MainNotions.\allowbreak{}FamP.\allowbreak{}large\_\allowbreak{}sup}; for packages the formalization states the implication from $\max(\mathbf K,\mathbf K')$-largeness, \LeanRef{GlobalTheory.\allowbreak{}Fc.\allowbreak{}large\_\allowbreak{}of\_\allowbreak{}sup}, and the converse is the same remark).
+
+(ii) The point is that the tiers of $\mathrm{St}(C_{T2},C_8,p,\mathsf m,\mathsf l)$ are triangular in $(p,\mathsf m,\mathsf l)$. Its list $c_{\mathrm{out}}$ is
+\[
+c_{\mathrm{out}}(p)=\bigl(401,2,C_{T2},11\cdot405,405,\tfrac9{10},9,C_8,1,p,1,12,377,25,6,C_8\bigr),
+\]
+which depends on $p$ but not on $(\mathsf m,\mathsf l)$; its list $c_{\mathrm{mid}}(C_F)$ is $(\mathsf m,\dots,\mathsf m)$, since $C_F=\mathsf m$; and its list $c_{\mathrm{last}}$ is $(\mathsf l,\dots,\mathsf l)$. Put
+\begin{align*}
+p&=\max\bigl(1000,\ K_{\mathrm{pre}},\ K_{0,\mathrm{pre}}\bigr),\\
+\mathsf m&=\max\bigl(1,\ K_{\mathrm{mid}}(c_{\mathrm{out}}(p)),\ K_{0,\mathrm{mid}}(c_{\mathrm{out}}(p))\bigr),\\
+\mathsf l&=\max\bigl(1,\ K_{\mathrm{last}}(c_{\mathrm{out}}(p)\frown(\mathsf m,\dots,\mathsf m)),\ K_{0,\mathrm{last}}(c_{\mathrm{out}}(p)\frown(\mathsf m,\dots,\mathsf m))\bigr),
+\end{align*}
+in this order. Then $K_{\mathrm{pre}}\le p=C_P$; every entry of $c_{\mathrm{mid}}(C_F)$ is $\mathsf m\ge K_{\mathrm{mid}}(c_{\mathrm{out}})$; and every entry of $c_{\mathrm{last}}$ is $\mathsf l\ge K_{\mathrm{last}}(c_{\mathrm{out}}\frown c_{\mathrm{mid}}(C_F))$; so $C$ is $\mathbf K$-large at $C_F$, and in the same way $\mathbf K_0$-large. It is standard by \cref{res:P0.S2.R04f}~(5), as $C_8\ge1$, $p\ge1000$, $\mathsf m,\mathsf l\ge1$. Its growth constants are $G_K.\mathrm{La}=\mathsf m$, the eleven constants $\rho,\mathrm k_{\mathrm{II}},\dots,\mathrm k_{\mathrm I},C_N$ of $c_{\mathrm{last}}$, all equal to $\mathsf l$, and $\mathrm{dl}_1=5$, $\mathrm{dl}_2=4$, $\mathrm{Pr}_1=1$; all are $\ge0$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}EX.\allowbreak{}exists\_\allowbreak{}std\_\allowbreak{}large}). The choice of $\mathsf m$ uses that $c_{\mathrm{out}}$ contains no entry of $c_{\mathrm{mid}}$ or $c_{\mathrm{last}}$, and the choice of $\mathsf l$ uses that $c_{\mathrm{out}}$ and $c_{\mathrm{mid}}(C_F)$ contain no entry of $c_{\mathrm{last}}$: this is why the tiers are ordered as they are.
+\end{proof}
+
+%=====================================================================
+\begin{definition}[Explicit values at a point, the numerical record, and the ladder of thresholds]\label{res:P0.S2.R04g}
+\Origin{F}
+Let $C$ be a package (\cref{res:P0.S2.R04f}), let $c_D,c_h\in\R$, and let $(\mathcal D,\mathcal L)$ be a point with scale $(x,\eps,J)$; notation as in \cref{res:P0.S2.R04a,res:P0.S2.R04b}. Write $C_8=C_{pde}(C)$, $\Delta_x=\ceil{x^{c_D}}$ and $H_x=2\ceil{x^{c_h}}$.
+
+\textbf{(1) Explicit values.} The point \emph{has explicit values for $(C,c_D,c_h)$} if (V1) to (V15) hold.
+\begin{enumerate}[leftmargin=3.2em,itemsep=1pt]
+\item[(V1)] The ranks are explicit at the scale (\cref{res:P0.S2.R02}~(4)).
+\item[(V2)] There is a real number $Y$ with $x^{1/J}\le Y\le x$ such that, with $X_1=\exp(Y^{\eps/5})$ and $X_2=\exp(Y^{\eps/5}\log^{2}Y)$: $q$ is a prime, $q\equiv3\pmod8$, $\sqrt{X_1}<q\le X_1$; $d$ is a prime, $d\equiv7\pmod{16}$, $\sqrt{X_2}<d\le X_2$; $\bigl(\tfrac{-d}{q}\bigr)=1$; $\bigl(\tfrac{-d}{p}\bigr)=1$ for every prime $p\le Y^{\eps/5}$; and $\log(Q_Sqd)\le2Y^{\eps/5}\log^{2}Y$. Here $\bigl(\tfrac{-d}{\cdot}\bigr)$ is the Kronecker symbol (\cref{res:A.1.7}); at $p=2$ its value is $1$, because $-d\equiv1\pmod8$.
+\item[(V3)] $\tfrac12\dOne n\le\abs{\Top}\le2\dOne n$ and $x^{-\eps}n\le\abs{\Thick}$.
+\item[(V4)] $p_{de}\le(Q_Sqd)^{C_8}$ and $p'_{de}\le(Q_Sqd)^{C_8}$; $\ (kb)^{8}\le g_i\le2(kb)^{8}$ for $i=0,1$.
+\item[(V5)] $L_w=10\ceil{405\log x}+2\ceil{30/\eps}+22$; $\ \mathfrak c_K=\cO_{\Kd}$; $\ \floor{x^{\eps_z/5}}\le B_{\mathrm{spl}}$.
+\item[(V6)] $J\le C_8$, $\ o\le C_8$, $\ Q_S\le C_8\,n$.
+\item[(V7)] $\mathsf v_i(\tau)=4(k-2-i)\Delta_x$ for all $\tau\in\Pl$ and $0\le i\le k-2$.
+\item[(V8)] For every $\tau$ that is not a top place: $\mathsf u_0(\tau)=4(k-2)\Delta_x+4k\Delta_x+\tfrac12$ and $\mathsf u_{k-1}(\tau)=-\tfrac12$.
+\item[(V9)] There are integers $\beta(\tau)$ ($\tau\in\Pl$) with $\mathsf b_j(\tau)=\beta(\tau)+jH_x$ and $\mathsf e_j(\tau)=\mathsf b_j(\tau)+\tfrac12H_x$ for $0\le j\le m-1$, where: $\beta(\tau)=b_t+\floor{b'/x}$ if $\tau$ is the top place over $t\in\Top$; $\ceil b\le\beta(\tau)<\ceil b+w_E$ if $\tau$ is thick, $w_E$ being the number of roots of unity in $E$; and $\beta(\tau)=\ceil{w_\flat}$ if $\tau$ is thin.
+\item[(V10)] The numbers $\mathsf e_j(\tau)$ are integers and, for every $0\le j\le m-1$ and every root of unity $\zeta\in E$, $\prod_{\tau\in\Pl}\varphi_\tau(\zeta)^{\mathsf e_j(\tau)}=1$.
+\item[(V11)] $\abs{\ell_1}\le x^{\eps}$.
+\item[(V12)] $\Delta=\Delta_x$, $\ \eta_{\mathrm{sz}}=m\,H_x$ (so that $h_0=H_x$), and $\Lambda_G=G_K.\mathrm{La}\cdot N_1^{2}\log a$ with the growth constant $G_K.\mathrm{La}$ of $C$.
+\item[(V13)] $b_t\le b'+2n\dOne x^{\eps}\Lambda_G\,b'/k$ for all $t\in\Top$; $\ j_0=\ceil{\log_5(nN_m/m)}$.
+\item[(V14)] The constants $C_t,C_c,C_\Gamma$ of $\mathcal L$ and the constant $C_{T2}$ of the host are those of $C$.
+\item[(V15)] The number of words is $\ceil{3\Gamma^{2}x^{C_F}}$ and $\eta_F=6x^{-C_F}$, where $C_F$ is the constant $C_F$ of the package $C$ and $\Gamma=\exp(C_\Gamma m^{5}f\Lx)$ with the constant $C_\Gamma$ of $\mathcal L$ (\cref{res:P0.S2.R04b}~(S13)), which by (V14) is that of $C$.
+\end{enumerate}
+The host \emph{has the arithmetic of level primes} if (P56), (P57), (P59) and (P62) of \cref{res:P0.S2.R04d} hold.
+
+\textbf{(2) Numerical record.} A \emph{numerical record for $C$} at the point consists of a parameter choice whose $23$ constants are those of $C$ (\cref{res:P0.S2.R04d}) and block-length parameters for it whose $7$ constants are those of $C$ (\cref{res:P0.S2.R04e}), such that: the size conditions (Z) hold (\cref{res:P0.S2.R04c}); $\rho_B\le x^{-2}$ ($\rho_B$ formed with the growth constants of $C$, \cref{res:P0.S2.R04f}~(1)(e)); (V14); $x^{\eps}\le\Lambda_G$; $b_t\le b'+2n\dOne x^{\eps}\Lambda_G\,b'/k$ for all $t\in\Top$; $\mathfrak c_K=\cO_{\Kd}$; $g_i\le e^{9\Lx}$ for $i=0,1$; $p_{de}<\Xfl$ and $p'_{de}<\Xfl$; $j_0=\ceil{\log_5(nN_m/m)}$; $L_w=10\ceil{(C_t+4)\log x}+2\ceil{30/\eps}+22$ with the constant $C_t$ of $C$; $\mathsf v(\tau)=\mathsf v(\tau')$ for all $\tau,\tau'\in\Pl$; and the three windows of explicit ranks, $x^{2+8\eps}\le n\le2x^{2+8\eps}$, $\sqrt{x\dOne}\le m\le2\sqrt{x\dOne}$ and $x^{9/2+10\eps}\le k\le2x^{9/2+10\eps}$ (the conditions of \cref{res:P0.S2.R02}~(4) without the equation for $r+t$).
+
+\textbf{(3) The ladder.} A property $\mathcal R(C,\mathcal D,\mathcal L)$ of packages and points \emph{holds along the ladder} if for every $\eps$ with $0<\eps<\tfrac1{52}$ and every standard package $C$ there is $c_1\in\R$ such that for every $c_D\ge c_1$ there is $c_2\in\R$ such that for every $c_h\ge c_2$ there is $x_0\in\R$ such that $\mathcal R(C,\mathcal D,\mathcal L)$ holds for every point $(\mathcal D,\mathcal L)$ whose scale has parameter $\eps$ and $x\ge x_0$ and which has explicit values for $(C,c_D,c_h)$. Part~VI proves (\cref{res:P6.S9.R06a}) that the following property holds along the ladder: \emph{if the host has the arithmetic of level primes, then a numerical record for $C$ exists, $\tfrac12\dOne n\le\abs{\Top}\le2\dOne n$, and the number of words is at least $3\Gamma^{2}x^{C_F}$} (with $\Gamma=\exp(C_\Gamma m^{5}f\Lx)$ for the constant $C_\Gamma$ of $\mathcal L$ and with the constant $C_F$ of $C$).
+
+\textbf{(4) Values in the numerical record at explicit points.} In the numerical record constructed in the proof of \cref{res:P6.S9.R06a}, the block-length parameters are
+\begin{gather*}
+T_O=\ceil{x^{377}},\quad n_W=8\ceil{\omega(10)/8},\quad n_P=8fr+4,\\
+P_{*}=C_P(f\,r\,\Lx)^{12},\quad D_p=f\binom r2,\quad s_{*}=r+6,
+\end{gather*}
+with the constants $C_P,e_P=12,C_p,C_b,c_{TO}=377,C_{hT},C_{bN}$ of $C$.
+\end{definition}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}EX.\allowbreak{}Val, GlobalTheory.\allowbreak{}EX.\allowbreak{}RankVal, GlobalTheory.\allowbreak{}EX.\allowbreak{}HostVal, GlobalTheory.\allowbreak{}EX.\allowbreak{}PairWin, GlobalTheory.\allowbreak{}EX.\allowbreak{}PairRow, GlobalTheory.\allowbreak{}EX.\allowbreak{}HostConst, GlobalTheory.\allowbreak{}EX.\allowbreak{}HCVal, GlobalTheory.\allowbreak{}EX.\allowbreak{}HostArith, GlobalTheory.\allowbreak{}EX.\allowbreak{}Delv, GlobalTheory.\allowbreak{}EX.\allowbreak{}h0v, GlobalTheory.\allowbreak{}EX.\allowbreak{}Lwv, UpperTheory.\allowbreak{}MUQ, UpperTheory.\allowbreak{}MU, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}X1, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}X2, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}kronSym, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}kron2, Formalism.\allowbreak{}MainNotions.\allowbreak{}GamL, Formalism.\allowbreak{}MainNotions.\allowbreak{}Inhab.\allowbreak{}NumAt, Formalism.\allowbreak{}MainNotions.\allowbreak{}Inhab.\allowbreak{}bTopOf, GlobalTheory.\allowbreak{}EX.\allowbreak{}SzRow, GlobalTheory.\allowbreak{}EX.\allowbreak{}szRow\_\allowbreak{}numAt (statement of (3)), Formalism.\allowbreak{}MainNotions.\allowbreak{}ChTT\_\allowbreak{}at, Formalism.\allowbreak{}MainNotions.\allowbreak{}ChCode\_\allowbreak{}at; for (4): GlobalTheory.\allowbreak{}EX.\allowbreak{}szRow\_\allowbreak{}blockLengthParams, GlobalTheory.\allowbreak{}EX.\allowbreak{}TOv, GlobalTheory.\allowbreak{}EX.\allowbreak{}nWv}\par}
+
+In (V8), $4(k-2)\Delta_x+4k\Delta_x+\tfrac12=\mathsf v_0(\tau)+S_{\mathrm c}+\tfrac12$ by (V7) and (V12) (recall $S_{\mathrm c}=4k\Delta$, (S11) of \cref{res:P0.S2.R04b}); so $\mathsf u_0(\tau)-\mathsf v_0(\tau)=S_{\mathrm c}+\tfrac12$ and, because $S_{\mathrm c}=4k\Delta_x\ge\tfrac12$, $S_{\mathrm c}\le\mathsf u_0(\tau)-\mathsf v_0(\tau)\le2S_{\mathrm c}$ off the top places, as (S11) with $C_c=2$ and (P27) require. In (V12), $h_0=\eta_{\mathrm{sz}}/m=H_x$ is the abbreviation of \cref{res:P0.S2.R04a}~(7), and it coincides with the explicit value $2\ceil{x^{c_h}}$ only at points with explicit values.
+
+\begin{lemma}[The ladder is closed under conjunction and implication]\label{res:P0.S2.R04g.L1}
+\Origin{F}
+If $\mathcal R$ and $\mathcal R'$ hold along the ladder, so does $\mathcal R\wedge\mathcal R'$. If $\mathcal R$ holds along the ladder and $\mathcal R(C,\mathcal D,\mathcal L)$ implies $\mathcal R'(C,\mathcal D,\mathcal L)$ whenever $C$ is standard and $(\mathcal D,\mathcal L)$ has explicit values for $(C,c_D,c_h)$ for some $c_D,c_h$, then $\mathcal R'$ holds along the ladder.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}EX.\allowbreak{}szRow\_\allowbreak{}and\_\allowbreak{}imp, GlobalTheory.\allowbreak{}EX.\allowbreak{}SzRow.\allowbreak{}and, GlobalTheory.\allowbreak{}EX.\allowbreak{}SzRow.\allowbreak{}imp}\par}
+\begin{proof}
+For the conjunction take, at each rung of the ladder, the maximum of the two thresholds: $c_1''=\max(c_1,c_1')$; for $c_D\ge c_1''$ both $c_2(c_D)$ and $c_2'(c_D)$ are defined and $c_2''=\max(c_2,c_2')$; for $c_h\ge c_2''$ put $x_0''=\max(x_0,x_0')$. The implication keeps the thresholds of $\mathcal R$. (Formalized as \LeanRef{GlobalTheory.\allowbreak{}EX.\allowbreak{}szRow\_\allowbreak{}and\_\allowbreak{}imp}.)
+\end{proof}
+
+%=====================================================================
+\begin{definition}[Constant tuples, eventual statements, and families linked to a tuple]\label{res:P0.S2.R04h}
+\Origin{F}
+\textbf{(1) Tuples.} A \emph{constant tuple} is $\kappa=(\eps,C,c_D,c_h,C_5,c_6,C_{\mathrm{bad}})$, with $\eps\in\R$, a package $C$ (\cref{res:P0.S2.R04f}~(5)) and real numbers $c_D$, $c_h$, $C_5$, $c_6$, $C_{\mathrm{bad}}$; it is \emph{positive} if $C_5>0$, $c_6>0$ and $C_{\mathrm{bad}}>0$. In the applications $C_5$ is the constant of the bounds for the three characters modulo $8qd$ attached to $q$ and $d$, $c_6$ the constant of the thin bound, and $C_{\mathrm{bad}}$ the constant of the bad-tops bound in the definition of a good host at a scale (Part~II, \cref{res:P2.S5.R05a}, which defines good hosts at a scale by the explicit values of the host of \cref{res:P0.S2.R04g}~(V2) to (V6), the arithmetic of level primes, these three bounds and further conditions, among them conditions on an extra prime $q_0$).
+
+\textbf{(2) Eventual statements.} A statement $\mathcal Q(\kappa)$ about constant tuples \emph{holds eventually} if there is $\eps_0>0$ such that for all real numbers $\eps$, $C_8$, $C_5$, $c_6$, $C_{\mathrm{bad}}$ with $0<\eps\le\eps_0$, $\eps<\tfrac1{52}$ and $C_8\ge1$ there is a threshold $\mathbf K_0$ (\cref{res:P0.S2.R04f}~(4)) such that for every standard package $C$ with $C_{pde}=C_8$ that is $\mathbf K_0$-large at its constant $C_F$ there is $c_1\in\R$ such that for every $c_D\ge c_1$ there is $c_2\in\R$ such that for every $c_h\ge c_2$ the statement $\mathcal Q(\eps,C,c_D,c_h,C_5,c_6,C_{\mathrm{bad}})$ holds. The order of the quantifiers is
+\[
+\exists\eps_0\ \ \forall\eps,C_8,C_5,c_6,C_{\mathrm{bad}}\ \ \exists\mathbf K_0\ \ \forall C\ \ \exists c_1\ \ \forall c_D\ge c_1\ \ \exists c_2\ \ \forall c_h\ge c_2 ;
+\]
+the numbers $C_5,c_6,C_{\mathrm{bad}}$ range over all reals here, and $\mathbf K_0$ may depend on $(\eps,C_8,C_5,c_6,C_{\mathrm{bad}})$.
+
+A statement $\mathcal Q(\kappa,\mathcal K)$ about constant tuples and scale contexts $\mathcal K$ \emph{holds eventually at all contexts} if the following statement about $\kappa$ holds eventually: \emph{if $\kappa$ is positive, then there is $x_0\in\R$ such that $\mathcal Q(\kappa,\mathcal K)$ holds for every scale context $\mathcal K$ that realises $\kappa$ and has scale $x\ge x_0$.} Here a \emph{scale context} (Part~XIV, \cref{res:P14.S2.R30aa}) is the collection of the choices made at one scale: a scale, a standard package $C$, two real numbers $c_D$, $c_h$, a pre-choice (ranks, a host, words with their Harish-Chandra parameters), an auxiliary prime, top weights and letters, subject to the admissibility conditions of Part~XIV, and level primes for the words; it \emph{realises} $\kappa$ if its package is $C$, its two numbers are $c_D,c_h$, its scale has parameter $\eps$, and its choices are good for $(C_5,c_6,C_{\mathrm{bad}})$ (Part~XIV, \cref{res:P14.S2.R30b}, constant tuples and linked families): the admissibility conditions of the context hold also when its auxiliary prime is replaced by the extra prime $q_0$ of the host (the least prime $\equiv1$ modulo a certain multiple of $Q_Sqd$ that does not divide $N(\mathfrak c_K)$), and the host is good at the scale with the constants $C_8=C_{pde}(C)$, $C_5$, $c_6$, $C_{\mathrm{bad}}$ and the extra prime $q_0$ (Part~II, \cref{res:P2.S5.R05a}, the definition of good hosts at a scale).
+
+\textbf{(3) Link.} A family $\Fam$ of parameter $\eps$ is \emph{linked to} a constant tuple $\kappa=(\eps',C,c_D,c_h,C_5,c_6,C_{\mathrm{bad}})$ if $\eps'=\eps$; $\kappa$ is positive; $C$ is standard; and the tiers agree:
+\begin{gather*}
+c_{\mathrm{pre}}(\Fam)=c_{\mathrm{pre}}(C),\qquad c_{\mathrm{last}}(\Fam)=c_{\mathrm{last}}(C),\\
+c_{\mathrm{mid}}(\Fam)(\CH)=c_{\mathrm{mid}}(C)(\CH)\quad\text{for all }\CH\in\R,
+\end{gather*}
+and $c_{\mathrm{out}}$ of the family obtained from $\Fam$ by replacing its constant $C_{Tu}$ by that of $C$ equals $c_{\mathrm{out}}(C)$. Comparing the third entries of $c_{\mathrm{mid}}$ and the last entries of $c_{\mathrm{out}}$, a linked family has $C_{sz}(\Fam)=C_{sz}(C)$ and $\max(C_o,J)=C_{pde}(C)$.
+\end{definition}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}Fc.\allowbreak{}Par, GlobalTheory.\allowbreak{}Fc.\allowbreak{}Par.\allowbreak{}Pos, GlobalTheory.\allowbreak{}Fc.\allowbreak{}ParEv, GlobalTheory.\allowbreak{}Fc.\allowbreak{}Par.\allowbreak{}Of, GlobalTheory.\allowbreak{}Fc.\allowbreak{}EvP, GlobalTheory.\allowbreak{}Fc.\allowbreak{}Link, GlobalTheory.\allowbreak{}Fc.\allowbreak{}Link.\allowbreak{}csz, GlobalTheory.\allowbreak{}Fc.\allowbreak{}Link.\allowbreak{}host, GlobalTheory.\allowbreak{}EX.\allowbreak{}DC.\allowbreak{}setTu; scale contexts: GlobalTheory.\allowbreak{}Mem.\allowbreak{}Top.\allowbreak{}Ctx, GlobalTheory.\allowbreak{}EX.\allowbreak{}OB.\allowbreak{}ChGood}\par}
+
+\begin{lemma}[Calculus of eventual statements]\label{res:P0.S2.R04h.L1}
+\Origin{F}
+\textup{(i)} If $\mathcal Q$ and $\mathcal Q'$ hold eventually, so does $\mathcal Q\wedge\mathcal Q'$. If $\mathcal Q$ holds eventually and $\mathcal Q(\kappa)$ implies $\mathcal Q'(\kappa)$ for every $\kappa$, then $\mathcal Q'$ holds eventually.
+
+\textup{(ii)} If $\mathcal Q$ and $\mathcal Q'$ hold eventually at all contexts, so does $\mathcal Q\wedge\mathcal Q'$. If $\mathcal Q$ holds eventually at all contexts and $\mathcal Q(\kappa,\mathcal K)$ implies $\mathcal Q'(\kappa,\mathcal K)$ whenever $\mathcal K$ realises $\kappa$, then $\mathcal Q'$ holds eventually at all contexts.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}Fc.\allowbreak{}ParEv.\allowbreak{}and, GlobalTheory.\allowbreak{}Fc.\allowbreak{}ParEv.\allowbreak{}mono, GlobalTheory.\allowbreak{}Fc.\allowbreak{}EvP.\allowbreak{}and, GlobalTheory.\allowbreak{}Fc.\allowbreak{}EvP.\allowbreak{}mono, GlobalTheory.\allowbreak{}Fc.\allowbreak{}large\_\allowbreak{}of\_\allowbreak{}sup}\par}
+\begin{proof}
+(i) Let $\eps_0$ and $\eps_0'$ be the numbers given for $\mathcal Q$ and for $\mathcal Q'$, and take $\min(\eps_0,\eps_0')$. Let $\eps$, $C_8$, $C_5$, $c_6$, $C_{\mathrm{bad}}$ be as in \cref{res:P0.S2.R04h}~(2) with $\eps\le\min(\eps_0,\eps_0')$, let $\mathbf K_0$ and $\mathbf K_0'$ be the thresholds given for $\mathcal Q$ and for $\mathcal Q'$, and take the threshold $\max(\mathbf K_0,\mathbf K_0')$. A standard package $C$ with $C_{pde}=C_8$ that is large at $C_F$ for this threshold is $\mathbf K_0$-large and $\mathbf K_0'$-large at $C_F$ by \cref{res:P0.S2.R04f.L1}~(i). Let $c_1$ and $c_1'$ be the numbers given for $C$, and take $\max(c_1,c_1')$; for $c_D\ge\max(c_1,c_1')$ let $c_2$ and $c_2'$ be the numbers given, and take $\max(c_2,c_2')$. For every $c_h\ge\max(c_2,c_2')$ both $\mathcal Q$ and $\mathcal Q'$ hold at the tuple $(\eps,C,c_D,c_h,C_5,c_6,C_{\mathrm{bad}})$. For the implication keep the data $\eps_0$, $\mathbf K_0$, $c_1$, $c_2$ of $\mathcal Q$: at every resulting tuple $\kappa$ the statement $\mathcal Q(\kappa)$ holds, hence so does $\mathcal Q'(\kappa)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}Fc.\allowbreak{}ParEv.\allowbreak{}and} and \LeanRef{GlobalTheory.\allowbreak{}Fc.\allowbreak{}ParEv.\allowbreak{}mono}).
+
+(ii) Write $\mathcal Q^{\flat}(\kappa)$ for the statement ``if $\kappa$ is positive, then there is $x_0$ such that $\mathcal Q(\kappa,\mathcal K)$ holds for every scale context $\mathcal K$ that realises $\kappa$ and has scale $x\ge x_0$'', so that $\mathcal Q$ holds eventually at all contexts if and only if $\mathcal Q^{\flat}$ holds eventually. If $\mathcal Q^{\flat}(\kappa)$ and $(\mathcal Q')^{\flat}(\kappa)$ hold and $\kappa$ is positive, with numbers $x_0$ and $x_0'$, then $\mathcal Q\wedge\mathcal Q'$ holds at every context realising $\kappa$ with scale $x\ge\max(x_0,x_0')$; thus $\mathcal Q^{\flat}(\kappa)\wedge(\mathcal Q')^{\flat}(\kappa)$ implies $(\mathcal Q\wedge\mathcal Q')^{\flat}(\kappa)$, and the first assertion follows from the two assertions of (i). If $\mathcal Q(\kappa,\mathcal K)$ implies $\mathcal Q'(\kappa,\mathcal K)$ whenever $\mathcal K$ realises $\kappa$, then $\mathcal Q^{\flat}(\kappa)$ implies $(\mathcal Q')^{\flat}(\kappa)$ with the same $x_0$, and the second assertion follows from the second assertion of (i) (formalized as \LeanRef{GlobalTheory.\allowbreak{}Fc.\allowbreak{}EvP.\allowbreak{}and} and \LeanRef{GlobalTheory.\allowbreak{}Fc.\allowbreak{}EvP.\allowbreak{}mono}).
+\end{proof}
+
+\begin{lemma}[From an eventual statement at constructed points to a closed property]\label{res:P0.S2.R04h.L2}
+\Origin{F}
+Let $\mathsf Q$ be a slot, that is, a condition on the stage data (base, frame, twist data and core) from which the constructed points of a scale context are built (Part~XIV, \cref{res:P14.S2.R30ab}, bases, stage data, cores and slots), and let $\mathcal R(D,O)$ be a property of points with objects, a point with objects being a master datum $D$ together with size data on $D$ and the objects that a family attaches to its points: gate ties, a growth instance, a lattice instance, growth constants, a division extension, extra constants and extra data (Part~XIV, \cref{res:P14.S2.R30a}, points for a package and kits; \cref{res:P0.S2.R03}~(F7)). Assume that the statement ``$\mathcal R(D_\beta,O_\beta)$ holds for every constructed point $\beta$ of $\mathcal K$ lying in $\mathsf Q$'' (Part~XIV, \cref{res:P14.S2.R30ad}: a point with objects produced from the choices of $\mathcal K$) holds eventually at all contexts. Let $\cls$ be a class of families such that every $\Fam\in\cls$ is linked to some constant tuple $\kappa$, lies in the duty class of Part~XIV (\cref{res:P14.S2.R30c}~(c): the fixed page values and the standing duties), and at every $x>\xF$ and $i\in I(x)$ its point with objects $(\mathcal D_{x,i},O_{x,i})$ equals $(D_\beta,O_\beta)$ for a constructed point $\beta$ in $\mathsf Q$ of a scale context realising $\kappa$, and satisfies $\mathcal R$. Then for every class $\cls'\subseteq\cls$ the property
+$\mathcal P(\Fam,\CH)$: \emph{there is $x_0$ such that $\mathcal R(\mathcal D_{x,i},O_{x,i})$ holds for all $x\ge x_0$ with $x>\xF$ and all $i\in I(x)$}, is closed on $\cls'$ (\cref{res:P0.S2.R03}~(d)), with $\eps_1=1$, the zero threshold and $x_0=0$.
+
+The statement is complete up to the definitions of Part~XIV named in it (slots, points with objects, constructed points, the duty class).
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}Fc.\allowbreak{}validForConstructedPointClasses\_\allowbreak{}eventuallyWorkingClass, GlobalTheory.\allowbreak{}Fc.\allowbreak{}evaluation\_\allowbreak{}constantFamily (the variant with a value depending on $\kappa$), GlobalTheory.\allowbreak{}Fc.\allowbreak{}Row0, GlobalTheory.\allowbreak{}Fc.\allowbreak{}IsSel, GlobalTheory.\allowbreak{}Fc.\allowbreak{}Built, GlobalTheory.\allowbreak{}Fc.\allowbreak{}EvC, GlobalTheory.\allowbreak{}Fc.\allowbreak{}W3, GlobalTheory.\allowbreak{}Fc.\allowbreak{}Row.\allowbreak{}elim, GlobalTheory.\allowbreak{}Fc.\allowbreak{}pick\_\allowbreak{}isSel}\par}
+\begin{proof}
+Let $\eps\in(0,1]$, let $\mathbf K$ be the zero threshold ($K_{\mathrm{pre}}=0$ and $K_{\mathrm{mid}}$, $K_{\mathrm{last}}$ identically $0$), and let $\Fam\in\cls'$ be of parameter $\eps$ and $\mathbf K$-large at some $\CH$ (largeness is not used). Since $\Fam\in\cls'\subseteq\cls$, the property $\mathcal R$ holds at $(\mathcal D_{x,i},O_{x,i})$ for every $x>\xF$ and every $i\in I(x)$, so $\mathcal P(\Fam,\CH)$ holds with $x_0=0$.
+\end{proof}
+
+In the formalization the lemma is stated in the form: \emph{the closed property $\mathcal P$ is a row} (Part~XIV, \cref{res:P14.S2.R30c}), that is, there is an eventual property of bundles (here: $\mathcal R$ itself, with trivial bundles), and $\mathcal P$ is closed on the working class of every class with a selection for it. The hypothesis that $\mathcal R$ holds eventually at the constructed points is not used in the proof above; it is used to show that classes $\cls$ as in the lemma exist and contain large families. The class $\clsA$ of the proof is defined as the class of families linked to some $\kappa$ whose points carry (for positive $\kappa$) data built for $\kappa$ with the property supplied by the eventual statements, and a selection is chosen on it (\cref{res:P14.S4.R04}, Part~XIV: one class and one choice of automorphic realisations). That $\clsA$ contains, for every threshold $\mathbf K$, a $\mathbf K$-large design is the theorem on design choices (\cref{res:P14.S3.R10}), whose proof chooses the package $\max(\mathbf K^{\sharp},\mathbf K_0)$-large (\cref{res:P0.S2.R04f.L1}~(ii)), with $\mathbf K^{\sharp}$ the threshold of level~5 and $\mathbf K_0$ the threshold of the eventual statements (level~7a of \cref{res:P0.S2.R04}). Thus the threshold $\mathbf K_0$, which may depend on $(\eps,C_8,C_5,c_6,C_{\mathrm{bad}})$, never has to be expressed through the tier $c_{\mathrm{out}}$ of a family: it enters only the construction of the designs, where $C_8,C_5,c_6,C_{\mathrm{bad}}$ have already been chosen.
+
+%=====================================================================
+\begin{definition}[The second size record: parameters and weight data of the prime-sum estimate]\label{res:P0.S2.R04i}
+\Origin{F}
+% STATUS (revision 3): checked for the full paper
+The estimate for sums $\sum_l\mathrm J(l)\log l$ over primes $l$ that is stated in \cref{res:P0.S2.R04i.rem} and used in Part~XIII of the full paper is formulated for an abstract record, independent of points and families; we fix its notation here. (The record is not the size data of \cref{res:P0.S2.R04b}; the formalization uses the same name for both.)
+
+\textbf{(1) Parameter lists.} A \emph{parameter list} is $\mathsf P=(k,m,t,f,n,N_r;\ L,x,b',\eta,S)$ with $k,m,t,f,n,N_r\in\N$ and $L,x,b',\eta,S\in\R$. Put
+\begin{gather*}
+b=e^{L},\quad w_\flat=\frac{b'}{xn},\quad N=k+m(t+1),\quad \mathrm h=b+S+\eta+t+1,\\
+\ell^{*}=\frac{m\,b}{n\,t^{2}(N+t)L^{2}+k\,n^{2}(S+t+L)},
+\end{gather*}
+\[
+\ell_J=\frac{m\,b\,L}{k\,(m+t)\log(3\mathrm h)},\qquad k_{\max}=\Bigl\lfloor\frac{2b}{\ell^{*}}\Bigr\rfloor,\qquad \varkappa(l)=\Bigl\lfloor\frac{\mathrm h}{l-1}\Bigr\rfloor\quad(l\in\N,\ l\ge2).
+\]
+A natural number $l$ is \emph{exceptional} if it divides some integer $z$ with $b-\tfrac{t-1}2-k_{\max}\le z\le b+S+\eta+1+\tfrac{t-1}2+k_{\max}$.
+The expressions $w_\flat$, $\ell^{*}$, $\ell_J$, $k_{\max}$, $\varkappa(l)$ and the notion of an exceptional number are used only for lists that satisfy the following \emph{basic conditions}:
+\begin{gather*}
+x\ge1;\qquad b'>0;\qquad m\ge1;\qquad n\ge1;\qquad f\ge1;\\
+k+m+4\le t;\qquad 3m<t;\qquad m\le k;\\
+\eta\le\frac{b}{t^{3}fk^{3}};\qquad N_r+1=k+m+t;\qquad t\le\eta;\qquad S\ge0
+\end{gather*}
+(the quotient $b/(t^{3}fk^{3})$ is formed for $k\ge m\ge1$, $t\ge k+m+4\ge6$ and $f\ge1$, which the conditions before it give). Under the basic conditions $\eta\ge t\ge6$ and $b\ge\eta\,t^{3}fk^{3}\ge t^{4}>1$, so that $L=\log b>0$; hence $\mathrm h>b>1$, $\log(3\mathrm h)>0$, all denominators in the two displays above are positive, $\ell^{*}>0$ and $\ell_J>0$, and $k_{\max}$ and $\varkappa(l)$ ($l\ge2$) are integers $\ge0$.
+The list $\mathsf P$ is \emph{admissible} if it satisfies the basic conditions and, in addition, $b'+S+\eta+b/\ell^{*}<\ell^{*}$ and $2\eta+t+8b/\ell^{*}+7<\ell^{*}$. An admissible list is \emph{large} if $L\ge4$; $48k^{2}t^{2}<b$; $12\,k\,t\,b'<b$; $2(2b/\ell^{*}+t)<w_\flat$; and $S+b'(1+\tfrac1x+\tfrac1{x^{2}})+\eta+\tfrac{t-1}2\le2b'$. (The formalization states the fourteen conditions of admissibility and the five conditions of largeness for every parameter list, with its total conventions for quotients, logarithms and integer parts, \cref{res:P0.S2.R01}~(4); for lists satisfying the basic conditions no such convention is used, and the estimate of \cref{res:P0.S2.R04i.rem} assumes admissibility together with largeness.)
+
+\textbf{(2) Weight data.} \emph{Weight data} over a finite set $\iota$ consist of a subset $\iota_2\subseteq\iota$ (the thick indices), a finite set $\mathrm{Sp}\subset\N$, a function $\mathrm J\colon\N\to\N$, functions $\mathrm{ex},\mathrm{ecl},\mathrm{mw},\mathrm{mw}^{F}\colon\iota\times\N\to\N$, functions $\mathrm q,\mathrm j\colon\iota\to\N$, functions $\mathrm{lo},\mathrm{hi},\mathrm{mx}\colon\iota\to\Z$ and a function $\mathrm{hw}\colon\iota\to\R$. Let $\mathsf P$ be a parameter list satisfying the basic conditions of (1). For $\tau\in\iota$ and a prime $l$ put
+\[
+\operatorname{depth}(\tau,l)=\mathrm q_\tau\,\mathrm h+\bigl(l\,\mathrm{mw}^{F}(\tau,l)+\mathrm{mw}(\tau,l)\bigr)\bigl(t+2\varkappa(l)\bigr),
+\]
+let $\mathrm d_0=\mathrm d_0(\tau,l)$ be the least integer $\nu\ge1$ with $l\mid\mathrm{lo}_\tau-\mathrm{mx}_\tau-\nu$, and put
+\begin{multline*}
+c_W(\tau,l)=(\mathrm q_\tau+2\mathrm j_\tau)\Bigl(\frac{\mathrm h+N_r}{l-1}+6\Bigr)+\mathrm{ecl}(\tau,l)\\
++k\Bigl(\frac Sl+\mathbf 1\bigl[\exists\,y\in\Z:\ \mathrm{lo}_\tau\le y\le\mathrm{hi}_\tau,\ l\mid y-\mathrm{mx}_\tau\bigr]\Bigr)\\
++\mathbf 1\bigl[\mathrm d_0<\mathrm{lo}_\tau-\mathrm{mx}_\tau\bigr]\min\Bigl(k,t,\frac{\operatorname{depth}(\tau,l)}{\mathrm d_0}\Bigr)+\frac{\operatorname{depth}(\tau,l)}{l}\Bigl(1+\pos{\log\tfrac{\mathrm h}{l}}\Bigr),
+\end{multline*}
+where $\mathbf 1[\cdot]$ is $1$ if the condition holds and $0$ otherwise.
+
+\textbf{(3) Inputs.} Let $\mathsf P$ satisfy the basic conditions of (1). The weight data \emph{satisfy the inputs for $\mathsf P$} if:
+\begin{enumerate}[leftmargin=3.2em,itemsep=1pt]
+\item[(I1)] $\abs\iota=f$;
+\item[(I2)] $\abs{\mathrm{Sp}}\le5$;
+\item[(I3)] for every prime $l$ with $l\le\ell_J$, or $l$ exceptional, or $l\in\mathrm{Sp}$: $\mathrm J(l)\le\sum_{\tau\in\iota}\mathrm{ex}(\tau,l)$;
+\item[(I4)] for every prime $l>\ell_J$ that is not exceptional, not in $\mathrm{Sp}$, and satisfies $\mathrm h+N_r<l^{2}$, $N_r+1<l$ and $t+2\varkappa(l)<l$: $\ \mathrm J(l)\le\sum_{\tau\in\iota_2}\min\bigl(\mathrm{ex}(\tau,l),c_W(\tau,l)\bigr)+\sum_{\tau\notin\iota_2}\mathrm{ex}(\tau,l)$;
+\item[(I5)] for $\tau\notin\iota_2$ and every prime $l$: $\mathrm{ex}(\tau,l)=0$ if $l>\mathrm{hw}_\tau$, and $\mathrm{ex}(\tau,l)\log l\le\binom{N_r}2\log\mathrm{hw}_\tau$ if $l\le\mathrm{hw}_\tau$;
+\item[(I6)] for $\tau\in\iota_2$ and every prime $l$: $\mathrm{ex}(\tau,l)=0$ if $l>\mathrm h$; $\ \mathrm{ex}(\tau,l)\log l\le\binom{N_r}2\log\mathrm h$; and $\mathrm{ex}(\tau,l)\log l\le k(m+t)\log(3\mathrm h)+k^{2}\log(S+k)$ if $l\ge2\eta+t$;
+\item[(I7)] for $\tau\in\iota_2$ and every prime $l>S+k$: $\mathrm{ecl}(\tau,l)=0$;
+\item[(I8)] for $\tau\in\iota_2$: $0\le\mathrm{mx}_\tau<\mathrm{lo}_\tau\le\mathrm{hi}_\tau\le\mathrm h$, $\ \mathrm{hi}_\tau-\mathrm{lo}_\tau\le S$, and $\mathrm q_\tau+\mathrm j_\tau\le m$;
+\item[(I9)] for $\tau\notin\iota_2$: $\mathrm{hw}_\tau\le S+b'(1+\tfrac1x+\tfrac1{x^{2}})+\eta+\tfrac{t-1}2$ or $\mathrm{hw}_\tau\le S+w_\flat+\eta+\tfrac{t-1}2$.
+\end{enumerate}
+They have \emph{no window} if $\mathrm{mw}(\tau,l)=\mathrm{mw}^{F}(\tau,l)=0$ for every $\tau\in\iota$ and every prime $l>\ell_J$ that is not exceptional.
+\end{definition}
+{\raggedright\Lean{Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LogSmallConstantBounds.\allowbreak{}SizeData\textsubscript{2} (the weight data), Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LogSmallConstantBounds.\allowbreak{}Par, Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LogSmallConstantBounds.\allowbreak{}Par.\allowbreak{}Hyp (admissible), Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LogSmallConstantBounds.\allowbreak{}Par.\allowbreak{}Large, Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LogSmallConstantBounds.\allowbreak{}Par.\allowbreak{}Excl (exceptional), Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LogSmallConstantBounds.\allowbreak{}SizeData\textsubscript{2}.\allowbreak{}depth, Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LogSmallConstantBounds.\allowbreak{}SizeData\textsubscript{2}.\allowbreak{}cW, Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LogSmallConstantBounds.\allowbreak{}SizeData\textsubscript{2}.\allowbreak{}Inputs, Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LogSmallConstantBounds.\allowbreak{}SizeData\textsubscript{2}.\allowbreak{}NoWindow, Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}IlInd, Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}d0}\par}
+
+% STATUS (revision 3): checked for the full paper
+In the application in Part~XIII the list $\mathsf P$ is read off a point: $k,m,t,f,n$ are the ranks, $x$ and $b'$ are those of the scale, and $L=\Lx$, $\eta=\eta_{\mathrm{sz}}$, $S=S_{\mathrm c}$, $N_r=k+m+t-1$; then $N=N_m$, $w_\flat$ is the thin weight $w_\flat(n)$ of \cref{res:P0.S2.R02}~(1), $\ell^{*}$ is the number of \cref{res:P0.S2.R04a}~(7), and admissibility contains (P14), (P44), (P51), (P52) of \cref{res:P0.S2.R04d}. This dictionary is given for orientation only; the instantiation of the record, and the verification of its hypotheses at the points of a family, belong to Part~XIII.
+
+\begin{remark}[The estimate for the second size record]\label{res:P0.S2.R04i.rem}
+% STATUS (revision 3): checked for the full paper
+The following estimate is a theorem of the formalization (the last declaration of the \textsc{Lean} line below). Its proof is not reconstructed in this paper: Part~XIII uses it, in a form that it calls the recursion sum and whose formal proof rests on the present estimate, in its lemma on the sum of the recorded exponents (Part~XIII, \S4, \cref{res:P13.S4.R47.L7}), on the way to the exponent statement (\cref{res:P13.S4.R07}, the bound for the local exponents of the theta lattices), and records the derivation of the recursion sum as an open item of a Ledger remark (\cref{res:P13.S4.R47.Ledger}, item~(2); \cref{res:D.1}). Assume the bound $\pi(y)<1.26\,y/\log y$ for all real $y>1$ for the number $\pi(y)$ of primes $\le y$ (it follows from the inequality $\pi(y)<1.25506\,y/\log y$, valid for $y>1$, of J.~B.~Rosser and L.~Schoenfeld, Approximate formulas for some functions of prime numbers, Illinois J. Math.\ 6 (1962), 64--94, Corollary~1, (3.6)). In the formalization this bound is likewise a hypothesis of the estimate, stated as: for every real $y>1$ the number of primes $p\le\floor y$ is $<1.26\,y/\log y$ (\LeanRef{Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LogSmallConstantBounds.\allowbreak{}PrimeCountingBound}); the formalization also proves the bound, without reference to the literature (\LeanRef{Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}Top.\allowbreak{}prime\_\allowbreak{}count\_\allowbreak{}bound\_\allowbreak{}rs}), and the estimate is applied with it. If $\mathsf P$ is admissible and large, and the weight data over $\iota$ satisfy the inputs for $\mathsf P$ and have no window, then for every finite set $Q$ of primes
+\begin{multline*}
+\sum_{l\in Q}\mathrm J(l)\log l\ \le\ \abs{\iota_2}\bigl(30\,m\,b\,L^{2}+2k(S+1)(L+2)\bigr)\\
++1.3\,f\,N_r^{2}\,b'+\bigl(S+\eta+t+2k_{\max}+6\bigr)f\,N_r^{2}\,L .
+\end{multline*}
+\end{remark}
+{\raggedright\Lean{Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LogSmallConstantBounds.\allowbreak{}TotalElementary, Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LogSmallConstantBounds.\allowbreak{}totalBound, Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LogSmallConstantBounds.\allowbreak{}PrimeCountingBound, Formalism.\allowbreak{}CohomologicalDescent.\allowbreak{}LogSmallConstantBounds.\allowbreak{}totalElementary\_\allowbreak{}holds}\par}
+
+%=====================================================================
+\begin{definition}[Hermitian lattices over number fields: one normalisation of slopes and heights]\label{res:P0.S2.R05}
+\Origin{F}
+Let $\mathbb K$ be a totally complex number field of degree $n_{\mathbb K}=[\mathbb K:\Q]$ and discriminant $d_{\mathbb K}$; it has $r_2=n_{\mathbb K}/2$ infinite places, and for each infinite place $v$ we fix one of the two complex embeddings $\sigma_v\colon\mathbb K\to\C$ inducing it. A \emph{framed lattice} $A=(V,b,(X_v)_v,N)$ consists of a finite-dimensional $\mathbb K$-vector space $V$ with a basis $b=(b_i)_{i\in I}$, a matrix $X_v\in M_I(\C)$ for every infinite place $v$, and an $\cO_{\mathbb K}$-submodule $N\subseteq V$; it is \emph{good} if $\det X_v\ne0$ for all $v$, $N$ is finitely generated and $\mathbb KN=V$. In the rest of the definition all framed lattices are good. For $y\in V$ let $[y]_v=(\sigma_v(y_i))_{i\in I}\in\C^{I}$, where $y=\sum_iy_ib_i$, and put $\norm y_v=\abs{X_v^{-1}[y]_v}$, the standard hermitian norm of $\C^{I}$ (the columns of $X_v$ are an orthonormal frame at $v$). The \emph{realisation} $\rho\colon V\to\bigoplus_v\C^{I}$, $\rho(y)=(X_v^{-1}[y]_v)_v$, takes values in a Euclidean space of real dimension $2r_2\abs I$ with $\abs{\rho(y)}^{2}=\sum_v\norm y_v^{2}$. For a discrete subgroup $\Lambda$ of a Euclidean space let $\covol(\Lambda)=\det\bigl(\langle e_a,e_c\rangle\bigr)_{a,c}^{1/2}$ for a $\Z$-basis $(e_a)$ of $\Lambda$ and $\rk_{\Z}\Lambda$ its rank. Since the $X_v$ are invertible and $\mathbb KN=V$, $\rho$ is injective and $\rho N$ is a lattice of rank $n_{\mathbb K}\abs I$ in this space (as for the Minkowski embedding of $\cO_{\mathbb K}$), so $\rho N'$ is discrete for every $\cO_{\mathbb K}$-submodule $N'\subseteq N$. For an $\cO_{\mathbb K}$-submodule $N'\subseteq N$ of a good framed lattice put $\rk N'=\dim_{\mathbb K}\mathbb KN'$ and, if $N'\ne0$,
+\[
+\operatorname{slope}(N')=-\frac{\log\covol(\rho N')}{\rk_{\Z}(\rho N')},\qquad
+\slope(N')=2\operatorname{slope}(N')-\log2+\frac{\log\abs{d_{\mathbb K}}}{n_{\mathbb K}};
+\]
+and if $N\ne0$ (equivalently $V\ne0$), put
+\begin{gather*}
+\mumax(N)=2\sup_{0\ne N'\subseteq N}\operatorname{slope}(N')-\log2+\frac{\log\abs{d_{\mathbb K}}}{n_{\mathbb K}},\\
+\mumin(N)=2\inf_{N''}\operatorname{slope}(\rho N/\rho N'')-\log2+\frac{\log\abs{d_{\mathbb K}}}{n_{\mathbb K}},
+\end{gather*}
+% STATUS (revision 3): checked for the full paper
+where $N'$ runs over the non-zero $\cO_{\mathbb K}$-submodules of $N$; $N''$ runs over the $\cO_{\mathbb K}$-submodules $N''\subsetneq N$ that are \emph{saturated} ($\rho N\cap\R\rho N''=\rho N''$); and $\rho N/\rho N''$ is the image of $\rho N$ under the orthogonal projection onto $(\R\rho N'')^{\perp}$, a non-zero discrete group because $N''$ is saturated and $N''\ne N$, with $\operatorname{slope}$ of a non-zero discrete group defined by the same formula. Both sets of slopes are non-empty (take $N'=N$ and $N''=0$). The first is bounded above and the second is bounded below, so that $\mumax(N)$ and $\mumin(N)$ are real numbers: by Minkowski's convex body theorem the covolume of a subgroup of rank $j\ge1$ of the lattice $\rho N$ is at least $(\lambda_1/2)^{j}$ times the volume of the unit ball of $\R^{j}$, where $\lambda_1>0$ is the length of a shortest non-zero vector of $\rho N$, and $\covol(\rho N/\rho N'')=\covol(\rho N)/\covol(\rho N'')$ for saturated $N''$ (see also the entry on the Harder--Narasimhan filtration of hermitian lattices in Appendix~A.3 of the full paper, \cref{res:A.3.2}). The \emph{log-covolume} of $N$ is
+\[
+\lcv(N)=\frac2{n_{\mathbb K}}\log\Bigl(2^{r_2\rk N}\,\abs{d_{\mathbb K}}^{-\rk N/2}\,\covol(\rho N)\Bigr).
+\]
+For a non-zero $\mathbb K$-linear map $\varphi\colon V\to W$ between the spaces of two framed lattices, with bases $b,b'$ and frames $(X_v),(X'_v)$, let $\norm\varphi_v>0$ be the operator norm of the matrix $X_v'^{-1}[\varphi]_vX_v$, where $[\varphi]_v$ is the matrix of $\varphi$ in the bases $b,b'$ with $\sigma_v$ applied to its entries, and put
+\[
+\hgt(\varphi)=\frac1{r_2}\sum_v\log\norm\varphi_v^{2}.
+\]
+% STATUS (revision 3): checked for the full paper
+The formalization defines the same expressions for every framed lattice over every number field, with its total conventions (the inverse of a singular matrix is $0$, the covolume of a non-discrete subgroup is $0$, $\log0=0$, a quotient by the rank $0$ is $0$, the supremum or infimum of an empty or unbounded set of real numbers is $0$, and the number $r_1+r_2$ of infinite places in place of $r_2$); in this paper they are taken only in the cases stated here. This normalisation of $\slope$, $\mumax$, $\mumin$, $\lcv$ and $\hgt$ is used in all Parts of the full paper; Part~III recalls it with the dual lattice and the place weights (\cref{res:P3.S1.R01}). For the coefficient field $\LL$ of a point, which is totally complex, $\mathbb K=\LL$ and $n_{\mathbb K}=[\LL:\Q]$.
+\end{definition}
+{\raggedright\Lean{Formalism.\allowbreak{}HN.\allowbreak{}slope, Formalism.\allowbreak{}HN.\allowbreak{}muDef, Formalism.\allowbreak{}HN.\allowbreak{}muMaxDef, Formalism.\allowbreak{}HN.\allowbreak{}muMinDef, Formalism.\allowbreak{}HN.\allowbreak{}muMax, Formalism.\allowbreak{}HN.\allowbreak{}muMin, Formalism.\allowbreak{}HN.\allowbreak{}IsSat, Formalism.\allowbreak{}HN.\allowbreak{}zl, Formalism.\allowbreak{}F.\allowbreak{}covol, Formalism.\allowbreak{}F.\allowbreak{}slope, Formalism.\allowbreak{}F.\allowbreak{}quot, Formalism.\allowbreak{}HermitianLatticesTheory.\allowbreak{}realize, Formalism.\allowbreak{}HermitianLatticesTheory.\allowbreak{}fcoord, Formalism.\allowbreak{}HN.\allowbreak{}ht, Formalism.\allowbreak{}DivisionValues.\allowbreak{}lcv, Formalism.\allowbreak{}HN.\allowbreak{}htMap, Formalism.\allowbreak{}HN.\allowbreak{}opNormAt, Formalism.\allowbreak{}BasicNotions.\allowbreak{}HLat, Formalism.\allowbreak{}BasicNotions.\allowbreak{}HLat.\allowbreak{}Good}\par}
+
+\begin{remark}[Two identities for the normalisation]\label{res:P0.S2.R05.rem}
+\textup{(i)} \emph{If the framed lattice is good and $N\ne0$, then $\lcv(N)=-\rk N\cdot\slope(N)$.} Indeed $\rho$ is injective, since every $X_v$ is invertible, and $N$ is a finitely generated torsion-free $\cO_{\mathbb K}$-module, so $\rk_{\Z}(\rho N)=n_{\mathbb K}\rk N$; then $-\rk N\cdot\slope(N)=\frac2{n_{\mathbb K}}\log\covol(\rho N)+\rk N\log2-\rk N\,\frac{\log\abs{d_{\mathbb K}}}{n_{\mathbb K}}$, which is $\lcv(N)$ because $2r_2=n_{\mathbb K}$ (formalized as \LeanRef{Formalism.\allowbreak{}BasicNotions.\allowbreak{}bridge\_\allowbreak{}hn\_\allowbreak{}mu\_\allowbreak{}holds}).
+
+\textup{(ii)} \emph{$\slope$ is twice the normalised Arakelov slope.} Give $N$ the hermitian metrics $\norm\cdot_v$ at $\sigma_v$ and their conjugates at $\bar\sigma_v$. The Euclidean structure on $N\otimes_{\Z}\R$ used in Arakelov theory, $\sum_{\sigma}\norm{\sigma(y)}^{2}$ over all $n_{\mathbb K}$ embeddings, is twice the one of $\rho$; hence its covolume is $\covol'=2^{n_{\mathbb K}\rk N/2}\covol(\rho N)$. We use the normalisation of J.-B.~Bost, P\'eriodes et isog\'enies des vari\'et\'es ab\'eliennes sur les corps de nombres, S\'em.\ Bourbaki 1994/95, exp.~795, Ast\'erisque 237 (1996), 115--161, Appendice~A: the Arakelov degree of a hermitian line bundle $\overline L$ with a non-zero section $s$ is $\log\#(L/\cO_{\mathbb K}s)-\sum_{\sigma}\log\norm{s}_\sigma$, the sum being over all $n_{\mathbb K}$ embeddings; $\widehat{\deg}(\overline N)$ is the degree of the top exterior power of $\overline N$; and the normalised slope is $\widehat\mu(\overline N)=\widehat{\deg}(\overline N)/(n_{\mathbb K}\rk N)$. In terms of covolumes, $\widehat{\deg}(\overline N)=-\log\covol'+\tfrac{\rk N}2\log\abs{d_{\mathbb K}}$ (both sides change by the same amount when the metrics are changed, and they agree for $N=\cO_{\mathbb K}^{\rk N-1}\oplus\mathfrak a$ with the standard metrics, to which every $N$ is isomorphic as a module); in particular $\widehat{\deg}(\overline{\cO}_{\mathbb K})=0$. This gives
+\[
+\widehat\mu(\overline N)=\operatorname{slope}(N)-\tfrac12\log2+\frac{\log\abs{d_{\mathbb K}}}{2n_{\mathbb K}}=\tfrac12\slope(N).
+\]
+In particular $\slope(\cO_{\mathbb K})=0$ for $V=\mathbb K$, $b=(1)$ and $X_v=1$, since $\covol(\rho\,\cO_{\mathbb K})=2^{-r_2}\abs{d_{\mathbb K}}^{1/2}$. The inequalities $\mumin(N)\le\slope(N)\le\mumax(N)$ are immediate from the definitions (take $N'=N$ and $N''=0$). Item (ii) is recorded for comparison with the literature and is not used in the proof.
+\end{remark}
+{\raggedright\Lean{Formalism.\allowbreak{}BasicNotions.\allowbreak{}bridge\_\allowbreak{}hn\_\allowbreak{}mu, Formalism.\allowbreak{}BasicNotions.\allowbreak{}bridge\_\allowbreak{}hn\_\allowbreak{}mu\_\allowbreak{}holds, Formalism.\allowbreak{}L2.\allowbreak{}Geo.\allowbreak{}Def.\allowbreak{}G1.\allowbreak{}lcv\_\allowbreak{}eq\_\allowbreak{}mu, Formalism.\allowbreak{}BasicNotions.\allowbreak{}HLat.\allowbreak{}lcv}\par}
+
+%=====================================================================
+\begin{remark}[Table of principal symbols]\label{res:P0.S2.R06}
+\Origin{F}
+% STATUS (revision 3): checked for the full paper
+The following table lists the principal symbols of the paper, as far as they occur in Part~0, with their meaning and the place of their definition. The table gives the principal meaning of each symbol. A few letters also have a second, local meaning, which is declared where it occurs; in Part~0 these include: $t$, which is the third rank and, when bound by ``$t\in\Top$'', an element of $A$ (\cref{res:P0.S2.R04a}); $\tau$, which is an element of $\Pl$ and, with a place $w$ of $\LL$ as argument, the operator cost $\tau(w)$ (\cref{res:P0.S2.R04a}); $u$, which is a word of a point and, in Theorem~B, a class in $A$ (\cref{res:P0.S1.R05}); $o$, which is printed both for the order of $\psi$ (\cref{res:P0.S1.R03}) and for the index $n/n_0=[A:\Azero]$ of a frame (\cref{res:P0.S2.R02}~(2)); $n$, which is $\abs A$ and also the index of summation of Dirichlet series and of sums $\sum_{n\le y}$ (\cref{res:P0.S2.R01}); $b$, which is $e^{\Lx}$ and, in \cref{res:P0.S2.R05} only, the basis of a framed lattice (where also $A$ and $N$ denote a framed lattice and its module); $p$, which is a prime and also, in the standard package $\mathrm{St}(C_{T2},C_8,p,\mathsf m,\mathsf l)$ and at level~(7b) of \cref{res:P0.S2.R04}, a real number; the letters $x$, $\eps$, $b$, $b'$, $a$, $k$, $m$, $\eta$, $\Xfl$, which in the conditions \textup{(H)}, \textup{(Z)} and Theorem~B of Section~1 denote arbitrary numbers subject only to the conditions stated there (see the sentence before \cref{res:P0.S1.R05}); and the letters of a parameter list in \cref{res:P0.S2.R04i}, which are abstract parameters that the application in Part~XIII specialises to the quantities of a point with the same names. The label \textup{(Z)} is used for two lists: \textup{(Z1)} to \textup{(Z5)} before Theorem~B are the size conditions of that theorem (they are the conditions \textup{(Z)} of Part~I, \S5; see the comparison after \cref{res:P1.S5.R15}), and \textup{(Z1)} to \textup{(Z23)} in \cref{res:P0.S2.R04c} are the size conditions of a point. The word \emph{inert} has a wider meaning in Section~1 and in Part~I than in the classification of \cref{res:P0.S2.R03}~(a7), as is said there. For Part~I the principal letters with a second meaning are listed at the beginning of that Part; for the other Parts this was not examined. References to other Parts point to the place of the full definition; the meaning given in the middle column is the one used in this Part.
+\end{remark}
+\Lean{(none: a table of notation)}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
+\toprule
+symbol & meaning & defined in\\
+\midrule
+\endfirsthead
+\toprule
+symbol & meaning & defined in\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{@{}l}{\emph{Characters and the detector}}\\
+$\psi$; $\ord$; $\cond$ & the primitive character under study; its order; its conductor & \cref{res:P0.S1.R03}\\
+$\Lev$ & the primitive characters inducing the powers of $\psi$ & \cref{res:P0.S1.R03}\\
+$\chi$, $\xi$ & a Dirichlet character; an element of $\Lev$ & \cref{res:P0.S2.R01}\\
+$\Sramp{\chi}(y)$; $\gch{\chi}(y)$ & the ramp sum $\sum_{n\le y}\vM(n)\chi(n)(y/n-1)$; $\Sramp{\chi}(y)+y\LdL{\chi}$ & \cref{res:P0.S1.R03}\\
+$\Gz$; $\Gdet$ & $\Sramp{1}(y)-y\log y+(1+\gamma)y$; the detector & \cref{res:P0.S1.R03}\\
+$\Kopsi$ & $\sum_{\xi\in\Lev,\ \xi\ne1}\abs{\LdL{\xi}}$, a constant of the character & \cref{res:P0.S2.R04}, level~1\\
+$\cpsi$, $\ezero$ & $\abs A=\cpsi2^{\pg}$ for the host fields of $\psi$ with $\pg\ge\ezero$ & \cref{res:P0.S1.R07}\\
+\multicolumn{3}{@{}l}{\emph{Scale}}\\
+$x$, $\eps$, $J$; $\eps_z$ & the scale, the exponent ($0<\eps<\tfrac1{52}$), $J\ge1$; $\eps_z=\eps/J$ & \cref{res:P0.S2.R02}~(1)\\
+$\Lx$, $b$, $a$ & $x^{\eps}$, $e^{\Lx}$, $xb$ & \cref{res:P0.S2.R02}~(1)\\
+$\Xfl$, $b'$, $\dOne$, $\pzero(k)$ & $\exp(x^{\eps/3})$, $a/\Xfl$, $x^{-\eps/8}$, $k^{2}x^{26}$ & \cref{res:P0.S2.R02}~(1)\\
+$w_\flat(n)$, $X_{\flat\flat}(n)$ & $b'/(xn)$ (the thin weight), $xn\Xfl$ & \cref{res:P0.S2.R02}~(1)\\
+$\theta_Z$ & $\eps/100$, the slack of the size conditions & \cref{res:P0.S2.R04c}\\
+\multicolumn{3}{@{}l}{\emph{The host}}\\
+$q$, $d$; $\Kd$; $\chid$ & the auxiliary primes, $q\equiv3\ (8)$, $d\equiv7\ (16)$; $\Kd=\Q(\sqrt{-d})$; the quadratic character modulo $d$ & \cref{res:P0.S2.R03}~(a); $\chid$: \cref{res:P0.S2.R04b}~(S7)\\
+$\pg$ & the integer of a frame; at the scales of Theorem~C, $x^{2+8\eps}\le\cpsi2^{\pg}\le2x^{2+8\eps}$ & \cref{res:P0.S2.R02}~(2); \cref{res:P0.S1.R07}\\
+$Q_S$; $Q_Sqd$ & the auxiliary modulus, $2^{\pg+2}\mid Q_S$; the conductor of the host & \cref{res:P0.S2.R03}~(a)\\
+$E$, $\Ep$, $\rd_E$ & the host CM field, its totally real subfield, its root discriminant & \cref{res:P0.S2.R03}~(a), \cref{res:P0.S2.R01}~(5)\\
+$A$, $\Azero$, $n$, $n_0$, $f$, $o$ & $\Gal(E/\Q)\cong\{\pm1\}^{2}\times A$; a cyclic subgroup; $n=\abs A$, $n_0=\abs{\Azero}$, $f=2n$, $o=n/n_0$ & \cref{res:P0.S2.R02}~(2)\\
+$\Pl$; $\tau_1(s)$, $\tau_2(s)$ & the places (a subgroup of order $f$ indexing the CM type); its elements & \cref{res:P0.S2.R02}~(2)\\
+$G^\times$ & the sign group $\{\pm1\}^{2}\times A$ of a frame (Part~I also uses its additive form $G=(\Z/2\Z)^{2}\times A$) & \cref{res:P0.S1.R05}, \cref{res:P1.S5.R09}\\
+$\varphi_0$, $\varphi_\tau$ & an embedding of the CM type; $\varphi_0\circ\mathrm{gal}^{-1}(\tau)$ & \cref{res:P0.S2.R03}~(a3)\\
+$\Top$, $\Thick$; $u_0$ & the top set, the thick set; the base class $u_0\in A$ & \cref{res:P0.S2.R03}~(a)\\
+top, thick, thin place & $\tau_1(t)$ with $t\in\Top$; $\tau_2(sa_0+u_0)$ with $s\in\Thick$; the others & \cref{res:P0.S2.R04a}~(1)\\
+$\delta_2$ & $\abs{\Thick}/n$, the thick density & \cref{res:P0.S2.R04b}~(S10)\\
+$g_0,g_1$; $p_{de},p'_{de}$; $q_0$ & two pairs of distinguished level primes of the host; the extra prime of a good host & \cref{res:P0.S2.R03}~(a); \cref{res:P0.S2.R04h}; Part~II, \cref{res:P2.S5.R05a}\\
+$\mathfrak c_K$; $L_w$; $B_{\mathrm{spl}}$ & an ideal of $\cO_{\Kd}$; the window length; the split bound & \cref{res:P0.S2.R03}~(a)\\
+$\ell_1$ & $\re\LdL{\chid}$ & \cref{res:P0.S2.R04b}~(S7)\\
+\multicolumn{3}{@{}l}{\emph{The inert count (Theorem B)}}\\
+$\ASK(a,t,w)$, $\MAIN(a,w)$ & the inert-prime count and its main term & \cref{res:P0.S1.R05}\\
+$\gap(u)$; $\Brk$ & the gap of a class $u$; the bracket bounding it & \cref{res:P0.S1.R05}\\
+\multicolumn{3}{@{}l}{\emph{Ranks, block lengths, spaces}}\\
+$k$, $m$, $t$; $r$ & the rank of $\Xdef0$, the number of lifts, the step of the chain; $r=k+m-1$ & \cref{res:P0.S2.R02}~(3)\\
+$N_j$; $r_S$ & $k+j(t+1)$, the rank of $\Xdef j$; $\tfrac m2-1$ & \cref{res:P0.S2.R02}~(3)\\
+$T_O$, $n_W$, $n_P$, $P_{*}$, $D_p$, $s_{*}$ & the order, the block length, $8fr+4$, the precision, $f\binom r2$, $r+6$ & \cref{res:P0.S2.R04e}\\
+$\Xdef j$, $\Yind j$, $\Xlast$ & the definite chain (rank $N_j$), the indefinite chain (rank $r+jt$), its last space (rank $r+mt$) & \cref{res:P0.S2.R02}~(3)\\
+$\Vj j$, $\Wj j$; $\sig{s^{+}}{s^{-}}$ & the dual pair of lift $j$; a signature at a real place ($\Wj j$ has $\sig{k+j-1}{m-j}$) & \cref{res:P0.S2.R02}~(3)\\
+\multicolumn{3}{@{}l}{\emph{Points: size data}}\\
+words $u$; $u^{\circ}$ & elements of the word set of a point; the base word & \cref{res:P0.S2.R04a}~(3)\\
+$\mathsf u_i(\tau)$, $\mathsf v_i(\tau)$, $\mathsf b_j(\tau)$, $\mathsf e_j(\tau)$ & the Harish-Chandra parameters at $\tau\in\Pl$ & \cref{res:P0.S2.R04a}~(2)\\
+$w_j(\tau)$ & the lift weight $\mathsf e_{j-1}(\tau)$, $1\le j\le m$ & \cref{res:P0.S2.R04a}~(2)\\
+$a_t$, $b_t$; $b_{\mathrm{top}}(x)$ & the top weights ($t\in\Top$); their common upper bound in a family & \cref{res:P0.S2.R04b}~(S2); \cref{res:P0.S2.R03}~(c)\\
+$\Delta$; $S_{\mathrm c}$; $\eta_{\mathrm{sz}}$; $h_0$ & the cloud unit; the cloud width $4k\Delta$; the spacing; the node gap $\eta_{\mathrm{sz}}/m$ & \cref{res:P0.S2.R04a}, \cref{res:P0.S2.R04b}~(S11)\\
+$\Gamma$; $\Lambda_G$; $j_0$ & $\exp(C_\Gamma m^{5}f\Lx)$; the growth parameter; an integer with $\log_5(nN_m/m)\le j_0$ & \cref{res:P0.S2.R04b}\\
+$N^{*}$, $R_0$, $\ell_A$, $z$; $\ell^{*}$ & $2n\dOne$, $nx^{-\eps}$, $kx^{\eps}/(m\delta_2)$, $fr\Lx$; $\ell^{*}=mb/\bigl(nt^{2}(N_m+t)\Lx^{2}+kn^{2}(S_{\mathrm c}+t+\Lx)\bigr)$ & \cref{res:P0.S2.R04a}~(7)\\
+$\omega(C)$, $\rho_P(C)$, $\gap_S(C)$ & $Cr\bigl(f+f^{2}(k-1)^{3}\Lx^{2}/m\bigr)$; $(4N^{*}x^{\eps}+C\log x)\Lambda_G/k$; $Ckm^{4}+N_mm^{10}$ & \cref{res:P0.S2.R04a}~(7)\\
+$\rho_B$; $\Lambda$; $N_1$ & the band of dropped primes is $p<\Xfl(1+C_r\rho_B)$; $G_K.\mathrm{La}\,N_1^{2}\log a$; the long-window bound $N_G$ of the scale & \cref{res:P0.S2.R04f}~(1), \cref{res:P0.S2.R03}~(F18); Part~II, \cref{res:P2.S5.R03a}\\
+$\eta_F$ & the frame constant of the division datum & \cref{res:P0.S2.R04a}~(6)\\
+\multicolumn{3}{@{}l}{\emph{Lattices and heights}}\\
+$\LL$, $\OL$ & the coefficient field of the lattices (totally complex, Galois over $\Q$); its ring of integers & \cref{res:P0.S2.R03}~(b); Part~III\\
+$\Mu u$, $\Nzero u$, $\Nu u$, $\Rrow$ & the bottom lattice, the column lattice, the divided column lattice $I_u\Nzero u$, the glued row lattice & Part~III, \cref{res:P3.S4.R14,res:P3.S4.R15}\\
+$\Bu u$; $\hu u$ & the divided period map $\Nu u\to\Rdual$; its explicit height bound & Part~III, \cref{res:P3.S4.R15}\\
+$\slope$, $\mumax$, $\mumin$, $\lcv$; $\hgt(\varphi)$ & slope, extreme slopes, log-covolume of a lattice; height of a linear map & \cref{res:P0.S2.R05}\\
+\multicolumn{3}{@{}l}{\emph{The ledger}}\\
+$\gain_j(w)$, $F_j(w)$, $E_{u,j}(w)$, $\tau(w)$, $\io(w)$ & the gain, the forced divisibility, the error, the operator cost, the index at a place $w$ of $\LL$ & \cref{res:P0.S2.R04b}~(S3)\\
+$\Sigma$; $\mathcal X$ & the support of the ledger; the dropped primes & \cref{res:P0.S2.R04b}~(S3), (S4)\\
+$\Ga$, $\Fo$, $\Ee(u)$ & the totals of gain, forced divisibility and error & \cref{res:P0.S2.R04b}\\
+$\mathrm{La}$, $B_0$, $N_c$; $\Om$ & $\log(a\,\rd_E)$, $fmbx^{\eps}$, $\abs{\Thick}kbx^{2\eps}/n^{2}$; $\log\Om=\gamma+\log(2\pi/\rd_E)-\ell_1$ & \cref{res:P0.S2.R04b}\\
+$\MAIN(u)$ & the main term of the size data at the word $u$ (not the main term $\MAIN(a,w)$ of Theorem~B; the two are told apart by the arguments) & \cref{res:P0.S2.R04b}\\
+\multicolumn{3}{@{}l}{\emph{Level primes and Gram data}}\\
+$\Tu u$; $T^{*}_u$, $X_u$, $d^{*}_u$ & the level prime of the bottom lattice of $u$; its window and the numbers defining it & \cref{res:P0.S2.R04a}~(4)\\
+$\du u$, $\Dstar$, $\Dall$, $\delta$, $s_g$; $D_\Gamma(u)$ & dimension of the space of forms of level $\Tu u$ of the member of $u$, target, total dimension and defect of the rows datum, $\Dstar/\sum_u\du u$; the stabiliser integer & \cref{res:P0.S2.R04a}~(4)\\
+$\Kuu u{u'}$ & the Gram block of two words & Part~VIII\\
+\multicolumn{3}{@{}l}{\emph{The Galois side}}\\
+$\ell$; $i$ & a prime (residue characteristic on the Galois side); a Tate twist & \cref{res:P0.S1.R06}\\
+$\ShaOne Ei$; $\VE t$ & the group of classes in the first cohomology of the Galois group of the maximal extension of $E$ unramified outside $\ell$, with coefficients $\Q_\ell/\Z_\ell(-i)$, that are trivial at the places above $\ell$; the Sha sum $\sum_\ell\sum_{0<i<t}\len_\ell(i)\log\ell$, $\len_\ell(i)$ the length of $\ShaOne Ei$ & \cref{res:P0.S1.R06}; \cref{res:P0.S2.R04b}\\
+$\etaj jw$ & the congruence length of lift $j$ at a twisted place $w$ & \cref{res:P0.S2.R04a}~(6); Part~XI\\
+$\rc$ & an admissible local map (not assumed to be the local Langlands correspondence) & before \cref{res:P0.S1.R09}; Part~X\\
+\multicolumn{3}{@{}l}{\emph{Families and constants}}\\
+$\Fam$, $\xF$, $\Win$, $I(x)$ & a family, its threshold, its window set, its index sets & \cref{res:P0.S2.R03}~(c)\\
+$\Scales$ & the scales of the host supply ($\tfrac32$-windows) & \cref{res:P0.S2.R04}, \cref{res:P0.S1.R07}\\
+$\clsA$, $\sigma$; $\Des(\clsA)$ & the class of families of the record and its selection; its designs with $C_0=3$ & \cref{res:P0.S2.R04}; Part~XIV\\
+$\mathbf K=(K_{\mathrm{pre}},K_{\mathrm{mid}},K_{\mathrm{last}})$; $\mathbf K^{\sharp}$; $\mathbf K_0$ & a threshold; the threshold of the closed properties evaluated with $C_{Tu}=c_T(\eps,9)$; the threshold of the eventual statements & \cref{res:P0.S2.R03}~(d), \cref{res:P0.S2.R04f}~(4), \cref{res:P0.S2.R04}\\
+$c_{\mathrm{pre}}$, $c_{\mathrm{out}}$, $c_{\mathrm{mid}}(\CH)$, $c_{\mathrm{last}}$ & the tiers of constants of a family or a package & \cref{res:P0.S2.R04f}~(3)\\
+the $23$, $7$, $15$, $4$ constants & of the parameter choice, the block-length parameters, the growth constants $G_K$, the extra constants $c_X$ & \cref{res:P0.S2.R04d,res:P0.S2.R04e,res:P0.S2.R04f}\\
+$\mathrm{St}(C_{T2},C_8,p,\mathsf m,\mathsf l)$ & the standard package with five free values & \cref{res:P0.S2.R04f}~(5)\\
+$\kappa$; $C_8$, $C_5$, $c_6$, $C_{\mathrm{bad}}$, $C_{T2}$ & a constant tuple; $C_{pde}$, the character constant, the thin constant, the bad-tops constant, the thick-set constant & \cref{res:P0.S2.R04h}, \cref{res:P0.S2.R04}\\
+$c_D$, $c_h$ & the exponents in $\Delta=\ceil{x^{c_D}}$ and $h_0=2\ceil{x^{c_h}}$ & \cref{res:P0.S2.R04g}\\
+$\Czero$, $\Cabs$, $\eD$, $\eL$ & $3$, $2$, and the exponents $(\eD,\eL)=(2,0)$ of the tied package & \cref{res:P0.S2.R04}, \cref{res:P0.S1.R08}\\
+$\Ktie$, $\cHH$, $\eK$ & the further constants of the tied package & \cref{res:P0.S2.R04}, \cref{res:P0.S1.R08}\\
+\multicolumn{3}{@{}l}{\emph{The second size record}}\\
+$\mathsf P$; $\ell_J$, $k_{\max}$, $\varkappa(l)$ & a parameter list; the numbers attached to it & \cref{res:P0.S2.R04i}~(1)\\
+$\mathrm J$, $\mathrm{ex}$, $c_W$ & the exponent function, the local exponents, the window cost of weight data & \cref{res:P0.S2.R04i}~(2)\\
+\end{longtable}
+}

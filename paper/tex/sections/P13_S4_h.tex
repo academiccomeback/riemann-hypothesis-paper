@@ -1,0 +1,445 @@
+% P13_S4_h.tex -- chunk 8 of 10 of P13.S4 (units P13.S4.R08, P13.S4.R10). BODY ONLY.
+
+\noindent\emph{Conventions for this part of the section.} $\mathbb K$ is a number field with an involution $*$, $\cO$ its ring of integers; $v_w$, $\ell_w=\log N\fp_w/[\mathbb K:\Q]$, $e_w=v_w(p_w)$, $p_w$, $\bar w$, $A_{(w)}$ and $\operatorname{idx}_w$ are as in \cref{res:P13.S1.R03} (from \cref{res:P3.S1.R01,res:P3.S1.R17,res:P3.S1.R08a}); thus $\operatorname{idx}_w(A,B)=\len_{\cO_{(w)}}(A_{(w)}/(A\cap B)_{(w)})-\len_{\cO_{(w)}}(B_{(w)}/(A\cap B)_{(w)})$. Since $*$ is an automorphism of $\mathbb K$ preserving $\cO$, for every finite place $w$: $p_w$ is a prime, $e_w\ge1$, $\ell_w\ge0$, $\bar{\bar w}=w$, $p_{\bar w}=p_w$, $e_{\bar w}=e_w$, $\ell_{\bar w}=\ell_w$ and $v_{\bar w}(n)=v_w(n)$ for $n\in\Z$. For a $\mathbb K$-subspace $W$ of a finite-dimensional $\mathbb K$-space $V$, a \emph{lattice in $W$} is a finitely generated $\cO$-submodule of $V$ whose $\mathbb K$-span is $W$ (a \emph{lattice} is a lattice in $V$); for an $\cO$-submodule $A\subseteq V$ put $A_W=A\cap W$ and $cA=\{ca:a\in A\}$ ($c\in\mathbb K$). Sums $\sum_p$ run over finite sets of natural numbers; $[\mathsf P]$ is $1$ if the statement $\mathsf P$ holds and $0$ otherwise.
+
+The objects below are the \emph{index objects} through which the norm statement (ON) of \cref{res:P13.S1.R03} is reduced to a list of leaf conditions. The numerical leaves are proved at the record objects in \cref{res:P13.S4.R08}; the reduction itself is \cref{res:P13.S4.R10}.
+
+\begin{definition}[Index objects and their leaf conditions]\label{res:P13.S4.R08.D1}\Origin{F}
+Let $S$ be an indefinite datum on a side over a base with lift set $J$ (\cref{res:P13.S1.R03}), with twisted set $\mathrm{Tw}$, map $\mu$, integer $D$, integers $D^W_j$, $\cO$-modules $M_j\subseteq\mathbb K^{D^W_j}$, matrices $\theta_{j,\tau}$ and side lattices $\mathcal T_{j,\tau}$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item A \emph{constant triple} is $c=(C,C_{b,1},C_{b,2})\in\R^3$; put $C_b=C_{b,1}+C_{b,2}+4$ and $C_E(c)=4C^2+25C+C_b+44$.
+\item Let $\mathcal P$ be a finite group. An \emph{index object} $O$ for $(S,\mathcal P,c)$ consists of: (O1) for every lift $j$: an integer $z_j\ge0$, a representation $\varrho_j$ of $\mathcal P$ on $Z_j=\mathbb K^{z_j}$, a subspace $V^0_j\subseteq Z_j$, an endomorphism $\pi_j$ of $Z_j$, an $\cO$-submodule $M^s_j\subseteq Z_j$, a $\mathbb K$-linear map $\phi_j\colon\mathbb K^{D^W_j}\to Z_j$, an element $\mathsf n_j\in\mathbb K$, a real number $\hat w_j$ and real numbers $\mathcal J_j(l)$ ($l\in\N$); (O2) a subgroup $U\le\mathcal P$ and a map $\varsigma\colon\mathcal P\to\cO$; (O3) for every finite place $v$ and lift $j$: $\cO$-submodules $\Theta^1_{v,j},\Theta_{v,j},\Theta^K_{v,j},\Theta^0_{v,j},\Theta^J_{v,j},\Xi_{v,j}$ of $Z_j$, elements $\sigma^\Theta_{v,j},\mathsf a^\Theta_{v,j}\in\mathbb K$, an integer $\mathsf E_{v,j}\ge0$, real numbers $\mathsf r^1_{v,j},\mathsf r^2_{v,j},\varepsilon^{\rm tw}_{v,j}$, an integer $z^X_{v,j}\ge0$, a $\mathbb K$-linear map $\theta'_{v,j}\colon X_{v,j}=\mathbb K^{z^X_{v,j}}\to Z_j$, endomorphisms $\pi^X_{v,j},\mathsf p_{v,j}$ of $X_{v,j}$ and an $\cO$-submodule $\widetilde M_{v,j}\subseteq X_{v,j}$; (O4) real numbers $\hat k,\hat m,\hat f,\hat b',\hat S,\hat\eta,\hat T,\hat\Delta,\hat X,\hat x,\hat\varepsilon,\hat v,\hat r,\hat\delta,\hat N$, real sequences $(\vartheta_l)$, $(\alpha_l)$, integers $\hat t_2,\hat g_1,\hat g_2,\hat q,\hat d,\hat p\ge0$ and a finite set $\hat{\mathcal S}\subseteq\N$.
+\item \emph{Derived quantities.} $Z_\varsigma(\varrho_j)=\{z\in Z_j:\varrho_j(g)z=\varsigma(g)z\ \forall g\in U\}$, $Z^g_j=Z_\varsigma(\varrho_j)\cap V^0_j$, $d_0(j)=\dim Z_\varsigma(\varrho_j)$; $\Theta^\pi_{v,j}=\pi_j(\Theta^J_{v,j})$, $I^\theta_{v,j}=\pi_j\theta'_{v,j}(\widetilde M_{v,j})$, $\Lambda^\theta_{v,j}=\theta'_{v,j}\mathsf p_{v,j}\pi^X_{v,j}(\widetilde M_{v,j})$; $\mathsf r_{v,j}=\mathsf r^2_{v,j}$ if $p_v=\hat p$ and $\mathsf r_{v,j}=\mathsf r^1_{v,j}$ otherwise; $e^0_{v,j}=(\mathsf E_{v,j}-v_v(\sigma^\Theta_{v,j}))/e_v$, $\mathsf u_v=v_v(\abs U)/e_v$, $\mathsf n(v,j)=v_v(\mathsf n_j)/e_v$ (in these three formulas $v_v(0):=0$, the value of the formalization; under (S) only $\mathsf n_j=0$ is affected). Further $\hat L=\hat x^{\hat\varepsilon}$, $\hat b=e^{\hat L}$, $\hat B_0=\hat f\hat m\hat b\hat L$, $\hat E_1=\hat L(\hat B_0+\hat N)$, $\hat S_e=\hat S+\hat\eta$, $\hat Y=C\hat\Delta$, $y=1/(4(\hat f\hat k)^3)$, and for integers $l\ge1$ (only primes $l$ occur in the leaves and in \cref{res:P13.S4.R10}; $\log$ is applied to positive numbers only, which (Pg) and (Sz) guarantee where it matters):
+$A_1(j)=C(\hat m\hat w_j\log\hat k+\hat f\hat k\hat S_e)$, $A_2(j)=C\hat k\hat w_j$,
+\[
+a_E(j,l)=\frac{A_1(j)}l+A_2(j)\vartheta_l+\hat T\alpha_l+[\hat X<l]\frac{A_2(j)}{l^2},
+\]
+$s_B(j)=\hat w_j+\hat f\hat S_e$, $s_C(j)=C\hat m(2+\hat v)(\hat w_j+\hat f\hat S_e)$, $\beta(l)=\hat f\hat k\hat b'[l=\hat d]$, $R_b(j)=2z_j\hat f\hat m\hat b$, $g(v)=2\hat f\hat r^2[p_v\in\{\hat g_1,\hat g_2\}]$, $\mathrm{Bad}=\{\hat g_1,\hat g_2,\hat q,\hat d\}\cup\hat{\mathcal S}$, $E_J=30\hat t_2\hat m\hat b\hat L^2+2\hat m\hat b$,
+$\mathcal E_G(j,l)=[l\le\hat Y]\bigl(2a_E(j,l)+2\bigr)$, and $\mathcal E_P(j,l)$ is the first applicable value in
+\[
+\mathcal E_P(j,l)=\begin{cases}4\hat T+4\hat f\hat r^2& (l\in\{\hat g_1,\hat g_2\}),\\ 2s_C(j)+2\hat T+2& (l\in\hat{\mathcal S}),\\ 2(s_B(j)+\hat T+1)+4\beta(l)& (l\in\{\hat q,\hat d\}),\\ \mathcal E_G(j,l)&(\text{otherwise}),\end{cases}
+\]
+and, for a finite place $w$, $\mathcal E_O(w,j)=\mathcal E_P(j,p_w)+\bigl(\mathsf r_{w,j}/e_w+\mathsf r_{\bar w,j}/e_{\bar w}\bigr)/([\mathcal P:U]\,D)$ (the \emph{error of $O$}; $D>0$ under (RR) below).
+\item \emph{Leaf conditions.} ``At the pairs'' means: for every $w\in\mathrm{Tw}$, both $v\in\{w,\bar w\}$ and every lift $j$. For numbers $\mathsf N$ over the base (\cref{res:P13.S1.R03}~(d); components $F_0,J_0,E_1$) and $C_E\in\R$:
+\begin{enumerate}[leftmargin=*]
+\item[(RR)] $D>0$ and $D^W_j=D$ for every $j$.
+\item[(Mk)] $\varsigma(1)=1$; $\varsigma(gg')=\varsigma(g)\varsigma(g')$ for $g,g'\in U$; for every $h\in\mathcal P\setminus U$ there is $g\in U$ with $h^{-1}gh\in U$ and $\varsigma(h^{-1}gh)\ne\varsigma(g)$.
+\item[(Sup)] for every $j$: $M^s_j$ is a lattice in $Z_j$ and $\varrho_j(g)M^s_j\subseteq M^s_j$ for $g\in\mathcal P$.
+\item[(Pr)] for every $j$: $\pi_j^2=\pi_j$ and $\pi_j(Z_j)=V^0_j$.
+\item[(Tie)] for every $j$: $\phi_j$ is injective, $\phi_j(\mathbb K^{D^W_j})=Z^g_j$ and $\phi_j(M_j)=(M^s_j)_{Z^g_j}$; at the pairs: $\phi_j(\theta_{j,\mu(w)}\mathcal T_{j,\mu(w)})=\Lambda^\theta_{v,j}$.
+\item[(Sp)] at the pairs: $\Theta_{v,j}$ and $\Theta^K_{v,j}$ are lattices in $Z_j$.
+\item[(S)] at the pairs: $\Theta_{v,j}\subseteq M^s_j$, $\varrho_j(g)\Theta_{v,j}\subseteq\Theta_{v,j}$ ($g\in\mathcal P$), $\sigma^\Theta_{v,j}\ne0$ and $\Theta_{v,j}\subseteq\sigma^\Theta_{v,j}\Theta^K_{v,j}$.
+\item[(T0)] at the pairs: $\Theta^1_{v,j}$ is a lattice in $Z_j$, $\Theta^1_{v,j}\subseteq\Theta_{v,j}$, $\mathsf a^\Theta_{v,j}\ne0$, $v_v(\mathsf a^\Theta_{v,j})=\mathsf E_{v,j}$, and $\operatorname{idx}_v\bigl((M^s_j)_W,(\Theta^1_{v,j})_W\bigr)\le\mathsf E_{v,j}\dim W+\mathsf r_{v,j}$ for every subspace $W\subseteq Z_j$; moreover $0\le\hat\delta\le1$, $\mathsf r^1_{v,j},\mathsf r^2_{v,j}\ge0$ for all $v,j$, and $\sum_{v\in S'}\ell_v\mathsf r^i_{v,j}\le z_j\hat f\hat m\hat b\hat\delta$ for $i=1,2$, every $j$ and every finite set $S'$ of places.
+\item[(Da)] at the pairs: $\Theta^0_{v,j}$ is finitely generated, $\Theta^0_{v,j}\subseteq Z_\varsigma(\varrho_j)$ and $\abs U\cdot(\Theta^K_{v,j})_{Z_\varsigma(\varrho_j)}\subseteq\Theta^0_{v,j}$.
+\item[(RJ)] at the pairs: $\pi_j(\Theta^0_{v,j})$ and $\Theta^\pi_{v,j}$ are lattices in $Z^g_j$, and $\Theta^0_{v,j}\subseteq\Theta^J_{v,j}$.
+\item[(Id)] at the pairs: $\theta'_{v,j}\pi^X_{v,j}=\pi_j\theta'_{v,j}$, and $\theta'_{v,j}(\xi-\mathsf p_{v,j}\xi)=0$ for $\xi\in\pi^X_{v,j}(X_{v,j})$.
+\item[(TW2)] at the pairs: $\Xi_{v,j}$ and $I^\theta_{v,j}$ are lattices in $Z^g_j$ and $(\Xi_{v,j})_{(v)}\subseteq(I^\theta_{v,j})_{(v)}$.
+\item[(TW1)] at the pairs: $\varepsilon^{\rm tw}_{v,j}\ge0$ and $\operatorname{idx}_v((M^s_j)_{Z^g_j},\Xi_{v,j})\le\operatorname{idx}_v((M^s_j)_{Z^g_j},\Theta^\pi_{v,j})+e_v\varepsilon^{\rm tw}_{v,j}$; and $\sum_j(\varepsilon^{\rm tw}_{w,j}+\varepsilon^{\rm tw}_{\bar w,j})\le2/p_w^2$ for $w\in\mathrm{Tw}$.
+\item[(Sh)] for every $j$ there is $y'\le y$ with $(1-y')z_j\le\abs U\,d_0(j)$.
+\item[(IU)] $(1-y)\abs U\le[\mathcal P:U]$.
+\item[(BS)] for every $j$ there is $\delta\in[0,\frac14]$ with $(1-\delta)d_0(j)\le D$.
+\item[(Un)] $\hat r\ge1$, and $v_w(\abs U)=e_w\,\hat f\hat r(\hat r-1)/2$ if $p_w\in\{\hat g_1,\hat g_2\}$, $v_w(\abs U)=0$ otherwise, for $w\in\mathrm{Tw}$.
+\item[(DG)] $\vartheta_l,\alpha_l\ge0$ for all $l$; $\sum_{p\in Q}\vartheta_p\log p\le C/\hat k$ and $\hat T\sum_{p\in Q}\alpha_p\log p\le C\hat m\hat b$ for every finite set $Q$ of primes; and for $w\in\mathrm{Tw}$ with $p_w\notin\mathrm{Bad}$ and every $j$: if $p_w\le\hat Y$ then $e^0_{v,j}\le F_0(w,j)+a_E(j,p_w)+1$ for $v\in\{w,\bar w\}$; if $p_w>\hat Y$ then $e^0_{w,j}=e^0_{\bar w,j}=0\le F_0(w,j)$.
+\item[(DR)] for $w\in\mathrm{Tw}$ with $p_w\in\{\hat q,\hat d\}$ and every $j$: $e^0_{v,j}\le s_B(j)+\hat T+1$ for $v\in\{w,\bar w\}$; $F_0(w,j)=0$ if $p_w=\hat q$; $-2\hat f\hat k\hat b'\le F_0(w,j)\le0$ if $p_w=\hat d$.
+\item[(D2)] for $w\in\mathrm{Tw}$ with $p_w\in\hat{\mathcal S}$ and every $j$: $e^0_{v,j}\le s_C(j)+\hat T+1$ for $v\in\{w,\bar w\}$, and $F_0(w,j)=0$.
+\item[(DL)] for $w\in\mathrm{Tw}$ with $p_w\in\{\hat g_1,\hat g_2\}$ and every $j$: $e^0_{v,j}\le2\hat T-\mathsf n(v,j)$ for $v\in\{w,\bar w\}$, and $\mathsf n(w,j)+\mathsf n(\bar w,j)=-2F_0(w,j)$.
+\item[(Pg)] $C\ge1$, $\hat k\ge1$, $\hat m\ge1$, $\hat f\ge8$; $\hat T,\hat S,\hat\eta,\hat b',\hat v,\hat N\ge0$; $\hat g_1,\hat g_2,\hat q,\hat d$ are primes, $\hat g_1\ne\hat g_2$, $\hat q\ne\hat d$, $\{\hat q,\hat d\}\cap\{\hat g_1,\hat g_2\}=\emptyset$, and none of $\hat g_1,\hat g_2,\hat q,\hat d$ lies in $\hat{\mathcal S}$; $\hat x\ge1$.
+\item[(Sz)] $0\le\hat w_j\le2\hat f\hat b$ for all $j$; $1<\hat Y$, $\log\hat Y\le2\hat L$, $\hat Y\le\hat m\hat b$; $\hat k\hat S_e\hat L\le\hat m\hat b$; $\hat k\le\hat X$, $\log\hat k\le\hat L$; $1\le\hat L$.
+\item[(X)] $\log\hat x\le\hat L$ and $\hat t_2\le\hat f$.
+\item[(Bd)] $C_{b,1},C_{b,2}\ge0$ and for every $j$: $\bigl(2(s_B(j)+\hat T+1)+4\hat f\hat k\hat b'\bigr)\log(\hat q\hat d)\le C_{b,1}\hat f\hat m\hat b$, $\ (4\hat T+4\hat f\hat r^2)\log(\hat g_1\hat g_2)\le4\hat b$ and $\bigl(\sum_{p\in\hat{\mathcal S}}\log p\bigr)\bigl(2s_C(j)+2\hat T+2\bigr)\le C_{b,2}\hat f\hat m\hat b\hat L$.
+\item[(JS)] for every $j$: $\mathcal J_j(l)\ge0$ for all $l$, and $\sum_{p\in Q}\mathcal J_j(p)\log p\le E_J$ for every finite set $Q$ of primes.
+\item[(JE)] $J_0(\mu(w),w,j)\le\mathcal J_j(p_w)$ for $w\in\mathrm{Tw}$ and every $j$.
+\item[(LS)] (relative to a finite family $(\mathsf k_v)_{v\in\Sigma}$ of finite fields and an integer $f'$) $\hat g_1,\hat g_2$ are distinct primes, $\abs{\mathsf k_v}\in\{\hat g_1,\hat g_2\}$ for every $v$, and exactly $f'$ indices $v$ have $\abs{\mathsf k_v}=\hat g_1$ and exactly $f'$ have $\abs{\mathsf k_v}=\hat g_2$.
+\item[(YB)] $2\hat f/(\min(\hat g_1,\hat g_2)-1)\le y$.
+\item[(EC)] $E_1(j)=C_E\,\hat E_1$ for every lift $j$.
+\end{enumerate}
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{Formalism.L2.Indef.Tree.\{OnConst, OnConst.Cb, OnConst.CE, OnObj, OnObj.Zg, OnObj.eJ, OnObj.Im, OnObj.ImageLattice, OnObj.r, OnObj.e0, OnObj.vU0, OnObj.nn, OnObj.xe, OnObj.b, OnObj.L, OnObj.B0, OnObj.E1u, OnObj.Se, OnObj.Y, OnObj.A1, OnObj.Akw, OnObj.aE, OnObj.sB, OnObj.sC, OnObj.y, OnObj.d0, OnObj.Rb, OnObj.gq, OnObj.Bad, OnObj.errP, OnObj.errl, OnObj.errOn, OnObj.EJ, OnObj.TjId\}, Formalism.EigenvalueLevelCeiling.\{eig, errGood, IsMackey, lix, cut, sc, IsLatIn\}, Formalism.L2.Indef.Tree.\{AtPair, RankRows, LeafMackey, LeafSup, LeafProj, TieCoord, LeafSpan, LeafLemmaS, LatticeIndexBoundAtPairs, LeafData, LeafRankJ, LeafIdentity, LeafTW2, LeafTW1, LeafShareI, LeafIndexU, LeafBadShare, LeafUnip, LeafDepthGood, LeafDepthRam, LeafDepth2, LeafDepthLevel, LeafPage, LeafSizes, LeafX, LeafBad, LeafJSum, LeafJExp, LeafLevelSq, LeafYBound, ErrorConstantMatchesDefinition\}}\par}
+
+\smallskip
+\noindent The hats keep the numbers of (O4) apart from the letters of fixed meaning (C.1), with which they coincide at the record objects of \cref{res:P13.S4.R08}; sans-serif letters ($\mathsf a,\mathsf r,\mathsf u,\mathsf E,\mathsf n,\mathsf k,\dots$) and decorated letters ($\varepsilon^{\rm tw}$, $\eta'$) are likewise distinct from the letters of fixed meaning. Under (Pg) the four primes $\hat g_1,\hat g_2,\hat q,\hat d$ are distinct and not in $\hat{\mathcal S}$, so each $l\in\mathrm{Bad}$ falls in exactly one of the first three cases of $\mathcal E_P$.
+
+%=====================================================================
+\subsection*{The numerical leaves at the record objects}
+
+For \cref{res:P13.S4.R08} we use, at a point with size data (\cref{res:P3.S4.R02,res:P3.S4.R03}) of a family (\cref{res:P3.S4.R09}), the scale $(x,\eps,J)$ with $\eps_z=\eps/J$, $\Lx=x^\eps$, $b=e^{\Lx}$, $a=xb$, $\Xfl=\exp(x^{\eps/3})$, $b'=a/\Xfl$, $w_\flat=b'/(xn)$, $X_{\flat\flat}=a/w_\flat=xn\Xfl$, $\dOne=x^{-\eps/8}$ (\cref{res:P2.S4.R01a}); the ranks $k,m,t$, $n=\abs A$, $f=2n$, $r=k+m-1$, $N_m=k+m(t+1)$ (\cref{res:P2.S4.R01b}); the host primes $q,d$, the modulus $Q_S$, the level primes $g_0,g_1,p_{de}$, the thick set $\Thick$ with $\delta_2=\abs{\Thick}/n$ and the window length $L_w$; the size quantities $S_{\mathrm c},\eta_{\mathrm{sz}}$ and the cloud unit $\Delta$ (\cref{res:P0.S2.R04a,res:P0.S2.R04b}); the conditions (P1)--(P65) of the parameter choice and (T1)--(T35) of the block-length parameters $T_O,n_W,P_*,D_p,C_P,e_P,C_p$ (\cref{res:P0.S2.R04d,res:P0.S2.R04e}); the size conditions (Z1)--(Z23) (\cref{res:P0.S2.R04c}); and the budget $N_c=\abs{\Thick}\,k\,b\,x^{\eps}/(n\cdot nx^{-\eps})$. For a family we use two of the conditions defining the class $\mathcal H$ of \cref{res:P13.S4.R02}: the page condition (PF), which gives $g_0,g_1\le e^{9\Lx}$, and the window condition (PW), the windows $x^{2+8\eps}\le n\le2x^{2+8\eps}$, $\sqrt{x\dOne}\le m\le2\sqrt{x\dOne}$, $x^{9/2+10\eps}\le k\le2x^{9/2+10\eps}$; and the fixed value $C_{nW}=10$ (\cref{res:P0.S2.R04f}~(2)). The \emph{size rows} at a point with block-length parameters are the twelve conditions
+\begin{enumerate}[label=(Rw\arabic*),leftmargin=*]
+\item $\eta_{\mathrm{sz}}b^{4/5}\le w_\flat$; \quad(Rw2) $11\le x^{\eps_z/5}$; \quad(Rw3) $2\pi n_W\le\Delta_F^2$, where $\Delta_F=\max_{1\le j\le m}\deg\lambda_j$; \quad(Rw4) $10\le C_{nW}$;
+\setcounter{enumi}{4}
+\item $x^{-\eps}\le\delta_2$; \quad(Rw6) $\delta_2\le1/(4L_w)$; \quad(Rw7) $g_0,g_1\le b^9$; \quad(Rw8) $\log(qd)\le m$; \quad(Rw9) $kb'\le b$;
+\setcounter{enumi}{9}
+\item $N_m\le\Xfl$; \quad(Rw11) $44\le m$; \quad(Rw12) $n\ge0$.
+\end{enumerate}
+Here $\lambda_j$ ($1\le j\le m$) are the $\lambda$-weights of the point and $\deg$ is the degree of a weight, the sum of all its entries (\cref{res:P13.S4.R08.D2} below); they are defined at every point whose rows datum satisfies the identities (A4) of \cref{res:P3.S4.R08a}, which is the case at the point of a family at $(x,i)$ for $x>\xF$ by (F14) of \cref{res:P3.S4.R09}.
+
+\begin{definition}[The $\kappa$-, $\lambda$- and $\varphi$-weights of a point]\label{res:P13.S4.R08.D2}\Origin{F}
+Let a point have size data at the scale $(x,\eps,J)$, ranks $(k,m,t)$, $r=k+m-1$, $n_V=r+t$, the set $\Pl$ of its $f$ places at infinity and Harish-Chandra parameters $\mathsf u,\mathsf v,\mathsf b,\mathsf e$ (entries numbered from $0$, \cref{res:P0.S2.R04a}~(1), (2)), a parameter choice and block-length parameters $T_O,n_W,n_P,D_p$ (\cref{res:P0.S2.R04d,res:P0.S2.R04e}); and let the integers $\kappa^{\rm big}_{j,\tau,i}$ ($1\le i\le k+j-1$) and $\kappa^{\rm small}_{j,\tau,c}$ ($1\le c\le m-j$) of its rows datum (\cref{res:P3.S4.R01b}~(R8), with $\mathsf T=\Pl$) satisfy the identities (A4) of \cref{res:P3.S4.R08a}. Let $1\le j\le m$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item A \emph{weight of lift $j$} is a pair $\mathsf w=(\mathsf w^+,\mathsf w^-)$ of families, indexed by $\tau\in\Pl$, of non-increasing tuples $\mathsf w^+(\tau)=(\mathsf w^+(\tau,1),\dots,\mathsf w^+(\tau,k+j-1))\in\N^{k+j-1}$ and $\mathsf w^-(\tau)=(\mathsf w^-(\tau,1),\dots,\mathsf w^-(\tau,m-j))\in\N^{m-j}$, together with an even integer $n(\mathsf w)\ge0$, its \emph{length}. Its \emph{degree} is $\deg\mathsf w=\sum_{\tau\in\Pl}\bigl(\sum_i\mathsf w^+(\tau,i)+\sum_c\mathsf w^-(\tau,c)\bigr)$. The \emph{gaps} of a non-increasing $\mathsf z=(\mathsf z_1,\dots,\mathsf z_N)\in\N^N$ are $\gamma_l(\mathsf z)=\mathsf z_l-\mathsf z_{l+1}$ ($1\le l<N$) and $\gamma_N(\mathsf z)=\mathsf z_N$; they are $\ge0$ and $\mathsf z_i=\sum_{l=i}^N\gamma_l(\mathsf z)$. For $\mathsf g\in\N^N$ the tuple $\operatorname{ts}(\mathsf g)$ of tail sums, $\operatorname{ts}(\mathsf g)_i=\sum_{l=i}^N\mathsf g_l$, is non-increasing with gaps $\gamma_l(\operatorname{ts}(\mathsf g))=\mathsf g_l$.
+\item The \emph{$\kappa$-weight} $\kappa_j$ has $\kappa^+_j(\tau,i)=\kappa^{\rm big}_{j,\tau,i}$, $\kappa^-_j(\tau,c)=-\kappa^{\rm small}_{j,\tau,m-j+1-c}$ (the minus part is listed in reverse order) and $n(\kappa_j)=n_V$, which is even because $n_V=n_P+T_On_W$ with $n_P=8fr+4$ and $8\mid n_W$ ((T11), (T12), (T7)). By (A4), for $\tau\in\Pl$:
+\begin{align*}
+\kappa^+_j(\tau,i)&=\mathsf v_{i-1}(\tau)+\mathsf e_{j-1}(\tau)-(k+j-i)-\tfrac{t-1}2&&(1\le i\le k-1),\\
+\kappa^+_j(\tau,i)&=\mathsf e_{j-1}(\tau)-\mathsf b_{i-k}(\tau)-(k+j-i)-\tfrac{t-1}2&&(k\le i\le k+j-1),\\
+\kappa^-_j(\tau,c)&=\mathsf b_{m-c}(\tau)-\mathsf e_{j-1}(\tau)-(m-j-c)-\tfrac{t+1}2&&(1\le c\le m-j).
+\end{align*}
+The inequalities between the Harish-Chandra parameters (\cref{res:P0.S2.R04a}~(2)) show by direct comparison that both parts are non-increasing and that their last entries are $\ge1$, so that $\kappa_j$ is a weight of lift $j$; the formalization reads the entries through $\max(0,\cdot)$, which therefore changes nothing.
+{\raggedright (Formalized as \LeanRef{Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Cons.\allowbreak{}kaBig\_\allowbreak{}anti}, \LeanRef{Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Cons.\allowbreak{}kaBig\_\allowbreak{}nonneg}, \LeanRef{Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Cons.\allowbreak{}kaSmall\_\allowbreak{}anti} and \LeanRef{Formalism.\allowbreak{}MainNotions.\allowbreak{}DIV.\allowbreak{}Cons.\allowbreak{}kaSmall\_\allowbreak{}nonpos}.)\par}
+\item Put $T_+=T_O+D_p+2$. The \emph{$\lambda$-weight} $\lambda_j$ has $\lambda^\pm_j(\tau)=\operatorname{ts}(\mathsf g^\pm(\tau))$ and $n(\lambda_j)=n_W$ (even by (T7)), where, with $N=k+j-1$, $N'=m-j$, $\gamma_l=\gamma_l(\kappa^+_j(\tau))$ and $\gamma'_l=\gamma_l(\kappa^-_j(\tau))$:
+\begin{align*}
+\mathsf g^+_l(\tau)&=\max\bigl(0,\floor{(\gamma_l+2)/T_+}\bigr)\quad(l<N),\\
+\mathsf g^+_N(\tau)&=\max\bigl(0,\floor{(\kappa^+_j(\tau,N)-(D_p+2)n_W-2r)/T_+}\bigr),\\
+\mathsf g^-_l(\tau)&=\max\bigl(0,\floor{(\gamma'_l+2)/T_+}\bigr)\quad(l<N'),\\
+\mathsf g^-_{N'}(\tau)&=\max\bigl(0,\floor{\kappa^-_j(\tau,N')/T_+}\bigr).
+\end{align*}
+(The formalization writes $D_p$ in these formulas as $f\bigl(pq+\binom p2+\binom q2\bigr)$ with $(p,q)=(k+j-1,m-j)$; since $p+q=r$ this is $f\binom r2=D_p$ by (T2), formalized as \LeanRef{GlobalTheory.\allowbreak{}DepthBoundProbe.\allowbreak{}dimY\_\allowbreak{}eq}.)
+\item The \emph{$\varphi$-weight} $\varphi_j$ has $\varphi^\pm_j(\tau)=\operatorname{ts}\bigl((\max(0,\gamma_l(\kappa^\pm_j(\tau))-T_O\,\mathsf g^\pm_l(\tau)))_l\bigr)$ and $n(\varphi_j)=n_P$ (even by (T12)).
+\item The \emph{top degree} of the point is $\Delta_F=\max_{1\le j\le m}\deg\lambda_j$.
+\end{enumerate}
+The $\lambda$-weights are not the lift weights $w_j(\tau)=\mathsf e_{j-1}(\tau)$ of \cref{res:P0.S2.R04a}, nor the automorphisms $\lambda_j$ of a pair of runs in \cref{res:P13.S4.R02}, which do not occur in this part of the section.
+\end{definition}
+{\raggedright\Lean{Formalism.MainNotions.WeightFamilies.Wt, Formalism.MainNotions.WeightAlgebra.\{DF, degP, gapZ, Tp\}, Formalism.MainNotions.DIV.Cons.\{ofGaps, kaWt, kaR, lWt, lGapP, lGapM, lR, fWt, fGapP, fGapM, fR\}, Formalism.BasicNotions.DV.\{KapDef, aPlusQ, aMinusQ, aPlusQ\_eq\}, GlobalTheory.IndexAssembly.topDeg}\par}
+
+\begin{lemma}[The weights at a point]\label{res:P13.S4.R08.L4}\Origin{F}
+Let the point be as in \cref{res:P13.S4.R08.D2} and $1\le j\le m$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item For every $\tau\in\Pl$: $\kappa^+_j(\tau,k+j-1)\ge2T_O^2$ and $\lambda^+_j(\tau,k+j-1)\ge T_O-1$. Hence $T_O\le\deg\lambda_j+1\le\Delta_F+1$.
+\item $\kappa^\pm_j(\tau,i)=\varphi^\pm_j(\tau,i)+T_O\,\lambda^\pm_j(\tau,i)$ for all $\tau$ and all indices $i$ of the two parts, and $n(\kappa_j)=n(\varphi_j)+T_O\,n(\lambda_j)$. In particular $T_O\deg\lambda_j\le\deg\kappa_j$.
+\item If $x\ge3$ and $kb'\le b$, then $\deg\kappa_j\le k\bigl(2fb+f(S_{\mathrm c}+\eta_{\mathrm{sz}})\bigr)$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.TopDegLower.DF\_ge, GlobalTheory.TopDegLower.lR\_last\_ge, GlobalTheory.DepthBoundProbe.kappa\_last, GlobalTheory.IndexAssembly.le\_topDeg, GlobalTheory.RunDepth.run\_weights\_sum, GlobalTheory.RunWeightTest.isF'\_fWt, GlobalTheory.IndexAssembly.mul\_DF\_le, GlobalTheory.RunDepth.DF\_kaR\_le, GlobalTheory.WeightRows.kappa\_entries\_le, GlobalTheory.RunDepth.sizes\_le\_two\_mul}\par}
+\begin{proof}
+(a) By (T11), (T12), $T_O\ge40$ (T17) and $n_W\ge40$ (\cref{res:P0.S2.R04e.L1}), $t=8fr+4+T_On_W-r\ge5$. By \cref{res:P13.S4.R08.D2}~(b) at $i=k+j-1$, $\kappa^+_j(\tau,k+j-1)=\mathsf e_{j-1}(\tau)-\mathsf b_{j-1}(\tau)-\frac{t+1}2$. By the centring (P40) and (T26), $\mathsf e_{j-1}(\tau)-\mathsf b_{j-1}(\tau)\ge\frac{h_0}2-2\ge2T_O^2+t-2$; hence $\kappa^+_j(\tau,k+j-1)\ge2T_O^2+\frac{t-5}2\ge2T_O^2$. The last entry of $\lambda^+_j(\tau)$ is its last gap $\mathsf g^+_{k+j-1}(\tau)=\max(0,\floor{\mathsf y/T_+})$ with $\mathsf y=\kappa^+_j(\tau,k+j-1)-(D_p+2)n_W-2r$, and $\mathsf y\ge2T_O^2-T_O$ by (T16). By (T17), $D_p+2\le T_O$, so $(T_O-1)T_+=(T_O-1)T_O+(T_O-1)(D_p+2)\le2T_O^2-2T_O\le\mathsf y$; hence $\floor{\mathsf y/T_+}\ge T_O-1$, which is the second claim. All entries of $\lambda_j$ are $\ge0$ and $\Pl\ne\emptyset$ ($\abs{\Pl}=f\ge2$), so $\deg\lambda_j\ge T_O-1$; and $\deg\lambda_j\le\Delta_F$ by definition.
+
+(b) Fix $\tau$ and one of the two parts; let $\mathsf z\in\N^{N}$ be that part of $\kappa_j$ at $\tau$ ($N=k+j-1$ or $N=m-j$), $\gamma_l=\gamma_l(\mathsf z)\ge0$, and $\mathsf g_l$ the corresponding numbers $\mathsf g^\pm_l(\tau)$, which are the gaps of the part of $\lambda_j$. We show $T_O\mathsf g_l\le\gamma_l$ for every $l$; note $T_+\ge T_O+2$. For $l<N$ let $\mathsf s=\floor{(\gamma_l+2)/T_+}$: if $\mathsf s\le0$ then $\mathsf g_l=0\le\gamma_l$; otherwise $\mathsf sT_+\le\gamma_l+2$ and $T_O\mathsf s\le\mathsf sT_+-2\mathsf s\le\gamma_l$. For $l=N$, $\mathsf g_N=\max(0,\floor{\mathsf y/T_+})$ with $\mathsf y\le\mathsf z_N=\gamma_N$ ($\mathsf y=\mathsf z_N-(D_p+2)n_W-2r$ for the plus part, $\mathsf y=\mathsf z_N$ for the minus part): if $\floor{\mathsf y/T_+}\le0$ then $\mathsf g_N=0\le\gamma_N$, otherwise $T_O\floor{\mathsf y/T_+}\le T_+\floor{\mathsf y/T_+}\le\mathsf y\le\gamma_N$. Hence the gaps of the part of $\varphi_j$ are $\gamma_l-T_O\mathsf g_l$, and summing them from $l=i$ to $N$ gives $\varphi^\pm_j(\tau,i)=\mathsf z_i-T_O\lambda^\pm_j(\tau,i)$. For the lengths, $n(\kappa_j)=n_V=r+t=n_P+T_On_W$ by (T11). Summing over all entries, $\deg\kappa_j=\deg\varphi_j+T_O\deg\lambda_j\ge T_O\deg\lambda_j$.
+
+(c) By the formulas of \cref{res:P13.S4.R08.D2}~(b), since $k+j-i\ge1$, $m-j-c\ge0$ and $t\ge1$: for $1\le i\le k-1$, $\kappa^+_j(\tau,i)\le\mathsf v_{i-1}(\tau)+\mathsf e_{j-1}(\tau)\le S_{\mathrm c}+\mathsf e_{j-1}(\tau)$ by $0\le\mathsf v_{i-1}(\tau)\le S_{\mathrm c}$ (S11); for $k\le i\le k+j-1$, $\kappa^+_j(\tau,i)\le\mathsf e_{j-1}(\tau)-\mathsf b_{i-k}(\tau)\le\eta_{\mathrm{sz}}$, and $\kappa^-_j(\tau,c)\le\mathsf b_{m-c}(\tau)-\mathsf e_{j-1}(\tau)\le\eta_{\mathrm{sz}}$, by $\abs{\mathsf b_{i'}(\tau)-\mathsf e_{j'}(\tau)}\le\eta_{\mathrm{sz}}$ (S11) (formalized as \LeanRef{GlobalTheory.\allowbreak{}WeightRows.\allowbreak{}kappa\_\allowbreak{}entries\_\allowbreak{}le}). Moreover $0\le\mathsf e_{j-1}(\tau)=w_j(\tau)\le2b$: this is a direct comparison of the windows of (S2) and (S11) for $w_j(\tau)$ at thick, top and thin places with $1\le t\le\eta_{\mathrm{sz}}$ (P44), $\eta_{\mathrm{sz}}\le w_\flat/x\le b'/9$ (P45), $b_t\le\frac54b'$ ((P23), (P17)), $w_\flat\le b'/3$ and $5b'\le kb'\le b$, using $x\ge3$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}RunDepth.\allowbreak{}sizes\_\allowbreak{}le\_\allowbreak{}two\_\allowbreak{}mul}). Hence the entries at $\tau$ sum to at most $(k-1)(2b+S_{\mathrm c})+j\eta_{\mathrm{sz}}+(m-j)\eta_{\mathrm{sz}}\le k(2b+S_{\mathrm c}+\eta_{\mathrm{sz}})$, as $m\le k$ and $S_{\mathrm c},\eta_{\mathrm{sz}}>0$; summing over the $f$ places gives the claim. (Items (b) and (c) are also stated, at a point with a geometric core, which they do not use, in \cref{res:P13.S4.R39.L4}~(a), (b).)
+\end{proof}
+
+\begin{lemma}[The size rows hold eventually]\label{res:P13.S4.R08.L1}\Origin{F}
+Let $0<\eps\le\frac1{100}$ and let $\Fam\in\mathcal H$ have parameter $\eps$. There is $x_s$ such that for every $x\ge x_s$ with $x>\xF$ and every $i\in I(x)$ the point of $\Fam$ at $(x,i)$, with the block-length parameters of $\Fam$ at $(x,i)$, satisfies (Rw1)--(Rw12).
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.T.indexBoundParameterRequirements\_eventually\_family, GlobalTheory.OntoSizeRows.\{sizeRows\_along, sizeRows\_at\}, GlobalTheory.IndexAssembly.SizeRows, GlobalTheory.thick\_density\_le, GlobalTheory.FinalJoin.RecordRun.k\_b'\_le, GlobalTheory.TopDegLower.two\_pi\_nW\_le\_topDeg\_sq}\par}
+\begin{proof}
+Write $\theta=\eps/100$. Since $0<\eps<1$ and $\eps_z=\eps/J>0$ is the same at all points of $\Fam$, comparison of powers of $x$ with each other and with $\log x$ gives $x_s$ such that for $x\ge x_s$: (i) $x^{\eps/4}+x^{\eps/3}+1+3\log x\le x^{\eps}/5$; (ii) $11\le x^{\eps_z/5}$; (iii) $8\log^2x<x^2$; (iv) $2x^{\eps/5+\eps/100}\le(x\dOne)^{1/2}$ (the exponent $\eps/5+\eps/100$ is smaller than $(1-\eps/8)/2$); (v) $44\le(x\dOne)^{1/2}$. For $x>\xF$ the scale of the point is $x$ and its parameter is $\eps$ (\cref{res:P3.S4.R09}). Fix such a point.
+
+(Rw1): by (P43) $\eta_{\mathrm{sz}}\le\exp(x^{\eps/4})$; by (PW) $n\le2x^{2+8\eps}\le e\,x^3=\exp(1+3\log x)$; hence by (i) $\eta_{\mathrm{sz}}\Xfl n\le\exp(x^{\eps/4}+x^{\eps/3}+1+3\log x)\le e^{\Lx/5}$, and $\eta_{\mathrm{sz}}b^{4/5}\cdot\Xfl xn\le x\,e^{\Lx/5}e^{4\Lx/5}=xb$, which is (Rw1) since $w_\flat=xb/(\Xfl xn)$. (Rw2) is (ii). (Rw4) holds since $C_{nW}=10$ in every family. (Rw5) is (Z12). (Rw6): by (Z13), (iii) and (PW), $8L_w\le8\log^2x<x^2\le n$. All elements $s$ of $\Thick$ satisfy $4L_ws<n_0\le n$ (host axiom, \cref{res:P2.S5.R05}), so $\Thick\subseteq\{0,\dots,N-1\}$ with $N=\floor{(n-1)/(4L_w)}+1\ge3$; the no-relation axiom of the thick set (\cref{res:P2.S5.R05}), which forbids $j(s_2-s_1)=i(s_3-s_1)$ for distinct $s_1,s_2,s_3\in\Thick$ and distinct non-zero integers $i,j$ with $\abs i,\abs j\le L_w$, applied with $(s_1,s_2,s_3)=(0,1,2)$, $i=1$, $j=2$ (allowed because $L_w\ge2$, a host axiom), excludes $\{0,1,2\}\subseteq\Thick$, so $\Thick\ne\{0,\dots,N-1\}$ and $\abs{\Thick}\le N-1\le(n-1)/(4L_w)$, i.e. $\delta_2\le1/(4L_w)$. (Rw7): $g_i\le e^{9\Lx}=b^9$ by (PF). (Rw8): by (Z7) $\log q,\log d\le x^{\eps/5+\theta}$, so by (iv) and (PW) $\log(qd)\le2x^{\eps/5+\theta}\le\sqrt{x\dOne}\le m$. (Rw9): $x\ge11$ by (ii), so $\log x\ge1$; with $\ell_A=k x^{\eps}/(m\delta_2)$ (\cref{res:P0.S2.R04d}) we have $m\le\ell_A$, because $m^2\delta_2\le m^2\le m^2\Lx\le k\le kx^\eps$ by $\delta_2\le1$, $\Lx\ge1$ and (P7); since $k\le r$ and $S_{\mathrm c}>0$, (P50) gives $m\,kb'\le r(b'+S_{\mathrm c})(\log x)\ell_A\le\delta_2mb\le mb$. (Rw10): by (P30) (fourth bound) $N_m\le N_mm^{10}\le\Delta$, and by (P32) $\Delta\le\exp(x^{\eps/4}/2)\le\exp(x^{\eps/3})=\Xfl$. (Rw11): (v) and (PW). (Rw12) is trivial. (Rw3): the rows datum of the point satisfies (A4) of \cref{res:P3.S4.R08a} (by (F14) of \cref{res:P3.S4.R09}, as $x>\xF$), so by \cref{res:P13.S4.R08.L4}~(a) $T_O\le\Delta_F+1$; by (T16) $2n_W\le T_O$ and by (T17) $T_O\ge40$; since $\pi\le4$, $2\pi n_W\le4T_O\le(T_O-1)^2\le\Delta_F^2$, the middle inequality because $T_O^2-6T_O+1>0$ for $T_O\ge40$.
+\end{proof}
+
+\begin{lemma}[The page facts at a record object]\label{res:P13.S4.R08.L2}\Origin{F}
+Let $\mathsf p$ be a realisation at $(x,i)$, $x>\xF$, of the point of a family, the point satisfying the size rows (Rw1)--(Rw12), let $\mathbf r$ be a pair of runs of $\mathsf p$, $c$ a constant triple and $O$ a record object of $\mathbf r$ with constants $c$ (\cref{res:P13.S4.R02}). Then the numerical fields of $O$ satisfy:
+\begin{enumerate}[label=($\pi$\arabic*),leftmargin=*]
+\item $0<\hat\varepsilon<\frac1{52}$; \quad($\pi$2) $\hat f/2\ge4$; \quad($\pi$3) $\hat q,\hat d$ are primes with $\hat q\equiv3\pmod 8$, $\hat d\equiv7\pmod{16}$; \quad($\pi$4) $\hat m\ge44$; \quad($\pi$5) $\hat m+3\le\hat k$; \quad($\pi$6) $\hat r\ge9$ and $\hat L\ge10$; \quad($\pi$7) $0\le\hat T\le\hat b$;
+\setcounter{enumi}{7}
+\item for every $j$, $\hat w_j$ is a sum of $\hat f$ numbers in $[0,2\hat b]$ (with $\hat f\in\N$);
+\item $\hat k\hat S\le\hat w_\flat$ and $\hat\Xfl\hat S_e\le\hat b$, where $\hat\Xfl=\exp(\hat x^{\hat\varepsilon/3})$ and $\hat w_\flat=\hat x\hat b/(\hat\Xfl\,\hat x\,\hat f/2)$;
+\item $\hat\eta\,\hat b^{4/5}\le\hat w_\flat$; \quad($\pi$11) $\hat S,\hat\eta\ge0$; \quad($\pi$12) $\hat k+\hat m(s+1)\le\hat\Xfl$ for some real $s\ge0$; \quad($\pi$13) $\log(\hat q\hat d)\le\hat m$; \quad($\pi$14) $\hat k\hat b'\le\hat b$;
+\setcounter{enumi}{14}
+\item $\hat g_1,\hat g_2$ are distinct primes $\le\hat b^9$, and there is an integer $M$ with $\hat q\mid M$, $\hat d\mid M$, $1<p\mid M$ for every $p\in\hat{\mathcal S}$, and $\hat g_1\equiv\hat g_2\equiv1\pmod M$;
+\item $P^3\hat T^2\le\hat b$ for some $P\ge1$; \quad($\pi$17) $(\hat f\hat r\hat L)^{12}\le\hat b$;
+\setcounter{enumi}{17}
+\item $\hat\Delta\ge0$ and $2\pi N'\le\hat\Delta^2$ for some real $N'\ge40$;
+\item $P^4D'^3\hat k\hat f\hat x\le\hat T\hat m\hat\delta_2$ for some $P,D'\ge1$, where $\hat\delta_2=\hat t_2/(\hat f/2)$;
+\item $\hat x^{-\hat\varepsilon}\le\hat\delta_2$, and $\hat\delta_2\le1/(4L')$ for some $L'\ge22$;
+\item $\hat T\hat\Delta\le3\hat k\hat f\hat b$;
+\item $\hat v\ge0$, $(\sum_{p\in\hat{\mathcal S}}\log p)(2+\hat v)\le11\hat L$, and $\hat q,\hat d\notin\hat{\mathcal S}$;
+\item $\hat X=\hat x\hat b/\hat w_\flat$; \quad($\pi$24) $\hat b'=\hat x\hat b/\hat\Xfl$; \quad($\pi$25) $\hat N=\hat\delta_2\hat k\hat b\hat x^{2\hat\varepsilon}/(\hat f/2)$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.IndexAssembly.\{pageLeaves, NumTie, cloud\_le, le\_Lw\}, Formalism.L2.Indef.Tree.OnPage.PageLeaves, GlobalTheory.RunDepth.RunTie, GlobalTheory.BigOn.IsRec, UpperTheory.cmDatum\_smallPrimes\_log\_bounds\_of\_params}\par}
+\begin{proof}
+A record object carries the following identifications of its numerical fields with the data of $\mathsf p$ (\cref{res:P13.S4.R02}; the run tie and the five equalities of a record object): $\hat T=T_O$; $\hat g_1=g_0$, $\hat g_2=g_1$, $\hat q=q$, $\hat d=d$, $\hat{\mathcal S}=\{\text{primes dividing }Q_S\}$, $\hat p=p_{de}$; $\hat k=k$, $\hat m=m$, $\hat f=f$, $\hat r=r$; $\hat x=x$, $\hat\varepsilon=\eps$; $\hat S=S_{\mathrm c}$, $\hat\eta=\eta_{\mathrm{sz}}$, $\hat b'=b'$, $\hat X=X_{\flat\flat}$, $\hat v=\log_2Q_S$; $\hat w_j=2fb$; $\hat\Delta=\Delta_F$; $\hat N=N_c$; $\hat t_2=\abs{\Thick}$. Consequently $\hat L=\Lx$, $\hat b=b$, $\hat\Xfl=\Xfl$, $\hat f/2=n$, $\hat w_\flat=w_\flat$, $\hat\delta_2=\delta_2$. We also use $T_O\ge40$ (T17), $n_W\ge f r(r+1)\ge84$ (T10, $f\ge2$, $r\ge6$), $P_*\ge n_W\ge1$ (T9), and $x\ge11$ (by (Rw2), since $\eps_z/5\le1$).
+
+($\pi$1): scale. ($\pi$2): $n\ge4$ for every host. ($\pi$3): host. ($\pi$4): (Rw11). ($\pi$5): ranks. ($\pi$6): $r=k+m-1\ge2m+2\ge90$; $\Lx=x^\eps\ge x^{\eps_z/5}\ge11$ by (Rw2). ($\pi$7): $0<T_O\le T_OP_*\le b^{1/2}\le b$ by (T20). ($\pi$8): $2fb=\sum_{\tau=1}^{f}2b$. ($\pi$9): $kS_{\mathrm c}\le w_\flat$ is (P33); $S_{\mathrm c}\le kS_{\mathrm c}\le w_\flat$ and $\eta_{\mathrm{sz}}\le t\eta_{\mathrm{sz}}\le w_\flat/x\le w_\flat$ by (P45) and $t\ge1$, so $\Xfl(S_{\mathrm c}+\eta_{\mathrm{sz}})\le2\Xfl w_\flat=2b/n\le b$. ($\pi$10): (Rw1). ($\pi$11): (S11). ($\pi$12): (Rw10) with $s=t$. ($\pi$13): (Rw8). ($\pi$14): (Rw9). ($\pi$15): $g_0\ne g_1$ are primes of the host, $\le b^9$ by (Rw7), and $g_i\equiv1\pmod{Q_Sqd}$ by (P57); take $M=Q_Sqd$. ($\pi$16): $P_*^3T_O^2\le b^{1/2}\le b$ by (T22). ($\pi$17): $z=fr\Lx\ge1$ and $e_P\ge12$, $C_P\ge1$, so $z^{12}\le z^{e_P}\le C_Pz^{e_P}=P_*\le T_OP_*\le b$ by (T1), (T20). ($\pi$18): (Rw3) with $N'=n_W$. ($\pi$19): by (T14) and $x\le x^{C_p}$ ($C_p\ge1$), $P_*^4D_p^3kfx\le T_Om\delta_2$, with $D_p=f\binom r2\ge1$ (T2). ($\pi$20): (Rw5), (Rw6), and $L_w\ge22$: by (S6) the integer $j_0$ satisfies $j_0\ge\log_5(nN_m/m)>0$ (as $n\ge4$ and $N_m\ge m$), so $j_0\ge1$ and $L_w\ge10j_0+20\ge30$. ($\pi$21): the rows datum of the point satisfies (A4) of \cref{res:P3.S4.R08a} by (F14) of \cref{res:P3.S4.R09} ($x>\xF$), and $x\ge11$, $kb'\le b$ (Rw9); so by \cref{res:P13.S4.R08.L4}~(b), (c), $T_O\deg\lambda_j\le\deg\kappa_j\le k(2fb+f(S_{\mathrm c}+\eta_{\mathrm{sz}}))\le3kfb$ for every $j$, using $S_{\mathrm c}+\eta_{\mathrm{sz}}\le\Xfl(S_{\mathrm c}+\eta_{\mathrm{sz}})\le b$ from ($\pi$9); take the maximum over $j$. ($\pi$22): $Q_S\ge1$ gives $\hat v\ge0$; $(Q_S,qd)=1$ gives $q,d\nmid Q_S$. By the host, $Q_S\le n^2$; and $n\le f\le k\le N_m$ (ranks: $f\le k$) and $N_m\le N_mm^{10}\le\Delta$ (P30), $\log\Delta\le x^{\eps/4}/2$ (P32); hence $\log Q_S\le2\log n\le Y:=x^{\eps/4}$, $Y\ge1$. Since the product of the primes dividing $Q_S$ divides $Q_S$ and $\log2\ge\frac12$, $(\sum_{p\mid Q_S}\log p)(2+\log_2Q_S)\le Y(2+2Y)\le4Y^2\le11Y^4=11\Lx$. ($\pi$23)--($\pi$25): definitions of $X_{\flat\flat}$, $b'$ and $N_c$ (note $N_c=\delta_2kbx^{2\eps}/n$).
+\end{proof}
+
+\begin{lemma}[From the page facts to the numerical leaves]\label{res:P13.S4.R08.L3}\Origin{F}
+Let $O$ be an index object whose numerical fields satisfy ($\pi$1)--($\pi$25), with constant triple $c=(C,C_{b,1},C_{b,2})$ such that $C\ge1$, $C_{b,1}\ge14$, $C_{b,2}\ge66C+4$, and $\hat x\ge3C$, $\hat x\ge3$. Then $O$ satisfies (Pg), (Sz), (X) and (Bd).
+\end{lemma}
+{\raggedright\Lean{Formalism.L2.Indef.Tree.OnPage.\{leafPage\_of, leafSizes\_of\_page, leafBad\_of\_page, bad\_b, bad\_c, bad\_d, dfx\_bound, ConstC, ConstBad\}, GlobalTheory.IndexAssembly.leafX}\par}
+\begin{proof}
+Write $\hat n=\hat f/2\ge4$, so $\hat f\ge8$; $\hat b=e^{\hat L}\ge1$, $\hat\Xfl\ge1$; $\hat m\ge44$, $\hat k\ge\hat m+3\ge47$; $\hat w_\flat=\hat b/(\hat\Xfl\hat n)$. From ($\pi$8) $0\le\hat w_j\le2\hat f\hat b$; from ($\pi$9), ($\pi$11) $\hat S_e\le\hat\Xfl\hat S_e\le\hat b$; from ($\pi$12) $\hat k\le\hat\Xfl$; from ($\pi$20) $0<\hat x^{-\hat\varepsilon}\le\hat\delta_2\le1/(4L')\le1$.
+
+(Pg). $C\ge1$, $\hat k,\hat m\ge1$, $\hat f\ge8$, $\hat T\ge0$ ($\pi$7), $\hat S,\hat\eta\ge0$ ($\pi$11), $\hat b'=\hat x\hat b/\hat\Xfl\ge0$ ($\pi$24), $\hat v\ge0$ ($\pi$22), $\hat N\ge0$ ($\pi$25), $\hat x\ge1$. The four numbers are primes by ($\pi$3), ($\pi$15); $\hat g_1\ne\hat g_2$; $\hat q\not\equiv\hat d\pmod8$, so $\hat q\ne\hat d$. If an integer $M'>1$ divides $M$ and $g\equiv1\pmod M$, then $g\equiv1\pmod{M'}$, so $M'\ne g$; applied with $M'\in\{\hat q,\hat d\}\cup\hat{\mathcal S}$ and $g\in\{\hat g_1,\hat g_2\}$ this gives $\{\hat q,\hat d\}\cap\{\hat g_1,\hat g_2\}=\emptyset$ and $\hat g_1,\hat g_2\notin\hat{\mathcal S}$; and $\hat q,\hat d\notin\hat{\mathcal S}$ by ($\pi$22).
+
+(X). By ($\pi$14), ($\pi$24) and $\hat k\ge1$: $\hat x\hat b/\hat\Xfl\le\hat b$, so $\hat x\le\hat\Xfl$ and $\log\hat x\le\hat x^{\hat\varepsilon/3}\le\hat x^{\hat\varepsilon}=\hat L$. By ($\pi$20) $\hat t_2=\hat\delta_2\hat n\le\hat n\le\hat f$.
+
+(Sz). The bounds on $\hat w_j$ were noted. $\log\hat k\le\log\hat\Xfl=\hat x^{\hat\varepsilon/3}\le\hat L$. By ($\pi$18) $\hat\Delta^2\ge80\pi>1$ and $\hat\Delta\ge0$, so $\hat\Delta>1$ and $\hat Y=C\hat\Delta>1$. By ($\pi$19), ($\pi$21), $P^4D'^3\ge1$ and $\hat\delta_2\le1$:
+\[
+\hat\Delta\,\hat k\hat f\hat x\le\hat\Delta P^4D'^3\hat k\hat f\hat x\le\hat T\hat\Delta\,\hat m\hat\delta_2\le3\hat k\hat f\hat b\,\hat m,
+\]
+so $\hat\Delta\hat x\le3\hat m\hat b$, and $C\hat\Delta\hat x\le3C\hat m\hat b\le\hat x\hat m\hat b$ gives $\hat Y\le\hat m\hat b$. Then $\log\hat Y\le\log\hat m+\hat L\le\log\hat k+\hat L\le2\hat L$. Put $Y_3=\hat x^{\hat\varepsilon/3}$, so $\hat L=Y_3^3$ and $Y_3\ge2$ (as $\hat L\ge10$). Since $Y_3\le\frac45Y_3^3$, $\hat k\le\hat\Xfl=e^{Y_3}\le e^{4\hat L/5}=\hat b^{4/5}$, and by ($\pi$9), ($\pi$10): $\hat k\hat S_e=\hat k\hat S+\hat k\hat\eta\le\hat w_\flat+\hat b^{4/5}\hat\eta\le2\hat w_\flat$. Since $e^s\ge es$ for real $s$, $e^{Y_3}=(e^{Y_3/3})^3\ge(e/3)^3Y_3^3\ge\frac12Y_3^3$, hence $2\hat L=2Y_3^3\le4e^{Y_3}\le\hat\Xfl\hat n$, and
+\[
+\hat k\hat S_e\hat L\le2\hat w_\flat\hat L=\frac{\hat b\cdot2\hat L}{\hat\Xfl\hat n}\le\hat b\le\hat m\hat b .
+\]
+By ($\pi$23) $\hat X=\hat x\hat b/\hat w_\flat=\hat x\hat n\hat\Xfl\ge\hat\Xfl\ge\hat k$. Finally $\hat L\ge10\ge1$.
+
+(Bd). $C_{b,1},C_{b,2}\ge0$. First bound: $\hat f\hat S_e\le\hat f\hat b$, $\hat T\le\hat b$, $\hat f\hat k\hat b'\le\hat f\hat b$ ($\pi$14), $\hat w_j\le2\hat f\hat b$, so $2(s_B(j)+\hat T+1)+4\hat f\hat k\hat b'\le10\hat f\hat b+2\hat b+2$; multiplying by $0\le\log(\hat q\hat d)\le\hat m$ ($\pi$13) gives at most $10\hat f\hat m\hat b+2\hat b\hat m+2\hat m\le14\hat f\hat m\hat b\le C_{b,1}\hat f\hat m\hat b$ (as $\hat f,\hat b\ge1$). Second bound: let $s=\sum_{p\in\hat{\mathcal S}}\log p\ge0$; by ($\pi$22) $s(2+\hat v)\le11\hat L$, so $2s\le11\hat L$. With $0\le\hat w_j+\hat f\hat S_e\le3\hat f\hat b$:
+\begin{multline*}
+s\,(2s_C(j)+2\hat T+2)\le2C\hat m\cdot11\hat L\cdot3\hat f\hat b+s\cdot4\hat b\\
+\le66C\hat f\hat m\hat b\hat L+22\hat b\hat L\le(66C+4)\hat f\hat m\hat b\hat L,
+\end{multline*}
+using $\hat T+1\le2\hat b$ and $\hat f\hat m\ge352$. Third bound: $\log\hat g_i\le9\hat L$ by ($\pi$15), so $0\le\log(\hat g_1\hat g_2)\le18\hat L$; $\hat T^2\le P^3\hat T^2\le\hat b$ ($\pi$16). Since $\hat f\hat r\ge72$ and $\hat L\ge10$: $\hat L^{12}\le(\hat f\hat r\hat L)^{12}\le\hat b$ ($\pi$17), hence $1296\hat L^2\le\hat L^{12}\le\hat b$ and $(36\hat T\hat L)^2=\hat T^2\cdot1296\hat L^2\le\hat b^2$, i.e. $36\hat T\hat L\le\hat b$; and $\hat f\hat r^2\hat L\le(\hat f\hat r\hat L)^2$, $36(\hat f\hat r\hat L)^2\le(\hat f\hat r\hat L)^{12}\le\hat b$, so $36\hat f\hat r^2\hat L\le\hat b$. Therefore $(4\hat T+4\hat f\hat r^2)\log(\hat g_1\hat g_2)\le72\hat T\hat L+72\hat f\hat r^2\hat L\le4\hat b$.
+\end{proof}
+
+\begin{proposition}[Page statement (sizes and constants of the record)]\label{res:P13.S4.R08}\Origin{F}
+Let $0<\eps\le\frac1{100}$, let $\Fam\in\mathcal H$ (\cref{res:P13.S4.R02}) have parameter $\eps$, and let $c=(C,C_{b,1},C_{b,2})$ be a constant triple with $C\ge1$, $C_{b,1}\ge14$ and $C_{b,2}\ge66C+4$. There is $x_0$ such that for every $x\ge x_0$ with $x>\xF$, every $i\in I(x)$, every realisation $\mathsf p$ of the point of $\Fam$ at $(x,i)$ which satisfies the point conditions and the guard (M1)--(M3) of \cref{res:P13.S4.R02}, every pair of runs $\mathbf r$ of $\mathsf p$ with the own pin (OP) and every record object $O$ of $\mathbf r$ with constants $c$ (for the block-length parameters of $\Fam$ at $(x,i)$; \cref{res:P13.S4.R02}):
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $O$ satisfies (Pg), (Sz), (X) and (Bd) of \cref{res:P13.S4.R08.D1};
+\item $O$ satisfies (LS) for the family of residue fields $(\mathsf k_v)_v$ of the level places of the real datum of $\mathsf p$ and $f'=f$, and (YB);
+\item $\hat b=b$ and $x^{\eps}(fmbx^{\eps}+N_c)\ge0$;
+\item for all $C',C'_H\in\R$, the numbers $\mathsf N(C',C'_H)$ of $\mathsf p$ (\cref{res:P13.S4.R02}) satisfy (EC) with $C_E=C'$: $E_1(j)=C'\hat E_1$ for every lift $j$.
+\end{enumerate}
+In the terminology of \cref{res:P13.S4.R03}~(a): the conjunction of (a)--(d) holds at all record objects, with $\eps_1=\frac1{100}$, arbitrary threshold functions and $c_0=1$. The own pin is not used in the proof, so (a)--(d) hold also for pairs of runs without (OP).
+\end{proposition}
+{\raggedright\Lean{GlobalTheory.BigOn.\{pageSt\_alt, PageStatement, ForallRecordObjects, RecAt, Obj, levelSq\_yBound\_atRec\_alt\}, GlobalTheory.IndexAssembly.numericLeaves, GlobalTheory.T.leafLevelSq\_and\_leafYBound, GlobalTheory.OntoChain.\{leafLevelSq, leafYBound\}, GlobalTheory.BigOn.Check.twoRunDatum\_boundUnit\_at\_indefinitePoint}\par}
+\begin{proof}
+Let $x_s$ be as in \cref{res:P13.S4.R08.L1} and $x_0=\max(x_s,3C)$. Fix $x,i,\mathsf p,\mathbf r,O$ as in the statement. By \cref{res:P13.S4.R08.L1} the point satisfies (Rw1)--(Rw12), so by \cref{res:P13.S4.R08.L2} the fields of $O$ satisfy ($\pi$1)--($\pi$25). (The formalization proves them for $O$ with $\hat\delta$ replaced by $\delta_2$; no quantity in ($\pi$1)--($\pi$25), (Pg), (Sz), (X), (Bd) involves $\hat\delta$.)
+
+(a) $\hat x=x\ge x_0\ge3C$, and $x\ge11\ge3$ by (Rw2). \Cref{res:P13.S4.R08.L3} applies.
+
+(b) By the identifications in the proof of \cref{res:P13.S4.R08.L2}, $\hat g_1=g_0$, $\hat g_2=g_1$, $\hat f=f$, $\hat k=k$. The group record carried by the realisation $\mathsf p$ gives two sets $\mathrm{Pl}_0,\mathrm{Pl}_1$, each of cardinality $f$, a bijection $(i',w)\mapsto v_{i',w}$ from their disjoint union onto the set of level places of the real datum, and ring isomorphisms $\Z/g_{i'}\Z\cong\mathsf k_{v_{i',w}}$. Since $g_0\ne g_1$ are primes, $\abs{\mathsf k_v}\in\{g_0,g_1\}$ and the places with $\abs{\mathsf k_v}=g_{i'}$ are exactly the images of $\{i'\}\times\mathrm{Pl}_{i'}$, $f$ in number: this is (LS). For (YB): by (P55) there is $Y$ with $(kb)^8\le Y\le g_0,g_1$; $b\ge1+\Lx\ge2$ and $1\le f\le k$, so
+\[
+8\hat f(\hat f\hat k)^3+1=8f^4k^3+1\le9k^8\le(2k)^8\le(kb)^8\le\min(g_0,g_1),
+\]
+which is $2\hat f/(\min(\hat g_1,\hat g_2)-1)\le1/(4(\hat f\hat k)^3)=y$.
+
+(c) $\hat b=\exp(\hat x^{\hat\varepsilon})=\exp(x^\eps)=b$. $N_c=\abs{\Thick}kbx^\eps/(n\cdot nx^{-\eps})\ge0$ and $f,m,b,x^\eps\ge0$.
+
+(d) By definition of the numbers of $\mathsf p$, $E_1(j)=C'\,x^{\eps}\bigl(fmb\,x^{\eps}+N_c\bigr)$ for every $j$. By the identifications, $\hat L=x^\eps$, $\hat f\hat m\hat b\hat L=fmbx^\eps$ and $\hat N=N_c$, so $E_1(j)=C'\hat L(\hat B_0+\hat N)=C'\hat E_1$.
+
+The last paragraph of the statement holds because (a)--(d) were proved for every family of $\mathcal H$ of parameter $\eps\in(0,\frac1{100}]$, every $C_H$ (on which they do not depend), every $c$ as above with $C\ge c_0=1$, and with $x_0$ depending only on $\Fam$ and $C$; neither the largeness of $\Fam$ nor (OP) was used.
+\end{proof}
+
+%=====================================================================
+\subsection*{The abstract index tree}
+
+In \cref{res:P13.S4.R10.L1,res:P13.S4.R10.L2,res:P13.S4.R10.L3,res:P13.S4.R10.L4}, $Z$ is a finite-dimensional $\mathbb K$-space, $w$ a finite place, $R=\cO_{(w)}$ (a discrete valuation ring) and $\len$ the length over $R$.
+
+\begin{lemma}[Rules for the local index]\label{res:P13.S4.R10.L1}\Origin{F}
+Let $W'\subseteq W\subseteq Z$ be subspaces and $A,B,B'$ lattices in $W$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $\operatorname{idx}_w(A,B)=\operatorname{idx}_w(A,B')+\operatorname{idx}_w(B',B)$; if $B\subseteq A$ then $\operatorname{idx}_w(A,B)=\len(A_{(w)}/B_{(w)})\ge0$; hence $B\subseteq B'$ implies $\operatorname{idx}_w(A,B')\le\operatorname{idx}_w(A,B)$.
+\item If $B\subseteq A$, then $A_{W'}$ is a lattice in $W'$, $(A_{W'})_{(w)}=A_{(w)}\cap W'$, and $0\le\operatorname{idx}_w(A_{W'},B_{W'})\le\operatorname{idx}_w(A,B)$.
+\item $\operatorname{idx}_w(A,B)=\operatorname{idx}_w(A_{(w)},B_{(w)})$; if $B''$ is a lattice in $W$ with $B_{(w)}\subseteq B''_{(w)}$, then $B\cap B''$ is a lattice in $W$ and $\operatorname{idx}_w(A,B\cap B'')=\operatorname{idx}_w(A,B)$.
+\item For $c\in\mathbb K^\times$, $cB$ is a lattice in $W$ and $\operatorname{idx}_w(A,cB)=\operatorname{idx}_w(A,B)+\dim W\cdot v_w(c)$.
+\item If $\phi\colon\mathbb K^{\mathsf d}\to Z$ is injective and $A_0,B_0$ are lattices in $\mathbb K^{\mathsf d}$, then $\phi A_0,\phi B_0$ are lattices in $\phi(\mathbb K^{\mathsf d})$ and $\operatorname{idx}_w(\phi A_0,\phi B_0)=\operatorname{idx}_w(A_0,B_0)$.
+\item If $A,B$ are lattices in $Z$ and $c\in\mathbb K^\times$, then $A\cap cB$ is a lattice in $Z$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.EigenvalueLevelCeiling.\{IdxMono, idxMono, IdxCutLe, idxCutLe, IdxTransport, idxTransport, LatInter, latInter, IdxScaleIn, idxScaleIn, lix\_locP, locP\}, Formalism.HermitianLatticesTheory.lidx}\par}
+\begin{proof}
+We give the arguments; for orientation, these are the familiar rules for the module index of J.-P. Serre, \emph{Local Fields}, Chapter III, \S1, which is not used. Localisation at $w$ is exact and commutes with finite intersections and with intersection with a subspace; lattices in $W$ localise to free $R$-modules of rank $\dim W$. (a) With $X=A\cap B\cap B'$, additivity of length gives $\operatorname{idx}_w(A,B)=\len(A_{(w)}/X_{(w)})-\len(B_{(w)}/X_{(w)})$, hence the cocycle relation; for $B\subseteq A$ the second length in the definition vanishes. (b) $A_{W'}$ is finitely generated ($A$ is noetherian) and spans $W'$ (for $z\in W'$ some $0\ne s\in\cO$ has $sz\in A$); $A_{W'}/B_{W'}\to A/B$ is injective, also after localisation. (c) Localisation is idempotent and commutes with $\cap$; $(B\cap B'')_{(w)}=B_{(w)}$. (d) $(cB)_{(w)}=cB_{(w)}$ and $B_{(w)}\cong R^{\dim W}$ give $\operatorname{idx}_w(B,cB)=\dim W\cdot v_w(c)$; use (a). (e) $\phi$ is an isomorphism onto its image commuting with $\cap$ and localisation. (f) As in (b), with $ss'z\in A\cap cB$ for $sz\in A$, $s'c^{-1}z\in B$.
+\end{proof}
+
+\begin{lemma}[Index of a scaled intersection]\label{res:P13.S4.R10.L2}\Origin{F}
+Let $B\subseteq A$ be lattices in $Z$, $\mathsf a\in\mathbb K^\times$ with $v_w(\mathsf a)=\mathsf E\ge0$, and $\mathsf r\in\R$. If $\operatorname{idx}_w(A_W,B_W)\le\mathsf E\dim W+\mathsf r$ for every subspace $W\subseteq Z$, then $\operatorname{idx}_w(A,A\cap\mathsf a^{-1}B)\le\mathsf r$.
+\end{lemma}
+{\raggedright\Lean{Formalism.EigenvalueLevelCeiling.ThreeForms, Formalism.EigenvalueLevelCeiling.three\_forms, Formalism.EigenvalueLevelCeiling.threeForms\_of, Formalism.EigenvalueLevelCeiling.ThreeFormsAlt.\{exists\_split, split\_core, split\_of\_snf, qlen\_scale, qlen\_le\_of\_sup, qlen\_add\}}\par}
+\begin{proof}
+(The formalization proves an equivalence; only this direction is used.) Let $\varpi$ be a uniformiser of $R$, $A'=A_{(w)}$, $B'=B_{(w)}$. By the elementary divisor theorem over the principal ideal domain $R$ there are a basis $e_1,\dots,e_{\dim Z}$ of $A'$ and integers $s_i\ge0$ with $B'=\bigoplus_iR\varpi^{s_i}e_i$. Since $\mathsf a^{-1}B'=\bigoplus_iR\varpi^{s_i-\mathsf E}e_i$, we have $A'\cap\mathsf a^{-1}B'=\bigoplus_iR\varpi^{\max(s_i-\mathsf E,0)}e_i$, and by \cref{res:P13.S4.R10.L1}~(a),~(c) $\operatorname{idx}_w(A,A\cap\mathsf a^{-1}B)=\sum_i\max(s_i-\mathsf E,0)$. Let $W$ be the $\mathbb K$-span of the $e_i$ with $s_i>\mathsf E$. By \cref{res:P13.S4.R10.L1}~(b), $(A_W)_{(w)}=A'\cap W=\bigoplus_{s_i>\mathsf E}Re_i$ and $(B_W)_{(w)}=\bigoplus_{s_i>\mathsf E}R\varpi^{s_i}e_i$, so
+\[
+\operatorname{idx}_w(A_W,B_W)=\sum_{s_i>\mathsf E}s_i=\mathsf E\dim W+\sum_i\max(s_i-\mathsf E,0),
+\]
+and the hypothesis at this $W$ gives the claim.
+\end{proof}
+
+\begin{lemma}[Mackey eigenparts]\label{res:P13.S4.R10.L3}\Origin{F}
+Let $\mathcal P$ be a finite group acting on $Z$ through $\varrho$, $U\le\mathcal P$ and $\varsigma\colon\mathcal P\to\cO$ satisfying (Mk); put $Z_\varsigma=\{z:\varrho(g)z=\varsigma(g)z\ \forall g\in U\}$ and $\mathsf e=\sum_{g\in U}\varsigma(g^{-1})\varrho(g)$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $\mathsf e(Z)\subseteq Z_\varsigma$, and $\mathsf e z=\abs U z$ for $z\in Z_\varsigma$.
+\item $\mathsf e\varrho(h)z=0$ for $h\notin U$ and $z\in Z_\varsigma$.
+\item $[\mathcal P:U]\dim Z_\varsigma\le\dim Z$.
+\item If $B'\subseteq B$ are lattices in $Z$ with $\varrho(g)B\subseteq B$, $\varrho(g)B'\subseteq B'$ for $g\in\mathcal P$, then
+\[
+[\mathcal P:U]\cdot\operatorname{idx}_w\bigl(B_{Z_\varsigma},B'_{Z_\varsigma}\bigr)\le\operatorname{idx}_w(B,B')+\dim Z\cdot v_w(\abs U).
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.EigenvalueLevelCeiling.\{LemmaGG, lemmaGG, good\_index\_GG, lemmaGG\_of, gg\_core, gg\_len\_range, ggE, ggE\_mem\_eig, ggE\_eig, ggE\_stable, OrthOfMackey, orthogonality\_of\_mackey\}}\par}
+\begin{proof}
+By (Mk), $\varsigma(g'^{-1})\varsigma(g_\star)=\varsigma(g'^{-1}g_\star)$ and $\varsigma(g_\star)\varsigma(g'^{-1})=\varsigma(g_\star g'^{-1})$ for $g_\star,g'\in U$, and $\varsigma(g^{-1})\varsigma(g)=\varsigma(1)=1$ for $g\in U$.
+
+(a) For $g_\star\in U$ and $z'\in Z$, substituting $g'=g_\star g$,
+\[
+\varrho(g_\star)\mathsf ez'=\sum_{g'\in U}\varsigma(g'^{-1}g_\star)\varrho(g')z'=\varsigma(g_\star)\mathsf ez'.
+\]
+For $z\in Z_\varsigma$ each term of $\mathsf ez$ is $\varsigma(g^{-1})\varsigma(g)z=z$.
+
+(b) Choose $g_\star\in U$ with $h^{-1}g_\star h\in U$ and $\varsigma(h^{-1}g_\star h)\ne\varsigma(g_\star)$, and put $s=\mathsf e\varrho(h)z$. On the one hand
+$\varrho(g_\star)\varrho(h)z=\varrho(h)\varrho(h^{-1}g_\star h)z$, which is $\varsigma(h^{-1}g_\star h)\,\varrho(h)z$, so $\mathsf e\varrho(g_\star)\varrho(h)z=\varsigma(h^{-1}g_\star h)s$. On the other hand, substituting $g'=gg_\star$, $\mathsf e\varrho(g_\star)=\sum_{g'}\varsigma(g_\star g'^{-1})\varrho(g')$, which is $\varsigma(g_\star)\mathsf e$. Hence $(\varsigma(g_\star)-\varsigma(h^{-1}g_\star h))s=0$ and $s=0$.
+
+Let $h_1,\dots,h_\iota$ ($\iota=[\mathcal P:U]$) represent the left cosets of $U$, and put $\sigma_i=\varrho(h_i)$, $\tau_i=\mathsf e\varrho(h_i)^{-1}$. By (a), (b), since $h_i^{-1}h_{i'}\in U$ only for $i=i'$: $\tau_i\sigma_{i'}z=\mathsf e\varrho(h_i^{-1}h_{i'})z=\delta_{ii'}\abs Uz$ for $z\in Z_\varsigma$.
+
+(c) If $\sum_{i'}\sigma_{i'}z_{i'}=0$ with $z_{i'}\in Z_\varsigma$, applying $\tau_i$ gives $\abs Uz_i=0$, so the map $Z_\varsigma^{\iota}\to Z$, $(z_{i'})\mapsto\sum\sigma_{i'}z_{i'}$, is injective.
+
+(d) Put $\mathsf u=\abs U$, $A=(B_{Z_\varsigma})_{(w)}$, $A'=(B'_{Z_\varsigma})_{(w)}$, $\widetilde B=B_{(w)}$, $\widetilde B'=B'_{(w)}$. By $\mathcal P$-stability, $\sigma_i$ maps $A\to\widetilde B$ and $A'\to\widetilde B'$; since the coefficients of $\mathsf e$ lie in $\cO$, (a) and $\mathcal P$-stability show that $\tau_i$ maps $\widetilde B\to A$ and $\widetilde B'\to A'$. Let $\bar\sigma_i\colon Q_A=A/A'\to Q_B=\widetilde B/\widetilde B'$ and $\bar\tau_i\colon Q_B\to Q_A$ be the induced maps; then $\bar\tau_i\bar\sigma_{i'}=\delta_{ii'}\mathsf u$. The map $(\bar\tau_i)_i\colon Q_B\to Q_A^\iota$ has image containing $(\mathsf uQ_A)^\iota$ (for $y_i=\mathsf uy'_i$ take $\sum_{i'}\bar\sigma_{i'}y'_{i'}$), so $\iota\len(\mathsf uQ_A)\le\len(Q_B)$. Further $\len(Q_A)=\len(\mathsf uQ_A)+\len(Q_A/\mathsf uQ_A)$, and $Q_A/\mathsf uQ_A$ is a quotient of $A/\mathsf uA$, of length $\dim Z_\varsigma\cdot v_w(\mathsf u)$ because $A\cong R^{\dim Z_\varsigma}$ (\cref{res:P13.S4.R10.L1}~(b)). Hence, using (c) and $v_w(\mathsf u)\ge0$,
+\[
+\iota\len(Q_A)\le\len(Q_B)+\iota\dim Z_\varsigma\,v_w(\mathsf u)\le\len(Q_B)+\dim Z\,v_w(\mathsf u).
+\]
+By \cref{res:P13.S4.R10.L1}~(a),~(b), $\len(Q_A)=\operatorname{idx}_w(B_{Z_\varsigma},B'_{Z_\varsigma})$ and $\len(Q_B)=\operatorname{idx}_w(B,B')$.
+\end{proof}
+
+\begin{lemma}[The index of the theta image at one place]\label{res:P13.S4.R10.L4}\Origin{F}
+Let $\mathcal P,\varrho,U,\varsigma$ be as in \cref{res:P13.S4.R10.L3}, $V^0\subseteq Z$ a subspace, $\pi$ an endomorphism of $Z$ with $\pi^2=\pi$, $\pi(Z)=V^0$, and $Z^g=Z_\varsigma\cap V^0$. Let $M,\Theta^1,\Theta,\Theta^K$ be lattices in $Z$ and $\Theta^0,\Theta^J,\Xi$ $\cO$-submodules of $Z$ such that: $\Theta^1\subseteq\Theta\subseteq M$; $M$ and $\Theta$ are $\mathcal P$-stable; $\sigma\in\mathbb K^\times$ with $\Theta\subseteq\sigma\Theta^K$; $\Theta^0$ is finitely generated, $\Theta^0\subseteq Z_\varsigma$ and $\abs U\,\Theta^K_{Z_\varsigma}\subseteq\Theta^0$; $\mathsf a\in\mathbb K^\times$ with $v_w(\mathsf a)=\mathsf E\in\N$, and $\mathsf r\in\R$ with $\operatorname{idx}_w(M_W,\Theta^1_W)\le\mathsf E\dim W+\mathsf r$ for every subspace $W$; $\pi(\Theta^0)$, $\pi(\Theta^J)$ and $\Xi$ are lattices in $Z^g$, and $\Theta^0\subseteq\Theta^J$. Let $X$ be a finite-dimensional $\mathbb K$-space with linear maps $\theta'\colon X\to Z$, $\pi^X,\mathsf p\colon X\to X$ and an $\cO$-submodule $\widetilde M\subseteq X$ such that $\theta'\pi^X=\pi\theta'$, $\theta'(\xi-\mathsf p\xi)=0$ for $\xi\in\pi^X(X)$, $I=\pi\theta'(\widetilde M)$ is a lattice in $Z^g$ and $\Xi_{(w)}\subseteq I_{(w)}$; let $\eta'\in\R$ with $\operatorname{idx}_w(M_{Z^g},\Xi)\le\operatorname{idx}_w(M_{Z^g},\pi(\Theta^J))+\eta'$. Let $\phi\colon\mathbb K^{\mathsf d}\to Z$ be injective with image $Z^g$, and $M',T'\subseteq\mathbb K^{\mathsf d}$ $\cO$-submodules with $\phi(M')=M_{Z^g}$ and $\phi(T')=\theta'\mathsf p\pi^X(\widetilde M)$. Then
+\[
+\operatorname{idx}_w(M',T')\le\bigl(\mathsf E-v_w(\sigma)+v_w(\abs U)\bigr)\mathsf d+\frac{\mathsf r+\dim Z\cdot v_w(\abs U)}{[\mathcal P:U]}+\eta'.
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.EigenvalueLevelCeiling.LocalConditionsWeightedAtPlace, Formalism.EigenvalueLevelCeiling.local\_conditions\_weighted\_at\_place, Formalism.EigenvalueLevelCeiling.local\_conditions\_weighted, Formalism.EigenvalueLevelCeiling.\{enlarge\_initial\_lattice, twist\_chain, theta\_identity, local\_conditions\_family, OnLocal, OnLocalJ, onLocal, onLocal\_of, IdxPsiGood, idxPsiGood, idxPsiGood\_of\}, Formalism.L2.Indef.Tree.local\_bound}\par}
+\begin{proof}
+Write $\iota=[\mathcal P:U]$ and $\mathsf u=\abs U$. All lattices below are lattices in the indicated subspaces by \cref{res:P13.S4.R10.L1}~(b),~(d),~(f).
+
+\emph{Step 1.} For every subspace $W$ we have $\Theta^1_W\subseteq\Theta_W$, so by \cref{res:P13.S4.R10.L1}~(a) the index $\operatorname{idx}_w(M_W,\Theta_W)$ is at most $\operatorname{idx}_w(M_W,\Theta^1_W)$, hence at most $\mathsf E\dim W+\mathsf r$. Let $N=M\cap \mathsf a^{-1}\Theta$, a $\mathcal P$-stable lattice in $Z$ (\cref{res:P13.S4.R10.L1}~(f)). By \cref{res:P13.S4.R10.L2}, $\operatorname{idx}_w(M,N)\le\mathsf r$. By \cref{res:P13.S4.R10.L3}~(d) with $B=M$, $B'=N$, we get $\iota\operatorname{idx}_w(M_{Z_\varsigma},N_{Z_\varsigma})\le\mathsf r+\dim Z\cdot v_w(\mathsf u)$.
+
+\emph{Step 2.} $\mathsf u\,(\mathsf a\sigma^{-1})\,N_{Z^g}\subseteq(\Theta^0)_{V^0}$: if $z\in N_{Z^g}$, then $\mathsf az\in\Theta\subseteq\sigma\Theta^K$, so $z''=\mathsf a\sigma^{-1}z\in\Theta^K\cap Z^g$, and $\mathsf u z''\in\mathsf u\,\Theta^K_{Z_\varsigma}\subseteq\Theta^0$, $\mathsf u z''\in V^0$. Moreover $\Theta^0$ spans $Z_\varsigma$ (it contains $\mathsf u\Theta^K_{Z_\varsigma}$), so $(\Theta^0)_{V^0}=(\Theta^0)_{Z^g}$ is a lattice in $Z^g$. By \cref{res:P13.S4.R10.L1}~(a),~(d) and then~(b) (applied in $Z_\varsigma$ with $N_{Z_\varsigma}\subseteq M_{Z_\varsigma}$ and $Z^g\subseteq Z_\varsigma$),
+\begin{align*}
+\operatorname{idx}_w(M_{Z^g},(\Theta^0)_{V^0})&\le\operatorname{idx}_w(M_{Z^g},N_{Z^g})+\mathsf d\,\bigl(\mathsf E-v_w(\sigma)+v_w(\mathsf u)\bigr)\\
+&\le\frac{\mathsf r+\dim Z\cdot v_w(\mathsf u)}{\iota}+\mathsf d\,\bigl(\mathsf E-v_w(\sigma)+v_w(\mathsf u)\bigr),
+\end{align*}
+since $\dim Z^g=\mathsf d$ and $v_w(\mathsf a\sigma^{-1})=\mathsf E-v_w(\sigma)$.
+
+\emph{Step 3.} $(\Theta^0)_{V^0}\subseteq\pi(\Theta^0)\subseteq\pi(\Theta^J)$, because $\pi$ is the identity on $V^0=\pi(Z)$; so $\operatorname{idx}_w(M_{Z^g},\pi(\Theta^J))\le\operatorname{idx}_w(M_{Z^g},(\Theta^0)_{V^0})$ by \cref{res:P13.S4.R10.L1}~(a). By \cref{res:P13.S4.R10.L1}~(c) and $\Xi_{(w)}\subseteq I_{(w)}$, $\operatorname{idx}_w(M_{Z^g},\Xi\cap I)=\operatorname{idx}_w(M_{Z^g},\Xi)$, and $\Xi\cap I\subseteq I$ gives $\operatorname{idx}_w(M_{Z^g},I)\le\operatorname{idx}_w(M_{Z^g},\Xi)$.
+
+\emph{Step 4.} For $\xi\in\widetilde M$, $\theta'\mathsf p\pi^X\xi=\theta'\pi^X\xi=\pi\theta'\xi$, so $\theta'\mathsf p\pi^X(\widetilde M)=I$ and $\phi(T')=I$. Since $\phi$ is an isomorphism of $\mathbb K^{\mathsf d}$ onto $Z^g$, $M'$ and $T'$ are lattices in $\mathbb K^{\mathsf d}$, and by \cref{res:P13.S4.R10.L1}~(e), $\operatorname{idx}_w(M',T')=\operatorname{idx}_w(M_{Z^g},I)$. Combining Steps 2--4 with the hypothesis on $\eta'$ gives the claim.
+\end{proof}
+
+\begin{lemma}[Prime sums]\label{res:P13.S4.R10.L5}\Origin{F}
+Let $Q$ be a finite set of primes, $Y>1$ and $X>0$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $\sum_{p\in Q,\,p\le Y}\frac{\log p}p\le\log Y$;
+\item $\sum_{p\in Q,\,p\le Y}\log p\le Y\log4$;
+\item $\sum_{p\in Q,\,p>X}\frac{\log p}{p^2}\le\frac{2.04}X$;
+\item for reals $A_1,A_2,\kappa_w,\hat T,C_\vartheta,C_\alpha\ge0$, $\hat X>0$ and sequences $\vartheta_l,\alpha_l\ge0$ with $\sum_{p\in Q'}\vartheta_p\log p\le C_\vartheta$ and $\hat T\sum_{p\in Q'}\alpha_p\log p\le C_\alpha$ for every finite set $Q'$ of primes, the function $\mathcal E(l)=[l\le Y]\bigl(2(A_1/l+\kappa_w\vartheta_l+\hat T\alpha_l+[\hat X<l]A_2/l^2)+2\bigr)$ satisfies
+\[
+\sum_{p\in Q}\mathcal E(p)\log p\le2\Bigl(A_1\log Y+\kappa_wC_\vartheta+C_\alpha+\frac{2.04A_2}{\hat X}+Y\log4\Bigr).
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.EigenvalueLevelCeiling.\{primeBoundsExact, chebyshev\_theta\_log\_four, ErrSumGoodExact, error\_sum\_good\_places\_exact\}, sum\_log\_p\_over\_p, PI.PrimeLogOverPWork.\{sum\_log\_div\_prime\_le, S\_le\_small, S\_le\_large, log\_factorial\_ge, log\_factorial\_le, theta\_le\_two\_mul\_log\_two\}, prime\_log\_over\_sq\_tail, PI.TailWork.\{sum\_log\_div\_sq\_le\_div, tail\_odd, weighted, weight\_ge, sum\_log\_block, small\_split\}}\par}
+\begin{proof}
+For an integer $N\ge1$ put $\mathsf T(N)=\sum_{p\le N}\log p$ and $\mathsf M(N)=\sum_{p\le N}\frac{\log p}p$, the sums running over primes. Since all terms are non-negative and $p\le Y$ if and only if $p\le\floor Y$, it suffices for (a) and (b) to show $\mathsf M(N)\le\log N$ and $\mathsf T(N)\le N\log4$ for integers $N\ge1$ (then use $\log\floor Y\le\log Y$, $\floor Y\le Y$; note $\floor Y\ge1$).
+
+(b) Induction on $N$. $\mathsf T(1)=0$ and $\mathsf T(2)=\log2$. For even $N>2$, $\mathsf T(N)=\mathsf T(N-1)$. For $N=2s+1\ge3$, every prime $p$ with $s+1<p\le2s+1$ divides $\binom{2s+1}{s}=\frac{(2s+1)!}{s!\,(s+1)!}$, and $2\binom{2s+1}s=\binom{2s+1}s+\binom{2s+1}{s+1}\le2^{2s+1}$, so $\binom{2s+1}s\le4^s$ and $\mathsf T(2s+1)\le\mathsf T(s+1)+s\log4\le(2s+1)\log4$. The same argument with $\binom{2s}s\le4^s$ gives $\sum_{s<p\le2s}\log p\le s\log4$ for $s\ge1$, which is used in (c).
+
+(a) Let $1\le N\le63$. $\mathsf M$ is constant between consecutive primes and $\log$ is increasing; $\mathsf M(1)=0$, $\mathsf M(2)=\frac12\log2$, $\mathsf M(3)<0.713<\log3$, and $\mathsf M(7)<1.313<\log4$, $\mathsf M(19)<2.050<\log8$, $\mathsf M(61)<2.982<\log20$ (the values of $\mathsf M$ are sums of $4$, $8$ and $18$ terms $\log p/p$), which cover $4\le N\le7$, $8\le N\le19$ and $20\le N\le63$. Let $N\ge64$. By Legendre's formula $\log N!=\sum_p\log p\sum_{i\ge1}\floor{N/p^i}$. Keeping the terms $i=1$ and the six terms $p^i\in\{4,8,16,9,27,25\}$ (all $\le N$), and using $\floor z\ge z-1$,
+\[
+\log N!\ge N\mathsf M(N)-\mathsf T(N)+\log2\Bigl(\frac{7N}{16}-3\Bigr)+\log3\Bigl(\frac{4N}{27}-2\Bigr)+\log5\Bigl(\frac N{25}-1\Bigr).
+\]
+Since $\log$ is concave, the trapezoid sums $\frac12(\log k+\log(k+1))$, $1\le k<N$, are at most $\int_k^{k+1}\log t\,dt$; summing over $k$ gives $\log N!-\frac12\log N\le\int_1^N\log t\,dt=N\log N-N+1$. With $\mathsf T(N)\le N\log4$ from (b) this gives $N\mathsf M(N)\le N\log N-\mathsf c\,N+\mathsf c_0+\frac12\log N$, where $\mathsf c=1-\frac{25}{16}\log2+\frac4{27}\log3+\frac1{25}\log5>0.144$ and $\mathsf c_0=1+3\log2+2\log3+\log5<6.89$. The function $N\mapsto\frac12\log N-\mathsf cN$ decreases for $N\ge4$, and at $N=64$ it equals $3\log2-64\mathsf c<2.08-9.21<-6.89$. Hence $\mathsf M(N)\le\log N$.
+
+(c) The case $Q\ni p$ with $p\le X$ is irrelevant, so assume all $p\in Q$ exceed $X$. \emph{Tail estimate}: for an integer $\kappa\ge3$ and primes $p\ge2\kappa+1$, $\sum_p\log p/p^2\le2.04/(2\kappa+1)$. Put $G(\mathsf m)=1/(\mathsf m(\mathsf m-1))$ and $H(\mathsf m)=1/(\mathsf m-1)+1/\mathsf m$ for integers $\mathsf m\ge2$; then $G(\mathsf m)-G(\mathsf m+1)\ge0$ and $\mathsf m\,(G(\mathsf m)-G(\mathsf m+1))=H(\mathsf m)-H(\mathsf m+1)$. For an odd prime $p=2\jmath+1\ge2\kappa+1$, the identity
+\[
+\frac1{\jmath(\jmath+1)}-\frac1{2\jmath(2\jmath+1)}-\frac{3-1/(2\jmath+1)}{(2\jmath+1)^2}=\frac{6\jmath+2}{4\jmath(\jmath+1)(2\jmath+1)^3}
+\]
+gives $G(\jmath+1)-G(p)\ge c_\kappa/p^2$ with $c_\kappa=3-1/(2\kappa+1)>0$. Telescoping $G(\jmath+1)-G(p)=\sum_{(p+1)/2\le\mathsf m<p}(G(\mathsf m)-G(\mathsf m+1))$ and exchanging the finite sums,
+\begin{align*}
+c_\kappa\sum_p\frac{\log p}{p^2}&\le\sum_{\mathsf m\ge\kappa+1}\bigl(G(\mathsf m)-G(\mathsf m+1)\bigr)\sum_{\mathsf m<p\le2\mathsf m}\log p\\
+&\le\log4\sum_{\mathsf m\ge\kappa+1}\bigl(H(\mathsf m)-H(\mathsf m+1)\bigr)\le\log4\Bigl(\frac1\kappa+\frac1{\kappa+1}\Bigr),
+\end{align*}
+where the inner sum runs over the primes $p$ of the set with $(p+1)/2\le\mathsf m<p$, which lie in $(\mathsf m,2\mathsf m]$, so that it is at most $\sum_{\mathsf m<p\le2\mathsf m}\log p\le\mathsf m\log4$ by the binomial bound in the proof of (b); the outer sums are finite (up to $\max Q$) and $H\ge0$. Hence $\sum_p\log p/p^2\le\log4\,(2\kappa+1)^2/(\kappa(\kappa+1)(6\kappa+2))$, and $\log4<1.3863$ gives the tail estimate, because $2.04\,\kappa(\kappa+1)(6\kappa+2)-1.3863(2\kappa+1)^3=\kappa\,\mathsf q(\kappa)$ with $\mathsf q(\kappa)=1.1496\kappa^2-0.3156\kappa-4.2378-1.3863/\kappa$, and $\mathsf q$ is increasing on $[1,\infty)$ with $\mathsf q(3)>4.6$. Now let $\mathsf m_0=\floor X$. If $X\ge5$, let $\kappa=\floor{(\mathsf m_0+1)/2}\ge3$; every prime $p>X$ is odd and $>\mathsf m_0$, hence $p\ge2\kappa+1$, and $X<\mathsf m_0+1\le2\kappa+1$, so the tail estimate gives $\le2.04/(2\kappa+1)\le2.04/X$. If $X<5$, split off the primes $2,3,5$ and apply the tail estimate with $\kappa=3$ to the rest: the sum is at most $\sum_{p\in\{2,3,5\},\,p>\mathsf m_0}\log p/p^2+2.04/7$, and with $\log2<0.6932$, $\log3\le1.11$, $\log5\le1.62$ this is at most $2.04/(\mathsf m_0+1)\le2.04/X$ for each $\mathsf m_0\in\{0,1,2,3,4\}$ (for $\mathsf m_0\le1$, $\mathsf m_0=2$ and $\mathsf m_0\in\{3,4\}$ the bound is at most $0.653$, $0.480$ and $0.357$, against $2.04/2$, $2.04/3$ and $2.04/5$).
+
+(d) Each prime contributes only if $p\le Y$; expand $\mathcal E(p)\log p$ and use (a) for $A_1$, the hypotheses for $\vartheta,\alpha$, (c) with $X=\hat X$ for $A_2$ (only $\hat X<p\le Y$ occur), and (b) for the constant $2$.
+\end{proof}
+
+\begin{lemma}[Place sums]\label{res:P13.S4.R10.L6}\Origin{F}
+Let $\mathcal W$ be a finite set of finite places of $\mathbb K$ and $p(\mathcal W)=\{p_w:w\in\mathcal W\}$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item For every $\mathcal X\colon\N\to[0,\infty)$: $\sum_{w\in\mathcal W}\ell_we_w\mathcal X(p_w)\le\sum_{p\in p(\mathcal W)}\mathcal X(p)\log p$.
+\item Let $\mathrm{Bad}\subseteq\N$ be finite, $\mathcal E_b\colon\N\to[0,\infty)$, $\mathcal E$ as in \cref{res:P13.S4.R10.L5}~(d) with its hypotheses, and $\mathsf e\colon\mathcal W\to\R$ with $\mathsf e(w)\le\mathcal E_b(p_w)$ if $p_w\in\mathrm{Bad}$ and $\mathsf e(w)\le\mathcal E(p_w)$ otherwise. Then
+\[
+\sum_{w\in\mathcal W}\ell_we_w\mathsf e(w)\le2\Bigl(A_1\log Y+\kappa_wC_\vartheta+C_\alpha+\frac{2.04A_2}{\hat X}+Y\log4\Bigr)+\sum_{p\in\mathrm{Bad}}\mathcal E_b(p)\log p .
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.EigenvalueLevelCeiling.PlaceSum, Formalism.EigenvalueLevelCeiling.place\_sum, Formalism.EigenvalueLevelCeiling.OnSumExact, Formalism.EigenvalueLevelCeiling.local\_sum\_exact, Formalism.EigenvalueLevelCeiling.onSumExact\_of, Formalism.EigenvalueLevelCeiling.RamBasic, Formalism.EigenvalueLevelCeiling.ramified\_basic\_bound}\par}
+\begin{proof}
+(a) For a prime $p$, $\sum_{w\mid p}e_w\mathsf f_w=[\mathbb K:\Q]$ with $\mathsf f_w$ the residue degree, and $\ell_w=\mathsf f_w\log p/[\mathbb K:\Q]$; hence $\sum_{w\in\mathcal W,\,p_w=p}\ell_we_w\le\log p$. Group the sum by $p_w$ and use $\mathcal X\ge0$. (b) Since $\ell_w e_w\ge0$, the sum is at most $\sum_w\ell_we_w\mathcal X(p_w)$ with $\mathcal X(p)=\mathcal E_b(p)$ for $p\in\mathrm{Bad}$ and $\mathcal X(p)=\mathcal E(p)\ge0$ otherwise; by (a) it is at most $\sum_{p\in p(\mathcal W)\cap\mathrm{Bad}}\mathcal E_b(p)\log p+\sum_{p\in p(\mathcal W)\setminus\mathrm{Bad}}\mathcal E(p)\log p$. The first sum is at most $\sum_{p\in\mathrm{Bad}}\mathcal E_b(p)\log p$ (non-negative terms), the second is bounded by \cref{res:P13.S4.R10.L5}~(d) with $Q=p(\mathcal W)\setminus\mathrm{Bad}$.
+\end{proof}
+
+\begin{lemma}[Global form of the local bounds]\label{res:P13.S4.R10.L7}\Origin{F}
+Let $D>0$ be an integer, $\mathrm{Tw}$ a finite set of finite places, $J$ a finite set, $\delta>0$, and let $I_w(j),I'_w(j)$ ($w\in\mathrm{Tw}$), $e^0_{v,j},r^0_{v,j},\varepsilon^0_{v,j},\mathsf u_v$ (all finite places $v$), $F_0(w,j),\mathcal E(w,j),J_x(w,j),g(w)$ ($w\in\mathrm{Tw}$), $z_j,E_A(j),R_b(j),E'_J(j)$ ($j\in J$) and $E_3$ be real numbers such that for $w\in\mathrm{Tw}$ and $j\in J$:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item $I_w(j)\le e_w\bigl((e^0_{w,j}+\mathsf u_w)D+(r^0_{w,j}+z_j\mathsf u_w)/\delta+\varepsilon^0_{w,j}\bigr)$ and $I'_w(j)\le e_{\bar w}\bigl((e^0_{\bar w,j}+\mathsf u_{\bar w})D+(r^0_{\bar w,j}+z_j\mathsf u_{\bar w})/\delta+\varepsilon^0_{\bar w,j}\bigr)$;
+\item $z_j/\delta\le3D$; \quad (3) $\mathsf u_w\ge0$, $\mathsf u_{\bar w}=\mathsf u_w$, $4\mathsf u_w\le g(w)$; \quad (4) $e^0_{w,j}+e^0_{\bar w,j}-2F_0(w,j)+2g(w)\le\mathcal E(w,j)$;
+\setcounter{enumi}{4}
+\item $\sum_{j}(\varepsilon^0_{w,j}+\varepsilon^0_{\bar w,j})\le2/p_w^2$; \quad (6) $\sum_{w\in\mathrm{Tw}}\ell_we_w\mathcal E(w,j)\le E_A(j)$;
+\setcounter{enumi}{6}
+\item $\sum_{v\in S'}\ell_ve_vr^0_{v,j}\le R_b(j)$ for every finite set $S'$ of places;
+\item $\sum_{w\in\mathrm{Tw}}\ell_wJ_x(w,j)\le E'_J(j)$; \quad (9) $\sum_{w\in\mathrm{Tw}}\ell_we_w\,(2/p_w^2)\le E_3$.
+\end{enumerate}
+Then for $w\in\mathrm{Tw}$ and $j\in J$, with $\mathcal E^+(w,j)=\mathcal E(w,j)+(r^0_{w,j}+r^0_{\bar w,j})/(\delta D)$:
+\begin{gather*}
+\sum_j\bigl(I_w(j)+I'_w(j)\bigr)\le\Bigl(\sum_j\bigl(2e_wF_0(w,j)+e_w\mathcal E^+(w,j)\bigr)+\frac{2e_w}{p_w^2}\Bigr)D,\\
+\sum_{w\in\mathrm{Tw}}\ell_w\bigl(e_w\mathcal E^+(w,j)+J_x(w,j)\bigr)\le E_A(j)+\frac{2R_b(j)}{\delta D}+E'_J(j),\\
+\sum_{w\in\mathrm{Tw}}\ell_w\frac{2e_w}{p_w^2}\le E_3.
+\end{gather*}
+\end{lemma}
+{\raggedright\Lean{Formalism.EigenvalueLevelCeiling.OnExport2, Formalism.EigenvalueLevelCeiling.local\_conditions\_global\_form, Formalism.EigenvalueLevelCeiling.onExport2\_of, Formalism.DivisionValues.valuation\_basic\_properties}\par}
+\begin{proof}
+Fix $w,j$; $e_{\bar w}=e_w\ge1$. By (2), (3), $\frac{z_j}\delta \mathsf u_w\le3D\mathsf u_w$, so adding the two bounds of (1),
+\begin{align*}
+I_w(j)+I'_w(j)&\le e_w\Bigl((e^0_{w,j}+e^0_{\bar w,j}+8\mathsf u_w)D+\frac{r^0_{w,j}+r^0_{\bar w,j}}\delta+\varepsilon^0_{w,j}+\varepsilon^0_{\bar w,j}\Bigr)\\
+&\le e_w\bigl((2F_0(w,j)+\mathcal E^+(w,j))D+\varepsilon^0_{w,j}+\varepsilon^0_{\bar w,j}\bigr),
+\end{align*}
+using (4) and $8\mathsf u_w\le2g(w)$. Summing over $j$ and using (5) and $e_w\cdot2/p_w^2\le e_w\cdot2D/p_w^2$ gives the first claim. For the second, the bar is injective on places and $\ell_{\bar w}e_{\bar w}=\ell_we_w$, so (7) with $S'=\mathrm{Tw}$ and with $S'=\{\bar w:w\in\mathrm{Tw}\}$ gives $\sum_{w\in\mathrm{Tw}}\ell_we_w(r^0_{w,j}+r^0_{\bar w,j})\le2R_b(j)$; add (6) and (8). The third claim is immediate from~(9), since $\ell_w\frac{2e_w}{p_w^2}=\ell_we_w(2/p_w^2)$.
+\end{proof}
+
+\begin{proposition}[The abstract index tree: 28 leaf conditions give ON]\label{res:P13.S4.R10}\Origin{F}
+Let $\mathsf N$ be numbers over a base and $S$ an indefinite datum on a side over that base (\cref{res:P13.S1.R03}), $\mathcal P$ a finite group, $c$ a constant triple, $O$ an index object for $(S,\mathcal P,c)$ (\cref{res:P13.S4.R08.D1}) and $C_E\ge C_E(c)$. Assume (RR), the twenty-six leaf conditions (Mk), (Sup), (Pr), (Tie), (Sp), (S), (T0), (Da), (RJ), (Id), (TW2), (TW1), (Sh), (IU), (BS), (Un), (DG), (DR), (D2), (DL), (Pg), (Sz), (X), (Bd), (JS), (JE) (those involving $F_0,J_0$ for $\mathsf N$), and (EC) for $\mathsf N$ and $C_E$. Then the norm statement (ON) of \cref{res:P13.S1.R03}~(d) holds for $S$ and $\mathsf N$ with $\mathrm{err}_0$ replaced by the error $\mathcal E_O$ of $O$: for every $w\in\mathrm{Tw}$,
+\[
+\sum_j\bigl(I_w(j,\mu(w))+I_{\bar w}(j,\mu(w))\bigr)\le\Bigl(\sum_j\bigl(2e_wF_0(w,j)+e_w\mathcal E_O(w,j)\bigr)+\frac{2e_w}{p_w^2}\Bigr)D
+\]
+and $\mathcal E_O(w,j)\ge0$ for every lift $j$; and for every lift $j$: $\sum_{w\in\mathrm{Tw}}\ell_w\bigl(e_w\mathcal E_O(w,j)+e_wJ_0(\mu(w),w,j)\bigr)\le E_1(j)$.
+\end{proposition}
+{\raggedright\Lean{Formalism.L2.Indef.Tree.on\_core, Formalism.L2.Indef.Tree.\{ONwith, local\_bound, y\_bounds, errorTerm\_nonneg, bad\_sum\}, Formalism.EigenvalueLevelCeiling.\{depth\_cases, share\_numeric, budget\_numeric, absorb\_local\_conditions\_exact, LeadExact\}}\par}
+\begin{proof}
+Write $\iota=[\mathcal P:U]$; $\iota>0$, $\abs U>0$, $D>0$ and $D^W_j=D$ by (RR). From (Pg), (Sz): $C\ge1$, $\hat f\ge8$, $\hat k,\hat m\ge1$, $\hat b>0$, $\hat L=\log\hat b=\hat x^{\hat\varepsilon}\ge1$, $\hat S_e\ge0$.
+
+\emph{Step 1 (local bounds).} Let $w\in\mathrm{Tw}$, $v\in\{w,\bar w\}$ and $j$ a lift. Apply \cref{res:P13.S4.R10.L4} with $Z=Z_j$, $\varrho_j$, $U$, $\varsigma$ ((Mk)), $V^0_j$, $\pi_j$ ((Pr)), $M=M^s_j$ ((Sup)), the modules $\Theta^1_{v,j},\Theta_{v,j},\Theta^K_{v,j},\Theta^0_{v,j},\Theta^J_{v,j},\Xi_{v,j}$ ((Sp), (S), (T0), (Da), (RJ), (TW2)), $\sigma=\sigma^\Theta_{v,j}$, $\mathsf a=\mathsf a^\Theta_{v,j}$, $\mathsf E=\mathsf E_{v,j}$, $\mathsf r=\mathsf r_{v,j}$, $X=X_{v,j}$, $\theta'_{v,j},\pi^X_{v,j},\mathsf p_{v,j},\widetilde M_{v,j}$ ((Id), (TW2)), $\eta'=e_v\varepsilon^{\rm tw}_{v,j}$ ((TW1)), $\phi=\phi_j$, $\mathsf d=D^W_j=D$, $M'=M_j$, $T'=\theta_{j,\mu(w)}\mathcal T_{j,\mu(w)}$ ((Tie)). Since $\mathsf E-v_v(\sigma^\Theta_{v,j})=e_ve^0_{v,j}$ and $v_v(\abs U)=e_v\mathsf u_v$, we get
+\[
+\operatorname{idx}_v\bigl(M_j,\theta_{j,\mu(w)}\mathcal T_{j,\mu(w)}\bigr)\le e_v\Bigl((e^0_{v,j}+\mathsf u_v)D+\frac{\mathsf r_{v,j}/e_v+z_j\mathsf u_v}{\iota}+\varepsilon^{\rm tw}_{v,j}\Bigr).\tag{1}
+\]
+For $v=w$ the left side is $I_w(j,\mu(w))$, for $v=\bar w$ it is $I_{\bar w}(j,\mu(w))$.
+
+\emph{Step 2 (shares).} $\hat f\hat k\ge8$, so $0\le y\le1/2048\le\frac18$. By (Sh) there is $y'\le y$ with $(1-y')z_j\le\abs Ud_0(j)$; as $z_j\ge0$, $(1-y)z_j\le\abs Ud_0(j)$. With (IU) and (BS) ($\delta\le\frac14$): $\frac78z_j\le\abs Ud_0(j)$, $\frac78\abs U\le\iota$, $\frac34d_0(j)\le D$, hence $z_j\le\frac{8}{7}\cdot\frac87\cdot\frac43\,\iota D<2\iota D$ and
+\[
+z_j/\iota\le3D.\tag{2}
+\]
+
+\emph{Step 3 (unipotent valuations).} For $w\in\mathrm{Tw}$: $\mathsf u_w=v_w(\abs U)/e_w\ge0$; $\mathsf u_{\bar w}=\mathsf u_w$ because $v_{\bar w}(\abs U)=v_w(\abs U)$ and $e_{\bar w}=e_w$; by (Un), $\mathsf u_w=\hat f\hat r(\hat r-1)/2$ if $p_w\in\{\hat g_1,\hat g_2\}$ and $\mathsf u_w=0$ otherwise, so $4\mathsf u_w\le2\hat f\hat r^2=g(w)$ resp. $0=g(w)$ (as $\hat r\ge1$, $\hat f\ge0$).
+
+\emph{Step 4 (depth cases).} For $w\in\mathrm{Tw}$ and every $j$ we show $e^0_{w,j}+e^0_{\bar w,j}-2F_0(w,j)+2g(w)\le\mathcal E_P(j,p_w)$. If $p_w\in\{\hat g_1,\hat g_2\}$: by (DL) the left side is at most $4\hat T-(\mathsf n(w,j)+\mathsf n(\bar w,j))-2F_0(w,j)+4\hat f\hat r^2=4\hat T+4\hat f\hat r^2=\mathcal E_P(j,p_w)$. Otherwise $g(w)=0$. If $p_w\in\hat{\mathcal S}$: by (D2) the left side is at most $2(s_C(j)+\hat T+1)$. If $p_w\in\{\hat q,\hat d\}$ (and not in the previous cases): $-2\beta(p_w)\le F_0(w,j)\le0$ by (DR) (for $p_w=\hat d$ directly; for $p_w=\hat q\ne\hat d$, $F_0=0=\beta(p_w)$), so the left side is at most $2(s_B(j)+\hat T+1)+4\beta(p_w)$. If $p_w\notin\mathrm{Bad}$: by (DG), for $p_w\le\hat Y$ the left side is at most $2a_E(j,p_w)+2=\mathcal E_G(j,p_w)$, and for $p_w>\hat Y$ it is at most $0=\mathcal E_G(j,p_w)$.
+
+\emph{Step 5 (non-negativity).} $\mathcal E_P(j,l)\ge0$ for all $l$: $s_B(j),s_C(j)\ge0$ (by (Pg), (Sz): $C,\hat m,\hat f\ge1$, $\hat v\ge0$, $\hat w_j\ge0$, $\hat S_e\ge0$), $\beta\ge0$ ($\hat b'\ge0$), $\hat T\ge0$, and $A_1(j),A_2(j)\ge0$ (as $\log\hat k\ge0$), $\vartheta_l,\alpha_l\ge0$ (DG). By (T0), $\mathsf r_{v,j}\ge0$. Hence $\mathcal E_O(w,j)\ge0$: the second claim.
+
+\emph{Step 6 (the error sum).} Apply \cref{res:P13.S4.R10.L6}~(b) with $\mathcal W=\mathrm{Tw}$, $\mathrm{Bad}$, $\mathcal E_b=\mathcal E_P(j,\cdot)$ (non-negative by Step 5), $Y=\hat Y>1$, $\hat X\ge\hat k\ge1$, $A_1=A_1(j)$, $A_2=\kappa_w=A_2(j)$, $C_\vartheta=C/\hat k$, $C_\alpha=C\hat m\hat b$ ((DG)), and $\mathsf e(w)=\mathcal E_P(j,p_w)$ (which equals $\mathcal E_G(j,p_w)=\mathcal E(p_w)$ for $p_w\notin\mathrm{Bad}$). With
+\begin{multline*}
+E_A(j)=2\Bigl(A_1(j)\log\hat Y+A_2(j)\frac C{\hat k}+C\hat m\hat b+\frac{2.04A_2(j)}{\hat X}+\hat Y\log4\Bigr)\\
++\sum_{p\in\mathrm{Bad}}\mathcal E_P(j,p)\log p
+\end{multline*}
+this gives $\sum_{w\in\mathrm{Tw}}\ell_we_w\mathcal E_P(j,p_w)\le E_A(j)$.
+
+\emph{Step 7 (radii and exponents).} For a finite set $S'$ of places, by (T0) ($\mathsf r^i\ge0$, $\ell_v\ge0$, $0\le\hat\delta\le1$),
+\[
+\sum_{v\in S'}\ell_ve_v\frac{\mathsf r_{v,j}}{e_v}=\sum_{v\in S'}\ell_v\mathsf r_{v,j}\le\sum_{v\in S'}\ell_v(\mathsf r^1_{v,j}+\mathsf r^2_{v,j})\le2z_j\hat f\hat m\hat b\hat\delta\le R_b(j).
+\] By (JE), $e_w,\ell_w\ge0$, \cref{res:P13.S4.R10.L6}~(a) with $\mathcal X=\mathcal J_j\ge0$, and (JS) with $Q=p(\mathrm{Tw})$, we get $\sum_{w\in\mathrm{Tw}}\ell_we_wJ_0(\mu(w),w,j)\le\sum_w\ell_we_w\mathcal J_j(p_w)$ and this is at most $\sum_{p\in p(\mathrm{Tw})}\mathcal J_j(p)\log p\le E_J$.
+
+\emph{Step 8 (assembly).} Apply \cref{res:P13.S4.R10.L7} with $\delta=\iota$, $I_w(j)=I_w(j,\mu(w))$, $I'_w(j)=I_{\bar w}(j,\mu(w))$, $r^0_{v,j}=\mathsf r_{v,j}/e_v$, $\varepsilon^0=\varepsilon^{\rm tw}$, $\mathcal E(w,j)=\mathcal E_P(j,p_w)$, $J_x(w,j)=e_wJ_0(\mu(w),w,j)$, $E'_J(j)=E_J$ and $E_3=\sum_{w\in\mathrm{Tw}}\ell_we_w(2/p_w^2)$; its hypotheses (1)--(9) are (1), (2), Step 3, Step 4, (TW1), Steps 6 and 7, and reflexivity for (9). Since $\mathcal E^+(w,j)=\mathcal E_O(w,j)$, its first conclusion is the first claim, and its second gives
+\[
+\sum_{w\in\mathrm{Tw}}\ell_w\bigl(e_w\mathcal E_O(w,j)+e_wJ_0(\mu(w),w,j)\bigr)\le E_A(j)+\frac{2R_b(j)}{\iota D}+E_J.\tag{3}
+\]
+
+\emph{Step 9 (absorption).} \emph{Bad primes.} By (Pg) the sets $\{\hat g_1\},\{\hat g_2\},\{\hat q\},\{\hat d\},\hat{\mathcal S}$ are pairwise disjoint, so $\sum_{p\in\mathrm{Bad}}\mathcal E_P(j,p)\log p$ equals
+\begin{multline*}
+(4\hat T+4\hat f\hat r^2)\log(\hat g_1\hat g_2)+2(s_B+\hat T+1)\log\hat q\\
++\bigl(2(s_B+\hat T+1)+4\hat f\hat k\hat b'\bigr)\log\hat d+\Bigl(\sum_{p\in\hat{\mathcal S}}\log p\Bigr)(2s_C+2\hat T+2)
+\end{multline*}
+($\beta(\hat q)=0$ as $\hat q\ne\hat d$), which by (Bd), $\log\hat q\ge0$, $\hat f\hat m\hat L\ge1$ and $\hat L\ge1$ is at most $4\hat b+C_{b,1}\hat f\hat m\hat b+C_{b,2}\hat B_0\le(C_{b,1}+C_{b,2}+4)\hat B_0=C_b\hat B_0$. \emph{Leading terms.} Using $\log\hat Y\le2\hat L$, $\hat k\hat S_e\hat L\le\hat m\hat b$, $\hat w_j\le2\hat f\hat b$, $\hat k\le\hat X$, $\hat Y\le\hat m\hat b$, $\log4<1.3863$ and $\hat f,\hat m,C\ge1$ ((Sz), (Pg)):
+\begin{multline*}
+2\Bigl(A_1(j)\log\hat Y+A_2(j)\frac C{\hat k}+C\hat m\hat b+\frac{2.04A_2(j)}{\hat X}+\hat Y\log4\Bigr)\\
+\le4C\hat L\hat m\hat w_j\log\hat k+(4C^2+17C)\hat f\hat m\hat b,
+\end{multline*}
+term by term: $2C\hat m\hat w_j\log\hat k\log\hat Y\le4C\hat L\hat m\hat w_j\log\hat k$, $\ 2C\hat f\hat k\hat S_e\log\hat Y\le4C\hat f\,\hat k\hat S_e\hat L$ and $4C\hat f\,\hat k\hat S_e\hat L\le4C\hat f\hat m\hat b$, $2C^2\hat w_j\le4C^2\hat f\hat m\hat b$, $2C\hat m\hat b\le2C\hat f\hat m\hat b$, $4.08C\hat k\hat w_j/\hat X\le8.16C\hat f\hat m\hat b$, $2\hat Y\log4\le2.78C\hat f\hat m\hat b$, and $4+2+8.16+2.78\le17$. With $\log\hat k\le\hat L=\hat x^{\hat\varepsilon}$ and $\hat L\ge1$, the right side is at most $(8C+4C^2+17C)\hat L\hat B_0$. \emph{Radius term.} By (2), $2R_b(j)/(\iota D)=4z_j\hat f\hat m\hat b/(\iota D)\le12\hat f\hat m\hat b\le12\hat L\hat B_0$. \emph{Exponent term.} By (X) $\hat t_2\le\hat f$, so $E_J\le30\hat f\hat m\hat b\hat L^2+2\hat f\hat m\hat b\hat L^2=32\hat L\hat B_0$. Altogether, with $C_b\hat B_0\le C_b\hat L\hat B_0$, the right side of (3) is at most $(4C^2+25C+C_b+44)\hat L\hat B_0=C_E(c)\hat L\hat B_0\le C_E\hat L(\hat B_0+\hat N)=C_E\hat E_1=E_1(j)$, using $C_E\ge C_E(c)\ge0$, $\hat L\hat N\ge0$ ((Pg)) and (EC). This is the third claim.
+\end{proof}

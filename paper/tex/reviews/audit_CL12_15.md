@@ -1,0 +1,74 @@
+# Statement audit, batch CL12_15 (results changed or added on 30 Nov 2026)
+
+Scope: the 34 results named in the batch scope, as they stand in the files. Each printed statement was compared with the Lean statement of the first root on its \Lean line (and, for compendium results, with the root of each changed part), unfolding the structures used. Files changed: P12_S7.tex, P12_S8_b.tex, P12_S8_h.tex, P15_S6.tex. Each was recompiled with build_section.py (0 undefined control sequences each; only undefined references to other files).
+
+## Table
+
+| id | first Lean root | verdict | what differed | what was changed |
+|---|---|---|---|---|
+| P12.S7.R07.L1 | UpperTheory.V.Z.Kato.Joint.towerEx | WRONG | stated for every algebraically closed extension Omega/Q; Lean `TowerEx` is for `[IsAlgClosure ℚ Ω]` only, and the statement is false for Omega containing transcendentals (bounded denominators) | "algebraically closed extension Omega/Q" -> "algebraic closure Omega of Q" |
+| P12.S7.R07 | UpperTheory.V.Z.Kato.Final.zetaUr | EXACT | (N1)-(N4) = `Nf`, (S1)-(S3) = `SrcUr`, Euler system = `ES` with `Tame` = (1)-(4) of A.11.6 | none |
+| P12.S8.R00a.L4 | UpperTheory.ConvolutionTheory.R2.weilEx | EXACT | (a) = `Weil` fields; quadratic datum's basis {1,theta} is automatic; (b) = `AsaiNV`, `Per`, `UMeas`, `Meas` | none |
+| P12.S8.R18.L12 | UpperTheory.V.AlgebraTools.le_of_detIdeal_le | EXACT (stronger form in (c), proved) | (c) also asserts z = K, which follows from (b) and the Lean root | none |
+| P12.S8.R18.L5 | UpperTheory.V.Pa.s6 (part (c): galOut) | WRONG | (c) called K_1, K_2, K_3 "Laurent" conditions, but Lean `K1`/`K2`/`K3` are over A_x = K_x[[t]], while "Laurent" (Lean `...Laurent`) means F_x-coefficients with bounded denominators; the Laurent groups were undefined; (b)'s rank bound and spanning were stated without "modulo boundaries" (Lean: modulo `Bd1`, `BdM`), so (c)'s proof via (b) did not go through; (a),(c) tested non-semisimplicity only over kappa(Q) (Lean `NonSS`: any field kappa with a map of kernel Q) | definitions of Sel^1(h,A_x),..., and of the Laurent groups added to the preamble; (b) hypotheses made precise (quotients, bounded cocycles); (c) K_1, K_2, K_3 restated over A_x exactly as Lean; NonSS form in (a),(c); Ledger remark rem:P12.S8.R18.L5.ledger added |
+| P12.S8.R21.L8 | UpperTheory.V.Z.Sym.W.weight_compatible_descent | EXACT | (a) needs `HypothesesH'` and `RowT`, RowT supplied from R00a (`rowOf'`); (b) = `AdLiftW` with `SpecOutS` discharged by `specOutS`, `LiteratureRankNHypothesis` from R00a; (c) = `AdAutW` | none |
+| P12.S8.R21 | UpperTheory.V.Z.Win.Birth.seed2_alt | EXACT | (1) = `Seed2Alt`, (2) = `UnitaryThreeAutomorphyDense`, both from `HypothesesH'` (= R00a) only | none |
+| P12.S8.R40.L11 | UpperTheory.induced_irreducible | EXACT (abstract general form, proof complete) | the printed lemma is the abstract Mackey argument; Lean's `IndIrr` (for `IndDat` data, T.G') is its instance V := G_{T.L}, whose hypotheses are checked in the proof of L3; proof verified step by step | none |
+| P12.S8.R40.L12 | UpperTheory.V.Cu.tauEx' | EXACT | `TauExAlt`/`TauDat` field by field (m >= 1 from `pos`) | none |
+| P12.S8.R40.L13 | UpperTheory.V.Ws.Eb.regOfTan | EXACT | "complete O-algebra" is defined in D1 as c.n.l. = `IsCO` | none |
+| P12.S8.R40.L14 | UpperTheory.V.Ws.x2 | EXACT | `IsLayer`, `TameL`, `Fit` (= adapted), d = [T'.F:Q]; `CohomologyHyp` = classical A.11.1/A.11.2 | none |
+| P12.S8.R40.L15 | UpperTheory.V.Ws.exists_tame_tower_ok_two | EXACT | `LabOk` (D.Gp = D(pl_l)), `Ok`, `Two`, `TameL` | none |
+| P12.S8.R40.L16 | UpperTheory.V.Ws.deep_tower_residue_chain_exists | EXACT | "Assume L3" = `SeedIIAlt` | none |
+| P12.S8.R40.L17 | UpperTheory.V.Ws.ptPair | DEVIATION | hypothesis omitted parts of Lean's `Amb.Small` (inclusion of the DVR A into V local; m_A-adic continuity of rho into M_4(A)); both are in fact automatic, but the proof did not say so | hypothesis now states m_A in m_V and m_A-adic continuity (exact Lean form) |
+| P12.S8.R40.L18 | UpperTheory.V.Ws.Bl.cocA | EXACT | `Pos`, `BlockDiagonalOrdinaryGSpRep`, `uM`, `neSet` | none |
+| P12.S8.R40.L19 | UpperTheory.V.Ws.bl | EXACT | `ixA` = {0,2}, `BlockExt` = second alternative of *-non-split | none |
+| P12.S8.R40.L20 | UpperTheory.V.Ws.ptOver | DEVIATION | conclusion omitted the locality and continuity parts of `Amb.Small` contained in Lean's `VPt` (weaker than Lean) | conclusion now states them (matches Lean; needed by the corrected L17) |
+| P12.S8.R40.R2 | (remark, no \Lean line) | DEVIATION | the "that is" gloss of a core module omitted most of `IsCoreMod`: unitarity of E_1+E_2 and E_1-E_2, separate Gelfand characters for E_1 and conj(E_2), and the conditions on A (isometric, commutes with sigma, A E_1 = E_2 A) | gloss replaced by the full list of conditions |
+| A.6.1 | CompanionTheory.RgExh.dsExhaust | EXACT (with classical extra clauses) | (c) = `DSExhaust`; (b) uniqueness = `DiscreteSeriesHermitianUnique`, multiplicity one = `DiscreteSeriesLowestKType` (`lowKSub` irreducible); (e) = `FormalDegreeCompactDual`, `CDHaar`, `IsOmegaLeb`; (f)(i) = `IsLowestWeightOver`; (f)(ii) = `CoefCusp`. Note: (b)'s "infinitesimal character lambda" and "mu = Lambda + sum c_il(e_i - e_l)" for all K-types are classical (Harish-Chandra; Schmid/Hecht-Schmid) but are not part of any Lean root | none |
+| A.6.2 | PositivityTheory.RgHf.harishChandraFinite | EXACT | (a) directions = `HarishChandraModulesOn` (Lean states the (g,K) part for the det^{1/2}-cover `GrpData` only; for U(J_eps) itself it is classical); (b) = `CasselmanWallach`, `sobNorm`, `IsSmoothModRep` | none |
+| A.6.3 | GlobalTheory.RapidDecay.cuspRapidDecay (changed clause: CuspRapidDecaySiegelGL) | WRONG | "C depending on phi, lambda and the compact sets" omits c_0; Lean `∀ t > 0, ∀ lam, ∃ C`; a C independent of c_0 would be false | "phi, lambda, c_0 and the compact sets" |
+| A.6.4 | GlobalTheory.Published.BesselUniquenessReal | EXACT | `unipRad`, `IsFrame`, `IsGeneric`, `IsBesselForm`; X_f is auxiliary | none |
+| A.6.5 | GlobalTheory.TrEllSum.elliptic_expansion | EXACT (stronger, proved in Part VI) | Lean assumes f_w in `CcArch` = `CcSmooth` (smooth); the paper's (b) assumes only continuous compactly supported f_w, which Part VI (P6_S8_c, res:P6.S8.R04.L7) proves. The closure note "(Lean fa w continuous)" misreads the Lean | none |
+| A.6.7 | GlobalTheory.Published.WeylBranching | EXACT | (c) GT count = `WeylGT` for all antitone mu | none |
+| A.6.8 | CompanionTheory.RgExh.Dec.decay_estimate | EXACT | (a) = `Decay` (`HasChar`, `GoodPath`, `step`, `FarLabels`, `L2Embedding`), `StepChar` discharged in `dsExhaust`; (b) = `WuDecayOfGap`, `GapHyp`, `phInf` | none |
+| A.6.9 | GlobalTheory.automorphicFormsFiniteGL | EXACT | `cap τ u = qdet (Eop τ) (u + (a-1)/2)` | none |
+| A.6.11 | ZetaZeros.D.EllReg.elliptic_regularity_of_parts | EXACT | `Internal`, `Hyp`, `Sys.tr`, `Sys.symb`, `WeakSol` | none |
+| A.11.6 | GlobalTheory.Ord2.es_vanish | EXACT | (i)-(iii) = `Nf`; Euler system = `ES`/`Tame`; Z^1_f = `IsBK` (away: coboundary on I_{B'}) | none |
+| A.11.6.L1 | GlobalTheory.T.blochKato_cocycle_unramified_and_greenbergOrdinary | EXACT (fewer classical hypotheses, proved) | Lean assumes `LocalPublishedTheorems` (local A.11.1 items + Bloch-Kato); paper assumes A.10.8 only, and its proof uses only A.10.8(b) | none |
+| A.11.6.L2 | GlobalTheory.T.ordinarySelmer_vanishes_of_dual_vanishes | EXACT | `GrZero`, `dual1` | none |
+| A.11.6.L3 | GlobalTheory.T.ordinarySelmer_dual_vanishes_of_strict | EXACT | `StrZero`, `Triv` | none |
+| A.11.6.L4 | GlobalTheory.T.strict_vanishing_dual_of_literature | EXACT | | none |
+| A.11.2 | GlobalTheory.Published.PoitouTateNormalised | EXACT | only change was a display; (c) = `GlobalEulerCharAt` | none |
+
+Totals: 34 audited; 28 EXACT, 3 DEVIATION (L17, L20, R2), 3 WRONG (R07.L1, R18.L5, A.6.3); 6 statements corrected; 1 needs proof repair (R18.L5).
+
+## Details for DEVIATION and WRONG
+
+### res:P12.S7.R07.L1 (WRONG)
+Lean: `def TowerEx : Prop := ∀ (Ω : Type) [Field Ω] [Algebra ℚ Ω] [IsAlgClosure ℚ Ω] (ε : Ω →+* ℂ), Nonempty (Tower Ω ε)`. The structure `GlobalTheory.KZ.Tower` has `exp : K →ₐ[Ω] HahnSeries ℚ Ω` and `bdd : ∀ f : K, ∃ D, 0 < D ∧ ∀ r, ∃ k, IsIntegral ℤ (D^k * (exp f).coeff r)`. For Omega = C, a constant f = pi in K would violate `bdd`, so no tower exists over a field with transcendental elements: the printed "every algebraically closed extension Omega/Q" is false. Corrected to "every algebraic closure Omega of Q". The proof (field of modular functions with coefficients in Omega) is valid for that case. The definition paragraph before the lemma still says "algebraically closed extension"; it is outside the scope and was not changed.
+
+### res:P12.S8.R18.L5 (WRONG; Ledger added)
+Lean (c): `GalOut := ... K1 h k D0 → K2 h k → K3 h k → ...`, with
+`K1 D0 := ∀ e (z : Fin e → G.G₀ → Matrix (Fin n) (Fin n) (DD x.A k.g)), (∀ i, z i ∈ Sel1 h x.A k) → (∀ c : Fin e → x.A, ∑ c i • z i ∈ Bd1 h x.A k → c = 0) → e ≤ D0`,
+`K2 := ∀ z : Fin (k.g+1) → Fin k.g → ..., (∀ i j, z i j ∈ SelP h x x.A) → ∃ c ≠ 0, ∃ Ψ ∈ Sel2 h x.A k, ∀ j γ a b, (Ψ γ a b).ep' j = (∑ i, c i • z i j γ) a b`,
+`K3 := ∀ z ∈ SelM h x x.A, ∃ s c, x.t^s • z - ∑ j, c j • (κ j ∘ h.p₀) ∈ BdM h x x.A`,
+where `x.A = PowerSeries x.K` (= A_x = K_x[[t]]). The Laurent hypotheses of (b) are `SelmerRankBoundLaurent` (over `x.Fr = FractionRing x.A` = F_x, cocycles with `BndD`, independence modulo `Bd1 h x.Fr k`), `EvenCocyclesLiftLaurent` (with `BndM`, `Lifts`), `SelmerSpannedByKappaLaurent` (with `BndM`, modulo `BdM h x x.Fr`); `galOut` passes from K1-K3 to these by `k1F`, `k2F`, `k3F`. The printed (c) called K1-K3 "Laurent" (i.e. F_x-) conditions, which conflicts with (b) and with Lean, and none of the Laurent groups was defined; (b) stated "rk Sel^1_Laur <= D_0" and "Sel^M_Laur spanned by kappa" without "modulo boundaries", stronger hypotheses than Lean's and than what K1, K3 give, so the printed proof of (c) via (b) did not close. Non-semisimplicity: Lean `NonSS I φ Q := ∃ κ f, ker f = Q ∧ ¬ IsSemisimpleRing (...)`, used both in `URep.thick` (a) and in `GalOut` (c); the printed kappa(Q) form was a special case. Changes: a definition sentence for Sel^1(h,A_x), Bd^1, Sel^2, Sel_P, Sel_M, Bd_M (the groups of L3, L4 for h with coefficients A_x, and likewise F_x) and for the Laurent groups (bounded-denominator, t-adically continuous cocycles over F_x); (b) hypotheses stated with quotients and spanning modulo Bd^M_Laur; (c) K_1, K_2, K_3 restated over A_x exactly as Lean; NonSS form in (a) and (c). The Ledger remark rem:P12.S8.R18.L5.ledger records what the proof still has to cover: (1) K_1, K_2, K_3 over A_x imply the Laurent hypotheses of (b) (clearing powers of t; `k1F`, `k2F`, `k3F`); (2) the last assertion of (a) (Ann(N) contained in non-semisimple Q), which the proof of (a) does not argue. Not changed: the letter h is also used for elements h_1, ..., h_{n^2} in the discriminant condition (pre-existing, kept to match the proof).
+
+### res:P12.S8.R40.L17 (DEVIATION)
+Lean: `ptPair : CohomologyHyp → ... D.Good → ∀ 𝔞 r, VPt D 𝔞 r → ∃ u, KPair D 𝔞 r u`, with `VPt D 𝔞 r := 𝔞.Small ⟨r, 1⟩ ∧ ∃ R ρ y, D.IsPt ρ ∧ ...` and `Amb.Small P := ∃ A (DVR) f P₁, 𝔞.IsDvr f ∧ P₁.Cont (maximalIdeal A) ∧ P₁.map f = P`, `IsDvr f` = injective, `IsLocalHom f`, complete, finite residue field, K algebraic. The printed hypothesis ("entries in a complete DVR subring with finite residue field over which K is algebraic") omitted locality and the m_A-adic continuity. Both hold automatically (a non-local DVR inside V would force V = K, an algebraic extension of F_l, which has no DVR subrings; continuity follows from the continuity of rho_R and finite generation of m_R), but the proof does not say so. The hypothesis now states both, which is exactly Lean's.
+
+### res:P12.S8.R40.L20 (DEVIATION)
+Lean: `ptOver : ... D.Good → ¬ D.Fin0 → ∃ 𝔞 r, CharP 𝔞.K l ∧ VPt D 𝔞 r ∧ ∃ x ∈ mono r 0, ∀ n, 0 < n → x ^ l ^ n ≠ x`. The printed conclusion omitted the locality and continuity parts of `Small` inside `VPt` (weaker than Lean, still true). It now states them, matching Lean, so that it supplies the corrected hypothesis of L17 in the proof of L9. The proof's Step 3 (a local homomorphism y factoring through a complete DVR subring) gives both.
+
+### res:P12.S8.R40.R2 (DEVIATION, remark)
+Lean `PositivityTheory.RgBcC.RealD.IsCoreMod`: `pair : IsPair E1 E2` (gl relations, commuting, `unitK`: (E1+E2)_{ab} adjoint to (E1+E2)_{ba}, `unitP`: (E1-E2)_{ab} adjoint to -(E1-E2)_{ba}), `ch1`/`ch2` (Gelfand invariants of E1 and of `barF E2` act by the scalars of the two components of the character), `nontriv`, `irr` (algebraic irreducibility), `der : IsDerivK σ (E1+E2)` (unitary sigma, finite-dimensional stable subspaces, derivative E1+E2), `Asq`, `Aiso`, `Aσ`, `AE : A * E1 = E2 * A`. The printed gloss mentioned only irreducibility, sigma differentiating to E1+E2, and the infinitesimal character, so facts (i), (ii) were attached to a notion weaker than the one Lean uses. The gloss now lists all the conditions.
+
+### res:A.6.3 (WRONG, one clause)
+Lean `CuspRapidDecaySiegelGL`: `∀ ω compact ⊆ B(A)^1, ∀ t : ℝ, 0 < t → ∀ lam, ∃ C, ∀ b ∈ ω, ∀ r, (t * r (i+1) ≤ r i) → ∏ r = 1 → ∀ k ∈ K_max, ‖φ(b·diag(r)·k)‖ ≤ C * ∏ r_i ^ lam_i`: C depends on t = c_0. The printed "(C depending on phi, lambda and the compact sets below)" says C is independent of c_0, which is false (the union over c_0 of the Siegel cones is the whole cone). Corrected to "phi, lambda, c_0 and the compact sets below".
+
+## Notes (no change made)
+- res:A.6.1 (b): "with infinitesimal character lambda" and "every K-type mu satisfies mu = Lambda + sum_{i<l} c_il (e_i - e_l)" are true classical facts cited in the proof (Harish-Chandra; Hecht--Schmid), but no root on the \Lean line contains them (`IsDS` is defined through the minimal K-type only). Many later Parts cite A.6.1(b), so the clauses were not removed.
+- res:A.6.2 (a): Lean `HarishChandraModules` gives the (g,K)-module statements for the det^{1/2}-cover (`GrpData`) and analyticity for U(J_eps); the printed statement also asserts the (g,K) part for U(J_eps), which is classical.
+- res:A.6.5 (b): stronger than Lean (continuous instead of smooth archimedean test functions); proved by Part VI, whose res:P6.S8.R04.L7 is stated for continuous compactly supported phi_w. The closure report's reading of the Lean ("fa w continuous") is wrong: `ha : fa w ∈ CcArch = CcSmooth`.
+- res:A.11.6.L1-L4 and their Setting paragraph refer forward to res:A.11.6 (placed after them) for (i)-(iii), Z^1_f and the Euler system hypothesis; the objects are defined, but later in the section.
+- res:P12.S8.R40.L11: not the literal Lean statement but its abstract core, true with a complete proof (checked step by step); the Lean root is its instance in the proof of L3.

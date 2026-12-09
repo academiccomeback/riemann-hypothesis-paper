@@ -1,0 +1,313 @@
+% P14_S5.tex -- Part XIV, Section 5: The frame link.
+% Body only. Units P14.S5.R00a, R04, R01, R02, R03, R05, R05a, R06, R07, R08 of blueprint/results_part14.jsonl.
+% The definition P14.S5.R00a stands last in the results file but is used by all other units; it is printed first.
+
+\section{The frame link}
+
+This section proves the frame clause of the global link (\cref{res:P14.S5.R08}): for a family that satisfies the division, irreducibility and near-orthogonality links, the proviso and the code size of the design choices, the size of the level primes, the rank formula and the full rank of the divided column lattices, the joint slope inequality of \cref{res:P3.S2.R09} applies at every point of large scale, with the dual $\Rdual$ of the glued row lattice as target and with explicit numerical parameters. The work specific to the proof is to write the Bessel identity of the division link as an identity of matrices at one infinite place of $\LL$ (\cref{res:P14.S5.R04,res:P14.S5.R01}), to transport the Gram bounds of the near-orthogonality link to these matrices (\cref{res:P14.S5.R05,res:P14.S5.R05a}), and to collect the lattice-side and numerical hypotheses (\cref{res:P14.S5.R02,res:P14.S5.R03,res:P14.S5.R06,res:P14.S5.R07}). The result is used in the proof of the global link, \cref{res:P14.S7.R02}, as hypothesis (F6) of \cref{res:P14.S7.R01}; no analytic input enters this section.
+
+\medskip\noindent\emph{Conventions for this section.}
+(1) Hermitian spaces, matrices, $M^*$, isometries, $\norm{\cdot}_{\HS}$, weighted families and their Gram blocks are as in the conventions preceding \cref{res:P3.S2.R01}: inner products are conjugate-linear in the first variable, and for an orthonormal basis $(g_p)_p$ of a Hermitian space $\sum_p\langle x,g_p\rangle\langle g_p,y\rangle=\langle x,y\rangle$ (Parseval). A \emph{unitary map} of a Hermitian space is a $\C$-linear isometry onto itself; in finite dimension every $\C$-linear isometry of a space into itself is unitary.
+(2) $\theta$ always denotes one of the two field automorphisms of $\C$, the identity or complex conjugation $z\mapsto\bar z$; for a complex matrix $M$, $M^\theta$ is $M$ with $\theta$ applied to every entry. Since $\theta$ is a ring automorphism which commutes with conjugation, fixes $\R$ and preserves absolute values,
+\begin{equation}\label{eq:P14S5-theta}
+\begin{gathered}
+(MN)^\theta=M^\theta N^\theta,\qquad (M^\theta)^*=(M^*)^\theta,\qquad 1^\theta=1,\\
+\det(M^\theta)=\theta(\det M),\qquad (cM)^\theta=cM^\theta\ (c\in\R),\qquad \norm{M^\theta}_{\HS}=\norm M_{\HS}.
+\end{gathered}
+\end{equation}
+(3) For a family of parameter $\eps$ and a real $x>0$ put $\varpi_x=\exp(-x^{\eps/8})\in(0,1)$. ``Eventually'' has the meaning of \cref{res:P3.S4.R12}: there is $x_0$ such that the statement holds at $P_{x,i}$ for all real $x\ge x_0$ and all $i\in I(x)$. For $x>\xF$ the scale of $P_{x,i}$ has scale variable $x$ and exponent $\eps$ (\cref{res:P3.S4.R09} (F2)), so that $0<\eps<\frac1{52}$, $b=e^{x^\eps}$, $\Lx=x^\eps$ (\cref{res:P2.S4.R01a}); $\Gamma=\exp(C_\Gamma m^5f\Lx)$ as in \cref{res:P3.S4.R19}.
+
+%=====================================================================
+\begin{definition}[Matrix coordinates at a point: Bessel form, $P$-matrices, block realisations and Gram realisations]\label{res:P14.S5.R00a}
+\Origin{F}
+Let $\mathsf P$ be a point (\cref{res:P3.S4.R02}) with coefficient field $\LL$ (a totally complex number field), embedding $\sigma_0\colon\LL\to\C$ and finite word set $\mathcal W$, which contains the base word and is therefore non-empty. For an infinite place $v$ of $\LL$, $\sigma_v$ is the embedding inducing $v$ fixed in the conventions of \cref{res:P3.S1.R01}; $v_0$ is the place induced by $\sigma_0$. We use the following objects of $\mathsf P$.
+\begin{itemize}[leftmargin=2.6em]
+\item[(O1)] The framed lattices $\Rrow=(V_R,b_R,\Xi_R,L_R)$ and $\Nu u=(V_u,b_u,\Xi_u,L_u)$, $u\in\mathcal W$, of \cref{res:P3.S4.R02} (P7), with invertible frame matrices; $\kappa$ and $\iota_u$ are the index sets of the bases $b_R=(b_{R,\lambda})_{\lambda\in\kappa}$ and $b_u=(b_{u,l})_{l\in\iota_u}$. The $\LL$-linear maps $\Bu u\colon V_u\to V_R^*=\Hom_{\LL}(V_R,\LL)$ and the dual lattice $\Rdual\subseteq V_R^*$ with the dual basis $(b^*_{R,\lambda})_\lambda$ and the dual frame (\cref{res:P3.S1.R01}). $[\Bu u]\in M_{\kappa\times\iota_u}(\LL)$ is the matrix of $\Bu u$ in the bases $b_u$ and $(b^*_{R,\lambda})_\lambda$, that is $[\Bu u]_{\lambda l}=\Bu u(b_{u,l})(b_{R,\lambda})$, and $[\Bu u]_v=\sigma_v([\Bu u])$ entrywise.
+\item[(O2)] The Hermitian spaces of \cref{res:P3.S4.R02} ((P3), (P10)): the row space $\mathsf E$ with its orthonormal basis indexed by $\{1,\dots,D_{\mathrm{rows}}\}$, and $\Dall$, $\delta\le1$ with $D_{\mathrm{rows}}=(1-\delta)\Dall$ ((R4) of \cref{res:P3.S4.R01b}); the space $\mathsf H$ of the Bessel datum, $\dim\mathsf H=\Dall$ ((X3) (ii) of \cref{res:P3.S4.R01e}); for every word $u$ the source $\mathsf C^S_u$ of the Bessel--Poincar\'e map $\Pu u\colon\mathsf C^S_u\to\mathsf H$, with the isometric isomorphism $\kappa_u\colon\mathsf C^S_u\to\mathsf M^0_u$ of (X3) (iii), so that $\dim\mathsf C^S_u=\dim\mathsf M^0_u=\du u$ (this is the space $\mathcal C_u$ of \cref{res:P3.S4.R19}); and the column space $\mathsf C_u$ of (R7), with the isomorphism $\epsilon_u\colon\mathsf C_u\to\mathsf M^{\rm ram}_u$ of (P8), so that $\dim\mathsf C_u=\dim\mathsf M^{\rm ram}_u=r_u$.
+\item[(O3)] The $\sigma_0$-semilinear maps $\jmath_R\colon V_R\to\mathsf E$ and $\jmath_u\colon V_u\to\mathsf C_u$ of (P8), which carry $b_R$ and $b_u$ to $\C$-bases $\mathbf b_\lambda=\jmath_R(b_{R,\lambda})$ of $\mathsf E$ and $\mathbf b^u_l=\jmath_u(b_{u,l})$ of $\mathsf C_u$. Hence $\abs\kappa=D_{\mathrm{rows}}$ and $\abs{\iota_u}=r_u$.
+\item[(O4)] The conjugate-linear isometric embedding $s_{\mathsf E}\colon\mathsf E\to\mathsf H$ of (X3) (v); and for $\varphi\in\mathsf C_u$ the vector $\varphi^\sharp=\kappa_u^{-1}(\epsilon_u\varphi)\in\mathsf C^S_u$. The map $\varphi\mapsto\varphi^\sharp$ is $\C$-linear and isometric: $\langle\varphi^\sharp,\psi^\sharp\rangle=\langle\epsilon_u\varphi,\epsilon_u\psi\rangle_0=\langle\varphi,\psi\rangle$ by (X3) (iii) and (P9).
+\item[(O5)] The complex period pairing $\mathcal B_u\colon\mathsf C_u\times\mathsf E\to\C$ of (R7), which is $\C$-linear in each variable (P8).
+\end{itemize}
+\emph{Definitions.}
+\begin{itemize}[leftmargin=2.6em]
+\item[(N1)] The \emph{Bessel form} is the Bessel pairing of \cref{res:P3.S4.R02}: $\mathrm{bes}_u(\varphi,F)=\langle s_{\mathsf E}F,\Pu u\varphi^\sharp\rangle$ for $\varphi\in\mathsf C_u$, $F\in\mathsf E$. It is $\C$-bilinear: linear in $\varphi$ since $\varphi\mapsto\Pu u\varphi^\sharp$ is linear, and linear in $F$ since $s_{\mathsf E}$ and the inner product in its first variable are both conjugate-linear.
+\item[(N2)] We fix an orthonormal basis $(\mathbf c^u_i)_{1\le i\le\du u}$ of $\mathsf C^S_u$, an orthonormal basis $(\mathbf m^u_l)_{l\in\iota_u}$ of $\mathsf C_u$, and a bijection $\{1,\dots,D_{\mathrm{rows}}\}\to\kappa$ through which the orthonormal basis of $\mathsf E$ is written $(\mathbf e_\lambda)_{\lambda\in\kappa}$. The change-of-basis matrices $Z_{\mathsf E}\in\GL_\kappa(\C)$ and $Z_u\in\GL_{\iota_u}(\C)$ are defined by $\mathbf e_\lambda=\sum_{\lambda'}(Z_{\mathsf E})_{\lambda'\lambda}\mathbf b_{\lambda'}$ and $\mathbf m^u_l=\sum_{l'}(Z_u)_{l'l}\mathbf b^u_{l'}$; they are invertible, the inverse being the matrix of the reverse change of basis.
+\item[(N3)] The \emph{row index set} is $\kappa\sqcup\kappa_1$ with $\kappa_1=\{1,\dots,\Dall-D_{\mathrm{rows}}\}$. Here $D_{\mathrm{rows}}\le\Dall$: if $\sum_pc_ps_{\mathsf E}(\mathbf e_p)=0$ then $s_{\mathsf E}(\sum_p\bar c_p\mathbf e_p)=0$, so all $c_p=0$; thus $s_{\mathsf E}$ maps a basis of $\mathsf E$ to a linearly independent family of $\mathsf H$. Hence $\abs{\kappa\sqcup\kappa_1}=\Dall$.
+\item[(N4)] For an orthonormal basis $\mathfrak h=(\mathfrak h_\lambda)_{\lambda\in\kappa\sqcup\kappa_1}$ of $\mathsf H$, the \emph{$P$-matrix} of $u$ is $\mathbf P_u(\mathfrak h)\in M_{(\kappa\sqcup\kappa_1)\times\du u}(\C)$, $\mathbf P_u(\mathfrak h)_{\lambda i}=\langle\mathfrak h_\lambda,\Pu u\mathbf c^u_i\rangle$.
+\item[(N5)] For a linear map $A\colon\mathsf C^S_{u'}\to\mathsf C^S_u$, $\operatorname{mat}(A)\in M_{\du u\times\du{u'}}(\C)$ is its matrix in the fixed bases: $\operatorname{mat}(A)_{ii'}=\langle\mathbf c^u_i,A\mathbf c^{u'}_{i'}\rangle$.
+\item[(N6)] For a family $\mathcal U=(\mathcal U_u)_{u\in\mathcal W}$ of unitary maps $\mathcal U_u$ of $\mathsf C_u$, $V^{\mathrm r}_u(\mathcal U)\in M_{\du u\times\iota_u}(\C)$ has the entries $V^{\mathrm r}_u(\mathcal U)_{il}=\langle\mathbf c^u_i,(\mathcal U_u\mathbf m^u_l)^\sharp\rangle$.
+\item[(N7)] For a complex matrix $M$, $\norm M_{\HS}^2=\sum_{p,q}\abs{M_{pq}}^2$, $M^*$ is the conjugate transpose and $M^\theta$ is as in convention (2).
+\item[(N8)] A \emph{block realisation} of $\mathsf P$ is a tuple $(\theta,\mathfrak h,v,(Y_u)_u,Y',(V^{\mathrm r}_u)_u)$ consisting of $\theta\in\{\mathrm{id},\bar{\ }\}$, an orthonormal basis $\mathfrak h$ of $\mathsf H$ indexed by $\kappa\sqcup\kappa_1$, an infinite place $v$ of $\LL$, $Y_u\in\GL_{\iota_u}(\C)$, $Y'\in\GL_\kappa(\C)$ and $V^{\mathrm r}_u\in M_{\du u\times\iota_u}(\C)$ with $(V^{\mathrm r}_u)^*V^{\mathrm r}_u=1$, such that for all $u\in\mathcal W$, $\lambda\in\kappa$, $l\in\iota_u$:
+\[
+\bigl(\mathbf P_u(\mathfrak h)^\theta\,V^{\mathrm r}_u\bigr)_{\lambda l}=\bigl(Y'^{-1}[\Bu u]_v\,Y_u\bigr)_{\lambda l}.
+\]
+\item[(N9)] Let $\eta_0,\eta_1,e_0,\alpha$ be real numbers. A \emph{Gram realisation of $\mathsf P$ with parameters $(\eta_0,\eta_1,e_0,\alpha)$} is a tuple $(\kappa_1',v,(Y_u)_u,Y',(\gamma_u)_u,(\iota^{\mathrm f}_u)_u,(B^{\mathrm f}_u)_u,(V^{\mathrm r}_u)_u)$ consisting of a finite set $\kappa_1'$, an infinite place $v$ of $\LL$, $Y_u\in\GL_{\iota_u}(\C)$, $Y'\in\GL_\kappa(\C)$, real numbers $\gamma_u>0$, finite sets $\iota^{\mathrm f}_u$ with $\abs{\iota^{\mathrm f}_u}=\du u$, and matrices $B^{\mathrm f}_u\in M_{(\kappa\sqcup\kappa_1')\times\iota^{\mathrm f}_u}(\C)$, $V^{\mathrm r}_u\in M_{\iota^{\mathrm f}_u\times\iota_u}(\C)$ with $(V^{\mathrm r}_u)^*V^{\mathrm r}_u=1$, such that, with $K^{\mathrm f}(u,u')=\sqrt{\gamma_u\gamma_{u'}}\,(B^{\mathrm f}_u)^*B^{\mathrm f}_{u'}$ (the Gram blocks of the weighted family $(B^{\mathrm f}_u,\gamma_u)_u$ in the sense of the conventions preceding \cref{res:P3.S2.R01}):
+\begin{itemize}[leftmargin=2.6em]
+\item[(G1)] $(1-\delta)\abs{\kappa\sqcup\kappa_1'}\le\abs\kappa$;
+\item[(G2)] $(B^{\mathrm f}_uV^{\mathrm r}_u)_{\lambda l}=(Y'^{-1}[\Bu u]_vY_u)_{\lambda l}$ for all $u$, $\lambda\in\kappa$, $l\in\iota_u$;
+\item[(G3)] $\sum_u(\du u-\abs{\iota_u})\le\alpha\sum_u\du u$;
+\item[(G4)] $\norm{K^{\mathrm f}(u,u')}_{\HS}^2\le(1+\eta_0)\du u\du{u'}/\Dstar$ for $u\ne u'$; $\norm{K^{\mathrm f}(u,u)-1}_{\HS}^2\le e_0\du u$ for all $u$; and $\abs{\kappa\sqcup\kappa_1'}\le(1+\eta_1)\Dstar$.
+\end{itemize}
+\end{itemize}
+\end{definition}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}PMat,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}RowIx,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}eC,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}opMat,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}oE,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}oM,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}bN,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}bE,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}iotaC,\allowbreak{} Formalism.\allowbreak{}BasicNotions.\allowbreak{}D7.\allowbreak{}besS,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}Vr0,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}IsIdOrConj,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}BlockReal\_at,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}MatS\_at,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}MatK\_at,\allowbreak{} Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}HilbertSchmidtNormSquare.\allowbreak{}hsSq,\allowbreak{} Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}MatrixLatticeEstimates.\allowbreak{}KpG,\allowbreak{} Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}MatrixLatticeEstimates.\allowbreak{}InputSG}}
+
+\begin{remark}\label{rem:P14S5-R00a}
+In the formalization $\theta$ in (N8) is a ring endomorphism of $\C$ that preserves absolute values, commutes with conjugation and fixes $\R$ pointwise. These are exactly the identity and complex conjugation: such a $\theta$ sends $\mathrm i$ to a square root of $-1$, so $\theta(\mathrm i)=\pm\mathrm i$ and $\theta(s+\mathrm it)=s\pm\mathrm it$ for real $s,t$; hence (N8) is the formalization's notion, and the proofs below use only \eqref{eq:P14S5-theta}. In the formalization a Gram realisation also lists the products $\widehat B_u=B^{\mathrm f}_uV^{\mathrm r}_u$ as data, and the proof of \cref{res:P14.S5.R05} (vii) passes through the intermediate case $\kappa_1'=\kappa_1$, $\iota^{\mathrm f}_u=\{1,\dots,\du u\}$ without (G1), (G3) and the last bound of (G4); Appendix B records the names. By (G1) to (G4), a Gram realisation supplies, together with $0\le\delta<1$, the place data (P1), (P3) of \cref{res:P3.S2.R08} and the Gram hypotheses of \cref{res:P3.S2.R09} (a) for the lattice $\Rdual$ and the family $(\Nu u,\Bu u)_{u\in\mathcal W}$ (\cref{res:P14.S5.R06} (b)).
+\end{remark}
+
+%=====================================================================
+\begin{proposition}[Row basis, the isometries $V^{\mathrm r}_u$ and the block identity]\label{res:P14.S5.R04}
+\Origin{F}
+Let $\mathsf P$ be a point, with the notation of \cref{res:P14.S5.R00a}.
+\begin{itemize}[leftmargin=2.2em]
+\item[(a)] (Row basis.) $\langle s_{\mathsf E}y,s_{\mathsf E}y'\rangle=\langle y',y\rangle$ for $y,y'\in\mathsf E$. For every unitary map $\mathcal V$ of $\mathsf E$ the vectors $s_{\mathsf E}(\mathcal V\mathbf e_\lambda)$, $\lambda\in\kappa$, are orthonormal in $\mathsf H$; in particular $D_{\mathrm{rows}}\le\Dall$; and there is an orthonormal basis $\mathfrak h$ of $\mathsf H$ indexed by $\kappa\sqcup\kappa_1$ with $\mathfrak h_\lambda=s_{\mathsf E}(\mathcal V\mathbf e_\lambda)$ for all $\lambda\in\kappa$.
+\item[(b)] For every family $\mathcal U=(\mathcal U_u)_u$ of unitary maps of the spaces $\mathsf C_u$ and every word $u$: $V^{\mathrm r}_u(\mathcal U)^*V^{\mathrm r}_u(\mathcal U)=1$.
+\item[(c)] For every orthonormal basis $\mathfrak h$ of $\mathsf H$ indexed by $\kappa\sqcup\kappa_1$, every such $\mathcal U$, every word $u$, $\lambda\in\kappa\sqcup\kappa_1$ and $l\in\iota_u$: $\bigl(\mathbf P_u(\mathfrak h)V^{\mathrm r}_u(\mathcal U)\bigr)_{\lambda l}=\langle\mathfrak h_\lambda,\Pu u(\mathcal U_u\mathbf m^u_l)^\sharp\rangle$.
+\item[(d)] (Block identity.) Assume that $\mathcal B_u$ is rational, that is $\mathcal B_u(\jmath_uy,\jmath_Rz)=\sigma_0\bigl(\Bu u(y)(z)\bigr)$ for all words $u$, $y\in V_u$, $z\in V_R$, and let $\mathcal V$ be a unitary map of $\mathsf E$, $\mathcal U_u$ unitary maps of $\mathsf C_u$ and $\vartheta_u\in\C^\times$ with
+\[
+\mathcal B_u(\varphi,F)=\vartheta_u\,\mathrm{bes}_u(\mathcal U_u\varphi,\mathcal VF)\qquad(u\in\mathcal W,\ \varphi\in\mathsf C_u,\ F\in\mathsf E).
+\]
+Then for every word $u$, as matrices indexed by $\kappa\times\iota_u$,
+\[
+\bigl(\mathrm{bes}_u(\mathcal U_u\mathbf m^u_l,\mathcal V\mathbf e_\lambda)\bigr)_{\lambda l}=Z_{\mathsf E}^{\mathsf T}\,\sigma_0([\Bu u])\,\bigl(\vartheta_u^{-1}Z_u\bigr).
+\]
+In particular, for $\mathfrak h$ as in (a), the rows indexed by $\kappa$ of $\mathbf P_u(\mathfrak h)V^{\mathrm r}_u(\mathcal U)$ form the matrix $Z_{\mathsf E}^{\mathsf T}\sigma_0([\Bu u])\vartheta_u^{-1}Z_u$.
+\end{itemize}
+\end{proposition}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}exists\_rowBasis,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}rows\_orthonormal,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}Drows\_le,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}sEE\_inner,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}vr\_gram,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}iotaC\_inner,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}pm\_vr,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}block\_eq,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}bes\_sum\_left,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}bes\_sum\_right}}
+\begin{proof}
+(a) Write $s=s_{\mathsf E}$ and let $c$ run over $\{\pm1,\pm\mathrm i\}$. Expanding the norms gives the polarisation identity $4\langle y,y'\rangle=\sum_c\bar c\,\norm{y+cy'}^2$. As $s$ is conjugate-linear and isometric, $\norm{sy+c\,sy'}=\norm{y+\bar cy'}$; replacing $c$ by $\bar c$ in the sum, $4\langle sy,sy'\rangle=\sum_cc\,\norm{y+cy'}^2=\overline{4\langle y,y'\rangle}$, so $\langle sy,sy'\rangle=\langle y',y\rangle$. Hence $\langle s\mathcal V\mathbf e_\lambda,s\mathcal V\mathbf e_{\lambda'}\rangle=\langle\mathcal V\mathbf e_{\lambda'},\mathcal V\mathbf e_\lambda\rangle=\langle\mathbf e_{\lambda'},\mathbf e_\lambda\rangle$, which is $1$ if $\lambda=\lambda'$ and $0$ otherwise. An orthonormal family is linearly independent, so $D_{\mathrm{rows}}=\abs\kappa\le\dim\mathsf H=\Dall$. The orthogonal complement in $\mathsf H$ of the span of this family has dimension $\Dall-D_{\mathrm{rows}}=\abs{\kappa_1}$; an orthonormal basis of it, indexed by $\kappa_1$, completes the family to $\mathfrak h$.
+
+(b) Put $w_l=(\mathcal U_u\mathbf m^u_l)^\sharp$. By Parseval for $(\mathbf c^u_i)_i$, by (O4) and since $\mathcal U_u$ is unitary,
+\[
+\bigl(V^{\mathrm r}_u(\mathcal U)^*V^{\mathrm r}_u(\mathcal U)\bigr)_{ll'}=\sum_i\overline{\langle\mathbf c^u_i,w_l\rangle}\langle\mathbf c^u_i,w_{l'}\rangle=\sum_i\langle w_l,\mathbf c^u_i\rangle\langle\mathbf c^u_i,w_{l'}\rangle=\langle w_l,w_{l'}\rangle,
+\]
+and $\langle w_l,w_{l'}\rangle=\langle\mathcal U_u\mathbf m^u_l,\mathcal U_u\mathbf m^u_{l'}\rangle=\langle\mathbf m^u_l,\mathbf m^u_{l'}\rangle$,
+which is $1$ if $l=l'$ and $0$ otherwise.
+
+(c) With $w_l$ as in (b), $w_l=\sum_i\langle\mathbf c^u_i,w_l\rangle\mathbf c^u_i$, so by linearity of $\Pu u$ and of the inner product in its second variable, $\langle\mathfrak h_\lambda,\Pu uw_l\rangle=\sum_i\langle\mathfrak h_\lambda,\Pu u\mathbf c^u_i\rangle\langle\mathbf c^u_i,w_l\rangle=\sum_i\mathbf P_u(\mathfrak h)_{\lambda i}V^{\mathrm r}_u(\mathcal U)_{il}$.
+
+(d) First the values on the rational bases. Since $(b^*_{R,\lambda'})$ is the dual basis, the coefficient of $b^*_{R,\lambda'}$ in $\Bu u(b_{u,l'})$ is $\Bu u(b_{u,l'})(b_{R,\lambda'})=[\Bu u]_{\lambda'l'}$. By the hypothesis with $\varphi=\mathbf b^u_{l'}$, $F=\mathbf b_{\lambda'}$, and by rationality,
+\[
+\mathrm{bes}_u(\mathcal U_u\mathbf b^u_{l'},\mathcal V\mathbf b_{\lambda'})=\vartheta_u^{-1}\mathcal B_u(\jmath_ub_{u,l'},\jmath_Rb_{R,\lambda'})=\vartheta_u^{-1}\sigma_0\bigl([\Bu u]_{\lambda'l'}\bigr).
+\]
+Now expand $\mathbf m^u_l=\sum_{l'}(Z_u)_{l'l}\mathbf b^u_{l'}$ and $\mathbf e_\lambda=\sum_{\lambda'}(Z_{\mathsf E})_{\lambda'\lambda}\mathbf b_{\lambda'}$. As $\mathcal U_u$, $\mathcal V$ are linear and $\mathrm{bes}_u$ is bilinear ((N1)),
+\[
+\mathrm{bes}_u(\mathcal U_u\mathbf m^u_l,\mathcal V\mathbf e_\lambda)=\sum_{\lambda',l'}(Z_{\mathsf E})_{\lambda'\lambda}\,\vartheta_u^{-1}\sigma_0\bigl([\Bu u]_{\lambda'l'}\bigr)\,(Z_u)_{l'l}
+\]
+which is the entry $(\lambda,l)$ of $Z_{\mathsf E}^{\mathsf T}\sigma_0([\Bu u])\vartheta_u^{-1}Z_u$.
+For $\mathfrak h$ as in (a) and $\lambda\in\kappa$, (c) gives $(\mathbf P_u(\mathfrak h)V^{\mathrm r}_u(\mathcal U))_{\lambda l}=\langle s_{\mathsf E}(\mathcal V\mathbf e_\lambda),\Pu u(\mathcal U_u\mathbf m^u_l)^\sharp\rangle=\mathrm{bes}_u(\mathcal U_u\mathbf m^u_l,\mathcal V\mathbf e_\lambda)$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[From the Bessel identity to matrix blocks]\label{res:P14.S5.R01}
+\Origin{F}
+Let $\mathsf P$ be a point at which the Bessel identity (DIV4) of \cref{res:P3.S4.R18} holds: $\mathcal B_u$ is rational, and there are a unitary map $\mathcal V$ of $\mathsf E$ and, for every word $u$, a unitary map $\mathcal U_u$ of $\mathsf C_u$ and $\vartheta_u\in\C^\times$ (called $a_u$ in \cref{res:P3.S4.R18}) with $\mathcal B_u(\varphi,F)=\vartheta_u\,\mathrm{bes}_u(\mathcal U_u\varphi,\mathcal VF)$. Let $\theta\in\{\mathrm{id},\bar{\ }\}$ be such that $\sigma_{v_0}=\theta\circ\sigma_0$, and let $\mathfrak h$ be an orthonormal basis of $\mathsf H$ as in \cref{res:P14.S5.R04} (a) for $\mathcal V$, that is, indexed by $\kappa\sqcup\kappa_1$ with $\mathfrak h_\lambda=s_{\mathsf E}(\mathcal V\mathbf e_\lambda)$ for $\lambda\in\kappa$. Then
+\[
+\Bigl(\theta,\ \mathfrak h,\ v_0,\ \bigl((\vartheta_u^{-1}Z_u)^\theta\bigr)_u,\ \bigl((Z_{\mathsf E}^{\mathsf T})^\theta\bigr)^{-1},\ \bigl(V^{\mathrm r}_u(\mathcal U)^\theta\bigr)_u\Bigr)
+\]
+is a block realisation of $\mathsf P$ (\cref{res:P14.S5.R00a} (N8)). In particular every point at which (DIV4) holds has a block realisation.
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}blockReal\_at\_of,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}BlockReal\_at,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}det\_toMatrix\_unit,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}det\_map\_unit,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}BesselId,\allowbreak{} Formalism.\allowbreak{}BasicNotions.\allowbreak{}D7.\allowbreak{}BuRational}}
+\begin{proof}
+The hypothesis is the one of \cref{res:P14.S5.R04} (d): in (DIV4) the space $\mathsf C_u$ is regarded as a subspace of the source of $\Pu u$ through $\varphi\mapsto\varphi^\sharp$, so its right side is $\vartheta_u\langle s_{\mathsf E}(\mathcal VF),\Pu u(\mathcal U_u\varphi)^\sharp\rangle=\vartheta_u\mathrm{bes}_u(\mathcal U_u\varphi,\mathcal VF)$. The place $v_0$ is complex ($\LL$ is totally complex), and the embeddings inducing it are $\sigma_0$ and $\bar\sigma_0$; so $\sigma_{v_0}$ is one of them and $\theta$ exists.
+
+Put $Y_u=(\vartheta_u^{-1}Z_u)^\theta$, $Y'=((Z_{\mathsf E}^{\mathsf T})^\theta)^{-1}$, $V^{\mathrm r}_u=V^{\mathrm r}_u(\mathcal U)^\theta$, and use \eqref{eq:P14S5-theta}. $\det Y_u=\theta(\vartheta_u^{-\abs{\iota_u}}\det Z_u)\ne0$ and $\det((Z_{\mathsf E}^{\mathsf T})^\theta)=\theta(\det Z_{\mathsf E})\ne0$, so $Y_u$ and $Y'$ are invertible. By \cref{res:P14.S5.R04} (b), $(V^{\mathrm r}_u)^*V^{\mathrm r}_u=(V^{\mathrm r}_u(\mathcal U)^*V^{\mathrm r}_u(\mathcal U))^\theta=1$. For the block identity, $[\Bu u]_{v_0}=\sigma_{v_0}([\Bu u])=\sigma_0([\Bu u])^\theta$, hence, by \cref{res:P14.S5.R04} (d),
+\[
+Y'^{-1}[\Bu u]_{v_0}Y_u=(Z_{\mathsf E}^{\mathsf T})^\theta\sigma_0([\Bu u])^\theta(\vartheta_u^{-1}Z_u)^\theta=\bigl(Z_{\mathsf E}^{\mathsf T}\sigma_0([\Bu u])\vartheta_u^{-1}Z_u\bigr)^\theta,
+\]
+which is the matrix of the rows indexed by $\kappa$ of $(\mathbf P_u(\mathfrak h)V^{\mathrm r}_u(\mathcal U))^\theta=\mathbf P_u(\mathfrak h)^\theta V^{\mathrm r}_u$.
+\end{proof}
+
+\begin{remark}\label{rem:P14S5-R01}
+\Cref{res:P14.S5.R01} uses neither the positivity of the constants $c_u$ of \cref{res:P3.S4.R19} nor any Gram bound. The Gram identity $\sqrt{\gamma_u\gamma_{u'}}(B^{\mathrm f}_u)^*B^{\mathrm f}_{u'}=\operatorname{mat}(\Kuu u{u'})^\theta$ for $B^{\mathrm f}_u=\mathbf P_u(\mathfrak h)^\theta$, $\gamma_u=c_u^{-1}$, and the equality of the Hilbert--Schmidt norms are \cref{res:P14.S5.R05} (iii), (iv); they need $c_u>0$, which \cref{res:P14.S5.R05} (vi) derives from the diagonal Gram bound.
+\end{remark}
+
+%=====================================================================
+\begin{lemma}[Ramified share]\label{res:P14.S5.R02}
+\Origin{F}
+\begin{itemize}[leftmargin=2.2em]
+\item[(a)] Let $(\mathsf P,\mathsf L)$ be a point with size data whose scale has $b\ge3$, and assume that for every word $u$: $\Tu u\ge b^{m/2}$ and $r_u=\du u\bigl(1-\frac1{\Tu u-1}\bigr)^f$. Then $\du u-r_u\le\frac{2f}b\,\du u$ for every word $u$.
+\item[(b)] Let $\Fam$ be a family of parameter $\eps$ such that, eventually, $\Tu u\ge b^{m/2}$ for all words $u$ (the first half of \cref{res:P3.S4.R21} (c)), with threshold $x_T$, and $r_u=\du u(1-\frac1{\Tu u-1})^f$ for all words $u$ ((L1) of \cref{res:P3.S4.R22}), with threshold $x_r$. Put
+\[
+x_R=\xF+3+\abs{x_T}+\abs{x_r}+(24/\eps)^{2/\eps}+4^{8/(7\eps)} .
+\]
+Then for every $x\ge x_R$ and $i\in I(x)$ the number $\alpha=2f/b$ of $P_{x,i}$ satisfies $\alpha\ge0$, $\sqrt\alpha\le\varpi_x$, and $\du u-r_u\le\alpha\,\du u$ for every word $u$. In particular the hypothesis on $r_u$ holds, with $x_r=x_1$, if the four statements (L1) to (L4) of \cref{res:P3.S4.R22} hold for all $x\ge x_1$, since the rank formula is (L1).
+\end{itemize}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}ramShare\_at\_of,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}ramShareF\_of,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}RamShareF,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}RamRankF,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}ramRankF\_min,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}TuSize,\allowbreak{} Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}UnitWeightPartition.\allowbreak{}deficit\_bounds,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}RamRank\_at,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}J.\allowbreak{}LvlF,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}ev\_pow\_le\_exp,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}winC}}
+\begin{proof}
+(a) Fix $u$ and write $T=\Tu u$. As $m\ge2$ (\cref{res:P2.S4.R01b}) and $b>1$, $b\le b^{m/2}\le T$; so $T\ge3>2$ and $2f/T\le2f/b$. If $\du u=0$, then $r_u=0$ and the claim is $0\le0$. If $\du u>0$, the clause (Deficit) of \cref{res:P3.S4.R27} (with $d_M=\du u$, $d_u=r_u$) gives $0\le1-r_u/\du u\le2f/T\le2f/b$; multiply by $\du u$.
+
+(b) We first prove the elementary bound: for real numbers $c>0$, $\varrho>0$, $z$, and $x\ge\max\bigl(1,M^{2/\varrho}\bigr)$ with $M=2\abs z/(\varrho c)$,
+\begin{equation}\label{eq:P14S5-powexp}
+x^z\le\exp(c\,x^\varrho).
+\end{equation}
+Indeed $\log y\le y$ for $y>0$, applied to $y=x^{\varrho/2}$, gives $\frac\varrho2\log x\le x^{\varrho/2}$; as $\log x\ge0$ and $M\le x^{\varrho/2}$, $z\log x\le\abs z\log x\le\frac{2\abs z}\varrho x^{\varrho/2}=cMx^{\varrho/2}\le c\,x^\varrho$.
+
+Let $x\ge x_R$ and $i\in I(x)$. Since $\xF>1$ (\cref{res:P3.S4.R09}) and the summands of $x_R$ other than $\xF+3$ are non-negative, $x\ge\xF+3>4$ and $x$ is at least each of $x_T$, $x_r$, $(24/\eps)^{2/\eps}$, $4^{8/(7\eps)}$; moreover $x>\xF$, so $b=e^{x^\eps}$. From $x\ge4^{8/(7\eps)}$ we get $x^{7\eps/8}\ge4$, and $x^{\eps/8}\ge1$; so $x^\eps=x^{\eps/8}x^{7\eps/8}\ge4x^{\eps/8}\ge4$ and $b\ge1+x^\eps\ge3$. As $x\ge x_T,x_r$, (a) applies to $P_{x,i}$ and gives $\du u-r_u\le\alpha\du u$ with $\alpha=2f/b\ge0$. The size conditions hold at $P_{x,i}$ (\cref{res:P3.S4.R09} (F9)); by (Z3) of \cref{res:P3.S4.R05}, $k\le x^{9/2+10\eps+\eps/100}\le x^5$, since $x\ge1$ and $\frac92+\frac{1001}{100}\eps<5$ for $\eps<\frac1{52}$. With $f=2n\le k$ (\cref{res:P2.S4.R01b}) and $x\ge2$: $2f\le2x^5\le x^6$. By \eqref{eq:P14S5-powexp} with $(c,\varrho,z)=(\frac12,\eps,6)$, $M=24/\eps$, and $x\ge(24/\eps)^{2/\eps}$: $x^6\le\exp(\frac12x^\eps)$. Hence $\alpha=2f/b\le\exp(\frac12x^\eps-x^\eps)=\exp(-\frac12x^\eps)\le\exp(-2x^{\eps/8})=\varpi_x^2$, using $4x^{\eps/8}\le x^\eps$; so $\sqrt\alpha\le\varpi_x$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Word count]\label{res:P14.S5.R03}
+\Origin{F}
+Let $(\mathsf P,\mathsf L)$ be a point with size data whose scale variable is $x>0$, let $\Czero>0$ and $\CH\in\R$, and let $\Gamma=\exp(C_\Gamma m^5f\Lx)$. If $\Czero^{-1}\le\du u\Gamma^2/\Dstar$ for every word $u$ and $\Czero\Gamma^2x^{\CH}\le\abs{\mathcal W}$, then $x^{\CH}\Dstar\le\sum_{u\in\mathcal W}\du u$.
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}MatrixLatticeEstimates.\allowbreak{}word\_count\_bound\_holds,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}frame\_at\_of}}
+\begin{proof}
+$\Dstar>0$ ($\Dstar=D^*_{T,u}$ for every word by \cref{res:P3.S4.R02} (P6), and $D^*_{T,u}>0$ by \cref{res:P3.S4.R01c}), and $\Gamma>0$. Put $\varsigma=x^{-\CH}>0$. Then $\Czero\Gamma^2/\varsigma=\Czero\Gamma^2x^{\CH}\le\abs{\mathcal W}$, and multiplying the first hypothesis by $\Dstar\Gamma^{-2}>0$ gives $\Dstar\Gamma^{-2}/\Czero\le\du u$. The word count \cref{res:P3.S2.R09} (b), with $I=\mathcal W$ and $\abs{\iota^{\mathrm f}_u}=\du u$, gives $x^{\CH}\Dstar=\Dstar/\varsigma\le\sum_u\du u$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Gram matrices of the $P$-matrices are the operators $K(u,u')$; the Gram realisation at a point]\label{res:P14.S5.R05}
+\Origin{F}
+Let $\mathsf P$ be a point, with the notation of \cref{res:P14.S5.R00a}, and let $c_u$ and $\Kuu u{u'}=(c_uc_{u'})^{-1/2}\Pu u^*\Pu{u'}\colon\mathsf C^S_{u'}\to\mathsf C^S_u$ be as in \cref{res:P3.S4.R19}, with $c_u=0$ if $\dim\pi_u=0$ and $(c_uc_{u'})^{-1/2}$ read as $0$ if $c_uc_{u'}=0$. Let $\mathfrak h$ be an orthonormal basis of $\mathsf H$ indexed by $\kappa\sqcup\kappa_1$ and $\theta\in\{\mathrm{id},\bar{\ }\}$. Then for all words $u,u'$:
+\begin{itemize}[leftmargin=2.2em]
+\item[(i)] $\mathbf P_u(\mathfrak h)^*\mathbf P_{u'}(\mathfrak h)=\bigl(\langle\Pu u\mathbf c^u_i,\Pu{u'}\mathbf c^{u'}_{i'}\rangle\bigr)_{ii'}$;
+\item[(ii)] $\operatorname{mat}(\Kuu u{u'})_{ii'}=(c_uc_{u'})^{-1/2}\langle\Pu u\mathbf c^u_i,\Pu{u'}\mathbf c^{u'}_{i'}\rangle$;
+\item[(iii)] if $c_u>0$ and $c_{u'}>0$, then $\sqrt{c_u^{-1}c_{u'}^{-1}}\,\bigl(\mathbf P_u(\mathfrak h)^\theta\bigr)^*\mathbf P_{u'}(\mathfrak h)^\theta=\operatorname{mat}(\Kuu u{u'})^\theta$;
+\item[(iv)] for every linear map $A\colon\mathsf C^S_{u'}\to\mathsf C^S_u$: $\norm{\operatorname{mat}(A)^\theta}_{\HS}^2=\norm A_{\HS}^2$;
+\item[(v)] for every linear map $A$ of $\mathsf C^S_u$: $\operatorname{mat}(A-1)^\theta=\operatorname{mat}(A)^\theta-1$;
+\item[(vi)] if $\du u>0$ and $\norm{\Kuu uu-1}_{\HS}^2\le e_0\du u$ for some real $e_0<1$, then $c_u>0$;
+\item[(vii)] (Gram realisation.) Let $(\theta,\mathfrak h,v,(Y_u),Y',(V^{\mathrm r}_u))$ be a block realisation of $\mathsf P$, assume $c_u>0$ for all words, and let $\eta_0,\eta_1,e_0,\alpha$ be real numbers such that $\norm{\Kuu u{u'}}_{\HS}^2\le(1+\eta_0)\du u\du{u'}/\Dstar$ for $u\ne u'$, $\norm{\Kuu uu-1}_{\HS}^2\le e_0\du u$ for all $u$, $\Dall\le(1+\eta_1)\Dstar$, $\du u-r_u\le\alpha\du u$ for all $u$, and $\delta\ge0$. Then
+\[
+\Bigl(\kappa_1,\ v,\ (Y_u)_u,\ Y',\ (c_u^{-1})_u,\ (\{1,\dots,\du u\})_u,\ (\mathbf P_u(\mathfrak h)^\theta)_u,\ (V^{\mathrm r}_u)_u\Bigr)
+\]
+is a Gram realisation of $\mathsf P$ with parameters $(\eta_0,\eta_1,e_0,\alpha)$; here $\abs{\kappa\sqcup\kappa_1}=\Dall$, $\abs\kappa=D_{\mathrm{rows}}=(1-\delta)\Dall$ and $\abs{\iota_u}=r_u$.
+\end{itemize}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}kp\_eq,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}gram\_PMat,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}opMat\_KD,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}hs\_opMat,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}opMat\_sub\_id,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}conjT\_map,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}unfolding\_constant\_pos\_of\_diagonal,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}matK\_at\_of,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}matS\_at\_of,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}weightConst\_nonneg,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}hs\_neg\_id,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}UnfoldingConstantsPos}}
+\begin{proof}
+(i) By Parseval for $\mathfrak h$,
+\[
+\sum_\lambda\overline{\langle\mathfrak h_\lambda,\Pu u\mathbf c^u_i\rangle}\langle\mathfrak h_\lambda,\Pu{u'}\mathbf c^{u'}_{i'}\rangle=\sum_\lambda\langle\Pu u\mathbf c^u_i,\mathfrak h_\lambda\rangle\langle\mathfrak h_\lambda,\Pu{u'}\mathbf c^{u'}_{i'}\rangle=\langle\Pu u\mathbf c^u_i,\Pu{u'}\mathbf c^{u'}_{i'}\rangle .
+\]
+
+(ii) $\langle\mathbf c^u_i,(c_uc_{u'})^{-1/2}\Pu u^*\Pu{u'}\mathbf c^{u'}_{i'}\rangle=(c_uc_{u'})^{-1/2}\langle\Pu u\mathbf c^u_i,\Pu{u'}\mathbf c^{u'}_{i'}\rangle$ by the definition of the adjoint; with the convention, both sides vanish if $c_uc_{u'}=0$.
+
+(iii) By \eqref{eq:P14S5-theta}, $(\mathbf P_u(\mathfrak h)^\theta)^*\mathbf P_{u'}(\mathfrak h)^\theta=(\mathbf P_u(\mathfrak h)^*\mathbf P_{u'}(\mathfrak h))^\theta$, and the real factor $\sqrt{c_u^{-1}c_{u'}^{-1}}=(c_uc_{u'})^{-1/2}$ commutes with $\theta$; conclude by (i) and (ii).
+
+(iv) $\theta$ preserves absolute values, so by Parseval for $(\mathbf c^u_i)_i$,
+\[
+\sum_{i,i'}\abs{\theta(\operatorname{mat}(A)_{ii'})}^2=\sum_{i'}\sum_i\abs{\langle\mathbf c^u_i,A\mathbf c^{u'}_{i'}\rangle}^2=\sum_{i'}\norm{A\mathbf c^{u'}_{i'}}^2=\norm A_{\HS}^2 .
+\]
+
+(v) $\operatorname{mat}(A-1)_{ii'}=\operatorname{mat}(A)_{ii'}-\langle\mathbf c^u_i,\mathbf c^u_{i'}\rangle$, and $\theta$ fixes $0$ and $1$.
+
+(vi) The volumes $\vol_N(u),\vol_H(u)$ are positive and $\dim\pi_u$ is a non-negative integer, so $c_u\ge0$. If $c_u=0$, then $\Kuu uu=0$ by the convention, and $\norm{0-1}_{\HS}^2=\dim\mathsf C^S_u=\du u>e_0\du u$, as $\du u>0$ and $e_0<1$; this contradicts the hypothesis. So $c_u>0$.
+
+(vii) Write $\gamma_u=c_u^{-1}>0$, $B^{\mathrm f}_u=\mathbf P_u(\mathfrak h)^\theta$, $\iota^{\mathrm f}_u=\{1,\dots,\du u\}$. The matrices have the right shapes and $(V^{\mathrm r}_u)^*V^{\mathrm r}_u=1$ by (N8). Cardinalities: $\abs\kappa=D_{\mathrm{rows}}$ and $\abs{\iota_u}=r_u$ by (O3); $D_{\mathrm{rows}}\le\Dall$ by (N3), so $\abs{\kappa\sqcup\kappa_1}=\Dall$, and $\abs\kappa=D_{\mathrm{rows}}=(1-\delta)\Dall$ by (O2). (G1) holds with equality. (G2) is the identity of (N8). (G3): $\sum_u(\du u-\abs{\iota_u})=\sum_u(\du u-r_u)\le\alpha\sum_u\du u$. (G4): by (iii) and (iv), $\norm{K^{\mathrm f}(u,u')}_{\HS}^2=\norm{\operatorname{mat}(\Kuu u{u'})^\theta}_{\HS}^2=\norm{\Kuu u{u'}}_{\HS}^2$; and as $\sqrt{\gamma_u\gamma_u}=\gamma_u$, by (iii), (v), (iv), $\norm{K^{\mathrm f}(u,u)-1}_{\HS}^2=\norm{\operatorname{mat}(\Kuu uu-1)^\theta}_{\HS}^2=\norm{\Kuu uu-1}_{\HS}^2$. The three bounds of (G4) are the hypotheses, the last one because $\abs{\kappa\sqcup\kappa_1}=\Dall$. (The hypothesis $\delta\ge0$ is the one used by the formalization to obtain $D_{\mathrm{rows}}\le\Dall$; here (N3) gives it directly.)
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Link S, the Bessel identity and the ramified share give Gram realisations eventually]\label{res:P14.S5.R05a}
+\Origin{F}
+Let $\Fam$ be a family of parameter $\eps$ (\cref{res:P3.S4.R09}), let $\Czero>0$ and $\Cabs,\CH\in\R$. Assume:
+\begin{itemize}[leftmargin=2.6em]
+\item[(H1)] $\Fam$ satisfies $\LS(\Czero)$ (\cref{res:P3.S4.R19}), with threshold $x_S$;
+\item[(H2)] eventually, with threshold $x_{pr}$, the proviso $\Czero^{-1}\le\du u\Gamma^2/\Dstar\le\Czero$ holds for every word ((E6) of \cref{res:P3.S4.R21});
+\item[(H3)] $\Fam$ satisfies $\LDIV(\Cabs,\CH)$ (\cref{res:P3.S4.R18}), with threshold $x_{DIV}$; only (DIV4) is used;
+\item[(H4)] $\Fam$ satisfies $\LIRR$ (\cref{res:P3.S4.R19}), with threshold $x_{IRR}$; only $\delta\ge0$ is used;
+\item[(H5)] there is $x_R$ such that for every $x\ge x_R$ and $i\in I(x)$ there is $\alpha\ge0$ with $\sqrt\alpha\le\varpi_x$ and $\du u-r_u\le\alpha\du u$ for all words $u$ at $P_{x,i}$ (the conclusion of \cref{res:P14.S5.R02} (b)).
+\end{itemize}
+Then:
+\begin{itemize}[leftmargin=2.2em]
+\item[(a)] Using only (H1) to (H3), with $x_0=\max(x_S,x_{pr},x_{DIV},1)$: for every $x\ge x_0$ and $i\in I(x)$, at $\mathsf P=P_{x,i}$ one has $\du u>0$ and $c_u>0$ for all words $u$, $\mathsf P$ has a block realisation, and there are real numbers $\eta_0,e_0$ with $0\le\eta_0\le\varpi_x$, $e_0\ge0$, $\sqrt{e_0}\le\varpi_x$, $\norm{\Kuu u{u'}}_{\HS}^2\le(1+\eta_0)\du u\du{u'}/\Dstar$ for $u\ne u'$ and $\norm{\Kuu uu-1}_{\HS}^2\le e_0\du u$ for all $u$.
+\item[(b)] With $x_0'=\abs{x_S}+\abs{x_{pr}}+\abs{x_{IRR}}+\abs{x_0}+\abs{x_R}$: for every $x\ge x_0'$ and $i\in I(x)$ there are real numbers $\eta_0,\eta_1,e_0,\alpha$ with
+\[
+-1\le\eta_0\le\varpi_x,\qquad\eta_1\le\varpi_x,\qquad e_0\ge0,\ \sqrt{e_0}\le\varpi_x,\qquad\alpha\ge0,\ \sqrt\alpha\le\varpi_x,
+\]
+and a Gram realisation of $P_{x,i}$ with parameters $(\eta_0,\eta_1,e_0,\alpha)$, namely one of the form of \cref{res:P14.S5.R05} (vii).
+\end{itemize}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}matSF\_of,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}matKF\_of,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}MatSF,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}MatKF,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}RamShareF,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}LinkS,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}LinkS\_at,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}ChosenProviso}}
+\begin{proof}
+(a) Let $x\ge x_0$, $i\in I(x)$, $\mathsf P=P_{x,i}$. By (H1) there are $\eta_0',\eta_1,e_0$ with $e_0\ge0$ and $\eta_0',\eta_1,\sqrt{e_0}\le\varpi_x$ for which the proviso implies (S-off), (S-diag), (S-tot) at $\mathsf P$; by (H2) the proviso holds, so these three bounds hold. As $x\ge1$ and $\eps>0$, $\varpi_x<1$, so $\sqrt{e_0}<1$ and $e_0<1$. The left half of the proviso and $\Czero^{-1}>0$ force $\du u>0$ for every word (if $\du u=0$ its middle term is $0$). By \cref{res:P14.S5.R05} (vi) and (S-diag), $c_u>0$ for every word. By (H3), (DIV4) holds at $\mathsf P$, and \cref{res:P14.S5.R01} gives a block realisation. Put $\eta_0=\max(\eta_0',0)$; then $0\le\eta_0\le\varpi_x$ because $\varpi_x>0$, and since $\du u\du{u'}/\Dstar\ge0$ ($\Dstar>0$ by \cref{res:P3.S4.R02} (P6) and \cref{res:P3.S4.R01c}), (S-off) gives $\norm{\Kuu u{u'}}_{\HS}^2\le(1+\eta_0')\du u\du{u'}/\Dstar\le(1+\eta_0)\du u\du{u'}/\Dstar$. The diagonal bound is (S-diag).
+
+(b) Let $x\ge x_0'$; then $x$ exceeds each of the five thresholds. Let $i\in I(x)$ and $\mathsf P=P_{x,i}$. By (a) there are a block realisation of $\mathsf P$, $c_u>0$ for all words, and $\eta_0,e_0$ as stated there; in particular $-1\le\eta_0\le\varpi_x$. By (H1), (H2) there is $\eta_1\le\varpi_x$ with $\Dall\le(1+\eta_1)\Dstar$ at $\mathsf P$. By (H4), $\delta\ge0$; by (H5) there is $\alpha$ as stated. \Cref{res:P14.S5.R05} (vii), applied to the block realisation and to $(\eta_0,\eta_1,e_0,\alpha)$, gives the Gram realisation.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Lattice-side prerequisites of the joint slope inequality]\label{res:P14.S5.R06}
+\Origin{F}
+\begin{itemize}[leftmargin=2.2em]
+\item[(a)] (Dual lattices.) Let $\mathbb K$ be a number field, $V$ a finite-dimensional $\mathbb K$-vector space and $L\subseteq V$ an $\cO_{\mathbb K}$-submodule with $\mathbb KL=V$. Then $L^\vee=\{g\in V^*:g(L)\subseteq\cO_{\mathbb K}\}$ is a finitely generated $\cO_{\mathbb K}$-module; if moreover $L$ is finitely generated, then $\mathbb KL^\vee=V^*$. If all matrices $X_v$ of a frame are invertible, so are the matrices $(X_v^{\mathsf T})^{-1}$ of the dual frame.
+\item[(b)] (At a point.) Let $\mathsf P$ be a point (notation of \cref{res:P14.S5.R00a}) such that every $\Nu u$ is finitely generated and spans $V_u$, and $\rk\Nu u>0$ for every word $u$. Let $s_{\mathcal W}$ be as in \cref{res:P3.S4.R18} and $u_F=\max_u(\mumax(\Nu u)-\hu u)-s_{\mathcal W}$ (the averages over words of \cref{res:P3.S1.R01}). Then for every word $u$: $\rk\Nu u=\abs{\iota_u}=r_u$; $\slope(\Nu u)\le\mumax(\Nu u)$; $s_{\mathcal W}\sum_u\rk\Nu u=\sum_u\rk\Nu u(\slope(\Nu u)-\hu u)$; $u_F\ge0$; $\mumax(\Nu u)-\hu u\le s_{\mathcal W}+u_F$. If moreover $\Rrow$ is finitely generated and spans $V_R$, then $\Rdual$ is finitely generated and spans $V_R^*$; if in addition $\rk\Rrow>0$, then $\mumin(\Rdual)=-\mumax(\Rrow)$.
+
+Consequently, if $\Rrow$ is finitely generated, spans $V_R$ and has positive rank (so that $\Rdual\ne0$ and $\slope(\Rdual)$, $\mumin(\Rdual)$ are defined), $\Bu u(\Nu u)\subseteq\Rdual$ for all $u$, $\hgt(\Bu u)\le\hu u$ for all $u$ with $\Bu u\ne0$, and $0\le\delta<1$, then for every Gram realisation $(\kappa_1',v,(Y_u),Y',(\gamma_u),(\iota^{\mathrm f}_u),(B^{\mathrm f}_u),(V^{\mathrm r}_u))$ of $\mathsf P$ (with any parameters) and every real $\mathcal H\ge0$ with $s_{\mathcal W}-\mumin(\Rdual)\le\mathcal H$, the hypotheses (L1), (L2), (L3), (P1), (P3), (N1), (N2), (N3) of \cref{res:P3.S2.R08} hold for $\mathbb K=\LL$ with the involution $x\mapsto x^\ast$ of \cref{res:P3.S4.R02} (P3), the lattice $(V_R^*,(b^*_{R,\lambda}),\Xi_R^\vee,\Rdual)$, the family $(V_u,b_u,\Xi_u,\Nu u)_{u\in\mathcal W}$ with the maps $\Bu u$ and the numbers $\hu u$, the place data $v$, $(Y_u)$, $Y'$, $\kappa_1'$, $\widehat B_u=B^{\mathrm f}_uV^{\mathrm r}_u$, the number $\delta$, and $(s,\beta,\mathcal H)=(s_{\mathcal W},u_F,\mathcal H)$.
+\item[(c)] (In a family.) Let $\Fam$ be a family which satisfies $\LDIV(\Cabs,\CH)$ for some $\Cabs,\CH\in\R$ (only (DIV5) is used) and such that, eventually: every $\Nu u$ is finitely generated and spans $V_u$; $\rk\Nu u>0$ for every word $u$; $\rk\Rrow>0$. Let $x_0$ be the maximum of the four thresholds. Then for every $x\ge x_0$ and $i\in I(x)$, at $P_{x,i}$: $\rk\Nu u>0$ and $\slope(\Nu u)\le\mumax(\Nu u)$ for every word $u$, and $\mumin(\Rdual)=-\mumax(\Rrow)$.
+\end{itemize}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}latF,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}LatF,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}Lat\_at,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}cc\_full,\allowbreak{} Formalism.\allowbreak{}HN.\allowbreak{}DualPolygon.\allowbreak{}dualLat\_fg,\allowbreak{} Formalism.\allowbreak{}HN.\allowbreak{}DualPolygon.\allowbreak{}dualLat\_span,\allowbreak{} Formalism.\allowbreak{}HN.\allowbreak{}DualPolygon.\allowbreak{}dualFrame\_unit,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}frameReal\_at\_of,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}rank\_eq\_card,\allowbreak{} Formalism.\allowbreak{}BasicNotions.\allowbreak{}sFrame,\allowbreak{} Formalism.\allowbreak{}BasicNotions.\allowbreak{}uFrame,\allowbreak{} Formalism.\allowbreak{}HN.\allowbreak{}DualPolygon.\allowbreak{}exists\_basis\_in,\allowbreak{} Formalism.\allowbreak{}HN.\allowbreak{}DualPolygon.\allowbreak{}dualLat\_le\_span}}
+\begin{proof}
+(a) As $L$ spans $V$, it contains a basis $z_1,\dots,z_D$ of $V$; let $(z_a^*)$ be the dual basis. For $g\in L^\vee$, $g=\sum_ag(z_a)z_a^*$ with $g(z_a)\in\cO_{\mathbb K}$, so $L^\vee\subseteq\sum_a\cO_{\mathbb K}z_a^*$; a submodule of a finitely generated module over the Noetherian ring $\cO_{\mathbb K}$ is finitely generated. If $L$ is generated by $y_1,\dots,y_p$, the finitely many coordinates of the $y_q$ in the basis $(z_a)$ lie in $\mathbb K$, and each element of $\mathbb K$ has a non-zero integer multiple in $\cO_{\mathbb K}$; so there is an integer $c\ge1$ with $cL\subseteq\sum_a\cO_{\mathbb K}z_a$. Then $cz_a^*(L)=z_a^*(cL)\subseteq\cO_{\mathbb K}$, that is $cz_a^*\in L^\vee$ for all $a$, and $L^\vee$ spans $V^*$. Finally $\det((X_v^{\mathsf T})^{-1})=(\det X_v)^{-1}$.
+
+(b) As $\Nu u$ spans $V_u$, $\rk\Nu u=\dim_{\LL}V_u=\abs{\iota_u}$, which is $r_u$ by (O3). Each $\Nu u$ is good of positive rank, and its frame is invertible; if $\Rrow$ is finitely generated, spans $V_R$ and has positive rank, \cref{res:P3.S4.R30} (a) gives $\slope(\Nu u)\le\mumax(\Nu u)$ and $\mumin(\Rdual)=-\mumax(\Rrow)$; the first inequality is \cref{res:P3.S1.R02} in any case. Since $\mathcal W\ne\emptyset$ and all ranks are positive, $S_N:=\sum_u\rk\Nu u>0$, and the identity for $s_{\mathcal W}S_N$ is the definition of $s_{\mathcal W}$. With $M=\max_u(\mumax(\Nu u)-\hu u)$, $s_{\mathcal W}=\sum_u(\rk\Nu u/S_N)(\slope(\Nu u)-\hu u)\le\sum_u(\rk\Nu u/S_N)M=M$, the weights being non-negative with sum $1$; so $u_F=M-s_{\mathcal W}\ge0$, and $\mumax(\Nu u)-\hu u\le M=s_{\mathcal W}+u_F$. The assertion on $\Rdual$ is (a) applied to $L_R$.
+
+For the consequence: (L1) the dual of $\Rrow$ is a framed lattice over the totally complex field $\LL$ with invertible frame, and it is good by the previous paragraph; its basis is indexed by $\kappa$, and $\Rdual\ne0$, since $\rk\Rdual=\dim_{\LL}V_R^*=\dim_{\LL}V_R=\rk\Rrow>0$. (L2) $\mathcal W$ is finite and non-empty, every $(V_u,b_u,\Xi_u,\Nu u)$ is good, $\abs{\iota_u}=\dim V_u=\rk\Nu u$, and $\sum_u\abs{\iota_u}=S_N>0$. (L3) $\Bu u(\Nu u)\subseteq\Rdual$ and the height bounds are hypotheses; the heights are those of \cref{res:P3.S1.R01} for the frames $\Xi_u$ and $\Xi_R^\vee$, as in \cref{res:P3.S4.R18} (DIV6). (P1) $Y_u$, $Y'$ are invertible, and by (G2) the rows indexed by $\kappa$ of $\widehat B_u\in M_{(\kappa\sqcup\kappa_1')\times\iota_u}(\C)$ form $Y'^{-1}[\Bu u]_vY_u$, where $[\Bu u]$ is the matrix of $\Bu u$ in the bases $b_u$ and $(b^*_{R,\lambda})$ as in \cref{res:P3.S2.R08}. (P3) $0\le\delta<1$ and (G1). (N1) holds with equality, all ranks being positive; (N2) is $u_F\ge0$ and the bound $\mumax(\Nu u)-\hu u\le s_{\mathcal W}+u_F$; (N3) is the hypothesis on $\mathcal H$.
+
+(c) Let $x\ge x_0$ and $i\in I(x)$. At $P_{x,i}$, (DIV5) says that $\Rrow$ is finitely generated and spans $V_R$, and the other three statements are hypotheses; \cref{res:P3.S4.R30} (a) gives the conclusion.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Numerics]\label{res:P14.S5.R07}
+\Origin{F}
+Let $\Fam$ be a family of parameter $\eps$ and $\CH\ge0$. For $x>0$ put $\varsigma_x=x^{-\CH}$, $\alpha_x=\varpi_x^2$ and $\bar e_x=2\varpi_x^2$.
+\begin{itemize}[leftmargin=2.2em]
+\item[(a)] Assume that there is $x_1$ such that for every $x\ge x_1$ and $i\in I(x)$ there are real numbers $\eta_0,\eta_1,e_0,\alpha$ as in \cref{res:P14.S5.R05a} (b) ($-1\le\eta_0\le\varpi_x$, $\eta_1\le\varpi_x$, $e_0\ge0$, $\sqrt{e_0}\le\varpi_x$, $\alpha\ge0$, $\sqrt\alpha\le\varpi_x$) and a Gram realisation of $P_{x,i}$ with parameters $(\eta_0,\eta_1,e_0,\alpha)$. Let $x_2=18+\abs{x_1}+\bigl(16(\CH+1)/\eps\bigr)^{16/\eps}$. Then for every $x\ge x_2$: $0\le\alpha_x\le\frac14$, $0\le\bar e_x\le\frac14$, $(3\sqrt{\alpha_x}+4\sqrt{\bar e_x})x^{\CH}\le1$; and for every $i\in I(x)$ there are real numbers $\eta_0,\eta_1,e_0$ with
+\[
+-1\le\eta_0\le\varsigma_x/2,\qquad\eta_1\le\varsigma_x/2,\qquad e_0\ge0,\qquad\sqrt{e_0}\le\varsigma_x/2,\qquad2e_0\le\bar e_x,
+\]
+and a Gram realisation of $P_{x,i}$ with parameters $(\eta_0,\eta_1,e_0,\alpha_x)$.
+\item[(b)] If $\CH>0$ and $x\ge20^{1/\CH}$, then $\varsigma_x\le\frac1{20}$. If $x>0$ and $(3\sqrt{\alpha_x}+4\sqrt{\bar e_x})x^{\CH}\le1$, then $\bar\eta_x=5\varsigma_x+3\sqrt{\alpha_x}=5\varsigma_x+3\varpi_x$ satisfies $\bar\eta_x\ge0$ and $(\bar\eta_x+4\sqrt{\bar e_x})x^{\CH}\le6$.
+\end{itemize}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}matRealF\_of,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}MatRealF,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}MatReal\_at,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}ev\_pow\_le\_exp,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}frameF\_of}}
+\begin{proof}
+(a) Let $x\ge x_2$; then $x\ge18$ and $x\ge x_1$. By \eqref{eq:P14S5-powexp} with $(c,\varrho,z)=(1,\eps/8,\CH+1)$, $M=16(\CH+1)/\eps$: $x^{\CH+1}\le\exp(x^{\eps/8})=\varpi_x^{-1}$, so $\varpi_xx^{\CH}\le1/x\le\frac1{18}$. As $x\ge1$ and $\CH\ge0$, $x^{\CH}\ge1$, hence $\varpi_x\le\frac1{18}$ and $\varpi_x=(\varpi_xx^{\CH})\varsigma_x\le\varsigma_x/18\le\varsigma_x/2$. Therefore $0\le\alpha_x\le\frac1{324}$, $0\le\bar e_x\le\frac2{324}$, and, with $\sqrt{\alpha_x}=\varpi_x$ and $\sqrt{\bar e_x}=\sqrt2\varpi_x\le2\varpi_x$, $(3\sqrt{\alpha_x}+4\sqrt{\bar e_x})x^{\CH}\le11\varpi_xx^{\CH}\le\frac{11}{18}\le1$. Let $i\in I(x)$ and take $\eta_0,\eta_1,e_0,\alpha$ and the Gram realisation given by the hypothesis. Then $\eta_0,\eta_1,\sqrt{e_0}\le\varpi_x\le\varsigma_x/2$; $\sqrt{e_0}\le\varpi_x$ gives $e_0\le\varpi_x^2$, i.e.\ $2e_0\le\bar e_x$; and $\sqrt\alpha\le\varpi_x$ gives $\alpha\le\alpha_x$, so, as $\sum_u\du u\ge0$, (G3) holds with $\alpha_x$ in place of $\alpha$. (G1), (G2), (G4) do not involve $\alpha$; so the same tuple is a Gram realisation with parameters $(\eta_0,\eta_1,e_0,\alpha_x)$.
+
+(b) $y\mapsto y^{\CH}$ is increasing on $(0,\infty)$, so $x^{\CH}\ge(20^{1/\CH})^{\CH}=20$ and $\varsigma_x=1/x^{\CH}\le\frac1{20}$. Clearly $\bar\eta_x\ge0$, and $(\bar\eta_x+4\sqrt{\bar e_x})x^{\CH}=5+(3\sqrt{\alpha_x}+4\sqrt{\bar e_x})x^{\CH}\le6$.
+\end{proof}
+
+%=====================================================================
+\begin{proposition}[Joint slope inequality for the family (frame clause)]\label{res:P14.S5.R08}
+\Origin{F}
+Let $\Fam$ be a family of parameter $\eps$ (\cref{res:P3.S4.R09}) and let $\Cabs,\CH,\Czero\in\R$ with $\CH>0$ and $\Czero\ge1$. Assume:
+\begin{itemize}[leftmargin=2.6em]
+\item[(H1)] $\Fam$ satisfies $\LDIV(\Cabs,\CH)$ (\cref{res:P3.S4.R18}); only (DIV1), (DIV4), (DIV5), (DIV6) are used;
+\item[(H2)] $\Fam$ satisfies $\LIRR$ (\cref{res:P3.S4.R19});
+\item[(H3)] $\Fam$ satisfies $\LS(\Czero)$ (\cref{res:P3.S4.R19});
+\item[(H4)] eventually, the proviso $\Czero^{-1}\le\du u\Gamma^2/\Dstar\le\Czero$ holds for every word ((E6) of \cref{res:P3.S4.R21});
+\item[(H5)] eventually, the code size $\Czero\Gamma^2x^{\CH}\le\abs{\mathcal W}$ holds ((E7) of \cref{res:P3.S4.R21});
+\item[(H6)] eventually, $\Tu u\ge b^{m/2}$ for every word (the first half of \cref{res:P3.S4.R21} (c));
+\item[(H7)] eventually, $r_u=\du u\bigl(1-\frac1{\Tu u-1}\bigr)^f$ for every word ((L1) of \cref{res:P3.S4.R22});
+\item[(H8)] eventually, every $\Nu u$ is finitely generated and spans $V_u$, and $\rk\Nu u>0$ for every word (\cref{res:P3.S4.R23}).
+\end{itemize}
+Then there is $x_0\ge\xF+1+20^{1/\CH}$, depending only on $\Fam$, $\CH$, $\Czero$ and the thresholds of (H1) to (H8), such that for every $x\ge x_0$ the numbers
+\[
+\varpi_x=\exp(-x^{\eps/8}),\qquad\bar\eta=5x^{-\CH}+3\varpi_x,\qquad\bar e=2\varpi_x^2
+\]
+satisfy $\bar\eta\ge0$, $0\le\bar e\le\frac14$ and $(\bar\eta+4\sqrt{\bar e})\,x^{\CH}\le6$, and for every $i\in I(x)$ there are $\eta,e$ with $0\le\eta\le\bar\eta$ and $0\le e\le\bar e$ (one may take $\eta=\bar\eta$ and $e=2e_0$, where $e_0$ is the diagonal constant of the Gram realisation of $P_{x,i}$ given by \cref{res:P14.S5.R07} (a)) such that, at $P_{x,i}$ (where $\Rdual\ne0$, so that $\slope(\Rdual)$ and $\mumin(\Rdual)$ are defined), for every real $\mathcal H>0$ with $s_{\mathcal W}-\mumin(\Rdual)\le\mathcal H$:
+\[
+s_{\mathcal W}-\log\abs{\mathcal W}-(1-\delta)^{-1}\Bigl[4u_F\log\Bigl(1+\frac{\mathcal H}{u_F}\Bigr)+(\eta+4\sqrt e)\,\mathcal H\Bigr]\ \le\ \slope(\Rdual).
+\]
+Here $s_{\mathcal W}$ and $u_F\ge0$ are as in \cref{res:P14.S5.R06} (b), $0\le\delta<1$ is the defect of $P_{x,i}$, and $u_F\log(1+\mathcal H/u_F)$ is read as $0$ if $u_F=0$.
+\end{proposition}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}frameF\_of,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}frame\_at\_of,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}Frame\_at,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}FrameF,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}FrameReal\_at,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}FrameRealF,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}frameRealF\_of,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}frameRealF\_of',\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}frameRealF\_of'',\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}MatReal\_at,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}MatRealF,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}Lnk.\allowbreak{}rrRankF\_of,\allowbreak{} Formalism.\allowbreak{}MainNotions.\allowbreak{}linkGLOBAL7\_items}}
+\begin{proof}
+\emph{Eventual inputs.} By (H6), (H7) and \cref{res:P14.S5.R02} (b), the ramified share (H5) of \cref{res:P14.S5.R05a} holds, with threshold $x_R$. The hypotheses (H1) to (H5) of \cref{res:P14.S5.R05a} are, in this order, (H3), (H4) (with $\Czero\ge1>0$), (H1), (H2) and that share; so \cref{res:P14.S5.R05a} (b) gives Gram realisations with parameters bounded by $\varpi_x$ for $x\ge x_0'$; by \cref{res:P14.S5.R07} (a), with $\CH\ge0$, there is $x_2$ such that for $x\ge x_2$ the conclusion of \cref{res:P14.S5.R07} (a) holds. By \cref{res:P3.S4.R30} (c), whose hypotheses are (H3), (H4), (H2), (H1), eventually $\rk\Rrow>0$; with (H8) and (DIV5), \cref{res:P14.S5.R06} (c) applies; let $x_L$ be its threshold (the maximum of the four thresholds there), so that for $x\ge x_L$ and $i\in I(x)$, at $P_{x,i}$: $\rk\Rrow>0$, and $\rk\Nu u>0$, $\slope(\Nu u)\le\mumax(\Nu u)$ for all words. Let $x_0$ be $\xF+1+20^{1/\CH}$ plus the sum of the absolute values of $x_2$, $x_L$ and of the thresholds of (H1), (H2), (H4), (H5), (H8).
+
+\emph{The numbers.} Let $x\ge x_0$. As $\xF>1$ (\cref{res:P3.S4.R09}), $\xF+1+20^{1/\CH}>0$, so $x$ is at least each of the thresholds just listed; moreover $x>\xF$, $x\ge x_2$ and $x\ge20^{1/\CH}$. In the notation of \cref{res:P14.S5.R07}, $\bar e=\bar e_x$ and $\bar\eta=\bar\eta_x$ (as $\sqrt{\alpha_x}=\varpi_x$); \cref{res:P14.S5.R07} (a), (b) give $0\le\bar e\le\frac14$, $\varsigma_x\le\frac1{20}$, $\bar\eta\ge0$ and $(\bar\eta+4\sqrt{\bar e})x^{\CH}\le6$.
+
+\emph{At a point.} Let $i\in I(x)$ and $\mathsf P=P_{x,i}$; its scale variable is $x$. By \cref{res:P14.S5.R07} (a) there are $\eta_0,\eta_1,e_0$ with $-1\le\eta_0\le\varsigma_x/2$, $\eta_1\le\varsigma_x/2$, $e_0\ge0$, $\sqrt{e_0}\le\varsigma_x/2$, $2e_0\le\bar e$, and a Gram realisation of $\mathsf P$ with parameters $(\eta_0,\eta_1,e_0,\alpha_x)$, whose components we denote as in \cref{res:P14.S5.R00a} (N9). By (H2), $0\le\delta\le\exp(-x^{\eps/(7J)})<1$, as $x>0$. By (H1), (DIV1), (DIV5), (DIV6) hold at $\mathsf P$; by (H8) and the choice of $x_L$, every $\Nu u$ is finitely generated, spans $V_u$ and has positive rank, and $\rk\Rrow>0$; by \cref{res:P14.S5.R06} (b), $\Rdual\ne0$. Let $\mathcal H>0$ with $s_{\mathcal W}-\mumin(\Rdual)\le\mathcal H$. By \cref{res:P14.S5.R06} (b), the hypotheses (L1), (L2), (L3), (P1), (P3), (N1), (N2), (N3) of \cref{res:P3.S2.R08} hold for the data listed there, with $(s,\beta)=(s_{\mathcal W},u_F)$. The Gram bounds of \cref{res:P3.S2.R09} (a) for the weighted family $(B^{\mathrm f}_u,\gamma_u)_u$, with $D=\abs{\kappa\sqcup\kappa_1'}$ and $\du u=\abs{\iota^{\mathrm f}_u}$, are (G4). For the numerical conditions put $\varsigma=\varsigma_x$ and $\mathcal R^{\mathrm f}=\sum_u\abs{\iota^{\mathrm f}_u}=\sum_u\du u$: $\Dstar>0$; $0<\varsigma\le\frac1{20}\le\frac14$; by (H4), (H5) and \cref{res:P14.S5.R03}, $\Dstar/\varsigma=x^{\CH}\Dstar\le\mathcal R^{\mathrm f}$; and the bounds on $\eta_0,\eta_1,e_0$ are those just listed. Finally $\alpha_x\in[0,\frac14]$ and (G3) reads $\sum_u(\abs{\iota^{\mathrm f}_u}-\abs{\iota_u})\le\alpha_x\mathcal R^{\mathrm f}$. \Cref{res:P3.S2.R09} (a), in its form diminished by $\log\abs{\mathcal W}$, gives
+\[
+\slope(\Rdual)\ge s_{\mathcal W}-\log\abs{\mathcal W}-(1-\delta)^{-1}\Bigl(4u_F\log\Bigl(1+\frac{\mathcal H}{u_F}\Bigr)+\bigl(5\varsigma_x+3\sqrt{\alpha_x}+4\sqrt{2e_0}\bigr)\mathcal H\Bigr),
+\]
+with the convention for $u_F=0$. This is the assertion with $\eta=5\varsigma_x+3\sqrt{\alpha_x}=\bar\eta$ and $e=2e_0\in[0,\bar e]$.
+\end{proof}
+
+\begin{remark}[Lean form; budget]\label{rem:P14S5-R08}
+(1) In the formalization the first Lean root has as hypotheses, besides the proviso, the code size and the first half of (H8), two eventual properties: Gram realisations with the numerics of \cref{res:P14.S5.R07} (a) together with the lattice-side hypotheses of \cref{res:P14.S5.R06} (b), and the conclusion of \cref{res:P14.S5.R06} (c). The statement printed here is the composite formed in the proof of the global link, where these two properties are supplied by \cref{res:P14.S5.R02,res:P14.S5.R05a,res:P14.S5.R07,res:P14.S5.R06} and \cref{res:P3.S4.R30} (c), exactly as in the proof above. The formalization's threshold is likewise $\xF+1+20^{1/\CH}$ plus absolute values of thresholds of its hypotheses; the printed statement asserts only the existence of some $x_0\ge\xF+1+20^{1/\CH}$. In the formalization real division and the real logarithm are total, with $\mathcal H/0=0$ and $\log1=0$, so that $u_F\log(1+\mathcal H/u_F)=0$ at $u_F=0$; this is the convention stated.
+(2) Budget. The inequalities of this section involve no term of the bracket $\Brk$: they are statements about linear algebra and real numbers. The error terms of the final inequality, $\log\abs{\mathcal W}$, $4u_F\log(1+\mathcal H/u_F)$ and $(\eta+4\sqrt e)\mathcal H$ with the factor $(1-\delta)^{-1}$, are not estimated here; they are paid where the frame clause is consumed, as hypothesis (F6) of \cref{res:P14.S7.R01}, where $\mathcal H$ and $u_F$ are specified. The only quantitative input from this section is $(\eta+4\sqrt e)x^{\CH}\le6$.
+\end{remark}

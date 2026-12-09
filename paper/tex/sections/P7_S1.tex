@@ -1,0 +1,167 @@
+% P7_S1.tex -- Part VII, Section 1: orbits, letters and the ledger.
+% Body only. Units P7.S1.R01 to P7.S1.R03 of blueprint/results_part7.jsonl, in file order.
+
+\section{Orbits, letters and the ledger}
+
+This section fixes the prime-by-prime data on which the gain link of this Part rests: at a point with size data and a gain record, the classes of primes and their Frobenius components, the orbits of the tops under the Frobenius step, the letters and their partners, the fills (\cref{res:P7.S1.R01}); the orbit gains, the penalties, the served orbits and the costs, which make up the ledger functions $\tau$, $\io$ and $\gain$ (\cref{res:P7.S1.R03}); and one comparison of the terms of the inert count with and without the shift $\kappa_j$ (\cref{res:P7.S1.R02}). The objects of \cref{res:P7.S1.R01} and \cref{res:P7.S1.R03} were introduced in Part~III, where the ledgers of a point are defined (\cref{res:P3.S4.R07a}, \cref{res:P3.S4.R16a}, \cref{res:P3.S4.R16b}); they are recalled here with arbitrary weight functions in place of the top weights, which is the generality in which the rest of this Part uses them, and are supplemented by the three types of primes of inert class, the explicit form of the excluded distances, the variant $\gain^S$ of the gain that enters the column valuations, and the served sublattice $N_P$ of a local gain datum. Everything in this section is used in the column valuations at inert places and in the gain link, later in this Part.
+
+\medskip\noindent\emph{Conventions.} Throughout, $(\mathsf P,\mathsf L)$ is a point with size data at the scale $(x,\eps,J)$ (\cref{res:P3.S4.R02}, \cref{res:P3.S4.R03}), with ranks $(k,m,t)$, $n=\abs A$, $N_m=k+m(t+1)$ (\cref{res:P2.S4.R01b}), and the derived sizes $a=xb$, $b'=a/\Xfl$, $w_\flat=w_\flat(n)=b'/(xn)$, $X_{\flat\flat}=xn\Xfl$, $\pzero=\pzero(k)$ of \cref{res:P2.S4.R01a}. The group $A$ is written additively; $\operatorname{ord}(h)$ is the order of $h\in A$ and $\langle h\rangle$ the subgroup it generates; $\mathrm{gal}:\Gal(E/\Q)\to\{\pm1\}^2\times A$ is the isomorphism of the host. For $p\in\N$ and $y>0$, $\log_py=\log y/\log p$, read as $0$ for $p\le1$. A sum $\sum_{e\ \mathrm{odd}}$ runs over the odd integers $e\ge1$; such a series of real numbers is given its sum when it converges absolutely and the value $0$ otherwise. This is the convention of the formalization; it is never invoked at a prime $p$ for a series below in which the fill or the cap compared with $y/p^{e}$ is non-negative, since then the $e$-th term, of the form $(y/p^{e}-c)_+$ or $\min(y/p^{e},c)$ with $c\ge0$, has absolute value at most $\abs{y}\,p^{-e}$, and the series converges absolutely. For a real $y$, $\pos y=\max(y,0)$, and $\ceil y_+=\max(0,\ceil y)$. As in Part~III, the letter $t$ has two uses, distinguished by the binder: bound by ``$t\in A$'' or ``$t\in\Top$'' (in $\operatorname{pt}_p(t,e)$, $\operatorname{bs}_h(t)$, $a_t$, $b_t$, $\mathfrak a(t)$, $\mathfrak b(t)$, $t+e\,h_p$) it is an element of $A$; a letter $t$ which is not so bound (in $N_m=k+m(t+1)$ and in $\kappa_j=\tfrac12\bigl(k+(2j-1)(t+1)\bigr)$) is the third rank of $(k,m,t)$.
+
+%=====================================================================
+\begin{definition}[Prime classes, Frobenius steps, orbits, partners]\label{res:P7.S1.R01}\Origin{F}
+Let $\mathsf X=(\operatorname{bs},\operatorname{off},\kappa_{\rm I},\operatorname{ep})$ be a gain instance on $(\mathsf P,\mathsf L)$ (\cref{res:P3.S4.R07a}~(c)). The objects (1) to (7) are those of \cref{res:P3.S4.R07a}~(a) to (e) and \cref{res:P3.S4.R16a}, with arbitrary weight functions $\mathbf a,\mathbf b:A\to\Z$ in (6) and (7).
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{Classes.} The class of a natural number $p$ is that of \cref{res:P3.S4.R16a}~(1) (\cref{res:P2.S4.R01d}~(1)). A prime $p\nmid Q_Sqd$ is \emph{split}, \emph{of signal class} or \emph{of inert class} according as the pair of signs of $\mathrm{art}(p)$ is $(\pm1,+1)$, $(+1,-1)$ or $(-1,-1)$, the second sign being the Legendre symbol $(\frac{-d}p)$. A prime of signal or of inert class is \emph{$\Kd$-inert}.
+\item \emph{Frobenius components and types.} For a prime $p$, $h_p\in A$ is the $A$-component of $\mathrm{gal}(\sigma)$, where $\sigma$ is an arithmetic Frobenius element at a prime of $\cO_E$ above $p$, chosen once for all (\cref{res:P2.S4.R01d}~(2), \cref{res:P3.S4.R07a}~(a)); for $p$ unramified in $E$ it does not depend on the choice, and for $p\nmid Q_Sqd$ it is the $A$-component of $\mathrm{art}(p)$. (The formalization defines $h_p$ for every $p\in\N$; when $p$ is not a prime there is no such $\sigma$, and $h_p$ is an unspecified fixed element of $A$, as in \cref{res:P3.S4.R16a}~(2). All objects of this section are used only at primes.) A prime $p$ of inert class is
+\begin{itemize}
+\item of \emph{even type} if $\operatorname{ord}(h_p)$ is even;
+\item of \emph{trivial type} if $h_p=0$;
+\item of \emph{type Cs} if $\operatorname{ord}(h_p)$ is odd and $h_p\ne0$.
+\end{itemize}
+Every prime of inert class has exactly one of the three types, and $\operatorname{ord}(h_p)\ge3$ if it is of type Cs (\cref{res:P7.S1.R01.rem}~(i)).
+\item \emph{Steps.} $s_p=2h_p$ and $n_p=2\operatorname{ord}(2h_p)$ if $p$ is of signal class; $s_p=h_p$ and $n_p=\operatorname{ord}(h_p)$ otherwise. We write $o_p=\operatorname{ord}(h_p)$.
+\item \emph{Letters.} A \emph{letter} is an element $z=(z_1,z_2)$ of $\{0,1\}\times A$; it corresponds to the place $\tau_1(z_2)=\pl{z_2}$ if $z_1=0$ and $\tau_2(z_2)=\rho'_{z_2}$ if $z_1=1$ (\cref{res:P3.S4.R16a}~(3)). The letter $z$ is a \emph{top} if $z_1=0$ and $z_2\in\Top$, \emph{thick} if $z_1=1$ and $z_2\in\Thick$, and \emph{thin} otherwise.
+\item \emph{Partners.} For $t\in A$ and $e\in\N$ the \emph{partner of $t$ at distance $e$} is the letter
+\[
+\operatorname{pt}_p(t,e)=\bigl(\epsilon_p(e),\ t+e\,h_p\bigr),
+\]
+where $\epsilon_p(e)=1$ if $p$ is of signal class and $e$ is odd, and $\epsilon_p(e)=0$ otherwise.
+\item \emph{Fills.} For $\mathbf b:A\to\Z$, $j\in\N$ and a letter $z$,
+\[
+\operatorname{fill}^{\mathbf b}_j(z)=\begin{cases}\mathbf b(z_2)+\operatorname{off}_j(z)&z\ \text{a top},\\ \operatorname{off}_j(z)&\text{otherwise},\end{cases}\qquad \operatorname{fill}^{G,\mathbf b}_j(z)=\operatorname{fill}^{\mathbf b}_j(z)-\kappa_j ,
+\]
+with $\kappa_j=\tfrac12\bigl(k+(2j-1)(t+1)\bigr)$,
+where the offsets of the gain instance lie in the three windows
+\begin{gather*}
+\tfrac{b'}x\le\operatorname{off}_j(z)\le\tfrac{b'}x+\eta\ \ (z\ \text{a top}),\qquad w_\flat\le\operatorname{off}_j(z)\le w_\flat+\eta\ \ (z\ \text{thin}),\\
+b\le\operatorname{off}_j(z)\le b+\eta+1\ \ (z\ \text{thick}),
+\end{gather*}
+$\eta$ being the number of \cref{res:P3.S4.R03}~(S16). The \emph{standard weights} are $\mathfrak a,\mathfrak b:A\to\Z$, $\mathfrak a(t)=a_t$, $\mathfrak b(t)=b_t$ for $t\in\Top$ and $\mathfrak a(t)=\mathfrak b(t)=0$ otherwise; $\operatorname{fill}_j=\operatorname{fill}^{\mathfrak b}_j$ and $\operatorname{fill}^G_j=\operatorname{fill}^{G,\mathfrak b}_j$ are the fills of \cref{res:P3.S4.R07a}~(d).
+\item \emph{Orbits.} $\operatorname{reps}(p)=\{\operatorname{bs}_{s_p}(t):t\in A\}$, where $\operatorname{bs}_h(t)\in A$ is the base point of the gain instance ($t\in\operatorname{bs}_h(t)+\N h$ and $\operatorname{bs}_h(t+h)=\operatorname{bs}_h(t)$). For $t_0\in A$: the \emph{tops on the orbit} $\Top(p,t_0)=\{t\in\Top:\operatorname{bs}_{s_p}(t)=t_0\}$ and their number $N_v(p,t_0)=\abs{\Top(p,t_0)}$; the \emph{pattern} $\operatorname{tp}(p,t_0)=\{i\in\{0,\dots,o_p-1\}:t_0+ih_p\in\Top\}$; and, for $\mathbf a:A\to\Z$, $\mathbf a_{t_0}(i)=\mathbf a(t_0+ih_p)$ ($0\le i<o_p$). An element $t\in A$ is \emph{of even position at $p$} if $\operatorname{bs}_{s_p}(t)+ih_p=t$ for some even integer $0\le i<n_p$.
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{Formalism.MainNotions.G.hP, Formalism.BasicNotions.PrimeClass.signal, Formalism.MainNotions.G.IsResidueClassZero, Formalism.MainNotions.G.IsSg, Formalism.MainNotions.G.HEv, Formalism.MainNotions.G.IsCs, Formalism.MainNotions.G.class\_zero\_trichotomy, Formalism.MainNotions.G.partner, Formalism.MainNotions.G.IsTopPl, Formalism.MainNotions.G.IsThickPl; also Formalism.MainNotions.G.frobSet, Formalism.BasicNotions.primeClass, Formalism.MainNotions.G.IsThinPl, Formalism.MainNotions.G.Inst, Formalism.MainNotions.G.fill, Formalism.MainNotions.G.kaJ, Formalism.MainNotions.G.fillG, Formalism.MainNotions.G.stepP, Formalism.MainNotions.G.nP, Formalism.MainNotions.G.reps, Formalism.MainNotions.G.topsOn, Formalism.MainNotions.G.Nv, Formalism.MainNotions.G.topsPos, Formalism.MainNotions.G.wPos, Formalism.MainNotions.G.IsV, Formalism.MainNotions.G.aL, Formalism.MainNotions.G.bL, Formalism.MainNotions.G.HEv.ne\_zero, Formalism.MainNotions.G.HEv.not\_isCs, Formalism.MainNotions.G.IsCs.three\_le}\par}
+
+\begin{remark}[Types, orbits and positions]\label{res:P7.S1.R01.rem}
+(i) \emph{The three types.} Let $p$ be of inert class. If $\operatorname{ord}(h_p)$ is even then $h_p\ne0$, since $\operatorname{ord}(0)=1$; and a prime of type Cs has odd order by definition. So the even type excludes the other two, and the trivial type and type Cs exclude each other by the condition $h_p\ne0$. If $\operatorname{ord}(h_p)$ is not even and $h_p\ne0$, then $p$ is of type Cs; so one of the three types always holds. At a prime of type Cs, $o_p$ is odd and $o_p\ne1$ (as $o_p=1$ would give $h_p=o_ph_p=0$), hence $o_p\ge3$.
+
+(ii) \emph{Orbits.} Let $h\in A$. Since $A$ is finite, $t+\N h=t+\langle h\rangle$, so $\operatorname{bs}_h(t)$ lies in the coset $t+\langle h\rangle$; and $\operatorname{bs}_h(t+h)=\operatorname{bs}_h(t)$ gives by induction that $\operatorname{bs}_h$ is constant on that coset. Hence $\operatorname{bs}_h$ chooses one element in each coset of $\langle h\rangle$, $\operatorname{reps}(p)$ is a set of representatives of $A/\langle s_p\rangle$, $\Top(p,t_0)=\Top\cap(t_0+\langle s_p\rangle)$ for $t_0\in\operatorname{reps}(p)$, $\Top(p,t_0)=\emptyset$ for $t_0\notin\operatorname{reps}(p)$, and the sets $\Top(p,t_0)$, $t_0\in\operatorname{reps}(p)$, partition $\Top$.
+
+(iii) \emph{Positions.} If $p$ is not of signal class, then $s_p=h_p$, $n_p=o_p$, and for $t\in A$ there is exactly one $i\in\{0,\dots,o_p-1\}$ with $\operatorname{bs}_{h_p}(t)+ih_p=t$ (by (ii)); $t$ is of even position if and only if this $i$ is even. If $p$ is of signal class, every $t\in A$ is of even position: by (ii), $t=\operatorname{bs}_{2h_p}(t)+l\cdot2h_p$ for some $l\in\N$, and replacing $l$ by its residue $l'$ modulo $\operatorname{ord}(2h_p)$ gives $t=\operatorname{bs}_{2h_p}(t)+2l'h_p$ with $2l'$ even and $2l'<2\operatorname{ord}(2h_p)=n_p$.
+\end{remark}
+
+%=====================================================================
+\begin{lemma}[ASK terms with and without the shift $\kappa_j$]\label{res:P7.S1.R02}\Origin{F}
+Let $\mathsf X$ be a gain instance on $(\mathsf P,\mathsf L)$. For $\mathbf a,\mathbf b:A\to\Z$, a prime $p$, $j\in\N$ and $s\in A$ put
+\begin{gather*}
+\ASK^{P}_{j,s}(p)=\sum_{e\ \mathrm{odd}}\Bigl(\frac{\mathbf a(s)}{p^{e}}-\operatorname{fill}^{\mathbf b}_j\bigl(\operatorname{pt}_p(s,e)\bigr)\Bigr)_{+},\\
+\ASK^{G}_{j,s}(p)=\sum_{e\ \mathrm{odd}}\Bigl(\frac{\mathbf a(s)}{p^{e}}-\operatorname{fill}^{G,\mathbf b}_j\bigl(\operatorname{pt}_p(s,e)\bigr)\Bigr)_{+}
+\end{gather*}
+(notation of \cref{res:P7.S1.R01}). Assume
+\begin{equation}\label{eq:P7S1-size}
+N_m+1\le w_\flat .
+\end{equation}
+Let $\mathbf a,\mathbf b:A\to\Z$ satisfy $\mathbf a(s)\le2a$ and $\mathbf b(s)\ge0$ for all $s\in\Top$. Then for every prime $p$, every $1\le j\le m$ and every $s\in\Top$ both series converge absolutely, and
+\[
+\ASK^{P}_{j,s}(p)\ \le\ \ASK^{G}_{j,s}(p)\ \le\ \ASK^{P}_{j,s}(p)+N_m\log_p(2a).
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.AuxBlock8.Pf.rest0, Formalism.MainNotions.G.askP, Formalism.MainNotions.G.askG, Formalism.MainNotions.AuxBlock8.Conclusion0, Formalism.MainNotions.AuxBlock8.Pf.As.asksAll\_of; also Formalism.MainNotions.AuxBlock8.Pf.RequiresAll, Formalism.MainNotions.AuxBlock8.Pf.FamilyAskBounds, Formalism.MainNotions.AuxBlock8.Pf.As.shift\_ge, Formalism.MainNotions.AuxBlock8.Pf.As.shift\_le, Formalism.MainNotions.AuxBlock8.Pf.As.fill\_ge, Formalism.MainNotions.AuxBlock8.Pf.As.kaJ\_bounds, Formalism.MainNotions.AuxBlock8.Pf.As.n\_pos, Formalism.MainNotions.AuxBlock8.TypePrimeSizeConds}\par}
+\begin{proof}
+Fix $p$, $j$ with $1\le j\le m$, and $s\in\Top$; then $p\ge2$. Put $y=\mathbf a(s)$ and, for $e\in\N$, $z_e=\operatorname{pt}_p(s,e)$.
+
+\emph{Step 1: $\operatorname{fill}^{\mathbf b}_j(z)\ge w_\flat$ for every letter $z$.} The derived sizes satisfy $x>1$, $b=e^{\Lx}\ge1$, $\Xfl\ge1$, $b'=xb/\Xfl>0$ and $n\ge1$; hence $w_\flat=b'/(xn)\le b'/x=b/\Xfl\le b$. If $z$ is a top, then $z_2\in\Top$, so $\mathbf b(z_2)\ge0$ and $\operatorname{fill}^{\mathbf b}_j(z)=\mathbf b(z_2)+\operatorname{off}_j(z)\ge b'/x\ge w_\flat$. If $z$ is not a top, $\operatorname{fill}^{\mathbf b}_j(z)=\operatorname{off}_j(z)$, which is $\ge b\ge w_\flat$ if $z$ is thick and $\ge w_\flat$ if $z$ is thin.
+
+\emph{Step 2: $0\le\kappa_j\le N_m$.} From $1\le j\le m$ and $t\ge0$: $2\kappa_j=k+(2j-1)(t+1)\ge k+t+1\ge0$, and $2\kappa_j\le k+2m(t+1)\le2\bigl(k+m(t+1)\bigr)=2N_m$.
+
+By Steps 1 and 2 and \eqref{eq:P7S1-size}, $c_e:=\operatorname{fill}^{G,\mathbf b}_j(z_e)=\operatorname{fill}^{\mathbf b}_j(z_e)-\kappa_j\ge w_\flat-N_m\ge1$ for every $e$, and $\operatorname{fill}^{\mathbf b}_j(z_e)=c_e+\kappa_j$. Thus
+\[
+\ASK^{P}_{j,s}(p)=\sum_{e\ \mathrm{odd}}\Bigl(\frac y{p^{e}}-c_e-\kappa_j\Bigr)_{+},\qquad \ASK^{G}_{j,s}(p)=\sum_{e\ \mathrm{odd}}\Bigl(\frac y{p^{e}}-c_e\Bigr)_{+},
+\]
+with $c_e\ge1$ and $\kappa_j\ge0$. Also $a=xb>1$, so $2a\ge1$ and $\log_p(2a)\ge0$.
+
+\emph{Case $y<0$.} Then $y/p^e<0<c_e\le c_e+\kappa_j$, so every term of both series is $0$; both sums are $0$, and the assertion reads $0\le0\le N_m\log_p(2a)$.
+
+\emph{Case $y\ge0$.} For $c\ge0$ the terms satisfy $0\le(y/p^e-c)_+\le y\,p^{-e}$, and $\sum_ey\,p^{-e}$ converges ($p\ge2$); so both series converge absolutely. Since $u\mapsto u_+$ is non-decreasing and $\kappa_j\ge0$, $(y/p^e-c_e-\kappa_j)_+\le(y/p^e-c_e)_+$ for every $e$, and summing gives $\ASK^P_{j,s}(p)\le\ASK^G_{j,s}(p)$. For the second inequality let $e$ be odd. If $y/p^e-c_e>0$, then $y/p^e>c_e\ge1$, so $p^e<y\le2a$, and
+\[
+\Bigl(\frac y{p^e}-c_e\Bigr)_+=\Bigl(\frac y{p^e}-c_e-\kappa_j\Bigr)+\kappa_j\le\Bigl(\frac y{p^e}-c_e-\kappa_j\Bigr)_++\kappa_j .
+\]
+If $y/p^e-c_e\le0$, the left side is $0\le(y/p^e-c_e-\kappa_j)_+$. Hence, for every odd $e$,
+\[
+\Bigl(\frac y{p^e}-c_e\Bigr)_+\le\Bigl(\frac y{p^e}-c_e-\kappa_j\Bigr)_++\kappa_j\,[\,p^e<2a\,],
+\]
+where $[\,p^e<2a\,]$ is $1$ if $p^e<2a$ and $0$ otherwise. The indicator vanishes unless $e<\log_p(2a)$, hence unless $e\le e_{\max}:=\floor{\log_p(2a)}$. Summing over the odd $e$ (all three series converge, the last having finitely many non-zero terms),
+\begin{align*}
+\ASK^G_{j,s}(p)&\le\ASK^P_{j,s}(p)+\kappa_j\,\#\{e\ \text{odd}:1\le e\le e_{\max}\}\\
+&\le\ASK^P_{j,s}(p)+\kappa_j\,e_{\max}\le\ASK^P_{j,s}(p)+N_m\log_p(2a),
+\end{align*}
+using $\#\{e\ \text{odd}:1\le e\le e_{\max}\}=\ceil{e_{\max}/2}\le e_{\max}\le\log_p(2a)$ and $0\le\kappa_j\le N_m$, $\log_p(2a)\ge0$.
+\end{proof}
+
+\begin{remark}[The form of the lemma in the formalization]\label{res:P7.S1.R02.rem}
+The proof gives the sharper bound $\ASK^G_{j,s}(p)\le\ASK^P_{j,s}(p)+\kappa_j\log_p(2a)$. The formalization states the lemma for a family of points (\cref{res:P3.S4.R09}) with gain instances $\mathsf X_{x,i}$, lattice instances, non-negative gain constants and constants $C_{31}>0$, $C_e\ge0$, $C_m\ge0$: if for every $\delta>0$ there is $x_0>1$ such that the admission conditions of the gain link with the constants $(C_{31},C_e,C_m,\delta)$ (a list of conditions on the point, its gain instance and its lattice instance, stated later in this Part) hold at every point $(x,i)$ with $x\ge x_0$, then there is $x_0'$ such that the conclusion of the lemma holds at every point $(x,i)$ with $x\ge x_0'$. Of the admission conditions only \eqref{eq:P7S1-size}, which is the last clause of the last of them, is used, and the lemma is applied at each point. The restriction of the lemma to the $\Kd$-inert primes is the form consumed by the prime-by-prime gain link.
+\end{remark}
+
+%=====================================================================
+\begin{definition}[Orbit gains, penalties, served orbits, costs]\label{res:P7.S1.R03}\Origin{F}
+Let $\mathsf X$ be a gain instance on $(\mathsf P,\mathsf L)$ and $\mathsf G=(K_{\rm La},K_\rho,\dots,K_{dl1},K_{dl2},K_{Pr1},K_{CN})$ a system of gain constants (\cref{res:P3.S4.R07}~(a)); let $\mathbf a,\mathbf b:A\to\Z$. The numbers $c_G=4S_c$, $h_G$, $K_G$, $r_G$, $N_1$, $L_2$, $\mathrm{La}(\mathsf G)$, $\rho_B$, $Q_p$, $\varpi_p=p/(p^2-1)$, $c_0=2b'+2c_G$, the band, and the functions $D_{\rm I}$, $D_{\rm II}$, $t_{\rm I}$, $t_{\rm II}$, $\kappa_{\rm II}$, $\kappa_{\rm loc}$ are those of \cref{res:P3.S4.R07a}~(f), (g). Let $p$ be a prime, $j\in\N$ and $s,t_0\in A$ (the objects are used only at primes; the formalization defines them for all $p\in\N$ by the same formulas, with the element $h_p$ of \cref{res:P7.S1.R01}~(2), which is unspecified when $p$ is not a prime).
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{Orbit gains.} $\operatorname{al}(s)=\mathbf a(s)-2c_G$ and $\operatorname{cap}_j(p,s,e)=\operatorname{fill}^{G,\mathbf b}_j(\operatorname{pt}_p(s,e))+c_G$ ($e\in\N$). For $s'\in A$, an integer $e\ge1$ is the \emph{first distance from $s$ to $s'$} if $\operatorname{pt}_p(s,e)=(0,s')$ and $\operatorname{pt}_p(s,e')\ne(0,s')$ for $0<e'<e$. The integer $e$ is \emph{excluded for $s$} if $e$ is odd and is the first distance from $s$ to some $s'\in\Top\smallsetminus\{s\}$. Let $\Top^{\rm o}(p,t_0)$ be the set of $s\in\Top(p,t_0)$ that are not of even position at $p$. Put
+\begin{align*}
+\operatorname{dl}(p,t_0)&=K_{dl1}\,n_p\,N_m^{2}\log_p(2a)+K_{dl2}\,N_v(p,t_0)\,\bigl(\log_p(2a)\bigr)^{2},\\
+g_0^{(j)}(p,t_0)&=\sum_{s\in\Top(p,t_0)}\ \sum_{\substack{e\ \mathrm{odd}\\ e\ \text{not excluded for}\ s}}\Bigl(\frac{\operatorname{al}(s)}{p^{e}}-\operatorname{cap}_j(p,s,e)\Bigr)_{+}-\operatorname{dl}(p,t_0),\\
+g_U^{(j)}(p,t_0)&=\varpi_p\sum_{s\in\Top(p,t_0)}\operatorname{al}(s)-\operatorname{dl}(p,t_0)\\
+&\qquad-\sum_{s\in\Top^{\rm o}(p,t_0)}\ \sum_{e\ \mathrm{odd}}\min\Bigl(\frac{\operatorname{al}(s)}{p^{e}},\operatorname{cap}_j(p,s,e)\Bigr).
+\end{align*}
+\item \emph{Penalties.} With $N_v=N_v(p,t_0)$: if $p<\pzero$,
+\[
+\operatorname{Pr}_j(p,t_0)=r_G\bigl(N_v\,(2b'+c_G)+n_p\,(w_\flat+\eta+c_G+N_m)\bigr),
+\]
+and if $p\ge\pzero$,
+\[
+\operatorname{Pr}_j(p,t_0)=\sum_{s\in\Top^{\rm o}(p,t_0)}\bigl(\operatorname{fill}^{G,\mathbf b}_j((0,s))-\mathbf b(s)\bigr)+K_{Pr1}\,n_p\,(w_\flat+\eta+c_G+N_m).
+\]
+\item \emph{Good orbits and candidates.} The orbit of $t_0$ at $p$ is \emph{good} if $\operatorname{tp}(p,t_0)$ is a good pattern on the cycle of length $o_p$ with parameters $(L_2,K_G,r_G;\allowbreak\dOne,h_G,x)$ (\cref{res:P2.S4.R05a}~(2)); $\operatorname{greps}(p)$ is the set of $t_0\in\operatorname{reps}(p)$ whose orbit is good. A \emph{candidate} is a prime $p<\Xfl$ of inert class with $o_p\ge x^{\eps/4}$ which, if $p\ge\pzero$, is not in the band.
+\item \emph{The share and the served orbits.} $\kappa_v(p,t_0)=\kappa_{\rm loc}\bigl(p,o_p,\operatorname{tp}(p,t_0),\mathbf a_{t_0},\mathbf b_{t_0}\bigr)$; $\operatorname{Sig}(p)=m\sum_{t_0\in\operatorname{greps}(p)}\kappa_v(p,t_0)$; the \emph{served set} is $\operatorname{VV}(p)=\operatorname{greps}(p)$ if $p$ is a candidate with $\operatorname{Sig}(p)\le x^{-\eps}$, and $\operatorname{VV}(p)=\emptyset$ otherwise; and
+\[
+S_v(p,t_0)=\Bigl\lceil\sum_{j=1}^{m}\Bigl(g_U^{(j)}(p,t_0)-\operatorname{Pr}_j(p,t_0)-\max\bigl(g_0^{(j)}(p,t_0),0\bigr)\Bigr)_{+}\Bigr\rceil .
+\]
+\item \emph{Costs.} The \emph{threshold} and the \emph{degree budget} are
+\[
+\operatorname{tv}(p,t_0)=\begin{cases}t_{\rm II}\bigl(p,n_p,N_v(p,t_0)\bigr)&p<\pzero,\\ t_{\rm I}\bigl(p,o_p,\operatorname{tp}(p,t_0),\mathbf a_{t_0},\mathbf b_{t_0}\bigr)&p\ge\pzero,\end{cases}
+\]
+and $D_p=D_{\rm II}(p,n_p)$ if $p<\pzero$, $D_p=D_{\rm I}(p,n_p)$ if $p\ge\pzero$.
+If $\operatorname{VV}(p)=\emptyset$ then $\tau_{\mathsf X}(p)=\io_{\mathsf X}(p)=0$; otherwise
+\begin{gather*}
+\tau_{\mathsf X}(p)=\operatorname{ep}(p)+\sum_{t_0\in\operatorname{VV}(p)}m\bigl(\ceil{\operatorname{tv}(p,t_0)}_++D_p+1\bigr),\\
+\io_{\mathsf X}(p)=2\operatorname{Sig}(p)\max_{t_0\in\operatorname{VV}(p)}S_v(p,t_0).
+\end{gather*}
+\item \emph{The gain.} If $p$ is of inert class of trivial type, or $p>X_{\flat\flat}$, then $\gain_{\mathsf X}(p,j)=0$; otherwise
+\begin{multline*}
+\gain_{\mathsf X}(p,j)=\sum_{t_0\in\operatorname{VV}(p)}\max\Bigl(g_U^{(j)}(p,t_0)-\operatorname{Pr}_j(p,t_0),\ \max\bigl(g_0^{(j)}(p,t_0),0\bigr)\Bigr)\\
++\sum_{t_0\in\operatorname{reps}(p)\smallsetminus\operatorname{VV}(p)}\max\bigl(g_0^{(j)}(p,t_0),0\bigr).
+\end{multline*}
+The \emph{tops attached to $p$} are $\Top_{\mathsf X}(p)=\Top$ if $p$ is of signal class or $p\ge\Xfl$, and $\Top_{\mathsf X}(p)=\{t\in\Top:\operatorname{bs}_{s_p}(t)\in\operatorname{VV}(p)\}$ otherwise.
+\item \emph{The variant for the column valuations.} Formed with the standard weights $(\mathfrak a,\mathfrak b)$: $\gain^S_{\mathsf X}(p,j)=\gain_{\mathsf X}(p,j)$ if $p$ is of signal or of inert class, $p\nmid Q_Sqd\,g_0g_1$ and $p$ is not of type Cs, and $\gain^S_{\mathsf X}(p,j)=0$ otherwise; $g_0^S(p,j)=0$ if $p$ is of type Cs, and otherwise
+\[
+g_0^S(p,j)=\sum_{t_0\in\operatorname{reps}(p)}\max\bigl(g_0^{(j)}(p,t_0),0\bigr).
+\]
+\item \emph{The served sublattice.} Let $u$ be a word and $w$ a place of $\LL$ at which the point carries a local gain datum $G$ (\cref{res:P3.S4.R01e}~(X9)), with $p=p_w$; let $\cO_G$, $\mathcal F_G$ and $M_G\subseteq\mathcal F_G$ be its coefficient ring, its function module (a vector space over the field of fractions of $\cO_G$) and its lattice of integral functions (an $\cO_G$-submodule); these are defined, together with the edge operators of $G$, in Section~7 of this Part (before \cref{res:P7.S7.R13a.L1}, with the notions of \cref{res:P7.S7.R01}), and only this module structure enters below. Let $t_0\mapsto v(t_0)$ and $V^{\rm ram}_G\subseteq\mathcal F_G$ be the orbit map and the ramified submodule of a lattice instance (\cref{res:P3.S4.R08a}~(A3), (A6)). Let $\mathbf y=(y_v)_v$ be a family of maps $y_v:\mathcal F_G\to\mathcal F_G$, one for each orbit $v$ of $G$. Form $\operatorname{VV}(p)$, $S_v$ and $\tau_{\mathsf X}(p)$ with the standard weights. For $V'\subseteq\operatorname{VV}(p)$ let $Y_{V'}=y_{v(t_1)}^{m}\circ\cdots\circ y_{v(t_l)}^{m}$, where $y^{m}$ is the $m$-fold composite of $y$ and $(t_1,\dots,t_l)$ is a fixed enumeration of $V'$ ($Y_\emptyset=\mathrm{id}$), and $e(V')=\sum_{t_0\in\operatorname{VV}(p)\smallsetminus V'}\max\bigl(0,S_v(p,t_0)\bigr)\in\N$. The \emph{served sublattice} is the $\cO_G$-submodule
+\[
+N_P(u,w;\mathbf y)=\Bigl(\sum_{V'\subseteq\operatorname{VV}(p)}\ \sum_{F\in M_G}\cO_G\,Y_{V'}\bigl(p^{e(V')}F\bigr)\Bigr)\cap p^{\tau_{\mathsf X}(p)}M_G\cap V^{\rm ram}_G
+\]
+of $\mathcal F_G$, where $p^{c}M_G=\{p^{c}F:F\in M_G\}$; recall that $\tau_{\mathsf X}(p)\in\N$ (\cref{res:P3.S4.R07a}). The \emph{served sublattice of $G$} is $N_P(u,w;\mathbf y)$ for $\mathbf y$ the family of edge operators of $G$; this is the module of the formalization, in which the edge operators are part of the datum $G$.
+\end{enumerate}
+With the standard weights $(\mathbf a,\mathbf b)=(\mathfrak a,\mathfrak b)$ the objects (1) to (6) are those of \cref{res:P3.S4.R07a}~(f) to (j) and \cref{res:P3.S4.R16b}; for other weights they are formed by the same formulas.
+\end{definition}
+{\raggedright\Lean{Formalism.MainNotions.G.al, Formalism.MainNotions.G.capU, Formalism.MainNotions.G.Excl, Formalism.MainNotions.G.IsDist, Formalism.MainNotions.G.dl, Formalism.MainNotions.G.g0, Formalism.MainNotions.G.gU, Formalism.MainNotions.G.Pr, Formalism.MainNotions.G.Cand, Formalism.MainNotions.G.Good; also Formalism.MainNotions.G.cG, Formalism.MainNotions.G.gam, Formalism.MainNotions.G.IsGoodOrbit, Formalism.MainNotions.G.goodReps, Formalism.MainNotions.G.kapv, Formalism.MainNotions.G.kapLoc, Formalism.MainNotions.G.Sig, Formalism.MainNotions.G.VV, Formalism.MainNotions.G.Sv, Formalism.MainNotions.G.tv, Formalism.MainNotions.G.Dp, Formalism.MainNotions.G.tauP, Formalism.MainNotions.G.ioP, Formalism.MainNotions.G.gainP, Formalism.MainNotions.G.TTP, Formalism.MainNotions.WeilJacquetShalikaLaw.Exc, Formalism.MainNotions.WeilJacquetShalikaLaw.gainS, Formalism.MainNotions.WeilJacquetShalikaLaw.g0S, Formalism.MainNotions.WeilJacquetShalikaLaw.GainZero, Formalism.MainNotions.G.NP, Formalism.MainNotions.G.yProd, Formalism.MainNotions.G.LatInst, Formalism.MainNotions.G.GAtP, Formalism.MainNotions.G.GAtP.M, Formalism.MainNotions.G.GAtP.yv}\par}
+
+\begin{remark}[Excluded distances; where $\gain^S$ vanishes]\label{res:P7.S1.R03.rem}
+(i) \emph{Excluded distances.} If $p$ is of signal class and $e$ is odd, the first coordinate of $\operatorname{pt}_p(s,e)$ is $1$, so no odd $e$ is excluded for any $s$, and the inner sum in $g_0^{(j)}$ runs over all odd $e$. If $p$ is not of signal class, then $\operatorname{pt}_p(s,e)=(0,s+eh_p)$ for all $e$, and $e\ge1$ is excluded for $s\in A$ if and only if
+\[
+e\ \text{is odd},\qquad e<o_p,\qquad s+eh_p\in\Top .
+\]
+Indeed, $s+e'h_p=s+eh_p$ holds exactly when $o_p\mid e-e'$; so $e$ is the first distance from $s$ to $s+eh_p$ if and only if no multiple of $o_p$ lies in $\{1,\dots,e-1\}$, that is, $e\le o_p$; and $s+eh_p\ne s$ means $o_p\nmid e$, which together with $e\le o_p$ is $e<o_p$.
+
+(ii) \emph{Vanishing of $\gain^S$.} $\gain^S_{\mathsf X}(p,j)=0$ whenever $p\mid Q_Sqd\,g_0g_1$, or $p$ is neither of signal nor of inert class, or $p$ is of type Cs, by definition; and whenever $p$ is of inert class of trivial type or $p>X_{\flat\flat}$, because then $\gain_{\mathsf X}(p,j)=0$ by (6). A prime of signal or of inert class does not divide $Q_Sqd$ (\cref{res:P2.S4.R01d}~(1)); so for such a prime the condition $p\nmid Q_Sqd\,g_0g_1$ in (7) means $p\notin\{g_0,g_1\}$, the level primes $g_0,g_1$ being primes.
+\end{remark}

@@ -1,0 +1,36 @@
+% Front matter of the stand-alone installment "Part 0 with Appendix A.1" (used by build_standalone.py --front).
+% Not part of the full paper: the full paper gets its own first page at final assembly.
+% Numbers printed below: update them from the audit and closure reports before the final build.
+\newcommand{\FrontStatements}{43}   % numbered statements audited against the Lean (reviews/audit_P0_[abcde].md)
+\newcommand{\FrontCorrected}{19}    % corrections made by those passes: 13 in the first audit, 6 in the audit of the closing edits
+\newcommand{\FrontCitations}{23}    % literature citations checked (reviews/citations_P0.md)
+\thispagestyle{empty}
+\begin{center}
+{\Large\bfseries The Lean proof of the Riemann hypothesis}\\[4pt]
+{\large\bfseries an exposition in ordinary mathematics}\\[14pt]
+{\large Part 0: the theorems and the strategy}\\[2pt]
+{\large with Appendix A.1}\\[12pt]
+{\small Installment of 23 November 2026}
+\end{center}
+
+\bigskip
+\noindent\textbf{What this document is.}
+On 20 November 2026 L.~Alp\"oge announced a proof of the Riemann hypothesis and of the generalised Riemann hypothesis for Dirichlet $L$-functions. The proof exists as a formalization in the proof assistant Lean~4. This document is the first installment of an exposition of that proof in ordinary mathematical language.
+
+\medskip
+\noindent\textbf{Who wrote it.}
+This text was prepared by machine, by Claude, an AI system made by Anthropic, working from the Lean source. It was not written, read or endorsed by the authors of the proof. The Lean formalization is the authority: where this text and the Lean disagree, the Lean is right, and the error is in this text. Other accounts of the proof exist or are in preparation; this one makes no claim to be the first.
+
+\medskip
+\noindent\textbf{What it contains.}
+Part~0 states the Main Theorem, its corollary (the Riemann hypothesis and the generalised Riemann hypothesis for Dirichlet $L$-functions) and the six theorems A, B, C, D, V and G on which the proof is organised; it proves that the Main Theorem follows from Theorems A, B, C, D and V, and the corollary from the Main Theorem; and it fixes the notation, the four notions of host, point, family and closed property, and the hierarchy of parameters used throughout. Appendix~A.1 gives five classical theorems in the form in which they are used. The proofs of the six theorems are \emph{not} in this document: they fill Parts~I to~XIV of the full paper, which is released Part by Part. A reference to a result of another Part is given here in words, by the Part and the title of the result.
+
+\medskip
+\noindent\textbf{How it was checked.}
+Each of the \FrontStatements{} numbered statements was compared with the Lean declaration it reproduces, in a pass separate from the writing, and the statements that were changed after that pass were compared again; these passes led to \FrontCorrected{} corrections. Every proof printed here was checked line by line against the formal proof. For the \FrontCitations{} citations of the literature the bibliographic data and the place cited were confirmed from public sources, and two of the cited works were read in the original; otherwise the statements were not compared word for word with the printed works, as is said in detail in \cref{res:P0.S1.R12}. The formalization itself was not compiled or checked in the preparation of this text; what is publicly known about its verification is reported, with sources, in part~(a) of \cref{res:P0.S1.R12}.
+
+\medskip
+\noindent\textbf{What it does not establish.}
+Part~(d) of \cref{res:P0.S1.R12} lists everything that this document states without having established it: chiefly the proofs that belong to other Parts, some of which were not yet written when this installment was prepared.
+
+\bigskip

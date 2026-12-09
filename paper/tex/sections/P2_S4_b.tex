@@ -1,0 +1,118 @@
+% P2_S4_b.tex -- Part II, Section 4 (chunk 2 of 2): the top set of a host; Behrend translates on orbits; thick letters.
+% Body only. Units P2.S4.R08, P2.S4.R04, P2.S4.R06, P2.S4.R07 of blueprint/results_part2.jsonl, in file order.
+
+\begin{corollary}[The top set of a host: sizes, shares and bad orbits at inert primes]\label{res:P2.S4.R08}\Origin{F}
+Let $0<\eps<\tfrac1{52}$ and $C_8\in\R$. Put $C_o=\max(C_8,2)$ and $L_b=2\,(620\,C_o/\eps+1)$, let $C_b=C_b(\eps,C_o,L_b)>0$ and $x_0'=x_0(\eps,C_o,L_b)$ be the constants of \cref{res:P2.S4.R09}, and put $x_0=\max(x_0',16)$. Thus $C_b$ and $x_0$ depend only on $\eps$ and $C_8$. Both are of level 6 in the hierarchy of parameters: $C_b$ is the host-supply constant $C_b$, and $x_0$ enters the threshold of the host supply (\cref{res:P2.S5.R07} applies the present result with $C_8=C_0'$).
+
+Let $(x,\eps,J)$ be a scale with $x\ge x_0$ (\cref{res:P2.S4.R01a}; $\dOne=x^{-\eps/8}$, $\Xfl=\exp(x^{\eps/3})$). Let $(\pg,A,h,a_0)$ be a frame (\cref{res:P2.S1.R01}) with $n=\abs A$ and $o=[A:\Azero]$, let $(k,m,t)$ be ranks over this frame which are explicit at the scale $(x,\eps,J)$ (\cref{res:P2.S4.R01b}), and let $H=(q,d,Q_S,E,\mathrm{gal},\mathrm{art})$ be a raw host over this frame (\cref{res:P1.S5.R09}) such that $J\le C_8$, $o\le C_8$ and $Q_S\le C_8\,n$. Assume that there is a real number $Y$ with $x^{1/J}\le Y\le x$ such that the conditions (c1) of \cref{res:P2.S3.R10} hold for $q$, $d$, $Q_S$ at $Y$; in particular $\big(\tfrac{-d}{p}\big)=1$ for every prime $p\le Y^{\eps/5}$. For a prime $p$ let its class relative to $H$ and its Frobenius component $\varphi_p\in A$ be as in \cref{res:P2.S4.R01d}. Put
+\[
+L_2=2\max\Big\{\Big\lceil\frac{4\log(k\,x^{26})}{\log p}\Big\rceil:\ p\ \text{a prime of inert class}\Big\},
+\]
+with $L_2=0$ if there is no prime of inert class (the set is finite, since $kx^{26}>1$ and every element is at most $\ceil{4\log(kx^{26})/\log 2}$), let
+\[
+\mathcal P=\big\{p\ \text{prime}:\ p<\ceil{\Xfl},\ p\ \text{of inert class},\ \operatorname{ord}(\varphi_p)\ge x^{\eps/4}\big\},
+\]
+and let $\mathrm{bp}$ be the canonical base-point map of $A$ (\cref{res:P2.S4.R05a}~(4)). Then:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item every prime of inert class is larger than $x^{\eps/(5C_o)}$, and $L_2\le L_b$;
+\item there is a subset $\Top\subseteq A$ such that
+\begin{enumerate}[label=(\roman*)]
+\item $\tfrac12\,\dOne\,n\le\abs\Top\le2\,\dOne\,n$;
+\item for every $\gamma\in A$: $\big|\abs{\Top\cap(\gamma+\Azero)}-\lambda(\gamma)\abs\Top\big|\le x^{-1+\eps}\abs\Top$, where $\lambda(\gamma)=\frac4{3o+1}$ if $\gamma\in\Azero$ and $\lambda(\gamma)=\frac3{3o+1}$ otherwise;
+\item with the standard parameters $\vartheta_\eps,\varkappa_\eps,\varrho_\eps$ of \cref{res:P2.S4.R05a}~(5), and with $\mathcal B_p$ the set of $y\in\Top$ such that the pattern $T\big(\Top;\varphi_p,\mathrm{bp}(\varphi_p,y)\big)$ is not good with parameters $(L_2,\varkappa_\eps,\varrho_\eps;\dOne,\vartheta_\eps,x)$ (\cref{res:P2.S4.R05a}~(2), (3)),
+\[
+\sum_{p\in\mathcal P}\frac{\log p}{p}\,\abs{\mathcal B_p}\le4\,C_b\,x^{-2}\,\dOne\,n\sum_{p\in\mathcal P}\frac{\log p}{p}.
+\]
+\end{enumerate}
+\end{enumerate}
+\end{corollary}
+{\raggedright
+\Lean{UpperTheory.BernoulliSumsFrobeniusOrbits.topsChoiceH, UpperTheory.BernoulliSumsFrobeniusOrbits.topsBase, GlobalTheory.EX.BadOK, GlobalTheory.EX.baseOf, Formalism.L2.GlobalTheoryTheory.Arith.Loc.Good, Formalism.L2.GlobalTheoryTheory.Arith.Base.Ltwo, Formalism.L2.GlobalTheoryTheory.Arith.Base.L1}
+}
+
+\begin{proof}
+\emph{Inert primes are large.} Let $p$ be a prime of inert class. By \cref{res:P2.S4.R01d}~(1), $p\nmid Q_S$ and $\big(\tfrac{-d}{p}\big)=-1$; since $2^{\pg+2}\mid Q_S$ (\cref{res:P1.S5.R09}), $p$ is odd. If $p\le Y^{\eps/5}$, condition (c1) gives $\big(\tfrac{-d}{p}\big)=1$ (for odd $p$ the Kronecker symbol of (c1) is the Legendre symbol), a contradiction. Hence $p>Y^{\eps/5}$. Since $1\le J\le C_8\le C_o$ and $x>1$, we have $x^{1/C_o}\le x^{1/J}\le Y$, hence $x^{\eps/(5C_o)}\le Y^{\eps/5}<p$.
+
+\emph{The bound for $L_2$.} Let $p$ be of inert class; by the first step $\log p>\frac{\eps}{5C_o}\log x>0$. The ranks satisfy $k\ge m+3\ge5$ and, being explicit, $k\le2x^{9/2+10\eps}$. As $x\ge16$ we have $4\log2\le\log x$, and $4(\tfrac92+10\eps)=18+40\eps<19$ because $\eps<\tfrac1{52}$. Therefore
+\begin{align*}
+4\log(kx^{26})&=4\log k+104\log x\le4\log2+(18+40\eps)\log x+104\log x\\
+&\le124\log x=\frac{620\,C_o}{\eps}\cdot\frac{\eps}{5C_o}\log x<\frac{620\,C_o}{\eps}\log p .
+\end{align*}
+So $0<4\log(kx^{26})/\log p<620C_o/\eps$, and its ceiling is at most $\ceil{620C_o/\eps}<620C_o/\eps+1$. Taking the maximum over $p$ and doubling gives $L_2\le L_b$ (also when $L_2=0$).
+
+\emph{Choice of $\Top$.} We apply \cref{res:P2.S4.R09} with the constants $C_o$, $L_b$, the group $A$ and its subgroup $\Azero=\Z a_0$, the integer $L_2$, the base-point map $\mathrm{bp}$, the finite set $\mathcal P$ with the elements $\varphi_p$ ($p\in\mathcal P$) and the weights $\omega_p=\log p/p\ge0$. Its hypotheses hold: $x\ge x_0'$; $\tfrac12x^{2+8\eps}\le x^{2+8\eps}\le n\le2x^{2+8\eps}\le C_ox^{2+8\eps}$ by explicitness and $C_o\ge2$; $[A:\Azero]=o\le C_8\le C_o$; $L_2\le L_b$ by (a); $\mathrm{bp}$ is a base-point map by \cref{res:P2.S4.R05a}~(4); and $\operatorname{ord}(\varphi_p)\ge x^{\eps/4}$ for $p\in\mathcal P$ by the definition of $\mathcal P$. The subset $\Top$ given by \cref{res:P2.S4.R09} satisfies (i), (ii) and (iii), because $\abs A=n$ and $[A:\Azero]=o$. (The hypothesis $Q_S\le C_8n$ and the clauses of (c1) other than the condition on $\big(\tfrac{-d}{p}\big)$ for $p\le Y^{\eps/5}$ are not used.)
+\end{proof}
+
+\begin{lemma}[Windows meet a Behrend translate in at most two points]\label{res:P2.S4.R04}\Origin{F}
+Let $\Gamma$ be an abelian group, written additively, and write $\operatorname{ord}(\varphi)$ for the order of an element $\varphi\in\Gamma$ of finite order. Let $L\ge0$ be an integer, let $\alpha\in\Gamma$ be of finite order, and let $S\subset\Z_{\ge0}$ be a finite set with $4Lz<\operatorname{ord}(\alpha)$ for all $z\in S$. We use the notion of a set \emph{free of $L$-relations} of \cref{res:P2.S4.R03}; its definition makes sense for every integer $L\ge0$, and for $L=0$ every set is free of $0$-relations. For $\beta\in\Gamma$ put $\beta+S\alpha=\{z\alpha+\beta:\ z\in S\}$. Let $\beta,\gamma,\varphi\in\Gamma$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item If $S$ is free of $L$-relations and $\varphi$ has finite order $\operatorname{ord}(\varphi)>4L$, then for every $i_0\in\Z$ at most two integers $i$ with $i_0\le i<i_0+L$ satisfy $\gamma+i\varphi\in\beta+S\alpha$.
+\item If $\varphi$ has finite order $\operatorname{ord}(\varphi)\le4L$, then $(\gamma+\Z\varphi)\cap(\beta+S\alpha)$ has at most one element.
+\item For every frame $(\pg,A,h,a_0)$ (\cref{res:P2.S1.R01}), with $n_0=\abs{\Azero}=\operatorname{ord}(a_0)$, and every integer $L_w\ge2$ there is a finite set $S_2\subset\Z_{\ge0}$ such that $z<n_0/(4L_w)$ for all $z\in S_2$,
+\[
+\abs{S_2}\ge\frac{n_0}{L_w}\exp\Big(-32\sqrt{\log n_0\,\log L_w}\Big),
+\]
+$S_2$ is free of $L_w$-relations, and the conclusions of (i) and (ii) hold for $(\Gamma,\alpha,S,L)=(A,a_0,S_2,L_w)$ and all $\beta,\gamma,\varphi\in A$.
+\end{enumerate}
+\end{lemma}
+{\raggedright
+\Lean{Formalism.MainNotions.UnusedSlot33.false\_of\_three\_distinct\_in\_window, Formalism.MainNotions.UnusedSlot33.eq\_of\_zsmul\_eqs\_of\_small\_orders, Formalism.MainNotions.UnusedSlot33.Conclusion5, Formalism.MainNotions.UnusedSlot33.dropping\_proposition\_holds}
+}
+
+\begin{proof}
+If $\gamma+i\varphi=z\alpha+\beta$ and $\gamma+i'\varphi=z'\alpha+\beta$ with $z,z'\in S$, then
+\begin{equation}\label{eq:P2S4b-diff}
+(i'-i)\varphi=(z'-z)\alpha .
+\end{equation}
+Moreover $\abs{z'-z}\le\max(z,z')$, since $z,z'\ge0$; hence $4L\abs{z'-z}<\operatorname{ord}(\alpha)$ whenever $L\ge1$.
+
+(i) Suppose that $i_1<i_2<i_3$ are integers in $[i_0,i_0+L)$ with $\gamma+i_\kappa\varphi=z_\kappa\alpha+\beta$, $z_\kappa\in S$ ($\kappa=1,2,3$); then $L\ge3$. For $\kappa\ne\kappa'$ we have $0<\abs{i_{\kappa'}-i_\kappa}<L<\operatorname{ord}(\varphi)$, so $(i_{\kappa'}-i_\kappa)\varphi\ne0$, and \eqref{eq:P2S4b-diff} gives $z_\kappa\ne z_{\kappa'}$. Put $i=i_2-i_1$ and $i'=i_3-i_1$, so that $0<i<i'<L$. By \eqref{eq:P2S4b-diff}, $D=i'(z_2-z_1)-i(z_3-z_1)$ satisfies $D\alpha=i'(i\varphi)-i(i'\varphi)=0$, so $\operatorname{ord}(\alpha)\mid D$. On the other hand $\abs D\le L\abs{z_2-z_1}+L\abs{z_3-z_1}<\tfrac12\operatorname{ord}(\alpha)$. Hence $D=0$, that is $i'(z_2-z_1)=i(z_3-z_1)$ with $z_1,z_2,z_3\in S$ pairwise distinct, $i\ne i'$ and $0<\abs i,\abs{i'}\le L$. This contradicts the assumption that $S$ is free of $L$-relations (take $(s_1,s_2,s_3,h,h')=(z_1,z_2,z_3,i,i')$ in the definition of \cref{res:P2.S4.R03}).
+
+(ii) Let $N=\operatorname{ord}(\varphi)$; then $1\le N\le4L$, so $L\ge1$. Let $\gamma+i\varphi=z\alpha+\beta$ and $\gamma+i'\varphi=z'\alpha+\beta$ be two elements of the intersection. Multiplying \eqref{eq:P2S4b-diff} by $N$ gives $N(z'-z)\alpha=(i'-i)N\varphi=0$, so $\operatorname{ord}(\alpha)\mid N(z'-z)$, while $\abs{N(z'-z)}\le4L\abs{z'-z}<\operatorname{ord}(\alpha)$. Hence $z=z'$, and the two elements coincide.
+
+(iii) \Cref{res:P2.S4.R03} with $n=n_0$ and $L=L_w\ge2$ gives a finite $S_2\subset\Z_{\ge0}$ with $4L_wz<n_0$ (that is, $z<n_0/(4L_w)$) for $z\in S_2$, with the stated lower bound for $\abs{S_2}$, and free of $L_w$-relations. Since $\operatorname{ord}(a_0)=n_0$, parts (i) and (ii) apply with $(\Gamma,\alpha,S,L)=(A,a_0,S_2,L_w)$.
+\end{proof}
+
+\begin{proposition}[Sparsity along orbits]\label{res:P2.S4.R06}\Origin{F}
+Let $(\pg,A,h,a_0)$ be a frame (\cref{res:P2.S1.R01}), $n_0=\operatorname{ord}(a_0)$, and $h:A\to H_\pg$ its surjection onto the finite group $H_\pg$. Let $L\ge0$ be an integer, $S\subset\Z_{\ge0}$ a finite set with $4Lz<n_0$ for all $z\in S$, and $v_0\in A$; call the elements of $v_0+Sa_0=\{za_0+v_0:\ z\in S\}$ \emph{marked}. Let $\gamma,\varphi\in A$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item If $S$ is free of $L$-relations (\cref{res:P2.S4.R03}) and $\operatorname{ord}(\varphi)>4L$, then for every $i_0\in\Z$ at most two integers $i$ with $i_0\le i<i_0+L$ have $\gamma+i\varphi$ marked.
+\item If $\operatorname{ord}(h(\varphi))\le4L$, in particular if $\operatorname{ord}(\varphi)\le4L$, then the orbit $\gamma+\Z\varphi$ contains at most one marked element.
+\item Let $S$ be free of $L$-relations. If $\operatorname{ord}(h(\varphi))>4L$, the conclusion of (a) holds; otherwise the conclusion of (b) holds.
+\end{enumerate}
+\end{proposition}
+{\raggedright
+\Lean{Formalism.HC.Frame.thick\_key, Formalism.HC.Frame.thick\_part\_one, Formalism.HC.Frame.thick\_part\_two, Formalism.HC.Frame.hostThickOrbit, Formalism.HC.Frame.hostThickOrbitH, Formalism.HC.Frame.InTranslate}
+}
+
+\begin{proof}
+(a) This is \cref{res:P2.S4.R04}~(i) with $(\Gamma,\alpha,\beta)=(A,a_0,v_0)$, since $\operatorname{ord}(a_0)=n_0$.
+
+(b) Since $h$ is a homomorphism, $\operatorname{ord}(h(\varphi))$ divides $\operatorname{ord}(\varphi)$; so the second hypothesis implies the first. Let $N=\operatorname{ord}(h(\varphi))$, so $1\le N\le4L$ and $L\ge1$. Let $\gamma+i\varphi=za_0+v_0$ and $\gamma+i'\varphi=z'a_0+v_0$ be marked, with $z,z'\in S$. Then $(z'-z)a_0=(i'-i)\varphi$, so the element $w=N(z'-z)a_0$ of $\Azero$ equals $(i'-i)N\varphi$, and, $H_\pg$ being written multiplicatively, $h(w)=h(\varphi)^{(i'-i)N}=\big(h(\varphi)^N\big)^{i'-i}=1$. The defining property of a frame (\cref{res:P2.S1.R01}), applied to the integer $N(z'-z)$, gives $w=0$, so $n_0\mid N(z'-z)$. As $\abs{N(z'-z)}\le4L\max(z,z')<n_0$, we get $z=z'$, and the two marked elements coincide.
+
+(c) If $\operatorname{ord}(h(\varphi))>4L$ then $\operatorname{ord}(\varphi)\ge\operatorname{ord}(h(\varphi))>4L$ and (a) applies; otherwise (b) applies.
+\end{proof}
+
+For the next result we use the notation of \cref{res:P2.S1.R01}: $G=\{\pm1\}^2\times A$, with elements $g=(g_1,g_2,g_A)$ and the group law written multiplicatively (so $(gg')_A=g_A+g'_A$), $c=(-1,-1,0)$, $\Pl=\{g\in G:\ g_2=1\}$, and $\tau_2(\gamma)=(-1,1,\gamma)$ for $\gamma\in A$. For $g\in G$ exactly one of $g$ and $cg$ lies in $\Pl$, because $c_2=-1$; we denote it by $\operatorname{pl}(g)$.
+
+\begin{corollary}[Thick letters in Frobenius words]\label{res:P2.S4.R07}\Origin{F}
+Let $(\pg,A,h,a_0)$ be a frame, $n_0=\operatorname{ord}(a_0)$, and let $S_2\subset\Z_{\ge0}$ be a finite set, $v_0\in A$ and $L_w\ge0$ an integer such that $4L_wz<n_0$ for all $z\in S_2$ and $S_2$ is free of $L_w$-relations (\cref{res:P2.S4.R03}). Put $\Thick=v_0+S_2a_0\subseteq A$, and call $g\in G$ \emph{thick} if $\operatorname{pl}(g)\in\tau_2(\Thick)$. For $\gamma,\varphi\in G$ let $N=\operatorname{ord}(\varphi)$ and consider the cyclic word $w_i=\gamma\varphi^i$, $i\in\Z/N$ (well defined since $\varphi^N=1$); $\varphi_A$ is the $A$-component of $\varphi$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item If $\operatorname{ord}(\varphi_A)>4L_w$, then for every $i\in\Z/N$ and all integers $0\le l_1<l_2<l_3<L_w$ the letters $w_{i+l_1},w_{i+l_2},w_{i+l_3}$ are not all thick.
+\item If $L_w\ge3$, $\varphi_2=-1$, and it is not the case that $\varphi=c$ and $\gamma$ is thick, then for no $i\in\Z/N$ are $w_i,w_{i+1},w_{i+2}$ all thick, and some letter $w_i$ is not thick. In particular, if $L_w\ge3$, $\varphi_2=-1$ and $\varphi\ne c$, then $\gamma\varphi^l,\gamma\varphi^{l+1},\gamma\varphi^{l+2}$ are not all thick for any integer $l\ge0$.
+\item If $\operatorname{ord}(\varphi_A)>4L_w$ and $s\ge1$ is an integer with $2s+2\le L_w$, then $N\ge s+1$ and the thick letters form clusters: there are a set $F\subseteq\Z/N$ and a map $\operatorname{sp}:\Z/N\to\Z_{\ge0}$ such that for every $y\in F$: $w_y$ is thick, $\operatorname{sp}(y)\le s$, $\operatorname{sp}(y)<N$, $w_{y+\operatorname{sp}(y)}$ is thick, $w_{y+l}$ is not thick for $0<l<\operatorname{sp}(y)$, and $w_{y-l}$ is not thick for $1\le l\le s$; and for every $y\in\Z/N$ with $w_y$ thick there is exactly one $y'\in F$ with $y\in\{y',\,y'+\operatorname{sp}(y')\}$.
+\end{enumerate}
+\end{corollary}
+{\raggedright
+\Lean{GlobalTheory.HTW.LongWindow.main, GlobalTheory.HTW.InertWord.inert\_nothree\_nonthick, GlobalTheory.long\_clusters, GlobalTheory.HTW.Thick, GlobalTheory.HTW.letter, GlobalTheory.HTW.WindowTwo, GlobalTheory.HTW.NoThree, GlobalTheory.HTW.Clusters, GlobalTheory.HTW.winClusters, Formalism.MainNotions.UnusedSlot33.no\_three, Formalism.MainNotions.UnusedSlot33.no\_three\_consecutive\_thick\_places}
+}
+
+\begin{proof}
+We use four elementary facts. (F1) $\operatorname{pl}(g)_A=g_A$, since $c_A=0$. (F2) $\operatorname{pl}(cg)=\operatorname{pl}(g)$, since $\{cg,c^2g\}=\{g,cg\}$; and if $\operatorname{pl}(g)=\operatorname{pl}(g')=\pi$ then $g,g'\in\{\pi,c\pi\}$, so $g'\in\{g,cg\}$. (F3) If $g$ is thick then $\operatorname{pl}(g)=\tau_2(g_A)$ and $g_A\in\Thick$, by (F1). (F4) $\operatorname{ord}(\varphi_A)$ divides $N$; and if $i\in\Z/N$ has representative $i^\circ\in\{0,\dots,N-1\}$ and $l\ge0$ is an integer, then $w_{i+l}=\gamma\varphi^{i^\circ+l}$, whose $A$-component is $\gamma_A+(i^\circ+l)\varphi_A$.
+
+(a) If $w_{i+l_1},w_{i+l_2},w_{i+l_3}$ were thick, then by (F3) and (F4) the three distinct integers $i^\circ+l_\kappa$ ($\kappa=1,2,3$) of $[i^\circ,i^\circ+L_w)$ would satisfy $\gamma_A+(i^\circ+l_\kappa)\varphi_A\in v_0+S_2a_0$, contrary to \cref{res:P2.S4.R06}~(a) applied to $S_2$, $L_w$, $v_0$, $\gamma_A$, $\varphi_A$.
+
+(c) By (F4), $N\ge\operatorname{ord}(\varphi_A)>4L_w\ge8s+8$, so $N\ge s+1$ and $N>2s$. Write $\theta(y)$ for ``$w_y$ is thick''. By (a), since $2s<L_w$, we have: (W) for every $y\in\Z/N$, at most two integers $l$ with $0\le l\le2s$ satisfy $\theta(y+l)$. Let $\operatorname{sp}(y)$ be the least $l\in\{1,\dots,s\}$ with $\theta(y+l)$, and $\operatorname{sp}(y)=0$ if there is none; let $F$ be the set of $y$ with $\theta(y)$ and $\neg\theta(y-l)$ for $1\le l\le s$. For $y\in F$ the listed properties hold: $\operatorname{sp}(y)\le s<N$; $\theta(y+\operatorname{sp}(y))$ (for $\operatorname{sp}(y)=0$ this is $\theta(y)$); $\neg\theta(y+l)$ for $0<l<\operatorname{sp}(y)$ by minimality; and $\neg\theta(y-l)$ for $1\le l\le s$ by the definition of $F$. \emph{Existence.} Let $\theta(y)$. If $y\in F$, take $y'=y$. Otherwise fix $l_1\in\{1,\dots,s\}$ with $\theta(y-l_1)$. Then $y-l_1\in F$: if $\theta(y-l_1-l_2)$ with $1\le l_2\le s$, then $\theta$ holds at $(y-l_1-l_2)+l$ for the three integers $l=0,\ l_2,\ l_2+l_1$, and $0<l_2<l_2+l_1\le2s$, contrary to (W). Further $\operatorname{sp}(y-l_1)=l_1$: since $\theta((y-l_1)+l_1)$, we have $1\le\operatorname{sp}(y-l_1)\le l_1$; and if $\operatorname{sp}(y-l_1)<l_1$, then $\theta$ holds at $(y-l_1)+l$ for the three integers $l=0,\ \operatorname{sp}(y-l_1),\ l_1$, and $0<\operatorname{sp}(y-l_1)<l_1\le2s$, contrary to (W). So $y=y'+\operatorname{sp}(y')$ with $y'=y-l_1\in F$. \emph{Uniqueness.} Let $y',y''\in F$ and $y=y'+l'=y''+l''$ with $l'\in\{0,\operatorname{sp}(y')\}$, $l''\in\{0,\operatorname{sp}(y'')\}$, say $l'\le l''$. If $l'<l''$, then $y'-(l''-l')=y''$ satisfies $\theta$ with $1\le l''-l'\le s$, contrary to $y'\in F$. Hence $l'=l''$ and $y'=y''$.
+
+(b) First, $\varphi\ne1$ because $\varphi_2=-1$, so $N\ge2$. \emph{Case $\varphi=c$.} Then $\gamma$ is not thick, and $\operatorname{pl}(w_i)=\operatorname{pl}(\gamma c^{i^\circ})=\operatorname{pl}(\gamma)$ by (F2); so no letter is thick, and both assertions hold. \emph{Case $\varphi\ne c$ and $\operatorname{ord}(\varphi_A)>4L_w$.} Part (a) with $(l_1,l_2,l_3)=(0,1,2)$, admissible since $L_w\ge3$, gives the first assertion; if every letter were thick, $w_0,w_1,w_2$ would be. \emph{Case $\varphi\ne c$ and $\operatorname{ord}(\varphi_A)\le4L_w$.} Suppose that $w_y$ and $w_{y+1}=w_y\varphi$ are both thick. By (F3) and (F4) their $A$-components lie in $(\gamma_A+\Z\varphi_A)\cap\Thick$, which has at most one element by \cref{res:P2.S4.R06}~(b) (applicable because $\operatorname{ord}(\varphi_A)\le4L_w$). So $(w_y)_A=(w_{y+1})_A$, hence $\operatorname{pl}(w_y)=\operatorname{pl}(w_{y+1})$ by (F3), and by (F2) $w_y\varphi\in\{w_y,cw_y\}$, that is $\varphi\in\{1,c\}$, which is excluded. Thus no two consecutive letters are thick; this gives the first assertion, and $w_0,w_1$ are not both thick. For the last sentence of (b), let $\varphi\ne c$; then the hypothesis of (b) holds whatever $\gamma$ is. For an integer $l\ge0$ let $i\in\Z/N$ be its class; since $\varphi^N=1$, the elements $\gamma\varphi^l,\gamma\varphi^{l+1},\gamma\varphi^{l+2}$ are $w_i,w_{i+1},w_{i+2}$, which are not all thick.
+\end{proof}

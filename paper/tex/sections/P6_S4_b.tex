@@ -1,0 +1,1066 @@
+% P6_S4_b.tex -- Part VI, section "Surjectivity and injectivity along the chain", chunk 2 of 2:
+% unit P6.S4.R05, with definitions P6.S4.R05.D1--D3, lemmas P6.S4.R05.L1--L11 (L8--L11 placed before L5), and note remark P6.S4.R05.ledger. Body only.
+
+\medskip\noindent\textbf{The downward pairs of a real datum.}
+We fix the objects in which \cref{res:P6.S4.R05} is stated. They are components of a real datum in the sense of the paragraph
+\emph{Real data} before \cref{res:P6.S4.R03.L1}, whose notation we keep with one change: the twist indices $\kappa\in T_0$ of that
+paragraph are here called \emph{labels} and written $\mu\in\mathrm{Tup}$; the base index is $\mu_0$. Only the components named below
+are used.
+
+Let $\mathsf P$ be a point (C.3 (b)), $\mathsf A$ a family datum for $\mathsf P$ (with label set $\mathrm{Tup}$, base label $\mu_0$,
+a finite group $G_0$ and a set of characters), $\mathsf K\subseteq\LL$ a number field, $\mathsf R$ a real datum for $(\mathsf P,\mathsf A)$
+over $\mathsf K$, and $\mathsf F$ a face of $(\mathsf P,\mathsf A)$: two subgroups of $G_0$ with characters into $\LL^\times$, together
+with definite columns, spectral periods and a scale over the ambient family of $\mathsf A$; the face enters only through the group law
+in (G) below. Write $E\supset\Ep$ for the host field, $\A$ for the ad\`eles of $\Ep$, $\A_E=E\otimes_{\Ep}\A$, and, for a finite place $w$
+of $E$, $\mathrm Nw$ for its absolute norm and $\bar w$ for its complex conjugate. For $1\le j\le m$ let $(\Vj j,\Wj j)$ be the dual pair
+of lift $j$: hermitian spaces over $E$ of ranks $r+t$ and $r$ ($\Vj j$ positive definite by the model laws in (G)); put
+$G_V=\U(\Vj j)(\A)$, $G_W=\U(\Wj j)(\A)$, $\Gamma_V=\U(\Vj j)(\Ep)$ and $G_{V,\infty}=\U(\Vj j)(\Ep\otimes\R)$, a compact group.
+
+\emph{Places.} There are a finite set $P_g$ of finite places of $E$ (the level places) and, for every label $\mu$, a
+finite set $Q_\mu$ of finite places of $E$. A finite place $w$ of $E$ is \emph{good for $\mu$} if neither $w$ nor $\bar w$
+lies in $P_g\cup Q_\mu$, that is, if the place below $w$ is not in the set $S_\mu$ of places of $\Ep$ below
+$P_g\cup Q_\mu$.
+
+\emph{Weil representations and theta integrals.} For every $(j,\mu)$ the real datum provides a representation
+$\Weil=\Weil_{j,\mu}$ of $G_V\times G_W$ on functions on $\mathbb X_j=M_{r\times(r+t)}(\A_E)$, for its standard additive character
+$\psi$ of $\A/\Ep$ and the pair of splitting characters $(\chi_W,\chi_V)=(\chi_{W,j,\mu},\chi_{V,j,\mu})$ of $\A_E^\times$ (unitary,
+attached to $(\mu,\eta,j)$). The names follow the group that each character splits: $\chi_W$ restricts to $\eta_{E/\Ep}^{r+t}$ and
+$\chi_V$ to $\eta_{E/\Ep}^{r}$ on $\A^\times$, so that in the notation of \cref{res:A.5.1}~(c), where the character attached to a space
+restricts to the power of $\eta_{E/\Ep}$ given by its rank, $\chi_W$ is the character attached to $\Vj j$ and $\chi_V$ the one attached to
+$\Wj j$. A \emph{theta function} is a continuous function $\phi$ on $\mathbb X_j$ which satisfies
+$\phi(\gamma+\mathsf x)=\psi(-\langle\gamma,\mathsf x\rangle)\phi(\mathsf x)$ for $\gamma\in M_{r\times(r+t)}(E)$, where
+$\langle\,,\rangle$ is the symplectic form of the pair, is smooth in the archimedean variables and is fixed by the Heisenberg
+translations by the purely finite elements of an open subgroup of $\mathbb X_j$; the theta kernel is
+$\theta(h,g;\phi)=(\Weil(h,g)\phi)(0)$. The real datum provides a Haar measure $d_{j,\mu}h$ on $G_V$ and a measurable
+fundamental domain $\mathcal F=\mathcal F_{j,\mu}$ for $\Gamma_V$ in $G_V$, and a distinguished theta function
+$\phi^{\circ}_{j,\mu}$ (the level vector of the pair). A theta function $\phi$ is \emph{finite-like} if every finite
+linear combination of Heisenberg translates by purely finite elements of $\mathbb X_j$ which annihilates
+$\phi^{\circ}_{j,\mu}$ also annihilates $\phi$.
+
+\emph{Definite forms.} The real datum provides a finite-dimensional complex inner product space $\mathcal H=\mathcal H_{j,\mu}$ with an
+injective linear map $y\mapsto\tilde y$ from $\mathcal H$ to the space of algebraic automorphic forms on $\U(\Vj j)$,
+realised as functions $\tilde y:G_V\to\mathcal W_j$ with values in a
+finite-dimensional Hilbert space $\mathcal W_j$ which carries a continuous unitary representation $\rho_j$ of $G_{V,\infty}$. For
+$y\in\mathcal H$, a linear form $\alpha$ on $\mathcal W_j$ and $\phi$ a theta function, the \emph{theta integral} is
+\begin{equation}\label{eq:P6S4b-thint}
+\Theta(y;\phi,\alpha)(g)=\int_{\mathcal F}\theta(h,g;\phi)\,\alpha(\tilde y(h))\,d_{j,\mu}h\qquad(g\in G_W),
+\end{equation}
+(integrable by \cref{res:P6.S4.R05.L5}), and $y$ \emph{has a non-zero lift} if $\Theta(y;\phi,\alpha)(g)\ne0$ for some
+theta function $\phi$, some $\alpha$ and some $g$.
+
+\emph{Hecke operators and eigensystems.} For $w$ good for $\mu$ and a label $\lambda$ of a spherical Hecke operator
+$T_{w,\lambda}$ of $\U(\Vj j)$ at $w$, a \emph{Hecke family} on $\mathcal H$ is a family of endomorphisms $h_w(\lambda)$
+with $\widetilde{h_w(\lambda)y}=T_{w,\lambda}\tilde y$ for all $y$ (there is at most one). An \emph{eigensystem} is a function
+$\mathsf s:(w,\lambda)\mapsto\mathsf s_w(\lambda)\in\C$, and $y$ is an
+\emph{$\mathsf s$-eigenvector} if $h_w(\lambda)y=\mathsf s_w(\lambda)y$ for all good $w$ and all labels $\lambda$. For a
+finite set $S$ of places of $\Ep$ and $\mathsf n\ge1$, a \emph{Satake family of rank $\mathsf n$ of $\mathsf s$ off $S$} is
+a family $\Sigma=(\Sigma_w)$, indexed by the finite places of $E$, of multisets of non-zero complex numbers such that every finite
+place $v\notin S$ of $\Ep$ splits or is inert in $E$ (no place of $\Ep$ ramified in $E$ lies outside $S$), and for every $w$ above
+such a $v$: if $v$ splits, then $\abs{\Sigma_w}=\mathsf n$ and the eigenvalues of $\mathsf s$ on the standard generators of the
+spherical Hecke algebra of $\GL_{\mathsf n}(E_w)$ are the Satake eigenvalues of $\Sigma_w$; if $v$ is inert, then $\Sigma_w$ is the
+base change of a Satake parameter of the unramified unitary group of rank $\mathsf n$ at $v$ (so $\abs{\Sigma_w}=\mathsf n$) which
+gives the eigenvalues of $\mathsf s$ on all its spherical double cosets. The Satake eigenvalues and the base change are those of
+\cref{res:P4.S5.R02}~(a)\,(i), (ii): at a split $v$ the generator $T_{\mathsf i}(\varpi_w)$ ($0\le\mathsf i\le\mathsf n$) has the
+eigenvalue $(\mathrm Nw)^{\mathsf i(\mathsf n-\mathsf i)/2}e_{\mathsf i}(\Sigma_w)$; at an inert $v$, $\Sigma_w=\mathrm{bc}_{\mathsf n}(\alpha)$
+and a spherical function $h$ has the eigenvalue $\mathrm{Sat}_U(\varpi_w,\mathrm N(v),h,\alpha)$. Put
+\begin{equation}\label{eq:P6S4b-str}
+\mathrm{str}_w(z)=\bigl\{z\,(\mathrm Nw)^{\frac{t-1}2-l}:0\le l<t\bigr\}\qquad(z\in\C^\times),
+\end{equation}
+a multiset with $t$ elements, and we write $\chi_V(w),\chi_W(w)\in\C^\times$ for the values of $\chi_V,\chi_W$ at a
+uniformiser of $E_w$; they have absolute value $1$. The eigensystem $\mathsf s$ \emph{has a string} (for $(j,\mu)$) if it
+has a Satake family $\Sigma$ of rank $r+t$ off $S_\mu$ such that for every good $w$ there is a multiset $\Sigma'_w$ with
+(sum of multisets)
+\begin{equation}\label{eq:P6S4b-string}
+\Sigma_w=\Sigma'_w+\mathrm{str}_w\bigl(\chi_V(w)\bigr),\qquad\abs\beta\le(\mathrm Nw)^{\frac{r-1}2}\ \ (\beta\in\Sigma'_w).
+\end{equation}
+
+\emph{Forms on $\U(\Wj j)$ and the two lifts.} The real datum provides a space $\mathrm{Map}_j$ of vector-valued functions
+on $G_W$ attached to the discrete series model of $\U(\Wj j)$ at the base embedding, its subspace $\mathcal M_j$ (the wall space
+$\mathrm{Wall}_j$ of the paragraph \emph{Real data}), an endomorphism $\pi_j$ of $\mathrm{Map}_j$ (the good projector)
+defining the good part $\mathcal M_j^{\rm good}=\{f\in\mathcal M_j:\pi_jf=f\}$, and a finite-dimensional Hilbert space
+$\mathcal H^W_j$ with an injective linear map $e_j:\mathcal H^W_j\to\mathrm{Map}_j$ with image $\mathcal M_j$. For a
+$\U(\Wj j)$-eigensystem $\mathsf c$ let
+$\mathcal M_j[\mathsf c]$ be the subspace of $\mathcal M_j$ on which the spherical Hecke operators at the places of $E$ not
+above $S_\mu$ act by $\mathsf c$. The \emph{full lift} $\theta_F=\theta_{F,j,\mu}:\mathcal H\to\mathcal M_j$ is the linear
+map whose value at $y$ is the vector of theta integrals of $y$ against the Fock theta functions $\phi_{j,\mu}(\mathsf p)$ of the
+real datum attached to the polynomials $\mathsf p$ of the Fock model (the vectors $\mathrm{pt}_{j,\kappa}$ of the paragraph
+\emph{Real data}), and the \emph{good lift} $\theta_G:\mathcal H\to\mathcal H^W_j$ is linear with
+\begin{equation}\label{eq:P6S4b-thG}
+e_j\circ\theta_G=\pi_j\circ\theta_F ;
+\end{equation}
+that $\theta_F$ takes values in $\mathcal M_j$ and \eqref{eq:P6S4b-thG} are theta-pair laws in (G).
+Both $\mathcal H$ and $\mathcal H^W_j$ carry inner products, so $\theta_G^{*}$ is defined.
+
+\emph{Good types.} The level group $\mathsf G\cong\prod_{P\in P_g}\GL_r(k_P)$ ($k_P$ the residue field) acts on
+functions on $G_V$ through the level structure; for $c:\mathsf G\to\C$ put $\mathrm{av}(c)=\sum_{g\in\mathsf G}c(g)\,
+\mathrm{act}(g)$. With the coefficient function $e^{\rm good}$ of the good idempotent of the base parameter (the image under the
+base embedding of the idempotent of the set of characters of $\mathsf A$; by the clause (record) of (G2) below it is the good idempotent
+of the type record of $\mathsf P$), $y$ is \emph{of good type} if $\mathrm{av}(e^{\rm good})(\alpha\circ\tilde y)=\alpha\circ\tilde y$ for all linear forms $\alpha$.
+For $P\in P_g$, $0\ne\mathsf v\in k_P^r$, $\varsigma\in\{\pm1\}$ and $\mathrm{tr}\in\{0,1\}$ let
+$c_{P,\mathsf v,\mathrm{tr},\varsigma}(g)=\chi^{(j)}_P(\det g_P)^{\varsigma}$ if $g_{P'}=1$ for $P'\ne P$ and $g_P$ lies in
+$\{g:g\mathsf x-\mathsf x\in k_P\mathsf v\ \forall\mathsf x\}$ (if $\mathrm{tr}=1$), respectively in
+$\{g:g\mathsf x=\mathsf x$ whenever $\mathsf v\cdot\mathsf x=0\}$ (if $\mathrm{tr}=0$; $\mathsf v\cdot\mathsf x=\sum_i\mathsf v_i\mathsf x_i$),
+and $c_{P,\mathsf v,\mathrm{tr},\varsigma}(g)=0$ otherwise ($\chi^{(j)}_P$ the level character of lift $j$ at $P$); $y$ has
+\emph{no level character} if $\mathrm{av}(c_{P,\mathsf v,\mathrm{tr},\varsigma})(\alpha\circ\tilde y)=0$ for all these data and
+all $\alpha$.
+
+We now state in full the definitions of family data, faces and real data (\cref{res:P6.S4.R05.D1}), of the standing conditions (G) (\cref{res:P6.S4.R05.D2}), and of full Weil representations and the condition (W) (\cref{res:P6.S4.R05.D3}). Throughout these definitions, hermitian inner products and pairings are antilinear in the first argument and linear in the second, natural-number subtraction is truncated at $0$, and a level action $\mathrm{act}(g_0)$ on functions on a unitary group $\U(V)(\A)$ is defined by choosing a finite-adelic lift $\kappa$ in the parahoric subgroup with upper-left reduction tuple $g_0$ at $P_g$ and twisting right translation by $\kappa$ by the inverse of the full parahoric level character (and by $0$ if no such lift exists).
+
+\begin{definition}[Family data, faces and real data]\label{res:P6.S4.R05.D1}\Origin{F}\sloppy
+Let $\mathsf P$ be a point \textup{(\cref{res:P3.S4.R02}, \cref{res:P0.S2.R03})} with host CM field $E\supset\Ep$, $[E:\Q]=2f$, ranks $(k,m,t)$, $r=k+m-1$, $r_S=\floor{m/2}-1$, coefficient field $\LL$ with base complex embedding $\sigma_0\colon\LL\to\C$, real-place set $\Sigma_\infty$, and hermitian spaces $\Yind\ell$ \textup{(}$\ell\ge0$, with the convention $\Yind\ell=\Yind m$ for $\ell>m$\textup{)}, $\Xlast$, and $\Vj j,\Wj j$ \textup{(}$1\le j\le m$\textup{)}.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{Class-sum data and family data.} A \emph{class-sum datum} over $\LL$ consists of a finite set of classes $\mathrm{Cl}$, a finite-dimensional $\LL$-vector space $\mathcal V$ with compatible $\cO_{\LL}$-module structure and finite $\LL$-basis $b_{\mathcal V}$, a sesquilinear pairing $\mathrm{pair}\colon\mathcal V\times\mathcal V\to\LL$, and for each $c\in\mathrm{Cl}$ a finite group $\Gamma_c$ with an $\LL$-linear representation $\rho_c$ on $\mathcal V$ and two $\cO_{\LL}$-submodules $\nabla_c,\Delta_c\subseteq\mathcal V$; its $\LL$-vector space of \emph{forms} is $\{\varphi\colon\mathrm{Cl}\to\mathcal V:\rho_c(\gamma)\varphi(c)=\varphi(c)\text{ for all }c\in\mathrm{Cl},\ \gamma\in\Gamma_c\}$. A \emph{family datum} $\mathsf A$ for $\mathsf P$ over a finite group $G_0$, a place-index set $\Pl_0$ and a label set $\mathrm{Tup}$ consists of: an infinite place $v_0$ of $\LL$; a base label $\mu_0\in\mathrm{Tup}$; a finite set $X_{\mathsf A}$ of functions $G_0\to\LL$; integers $r_{\mathsf A},t_{\mathsf A}\ge0$; residue cardinalities $q_{\mathsf A}\colon\Pl_0\to\N$; character-value maps $\mu^{\mathrm{val}}\colon\{1,\dots,m\}\times\mathrm{Tup}\times\Pl_0\to\LL^\times$ and $\eta^{\mathrm{val}}\colon\Pl_0\to\LL^\times$; admissible place subsets $\mathrm{ok}(\mu)\subseteq\Pl_0$ \textup{(}$\mu\in\mathrm{Tup}$\textup{)}; for each $\mu\in\mathrm{Tup}$ a class-sum datum $\widetilde M(\mu)$ with a representation of $G_0$ on its space of forms $\mathrm{FR}(\mu)$ and $\LL$-linear Hecke endomorphisms $T^{\mathrm R}_{\mu,(P,\mathsf i)}$ \textup{(}$(P,\mathsf i)\in\mathrm{ok}(\mu)\times\N$\textup{)}; and for each $1\le j\le m$ and $\mu\in\mathrm{Tup}$ a class-sum datum $M_j(\mu)$ with a representation of $G_0$ on its space of forms $\mathrm{FL}(j,\mu)$ and $\LL$-linear Hecke endomorphisms $T^{\mathrm L}_{j,\mu,(P,\mathsf i)}$ \textup{(}$(P,\mathsf i)\in\mathrm{ok}(\mu)\times\N$\textup{)}.
+\item \emph{Faces.} A \emph{face} $\mathsf F$ for $(\mathsf P,\mathsf A)$ consists of two subgroups $P_0,P_1\le G_0$ with characters $\psi_0\colon P_0\to\LL^\times$ and $\psi_1\colon P_1\to\LL^\times$, together with, for every subspace datum $Z_s$ of the ambient family constructed from $\mathsf A$, a definite-column datum $\mathrm{Dc}(Z_s)$ on the $(P_1,\psi_1)$-side of $(\mathsf A,Z_s)$, spectral period data $\mathrm{Sp}(Z_s)$ over $\mathrm{Dc}(Z_s)$, and an indefinite scale $\mathrm{Zsc}(Z_s)$ over the base of $\mathsf A$ \textup{(}sides, definite columns and spectral periods as in \cref{res:P13.S1.R03}, subspace systems of the ambient family and faces as in \cref{res:P14.S4.D07a}; these components of $\mathsf F$ are not used in this section\textup{)}.
+\item \emph{Auxiliary building blocks.} On a hermitian space $V$ over $E$, a \emph{coefficient datum} $c=(\mathcal W,\rho)$ is a finite-dimensional complex inner product space $\mathcal W$ with a homomorphism $\rho\colon\U(V)(\A)\to\End_{\C}(\mathcal W)$; its extension map $\mathrm{ext}\colon(\U(V)_{\rm f}\to\mathcal W)\to(\U(V)(\A)\to\mathcal W)$ is $(\mathrm{ext}\,\varphi)(h)=\rho(h)^{-1}\varphi(h_{\rm f})$. A \emph{Hilbert model} of a complex vector space $\mathcal X$ is a finite-dimensional complex inner product space $\mathcal H$ with a $\C$-linear map $e\colon\mathcal H\to\mathcal X$. Over a number field $\mathsf K$ with a $\mathsf K$-algebra structure on $\LL$, an $\LL$-module $\mathcal W_L$ \textup{(}with compatible $\mathsf K$-module structure\textup{)}, complex inner product spaces $(\mathcal W_\sigma)_{\sigma\colon\LL\to\C}$ and $G_0$, an \emph{arithmetic forms datum} consists of a $\mathsf K$-subspace $\mathcal W_{\mathsf K}\subseteq\mathcal W_L$, for each finite place $\mathfrak q$ of $\mathsf K$ a point set $\mathrm{Pt}(\mathfrak q)$ and non-negative functions $\mathrm{nrm}_{\mathfrak q}(y,\cdot)$ on $\mathcal W_{\mathsf K}$ \textup{(}$y\in\mathrm{Pt}(\mathfrak q)$\textup{)} vanishing at $0$, satisfying the ultrametric triangle inequality and scaling by $\abs{\alpha}_{\mathfrak q}$ under $\alpha\in\mathsf K$, an $\LL$-linear representation $\rho_{\rm F}$ of $G_0$ on $\mathcal W_L$, a character $\chi_{\rm F}\colon G_0\to\LL^\times$, and $\sigma$-semilinear maps $j_\sigma\colon\mathcal W_L\to\mathcal W_\sigma$.
+\item \emph{Level-and-twist data and level envelopes.} A \emph{level-and-twist datum} $\mathsf L$ for $(\mathsf P,\mathrm{Tup})$ consists of: a character frame $\mathsf C$ of $\mathsf P$ \textup{(\cref{res:P4.S3.R11d}, carrying primes $\bar{\mathfrak p}_0,\bar{\mathfrak p}_1$ of $\cO_{\Kd}$ over $g_0,g_1$ and idele-class characters $\mu^{\mathsf C}_{0,j}$ for $1\le j\le m$, $\eta^{\mathsf C}$, $\chi^{\mathsf C}_\Psi$, $\delta^{\mathsf C}$, $\delta'^{\mathsf C}$ of $E$)}; idele-class characters $\xi^{\mathrm H}_\mu$ of $E$ \textup{(}$\mu\in\mathrm{Tup}$\textup{)}; circle-valued characters $\mu_{0,\ell}$ \textup{(}$\ell\in\N$\textup{)}, $\eta$, $\xi_\mu$ \textup{(}$\mu\in\mathrm{Tup}$\textup{)} of $\A_E^\times$, with $\mu_\ell(\mu)=\mu_{0,\ell}\xi_\mu$; finite sets $P_g$ and $Q_\mu$ \textup{(}$\mu\in\mathrm{Tup}$\textup{)} of finite places of $E$; characters $\chi^{(\ell)}_P$ \textup{(}$\ell\in\N$\textup{)} and $\xi^{\mathrm R}_{\mu,P}$ \textup{(}$\mu\in\mathrm{Tup}$\textup{)} of $k_P^\times$ for every finite place $P$ of $E$; $\cO_E$-submodules $\Lambda_{Y,\ell},\Lambda_{X'},\Lambda_{V,j},\Lambda_{W,j}$ and finite-adelic frames $\beta_{Y,\ell},\beta_{X'},\beta_{V,j},\beta_{W,j}$ on $\Yind\ell$ \textup{(}$\ell\ge0$\textup{)}, $\Xlast$, $\Vj j,\Wj j$ \textup{(}$1\le j\le m$\textup{)}. With the level-datum notation of \cref{res:P6.S3.R01}~\textup{(3)}, for every level pair $\mathsf P_{\rm lev}=(H,\chi_H)$ on $\mathsf G=\prod_{P\in P_g}\GL_r(k_P)$ \textup{(}writing $\mathsf 1=(\{1\},1)$ and $\mathsf{full}=(\mathsf G,1)$\textup{)}, set:
+\begin{align*}
+L^Y_{\mu,\ell}(\mathsf P_{\rm lev})&=\bigl(\ell,P_g,Q_\mu,\mathsf P_{\rm lev},(\chi^{(\ell')}_P),((\xi^{\mathrm R}_{\mu,P})^{-1})\bigr) \quad\text{on }\Yind\ell,\\
+L^0(\mathsf P_{\rm lev})&=\bigl(0,P_g,\emptyset,\mathsf P_{\rm lev},(\chi^{(\ell')}_P),(1)\bigr) \quad\text{on }\Yind 0,\\
+L^{X'}_\mu&=\bigl(m,P_g,Q_\mu,\mathsf 1,(\chi^{(\ell')}_P),((\xi^{\mathrm R}_{\mu,P})^{-1})\bigr) \quad\text{on }\Xlast,\\
+L^V_{j,\mu}&=\bigl(1,P_g,Q_\mu,\mathsf 1,((\chi^{(j)}_P)^{-1}),(\xi^{\mathrm R}_{\mu,P})\bigr) \quad\text{on }\Vj j,\\
+L^W_j(\mathsf P_{\rm lev})&=\bigl(0,P_g,\emptyset,\mathsf P_{\rm lev},(1),(1)\bigr) \quad\text{on }\Wj j.
+\end{align*}
+For any $(V,\beta,L)$, its \emph{level envelope} consists of the finite-adelic level subgroup $J=\mathrm{Lev}(\beta,L_{\mathsf 1})\le\U(V)_{\rm f}$ with character $\chi_J$, and the larger parahoric subgroup $Q_{\rm env}=\mathrm{Lev}(\beta,L_{\mathsf{full}})$ with character $\chi_{Q_{\rm env}}$ extending $\chi_J$ \textup{(}$L_{\mathsf 1}$ and $L_{\mathsf{full}}$ replace the level pair of $L$ by $\mathsf 1$ and $\mathsf{full}$\textup{)}; $\mathrm{rTup}_{\beta,L}\colon Q_{\rm env}\to\mathsf G$ sends an element \textup{(}viewed in $\GL_{\rk V}(E\otimes_{\Ep}\A_{\rm f})$\textup{)} to its tuple of upper-left $r\times r$ reductions at $P\in P_g$.
+\item \emph{Bridge realisations.} Given a place map $\mathrm{pl}\colon\Pl_0\to\mathrm{Pl}(E)$ and coefficient data $c_{X'},(c_{V,j})$, a \emph{bridge realisation} $\mathsf B$ of $\mathsf A$ for $(c_{X'},(c_{V,j}))$ and the level envelopes of $L^{X'}_\mu,L^V_{j,\mu}$ consists of the rank identities $\rk\Xlast=r_{\mathsf A}+mt_{\mathsf A}$ and $\rk\Vj j=r_{\mathsf A}+t_{\mathsf A}$ together with, for every $\mu\in\mathrm{Tup}$ on $\Xlast$ \textup{(}CSD $\widetilde M(\mu)$\textup{)} and every $(j,\mu)$ on $\Vj j$ \textup{(}CSD $M_j(\mu)$\textup{)}:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,nosep]
+\item a \emph{class presentation}: double-coset representatives $(y_c)_{c\in\mathrm{Cl}}$ of $\U(V)(\Ep)\backslash\U(V)_{\rm f}/J$, group isomorphisms $\Gamma_c\xrightarrow{\sim}\mathrm{Stab}_J(y_c)=\{\gamma\in\U(V)(\Ep):y_c^{-1}\gamma_{\rm f}y_c\in J\}$, and a $\sigma_0$-semilinear map $\mathrm{coef}\colon\mathcal V\to\mathcal W$ sending $b_{\mathcal V}$ to a $\C$-basis of $\mathcal W$, preserving pairings \textup{(}$\langle\mathrm{coef}(\mathsf w),\mathrm{coef}(\mathsf w')\rangle_{\mathcal W}=\sigma_0(\mathrm{pair}(\mathsf w,\mathsf w'))$\textup{)} and satisfying $\mathrm{coef}(\rho_c(\gamma)\mathsf w)=\chi_J(y_c^{-1}\gamma_{\rm f}^{-1}y_c)\,\rho(\gamma)\,\mathrm{coef}(\mathsf w)$, thereby inducing a $\sigma_0$-semilinear extension map $j^{\mathsf B}_{\mathrm R,\mu}\colon\mathrm{FR}(\mu)\to(\U(\Xlast)_{\rm f}\to c_{X'}.\mathcal W)$, resp.\ $j^{\mathsf B}_{\mathrm L,j,\mu}\colon\mathrm{FL}(j,\mu)\to(\U(\Vj j)_{\rm f}\to\mathcal W_j)$, via $(\gamma_{\rm f}y_c\kappa)\mapsto\chi_J(\kappa)\,\rho(\gamma)\,\mathrm{coef}(\varphi(c))$;
+\item an \emph{action tie}: a surjective homomorphism $\mathrm{red}\colon Q_{\rm env}\to G_0$ with kernel $J$ intertwining the $G_0$-action on forms with right translation twisted by $\chi_{Q_{\rm env}}^{-1}$ \textup{(}for $\mathrm{red}(\kappa)=g$, $j^{\mathsf B}(g\cdot\varphi)(h)=\chi_{Q_{\rm env}}(\kappa)^{-1}\,j^{\mathsf B}(\varphi)(h\kappa)$\textup{)};
+\item a \emph{Hecke tie}: for every $(P,\mathsf i)\in\mathrm{ok}(\mu)\times\N$ with $1\le\mathsf i\le\rk V$, an element $\mathrm{hx}\in\U(V)_{\rm f}$ equal to the finite-adelic inverse $\alpha_{\rm f}^{-1}$ of a local Hecke element $\alpha$ at $(\mathrm{pl}(P),\mathsf i)$ and a finite set $A\subseteq\U(V)_{\rm f}$ of elements supported at $\mathrm{pl}(P)$ forming a complete set of representatives for $J\,\mathrm{hx}\,J/J$ \textup{(}with $\chi_J=1$ on elements of $J$ supported at $\mathrm{pl}(P)$\textup{)} whose right-translation sum $\sum_{a\in A}F(\cdot\,a)$ intertwines with $T^{\mathrm R}_{\mu,(P,\mathsf i)}$, resp.\ $T^{\mathrm L}_{j,\mu,(P,\mathsf i)}$.
+\end{enumerate}
+\item \emph{Real data.} Let $\mathsf K$ be a number field with a $\mathsf K$-algebra structure on $\LL$. A \emph{real datum} $\mathsf R$ for $(\mathsf P,\mathsf A)$ over $\mathsf K$ extends a level-and-twist datum $\mathsf L(\mathsf R)$ by: the identity $v_0=v_{\sigma_0}$; a group isomorphism $e_G\colon G_0\xrightarrow{\sim}\mathsf G$; a place map $\mathrm{pl}\colon\Pl_0\to\mathrm{Pl}(E)$ and a finite set $S_b\subseteq\mathrm{Pl}(E)$; an archimedean embedding family $\theta=(\theta_\tau)_{\tau\in\Sigma_\infty}$ and an additive character $\psi\colon\A\to\C^\times$; discrete-series models \textup{(\cref{res:P6.S3.R01}~\textup{(4)})} $M_{Y,\ell}$ of $\Yind\ell$ of parameter $\mathrm{HC}^Y_{\min(\ell,m)}{}^\vee$ \textup{(}$\ell\ge0$\textup{)}, $M_{X'}$ of $\Xlast$ of parameter $\mathrm{HC}^Y_m{}^\vee$, and $M_{W,j,\sigma}$ of $\Wj j$ \textup{(}$1\le j\le m$, $\sigma\colon\LL\to\C$\textup{)} of the holomorphic or dual-holomorphic parameter attached to $\sigma$; coefficient data $c_{X'}$ on $\Xlast$ and $c_{V,j}=(\mathcal W_j,\rho_j)$ on $\Vj j$; a bridge realisation $\mathsf B$ of $\mathsf A$ for $(c_{X'},(c_{V,j}))$ and the level envelopes of $L^{X'}_\mu,L^V_{j,\mu}$; a bilinear pairing $\mathrm{pr}_{X'}\colon c_{X'}.\mathcal W\times\mathrm{Sm}(M_{X'})\to\C$; Hilbert models $H_{X',\mu}$ \textup{(}of $\U(\Xlast)_{\rm f}\to c_{X'}.\mathcal W$\textup{)}, $\mathcal H_{j,\mu}$ \textup{(}of $\U(\Vj j)_{\rm f}\to\mathcal W_j$\textup{)}, $H_E$ \textup{(}of multilinear maps $\prod_{\tau\in\Sigma_\infty}H^\infty_{Y,0,\tau}\to(\U(\Yind 0)(\A)\to\C)$\textup{)}, and $\mathcal H^W_{j,\sigma}$ \textup{(}of multilinear maps $\prod_{\tau\in\Sigma_\infty}H^\infty_{W,j,\sigma,\tau}\to(\U(\Wj j)(\A)\to\C)$, written $\mathcal H^W_j$ with embedding $e_j$ at $\sigma_0$\textup{)}; representations $g_E$ and $g_{W,j,\sigma}$ of $G_0$ on $H_E$ and $\mathcal H^W_{j,\sigma}$; $\sigma_0$-semilinear maps $j_{X',\mu}\colon\mathrm{FR}(\mu)\to H_{X',\mu}$ and $j_{V,j,\mu}\colon\mathrm{FL}(j,\mu)\to\mathcal H_{j,\mu}$; measures and subsets $(\nu_{Y,\mu,\ell},\mathcal F_{Y,\mu,\ell})$ on $\U(\Yind\ell)(\A)$, $(\nu_0,\mathcal F_0)$ on $\U(\Yind 0)(\A)$, $(\nu_{X',\mu},\mathcal F_{X',\mu})$ on $\U(\Xlast)(\A)$, $(\nu_{V,j,\mu},\mathcal F_{V,j,\mu})=(d_{j,\mu}h,\mathcal F_{j,\mu})$ on $\U(\Vj j)(\A)$, and $(\nu_{W,j},\mathcal F_{W,j})$ on $\U(\Wj j)(\A)$; homomorphisms $\Weil^Y_{\mu,\ell}$ \textup{(}$\ell\ge0$\textup{)}, $\Weil^{X'}_\mu$ and $\Weil_{j,\mu}$ from the adelic product groups of $(\Yind\ell,\Yind{\ell+1})$, $(\Yind{m-1},\Xlast)$ and $(\Vj j,\Wj j)$ into $\End_{\C}$ of complex functions on $\mathbb X^Y_\ell=M_{\rk\Yind{\ell+1}\times\rk\Yind\ell}(\A_E)$, $\mathbb X^{X'}=M_{\rk\Xlast\times\rk\Yind{m-1}}(\A_E)$ and $\mathbb X_j=M_{r\times(r+t)}(\A_E)$; vacuum functions $\mathrm{vac}_\ell,\mathrm{vac}_{X'},\mathrm{vac}_{P,j}$ and test vectors $v^Y_{\mu,\ell},v^{X'}_\mu,\phi^\circ_{j,\mu}$ on these spaces; archimedean frames $B_{V,j,\tau}\in M_{r+t}(\C)$ of $\Vj j$ \textup{(}inducing with the model Cartan involutions and frames the Fock pure-tensor maps $\mathrm{pt}^Y_{\mu,\ell}$, $\mathrm{pt}^{X'}_\mu$ and $\phi_{j,\mu}=\mathrm{pt}^P_{j,\mu}$, \cref{res:P6.S3.R01}~\textup{(9)}\textup{)}; Fock intertwiners $\mathrm{It}^Y_\ell\colon\mathrm{Pol}(\Yind\ell,\Yind{\ell+1})\times\mathrm{Sm}(M_{Y,\ell+1})\to\mathrm{Sm}(M_{Y,\ell})$, $\mathrm{It}^{X'}\colon\mathrm{Pol}(\Yind{m-1},\Xlast)\times\mathrm{Sm}(M_{X'})\to\mathrm{Sm}(M_{Y,m-1})$ and $\iota_j\colon\mathrm{Low}(M_{W,j,\sigma_0})\times\mathcal W_j\to\mathrm{Pol}(\Vj j,\Wj j)$; linear downward maps $\mathrm{io}^Y_{\mu,\ell}\colon\mathrm{CC}_{\mu,\ell+1}\to\mathrm{CC}_{\mu,\ell}$ and $\mathrm{io}^{X'}_\mu\colon\mathrm{im}(\iota_{X',\mu})\to\mathrm{CC}_{\mu,m-1}$ \textup{(}where $\mathrm{CC}_{\mu,\ell}$ is the multiplicity space of $M_{Y,\ell}$ for $L^Y_{\mu,\ell}(\mathsf 1)$, and $\iota_{X',\mu}$ maps $H_{X',\mu}$ via $c_{X'}.\mathrm{ext}$ and $\mathrm{pr}_{X'}$ into maps $\mathrm{Sm}(M_{X'})\to(\U(\Xlast)(\A)\to\C)$\textup{)}; linear maps $\Theta^{\rm ch}_\mu\colon H_{X',\mu}\to H_E$, $\theta_{F,j,\mu}\colon\mathcal H_{j,\mu}\to\mathrm{Map}_j$ and $\theta_{G,j,\mu}\colon\mathcal H_{j,\mu}\to\mathcal H^W_j$; ranks $n_{W,j}\in\N$ and arithmetic forms data $\mathcal F_{W,j}$ over $(\LL,\mathsf K,\LL^{n_{W,j}},(\mathcal H^W_{j,\sigma})_\sigma,G_0)$ \textup{(}with characters $\chi_{\mathcal F_{W,j}}\colon G_0\to\LL^\times$\textup{)}; a place-to-label map $\mathrm{mu}\colon\mathrm{Pl}(\LL)\to\mathrm{Tup}$, a finite set $\mathcal W_{\rm tw}\subseteq\mathrm{Pl}(\LL)$, a scalar $\kappa_{\mathsf R}\in\R$, lift scalars $\lambda_{\mathsf R}(j,\mu,p,v)\in\R$ \textup{(}$p$ an eigensystem index of the base of $\mathsf A$, $v$ an infinite place of $\LL$\textup{)} and an error table $\mathrm{err}_0\colon\mathrm{Pl}(\LL)\times\{1,\dots,m\}\to\R$.
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{Formalism.\allowbreak IndefR.\allowbreak Links.\allowbreak RealDat, Formalism.\allowbreak IndefR.\allowbreak Links.\allowbreak LevCh, Formalism.\allowbreak L2.\allowbreak DIV.\allowbreak FamIn, Formalism.\allowbreak L2.\allowbreak DIV.\allowbreak CSD, Formalism.\allowbreak IndefR.\allowbreak Links.\allowbreak Face, Formalism.\allowbreak IndefR.\allowbreak Links.\allowbreak CoefA, Formalism.\allowbreak IndefR.\allowbreak Links.\allowbreak HMod, Formalism.\allowbreak IndefR.\allowbreak Arith.\allowbreak FormsL, Formalism.\allowbreak IndefR.\allowbreak Bridge.\allowbreak FamReal, Formalism.\allowbreak IndefR.\allowbreak Bridge.\allowbreak SideReal, Formalism.\allowbreak IndefR.\allowbreak Bridge.\allowbreak ClassPres, Formalism.\allowbreak IndefR.\allowbreak Bridge.\allowbreak ActTie, Formalism.\allowbreak IndefR.\allowbreak Bridge.\allowbreak HeckeTie}\par}
+
+\begin{definition}[Standing conditions \textup{(G)} on a real datum and a face]\label{res:P6.S4.R05.D2}\Origin{F}\sloppy
+Let $\mathsf P$ be a point, $\mathsf A$ a family datum, $\mathsf R$ a real datum for $(\mathsf P,\mathsf A)$ over $\mathsf K$ and $\mathsf F$ a face for $(\mathsf P,\mathsf A)$ as in \cref{res:P6.S4.R05.D1}. At each $\tau\in\Sigma_\infty$, arrange the Harish-Chandra parameter of $\mathsf P$ \textup{(\cref{res:P3.S4.R01})} as $(\lambda_0(\tau),\dots,\lambda_{r-1}(\tau))=(v_1(\tau),\dots,v_{k-1}(\tau),-b_1(\tau),\dots,-b_m(\tau))$ \textup{(}with $\lambda_\iota(\tau)=0$ for $\iota\ge r$\textup{)}. For a hermitian space $V$ over $E$ of rank $\mathsf n$, a level subgroup $K\le\GL_{\mathsf n}(E\otimes_{\Ep}\A_{\rm f})$, a measure $\nu$ on $\U(V)(\A)$ and a set $\mathcal F\subseteq\U(V)(\A)$, say that $(\nu,\mathcal F)$ is \emph{level-normalised} \textup{(}resp.\ \emph{definite-normalised}\textup{)} for $(V,K)$ if $\nu$ is a Haar measure, $\mathcal F$ is a measurable fundamental domain for $\U(V)(\Ep)$ in $\U(V)(\A)$, and there exist \textup{(}and the following holds for all\textup{)} archimedean embedding families $\theta'$, frames $A_\tau\in M_{\mathsf n}(\C)$ with $A_\tau^*J_{s^+_\tau(V),s^-_\tau(V)}A_\tau=G_{V,\tau}$, and Haar measures $m_\tau$ on $\U(s^+_\tau(V),s^-_\tau(V))$ such that $m_\tau(\exp(B_\delta))/\lambda_\tau(B_\delta)\to 2^{-\mathsf n(\mathsf n-1)/2}$ as $\delta\to0^+$ for the balls $B_\delta=\{X\in\mathfrak u(s^+_\tau(V),s^-_\tau(V)):\sum_{\alpha,\beta}\abs{X_{\alpha,\beta}}<\delta\}$ and the additive Haar measure $\lambda_\tau$ on $\mathfrak u(s^+_\tau(V),s^-_\tau(V))$ whose product $\lambda_\tau\times\lambda_\tau$ pushes forward under $(X,Y)\mapsto X+\mathrm iY$ to Lebesgue measure on $M_{\mathsf n}(\C)$ \textup{(}resp.\ $m_\tau$ is a probability Haar measure on $\U(s^+_\tau(V),s^-_\tau(V))$\textup{)}, satisfying
+\begin{multline*}
+\nu\bigl\{h\in\U(V)(\A):h_{\rm f}\in K\text{ and }\forall\tau,\ \exists g_\tau\in B_\tau\text{ with }g_\tau A_\tau=A_\tau h_\tau\bigr\}\\
+=\prod_{\tau\in\Sigma_\infty}m_\tau(B_\tau)
+\end{multline*}
+for all families of measurable sets $B_\tau\subseteq\U(s^+_\tau(V),s^-_\tau(V))$ \textup{(}where $h_\tau$ is the matrix of $h$ at $\tau$ via $\theta'_\tau$\textup{)}. The \emph{standing conditions} \textup{(G)} on $(\mathsf R,\mathsf F)$ are the conjunction of \textup{(G1)} to \textup{(G7)} below:
+\begin{enumerate}[label=\textup{(G\arabic*)},leftmargin=*]
+\item \emph{Level-and-twist laws.} On $\mathsf L(\mathsf R)$ at the base label $\mu_0$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,nosep]
+\item $\mu_{0,j}$ \textup{(}$1\le j\le m$\textup{)}, $\eta$ and every $\xi_\mu$ \textup{(}$\mu\in\mathrm{Tup}$\textup{)} are continuous Hecke characters on $\A_E^\times/E^\times$ agreeing at every finite place $P$ of $E$ on local $E^\times$-ideles with $\mu^{\mathsf C}_{0,j}$, $\eta^{\mathsf C}$ and $\xi^{\mathrm H}_\mu$;
+\item $\mu\mapsto\xi^{\mathrm H}_\mu$ is injective with $\xi^{\mathrm H}_{\mu_0}=1$, and every $\xi^{\mathrm H}_\mu$ has finite positive order, is trivial on the local ideles of $(\Ep)^\times$ at every finite and infinite place of $\Ep$, and is tamely ramified at every finite place of $E$;
+\item $P\in P_g$ if and only if $P$ lies above $\bar{\mathfrak p}_0$ or $\bar{\mathfrak p}_1$; every $P\in Q_\mu$ has prime residue cardinality $p_P\notin\{g_0,g_1\}$ with $p_P\notin P^2$, and no two places of $Q_\mu$ \textup{(}or a place with itself\textup{)} are complex conjugates; no $P\in Q_\mu$ contains $Q_Sqd\,\Tu{u_0}$ or any word level prime $\Tu u$; for each $p\in\{p_{de},p'_{de}\}$ some prime of $\cO_{\Kd}$ lies under every $P\in\bigcup_\mu Q_\mu$ containing $p$; and for every $(\mu,P)$, $\xi^{\mathrm H}_\mu$ is ramified at $P$ if and only if $P\in Q_\mu$ or $\bar P\in Q_\mu$;
+\item for $1\le j\le m$ and $P\in P_g$, $(\chi^{(j)}_P)^{-1}$ is the residue character of $\mu^{\mathsf C}_{0,j}$ at $P$, and for every $\mu$ and $P\in Q_\mu$, $\xi^{\mathrm R}_{\mu,P}$ is the residue character of $\xi^{\mathrm H}_\mu$ at $P$;
+\item for $0\le\ell<m$, $\beta_{Y,\ell}$ frames the self-dual $\cO_E$-lattice $\Lambda_{Y,\ell}$ with $(g_0g_1)^c L_0(\Yind\ell)\subseteq\Lambda_{Y,\ell}$ and $(g_0g_1)^c\Lambda_{Y,\ell}\subseteq L_0(\Yind\ell)$ for some $c\in\N$ \textup{(}where $L_0(\Yind\ell)$ is the standard coordinate lattice\textup{)}; and $\beta_{X'},\beta_{V,j},\beta_{W,j}$ \textup{(}$1\le j\le m$\textup{)} frame the self-dual lattices $\Lambda_{X'},\Lambda_{V,j},\Lambda_{W,j}$ with modulus $1$ \textup{(}so each equals the standard coordinate lattice\textup{)}.
+\end{enumerate}
+\textup{(}Together with the character frame $\mathsf C$ of \cref{res:P4.S3.R11d}, these supply the level-and-twist axioms of \cref{res:P4.S3.R11c}.\textup{)}
+\item \emph{The five core law groups.}
+\begin{enumerate}[label=\textup{(G2\alph*)},leftmargin=3em,nosep]
+\item \emph{Group laws} \textup{(5 clauses)}:
+\textup{(1)} for every $\mu$ and every $\kappa$ in the parahoric subgroup $Q_{\rm env}$ of the level envelope of $(\Xlast,\beta_{X'},L^{X'}_\mu)$, $e_G(\mathrm{red}_{\mathrm R,\mu}(\kappa))=\mathrm{rTup}_{\beta_{X'},L^{X'}_\mu}(\kappa)$;
+\textup{(2)} for every $(j,\mu)$ and every $\kappa$ in the parahoric subgroup of the level envelope of $(\Vj j,\beta_{V,j},L^V_{j,\mu})$, $e_G(\mathrm{red}_{\mathrm L,j,\mu}(\kappa))=\mathrm{rTup}_{\beta_{V,j},L^V_{j,\mu}}(\kappa)$;
+\textup{(3)} there exist non-trivial additive characters $\psi_{0,P}\colon k_P\to\C^\times$ \textup{(}$P\in P_g$\textup{)} such that: the level pair $(e_G(P_0),\sigma_0\circ\psi_0\circ e_G^{-1})$ equals the unipotent Whittaker pair $P_0(P_g,r,\psi_0)$ \textup{(}local subgroup $U_r(k_P)$ of upper unitriangular matrices with character $g_P\mapsto\psi_{0,P}(\sum_{\iota=0}^{r-2}(g_P)_{\iota,\iota+1})$\textup{)}; and there exists a permutation $\pi$ of $\{0,\dots,r-1\}$ satisfying $\pi(\iota)=k+\iota$ for $\iota<r_S$, $\pi(\iota)=\iota-r_S$ for $r_S\le\iota<r_S+k$ and $\pi(\iota)=\iota$ for $\iota\ge r_S+k$, such that the coordinate permutation $(g_P)_{\iota,\iota'}\mapsto(g_P)_{\pi(\iota),\pi(\iota')}$ on each factor $P\in P_g$ carries the level pair $(e_G(P_1),\sigma_0\circ\psi_1\circ e_G^{-1})$ onto the symmetric unipotent pair $P^\#_{\mathrm{sym}}(P_g,r,r_S,k,\psi_0)$, whose local subgroup at $P$ is $\{g_P\in U_r(k_P):(g_P)_{\iota,r_S+k}=0\text{ for }r_S\le\iota<r_S+k\}$ and whose local character is $g_P\mapsto\psi_{0,P}\bigl(\sum_{\iota+1\notin\{r_S,r_S+k\}}(g_P)_{\iota,\iota+1}+(g_P)_{r_S-1,r_S+k}\bigr)$ \textup{(}the last term present only when $0<r_S$ and $r_S+k<r$\textup{)};
+\textup{(4) (record)} there exist an isomorphism $e_{\rm R}$ of $G_0$ \textup{(}hence of $\mathsf G$\textup{)} onto the level group $G=\prod_{h\in\{0,1\}}\prod_{v\in\mathcal V_{g_h}}\GL_r(\F_{g_h})$ of $\mathsf P$ \textup{(\cref{res:P11.S5.R07.D1}~(a); $g_0,g_1$ the level primes and $\mathcal V_{g_h}$ the set of places over $g_h$ of \cref{res:P8.S7.R03}~(a))}, a bijection $(h,v)\mapsto P_{h,v}$ onto $P_g$ with $P_{h,v}$ above $\bar{\mathfrak p}_h$, and ring isomorphisms $\iota_{h,v}\colon\F_{g_h}\xrightarrow{\sim}k_{P_{h,v}}$, such that $\sigma_0(e(X_{\mathsf A})_g)=(e_0)_{e_{\rm R}(g)}$ for all $g\in G_0$ \textup{(}carrying $e^{\rm good}$ to the good idempotent $e_0$ of the type record of $\mathsf P$, \cref{res:P11.S5.R07.D1}~(b)\textup{)} and $(e_G(g))_{P_{h,v}}=\iota_{h,v}((e_{\rm R}(g))_{h,v})$ for all $g\in G_0$ and all $(h,v)$;
+\textup{(5)} for every $1\le j\le m$ and every $g\in G_0$, $\sigma_0(\chi_{\mathcal F_{W,j}}(g))=\prod_{P\in P_g}\chi^{(j)}_P(\det(e_G(g)_P))$.
+\item \emph{Family laws} \textup{(8 clauses; also stated in the paragraph \emph{Real data} before \cref{res:P6.S4.R03.L1})}:
+\textup{(1)} there exist $G_{\rm R}\in\{\pm\mathrm{Gram}(\Xlast)\}$ and $\sigma_0$-semilinear maps $c_{0,\mathrm R}$ and $(c_{0,\mathrm L,j})_{1\le j\le m}$ from the $\LL$-rational polynomial Weyl modules of the dominant weights of $\Xlast$ and $\Vj j$ \textup{(}determined by the Harish-Chandra parameters of $\mathsf P$, with default $0$ if none satisfies the weight relation, over the embeddings $\tau_{\LL}\colon E\to\LL$ lifting $\tau\in\Sigma_\infty$\textup{)} into $c_{X'}.\mathcal W$ and $\mathcal W_j$ such that: $r_{\mathsf A}=r$, $t_{\mathsf A}=t$, $v_0=v_{\sigma_0}$, $\sigma_0\circ\tau_{\LL}=\tau$, $\mathrm{pl}$ is injective, $q_{\mathsf A}(P)=\mathrm N(\mathrm{pl}(P))$ for $P\in\Pl_0$, $S_b$ is finite, $P\in\mathrm{ok}(\mu)$ if and only if $\mathrm{pl}(P)$ is split off $S_b\cup Q_\mu$, $c_{0,\mathrm R}$ \textup{(}resp.\ $c_{0,\mathrm L,j}$\textup{)} is $\U(\Xlast)(\Ep)$-equivariant \textup{(}resp.\ $\U(\Vj j)(\Ep)$-equivariant for the inverse-transpose action\textup{)} and sends the standard polynomial basis to a $\C$-basis, and for every $\mu$ \textup{(}and $j$\textup{)} the class presentation of $\mathsf B$ admits an $\LL$-linear isomorphism from its CSD coefficient space to the Weyl module whose basis matrix lies in the maximal CM subfield of $\LL$, compatible with $c_{0,\mathrm R}$ \textup{(}resp.\ $c_{0,\mathrm L,j}$\textup{)}, with the invariant pairings \textup{(}for $G_{\rm R}$, resp.\ $\pm\mathrm{Gram}(\Vj j)$ according to the sign of $\Vj j$\textup{)} and with the lattices $\nabla_c,\Delta_c$ at every class representative $y_c$;
+\textup{(2)} $P_g\subseteq S_b$;
+\textup{(3)} for every $\mu$ and $P\in P_g\cup Q_\mu$, $\LL$ contains a primitive $(\mathrm NP)$-th root of unity;
+\textup{(4)} every place of $E$ split off $S_b$ lies in the image of $\mathrm{pl}$;
+\textup{(5)--(6)} for every $\mu$, $j$ and $P\in\mathrm{ok}(\mu)$, $T^{\mathrm R}_{\mu,(P,0)}=1$ and $T^{\mathrm R}_{\mu,(P,\mathsf i)}=0$ for $\mathsf i>\rk\Xlast$, and $T^{\mathrm L}_{j,\mu,(P,0)}=1$ and $T^{\mathrm L}_{j,\mu,(P,\mathsf i)}=0$ for $\mathsf i>\rk\Vj j$;
+\textup{(7)--(8)} $\sigma_0(\mu^{\mathrm{val}}(j,\mu,P))=(\mu^{\mathsf C}_{0,j}\xi^{\mathrm H}_\mu)(\varpi_{\mathrm{pl}(P)})$ for $P\in\mathrm{ok}(\mu)$ and $\sigma_0(\eta^{\mathrm{val}}(P))=\eta^{\mathsf C}(\varpi_{\mathrm{pl}(P)})\,\mathrm N(\mathrm{pl}(P))^{-1/2}$ for $P\in\mathrm{ok}(\mu_0)$.
+\item \emph{Model laws} \textup{(21 clauses)}:
+\textup{(1)} $\theta$ is an archimedean embedding family \textup{(\cref{res:P6.S3.R01}~\textup{(1)}, (C1))};
+\textup{(2)} every $\Vj j$ \textup{(}$1\le j\le m$\textup{)} is totally positive definite;
+\textup{(3)--(4)} $c_{X'}$ and every $c_{V,j}$ are valid coefficient data: $\rho$ is trivial on the finite-adelic subgroup, unitary, strongly continuous, and $\mathcal W\ne0$ is irreducible under $\rho$;
+\textup{(5)} $\mathrm{pr}_{X'}\ne0$ is $\U(\Xlast)_\infty$-invariant: for all $\tau\in\Sigma_\infty$, $g_\tau\in\U(\Xlast)_\tau$, $\mathsf w\in c_{X'}.\mathcal W$ and pure tensors $\mathsf v=(\mathsf v_{\tau'})\in\mathrm{Sm}(M_{X'})$, replacing $\mathsf v_\tau$ by $\pi_{X',\tau}(g_\tau)\mathsf v_\tau$ and $\mathsf w$ by $\rho_{X'}(g_\tau^{(\tau)})\mathsf w$ preserves $\mathrm{pr}_{X'}$;
+\textup{(6)--(7)} for every $\mu$ \textup{(}and $1\le j\le m$\textup{)}, $H_{X',\mu}$ \textup{(}resp.\ $\mathcal H_{j,\mu}$\textup{)} is a Hilbert model \textup{(}injective embedding onto the subspace, preserving the inner product\textup{)} of the space of finite-adelic automorphic forms $\varphi\colon\U(V)_{\rm f}\to\mathcal W$ satisfying $\varphi(\gamma h\kappa)=\chi_J(\kappa)\rho(\gamma)\varphi(h)$ \textup{(}$\gamma\in\U(V)(\Ep)$, $\kappa\in J$\textup{)} for $(J,\chi_J)$ of $L^{X'}_\mu$ \textup{(}resp.\ $L^V_{j,\mu}$\textup{)}, with the class-sum inner product $\sum_c\abs{\mathrm{Stab}_J(y_c)}^{-1}\langle\varphi(y_c),\varphi'(y_c)\rangle_{\mathcal W}$ over the representatives $y_c$ of $\mathsf B$;
+\textup{(8)--(9)} $H_E$ is a Hilbert model of the good part of $\mathrm{Mult}(M_{Y,0},L^0(\mathsf 1))$ \textup{(}elements fixed by post-composition with $e_0=\mathrm{av}(e^{\rm good})$\textup{)} with the multiplicity inner product $\langle T,T'\rangle_{\mathrm{Mult}}$ for $(\nu_0,\mathcal F_0)$ \textup{(}the scalar $c$ such that for all $\mathsf v,\mathsf v'$, $\overline{T(\mathsf v)}\,T'(\mathsf v')$ is integrable on $\mathcal F_0$ against $\nu_0$ with integral $c\prod_\tau\langle\mathsf v_\tau,\mathsf v'_\tau\rangle$, and $0$ if none exists\textup{)}; and for every $(j,\sigma)$, $\mathcal H^W_{j,\sigma}$ is a Hilbert model of $\mathrm{Wall}_{j,\sigma}=\mathrm{Mult}(M_{W,j,\sigma},L^W_j(\mathsf 1))$ with the rescaled multiplicity inner product $\bigl(\prod_\tau\dim_K(\kappa_{j,\sigma,\tau})\bigr)\langle T,T'\rangle_{\mathrm{Mult}}$ for $(\nu_{W,j},\mathcal F_{W,j})$ \textup{(}$\dim_K(\kappa_{j,\sigma,\tau})$ the Weyl dimension of the lowest $K$-type of $M_{W,j,\sigma}$ at $\tau$\textup{)};
+\textup{(10)--(11)} for every $g\in G_0$ \textup{(}and $(j,\sigma)$\textup{)}, $g_E(g)$ on $H_E$ \textup{(}resp.\ $g_{W,j,\sigma}(g)$ on $\mathcal H^W_{j,\sigma}$\textup{)} intertwines through the model embedding with post-composition by $\mathrm{act}(e_G(g))$ for $L^0(\mathsf 1)$ \textup{(}resp.\ $L^W_j(\mathsf 1)$\textup{)};
+\textup{(12)--(13)} for every $\mu$ \textup{(}and $j$\textup{)}, the model embedding composed with $j_{X',\mu}$ equals $j^{\mathsf B}_{\mathrm R,\mu}$, and composed with $j_{V,j,\mu}$ equals $j^{\mathsf B}_{\mathrm L,j,\mu}$;
+\textup{(14)--(19)} $(\nu_{Y,\mu,\ell},\mathcal F_{Y,\mu,\ell})$ \textup{(}for $\mu\in\mathrm{Tup}$ and $\ell+1<m$, with $\mathrm{Lev}(\beta_{Y,\ell},L^Y_{\mu,\ell}(\mathsf 1))$\textup{)}, $(\nu_0,\mathcal F_0)$ \textup{(}with $\mathrm{Lev}(\beta_{Y,0},L^0(\mathsf 1))$\textup{)} and $(\nu_{W,j},\mathcal F_{W,j})$ \textup{(}for $1\le j\le m$, with $\mathrm{Lev}(\beta_{W,j},L^W_j(\mathsf 1))$\textup{)} are level-normalised; and $(\nu_{Y,\mu,m-1},\mathcal F_{Y,\mu,m-1})$ \textup{(}with $\mathrm{Lev}(\beta_{Y,m-1},L^Y_{\mu,m-1}(\mathsf 1))$\textup{)}, $(\nu_{X',\mu},\mathcal F_{X',\mu})$ \textup{(}with $\mathrm{Lev}(\beta_{X'},L^{X'}_\mu)$\textup{)} and $(\nu_{V,j,\mu},\mathcal F_{V,j,\mu})$ \textup{(}with $\mathrm{Lev}(\beta_{V,j},L^V_{j,\mu})$\textup{)} are definite-normalised;
+\textup{(20)} for every $1\le j\le m$ and $\tau\in\Sigma_\infty$, $B_{V,j,\tau}^*G_{\Vj j,\tau}B_{V,j,\tau}=1_{r+t}$;
+\textup{(21)} for every $1\le j\le m$, $\tau\in\Sigma_\infty$ and $0\le\iota<r$, the sign $\mathrm{sg}_{j,\tau}(\iota)$ of $M_{W,j,\sigma_0}$ is $+$ if and only if $\iota<s^+_\tau(\Wj j)$.
+\item \emph{Chain laws} \textup{(11 clauses)}: for every label $\mu\in\mathrm{Tup}$:
+\textup{(1)--(2)} $\Weil^Y_{\mu,\ell}$ \textup{(}$\ell+1<m$\textup{)} and $\Weil^{X'}_\mu$ are Weil data \textup{(\cref{res:P6.S3.R01}~\textup{(8)})} for $(\Yind\ell,\Yind{\ell+1})$ and $(\Yind{m-1},\Xlast)$ with additive character $\psi$ and step splitting characters $(\chi_{S,\ell+1},\chi_{T,\ell+1})$ and $(\chi_{S,m},\chi_{T,m})$ formed from $(\mu_\bullet(\mu),\eta)$ \textup{(\cref{res:P4.S3.R11c})};
+\textup{(3)--(4)} $v^Y_{\mu,\ell}$ \textup{(}$\ell+1<m$\textup{)} and $v^{X'}_\mu$ are step vectors \textup{(\cref{res:P6.S3.R01}~\textup{(10)})} built from $\mathrm{vac}_\ell$ and $\mathrm{vac}_{X'}$ for the models, lattices and frames of $(\Yind\ell,\Yind{\ell+1})$ and $(\Yind{m-1},\Xlast)$, the level data $L^Y_{\mu,\ell}(\mathsf 1)$ and $L^Y_{\mu,m-1}(\mathsf 1)$, the level characters $\chi^{(\ell+1)}_P$ and $\chi^{(m)}_P$, the twist places $Q_\mu$ and the characters $\xi^{\mathrm R}_{\mu,P}$;
+\textup{(5)--(6)} $\mathrm{pt}^Y_{\mu,\ell}(\mathsf p)$ \textup{(}$\ell+1<m$\textup{)} and $\mathrm{pt}^{X'}_\mu(\mathsf p)$ are theta functions for every Fock polynomial $\mathsf p$;
+\textup{(7)--(8)} $\mathrm{It}^Y_\ell$ \textup{(}$\ell+1<m$\textup{)} and $\mathrm{It}^{X'}$ are Fock intertwiners \textup{(\cref{res:P6.S3.R01}~\textup{(11)})} for $(\Weil^Y_{\mu,\ell},\mathrm{pt}^Y_{\mu,\ell})$ and $(\Weil^{X'}_\mu,\mathrm{pt}^{X'}_\mu)$;
+\textup{(9)--(10)} $\mathrm{io}^Y_{\mu,\ell}$ \textup{(}$\ell<m-1$\textup{)} and $\mathrm{io}^{X'}_\mu$ satisfy the integrability and downward theta-integral identities \textup{(\cref{res:P6.S3.R01}~\textup{(11)})} for $(\nu_{Y,\mu,\ell+1},\mathcal F_{Y,\mu,\ell+1},\Weil^Y_{\mu,\ell},\mathrm{pt}^Y_{\mu,\ell},\mathrm{It}^Y_\ell)$ and $(\nu_{X',\mu},\mathcal F_{X',\mu},\Weil^{X'}_\mu,\mathrm{pt}^{X'}_\mu,\mathrm{It}^{X'})$;
+\textup{(11)} for every $y\in H_{X',\mu}$, the image of $\Theta^{\rm ch}_\mu(y)$ in multilinear maps on $\mathrm{Sm}(M_{Y,0})$ equals the post-composition by $e_0$ of $\mathrm{io}^Y_{\mu,0}\circ\dots\circ\mathrm{io}^Y_{\mu,m-2}\circ\mathrm{io}^{X'}_\mu(\iota_{X',\mu}(y))$.
+\item \emph{Theta-pair laws} \textup{(7 clauses)}: for every $1\le j\le m$ and $\mu\in\mathrm{Tup}$:
+\textup{(1)} $\Weil_{j,\mu}$ is a Weil datum \textup{(\cref{res:P6.S3.R01}~\textup{(8)})} for $(\Vj j,\Wj j)$ with additive character $\psi$ and splitting characters $(\chi_{W,j,\mu},\chi_{V,j,\mu})=(\mu_j(\mu),\mu_j(\mu)\eta^{-1})$;
+\textup{(2)} $\phi^\circ_{j,\mu}$ is a test vector of theta-pair type built from $\mathrm{vac}_{P,j}$: explicitly, $\mathrm{vac}_{P,j}$ is a lattice vacuum \textup{(\cref{res:P6.S3.R01}~\textup{(10)})} for $(\psi,\theta,\Vj j,\Wj j)$, the Cartan involutions $(1,\mathrm{car}(M_{W,j,\sigma_0}))$ and the lattices $(\Lambda_{V,j},\Lambda_{W,j})$, and there exists an idempotent $\mathfrak e\in\A_E$ equal to the sum of the place idempotents of $P_g\cup Q_\mu$ with $\mathfrak e\bar{\mathfrak e}=0$ such that $\bar{\mathfrak e}$-place models \textup{(\cref{res:P6.S3.R01}~\textup{(10)})} exist for $(\psi,\langle\,,\rangle,\Lambda_W(\Lambda_{V,j},\Lambda_{W,j}),1,\mathrm{vac}_{P,j})$ and every such $\bar{\mathfrak e}$-place model $\mathsf T$ sends $\mathsf h^{\rm th}_{j,\mu}$ to $\phi^\circ_{j,\mu}$; here, writing $\mathrm{frAdj}(\mathsf x)=\beta_{V,j}^{-1}(G_{\Vj j}^{-1}\bar{\mathsf x}^{\mathsf T}G_{\Wj j})_{\rm f}\,\beta_{W,j}\in M_{(r+t)\times r}(E\otimes_{\Ep}\A_{\rm f})$ and $\bar y_P\in M_{(r+t)\times r}(k_P)$ for its reduction modulo $P$ when $\mathrm{frAdj}(\mathsf x)$ is integral, $\mathsf h^{\rm th}_{j,\mu}(\mathsf x)=0$ unless $\bar{\mathfrak e}\mathsf x=\mathsf x$ and $\mathrm{frAdj}(\mathsf x)$ is integral, in which case $\mathsf h^{\rm th}_{j,\mu}(\mathsf x)=\omega_K((\bar y_P))\,\omega_Q^{(-1)}((\bar y_P))$, where $\omega_K((\bar y_P))=1$ if for every $P\in P_g$ the rows $\ge r$ of $\bar y_P$ vanish and its upper-left $r\times r$ block is $1_r$ \textup{(}and $0$ otherwise\textup{)}, and $\omega_Q^{(-1)}((\bar y_P))=\prod_{P\in Q_\mu}\xi^{\mathrm R}_{\mu,P}(\det\mathrm{ul}_r(\bar y_P))^{-1}$ if for every $P\in Q_\mu$ the rows $\ge r$ of $\bar y_P$ vanish and $\mathrm{ul}_r(\bar y_P)$ is invertible \textup{(}and $0$ otherwise\textup{)};
+\textup{(3)} $\phi_{j,\mu}(\mathsf p)$ is a theta function for every Fock polynomial $\mathsf p$;
+\textup{(4)} $\iota_j\colon\mathrm{Low}(M_{W,j,\sigma_0})\times\mathcal W_j\to\mathrm{Pol}(\Vj j,\Wj j)$ satisfies: $\Weil_{j,\mu}(g_\infty,1)\phi_{j,\mu}(\iota_j(\mathsf v,\mathsf w))=\phi_{j,\mu}(\iota_j(\mathsf v,\rho_j(g_\infty)\mathsf w))$ for all $g_\infty\in G_{V,\infty}$, $\mathsf v,\mathsf w$; for every $\tau\in\Sigma_\infty$ and $\kappa\in K_\tau=\U(s^+_\tau(\Wj j))\times\U(s^-_\tau(\Wj j))$, $\Weil_{j,\mu}(1,(\mathrm{fr}_\tau^{-1}\kappa\,\mathrm{fr}_\tau)^{(\tau)})\phi_{j,\mu}(\iota_j(\otimes\mathsf v_{\tau'},\mathsf w))=\phi_{j,\mu}(\iota_j(\otimes\mathsf v'_{\tau'},\mathsf w))$ whenever $\mathsf v'_\tau=\sigma_{W,j,\sigma_0,\tau}(\kappa)\mathsf v_\tau$ and $\mathsf v'_{\tau'}=\mathsf v_{\tau'}$ for $\tau'\ne\tau$; and there exist unit lowest $K$-type vectors $\mathsf v_\tau$ in $\mathrm{Low}(M_{W,j,\sigma_0})_\tau$ and a unit vector $\mathsf w\in\mathcal W_j$ with $\iota_j(\otimes_\tau\mathsf v_\tau,\mathsf w)=\Delta_j=\prod_{\tau\in\Sigma_\infty}\Delta_{j,\tau}$, where with $(s^+_\tau,s^-_\tau)=(s^+_\tau(\Wj j),s^-_\tau(\Wj j))$ and $e_j(\tau)$ the $j$-th entry of the component $\mathbf e(\tau)$ of the Harish-Chandra parameter of $\mathsf P$ at $\tau$ \textup{(\cref{res:P3.S4.R01}; not the embedding $e_j$ of $\mathcal H^W_j$)}, $\mathsf a^+_{j,\tau}(\iota)=\max\bigl(\floor{\lambda_\iota(\tau)+e_j(\tau)-(s^+_\tau-\iota-1)-\frac{t+1}2},0\bigr)$ \textup{(}$0\le\iota<s^+_\tau$; $\mathsf a^+_{j,\tau}(s^+_\tau)=0$\textup{)} and $\mathsf a^-_{j,\tau}(\iota)=\max\bigl(\floor{-(e_j(\tau)+\lambda_{s^+_\tau+s^-_\tau-\iota-1}(\tau)+(s^-_\tau-\iota)+\frac{t-1}2)},0\bigr)$ \textup{(}$0\le\iota<s^-_\tau$; $\mathsf a^-_{j,\tau}(s^-_\tau)=0$\textup{)},
+\begin{multline*}
+\Delta_{j,\tau}=\prod_{\iota=0}^{s^+_\tau-1}\bigl(\det(X_{\tau,\beta,\alpha})_{0\le\alpha,\beta\le\iota}\bigr)^{\mathsf a^+_{j,\tau}(\iota)-\mathsf a^+_{j,\tau}(\iota+1)}\\
+\cdot\prod_{\iota=0}^{s^-_\tau-1}\bigl(\det(X_{\tau,s^+_\tau+\beta,r+t-\iota-1+\alpha})_{0\le\alpha,\beta\le\iota}\bigr)^{\mathsf a^-_{j,\tau}(\iota)-\mathsf a^-_{j,\tau}(\iota+1)};
+\end{multline*}
+\textup{(5)} $\theta_{F,j,\mu}(y)\in\mathcal M_j$ for every $y\in\mathcal H_{j,\mu}$;
+\textup{(6)} there exists a linear map $\mathrm{thP}$ from the image of $y\mapsto\tilde y$ into linear maps $\mathrm{Low}(M_{W,j,\sigma_0})\to(G_W\to\C)$ such that $h\mapsto\theta(h,g;\phi_{j,\mu}(\iota_j(\mathsf v,\tilde y(h))))$ is integrable on $\mathcal F_{j,\mu}$ against $d_{j,\mu}h$ with integral $\mathrm{thP}(\tilde y)(\mathsf v)(g)$, and $\theta_{F,j,\mu}(y)(\mathsf v)=\mathrm{thP}(\tilde y)(\otimes_\tau\mathsf v_\tau)$ on all pure lowest $K$-type tensors $\mathsf v=(\mathsf v_\tau)$;
+\textup{(7)} $e_j(\theta_{G,j,\mu}(y))=\pi_j(\theta_{F,j,\mu}(y))$ \textup{(}identity \eqref{eq:P6S4b-thG}\textup{)} for every $y\in\mathcal H_{j,\mu}$.
+\end{enumerate}
+\item \emph{Parameter choice.} Some size datum of $\mathsf P$ \textup{(\cref{res:P3.S4.R03})} admits a parameter choice \textup{(\cref{res:P3.S4.R04a}, \cref{res:P0.S2.R04d})}.
+\item \emph{Absolute irreducibility.} Every character $\chi\in X_{\mathsf A}$ of $\mathsf A$ is absolutely irreducible \textup{(}the character of an irreducible representation of $G_0$ over $\overline{\LL}$\textup{)}.
+\item \emph{Good types.} For $h\in\{0,1\}$ there exists a label datum $(\mathrm{te}_h,(\gamma_{h,\mathsf d})_{\mathsf d\ge1})$ for $g_h$ \textup{(\cref{res:P8.S7.R01})} such that $\mathrm{te}_h$ is the Teichm\"uller character of the type record of $\mathsf P$, the series idempotents $e_h(\mathfrak f)$ of the type record \textup{(\cref{res:P11.S5.R07.D1}~(b))} are the series idempotents $e(\mathfrak f)$ \textup{(}paragraph before \cref{res:P8.S7.R02}\textup{)} of Green's parametrisation relative to this label datum \textup{(\cref{res:P8.S7.R01})}, and for every $v\in\mathcal V_{g_h}$, every $1\le j\le m$, every place $P$ of $E$ above $\bar{\mathfrak p}_h$, every $\mathsf c\in\N$ whose image in $\overline\F_{g_h}$ equals $\gamma_{h,1}$ and every $\mathsf u\in k_P^\times$ equal to $\mathsf c\bmod P$ in $k_P$, we have $\mathrm{te}_h(\chi_{g_h,v,j})\in\{\chi^{(j)}_P(\mathsf u),\chi^{(j)}_P(\mathsf u)^{-1}\}$, where $\chi_{g_h,v,j}\in\F_{g_h}^\times$ is the tame character of \cref{res:P8.S7.R03}~(a).
+\item \emph{Guard.} For every label $\mu\in\mathrm{Tup}$, any two places of $Q_\mu$ containing the same rational prime lie above the same prime of $\Kd$, and no place of $Q_\mu$ contains $Q_Sq\,N(\mathfrak c_K)$ \textup{($Q_S$, $q$ and the ideal $\mathfrak c_K$ of $\cO_{\Kd}$ of the host, \cref{res:P0.S2.R03})}.
+\item \emph{Archimedean gap.} At every $\tau\in\Sigma_\infty$ and for every $0\le\iota\le r-2$, $\lambda_\iota(\tau)-\lambda_{\iota+1}(\tau)\ge100r^4$.
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{GlobalTheory.\allowbreak LiftRows.\allowbreak Given, GlobalTheory.\allowbreak Hk3.\allowbreak Core, Formalism.\allowbreak IndefR.\allowbreak Links.\allowbreak LevCh.\allowbreak Is, Formalism.\allowbreak IndefR.\allowbreak Links.\allowbreak RealDat.\allowbreak IsGrp, Formalism.\allowbreak IndefR.\allowbreak Links.\allowbreak RealDat.\allowbreak IsFam, Formalism.\allowbreak IndefR.\allowbreak Links.\allowbreak RealDat.\allowbreak IsModels, Formalism.\allowbreak IndefR.\allowbreak Links.\allowbreak RealDat.\allowbreak IsChain, Formalism.\allowbreak IndefR.\allowbreak Links.\allowbreak RealDat.\allowbreak IsThP, Formalism.\allowbreak IndefR.\allowbreak Links.\allowbreak IsDualPair, Formalism.\allowbreak IndefR.\allowbreak Links.\allowbreak IsIoW, Formalism.\allowbreak IndefR.\allowbreak Links.\allowbreak IsItW, Formalism.\allowbreak IndefR.\allowbreak Lift.\allowbreak IsThetaP, Formalism.\allowbreak IndefR.\allowbreak Lift.\allowbreak IsChainIo, Formalism.\allowbreak IndefR.\allowbreak Lift.\allowbreak IsIo, Formalism.\allowbreak IndefR.\allowbreak Datum.\allowbreak IsThPVecOf, Formalism.\allowbreak IndefR.\allowbreak Datum.\allowbreak IsStepVecOf, Formalism.\allowbreak IndefR.\allowbreak Links.\allowbreak RealDat.\allowbreak Delta, Formalism.\allowbreak IndefR.\allowbreak Lev.\allowbreak IsMeasFD, Formalism.\allowbreak IndefR.\allowbreak Links.\allowbreak IsMeasDef, Formalism.\allowbreak IndefR.\allowbreak Bridge.\allowbreak FamTie, GlobalTheory.\allowbreak IndefiniteRowSideFullHecke.\allowbreak CommutingLevelOperators.\allowbreak GoodTypes, Formalism.\allowbreak IndefR.\allowbreak FWT.\allowbreak QGuard, Formalism.\allowbreak IndefR.\allowbreak FWT.\allowbreak QHalf, Formalism.\allowbreak L2.\allowbreak DIV.\allowbreak IsAbsIrrChar, Formalism.\allowbreak L2.\allowbreak NTheta.\allowbreak lamAt}\par}
+
+\begin{definition}[Full Weil representations and condition \textup{(W)}]\label{res:P6.S4.R05.D3}\Origin{F}\sloppy
+Let $\mathsf P$ be a point, $\psi\colon\A\to\C^\times$ an additive character, $S,T$ hermitian spaces over $E$ of ranks $\mathsf n,\mathsf m$, $\chi_S,\chi_T\colon\A_E^\times\to\{\abs z=1\}$ characters, and $\Weil\colon\U(S)(\A)\times\U(T)(\A)\to\End_{\C}((\mathrm W(S,T)\to\C))$ a homomorphism, where $\mathrm W(S,T)=M_{\mathsf m\times\mathsf n}(\A_E)$. Then $\Weil$ is \emph{full} for $(\psi,S,T,\chi_S,\chi_T)$ if the following three conditions hold:
+\begin{enumerate}[label=\textup{(W\arabic*)},leftmargin=*]
+\item \emph{Weil datum.} $\Weil$ is a Weil datum for $(S,T)$ with additive character $\psi$ and splitting characters $(\chi_S,\chi_T)$ in the sense of \cref{res:P6.S3.R01}~\textup{(8)} \textup{(}and \cref{res:A.5.1}\textup{)}: $\psi$ is standard of sign $-1$, $\chi_S,\chi_T$ are unitary Hecke characters with $\chi_S|_{\A^\times}=\eta_{E/\Ep}^{\mathsf n}$ and $\chi_T|_{\A^\times}=\eta_{E/\Ep}^{\mathsf m}$, and on theta functions $\Weil$ preserves theta functions, intertwines Heisenberg translations by $(g,h)\cdot\mathsf x=h\mathsf xg^{-1}$, satisfies $\Weil(\gamma,\gamma')\phi(0)=\phi(0)$ for rational $(\gamma,\gamma')$, is pointwise continuous, is $L^2$-unitary for every additive Haar measure and fundamental domain of $M_{\mathsf m\times\mathsf n}(E)$, and satisfies the splitting law with factor $r\,\chi_T(y_S)^{-1}\chi_S(y_T)$ \textup{(}for some scalar $r>0$\textup{)} on elements supported at a split place with determinants $(y_S,y_T)$.
+\item \emph{Spherical inert compatibility.} Assuming $\mathsf n\ne\mathsf m$ and that at least one of $\mathsf n,\mathsf m$ is even: for all self-dual $\cO_E$-lattices $\Lambda_S\subseteq E^{\mathsf n}$, $\Lambda_T\subseteq E^{\mathsf m}$, all finite-adelic frames $\beta_S,\beta_T$ of $\Lambda_S,\Lambda_T$, every finite place $v$ of $\Ep$ with place idempotent $\mathfrak e_v\in\A$ such that $2\notin v$, $v$ does not split in $E$ \textup{(}every split idempotent $\mathfrak e$ of $\A_E$ satisfies $\mathfrak e\,\mathfrak e_v=0$\textup{)}, and $\chi_S,\chi_T$ are unramified at $v$ \textup{(}trivial on units $\mathsf z\in\A_E^\times$ with $(1-\mathfrak e_v)\mathsf z=1-\mathfrak e_v$ whose finite part and inverse finite part are integral\textup{)}, for all $(g,h)\in\U(S)(\A)\times\U(T)(\A)$ supported at $v$ \textup{(}$\mathfrak e_v(g-1)=g-1$, $\mathfrak e_v(h-1)=h-1$\textup{)} whose finite parts stabilise $\beta_S,\beta_T$, and for every theta function $\phi$ on $\mathrm W(S,T)$ which is a lattice vacuum at $v$ for $(\Lambda_S,\Lambda_T)$, we have $\Weil(g,h)\phi=\phi$.
+\item \emph{Archimedean Fock-model action.} Assuming that archimedean translation lines exist \textup{(}for every archimedean embedding family $\theta'$, all $\mathsf m',\mathsf n'\in\N$, $\tau'\in\Sigma_\infty$ and $z\in M_{\mathsf m'\times\mathsf n'}(\C)$, there exists a continuous additive homomorphism $L\colon\R\to M_{\mathsf m'\times\mathsf n'}(\A_E)$ with trivial finite part and $\theta'_{\tau''}(L(s))=\delta_{\tau'',\tau'}\,sz$\textup{)} and that $\psi$ is standard of sign $-1$: for every archimedean embedding family $\theta$, all families of Cartan involutions $s_{S,\tau}\in M_{\mathsf n}(\C)$, $s_{T,\tau}\in M_{\mathsf m}(\C)$ of $(G_{S,\tau},G_{T,\tau})$ \textup{(}$s^2=1$, $s^*Gs=G$, $Gs$ positive definite\textup{)}, all families of orthonormal bases $B_{S,\tau}\in M_{\mathsf n}(\C)$, $B_{T,\tau}\in M_{\mathsf m}(\C)$ of positive-block sizes $p_{S,\tau},p_{T,\tau}\in\N$ \textup{(}$B^*GB=\mathrm{diag}(\varsigma_0,\dots,\varsigma_{\mathsf d'-1})$ and $sB=B\,\mathrm{diag}(\varsigma_0,\dots,\varsigma_{\mathsf d'-1})$, with $\varsigma_\iota=+1$ for $\iota<p$ and $\varsigma_\iota=-1$ for $\iota\ge p$\textup{)}, every $\tau\in\Sigma_\infty$, all archimedean exponents $\alpha_S,\alpha_T\in\Q$ of $\chi_S,\chi_T$ at $\tau$ \textup{(\cref{res:P4.S3.R11c})}, and all $X_S\in\mathfrak u(S)_\tau=\{X\in M_{\mathsf n}(\C):X^*G_{S,\tau}+G_{S,\tau}X=0\}$ and $X_T\in\mathfrak u(T)_\tau$: put $J_\tau(z)=\mathrm i\,s_{T,\tau}\,z\,s_{S,\tau}$ and $\mathrm{ad}_{X_S,X_T}(z)=X_Tz-zX_S$ for $z\in M_{\mathsf m\times\mathsf n}(\C)$, and $E_{\alpha,\beta}=B_{T,\tau}\,e_{\alpha,\beta}\,B_{S,\tau}^{-1}$ for $0\le\alpha<\mathsf m$, $0\le\beta<\mathsf n$ \textup{(}$e_{\alpha,\beta}$ the matrix unit\textup{)}. Call $\mathsf i=(\alpha,\beta)\in\{0,\dots,\mathsf m-1\}\times\{0,\dots,\mathsf n-1\}$ \emph{positive} if $(\alpha<p_{T,\tau})\iff(\beta<p_{S,\tau})$, and set
+\[
+\mathrm{fc}_{\mathsf i}(z)=\begin{cases}(B_{T,\tau}^{-1}zB_{S,\tau})_{\alpha,\beta},&\mathsf i\text{ positive},\\ \overline{(B_{T,\tau}^{-1}zB_{S,\tau})_{\alpha,\beta}},&\text{otherwise},\end{cases}
+\]
+and for $\mathsf i,\mathsf l\in\{0,\dots,\mathsf m-1\}\times\{0,\dots,\mathsf n-1\}$,
+\begin{align*}
+\mathsf M_{\mathsf i,\mathsf l}&=\mathrm{fc}_{\mathsf i}\Bigl(\tfrac12\bigl(\mathrm{ad}_{X_S,X_T}(E_{\mathsf l})-J_\tau(\mathrm{ad}_{X_S,X_T}(J_\tau E_{\mathsf l}))\bigr)\Bigr),\\
+\mathsf N_{\mathsf i,\mathsf l}&=\mathrm{fc}_{\mathsf i}\Bigl(\tfrac12\bigl(\mathrm{ad}_{X_S,X_T}(E_{\mathsf l})+J_\tau(\mathrm{ad}_{X_S,X_T}(J_\tau E_{\mathsf l}))\bigr)\Bigr).
+\end{align*}
+On the polynomial ring $\C[X_{\tau',\alpha,\beta}:\tau'\in\Sigma_\infty,\ 0\le\alpha<\mathsf m,\ 0\le\beta<\mathsf n]$, define
+\[
+Q_\tau(\mathsf p)=\sum_{\mathsf i,\mathsf l}\Bigl(\mathsf M_{\mathsf i,\mathsf l}\,X_{\tau,\mathsf i}\frac{\partial\mathsf p}{\partial X_{\tau,\mathsf l}}+\frac{\mathsf N_{\mathsf i,\mathsf l}}2\,X_{\tau,\mathsf i}X_{\tau,\mathsf l}\,\mathsf p-\frac{\overline{\mathsf N_{\mathsf i,\mathsf l}}}2\,\frac{\partial^2\mathsf p}{\partial X_{\tau,\mathsf i}\partial X_{\tau,\mathsf l}}\Bigr)
+\]
+and $\varkappa_\tau=\frac12\sum_{\mathsf i}\mathsf M_{\mathsf i,\mathsf i}+\alpha_S\operatorname{tr}(X_T)-\alpha_T\operatorname{tr}(X_S)$. Then for every theta function $\phi$ on $\mathrm W(S,T)$ annihilated by all Fock annihilation operators $\mathrm{an}_\tau(z)$ for $J_\tau$ \textup{(\cref{res:P6.S3.R01}~\textup{(9)}, without requiring $\phi\ne0$)}, every polynomial $\mathsf p\in\C[X_{\tau',\alpha,\beta}]$, and every $\mathsf x\in\mathrm W(S,T)$, the function
+\[
+s\longmapsto\bigl(\Weil(\exp(sX_S)^{(\tau)},\,\exp(sX_T)^{(\tau)})\,\mathrm{pt}(\phi,\mathsf p)\bigr)(\mathsf x)
+\]
+is differentiable at $s=0$ with derivative $\mathrm{pt}\bigl(\phi,\,Q_\tau(\mathsf p)+\varkappa_\tau\,\mathsf p\bigr)(\mathsf x)$, where $\mathrm{pt}(\phi,\mathsf p)$ is the Fock pure tensor of $\mathsf p$ on $\phi$ formed with $(s_S,s_T,B_S,B_T)$ \textup{(\cref{res:P6.S3.R01}~\textup{(9)})}.
+\end{enumerate}
+A real datum $\mathsf R$ is \emph{full}, written \textup{(W)}, if for every $1\le j\le m$ and every label $\mu\in\mathrm{Tup}$ the representation $\Weil_{j,\mu}$ is full for $(\psi,\Vj j,\Wj j,\chi_{W,j,\mu},\chi_{V,j,\mu})$ \textup{(}in which case the rank premise of \textup{(W2)} holds automatically, as $r$ and $t$ are odd\textup{)}.
+\end{definition}
+{\raggedright\Lean{Formalism.\allowbreak IndefR.\allowbreak WeilFull.\allowbreak IsWeilFull, Formalism.\allowbreak IndefR.\allowbreak Links.\allowbreak RealDat.\allowbreak FullP, Formalism.\allowbreak IndefR.\allowbreak Datum.\allowbreak IsWeilDatumO, Formalism.\allowbreak IndefR.\allowbreak WeilFull.\allowbreak SphInertAtO, Formalism.\allowbreak IndefR.\allowbreak WeilFull.\allowbreak RealAtO, Formalism.\allowbreak IndefR.\allowbreak WeilFull.\allowbreak SuppV, Formalism.\allowbreak IndefR.\allowbreak WeilFull.\allowbreak UnrAtV, Formalism.\allowbreak IndefR.\allowbreak Fock.\allowbreak Sk.\allowbreak PairSetup, Formalism.\allowbreak IndefR.\allowbreak Fock.\allowbreak Sk.\allowbreak PosF, Formalism.\allowbreak IndefR.\allowbreak Fock.\allowbreak Sk.\allowbreak fCoord, Formalism.\allowbreak IndefR.\allowbreak Fock.\allowbreak Sk.\allowbreak adX, Formalism.\allowbreak IndefR.\allowbreak Fock.\allowbreak Sk.\allowbreak mCoef, Formalism.\allowbreak IndefR.\allowbreak Fock.\allowbreak Sk.\allowbreak nCoef, Formalism.\allowbreak IndefR.\allowbreak Fock.\allowbreak Sk.\allowbreak quadOp, Formalism.\allowbreak IndefR.\allowbreak Fock.\allowbreak Sk.\allowbreak halfTrJ, Formalism.\allowbreak IndefR.\allowbreak Datum.\allowbreak LineAtExists}\par}
+
+\emph{The criterion} (DN). We say that (DN) holds at the point $\mathsf P$ if the conclusion of \cref{res:P6.S4.R04} holds at
+$\mathsf P$ for every choice of the data of \cref{res:P6.S4.R04} which satisfies all its hypotheses other than the doubling,
+simple-pole and Euler product hypotheses (there the data are written $\psi,\theta,\mathsf A,W,\mathsf t,\omega,\beta,Z,\mu_{\mathsf A}$
+and $F,\mathbf p,\Phi$; the letters $\mathsf A$, $F$ have another meaning in the present chunk).
+
+\begin{lemma}[The Euler product hypothesis]\label{res:P6.S4.R05.L1}\Origin{F}
+Assume the rapid decay of cusp forms \textup{(\cref{res:A.6.3})} and the unramified computation of the doubling integral for general
+linear groups \textup{(\cref{res:A.5.8})}. Then the Euler product hypothesis of \cref{res:P6.S4.R04} holds at every point $\mathsf P$,
+in the following generality. Let $(A',B')$ be a doubling pair at $\mathsf P$ in the sense of the paragraph \emph{Hypotheses} before \cref{res:P6.S4.R04.L1} (hermitian spaces with
+$\rk A'\ge1$ and $\rk B'=\rk A'+t'$, $t'\ge1$, $A'$ of admissible signature with a Cartan frame $c_{A'}$, Cartan involutions $s_{A'},s_{B'}$ with $c_{A'}s_{A'}=J_{p,q}c_{A'}$, a majorant $\alpha$ of $A'$ with $\alpha_\tau^\ast(\mathrm{Gram}_\tau s_{A',\tau})\alpha_\tau=1$, a Weil datum $\Weil_{B'}$ with
+splitting characters $(\chi_{A'},\chi_{B'})$ and a covolume-one measure; no definiteness is assumed), $S$ a finite set of finite places
+of $\Ep$, $L_{A'}$, $L_{B'}$ self-dual lattices and $\Phi_1,\Phi_2$ theta functions spherical off $S$ for them, and assume that every
+place above $2$ not in $S$ splits in $E$ and that $\chi_{B'}$ is unramified off $S$. Let $\varphi_1,\varphi_2$ be $K_\infty$-finite cusp
+forms on $\U(A')$, $\varphi_1$ of parameter $\mathbf p$ off $S$ and $\varphi_2$ spherical off $S$, and $dg$ a Haar measure on
+$\U(A')(\A)$. Then for every $s$ with $\re s>\rk A'+1$ at which the doubling integrand $I(g,s)$ of
+$(\Phi_1,\Phi_2,\varphi_1,\varphi_2)$ is integrable,
+\[
+\int_{\U(A')(\A)}I(g,s)\,dg=\frac{L^S(s+\tfrac12,\mathbf p\otimes\chi_{B'}^{-1})}{\mathfrak d^S(s)}\int_{\U(A')_S}I(g,s)\,dg,
+\]
+with $I$, $L^S$, $\U(A')_S$ and $\mathfrak d^S$ as in the paragraph \emph{Hypotheses} before \cref{res:P6.S4.R04.L1}.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak T.\allowbreak doublingEulerProductFarRight\_\allowbreak of\_\allowbreak rapidDecay\_\allowbreak unramified, GlobalTheory.\allowbreak Core.\allowbreak Rk.\allowbreak IP.\allowbreak eulerRight\_\allowbreak of\_\allowbreak unramifiedDoubling, GlobalTheory.\allowbreak Core.\allowbreak Rk.\allowbreak IP.\allowbreak EulerRight}\par}
+\begin{proof}
+By \cref{res:P4.S4.R04} (its statements on the spherical factorisation of the doubling integrand and on the far-right
+Euler product) the identity follows from the rapid decay of cusp forms (\cref{res:A.6.3}) and two local statements at
+every finite place $v$, for self-dual lattices and a Haar measure giving the stabiliser of the lattice volume $1$:
+(LZ) for $\re s>\rk A'$, every unitary Hecke character $\chi$ with the parity condition which is unramified above $v$, and every
+spherical matrix coefficient $c$ with Satake parameter $\mathbf p$, the local doubling integral of $c$ against the spherical section
+converges and equals $L_v(s+\frac12,\mathbf p\otimes\chi^{-1})\,d_v(s)^{-1}c(1)$;
+(PB) if $c(1)\ne0$, then at every $w\mid v$ the Satake parameter of $c$ consists of $\rk A'$ numbers of absolute value at most
+$(\mathrm Nw)^{\rk A'/2}$. Here the spherical matrix coefficients are bounded by definition. At split $v$, (LZ) is the unramified
+computation of the doubling integral for $\GL_{\rk A'}(E_w)$ (\cref{res:A.5.8}~(b)). At inert $v$, (LZ) is the classical unramified
+computation of the doubling zeta integral for the unramified unitary group (\cref{res:A.5.20}, with $\chi^{-1}$ in place of $\chi$; for
+$c(1)\ne0$ its domain of convergence contains $\re s>\rk A'$ by (PB)), and
+the formalization proves it from scratch (the local integral as a sum over the cosets of the hyperspecial subgroup, evaluated by the
+Iwasawa decomposition and the unitary Satake transform; formalized as \LeanRef{GlobalTheory.\allowbreak InertZeta.\allowbreak unramDoublingInert},
+and in the adelic normalisation of (LZ) as \LeanRef{GlobalTheory.\allowbreak LocZetaInertAd.\allowbreak localZetaOn\_\allowbreak inert}).
+(PB) is the classical bound for the Satake parameters of a spherical vector with a bounded non-zero matrix coefficient: the normalised
+coefficient is the zonal spherical function of the parameter, and a bounded zonal spherical function has its parameter in the region
+$\abs{\beta}\le(\mathrm Nw)^{(\rk A'-1)/2}$ at a split place, respectively $\abs{\beta}^{\pm1}\le(\mathrm Nw)^{\rk A'/2}$ for the
+base-change parameter at an inert place (Satake's isomorphism and Macdonald's formula, as in \cref{res:P6.S3.R02.ledger}~(i); at a
+split place the zonal spherical function is that of \cref{res:A.7.7}).
+The formalization proves it from scratch (formalized as \LeanRef{GlobalTheory.\allowbreak Core.\allowbreak Rk.\allowbreak BdSplit.\allowbreak paramBound\_\allowbreak split}
+and \LeanRef{GlobalTheory.\allowbreak Core.\allowbreak Rk.\allowbreak ParamInert.\allowbreak paramBoundOn\_\allowbreak nonsplit}).
+\end{proof}
+
+\begin{lemma}[The string $L$-function has a simple pole]\label{res:P6.S4.R05.L2}\Origin{F}
+Assume the continuation of partial Hecke $L$-functions \textup{(\cref{res:A.4.6})}. Let $E/E'$ be an extension of number fields, $S$ a finite set of finite places of $E'$, $\mathsf r,\mathsf t$ non-negative integers with $\mathsf r+5\le\mathsf t$,
+$c=(c_w)$ and $\Sigma=(\Sigma_w)$ families of finite multisets of non-zero complex numbers and $\kappa=(\kappa_w)$,
+$z=(z_w)$ families of non-zero complex numbers, all indexed by the finite places $w$ of $E$. Assume that for every $w$
+not above $S$: $\abs{c_w}=\mathsf r$, $\abs\beta\le(\mathrm Nw)^{(\mathsf r-1)/2}$ for $\beta\in c_w$, $\abs{\kappa_w}=\abs{z_w}=1$, and
+$\Sigma_w=z_w\kappa_w^{-1}c_w+\{z_w(\mathrm Nw)^{(\mathsf t-1)/2-l}:0\le l<\mathsf t\}$. For a family
+$\Pi$ of multisets and a family $\eta$ of non-zero numbers
+put $L^S(s,\Pi,\eta)=\prod_{w\nmid S}\prod_{\beta\in\Pi_w}(1-\beta\eta_w^{-1}(\mathrm Nw)^{-s})^{-1}$ where this product
+converges absolutely, and $\zeta_E^S(s)=\prod_{w\nmid S}(1-(\mathrm Nw)^{-s})^{-1}$; here $w\nmid S$ means that $w$ is not
+above $S$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item for $\re s>\frac{\mathsf t+1}2$ the products $L^S(s,\Sigma,z)$ and $\zeta_E^S(s+\frac{\mathsf t-1}2-l)$, $0\le l<\mathsf t$, converge
+absolutely and $L^S(s,\Sigma,z)=L^S(s,c,\kappa)\prod_{l<\mathsf t}\zeta_E^S(s+\frac{\mathsf t-1}2-l)$;
+\item for $\re s>\frac{\mathsf r+1}2$ the product $L^S(s,c,\kappa)$ converges absolutely and is non-zero, and it is holomorphic
+there;
+\item $\zeta_E^S$ has a meromorphic continuation to $\C$, and for every meromorphic continuation $Z$ of $\zeta_E^S$ the
+function $\Lambda(s)=L^S(s,c,\kappa)\prod_{l<\mathsf t}Z(s+\frac{\mathsf t-1}2-l)$ is meromorphic on $\re s>\frac{\mathsf r+1}2$, equals
+$L^S(s,\Sigma,z)$ for $\re s>\frac{\mathsf t+1}2$, and has a simple pole at $s_0=\frac{1+\mathsf t}2$, a point with
+$\re s_0>\frac{\mathsf r+1}2$: $\Lambda$ has order $-1$ at $s_0$ and $(s-s_0)\Lambda(s)\to\varrho\ne0$ as $s\to s_0$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak LiftPoleObj.\allowbreak simplePole\_\allowbreak of\_\allowbreak hecke, GlobalTheory.\allowbreak LiftPole.\allowbreak simplePole\_\allowbreak of\_\allowbreak hecke,
+GlobalTheory.\allowbreak IndefiniteRowSideFullHecke.\allowbreak SimplePoleTwistedLift.\allowbreak SimplePole}\par}
+\begin{proof}
+If the elements of the multisets $\Pi_w$ have absolute value at most $(\mathrm Nw)^{\sigma}$ and $\abs{\Pi_w}$ is bounded,
+then $\sum_w\sum_{\beta\in\Pi_w}\abs{\beta}(\mathrm Nw)^{-\re s}\le C\sum_w(\mathrm Nw)^{\sigma-\re s}<\infty$ for
+$\re s>\sigma+1$ (convergence of the Dedekind zeta function of $E$ on $\re s>1$), locally uniformly in $s$, and every
+factor is defined because $\abs{\beta\eta_w^{-1}(\mathrm Nw)^{-s}}<1$ when $\abs{\eta_w}=1$; hence the Euler product
+converges absolutely to a non-zero holomorphic function there.
+
+(i) For $w\nmid S$, $z_w^{-1}\Sigma_w=\kappa_w^{-1}c_w+\{(\mathrm Nw)^{\frac{\mathsf t-1}2-l}:l<\mathsf t\}$, all of whose elements have
+absolute value $\le(\mathrm Nw)^{(\mathsf t-1)/2}$; so both products converge absolutely for $\re s>\frac{\mathsf t+1}2$. The Euler factor
+of a sum of multisets is the product of the factors, and the factor of the string is
+$\prod_{l<\mathsf t}(1-(\mathrm Nw)^{-(s+\frac{\mathsf t-1}2-l)})^{-1}$ (substitute $l\mapsto\mathsf t-1-l$); since
+$\re(s+\frac{\mathsf t-1}2-l)>1$ for $l\le\mathsf t-1$, multiplying the absolutely convergent products gives the identity.
+
+(ii) is the remark above with $\sigma=\frac{\mathsf r-1}2$.
+
+(iii) By \cref{res:A.4.6} (continuation of partial Hecke $L$-functions, applied to the trivial character and the finite
+set $T$ of places of $E$ above $S$) there is an entire function $Z_0$ with $Z_0(s)=(s-1)\zeta_E^S(s)$ for $\re s>1$ and
+$Z_0(s)\ne0$ for $\re s\ge1$; thus $Z_0(s)/(s-1)$ is a meromorphic continuation. Let $Z$ be any meromorphic continuation.
+Then $\Lambda$ is meromorphic on $\re s>\frac{\mathsf r+1}2$ by (ii), and equals $L^S(s,\Sigma,z)$ for $\re s>\frac{\mathsf t+1}2$ by (i),
+because there all arguments $s+\frac{\mathsf t-1}2-l$ have real part $>1$. Next, $\re s_0=\frac{1+\mathsf t}2>\frac{\mathsf r+1}2$ since $\mathsf t>\mathsf r$.
+The argument of the factor $l$ at $s_0$ is $\mathsf t-l$. For $l<\mathsf t-1$ it is $\ge2$, so near $s_0$ the factor equals the
+absolutely convergent product $\zeta^S_E(s+\frac{\mathsf t-1}2-l)$, holomorphic and non-zero at $s_0$. For $l=\mathsf t-1$ the argument is
+$s-s_0+1$; the meromorphic functions $Z$ and $Z_0(s)/(s-1)$ agree on $\re s>1$, hence (identity theorem) on a punctured
+neighbourhood of $1$, so $Z(s-s_0+1)=Z_0(s-s_0+1)/(s-s_0)$ for $s\ne s_0$ near $s_0$. Therefore, near $s_0$,
+\[
+(s-s_0)\Lambda(s)=L^S(s,c,\kappa)\prod_{l<\mathsf t-1}\zeta_E^S\bigl(s+\tfrac{\mathsf t-1}2-l\bigr)\cdot Z_0(s-s_0+1)\qquad(s\ne s_0),
+\]
+and the right-hand side is holomorphic at $s_0$. Its value at $s_0$ is
+\[
+\varrho=L^S(s_0,c,\kappa)\prod_{l<\mathsf t-1}\zeta_E^S(\mathsf t-l)\cdot Z_0(1)\ne0,
+\]
+by (ii), by the convergence of the zeta products and by $Z_0(1)\ne0$. Hence $\Lambda$ has a simple pole at $s_0$ with
+residue $\varrho$.
+\end{proof}
+
+\begin{lemma}[Non-vanishing of downward theta integrals on string eigenvectors]\label{res:P6.S4.R05.L3}\Origin{F}
+Let $\mathsf P$ be a point at which \textup{(DN)} holds, and let $(\mathsf R,\mathsf F)$ satisfy \textup{(G)} and \textup{(W)}. Then for
+every $1\le j\le m$, every label $\mu$ and every eigensystem $\mathsf s$ that has a string, every non-zero
+$\mathsf s$-eigenvector $y\in\mathcal H_{j,\mu}$ of the Hecke family has a non-zero lift.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak T.\allowbreak thetaLift\_\allowbreak nonvanishing\_\allowbreak onString\_\allowbreak of\_\allowbreak definiteDown, GlobalTheory.\allowbreak Core.\allowbreak Rk.\allowbreak NonVanAt.\allowbreak nonVan\_\allowbreak of\_\allowbreak downNe, GlobalTheory.\allowbreak DownLift.\allowbreak NonVan, GlobalTheory.\allowbreak Core.\allowbreak Rk.\allowbreak Exh.\allowbreak DownNe}\par}
+\begin{proof}
+\emph{Step 1: the criterion.} In the notation of this chunk (DN) says: let $A'$ be definite with frame, $W'$ hermitian of admissible
+signature with $\rk W'>0$ and $\rk A'=\rk W'+t'$, assume that a Hecke character $\tilde\eta$ as in \cref{res:P6.S4.R04.L2}
+exists, let $\Weil'$ be a Weil representation of $(A',W')$ with splitting characters $(\chi_1,\chi_2)$, $Z$ a finite set
+of places of $E$ satisfying (Pl) of \cref{res:P6.S4.R04} (so that the principal congruence subgroup
+$K(Z)$ is defined) and $dg$ a Haar measure. Let $\varphi$ be a cusp form on $\U(A')$ fixed by $K(Z)$, with Satake
+parameters $\Sigma$ off the places below $Z$ satisfying the hypotheses of \cref{res:P6.S4.R05.L2} with
+$(r,t)=(\rk W',t')$ and $\kappa=z=(\chi_2(w))_w$, $\chi_2$ being unramified off $Z$; let $\Phi$ be a theta function
+which is a Fock vector at the real places, spherical off $Z$, fixed by $K(Z)$, with
+$\int_{\U(A')(\Ep\otimes\R)}c_\Phi(g_\infty)c_\varphi(g_\infty)\,dg_\infty\ne0$ for every Haar measure $dg_\infty$ and every covolume-one
+normalisation of the matrix coefficient $c_\Phi$ ($c_\varphi$ is that of $\varphi$). Then
+$\int_{\U(A')(\Ep)\backslash \U(A')(\A)}\theta(h,g;\phi)\varphi(h)\,dh\ne0$ for some theta function $\phi$ and some
+$g\in \U(W')(\A)$.
+
+\emph{Step 2: the data.} Fix $j,\mu$, the eigensystem $\mathsf s$ and $y\ne0$. Put $A'=\Vj j$, $W'=\Wj j$, $t'=t$,
+$\Weil'=\Weil_{j,\mu}$, $Z=P_g\cup Q_\mu$, so that the places below $Z$ form $S_\mu$, and let $dg=d_{j,\mu}h$. The standing conditions
+give: $\Vj j$ is definite with frame, $\Wj j$ has admissible signature, $\rk\Wj j=r>0$, $\rk\Vj j=r+t$, $r+5\le t$, $\chi_V$ is
+unramified at the good places, (Pl) holds for $Z$, a character $\tilde\eta$ exists (built from the character $\eta$ of the real datum,
+$t$ being odd), and $\Weil_{j,\mu}$ is a Weil representation with splitting characters $(\chi_W,\chi_V)$. These are read off the level,
+model and theta-pair laws of (G) and from (W1): $\tilde\eta$ is $\eta$, whose restriction has the parity required in
+\cref{res:P6.S4.R04.L2} because $\rk\Vj j-\rk\Wj j=t$ is odd (formalized as \LeanRef{GlobalTheory.\allowbreak EtaTildeOddParity.\allowbreak isEtaTilde\_\allowbreak of\_\allowbreak odd}),
+and $\chi_V$ is unramified off the places below $Z$ because it is built from the characters of the real datum attached to
+$(\mu,\eta,j)$, which are unramified at the good places by the level laws (formalized as \LeanRef{GlobalTheory.\allowbreak T.\allowbreak thetaLiftPair\_\allowbreak definite\_\allowbreak place\_\allowbreak character\_\allowbreak data}).
+
+\emph{Step 3: the archimedean integral.} There are $\mathsf v_0$ in the lowest $K$-type of the discrete series model and
+$\mathsf w_0\in\mathcal W_j$ such that the Fock theta function $\Phi=\phi_{j,\mu}(\iota(\mathsf v_0,\mathsf w_0))$ is non-zero, where
+$\iota$ is the intertwiner of the real datum: by the theta-pair law for $\iota$ some $\iota(\mathsf v,\mathsf w)$ is the
+non-zero polynomial $\Delta_j$, and $\mathsf p\mapsto\phi_{j,\mu}(\mathsf p)$ is injective because the test vector is a non-zero Fock
+vacuum (formalized as \LeanRef{GlobalTheory.\allowbreak Core.\allowbreak Rk.\allowbreak RealOcc.\allowbreak pt\_\allowbreak ne}); in particular $\mathsf w_0\ne0$,
+since $\iota$ is linear in its second argument. Let $\alpha=\langle \mathsf w_0,\cdot\rangle$; in this step $\langle\,,\rangle$ is the
+inner product of $\mathcal W_j$, antilinear in the first variable, and the matrix coefficients are
+$c_\Phi(g_\infty)=\int_{\mathcal X}(\Weil(g_\infty,1)\Phi)\overline\Phi$ (over a covolume-one pair $(\mathcal X,\cdot)$) and
+$c_{\varphi}(g_\infty)=\int_{\Gamma_V\backslash G_V}\varphi(hg_\infty)\overline{\varphi(h)}\,dh$. Both are computed by Schur's lemma,
+$\rho_j$ being irreducible by the model laws. \emph{(1)} Put $\Phi_{\mathsf w}=\phi_{j,\mu}(\iota(\mathsf v_0,\mathsf w))$ and
+$B_1(\mathsf w,\mathsf w')=\int_{\mathcal X}\Phi_{\mathsf w'}\overline{\Phi_{\mathsf w}}$, antilinear in $\mathsf w$ and linear in
+$\mathsf w'$. Since $\iota$ intertwines $\rho_j$ with the action of $G_{V,\infty}$ through $\Weil$ (theta-pair law), that is
+$\Weil(u,1)\Phi_{\mathsf w}=\Phi_{\rho_j(u)\mathsf w}$, and $\Weil$ is unitary for the pairing over $\mathcal X$, $B_1$ is
+$\rho_j(G_{V,\infty})$-invariant; so $B_1=z_1\langle\,,\rangle$ for some $z_1\in\C$, and $z_1\ne0$ because
+$B_1(\mathsf w_0,\mathsf w_0)=\int_{\mathcal X}\abs{\Phi}^2\ne0$. Hence $c_\Phi(g_\infty)=B_1(\mathsf w_0,\rho_j(g_\infty)\mathsf w_0)=
+z_1\langle \mathsf w_0,\rho_j(g_\infty)\mathsf w_0\rangle$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak weilCoefficient\_\allowbreak pureTensor\_\allowbreak eq\_\allowbreak smul\_\allowbreak inner}). \emph{(2)} Put
+$B_2(\mathsf w,\mathsf w')=\int_{\Gamma_V\backslash G_V}\langle\mathsf w,\tilde y(h)\rangle\,\overline{\langle\mathsf w',\tilde y(h)\rangle}\,dh$,
+antilinear in $\mathsf w$ and linear in $\mathsf w'$ (the integrand is continuous on the compact quotient). As
+$\tilde y(hu)=\rho_j(u)^{-1}\tilde y(h)$ for $u\in G_{V,\infty}$, $\rho_j$ is unitary and the measure is right invariant, $B_2$ is
+$\rho_j(G_{V,\infty})$-invariant, so $B_2=z_2\langle\,,\rangle$, and $z_2\ne0$ because $\tilde y\ne0$ ($y\ne0$ and $y\mapsto\tilde y$ is
+injective), so that some $B_2(\mathsf w,\mathsf w)=\int\abs{\langle\mathsf w,\tilde y(h)\rangle}^2$ is positive. Since
+$\alpha(\tilde y(hg_\infty))=\langle\mathsf w_0,\rho_j(g_\infty)^{-1}\tilde y(h)\rangle=\langle\rho_j(g_\infty)\mathsf w_0,\tilde y(h)\rangle$,
+we get $c_{\alpha\circ\tilde y}(g_\infty)=B_2(\rho_j(g_\infty)\mathsf w_0,\mathsf w_0)=z_2\langle\rho_j(g_\infty)\mathsf w_0,\mathsf w_0\rangle$
+(formalized as \LeanRef{GlobalTheory.\allowbreak T.\allowbreak matrixCoeff\_\allowbreak rightTranslate\_\allowbreak definiteForm\_\allowbreak scalar}). Hence
+\[
+\int_{G_{V,\infty}}c_\Phi(g_\infty)\,c_{\alpha\circ\tilde y}(g_\infty)\,dg_\infty
+=z_1z_2\int_{G_{V,\infty}}\abs{\langle \mathsf w_0,\rho_j(g_\infty)\mathsf w_0\rangle}^2dg_\infty .
+\]
+The integrand on the right is continuous and non-negative on the compact group $G_{V,\infty}$ and equals $\norm{\mathsf w_0}^4>0$
+at $g_\infty=1$; since a Haar measure charges every non-empty open set, the integral is positive, and the left-hand side is
+non-zero for every Haar measure and every normalisation. In particular $\alpha\circ\tilde y\ne0$: otherwise
+$c_{\alpha\circ\tilde y}=0$ and the left-hand side would vanish.
+
+\emph{Step 4: the hypotheses of} (DN). The function $\varphi=\alpha\circ\tilde y$ is continuous, left
+$\Gamma_V$-invariant, right invariant under an open subgroup of finite elements, and its right translates by
+$G_{V,\infty}$ span a finite-dimensional space; as $\Vj j$ is anisotropic, $\U(\Vj j)$ has no proper rational parabolic
+subgroup, so $\varphi$ is a cusp form; it is fixed by $K(Z)$ because $\tilde y$ is of level type for the level datum of $(j,\mu)$,
+whose level group contains $K(Z)$ with trivial level character (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak linearForm\_\allowbreak extV\_\allowbreak mem\_\allowbreak A0\_\allowbreak and\_\allowbreak prin\_\allowbreak invariant}). Choose $\Sigma$ and $\Sigma'_w$ as in
+\eqref{eq:P6S4b-string} and put $c_w=\Sigma_w-\mathrm{str}_w(\chi_V(w))$ (difference of multisets, equal to $\Sigma'_w$ at
+good $w$). At good $w$: $\abs{c_w}=(r+t)-t=r$ (as $\abs{\Sigma_w}=r+t$ at split and at inert places), the elements of $c_w$ are
+bounded by $(\mathrm Nw)^{(r-1)/2}$, $\abs{\chi_V(w)}=1$ and $\Sigma_w=c_w+\mathrm{str}_w(\chi_V(w))$; this is the shape required in
+\cref{res:P6.S4.R05.L2} with $\kappa_w=z_w=\chi_V(w)$. Since $\varphi\ne0$ and the Hecke operators act on $\tilde y$ by $\mathsf s$,
+$\varphi$ has Satake parameters $\Sigma$ off $S_\mu$: at a good place $\varphi$ is fixed by the hyperspecial subgroup (level law),
+the spherical Hecke operators act on it through $\tilde y$ by $\mathsf s$, and $\Sigma$ is a Satake family of $\mathsf s$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak scalarComponent\_\allowbreak parameters\_\allowbreak contain\_\allowbreak string}). $\Phi$ is a Fock vector at the real
+places (it is a Fock pure tensor), spherical off $Z$ (the test vector of the real datum is a lattice vacuum at the places off $Z$, and
+Heisenberg translations by purely finite elements commute with the archimedean Fock tensor), and fixed by $K(Z)$ (the Weil action of the
+level group on the test vector is by the inverse level character, trivial on $K(Z)$); formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak thetaLiftFockVectors\_\allowbreak spherical\_\allowbreak principalFixed}. Step 3 gives the archimedean condition.
+
+\emph{Step 5: conclusion.} By (DN), $\int_{\Gamma_V\backslash G_V}\theta(h,g;\phi)\varphi(h)\,dh\ne0$ for some theta function $\phi$
+and some $g$. The integrand is left $\Gamma_V$-invariant: for $\gamma\in\Gamma_V$,
+$\theta(\gamma h,g;\phi)=(\Weil(\gamma,1)\Weil(h,g)\phi)(0)=\theta(h,g;\phi)$ by the automorphy of the theta distribution
+(part of the Weil datum; $\Weil$ preserves theta functions). So the quotient integral is the integral over $\mathcal F$
+against $d_{j,\mu}h$, and $\Theta(y;\phi,\alpha)(g)\ne0$.
+\end{proof}
+
+\begin{lemma}[Hecke compatibility of the downward lift]\label{res:P6.S4.R05.L4}\Origin{F}
+Assume the rapid decay of cusp forms \textup{(}\cref{res:A.6.3}\textup{)} and, for \textup{(iii)} and \textup{(iv)}, Howe's lemma \textup{(}\cref{res:P4.S5.R01}~(a)\textup{)}. Let $(\mathsf R,\mathsf F)$ satisfy \textup{(G)} and \textup{(W)}, and let $1\le j\le m$ and $\mu\in\mathrm{Tup}$.
+\begin{enumerate}[label=(\roman*)]
+\item If $\mathcal H_{j,\mu}$ contains a non-zero $\mathsf s$-eigenvector, then $\mathsf s$ has a Satake family of rank $r+t$ off
+$S_\mu$.
+\item If $\mathcal M_j[\mathsf c]\ne0$, then $\mathsf c$ has a Satake family $\Sigma'$ of rank $r$ off $S_\mu$ with
+$\abs\beta\le(\mathrm Nw)^{(r-1)/2}$ for all $\beta\in\Sigma'_w$ and all good $w$.
+\item For every eigensystem $\mathsf s$ there is an eigensystem $\mathsf c$ with $\theta_F(y)\in\mathcal M_j[\mathsf c]$
+for every $\mathsf s$-eigenvector $y$.
+\item If $y$ is an $\mathsf s$-eigenvector with $0\ne\theta_F(y)\in\mathcal M_j[\mathsf c]$, $\Sigma$ is a Satake family of
+rank $r+t$ of $\mathsf s$ and $\Sigma'$ a Satake family of rank $r$ of $\mathsf c$, both off $S_\mu$, then for every good
+$w$
+\begin{equation}\label{eq:P6S4b-unr}
+\Sigma_w=\chi_V(w)\chi_W(w)^{-1}\,\Sigma'_w+\mathrm{str}_w\bigl(\chi_V(w)\bigr).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak DownLift.\allowbreak Params.\allowbreak paramsEx, GlobalTheory.\allowbreak T.\allowbreak downwardThetaLift\_\allowbreak eigenform\_\allowbreak is\_\allowbreak eigenform, GlobalTheory.\allowbreak T.\allowbreak unramifiedThetaCorrespondence\_\allowbreak all\_\allowbreak goodPrimes, GlobalTheory.\allowbreak DownInert.\allowbreak unrCorr\_\allowbreak inert, GlobalTheory.\allowbreak SplitCorr.\allowbreak unrCorr\_\allowbreak split}\par}
+\begin{proof}
+(i) If $y\ne0$ is an $\mathsf s$-eigenvector, choose $\alpha$ with $\alpha\circ\tilde y\ne0$; it is a spherical eigenfunction off
+$S_\mu$ with eigenvalues $\mathsf s$, since $\widetilde{h_w(\lambda)y}=T_{w,\lambda}\tilde y$; it is bounded (continuous on the
+compact quotient), and Satake's isomorphism at each good place (\cref{res:P6.S3.R02.ledger}~(i)) gives a Satake family of rank
+$r+t=\rk\Vj j$; no place of $\Ep$ ramified in $E$ is good, the CM extension being unramified at the finite places (formalized as
+\LeanRef{GlobalTheory.\allowbreak DownLift.\allowbreak Params.\allowbreak exists\_\allowbreak param\_\allowbreak definite}).
+
+(ii) A non-zero element of $\mathcal M_j[\mathsf c]$ has a coordinate which is a cusp form, bounded by the rapid decay of
+cusp forms (\cref{res:A.6.3}; formalized as \LeanRef{GlobalTheory.\allowbreak CuspDecay.\allowbreak bounded\_\allowbreak of\_\allowbreak cuspForm}); a bounded
+spherical eigenfunction has Satake parameters of absolute value at most $(\mathrm Nw)^{(r-1)/2}$, $r=\rk\Wj j$, at every good $w$, by
+Satake's isomorphism and the trivial bound (\cref{res:P6.S3.R02.ledger}~(i); formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak exists\_\allowbreak satake\_\allowbreak parameters\_\allowbreak bounded\_\allowbreak eigenfunction}).
+
+(iii) Fix $\mathsf s$. Since $\theta_F(y)\in\mathcal M_j$ and the level of $\mathcal M_j$ is hyperspecial at the good
+places, it suffices to find, for every good $w$ and every label $\lambda$ of $\U(\Wj j)$ at $w$, a scalar $\ell_w(\lambda)$
+with $T^W_{w,\lambda}\theta_F(y)=\ell_w(\lambda)\theta_F(y)$ for all $\mathsf s$-eigenvectors $y$; then $\mathsf c=\ell$.
+The key identity is the matching through the vacuum $\phi^\circ$ at $w$: if a Hecke operator $T^W$ of $\U(\Wj j)$ and a
+Hecke operator $T$ of $\U(\Vj j)$ at $w$ act in the same way on $\phi^\circ$ through $\Weil$, $T$ entering through the
+contragredient (inverse-coset) operator, then $T^W\theta_F(y)=\theta_F(Ty)=\mathsf s(T)\,\theta_F(y)$ for every $\mathsf s$-eigenvector
+$y$. Indeed both sides lie in $\mathcal M_j$, and an element of $\mathcal M_j$ is determined by its values on the tensors of the
+lowest $K$-type: it is an intertwining map from the smooth vectors of the discrete series model, whose $K$-finite vectors form an
+irreducible $(\mathfrak g,K)$-module generated by the lowest $K$-type and are dense in the smooth vectors (\cref{res:A.6.1,res:A.6.2};
+the formalization proves this from scratch, formalized as \LeanRef{GlobalTheory.\allowbreak LiftRows.\allowbreak spanP\_\allowbreak of\_\allowbreak given}).
+On the lowest $K$-type the Hecke sum defining $T$ moves from $\tilde y$ to the theta kernel by the
+change of variables $h\mapsto h\kappa$ on the fundamental domain, where the matching replaces it by $T^W$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak DownEigen.\allowbreak thF\_\allowbreak match'}). At $w$ above an inert place the
+characters are unramified, $r$ and $t$ are odd, the vacuum is fixed by both hyperspecial subgroups by (W2)
+(formalized as \LeanRef{GlobalTheory.\allowbreak VacFixInert.\allowbreak vacFix\_\allowbreak of\_\allowbreak inert}), and Howe's lemma for unramified pairs
+(\cref{res:P4.S5.R01}~(b)) provides, for every $T^W$, a combination $T$ of the operators $\Weil(g,1)$ with the same action on the
+vacuum; averaging over the hyperspecial subgroup makes $T$ spherical (formalized as
+\LeanRef{GlobalTheory.\allowbreak Hk3.\allowbreak CorrInert.\allowbreak sphCorr\_\allowbreak of\_\allowbreak inert}). At $w$ above a split place the
+classical explicit Hecke correspondence for $(\GL_{r+t}(E_w),\GL_r(E_w))$ on the lattice vacuum (\cref{res:A.5.25}, after Rallis; the
+same computation is used in the proof of \cref{res:P4.S5.R02}~(a)) writes each standard generator of $\U(\Vj j)$ at $w$, applied through the vacuum, as an
+upper triangular combination of the standard generators $T^W_{w,\mathsf i'}$, $\mathsf i'\le\mathsf i\le r$, with non-zero diagonal
+coefficients (products of Gaussian binomial coefficients, powers of $\mathrm Nw$ and values of the splitting characters; formalized as
+\LeanRef{GlobalTheory.\allowbreak Hk3.\allowbreak SplitMatch.\allowbreak match\_\allowbreak split}); solving the
+triangular system gives the scalars on the generators at $w$ and at $\bar w$, which generate the spherical Hecke algebra
+at the place below.
+
+(iv) The identity \eqref{eq:P6S4b-unr} is the unramified theta correspondence (Rallis 1982; Kudla, Invent.\ Math.\ 83 (1986);
+M\oe glin, Vign\'eras and Waldspurger, \emph{Correspondances de Howe sur un corps $p$-adique}, Lecture Notes in Math.\ 1291,
+ch.~5) for the non-zero pair $(\tilde y,\theta_F(y))$, in the normalisation of \cref{res:P4.S5.R02}: by the convention on
+the splitting characters above, $\chi_V$ is the character attached to the rank-$r$ space $\Wj j$ and $\chi_W$ the one attached to $\Vj j$,
+so \eqref{eq:P6S4b-unr} reads $\Sigma_w=\mathrm{stepPar}_w(\chi_V,\chi_W,t,\Sigma'_w)$ in the notation \eqref{eq:P4S5.stepPar} for the pair
+$(S,T)=(\Wj j,\Vj j)$ with $(\chi_S,\chi_T)=(\chi_V,\chi_W)$ (at an inert $w$, $\chi_V(w)=(-1)^r$ and the string is that of the liftings
+in \cref{res:P4.S5.R02}~(b)). \Cref{res:P4.S5.R02}~(a) is stated for the upward direction; the present downward form is proved in the
+formalization by the same local arguments: at an inert $w$ from the matching of (iii) and the Satake-transform identity
+\cref{res:P4.S5.R02}~(b) applied to the vacuum (formalized as \LeanRef{GlobalTheory.\allowbreak DownInert.\allowbreak unrCorr\_\allowbreak inert}), at a split
+$w$ from the triangular matching of (iii) for $(\GL_{r+t},\GL_r)$ and the elementary symmetric functions of $\Sigma_w$ and $\Sigma'_w$
+(formalized as \LeanRef{GlobalTheory.\allowbreak SplitCorr.\allowbreak unrCorr\_\allowbreak at}).
+\end{proof}
+
+\medskip\noindent\textbf{Local generation of theta functions.} The finite generation statement \cref{res:P6.S4.R05.L5}~(ii) rests on
+\cref{res:P6.S4.R05.L10} below, which is proved one finite place at a time (\cref{res:P6.S4.R05.L9}); its local input is a statement on
+functions on matrices (\cref{res:P6.S4.R05.L8}). Fix $(j,\mu)$; write $\Theta$ for the space of theta functions on $\mathbb X_j$,
+$\phi^\circ=\phi^\circ_{j,\mu}$, $\rho(u)$ ($u\in\mathbb X_j$) for the Heisenberg translation by $u$ (the operators of the definition of a
+theta function), and $\langle\,,\rangle$ for the symplectic form. Two facts on these operators are used throughout:
+$\rho(u)\rho(u')=c\,\rho(u')\rho(u)$ with a scalar $c$ which is $1$ when $\langle u,u'\rangle=0$, in particular when $u$ and $u'$ have
+disjoint supports (the form is a sum of local forms); and $\Weil(h,g)\rho(u)\Weil(h,g)^{-1}=\rho((h,g)\cdot u)$ for the natural action of
+$G_V\times G_W$ on $\mathbb X_j$ (Heisenberg intertwining, (W1) and \cref{res:A.5.1}). For a finite place $v$ of $\Ep$ let $X_v\subseteq\mathbb X_j$
+be the subgroup of the elements whose components at the other places vanish, and let $\mathcal A_v$ be the algebra of operators on
+$\Theta$ generated by the $\rho(u)$, $u\in X_v$, and the $\Weil(1,g)$, $g\in\U(\Wj j)(\Ep_v)$ (an element of $G_W$ with trivial components
+at the other places). Write $\chi^{\rm lev}=\chi_J$ for the character of the level subgroup $J=\mathrm{Lev}(\beta_{V,j},L^V_{j,\mu})\le\U(\Vj j)_{\rm f}$ and $\chi'=\chi_{Q_{\rm env}}$ for the character of the parahoric subgroup $Q_{\rm env}=\mathrm{Lev}(\beta_{V,j},(L^V_{j,\mu})_{\mathsf{full}})$ \textup{(\cref{res:P6.S4.R05.D1}~(d))}; a \emph{lift} of $g\in\mathsf G$ means an element $\kappa_g\in Q_{\rm env}$ with $\mathrm{rTup}_{\beta_{V,j},L^V_{j,\mu}}(\kappa_g)=g$. Let $\Sigma_{\rm f}$ be a finite set of finite places of $\Ep$. A theta function $\phi$ is
+\begin{itemize}\sloppy
+\item \emph{of level type on $\Sigma_{\rm f}$} if $\Weil(\kappa,1)\phi=\chi^{\rm lev}(\kappa)^{-1}\phi$ for every $\kappa\in J$
+whose components at all places (finite or infinite) outside $\Sigma_{\rm f}$ are $1$;
+\item \emph{clean on $\Sigma_{\rm f}$} if it is annihilated by every level average
+$\sum_{g\in\mathsf G}c_{P,\mathsf v,\mathrm{tr},\varsigma}(g)\,\chi'(\kappa_g)^{-1}\Weil(\kappa_g^{-1},1)$ \textup{(}$P\in P_g$, $0\ne\mathsf v\in k_P^r$, $\mathrm{tr}\in\{0,1\}$, $\varsigma\in\{\pm1\}$\textup{)} for which $P$ lies above a place of $\Sigma_{\rm f}$ and every lift $\kappa_g\in Q_{\rm env}$ with $c_{P,\mathsf v,\mathrm{tr},\varsigma}(g)\ne0$
+has trivial components outside $\Sigma_{\rm f}$;
+\item \emph{vacuum-like off $\Sigma_{\rm f}$} if every finite linear combination of Heisenberg translations $\rho(u)$ by purely finite elements
+$u$ with $u_v=0$ for $v\in\Sigma_{\rm f}$ which annihilates $\phi^\circ$ also annihilates $\phi$.
+\end{itemize}
+Thus the finite-like theta functions are those vacuum-like off $\emptyset$, and a level-type (resp.\ clean) theta function is of level
+type (resp.\ clean) on every $\Sigma_{\rm f}$.
+
+\begin{lemma}[Invariant functions on matrices]\label{res:P6.S4.R05.L8}\Origin{F}
+Let $\cO$ be a discrete valuation ring with finite residue field $\mathbb k$, uniformiser $\varpi$ and fraction field $\mathbb K$; let
+$\mathsf r,\mathsf t\ge0$ be integers and $\mathbb M=M_{(\mathsf r+\mathsf t)\times\mathsf r}(\mathbb K)$. Write $x\in\mathbb M$ as
+$x=\binom{x_1}{x_2}$ with $x_1$ its first $\mathsf r$ rows, $\bar x$ for the reduction modulo $\varpi$ of $x\in M_{(\mathsf r+\mathsf t)\times\mathsf r}(\cO)$,
+and $\Psi^\gamma(x)=\Psi(x\gamma)$ for a function $\Psi$ on $\mathbb M$ and $\gamma\in\GL_{\mathsf r}(\mathbb K)$. A function $\Phi:\mathbb M\to\C$ is
+\emph{Schwartz} if for some $N\ge0$ it satisfies $\Phi(x+\varpi^Nz)=\Phi(x)$ for all $z\in M_{(\mathsf r+\mathsf t)\times\mathsf r}(\cO)$, and
+$\varpi^Nx\in M_{(\mathsf r+\mathsf t)\times\mathsf r}(\cO)$ whenever $\Phi(x)\ne0$. Let $\Phi$ be Schwartz.
+\begin{enumerate}[label=(\alph*)]
+\item If $\Phi(hx)=\Phi(x)$ for all $h\in\GL_{\mathsf r+\mathsf t}(\cO)$ and $x$, then $\Phi$ is a finite linear combination of functions
+$\mathbf 1_{M(\cO)}^\gamma$, $M(\cO)=M_{(\mathsf r+\mathsf t)\times\mathsf r}(\cO)$.
+\item Let $K_1$ be the group of the $h\in\GL_{\mathsf r+\mathsf t}(\cO)$ whose reduction has the block form
+$\bar h=\left(\begin{smallmatrix}1_{\mathsf r}&\ast\\0&\ast\end{smallmatrix}\right)$, let $B$ be the set of the
+$x\in M(\cO)$ with $\bar x_1=1_{\mathsf r}$ and $\bar x_2=0$, and for $0\ne\mathsf a\in\mathbb k^{\mathsf r}$ let $G_{\mathsf a}$ be the group of the
+$g\in\GL_{\mathsf r}(\mathbb k)$ with $g\mathsf y=\mathsf y$ whenever $\mathsf a\cdot\mathsf y=0$. If $\Phi(hx)=\Phi(x)$ for $h\in K_1$, and
+$\sum_{g\in G_{\mathsf a}}\Phi(\mathrm{diag}(\hat g,1_{\mathsf t})x)=0$ for every $\mathsf a\ne0$, every $x$ and every choice of lifts
+$\hat g\in M_{\mathsf r}(\cO)$ of the $g\in G_{\mathsf a}$, then $\Phi$ is a finite linear combination of functions $\mathbf 1_B^\gamma$.
+\item Let $\xi\ne1$ be a character of $\mathbb k^\times$, $I$ the group of the $h\in\GL_{\mathsf r+\mathsf t}(\cO)$ whose reduction has
+lower left $\mathsf t\times\mathsf r$ block $0$ (and upper left block $\bar h_{11}$), and $\Phi_\xi(x)=\xi(\det\bar x_1)^{-1}$ if
+$x\in M(\cO)$, $\bar x_2=0$ and $\bar x_1$ is invertible, $\Phi_\xi(x)=0$ otherwise. If $\Phi(hx)\Phi_\xi(x')=\Phi(x)\Phi_\xi(hx')$ for all
+$h\in I$ and $x,x'\in\mathbb M$, then $\Phi$ is a finite linear combination of functions $\Phi_\xi^\gamma$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak DownLift.\allowbreak SplitGen.\allowbreak exists\_\allowbreak same\_\allowbreak images\_\allowbreak matrix, GlobalTheory.\allowbreak parahoric\_\allowbreak schwartz\_\allowbreak mem\_\allowbreak span\_\allowbreak translates, GlobalTheory.\allowbreak T.\allowbreak parahoric\_\allowbreak schwartz\_\allowbreak mem\_\allowbreak span\_\allowbreak datum\_\allowbreak translates\_\allowbreak alt, GlobalTheory.\allowbreak parahoric\_\allowbreak schwartz\_\allowbreak vanish\_\allowbreak off\_\allowbreak translates, GlobalTheory.\allowbreak T.\allowbreak exists\_\allowbreak hyperplane\_\allowbreak residue\_\allowbreak outside\_\allowbreak translates}\par}
+\begin{proof}\sloppy
+Fix $N$ as in the definition of Schwartz functions; matrices are $(\mathsf r+\mathsf t)\times\mathsf r$ unless said otherwise.
+
+(a) For $x$ with $\varpi^Nx\in M(\cO)$ let $\lambda(x)$ be the $\cO$-submodule of $(\cO/\varpi^{2N})^{\mathsf r}$ generated by the rows of
+$\varpi^Nx$ modulo $\varpi^{2N}$. If $\lambda(x)=\lambda(x')$, the $\mathsf r+\mathsf t$ rows of $\varpi^Nx$ and of $\varpi^Nx'$ are two generating
+families of the same module over the local ring $\cO/\varpi^{2N}$, with $\mathsf r+\mathsf t$ at least the number of generators needed;
+hence they differ by an element of $\GL_{\mathsf r+\mathsf t}(\cO/\varpi^{2N})$, which lifts to $\GL_{\mathsf r+\mathsf t}(\cO)$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak exists\_\allowbreak GL\_\allowbreak of\_\allowbreak span\_\allowbreak range\_\allowbreak eq}). So $x'=hx+\varpi^Nz$ with
+$h\in\GL_{\mathsf r+\mathsf t}(\cO)$ and $z$ integral, and $\Phi(x')=\Phi(x)$. Hence $\Phi$ is a linear combination of the indicator functions
+of the finitely many sets $\{x:\lambda(x)=\lambda\}$. By M\"obius inversion on the finite partially ordered set of submodules, each of these
+is a linear combination of the indicators of the sets $\{x:\lambda(x)\subseteq\lambda'\}$. For a submodule $\lambda'$ let $L'\supseteq\varpi^{2N}\cO^{\mathsf r}$
+be its preimage in $\cO^{\mathsf r}$, a lattice, and choose $\gamma$ with $\cO^{\mathsf r}\gamma^{-1}=\varpi^{-N}L'$ (row vectors); then
+$\lambda(x)\subseteq\lambda'$ if and only if the rows of $x$ lie in $\varpi^{-N}L'$, that is, $x\gamma\in M(\cO)$. So the indicator of
+$\{\lambda(x)\subseteq\lambda'\}$ is $\mathbf 1_{M(\cO)}^\gamma$. (The formal statement is the vector-valued form used in the proof of
+\cref{res:P6.S4.R05.L9}, for a family of linear maps into functions on $\mathbb M$; (a) is its case of a single function.)
+
+(b) \emph{Step 1: a residue annihilator.} Let $z\in M(\cO)$ be such that $z\gamma\notin B$ for every $\gamma\in\GL_{\mathsf r}(\mathbb K)$.
+Let $S\subseteq\mathbb K^{\mathsf r+\mathsf t}$ be the span of the columns of $z$, $\Lambda=S\cap\cO^{\mathsf r+\mathsf t}$, and
+$\Lambda_0\subseteq\mathbb k^{\mathsf r}$ the set of the $\bar u_1$ for $u\in\Lambda$ with $\bar u_2=0$. Then $\Lambda_0\ne\mathbb k^{\mathsf r}$:
+otherwise there are $u_1,\dots,u_{\mathsf r}\in\Lambda$ with $\bar u_i=\binom{e_i}0$; they are linearly independent, so $\dim S=\mathsf r$,
+the columns of $z$ form a basis of $S$, and $(u_1\cdots u_{\mathsf r})=z\gamma\in B$ for some $\gamma$, a contradiction. Choose
+$\mathsf a\ne0$ with $\mathsf a\cdot\Lambda_0=0$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak exists\_\allowbreak residue\_\allowbreak annihilator\_\allowbreak of\_\allowbreak not\_\allowbreak standard\_\allowbreak column\_\allowbreak form\_\allowbreak alt}).
+
+\emph{Step 2: absorption.} Let $g\in G_{\mathsf a}$ with a lift $\hat g$. As $g-1$ vanishes on $\mathsf a^\perp$, $g=1+\mathsf w\mathsf a^{\mathsf T}$
+for a column $\mathsf w$. On the reduction $\bar\Lambda$, the linear form $\bar u\mapsto\mathsf a\cdot\bar u_1$ vanishes where $\bar u_2=0$, so
+it is $\beta(\bar u_2)$ for a linear form $\beta$ on $\mathbb k^{\mathsf t}$; with $\mathsf b=-\mathsf w\beta\in M_{\mathsf r\times\mathsf t}(\mathbb k)$,
+$g\bar u_1+\mathsf b\bar u_2=\bar u_1$ for all $u\in\Lambda$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak exists\_\allowbreak residue\_\allowbreak first\_\allowbreak block\_\allowbreak factor\_\allowbreak of\_\allowbreak second}).
+Put $q_0=\left(\begin{smallmatrix}\hat g&\hat{\mathsf b}\\0&1\end{smallmatrix}\right)$ with a lift $\hat{\mathsf b}$, let $P\in M_{\mathsf r+\mathsf t}(\cO)$
+map $\cO^{\mathsf r+\mathsf t}$ into $S$ and fix $\Lambda$ ($\Lambda$ is a direct summand, $S\cap\cO^{\mathsf r+\mathsf t}$ being saturated; formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak dvr\_\allowbreak matrix\_\allowbreak proj\_\allowbreak preimage\_\allowbreak alt}), and $q=q_0+(1-q_0)P$.
+Then $qz=z$, since $Pz=z$; and $q\equiv q_0\bmod\varpi$, since $1-q_0$ maps $\Lambda$ into $\varpi\cO^{\mathsf r+\mathsf t}$. So
+$h=q\,\mathrm{diag}(\hat g,1)^{-1}$ lies in $K_1$ ($\bar h=\left(\begin{smallmatrix}1&\mathsf b\\0&1\end{smallmatrix}\right)$) and $h\,\mathrm{diag}(\hat g,1)z=z$
+(formalized as \LeanRef{GlobalTheory.\allowbreak T.\allowbreak gl\_\allowbreak factor\_\allowbreak fromBlocks\_\allowbreak mod\_\allowbreak uniformizer\_\allowbreak alt}).
+
+\emph{Step 3: the support.} Let $\Phi(x)\ne0$ and suppose $x\gamma\notin B$ for all $\gamma$; then the same holds for $z=\varpi^Nx\in M(\cO)$.
+Steps~1 and~2 give $\mathsf a$ and, for every $g\in G_{\mathsf a}$, an $h\in K_1$ with $\mathrm{diag}(\hat g,1)x=h^{-1}x$; so
+$\Phi(\mathrm{diag}(\hat g,1)x)=\Phi(x)$, and the hypothesis gives $\abs{G_{\mathsf a}}\Phi(x)=0$, a contradiction. Hence $\Phi$ vanishes off the
+union of the sets $B\gamma^{-1}$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak parahoric\_\allowbreak schwartz\_\allowbreak vanish\_\allowbreak off\_\allowbreak translates}).
+
+\emph{Step 4: decomposition.} $K_1$ acts transitively on $B$ (for $x\in B$ the matrix $(x\mid\binom0{1_{\mathsf t}})$ lies in $K_1$ and maps
+$\binom{1}{0}$ to $x$), so $\Phi$ is constant on each $B\gamma^{-1}$. Two sets $B\gamma^{-1}$, $B\gamma'^{-1}$ are equal or disjoint: a common
+point gives $\gamma^{-1}\gamma'\in1+\varpi M_{\mathsf r}(\cO)$, which preserves $B$. A class modulo $\varpi^NM(\cO)$ on which $\Phi$ does not vanish
+is covered by such sets and then lies in a single one of them (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak lattice\_\allowbreak coset\_\allowbreak translate\_\allowbreak mem\_\allowbreak of\_\allowbreak cover}); there are
+finitely many such classes. So $\Phi=\sum_\gamma c_\gamma\mathbf 1_{B\gamma^{-1}}=\sum_\gamma c_\gamma\mathbf 1_B^\gamma$ over a finite set
+(formalized as \LeanRef{GlobalTheory.\allowbreak parahoric\_\allowbreak schwartz\_\allowbreak mem\_\allowbreak span\_\allowbreak translates}).
+
+(c) With $x'=\binom10$ the hypothesis gives $\Phi(hx)=\xi(\det\bar h_{11})^{-1}\Phi(x)$ for $h\in I$. Hence $\Phi$ is invariant under $K_1$,
+and $\sum_{g\in G_{\mathsf a}}\Phi(\mathrm{diag}(\hat g,1)x)=\bigl(\sum_{g\in G_{\mathsf a}}\xi(\det g)^{-1}\bigr)\Phi(x)=0$, because $\det$ maps
+$G_{\mathsf a}$ onto $\mathbb k^\times$ (it contains the dilations of a line not in $\mathsf a^\perp$ fixing $\mathsf a^\perp$) and $\xi^{-1}\circ\det$
+is then a non-trivial character of $G_{\mathsf a}$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak finsum\_\allowbreak char\_\allowbreak det\_\allowbreak fix\_\allowbreak hyperplane\_\allowbreak eq\_\allowbreak zero}). By (b),
+$\Phi=\sum_\gamma c_\gamma\mathbf 1_B^\gamma$. Let $A\Psi(x)=\sum_{g\in\GL_{\mathsf r}(\mathbb k)}\xi(\det g)\Psi(\mathrm{diag}(\hat g,1)x)$. The
+transformation law gives $A\Phi=\abs{\GL_{\mathsf r}(\mathbb k)}\,\Phi$, and $A\mathbf 1_B^\gamma=\Phi_\xi^\gamma$: for $y=x\gamma$, $\mathrm{diag}(\hat g,1)y\in B$
+holds for exactly one $g$, namely $g=\bar y_1^{-1}$, when $y$ is integral with $\bar y_2=0$ and $\bar y_1$ invertible, and for no $g$
+otherwise. Hence $\Phi=\abs{\GL_{\mathsf r}(\mathbb k)}^{-1}\sum_\gamma c_\gamma\Phi_\xi^\gamma$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak ParahoricPure.\allowbreak mem\_\allowbreak span\_\allowbreak sum}; the formal statement takes the transformation law in the
+cross form of the hypothesis).
+\end{proof}
+
+\begin{lemma}[Local generation at one place]\label{res:P6.S4.R05.L9}\Origin{F}
+Let $(\mathsf R,\mathsf F)$ satisfy \textup{(G)} and \textup{(W)}, assume Howe's lemma \textup{(\cref{res:P4.S5.R01}~(a))}, and let
+$1\le j\le m$, $\mu\in\mathrm{Tup}$. Let $\Sigma_{\rm f}$ be a finite set of finite places of $\Ep$ and $v\in\Sigma_{\rm f}$. If a theta function $\phi$ is of
+level type on $\Sigma_{\rm f}$, clean on $\Sigma_{\rm f}$ and vacuum-like off $\Sigma_{\rm f}$, then $\phi$ lies in the span of the translates $\Weil(1,g)\phi'$
+\textup{(}$g\in G_W$\textup{)} of theta functions $\phi'$ which are of level type on $\Sigma_{\rm f}\smallsetminus\{v\}$, clean on
+$\Sigma_{\rm f}\smallsetminus\{v\}$ and vacuum-like off $\Sigma_{\rm f}\smallsetminus\{v\}$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak T.\allowbreak local\_\allowbreak generation\_\allowbreak thetaFun\_\allowbreak at\_\allowbreak type\_\allowbreak prime, GlobalTheory.\allowbreak T.\allowbreak localGeneration\_\allowbreak thetaFunctions\_\allowbreak twistPlace, GlobalTheory.\allowbreak T.\allowbreak thetaFunction\_\allowbreak localGeneration\_\allowbreak splitPlaceOffLevels, GlobalTheory.\allowbreak T.\allowbreak thetaFunction\_\allowbreak local\_\allowbreak generation\_\allowbreak inertPlace\_\allowbreak offLevel}\par}
+\begin{proof}\sloppy
+The four formal statements are the cases of the lemma for $v$ below a level place, for $v$ below a twist place of $\mu$ and not below a level
+place, for $v$ split in $E$ and not below $P_g\cup Q_\mu$, and for $v$ not split in $E$ and not below $P_g\cup Q_\mu$; only the last uses Howe's
+lemma. The proof has a common frame (Steps~1 to~3) and a case-dependent part (Step~4).
+
+\emph{Step 1: inheritance.} If $\phi$ is of level type on $\Sigma_{\rm f}$, clean on $\Sigma_{\rm f}$ and vacuum-like off $\Sigma_{\rm f}$, then for every
+$\mathsf A\in\mathcal A_v$ the theta function $\mathsf A\phi$ is of level type on $\Sigma_{\rm f}\smallsetminus\{v\}$, clean on $\Sigma_{\rm f}\smallsetminus\{v\}$ and
+vacuum-like off $\Sigma_{\rm f}$. Indeed the operators defining these three conditions (the $\Weil(\kappa,1)$ with $\kappa_v=1$, the level averages
+with lifts trivial at $v$, and the translations $\rho(u)$ with $u_v=0$) commute with $\mathcal A_v$: $\Weil(\kappa,1)\rho(u)\Weil(\kappa,1)^{-1}=\rho(\kappa u)=\rho(u)$
+for $u\in X_v$ and $\kappa_v=1$, the groups $G_V$ and $G_W$ commute, $\rho(u)$ and $\rho(u')$ commute when $u_v=0$ and $u'\in X_v$, and
+$\Weil(1,g)$, $g\in\U(\Wj j)(\Ep_v)$, fixes $u$ when $u_v=0$. So a relation $T\phi=0$ (or $T\phi=\lambda\phi$) of one of these kinds gives
+$T\mathsf A\phi=\mathsf AT\phi=0$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak localHeisenbergSpan\_\allowbreak preserves\_\allowbreak type\_\allowbreak relations} and
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak cmPlaceOperator\_\allowbreak preserves\_\allowbreak type\_\allowbreak averages\_\allowbreak shape}).
+
+\emph{Step 2: local models.} (i) If $v$ does not split in $E$, let $L_v\subseteq X_v$ be the lattice of the self-dual lattices of the frames
+at $v$; it is self-dual for $(u,u')\mapsto\psi(\langle u,u'\rangle)$, and a theta function is a \emph{lattice vacuum at $v$} if it is fixed by
+$\rho(L_v)$. For $x\in X_v$ the group $\rho(L_v)$ acts on $\rho(x)\Theta^{L_v}$ ($\Theta^{L_v}$ the lattice vacua) by the character
+$l\mapsto\psi(\langle l,x\rangle)^{\pm1}$ (the sign fixed by the convention of the Heisenberg cocycle), and by self-duality these characters
+are distinct for distinct classes $x+L_v$; hence the sum of the spaces
+$\rho(x)\Theta^{L_v}$ over a set of representatives of $X_v/L_v$ is direct, and it is $\Theta$, because a theta function is fixed by
+$\rho(\varpi^NL_v)$ for some $N$ and decomposes under the finite group $L_v/\varpi^NL_v$. (ii) If $v=w\bar w$ splits in $E$, the
+decomposition $E\otimes\Ep_v=E_w\times E_{\bar w}$ splits $X_v=X_v^+\oplus X_v^-$ into two halves which are isotropic for $\langle\,,\rangle$
+and stable under $\U(\Vj j)(\Ep_v)\times\U(\Wj j)(\Ep_v)$. Through the frames, $X_v^+\cong M_{(r+t)\times r}(\Ep_v)=\mathbb M$, with the
+lattice of the frames becoming $M(\cO_v)$, and $\U(\Vj j)(\Ep_v)\cong\GL_{r+t}(\Ep_v)$, $\U(\Wj j)(\Ep_v)\cong\GL_r(\Ep_v)$ act by left and right
+multiplication. A linear form $\ell$ on $\Theta$ is \emph{invariant} if $\ell\circ\rho(y)=\ell$ for $y\in X_v^-$, and
+$c_\ell(\phi)(x)=\ell(\rho(x)\phi)$ ($x\in X_v^+$) is the \emph{coefficient function} of $\phi$ at $\ell$. We use: (S1) if $c_\ell(\phi)=0$
+for every invariant $\ell$, then $\phi=0$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak splitPlace\_\allowbreak invariantForms\_\allowbreak separate\_\allowbreak thetaFunctions}); (S2) the coefficient
+functions of $\phi$ are Schwartz in the sense of \cref{res:P6.S4.R05.L8} with one $N$ for all $\ell$; $\rho(x')$, $x'\in X_v^+$, translates
+them, $\rho(y)$, $y\in X_v^-$, multiplies them by the character $x\mapsto\psi(\langle x,y\rangle)^{\pm1}$, and for $g\in\U(\Vj j)(\Ep_v)\times
+\U(\Wj j)(\Ep_v)$ there is $s(g)\ne0$ with $c_\ell(\Weil(g)\phi)(x)=s(g)\,c_\ell(\phi)(g^{-1}\cdot x)$ for all $\ell$, $\phi$, $x$ (the
+Schr\"odinger model of the split pair, \cref{res:A.5.1}~(b), through (W1); formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak thetaFunction\_\allowbreak level\_\allowbreak and\_\allowbreak schrodinger\_\allowbreak bounded\_\allowbreak support},
+\LeanRef{GlobalTheory.\allowbreak DownLift.\allowbreak GenTwist.\allowbreak om\_\allowbreak form} and
+\LeanRef{GlobalTheory.\allowbreak DownLift.\allowbreak SplitGen.\allowbreak invForm\_\allowbreak om}). A theta function has \emph{local shape $\Psi$ at $v$},
+for a non-zero function $\Psi$ on $\mathbb M$, if all its coefficient functions are multiples of $\Psi$. The test vector $\phi^\circ$ has local
+shape $\Psi_v$ at every split $v$ (every place below $P_g\cup Q_\mu$ is split: the idempotent $\mathfrak e$ of the theta-pair law~(2) of \textup{(G2e)} is the sum of the place idempotents of $P_g\cup Q_\mu$ and satisfies $\mathfrak e\bar{\mathfrak e}=0$, so no place of $P_g\cup Q_\mu$ is its own conjugate), with $\Psi_v=\mathbf 1_{M(\cO_v)}$ if $v$ is not below $P_g\cup Q_\mu$, $\Psi_v=\mathbf 1_B$ if $v$ is below a
+level place, and $\Psi_v=\Phi_\xi$ for a character $\xi\ne1$ of the residue field (attached to the twist character of $\mu$) if $v$ is below
+a twist place of $\mu$ and no level place, and $\phi^\circ$ is a lattice vacuum at every non-split $v$ not below $P_g\cup Q_\mu$; these are
+theta-pair laws on the test vector (formalized as
+\LeanRef{GlobalTheory.\allowbreak DownLift.\allowbreak SplitGen.\allowbreak off\_\allowbreak levels},
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak typePrime\_\allowbreak fixedThetaVector\_\allowbreak schrodinger\_\allowbreak indicator},
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak productDatumTheta\_\allowbreak hasShape\_\allowbreak adjoint\_\allowbreak place} and
+\LeanRef{GlobalTheory.\allowbreak VacGood.\allowbreak fock\_\allowbreak vacua\_\allowbreak good}; the first two state that $\phi^\circ$ is fixed by the
+translations by a lattice $\Lambda\subseteq X_v^+$ and an eigenvector of those by $\Lambda^\perp\cap X_v^-$, which by (S2) forces its coefficient
+functions to be multiples of the indicator of a class of $\Lambda$).
+
+\emph{Step 3: transfer of the vacuum relations.} \emph{Let $\phi'$ be vacuum-like off $\Sigma_{\rm f}$, and assume that $\phi'$ is a lattice vacuum
+at $v$ \textup{(}$v$ not split\textup{)}, resp.\ has the local shape $\Psi_v$ of $\phi^\circ$ \textup{(}$v$ split\textup{)}. Then $\phi'$ is
+vacuum-like off $\Sigma_{\rm f}\smallsetminus\{v\}$.} Let $T=\sum_uc_u\rho(u)$ be a finite combination of translations by purely finite $u$ with
+$u_{v'}=0$ for $v'\in\Sigma_{\rm f}\smallsetminus\{v\}$, and $T\phi^\circ=0$; write $u=u_v+u'$ with $u_v\in X_v$ and $u'_v=0$. For non-split $v$, group the
+$u$ by the classes $x+L_v$ of the $u_v$: $\rho(u)$ is a scalar multiple of $\rho(u')\rho(x)\rho(u_v-x)$, so on lattice vacua it acts as
+$c'_u\rho(x)\rho(u')$ with scalars $c'_u$ depending only on $u$ and $x$, and $T\phi=\sum_x\rho(x)T_x\phi$ with $T_x=\sum_{u_v\in x+L_v}c'_u\rho(u')$ for $\phi\in\{\phi^\circ,\phi'\}$, and
+$T_x\phi\in\Theta^{L_v}$. By the directness in Step~2~(i), $T\phi^\circ=0$ gives $T_x\phi^\circ=0$ for every $x$; $T_x$ is a relation off
+$\Sigma_{\rm f}$, so $T_x\phi'=0$, and $T\phi'=0$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak DownLift.\allowbreak GenFinite.\allowbreak Inert.\allowbreak rel\_\allowbreak transfer\_\allowbreak at}). For split $v$ write
+$u_v=u^++u^-$ ($u^\pm\in X_v^\pm$). For an invariant $\ell$ and $x\in X_v^+$, the relations of Step~2 give
+$\ell(\rho(x)\rho(u)\phi)=\chi_u(x)\,\ell\bigl(\rho(u')\rho(x+u^+)\phi\bigr)$ with a scalar $\chi_u(x)$ independent of $\phi$, and $\ell\circ\rho(u')$
+is again invariant. Fix $x_0$ with $\Psi_v(x_0)\ne0$. If $\phi$ has local shape $\Psi_v$, then
+$\ell'(\rho(x'')\phi)=\Psi_v(x_0)^{-1}\Psi_v(x'')\,\ell'(\rho(x_0)\phi)$ for every invariant $\ell'$; with $\ell'=\ell\circ\rho(u')$ this gives
+\[
+\ell(\rho(x)T\phi)=\Psi_v(x_0)^{-1}\,\ell\bigl(\rho(x_0)T_x\phi\bigr),\qquad T_x=\sum_uc_u\chi_u(x)\Psi_v(x+u^+)\,\rho(u'),
+\]
+where $T_x$ is a relation off $\Sigma_{\rm f}$ commuting with $\rho(X_v)$. For $\phi=\phi^\circ$ the left side vanishes for all $\ell$ and $x$; as
+$T_x\phi^\circ$ again has local shape $\Psi_v$ (its coefficient function at $\ell$ is that of $\phi^\circ$ at the invariant form $\ell\circ T_x$),
+its coefficient functions are the multiples $\Psi_v(x_0)^{-1}\ell(\rho(x_0)T_x\phi^\circ)\Psi_v=0$, and $T_x\phi^\circ=0$ by (S1). Hence
+$T_x\phi'=0$, the left side vanishes for $\phi'$, and $T\phi'=0$ by (S1) (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak thetaShapeRelation\_\allowbreak drop\_\allowbreak splitPlace},
+\LeanRef{GlobalTheory.\allowbreak DownLift.\allowbreak GenSplit.\allowbreak relOff\_\allowbreak drop} and
+\LeanRef{GlobalTheory.\allowbreak DownLift.\allowbreak SplitGen.\allowbreak likeOff\_\allowbreak drop}).
+
+By Steps~1 and~3 it suffices to write $\phi=\sum_k\Weil(1,g_k)\mathsf A_k\phi$ with $g_k\in\U(\Wj j)(\Ep_v)$ and $\mathsf A_k\in\mathcal A_v$ such that
+each $\mathsf A_k\phi$ is a lattice vacuum at $v$, resp.\ has local shape $\Psi_v$. We use the following assembly at split places.
+
+\emph{(S3) Let $v$ be split and suppose that every coefficient function of $\phi$ is a finite linear combination of translates $\Psi_v^\gamma$,
+$\gamma\in\GL_r(\Ep_v)$. Then $\phi=\sum_k\Weil(1,g_k)\phi_k$ with $g_k\in\U(\Wj j)(\Ep_v)$ and $\phi_k\in\mathcal A_v\phi$ of local shape
+$\Psi_v$.} By (S2) the coefficient functions of $\phi$ lie in a finite-dimensional space, so they lie in the span $U$ of finitely many linearly
+independent translates $\Psi_1,\dots,\Psi_K$ of $\Psi_v$: $c_\ell(\phi)=\sum_ka_k(\ell)\Psi_k$. Choose points $x_1,\dots,x_K$ with
+$\det(\Psi_k(x_m))\ne0$; then $a_k(\ell)=\sum_m\beta_{km}c_\ell(\phi)(x_m)$ with $(\beta_{km})$ the inverse matrix. For each $m$ and $k$ there is
+$\phi_{m,k}$ of the required form with $c_\ell(\phi_{m,k})=c_\ell(\phi)(x_m)\Psi_k$ for all $\ell$: with $\Lambda=\varpi^{N'}M(\cO_v)$ for $N'$ large,
+multiplication of coefficient functions by $\mathbf 1_\Lambda$ is a finite combination $E_\Lambda$ of the $\rho(y)$, $y\in X_v^-$ (finite Fourier
+analysis, by (S2)); $E_\Lambda\rho(x_m)\phi$ has coefficient functions $c_\ell(\phi)(x_m)\mathbf 1_\Lambda$; a finite combination of its
+translates by $\rho(X_v^+)$ has coefficient functions $c_\ell(\phi)(x_m)\Psi_v$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak exists\_\allowbreak localTranslatesSpan\_\allowbreak prescribedCoefficient}); and a translate by
+$\Weil(1,g)$ turns $\Psi_v$ into $s(g)\Psi_k$ by (S2). Then $\phi'=\sum_{k,m}\beta_{km}\phi_{m,k}$ has $c_\ell(\phi')=c_\ell(\phi)$ for all $\ell$, so
+$\phi=\phi'$ by (S1) (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak thetaFunction\_\allowbreak mem\_\allowbreak span\_\allowbreak of\_\allowbreak coefficientSpan}).
+
+\emph{Step 4: the four cases.} (A) \emph{$v$ below a level place $P$.} By the level type of $\phi$ at $v$ and the action of the lifts of the
+elements of $K_1\subseteq\GL_{r+t}(\cO_v)$ in the level subgroup (the scalar of (S2) is cancelled by the level character), the coefficient
+functions of $\phi$ are invariant under $K_1$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak schrodingerFunction\_\allowbreak invariant\_\allowbreak typePrime}); by the cleanness of $\phi$ on $\Sigma_{\rm f}$ with
+$\mathrm{tr}=0$, applied with lifts at $v$ of the elements of $G_{\mathsf a}$, their averages $\sum_{g\in G_{\mathsf a}}c_\ell(\phi)(\mathrm{diag}(\hat g,1)x)$
+vanish, the character $c_{P,\mathsf v,0,\varsigma}$ of the average cancelling that of the Weil action for the appropriate sign $\varsigma$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak schrodinger\_\allowbreak hyperplane\_\allowbreak averages\_\allowbreak vanish}). By
+\cref{res:P6.S4.R05.L8}~(b) and (S3) we are done (the formal proof assembles the pieces directly, constant on the sets $B\gamma^{-1}$:
+\LeanRef{GlobalTheory.\allowbreak DownLift.\allowbreak GenSplit.\allowbreak piece}).
+(B) \emph{$v$ below a twist place $P$ of $\mu$, not below a level place.} The level subgroup contains lifts at $v$ of the elements of the
+group $I$ of \cref{res:P6.S4.R05.L8}~(c), and $\phi$, $\phi^\circ$ are both of level type for them; by (S2) the coefficient functions of $\phi$
+satisfy the cross law $c_\ell(\phi)(hx)\Phi_\xi(x')=c_\ell(\phi)(x)\Phi_\xi(hx')$ ($h\in I$) of \cref{res:P6.S4.R05.L8}~(c) (formalized as
+\LeanRef{GlobalTheory.\allowbreak DownLift.\allowbreak GenTwist.\allowbreak cross\_\allowbreak law}), so they lie in the span of the translates of $\Phi_\xi$
+by \cref{res:P6.S4.R05.L8}~(c), and (S3) applies.
+(C) \emph{$v$ split, not below $P_g\cup Q_\mu$.} The level subgroup contains the stabiliser $K_{V,v}\cong\GL_{r+t}(\cO_v)$ of the lattice at $v$
+with trivial level character, and $K_{V,v}$ fixes $\phi^\circ$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak DownLift.\allowbreak SplitGen.\allowbreak off\_\allowbreak levels}); so $K_{V,v}$ fixes $\phi$, the scalar $s$ of (S2) is $1$
+on $K_{V,v}$ (compare with $\phi^\circ$), the coefficient functions of $\phi$ are $\GL_{r+t}(\cO_v)$-invariant, and \cref{res:P6.S4.R05.L8}~(a)
+and (S3) apply (formalized as \LeanRef{GlobalTheory.\allowbreak DownLift.\allowbreak SplitGen.\allowbreak mem\_\allowbreak span\_\allowbreak vacGen}).
+(D) \emph{$v$ not split, not below $P_g\cup Q_\mu$.} Then $v$ is inert, of odd residue characteristic (the places above $2$ split), and the
+splitting characters are unramified at $v$ (level laws); by (W2) every
+lattice vacuum at $v$ is fixed by $K_{V,v}\times K_{W,v}$, the stabilisers of the lattices (formalized as
+\LeanRef{GlobalTheory.\allowbreak VacFixInert.\allowbreak vacFix\_\allowbreak of\_\allowbreak inert}), and $K_{V,v}$ lies in the level subgroup with trivial
+character, so $\Weil(\kappa,1)\phi=\phi$ for $\kappa\in K_{V,v}$. With $\rho$ restricted to $X_v$ and the action of
+$\U(\Vj j)(\Ep_v)\times\U(\Wj j)(\Ep_v)$, the space $\Theta$ satisfies the hypotheses (i) to (iv) of \cref{res:P4.S5.R01}, the lattice vacua being
+those at $v$ (formalized as \LeanRef{GlobalTheory.\allowbreak DownLift.\allowbreak GenFinite.\allowbreak Inert.\allowbreak exists\_\allowbreak pair}). Write
+$\phi=\sum_k\rho(x_k)t_k$ over distinct classes $x_k+L_v$ with $t_k\in\Theta^{L_v}$ (Step~2~(i)); the $t_k$ are the components of $\phi$ in the
+direct sum, obtained from $\phi$ by elements of $\mathcal A_v$ (projection to an eigenspace of the finite group $L_v/\varpi^NL_v$, then
+$\rho(-x_k)$). Let $b_1,\dots,b_d$ be a basis of the span of the $t_k$ and $\lambda_i$ linear forms on $\Theta^{L_v}$ extending the coordinate
+forms. By the directness, $\rho(x)s\mapsto\rho(x)\lambda_i(s)b_i$ ($s\in\Theta^{L_v}$) defines an endomorphism $\mathsf B_i$ of $\Theta$
+(formalized as \LeanRef{GlobalTheory.\allowbreak DownLift.\allowbreak GenFinite.\allowbreak Inert.\allowbreak exists\_\allowbreak ext}), and $\mathsf B_i$
+commutes with the $\Weil(\kappa,1)$, $\kappa\in K_{V,v}$, since $\Weil(\kappa,1)\rho(x)s=\rho(\kappa x)s$ for lattice vacua $s$. So
+$\phi_i=\mathsf B_i\phi=\sum_k\lambda_i(t_k)\rho(x_k)b_i$ is fixed by $K_{V,v}$, lies in the $\rho$-cyclic span of the lattice vacuum $b_i$, and
+$\phi=\sum_i\phi_i$. By Howe's lemma (\cref{res:P4.S5.R01}~(a), applied to the $\rho$-cyclic span of $b_i$, which is stable under the local Weil
+action; formalized as \LeanRef{GlobalTheory.\allowbreak Hk3.\allowbreak howe\_\allowbreak on\_\allowbreak span}), $\phi_i$ lies in the span of the
+$\Weil(1,g)b_i$, $g\in\U(\Wj j)(\Ep_v)$. The $b_i$ are lattice vacua at $v$ and lie in the span of the $t_k$, hence in $\mathcal A_v\phi$
+(formalized as \LeanRef{GlobalTheory.\allowbreak DownLift.\allowbreak GenFinite.\allowbreak Inert.\allowbreak howe\_\allowbreak killed}).
+\end{proof}
+
+\begin{lemma}[Generation by finite-like theta functions]\label{res:P6.S4.R05.L10}\Origin{F}
+Let $(\mathsf R,\mathsf F)$ satisfy \textup{(G)} and \textup{(W)}, assume Howe's lemma \textup{(\cref{res:P4.S5.R01}~(a))}, and let
+$1\le j\le m$, $\mu\in\mathrm{Tup}$. Every theta function $\phi$ of level type, that is, with $\Weil(\kappa,1)\phi=\chi^{\rm lev}(\kappa)^{-1}\phi$ for every $\kappa\in J$ \textup{(}$J$ and $\chi^{\rm lev}=\chi_J$ as defined before \cref{res:P6.S4.R05.L8}\textup{)}, which is annihilated by all the level averages
+$\sum_{g\in\mathsf G}c_{P,\mathsf v,\mathrm{tr},\varsigma}(g)\,\chi'(\kappa_g)^{-1}\Weil(\kappa_g^{-1},1)$ \textup{(}with $\chi'=\chi_{Q_{\rm env}}$ the parahoric character of $L^V_{j,\mu}$, $P\in P_g$,
+$0\ne\mathsf v\in k_P^r$, $\mathrm{tr}\in\{0,1\}$, $\varsigma=\pm1$, and all lifts $\kappa_g\in Q_{\rm env}$ of $g\in\mathsf G$\textup{)} lies in the span of the translates
+$\Weil(1,g')\phi'$ \textup{(}$g'\in G_W$\textup{)} of finite-like theta functions $\phi'$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak T.\allowbreak thetaFunction\_\allowbreak levelType\_\allowbreak mem\_\allowbreak span\_\allowbreak translates, GlobalTheory.\allowbreak DownLift.\allowbreak GenFinite.\allowbreak gen\_\allowbreak of\_\allowbreak type\_\allowbreak clean, GlobalTheory.\allowbreak DownLift.\allowbreak GenFinite.\allowbreak mem\_\allowbreak span\_\allowbreak gen\_\allowbreak of\_\allowbreak step}\par}
+\begin{proof}\sloppy
+Let $\mathcal S$ be the span of the translates of finite-like theta functions; it is stable under every $\Weil(1,g')$. There is a finite set
+$\Sigma_{\rm f}$ of finite places of $\Ep$ such that the given $\phi$ is vacuum-like off $\Sigma_{\rm f}$: choose $\Sigma_{\rm f}$ so large that the Heisenberg translations by the
+self-dual lattices at the finite places outside $\Sigma_{\rm f}$ fix both $\phi^\circ\ne0$ and $\phi$ (each is fixed by the translations by an open
+subgroup); then a combination of translations off $\Sigma_{\rm f}$ kills a non-zero vector fixed by these lattices if and only if its coefficients,
+summed over the classes modulo the lattices with the cocycle factors, vanish, a condition independent of the vector (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak exists\_\allowbreak places\_\allowbreak thetaFunction\_\allowbreak fixedVectorShape}). As $\phi$ is of level
+type and clean on every set, it suffices to show, by induction on $\abs{\Sigma_{\rm f}}$, that every theta function of level type on $\Sigma_{\rm f}$, clean on
+$\Sigma_{\rm f}$ and vacuum-like off $\Sigma_{\rm f}$ lies in $\mathcal S$. For $\Sigma_{\rm f}=\emptyset$ it is finite-like. Otherwise choose $v\in\Sigma_{\rm f}$:
+\cref{res:P6.S4.R05.L9} writes it as a combination of translates $\Weil(1,g)\phi'$ with $\phi'$ satisfying the three conditions for
+$\Sigma_{\rm f}\smallsetminus\{v\}$; by induction $\phi'\in\mathcal S$, hence $\Weil(1,g)\phi'\in\mathcal S$.
+\end{proof}
+
+\medskip\noindent\textbf{Good types.} The vanishing \cref{res:P6.S4.R05.L5}~(iv) reduces, through (G2) and (G5), to a statement on the
+groups $\GL_r(\F_g)$. We use the conventions of Part~VIII: label data (\cref{res:P8.S7.R01}), the labelling of cuspidal representations
+relative to them, labels of irreducible representations and the series idempotents $e(\mathfrak f)$ (paragraph before \cref{res:P8.S7.R02});
+the product of the group algebra is convolution, $(aa')(h'')=\sum_{hh'=h''}a(h)a'(h')$.
+
+\begin{lemma}[Series idempotents kill twisted mirabolic averages]\label{res:P6.S4.R05.L11}\Origin{F}
+Let $g$ be a prime, $(\mathrm{te},(\gamma_d))$ a label datum for $g$ \textup{(}\cref{res:P8.S7.R01}\textup{)} with a labelling of cuspidal
+representations relative to it, $\mathsf r\ge1$, and $e(\mathfrak f)\in\C[\GL_{\mathsf r}(\F_g)]$ the series idempotent of
+$\mathfrak f\in\F_g[X]$. Let $c\in\F_g^\times$ and let $\theta$ be the character of $\F_g^\times$ with $\theta(\gamma_1)=\mathrm{te}(c)$. For
+$0\ne\mathsf a\in\F_g^{\mathsf r}$ let $H_{\mathsf a,1}$ be the group of the $h\in\GL_{\mathsf r}(\F_g)$ with $h\mathsf y-\mathsf y\in\F_g\mathsf a$
+for all $\mathsf y$, $H_{\mathsf a,0}$ the group of the $h$ with $h\mathsf y=\mathsf y$ whenever $\mathsf a\cdot\mathsf y=0$, and
+$m_{\mathsf a,\mathrm{tr}}=\sum_{h\in H_{\mathsf a,\mathrm{tr}}}\theta(\det h)[h]$. If neither $c$ nor $c^{-1}$ is a root of $\mathfrak f$, then
+$e(\mathfrak f)\,m_{\mathsf a,\mathrm{tr}}=0$ for every $\mathsf a\ne0$ and $\mathrm{tr}\in\{0,1\}$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak GoodTypeNoChi.\allowbreak seriesKillsAvg, GlobalTheory.\allowbreak MirAvg.\allowbreak SeriesKillsAvg}\par}
+\begin{proof}\sloppy
+The formal statement is the case of the labelling given by Green's character formula relative to the label datum
+(\cref{res:P8.S7.R01}); the proof below uses of the labelling only that the cuspidal character $\theta_1(\alpha,\cdot)$ of $\GL_1(\F_g)$ has
+label $X-\alpha$. Only the hypothesis $\mathfrak f(c^{-1})\ne0$ is used. Since $e(\mathfrak f)$ is the sum of the central idempotents $z_\chi$
+of the irreducible characters $\chi$ with label $\mathfrak f$ (\cref{res:A.7.11}~(a), \cref{res:A.7.13}~(e)), it suffices to show $z_\chi m=0$ for such $\chi$, $m=m_{\mathsf a,\mathrm{tr}}$.
+
+\emph{Step 1: a trace criterion.} In a representation $\pi$ with character $\chi$, $\abs{H}^{-1}\pi(m)$ ($H=H_{\mathsf a,\mathrm{tr}}$) is the
+projector onto the vectors on which $H$ acts by $(\theta\circ\det)^{-1}$; so $\pi(m)=0$ if and only if its trace $\operatorname{tr}(m\mid\chi)$
+vanishes, and $z_\chi m=0$ if and only if $\pi(m)=0$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak centralIdempotent\_\allowbreak mul\_\allowbreak mirabolicDetAverage\_\allowbreak eq\_\allowbreak zero}).
+
+\emph{Step 2: reduction to a coordinate vector.} Conjugation by $\gamma\in\GL_{\mathsf r}(\F_g)$ maps $H_{\mathsf a,1}$ to $H_{\gamma\mathsf a,1}$ and
+$H_{\mathsf a,0}$ to $H_{(\gamma^{\mathsf T})^{-1}\mathsf a,0}$ and preserves $\det$; as $\chi$ is a class function and $\GL_{\mathsf r}(\F_g)$ is
+transitive on non-zero vectors, the trace does not depend on $\mathsf a$; take $\mathsf a=e_{\mathsf r}$ for $\mathrm{tr}=0$ and $\mathsf a=e_1$ for
+$\mathrm{tr}=1$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak trace\_\allowbreak mirabolicDetCharacterAverage\_\allowbreak vector\_\allowbreak indep}).
+
+\emph{Step 3: Harish-Chandra restriction.} $H_{e_{\mathsf r},0}$ is the group of the matrices
+$\left(\begin{smallmatrix}1_{\mathsf r-1}&\mathsf u\\0&x\end{smallmatrix}\right)$, the product of the unipotent radical $N_{\mathsf r-1,1}$ of the
+standard parabolic subgroup of type $(\mathsf r-1,1)$ with $1\times\GL_1$, and $\det$ is $x$; so
+$\operatorname{tr}(m\mid\chi)=g^{\mathsf r-1}\sum_{x\in\F_g^\times}\theta(x)\,({}^*\!R\chi)(1,x)$, where ${}^*\!R\chi$ is the Harish-Chandra
+restriction of $\chi$ to the Levi subgroup $\GL_{\mathsf r-1}\times\GL_1$ (the average of $\chi$ over the cosets of $N_{\mathsf r-1,1}$). In the same
+way $H_{e_1,1}$ consists of the matrices $\left(\begin{smallmatrix}x&\mathsf u\\0&1_{\mathsf r-1}\end{smallmatrix}\right)$, and
+$\operatorname{tr}(m\mid\chi)=g^{\mathsf r-1}\sum_x\theta(x)({}^*\!R\chi)(x,1)$ for the Levi subgroup $\GL_1\times\GL_{\mathsf r-1}$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak trace\_\allowbreak mirabolicDetAverage\_\allowbreak eq\_\allowbreak harishChandraRestriction}).
+
+\emph{Step 4: a constituent.} Decompose ${}^*\!R\chi=\sum m_{\sigma,\lambda}\,\sigma\otimes\lambda$ into irreducible characters
+($\lambda$ of $\GL_1$); since $\sum_x\theta(x)\lambda(x)=(g-1)\delta_{\lambda,\theta^{-1}}$, a non-zero trace gives an irreducible $\sigma$ of
+$\GL_{\mathsf r-1}(\F_g)$ with $m_{\sigma,\theta^{-1}}\ne0$, and by Frobenius reciprocity for Harish-Chandra induction $R$ and restriction
+${}^*\!R$, $\chi$ is a constituent of $R(\sigma\otimes\theta^{-1})$ (resp.\ $R(\theta^{-1}\otimes\sigma)$) (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak exists\_\allowbreak irr\_\allowbreak harishChandraInduction\_\allowbreak thetaInv\_\allowbreak det}).
+
+\emph{Step 5: the label.} Let $\sigma$ be a constituent of the Harish-Chandra induction of a tensor product of cuspidal characters
+$\tau'_1,\dots,\tau'_{\mathsf s'}$ (every irreducible character has such a cuspidal support). By transitivity of Harish-Chandra induction,
+$\chi$ is a constituent of the induction of $\tau'_1\otimes\dots\otimes\tau'_{\mathsf s'}\otimes\theta^{-1}$ (in the appropriate order); it is also
+a constituent of the induction of the cuspidal characters $\tau_1,\dots,\tau_{\mathsf s}$ of a presentation with $\mathfrak f=\prod_c
+\operatorname{lab}(\tau_c)$. By Harish-Chandra's theorem (the Mackey formula for cuspidal data, \cref{res:A.7.13}~(d): two such inductions have a common constituent
+only if the two families of cuspidal characters agree up to order and isomorphism; formalized as
+\LeanRef{GlobalTheory.\allowbreak GLq.\allowbreak IpCuspProd.\allowbreak ip\_\allowbreak hcL\_\allowbreak cusp}), some $\tau_c$ is the character
+$\theta^{-1}\circ\det$ of $\GL_1(\F_g)$, which is $\theta_1(c^{-1},\cdot)$ and has label $X-c^{-1}$. Hence $X-c^{-1}$ divides $\mathfrak f$,
+contrary to the hypothesis (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak detCharacterLabel\_\allowbreak root\_\allowbreak of\_\allowbreak harishChandraConstituent}). So the trace is
+$0$, and $z_\chi m=0$ by Step~1.
+
+Harish-Chandra induction and restriction, their adjunction and transitivity, the existence of cuspidal supports and the Mackey formula for
+cuspidal data are classical (Harish-Chandra; \cref{res:A.7.13}~(a)--(d)), and are proved in the formalization.
+\end{proof}
+
+\begin{lemma}[Generation and good types]\label{res:P6.S4.R05.L5}\Origin{F}
+Let $(\mathsf R,\mathsf F)$ satisfy \textup{(G)} \textup{(}with $(\lambda_0(\tau),\dots,\lambda_{r-1}(\tau))=(v_1(\tau),\dots,v_{k-1}(\tau),-b_1(\tau),\dots,-b_m(\tau))$ from \cref{res:P3.S4.R01} in \textup{(G7)}, satisfying $\lambda_\iota(\tau)-\lambda_{\iota+1}(\tau)\ge100r^4$ for $0\le\iota\le r-2$\textup{)} and \textup{(W)}, assume Howe's lemma \textup{(\cref{res:P4.S5.R01}~(a))} for~\textup{(ii)}, and let $1\le j\le m$, $\mu\in\mathrm{Tup}$, $y\in\mathcal H_{j,\mu}$.
+For every theta function $\phi$, linear form $\alpha$ and $g\in G_W$ the integrand of \eqref{eq:P6S4b-thint} is
+integrable on $\mathcal F$, and $\Theta(y;\phi,\alpha)(g)$ is linear in $\phi$ and satisfies
+$\Theta(y;\Weil(1,g')\phi,\alpha)(g)=\Theta(y;\phi,\alpha)(gg')$. Moreover:
+\begin{enumerate}[label=(\roman*)]
+\item (archimedean generation) if $\theta_F(y)=0$, then $\Theta(y;\phi,\alpha)=0$ for every finite-like $\phi$ and every
+$\alpha$;
+\item (finite generation) if $y$ has no level character and $\Theta(y;\phi,\alpha)=0$ for every finite-like $\phi$ and
+every $\alpha$, then $y$ has no non-zero lift;
+\item (good lifts) if $y$ is of good type, then $e_j(\theta_G(y))=\theta_F(y)$;
+\item (good types have no level character) if $y$ is of good type, then $y$ has no level character.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak T.\allowbreak thetaLift\_\allowbreak generation\_\allowbreak at\_\allowbreak realPlaces, GlobalTheory.\allowbreak T.\allowbreak thetaLift\_\allowbreak generation\_\allowbreak finitePlaces, GlobalTheory.\allowbreak T.\allowbreak downwardThetaLift\_\allowbreak preserves\_\allowbreak good, GlobalTheory.\allowbreak T.\allowbreak goodTypes\_\allowbreak exclude\_\allowbreak levelCharacter, GlobalTheory.\allowbreak T.\allowbreak integrableOn\_\allowbreak downwardThetaLift\_\allowbreak integrand, GlobalTheory.\allowbreak DownLift.\allowbreak GenFinite.\allowbreak downInt\_\allowbreak transl}\par}
+\begin{proof}
+\sloppy Since $\Vj j$ is definite, $G_V=\Gamma_V\mathcal C$ for a compact set $\mathcal C$, and the theta kernel satisfies the standard growth
+bound $\abs{\theta(h,g;\phi)}\le C\,\mathrm{sob}_{\mathsf d}(\phi)\,(\mathrm{ht}(h)\mathrm{ht}(g))^{A}$ \textup{(}\cref{res:A.5.19}, in the form with the constant controlled by a Sobolev norm, formalized as \LeanRef{GlobalTheory.\allowbreak KernelSeminorm.\allowbreak thetaGrowth}\textup{)} for a Sobolev norm $\mathrm{sob}_{\mathsf d}$
+in the archimedean variables, with $C$ depending only on an open subgroup fixing $\phi$ under the finite Heisenberg translations; using
+$\theta(\gamma h,g;\phi)=\theta(h,g;\phi)$ ($\gamma\in\Gamma_V$) the kernel is bounded on $\mathcal F$, and $\alpha\circ\tilde y$ is
+integrable there, so the integrand of \eqref{eq:P6S4b-thint} is integrable (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak integrableOn\_\allowbreak downwardThetaLift\_\allowbreak integrand}); linearity in $\phi$ is clear, and the
+translation rule follows from $\theta(h,g;\Weil(1,g')\phi)=(\Weil(h,g)\Weil(1,g')\phi)(0)=\theta(h,gg';\phi)$.
+
+(i) Suppose $\theta_F(y)=0$. \emph{Step (a).} For a lowest $K$-type tensor $\mathsf v$ let $T_{\mathsf v}\in\End(\mathcal W_j)$ be defined by
+$\alpha(T_{\mathsf v}\mathsf w)=\Theta(y;\phi_{j,\mu}(\iota(\mathsf v,\mathsf w)),\alpha)(g)$ for all $\mathsf w$ and linear forms $\alpha$
+($g$ fixed). The change of variables $h\mapsto hu$ ($u\in G_{V,\infty}$) on the fundamental domain, together with
+$\tilde y(hu)=\rho_j(u)^{-1}\tilde y(h)$ and $\Weil(u,1)\phi_{j,\mu}(\iota(\mathsf v,\mathsf w))=\phi_{j,\mu}(\iota(\mathsf v,\rho_j(u)\mathsf w))$,
+shows that $T_{\mathsf v}$ commutes with $\rho_j(G_{V,\infty})$; by Schur's lemma $T_{\mathsf v}=c_{\mathsf v}\cdot1$. The trace of
+$T_{\mathsf v}$ is $\sum_k\Theta(y;\phi_{j,\mu}(\iota(\mathsf v,e_k)),e_k^*)(g)$ for a basis $(e_k)$ with dual basis $(e_k^*)$, which is
+the value of $\theta_F(y)$ at $\mathsf v$ and $g$ (theta-pair law defining $\theta_F$), hence $0$; so $c_{\mathsf v}\dim\mathcal W_j=0$,
+$c_{\mathsf v}=0$, and the theta integrals of $y$ against all $\phi_{j,\mu}(\iota(\mathsf v,\mathsf w))$ vanish (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak theta\_\allowbreak lift\_\allowbreak vanishes\_\allowbreak single\_\allowbreak coefficient\_\allowbreak of\_\allowbreak kernel\_\allowbreak kills}).
+\emph{Step (b).} The forms $(\mathsf p,\alpha)\mapsto\Theta(y;\phi_{j,\mu}(\mathsf p),\alpha)(g)$ are $G_{V,\infty}$-equivariant (as in
+Step~(a)) and their vanishing is preserved by the derivatives of the action of the Lie algebra of $\U(\Wj j)(\Ep\otimes\R)$ on the
+polynomial Fock space. Indeed, let $X$ lie in the Lie algebra of $\U(\Wj j)$ at a real place $\tau$, and let $\mathsf p,\mathsf p'$ be polynomials with $\frac{d}{ds}\bigl(\Weil(1,\exp(sX)^{(\tau)})\phi_{j,\mu}(\mathsf p)\bigr)(\mathsf x)|_{s=0}=\phi_{j,\mu}(\mathsf p')(\mathsf x)$ for all $\mathsf x$ \textup{(}by \textup{(W3)} this is the action of $X$ on the polynomial Fock space\textup{)}. For every theta function $\phi$ and every $(h,g')$ the function $s\mapsto\theta(h,g'\exp(sX)^{(\tau)};\phi)$ is differentiable at $s=0$, with derivative the theta kernel at $(h,g')$ of the theta function $\partial_X\phi=\frac{d}{ds}\Weil(1,\exp(sX)^{(\tau)})\phi|_{s=0}$ \textup{(}formalized as \LeanRef{GlobalTheory.\allowbreak Chain.\allowbreak LiftReg.\allowbreak tame\_\allowbreak dOmT}\textup{)}, and $\partial_X\phi_{j,\mu}(\mathsf p)=\phi_{j,\mu}(\mathsf p')$. So the $s$-derivative of the integrand $\theta(h,g\exp(sX)^{(\tau)};\phi_{j,\mu}(\mathsf p))\,\alpha(\tilde y(h))$ is $\theta(h,g\exp(sX)^{(\tau)};\phi_{j,\mu}(\mathsf p'))\,\alpha(\tilde y(h))$; this function of $(h,s)$ is continuous (pointwise continuity in \textup{(W1)}) and left $\Gamma_V$-invariant in $h$, hence bounded on $G_V\times[-1,1]$ because $G_V=\Gamma_V\mathcal C$ with $\mathcal C$ compact, and $\mathcal F$ has finite measure. By dominated convergence the derivative may be taken under the integral sign, so that $\frac{d}{ds}\Theta(y;\phi_{j,\mu}(\mathsf p),\alpha)(g\exp(sX)^{(\tau)})|_{s=0}=\Theta(y;\phi_{j,\mu}(\mathsf p'),\alpha)(g)$; if $\Theta(y;\phi_{j,\mu}(\mathsf p),\alpha)$ vanishes identically, then so does $\Theta(y;\phi_{j,\mu}(\mathsf p'),\alpha)$ \textup{(}formalized as \LeanRef{GlobalTheory.\allowbreak T.\allowbreak thetaLift\_\allowbreak vanishing\_\allowbreak preserved\_\allowbreak by\_\allowbreak realLieDerivative}\textup{)}. The $\rho_j^\vee$-isotypic part of the polynomial Fock space is
+generated, as a module over that Lie algebra, by the images $\iota(\mathsf v,\mathsf w)$ of the lowest $K$-type: this is the classical
+description of the Fock space of a compact dual pair by joint harmonics (Kashiwara and Vergne; \cref{res:A.5.21}~(c), at each real
+place), proved from scratch in the formalization (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak equivariant\_\allowbreak bilinearForms\_\allowbreak vanish\_\allowbreak of\_\allowbreak io\_\allowbreak generation\_\allowbreak real}).
+Hence $\Theta(y;\phi_{j,\mu}(\mathsf p),\alpha)=0$ for all $\mathsf p$ and $\alpha$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak realFockThetaLift\_\allowbreak vanishing\_\allowbreak of\_\allowbreak generating\_\allowbreak vectors}).
+\emph{Step (c).} Let $\phi$ be finite-like and suppose $\Theta(y;\phi,\alpha)(g)\ne0$; put $c_0=\abs{\Theta(y;\phi,\alpha)(g)}>0$. By the
+growth bound above, applied to $\phi-\phi_{j,\mu}(\mathsf p)$ (fixed by a common open subgroup), there are $\mathsf d$ and
+$\delta_0>0$ with $\abs{\Theta(y;\phi,\alpha)(g)-\Theta(y;\phi_{j,\mu}(\mathsf p),\alpha)(g)}<c_0$ whenever
+$\mathrm{sob}_{\mathsf d}(\phi-\phi_{j,\mu}(\mathsf p))<\delta_0$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak downward\_\allowbreak theta\_\allowbreak integral\_\allowbreak sobolev\_\allowbreak continuous}). A finite-like theta function is a
+limit of Fock theta functions $\phi_{j,\mu}(\mathsf p)$ in every such norm: the Fock vectors (polynomials times the Gaussian at the real
+places, times finite theta functions) are dense in every Sobolev norm, as the Hermite functions are dense in the Schwartz space (\cref{res:A.5.17}~(a), (b)); there is
+a finite combination $\mathsf P_f$ of Heisenberg translations by purely finite elements which maps each such Fock vector to a multiple of
+a Fock vector built on the test vector $\phi^\circ_{j,\mu}$ and fixes every finite-like $\phi$ (it is a projector onto the vacuum
+line of the finite part, and finite-like functions are annihilated by the same relations as $\phi^\circ_{j,\mu}$); and $\mathsf P_f$ is
+bounded in Sobolev norm (formalized as \LeanRef{GlobalTheory.\allowbreak T.\allowbreak thetaFunction\_\allowbreak fixedFinitePart\_\allowbreak sobolevLimit\_\allowbreak fockVectors}).
+Choosing such a $\mathsf p$ gives $c_0<c_0$, a contradiction.
+
+(ii) Let $\mathcal P$ be the set of theta functions $\phi$ with $\Theta(y;\phi,\alpha)=0$ for all $\alpha$; by linearity it
+is a linear subspace. Every theta function lies in the span of the \emph{level-type} theta functions (on which each
+$\kappa$ in the level subgroup acts by $\chi^{\rm lev}(\kappa)^{-1}$) and of the differences
+$\Weil(\kappa,1)\phi-\chi^{\rm lev}(\kappa)^{-1}\phi$: $\phi$ is fixed by an open normal subgroup of finite index of the level
+subgroup on which $\chi^{\rm lev}$ is trivial, and $\phi$ minus its $\chi^{\rm lev}$-average over the finite quotient is a sum of such
+differences (formalized as \LeanRef{GlobalTheory.\allowbreak T.\allowbreak thetaFunction\_\allowbreak mem\_\allowbreak span\_\allowbreak levelType\_\allowbreak differences}).
+The differences lie in $\mathcal P$ because
+$\Theta(y;\Weil(\kappa,1)\phi,\alpha)=\chi^{\rm lev}(\kappa)^{-1}\Theta(y;\phi,\alpha)$, by the change of variables $h\mapsto h\kappa$ on the
+fundamental domain and the level law $\tilde y(h\kappa)=\chi^{\rm lev}(\kappa)\tilde y(h)$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak downwardLift\_\allowbreak level\_\allowbreak acts\_\allowbreak by\_\allowbreak inverse\_\allowbreak character}). Every level-type theta
+function lies in the span of the clean level-type theta functions (those annihilated by all level averages below) and of the level averages
+$\sum_{g\in\mathsf G}c_{P,\mathsf v,\mathrm{tr},\varsigma}(g)\,\chi'(\kappa_g)^{-1}\Weil(\kappa_g^{-1},1)\phi$ ($\kappa_g\in G_V$
+lifting $g$, $\chi'$ the character of the flag level structure): the finite group $\mathsf G$ acts on the level-type theta functions
+by $g\mapsto\chi'(\kappa_g)^{-1}\Weil(\kappa_g^{-1},1)$, the family of the functions $c_{P,\mathsf v,\mathrm{tr},\varsigma}$ is stable under
+conjugation in $\mathsf G$, and in a finite-dimensional representation of a finite group every vector lies in the span of the vectors
+annihilated by all operators $\sum_gc(g)g$ of a conjugation-stable family and of the images of these operators (decompose into isotypic
+components; formalized as \LeanRef{GlobalTheory.\allowbreak T.\allowbreak thetaFunction\_\allowbreak levelType\_\allowbreak mem\_\allowbreak span\_\allowbreak averages}). The level
+averages lie in $\mathcal P$ because $y$ has no level character: by the same change of variables the theta integral of a level average of
+$\phi$ is the theta integral of $\phi$ against $\mathrm{av}(c_{P,\mathsf v,\mathrm{tr},\varsigma})(\alpha\circ\tilde y)=0$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak level\_\allowbreak averages\_\allowbreak theta\_\allowbreak pair\_\allowbreak zero\_\allowbreak without\_\allowbreak character}). Every clean
+level-type theta function lies in the span of the translates $\Weil(1,g')\phi'$ of finite-like $\phi'$ by \cref{res:P6.S4.R05.L10}
+(proved place by place, \cref{res:P6.S4.R05.L9}, with Howe's lemma at the inert places). The translates lie in $\mathcal P$ by hypothesis
+and the translation rule.
+Hence $\mathcal P$ contains every theta function: $y$ has no non-zero lift.
+
+(iii) For $g\in\mathsf G$ choose a lift $\kappa_g\in G_V$ of the level element and $y_g\in\mathcal H$ with
+$\tilde y_g=\mathrm{act}(g)\tilde y$: the space $\{\tilde y\}$ is stable under the level action by the model laws (formalized as
+\LeanRef{GlobalTheory.\allowbreak GoodLift.\allowbreak translate\_\allowbreak of\_\allowbreak core}). Because $y$ is of good type,
+$\sum_ge^{\rm good}(g)\tilde y_g=\tilde y$ (formalized as \LeanRef{GlobalTheory.\allowbreak GoodLift.\allowbreak sum\_\allowbreak translates}). The full lift
+intertwines the level actions, $\mathrm{act}^W(g)\theta_F(y)=\theta_F(y_g)$, on the lowest $K$-type. Here $\kappa_g\in Q_{\rm env}$ is a lift of $g$ as defined before \cref{res:P6.S4.R05.L8}, so that $\tilde y_g(h)=\chi'(\kappa_g)^{-1}\tilde y(h\kappa_g)$ with $\chi'=\chi_{Q_{\rm env}}$, and $\mathrm{act}^W(g)$ is the level action of $g$ for $(\beta_{W,j},L^W_j(\mathsf 1))$; on functions of the type of $L^W_j(\mathsf 1)$, in particular on the values of the elements of $\mathcal M_j$, it is the right translation by any lift $\kappa'_g\in\U(\Wj j)_{\rm f}$ of $g$ for $(\beta_{W,j},L^W_j(\mathsf 1))$, and such lifts exist by the group and level laws (formalized as \LeanRef{GlobalTheory.\allowbreak GoodLift.\allowbreak liftsW\_\allowbreak of\_\allowbreak core} and \LeanRef{GlobalTheory.\allowbreak ThetaProjEquiv.\allowbreak finiteGroup\_\allowbreak acts\_\allowbreak by\_\allowbreak lift\_\allowbreak translation\_\allowbreak principalType}). The key local fact is the joint level equivariance of the test vector,
+\[
+\Weil(\kappa_g,\kappa'_g)\phi^\circ_{j,\mu}=\chi'(\kappa_g)^{-1}\phi^\circ_{j,\mu}
+\]
+(formalized as \LeanRef{GlobalTheory.\allowbreak T.\allowbreak weilAction\_\allowbreak liftPair\_\allowbreak stepVector\_\allowbreak invLevelChar}). It is a computation in an $\bar{\mathfrak e}$-place model of the theta-pair law~(2) of \textup{(G2e)}, at the places of $P_g\cup Q_\mu$ and their conjugates: the pair $(\kappa_g,\kappa'_g)$ stabilises the lattices $\Lambda_{V,j},\Lambda_{W,j}$, so it multiplies the lattice vacuum $\mathrm{vac}_{P,j}$ by a value of the splitting characters, which are unramified at the other finite places; it moves the argument of $\mathsf h^{\rm th}_{j,\mu}$ by $\mathsf x\mapsto\kappa'_g\mathsf x\kappa_g^{-1}$, which leaves $\omega_K$ unchanged because $\kappa_g$ and $\kappa'_g$ have the same upper-left $r\times r$ reductions $g_P$ at the places $P\in P_g$, and multiplies $\omega_Q^{(-1)}$ by values of the characters $\xi^{\mathrm R}_{\mu,P}$, $P\in Q_\mu$; and by the level-and-twist laws \textup{(G1)}, which identify the residue characters of the splitting characters at these places, the product of these scalars is $\chi'(\kappa_g)^{-1}$. As $\kappa_g$ and $\kappa'_g$ are finite-adelic, $\Weil(\kappa_g,\kappa'_g)$ commutes with the archimedean operators by which the Fock theta functions $\phi_{j,\mu}(\iota_j(\mathsf v,\mathsf w))$ are built on $\phi^\circ_{j,\mu}$, so these satisfy the same identity, that is, $\Weil(\kappa_g^{-1},1)\phi_{j,\mu}(\iota_j(\mathsf v,\mathsf w))=\chi'(\kappa_g)\,\Weil(1,\kappa'_g)\phi_{j,\mu}(\iota_j(\mathsf v,\mathsf w))$. For a lowest $K$-type tensor $\mathsf v$ and $x\in G_W$, the theta-pair law~(6) of \textup{(G2e)}, the change of variables $h\mapsto h\kappa_g$ (the integrand is left $\Gamma_V$-invariant and $\mathcal F\kappa_g$ is again a fundamental domain) and this identity give
+\begin{align*}
+\theta_F(y_g)(\mathsf v)(x)&=\chi'(\kappa_g)^{-1}\int_{\mathcal F}\theta\bigl(h,x;\phi_{j,\mu}(\iota_j(\mathsf v,\tilde y(h\kappa_g)))\bigr)\,d_{j,\mu}h\\
+&=\chi'(\kappa_g)^{-1}\int_{\mathcal F}\theta\bigl(h\kappa_g^{-1},x;\phi_{j,\mu}(\iota_j(\mathsf v,\tilde y(h)))\bigr)\,d_{j,\mu}h\\
+&=\int_{\mathcal F}\theta\bigl(h,x\kappa'_g;\phi_{j,\mu}(\iota_j(\mathsf v,\tilde y(h)))\bigr)\,d_{j,\mu}h=\theta_F(y)(\mathsf v)(x\kappa'_g),
+\end{align*}
+which is $\bigl(\mathrm{act}^W(g)\theta_F(y)\bigr)(\mathsf v)(x)$ (the identity on the lowest $K$-type is formalized, through
+\LeanRef{GlobalTheory.\allowbreak ThetaProjEquiv.\allowbreak thF\_\allowbreak shift\_\allowbreak core}, as
+\LeanRef{GlobalTheory.\allowbreak GoodLift.\allowbreak thF\_\allowbreak translate\_\allowbreak low}). Therefore, on the lowest $K$-type,
+$\pi_j\theta_F(y)=\sum_ge^{\rm good}(g)\,\mathrm{act}^W(g)\theta_F(y)=\theta_F\bigl(\sum_ge^{\rm good}(g)y_g\bigr)=\theta_F(y)$,
+and by \eqref{eq:P6S4b-thG}, $e_j\theta_G(y)=\pi_j\theta_F(y)$. Both $e_j\theta_G(y)$ and $\theta_F(y)$ lie in $\mathcal M_j$, and an
+element of $\mathcal M_j$ is determined by its values on the lowest $K$-type (proof of \cref{res:P6.S4.R05.L4}~(iii)); so
+$e_j\theta_G(y)=\theta_F(y)$.
+
+(iv) Let $y$ be of good type and fix $(P,\mathsf v,\mathrm{tr},\varsigma)$ and $\alpha$. Since the level operators compose by
+convolution, $\mathrm{av}(c)\mathrm{av}(e^{\rm good})=\mathrm{av}(c*e^{\rm good})$ on functions of the principal type
+$\alpha\circ\tilde y$, where $(c*e)(g)=\sum_{g'\in\mathsf G}c(g')e(g'^{-1}g)$: the action $\mathrm{act}$ is through lifts $\kappa_g$, and on
+functions of the principal type it does not depend on the lifts and is multiplicative (formalized as
+\LeanRef{GlobalTheory.\allowbreak GoodTypeNoChi.\allowbreak p\_\allowbreak comp}, with \LeanRef{GlobalTheory.\allowbreak T.\allowbreak definiteSpace\_\allowbreak forms\_\allowbreak functional\_\allowbreak principalType}
+for the principal type of $\alpha\circ\tilde y$). The convolution
+$c_{P,\mathsf v,\mathrm{tr},\varsigma}*e^{\rm good}$ vanishes identically. Transport it to the level group $G$ of the point by the clause
+(record) of (G2): $P=P_{h,v}$ for an index pair $(h,v)$, $k_P\cong\F_{g_h}$, $e^{\rm good}$ becomes the good idempotent
+$e_0=\sum_{s\ \rm good}e(s)$, $e(s)=\prod_{(h',v')}e_{h'}(s_{h',v'})^{(v')}$, and $c_{P,\mathsf v,\mathrm{tr},\varsigma}$ becomes $m^{(v)}$, the image
+under the inclusion of the factor $(h,v)$ of the element $m=m_{\mathsf a,\mathrm{tr}}$ of \cref{res:P6.S4.R05.L11} for $\GL_r(\F_{g_h})$, with
+$\mathsf a$ the vector corresponding to $\mathsf v$ and $\theta=(\chi^{(j)}_P)^{\varsigma}$ transported to $\F_{g_h}^\times$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak mirabolicAverage\_\allowbreak eq\_\allowbreak coeff\_\allowbreak singlePlaceElement}). By (G5),
+$\theta(\gamma_{h,1})=\mathrm{te}_h(c_0)$ with $c_0\in\{\chi_{g_h,v,j},\chi_{g_h,v,j}^{-1}\}$, and $e_h(\mathfrak f)=e(\mathfrak f)$ for the labelling of
+(G5) (formalized as \LeanRef{GlobalTheory.\allowbreak T.\allowbreak levelCharacter\_\allowbreak teichmullerLabel\_\allowbreak of\_\allowbreak goodTypes}). For
+a good family $s$, the label $s_{h,v}$ has neither $\chi_{g_h,v,j}$ nor $\chi_{g_h,v,j}^{-1}$ as a root: such a root $\beta$ would satisfy
+$\beta_{(\ell')}=(\chi_{g_h,v,j}^{\pm1})_{(\ell')}$ for every prime $\ell\ne g_h$, against condition (G4) of \cref{res:P8.S7.R03}~(c) for the pairs
+$(s_{h,\cdot},(\chi_{g_h,\cdot,\cdot}))$ and $(s_{h,\cdot},(\chi^{-1}_{g_h,\cdot,\cdot}))$, which are good because $s_{h,\cdot}$ is good at $g_h$. So neither
+$c_0$ nor $c_0^{-1}$ is a root of $s_{h,v}$, and $e_h(s_{h,v})\,m=0$ by \cref{res:P6.S4.R05.L11} (with $c=c_0$). As the factors of $e(s)$ are central idempotents
+supported on different factors of $G$, $m^{(v)}e(s)=(m\,e_h(s_{h,v}))^{(v)}\prod_{(h',v')\ne(h,v)}e_{h'}(s_{h',v'})^{(v')}=0$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak convolution\_\allowbreak singleFactor\_\allowbreak goodProjector\_\allowbreak eq\_\allowbreak zero}); summing over the
+good $s$ gives $c_{P,\mathsf v,\mathrm{tr},\varsigma}*e^{\rm good}=0$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak T.\allowbreak goodProjector\_\allowbreak conv\_\allowbreak mirabolicAvg\_\allowbreak eq\_\allowbreak zero}). Hence
+$\mathrm{av}(c_{P,\mathsf v,\mathrm{tr},\varsigma})(\alpha\circ\tilde y)=\mathrm{av}(c_{P,\mathsf v,\mathrm{tr},\varsigma})\mathrm{av}
+(e^{\rm good})(\alpha\circ\tilde y)=\mathrm{av}(0)(\alpha\circ\tilde y)=0$.
+\end{proof}
+
+\begin{lemma}[Type non-vanishing]\label{res:P6.S4.R05.L6}\Origin{F}
+Let $(\mathsf R,\mathsf F)$ satisfy \textup{(G)} and \textup{(W)}, let $1\le j\le m$ and $\mu\in\mathrm{Tup}$, and assume:
+\textup{(a)} for every eigensystem $\mathsf s'$ that has a string, every non-zero $\mathsf s'$-eigenvector of $\mathcal H_{j,\mu}$ has a
+non-zero lift; \textup{(b)} for every $y'\in\mathcal H_{j,\mu}$ the four implications \textup{(i)} to \textup{(iv)} of
+\cref{res:P6.S4.R05.L5} hold. If $\mathsf s$ has a string and $y$ is an $\mathsf s$-eigenvector of good type with $\theta_G(y)=0$, then
+$y=0$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak DownLift.\allowbreak typeNZ\_\allowbreak of\_\allowbreak nonVan\_\allowbreak gen, GlobalTheory.\allowbreak DownLift.\allowbreak TypeNZ}\par}
+\begin{proof}
+Suppose $y\ne0$. By (b) with \cref{res:P6.S4.R05.L5}(iii) and $\theta_G(y)=0$, $\theta_F(y)=e_j(\theta_G(y))=e_j(0)=0$. By (b) with
+\cref{res:P6.S4.R05.L5}(i), $\Theta(y;\phi,\alpha)=0$ for every finite-like $\phi$; by (b) with \cref{res:P6.S4.R05.L5}(iv) $y$ has
+no level character; so by (b) with \cref{res:P6.S4.R05.L5}(ii) $y$ has no non-zero lift. This contradicts (a). The conditions (G) and
+(W) are not used beyond (a) and (b).
+\end{proof}
+
+\begin{lemma}[An eigenvector with non-zero lift has a string]\label{res:P6.S4.R05.L7}\Origin{F}
+Let $1\le j\le m$ and $\mu\in\mathrm{Tup}$, and assume that the four statements \textup{(i)} to \textup{(iv)} of
+\cref{res:P6.S4.R05.L4} hold at $(j,\mu)$, \textup{(iv)} at every good $w$. If $y$ is an $\mathsf s$-eigenvector with
+$\theta_F(y)\ne0$, then $\mathsf s$ has a string.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.\allowbreak LiftInjProof.\allowbreak hasString\_\allowbreak of\_\allowbreak lift}\par}
+\begin{proof}
+By (iii) choose $\mathsf c$ with $\theta_F(y')\in\mathcal M_j[\mathsf c]$ for all
+$\mathsf s$-eigenvectors $y'$; then $0\ne\theta_F(y)\in\mathcal M_j[\mathsf c]$, so $\mathcal M_j[\mathsf c]\ne0$. Since
+$\theta_F(y)\ne0$ we have $y\ne0$, and (i) gives a Satake family $\Sigma$ of rank $r+t$ of
+$\mathsf s$; (ii) gives a Satake family $\Sigma'$ of rank $r$ of $\mathsf c$ with
+$\abs\beta\le(\mathrm Nw)^{(r-1)/2}$ at good $w$. By (iv), that is \eqref{eq:P6S4b-unr}, at every good $w$,
+$\Sigma_w=\Sigma''_w+\mathrm{str}_w(\chi_V(w))$ with $\Sigma''_w=\chi_V(w)\chi_W(w)^{-1}\Sigma'_w$, and the elements of
+$\Sigma''_w$ have the same absolute values as those of $\Sigma'_w$ since $\abs{\chi_V(w)}=\abs{\chi_W(w)}=1$. This is
+\eqref{eq:P6S4b-string}.
+\end{proof}
+
+\begin{theorem}[The definite theta lift is non-zero and injective on string eigensystems]\label{res:P6.S4.R05}\Origin{F}
+Let $\mathsf P$ be a point, $\mathsf A$ a family datum for $\mathsf P$, $\mathsf K\subseteq\LL$ a number field, $\mathsf R$ a real
+datum for $(\mathsf P,\mathsf A)$ over $\mathsf K$ and $\mathsf F$ a face of $(\mathsf P,\mathsf A)$, such that $(\mathsf R,\mathsf F)$
+satisfies the standing conditions \textup{(G)} and $\mathsf R$ is full \textup{(W)}. Then:
+\begin{enumerate}[label=(\roman*)]
+\item \textup{(non-vanishing)} for every $1\le j\le m$, every label $\mu$ and every eigensystem $\mathsf s$ that has a
+string, every non-zero $\mathsf s$-eigenvector $y\in\mathcal H_{j,\mu}$ has a non-zero lift: there are a theta function
+$\phi$, a linear form $\alpha$ and $g\in G_W$ with $\Theta(y;\phi,\alpha)(g)\ne0$;
+\item \textup{(type non-vanishing)} for every $j$, $\mu$ and every eigensystem $\mathsf s$ that has a string, every
+$\mathsf s$-eigenvector $y\in\mathcal H_{j,\mu}$ of good type with $\theta_G(y)=0$ is zero;
+\item \textup{(injectivity on eigensystems)} for every $j$, every eigensystem $\mathsf s$ and all $\mathsf s$-eigenvectors
+$y',y\in\mathcal H_{j,\mu_0}$ at the base label: if $\theta_G(y')\ne0$, $y$ is of good type and $\theta_G(y)=0$, then $y=0$.
+\end{enumerate}
+The classical inputs are the rapid decay of cusp forms (\cref{res:A.6.3}), the doubling method with its unramified
+computation (\cref{res:A.5.8}, with the Siegel Eisenstein series of \cref{res:A.5.3}), the continuation of partial Hecke $L$-functions
+(\cref{res:A.4.6}) and Howe's theorem for unramified pairs (\cref{res:P4.S5.R01}). Second form: if, instead of the doubling inputs and
+the continuation of Hecke $L$-functions, the conclusion of (i) is assumed for all $(j,\mu)$, then (ii) and (iii) hold, and so do, for
+all $(j,\mu)$, the statements (iii) of \cref{res:P6.S4.R05.L5} (good lifts) and (iii), (iv) of \cref{res:P6.S4.R05.L4} (eigenparts,
+unramified correspondence), and
+\begin{enumerate}[label=(\roman*),start=4]
+\item \textup{(saturation)} for every eigensystem $\mathsf s$ that has a string there is $\mathsf c$ such that every
+$\mathsf s$-eigenvector $y$ of good type is $y=\theta_G^{*}(\mathsf x)$ for some $\mathsf x\in\mathcal H^W_j$ with
+$e_j(\mathsf x)\in\mathcal M_j[\mathsf c]\cap\mathcal M_j^{\rm good}$.
+\end{enumerate}
+\end{theorem}
+{\raggedright\Lean{GlobalTheory.\allowbreak T.\allowbreak liftInj\_\allowbreak and\_\allowbreak nonVan\_\allowbreak typeNZ\_\allowbreak of\_\allowbreak given, GlobalTheory.\allowbreak Core.\allowbreak Rk.\allowbreak LiftOnto.\allowbreak liftInj\_\allowbreak nonVan\_\allowbreak typeNZ\_\allowbreak of\_\allowbreak hypotheses\_\allowbreak alt, GlobalTheory.\allowbreak T.\allowbreak liftInj\_\allowbreak and\_\allowbreak properties\_\allowbreak of\_\allowbreak rallis\_\allowbreak of\_\allowbreak nonVan, GlobalTheory.\allowbreak DownLift.\allowbreak Sat.\allowbreak saturated, GlobalTheory.\allowbreak DownLift.\allowbreak AtReal.\allowbreak lift\_\allowbreak splits\_\allowbreak locally}\par}
+\begin{proof}
+(i) By \cref{res:P6.S4.R05.L1} the Euler product hypothesis of \cref{res:P6.S4.R04} holds at every point; by
+\cref{res:P6.S4.R05.L2} (with $\kappa=z$) so does its simple-pole hypothesis; its doubling hypothesis is \cref{res:A.5.8} with
+\cref{res:A.5.3}. Hence \cref{res:P6.S4.R04} gives (DN) at $\mathsf P$, and (i) is \cref{res:P6.S4.R05.L3}.
+
+(ii) By (i) and \cref{res:P6.S4.R05.L5}, the hypotheses (a) and (b) of \cref{res:P6.S4.R05.L6} hold for every $(j,\mu)$, and
+\cref{res:P6.S4.R05.L6} is (ii).
+
+(iii) Let $y',y\in\mathcal H_{j,\mu_0}$ be $\mathsf s$-eigenvectors with $\theta_G(y')\ne0$, $y$ of good type and
+$\theta_G(y)=0$. Then $\theta_F(y')\ne0$: otherwise $e_j(\theta_G(y'))=\pi_j(\theta_F(y'))=0$ by \eqref{eq:P6S4b-thG}, and
+$\theta_G(y')=0$ since $e_j$ is injective. By \cref{res:P6.S4.R05.L4} the hypotheses of \cref{res:P6.S4.R05.L7} hold at $(j,\mu_0)$,
+so by \cref{res:P6.S4.R05.L7} $\mathsf s$ has a string, and (ii) applied to $y$ gives $y=0$.
+
+Second form. The proofs of (ii) and (iii) used (i) and Lemmas \ref{res:P6.S4.R05.L4} to \ref{res:P6.S4.R05.L7}; of these,
+\cref{res:P6.S4.R05.L4,res:P6.S4.R05.L5} need only the rapid decay of cusp forms and Howe's theorem, and
+\cref{res:P6.S4.R05.L6,res:P6.S4.R05.L7} nothing beyond their hypotheses; so (ii) and (iii) hold when (i) is assumed, and so do the cited
+statements of \cref{res:P6.S4.R05.L4,res:P6.S4.R05.L5}. For (iv) let $\mathsf s$ have a string and choose $\mathsf c$ by
+\cref{res:P6.S4.R05.L4}(iii). Let $N\subseteq\mathcal H_{j,\mu}$ be the subspace of $\mathsf s$-eigenvectors of good type. Three facts
+on the real datum are used. (e1) $\theta_G^{*}\theta_G$ maps $\mathsf s$-eigenvectors to $\mathsf s$-eigenvectors. Indeed, at a good
+place $w$ every Hecke operator $T$ of the Hecke family has a partner $T^W$ on $\mathcal H^W_j$ with $\theta_GT=T^W\theta_G$ (the
+matching of the proof of \cref{res:P6.S4.R05.L4}~(iii), transported to $\theta_G$ by \eqref{eq:P6S4b-thG}: by Howe's lemma
+\cref{res:P4.S5.R01} at inert $w$, by the triangular matching at split $w$), and the adjoint $T^*$, which is again a Hecke operator (the
+inverse double coset; the Hecke operators of the real datum are normal by its level, family and model laws), has the partner
+$(T^W)^*$, by the Schur relations on all stages (which the formalization derives from \cref{res:A.6.3}), the absolute irreducibility
+(G4) and (W); hence $\theta_G^*\theta_G$ commutes with every
+$T$ and preserves the $\mathsf s$-eigenspace (formalized as \LeanRef{GlobalTheory.\allowbreak DownLift.\allowbreak Sat.\allowbreak eig\_\allowbreak keep}, with
+\LeanRef{GlobalTheory.\allowbreak Hk3.\allowbreak schurAll\_\allowbreak of\_\allowbreak cuspRapidDecay}). (e2) The good projector
+$\pi^W_j=\sum_ge^{\rm good}(g)\,\mathrm{act}^W(g)$ of $\mathcal H^W_j$ is an idempotent (as $e^{\rm good}$ is an idempotent of the group
+algebra of $\mathsf G$, by (G4)) which fixes every $\theta_G(\mathsf u)$ (by \eqref{eq:P6S4b-thG}, $\pi_j$ being idempotent), and
+$\mathsf x\in\mathcal H^W_j$ is fixed by $\pi^W_j$ if and only if $e_j(\mathsf x)\in\mathcal M_j^{\rm good}$ ($e_j$ is injective and
+intertwines $\pi^W_j$ with $\pi_j$ by the model laws); formalized as \LeanRef{GlobalTheory.\allowbreak Hk3.\allowbreak eH\_\allowbreak laws}. (e3)
+$\theta_G^{*}(\mathsf x)$ is of good type whenever $\pi^W_j\mathsf x=\mathsf x$: the finite group $\mathsf G$ acts unitarily on $\mathcal H$
+(through lifts of the level elements, as in the proof of \cref{res:P6.S4.R05.L5}~(iii)) and on $\mathcal H^W_j$, $\theta_G$ intertwines the two actions,
+hence so does $\theta_G^*$, and so $\sum_ge^{\rm good}(g)g\cdot\theta_G^*\mathsf x=\theta_G^*\pi^W_j\mathsf x=\theta_G^*\mathsf x$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak DownLift.\allowbreak Sat.\allowbreak good\_\allowbreak adjoint}). By (e2) and (e3), $\theta_G^{*}\theta_G(\mathsf u)$ is of
+good type for every $\mathsf u$, so $\theta_G^{*}\theta_G$ maps $N$ into $N$ by (e1). By (ii), $\theta_G$ is injective on $N$. The
+restriction $S=\theta_G^{*}\theta_G|_N:N\to N$ is then injective, since $S\mathsf u=0$ implies
+$\norm{\theta_G\mathsf u}^2=\langle\theta_G^{*}\theta_G\mathsf u,\mathsf u\rangle=0$, hence $\theta_G\mathsf u=0$ and $\mathsf u=0$; as
+$N$ is finite-dimensional, $S$ is surjective. Given $y\in N$ choose $\mathsf u\in N$ with $\theta_G^{*}\theta_G\mathsf u=y$ and put
+$\mathsf x=\theta_G(\mathsf u)$. Then $\theta_G^{*}\mathsf x=y$; $e_j(\mathsf x)=\theta_F(\mathsf u)\in\mathcal M_j[\mathsf c]$ by
+\cref{res:P6.S4.R05.L5}(iii) and \cref{res:P6.S4.R05.L4}(iii), since $\mathsf u$ is an $\mathsf s$-eigenvector of good type; and
+$e_j(\mathsf x)\in\mathcal M_j^{\rm good}$ by (e2), since $\mathsf x=\theta_G(\mathsf u)$ is fixed by $\pi^W_j$.
+
+The third Lean root applies (ii) to the real data carried by the real-place data of the record; its classical inputs, including those
+of the doubling method, of Hecke $L$-functions and of the Siegel--Weil formula, are components of one hypothesis there. The archive's
+second form also assumes the convergent Rallis inner product formula; it feeds only an upward injectivity that the proof of
+saturation discards, and it is not used here.
+\end{proof}
+
+\begin{remark}[Note]\label{res:P6.S4.R05.ledger}
+Every step of the proofs of this section is written out, reduced to a cited result, or legitimately delegated to a named formal declaration, and all definitions formerly recorded as open in this remark \textup{(}family data, faces and real data; the standing conditions \textup{(G1)}--\textup{(G7)}, including all clauses of the level-and-twist, group, family, model, chain and theta-pair laws; and full Weil representations \textup{(W1)}--\textup{(W3)}, including the archimedean Fock-model derivative formula\textup{)} are now stated in full in \cref{res:P6.S4.R05.D1,res:P6.S4.R05.D2,res:P6.S4.R05.D3}.
+\end{remark}
+

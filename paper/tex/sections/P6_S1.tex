@@ -1,0 +1,105 @@
+% P6_S1.tex -- Part VI, Section 1: the chain datum.
+% Body only. Unit P6.S1.R03 of blueprint/results_part6.jsonl (chunk 1 of 1), preceded by one lemma of its proof.
+
+\section{The chain datum}
+
+This section proves that the axioms of a chain of hermitian spaces (\cref{res:P3.S4.R01a}; the chain datum of \cref{res:P4.S4.R00a}) can be satisfied for all ranks $(k,m,t)$, every CM pair with the unramified CM condition and every prime $T$ which is a norm $\bar\pi\pi$ from $E$: all spaces can be taken to be coordinate spaces $E^{\mathsf n}$ with diagonal forms of signs $\pm1$ (\cref{res:P6.S1.R03}). The only arithmetic input is that $-1$ is a norm from $E\otimes_{\Ep}\A_{\Ep,f}$, which is proved from a local statement (\cref{res:P6.S1.R03.L1}); it provides the adelic matrices $g_j$ of axiom (C6). The construction is used in Part~XIV, where the points are built on these diagonal spaces (\cref{res:P14.S2.R03}).
+
+\medskip\noindent\emph{Conventions.} Ranks $(k,m,t)$ and the derived numbers $r=k+m-1$, $n_V=r+t$, $N_j=k+j(t+1)$, $r_S=\tfrac m2-1$ are those of \cref{res:P2.S4.R01b}; as in Part~III, indices of vectors start at $1$, and $m-j$ in a rank formula means $\max(m-j,0)$. Let $(\Ep,E)$ be a CM pair with the unramified CM condition (\cref{res:P3.S4.R01a}\,(b)), with conjugation $\vartheta\mapsto\bar\vartheta$; put $\cO=\cO_E$ and $\cO^+=\cO_{\Ep}$. A \emph{finite place} $v$ of $\Ep$ is a non-zero prime ideal of $\cO^+$ (it is maximal, $\cO^+$ being a Dedekind domain); $\Ep_v$ is the completion and $\cO^+_v$ its valuation ring, a complete discrete valuation ring with finite residue field, in which an element of $\cO^+$ is a unit if and only if it does not lie in $v$. $\A_{\Ep,f}$ is the restricted product of the $\Ep_v$ with respect to the $\cO^+_v$, and $E_{\A}=E\otimes_{\Ep}\A_{\Ep,f}$ carries the involution $\bar{\ }\otimes\mathrm{id}$, again written $y\mapsto\bar y$. For $\theta\in E$ put $\operatorname{tr}\theta=\theta+\bar\theta$, $\operatorname N\theta=\theta\bar\theta$ and $\operatorname{disc}\theta=(\operatorname{tr}\theta)^2-4\operatorname N\theta=(\theta-\bar\theta)^2$; these three numbers are fixed by the conjugation, hence lie in $\Ep$, and they lie in $\cO^+$ if $\theta\in\cO$ (they are algebraic integers, as $\bar\theta$ is). For $\mathsf n\in\N$, $e_1,\dots,e_{\mathsf n}$ is the standard basis of $E^{\mathsf n}$, and for $\mathsf n'\in\N$ the map $\iota_{\mathsf n,\mathsf n'}:E^{\mathsf n}\to E^{\mathsf n'}$ is given by $(\iota_{\mathsf n,\mathsf n'}w)_i=w_i$ for $i\le\min(\mathsf n,\mathsf n')$ and $(\iota_{\mathsf n,\mathsf n'}w)_i=0$ otherwise. Vectors of $E^{\mathsf n}$ are written $w,w'$.
+
+\emph{Diagonal data.} For $\varsigma=(\varsigma_1,\dots,\varsigma_{\mathsf n})\in\{\pm1\}^{\mathsf n}$ let $s^\pm(\varsigma)=\#\{i:\varsigma_i=\pm1\}$ and let $E^{\mathsf n}_\varsigma$ be the tuple
+\[
+E^{\mathsf n}_\varsigma=\bigl(E^{\mathsf n},\ h_\varsigma,\ (e_i)_{i\le\mathsf n},\ \operatorname{sig}\equiv(s^+(\varsigma),s^-(\varsigma)),\ \cO^{\mathsf n}\bigr),\qquad h_\varsigma(w,w')=\sum_{i=1}^{\mathsf n}\varsigma_i\,\bar w_i\,w'_i ,
+\]
+the signature being the same at every embedding $E\to\C$. For $p\in\N$ write $E^{\mathsf n}_{\langle p\rangle}=E^{\mathsf n}_\varsigma$ with $\varsigma_i=1$ for $i\le p$ and $\varsigma_i=-1$ for $i>p$, and $E^{\mathsf n}_+=E^{\mathsf n}_{\langle\mathsf n\rangle}$. For $w\in E^{\mathsf n}$ and $i\le\mathsf n$,
+\begin{equation}\label{eq:P6S1-single}
+h_\varsigma(w,e_i)=\varsigma_i\,\bar w_i,\qquad h_\varsigma(e_i,w)=\varsigma_i\,w_i .
+\end{equation}
+
+%=====================================================================
+\begin{lemma}[$-1$ is a local norm in the unramified case]\label{res:P6.S1.R03.L1}\Origin{F}
+Let $\mathcal V$ be a commutative local ring with maximal ideal $\mathfrak m$ and finite residue field which is \emph{henselian}: for every monic $g\in\mathcal V[X]$ and every $\omega_0\in\mathcal V$ with $g(\omega_0)\in\mathfrak m$ and $g'(\omega_0)\in\mathcal V^\times$ there is $\omega\in\mathcal V$ with $g(\omega)=0$ and $\omega-\omega_0\in\mathfrak m$. Let $c_1,c_2\in\mathcal V$ with $D=c_1^2-4c_2\in\mathcal V^\times$. Then there are $\alpha,\beta\in\mathcal V$ with
+\[
+\alpha^2+c_1\alpha\beta+c_2\beta^2=-1 .
+\]
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.LocalNormNegOne.exists\_eq\_neg\_one, GlobalTheory.LocalNormNegOne.exists\_root\_quadratic, GlobalTheory.LocalNormNegOne.exists\_sq\_sub\_finite}}
+\begin{proof}
+Write $Q(\alpha,\beta)=\alpha^2+c_1\alpha\beta+c_2\beta^2$, $\kappa=\mathcal V/\mathfrak m$, and $\dot c\in\kappa$ for the residue class of $c\in\mathcal V$.
+
+\emph{Case $2\in\mathcal V^\times$.} Then $\dot 2\ne0$, so the finite field $\kappa$ has odd order, and $\dot D\ne0$. As the residue map is surjective, the subsets $\{\dot\alpha^2:\alpha\in\mathcal V\}$ and $\{\dot D\dot\beta^2-4:\beta\in\mathcal V\}$ of $\kappa$ both have $(\abs\kappa+1)/2$ elements, so they meet: there are $\alpha_0,\beta_0\in\mathcal V$ with $\alpha_0^2-(D\beta_0^2-4)\in\mathfrak m$. If $\alpha_0\in\mathcal V^\times$, the henselian property for $g=X^2-(D\beta_0^2-4)$ at $\omega_0=\alpha_0$ (where $g(\alpha_0)\in\mathfrak m$ and $g'(\alpha_0)=2\alpha_0$ is a unit) gives $\alpha_1$ with $\alpha_1^2=D\beta_0^2-4$; put $\beta_1=\beta_0$. If $\alpha_0\in\mathfrak m$, then $D\beta_0^2-4\in\mathfrak m$, hence $\beta_0\in\mathcal V^\times$ (otherwise $4\in\mathfrak m$), and the henselian property for $g=X^2-4D^{-1}$ at $\omega_0=\beta_0$ (where $g(\beta_0)=D^{-1}(D\beta_0^2-4)\in\mathfrak m$ and $g'(\beta_0)=2\beta_0$ is a unit) gives $\beta_1$ with $D\beta_1^2=4$; put $\alpha_1=0$. In both cases $\alpha_1^2-D\beta_1^2=-4$. With $\alpha=(\alpha_1-c_1\beta_1)/2$ and $\beta=\beta_1$,
+\[
+4Q(\alpha,\beta)=(\alpha_1-c_1\beta_1)^2+2c_1(\alpha_1-c_1\beta_1)\beta_1+4c_2\beta_1^2=\alpha_1^2-(c_1^2-4c_2)\beta_1^2=-4 .
+\]
+
+\emph{Case $2\in\mathfrak m$.} Then $c_1\in\mathcal V^\times$, since otherwise $D=c_1^2-4c_2\in\mathfrak m$. Let $g=X^2+c_1X+2c_2$; then $g(-c_1)=2c_2\in\mathfrak m$ and $g'(-c_1)=-c_1\in\mathcal V^\times$, so the henselian property gives a root $\alpha_1$ of $g$ with $\alpha_1+c_1\in\mathfrak m$, in particular $\alpha_1\in\mathcal V^\times$. With $\alpha=1$ and $\beta=2\alpha_1^{-1}$,
+\[
+\alpha_1^2\,Q(\alpha,\beta)=\alpha_1^2+2c_1\alpha_1+4c_2=2g(\alpha_1)-\alpha_1^2=-\alpha_1^2 ,
+\]
+so $Q(\alpha,\beta)=-1$.
+\end{proof}
+
+%=====================================================================
+\begin{proposition}[A chain datum exists]\label{res:P6.S1.R03}\Origin{F}
+Let $(\Ep,E)$ be a CM pair with the unramified CM condition, $(k,m,t)$ ranks, $T$ a prime number, $\pi\in E$ with $\bar\pi\pi=T$, and $(\mathrm{sgn}_j)_{j\in\N}$ a sequence of signs $\pm1$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item There is $y\in E_{\A}=E\otimes_{\Ep}\A_{\Ep,f}$ with $\bar yy=-1$.
+\item For $\mathsf n\in\N$ and $\varsigma\in\{\pm1\}^{\mathsf n}$, $E^{\mathsf n}_\varsigma$ is a signature-compatible hermitian space datum over $E$ (\cref{res:P3.S4.R01a}\,(a)) with Gram matrix $\operatorname{diag}(\varsigma)$. If $\mathcal R$ is a commutative ring with a ring endomorphism ${}^\dagger\colon\mathcal R\to\mathcal R$ (applied entrywise to matrices) and $\mathsf y\in\mathcal R$ satisfies $\mathsf y^\dagger\mathsf y=-1$, then for all $\varsigma,\varsigma'\in\{\pm1\}^{\mathsf n}$ there is $g\in\GL_{\mathsf n}(\mathcal R)$ with $(g^\dagger)^{\mathsf T}\operatorname{diag}(\varsigma)\,g=\operatorname{diag}(\varsigma')$.
+\item Let $y$ be as in \textup{(a)} and put $p_j=r+jt-\floor{(m-j)/2}$ for $j\in\N$. The following data form a chain of hermitian spaces for $(k,m,t)$ over $(\Ep,E)$ with prime $T$ and signs $\mathrm{sgn}_j$ (\cref{res:P3.S4.R01a}\,(c)), in which $\operatorname{sig}_{\Yind j}(\sigma)=\bigl(r+jt-\floor{(m-j)/2},\floor{(m-j)/2}\bigr)$ for all $0\le j\le m$ and all embeddings $\sigma$:
+\begin{itemize}[leftmargin=2.6em]
+\item[(C2)] $\Xdef j=E^{N_j}_+$ for $j\in\N$;
+\item[(C3)] $\Xlast=E^{r+mt}_+$, $i'=\iota_{r+mt,N_m}$, $z=e_{N_m}$;
+\item[(C4)] $\Yind j=E^{r+jt}_{\langle p_j\rangle}$ and $i_j=\iota_{N_j,r+jt}$ for $j\in\N$; the isomorphism $\Xlast\to\Yind m$ is the identity of $E^{r+mt}$;
+\item[(C5)] $z_0=\pi e_r\in\Yind 0$; $\mathsf e_l=e_{k+l}+e_{k+r_S+l}$ and $\mathsf f_l=\tfrac12(e_{k+l}-e_{k+r_S+l})$ for $1\le l\le r_S$;
+\item[(C6)] $\Wj j=E^{r}_{\langle k+j-1\rangle}$ for $j\in\N$; for $1\le j\le m$ the bijection of the two frames is the identity of $\{1,\dots,r\}$ and $g_j=\operatorname{diag}(g_{j,1},\dots,g_{j,r})$, where $g_{j,i}=1$ if the $i$-th signs of $\Yind 0$ and $\Wj j$ agree and $g_{j,i}=y$ otherwise;
+\item[(C7)] $\Vj j=E^{n_V}_{\varsigma}$ with $\varsigma=(\mathrm{sgn}_j,\dots,\mathrm{sgn}_j)$, for $j\in\N$.
+\end{itemize}
+\end{enumerate}
+\end{proposition}
+{\raggedright\Lean{GlobalTheory.Mem.DiagSp.spacesStd, GlobalTheory.Mem.exists\_spaces, GlobalTheory.Mem.DiagSp.sign\_congr, GlobalTheory.T.neg\_one\_norm\_from\_cmField\_finiteAdeles, GlobalTheory.neg\_one\_norm\_finiteAdele, GlobalTheory.cm\_fixed\_integer, GlobalTheory.cm\_exists\_unit\_disc, GlobalTheory.cm\_exists\_coords, GlobalTheory.cm\_local\_neg\_one, GlobalTheory.LocalNormNegOne.main, GlobalTheory.stdSpace\_sigOK\_count, Formalism.BasicNotions.Examples$_2$.stdSpace, Formalism.BasicNotions.Examples$_2$.stdLat\_unimod}}
+\begin{proof}
+(a) \emph{Step 1: for every finite place $v$ there is $\theta\in\cO$ with $\operatorname{disc}\theta\notin v$.} As $\cO$ is integral over $\cO^+$ and $v$ is maximal, there is a maximal ideal $\mathfrak P$ of $\cO$ with $\mathfrak P\cap\cO^+=v$ (lying over; Atiyah--Macdonald, \emph{Introduction to Commutative Algebra}, Thm.~5.10 and Cor.~5.8). The unramified CM condition gives $\theta\in\cO$ with $\theta-\bar\theta\notin\mathfrak P$; since $\mathfrak P$ is prime, $\operatorname{disc}\theta=(\theta-\bar\theta)^2\notin\mathfrak P$, and since $\operatorname{disc}\theta\in\cO^+$, $\operatorname{disc}\theta\notin v$.
+
+\emph{Step 2: a global coordinate.} Fix a finite place $v_0$ (it exists, $\cO^+$ not being a field) and $\theta\in\cO$ with $\operatorname{disc}\theta\notin v_0$; then $\operatorname{disc}\theta\ne0$, so $\theta\ne\bar\theta$. Every $\vartheta\in E$ is $\vartheta=\lambda_1+\lambda_2\theta$ with $\lambda_2=(\vartheta-\bar\vartheta)/(\theta-\bar\theta)$ and $\lambda_1=\vartheta-\lambda_2\theta$, and $\lambda_1,\lambda_2\in\Ep$ because $\bar\lambda_2=\lambda_2$ and $\bar\lambda_1=\bar\vartheta-\lambda_2\bar\theta=\lambda_1-(\vartheta-\bar\vartheta)+\lambda_2(\theta-\bar\theta)=\lambda_1$. For $\vartheta\in E$ put $Q_\vartheta(\alpha,\beta)=\alpha^2+\operatorname{tr}\vartheta\,\alpha\beta+\operatorname N\vartheta\,\beta^2$, a binary quadratic form with coefficients in $\Ep$, evaluated in any commutative $\Ep$-algebra. If $\vartheta=\lambda_1+\lambda_2\theta$ as above, then $\operatorname{tr}\vartheta=2\lambda_1+\lambda_2\operatorname{tr}\theta$ and $\operatorname N\vartheta=(\lambda_1+\lambda_2\theta)(\lambda_1+\lambda_2\bar\theta)=\lambda_1^2+\lambda_1\lambda_2\operatorname{tr}\theta+\lambda_2^2\operatorname N\theta$, hence
+\begin{equation}\label{eq:P6S1-change}
+\begin{aligned}
+Q_\theta(\alpha+\lambda_1\beta,\ \lambda_2\beta)&=(\alpha+\lambda_1\beta)^2+\operatorname{tr}\theta\,(\alpha+\lambda_1\beta)\lambda_2\beta+\operatorname N\theta\,\lambda_2^2\beta^2\\
+&=\alpha^2+(2\lambda_1+\lambda_2\operatorname{tr}\theta)\alpha\beta+(\lambda_1^2+\lambda_1\lambda_2\operatorname{tr}\theta+\lambda_2^2\operatorname N\theta)\beta^2\\
+&=Q_\vartheta(\alpha,\beta).
+\end{aligned}
+\end{equation}
+The set $\mathsf S$ of finite places $v$ with $\operatorname{disc}\theta\in v$ is finite, since only finitely many prime ideals of the Dedekind domain $\cO^+$ contain the non-zero element $\operatorname{disc}\theta$ (unique factorisation of ideals; Neukirch, \emph{Algebraic Number Theory}, Ch.~I, (3.3)).
+
+\emph{Step 3: local solutions.} Each $\cO^+_v$ satisfies the hypotheses of \cref{res:P6.S1.R03.L1}: it is a local ring with finite residue field, and it is henselian because it is a complete discrete valuation ring (Neukirch, \emph{Algebraic Number Theory}, Ch.~II, (4.6): if $g$ is monic, $g(\omega_0)\in v\cO^+_v$ and $g'(\omega_0)$ is a unit, write $g=(X-\omega_0)g_1+g(\omega_0)$; then $g'(\omega_0)=g_1(\omega_0)$, so $X-\omega_0$ and $g_1$ are coprime modulo $v\cO^+_v$, and the lift $\gamma_1X+\gamma_0$ of the factor $X-\omega_0$ given by (4.6) has $\gamma_1\equiv1$, hence $\gamma_1$ a unit, and the root $-\gamma_0/\gamma_1\equiv\omega_0$ modulo $v\cO^+_v$). For every finite place $v$ there are $\alpha_v,\beta_v\in\Ep_v$ with $Q_\theta(\alpha_v,\beta_v)=-1$, and $\alpha_v,\beta_v\in\cO^+_v$ if $v\notin\mathsf S$. Indeed, if $v\notin\mathsf S$, then $\operatorname{disc}\theta\in(\cO^+_v)^\times$, and \cref{res:P6.S1.R03.L1} with $\mathcal V=\cO^+_v$, $c_1=\operatorname{tr}\theta$, $c_2=\operatorname N\theta$ gives $\alpha_v,\beta_v\in\cO^+_v$. If $v\in\mathsf S$, Step~1 gives $\vartheta\in\cO$ with $\operatorname{disc}\vartheta\in(\cO^+_v)^\times$, \cref{res:P6.S1.R03.L1} gives $\alpha',\beta'\in\cO^+_v$ with $Q_\vartheta(\alpha',\beta')=-1$, and with $\vartheta=\lambda_1+\lambda_2\theta$ as in Step~2 we take $\alpha_v=\alpha'+\lambda_1\beta'$, $\beta_v=\lambda_2\beta'$, by \eqref{eq:P6S1-change}.
+
+\emph{Step 4: the global element.} Since $\mathsf S$ is finite, $\alpha=(\alpha_v)_v$ and $\beta=(\beta_v)_v$ lie in $\A_{\Ep,f}$, and $Q_\theta(\alpha,\beta)=-1$ holds componentwise. Put $y=1\otimes\alpha+\theta\otimes\beta\in E_{\A}$. Then $\bar y=1\otimes\alpha+\bar\theta\otimes\beta$ and, as $\operatorname{tr}\theta,\operatorname N\theta\in\Ep$ pass through the tensor product over $\Ep$,
+\[
+\bar yy=1\otimes\alpha^2+(\theta+\bar\theta)\otimes\alpha\beta+\theta\bar\theta\otimes\beta^2=1\otimes Q_\theta(\alpha,\beta)=-1 .
+\]
+
+(b) The map $h_\varsigma$ is conjugate-linear in the first and linear in the second variable, and $\overline{h_\varsigma(w,w')}=\sum_i\varsigma_i\bar w'_iw_i=h_\varsigma(w',w)$ because $\varsigma_i=\pm1$. By \eqref{eq:P6S1-single}, $h_\varsigma(e_i,e_{i'})=\varsigma_i[i=i']$, so the Gram matrix of the frame is $\operatorname{diag}(\varsigma)$, and $h_\varsigma$ is non-degenerate: $h_\varsigma(\cdot,w)=0$ forces $w_i=\varsigma_ih_\varsigma(e_i,w)=0$ for all $i$, and $h_\varsigma(w,\cdot)=0$ forces $\bar w_i=0$. The module $\cO^{\mathsf n}$ is finitely generated and spans $E^{\mathsf n}$. It is unimodular by \cref{res:P3.S1.R19}\,(b)(ii), applied to the ring $\cO$ (free of finite rank over $\Z$, and stable under the conjugation, which is a field automorphism of $E$ and so maps algebraic integers to algebraic integers), the standard basis and the Gram matrix $\operatorname{diag}(\varsigma)\in M_{\mathsf n}(\cO)$, whose determinant $\pm1$ is a unit of $\cO$. For every embedding $\sigma$, $\sigma(\operatorname{diag}(\varsigma))=\operatorname{diag}(\varsigma)$; reindexing so that the $s^+(\varsigma)$ indices with $\varsigma_i=1$ come first turns it into $\operatorname{diag}(1_{s^+(\varsigma)},-1_{s^-(\varsigma)})$, so it has signature $(s^+(\varsigma),s^-(\varsigma))$ in the sense of \cref{res:P3.S4.R01a}\,(a), with the identity as the invertible matrix. Thus $E^{\mathsf n}_\varsigma$ is a signature-compatible datum.
+
+For the second statement let $g=\operatorname{diag}(g_1,\dots,g_{\mathsf n})$ with $g_i=1$ if $\varsigma_i=\varsigma'_i$ and $g_i=\mathsf y$ otherwise. As $\mathsf y\cdot(-\mathsf y^\dagger)=-\mathsf y^\dagger\mathsf y=1$, $g$ is invertible with inverse $\operatorname{diag}(g'_i)$, $g'_i\in\{1,-\mathsf y^\dagger\}$. The matrix $(g^\dagger)^{\mathsf T}\operatorname{diag}(\varsigma)g$ is diagonal with entries $g_i^\dagger\varsigma_ig_i$ (the ring endomorphism ${}^\dagger$ fixes $\pm1$), which is $\varsigma_i=\varsigma'_i$ if $\varsigma_i=\varsigma'_i$, and $\mathsf y^\dagger\mathsf y\,\varsigma_i=-\varsigma_i=\varsigma'_i$ otherwise.
+
+(c) \emph{Ranks.} From $m$ even, $m\ge2$ and $r=k+m-1$:
+\begin{equation}\label{eq:P6S1-ranks}
+N_m=r+mt+1,\quad r=k+2r_S+1,\quad p_0=r-\tfrac m2=k+r_S,\quad p_m=r+mt .
+\end{equation}
+For $j\le m$, $\floor{(m-j)/2}\le m\le r\le r+jt$, so $\Yind j$ has $s^+=p_j$ and $s^-=r+jt-p_j=\floor{(m-j)/2}$; this is the asserted signature, and it is the signature at every embedding by (b). For $j<m$ we have $m-j\ge1$, hence $\floor{(m-j)/2}\le m-j-1$, that is $j+\floor{(m-j)/2}\le m-1$, which is equivalent to
+\begin{equation}\label{eq:P6S1-NjPj}
+N_j=k+jt+j\le k+m-1+jt-\floor{(m-j)/2}=p_j .
+\end{equation}
+By (b) every datum in the list is signature-compatible, and $\Xdef j$, $\Xlast$, $\Yind j$, $\Wj j$, $\Vj j$ have ranks $N_j$, $r+mt$, $r+jt$, $r$, $n_V$. We use: if $\mathsf n\le\mathsf n'$ and the first $\mathsf n$ signs of $\varsigma'$ are those of $\varsigma$, then $\iota_{\mathsf n,\mathsf n'}$ is an isometric embedding $E^{\mathsf n}_\varsigma\to E^{\mathsf n'}_{\varsigma'}$, because $h_{\varsigma'}(\iota w,\iota w')=\sum_{i\le\mathsf n}\varsigma_i\bar w_iw'_i$; and by \eqref{eq:P6S1-single}, $h_{\varsigma'}(\iota w,e_i)=0$ for $i>\mathsf n$. We verify the axioms of \cref{res:P3.S4.R01a}\,(c).
+
+(C1) holds by hypothesis. (C2): $\operatorname{sig}_{\Xdef j}\equiv(N_j,0)$, so $\Xdef j$ is definite. (C3): by \eqref{eq:P6S1-ranks}, $r+mt<N_m$, so $i'$ is an isometric embedding of $E^{r+mt}_+$ into $E^{N_m}_+$, $h(z,z)=1\ne0$ and $h(i'w,z)=0$ for all $w$. (C4): for $j<m$ the first $N_j$ signs of $\Yind j$ are $+1$ by \eqref{eq:P6S1-NjPj}, so $i_j$ is an isometric embedding; by \eqref{eq:P6S1-ranks}, $\Yind m=E^{r+mt}_+=\Xlast$, so the identity is an isometric isomorphism. (C5): in $\Yind 0=E^r_{\langle k+r_S\rangle}$ the coordinates $k+l$ ($1\le l\le r_S$) have sign $+1$, the coordinates $k+r_S+l$ ($1\le l\le r_S$) and $r$ have sign $-1$, and all of them exceed $N_0=k$ and are pairwise distinct ($k+r_S+l\le k+2r_S<r$). Hence by \eqref{eq:P6S1-single}: $h(z_0,z_0)=-\bar\pi\pi=-T$; $z_0$, $\mathsf e_l$, $\mathsf f_l$ are orthogonal to $i_0(\Xdef 0)$, which is spanned by $e_1,\dots,e_k$; $\mathsf e_l$, $\mathsf f_l$ are orthogonal to $z_0$; and, with $\bar{\tfrac12}=\tfrac12$,
+\begin{gather*}
+h(\mathsf e_l,\mathsf e_{l'})=[l=l'](1-1)=0,\qquad h(\mathsf f_l,\mathsf f_{l'})=[l=l']\bigl(\tfrac14-\tfrac14\bigr)=0,\\
+h(\mathsf e_l,\mathsf f_{l'})=[l=l']\bigl(\tfrac12+\tfrac12\bigr)=[l=l'] .
+\end{gather*}
+Finally $\operatorname{sig}_{\Yind 0}\equiv(p_0,r-p_0)=(k+r_S,r_S+1)$ by \eqref{eq:P6S1-ranks}. (C6): for $1\le j\le m$, $k+j-1\le r$, so $\operatorname{sig}_{\Wj j}\equiv(k+j-1,r-k-j+1)=(k+j-1,m-j)$. The Gram matrices of $\Yind 0$ and $\Wj j$ are $\operatorname{diag}(\varsigma)$ and $\operatorname{diag}(\varsigma')$ with entries $\pm1$, also in $E_{\A}$ through $\vartheta\mapsto\vartheta\otimes1$, and $g_j$ is the matrix constructed in the proof of (b) with $\mathcal R=E_{\A}$, the involution of $E_{\A}$ as ${}^\dagger$ and $\mathsf y=y$ from (a); hence $\overline{g_j}^{\mathsf T}G_{\Yind 0}g_j=G_{\Wj j}$. (C7): $\mathrm{sgn}_j\,h_{\Vj j}=h_{+}$ on $E^{n_V}$, for which the standard basis, an $\cO$-basis of $L_0=\cO^{n_V}$ and an $E$-basis of $E^{n_V}$, is orthonormal.
+\end{proof}
+
+\begin{remark}[The hypotheses on $T$ and a variant]
+The construction uses only the element $\pi\in E$ with $\bar\pi\pi=T$, which need not be integral nor lie in a proper subfield of $E$; the primality of $T$ enters only as the requirement of (C1) (and, in the variant below, through $T\ne0$). Apart from (C1), the hypotheses on the CM pair enter only through (a), where the unramified CM condition is used at the place $v_0$ and at the places of the finite set $\mathsf S$, and the equality $\Ep=\{\vartheta\in E:\bar\vartheta=\vartheta\}$ in Step~2 and in the integrality of trace and norm. The formalization also uses the variant in which $z=e_{N_m}$ is replaced by $z=\pi e_{N_m}$ and all $\mathrm{sgn}_j=+1$; it is again a chain of hermitian spaces, since $h(\pi e_{N_m},\pi e_{N_m})=\bar\pi\pi=T\ne0$ and $h(i'w,\pi e_{N_m})=0$, the other axioms not involving $z$.
+\end{remark}
+{\raggedright\Lean{GlobalTheory.Mem.spacesNorm, GlobalTheory.Mem.DiagSp.spacesNorm}}

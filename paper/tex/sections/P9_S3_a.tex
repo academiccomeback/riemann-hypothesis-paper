@@ -1,0 +1,425 @@
+% P9_S3_a.tex -- Part IX, section 3 (chunk 1 of 2): units P9.S3.R01 to P9.S3.R07, in file order.
+\section{Schemes over orders; effective slope bounds}
+\begingroup\setlength{\emergencystretch}{3em}%
+
+This section develops the Arakelov intersection calculus, arithmetic Hilbert--Samuel theorems, and effective determinant and multiform height estimates on projective schemes over orders $\cO$, bridging the multiprojective theory of \S1 with the slope bounds and covolume estimates needed in \S\S6--9. After setting out the basic definitions for arithmetic varieties over orders and hermitian line bundles (\cref{res:P9.S3.R01}), we establish the dictionary with multiprojective cycles and the seven-property intersection calculus (\cref{res:P9.S3.R02}), deduce the ample and nef arithmetic Hilbert--Samuel theorems together with volume bounds and pullback of semipositivity (\cref{res:P9.S3.R03,res:P9.S3.R04}), record the basic properties of multiform heights and Chow forms (\cref{res:P9.S3.R05}), prove a Hadamard-type determinant degree bound and a specialisation divisibility lemma (\cref{res:P9.S3.R06}), and construct short-vector bases of columns whose determinant factors as an explicit power of the Chow form on generic linear sections (\cref{res:P9.S3.R07}).
+
+\begin{definition}[Arithmetic varieties over orders, hermitian line bundles, heights, nefness, small sections]
+\label{res:P9.S3.R01}
+\Origin{F}
+Let $k$ be a commutative ring and $p \colon X \to \operatorname{Spec} k$ a morphism of schemes.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Arithmetic varieties.} For an integer $D \in \N$, we say that $p \colon X \to \operatorname{Spec} k$ is an \emph{arithmetic variety over the order $k$ of relative dimension $D$} if $k$ is an integral domain that is finite as a $\Z$-module, $X$ is an integral scheme, $p$ is projective over $\operatorname{Spec} k$, the composite $X \xrightarrow{p} \operatorname{Spec} k \to \operatorname{Spec} \Z$ is flat, and the topological Krull dimension of $X$ is $D+1$. We denote by $\eta_X$ the generic point of $X$ and by $K(X)$ its function field.
+
+\item \emph{Hermitian line bundles.} A \emph{line bundle} $L$ on $X$ consists of an open cover $(U_i)_{i \in \iota}$ of $X$ and transition units $g_{ij} \in \Gamma(U_i \cap U_j, \cO_X^\times)$ satisfying the cocycle condition on triple overlaps; its global sections $s \in H^0(X, L)$ are compatible families $(s_i)_{i \in \iota}$ with $s_i \in \Gamma(U_i, \cO_X)$ and $s_i = g_{ij} s_j$ on $U_i \cap U_j$, and a \emph{rational section} is a family $(r_i)_{i \in \iota}$ of elements of $K(X)^\times$ satisfying $r_i = g_{ij} r_j$ on each overlap.
+
+For each ring homomorphism $\sigma \colon k \to \C$, let $X_\sigma(\C)$ be the topological space of $\C$-points of $X$ lying over $\sigma$ (morphisms $\operatorname{Spec} \C \to X$ commuting with $\operatorname{Spec} \C \xrightarrow{\sigma^*} \operatorname{Spec} k$ and $p$), and let $U_{i,\sigma} \subset X_\sigma(\C)$ be the preimage of $U_i$. A \emph{hermitian line bundle} $\bar L = (L, (\varphi_\sigma)_{\sigma \colon k \to \C})$ on $X$ is a line bundle $L$ equipped for each $\sigma \colon k \to \C$ with a family of real-valued functions $\varphi_{\sigma, i} \colon U_{i,\sigma} \to \R$ satisfying:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{cocycle transition}: $\varphi_{\sigma, i}(y) - \varphi_{\sigma, j}(y) = \log\abs{g_{ij,\sigma}(y)}^2$ for all $y \in U_{i,\sigma} \cap U_{j,\sigma}$;
+\item \emph{smoothness}: near each $y \in U_{i,\sigma}$, $\varphi_{\sigma, i}$ coincides on a neighbourhood in $X_\sigma(\C)$ with a function of the form $z \mapsto F(h_1(z),\dots,h_m(z))$ for some open subset $W \subseteq X$ with $y \in W_\sigma$, finitely many regular functions $h_1,\dots,h_m \in \Gamma(W, \cO_X)$, and a real $C^\infty$ function $F$ on an open subset $O \subset \C^m$ containing $(h_1(y),\dots,h_m(y))$;
+\item \emph{conjugation compatibility}: for every pair $\sigma, \sigma' \colon k \to \C$ related by complex conjugation, $\varphi_{\sigma'}$ is the pullback of $\varphi_\sigma$ along complex conjugation $X_{\sigma'}(\C) \to X_\sigma(\C)$.
+\end{enumerate}
+Under this weight normalisation, the pointwise norm squared of a section $s$ at $y \in U_{i,\sigma}$ is $\norm{s}_\sigma(y)^2 = \abs{s_{i,\sigma}(y)}^2 e^{-\varphi_{\sigma,i}(y)}$, so $\log\norm{r}_\sigma(y) = \log\abs{r_{i,\sigma}(y)} - \tfrac{1}{2}\varphi_{\sigma,i}(y)$ off the support of the Cartier divisor $\operatorname{div}(r)$. Tensor products $\bar L \otimes \bar M$, duals $\bar L^{-1}$, powers $\bar L^m$, pullbacks $\pi^*\bar L$ (and restrictions $\bar L|_Z = i^*\bar L$ along closed immersions $i \colon Z \hookrightarrow X$), and weight shifts $\bar L(t)$ by a conjugation-invariant family $(t_\sigma)_{\sigma \colon k \to \C}$ ($t_{\bar\sigma} = t_\sigma$, specialising to $t_\sigma = t \in \R$ for a constant shift, adding $2t_\sigma$ to $\varphi_{\sigma,i}$ and multiplying $\norm{\cdot}_\sigma$ by $e^{-t_\sigma}$) are defined componentwise. Two hermitian line bundles on $X$ are \emph{isometric} if they are isomorphic as line bundles with the same pointwise norms at all $\sigma$.
+
+\item \emph{Algebraic charts, semipositivity, Chern integrals, and generic smoothness.} A \emph{$D$-dimensional algebraic chart} on $X_\sigma(\C)$ consists of an open partial homeomorphism $\chi \colon V \xrightarrow{\sim} \chi(V) \subset \C^D$ with $V \subseteq U_\sigma$ for an affine open $U \subseteq X$, together with $x_1,\dots,x_D \in \Gamma(U, \cO_X)$ such that the $k$-algebra map $k[T_1,\dots,T_D] \to \Gamma(U, \cO_X)$ ($T_a \mapsto x_a$) is \'etale, $\chi(y) = (x_1(y),\dots,x_D(y))$ on $V$, and every $f \in \Gamma(W, \cO_X)$ on an open $W \subseteq X$ makes $f \circ \chi^{-1}$ holomorphic on $\chi(V \cap W_\sigma)$. (On a chart $\chi$, smoothness in~\textup{(b)(ii)} agrees with being $C^\infty$ in the real coordinates of $\C^D$.) A hermitian line bundle $\bar L$ is \emph{semipositive in dimension $D$} if for every $\sigma \colon k \to \C$, every $i \in \iota$, and every $D$-dimensional algebraic chart $\chi$ on $X_\sigma(\C)$, the complex Hessian matrix $\bigl(\partial_{z_a}\partial_{\bar z_b}(\varphi_{\sigma, i}\circ \chi^{-1})\bigr)_{1 \le a,b \le D}$ is positive semidefinite everywhere on $\chi(V \cap U_{i,\sigma})$. On such a chart, the Chern density is defined by
+\[
+c_1(\bar L)^D := \frac{D!}{\pi^D} \re \det\bigl(\partial_{z_a}\partial_{\bar z_b}(\varphi_{\sigma,i}\circ\chi^{-1})\bigr)_{1 \le a,b \le D},
+\]
+and the positive and negative Radon measures $\mu_{\sigma,+}, \mu_{\sigma,-}$ on $X_\sigma(\C)$ are the unique Radon measures gluing the pushforwards under $\chi^{-1}$ of the Lebesgue measure on $\chi(V \cap U_{i,\sigma})$ weighted by $\bigl(\pm c_1(\bar L)^D\bigr)_+$. A function $f$ is \emph{Chern-integrable} on $S \subset X_\sigma(\C)$ if it is integrable for both $\mu_{\sigma,+}$ and $\mu_{\sigma,-}$, with Chern integral $\int_S f\, c_1(\bar L)^D := \int_S f\, d\mu_{\sigma,+} - \int_S f\, d\mu_{\sigma,-}$. The \emph{geometric degree} of $\bar L$ in dimension $D$ is
+\[
+\operatorname{gdeg}(\bar L, D) := \sum_{\sigma \colon k \to \C} \int_{X_\sigma(\C)} c_1(\bar L)^D.
+\]
+We say that $p$ is \emph{generically smooth in dimension $D$} if $X_\sigma(\C)$ is covered by $D$-dimensional algebraic charts for every $\sigma \colon k \to \C$.
+
+\item \emph{Curve degree, arithmetic heights, and self-intersection.} Let $Z \hookrightarrow X$ be an integral closed subscheme of Krull dimension $1$ that is locally Noetherian with $\operatorname{char}\Gamma(Z,\cO_Z) = 0$, and let $r$ be a rational section of a hermitian line bundle $\bar M$ over $Z$. The \emph{arithmetic curve degree} of $\bar M$ with respect to $r$ is
+\[
+\widehat{\deg}(\bar M, r) := \sum_{z \in Z} \operatorname{ord}_z(\operatorname{div} r)\,\log\abs{\kappa(z)} - \sum_{\sigma \colon k \to \C} \sum_{y \in Z_\sigma(\C)} \log\norm{r}_\sigma(y),
+\]
+where $\kappa(z)$ is the residue field of $z$ (a finite field at closed points of $Z$). An \emph{arithmetic height} for $\bar L$ is a function $h \colon X \to \R$ (where points $z \in X$ represent their integral closed closures $Z = \overline{\{z\}} \hookrightarrow X$) satisfying:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{Vertical identity}: for every closed integral subscheme $i \colon Z \hookrightarrow X$ of Krull dimension $d$ over a finite field $\kappa$ (i.e.\ $\kappa \to \Gamma(Z,\cO_Z)$), $h(i(\eta_Z)) = \operatorname{deg}_\kappa(L|_Z)^d \log\abs{\kappa}$, where $\operatorname{deg}_\kappa(L|_Z)^d$ is the top self-intersection of $L|_Z$ over $\kappa$;
+\item \emph{Horizontal curve identity}: for every closed integral $i \colon Z \hookrightarrow X$ of Krull dimension $1$, locally Noetherian, with $\operatorname{char}\Gamma(Z,\cO_Z) = 0$ and every rational section $r$ of $\bar L|_Z$, $h(i(\eta_Z)) = \widehat{\deg}(\bar L|_Z, r)$;
+\item \emph{Recursion}: for every closed integral $i \colon Z \hookrightarrow X$ of Krull dimension $e+1 \ge 2$, locally Noetherian, with $\operatorname{char}\Gamma(Z,\cO_Z) = 0$, every $m \in \N$, and every rational section $r$ of $\bar L^m|_Z$, the function $\log\norm{r}_\sigma$ is Chern-integrable on $Z_\sigma(\C) \setminus \operatorname{supp}(\operatorname{div} r)$ for every $\sigma \colon k \to \C$, and
+\[
+m\,h(i(\eta_Z)) = \sum_{z \in Z} \operatorname{ord}_z(\operatorname{div} r)\,h(i(z)) - \sum_{\sigma \colon k \to \C} \int_{Z_\sigma(\C) \setminus \operatorname{supp}(\operatorname{div} r)} \log\norm{r}_\sigma\, c_1(\bar L|_Z)^e.
+\]
+\end{enumerate}
+A real number $a \in \R$ is an \emph{arithmetic self-intersection} of $\bar L$, written $\bar L^{D+1} = a$, if there exists an arithmetic height $h$ for $\bar L$ with $h(\eta_X) = a$.
+
+\item \emph{Mixed intersection functionals.} Given a finite family $\bar L = (\bar L_i)_{i \in \iota}$ of hermitian line bundles on $X$, an $\R$-linear map $\Phi \colon \R[(T_i)_{i \in \iota}] \to \R$ is an \emph{arithmetic intersection functional} for $\bar L$ in dimension $D$ if it vanishes on all homogeneous polynomials of degree $\ne D+1$ and satisfies $\bigl(\bigotimes_{i \in \iota} \bar L_i^{n_i}\bigr)^{D+1} = \Phi\bigl((\sum_{i \in \iota} n_i T_i)^{D+1}\bigr)$ for all $n \in \Z^\iota$. Similarly, an $\R$-linear map $\Psi \colon \R[(T_i)_{i \in \iota}] \to \R$ is a \emph{geometric intersection functional} for $\bar L$ in dimension $D$ if it vanishes in degrees $\ne D$ and satisfies $\Psi\bigl((\sum_{i \in \iota} n_i T_i)^D\bigr) = \operatorname{gdeg}\bigl(\bigotimes_{i \in \iota} \bar L_i^{n_i}, D\bigr)$ for all $n \in \Z^\iota$.
+
+\item \emph{Nefness, small sections, and arithmetic volume.} When $X$ is a scheme over a field $\Bbbk$, a line bundle $L$ on $X$ (without metric) is \emph{nef} if the algebraic intersection number $(L \cdot Z) \ge 0$ for every complete curve $Z \subset X$ over $\Bbbk$. Returning to an arithmetic variety $p \colon X \to \operatorname{Spec} k$ over an order $k$, a hermitian line bundle $\bar L$ is \emph{fibre-nef} if $(L|_Z)^1 \ge 0$ for every closed integral curve $Z \hookrightarrow X$ over a finite field $\kappa$; it is \emph{nef in dimension $D$} if it is semipositive in dimension $D$, fibre-nef, and on every locally Noetherian horizontal closed integral curve $Z \hookrightarrow X$ (with $\operatorname{char}\Gamma(Z,\cO_Z) = 0$) there exists a rational section $r$ of $\bar L|_Z$ with $\widehat{\deg}(\bar L|_Z, r) \ge 0$. The set of \emph{small sections} of $\bar L$ is
+\begin{multline*}
+\widehat{H}^0(X, \bar L) := \bigl\{ s \in H^0(X, L) : \norm{s}_\sigma(y)^2 \le 1 \\
+\text{for all } \sigma \colon k \to \C \text{ and all } y \in X_\sigma(\C) \bigr\},
+\end{multline*}
+and the \emph{arithmetic volume} of $\bar L$ in dimension $D$ is
+\[
+\widehat{\vol}(\bar L, D) := \limsup_{m \to \infty} \frac{(D+1)!}{m^{D+1}} \log \#\widehat{H}^0(X, \bar L^m) \in [0, \infty].
+\]
+\end{enumerate}
+\end{definition}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}IsArithVar, GlobalTheory.\allowbreak{}HermLB, GlobalTheory.\allowbreak{}HermLB.\allowbreak{}IsArithHeight, GlobalTheory.\allowbreak{}HermLB.\allowbreak{}IsSelfInter, GlobalTheory.\allowbreak{}HermLB.\allowbreak{}IsNef, GlobalTheory.\allowbreak{}ArInt.\allowbreak{}NefFib, GlobalTheory.\allowbreak{}ArInt.\allowbreak{}gdeg, GlobalTheory.\allowbreak{}HermLB.\allowbreak{}smallSec, GlobalTheory.\allowbreak{}ArInt.\allowbreak{}arVol, GlobalTheory.\allowbreak{}IsNef, GlobalTheory.\allowbreak{}ArInt.\allowbreak{}IsArFun, GlobalTheory.\allowbreak{}ArInt.\allowbreak{}IsGeoFun}\par}
+
+\begin{theorem}[Dictionary with the multiprojective theory; arithmetic intersection calculus]
+\label{res:P9.S3.R02}
+\Origin{R}
+Part~\textup{(a)} (and the multiprojective construction of part~\textup{(b)}) assumes the Poincar\'e--Lelong formula (\cref{res:P9.S1.R11}) and the desingularisation statement \cref{res:P9.S1.R14}\textup{(i)}; alternatively, part~\textup{(b)} follows from the principalisation theorem \cref{res:P9.S1.R14}\textup{(iii)} (cf.\ also the classical arithmetic intersection calculus \cref{res:A.9.5}).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Multiprojective dictionary.} Let $\Pi = \prod_{\ell=0}^m \mathbb{P}^{n_\ell}_{\Z} \to \operatorname{Spec} \Z$, let $\bar M$ be a hermitian line bundle on $\Pi$, and let $A$ be a hermitian line bundle on $\Pi$ in the multiprojective formalism of \S1 with cone norm $h_A$ and multidegree $a = (a_0,\dots,a_m) \in \Z^{m+1}$. Suppose $\bar M$ is represented by $A$ in the sense that on every overlap $U_i \cap U_c^{\mathrm{mp}}$ (with $U_c^{\mathrm{mp}}$, $c = (c_0,\dots,c_m)$, the standard multiprojective affine chart) there is a unit $u_{i,c} \in \Gamma(U_i \cap U_c^{\mathrm{mp}}, \cO_\Pi^\times)$ compatible with the cocycles of $M$ and $A$, such that at the identity embedding $\sigma_0 \colon \Z \hookrightarrow \C$, for every complex point $y \in (U_i \cap U_c^{\mathrm{mp}})(\C)$ lifted to cone coordinates $z = (z^{(\ell)})_{\ell=0}^m$,
+\[
+h_A(z) = \Bigl(\prod_{\ell=0}^m \abs{z^{(\ell)}_{c_\ell}}^{a_\ell}\Bigr)\,\abs{u_{i,c}(y)}\,\exp\bigl(\tfrac{1}{2}\varphi_{\sigma_0, i}(y)\bigr).
+\]
+Then for any full multiprojective intersection system $I$ (\cref{res:P9.S1.R21,res:P9.S1.R23,res:P9.S1.R24}), any arithmetic height $h$ of $\bar M$, and any horizontal point $x \in \Pi$ whose closure has dimension $d$ as a multiprojective arithmetic variety (\cref{res:P9.S1.R01}), we have
+\[
+h(x) = I\bigl(\overline{\{x\}}; \underbrace{A,\dots,A}_{d}\bigr).
+\]
+
+\item \emph{Arithmetic intersection calculus.} On arithmetic varieties over orders $p \colon X \to \operatorname{Spec} k$ of relative dimension $D \in \N$, the following seven properties hold:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{Existence}: every $\bar L$ admits an arithmetic height $h$, and every finite family $\bar L = (\bar L_i)_{i \in \iota}$ admits both an arithmetic intersection functional $\Phi$ and a geometric intersection functional $\Psi$ in dimension $D$.
+\item \emph{Metric change on the trivial bundle}: if $u = (u_\sigma)_{\sigma \colon k \to \C}$ is a conjugation-compatible family of $C^\infty$ real functions on $X_\sigma(\C)$ (in the sense of \cref{res:P9.S3.R01}\textup{(b)(ii)}), $\bar B(u)$ is the trivial line bundle endowed with weights $u_\sigma$, and $\Phi$ is an arithmetic intersection functional on $\R[T_0, (T_i)_{i \in \iota}]$ for the family indexed by $\{0\} \sqcup \iota$ ($0 \notin \iota$) taking $\bar B(u)$ at $0$ and $\bar L_i$ at $i \in \iota$, then for every $n \in \Z^\iota$,
+\[
+\Phi\Bigl(T_0 \Bigl(\sum_{i \in \iota} n_i T_i\Bigr)^D\Bigr) = \frac{1}{2} \sum_{\sigma \colon k \to \C} \int_{X_\sigma(\C)} u_\sigma\, c_1\Bigl(\bigotimes_{i \in \iota} \bar L_i^{n_i}\Bigr)^D.
+\]
+\item \emph{Constant shift}: if $\bar L^{D+1} = a$, then for any real $t \in \R$, the constant-shifted bundle $\bar L(t)$ satisfies $\bar L(t)^{D+1} = a + (D+1)\,t\,\operatorname{gdeg}(\bar L, D)$.
+\item \emph{Mixed recursion}: if $X$ is locally Noetherian, $\bar M$ and $(\bar L_i)_{i \in \iota}$ (indexed by $\{0\} \sqcup \iota$ with $\bar M$ at $0$) admit an arithmetic intersection functional $\Phi$, $n \in \Z^\iota$, and $h$ is an arithmetic height for $\bar N := \bigotimes_{i \in \iota} \bar L_i^{n_i}$, then for every rational section $r$ of $\bar M$, $\log\norm{r}$ is Chern-integrable off $\operatorname{supp}(\operatorname{div} r)$ with respect to $c_1(\bar N)^D$, and
+\begin{multline*}
+\Phi\Bigl(T_0 \Bigl(\sum_{i \in \iota} n_i T_i\Bigr)^D\Bigr) = \sum_{z \in X} \operatorname{ord}_z(\operatorname{div} r)\, h(z) \\
+- \sum_{\sigma \colon k \to \C} \int_{X_\sigma(\C) \setminus \operatorname{supp}(\operatorname{div} r)} \log\norm{r}_\sigma\, c_1(\bar N)^D.
+\end{multline*}
+\item \emph{Projection formula}: if $\pi \colon Y \to X$ is a dominant morphism of arithmetic varieties of relative dimension $D$ over $k$ such that the residue degree $d_\pi := [\kappa(\eta_Y) : \kappa(\eta_X)]$ is nonzero, then pulling back scales self-intersections and arithmetic intersection functionals by $d_\pi$.
+\item \emph{Isometry and linear combinations}: heights and intersection functionals depend only on the isometry classes of the bundles, satisfy $\Phi(T_i^{D+1}) = \bar L_i^{D+1}$, and pull back functorially under $\Z$-linear combinations $\bar M_j \simeq \bigotimes_{i \in \iota} \bar L_i^{c_{ji}}$ ($c \in \Z^{J \times \iota}$).
+\item \emph{General metric change}: under the assumptions of~\textup{(ii)}, if $\Phi$ and $\Phi'$ are arithmetic intersection functionals for $(\bar M, (\bar L_i)_{i \in \iota})$ and $(\bar M(u), (\bar L_i)_{i \in \iota})$ respectively (with $\bar M(u)$ adding $u_\sigma$ to the weight of $\bar M$), then for every $n \in \Z^\iota$ and every $\sigma \colon k \to \C$, $u_\sigma$ is Chern-integrable on $X_\sigma(\C)$ with respect to $c_1\bigl(\bigotimes_{i\in\iota}\bar L_i^{n_i}\bigr)^D$ and
+\[
+\Phi'\Bigl(T_0 \Bigl(\sum_{i \in \iota} n_i T_i\Bigr)^D\Bigr) = \Phi\Bigl(T_0 \Bigl(\sum_{i \in \iota} n_i T_i\Bigr)^D\Bigr) + \frac{1}{2} \sum_{\sigma \colon k \to \C} \int_{X_\sigma(\C)} u_\sigma\, c_1\Bigl(\bigotimes_{i \in \iota} \bar L_i^{n_i}\Bigr)^D.
+\]
+\end{enumerate}
+In particular, arithmetic heights exist, satisfy the mixed recursion formula, and satisfy the general \emph{height projection formula} (\emph{cycle heights}): for any morphism $\pi \colon Y \to X$ of arithmetic varieties over $k$ ($Y$ of relative dimension $e \in \N$, $X$ of relative dimension $D \in \N$) such that $\overline{\{\pi(\eta_Y)\}}$ has Krull dimension $e+1$ in $X$ and $d_\pi := [\kappa(\eta_Y) : \kappa(\pi(\eta_Y))] \ne 0$, any arithmetic height $h$ for $\bar L$ on $X$ satisfies $(\pi^*\bar L)^{e+1} = d_\pi\,h(\pi(\eta_Y))$.
+\end{enumerate}
+\end{theorem}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}MPDict.\allowbreak{}height\_\allowbreak{}eq\_\allowbreak{}direct, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}MPDict.\allowbreak{}IsHermRep, GlobalTheory.\allowbreak{}ArithmeticHeightTower.\allowbreak{}FormZc.\allowbreak{}formZ\_\allowbreak{}direct, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}MixZ.\allowbreak{}mixZ\_\allowbreak{}direct, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}MPDict.\allowbreak{}projQ\_\allowbreak{}direct, GlobalTheory.\allowbreak{}ArithmeticHeightTower.\allowbreak{}ArakelovDirectHeights.\allowbreak{}arCalc\_\allowbreak{}direct, GlobalTheory.\allowbreak{}T.\allowbreak{}arithIntersectionCalculus\_\allowbreak{}of\_\allowbreak{}form\_\allowbreak{}mixed\_\allowbreak{}projection, GlobalTheory.\allowbreak{}Published.\allowbreak{}ArCalc, GlobalTheory.\allowbreak{}Published.\allowbreak{}CycleHeights, GlobalTheory.\allowbreak{}MixHt.\allowbreak{}arCalc\_\allowbreak{}of\_\allowbreak{}principalisation}\par}
+
+\begin{proof}
+We follow the main formalised reduction from \cref{res:P9.S1.R11} and \cref{res:P9.S1.R14}(i), noting also that \cref{res:P9.S1.R14}(iii) gives an alternative analytic proof of part~(b) and \cref{res:A.9.5} provides the classical counterpart.
+
+By \cref{res:P9.S1.R11} and \cref{res:P9.S1.R14}(i), there exists a full multiprojective intersection system $I$ satisfying \cref{res:P9.S1.R21,res:P9.S1.R22,res:P9.S1.R23,res:P9.S1.R24}. For part~(a), let $Z = \overline{\{x\}} \hookrightarrow \Pi$ with $x = \eta_Z$. Since $x$ is horizontal of dimension $d$, induction on $d$ using the point dictionary, vertical degree comparison, archimedean integral comparison, and rational-section cycle construction matches the three axioms of an arithmetic height for $\bar M|_Z$ with the inductive values of $I(Z; A,\dots,A)$; the smoothness of $A$ on $U_{\mathrm{cone}}$ follows from the $C^\infty$ weights of $\bar M$ and the factor $\exp(\tfrac{1}{2}\varphi_{\sigma_0,i})$ in the representation condition.
+
+For part~(b), restrict first to closed subschemes $X \hookrightarrow \Pi = \prod_{\ell=0}^m \mathbb{P}^{n_\ell}_{\Z}$ and canonical twisted ambient bundles $\bar M_j$ (which admit multiprojective representatives $A_j$). On such twisted bundles, polarising $I(\overline{\{i(\eta_X)\}}; A \circ f)$ in the multilinear slots yields the homogeneous polynomial form $\Phi$ of degree $D+1$; comparing rational sections against $I$ yields mixed recursion; and combining part~(a) with the multiprojective projection formula \cref{res:P9.S1.R23} along coordinate forgetful maps $\mathbb{P}^{n'}_\Z \times \Pi \to \Pi$ gives the height projection formula for closed subschemes and twisted bundles. For general arithmetic varieties $p \colon X \to \operatorname{Spec} k$ and $\pi \colon Y \to X$ over an order $k$, every projective $X \to \operatorname{Spec} k$ embeds into a projective space $\mathbb{P}^n_\Z$ (and $Y$ embeds via its graph into $\mathbb{P}^{n'}_\Z \times \mathbb{P}^n_\Z$), and every hermitian line bundle is isometric to a difference of twisted bundles; pushing forward and polarising (\cref{res:P9.S1.R21,res:P9.S1.R22}) promotes form existence, mixed recursion, and the general height projection formula to all arithmetic varieties over orders and all hermitian line bundles.
+
+From these three properties, all seven clauses of~(b) follow by routine unpacking:
+\begin{itemize}
+\item Existence of heights and of functionals $\Phi, \Psi$ follows by induction on dimension from form existence and mixed recursion (formalized as \LeanRef{GlobalTheory.\allowbreak{}Published.\allowbreak{}arExists\_\allowbreak{}of\_\allowbreak{}form\_\allowbreak{}of\_\allowbreak{}mix}).
+\item For metric changes in~(ii) and~(vii), choosing $r = 1$ as a rational section of the trivial bundle (or of $\bar M(u) \otimes \bar M^{-1}$) has $\operatorname{div}(r) = 0$ and $\log\norm{1}_\sigma = -\tfrac{1}{2}u_\sigma$, so mixed recursion inserts $+\tfrac{1}{2}\int_{X_\sigma(\C)} u_\sigma\, c_1(\bar N)^D$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}Published.\allowbreak{}arChange\_\allowbreak{}of\_\allowbreak{}arMix} and \LeanRef{GlobalTheory.\allowbreak{}Published.\allowbreak{}arMetric\_\allowbreak{}of\_\allowbreak{}arMix}).
+\item Constant shifts~(iii) follow from~(vii) with $u_\sigma = 2t$ by telescoping the $(D+1)$-fold multilinear form $\Phi$.
+\item Projection~(v) and isometry/combination invariance~(vi) follow directly from the height projection formula and multilinearity of $\Phi$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}Published.\allowbreak{}arProj\_\allowbreak{}of\_\allowbreak{}heightProjection} and \LeanRef{GlobalTheory.\allowbreak{}Published.\allowbreak{}arIso\_\allowbreak{}holds}).
+\end{itemize}
+Finally, extracting the cycle-height package is immediate from \textup{(i)}, \textup{(iv)}, and the general height projection formula (formalized as \LeanRef{GlobalTheory.\allowbreak{}Published.\allowbreak{}cycleHeights\_\allowbreak{}of\_\allowbreak{}arCalc}).
+\end{proof}
+
+\begin{remark}[Weight normalisation across the dictionary]
+\label{res:P9.S3.R02.rem}
+In \cref{res:P9.S3.R01} the weight $\varphi_{\sigma,i}$ normalises $\log\norm{s}_\sigma^2 = \log\abs{s_i}^2 - \varphi_{\sigma,i}$, whereas the multiprojective metric $h_A$ in \cref{res:P9.S1.R21,res:P9.S1.R22} measures $\log\norm{s}$ directly. This accounts for the factor $\tfrac{1}{2}$ in both the representation formula of \cref{res:P9.S3.R02}(a) and the metric-change rules \cref{res:P9.S3.R02}(b)(ii), (vii).
+\end{remark}
+
+\begin{theorem}[Hilbert--Samuel for ample semipositive bundles over orders, with large radius]
+\label{res:P9.S3.R03}
+\Origin{R}
+Assume the principalisation theorem \cref{res:P9.S1.R14}\textup{(iii)} (hence \cref{res:P9.S3.R02}; cf.\ also \cref{res:A.9.5}). Let $p \colon X \to \operatorname{Spec} k$ be an arithmetic variety of relative dimension $D \in \N$ over an order $k$, let $\bar L, \bar A$ be hermitian line bundles on $X$, and suppose that $L$ is ample on $X$ over $k$, $\bar L$ is semipositive in dimension $D$, and $\bar L^{D+1} = a$. Then there exists $t_0 \in \R$ such that for all $t \ge t_0$,
+\begin{multline*}
+\lim_{m \to \infty} \frac{1}{m^{D+1}} \log \#\bigl\{ s \in H^0(X, L^m \otimes A) : \norm{s}_\sigma(y) \le e^{tm} \text{ for all } \sigma, y \bigr\} \\
+= \frac{a + (D+1)\,t\,\operatorname{gdeg}(\bar L, D)}{(D+1)!}.
+\end{multline*}
+In particular, taking $\bar A = \cO_X$ gives the large-radius asymptotic for $\log\#\{s \in H^0(X, L^m) : \sup_{\sigma,y}\norm{s}_\sigma(y) \le e^{tm}\}$.
+\end{theorem}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}HSNef.\allowbreak{}ampleHS\_\allowbreak{}of\_\allowbreak{}principalisation, GlobalTheory.\allowbreak{}HSNef.\allowbreak{}AmpleHS, GlobalTheory.\allowbreak{}HSAmp.\allowbreak{}selfInter\_\allowbreak{}canWeight\_\allowbreak{}le, GlobalTheory.\allowbreak{}HSAmp.\allowbreak{}ChangeSing.\allowbreak{}count\_\allowbreak{}change\_\allowbreak{}of\_\allowbreak{}principalisation, GlobalTheory.\allowbreak{}HSAmp.\allowbreak{}lc\_\allowbreak{}exp\_\allowbreak{}bounds}\par}
+
+\begin{proof}
+Fix rational sections of $L$ and $A$ to realise $H^0(X, L^m \otimes A)$ as a lattice $H_{m,1} \subset K(X)$ with supremum norms $\nu_{m,1}$. The proof proceeds in five steps.
+
+\medskip\noindent\textit{Step 1: Basepoint-free generating tuple.} Since every residue-characteristic fibre $X_\ell$ of $X \to \operatorname{Spec} \Z$ has Krull dimension at most $D$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}projArith\_\allowbreak{}residueCharFibre\_\allowbreak{}structure}), ampleness of $L$ and prime avoidance over the finitely many irreducible components of bad fibres provide an integer $e \ge 1$ and $D+1$ sections $x_0, \dots, x_D \in H^0(X, L^e) \subset H_{e,0}$ with no common zeros on $X$ (cf.\ \cref{res:P9.S1.R15} and \cref{res:A.9.2}).
+
+\medskip\noindent\textit{Step 2: Fubini--Study metric approximations.} For each integer $n \ge 1$, set
+\[
+u_n(\sigma, y) := \frac{1}{e n} \log \sum_{l=0}^D \nu_{e,0,\sigma}(x_l)(y)^{2n}.
+\]
+This function is smooth and conjugation-compatible in algebraic charts (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}complexPointsSmoothAt\_\allowbreak{}fubiniStudy\_\allowbreak{}log\_\allowbreak{}sum\_\allowbreak{}weight}), and because $x_0,\dots,x_D$ have no common zeros on the compact space $X_\sigma(\C)$, there exists a constant $B \ge 0$ independent of $n$ such that $\abs{u_n(\sigma,y)} \le B$ everywhere (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}fubiniStudy\_\allowbreak{}log\_\allowbreak{}sum\_\allowbreak{}weight\_\allowbreak{}uniformly\_\allowbreak{}bounded}). Raising the metric of $\bar L$ by $u_n$ gives a Fubini--Study bundle $\bar L_n$ that is semipositive in dimension $D$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}fubiniStudyWeightIncrement\_\allowbreak{}semiPositive\_\allowbreak{}curvature}). In the metric of $\bar L_n^e$, each $x_l$ satisfies $\nu^{(n)}_{e,0,\sigma}(x_l)(y) \le 1$, and by pigeonhole over the $D+1$ summands, at every $(\sigma, y)$ some $l$ satisfies $\nu^{(n)}_{e,0,\sigma}(x_l)(y) \ge \kappa_n := \exp\bigl(-\tfrac{\log(D+1)}{2n}\bigr)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}norm\_\allowbreak{}basepointFree\_\allowbreak{}sections\_\allowbreak{}le\_\allowbreak{}one\_\allowbreak{}fubiniStudy}).
+
+\medskip\noindent\textit{Step 3: Self-intersection of $\bar L_n$.} By \cref{res:P9.S3.R02}(b)(iii) and~(vii), smooth weight shifts leave geometric degree unchanged, so $\operatorname{gdeg}(\bar L_n, D) = \operatorname{gdeg}(\bar L, D)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}hermLineBundleGeometricDegree\_\allowbreak{}raiseWeight}). Mapping $\pi_n \colon X \to \mathbb{P}^D_k$ via $[x_0^n : \dots : x_D^n]$ pulls back the canonical Fubini--Study bundle $\cO(1)_{\mathrm{FS}}$ isometrically to $\bar L_n^{en}$, inducing the field extension $K(\mathbb{P}^D_k) = K(k)(x_1^n/x_0^n,\dots,x_D^n/x_0^n) \subseteq K(X)$ of degree $d_{\pi_n} := [K(X) : K(\mathbb{P}^D_k)]$. Because $\operatorname{gdeg}(\cO(1)_{\mathrm{FS}}, D) = [K(k) : \Q]$ (summing degree $1$ over all embeddings $\sigma \colon k \to \C$), the geometric degree projection formula from \cref{res:P9.S3.R02}(b) gives $d_{\pi_n} [K(k) : \Q] = \operatorname{gdeg}(\bar L_n^{en}, D) = (en)^D \operatorname{gdeg}(\bar L, D)$, whence
+\[
+\bigl[K(X) : \Q(x_1^n/x_0^n,\dots,x_D^n/x_0^n)\bigr] = (en)^D \operatorname{gdeg}(\bar L, D)
+\]
+(and similarly $\bigl[K(X) : \Q(x_1/x_0,\dots,x_D/x_0)\bigr] = e^D \operatorname{gdeg}(\bar L, D)$ for $n = 1$). Applying the height projection formula \cref{res:P9.S3.R02}(b) to $\pi_n$ and homogeneity of self-intersection gives $(en)^{D+1} \bar L_n^{D+1} = d_{\pi_n}\,\cO(1)_{\mathrm{FS}}^{D+1}$, so there is a constant $C$ independent of $n$ such that $\bar L_n^{D+1} = a_n$ satisfies $\abs{a_n} \le C/n$.
+
+\medskip\noindent\textit{Step 4: Metric comparison via principalisation.} By \cref{res:P9.S1.R14}(iii), there exists a birational morphism $\rho \colon Y \to X$ from a generically smooth arithmetic variety $Y$ over $k$. Comparing the lattice-point counts of $\Z$-bases of $H^0(X, L^m \otimes A)$ against the $L^2$ Gram determinants $G_m, G'_m$ with respect to a smooth volume density $\omega_\sigma$ on $Y_\sigma(\C)$ (using Minkowski's convex-body estimate as in \cref{res:A.9.6}) shows that for $t \ge t_0 + B$ (with a threshold $t_0$ depending only on $\bar L, \bar A$), the difference $m^{-(D+1)}\bigl(\log\#\{s \in H_{m,1} : \norm{s}' \le e^{tm}\} - \log\#\{s \in H_{m,1} : \norm{s} \le e^{tm}\}\bigr)$ converges to $\tfrac{1}{2} \lim_{m \to \infty} m^{-(D+1)}(\log\det G_m - \log\det G'_m)$. Interpolating along $\bar L(\theta u)$ for $\theta \in [0, 1]$ and differentiating the Gram log-determinants via the metric-change formula \cref{res:P9.S3.R02}(b)(vii) yields $m^{-(D+1)}(\log\det G_m - \log\det G'_m) \to 2(a' - a)/(D+1)!$, so the log-count difference converges to $\tfrac{1}{2}\cdot\frac{2(a' - a)}{(D+1)!} = \frac{a' - a}{(D+1)!}$.
+
+\medskip\noindent\textit{Step 5: Exponential-radius bounds on the Fubini--Study model.} Over the polynomial subring $\Q[x_1/x_0,\dots,x_D/x_0] \subset K(X)$ (whose fraction field has $[K(X) : \Q(x_1/x_0,\dots,x_D/x_0)] = \delta_{\mathrm{deg}} := e^D \operatorname{gdeg}(\bar L, D)$ by Step~3), multiplying $\Z$-independent sections in $H_{s,1}$ ($0 \le s < e$) by degree-$q$ monomials in $x_0,\dots,x_D$ yields $r_q = \delta_{\mathrm{deg}} \binom{q+D}{D}$ independent sections in $H_{eq+s,1}$ bounded by $C\binom{q+D}{D}R$, giving a box lower bound $(2\floor{R}+1)^{r_q}$; conversely, the lower bound $\max_l \nu^{(n)}_{e,0}(x_l) \ge \kappa_n$ bounds the quotient lattice in radius $C' R / \kappa_n^{q+c'}$, giving an upper bound $(2\floor{C'R/\kappa_n^{q+c'}}+1)^{r_{q+c'}}$. Feeding these upper and lower bounds into the elementary exponential-radius sandwich at $R = e^{tm}$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}count\_\allowbreak{}growth\_\allowbreak{}exponential\_\allowbreak{}radii}) gives, for $t > 0$, $\eps > 0$, and large $m$,
+\[
+\frac{g}{D!} t - \eps \le \frac{1}{m^{D+1}} \log \#\bigl\{s \in H_{m,1} : \norm{s}^{(n)} \le e^{tm}\bigr\} \le \frac{g}{D!} \Bigl( t - \frac{\log \kappa_n}{e} \Bigr) + \eps,
+\]
+where $g = \operatorname{gdeg}(\bar L, D) = \operatorname{gdeg}(\bar L_n, D)$. Combining Steps~3 and~4 for $t \ge \max(t_0 + B, 1)$ bounds the error against $\frac{g}{D!} t + \frac{a}{(D+1)!} = \frac{a + (D+1) t g}{(D+1)!}$ by $\frac{\abs{g}}{D!}\frac{\log(D+1)}{2en} + \frac{\abs{C}}{n(D+1)!} + 2\eps$. Letting $n \to \infty$ and $\eps \to 0$ finishes the proof.
+\end{proof}
+
+\begin{theorem}[Hilbert--Samuel for nef bundles over orders; volume corollaries; pullback of semipositivity]
+\label{res:P9.S3.R04}
+\Origin{R}
+Assume the principalisation theorem \cref{res:P9.S1.R14}\textup{(iii)} (hence \cref{res:P9.S3.R02,res:P9.S3.R03}; cf.\ also \cref{res:A.9.6}) together with Kleiman's numerical nef theorems \cref{res:A.9.2}\textup{(e)} (used for part~\textup{(d)}). Let $p \colon X \to \operatorname{Spec} k$ be an arithmetic variety of relative dimension $D \in \N$ over an order $k$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Pullback of semipositivity.} If $\pi \colon Y \to X$ is any morphism of arithmetic varieties over $k$, with $q = p \circ \pi \colon Y \to \operatorname{Spec} k$ of relative dimension $E \in \N$, and $\bar L$ is semipositive in dimension $D$, then $\pi^*\bar L$ is semipositive in dimension $E$.
+
+\item \emph{Nef arithmetic Hilbert--Samuel.} Let $\bar L$ be nef in dimension $D$ with $\bar L^{D+1} = a$, and let $\bar N$ be any hermitian line bundle on $X$. Then for every $m \in \N$ the set $\widehat{H}^0(X, \bar L^m \otimes \bar N)$ of small sections is finite, and as $m \to \infty$,
+\[
+\log \#\widehat{H}^0(X, \bar L^m \otimes \bar N) = \frac{a}{(D+1)!}\, m^{D+1} + o(m^{D+1}).
+\]
+
+\item \emph{Volume of nef bundles.} If $\bar L$ is nef in dimension $D$ and $\bar L^{D+1} = a$, then $\widehat{\vol}(\bar L, D) = a$.
+
+\item \emph{Volume lower bound.} If $\bar L$ is fibre-nef, semipositive in dimension $D$, and $\bar L^{D+1} = a$, then $a \le \widehat{\vol}(\bar L, D)$.
+\end{enumerate}
+\end{theorem}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}SemiPullAll.\allowbreak{}semiPull\_\allowbreak{}of\_\allowbreak{}principalisation, GlobalTheory.\allowbreak{}arithHilbertSamuel\_\allowbreak{}of\_\allowbreak{}principalisation, GlobalTheory.\allowbreak{}HSNef.\allowbreak{}arithHilbertSamuel\_\allowbreak{}of\_\allowbreak{}ampleHS, GlobalTheory.\allowbreak{}KleimanNef.\allowbreak{}htNef\_\allowbreak{}of\_\allowbreak{}isNef, GlobalTheory.\allowbreak{}NefUpper.\allowbreak{}main, GlobalTheory.\allowbreak{}HSNef.\allowbreak{}LowerNef.\allowbreak{}main, GlobalTheory.\allowbreak{}Published.\allowbreak{}ArithHilbertSamuel, GlobalTheory.\allowbreak{}Published.\allowbreak{}ArithHilbertSamuel.\allowbreak{}volNef, GlobalTheory.\allowbreak{}Published.\allowbreak{}VolNef, GlobalTheory.\allowbreak{}VolBr.\allowbreak{}volGe\_\allowbreak{}of\_\allowbreak{}hilbertSamuel, GlobalTheory.\allowbreak{}Published.\allowbreak{}VolGe}\par}
+
+\begin{proof}
+We outline each assertion following the formalisation.
+
+\medskip\noindent\emph{Proof of \textup{(a)}.} By \cref{res:P9.S1.R14}(iii), choose a birational morphism $\rho \colon X' \to X$ from a generically smooth arithmetic variety $X'$ of relative dimension $D$. Over a nonempty open locus where $\rho$ is \'etale (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}opens\_\allowbreak{}etale\_\allowbreak{}generically\_\allowbreak{}finite\_\allowbreak{}dominant}), local charts identify $\rho^*\bar L$ with $\bar L$, and density of this locus extends positive semidefiniteness of the complex Hessian by continuity of the $C^\infty$ metric (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}semiPositive\_\allowbreak{}pullback\_\allowbreak{}generically\_\allowbreak{}etale}). Construct a generically finite dominant cover $g \colon Y' \to Y$ of relative dimension $E$ together with a morphism $\pi' \colon Y' \to X'$ such that $\rho \circ \pi' = \pi \circ g$. Because $X'$ is generically smooth, pulling back along $\pi'$ pulls back the complex Hessian via the holomorphic chain rule and preserves positive semidefiniteness (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}semiPos\_\allowbreak{}pull\_\allowbreak{}of\_\allowbreak{}genericallySmooth}); by isometry invariance from \cref{res:P9.S3.R02}(b)(vi), $g^*\pi^*\bar L$ is semipositive in dimension $E$. Descending along a nonempty open locus where $g$ is \'etale yields that $\pi^*\bar L$ is semipositive in dimension $E$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}semiPos\_\allowbreak{}of\_\allowbreak{}pullback\_\allowbreak{}generically\_\allowbreak{}etale}).
+
+\medskip\noindent\emph{Proof of \textup{(b)}.} Finiteness of $\widehat{H}^0(X, \bar L^m \otimes \bar N)$ for every $m \in \N$ follows from compactness of $X_\sigma(\C)$ and finite generation of $H^0$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}finite\_\allowbreak{}smallSec\_\allowbreak{}hermitian\_\allowbreak{}line\_\allowbreak{}bundle\_\allowbreak{}arith\_\allowbreak{}variety}).
+
+First, we establish an arithmetic Kleiman theorem: if $\bar C$ is nef in dimension $D$, then every arithmetic height $h$ for $\bar C$ is everywhere nonnegative. On vertical points, nonnegativity follows by unfolding fibre-nefness (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}arithHeight\_\allowbreak{}nonneg\_\allowbreak{}vertical\_\allowbreak{}of\_\allowbreak{}nefOnFibres}). By strong induction on $D$, horizontal non-generic points $z$ lie in closed integral horizontal subschemes $Z = \overline{\{z\}}$ of relative dimension $e < D$, where $\bar C|_Z$ is nef in dimension $e$ using part~(a) (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}hermitianLineBundle\_\allowbreak{}isNef\_\allowbreak{}pullback}). At $\eta_X$, if $D = 0$ then $X$ itself is a locally Noetherian horizontal closed integral curve ($\operatorname{char}\Gamma(X,\cO_X) = 0$), so horizontal nefness directly gives $h(\eta_X) \ge 0$. For $D \ge 1$ and an ample nef bundle $\bar C$ with $h \ge 0$ off $\eta_X$, if $c := h(\eta_X) < 0$ then raising the metric by $u := \frac{-c(D+2)}{2(D+1)\operatorname{gdeg}(\bar C, D)} \ge 0$ yields $\bar C(u)^{D+1} = -cD/2 > 0$ while $c + u\operatorname{gdeg}(\bar C, D) = \frac{cD}{2(D+1)} < 0$; applying \cref{res:P9.S3.R03} at radius $1$ then produces a nonzero small section $s \in \widehat{H}^0(X, \bar C(u)^m)$, for which the recursion formula of \cref{res:P9.S3.R01}(d)(iii) and nonnegativity off $\eta_X$ force $c + u\operatorname{gdeg}(\bar C, D) \ge 0$, a contradiction. Applying this to $\bar C^n \otimes \bar A$ for an auxiliary ample nef bundle $\bar A$ with a nonzero small section and dividing $(\bar C^n \otimes \bar A)^{D+1} \ge 0$ by $n^{D+1}$ as $n \to \infty$ gives $\bar C^{D+1} \ge 0$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}SelfInterGrowth.\allowbreak{}main}).
+
+For the upper bound on $\log\#\widehat{H}^0(X, \bar L^m \otimes \bar N)$, choose a transcendence basis $x_1,\dots,x_D$ of $K(X)/\Q$ (equivalently of $K(X)/K(k)$, since $k$ is finite over $\Z$; formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}isTranscendenceBasis\_\allowbreak{}functionField\_\allowbreak{}arithmeticVariety}) and a hermitian bundle $\bar H$ such that $\bar G := \bar N \otimes \bar H$ is nef and all squarefree monomials $\prod_{i \in S} x_i$ ($S \subseteq \{1,\dots,D\}$) are small sections for $\bar H$. Then $\bar L^m \otimes \bar G$ is nef with self-intersection $\alpha_m = a m^{D+1} + o(m^{D+1})$ and geometric degree $g_m = m^D \operatorname{gdeg}(\bar L, D) + o(m^D)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}tendsto\_\allowbreak{}hermLineBundleGeometricDegree\_\allowbreak{}pow\_\allowbreak{}tens\_\allowbreak{}div\_\allowbreak{}pow}). For each $m$ and integer $q \ge 3$, put $\Delta := \log(q/2)$,
+\begin{align*}
+\alpha_{m,q} &:= \frac{\alpha_m + (D+1)(\Delta + \tfrac{D}{2}\log 2)g_m}{(D+1)!\,\Delta}, &
+\beta_{m,q} &:= \frac{(D+1)g_m}{2(D+1)!\,\Delta},
+\end{align*}
+and $\mathrm{bound}(D, q, \alpha_m, g_m) := \log q \cdot \bigl(\alpha_{m,q} + \beta_{m,q} \log\bigl((\alpha_{m,q} + 2\beta_{m,q} + 1)^2\bigr)\bigr)$. Given any $\Z$-independent family $e_1,\dots,e_r \in \widehat{H}^0(X, \bar L^m \otimes \bar N)$ at levels $(2/q)^{n_j}$, the box family $\bigl(e_j \prod_{i \in S} x_i\bigr)_{1\le j\le r,\,S\subseteq\{1,\dots,D\}}$ consists of small sections of $\bar L^m \otimes \bar G$ at weights $n_j \Delta$. Passing to a birational modification making the box family totally ordered, induction on $\max_j n_j$ peels off the subset $J' = \{j : n_j \ge 1\}$ one level at a time: at each step the associated Fubini--Study bundle $\bar M'$ satisfies $\operatorname{gdeg}(\bar M', D) = \operatorname{gdeg}(\bar M, D)$ and $D!\,\#J' \le \operatorname{gdeg}(\bar M', D)$, and monotonicity of nef self-intersections (following directly from \cref{res:P9.S3.R02}(b) and the arithmetic Kleiman theorem above via mixed recursion on the unit section $1$) gives $(D+1)!\,\Delta \sum_{j=1}^r (n_j + 1) \le \mu + (D+1)\Delta \operatorname{gdeg}(\bar M, D)$, where $\mu = \bar M^{D+1}$. Comparing $\bar M$ against the shift of $\bar L^m \otimes \bar G$ by $\tfrac{1}{2}\log(r \cdot 2^D) = \tfrac{D}{2}\log 2 + \tfrac{1}{2}\log r$ then bounds $(D+1)!\,\Delta \sum_{j=1}^r (n_j + 1)$ by $\alpha_m + (D+1)(\Delta + \frac{D}{2}\log 2 + \frac{1}{2}\log r) g_m$, and level counting with base $2/q$ yields $\mathrm{bound}(D, q, \alpha_m, g_m)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}log\_\allowbreak{}ncard\_\allowbreak{}unitBall\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}independent\_\allowbreak{}level\_\allowbreak{}bound}). Letting $q \to \infty$ slowly with $m$ gives $\limsup m^{-D-1} \log\#\widehat{H}^0(X, \bar L^m \otimes \bar N) \le a/(D+1)!$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}eventually\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}smallSectionLogCountUpperBound}).
+
+For the lower bound (valid more generally for fibre-nef semipositive $\bar L$), choose an ample nef auxiliary bundle $\bar A$, nonzero small sections $s \in \widehat{H}^0(X, \bar A)$ and $t \in \widehat{H}^0(X, \bar L^{-1} \otimes \bar A^b)$ ($b \ge 1$), and $c \in \N$ such that $\bar A^{-c} \le \bar N$, $\bar A^c$ is globally generated, and $\log\#\widehat{H}^0(X, \bar A^m)$ grows regularly. For each $n \ge 1$, applying \cref{res:P9.S3.R03} to the ample semipositive bundle $\bar L^n \otimes \bar A$ along residue classes $M \equiv r \pmod n$ lower bounds $\log\#\widehat{H}^0(X, \bar L^M \otimes \bar A^{\lfloor M/n\rfloor - c})$, and multiplying by powers of $s \in \widehat{H}^0(X, \bar A)$ while controlling denominators via the regularisation property of $t$ and $s$ upper bounds $\log\#\widehat{H}^0(X, \bar L^M \otimes \bar A^{\lfloor M/n\rfloor - c})$ by $\log\#\widehat{H}^0(X, \bar L^M \otimes \bar A^{-c}) + \tfrac{\eps}{3} M^{D+1}$ for $n$ large. Since $\bar A^{-c} \le \bar N$, monotonicity of small-section cardinality (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}encard\_\allowbreak{}smallSections\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}hermLBLeBySmallSection}) yields $\log\#\widehat{H}^0(X, \bar L^m \otimes \bar N) \ge (a/(D+1)! - \eps) m^{D+1}$ eventually. Combining the upper and lower bounds proves~(b).
+
+\medskip\noindent\emph{Proof of \textup{(c)} and \textup{(d)}.} Taking $\bar N = \cO_X$ in~(b) immediately gives $\widehat{\vol}(\bar L, D) = a$, proving~(c). For~(d), let $\bar L$ be fibre-nef and semipositive in dimension $D$ with $\bar L^{D+1} = a$, and choose an ample nef auxiliary bundle $\bar A$, $b \ge 1$, and nonzero small sections $s \in \widehat{H}^0(X, \bar A)$ and $t \in \widehat{H}^0(X, \bar L^{-1} \otimes \bar A^b)$ satisfying the regularisation condition on poles of $s$. By Kleiman's numerical criterion (\cref{res:A.9.2}(e)), vertical nefness, and semipositivity, for every $n \ge 1$ shifting $\bar L^n \otimes \bar A$ by a sufficiently large constant $t_0 \in \R$ makes it nef, so applying part~(b) gives a lower bound on $\log\#\widehat{H}^0(X, (\bar L^n \otimes \bar A)^m)$ with leading coefficient $(\bar L^n \otimes \bar A)^{D+1}/(D+1)!$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}VolBr.\allowbreak{}log\_\allowbreak{}ncard\_\allowbreak{}ball\_\allowbreak{}one\_\allowbreak{}ge\_\allowbreak{}of\_\allowbreak{}shift\_\allowbreak{}nef}). Conversely, choosing $n$ large enough that $(\bar L^n \otimes \bar A)^{D+1}/n^{D+1} > a - \eps/3$ and using multiplication by $s^m$ together with $t$ to bound $\#\widehat{H}^0(X, \bar L^{nm} \otimes \bar A^m)\cdot \#\widehat{H}^0(X, \bar A^{bnm})$ in terms of small sections of $\bar L^{nm}$ at radius $e^{\delta nm}$ (and polynomial growth of $\bar A$) yields $\log\#\widehat{H}^0(X, (\bar L^n \otimes \bar A)^m) \le \log\#\widehat{H}^0(X, \bar L^{nm}) + \frac{\eps}{3}(nm)^{D+1}$ for all large $m$. Combining both estimates gives $\log\#\widehat{H}^0(X, \bar L^{nm}) \ge (a/(D+1)! - \eps)(nm)^{D+1}$ for infinitely many $m$, and taking $\limsup$ yields $a \le \widehat{\vol}(\bar L, D)$.
+\end{proof}
+
+\begin{proposition}[Heights of multiforms in lattice coordinates; Chow forms]
+\label{res:P9.S3.R05}
+\Origin{C}
+Let $F$ be a number field, let $B \in \N$, and let $N, n \ge 1$ be integers. Let $(w, A, \Lambda)$ be a lattice frame, meaning $w \in M_{N \times n}(F)$ whose columns span $F^N$, $A = (A_\sigma)_{\sigma \colon F \hookrightarrow \C}$ with each $A_\sigma \in \GL_N(\C)$, and $\Lambda \ge 1$ satisfying $\norm{A_\sigma^{-1} \sigma(w_{\cdot k})}_2 \le \Lambda$ for every $0 \le k < n$ and $\sigma \colon F \hookrightarrow \C$. For a multiform $G \in F[(X_{b,j})_{0 \le b < B,\, 0 \le j < N}]$ and an integer $\delta \in \N$, write $G \circ w \in F[(Y_{b,k})_{0 \le b < B,\, 0 \le k < n}]$ for the linear substitution $X_{b,j} \mapsto \sum_k w_{jk} Y_{b,k}$ and $G^\sigma \circ A_\sigma \in \C[(Z_{b,r})_{0 \le b < B,\, 0 \le r < N}]$ for $X_{b,j} \mapsto \sum_r (A_\sigma)_{jr} Z_{b,r}$, and define
+\begin{multline*}
+\operatorname{formHeight}(\delta, w, A, G) := \frac{1}{[F:\Q]} \Biggl( \sum_{v \nmid \infty} \log\abs{G \circ w}_{v,\mathrm{Gauss}} \\
++ \sum_{\sigma \colon F \hookrightarrow \C} \Bigl( \int_{(S^{2N-1})^B} \log\abs{G^\sigma \circ A_\sigma}\, d\mu_S + \frac{B \delta H_{N-1}}{2} \Bigr) \Biggr),
+\end{multline*}
+where $\abs{\cdot}_{v,\mathrm{Gauss}}$ is the supremum of the normalised $v$-adic absolute values of the coefficients, $\mu_S$ is the product unit-sphere probability measure on $(S^{2N-1})^B \subset (\C^N)^B$, and $H_{N-1} := \sum_{j=1}^{N-1} \frac{1}{j}$. Set $\operatorname{ht}(w, A, G) := \operatorname{formHeight}(0, w, A, G)$. Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Additivity.} For nonzero multihomogeneous polynomials $G, G'$ and any $c \in F^\times$,
+\[
+\operatorname{ht}(w, A, G G') = \operatorname{ht}(w, A, G) + \operatorname{ht}(w, A, G'), \qquad \operatorname{ht}(w, A, c) = 0.
+\]
+\item \emph{Lower bound.} For every nonzero $G$ multihomogeneous of degree $(a_0,\dots,a_{B-1}) \in \N^B$,
+\[
+\operatorname{ht}(w, A, G) \ge -c(n, \Lambda) \sum_{b=0}^{B-1} a_b, \qquad c(n, \Lambda) := \log(n\Lambda) + \frac{\log n + 1}{2}.
+\]
+\item \emph{Chow forms and height tie.} For a homogeneous ideal $I \subset F[X_0,\dots,X_{N-1}]$ and $D, \delta \in \N$, a polynomial $f$ in $F[(X_{i,j})_{0 \le i \le D,\, 0 \le j < N}]$ is a \emph{Chow form} of $(I, D, \delta)$ if it is multihomogeneous of degree $\delta$ in each of the $D+1$ blocks of $N$ variables, irreducible over $\overline{F}$, and vanishes at $u \in (\overline{F}^N)^{D+1}$ if and only if there exists $y \in \overline{F}^N \setminus \{0\}$ annihilating $I$ with $\sum_j u_{i,j} y_j = 0$ for all $0 \le i \le D$. If $h \in \R$ satisfies $(D+1) d' h = \operatorname{formHeight}(d', w, A, f')$ for some integer $d' \ge 1$ and some Chow form $f'$ of $(I, D, d')$, then for every $d \in \N$, every Chow form $f$ of $(I, D, d)$, every integer $e \ge 1$, and every $c \in F^\times$,
+\[
+\frac{\operatorname{ht}(w, A, c f^e)}{(D+1) e d} = h - \frac{H_{N-1}}{2} \ge h - \frac{\log n + 1}{2}.
+\]
+\end{enumerate}
+\end{proposition}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}ChowHt.\allowbreak{}formHeight, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}ht, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}Lat, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}HtMul, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}HtLow, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}htMul, GlobalTheory.\allowbreak{}T.\allowbreak{}multiformHeight\_\allowbreak{}lowerBound, GlobalTheory.\allowbreak{}ChowHt.\allowbreak{}IsChowForm, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}HeightTie, GlobalTheory.\allowbreak{}HeightTieProof.\allowbreak{}heightTie}\par}
+
+\begin{proof}
+Part~(a) follows directly by unpacking $\operatorname{ht}$, using multiplicativity of the $v$-adic Gauss norm, additivity of the unit-sphere log-integral on products of multihomogeneous polynomials, injectivity of right-invertible linear substitutions, and the product formula for $c \in F^\times$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}HSShort.\allowbreak{}htMul}). Part~(b) is a classical lower bound of Philippon~\textup{(1991, 1995)} and Bost--Gillet--Soul\'e~\textup{(1994, \S\S1.2, 4.1)} (cf.\ \cref{res:A.9.5}\textup{(b)}; proved by Bombieri--Vaaler / Jensen-type estimates at the archimedean places and Gauss's lemma at the finite places). For~(c), uniqueness of the Chow form implies $d = d'$ and $f' = c' f$ for some $c' \in F^\times$. Since $\operatorname{formHeight}$ and $\operatorname{ht}$ are invariant under nonzero scalar multiples in $F^\times$, part~(a) gives $\operatorname{ht}(w, A, c f^e) = e \operatorname{ht}(w, A, f)$. Because there are $[F:\Q]$ embeddings $\sigma \colon F \hookrightarrow \C$, the harmonic shift in $\operatorname{formHeight}(d', w, A, f')$ with $B = D+1$ is precisely $(D+1) d H_{N-1}/2$, so $(D+1) d h = \operatorname{ht}(w, A, f) + (D+1) d H_{N-1}/2$. Dividing by $(D+1) e d$ gives the identity; finally, since the $n$ columns of $w$ span $F^N$, we have $N \le n$, whence $H_{N-1} \le 1 + \log n$.
+\end{proof}
+
+\begin{lemma}[Two elementary tools: Hadamard-type inequality and divisibility by specialisations]
+\label{res:P9.S3.R06}
+\Origin{F}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Lattice degree versus determinant height.} Let $F$ be a number field, $V$ a $d$-dimensional $F$-vector space ($d \in \N$) with $F$-basis $b = (b_0,\dots,b_{d-1})$, $M \subset V$ a full $\cO_F$-lattice (meaning $M$ is finitely generated over $\cO_F$ with $\operatorname{span}_F(M) = V$), and $\mathrm{nm} = (\langle \cdot,\cdot \rangle_\sigma)_{\sigma \colon F \hookrightarrow \C}$ a family of positive definite hermitian forms on $V \otimes_{F,\sigma} \C$, with Arakelov degree
+\begin{multline*}
+\widehat{\deg}_{\mathrm{nm}}(M) := \frac{1}{[F:\Q]}\Bigl( \log [M : \cO_F v_0 + \dots + \cO_F v_{d-1}] \\
+- \frac{1}{2}\sum_{\sigma \colon F \hookrightarrow \C} \log \re\det\bigl(\langle v_i, v_j\rangle_\sigma\bigr)_{i,j} \Bigr)
+\end{multline*}
+for any $F$-basis frame $v_0,\dots,v_{d-1} \in M$. Let $B \in \N$, let $(w, A, \Lambda)$ be a lattice frame as in \cref{res:P9.S3.R05} ($N, n \ge 1$), and let $P = (P_{ik}) \in M_{d \times d}(F[(X_{b,j})_{0 \le b < B,\, 0 \le j < N}])$ satisfy $\det P \ne 0$ and $\det P$ multihomogeneous of degree $a \in \N^B$. Let $C_0,\dots,C_{d-1} > 0$ be real numbers such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item for every $0 \le k < d$ and every multi-index $m$, $\sum_{i=0}^{d-1} \operatorname{coeff}_m(P_{ik} \circ w)\, b_i \in M$;
+\item for every $0 \le k < d$, every $\sigma \colon F \hookrightarrow \C$, and every $u = (u^{(b)})_{b=0}^{B-1} \in (\C^N)^B$ with $\norm{A_\sigma^{-1} u^{(b)}}_2 = 1$ for all $b$,
+\[
+\Bigl\| \sum_{i=0}^{d-1} P_{ik}^\sigma(u)\, b_i \Bigr\|_{\sigma} \le C_k.
+\]
+\end{enumerate}
+Then
+\[
+\operatorname{ht}(w, A, \det P) - \sum_{k=0}^{d-1} \log C_k \le \widehat{\deg}_{\mathrm{nm}}(M).
+\]
+
+\item \emph{Divisibility by specialisations.} Let $F$ be a field of characteristic $0$, let $D, N, \delta, b \in \N$ with $\delta \ge 1$, and let $f, G \in F[(X_{i,j})_{0 \le i \le D,\, 0 \le j < N}]$ and $Q \in F[(X_{i,j})_{0 \le i < D,\, 0 \le j < N}]$. Suppose that $Q \ne 0$, $f$ is irreducible in $F[X]$ and multihomogeneous of degree $\delta$ in each of the $D+1$ blocks of $N$ variables, and for every $s \in F^{D \times N}$ with $Q(s) \ne 0$ there exist a field extension $E/F$ and $\gamma \in E$ such that $G(s, l) = \gamma\, f(s, l)^b$ for all $l \in F^N$. Then $f^b \mid G$ in $F[X]$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}lattice\_\allowbreak{}degree\_\allowbreak{}ge\_\allowbreak{}height\_\allowbreak{}polynomialVectors\_\allowbreak{}det, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}deg\_\allowbreak{}ge\_\allowbreak{}ht\_\allowbreak{}det, GlobalTheory.\allowbreak{}T.\allowbreak{}finiteHeight\_\allowbreak{}sub\_\allowbreak{}mean\_\allowbreak{}le\_\allowbreak{}degree\_\allowbreak{}fullLattice\_\allowbreak{}detIdeal, GlobalTheory.\allowbreak{}HSShortDiv.\allowbreak{}pow\_\allowbreak{}dvd\_\allowbreak{}of\_\allowbreak{}specialisations}\par}
+
+\begin{proof}
+For~(a), since the columns of $w$ span $F^N$, $w$ admits a right inverse $w'$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}HSShort.\allowbreak{}DetTop.\allowbreak{}exists\_\allowbreak{}rightInv}), so $g := (\det P) \circ w = \det(P \circ w) \ne 0$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}HSShort.\allowbreak{}DetTop.\allowbreak{}linSubst\_\allowbreak{}det} and \LeanRef{GlobalTheory.\allowbreak{}HeightUnique.\allowbreak{}linSubst\_\allowbreak{}ne\_\allowbreak{}zero}). Write $\det_b(u) \in F$ for the determinant of the coordinate matrix of $u = (u_0,\dots,u_{d-1}) \in V^d$ in the $F$-basis $b$. Expanding $\det(P \circ w)$ and using hypothesis~(i), every coefficient of $g$ lies in the $\cO_F$-span of $\{\det_b(u) : u \in M^d\}$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}coeff\_\allowbreak{}det\_\allowbreak{}mem\_\allowbreak{}span\_\allowbreak{}det\_\allowbreak{}integral\_\allowbreak{}polynomial\_\allowbreak{}vectors}). Choose an integral $F$-basis frame $v = (v_0,\dots,v_{d-1}) \in M^d$, set $L := \cO_F v_0 + \dots + \cO_F v_{d-1} \subseteq M$, and put $\delta := \det_b(v) \in F^\times$ and $B := \operatorname{span}_{\cO_F}\{\det_v(u) : u \in M^d\} \supseteq \cO_F$. Since $\det_b(u) = \delta\,\det_v(u)$, every coefficient of $g/\delta$ lies in $B$; using the fractional-ideal index bound $[B : \cO_F] \le [M : L]$, the product formula $\sum_{q \nmid \infty} \log\abs{\delta}_q = -\tfrac{1}{2}\sum_\sigma \log\abs{\sigma(\delta)}^2$, and $\det\bigl(\langle v_i, v_j\rangle_\sigma\bigr) = \abs{\sigma(\delta)}^2 \det\bigl(\langle b_i, b_j\rangle_\sigma\bigr)$, we obtain
+\[
+\sum_{q \nmid \infty} \log\abs{g}_{q,\mathrm{Gauss}} - \frac{1}{2}\sum_{\sigma \colon F \hookrightarrow \C} \log \re\det\bigl(\langle b_i, b_j\rangle_\sigma\bigr) \le [F:\Q]\,\widehat{\deg}_{\mathrm{nm}}(M).
+\]
+At each infinite place $\sigma \colon F \hookrightarrow \C$, write $z = (z^{(b)}) \in (S^{2N-1})^B$ and set $u^{(b)} = A_\sigma z^{(b)}$, so $\norm{A_\sigma^{-1} u^{(b)}}_2 = \norm{z^{(b)}}_2 = 1$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}MaxPoint.\allowbreak{}frameNorm\_\allowbreak{}mulVec}) and $((\det P)^\sigma \circ A_\sigma)(z) = \det\bigl(P_{ik}^\sigma(u)\bigr)$. Off a measure-zero subset of $(S^{2N-1})^B$, this determinant is nonzero, and applying the hermitian Hadamard inequality to the basis $b$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}hadamard\_\allowbreak{}ineq\_\allowbreak{}complex\_\allowbreak{}combinations\_\allowbreak{}basis}) together with hypothesis~(ii) gives
+\[
+\abs{((\det P)^\sigma \circ A_\sigma)(z)} \sqrt{\re\det\bigl(\langle b_i, b_j\rangle_\sigma\bigr)} \le \prod_{k=0}^{d-1} \Bigl\|\sum_{i=0}^{d-1} P_{ik}^\sigma(u)\, b_i\Bigr\|_\sigma \le \prod_{k=0}^{d-1} C_k.
+\]
+Taking logarithms, integrating against the probability measure $\mu_S$ on $(S^{2N-1})^B$, summing over $\sigma$, dividing by $[F:\Q]$, and adding the non-archimedean bound above yields $\operatorname{ht}(w, A, \det P) - \sum_{k=0}^{d-1} \log C_k \le \widehat{\deg}_{\mathrm{nm}}(M)$.
+
+For~(b), since $\operatorname{char} F = 0$, $F$ is infinite. Because $f \ne 0$, there exists $x_0 \in F^{(D+1)\times N}$ with $f(x_0) \ne 0$. Let $l_0 := (x_0)_{D,\cdot} \in F^N$, and put $g(X) := f(X_{0,\cdot},\dots,X_{D-1,\cdot}, l_0)$ and $G_0(X) := G(X_{0,\cdot},\dots,X_{D-1,\cdot}, l_0)$. Viewing $Q$ as a polynomial $Q'$ in all $D+1$ blocks (independent of the last block), we have $Q' \ne 0$. For every $(s, l) \in F^{D \times N} \times F^N$, either $Q(s) = 0$ or there exist $E/F$ and $\gamma \in E$ with $G(s,l) = \gamma f(s,l)^b$ and $G_0(s,l) = G(s,l_0) = \gamma f(s,l_0)^b = \gamma g(s,l)^b$; hence in both cases $Q'(s,l)\bigl(G(s,l) g(s,l)^b - f(s,l)^b G_0(s,l)\bigr) = 0$. Since $F$ is infinite, $Q'(G g^b - f^b G_0) = 0$ in $F[X]$, so $G g^b = f^b G_0$ as $Q' \ne 0$.
+
+Now $g(x_0) = f(x_0) \ne 0$, so $g \ne 0$. Yet $g$ is independent of the last block $X_{D,\cdot}$, whereas $f$ is homogeneous of degree $\delta \ge 1$ in $X_{D,\cdot}$, so setting $X_{D,\cdot} = 0$ annihilates $f$ while leaving $g$ unchanged; thus $f \nmid g$. Since $f$ is irreducible in $F[X]$, $f$ is prime and $f \nmid g^b$, whence $f^b \mid G$.
+\end{proof}
+
+Before stating \cref{res:P9.S3.R07}, we fix the setting of a hermitian multiplication system and its flat structures, and record four preparatory lemmas.
+
+Let $F$ be a number field and $A$ an $F$-vector space with an $\cO_F$-module structure compatible with scalar multiplication. A \emph{hermitian multiplication system} $S$ consists of integers $N, n, D, T \in \N$, a matrix $w \in M_{N \times n}(F)$, archimedean frames $\mathrm{fr}_\sigma \in M_N(\C)$ ($\sigma \colon F \hookrightarrow \C$), an $F$-linear map $\mathrm{mul} \colon F^N \to \End_F(A)$, a family of $F$-subspaces $V_j \subseteq A$ ($j \in \N$) with $\cO_F$-submodules $M_j \subseteq V_j$ and positive definite hermitian families $\mathrm{nm}_j$ on $V_j$, and real parameters $\beta, \Lambda_A, \Lambda_0, \Lambda_D, \Lambda_T$. We write $\operatorname{MonoDeg}(D, a)$ for the finite set of monomials $\alpha \in \N^D$ of total degree $\sum_{i=0}^{D-1} \alpha_i = a$. Over any $F$-algebra $E$, write $\mathbf{1}_0,\dots,\mathbf{1}_{N-1}$ for the standard basis of $E^N$, $\langle u, v \rangle := \sum_{k=0}^{N-1} u_k v_k$ for the standard bilinear pairing on $E^N$, and for an $E$-linear map $\mathrm{mul}' \colon E^N \to \End_E(A')$ on an $E$-module $A'$, $t \in \N$, $u \in (E^N)^t$, $\alpha \in \N^D$, and $s \in (E^N)^D$, define the ordered products $\mathrm{word}_{\mathrm{mul}'}(u) := \prod_{q=0}^{t-1} \mathrm{mul}'(u_q)$ and $\mathrm{pw}_{\mathrm{mul}'}(s, \alpha) := \prod_{i=0}^{D-1} \mathrm{mul}'(s_i)^{\alpha_i}$. The system $S$ satisfies the \emph{system hypotheses} if:
+\begin{enumerate}[label=\textup{(H\arabic*)}]
+\item $1 \le D$ and $D+1 \le T$;
+\item $(w, \mathrm{fr}, \Lambda_A)$ is a lattice frame in the sense of \cref{res:P9.S3.R05};
+\item $\mathrm{mul}(u)\mathrm{mul}(v) = \mathrm{mul}(v)\mathrm{mul}(u)$ for all $u, v \in F^N$;
+\item $M_j$ is a full $\cO_F$-lattice in $V_j$ for all $j \le T$, and $\mathrm{mul}(w_{\cdot k})(M_j) \subseteq M_{j+1}$ for all $j < T$ and $0 \le k < n$;
+\item for every $\sigma \colon F \hookrightarrow \C$, $j < T$, $u \in \C^N$, $m \in \N$, $c \in \C^m$, and $f \in V_j^m$,
+\[
+\Bigl\|\sum_{k=0}^{N-1}\sum_{i=0}^{m-1} u_k c_i\, \mathrm{mul}(\mathbf{1}_k)(f_i)\Bigr\|_{\mathrm{nm}_{j+1},\sigma} \le \sqrt{\beta}\,\norm{\mathrm{fr}_\sigma^{-1} u}_2\, \Bigl\|\sum_{i=0}^{m-1} c_i f_i\Bigr\|_{\mathrm{nm}_j,\sigma};
+\]
+\item $\beta, \Lambda_0, \Lambda_D, \Lambda_T \ge 1$, and for $j \in \{0, D, T\}$, $V_j$ admits an $F$-basis inside $M_j$ all of whose elements have norm $\le \Lambda_j$ at every embedding $\sigma \colon F \hookrightarrow \C$.
+\end{enumerate}
+
+A \emph{column} $\kappa = (j(\kappa), t(\kappa), \beta(\kappa), x(\kappa))$ of $S$ consists of integers $j(\kappa), t(\kappa) \in \N$ with $j(\kappa) + t(\kappa) = T$, a pattern $\beta(\kappa) \colon \{0,\dots,t(\kappa)-1\} \to \{0,\dots,D\}$, and a vector $x(\kappa) \in V_{j(\kappa)}$. Given a basis $b = (b_0,\dots,b_{d-1})$ of $V_T$ with dual functionals $c_i \colon A \to F$ (meaning $x = \sum_{i=0}^{d-1} c_i(x)\,b_i$ for all $x \in V_T$), the \emph{column polynomial} of $\kappa$ along $c_i$ is
+\begin{multline*}
+P_i(\kappa) := \sum_{e \colon \{0,\dots,t(\kappa)-1\} \to \{0,\dots,N-1\}} c_i\bigl(\mathrm{word}_{\mathrm{mul}}(q \mapsto \mathbf{1}_{e(q)})(x(\kappa))\bigr)\,\prod_{q=0}^{t(\kappa)-1} X_{\beta(\kappa)(q), e(q)} \\
+\in F[(X_{a,r})_{0 \le a \le D,\, 0 \le r < N}],
+\end{multline*}
+and for $\mathrm{col} = (\mathrm{col}_0,\dots,\mathrm{col}_{d-1})$ we set $\det(c, \mathrm{col}) := \det\bigl(P_i(\mathrm{col}_k)\bigr)_{0 \le i,k < d}$.
+
+Given a field extension $E/F$, an $E$-vector space $A'$, a specialisation $s \in (E^N)^D$, and $\delta \in \N$, a \emph{flat structure} $\Phi$ of degree $\delta$ at $(E, A', s)$ consists of:
+\begin{itemize}
+\item an $F$-semilinear map $\iota \colon A \to A'$ carrying every $F$-linearly independent tuple in $V_T$ to an $E$-linearly independent tuple in $A'$;
+\item a commuting $E$-linear action $\mathrm{mul}' \colon E^N \to \End_E(A')$ compatible with $\iota$ ($\mathrm{mul}'(u)(\iota x) = \iota(\mathrm{mul}(u)(x))$ for $u \in F^N$);
+\item $\delta$ nonzero points $y_0,\dots,y_{\delta-1} \in E^N$, and an $E$-linear residue map $\mathrm{res} \colon A' \to E^\delta$ mapping $\operatorname{span}_E(\iota(V_0))$ onto $E^\delta$;
+\item a decreasing $E$-subspace filtration $U_0 \supseteq U_1 \supseteq \dots \supseteq U_{T-D}$ of $A'$ equipped with $E$-linear symbol maps $\mathrm{sym}_a \colon U_a \to E^{\operatorname{MonoDeg}(D, a) \times \delta}$ with $\ker(\mathrm{sym}_a) = U_{a+1}$ for $a < T-D$, satisfying:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item for every $a < T-D$, $\alpha \in \operatorname{MonoDeg}(D, a)$, $l \in (E^N)^{T-a}$, and $m \in \operatorname{span}_E(\iota(V_0))$, we have $v := \mathrm{pw}_{\mathrm{mul}'}(s, \alpha)\,\mathrm{word}_{\mathrm{mul}'}(l)(m) \in U_a$ and
+\[
+\mathrm{sym}_a(v)(\alpha', p) = \begin{cases} \bigl(\prod_{q=0}^{T-a-1} \langle l_q, y_p\rangle\bigr)\,\mathrm{res}(m)_p & \text{if } \alpha' = \alpha, \\ 0 & \text{if } \alpha' \ne \alpha; \end{cases}
+\]
+\item the deepest step is
+\[
+U_{T-D} = \sum_{\alpha \in \operatorname{MonoDeg}(D, T-D)} \mathrm{pw}_{\mathrm{mul}'}(s, \alpha)\bigl(\operatorname{span}_E(\iota(V_D))\bigr).
+\]
+\end{enumerate}
+\end{itemize}
+For $s \in (F^N)^D$, define the \emph{deep rank} and \emph{exponent} by
+\begin{align*}
+\operatorname{deepRank}(s) &:= \dim_F \sum_{\alpha \in \operatorname{MonoDeg}(D, T-D)} \mathrm{pw}_{\mathrm{mul}}(s, \alpha)(V_D), \\
+\operatorname{expo} &:= \sum_{a=0}^{T-D-1} \binom{a+D-1}{D-1}(T-a).
+\end{align*}
+Finally, given $m \in V_0^\delta$ and an injection $\mathrm{ix} \colon \bigl(\bigsqcup_{a=0}^{T-D-1} \operatorname{MonoDeg}(D,a)\bigr) \times \{0,\dots,\delta-1\} \hookrightarrow \{0,\dots,d-1\}$, a tuple $\mathrm{col} \in \mathrm{Col}^d$ has \emph{shape} $(\delta, m, \mathrm{ix})$ if:
+\begin{itemize}
+\item for every $q = ((a,\alpha), p)$, $\mathrm{col}_{\mathrm{ix}(q)}$ has $j(\mathrm{col}_{\mathrm{ix}(q)}) = 0$, $x(\mathrm{col}_{\mathrm{ix}(q)}) = m_p$, and pattern $\beta(\mathrm{col}_{\mathrm{ix}(q)})$ taking value $i \in \{0,\dots,D-1\}$ exactly $\alpha_i$ times (and value $D$ on the remaining $T-a$ positions);
+\item for every $k \notin \operatorname{range}(\mathrm{ix})$, either $\mathrm{col}_k$ has $j(\mathrm{col}_k) = D$ and $\beta(\mathrm{col}_k)$ never takes value $D$, or $\mathrm{col}_k$ has $j(\mathrm{col}_k) = T$ (and empty $\beta(\mathrm{col}_k)$).
+\end{itemize}
+We say $\mathrm{col}$ consists of \emph{short columns} if each $x(\mathrm{col}_k) \in M_{j(\mathrm{col}_k)}$ with $\norm{x(\mathrm{col}_k)}_{\mathrm{nm}_{j(\mathrm{col}_k)},\sigma} \le \Lambda_{\mathrm{col}_k}$ for all $\sigma \colon F \hookrightarrow \C$, where $\Lambda_{\mathrm{col}_k}$ denotes $\Lambda_0$ if $j(\mathrm{col}_k) = 0$, $\Lambda_D$ if $j(\mathrm{col}_k) = D$, and $\Lambda_T$ otherwise.
+
+\begin{lemma}[Dimension of the deepest filtration step]
+\label{res:P9.S3.R07.L1}
+\Origin{F}
+Let $S$ satisfy the system hypotheses \textup{(H1)}--\textup{(H6)}, let $E/F$ be a field extension, let $A'$ be an $E$-vector space, let $s \in (F^N)^D$, and let $\Phi$ be a flat structure of degree $\delta$ at $(E, A', s)$ (extending $s$ via $F \hookrightarrow E$). Then $U_{T-D}$ is finite-dimensional over $E$ and $\dim_E U_{T-D} = \operatorname{deepRank}(s) \le \dim_F V_T$.
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}finrank\_\allowbreak{}deepestFiltrationStep\_\allowbreak{}eq\_\allowbreak{}rational, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}deepStep\_\allowbreak{}finrank}\par}
+
+\begin{proof}
+Let $P := \sum_{\alpha \in \operatorname{MonoDeg}(D, T-D)} \mathrm{pw}_{\mathrm{mul}}(s, \alpha)(V_D) \subseteq A$. Since $w_{\cdot,0},\dots,w_{\cdot,n-1}$ span $F^N$ by~(H2) and $M_j$ spans $V_j$ over $F$ with $\mathrm{mul}(w_{\cdot k})(M_j) \subseteq M_{j+1}$ by~(H4), $\mathrm{mul}(v)(V_j) \subseteq V_{j+1}$ for all $v \in F^N$ and $j < T$; hence multiplying $V_D$ by a monomial of degree $T-D$ lands in $V_{D + (T-D)} = V_T$, so $P \subseteq V_T$. Since $V_T$ has a finite $F$-basis, $\dim_F P = \operatorname{deepRank}(s) \le \dim_F V_T$. Choose an $F$-basis $v_0,\dots,v_{r-1}$ of $P$ ($r = \operatorname{deepRank}(s)$). Because $P \subseteq V_T$, the flatness axiom on $\iota$ ensures that $\iota(v_0),\dots,\iota(v_{r-1})$ are $E$-linearly independent in $A'$. By compatibility $\mathrm{pw}_{\mathrm{mul}'}(s,\alpha)(\iota x) = \iota(\mathrm{pw}_{\mathrm{mul}}(s,\alpha)(x))$ and condition~(ii) of a flat structure, $U_{T-D} = \operatorname{span}_E\{\iota(v_0),\dots,\iota(v_{r-1})\}$, giving $\dim_E U_{T-D} = r = \operatorname{deepRank}(s)$.
+\end{proof}
+
+\begin{lemma}[Column polynomial evaluation and symbol computation]
+\label{res:P9.S3.R07.L2}
+\Origin{F}
+Let $S$ satisfy the system hypotheses \textup{(H1)}--\textup{(H6)}, let $E/F$ be a field extension, let $A'$ be an $E$-vector space, let $s \in (E^N)^D$, let $\Phi$ be a flat structure of degree $\delta$ at $(E, A', s)$, and let $b = (b_0,\dots,b_{d-1})$ be a basis of $V_T$ with dual functionals $c_i \colon A \to F$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item There exist $E$-linear maps $c'_0,\dots,c'_{d-1} \colon A' \to E$ satisfying $\sum_{i=0}^{d-1} c'_i(x)\,\iota(b_i) = x$ for all $x \in \operatorname{span}_E(\iota(V_T))$ such that for every column $\kappa$ and every $u \in (E^N)^{D+1}$, the point value $v(\kappa, u) := \mathrm{word}_{\mathrm{mul}'}\bigl(q \mapsto u_{\beta(\kappa)(q)}\bigr)\bigl(\iota(x(\kappa))\bigr)$ lies in $\operatorname{span}_E(\iota(V_T))$ and satisfies $P_i(\kappa)(u) = c'_i(v(\kappa, u))$ for all $i$.
+\item If $\mathrm{col} \in \mathrm{Col}^d$ has shape $(\delta, m, \mathrm{ix})$ and $u = (s, l)$ ($l \in E^N$), then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item for every $a < T-D$, $\alpha \in \operatorname{MonoDeg}(D,a)$, and $p \in \{0,\dots,\delta-1\}$, $v(\mathrm{col}_{\mathrm{ix}((a,\alpha),p)}, u) \in U_a$ and
+\[
+\mathrm{sym}_a\bigl(v(\mathrm{col}_{\mathrm{ix}((a,\alpha),p)}, u)\bigr)(\alpha', p') = \begin{cases} \langle l, y_{p'}\rangle^{T-a}\,\mathrm{res}(\iota m_p)_{p'} & \text{if } \alpha' = \alpha, \\ 0 & \text{if } \alpha' \ne \alpha; \end{cases}
+\]
+\item for every $k \notin \operatorname{range}(\mathrm{ix})$ with $j(\mathrm{col}_k) = D$, $v(\mathrm{col}_k, u) \in U_{T-D}$.
+\end{enumerate}
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}hermitianMultiplicationFlat\_\allowbreak{}columns\_\allowbreak{}eval, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}ColEval.\allowbreak{}columns\_\allowbreak{}eval, GlobalTheory.\allowbreak{}T.\allowbreak{}symbols\_\allowbreak{}of\_\allowbreak{}evaluated\_\allowbreak{}columns\_\allowbreak{}hermitianMultSystem, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}symbols\_\allowbreak{}of\_\allowbreak{}columns}\par}
+
+\begin{proof}
+Since $\iota(b_0),\dots,\iota(b_{d-1})$ form an $E$-basis of $\operatorname{span}_E(\iota(V_T))$, dualising them on $\operatorname{span}_E(\iota(V_T))$ and extending arbitrarily to $A'$ yields $c'_0,\dots,c'_{d-1}$. By~(H2) and~(H4), every word of length $t(\kappa)$ in $\mathrm{mul}(\mathbf{1}_r)$ carries $V_{j(\kappa)}$ into $V_{j(\kappa)+t(\kappa)} = V_T$; expanding $u_{\beta(\kappa)(q)} = \sum_{r=0}^{N-1} u_{\beta(\kappa)(q), r}\,\mathbf{1}_r$ by multilinearity of $\mathrm{word}_{\mathrm{mul}'}$ and compatibility with $\iota$ therefore lands in $\operatorname{span}_E(\iota(V_T))$ and matches the monomial expansion of $P_i(\kappa)(u)$, proving~(a).
+
+For~(b), on $k = \mathrm{ix}((a,\alpha),p)$, commutativity of $\mathrm{mul}'$ reorders the word $\mathrm{word}_{\mathrm{mul}'}(q \mapsto u_{\beta(\mathrm{col}_k)(q)})$ into $\mathrm{pw}_{\mathrm{mul}'}(s, \alpha)\,\mathrm{word}_{\mathrm{mul}'}(l,\dots,l)$ with $T-a$ factors of $l$, so property~(i) of the flat structure computes $\mathrm{sym}_a$ directly; on $k \notin \operatorname{range}(\mathrm{ix})$ with $j(\mathrm{col}_k) = D$, the pattern $\beta(\mathrm{col}_k)$ never uses block $D$, so $\mathrm{word}_{\mathrm{mul}'}$ evaluates as $\mathrm{pw}_{\mathrm{mul}'}(s, \alpha)$ for some $\alpha \in \operatorname{MonoDeg}(D, T-D)$ applied to $\iota(x(\mathrm{col}_k)) \in \iota(V_D)$, landing in $U_{T-D}$ by property~(ii).
+\end{proof}
+
+\begin{lemma}[Alternating filtration determinant, block symbols, and monomial sums]
+\label{res:P9.S3.R07.L3}
+\Origin{F}
+Let $E$ be a field, $A'$ an $E$-vector space, $r, d \in \N$, and $U_0 \supseteq U_1 \supseteq \dots \supseteq U_r$ a filtration of $E$-subspaces with $U_r$ finite-dimensional over $E$ and $E$-linear maps $\mathrm{sym}_a \colon U_a \to E^{I_a}$ having $\ker(\mathrm{sym}_a) = U_{a+1}$ ($a < r$, finite sets $I_a$). Let $\mathrm{ix} \colon \bigsqcup_{a<r} I_a \hookrightarrow \{0,\dots,d-1\}$ be an injection, $J \subseteq \{0,\dots,d-1\} \setminus \operatorname{range}(\mathrm{ix})$ with $\dim_E U_r \le \abs{J}$, and $v, z \in (A')^d$ such that $v_{\mathrm{ix}(a,i)}, z_{\mathrm{ix}(a,i)} \in U_a$, $v_k \in U_r$ for $k \in J$, $z_k = v_k$ for $k \notin \operatorname{range}(\mathrm{ix})$, and $\mathrm{sym}_a(z_{\mathrm{ix}(a,i')}) = e_{i'}$ (the standard basis vector at $i' \in I_a$). Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every alternating $d$-multilinear map $\omega \colon (A')^d \to E$,
+\[
+\omega(v) = \Bigl(\prod_{a=0}^{r-1} \det\bigl(\mathrm{sym}_a(v_{\mathrm{ix}(a,i')})_i\bigr)_{i,i' \in I_a}\Bigr)\,\omega(z).
+\]
+\item \textup{(}This part uses only the filtration, the symbol maps, $\mathrm{ix}$, $J$, and the memberships $v_{\mathrm{ix}(a,i)} \in U_a$ and $v_k \in U_r$ for $k \in J$; it needs neither $z$, nor the finiteness of $U_r$, nor $\dim_E U_r \le \abs{J}$.\textup{)} If every block determinant $\det\bigl(\mathrm{sym}_a(v_{\mathrm{ix}(a,i')})_i\bigr)_{i,i' \in I_a} \ne 0$ and $(v_k)_{k \in J}$ is $E$-linearly independent, then $(v_k)_{k \in \operatorname{range}(\mathrm{ix}) \cup J}$ is $E$-linearly independent.
+\item For any $D, a, \delta, e \in \N$, weights $w \in E^\delta$, and matrix $R \in M_{\delta\times\delta}(E)$, let $M$ and $M_0$ be the block matrices indexed by $\bigl(\operatorname{MonoDeg}(D,a) \times \{0,\dots,\delta-1\}\bigr)^2$ with entries $M_{(\alpha',p'),(\alpha,p)} := \mathbf{1}_{\alpha'=\alpha}\,w_{p'}^e\,R_{p',p}$ and $(M_0)_{(\alpha',p'),(\alpha,p)} := \mathbf{1}_{\alpha'=\alpha}\,R_{p',p}$. Then $\det M = \bigl(\prod_{p=0}^{\delta-1} w_p\bigr)^{e \abs{\operatorname{MonoDeg}(D,a)}} \det M_0$.
+\item For $1 \le D$ and $D+1 \le T$, $\abs{\operatorname{MonoDeg}(D,a)} = \binom{a+D-1}{D-1}$, $\sum_{a=0}^{T-D-1}\abs{\operatorname{MonoDeg}(D,a)} = \binom{T-1}{D}$, and $(D+1)\sum_{a=0}^{T-D-1}\binom{a+D-1}{D-1}(T-a) = \binom{T-1}{D}(T + D(D+1))$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}alternatingMap\_\allowbreak{}det\_\allowbreak{}filtration\_\allowbreak{}with\_\allowbreak{}symbols, GlobalTheory.\allowbreak{}FiltDet.\allowbreak{}det\_\allowbreak{}filtration\_\allowbreak{}symbols, GlobalTheory.\allowbreak{}T.\allowbreak{}linearIndependent\_\allowbreak{}of\_\allowbreak{}filtration\_\allowbreak{}symbol\_\allowbreak{}det\_\allowbreak{}ne\_\allowbreak{}zero, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}det\_\allowbreak{}symbolBlock, GlobalTheory.\allowbreak{}T.\allowbreak{}monomial\_\allowbreak{}counts\_\allowbreak{}degree\_\allowbreak{}and\_\allowbreak{}weighted\_\allowbreak{}sum, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}monomial\_\allowbreak{}counts}\par}
+
+\begin{proof}
+For~(a), if $(v_k)_{k \in J}$ is $E$-linearly dependent, then both $v$ and $z$ are linearly dependent (as $z_k = v_k$ on $J$) and hence $\omega(v) = 0 = \omega(z)$. Otherwise $(v_k)_{k \in J}$ is $E$-linearly independent inside the finite-dimensional space $U_r$ with $\dim_E U_r \le \abs{J}$, so $U_r = \operatorname{span}_E\{z_k : k \in J\}$. By induction downward from $a = r$ to $a = 0$, decomposing any $x \in U_a$ via $x - \sum_{i \in I_a} \mathrm{sym}_a(x)_i\,z_{\mathrm{ix}(a,i)} \in \ker(\mathrm{sym}_a) = U_{a+1}$ shows that $U_a \subseteq \operatorname{span}_E(\{z_{\mathrm{ix}(b,i)} : b \ge a,\, i \in I_b\} \cup \{z_k : k \notin \operatorname{range}(\mathrm{ix})\})$. Applying this to $x = v_{\mathrm{ix}(a,i')} - \sum_{i \in I_a} \mathrm{sym}_a(v_{\mathrm{ix}(a,i')})_i\,z_{\mathrm{ix}(a,i)} \in U_{a+1}$ writes $v = N z$ for a matrix $N \in M_{d \times d}(E)$ that is block-triangular with respect to the filtration levels (equal to the identity outside $\operatorname{range}(\mathrm{ix})$ and having diagonal block $\bigl(\mathrm{sym}_a(v_{\mathrm{ix}(a,i')})_i\bigr)_{i,i' \in I_a}$ at level $a$). Multilinearity and alternation of $\omega$ give $\omega(v) = (\det N)\,\omega(z) = \bigl(\prod_{a=0}^{r-1} \det(\mathrm{sym}_a(v_{\mathrm{ix}(a,i')})_i)\bigr)\omega(z)$. Part~(b) follows because any nontrivial linear dependence among $\operatorname{range}(\mathrm{ix}) \cup J$ would, upon projecting sequentially by $\mathrm{sym}_a$ ($a = 0,\dots,r-1$) using invertibility of the symbol blocks, vanish on $\operatorname{range}(\mathrm{ix})$ and contradict linear independence on $J$. Part~(c) factors $M$ on the left as $\operatorname{diag}(w_{p'}^e)$ times $M_0$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}HSShort.\allowbreak{}det\_\allowbreak{}symbolBlock}), and part~(d) is a standard stars-and-bars and hockey-stick binomial identity (formalized as \LeanRef{GlobalTheory.\allowbreak{}HSShort.\allowbreak{}monomial\_\allowbreak{}counts}).
+\end{proof}
+
+\begin{lemma}[Existence of short columns with non-zero determinant]
+\label{res:P9.S3.R07.L4}
+\Origin{F}
+Let $S$ satisfy \textup{(H1)}--\textup{(H6)}, let $E/F$ be a field extension, let $A'$ be an $E$-vector space, let $s_0 \in (F^N)^D$ admit a flat structure $\Phi$ of degree $\delta$ at $(E, A', s_0)$ (extending $s_0$ via $F \hookrightarrow E$), and let $b = (b_0,\dots,b_{d-1})$ be a basis of $V_T$ with dual functionals $c_i \colon A \to F$. Then there exist $\mathrm{col} \in \mathrm{Col}^d$, $m \in V_0^\delta$, and $\mathrm{ix} \colon \bigl(\bigsqcup_{a=0}^{T-D-1}\operatorname{MonoDeg}(D,a)\bigr) \times \{0,\dots,\delta-1\} \hookrightarrow \{0,\dots,d-1\}$ such that $\mathrm{col}$ is a tuple of short columns of shape $(\delta, m, \mathrm{ix})$, $\#\{k : j(\mathrm{col}_k) = D\} = \operatorname{deepRank}(s_0)$, and $\det(c, \mathrm{col}) \ne 0$.
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}short\_\allowbreak{}columns\_\allowbreak{}det\_\allowbreak{}ne\_\allowbreak{}zero\_\allowbreak{}hilbertSamuel, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}ChooseCols.\allowbreak{}exists\_\allowbreak{}cols}\par}
+
+\begin{proof}
+By~(H6), fix short $\cO_F$-integral $F$-bases $b^{(0)}, b^{(D)}, b^{(T)}$ of $V_0, V_D, V_T$ with norms bounded by $\Lambda_0, \Lambda_D, \Lambda_T$. Since $\operatorname{span}_E(\iota(V_0))$ maps onto $E^\delta$ under $\mathrm{res}$, we can choose indices $\sigma_0(0),\dots,\sigma_0(\delta-1)$ such that the $\delta \times \delta$ matrix $R_{p',p} = \mathrm{res}(\iota(b^{(0)}_{\sigma_0(p)}))_{p'}$ has $\det R \ne 0$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}basis\_\allowbreak{}choice\_\allowbreak{}det\_\allowbreak{}ne\_\allowbreak{}zero'}); set $m_p := b^{(0)}_{\sigma_0(p)}$. Because each $y_p \ne 0$ in $E^N$ and $E$ is infinite ($\operatorname{char} E = 0$), there exists $l \in E^N$ with $\langle l, y_p\rangle \ne 0$ for all $p$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}HSShort.\allowbreak{}ChooseCols.\allowbreak{}avoid}).
+
+Construct the prescribed columns indexed by $\mathrm{ix}((a,\alpha),p)$ using pattern words placing $i$ $\alpha_i$ times and $D$ on the remaining $T-a$ slots (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}block\_\allowbreak{}word\_\allowbreak{}of\_\allowbreak{}type\_\allowbreak{}prod}) and vector $m_p$. By \cref{res:P9.S3.R07.L1}, $\dim_E U_{T-D} = \operatorname{deepRank}(s_0)$, and because $U_{T-D}$ is spanned over $E$ by $\mathrm{pw}_{\mathrm{mul}'}(s_0,\alpha)(\iota(b^{(D)}_r))$ ($\alpha \in \operatorname{MonoDeg}(D, T-D)$), we can extract $n_D := \operatorname{deepRank}(s_0)$ pairs $(\alpha_k, r_k)$ giving an $E$-basis of $U_{T-D}$; these supply $n_D$ short $V_D$-columns with patterns never using block $D$.
+
+By \cref{res:P9.S3.R07.L2}(b) and \cref{res:P9.S3.R07.L3}(c), each block symbol determinant at $u = (s_0, l)$ is $\bigl(\prod_{p=0}^{\delta-1} \langle l, y_p\rangle^{T-a}\bigr)^{\abs{\operatorname{MonoDeg}(D,a)}} (\det R)^{\abs{\operatorname{MonoDeg}(D,a)}} \ne 0$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}det\_\allowbreak{}blockSymbolMatrix\_\allowbreak{}ne\_\allowbreak{}zero'}). Hence by \cref{res:P9.S3.R07.L3}(b), all evaluated vectors from these $\operatorname{range}(\mathrm{ix})$ and $V_D$-columns are $E$-linearly independent inside $\operatorname{span}_E(\iota(V_T))$. Completing them to a basis of $\operatorname{span}_E(\iota(V_T))$ using $d - \abs{\operatorname{range}(\mathrm{ix})} - n_D$ elements of $\iota(b^{(T)})$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}independent\_\allowbreak{}completion}) provides the remaining $V_T$-columns (with $j=T$ and empty pattern $\beta$). By \cref{res:P9.S3.R07.L2}(a), evaluating $\det(c, \mathrm{col})$ at $(s_0, l)$ computes the determinant of these $d$ linearly independent vectors in the basis $\iota(b)$, which is nonzero (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}det\_\allowbreak{}columns\_\allowbreak{}ne\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}pointValues\_\allowbreak{}independent}); hence $\det(c, \mathrm{col}) \ne 0$ in $F[X]$.
+\end{proof}
+
+\begin{proposition}[Short columns and determinant factorisation on generic linear sections]
+\label{res:P9.S3.R07}
+\Origin{F}
+Let $S$ be a hermitian multiplication system satisfying \textup{(H1)}--\textup{(H6)}, let $\delta \in \N$, and let $b = (b_0,\dots,b_{d-1})$ be an $F$-basis of $V_T$ with dual functionals $c_i \colon A \to F$. Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Whenever $s_0 \in (F^N)^D$ admits a flat structure of degree $\delta$ at $(E_0, A'_0, s_0)$ for some field extension $E_0/F$ and $E_0$-vector space $A'_0$ (extending $s_0$ via $F \hookrightarrow E_0$), there exist short columns $\mathrm{col} \in \mathrm{Col}^d$, a tuple $m \in V_0^\delta$, and an injection $\mathrm{ix} \colon \bigl(\bigsqcup_{a=0}^{T-D-1}\operatorname{MonoDeg}(D,a)\bigr) \times \{0,\dots,\delta-1\} \hookrightarrow \{0,\dots,d-1\}$ such that $\mathrm{col}$ has shape $(\delta, m, \mathrm{ix})$, $\#\{k : j(\mathrm{col}_k) = D\} = \operatorname{deepRank}(s_0)$, and $\det(c, \mathrm{col}) \ne 0$.
+\item Let $E/F$ be any field extension, $A'$ any $E$-vector space, $s \in (F^N)^D$, and $\Phi$ any flat structure of degree $\delta$ at $(E, A', s)$ (extending $s$ via $F \hookrightarrow E$) with nonzero points $y_0,\dots,y_{\delta-1} \in E^N$. For any $\mathrm{col} \in \mathrm{Col}^d$, $m \in V_0^\delta$, and $\mathrm{ix}$ such that $\mathrm{col}$ has shape $(\delta, m, \mathrm{ix})$ and $\operatorname{deepRank}(s) \le \#\{k : j(\mathrm{col}_k) = D\}$, there exists a scalar $\gamma \in E$ such that for all $l \in E^N$,
+\[
+\det(c, \mathrm{col})(s, l) = \gamma \prod_{p=0}^{\delta-1} \Bigl(\sum_{r=0}^{N-1} l_r\, y_{p,r}\Bigr)^{\operatorname{expo}},
+\]
+where $\operatorname{expo} = \sum_{a=0}^{T-D-1}\binom{a+D-1}{D-1}(T-a) = \frac{1}{D+1}\binom{T-1}{D}\bigl(T + D(D+1)\bigr)$.
+\end{enumerate}
+\end{proposition}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}short\_\allowbreak{}columns\_\allowbreak{}det\_\allowbreak{}ne\_\allowbreak{}zero\_\allowbreak{}hilbertSamuel, GlobalTheory.\allowbreak{}T.\allowbreak{}det\_\allowbreak{}rational\_\allowbreak{}sections\_\allowbreak{}eq\_\allowbreak{}pow\_\allowbreak{}product\_\allowbreak{}linearForms, GlobalTheory.\allowbreak{}HSShort.\allowbreak{}det\_\allowbreak{}rational\_\allowbreak{}eq\_\allowbreak{}pow}\par}
+
+\begin{proof}
+Part~(a) is \cref{res:P9.S3.R07.L4}. For part~(b), fix $s \in (F^N)^D$, a flat structure $\Phi$ at $(E, A', s)$, and $(\mathrm{col}, m, \mathrm{ix})$ of shape $(\delta, m, \mathrm{ix})$ with $\operatorname{deepRank}(s) \le \abs{J}$, where $J := \{k : j(\mathrm{col}_k) = D\}$. By \cref{res:P9.S3.R07.L1}, $\dim_E U_{T-D} = \operatorname{deepRank}(s) \le \abs{J}$, and $J$ is disjoint from $\operatorname{range}(\mathrm{ix})$ since columns in $\operatorname{range}(\mathrm{ix})$ have $j(\mathrm{col}_k) = 0 < D$.
+
+For each $l \in E^N$, let $v(l)_k := v(\mathrm{col}_k, (s, l)) \in A'$ as in \cref{res:P9.S3.R07.L2}(a). Notice that for $k \notin \operatorname{range}(\mathrm{ix})$, $\beta(\mathrm{col}_k)$ never takes value $D$, so $v(l)_k = v(0)_k$ is independent of $l$. Letting $\omega := \det\bigl(c'_i(\cdot)\bigr)$ be the alternating $d$-multilinear form on $(A')^d$ constructed from the dual functionals $c'_i$ of \cref{res:P9.S3.R07.L2}(a), we have $\det(c, \mathrm{col})(s, l) = \omega(v(l))$.
+
+For each $q = ((a,\alpha), p)$ in the domain of $\mathrm{ix}$, since $y_p \ne 0$ we may pick $k_0$ with $y_{p, k_0} \ne 0$ and use surjectivity of $\mathrm{res}$ on $\operatorname{span}_E(\iota(V_0))$ together with property~(i) of the flat structure (applied to the constant tuple $l_q = \mathbf{1}_{k_0}$) to obtain a fixed lift $z_{\mathrm{ix}(q)} \in U_a$ satisfying $\mathrm{sym}_a(z_{\mathrm{ix}(q)}) = e_{\alpha, p}$ (the unit vector at $(\alpha, p)$). Extend $z$ by $z_k := v(0)_k = v(l)_k$ for all $k \notin \operatorname{range}(\mathrm{ix})$.
+
+By \cref{res:P9.S3.R07.L2}(b), $v(l)_{\mathrm{ix}((a,\alpha),p)} \in U_a$ and $v(l)_k \in U_{T-D}$ for all $k \in J$. Applying \cref{res:P9.S3.R07.L3}(a) with $r = T - D$ gives
+\[
+\det(c, \mathrm{col})(s, l) = \omega(v(l)) = \Bigl(\prod_{a=0}^{T-D-1} \det\bigl(\mathrm{sym}_a(v(l)_{\mathrm{ix}(a, \cdot)})\bigr)\Bigr)\,\omega(z).
+\]
+By \cref{res:P9.S3.R07.L2}(b)(i) and \cref{res:P9.S3.R07.L3}(c), the $a$-th block determinant equals $\bigl(\prod_{p=0}^{\delta-1} \langle l, y_p\rangle\bigr)^{(T-a)\abs{\operatorname{MonoDeg}(D,a)}} \det(B_a)$, where $B_a$ is the $l$-independent matrix with $((\alpha', p'), (\alpha, p))$-entry $\mathbf{1}_{\alpha'=\alpha}\,\mathrm{res}(\iota m_p)_{p'}$. Setting $\gamma := \bigl(\prod_{a=0}^{T-D-1}\det B_a\bigr)\,\omega(z) \in E$ and summing the exponents over $0 \le a < T - D$ using \cref{res:P9.S3.R07.L3}(d) yields $\det(c, \mathrm{col})(s, l) = \gamma \prod_{p=0}^{\delta-1} \langle l, y_p\rangle^{\operatorname{expo}}$ for all $l \in E^N$.
+\end{proof}
+\endgroup

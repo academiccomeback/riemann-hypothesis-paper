@@ -1,0 +1,478 @@
+% P8_S3_a.tex -- Part VIII, Section 3 (chunk 1 of 3): The pair bound: Theorem A and theta majorants.
+% Body only. Units P8.S3.R01 and P8.S3.R05 of blueprint/results_part8.jsonl, in file order.
+% The unit P8.S3.R05 is split into the definition D1, the lemmas L1 to L10 and the corollary C1 (Split REQUIRED).
+
+\begingroup\emergencystretch=3em
+\section{The pair bound: Theorem A and theta majorants}
+
+This section proves the two abstract inequalities on which the near-orthogonality of the columns rests. The first, \cref{res:P8.S3.R01}, bounds the norm of the non-degenerate part $K_0$ of a Gram operator, written as a sum of orbital terms (\cref{res:P8.S2.R01,res:P8.S2.R06}), by the four row bounds (big corank, non-scalar, main, non-generic); in its numerical form it gives $\norm{K_0}^2\le(1+b^{-6})\,\mathsf d$. The second, \cref{res:P8.S3.R05} (``Theorem A'' of the formalization; it has nothing to do with the windowed Landau criterion called Theorem A in the Introduction), is a recursion along a tower of positive semidefinite kernels: one level of the tower costs a factor $(1+e_i)$ up to errors controlled by lattice sums, and the energy of the leading coefficients of the cut-off vectors is bounded by the product of these factors times the energy $\mathcal J$ at the bottom level. Both results are used in the main row, \cref{res:P8.S5.R07}; the pair bound is also used in the diagonal bound, \cref{res:P8.S6.R06}. The theta majorants assumed in hypothesis (A7) of \cref{res:P8.S3.R05} are constructed in \cref{res:P8.S3.R11}, the local model of the kernels in \cref{res:P8.S3.R14}. No analytic or arithmetic input enters this chunk: everything is positivity of matrices and elementary estimates.
+
+\medskip\noindent\emph{Conventions for this section.}
+(1) Inner products of complex inner product spaces are conjugate-linear in the first variable.
+(2) Let $Y$ be a finite set and $\kappa$ a complex-valued function defined on a set containing $Y\times Y$. We say that $\kappa$ is \emph{positive semidefinite on $Y$}, and write $\kappa\succeq0$ on $Y$, if the matrix $(\kappa(y,y'))_{y,y'\in Y}$ is Hermitian and positive semidefinite; $\kappa\succeq\kappa'$ on $Y$ means $\kappa-\kappa'\succeq0$ on $Y$. A matrix $M\in M_I(\C)$ is $\succeq0$ if it is Hermitian positive semidefinite.
+(3) \emph{Schur product theorem} (Horn--Johnson, \emph{Matrix Analysis}, 2nd ed., Theorem 7.5.3): if $\kappa\succeq0$ and $g\succeq0$ on $Y$, then the entrywise product $\kappa g\succeq0$ on $Y$. Since the sum of all entries of a positive semidefinite matrix $M$ is $\mathbf 1^*M\mathbf 1\ge0$, it follows that
+\begin{equation}\label{eq:P8S3-schur}
+\kappa\succeq0,\ g\succeq0\text{ on }Y\quad\Longrightarrow\quad\re\sum_{y,y'\in Y}\kappa(y,y')\,g(y,y')\ge0 .
+\end{equation}
+A kernel of the form $g(y,y')=\mathcal G(\phi(y),\phi(y'))$ with $\mathcal G\succeq0$ on the finite set $\phi(Y)$ is $\succeq0$ on $Y$ (for $\mathbf c\in\C^Y$, $\mathbf c^*(g)\mathbf c=\mathbf c'^*(\mathcal G)\mathbf c'$ with $\mathbf c'=\phi_*\mathbf c$); for vectors $\mathbf V(y)$ of an inner product space, $(\langle\mathbf V(y'),\mathbf V(y)\rangle)_{y,y'}$ is the complex conjugate of a Gram matrix and is $\succeq0$.
+(4) Unordered sums $\sum_{\mathfrak t\in\mathfrak T}$ over infinite index sets are sums of absolutely summable families. A finite set $S$ of elements of an abelian group $E$ is \emph{$\mathcal L$-separated}, for a subgroup $\mathcal L\le E$, if $z,z'\in S$ and $z-z'\in\mathcal L$ imply $z=z'$.
+(5) The letters $\mathsf r$ and $\mathsf K$ (sans-serif) denote abstract integer parameters of this section; $r$ and $K$ keep their meanings in the rest of the paper. The values of the parameters of the two results at the points of the proof are fixed in \cref{res:P8.S5.R07}.
+
+%=====================================================================
+\subsection*{The abstract pair bound}
+
+\begin{definition}[Systems of terms]\label{res:P8.S3.R01.D1}
+\Origin{F}
+A \emph{system of terms} consists of: sets $\mathfrak T$ (the \emph{terms}) and $\mathrm{Rw}$ (the \emph{rows}); a finite set $I$ (the \emph{labels}); complex inner product spaces $\mathcal H$ and $\mathcal H_1$, the latter complete; maps $\mathrm{op}\colon\mathfrak T\to\mathcal H$, $\mathfrak t\mapsto\mathbf v_{\mathfrak t}\in\mathcal H_1$, $\mathrm{row}\colon\mathfrak T\to\mathrm{Rw}$, $\iota\colon\mathrm{Rw}\to I$, $G\colon\mathfrak T\to\R$ and $s_0\colon\mathfrak T\times\mathfrak T\to\N$ (the \emph{corank}); two subsets $\mathfrak T^{\mathrm{id}}$ (\emph{identity terms}) and $\mathfrak T^{\mathrm{g}}$ (\emph{generic terms}) of $\mathfrak T$; a set $\mathrm{Sc}\subseteq\mathfrak T\times\mathfrak T$ (\emph{scalar pairs}); a function $\Gamma\colon I\times I\to\C$ and a real number $\Gamma_1$. Attached to it are:
+\begin{itemize}[leftmargin=2.2em]
+\item the sets $\mathfrak T_{\mathrm{id}}=\mathfrak T^{\mathrm{id}}$, $\mathfrak T_{\mathrm{deg}}=\{\mathfrak t:G(\mathfrak t)=0,\ \mathfrak t\notin\mathfrak T^{\mathrm{id}}\}$, $\mathfrak T_{\mathrm{ng}}=\{\mathfrak t:G(\mathfrak t)\ne0,\ \mathfrak t\notin\mathfrak T^{\mathrm g}\}$, $\mathfrak T_{\mathrm{gen}}=\{\mathfrak t:G(\mathfrak t)\ne0,\ \mathfrak t\in\mathfrak T^{\mathrm g}\}$ and $\mathfrak T_{\mathrm{nz}}=\{\mathfrak t:G(\mathfrak t)\ne0\}$;
+\item for $S\subseteq\mathfrak T$ and $i\in I$: $K_S=\sum_{\mathfrak t\in S}\mathrm{op}(\mathfrak t)\in\mathcal H$, $\mathbf v_S(i)=\sum_{\mathfrak t\in S,\ \iota(\mathrm{row}\,\mathfrak t)=i}\mathbf v_{\mathfrak t}\in\mathcal H_1$, and the \emph{label energy} $\mathcal E(S)=\Gamma_1\sum_{i\in I}\norm{\mathbf v_S(i)}^2$; the operator $K_0=K_{\mathfrak T_{\mathrm{id}}}+K_{\mathfrak T_{\mathrm{gen}}}+K_{\mathfrak T_{\mathrm{ng}}}$;
+\item for $S\subseteq\mathfrak T$ the pair sets $\Pi(S)=\{(\mathfrak t,\mathfrak t')\in S\times S:\mathrm{row}\,\mathfrak t=\mathrm{row}\,\mathfrak t'\}$ and its subsets $\Pi_{\ge2}(S)$, $\Pi_1(S)$, $\Pi_1^{\mathrm{ns}}(S)$, $\Pi_1^{\mathrm{sc}}(S)$ defined by $s_0\ge2$, by $s_0=1$, by $s_0=1$ and $(\mathfrak t,\mathfrak t')\notin\mathrm{Sc}$, and by $s_0=1$ and $(\mathfrak t,\mathfrak t')\in\mathrm{Sc}$;
+\item for $Q\subseteq\mathfrak T\times\mathfrak T$ the \emph{pair sums} $\mathsf S(Q)=\Gamma_1\sum_{(\mathfrak t,\mathfrak t')\in Q}\re\langle\mathbf v_{\mathfrak t},\mathbf v_{\mathfrak t'}\rangle$ and $\abs{\mathsf S}(Q)=\Gamma_1\sum_{(\mathfrak t,\mathfrak t')\in Q}\abs{\langle\mathbf v_{\mathfrak t},\mathbf v_{\mathfrak t'}\rangle}$.
+\end{itemize}
+The sums converge absolutely under hypothesis (S1) of \cref{res:P8.S3.R01}, the double sums because $\abs{\langle\mathbf v_{\mathfrak t},\mathbf v_{\mathfrak t'}\rangle}\le\norm{\mathbf v_{\mathfrak t}}\norm{\mathbf v_{\mathfrak t'}}$. (If $\mathcal H$ is not complete, the formalization gives a non-convergent sum $K_S$ the value $0$; \cref{res:P8.S3.R01} uses $K_S$ only through hypotheses (S2), (S6) and the definition of $K_0$, so that this convention plays no role.)
+\end{definition}
+{\raggedright\Lean{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}Terms,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}Terms.\allowbreak{}idSet,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}Terms.\allowbreak{}degSet,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}Terms.\allowbreak{}ngSet,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}Terms.\allowbreak{}genSet,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}Terms.\allowbreak{}nzSet,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}Terms.\allowbreak{}part,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}Terms.\allowbreak{}vecPart,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}Terms.\allowbreak{}K0,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}Terms.\allowbreak{}PhiEq,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}Terms.\allowbreak{}allPairs,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}Terms.\allowbreak{}big,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}Terms.\allowbreak{}one,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}Terms.\allowbreak{}nsc,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}Terms.\allowbreak{}sc,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}Terms.\allowbreak{}pairSum,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}Terms.\allowbreak{}pairAbs}\par}
+
+\begin{proposition}[Abstract pair bound]\label{res:P8.S3.R01}
+\Origin{F}
+Let a system of terms be given (\cref{res:P8.S3.R01.D1}), and real numbers $P_g\ge0$, $\mathsf d\ge0$, $\alpha$, $\eta_1$, $\eta_2$. Assume:
+\begin{itemize}[leftmargin=2.6em]
+\item[(S1)] $\sum_{\mathfrak t}\norm{\mathrm{op}(\mathfrak t)}<\infty$, $\sum_{\mathfrak t}\norm{\mathbf v_{\mathfrak t}}<\infty$ and $\Gamma_1>0$;
+\item[(S2)] (norm expansion) $\norm{K_S}^2=\re\sum_{i,i'\in I}\Gamma(i,i')\,\langle\mathbf v_S(i),\mathbf v_S(i')\rangle$ for $S=\mathfrak T_{\mathrm{gen}}$ and for $S=\mathfrak T_{\mathrm{ng}}$;
+\item[(S3)] (Gelfand--Graev bound) $P_g\Gamma_1\cdot\mathrm{Id}-\Gamma\succeq0$ as a matrix indexed by $I$, where $\mathrm{Id}$ is the identity matrix;
+\item[(S4)] (row orthogonality) if $\iota(\mathrm{row}\,\mathfrak t)=\iota(\mathrm{row}\,\mathfrak t')$ and $\mathrm{row}\,\mathfrak t\ne\mathrm{row}\,\mathfrak t'$, then $\langle\mathbf v_{\mathfrak t},\mathbf v_{\mathfrak t'}\rangle=0$;
+\item[(S5)] (corank positivity) if $\mathrm{row}\,\mathfrak t=\mathrm{row}\,\mathfrak t'$, $G(\mathfrak t)\ne0$ and $G(\mathfrak t')\ne0$, then $s_0(\mathfrak t,\mathfrak t')\ge1$;
+\item[(S6)] $K_{\mathfrak T_{\mathrm{id}}}=0$;
+\item[(R1)] $\abs{\mathsf S}(\Pi_{\ge2}(\mathfrak T_{\mathrm{nz}}))\le\eta_1\mathsf d$;\qquad (R2) $\abs{\mathsf S}(\Pi_1^{\mathrm{ns}}(\mathfrak T_{\mathrm{gen}}))\le\eta_1\mathsf d$;
+\item[(R3)] $\mathsf S(\Pi_1^{\mathrm{sc}}(\mathfrak T_{\mathrm{gen}}))\le\alpha\mathsf d$;\qquad\quad\ \,(R4) $\mathsf S(\Pi_1(\mathfrak T_{\mathrm{ng}}))\le\eta_2\mathsf d$.
+\end{itemize}
+Then:
+\begin{itemize}[leftmargin=2.2em]
+\item[(a)] $\norm{K_0}^2\le\Bigl(\sqrt{P_g(\alpha+2\eta_1)}+\sqrt{P_g(\eta_1+\eta_2)}\Bigr)^2\mathsf d$, with the convention $\sqrt y:=0$ for $y<0$ (that of the formalization; since $\alpha$, $\eta_1$, $\eta_2$ are arbitrary real numbers, a radicand may be negative).
+\item[(b)] Let moreover $k,\mathsf r,f\in\N$ and $b,g_0,g_1,c_{\mathrm{lp}},C_{\mathrm{ng}},\beta,\mathsf e\in\R$ satisfy
+\[
+\begin{gathered}
+16\le b,\qquad 32\le k,\qquad f\le k,\qquad 4\mathsf r+12\le k,\qquad 70\log b\le k,\\
+(kb)^8\le g_0,\qquad (kb)^8\le g_1,\qquad 1\le5c_{\mathrm{lp}}f\log k,\qquad 8C_{\mathrm{ng}}(2\mathsf r+2)^5f\log b\le k,\\
+0\le\beta\le b^{-7},\qquad 0\le\mathsf e\le\exp\bigl(12f\,2^{-(k-2\mathsf r-2)}\bigr),
+\end{gathered}
+\]
+and let the hypotheses above hold with
+\[
+\begin{gathered}
+P_g=\Bigl(1+\frac3{g_0}\Bigr)^f\Bigl(1+\frac3{g_1}\Bigr)^f,\qquad \eta_1=e^{-c_{\mathrm{lp}}kf\log k},\qquad \alpha=(1+\beta)\,\mathsf e,\\
+\eta_2=2^{-(k-2\mathsf r-5)}\exp\bigl(C_{\mathrm{ng}}(2\mathsf r+2)^5f\log b\bigr).
+\end{gathered}
+\]
+Then $\norm{K_0}^2\le(1+b^{-6})\,\mathsf d$.
+\end{itemize}
+\end{proposition}
+{\raggedright\Lean{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}PairBoundAbstract,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}PairBound,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}PairSplit,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}SubFamily,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}NGTotal,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}NormSqBoundOfEqualIota,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}GramSumLeOfPosSemidef,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}NumPrice,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}NumExp,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}NumDens,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}NumLoops,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}NumNG,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}NGExponent,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}SqrtSumSqLeOneAddInvPowSix,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}PB.\allowbreak{}SizeNumbers,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}GrowthPolynomialOperator.\allowbreak{}t\_PairBoundAbstract,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}GrowthPolynomialOperator.\allowbreak{}t\_PairBound}\par}
+
+\begin{proof}
+Throughout, (S1) is in force, so that every family below is absolutely summable and sums may be split and regrouped freely.
+
+\emph{Step 1 (label energy as a pair sum).} We show $\mathcal E(S)=\mathsf S(\Pi(S))$ for every $S\subseteq\mathfrak T$, using (S4). For an absolutely summable family $(\mathbf y_{\mathfrak t})$ in the Hilbert space $\mathcal H_1$,
+\[
+\Bigl\|\sum_{\mathfrak t}\mathbf y_{\mathfrak t}\Bigr\|^2=\sum_{(\mathfrak t,\mathfrak t')\in\mathfrak T\times\mathfrak T}\re\langle\mathbf y_{\mathfrak t},\mathbf y_{\mathfrak t'}\rangle,
+\]
+the double family being absolutely summable since $\abs{\langle\mathbf y_{\mathfrak t},\mathbf y_{\mathfrak t'}\rangle}\le\norm{\mathbf y_{\mathfrak t}}\norm{\mathbf y_{\mathfrak t'}}$: expand $\langle\sum\mathbf y,\sum\mathbf y\rangle$ by continuity of the inner product in each variable and sum the double family by rows (formalized as \LeanRef{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}GrowthPolynomialOperator.\allowbreak{}norm\_sq\_tsum}). Applied to $\mathbf y_{\mathfrak t}=\mathbf v_{\mathfrak t}$ for $\mathfrak t\in S$ with $\iota(\mathrm{row}\,\mathfrak t)=i$ (and $0$ otherwise), and summed over the finite set $I$, this gives
+\[
+\mathcal E(S)=\Gamma_1\sum_{\substack{(\mathfrak t,\mathfrak t')\in S\times S\\ \iota(\mathrm{row}\,\mathfrak t)=\iota(\mathrm{row}\,\mathfrak t')}}\re\langle\mathbf v_{\mathfrak t},\mathbf v_{\mathfrak t'}\rangle .
+\]
+A pair with equal rows has equal labels, and by (S4) a pair with equal labels and different rows contributes $0$. Hence $\mathcal E(S)=\mathsf S(\Pi(S))$.
+
+\emph{Step 2 (splitting by corank).} By (S5), $s_0\ge1$ on $\Pi(\mathfrak T_{\mathrm{gen}})$ and on $\Pi(\mathfrak T_{\mathrm{ng}})$, since $G\ne0$ on both sets. Therefore $\Pi(\mathfrak T_{\mathrm{gen}})$ is the disjoint union of $\Pi_{\ge2}$, $\Pi_1^{\mathrm{ns}}$ and $\Pi_1^{\mathrm{sc}}$ of $\mathfrak T_{\mathrm{gen}}$, and $\Pi(\mathfrak T_{\mathrm{ng}})=\Pi_{\ge2}(\mathfrak T_{\mathrm{ng}})\sqcup\Pi_1(\mathfrak T_{\mathrm{ng}})$, and Step 1 gives
+\begin{equation}\label{eq:P8S3-R01-split}
+\begin{aligned}
+\mathcal E(\mathfrak T_{\mathrm{gen}})&=\mathsf S(\Pi_{\ge2}(\mathfrak T_{\mathrm{gen}}))+\mathsf S(\Pi_1^{\mathrm{ns}}(\mathfrak T_{\mathrm{gen}}))+\mathsf S(\Pi_1^{\mathrm{sc}}(\mathfrak T_{\mathrm{gen}})),\\
+\mathcal E(\mathfrak T_{\mathrm{ng}})&=\mathsf S(\Pi_{\ge2}(\mathfrak T_{\mathrm{ng}}))+\mathsf S(\Pi_1(\mathfrak T_{\mathrm{ng}})).
+\end{aligned}
+\end{equation}
+
+\emph{Step 3 (bounds for the label energies).} Since $\Gamma_1>0$, $\abs{\mathsf S(Q)}\le\abs{\mathsf S}(Q)$ for every $Q$, and $\abs{\mathsf S}(Q)\le\abs{\mathsf S}(Q')$ for $Q\subseteq Q'$ (formalized as \LeanRef{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}GrowthPolynomialOperator.\allowbreak{}t\_SubFamily}). As $\mathfrak T_{\mathrm{gen}},\mathfrak T_{\mathrm{ng}}\subseteq\mathfrak T_{\mathrm{nz}}$, the sets $\Pi_{\ge2}(\mathfrak T_{\mathrm{gen}})$ and $\Pi_{\ge2}(\mathfrak T_{\mathrm{ng}})$ are contained in $\Pi_{\ge2}(\mathfrak T_{\mathrm{nz}})$. From \eqref{eq:P8S3-R01-split} and (R1) to (R4):
+\begin{equation}\label{eq:P8S3-R01-E}
+\mathcal E(\mathfrak T_{\mathrm{gen}})\le\eta_1\mathsf d+\eta_1\mathsf d+\alpha\mathsf d=(\alpha+2\eta_1)\mathsf d,\qquad
+\mathcal E(\mathfrak T_{\mathrm{ng}})\le(\eta_1+\eta_2)\mathsf d.
+\end{equation}
+
+\emph{Step 4 (the Gelfand--Graev bound).} Let $c\in\R$ with $c\cdot\mathrm{Id}-\Gamma\succeq0$, and let $\mathbf y\colon I\to\mathcal H_1$. We show $\re\sum_{i,i'}\Gamma(i,i')\langle\mathbf y_i,\mathbf y_{i'}\rangle\le c\sum_i\norm{\mathbf y_i}^2$. By the spectral theorem, $c\,\mathrm{Id}(i,i')-\Gamma(i,i')=\sum_l v_l(i)\overline{v_l(i')}$ for finitely many vectors $v_l\in\C^I$. Then, by sesquilinearity,
+\[
+\sum_{i,i'}\bigl(c\,\mathrm{Id}(i,i')-\Gamma(i,i')\bigr)\langle\mathbf y_i,\mathbf y_{i'}\rangle=\sum_l\Bigl\|\sum_i\overline{v_l(i)}\,\mathbf y_i\Bigr\|^2\ge0,
+\]
+and taking real parts gives the claim (formalized as \LeanRef{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}GrowthPolynomialOperator.\allowbreak{}t\_EqualIota}). With $c=P_g\Gamma_1$ (hypothesis (S3)), $\mathbf y_i=\mathbf v_S(i)$ and (S2), we get for $S=\mathfrak T_{\mathrm{gen}},\mathfrak T_{\mathrm{ng}}$:
+\[
+\norm{K_S}^2\le P_g\Gamma_1\sum_i\norm{\mathbf v_S(i)}^2=P_g\,\mathcal E(S).
+\]
+
+\emph{Step 5 (conclusion of (a)).} By (S6), $K_0=K_{\mathfrak T_{\mathrm{gen}}}+K_{\mathfrak T_{\mathrm{ng}}}$. By Step 4, \eqref{eq:P8S3-R01-E} and $P_g\ge0$: $\norm{K_{\mathfrak T_{\mathrm{gen}}}}^2\le P_g(\alpha+2\eta_1)\mathsf d$ and $\norm{K_{\mathfrak T_{\mathrm{ng}}}}^2\le P_g(\eta_1+\eta_2)\mathsf d$. Since $\mathsf d\ge0$, this gives $\norm{K_{\mathfrak T_{\mathrm{gen}}}}\le\sqrt{P_g(\alpha+2\eta_1)}\sqrt{\mathsf d}$ and $\norm{K_{\mathfrak T_{\mathrm{ng}}}}\le\sqrt{P_g(\eta_1+\eta_2)}\sqrt{\mathsf d}$, also when a radicand is negative (then the corresponding norm is $0$, and the convention gives $0$ on the right). The triangle inequality and squaring give (a).
+
+\emph{Step 6 (the numbers of (b)).} Put $\vartheta=b^{-7}$. The following elementary inequalities hold under the hypotheses of (b).
+\begin{itemize}[leftmargin=2.2em]
+\item[(i)] $P_g\le e^{6\vartheta}$. Indeed, for $g\ge(kb)^8$ with $k,b\ge1$ we have $g\ge k\,b^7\ge f\,b^7$, so $f/g\le\vartheta$ and $(1+3/g)^f\le e^{3f/g}\le e^{3\vartheta}$ (formalized as \LeanRef{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}GrowthPolynomialOperator.\allowbreak{}t\_NumPrice}).
+\item[(ii)] $e^{-k/5}\le b^{-14}=\vartheta^2$, since $k/5\ge14\log b$ (formalized as \LeanRef{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}GrowthPolynomialOperator.\allowbreak{}t\_NumExp}).
+\item[(iii)] $\eta_1\le e^{-k/5}$, since $c_{\mathrm{lp}}kf\log k=k\cdot c_{\mathrm{lp}}f\log k\ge k/5$ (formalized as \LeanRef{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}GrowthPolynomialOperator.\allowbreak{}t\_NumLoops}).
+\item[(iv)] $12f\,2^{-(k-2\mathsf r-2)}\le f\,2^{-k/2}\le e^{-k/5}$: the first inequality because $(k-2\mathsf r-2)-k/2\ge4$ (as $4\mathsf r+12\le k$) and $12\le2^4$; the second because $f2^{-k/2}\le k2^{-k/2}$ and $\log k-\frac k2\log2+\frac k5<0$ for $k\ge32$, by $\log(k/32)\le k/32-1$ (formalized as \LeanRef{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}GrowthPolynomialOperator.\allowbreak{}t\_NumDens}). Hence $\mathsf e\le\exp(\vartheta^2)$ by (ii).
+\item[(v)] $\eta_2\le e^{-k/5}$: since $4\mathsf r+10\le k$, $k-2\mathsf r-5\ge k/2$ and $2^{-(k-2\mathsf r-5)}\le2^{-k/2}$ (formalized as \LeanRef{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}GrowthPolynomialOperator.\allowbreak{}t\_NGExponent}); and $2^{-k/2}\exp(C_{\mathrm{ng}}(2\mathsf r+2)^5f\log b)\le\exp(-\tfrac k2\log2+\tfrac k8)\le e^{-k/5}$ because $\log2>0.69$ (formalized as \LeanRef{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}GrowthPolynomialOperator.\allowbreak{}t\_NumNG}).
+\end{itemize}
+By (ii) to (v), $\eta_1,\eta_2\le\vartheta^2$ and $\alpha\le(1+\vartheta)e^{\vartheta^2}$. Now $b\ge16$ gives $\vartheta\le16^{-7}<10^{-3}$, and $e^y\le1+y+2y^2$ for $0\le y\le\frac12$ (from $e^y(1-y)\le1$) gives $e^{6\vartheta}\le1+7\vartheta$ and $e^{\vartheta^2}\le1+\vartheta$. Hence
+\[
+\begin{gathered}
+\alpha+2\eta_1\le(1+\vartheta)^2+2\vartheta^2\le1+3\vartheta,\\
+P_g(\alpha+2\eta_1)\le(1+7\vartheta)(1+3\vartheta)\le1+11\vartheta,\\
+P_g(\eta_1+\eta_2)\le(1+7\vartheta)\,2\vartheta^2\le3\vartheta^2,
+\end{gathered}
+\]
+so $\sqrt{P_g(\alpha+2\eta_1)}\le1+\frac{11}2\vartheta$, $\sqrt{P_g(\eta_1+\eta_2)}\le\frac74\vartheta$ and
+\[
+\begin{aligned}
+\Bigl(\sqrt{P_g(\alpha+2\eta_1)}+\sqrt{P_g(\eta_1+\eta_2)}\Bigr)^2&\le\Bigl(1+\frac{29}4\vartheta\Bigr)^2\\
+&\le1+16\vartheta\le1+b^{-6},
+\end{aligned}
+\]
+the last step because $16b^{-7}\le b^{-6}$ for $b\ge16$ (formalized as \LeanRef{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}GrowthPolynomialOperator.\allowbreak{}t\_EtaZero}). Part (b) follows from (a), since $\mathsf d\ge0$.
+\end{proof}
+
+%=====================================================================
+\subsection*{Theorem A: towers of positive semidefinite kernels}
+
+\begin{definition}[Points, towers and tower data]\label{res:P8.S3.R05.D1}
+\Origin{F}
+Let $E$ be a field.
+\begin{itemize}[leftmargin=2.6em]
+\item[(P1)] A \emph{point} is a finite (possibly empty) sequence $P$ of elements of $\N\times E$, the \emph{blocks} of $P$; the empty point is $\varnothing$, and a block $(s,z)$ has \emph{size} $s$ and \emph{label} $z$. The \emph{level} $\operatorname{lev}(P)$ is the sum of the sizes of the blocks of $P$, and a block of $P$ \emph{starts} at $1$ plus the sum of the sizes of the blocks preceding it. For a point $h$ and $(s,z)\in\N\times E$, $h\star(s,z)$ is the point obtained by appending the block $(s,z)$; for a set $Y$ of points and $S\subseteq E$, $Y\star(s,S)=\{h\star(s,z):h\in Y,\ z\in S\}$. A \emph{kernel} is a function on pairs of points with values in $\C$; for a kernel $\kappa$, $s\in\N$ and $z,z'\in E$, $\kappa^{s}_{z,z'}$ is the kernel $(h,h')\mapsto\kappa(h\star(s,z),h'\star(s,z'))$.
+\item[(P2)] Let $\mathsf r\in\N$. A \emph{top point} is a point $P$ with $\operatorname{lev}(P)=\mathsf r+1$ all of whose blocks $(s,z)$ have $s\ge1$ and $z\ne0$.
+\item[(P3)] A \emph{tower} is a family $\Sigma=(\Sigma_{\mathsf b,s})_{\mathsf b,s\in\N}$ of finite subsets of $E\smallsetminus\{0\}$. Its \emph{level sets} are $\mathcal X_i$ ($i\in\N$), the set of points $P$ of level $i$ such that every block $(s,z)$ of $P$ has $s\ge1$ and $z\in\Sigma_{\mathsf b,s}$, where $\mathsf b$ is the start of the block; $\mathcal X_{i,s}\subseteq\mathcal X_i$ is the set of its points whose last block has size $s$. Each $\mathcal X_i$ is finite, $\mathcal X_0=\{\varnothing\}$, and for $1\le s\le i$ the map $(h,z)\mapsto h\star(s,z)$ is a bijection $\mathcal X_{i-s}\times\Sigma_{i-s+1,s}\to\mathcal X_{i,s}$ (formalized as \LeanRef{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}FinitePointSets.\allowbreak{}finite\_pts}, \LeanRef{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}OneLevelCoefficients.\allowbreak{}X0}, \LeanRef{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}BlockStartPoints.\allowbreak{}Xs\_eq}).
+\item[(P4)] A \emph{tower datum} $D$ over $E$ consists of: integers $\mathsf r,f,\mathsf K\ge0$; functions $\alpha_1,\dots,\alpha_f\colon E\to\R$; a set $W$ of \emph{words} with \emph{weights} $\varpi\colon W\to\R$ and \emph{lengths} $\abs{\cdot}\colon W\to\N$, a finite set $\mathcal W\subseteq W$ and an element $w_\varnothing\in\mathcal W$ with $\abs{w_\varnothing}=0$ and $\varpi(w_\varnothing)=1$; for $\eta\in\R$, $i\in\N$ and $w\in W$ a kernel $\mathcal G_{\eta,i,w}$ (the \emph{Gram kernels}); kernels $\mathcal K_i$ ($i\in\N$) with $\mathcal K_0(\varnothing,\varnothing)=1$; real numbers $e_i$ (the \emph{energies}); additive subgroups $\mathcal L_{\mathsf b,s}$, $\mathcal L'_{\mathsf b,s}$, $\mathcal L^{\vee}_i$ of $E$ ($\mathsf b,s,i\in\N$); for $\eta$, $i$, $w$, a finite set $Y$ of points and a kernel $\kappa$, a function $l\mapsto\widehat{\mathsf N}_{\eta,i,w}(Y,\kappa;l)$ from $E$ to $\C$; vectors $\varsigma^{\vee}_i,\varsigma_{\mathsf b,s}\in\R^f$; and real numbers $\upsilon_{\mathsf b,s}$ (the \emph{sizes}).
+\item[(P5)] Attached quantities: $N_{\mathrm{top}}=4\mathsf K(\mathsf r+1)$ and $\operatorname{bd}(i)=4\mathsf K(\mathsf r+1-i)$ for $i\le\mathsf r+1$; $\mathcal W_{\le\ell}=\{w\in\mathcal W:\abs w\le\ell\}$ for $\ell\in\N$; for a finite set $Y$ of points
+\[
+\begin{aligned}
+\mathfrak S_{\eta,i,w}(Y)&=\re\sum_{P,P'\in Y}\mathcal K_i(P,P')\,\mathcal G_{\eta,i,w}(P,P'),\\
+\mathsf N^0_{\eta,i,w}(Y,\kappa)&=\frac1{\varpi(w)}\re\sum_{h,h'\in Y}\kappa(h,h')\,\mathcal G_{\eta,i,w}(h,h'),\\
+\mathsf N_{\eta,i,s,w}(Y,\kappa;z,z')&=\frac1{\varpi(w)}\sum_{h,h'\in Y}\kappa(h,h')\,\mathcal G_{\eta,i,w}\bigl(h\star(s,z),h'\star(s,z')\bigr),
+\end{aligned}
+\]
+and, for a tower, $Q_{\eta,i}(w)=\mathfrak S_{\eta,i,w}(\mathcal X_i)/\varpi(w)$; for $\rho\in\R^f$ and $l\in E$ the \emph{majorant} $\mathfrak m_\rho(l)=\prod_{v=1}^f\min\bigl\{1,(\rho_v/\alpha_v(l))^{\mathsf K}\bigr\}$, with the totality conventions that any quotient with denominator $0$ equals $0$ \textup{(}in particular when $\varpi(w)=0$ or $\alpha_v(l)=0$\textup{)} and $0^0=1$ \textup{(}so $\mathfrak m_\rho(l)=1$ when $\mathsf K=0$\textup{)}. A \emph{probability vector} on a finite set $S$ is a function $\theta\ge0$ vanishing off $S$ with $\sum_S\theta=1$.
+\end{itemize}
+\end{definition}
+{\raggedright\Lean{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}Pt,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}level,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}blockStart,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}join,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}IsPt,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}IsTower,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}Tower,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}PSDOn,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}IsProb,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}Data,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}Data.\allowbreak{}Ntop,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}Data.\allowbreak{}budget,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}Data.\allowbreak{}Wb,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}Data.\allowbreak{}Sf,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}Data.\allowbreak{}Q,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}Data.\allowbreak{}Nst,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}Data.\allowbreak{}N0,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}Data.\allowbreak{}maj,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}blk,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}Xs,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}pts}\par}
+
+\medskip
+The hypotheses of Theorem A are the following, for a tower datum $D$ over $E$, a real number $\Theta>0$, a real number $\mathcal J$, a complex Hilbert space $\mathcal H$, vectors $\mathbf V(P)\in\mathcal H$ indexed by all points $P$, coefficients $c_\rho(P)\in\C$ ($\rho\in\N$), and real numbers $C_{\mathrm{blk}}$ and $\lambda_{\mathrm L}$. Indices range as indicated; the probability vectors in (A8), (A10), (A11) may depend on all quantities quantified before them, $\eta$ included.
+\begin{itemize}[leftmargin=3.0em]
+\item[(A1)] (sizes) $\upsilon_{\mathsf b,s}\ge0$ for all $\mathsf b,s$, and $\upsilon_{\mathsf b,s}\le\Theta^{-2f}$ for $\mathsf b,s\ge1$, $\mathsf b+s\le\mathsf r+2$.
+\item[(A2)] (Gram positivity) $\mathcal G_{\eta,i,w}\succeq0$ on every finite set of points, for all $\eta>0$, $i$, $w$.
+\item[(A3)] $\mathcal K_i\succeq0$ on every finite set of points, for all $i$.
+\item[(A4)] $\varpi(w)>0$ for all $w\in W$.
+\item[(A5)] (kernel support) for $1\le s\le i\le\mathsf r+1$, points $h,h'$ of level $i-s$ and $z\ne z'$ in $E\smallsetminus\{0\}$: if $\mathcal K_i(h\star(s,z),h'\star(s,z'))\ne0$, then $(i,s)\ne(\mathsf r+1,1)$ and $z^{-1}-z'^{-1}\in\mathcal L'_{i-s+1,s}$.
+\item[(A6)] $0\le e_i\le1$ for $1\le i\le\mathsf r+1$.
+\item[(A7)] (theta majorants) for every tower there are kernels $\mathbb T_{i,s,z}$ such that for $1\le s\le i\le\mathsf r+1$, with $\Sigma=\Sigma_{i-s+1,s}$, $\mathcal L=\mathcal L_{i-s+1,s}$ and $Y=\mathcal X_{i-s}$: (i) $\mathbb T_{i,s,z}\succeq(\mathcal K_i)^s_{z,z}$ on $Y$ for $z\in\Sigma$; (ii) $\mathbb T_{i,s,z}=\mathbb T_{i,s,z'}$ on $Y\times Y$ for $z,z'\in\Sigma$ with $z-z'\in\mathcal L$; (iii) $(1+e_i)\mathcal K_{i-s}\succeq\sum_{z\in S}\mathbb T_{i,s,z}$ on $Y$ for every $\mathcal L$-separated $S\subseteq\Sigma$.
+\item[(A8)] (wave estimate) for $\eta>0$, $1\le i\le\mathsf r+1$ and $w\in\mathcal W$ with $\abs w+\mathsf K\le N_{\mathrm{top}}$ there are probability vectors $\theta_A$ on $\mathcal W_{\le\abs w+\mathsf K}$, indexed by the subsets $A\subseteq\{1,\dots,f\}$, such that for every finite set $Y$ of points of level $i-1$ and every kernel $\kappa\succeq0$ on $Y$: $\widehat{\mathsf N}_{\eta,i,w}(Y,\kappa;0)=\mathsf N^0_{\eta,i-1,w}(Y,\kappa)$, and for every $l\in\mathcal L^\vee_i\smallsetminus\{0\}$ there is $A$ with
+\[
+\abs{\widehat{\mathsf N}_{\eta,i,w}(Y,\kappa;l)}\le\mathfrak m_{\varsigma^\vee_i}(l)\sum_{w'\in\mathcal W_{\le\abs w+\mathsf K}}\theta_A(w')\,\mathsf N^0_{\eta,i-1,w'}(Y,\kappa).
+\]
+\item[(A9)] (Poisson step) for $\eta>0$, $1\le i\le\mathsf r+1$, $w\in W$, a finite set $Y$ of points of level $i-1$, a kernel $\kappa\succeq0$ on $Y$, $z_0\in E$ and $B\in\R$: if $\sum_{l\in L}\abs{\widehat{\mathsf N}_{\eta,i,w}(Y,\kappa;l)}\le B$ for every finite $L\subseteq\mathcal L^\vee_i\smallsetminus\{0\}$, then $\sum_{z\in S}\re\mathsf N_{\eta,i,1,w}(Y,\kappa;z,z)\le\abs{\widehat{\mathsf N}_{\eta,i,w}(Y,\kappa;0)}+B$ for every finite $S\subseteq(z_0+\mathcal L_{i,1})\smallsetminus\{0\}$.
+\item[(A10)] (lift estimate) for $\eta>0$, $1\le s\le i\le\mathsf r+1$ with $(i,s)\ne(\mathsf r+1,1)$ and $w\in\mathcal W$ with $\abs w+\mathsf K\le N_{\mathrm{top}}$ there are probability vectors $\theta_\pi$ on $\mathcal W_{\le\abs w+\mathsf K}\times\mathcal W_{\le\abs w+\mathsf K}$, indexed by $\pi\in\{0,1,2\}^f$, such that for every finite set $Y$ of points of level $i-s$, every finite $S\subseteq E$, every kernel $\kappa\succeq0$ on $Y\star(s,S)$ and all $z,z'\in S\smallsetminus\{0\}$ with $z^{-1}\ne z'^{-1}$ there is $\pi$ with
+\[
+\abs{\mathsf N_{\eta,i,s,w}(Y,\kappa^s_{z,z'};z,z')}\le\mathfrak m_{\varsigma_{i-s+1,s}}(z^{-1}-z'^{-1})\sum_{(w_1,w_2)}\theta_\pi(w_1,w_2)\,\mathsf M_{w_1,w_2}(z,z'),
+\]
+where
+\[
+\mathsf M_{w_1,w_2}(z,z')=\tfrac12\bigl(\re\mathsf N_{\eta,i,s,w_1}(Y,\kappa^s_{z,z};z,z)+\re\mathsf N_{\eta,i,s,w_2}(Y,\kappa^s_{z',z'};z',z')\bigr).
+\]
+\item[(A11)] (block estimate with constant $C_{\mathrm{blk}}$) for $\eta>0$, $2\le s\le i\le\mathsf r+1$ and $w\in\mathcal W$ with $\abs w+(s+1)\mathsf K\le N_{\mathrm{top}}$ and $\upsilon_{i-s+1,s}\le1$ there is a probability vector $\theta$ on $\mathcal W_{\le\abs w+(s+1)\mathsf K}$ such that for every finite set $Y$ of points of level $i-s$, every kernel $\kappa\succeq0$ on $Y$, every $z_0\in E$ and every finite $S\subseteq(z_0+\mathcal L_{i-s+1,s})\smallsetminus\{0\}$:
+\[
+\sum_{z\in S}\re\mathsf N_{\eta,i,s,w}(Y,\kappa;z,z)\le C_{\mathrm{blk}}^{fs}\prod_{s'=1}^{s-1}\upsilon_{i-s+1,s'}\sum_{w'}\theta(w')\,\mathsf N^0_{\eta,i-s,w'}(Y,\kappa).
+\]
+\item[(A12)] (lattice sums with bound $\lambda_{\mathrm L}$) $\sum_{l\in L}\mathfrak m_{\varsigma^\vee_i}(l)\le\lambda_{\mathrm L}$ for $1\le i\le\mathsf r+1$ and finite $L\subseteq\mathcal L^\vee_i\smallsetminus\{0\}$; and $\sum_{l\in L}\mathfrak m_{\varsigma_{i-s+1,s}}(l)\le\lambda_{\mathrm L}$ for $1\le s\le i\le\mathsf r+1$, $(i,s)\ne(\mathsf r+1,1)$ and finite $L\subseteq\mathcal L'_{i-s+1,s}\smallsetminus\{0\}$.
+\item[(A13)] (bottom energy) for every $w\in\mathcal W_{\le N_{\mathrm{top}}}$, $\re\mathcal G_{\eta,0,w}(\varnothing,\varnothing)/\varpi(w)\to\mathcal J$ as $\eta\to0^+$.
+\item[(A14)] (cut-off) for every finite set $Y$ of top points there is $\eta_Y>0$ such that for $0<\eta<\eta_Y$ and $P,P'\in Y$ with $\mathcal K_{\mathsf r+1}(P,P')\ne0$: $\mathcal G_{\eta,\mathsf r+1,w_\varnothing}(P,P')=\langle\mathbf V(P'),\mathbf V(P)\rangle$.
+\item[(A15)] (leading domination) $c_\rho(P)\ne0$ only for top points $P$; $\mathcal K_{\mathsf r+1}\succeq\sum_{\rho\in\mathfrak R}c_\rho\otimes\overline{c_\rho}$ on $Y$, that is $(P,P')\mapsto\mathcal K_{\mathsf r+1}(P,P')-\sum_{\rho\in\mathfrak R}c_\rho(P)\overline{c_\rho(P')}$ is $\succeq0$ on $Y$, for every finite set $Y$ of top points and every finite $\mathfrak R\subseteq\N$; and $\sum_P\abs{c_\rho(P)}\norm{\mathbf V(P)}<\infty$ for every $\rho$.
+\end{itemize}
+For $1\le s\le i\le\mathsf r+1$, a tower, $\eta>0$ and $w\in W$ we write
+\[
+\mathsf D_{i,s}(w)=\sum_{z\in\Sigma_{i-s+1,s}}\re\mathsf N_{\eta,i,s,w}\bigl(\mathcal X_{i-s},(\mathcal K_i)^s_{z,z};z,z\bigr)
+\]
+(the \emph{diagonal part} of the blocks of size $s$ at level $i$), and we call $Z_0\subseteq\Sigma_{i-s+1,s}$ a \emph{set of representatives} if it contains exactly one element of each class of $\Sigma_{i-s+1,s}$ modulo $\mathcal L_{i-s+1,s}$; such a set exists, is $\mathcal L_{i-s+1,s}$-separated, and every $z\in\Sigma_{i-s+1,s}$ is congruent to exactly one element of it. In Lemmas \ref{res:P8.S3.R05.L1} to \ref{res:P8.S3.R05.L7} a tower datum, a tower, $\eta>0$ and kernels $\mathbb T_{i,s,z}$ as in (A7) for this tower are fixed.
+
+\begin{lemma}[Positivity of the block forms]\label{res:P8.S3.R05.L1}
+\Origin{F}
+Let $Y$ be a finite set of points, and assume (A2) and (A4). Let $i,s\in\N$, $w\in W$ and $z\in E$.
+\begin{itemize}[leftmargin=2.2em]
+\item[(a)] If $\kappa\succeq0$ on $Y$, then $\re\mathsf N_{\eta,i,s,w}(Y,\kappa;z,z)\ge0$ and $\mathsf N^0_{\eta,i,w}(Y,\kappa)\ge0$; if $\kappa_2\succeq\kappa_1$ on $Y$, then $\re\mathsf N_{\eta,i,s,w}(Y,\kappa_1;z,z)\le\re\mathsf N_{\eta,i,s,w}(Y,\kappa_2;z,z)$.
+\item[(b)] If $c\in\R$ and $c\,\kappa\succeq\sum_{z'\in Z}\kappa_{z'}$ on $Y$ for a finite family of kernels, then $\sum_{z'\in Z}\mathsf N^0_{\eta,i,w}(Y,\kappa_{z'})\le c\,\mathsf N^0_{\eta,i,w}(Y,\kappa)$. If moreover $c\ge0$, $\theta$ is a probability vector on a finite set $S\subseteq W$ and $\mathsf N^0_{\eta,i,w'}(Y,\kappa)\le M$ for $w'\in S$, then $\sum_{z'\in Z}\sum_{w'\in S}\theta(w')\,\mathsf N^0_{\eta,i,w'}(Y,\kappa_{z'})\le cM$.
+\item[(c)] Under (A3) and (A7) (i), if $1\le s\le i\le\mathsf r+1$ and $z\in\Sigma_{i-s+1,s}$, then $\mathbb T_{i,s,z}\succeq0$ on $\mathcal X_{i-s}$.
+\end{itemize}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}PositiveSemidefinitePullback.\allowbreak{}Nst\_nonneg,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}PositiveSemidefinitePullback.\allowbreak{}Nst\_mono,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}FormDomination.\allowbreak{}baseGram\_nonneg,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}FormDomination.\allowbreak{}sum\_baseGram\_le,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}FormDomination.\allowbreak{}mean\_dom,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}RecursionWithDensities.\allowbreak{}B1.\allowbreak{}majorantPSD}\par}
+\begin{proof}
+(a) The kernel $(h,h')\mapsto\mathcal G_{\eta,i,w}(h\star(s,z),h'\star(s,z))$ is $\succeq0$ on $Y$ by (A2) and Convention (3); by \eqref{eq:P8S3-schur} and $\varpi(w)>0$, $\re\mathsf N_{\eta,i,s,w}(Y,\kappa;z,z)\ge0$ for $\kappa\succeq0$, and likewise $\mathsf N^0\ge0$. Since $\mathsf N_{\eta,i,s,w}(Y,\kappa;z,z)$ is linear in $\kappa$, monotonicity follows by applying this to $\kappa_2-\kappa_1$.
+(b) By \eqref{eq:P8S3-schur} applied to $c\kappa-\sum_{z'}\kappa_{z'}$ and $\mathcal G_{\eta,i,w}$, and linearity, $\sum_{z'}\re\sum_{h,h'}\kappa_{z'}\mathcal G\le c\re\sum_{h,h'}\kappa\mathcal G$; divide by $\varpi(w)>0$. For the second claim exchange the sums over $z'$ and $w'$ and use $\theta\ge0$, $\sum_S\theta=1$ and $cM'\le cM$ for $M'\le M$.
+(c) $\mathbb T_{i,s,z}=(\mathbb T_{i,s,z}-(\mathcal K_i)^s_{z,z})+(\mathcal K_i)^s_{z,z}$ on $\mathcal X_{i-s}$; the first summand is $\succeq0$ by (A7) (i), the second by (A3) and Convention (3) (pull-back of $\mathcal K_i$ under $h\mapsto h\star(s,z)$).
+\end{proof}
+
+\begin{lemma}[Splitting by the size of the last block]\label{res:P8.S3.R05.L2}
+\Origin{F}
+Assume (A2) and (A3). For $i\ge1$ and $w\in W$, the numbers $\mathfrak S_{\eta,i,w}(\mathcal X_{i,s})$ are $\ge0$ and
+\[
+\sqrt{\mathfrak S_{\eta,i,w}(\mathcal X_i)}\le\sum_{s=1}^i\sqrt{\mathfrak S_{\eta,i,w}(\mathcal X_{i,s})}.
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}SplitBySize,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}splitByLastSize}\par}
+\begin{proof}
+By the Schur product theorem the matrix $M$ with entries $M_{PP'}=\mathcal K_i(P,P')\mathcal G_{\eta,i,w}(P,P')$, $P,P'\in\mathcal X_i$, is $\succeq0$, so $\mathbf c\mapsto(\mathbf c^*M\mathbf c)^{1/2}$ is a seminorm on $\C^{\mathcal X_i}$, and $\mathfrak S_{\eta,i,w}(A)=\mathbf 1_A^*M\mathbf 1_A\ge0$ for $A\subseteq\mathcal X_i$ (the indicator vectors are real). Every point of $\mathcal X_i$, $i\ge1$, is non-empty and its last block has a size $s\in\{1,\dots,i\}$ (formalized as \LeanRef{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}PositiveSemidefinitePullback.\allowbreak{}sum\_ind\_Xs}), so $\mathbf 1_{\mathcal X_i}=\sum_{s=1}^i\mathbf 1_{\mathcal X_{i,s}}$. The triangle inequality for the seminorm gives the claim.
+\end{proof}
+
+\begin{lemma}[Off-diagonal blocks: the Schur test]\label{res:P8.S3.R05.L3}
+\Origin{F}
+Assume (A2) to (A5), (A10) and (A12) with some $\lambda_{\mathrm L}$. Let $1\le s\le i\le\mathsf r+1$, let $w\in\mathcal W$ with $\abs w+\mathsf K\le N_{\mathrm{top}}$, and let $M\in\R$ with $\mathsf D_{i,s}(w')\le M$ for all $w'\in\mathcal W_{\le\abs w+\mathsf K}$. Then
+\[
+\frac{\mathfrak S_{\eta,i,w}(\mathcal X_{i,s})}{\varpi(w)}\le\mathsf D_{i,s}(w)+3^f\lambda_{\mathrm L}M .
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}SchurStep,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}schurRecursion\_true}\par}
+\begin{proof}
+Write $Y=\mathcal X_{i-s}$, $\Sigma=\Sigma_{i-s+1,s}$, $\mathcal L'=\mathcal L'_{i-s+1,s}$, $\varsigma=\varsigma_{i-s+1,s}$, and for $w'\in W$, $z\in\Sigma$ put $\beta_{w'}(z)=\re\mathsf N_{\eta,i,s,w'}(Y,(\mathcal K_i)^s_{z,z};z,z)$, which is $\ge0$ by (A3) and \cref{res:P8.S3.R05.L1} (a). Thus $\mathsf D_{i,s}(w')=\sum_{z\in\Sigma}\beta_{w'}(z)$, and $M\ge\mathsf D_{i,s}(w)\ge0$ since $w\in\mathcal W_{\le\abs w+\mathsf K}$. Taking $L=\emptyset$ in (A12) gives $\lambda_{\mathrm L}\ge0$.
+
+By the bijection of \cref{res:P8.S3.R05.D1} (P3), $\mathcal X_{i,s}=Y\star(s,\Sigma)$, and regrouping the double sum over $\mathcal X_{i,s}$ according to the last blocks gives (formalized as \LeanRef{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}BlockStartPoints.\allowbreak{}Sf\_pts})
+\begin{equation}\label{eq:P8S3-L3-blocks}
+\begin{aligned}
+\frac{\mathfrak S_{\eta,i,w}(\mathcal X_{i,s})}{\varpi(w)}&=\sum_{z,z'\in\Sigma}\re\mathsf N_{\eta,i,s,w}\bigl(Y,(\mathcal K_i)^s_{z,z'};z,z'\bigr)\\
+&=\mathsf D_{i,s}(w)+\sum_{z\ne z'}\re\mathsf N_{\eta,i,s,w}\bigl(Y,(\mathcal K_i)^s_{z,z'};z,z'\bigr).
+\end{aligned}
+\end{equation}
+Let $z\ne z'$ in $\Sigma$. If $(i,s)=(\mathsf r+1,1)$ or $z^{-1}-z'^{-1}\notin\mathcal L'$, then $(\mathcal K_i)^s_{z,z'}$ vanishes on $Y\times Y$ by (A5), and the term is $0$. In particular the claim holds if $(i,s)=(\mathsf r+1,1)$, since $3^f\lambda_{\mathrm L}M\ge0$.
+
+Let $(i,s)\ne(\mathsf r+1,1)$ and let $\theta_\pi$ be the probability vectors of (A10) for $w$. Apply (A10) with $S=\Sigma$ and $\kappa=\mathcal K_i$, which is $\succeq0$ on $Y\star(s,\Sigma)$ by (A3). For $z\ne z'$ with $z^{-1}-z'^{-1}\in\mathcal L'$ we have $z^{-1}\ne z'^{-1}$, and there is $\pi$ with
+\[
+\begin{gathered}
+\re\mathsf N_{\eta,i,s,w}\bigl(Y,(\mathcal K_i)^s_{z,z'};z,z'\bigr)\le\mathfrak m_\varsigma(z^{-1}-z'^{-1})\,\gamma_\pi(z,z'),\\
+\gamma_\pi(z,z')=\sum_{(w_1,w_2)}\theta_\pi(w_1,w_2)\,\frac{\beta_{w_1}(z)+\beta_{w_2}(z')}2\ge0 .
+\end{gathered}
+\]
+Put $\omega(z,z')=\max\{\mathfrak m_\varsigma(z^{-1}-z'^{-1}),0\}$ if $z\ne z'$ and $z^{-1}-z'^{-1}\in\mathcal L'$, and $\omega(z,z')=0$ otherwise. Since every $\gamma_\pi\ge0$, each off-diagonal term of \eqref{eq:P8S3-L3-blocks} is at most $\omega(z,z')\sum_\pi\gamma_\pi(z,z')$. For fixed $z$ the map $z'\mapsto z^{-1}-z'^{-1}$ is injective on $\Sigma\subseteq E\smallsetminus\{0\}$, so $\sum_{z'}\omega(z,z')$ is a sum of values $\mathfrak m_\varsigma(l)\ge0$ over a finite set of distinct $l\in\mathcal L'\smallsetminus\{0\}$, and is $\le\lambda_{\mathrm L}$ by (A12); likewise $\sum_z\omega(z,z')\le\lambda_{\mathrm L}$ for fixed $z'$. Hence, for $w_1,w_2\in\mathcal W_{\le\abs w+\mathsf K}$ (the Schur test),
+\[
+\begin{aligned}
+\sum_{z,z'}\omega(z,z')\,\frac{\beta_{w_1}(z)+\beta_{w_2}(z')}2&=\frac12\sum_z\beta_{w_1}(z)\sum_{z'}\omega(z,z')\\
+&\quad+\frac12\sum_{z'}\beta_{w_2}(z')\sum_z\omega(z,z')\\
+&\le\frac{\lambda_{\mathrm L}}2\bigl(\mathsf D_{i,s}(w_1)+\mathsf D_{i,s}(w_2)\bigr)\le\lambda_{\mathrm L}M .
+\end{aligned}
+\]
+Averaging with $\theta_\pi$ and summing over the $3^f$ indices $\pi$ gives
+\[
+\sum_{z\ne z'}\omega(z,z')\sum_\pi\gamma_\pi(z,z')\le3^f\lambda_{\mathrm L}M,
+\]
+and \eqref{eq:P8S3-L3-blocks} gives the claim.
+\end{proof}
+
+\begin{lemma}[Diagonal blocks: passing to the majorants]\label{res:P8.S3.R05.L4}
+\Origin{F}
+Assume (A2) to (A4) and (A7). Let $1\le s\le i\le\mathsf r+1$, $Z_0$ a set of representatives of $\Sigma_{i-s+1,s}$ modulo $\mathcal L_{i-s+1,s}$, and $w\in W$. Then
+\[
+\mathsf D_{i,s}(w)\le\sum_{z_0\in Z_0}\sum_{z\in\Sigma(z_0)}\re\mathsf N_{\eta,i,s,w}\bigl(\mathcal X_{i-s},\mathbb T_{i,s,z_0};z,z\bigr),
+\]
+where $\Sigma(z_0)=\{z\in\Sigma_{i-s+1,s}:z-z_0\in\mathcal L_{i-s+1,s}\}$.
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}DiagStep,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}diagStep}\par}
+\begin{proof}
+Let $z\in\Sigma_{i-s+1,s}$ and let $z_0\in Z_0$ be its representative. By (A7) (i) and \cref{res:P8.S3.R05.L1} (a), $\re\mathsf N(\mathcal X_{i-s},(\mathcal K_i)^s_{z,z};z,z)\le\re\mathsf N(\mathcal X_{i-s},\mathbb T_{i,s,z};z,z)$, and by (A7) (ii) the kernels $\mathbb T_{i,s,z}$ and $\mathbb T_{i,s,z_0}$ agree on $\mathcal X_{i-s}\times\mathcal X_{i-s}$, so the right side is $\re\mathsf N(\mathcal X_{i-s},\mathbb T_{i,s,z_0};z,z)$. Summing over $z$, grouped by representatives, gives the claim.
+\end{proof}
+
+\begin{lemma}[Blocks of size one: the Poisson step]\label{res:P8.S3.R05.L5}
+\Origin{F}
+Assume (A2) to (A4), (A6) to (A9) and (A12) with some $\lambda_{\mathrm L}$. Let $1\le i\le\mathsf r+1$, $w\in\mathcal W$ with $\abs w+\mathsf K\le N_{\mathrm{top}}$, $Z_0\subseteq\Sigma_{i,1}$ an $\mathcal L_{i,1}$-separated set, and $M\in\R$ with $\mathsf N^0_{\eta,i-1,w'}(\mathcal X_{i-1},\mathcal K_{i-1})\le M$ for all $w'\in\mathcal W_{\le\abs w+\mathsf K}$. Then
+\[
+\begin{aligned}
+\sum_{z_0\in Z_0}\sum_{z\in\Sigma(z_0)}&\re\mathsf N_{\eta,i,1,w}\bigl(\mathcal X_{i-1},\mathbb T_{i,1,z_0};z,z\bigr)\\
+&\le(1+e_i)\Bigl(\mathsf N^0_{\eta,i-1,w}(\mathcal X_{i-1},\mathcal K_{i-1})+2^f\lambda_{\mathrm L}M\Bigr),
+\end{aligned}
+\]
+where $\Sigma(z_0)=\{z\in\Sigma_{i,1}:z-z_0\in\mathcal L_{i,1}\}$.
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}OneStep,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}singleBlockStep}\par}
+\begin{proof}
+Write $Y=\mathcal X_{i-1}$, and let $\theta_A$ ($A\subseteq\{1,\dots,f\}$) be the probability vectors of (A8) for $w$. Fix $z_0\in Z_0$ and put $\kappa=\mathbb T_{i,1,z_0}$, which is $\succeq0$ on $Y$ by \cref{res:P8.S3.R05.L1} (c), and
+\[
+g_A(z_0)=\sum_{w'\in\mathcal W_{\le\abs w+\mathsf K}}\theta_A(w')\,\mathsf N^0_{\eta,i-1,w'}(Y,\mathbb T_{i,1,z_0})\ge0 .
+\]
+Let $L\subseteq\mathcal L^\vee_i\smallsetminus\{0\}$ be finite. By (A8), for each $l\in L$ there is $A$ with $\abs{\widehat{\mathsf N}_{\eta,i,w}(Y,\kappa;l)}\le\mathfrak m_{\varsigma^\vee_i}(l)g_A(z_0)\le\max\{\mathfrak m_{\varsigma^\vee_i}(l),0\}\sum_{A'}g_{A'}(z_0)$; summing over $L$ and applying (A12) to $\{l\in L:\mathfrak m_{\varsigma^\vee_i}(l)\ge0\}$,
+\[
+\sum_{l\in L}\abs{\widehat{\mathsf N}_{\eta,i,w}(Y,\kappa;l)}\le\lambda_{\mathrm L}\sum_Ag_A(z_0).
+\]
+Now (A9) with $B=\lambda_{\mathrm L}\sum_Ag_A(z_0)$ and $S=\{z\in\Sigma_{i,1}:z-z_0\in\mathcal L_{i,1}\}$, whose elements are $\ne0$, together with $\widehat{\mathsf N}_{\eta,i,w}(Y,\kappa;0)=\mathsf N^0_{\eta,i-1,w}(Y,\kappa)\ge0$ from (A8) and \cref{res:P8.S3.R05.L1} (a), gives
+\[
+\sum_{z\in S}\re\mathsf N_{\eta,i,1,w}(Y,\mathbb T_{i,1,z_0};z,z)\le\mathsf N^0_{\eta,i-1,w}(Y,\mathbb T_{i,1,z_0})+\lambda_{\mathrm L}\sum_Ag_A(z_0).
+\]
+Sum over $z_0\in Z_0$. Since $Z_0$ is $\mathcal L_{i,1}$-separated, (A7) (iii) gives $(1+e_i)\mathcal K_{i-1}\succeq\sum_{z_0\in Z_0}\mathbb T_{i,1,z_0}$ on $Y$, and $1+e_i\ge0$ by (A6). By \cref{res:P8.S3.R05.L1} (b), $\sum_{z_0}\mathsf N^0_{\eta,i-1,w}(Y,\mathbb T_{i,1,z_0})\le(1+e_i)\mathsf N^0_{\eta,i-1,w}(Y,\mathcal K_{i-1})$ and $\sum_{z_0}g_A(z_0)\le(1+e_i)M$ for each of the $2^f$ subsets $A$. Since $\lambda_{\mathrm L}\ge0$ ((A12) with $L=\emptyset$), adding up gives the claim.
+\end{proof}
+
+\begin{lemma}[Blocks of size at least two]\label{res:P8.S3.R05.L6}
+\Origin{F}
+Assume (A2) to (A4), (A6), (A7), (A11) with $C_{\mathrm{blk}}\ge1$, and $\upsilon_{\mathsf b,s}\ge0$ for all $\mathsf b,s$. Let $2\le s\le i\le\mathsf r+1$, $w\in\mathcal W$ with $\abs w+(s+1)\mathsf K\le N_{\mathrm{top}}$ and $\upsilon_{i-s+1,s}\le1$, $Z_0\subseteq\Sigma_{i-s+1,s}$ an $\mathcal L_{i-s+1,s}$-separated set, and $M\in\R$ with $\mathsf N^0_{\eta,i-s,w'}(\mathcal X_{i-s},\mathcal K_{i-s})\le M$ for all $w'\in\mathcal W_{\le\abs w+(s+1)\mathsf K}$. Then
+\[
+\sum_{z_0\in Z_0}\sum_{z\in\Sigma(z_0)}\re\mathsf N_{\eta,i,s,w}\bigl(\mathcal X_{i-s},\mathbb T_{i,s,z_0};z,z\bigr)\le C_{\mathrm{blk}}^{fs}\prod_{s'=1}^{s-1}\upsilon_{i-s+1,s'}\,(1+e_i)\,M ,
+\]
+where $\Sigma(z_0)=\{z\in\Sigma_{i-s+1,s}:z-z_0\in\mathcal L_{i-s+1,s}\}$.
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}MultiStep,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}longBlockStep}\par}
+\begin{proof}
+Let $\theta$ be the probability vector of (A11) for $w$. For $z_0\in Z_0$ apply (A11) with $Y=\mathcal X_{i-s}$, $\kappa=\mathbb T_{i,s,z_0}$ (which is $\succeq0$ on $Y$ by \cref{res:P8.S3.R05.L1} (c)) and $S=\{z\in\Sigma_{i-s+1,s}:z-z_0\in\mathcal L_{i-s+1,s}\}$: the inner sum is at most $c_s\sum_{w'}\theta(w')\mathsf N^0_{\eta,i-s,w'}(Y,\mathbb T_{i,s,z_0})$ with $c_s=C_{\mathrm{blk}}^{fs}\prod_{s'<s}\upsilon_{i-s+1,s'}\ge0$. Summing over $z_0$ and using (A7) (iii) with \cref{res:P8.S3.R05.L1} (b) (with $c=1+e_i\ge0$) gives the claim.
+\end{proof}
+
+\begin{lemma}[The one-level inequality]\label{res:P8.S3.R05.L7}
+\Origin{F}
+Assume (A2) to (A11), with $C_{\mathrm{blk}}\ge1$, and (A12) with some $\lambda_{\mathrm L}\ge0$; assume $\upsilon_{\mathsf b,s}\ge0$ for all $\mathsf b,s$ and $\upsilon_{\mathsf b,s}\le1$ for $\mathsf b,s\ge1$, $\mathsf b+s\le\mathsf r+2$. Let $1\le i\le\mathsf r+1$ and let $\sigma_0,\dots,\sigma_{i-1}\ge0$ satisfy $Q_{\eta,i'}(w)\le\sigma_{i'}^2$ for all $i'<i$ and $w\in\mathcal W_{\le\operatorname{bd}(i')}$. Then for every $w\in\mathcal W_{\le\operatorname{bd}(i)}$:
+\[
+\begin{aligned}
+\sqrt{Q_{\eta,i}(w)}\le{}&\sqrt{(1+3^f\lambda_{\mathrm L})(1+2^f\lambda_{\mathrm L})}\,\sqrt{1+e_i}\;\sigma_{i-1}\\
+&+\sum_{s=2}^i\Bigl((1+3^f\lambda_{\mathrm L})(1+e_i)\,C_{\mathrm{blk}}^{fs}\prod_{s'=1}^{s-1}\upsilon_{i-s+1,s'}\Bigr)^{1/2}\sigma_{i-s}.
+\end{aligned}
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TC.\allowbreak{}OneLevelAfter,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}OneLevel,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}RecursionWithDensities.\allowbreak{}B1.\allowbreak{}oneLevelAfter,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}RecursionWithDensities.\allowbreak{}B1.\allowbreak{}oneLevelAfterOfOld,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}one\_level\_inequality\_split\_by\_size,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}OneLevelCoefficients.\allowbreak{}oneLevel\_of\_steps}\par}
+\begin{proof}
+\emph{Bookkeeping of word lengths.} Let $1\le s\le i$, $w\in\mathcal W_{\le\operatorname{bd}(i)}$, $w'\in\mathcal W_{\le\abs w+\mathsf K}$ and $w''\in\mathcal W_{\le\abs{w'}+(s+1)\mathsf K}$. Then $\abs{w''}\le\abs w+(s+2)\mathsf K\le\operatorname{bd}(i)+4s\mathsf K=\operatorname{bd}(i-s)\le N_{\mathrm{top}}$, since $s+2\le4s$. Hence $\abs w+\mathsf K\le N_{\mathrm{top}}$, $\abs{w'}+(s+1)\mathsf K\le N_{\mathrm{top}}$ and $w''\in\mathcal W_{\le\operatorname{bd}(i-s)}$ (formalized as \LeanRef{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}OneLevelCoefficients.\allowbreak{}budget\_step}); the same holds with $\mathcal W_{\le\abs{w'}+\mathsf K}\subseteq\mathcal W_{\le\abs{w'}+2\mathsf K}$ for $s=1$. Note also $\mathsf N^0_{\eta,i',w''}(\mathcal X_{i'},\mathcal K_{i'})=Q_{\eta,i'}(w'')$ for every $i'$, by the definitions.
+
+\emph{Blocks of size one.} Let $Z_0$ be a set of representatives of $\Sigma_{i,1}$ modulo $\mathcal L_{i,1}$. For $w'\in\mathcal W_{\le\abs w+\mathsf K}$, \cref{res:P8.S3.R05.L4,res:P8.S3.R05.L5} (the latter at $w'$, with $M=\sigma_{i-1}^2$, admissible by the bookkeeping and the hypothesis on $\sigma_{i-1}$) give
+\[
+\mathsf D_{i,1}(w')\le(1+e_i)\bigl(Q_{\eta,i-1}(w')+2^f\lambda_{\mathrm L}\sigma_{i-1}^2\bigr)\le(1+e_i)(1+2^f\lambda_{\mathrm L})\,\sigma_{i-1}^2 ,
+\]
+using $w'\in\mathcal W_{\le\operatorname{bd}(i-1)}$. By \cref{res:P8.S3.R05.L3} with this $M$:
+$\mathfrak S_{\eta,i,w}(\mathcal X_{i,1})/\varpi(w)\le(1+3^f\lambda_{\mathrm L})(1+e_i)(1+2^f\lambda_{\mathrm L})\sigma_{i-1}^2$.
+
+\emph{Blocks of size $s\ge2$.} Here $\upsilon_{i-s+1,s}\le1$, because $\mathsf b=i-s+1\ge1$ and $\mathsf b+s=i+1\le\mathsf r+2$. With a set of representatives $Z_0$ of $\Sigma_{i-s+1,s}$, \cref{res:P8.S3.R05.L4,res:P8.S3.R05.L6} (with $M=\sigma_{i-s}^2$) give $\mathsf D_{i,s}(w')\le C_{\mathrm{blk}}^{fs}\prod_{s'<s}\upsilon_{i-s+1,s'}(1+e_i)\sigma_{i-s}^2$ for $w'\in\mathcal W_{\le\abs w+\mathsf K}$, and \cref{res:P8.S3.R05.L3} gives $\mathfrak S_{\eta,i,w}(\mathcal X_{i,s})/\varpi(w)\le(1+3^f\lambda_{\mathrm L})C_{\mathrm{blk}}^{fs}\prod_{s'<s}\upsilon_{i-s+1,s'}(1+e_i)\sigma_{i-s}^2$.
+
+\emph{Conclusion.} Divide \cref{res:P8.S3.R05.L2} by $\sqrt{\varpi(w)}$, insert the two bounds and take square roots (all quantities are $\ge0$).
+\end{proof}
+
+\begin{lemma}[The scalar recursion]\label{res:P8.S3.R05.L8}
+\Origin{F}
+Let $\mathsf r\in\N$ and $\lambda_0,\varrho\in\R$ with $0\le\varrho\le\frac12$, $0\le\lambda_0\le\varrho$ and $\mathsf r\varrho\le1$. Let $e_1,\dots,e_{\mathsf r+1}\ge0$ and $\sigma_0,\dots,\sigma_{\mathsf r+1}\ge0$ satisfy, for $1\le i\le\mathsf r+1$,
+\[
+\sigma_i\le(1+\lambda_0)\sqrt{1+e_i}\;\sigma_{i-1}+\sum_{s=2}^i\varrho^{s-1}\sigma_{i-s}.
+\]
+Then $\sigma_{\mathsf r+1}^2\le\bigl(1+e^9(\mathsf r+1)\varrho\bigr)\prod_{i=1}^{\mathsf r+1}(1+e_i)\,\sigma_0^2$.
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}RecursionText,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}coarseBound,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}RecText.\allowbreak{}recT,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}K.\allowbreak{}JointTheoremA,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}K.\allowbreak{}jointTheoremA}\par}
+\begin{proof}
+Put $\lambda=1+\lambda_0+2\varrho$ and $\mathsf q_{i'}=\prod_{s'=1}^{i'}\sqrt{1+e_{s'}}$ for $0\le i'\le\mathsf r+1$, so that $\mathsf q_0=1$, $\mathsf q_{i'}\ge1$ and $\mathsf q_{i'}$ is non-decreasing in $i'$. We show $\sigma_i\le\lambda^i\mathsf q_i\sigma_0$ for $0\le i\le\mathsf r+1$ by strong induction on $i$, the case $i=0$ being trivial. Let $i\ge1$ and $\mu=\lambda^{i-1}\mathsf q_i\sigma_0\ge0$. By induction, $(1+\lambda_0)\sqrt{1+e_i}\,\sigma_{i-1}\le(1+\lambda_0)\lambda^{i-1}\mathsf q_{i-1}\sqrt{1+e_i}\,\sigma_0=(1+\lambda_0)\mu$, and for $2\le s\le i$, $\sigma_{i-s}\le\lambda^{i-s}\mathsf q_{i-s}\sigma_0\le\mu$ since $\lambda\ge1$. As $\sum_{s=2}^i\varrho^{s-1}\le2\varrho-2\varrho^i\le2\varrho$ for $0\le\varrho\le\frac12$ (induction on $i$), we get $\sigma_i\le(1+\lambda_0+2\varrho)\mu=\lambda^i\mathsf q_i\sigma_0$.
+
+Hence $\sigma_{\mathsf r+1}^2\le\lambda^{2(\mathsf r+1)}\mathsf q_{\mathsf r+1}^2\sigma_0^2$ with $\mathsf q_{\mathsf r+1}^2=\prod_i(1+e_i)$. Put $\mathsf x=(\mathsf r+1)\varrho$; then $0\le\mathsf x\le\mathsf r\varrho+\varrho\le\frac32$. Since $\lambda\le e^{\lambda_0+2\varrho}\le e^{3\varrho}$, $\lambda^{2(\mathsf r+1)}\le e^{6\mathsf x}$. By convexity of the exponential on $[0,9]$, with $6\mathsf x=\frac{2\mathsf x}3\cdot9$ and $0\le\frac{2\mathsf x}3\le1$: $e^{6\mathsf x}\le1-\frac{2\mathsf x}3+\frac{2\mathsf x}3e^9\le1+e^9\mathsf x$. This is the claim.
+\end{proof}
+
+\begin{lemma}[The limit step]\label{res:P8.S3.R05.L9}
+\Origin{F}
+Let $D$ be a tower datum over $E$, $\mathcal H$, $\mathbf V$, $c_\rho$, $\mathcal J$ as above, and assume (A13) to (A15). Let $B\in\R$ be such that for every tower, every $\eta>0$ and every $\tilde\sigma\in\R$ with $\re\mathcal G_{\eta,0,w}(\varnothing,\varnothing)/\varpi(w)\le\tilde\sigma$ for all $w\in\mathcal W_{\le N_{\mathrm{top}}}$, the top level set satisfies $\mathfrak S_{\eta,\mathsf r+1,w_\varnothing}(\mathcal X_{\mathsf r+1})\le B\tilde\sigma$. Then for every finite $\mathfrak R\subseteq\N$:
+\[
+\sum_{\rho\in\mathfrak R}\Bigl\|\sum_Pc_\rho(P)\mathbf V(P)\Bigr\|^2\le B\,\mathcal J .
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}LimitStep,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}limitStep}\par}
+\begin{proof}
+By (A15) the families $(c_\rho(P)\mathbf V(P))_P$ are absolutely summable; let $F$ run through the finite sets of points, directed by inclusion. Then $\mathsf A(F)=\sum_{\rho\in\mathfrak R}\norm{\sum_{P\in F}c_\rho(P)\mathbf V(P)}^2$ converges to the left side of the claim, and since $(-\infty,B\mathcal J]$ is closed it suffices to find, for every $F$, a finite $F'\supseteq F$ with $\mathsf A(F')\le B\mathcal J$.
+
+Given $F$, let $F_0$ be the set of top points in $F$ and $S\subseteq E\smallsetminus\{0\}$ the finite set of the labels of the blocks of the points of $F_0$. Consider the tower with $\Sigma_{\mathsf b,s}=S$ for all $\mathsf b,s$, and let $Y=\mathcal X_{\mathsf r+1}$ be its top level set: it is finite, consists of top points, and contains $F_0$. Put $F'=F\cup Y$. Since $c_\rho$ vanishes off the top points, and the top points of $F'$ lie in $Y$, $\sum_{P\in F'}c_\rho(P)\mathbf V(P)=\sum_{P\in Y}c_\rho(P)\mathbf V(P)$. Expanding the squared norms ($\norm{\sum_Pc_P\mathbf V(P)}^2=\sum_{P,P'}c_P\overline{c_{P'}}\langle\mathbf V(P'),\mathbf V(P)\rangle$) and applying \eqref{eq:P8S3-schur} to the kernel $\mathcal K_{\mathsf r+1}-\sum_\rho c_\rho\otimes\overline{c_\rho}\succeq0$ on $Y$ of (A15) and to $(\langle\mathbf V(P'),\mathbf V(P)\rangle)_{P,P'}\succeq0$ (Convention (3)):
+\[
+\mathsf A(F')\le\re\sum_{P,P'\in Y}\mathcal K_{\mathsf r+1}(P,P')\,\langle\mathbf V(P'),\mathbf V(P)\rangle .
+\]
+Let $\gamma>0$. By (A13), applied to the finitely many $w\in\mathcal W_{\le N_{\mathrm{top}}}$, and (A14) there is $\eta>0$ with $\re\mathcal G_{\eta,0,w}(\varnothing,\varnothing)/\varpi(w)\le\mathcal J+\gamma$ for all $w\in\mathcal W_{\le N_{\mathrm{top}}}$ and $\mathcal G_{\eta,\mathsf r+1,w_\varnothing}(P,P')=\langle\mathbf V(P'),\mathbf V(P)\rangle$ whenever $P,P'\in Y$ and $\mathcal K_{\mathsf r+1}(P,P')\ne0$. Then the right side above equals $\mathfrak S_{\eta,\mathsf r+1,w_\varnothing}(Y)$ (pairs with $\mathcal K_{\mathsf r+1}(P,P')=0$ contribute $0$ to both), which is $\le B(\mathcal J+\gamma)$ by hypothesis with $\tilde\sigma=\mathcal J+\gamma$. Letting $\gamma\to0$ gives $\mathsf A(F')\le B\mathcal J$.
+\end{proof}
+
+\begin{theorem}[``Theorem A'': tower recursion for positive-definite kernels]\label{res:P8.S3.R05}
+\Origin{F}
+Let $C_{\mathrm{lat}},C_{\mathrm{blk}}\ge1$, and put
+\[
+C_{\mathrm{rec}}=\max\{3C_{\mathrm{lat}},\,2C_{\mathrm{blk}},\,e^9\},\qquad\Theta_0=\max\{6C_{\mathrm{lat}},\,4C_{\mathrm{blk}}\}.
+\]
+Let $E$ be a field, $D$ a tower datum over $E$ with $\mathsf K\ge4$ and $f\ge1$, $\Theta\ge\Theta_0$ with $\mathsf r\,(C_{\mathrm{rec}}/\Theta)^f\le1$, $\mathcal J\in\R$, $\mathcal H$ a complex Hilbert space, $\mathbf V(P)\in\mathcal H$ and $c_\rho(P)\in\C$ for all points $P$ and $\rho\in\N$. Assume (A1) to (A15), with the constant $C_{\mathrm{blk}}$ in (A11) and with
+\[
+\lambda_{\mathrm L}=\bigl(C_{\mathrm{lat}}\,\Theta^{-(\mathsf K-5/2)}\bigr)^f
+\]
+in (A12). Then for every finite set $\mathfrak R\subseteq\N$:
+\[
+\sum_{\rho\in\mathfrak R}\Bigl\|\sum_Pc_\rho(P)\,\mathbf V(P)\Bigr\|^2\le\Bigl(1+C_{\mathrm{rec}}(\mathsf r+1)\Bigl(\frac{C_{\mathrm{rec}}}\Theta\Bigr)^f\Bigr)\prod_{i=1}^{\mathsf r+1}(1+e_i)\cdot\mathcal J .
+\]
+\end{theorem}
+{\raggedright\Lean{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}HilbertSchmidtNorm.\allowbreak{}globalCores (first conjunct),\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TC.\allowbreak{}TheoremAAfter,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}Final.\allowbreak{}tc\_theoremAAfter,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}theorem\_a\_after,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}RecursionWithDensities.\allowbreak{}B2.\allowbreak{}theoremAAfterOfSteps,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TC.\allowbreak{}DomMin,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TC.\allowbreak{}DomAfter,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TC.\allowbreak{}KrPSD,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TC.\allowbreak{}EBounds,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}Data.\allowbreak{}SizesBelow,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}Data.\allowbreak{}GramPSD,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}Data.\allowbreak{}WordsPos,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}Data.\allowbreak{}KernelSupport,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}Data.\allowbreak{}EstWave,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}Data.\allowbreak{}PoissonStep,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}Data.\allowbreak{}EstLift,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}Data.\allowbreak{}EstBlock,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}Data.\allowbreak{}LatticeSums,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}Data.\allowbreak{}EstE,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}Data.\allowbreak{}Cutoff,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TB.\allowbreak{}Data.\allowbreak{}LeadingDomination}\par}
+
+\begin{proof}
+Put $C_\star=\max\{3C_{\mathrm{lat}},2C_{\mathrm{blk}}\}$, so that $\Theta_0=2C_\star$, $C_\star\le C_{\mathrm{rec}}$, and $\Theta\ge\Theta_0\ge\max\{3C_{\mathrm{lat}},1\}$. Let $y=\Theta^{-(\mathsf K-5/2)}$; since $\Theta\ge1$ and $\mathsf K-\frac52\ge1$, $0\le y\le\Theta^{-1}$. Then $\lambda_{\mathrm L}=(C_{\mathrm{lat}}y)^f\ge0$ and
+\begin{equation}\label{eq:P8S3-thmA-eps}
+2^f\lambda_{\mathrm L}\le3^f\lambda_{\mathrm L}=(3C_{\mathrm{lat}}y)^f\le\min\bigl\{1,(C_\star y)^f\bigr\},
+\end{equation}
+since $3C_{\mathrm{lat}}y\le\Theta\cdot\Theta^{-1}=1$. By (A1), $0\le\upsilon_{\mathsf b,s}\le\Theta^{-2f}\le1$ for $\mathsf b,s\ge1$, $\mathsf b+s\le\mathsf r+2$ (formalized as \LeanRef{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}OneLevelCoefficients.\allowbreak{}size\_le\_one}).
+
+\emph{Step 1 (the coefficients of the one-level inequality).} First, by \eqref{eq:P8S3-thmA-eps},
+\[
+\sqrt{(1+3^f\lambda_{\mathrm L})(1+2^f\lambda_{\mathrm L})}\le1+3^f\lambda_{\mathrm L}\le1+(C_\star y)^f .
+\] Second, let $2\le s\le i\le\mathsf r+1$ and $0\le e\le1$. By \eqref{eq:P8S3-thmA-eps}, $(1+3^f\lambda_{\mathrm L})(1+e)\le4$; by (A1), $\prod_{s'=1}^{s-1}\upsilon_{i-s+1,s'}\le\Theta^{-2f(s-1)}$ (here $\mathsf b=i-s+1\ge1$ and $\mathsf b+s'\le i\le\mathsf r+1$); and $4C_{\mathrm{blk}}^{fs}\le2^{2f(s-1)}C_{\mathrm{blk}}^{2f(s-1)}\le C_\star^{2f(s-1)}$, because $f(s-1)\ge1$, $s\le2(s-1)$, $C_{\mathrm{blk}}\ge1$ and $2C_{\mathrm{blk}}\le C_\star$. Hence
+\[
+\Bigl((1+3^f\lambda_{\mathrm L})(1+e)\,C_{\mathrm{blk}}^{fs}\prod_{s'=1}^{s-1}\upsilon_{i-s+1,s'}\Bigr)^{1/2}\le\Bigl(\Bigl(\frac{C_\star}\Theta\Bigr)^f\Bigr)^{s-1}
+\]
+(formalized as \LeanRef{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}OneLevelCoefficients.\allowbreak{}coef}).
+
+\emph{Step 2 (the recursion for one tower).} Fix a tower, the kernels $\mathbb T_{i,s,z}$ of (A7) for it, $\eta>0$, and $\tilde\sigma$ with $\re\mathcal G_{\eta,0,w}(\varnothing,\varnothing)/\varpi(w)\le\tilde\sigma$ for $w\in\mathcal W_{\le N_{\mathrm{top}}}$. For $0\le i'\le\mathsf r+1$ let
+\[
+\sigma_{i'}=\Bigl(\max\Bigl\{0,\ \max_{w\in\mathcal W_{\le\operatorname{bd}(i')}}Q_{\eta,i'}(w)\Bigr\}\Bigr)^{1/2}\ge0 ,
+\]
+a maximum over a finite set that contains $w_\varnothing$. Then $Q_{\eta,i'}(w)\le\sigma_{i'}^2$ for $w\in\mathcal W_{\le\operatorname{bd}(i')}$, so \cref{res:P8.S3.R05.L7} applies at every level $1\le i\le\mathsf r+1$; since its right side is $\ge0$ and does not depend on $w$, it bounds $\sigma_i$, and Step 1 gives, with $\lambda_0=(C_\star y)^f$ and $\varrho=(C_\star/\Theta)^f$,
+\[
+\sigma_i\le(1+\lambda_0)\sqrt{1+e_i}\,\sigma_{i-1}+\sum_{s=2}^i\varrho^{s-1}\sigma_{i-s}\qquad(1\le i\le\mathsf r+1).
+\]
+Here $0\le\lambda_0\le\varrho$ (as $y\le\Theta^{-1}$), $\varrho\le\frac12$ (as $C_\star/\Theta\le\frac12$ and $f\ge1$), $\mathsf r\varrho\le\mathsf r(C_{\mathrm{rec}}/\Theta)^f\le1$, and $e_i\ge0$ by (A6). \Cref{res:P8.S3.R05.L8} gives $\sigma_{\mathsf r+1}^2\le(1+e^9(\mathsf r+1)\varrho)\prod_i(1+e_i)\sigma_0^2$. Now $\operatorname{bd}(0)=N_{\mathrm{top}}$, $\mathcal X_0=\{\varnothing\}$ and $\mathcal K_0(\varnothing,\varnothing)=1$, so $Q_{\eta,0}(w)=\re\mathcal G_{\eta,0,w}(\varnothing,\varnothing)/\varpi(w)\le\tilde\sigma$ for $w\in\mathcal W_{\le N_{\mathrm{top}}}$; and $\tilde\sigma\ge Q_{\eta,0}(w_\varnothing)\ge0$ by (A2). Hence $\sigma_0^2\le\tilde\sigma$. Finally $w_\varnothing\in\mathcal W_{\le\operatorname{bd}(\mathsf r+1)}$ and $\varpi(w_\varnothing)=1$, so
+\[
+\begin{aligned}
+\mathfrak S_{\eta,\mathsf r+1,w_\varnothing}(\mathcal X_{\mathsf r+1})&=Q_{\eta,\mathsf r+1}(w_\varnothing)\le\sigma_{\mathsf r+1}^2\\
+&\le\bigl(1+e^9(\mathsf r+1)\varrho\bigr)\prod_{i=1}^{\mathsf r+1}(1+e_i)\,\tilde\sigma\\
+&\le\Bigl(1+C_{\mathrm{rec}}(\mathsf r+1)\Bigl(\frac{C_{\mathrm{rec}}}\Theta\Bigr)^f\Bigr)\prod_{i=1}^{\mathsf r+1}(1+e_i)\,\tilde\sigma ,
+\end{aligned}
+\]
+using $e^9\le C_{\mathrm{rec}}$, $\varrho\le(C_{\mathrm{rec}}/\Theta)^f$ and $\prod_i(1+e_i)\ge0$.
+
+\emph{Step 3 (the limit).} Step 2 holds for every tower, every $\eta>0$ and every admissible $\tilde\sigma$, which is the hypothesis of \cref{res:P8.S3.R05.L9} with $B=(1+C_{\mathrm{rec}}(\mathsf r+1)(C_{\mathrm{rec}}/\Theta)^f)\prod_i(1+e_i)$. That lemma gives the theorem.
+\end{proof}
+
+\begin{remark}\label{rem:P8S3-thmA-route}
+In the formalization, Lemmas \ref{res:P8.S3.R05.L4}--\ref{res:P8.S3.R05.L6} and the one-level inequality \cref{res:P8.S3.R05.L7} are first proved under a stronger domination hypothesis, in which (A7) holds for a fixed kernel family $\widetilde{\mathbb T}_{i,s,z}$ on all finite sets of points of level $i-s$ and all non-zero $z\in E$ (with $\widetilde{\mathbb T}_{i,s,z}\succeq0$ everywhere), and with an arbitrary finite covering (in \cref{res:P8.S3.R05.L4}) or $\mathcal L_{i-s+1,s}$-separated (in \cref{res:P8.S3.R05.L5,res:P8.S3.R05.L6}) set $Z_0\subseteq E$ in place of $Z_0\subseteq\Sigma_{i-s+1,s}$; the one-level inequality is then transferred to (A7) by replacing $\mathcal K_i$ by its restriction to $\mathcal X_i\times\mathcal X_i$ and $\widetilde{\mathbb T}_{i,s,z}$ by the majorant of a chosen element of $\Sigma_{i-s+1,s}$ congruent to $z$, restricted to $\mathcal X_{i-s}\times\mathcal X_{i-s}$. The printed Lemmas \ref{res:P8.S3.R05.L4}--\ref{res:P8.S3.R05.L6} state the direct form under (A7) used in the proof of \cref{res:P8.S3.R05.L7}, with representatives chosen inside $\Sigma_{i-s+1,s}$; the two routes are the same argument. The bound of \cref{res:P8.S3.R05} is stated in the formalization with constants $C,C'$ that exist for given $C_{\mathrm{lat}},C_{\mathrm{blk}}$; the values $C_{\mathrm{rec}}$ and $\Theta_0$ above are the ones its proof produces.
+\end{remark}
+
+\begin{corollary}[Theorem A with a density at the top level]\label{res:P8.S3.R05.C1}
+\Origin{F}
+Let $C_{\mathrm{lat}},C_{\mathrm{blk}},C_{\mathrm{rec}},\Theta_0$ be as in \cref{res:P8.S3.R05}.
+\begin{itemize}[leftmargin=2.2em]
+\item[(a)] Under the hypotheses of \cref{res:P8.S3.R05}, if $e_i=0$ for $1\le i\le\mathsf r$ and $1+e_{\mathsf r+1}=\max\{\mathsf s,1\}$ for a real number $\mathsf s$, then $\sum_{\rho\in\mathfrak R}\norm{\sum_Pc_\rho(P)\mathbf V(P)}^2\le(1+C_{\mathrm{rec}}(\mathsf r+1)(C_{\mathrm{rec}}/\Theta)^f)\max\{\mathsf s,1\}\,\mathcal J$.
+\item[(b)] Let $D$ satisfy $\mathsf K\ge4$, $f\ge1$, $\Theta>0$ and (A1) to (A15), with $C_{\mathrm{blk}}$ in (A11), $\lambda_{\mathrm L}=(C_{\mathrm{lat}}\Theta^{-(\mathsf K-5/2)})^f$ in (A12), and $e_{\mathsf r+1}=0$. Let $\mathsf s\le2$ and let $c'_\rho(P)\in\C$ satisfy (A15) with $\mathcal K_{\mathsf r+1}$ replaced by $\mathsf s\,\mathcal K_{\mathsf r+1}$. Put $\lambda=\max\{\mathsf s,1\}$, and let $D^\lambda$ be the tower datum obtained from $D$ by replacing $\mathcal K_{\mathsf r+1}$ by $\lambda\mathcal K_{\mathsf r+1}$ and $e_{\mathsf r+1}$ by $\lambda-1$. Then $D^\lambda$, with $c'$ in place of $c$, satisfies $\mathsf K\ge4$, $f\ge1$ and (A1) to (A15) with the same $\Theta,\mathcal J,\mathbf V,C_{\mathrm{blk}},\lambda_{\mathrm L}$; it has the same $\mathsf r$, $f$ and $e_i$ ($i\le\mathsf r$), and $1+e^{D^\lambda}_{\mathsf r+1}=\lambda$.
+\item[(c)] Consequently, if $D$ satisfies the hypotheses of \cref{res:P8.S3.R05} with $e_i=0$ for $1\le i\le\mathsf r+1$, and $\mathsf s\le2$ and $c'$ are as in (b), then $\sum_{\rho\in\mathfrak R}\norm{\sum_Pc'_\rho(P)\mathbf V(P)}^2\le(1+C_{\mathrm{rec}}(\mathsf r+1)(C_{\mathrm{rec}}/\Theta)^f)\max\{\mathsf s,1\}\,\mathcal J$.
+\end{itemize}
+\end{corollary}
+{\raggedright\Lean{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TC.\allowbreak{}RecursionWithDens,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}RecursionWithDensities.\allowbreak{}J1.\allowbreak{}t\_RecursionWithDens,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TC.\allowbreak{}ProductOfEMax,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TC.\allowbreak{}RecHypAfter,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TC.\allowbreak{}scaleTop,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TC.\allowbreak{}DomScaleTop,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}DensitySumsAndDomination.\allowbreak{}domScaleTop,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TC.\allowbreak{}SumBoundMax,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}RecursionWithDensities.\allowbreak{}J1.\allowbreak{}t\_SumBoundMax,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TC.\allowbreak{}RecHypScaleTop,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}DensitySumsAndDomination.\allowbreak{}recHypScaleTop}\par}
+\begin{proof}
+(a) Under the assumption, $\prod_{i=1}^{\mathsf r+1}(1+e_i)=\max\{\mathsf s,1\}$; insert this into \cref{res:P8.S3.R05}.
+
+(b) Only $\mathcal K_{\mathsf r+1}$ and $e_{\mathsf r+1}$ change, and the hypotheses not involving them ((A1), (A2), (A4), (A8) to (A13)) are unchanged. (A3): $\lambda\ge0$. (A5) and (A14): $\lambda\mathcal K_{\mathsf r+1}(P,P')\ne0$ implies $\mathcal K_{\mathsf r+1}(P,P')\ne0$. (A6): $0\le\lambda-1\le1$ since $1\le\lambda\le2$. (A15) for $c'$: the support and summability conditions are those assumed; and since $\mathcal K_{\mathsf r+1}\succeq0$ and $\mathsf s\mathcal K_{\mathsf r+1}\succeq\sum c'_\rho\otimes\overline{c'_\rho}$ on $Y$, adding $(\lambda-\mathsf s)\mathcal K_{\mathsf r+1}\succeq0$ gives $\lambda\mathcal K_{\mathsf r+1}\succeq\sum_\rho c'_\rho\otimes\overline{c'_\rho}$. (A7): given a tower with majorants $\mathbb T_{i,s,z}$ for $D$, take $\lambda\mathbb T_{\mathsf r+1,s,z}$ at level $i=\mathsf r+1$ and $\mathbb T_{i,s,z}$ at levels $i\le\mathsf r$. At level $\mathsf r+1$, (i) and (ii) scale by $\lambda\ge0$, and since $\mathsf r+1-s\le\mathsf r$ the kernel $\mathcal K_{\mathsf r+1-s}$ is unchanged, so that, using $e_{\mathsf r+1}=0$, $(1+(\lambda-1))\mathcal K_{\mathsf r+1-s}-\sum_z\lambda\mathbb T_{\mathsf r+1,s,z}=\lambda\bigl((1+e_{\mathsf r+1})\mathcal K_{\mathsf r+1-s}-\sum_z\mathbb T_{\mathsf r+1,s,z}\bigr)\succeq0$; at levels $i\le\mathsf r$ nothing changes.
+
+(c) By (b), $D^\lambda$ with $c'$ satisfies the hypotheses of \cref{res:P8.S3.R05}, with $e^{D^\lambda}_i=0$ for $i\le\mathsf r$ and $1+e^{D^\lambda}_{\mathsf r+1}=\max\{\mathsf s,1\}$; apply (a) to it. The tower datum enters the conclusion only through $\mathsf r$, $f$ and the energies.
+\end{proof}
+
+\begin{lemma}[Density bounds]\label{res:P8.S3.R05.L10}
+\Origin{F}
+\begin{itemize}[leftmargin=2.2em]
+\item[(a)] Let $S$ be a finite set, and for $p\in S$ let $\ell_p$ be a prime number and $\mathsf q_p\ge\ell_p$ a real number, such that at most $f$ elements $p\in S$ have the same prime $\ell_p$. Then $\sum_{p\in S}\mathsf q_p^{-h}\le3f\,2^{-h}$ for every integer $h\ge2$.
+\item[(b)] If $f,h\in\N$ and $18f\le2^h$, then $\exp(12f\,2^{-h})\le2$.
+\item[(c)] If $k,\mathsf r,f\in\N$ and $2\mathsf r+2+f+5\le k$, then $18f\le2^{k-2\mathsf r-2}$.
+\item[(d)] Let $k,\mathsf r,f\in\N$ with $2\mathsf r+2+f+5\le k$, let $P$ be a set with primes $\ell_p$ and reals $\mathsf q_p\ge\ell_p$ ($p\in P$) such that every finite subset of $P$ contains at most $f$ elements with the same prime, and let $\mathsf s\in\R$ be such that for every $\mathsf x<\mathsf s$ there is a finite $S\subseteq P$ with $\mathsf x\le\prod_{p\in S}\exp(4\mathsf q_p^{-(k-2\mathsf r-2)})$. Then $\mathsf s\le\exp(12f\,2^{-(k-2\mathsf r-2)})\le2$.
+\end{itemize}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TC.\allowbreak{}DensSum,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TC.\allowbreak{}DensLeTwo,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TC.\allowbreak{}DensSize,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}TC.\allowbreak{}DensChain,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}DensitySumsAndDomination.\allowbreak{}densSum,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}RecursionWithDensities.\allowbreak{}J1.\allowbreak{}t\_DensLeTwo,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}RecursionWithDensities.\allowbreak{}J1.\allowbreak{}t\_DensSize,\allowbreak{} Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}DensitySumsAndDomination.\allowbreak{}densChain}\par}
+\begin{proof}
+(a) If $S=\emptyset$ there is nothing to prove. Otherwise let $N$ be the largest prime $\ell_p$ ($p\in S$). Grouping by primes, $\sum_p\mathsf q_p^{-h}\le\sum_p\ell_p^{-h}\le f\sum_{c=2}^{N}c^{-h}$. For $c\ge2$, $c^{-h}=c^{-2}c^{-(h-2)}\le4\cdot2^{-h}c^{-2}$, and $\sum_{c=2}^{N}c^{-2}\le\frac34$ (induction: $\sum_{c=2}^{M+2}c^{-2}\le\frac34-\frac1{M+2}$, formalized as \LeanRef{Formalism.\allowbreak{}FourierDecayAlt.\allowbreak{}P.\allowbreak{}DensitySumsAndDomination.\allowbreak{}sq\_sum}). Hence the sum is $\le f\cdot4\cdot2^{-h}\cdot\frac34=3f2^{-h}$.
+(b) $12f2^{-h}\le\frac23<\log2$.
+(c) $18f\le32\cdot2^f=2^{f+5}\le2^{k-2\mathsf r-2}$, using $f<2^f$.
+(d) Put $h=k-2\mathsf r-2\ge2$. For finite $S\subseteq P$, (a) gives $\prod_{p\in S}\exp(4\mathsf q_p^{-h})=\exp(4\sum_S\mathsf q_p^{-h})\le\exp(12f2^{-h})$. If $\mathsf s>\exp(12f2^{-h})$, choose $\mathsf x$ strictly between them; the hypothesis gives a finite $S$ with $\mathsf x\le\exp(12f2^{-h})$, a contradiction. The second inequality is (b) and (c).
+\end{proof}
+
+\begin{remark}[The other conjuncts of the first Lean root]\label{rem:P8.S3.R05.ledger}
+The first Lean root of \cref{res:P8.S3.R05} proves a conjunction of 27 statements, the global inputs which the formalization of the main row (\cref{res:P8.S5.R07}) takes as one hypothesis. Conjunct 1 is \cref{res:P8.S3.R05}; conjuncts 2 to 5 are \cref{res:P8.S3.R05.C1}; conjuncts 6 to 9 are \cref{res:P8.S3.R05.L10}. The other eighteen conjuncts are not used in this section: they concern the tower data of the points of the proof, and the paper treats them where they are used, in the proof of \cref{res:P8.S5.R07}. Conjuncts 10 to 12 (the Poisson summation formula on a lattice, in the form of an upper bound for sums over finite subsets of a translated lattice, and its consequence that every tower datum with a Poisson input satisfies hypothesis (A9)) form the Poisson summation input of that proof (conjunct 10 is \cref{res:P8.S5.R07.L1}, conjuncts 11 and 12 are \cref{res:P8.S5.R07.L2}). Conjuncts 13 to 22 (a bound for smoothed lattice sums over the non-zero elements of a fractional ideal of a totally complex number field; general position, duality and norms of the period and lift ideals of a CM field, and the degree count $[E:\Q]=2\,\#\{\text{infinite places of }E\}$; two identities between size thresholds; and hypotheses (A1) and (A12), the latter with $\lambda_{\mathrm L}=(C_1\Theta^{-(\mathsf K-5/2)})^f$ for some $C_1\ge1$, for the instantiated tower data) form its lattice-sum input (conjunct 13 is \cref{res:P8.S5.R07.L3}, conjuncts 14 to 22 are \cref{res:P8.S5.R07.L4}). Conjunct 23 (the size analysis: a lower bound for $\Theta$ by a power of $k$, and the bounds $\mathsf r(C/\Theta)^f\le1$ and $C(\mathsf r+1)(C/\Theta)^f\le b^{-7}$ at the points of the proof) is its size input, \cref{res:P8.S5.R07.L5}. Conjuncts 24 and 25 (the consequences $\Theta\ge\Theta_0$, $\Theta>4$, $\mathsf r(C/\Theta)^f\le1$ and $C(\mathsf r+1)(C/\Theta)^f\le b^{-7}$ of the size input for the constants of \cref{res:P8.S3.R05}, and the positivity of the level primes) are Step~1 of that proof, and conjuncts 26 and 27 (the mass computation which turns the bound of \cref{res:P8.S3.R05} into the main-row inequality) are its Step~6.
+\end{remark}
+\endgroup

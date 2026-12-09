@@ -1,0 +1,386 @@
+\section{The skeleton inequality}
+
+This section proves an inequality between real numbers. A \emph{skeleton record} (\cref{res:P3.S3.R01}) is a finite collection of real numbers indexed by classes $u_0$, by the words $u$ of each class and by a finite set $\Top$; eleven relations (S1) to (S11) between them (\cref{res:P3.S3.R03}) are the abstract form of what is known, at a point, about the lattices $\Mu u$, $\Nu u$ and $\Rdual$. From these relations alone \cref{res:P3.S3.R11} deduces, for every class, $\ASK(u_0)\le\MAIN(u_0)+\mathrm{Err}(u_0)$ with an explicit error term, and \cref{res:P3.S3.R14} bounds the error term under explicit size windows by $x^{(e_{\mathrm{Div}}+e_{\mathrm{Loss}}+3)\eps}\bigl(\abs{\Top}a(1+m^2/k)+m(B_0+N_c)\bigr)$. The mechanism is a squeeze: the division relation (S2) and the quotient-slope relation (S7) bound the mean slope $s(u_0)$ of the divided lattices from below by $\slope(\Rdual)$ plus the gain minus the main term, up to error terms (\cref{res:P3.S3.R06}); the joint slope inequality (S9) bounds it from above by $\slope(\Rdual)$ plus a term controlled by the spread $\operatorname{sp}(u_0)$; and (S3) to (S7) bound the spread (\cref{res:P3.S3.R07}). No arithmetic enters: every proof uses only the ordered field $\R$, elementary properties of the logarithm, of real powers and of the square root, and the inequality $\log y\le y-1$ for $y>0$. In Part XIV the record of a family at a scale is shown to satisfy (S1) to (S11) and the size windows (\cref{res:P14.S7.R01}), and the two results combine into the per-class bound for the gap of the inert-prime count (\cref{res:P14.S7.R03}), which is the gap bound of Theorem~D.
+
+\smallskip
+\noindent\emph{Conventions of this section.} For an integer $m\ge0$ we put $[m]=\{1,\dots,m\}$ (so $[0]=\emptyset$); $\#S$ is the number of elements of a finite set $S$ (for $\Top$ we also write $\abs{\Top}=\#\Top$); $\log$ is the natural logarithm of a positive real number, and $0\log0=0$; for $x>0$ and $c\in\R$, $x^c=\exp(c\log x)$, and $0^c=0$ for $c>0$. We use freely: $\log$ is increasing on $(0,\infty)$, $\log1=0$ and $\log(yy')=\log y+\log y'$, so that $\log2>0$; $\log y\le y-1$ for $y>0$, so that $\log2\le1$; for $x\ge1$, $c\mapsto x^c$ is non-decreasing and $x^c\ge1$ when $c\ge0$; $x^{c}x^{c'}=x^{c+c'}$ and $\log x^c=c\log x$ for $x>0$.
+
+% ------------------------------------------------------------------ R01
+\begin{definition}[Skeleton record and constants]\label{res:P3.S3.R01}\Origin{F}
+An \emph{index frame} consists of a finite set $U_0$, whose elements are called \emph{classes}; for every $u_0\in U_0$ a finite non-empty set $\mathcal W(u_0)$, whose elements are called the \emph{words} of $u_0$; a finite set $\Top$; and two integers $m,f\ge0$. A \emph{skeleton record} $\mathcal D$ over an index frame is a collection of real numbers, as follows.
+\begin{enumerate}[label=(\alph*)]
+\item Global entries: $x,\ \eps,\ a,\ b,\ b',\ k,\ L,\ L_a,\ B_0,\ N_c,\ \gamma,\ \lambda_K,\ v,\ \ell_g$, and the \emph{caps} $\bar\delta,\ \bar\eta,\ \bar e$.
+\item Weights: $a_t$ for $t\in\Top$; and $w_{u_0,j,\rho}$ for $u_0\in U_0$, $j\in[m]$, $\rho\in[f]$.
+\item Word entries: for every class $u_0$ and every word $u\in\mathcal W(u_0)$, the numbers $\rk_u$, $\Tu u$, $\slope(\Nu u)$, $\mumax(\Nu u)$, $\hu u$, $\slope(\Mu u)$, $\mumax(\Mu u)$, and $\Ee_{u,j}$ for $j\in[m]$.
+\item Class entries: for every class $u_0$, the numbers $\slope(\Rdual)$, $\mumin(\Rdual)$, $\Fo$, $\Ga$, $\ASK$, $\io$, $\mathcal H$, $\delta$, $\eta$, $e$.
+\end{enumerate}
+The entries (c) are indexed by the pairs $(u_0,u)$ with $u\in\mathcal W(u_0)$; the class $u_0$ is suppressed from the notation and is always clear from the context. The entries (d) are written $\Ga(u_0)$, $\mathcal H(u_0)$, \dots, or without argument when $u_0$ is fixed. A \emph{constants record} is a vector
+\[
+\mathcal C=(c_{\mathrm{Div}},\,e_{\mathrm{Div}},\,c_E,\,c_H,\,c_{\mathrm{Count}},\,c_{\mathrm{Slope}},\,c_{\mathrm{Sl1}},\,c_{\mathrm{Loss}},\,e_{\mathrm{Loss}},\,\cHH)\in\R^{10}.
+\]
+A \emph{skeleton datum} is a triple $(\mathcal D,\mathcal C,X'')$ consisting of a skeleton record, a constants record and a real number $X''$.
+\end{definition}
+\begingroup\raggedright
+\Lean{Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Data, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Consts, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}WeightedSlopeBounds.\allowbreak{}Lo5 (parameter Xpp)}
+\endgroup
+\noindent The symbols of (c) and (d) are names of real numbers, and nothing is assumed about them in this definition. They recall the meaning of the entries in Part XIV, where $U_0=A$, the words of $u_0$ are those of a point chosen for the class $u_0$, $\Top$ is the top set, $\rk_u$ is the rank of $\Nu u$, and $\slope(\Nu u),\dots,\mumin(\Rdual)$ are slopes of the lattices of the point; in this section only the relations of \cref{res:P3.S3.R03} are used.
+
+% ------------------------------------------------------------------ R02
+\begin{definition}[Derived quantities]\label{res:P3.S3.R02}\Origin{F}
+Let $(\mathcal D,\mathcal C,X'')$ be a skeleton datum, let $u_0\in U_0$ and $u\in\mathcal W(u_0)$. The following quantities are defined whenever the arguments of the logarithms below are positive and the denominators are non-zero; this is the case if $x>0$, $k>0$, $v>0$, $f\ge1$, $a_t\ge0$ for all $t$, $w_{u_0,j,\rho}>0$, $\rk_u>0$ and $\Tu u>0$ for all $u$, $\bar\delta<1$ and $\bar e\ge0$, in particular under (S1) of \cref{res:P3.S3.R03}. The quantities (8) to (12), and so the error term $\mathrm{Err}(u_0)$, involve only $m$, $\abs{\Top}$, $x,\eps,a,b,b',k,L,L_a,B_0,N_c$, the $a_t$, $\#\mathcal W(u_0)$, $\bar\delta,\bar\eta,\bar e$, $\mathcal C$ and $X''$, and are defined as soon as $x>0$, $k>0$, $\bar\delta<1$ and $\bar e\ge0$.
+\begin{enumerate}[label=(\arabic*)]
+\item $\mathsf A=\sum_{t\in\Top}a_t$, \quad $\log\Om=\gamma+\log(\pi/v)-\lambda_K$, \quad $\Ee_u=\sum_{j\in[m]}\Ee_{u,j}$.
+\item The \emph{weighted mean} of a function $u\mapsto X_u$ on $\mathcal W(u_0)$ is $\langle X_u\rangle_{u_0}=\bigl(\sum_{u\in\mathcal W(u_0)}\rk_uX_u\bigr)\big/\sum_{u\in\mathcal W(u_0)}\rk_u$.
+\item The \emph{mean slope} and the \emph{spread} of the class $u_0$ are
+\[
+s(u_0)=\bigl\langle\slope(\Nu u)-\hu u\bigr\rangle_{u_0},\qquad \operatorname{sp}(u_0)=\max_{u\in\mathcal W(u_0)}\bigl(\mumax(\Nu u)-\hu u\bigr)-s(u_0).
+\]
+\item The \emph{division sum} and the \emph{word size}:
+\[
+\mathsf S_{\mathrm{Div}}=m\sum_{t\in\Top}\bigl(a_t\log a_t-a_t-a_t\log\Om\bigr),\qquad \mathsf S(u)=\mathsf S_{\mathrm{Div}}-\mathsf A\log\Tu u .
+\]
+\item The \emph{main term} of the class:
+\[
+\MAIN(u_0)=\sum_{j\in[m]}\sum_{t\in\Top}\Bigl(a_t\log a_t-a_t\Bigl(1+\gamma-\lambda_K+\frac1f\sum_{\rho\in[f]}\log w_{u_0,j,\rho}\Bigr)\Bigr).
+\]
+\item The \emph{counting bound}:
+\[
+\mathsf T_-(u_0)=\sum_{j\in[m]}\frac1f\sum_{\rho\in[f]}\log\frac{w_{u_0,j,\rho}\,v}{\pi}+m\ell_g-c_{\mathrm{Count}}\Bigl(L_a+\frac{m^2L_a}k\Bigr).
+\]
+\item The \emph{word loss}: $\Lo_u=c_{\mathrm{Sl1}}\io(u_0)+c_{\mathrm{Sl1}}\abs{\Top}\,m\bigl(\tfrac ak+b'\bigr)\log\Tu u+c_{\mathrm{Sl1}}X''+1$.
+\item The \emph{loss budget} and the \emph{division error}:
+\[
+\Lo_P=c_{\mathrm{Loss}}\abs{\Top}\,m\,b\,x^{e_{\mathrm{Loss}}\eps},\qquad \mathsf E_{\mathrm{Div}}=c_{\mathrm{Div}}\abs{\Top}aL_a+c_{\mathrm{Div}}m(B_0+N_c)\,x^{e_{\mathrm{Div}}\eps}.
+\]
+\item $\mathsf V=2mc_EB_0+c_H\bigl(\abs{\Top}aL_a+mB_0\bigr)+\mathsf A\,c_{\mathrm{Count}}\log k$.
+\item $\mathsf K_0=\mathsf A\,c_{\mathrm{Count}}\bigl(L_a+\tfrac{m^2L_a}k\bigr)+\mathsf E_{\mathrm{Div}}+mc_EB_0+c_{\mathrm{Slope}}\abs{\Top}aL_a\bigl(1+\tfrac mk\bigr)$, \quad $\mathsf K_3=c_{\mathrm{Slope}}\abs{\Top}aL_a\bigl(2+\tfrac mk\bigr)+\mathsf V+c_{\mathrm{Sl1}}mB_0$.
+\item $\mathsf K_7=c_{\mathrm{Sl1}}\abs{\Top}\,m\bigl(\tfrac ak+b'\bigr)c_{\mathrm{Count}}\,m\,L+c_{\mathrm{Sl1}}X''+1$, \quad $\Lo^\ast=c_{\mathrm{Sl1}}\Lo_P+\mathsf K_7$, \quad $\mathsf U=\mathsf K_3+\Lo^\ast$.
+\item The \emph{error term} of the class:
+\begin{multline*}
+\mathrm{Err}(u_0)=\mathsf K_0+\log\#\mathcal W(u_0)+\Lo_P+\Lo^\ast\\
++\frac{4\log\bigl(1+x^{\cHH}\bigr)\bigl(\mathsf U+b\bigr)+\bigl(\bar\eta+4\sqrt{\bar e}\bigr)x^{\cHH}b}{1-\bar\delta}.
+\end{multline*}
+\end{enumerate}
+\end{definition}
+\begingroup\raggedright
+\Lean{Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}wmean, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}ph, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Data.\allowbreak{}nT, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Data.\allowbreak{}sumA, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Data.\allowbreak{}logOm, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Data.\allowbreak{}Ee, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Data.\allowbreak{}s, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Data.\allowbreak{}uF, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Data.\allowbreak{}Main, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Data.\allowbreak{}SDiv, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Data.\allowbreak{}EDiv, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Data.\allowbreak{}LoP, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Data.\allowbreak{}Vvar, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Data.\allowbreak{}K3, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}WeightedSlopeBounds.\allowbreak{}Lo5, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}WeightedSlopeBounds.\allowbreak{}Lam5, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}WeightedSlopeBounds.\allowbreak{}K0v5, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}WeightedSlopeBounds.\allowbreak{}K7v5, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}WeightedSlopeBounds.\allowbreak{}MLo5, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}WeightedSlopeBounds.\allowbreak{}UBar5, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}WeightedSlopeBounds.\allowbreak{}ErrX5at}
+\endgroup
+\noindent The error term depends on the class only through $\log\#\mathcal W(u_0)$. When $a_t>0$, $\MAIN(u_0)=\sum_j\sum_ta_t\bigl(\log a_t-1-\gamma+\lambda_K-f^{-1}\sum_\rho\log w_{u_0,j,\rho}\bigr)$; the form (5) also covers $a_t=0$.
+
+% ------------------------------------------------------------------ R03
+\begin{definition}[The skeleton package (S1)--(S11)]\label{res:P3.S3.R03}\Origin{F}
+A skeleton datum $(\mathcal D,\mathcal C,X'')$ \emph{satisfies the skeleton package} if (S1) to (S11) hold, where (S2) to (S11) are required for every class $u_0\in U_0$ and all words $u,u'\in\mathcal W(u_0)$, and all class entries are those of $u_0$. The derived quantities are those of \cref{res:P3.S3.R02}; they are defined under (S1).
+\begin{enumerate}[label=(S\arabic*)]
+\item \emph{(Positivity.)} $x>0$, $b>0$, $a\ge0$, $b'\ge0$, $k>0$, $v>0$, $f\ge1$; $a_t\ge0$ for all $t\in\Top$; $w_{u_0,j,\rho}>0$ for all $u_0,j,\rho$; $\rk_u>0$, $\Tu u>0$ and $\slope(\Nu u)\le\mumax(\Nu u)$ for all words; $c_{\mathrm{Sl1}}\ge0$; $\bar\delta<1$, $\bar\eta\ge0$ and $0\le\bar e\le\frac14$.
+\item \emph{(Division.)} $\slope(\Rdual)+\hu u-\Fo\le\mathsf S(u)+\mathsf E_{\mathrm{Div}}$.
+\item \emph{(Exponents.)} $\abs{\Ee_u-m\mathsf A\ell_g}\le c_E\,m\,B_0$.
+\item \emph{(Height comparison.)} $\bigl\lvert(\hu u+\mathsf A\log\Tu u)-(\hu{u'}+\mathsf A\log\Tu{u'})\bigr\rvert\le c_H\bigl(\abs{\Top}aL_a+mB_0\bigr)$.
+\item \emph{(Counting.)} $\mathsf T_-(u_0)\le\log\Tu u\le c_{\mathrm{Count}}\,m\,L$ and $\abs{\log\Tu u-\log\Tu{u'}}\le c_{\mathrm{Count}}\log k$.
+\item \emph{(Slopes of $\Mu u$.)} $-c_{\mathrm{Slope}}\abs{\Top}aL_a(1+\frac mk)\le\slope(\Mu u)$ and $\mumax(\Mu u)\le c_{\mathrm{Slope}}\abs{\Top}aL_a$.
+\item \emph{(Quotient slopes.)} $\mumax(\Nu u)\le\mumax(\Mu u)+\Ga+\Fo-\Ee_u+c_{\mathrm{Sl1}}mB_0$ and $\slope(\Mu u)+\Ga+\Fo-\Ee_u-\Lo_u\le\slope(\Nu u)$.
+\item \emph{(Losses.)} $\ASK-\Ga\le\Lo_P$ and $\io\le\Lo_P$.
+\item \emph{(Joint slope inequality.)} If $\operatorname{sp}(u_0)\ge0$, $0\le\delta<1$, $\eta\ge0$, $0\le e\le\frac14$, $\mathcal H>0$ and $s(u_0)-\mumin(\Rdual)\le\mathcal H$, then
+\[
+s(u_0)-\log\#\mathcal W(u_0)-\frac{4\operatorname{sp}(u_0)\log\bigl(1+\mathcal H/\operatorname{sp}(u_0)\bigr)+(\eta+4\sqrt e)\,\mathcal H}{1-\delta}\le\slope(\Rdual),
+\]
+where $\operatorname{sp}(u_0)\log(1+\mathcal H/\operatorname{sp}(u_0))$ is read as $0$ if $\operatorname{sp}(u_0)=0$.
+\item \emph{(Height cap.)} $s(u_0)-\mumin(\Rdual)\le\mathcal H$ and $0<\mathcal H\le x^{\cHH}b$.
+\item \emph{(Deviations.)} $0\le\delta\le\bar\delta$, $0\le\eta\le\bar\eta$ and $0\le e\le\bar e$.
+\end{enumerate}
+\end{definition}
+\begingroup\raggedright
+\Lean{Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}LChain.\allowbreak{}SizeData$_2$, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Data.\allowbreak{}HidaSetting, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Data.\allowbreak{}DIV, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}WeightedSlopeBounds.\allowbreak{}EComp5, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Data.\allowbreak{}HComp, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}WeightedSlopeBounds.\allowbreak{}Count5, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Data.\allowbreak{}Slopes, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}WeightedSlopeBounds.\allowbreak{}QuotientSlopeBoundsWith, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}WeightedSlopeBounds.\allowbreak{}LossBounds, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Data.\allowbreak{}SlopeIneq, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Data.\allowbreak{}HHBound, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Data.\allowbreak{}FParams}
+\endgroup
+\noindent In (S5) the lower bound involves $L_a$ (through $\mathsf T_-$) and the upper bound involves $L$; these are two different entries. (S9) is an implication, whose premises are supplied by (S1), (S10), (S11) and \cref{res:P3.S3.R04}. The premise $\operatorname{sp}(u_0)\ge0$ of (S9) is absent from the formalization's form of the clause; it holds under (S1) by \cref{res:P3.S3.R04}, so that for data satisfying (S1) the two forms of (S9) are equivalent.
+
+% ------------------------------------------------------------------ R04
+\begin{lemma}[Weighted means; the spread is non-negative]\label{res:P3.S3.R04}\Origin{F}
+Let $I$ be a finite non-empty set and $r\colon I\to(0,\infty)$; for $X\colon I\to\R$ put $\langle X\rangle=\sum_ir_iX_i/\sum_ir_i$. Let $X,Y\colon I\to\R$ and $c\in\R$.
+\begin{enumerate}[label=(\alph*)]
+\item If $X_i\le Y_i$ for all $i$, then $\langle X\rangle\le\langle Y\rangle$.
+\item $\langle X+Y\rangle=\langle X\rangle+\langle Y\rangle$, and $\langle c\rangle=c$ for the constant function $c$.
+\item If $X_i\le c$ for all $i$, then $\langle X\rangle\le c$.
+\item If $c-Y_i\le X_i$ for all $i$, then $c-\langle Y\rangle\le\langle X\rangle$.
+\end{enumerate}
+If a skeleton datum satisfies (S1), then $\mathsf A\ge0$, $\sum_ta_tg=\mathsf Ag$ for every $g\in\R$, and $\operatorname{sp}(u_0)\ge0$ for every class $u_0$.
+\end{lemma}
+\begingroup\raggedright
+\Lean{Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}wmean\_mono, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}wmean\_add, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}wmean\_const, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}wmean\_le\_const, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}sub\_wmean\_le, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Data.\allowbreak{}sumA\_nonneg, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Data.\allowbreak{}uF\_nonneg, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Data.\allowbreak{}sum\_aT\_mul}
+\endgroup
+\begin{proof}
+Put $R=\sum_ir_i>0$. (a) $\sum_ir_iX_i\le\sum_ir_iY_i$ termwise, since $r_i>0$; divide by $R$. (b) The first identity is linearity of the sum; $\langle c\rangle=cR/R=c$. (c) follows from (a) and (b) applied to $Y=c$. (d) We have $c\le X_i+Y_i$ for all $i$, so by (a) and (b), $c=\langle c\rangle\le\langle X+Y\rangle=\langle X\rangle+\langle Y\rangle$.
+
+Under (S1), $a_t\ge0$ gives $\mathsf A\ge0$, and $\sum_ta_tg=\mathsf Ag$ is distributivity. Fix $u_0$ and put $\Delta^\ast=\max_{u}(\mumax(\Nu u)-\hu u)$ (the set $\mathcal W(u_0)$ is finite and non-empty). By (S1), $\slope(\Nu u)-\hu u\le\mumax(\Nu u)-\hu u\le\Delta^\ast$ for every word $u$; the weights $\rk_u$ are positive by (S1), so (c) gives $s(u_0)\le\Delta^\ast$, that is $\operatorname{sp}(u_0)\ge0$.
+\end{proof}
+
+% ------------------------------------------------------------------ R05
+\begin{lemma}[Main-term identity]\label{res:P3.S3.R05}\Origin{F}
+Let $(\mathcal D,\mathcal C,X'')$ be a skeleton datum with $v>0$, $k>0$, $f\ge1$ and $a_t\ge0$ for all $t$, and let $u_0$ be a class with $w_{u_0,j,\rho}>0$ for all $j\in[m]$, $\rho\in[f]$. Then
+\[
+\mathsf S_{\mathrm{Div}}-\mathsf A\,\mathsf T_-(u_0)+m\mathsf A\ell_g=\MAIN(u_0)+\mathsf A\,c_{\mathrm{Count}}\Bigl(L_a+\frac{m^2L_a}k\Bigr).
+\]
+\end{lemma}
+\begingroup\raggedright
+\Lean{Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}WeightedSlopeBounds.\allowbreak{}key\_identity5, Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}Data.\allowbreak{}key\_identity}
+\endgroup
+\begin{proof}
+Put $F_j=f^{-1}\sum_{\rho\in[f]}\log w_{u_0,j,\rho}$ and $\Sigma=\sum_{t}\bigl(a_t\log a_t-a_t(1+\gamma-\lambda_K)\bigr)$. Since $w_{u_0,j,\rho}$, $v$ and $\pi$ are positive, $\log(w_{u_0,j,\rho}v/\pi)=\log w_{u_0,j,\rho}+\log v-\log\pi$; averaging over the $f\ge1$ values of $\rho$ and summing over $j$,
+\[
+\mathsf T_-(u_0)=\sum_{j\in[m]}F_j+m(\log v-\log\pi)+m\ell_g-c_{\mathrm{Count}}\Bigl(L_a+\frac{m^2L_a}k\Bigr).
+\]
+Since $\log\Om=\gamma+\log\pi-\log v-\lambda_K$, the definition of $\mathsf S_{\mathrm{Div}}$ gives $\mathsf S_{\mathrm{Div}}=m\Sigma-m(\log\pi-\log v)\mathsf A$, and the definition of $\MAIN$ gives $\MAIN(u_0)=m\Sigma-\mathsf A\sum_jF_j$ (the term $-a_tF_j$ summed over $t$ is $-\mathsf AF_j$). Hence
+\[
+\mathsf S_{\mathrm{Div}}-\mathsf A\,\mathsf T_-(u_0)+m\mathsf A\ell_g=m\Sigma-\mathsf A\sum_jF_j+\mathsf A\,c_{\mathrm{Count}}\Bigl(L_a+\frac{m^2L_a}k\Bigr),
+\]
+the terms $\pm m\mathsf A(\log v-\log\pi)$ and $\pm m\mathsf A\ell_g$ cancelling; this is the assertion.
+\end{proof}
+
+% ------------------------------------------------------------------ R06
+\begin{lemma}[Lower bound for the mean slope]\label{res:P3.S3.R06}\Origin{F}
+Let $(\mathcal D,\mathcal C,X'')$ satisfy (S1), (S2), the upper half $\Ee_u\le m\mathsf A\ell_g+c_EmB_0$ of (S3), the lower bound $\mathsf T_-(u_0)\le\log\Tu u$ of (S5), the lower bound of (S6) and the lower half of (S7). Then for every class $u_0$
+\[
+\Ga+\slope(\Rdual)-\bigl(\MAIN(u_0)+\mathsf K_0\bigr)-\langle\Lo_u\rangle_{u_0}\le s(u_0).
+\]
+\end{lemma}
+\begingroup\raggedright
+\Lean{Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}WeightedSlopeBounds.\allowbreak{}s\_lower5, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}WeightedSlopeBounds.\allowbreak{}exponent\_le\_upper, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}WeightedSlopeBounds.\allowbreak{}K5v5}
+\endgroup
+\begin{proof}
+Fix $u_0$ and put
+\[
+\mathsf K_5=c_{\mathrm{Slope}}\abs{\Top}aL_a\Bigl(1+\frac mk\Bigr)+m\bigl(\mathsf A\ell_g+c_EB_0\bigr)+\mathsf S_{\mathrm{Div}}-\mathsf A\,\mathsf T_-(u_0)+\mathsf E_{\mathrm{Div}}.
+\]
+Let $u\in\mathcal W(u_0)$. The lower half of (S7) gives $\slope(\Nu u)\ge\slope(\Mu u)+\Ga+\Fo-\Ee_u-\Lo_u$. By (S2), $-\hu u\ge\slope(\Rdual)-\Fo-\mathsf S_{\mathrm{Div}}+\mathsf A\log\Tu u-\mathsf E_{\mathrm{Div}}$. Since $\mathsf A\ge0$ (\cref{res:P3.S3.R04}), the lower bound of (S5) gives $\mathsf A\log\Tu u\ge\mathsf A\,\mathsf T_-(u_0)$. The upper half of (S3) gives $-\Ee_u\ge-m(\mathsf A\ell_g+c_EB_0)$, and (S6) gives $\slope(\Mu u)\ge-c_{\mathrm{Slope}}\abs{\Top}aL_a(1+m/k)$. Adding these five inequalities, $\Fo$ cancels and
+\[
+\bigl(\Ga+\slope(\Rdual)-\mathsf K_5\bigr)-\Lo_u\le\slope(\Nu u)-\hu u .
+\]
+This holds for every word $u$, and the weights $\rk_u$ are positive by (S1); \cref{res:P3.S3.R04}~(d) with $c=\Ga+\slope(\Rdual)-\mathsf K_5$ gives $c-\langle\Lo_u\rangle_{u_0}\le s(u_0)$. Finally, by \cref{res:P3.S3.R05} (applicable by (S1)), $\mathsf S_{\mathrm{Div}}-\mathsf A\,\mathsf T_-(u_0)+m\mathsf A\ell_g=\MAIN(u_0)+\mathsf A c_{\mathrm{Count}}(L_a+m^2L_a/k)$, so that $\mathsf K_5=\MAIN(u_0)+\mathsf K_0$ by the definition of $\mathsf K_0$.
+\end{proof}
+
+% ------------------------------------------------------------------ R07
+\begin{lemma}[Uniformity of the words and bound for the spread]\label{res:P3.S3.R07}\Origin{F}
+Let $(\mathcal D,\mathcal C,X'')$ satisfy (S1), (S3), (S4) and (S5), and let $u_0$ be a class. Then for all $u,u'\in\mathcal W(u_0)$
+\[
+(-\Ee_u-\hu u)-(-\Ee_{u'}-\hu{u'})\le\mathsf V.
+\]
+If moreover (S6) and (S7) hold, then $\operatorname{sp}(u_0)\le\mathsf K_3+\langle\Lo_u\rangle_{u_0}$.
+\end{lemma}
+\begingroup\raggedright
+\Lean{Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}WeightedSlopeBounds.\allowbreak{}Vvar\_bound5, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}WeightedSlopeBounds.\allowbreak{}exponent\_ge\_lower, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}WeightedSlopeBounds.\allowbreak{}u\_function\_le\_mean}
+\endgroup
+\begin{proof}
+\emph{First assertion.} (S3) at $u'$ and at $u$ gives $\Ee_{u'}\le m\mathsf A\ell_g+c_EmB_0$ and $\Ee_u\ge m\mathsf A\ell_g-c_EmB_0$, so $\Ee_{u'}-\Ee_u\le2mc_EB_0$. (S4) for the pair $(u',u)$ gives $\hu{u'}-\hu u\le c_H(\abs{\Top}aL_a+mB_0)+\mathsf A(\log\Tu u-\log\Tu{u'})$, and the last clause of (S5), multiplied by $\mathsf A\ge0$ (\cref{res:P3.S3.R04}), gives $\mathsf A(\log\Tu u-\log\Tu{u'})\le\mathsf Ac_{\mathrm{Count}}\log k$. The sum of the three bounds is $(\Ee_{u'}-\Ee_u)+(\hu{u'}-\hu u)\le\mathsf V$, which is the assertion.
+
+\emph{Second assertion.} Fix $u\in\mathcal W(u_0)$ and let $u'\in\mathcal W(u_0)$. The upper half of (S7) at $u$ and the upper bound of (S6) at $u$ give
+\[
+\mumax(\Nu u)-\hu u\le c_{\mathrm{Slope}}\abs{\Top}aL_a+\Ga+\Fo+c_{\mathrm{Sl1}}mB_0+(-\Ee_u-\hu u).
+\]
+The lower half of (S7) at $u'$ and the lower bound of (S6) at $u'$ give $\Ga+\Fo-\Ee_{u'}\le\slope(\Nu{u'})+c_{\mathrm{Slope}}\abs{\Top}aL_a(1+m/k)+\Lo_{u'}$; here $\Ga$ and $\Fo$ are the same numbers as in the previous display, since they are class entries. By the first assertion, $-\Ee_u-\hu u\le\mathsf V-\Ee_{u'}-\hu{u'}$. Combining the three inequalities,
+\[
+\bigl(\mumax(\Nu u)-\hu u-\mathsf K_3\bigr)-\Lo_{u'}\le\slope(\Nu{u'})-\hu{u'},
+\]
+because $c_{\mathrm{Slope}}\abs{\Top}aL_a+c_{\mathrm{Slope}}\abs{\Top}aL_a(1+m/k)+\mathsf V+c_{\mathrm{Sl1}}mB_0=\mathsf K_3$. As $u'$ is arbitrary, \cref{res:P3.S3.R04}~(d) gives $\mumax(\Nu u)-\hu u\le s(u_0)+\mathsf K_3+\langle\Lo_{u'}\rangle_{u_0}$. Taking the maximum over $u$ and subtracting $s(u_0)$ gives the assertion.
+\end{proof}
+
+% ------------------------------------------------------------------ R08
+\begin{lemma}[Logarithmic absorption]\label{res:P3.S3.R08}\Origin{F}
+Let $b>0$, $X>0$, $0\le z\le Z$ and $0<\mathcal H\le Xb$. Then
+\[
+z\log\Bigl(1+\frac{\mathcal H}z\Bigr)\le\log(1+X)\,(Z+b),
+\]
+where the left side is read as $0$ if $z=0$.
+\end{lemma}
+\begingroup\raggedright
+\Lean{Formalism.\allowbreak{}RankGapBounds.\allowbreak{}WeightedMeanData.\allowbreak{}phi\_bound}
+\endgroup
+\begin{proof}
+We have $\log(1+X)>0$ and $Z+b>0$, so the case $z=0$ is clear. Let $z>0$. The inequality $\log y\le y-1$ at $y=(1+\mathcal H/z)/(1+X)$ gives $\log(1+\mathcal H/z)\le\log(1+X)+\frac{1+\mathcal H/z}{1+X}-1$; multiplying by $z>0$,
+\[
+z\log\Bigl(1+\frac{\mathcal H}z\Bigr)\le z\log(1+X)-\frac{zX}{1+X}+\frac{\mathcal H}{1+X}.
+\]
+Here $z\log(1+X)\le Z\log(1+X)$ and $-zX/(1+X)\le0$. The inequality $\log y\le y-1$ at $y=1/(1+X)$ gives $X/(1+X)=1-1/(1+X)\le\log(1+X)$, hence $\mathcal H/(1+X)\le Xb/(1+X)\le b\log(1+X)$. Adding gives the assertion.
+\end{proof}
+
+% ------------------------------------------------------------------ R09
+\begin{proposition}[Bound for the gain]\label{res:P3.S3.R09}\Origin{F}
+Let $(\mathcal D,\mathcal C,X'')$ satisfy (S1) to (S7) and (S9) to (S11). Then for every class $u_0$
+\begin{multline*}
+\Ga\le\MAIN(u_0)+\log\#\mathcal W(u_0)+\mathsf K_0+\langle\Lo_u\rangle_{u_0}\\
++\frac{4\log\bigl(1+x^{\cHH}\bigr)\bigl(\mathsf K_3+\langle\Lo_u\rangle_{u_0}+b\bigr)+\bigl(\bar\eta+4\sqrt{\bar e}\bigr)x^{\cHH}b}{1-\bar\delta}.
+\end{multline*}
+\end{proposition}
+\begingroup\raggedright
+\Lean{Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}WeightedSlopeBounds.\allowbreak{}Ga\_bound5}
+\endgroup
+\begin{proof}
+Fix $u_0$ and write $s=s(u_0)$, $\operatorname{sp}=\operatorname{sp}(u_0)$, $\langle\Lo\rangle=\langle\Lo_u\rangle_{u_0}$. By \cref{res:P3.S3.R04}, $\operatorname{sp}\ge0$. By (S11) and (S1), $0\le\delta\le\bar\delta<1$, $\eta\ge0$ and $0\le e\le\bar e\le\frac14$; by (S10), $s-\mumin(\Rdual)\le\mathcal H$ and $\mathcal H>0$. So the premises of (S9) hold, and
+\begin{equation}\label{eq:P3S3-S9}
+s-\log\#\mathcal W(u_0)-\frac{\beta}{1-\delta}\le\slope(\Rdual),\qquad \beta=4\operatorname{sp}\log\Bigl(1+\frac{\mathcal H}{\operatorname{sp}}\Bigr)+(\eta+4\sqrt e)\,\mathcal H .
+\end{equation}
+We bound $\beta$. By \cref{res:P3.S3.R07}, $\operatorname{sp}\le\mathsf K_3+\langle\Lo\rangle$; and $x^{\cHH}>0$, $b>0$, $0<\mathcal H\le x^{\cHH}b$ by (S1) and (S10). So \cref{res:P3.S3.R08} with $z=\operatorname{sp}$, $Z=\mathsf K_3+\langle\Lo\rangle$ and $X=x^{\cHH}$ gives $\operatorname{sp}\log(1+\mathcal H/\operatorname{sp})\le\log(1+x^{\cHH})(\mathsf K_3+\langle\Lo\rangle+b)$. Next, $\sqrt e\le\sqrt{\bar e}$, so $0\le\eta+4\sqrt e\le\bar\eta+4\sqrt{\bar e}$, and with $0<\mathcal H\le x^{\cHH}b$ this gives $(\eta+4\sqrt e)\mathcal H\le(\bar\eta+4\sqrt{\bar e})x^{\cHH}b$. Thus $\beta\le\beta^\ast$, where $\beta^\ast$ is the numerator of the last fraction of the assertion. Moreover $\beta\ge0$: the first term of $\beta$ is $0$ if $\operatorname{sp}=0$ (by the convention of (S9)) and positive if $\operatorname{sp}>0$, since then $\log(1+\mathcal H/\operatorname{sp})>0$; and $(\eta+4\sqrt e)\mathcal H\ge0$. Since $0<1-\bar\delta\le1-\delta$, we get
+\[
+\frac{\beta}{1-\delta}\le\frac{\beta}{1-\bar\delta}\le\frac{\beta^\ast}{1-\bar\delta}.
+\]
+By \cref{res:P3.S3.R06}, $\Ga\le s-\slope(\Rdual)+\MAIN(u_0)+\mathsf K_0+\langle\Lo\rangle$, and by \eqref{eq:P3S3-S9}, $s-\slope(\Rdual)\le\log\#\mathcal W(u_0)+\beta/(1-\delta)$. Combining with the last display gives the assertion. Relation (S8) is not used.
+\end{proof}
+
+% ------------------------------------------------------------------ R10
+\begin{lemma}[Mean word loss]\label{res:P3.S3.R10}\Origin{F}
+Let $(\mathcal D,\mathcal C,X'')$ satisfy (S1) and the upper bound $\log\Tu u\le c_{\mathrm{Count}}mL$ of (S5). Then for every class $u_0$, $\langle\Lo_u\rangle_{u_0}\le c_{\mathrm{Sl1}}\io(u_0)+\mathsf K_7$. If moreover $\io(u_0)\le\Lo_P$ (the second half of (S8)), then $\langle\Lo_u\rangle_{u_0}\le\Lo^\ast$.
+\end{lemma}
+\begingroup\raggedright
+\Lean{Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}WeightedSlopeBounds.\allowbreak{}weighted\_mean\_lower\_bound\_le}
+\endgroup
+\begin{proof}
+By (S1), $c_{\mathrm{Sl1}}\ge0$, $a\ge0$, $k>0$ and $b'\ge0$, so $c_{\mathrm{Sl1}}\abs{\Top}m(a/k+b')\ge0$, and the upper bound of (S5) gives $c_{\mathrm{Sl1}}\abs{\Top}m(a/k+b')\log\Tu u\le c_{\mathrm{Sl1}}\abs{\Top}m(a/k+b')c_{\mathrm{Count}}mL$. Hence $\Lo_u\le c_{\mathrm{Sl1}}\io(u_0)+\mathsf K_7$ for every word $u$, and \cref{res:P3.S3.R04}~(c) gives the first assertion. If $\io(u_0)\le\Lo_P$, then $c_{\mathrm{Sl1}}\io(u_0)\le c_{\mathrm{Sl1}}\Lo_P$ because $c_{\mathrm{Sl1}}\ge0$, and $c_{\mathrm{Sl1}}\Lo_P+\mathsf K_7=\Lo^\ast$.
+\end{proof}
+
+% ------------------------------------------------------------------ R11
+\begin{theorem}[Skeleton inequality at each class]\label{res:P3.S3.R11}\Origin{F}
+If a skeleton datum $(\mathcal D,\mathcal C,X'')$ satisfies the skeleton package \textup{(S1)} to \textup{(S11)}, then for every class $u_0\in U_0$
+\[
+\ASK(u_0)\le\MAIN(u_0)+\mathrm{Err}(u_0).
+\]
+\end{theorem}
+\begingroup\raggedright
+\Lean{Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}WeightedSlopeBounds.\allowbreak{}each\_unit\_bound\_statement, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}WeightedSlopeBounds.\allowbreak{}PointwiseBoundVariant}
+\endgroup
+\begin{proof}
+Fix $u_0$ and write $\langle\Lo\rangle=\langle\Lo_u\rangle_{u_0}$. By (S1), $x>0$ and $\bar\delta<1$, so $\log(1+x^{\cHH})>0$ and the coefficient $4\log(1+x^{\cHH})/(1-\bar\delta)$ is non-negative. By \cref{res:P3.S3.R10} and the second half of (S8), $\langle\Lo\rangle\le\Lo^\ast$. Inserting this at the two places where $\langle\Lo\rangle$ occurs in \cref{res:P3.S3.R09}, with coefficients $1$ and $4\log(1+x^{\cHH})/(1-\bar\delta)$, gives
+\begin{multline*}
+\Ga\le\MAIN(u_0)+\log\#\mathcal W(u_0)+\mathsf K_0+\Lo^\ast\\
++\frac{4\log\bigl(1+x^{\cHH}\bigr)\bigl(\mathsf U+b\bigr)+\bigl(\bar\eta+4\sqrt{\bar e}\bigr)x^{\cHH}b}{1-\bar\delta},
+\end{multline*}
+since $\mathsf K_3+\Lo^\ast=\mathsf U$. The first half of (S8) gives $\ASK\le\Ga+\Lo_P$, and adding $\Lo_P$ to the right side of the last display gives $\MAIN(u_0)+\mathrm{Err}(u_0)$.
+\end{proof}
+\noindent\emph{Budget.} The inequalities of \cref{res:P3.S3.R04,res:P3.S3.R06,res:P3.S3.R07,res:P3.S3.R08,res:P3.S3.R09,res:P3.S3.R10,res:P3.S3.R11} create no error term beyond those collected in $\mathrm{Err}(u_0)$; each term of $\mathrm{Err}(u_0)$ is assigned to a term of the expression $\Xi$ in the proof of \cref{res:P3.S3.R13}, and $\Xi$ is compared with the bracket $\Brk$ in the budget line after \cref{res:P3.S3.R14}.
+
+% ------------------------------------------------------------------ R12
+\begin{lemma}[Elementary size estimates]\label{res:P3.S3.R12}\Origin{F}
+\begin{enumerate}[label=(\roman*)]
+\item If $x\ge1$, $c\ge0$, $y\ge1$ and $\log x\le y$, then $\log(1+x^c)\le(1+c)\,y$.
+\item If $x\ge1$, $c\ge0$, $0<k\le x^c$, $y\ge1$ and $\log x\le y$, then $\log k\le(1+c)\,y$.
+\item If $k\ge0$, then $(k-3)\log2\le k$.
+\item If $\bar\delta\le\frac12$, then $0\le(1-\bar\delta)^{-1}\le2$.
+\item Let $\eps>0$ and $K,\cHH,\eK\in\R$, and put $Q=200(1+K)^2(1+\cHH)(1+\eK)$. For every $x\ge x_0=\max\bigl(1,(2/\eps)^{2/\eps},\abs Q^{1/\eps}\bigr)$,
+\[
+\log x\le x^\eps\qquad\text{and}\qquad 200(1+K)^2(1+\cHH)(1+\eK)\le x^\eps .
+\]
+\end{enumerate}
+\end{lemma}
+\begingroup\raggedright
+\Lean{Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}LErr.\allowbreak{}log\_one\_add\_rpow\_le, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}LErr.\allowbreak{}log\_le\_of\_le\_rpow, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}LErr.\allowbreak{}sub\_three\_mul\_log\_two\_le, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}LErr.\allowbreak{}inv\_one\_sub\_le\_two, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}LErr.\allowbreak{}large\_x\_eventually, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}LErr.\allowbreak{}LargeXEv, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}LErr.\allowbreak{}LargeX, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}LErr.\allowbreak{}KBig}
+\endgroup
+\begin{proof}
+(i) Since $x^c\ge1$, $\log(1+x^c)\le\log(2x^c)=\log2+c\log x\le y+cy$, using $\log2\le1\le y$, $c\ge0$ and $\log x\le y$.
+(ii) $\log k\le\log x^c=c\log x\le cy\le(1+c)y$, using $c\ge0$ and $y\ge0$.
+(iii) $(k-3)\log2=k\log2-3\log2\le k\log2\le k$, since $\log2\ge0$ and $\log2\le1$, $k\ge0$.
+(iv) $1-\bar\delta\ge\frac12>0$, so $0<(1-\bar\delta)^{-1}\le2$.
+(v) Let $x\ge x_0$. The inequality $\log(x^{\eps/2})\le x^{\eps/2}-1$ gives $\frac\eps2\log x<x^{\eps/2}$, so $\log x<\frac2\eps x^{\eps/2}\le x^{\eps/2}x^{\eps/2}=x^\eps$, since $x\ge(2/\eps)^{2/\eps}$ means $x^{\eps/2}\ge2/\eps$. If $Q\le0$ the second inequality holds because $x^\eps>0$; if $Q>0$, then $x\ge Q^{1/\eps}$ and $x^\eps\ge Q$ because $t\mapsto t^\eps$ is increasing on $(0,\infty)$.
+\end{proof}
+\noindent For (v) the formalization proves only the existence of some $x_0$, from $\log x=o(x^\eps)$ and $x^\eps\to\infty$ as $x\to\infty$; the explicit value of $x_0$ given here is not used later.
+
+% ------------------------------------------------------------------ R13
+\begin{lemma}[Core numerical inequality]\label{res:P3.S3.R13}\Origin{F}
+Let $y$, $y_D$, $y_L$, $n_T$, $a$, $b$, $b'$, $k$, $m$, $L$, $L_a$, $X''$, $B_0$, $N_c$, $s_A$, $\ell_W$, $\ell_k$, $\ell_H$, $\vartheta$, $\mathsf F$, $K$, $\beta_H$, $\beta_K$ and $c_{\mathrm{Div}}$, $c_E$, $c_H$, $c_{\mathrm{Count}}$, $c_{\mathrm{Slope}}$, $c_{\mathrm{Sl1}}$, $c_{\mathrm{Loss}}$ be real numbers such that
+\begin{enumerate}[label=(\roman*)]
+\item $y\ge1$, $y_D\ge1$, $y_L\ge1$;
+\item $n_T\ge1$, $a\ge1$, $0\le b\le a$, $k>0$, $0\le m\le k$, $mb\le a$;
+\item $0\le L\le2y$, $0\le L_a\le2y$, $b'\ge0$, $kb'\le a$, $0\le X''\le a$, $B_0\ge0$, $N_c\ge0$;
+\item $0\le s_A\le2n_Ta$, $\ell_W\le a$, $0\le\ell_k\le\beta_Ky$, $0\le\ell_H\le\beta_Hy$, $0\le\vartheta\le2$, $\mathsf F\le Ky\,n_Ta$;
+\item each of $c_{\mathrm{Div}},c_E,c_H,c_{\mathrm{Count}},c_{\mathrm{Slope}},c_{\mathrm{Sl1}},c_{\mathrm{Loss}}$ lies in $[0,K]$;
+\item $\beta_H\ge1$, $\beta_K\ge1$ and $200(1+K)^2\beta_H\beta_K\le y$.
+\end{enumerate}
+Put $\mathcal P_L=c_{\mathrm{Loss}}n_Tmb\,y_L$, $\mathcal Q=c_{\mathrm{Sl1}}\mathcal P_L+c_{\mathrm{Sl1}}n_Tm(\frac ak+b')c_{\mathrm{Count}}mL+c_{\mathrm{Sl1}}X''+1$,
+\begin{multline*}
+\mathcal U=c_{\mathrm{Slope}}n_TaL_a\Bigl(2+\frac mk\Bigr)+2mc_EB_0+c_H(n_TaL_a+mB_0)\\
++s_Ac_{\mathrm{Count}}\ell_k+c_{\mathrm{Sl1}}mB_0+\mathcal Q,
+\end{multline*}
+and
+\begin{multline*}
+\mathcal E=s_Ac_{\mathrm{Count}}\Bigl(L_a+\frac{m^2L_a}k\Bigr)+c_{\mathrm{Div}}n_TaL_a+c_{\mathrm{Div}}m(B_0+N_c)y_D+mc_EB_0\\
++c_{\mathrm{Slope}}n_TaL_a\Bigl(1+\frac mk\Bigr)+\ell_W+\mathcal P_L+\mathcal Q+\vartheta\bigl(4\ell_H(\mathcal U+b)+\mathsf F\bigr).
+\end{multline*}
+Then
+\[
+\mathcal E\le y_Dy_L\,y^3\Bigl(n_Ta\Bigl(1+\frac{m^2}k\Bigr)+m(B_0+N_c)\Bigr).
+\]
+\end{lemma}
+\begingroup\raggedright
+\Lean{Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}LErr.\allowbreak{}core\_ineq}
+\endgroup
+\begin{proof}
+From (v), $K\ge0$. Put
+\[
+\Xi=n_Ta\Bigl(1+\frac{m^2}k\Bigr)+m(B_0+N_c),\qquad y_\ast=y_Dy_Ly,\qquad P=y_\ast\,\Xi .
+\]
+All of $n_Ta$, $n_Tam^2/k$, $mB_0$, $mN_c$ are non-negative, so each of $n_Ta$, $n_Ta(1+m^2/k)$, $n_Tam^2/k$, $mB_0$, $m(B_0+N_c)$ is at most $\Xi$; and $a\le n_Ta$, so $\Xi\ge a\ge1$. Since $y,y_D,y_L\ge1$, we have $y_\ast\ge y$, $y_\ast\ge y_D$, $y_\ast\ge y_L$, $y_\ast\ge1$, hence $P\ge\Xi\ge1$, $L\le2y_\ast$, $L_a\le2y_\ast$, $\ell_k\le\beta_Ky_\ast$. Finally $0\le m/k\le1$. Each line below is followed by the term of $\Xi$ that pays for it (for the passage from $\Xi$ to the bracket $\Brk$ see the budget line after \cref{res:P3.S3.R14}).
+\begin{enumerate}[label=(T\arabic*)]
+\item $s_Ac_{\mathrm{Count}}(L_a+m^2L_a/k)=s_A(1+m^2/k)\cdot c_{\mathrm{Count}}L_a\le2n_Ta(1+m^2/k)\cdot K\cdot2y_\ast\le4KP$. \emph{Budget}: $n_Ta(1+m^2/k)$.
+\item $c_{\mathrm{Div}}n_TaL_a\le K\,\Xi\,2y_\ast=2KP$, and $c_{\mathrm{Div}}m(B_0+N_c)y_D\le K\,\Xi\,y_\ast=KP$. \emph{Budget}: $n_Ta$, resp.\ $m(B_0+N_c)$.
+\item $mc_EB_0=c_E\cdot mB_0\le KP$. \emph{Budget}: $mB_0$.
+\item $c_{\mathrm{Slope}}n_TaL_a(1+m/k)\le K\,\Xi\,2y_\ast\cdot2=4KP$. \emph{Budget}: $n_Ta$.
+\item $\ell_W\le a\le\Xi\le P$. \emph{Budget}: $n_Ta$.
+\item $0\le\mathcal P_L=c_{\mathrm{Loss}}n_T(mb)y_L\le K\,n_Ta\,y_\ast\le KP$. \emph{Budget}: $n_Ta$.
+\item From $kb'\le a$ and $k>0$, $b'\le a/k$, so $0\le n_Tm^2(a/k+b')\le2n_Tam^2/k\le2\Xi$, and $c_{\mathrm{Sl1}}n_Tm(a/k+b')c_{\mathrm{Count}}mL=c_{\mathrm{Sl1}}c_{\mathrm{Count}}L\cdot n_Tm^2(a/k+b')\le K\cdot K\cdot2y_\ast\cdot2\Xi=4K^2P$. With $c_{\mathrm{Sl1}}\mathcal P_L\le K^2P$ (by (T6)), $c_{\mathrm{Sl1}}X''\le Ka\le KP$ and $1\le P$, this gives $\mathcal Q\le(5K^2+K+1)P$. \emph{Budget}: $n_Tam^2/k$ and $n_Ta$.
+\item $c_{\mathrm{Slope}}n_TaL_a(2+m/k)\le K\,\Xi\,2y_\ast\cdot3=6KP$; $2mc_EB_0\le2KP$; $c_H(n_TaL_a+mB_0)\le K(2y_\ast\Xi+P)=3KP$; $s_Ac_{\mathrm{Count}}\ell_k\le2\Xi\cdot K\cdot\beta_Ky_\ast=2K\beta_KP$; $c_{\mathrm{Sl1}}mB_0\le KP$; $b\le a\le P$. With (T7), $\mathcal U+b\le c_UP$, where
+\[
+c_U=5K^2+13K+2K\beta_K+2\ \ge0 .
+\]
+\emph{Budget}: $n_Ta$, $mB_0$, and (through $\mathcal Q$) $n_Tam^2/k$.
+\item $\mathsf F\le Ky\,n_Ta\le KP$. \emph{Budget}: $n_Ta$.
+\item Since $0\le\ell_H\le\beta_Hy$ and $c_UP\ge0$, (T8) gives $4\ell_H(\mathcal U+b)\le4\ell_Hc_UP\le4\beta_Hy\,c_UP$; with (T9) and $0\le\vartheta\le2$, the bracket $4\beta_Hyc_UP+KP$ being non-negative, $\vartheta\bigl(4\ell_H(\mathcal U+b)+\mathsf F\bigr)\le2\bigl(4\beta_Hy\,c_UP+KP\bigr)$. \emph{Budget}: those of (T8) and (T9), that is $n_Ta$, $mB_0$ and $n_Tam^2/k$.
+\end{enumerate}
+The terms of $\mathcal E$ other than the last one are bounded in (T1) to (T7) by $(4K+3K+K+4K+1+K+5K^2+K+1)P=(5K^2+14K+2)P$. Adding (T10) and writing $c_0=5K^2+16K+2$, we get, since $P\le yP$ (as $y\ge1$, $P\ge0$),
+\[
+\mathcal E\le c_0P+8\beta_Hc_U\,yP\le\bigl(c_0+8\beta_Hc_U\bigr)\,yP .
+\]
+Since $\beta_K\ge1$, $c_U\le(5K^2+13K+2)\beta_K+2K\beta_K=(5K^2+15K+2)\beta_K$; since $\beta_H\beta_K\ge1$,
+\begin{align*}
+c_0+8\beta_Hc_U&\le\bigl(c_0+8(5K^2+15K+2)\bigr)\beta_H\beta_K\\
+&=(45K^2+136K+18)\beta_H\beta_K\le200(1+K)^2\beta_H\beta_K,
+\end{align*}
+the last step because $200(1+K)^2-(45K^2+136K+18)=155K^2+264K+182\ge0$. By (vi) the right side is at most $y$, so $\mathcal E\le y^2P=y_Dy_Ly^3\,\Xi$.
+\end{proof}
+
+% ------------------------------------------------------------------ R14
+\begin{proposition}[Closed form of the error under size windows]\label{res:P3.S3.R14}\Origin{F}
+Let $(\mathcal D,\mathcal C,X'')$ be a skeleton datum and $\eK,K\in\R$. Say that $(\mathcal D,\mathcal C,X'')$ \emph{satisfies the error windows with constants $(\eK,K)$} if:
+\begin{enumerate}[label=(EW\arabic*)]
+\item $x\ge1$, $0<\eps\le1$, $b\ge1$, $xb\le a$, $\abs{\Top}\ge1$, $m\le x^{1/2+\eps/2}$, $xm\le k$;
+\item $\eK\ge0$, $1\le k\le x^{\eK}$, $k\le a$;
+\item $0\le L\le2x^\eps$, $0\le L_a\le2x^\eps$, $b'\ge0$, $kb'\le a$, $0\le X''\le a$, $0\le a_t\le2a$ for all $t\in\Top$, $B_0\ge0$, $N_c\ge0$;
+\item $\log\#\mathcal W(u_0)\le(k-3)\log2$ for every class $u_0$;
+\item $\bar\delta\le\frac12$, $\bar\eta\ge0$, $\bar e\ge0$;
+\item $c_{\mathrm{Div}},c_E,c_H,c_{\mathrm{Count}},c_{\mathrm{Slope}},c_{\mathrm{Sl1}},c_{\mathrm{Loss}}\in[0,K]$ and $e_{\mathrm{Div}},e_{\mathrm{Loss}},\cHH\ge0$;
+\item \emph{(frame window)} $(\bar\eta+4\sqrt{\bar e})\,x^{\cHH}b\le K\,x^\eps\abs{\Top}\,a$.
+\end{enumerate}
+If $(\mathcal D,\mathcal C,X'')$ satisfies the error windows with constants $(\eK,K)$ and
+\begin{equation}\label{eq:P3S3-large}
+\log x\le x^\eps,\qquad 200(1+K)^2(1+\cHH)(1+\eK)\le x^\eps,
+\end{equation}
+then for every class $u_0$
+\[
+\mathrm{Err}(u_0)\le x^{(e_{\mathrm{Div}}+e_{\mathrm{Loss}}+3)\eps}\Bigl(\abs{\Top}\,a\Bigl(1+\frac{m^2}k\Bigr)+m(B_0+N_c)\Bigr).
+\]
+\end{proposition}
+\begingroup\raggedright
+\Lean{Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}LChain.\allowbreak{}errX5at\_le, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}LErr.\allowbreak{}ErrWindows0, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}LErr.\allowbreak{}ErrWindows, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}LErr.\allowbreak{}ConstsBound, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}LErr.\allowbreak{}LargeX, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}LErr.\allowbreak{}CErr, Formalism.\allowbreak{}LFunctionChainParameters.\allowbreak{}LErr.\allowbreak{}ErrText}
+\endgroup
+\begin{proof}
+By (EW1), (EW2) and (EW5), $x>0$, $k>0$, $\bar\delta<1$ and $\bar e\ge0$, so $\mathrm{Err}(u_0)$ is defined (\cref{res:P3.S3.R02}); none of (S1) to (S11) is used. Fix $u_0$ and apply \cref{res:P3.S3.R13} with
+\begin{gather*}
+y=x^\eps,\quad y_D=x^{e_{\mathrm{Div}}\eps},\quad y_L=x^{e_{\mathrm{Loss}}\eps},\quad n_T=\abs{\Top},\quad s_A=\mathsf A,\\
+\ell_W=\log\#\mathcal W(u_0),\quad \ell_k=\log k,\quad \ell_H=\log(1+x^{\cHH}),\quad \vartheta=(1-\bar\delta)^{-1},\\
+\mathsf F=(\bar\eta+4\sqrt{\bar e})\,x^{\cHH}b,\quad \beta_H=1+\cHH,\quad \beta_K=1+\eK,
+\end{gather*}
+and with the entries $a,b,b',k,m,L,L_a,X'',B_0,N_c$ of the record and the constants of $\mathcal C$. Its hypotheses hold:
+(i) $x\ge1$ and $\eps,e_{\mathrm{Div}}\eps,e_{\mathrm{Loss}}\eps\ge0$, so $y,y_D,y_L\ge1$.
+(ii) $\abs{\Top}\ge1$; $b\le xb\le a$ as $b\ge0$, $x\ge1$, so $0\le b\le a$ and $a\ge b\ge1$; $k\ge1>0$; since $\frac12+\frac\eps2\le1$ and $x\ge1$, $m\le x^{1/2+\eps/2}\le x$; hence $m\le xm\le k$ (as $m\ge0$, $x\ge1$) and $mb\le xb\le a$.
+(iii) is (EW3).
+(iv) $0\le\mathsf A\le\sum_t2a=2\abs{\Top}a$ by (EW3); $\log\#\mathcal W(u_0)\le(k-3)\log2\le k\le a$ by (EW4), \cref{res:P3.S3.R12}~(iii) and (EW2); $0\le\log k\le(1+\eK)x^\eps$ by $k\ge1$ and \cref{res:P3.S3.R12}~(ii) (with $c=\eK$, $y=x^\eps$, using \eqref{eq:P3S3-large}); $0\le\log(1+x^{\cHH})\le(1+\cHH)x^\eps$ by $x^{\cHH}\ge1$ and \cref{res:P3.S3.R12}~(i); $0\le\vartheta\le2$ by \cref{res:P3.S3.R12}~(iv); $\mathsf F\le Kx^\eps\abs{\Top}a$ is (EW7).
+(v) is (EW6). (vi) $\beta_H,\beta_K\ge1$ by (EW6), (EW2), and $200(1+K)^2\beta_H\beta_K\le y$ is \eqref{eq:P3S3-large}.
+
+With these substitutions $\mathcal P_L=\Lo_P$, $\mathcal Q=\Lo^\ast$, $\mathcal U=\mathsf K_3+\Lo^\ast=\mathsf U$ (the four terms of $\mathcal U$ before $c_{\mathrm{Sl1}}mB_0$ being $c_{\mathrm{Slope}}\abs{\Top}aL_a(2+m/k)+\mathsf V$), and the first five terms of $\mathcal E$ are $\mathsf K_0$; so $\mathcal E=\mathrm{Err}(u_0)$. Since $x>0$, $y_Dy_Ly^3=x^{(e_{\mathrm{Div}}+e_{\mathrm{Loss}}+3)\eps}$, and \cref{res:P3.S3.R13} is the assertion.
+\end{proof}
+\noindent\emph{Budget.} The right side of \cref{res:P3.S3.R14} is $x^{(e_{\mathrm{Div}}+e_{\mathrm{Loss}}+3)\eps}\,\Xi$ with $\Xi=\abs{\Top}a(1+m^2/k)+m(B_0+N_c)$, and the term of $\Xi$ that pays for each term of $\mathrm{Err}(u_0)$ is named in (T1) to (T10) of the proof of \cref{res:P3.S3.R13}; the estimates of \cref{res:P3.S3.R12} create no error term. In Part XIV the entries $B_0$ and $N_c$ are bounded by the two summands $2nmb\,x^\eps$ and $\abs{\Thick}\,kb\,x^{2\eps}/n^2$ of the bracket, so that $\Xi\le\Brk$ there (\cref{res:P14.S7.R03}); this is not used in the present section.

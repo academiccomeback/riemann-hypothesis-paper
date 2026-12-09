@@ -1,0 +1,441 @@
+% P13_S6.tex -- Part XIII, Section 6: the numerical inequality and the division link
+% (units P13.S6.R01 to P13.S6.R07, in file order). Body only.
+
+\section{The numerical inequality and the division link}
+
+This section assembles the division link $\LDIV(\Cabs,\CH)$ of \cref{res:P3.S4.R18}. It proves the numerical division inequality, a statement about real numbers which turns the covolume bound for the glued row lattice and the height ledger into (DIV7) (\cref{res:P13.S6.R01}); the arithmetic of the covolume row and of the error budget (\cref{res:P13.S6.R02}); the comparison (DIV9) of the explicit heights of two words (\cref{res:P13.S6.R03}); the rationality of the divided period maps and the full rank of the row lattice, which give (DIV5) and the first half of (DIV4) (\cref{res:P13.S6.R05}); and the frame bound (DIV2) (\cref{res:P13.S6.R04}). The statements imported from other Parts are listed in \cref{res:P13.S6.R06}, and \cref{res:P13.S6.R07} derives the conditional division link $L^t_{\rm DIV}(\Cabs,\CH)$ from a rows face and ten inputs (\cref{res:P13.S6.R07.D1}). The closed form on designs is derived from it in Part~XIV (\cref{res:P14.S7.R08}).
+
+\smallskip
+\noindent\emph{Conventions of this section.} $\phi(y)=y\log y-y$; at a point, $\overline{\log\kappa_R}=[\LL:\Q]^{-1}\sum_{e\colon\LL\to\C}\log\kappa_R(e)$ (\cref{res:P13.S1.R02}~(c)); $\mathrm{MAIN}(u)$, $B_0$, $N_c$, $\mathrm{La}$, $\log\Om$ are as in \cref{res:P3.S4.R18}; for a statement $A$ about real numbers, $[A]=1$ if $A$ holds and $[A]=0$ otherwise. For a point with size data we put
+\[
+\Psi=1+f+k+m+t+N_m+\Lx ,\qquad M_t=\max(C_t,5)+3,
+\]
+with $C_t$ the constant of (S20) of \cref{res:P3.S4.R03}. ``Eventually'' for a family $\Fam$ means: there is $x_0$ such that the statement holds at $\mathsf P_{x,i}$ for all $x\ge x_0$ with $x>\xF$ and all $i\in I(x)$ (\cref{res:P3.S4.R09}).
+
+%=====================================================================
+\begin{proposition}[The numerical division inequality]\label{res:P13.S6.R01}\Origin{F}
+Let $\mathcal J$, $\mathsf T$ and $I$ be finite sets, $\mathsf T_0\subseteq\mathsf T$, and $\phi^\sharp\colon\R\to\R$ any function. Let
+\begin{gather*}
+x,\ \eps,\ \Lx,\ b,\ a,\ \rd,\ \mathrm{La},\ B_0,\ N_c,\ m,\ f,\ k,\ N_m,\\
+S_c,\ t,\ \eta,\ w_\flat,\ b',\ \lambda_0,\ C_0,\ c_e,\ C_h,\ n_V,\ L',\ \ell_\Om,\ \ell_T
+\end{gather*}
+be real numbers, and let $a_\rho$ ($\rho\in\mathsf T$), $\mathrm{pq}_j$ ($j\in\mathcal J$) and $w_{j,\rho}$, $e_{j,\rho}$, $\delta_{j,\rho}$, $\ell_{H}(j,\rho)$, $\nu_{j,\rho,i}$ ($j\in\mathcal J$, $\rho\in\mathsf T$, $i\in I$) be real numbers. Assume:
+\begin{enumerate}[label=(N\arabic*),leftmargin=*]
+\item $x>1$, $\eps>0$, $\Lx=x^{\eps}$, $b=e^{\Lx}$, $a=xb$, $\rd\ge1$, $\log\rd\le\Lx$, $\log x\le\Lx$, $\mathrm{La}=\log(a\,\rd)$, $B_0=f\,m\,b\,x^{\eps}$, $N_c\ge0$;
+\item $\abs{\mathcal J}=m$, $\abs{\mathsf T}\le f$, $m\ge1$, $f\ge1$, $k\ge1$, $k+m\le N_m$; $S_c,t,\eta,b',\lambda_0,n_V,L'\ge0$ and $n_V\le N_m$;
+\item $0\le w_{j,\rho}\le2b$, $\abs{\mathrm{pq}_j-k}\le m$, $\abs{\ell_\Om}\le\mathrm{La}$;
+\item $m\lambda_0\le b$, $N_m^2\le b$, $m^3N_m^2\Lx\le b$, $m\eta N_m\Lx\le b$, $kN_m\le b$, $kS_c\le w_\flat$, $m(t+1)\eta\le w_\flat$, $N_mw_\flat\le b$, $b'N_m\le a$, $mkb'\le a$;
+\item $1\le C_0\le c_e$, $0\le C_h\le C_0$, $C_hL'\le C_0\,\mathrm{La}$;
+\item for all $j,\rho$, writing $\Phi_{j,\rho}=\sum_{i\in I}\phi^\sharp(\nu_{j,\rho,i})$ and $\nu_{j,\rho}=\sum_{i\in I}\nu_{j,\rho,i}$:
+\begin{gather*}
+\Phi_{j,\rho}-\ell_H(j,\rho)\le[\rho\in\mathsf T_0]\,\phi^\sharp(a_\rho)+e_{j,\rho},\qquad \nu_{j,\rho}=[\rho\in\mathsf T_0]\,a_\rho+k\,w_{j,\rho}+\delta_{j,\rho},\\
+e_{j,\rho}\le C_0\bigl(w_{j,\rho}+S_c+N_m^2+m(t+1)\eta\bigr)\mathrm{La},\\
+\abs{\delta_{j,\rho}}\le C_0\bigl(w_{j,\rho}+k(N_m+S_c)+m(t+1)\eta+[\rho\in\mathsf T_0]\,kb'\bigr).
+\end{gather*}
+\end{enumerate}
+Put
+\begin{align*}
+h_A&=-\sum_{\rho\in\mathsf T_0}a_\rho\ell_T+C_h\bigl(\abs{\mathsf T_0}\,b'N_m+f(m\eta+S_c)N_m+fN_m^2\bigr)\mathrm{La},\\
+h_{B,j}&=\sum_{\rho\in\mathsf T}\bigl(\Phi_{j,\rho}-\nu_{j,\rho}\,\ell_\Om\bigr)+C_hfN_m^2\bigl(\mathrm{La}+m^3\Lx\bigr),\\
+h_{X,j}&=\sum_{\rho\in\mathsf T}\ell_H(j,\rho)-C_hf\,n_V^2L',
+\end{align*}
+and $h^{\rm num}=h_A+\sum_{j\in\mathcal J}(h_{B,j}-h_{X,j})$. Let $\mu_C,\mu_0,F,L_{\rm pass},E_b$ be real numbers with
+\begin{enumerate}[label=(D\arabic*),leftmargin=*]
+\item $\mu_C\le\mu_0+L_{\rm pass}$;
+\item $\mu_0\le\sum_{j}\sum_{\rho}\mathrm{pq}_j\,w_{j,\rho}\,\ell_\Om+2F+E_b$;
+\item $L_{\rm pass}\le1+C_0\,m\lambda_0$;
+\item $E_b\le c_e\,m\,x^{\eps}(B_0+N_c)$.
+\end{enumerate}
+Then
+\begin{multline*}
+\mu_C+h^{\rm num}-2F\ \le\ \sum_{\rho\in\mathsf T_0}\Bigl(m\bigl(\phi^\sharp(a_\rho)-a_\rho\ell_\Om\bigr)-a_\rho\ell_T\Bigr)\\
++(50C_0+10)\abs{\mathsf T_0}\,a\,\mathrm{La}+60\,c_e\,m\,x^{\eps}(B_0+N_c).
+\end{multline*}
+\end{proposition}
+{\raggedright\Lean{Formalism.L2.DIV.RecNums.divIneq, Formalism.L2.DIV.RecNums, Formalism.L2.DIV.RecNums.hA, Formalism.L2.DIV.RecNums.hB, Formalism.L2.DIV.RecNums.hX, Formalism.L2.DIV.RecNums.hu, Formalism.L2.DIV.RecNums.rhs, Formalism.L2.DIV.RecNums.errB, Formalism.DivisionValues.DivIneqRecord, Formalism.DivisionValues.divIneqRecord; also Formalism.DivisionValues.DivisorInequalityBounds.divIneqRecord\_of, Formalism.DivisionValues.TheoremDivIneq, Formalism.DivisionValues.divisor\_inequality, Formalism.DivisionValues.DivAssembly, Formalism.DivisionValues.divisor\_inequality\_assembly, Formalism.DivisionValues.AbsorbE, Formalism.DivisionValues.error\_absorption}\par}
+
+\noindent In \cref{res:P13.S6.R07} the records are arbitrary families of numbers satisfying (N1) to (N6) ((DP4) of \cref{res:P13.S6.R07.D1}). The records which the formalization constructs for the division packages (Part~XIV) are the following specialisation: $\mathcal J$ is the set of lifts, $\mathsf T=\Pl$, $\mathsf T_0$ the set of top places, $\phi^\sharp=\phi$ (with the totality conventions of \cref{res:P3.S4.R15}), $\nu_{j,\rho,i}=\nu^u_{j,\rho,i}$, $\ell_H(j,\rho)=\log\operatorname{Hook}_{k+j-1}(a^+_{j,\rho})$, $\ell_\Om=\log\Om$, $\ell_T=\log\Tu u$, $\mathrm{pq}_j=p_j-q_j=(k+j-1)-(m-j)$, $C_h=C_{sz}$, $n_V=r+t$; (N6) is \cref{res:P5.S2.R09}, and then $h^{\rm num}=h^{\rm expl}_u(C_{sz})+\overline{\log\kappa_R}$ (\cref{res:P13.S1.R02}~(c)). Only $\abs{\mathrm{pq}_j-k}\le m$ is used of the signatures.
+
+\begin{proof}
+\emph{Step 1 (assembly).} By (N2) and (N5), $e^K:=C_hfN_m^2(\mathrm{La}+m^3\Lx)$, $e^X:=m\,C_hf\,n_V^2L'$ and $e^P:=C_h(\abs{\mathsf T_0}b'N_m+f(m\eta+S_c)N_m+fN_m^2)\mathrm{La}$ are the constant parts of $h_{B,j}$, of $-\sum_jh_{X,j}$ and of $h_A$ (here $\abs{\mathcal J}=m$ is used for $e^X$). By (D1), (D2) and the definitions,
+\begin{multline*}
+\mu_C+h^{\rm num}-2F\le\sum_{j,\rho}\bigl(\mathrm{pq}_jw_{j,\rho}\ell_\Om+\Phi_{j,\rho}-\ell_H(j,\rho)-\nu_{j,\rho}\ell_\Om\bigr)\\
+-\sum_{\rho\in\mathsf T_0}a_\rho\ell_T+L_{\rm pass}+E_b+m\,e^K+e^X+e^P .
+\end{multline*}
+For fixed $(j,\rho)$, (N6) gives $\nu_{j,\rho}\ell_\Om=[\rho\in\mathsf T_0]a_\rho\ell_\Om+kw_{j,\rho}\ell_\Om+\delta_{j,\rho}\ell_\Om$ and $\Phi_{j,\rho}-\ell_H(j,\rho)\le[\rho\in\mathsf T_0]\phi^\sharp(a_\rho)+e_{j,\rho}$, so the summand is at most
+\[
+[\rho\in\mathsf T_0]\bigl(\phi^\sharp(a_\rho)-a_\rho\ell_\Om\bigr)+e_{j,\rho}+\abs{\mathrm{pq}_j-k}\,\abs{w_{j,\rho}}\,\abs{\ell_\Om}+\abs{\delta_{j,\rho}}\,\abs{\ell_\Om}.
+\]
+Summing over $j\in\mathcal J$ ($\abs{\mathcal J}=m$) gives $\mu_C+h^{\rm num}-2F\le\mathrm{MAIN}^{\rm num}+\mathcal E$, where $\mathrm{MAIN}^{\rm num}$ is the first sum on the right of the assertion and
+\[
+\mathcal E=L_{\rm pass}+E_b+m\,e^K+e^X+e^P+\sum_{j,\rho}e_{j,\rho}+\sum_{j,\rho}\abs{\mathrm{pq}_j-k}\abs{w_{j,\rho}}\abs{\ell_\Om}+\sum_{j,\rho}\abs{\delta_{j,\rho}}\abs{\ell_\Om}.
+\]
+
+\emph{Step 2 (elementary consequences of (N1) to (N4)).} $\Lx\ge1$ and $b\ge1$ (as $x>1$, $\eps>0$); $a>0$; $\mathrm{La}=\log x+\Lx+\log\rd$, hence $0\le\mathrm{La}\le3\Lx$. Put $\omega=(c_e/C_0)\,x^{\eps}\ge x^{\eps}\ge1$, $Z_T=m(B_0+N_c)\omega$ and $Z_A=\abs{\mathsf T_0}\,a\,\mathrm{La}\ge0$. Since $B_0=fmb\Lx$, $m\ge1$, $N_c\ge0$ and $\omega\ge1$: $m\,fmb\Lx\le Z_T$, $fmb\Lx\le Z_T$, $fb\le fb\Lx\le fmb\Lx$, and $1\le b\le Z_T$. From $N_m\ge k+m\ge2$, $k\ge1$ and (N4): $S_c\le kS_c\le w_\flat\le N_mw_\flat\le b$, $S_cN_m\le w_\flat N_m\le b$, $m(t+1)\eta\le b$, $N_m^2\mathrm{La}\le3b\Lx$.
+
+\emph{Step 3 (absorption).} Each term of $\mathcal E$ is bounded as follows.
+(i) $L_{\rm pass}\le1+C_0m\lambda_0\le(1+C_0)Z_T$ by (D3), $1\le Z_T$ and $m\lambda_0\le b\le Z_T$.
+(ii) $E_b\le c_emx^{\eps}(B_0+N_c)=C_0Z_T$ by (D4).
+(iii) $m\,e^K\le mC_0(fN_m^2\mathrm{La}+fm^3N_m^2\Lx)\le mC_0(3fb\Lx+fb)\le4C_0Z_T$.
+(iv) $e^X\le mfN_m^2\,C_0\mathrm{La}\le3C_0\,fmb\Lx\le3C_0Z_T$, by $n_V^2\le N_m^2$ and $0\le C_hL'\le C_0\mathrm{La}$.
+(v) $e^P\le C_0(\abs{\mathsf T_0}b'N_m+fm\eta N_m+fS_cN_m+fN_m^2)\mathrm{La}\le C_0(Z_A+3fb+3fb\Lx+3fb\Lx)\le C_0Z_A+9C_0Z_T$, using $b'N_m\le a$, $m\eta N_m\mathrm{La}\le3m\eta N_m\Lx\le3b$, $S_cN_m\le b$.
+(vi) $w_{j,\rho}+S_c+N_m^2+m(t+1)\eta\le5b$, so $e_{j,\rho}\le15C_0b\Lx$; there are at most $mf$ pairs, so $\sum e_{j,\rho}\le15C_0Z_T$.
+(vii) $\abs{\mathrm{pq}_j-k}\abs{w_{j,\rho}}\abs{\ell_\Om}\le m\cdot2b\cdot3\Lx$, so the sum is $\le6m\,fmb\Lx\le6Z_T$.
+(viii) $w_{j,\rho}+kN_m+kS_c+m(t+1)\eta\le5b$, so $\abs{\delta_{j,\rho}}\abs{\ell_\Om}\le5C_0b\mathrm{La}+[\rho\in\mathsf T_0]C_0kb'\mathrm{La}$; summing, $\le15C_0\,fmb\Lx+C_0\abs{\mathsf T_0}(mkb')\mathrm{La}\le15C_0Z_T+C_0Z_A$.
+Adding (i) to (viii): $\mathcal E\le(7+48C_0)Z_T+2C_0Z_A\le(50C_0+10)(Z_A+Z_T)$, as $C_0\ge1$, $Z_A,Z_T\ge0$.
+
+\emph{Step 4 (constants).} $(50C_0+10)Z_T=(50C_0+10)\frac{c_e}{C_0}\,m\,x^{\eps}(B_0+N_c)\le60\,c_e\,m\,x^{\eps}(B_0+N_c)$, because $(50C_0+10)/C_0\le60$ for $C_0\ge1$ and $c_e\ge0$. With Step 1 this is the assertion.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Covolume row and error budget; import]\label{res:P13.S6.R02}\Origin{F}
+Let the numbers of \cref{res:P13.S6.R01} satisfy (N1) and (N2), with $\mathcal J=\{1,\dots,m\}$, and put $p_j-q_j=(k+j-1)-(m-j)$. Let $C\in\R$ and, for $j\in\mathcal J$,
+\begin{gather*}
+l_{3,j}=\sum_{\rho\in\mathsf T}(p_j-q_j)\,w_{j,\rho}\,\ell_\Om+C\,B_0\log\log x,\\
+\mathcal E_{1,j}=C\,x^{\eps}(B_0+N_c),\qquad E_{l3}=m\,C\,B_0\log\log x .
+\end{gather*}
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item (\emph{covolume row}) $\sum_jl_{3,j}=\sum_j\sum_\rho(p_j-q_j)w_{j,\rho}\ell_\Om+E_{l3}$.
+\item (\emph{error budget}) Let $\mathcal E_0,\mathcal E_3,\mathcal E_{2,j}$ ($j\in\mathcal J$) and $c_3,c_G,c_2,c_E$ be real numbers with $C\ge0$, $CB_0\log\log x\le c_3x^{\eps}(B_0+N_c)$, $\mathcal E_0\le c_G\,m\,x^{\eps}(B_0+N_c)$, $\mathcal E_{2,j}\le c_2x^{\eps}(B_0+N_c)$ for all $j$, $\mathcal E_3\le c_E\,m\,x^{\eps}(B_0+N_c)$ and $c_3+c_G+C+c_2+c_E\le c_e$. Then
+\[
+E_{l3}+\mathcal E_0+\sum_j\bigl(\mathcal E_{1,j}+\mathcal E_{2,j}\bigr)+\mathcal E_3\le c_e\,m\,x^{\eps}(B_0+N_c).
+\]
+\item (\emph{the budget at a point}) Let $C\ge0$, let $s,d_G\ge1$ be integers and $\lambda_0,\beta_j,c_{13},c_G,c_D$ real numbers with $\lambda_0+\log s\le c_G\,m\,x^{\eps}(B_0+N_c)$, $\beta_j\le c_{13}x^{\eps}(B_0+N_c)$, $\log d_G+\log s\le c_Dx^{\eps}(B_0+N_c)$ and $2C+c_G+c_{13}+c_D+1\le c_e$. Then the hypotheses of (b) hold for $\mathcal E_0=\lambda_0+\log s$, $\mathcal E_{2,j}=\beta_j+\log d_G+\log s$, $\mathcal E_3=1$, $c_3=C$, $c_2=c_{13}+c_D$, $c_E=1$.
+\item (\emph{forced divisibility in coordinates}) Let $\mathsf L$ be size data on a point (\cref{res:P3.S4.R03}) and let an indefinite datum with numbers $F_0(w,j)$ (\cref{res:P13.S1.R03}~(e),(f)) on the places of $\LL$ satisfy (Unt), with its lifts identified with $\{1,\dots,m\}$. If $F_0(w,j)=F(j,w)$ for all places $w$ and lifts $j$, then $2\sum_j\sum_{w\in\mathrm{Tw}}\ell_we_wF_0(w,j)=\Fo$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.L2.DIV.l3main\_of\_scale, Formalism.L2.DIV.DivInputs0R (fields El3, L3main, errB), Formalism.L2.DIV.DivInputsDef3 (fields El3, L3main, errB), Formalism.L2.DIV.errB\_of\_units, Formalism.L2.Indef.IndefData.L3, Formalism.L2.Indef.IndefScale.num, Formalism.L2.DIV.ZscOfNum3, Formalism.L2.DIV.FTie, Formalism.L2.DIV.two\_FoOfR\_eq\_Fo; also Formalism.L2.DIV.ZscOfNum, Formalism.L2.DIV.l3main\_ofNum, Formalism.L2.DIV.errB\_ofNum, Formalism.L2.DIV.lgDef, Formalism.L2.DIV.etaSumBound, Formalism.L2.DIV.NumDatum.unitE, Formalism.L2.DIV.NumDatum.logLog\_le, Formalism.L2.DIV.two\_sumTw\_eq\_Fo, Formalism.L2.DIV.FoOfR}\par}
+
+\noindent The \emph{import} is the covolume row: in the division inputs of \cref{res:P13.S6.R07} the numbers $l_{3,j}$ and $\mathcal E_{1,j}$ are the numbers (L3) and $E_1(j)$ of the row side (\cref{res:P13.S1.R03}~(f)); the condition (L3), $\lcv(M_j)/D\le l_{3,j}$, is the covolume row of the record, which is the covolume bound of Theorem~X (\cref{res:P9.S9.R11}) at the points of a design (\cref{res:P14.S4.R12}), and $\mathcal E_{1,j}$ bounds the twisted sums of (ON). Part (c) records the form in which the formalization verifies the budget (b) at a point: there $\lambda_0=\log\abs G$ for a finite group $G$ which is part of the data from which the numbers are computed, and $s$, $d_G$, $\beta_j$ are parameters of that verification, whose values are fixed where the division packages are constructed (Part~XIV). Nothing in this section uses their values.
+
+\begin{proof}
+(a) $\sum_jl_{3,j}=\sum_j\sum_\rho(p_j-q_j)w_{j,\rho}\ell_\Om+\abs{\mathcal J}\,CB_0\log\log x$ and $\abs{\mathcal J}=m$.
+
+(b) Put $U=x^{\eps}(B_0+N_c)\ge0$. Then $E_{l3}=m\,CB_0\log\log x\le m\,c_3U$ (as $m\ge0$), $\sum_j\mathcal E_{1,j}=m\,CU$, $\sum_j\mathcal E_{2,j}\le m\,c_2U$, and the sum is at most $(c_3+c_G+C+c_2+c_E)\,mU\le c_e\,mU$, since $mU\ge0$.
+
+(c) $\log x>0$ and $\log y\le y-1$ for $y>0$ give $\log\log x\le\log x-1\le\Lx=x^{\eps}$; with $B_0\ge0$, $N_c\ge0$ and $C\ge0$ this gives $CB_0\log\log x\le C\,x^{\eps}(B_0+N_c)$. Next $\mathcal E_{2,j}=\beta_j+(\log d_G+\log s)\le(c_{13}+c_D)U$, and $\mathcal E_3=1\le mU$ because $m\ge1$, $x^{\eps}\ge1$ and $B_0=fmb\,x^{\eps}\ge b\ge1$. Finally $c_3+c_G+C+c_2+c_E=2C+c_G+c_{13}+c_D+1\le c_e$.
+
+(d) By (Unt), $F_0(w,j)=0$ for $w\notin\mathrm{Tw}$; by (S4), $F(j,w)=0$ for $w\notin S$. Hence both $2\sum_{w\in\mathrm{Tw}}\ell_we_wF_0(w,j)$ and $\sum_{w\in S}\operatorname{sz}(w,F(j,w))=\sum_{w\in S}2\ell_we_wF(j,w)$ equal the sum of $2\ell_we_wF(j,w)$ over $w\in\mathrm{Tw}\cup S$. Summing over $j$ gives $\Fo$ (\cref{res:P3.S4.R03}).
+\end{proof}
+
+%=====================================================================
+\noindent For \cref{res:P13.S6.R03} recall the lift rows $\nu^u_{j,\rho,i}$ ($1\le i\le N_{j-1}$) of \cref{res:P3.S4.R06}~(E1), with $N_j=k+j(t+1)$.
+
+\begin{lemma}[The lift rows are positive integers]\label{res:P13.S6.R03.L1}\Origin{F}
+Let $(k,m,t)$ be ranks (so $t$ is odd and $m+3\le k$), $P^u(\rho)$ a Harish-Chandra parameter (\cref{res:P3.S4.R01}) and $1\le j\le m$. Then $\nu^u_{j,\rho,i}\in\Z$ for $1\le i\le N_{j-1}$, and
+\[
+\nu^u_{j,\rho,1}\ge\nu^u_{j,\rho,2}\ge\dots\ge\nu^u_{j,\rho,N_{j-1}}\ge1 .
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.BasicNotions.nuRow\_nat, Formalism.BasicNotions.RowWeightLemmas.nuRow\_int, Formalism.BasicNotions.RowWeightLemmas.nuRow\_anti, Formalism.BasicNotions.RowWeightLemmas.nuRow\_anti', Formalism.BasicNotions.RowWeightLemmas.nuRow\_last\_pos, Formalism.BasicNotions.RowWeightLemmas.nuRow\_pos, Formalism.BasicNotions.RowWeightLemmas.e\_step, Formalism.BasicNotions.RowWeightLemmas.u\_step}\par}
+\begin{proof}
+Write $u_i,e_j,b_j$ for the entries of $P^u(\rho)$ and $\nu_i=\nu^u_{j,\rho,i}$. Since $N_{j-1}+N_j+1=2k+(2j-1)(t+1)+1$, for $i\le k$
+\[
+\nu_i=\bigl(u_i-\tfrac12\bigr)+e_j-k-\tfrac12(2j-1)(t+1)+i,
+\]
+and for $i=k+1+q(t+1)+s$ ($0\le q\le j-2$, $0\le s\le t$) we have $\frac12(N_{j-1}+N_j+1-2i)=\frac12(2j-1)(t+1)-\frac12-q(t+1)-s$ and $\varsigma^u_{\rho,i}=-e_{q+1}+\frac12(t-2s)$, so
+\begin{align*}
+\nu_i&=-e_{q+1}+\tfrac t2-s+e_j-\tfrac12(2j-1)(t+1)+\tfrac12+q(t+1)+s\\
+&=e_j-e_{q+1}-(j-1-q)(t+1).
+\end{align*} As $u_i\in\Z+\frac12$, $e\in\Z^m$ and $t+1$ is even, all $\nu_i$ are integers. \emph{Monotonicity.} For $i<k$: $\nu_i-\nu_{i+1}=u_i-u_{i+1}-1\ge0$, since $u_i>v_i>u_{i+1}$ and $u_i-u_{i+1}\in\Z$. Inside a block $\nu_i$ does not depend on $s$. Between the blocks $q$ and $q+1$: the difference is $e_{q+2}-e_{q+1}-(t+1)\ge(t+3)-(t+1)>0$, because $e_{q+2}-e_{q+1}=(e_{q+2}-b_{q+2})+(b_{q+2}-e_{q+1})\ge t+3$. From $i=k$ to $i=k+1$ (if $j\ge2$): $\nu_k-\nu_{k+1}=u_k+e_1-\frac{t+2}2>0$, since $u_k>-b_1$ and $e_1-b_1\ge\frac{t+3}2$. \emph{Last row.} If $j=1$, $N_0=k$ and $\nu_k=u_k+e_1-\frac{t+2}2>0$. If $j\ge2$, the last index is $q=j-2$, $s=t$, and $\nu_{N_{j-1}}=e_j-e_{j-1}-(t+1)\ge2$. Being integers, all $\nu_i$ are $\ge1$.
+\end{proof}
+
+\begin{lemma}[Word-independence of $\hu u+\sum_ta_t\log\Tu u$]\label{res:P13.S6.R03}\Origin{F}
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Let $(\mathsf P,\mathsf L)$ be a point with size data at the scale $(x,\eps,J)$ satisfying the size conditions (\cref{res:P3.S4.R05}~(a)) and carrying a parameter record (\cref{res:P3.S4.R04a}); let $C\in\R$ and let $h^{\rm expl}_u(C)$ be formed as in \cref{res:P3.S4.R15}~(H) with any positive $\kappa_R$. Then for all words $u,u'$
+\begin{multline*}
+\Bigl|\Bigl(h^{\rm expl}_u(C)+\sum_{t\in\Top}a_t\log\Tu u\Bigr)-\Bigl(h^{\rm expl}_{u'}(C)+\sum_{t\in\Top}a_t\log\Tu{u'}\Bigr)\Bigr|\\
+\le\Bigl(20+\frac6\eps\Bigr)\bigl(\abs\Top\,a\,\mathrm{La}+m\,B_0\bigr).
+\end{multline*}
+\item Every family $\Fam$ of parameter $\eps$ satisfies (DIV9) of \cref{res:P3.S4.R18} with $C=20+6/\eps$ at every $\mathsf P_{x,i}$ with $x\ge\xF+1$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.DIV.HookProducts.RBCompl3.rbCompl3, Formalism.L2.DIV.Compl3, Formalism.MainNotions.DIV.HookProducts.RBCompl3.compl3\_record; also Formalism.MainNotions.DIV.HookProducts.RBCompl3.\{compl3\_diff, compl3\_abs\_le, sc\_add\_wj\_le, kSc\_le\_b, abs\_logOm\_le, log\_M\_le, abs\_kerPlace\_sub\_le, abs\_phF\_sub\_le, abs\_nuRow\_sub\_le, nuRow\_le, nuRow\_eq\_of\_not\_mid\}, Formalism.BasicNotions.log\_rdE\_le\_scL, Formalism.BasicNotions.DV.kerPlace}\par}
+\begin{proof}
+(a) Write $\mathrm{kp}(u,j,\rho)=\sum_{i=1}^{N_{j-1}}\phi(\nu^u_{j,\rho,i})-\bigl(\sum_{i=1}^{N_{j-1}}\nu^u_{j,\rho,i}\bigr)\log\Om$. By \cref{res:P13.S1.R02}~(c), $h^{\rm expl}_u(C)+\sum_ta_t\log\Tu u$ is $\sum_{j=1}^m\sum_\rho\mathrm{kp}(u,j,\rho)$ plus terms that do not depend on $u$; so the left side is $\abs{\sum_j\sum_\rho(\mathrm{kp}(u,j,\rho)-\mathrm{kp}(u',j,\rho))}$.
+
+\emph{Rows.} Two words differ only in the entries $u_2,\dots,u_{k-1}$ (\cref{res:P3.S4.R01}~(c)), so $\nu^u_{j,\rho,i}=\nu^{u'}_{j,\rho,i}$ unless $2\le i\le k-1$. For such $i$, (S18) gives $0\le u^u_i(\rho),u^{u'}_i(\rho)\le S_c$, hence $\abs{\nu^u_{j,\rho,i}-\nu^{u'}_{j,\rho,i}}\le S_c$; and since $i\le k\le N_{j-1}\le N_j$, the subtracted term $\frac12(N_{j-1}+N_j+1-2i)$ is $\ge0$, so $\nu^u_{j,\rho,i}\le S_c+w_j(\rho)$. By \cref{res:P13.S6.R03.L1} both rows are $\ge1$.
+
+\emph{A bound for $S_c+w_j(\rho)$.} We show $S_c+w_j(\rho)\le M:=6x^6b$. First, $b'=a/\Xfl\le xb$, $w_\flat=b'/(xn)\le b$, $S_c\le kS_c\le w_\flat\le b$ (Z17), and $\eta\le t\eta\le w_\flat/x\le b$ (Z5), (Z14). At a thick place (S17) gives $w_j(\rho)\le b+\eta+1\le3b$, at a thin place $w_j(\rho)\le w_\flat+\eta\le2b$. At a top place $\pl t$, $w_j\le b_t+b'/x+\eta$ and, by (Z11), $b_t\le b'+N^*x^{\eps}\mathrm{La}_Gb'/k$ with $N^*=2n\dOne\le2x^3$ (by (Z1), $\eps<\frac1{52}$), $x^{\eps}\le x$ and $\mathrm{La}_G\le x^{\eps+\eps/100}\le x$ (Z9); so $b_t\le xb+2x^6b$ and $S_c+w_j\le b+xb+2x^6b+b+b\le6x^6b$. In all cases $M\ge1$.
+
+\emph{Each place.} For $1\le y,y'\le M$ the mean value theorem ($\phi'(y)=\log y\in[0,\log M]$) gives $\abs{\phi(y)-\phi(y')}\le\abs{y-y'}\log M$. Hence
+\[
+\abs{\mathrm{kp}(u,j,\rho)-\mathrm{kp}(u',j,\rho)}\le\sum_{i=2}^{k-1}\bigl(S_c\log M+S_c\abs{\log\Om}\bigr)\le kS_c\bigl(\log M+\abs{\log\Om}\bigr).
+\]
+
+\emph{The two logarithms.} $\log M=\log6+6\log x+\Lx\le5+6\Lx/\eps+\Lx$, using $\log x\le x^{\eps}/\eps$. For $\log\Om=\gamma+\log\pi+\log2-\log\rd_E-\ell_d$: $\rd_E\ge1$ and $\abs{\ell_d}\le x^{\eps}$ (Z7); and $\rd_E\le\frac12Q_S\sqrt{qd}\le N_E\le N_E^{36}t^{150}\le\sqrt b$ ((Z7), (Q3), $t\ge1$), so $0\le\log\rd_E\le\Lx$. With $\frac12<\gamma<\frac23$, $\log\pi\le3$, $\log2\le1$: $\abs{\log\Om}\le6+2\Lx$. Since $\Lx\ge1$, $\log M+\abs{\log\Om}\le(14+6/\eps)\Lx$.
+
+\emph{Sum.} With $kS_c\le w_\flat\le b$ and $\abs\Pl=f$:
+\begin{multline*}
+\Bigl|\sum_{j,\rho}\bigl(\mathrm{kp}(u,j,\rho)-\mathrm{kp}(u',j,\rho)\bigr)\Bigr|\le m\,f\,b\,(14+6/\eps)\Lx\\
+=(14+6/\eps)B_0\le(20+6/\eps)\,mB_0,
+\end{multline*}
+and $mB_0\le\abs\Top a\mathrm{La}+mB_0$ because $a\ge1$, $\rd_E\ge1$ give $\mathrm{La}\ge0$.
+
+(b) For $x>\xF$ the point $\mathsf P_{x,i}$ has scale $x$ and parameter $\eps$, satisfies the size conditions and carries a parameter record (\cref{res:P3.S4.R09}~(F2), (F9)), and $\hu u=h^{\rm expl}_u(C_{sz})$ by (F12). Apply (a) with $C=C_{sz}$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Rationality of $\Bu u$; $\Rrow$ has full rank]\label{res:P13.S6.R05}\Origin{F}
+Let $\mathsf P$ be a point (\cref{res:P3.S4.R02}) with rows datum $(\LL,\sigma_0,\dots)$, satisfying condition (B) of \cref{res:P3.S4.R15}.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Let $D\ge0$, let $\Rrow'\subseteq\LL^D$ be a lattice and $e_R\colon\LL^D\to V_R$ an $\LL$-linear isomorphism with $L_R=e_R(\Rrow')$. Then $L_R$ is finitely generated and spans $V_R$ over $\LL$.
+\item In the situation of (a), suppose that for every word $u$ there are an integer $a_u\ge0$, a surjective $\LL$-linear map $e_u\colon\LL^{a_u}\to V_u$ and an $\LL$-linear map $B'_u\colon\LL^{a_u}\to(\LL^D)^*$ with $\Bu u(e_u\xi)(e_Rz)=B'_u(\xi)(z)$; and that there are an integer $n_0\ge0$, a map $\mathsf a\colon\LL^{n_0}\to\mathrm{Amb}_{\mu_0}$ and a surjective map $p\colon\LL^{n_0}\to\LL^D$ such that
+\begin{enumerate}[label=(\roman*)]
+\item $V_0(\mu_0)$ is the $\C$-span of $\mathsf a(\LL^{n_0})$;
+\item $\iota_{\mu_0}(\mathsf a(F))=\jmath_R(e_R(pF))$ for all $F\in\LL^{n_0}$;
+\item $\operatorname{per}_{u,\mu_0}\bigl(\jmath_u(e_u\xi),\mathsf a(F)\bigr)=\sigma_0\bigl(B'_u(\xi)(pF)\bigr)$ for all words $u$, $\xi\in\LL^{a_u}$, $F\in\LL^{n_0}$.
+\end{enumerate}
+Then $\mathcal B_u$ is rational: $\mathcal B_u(\jmath_u\varphi,\jmath_Ry)=\sigma_0\bigl(\Bu u(\varphi)(y)\bigr)$ for all words $u$, $\varphi\in V_u$, $y\in V_R$; that is, (B$_\Q$) of \cref{res:P3.S4.R15} holds.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.L2.DIV.RatFullPt.buRational\_of, Formalism.BasicNotions.D7.BuRational, Formalism.BasicNotions.D7.RRFull, Formalism.L2.DIV.RatFullPt.rrFull\_of, Formalism.L2.DIV.PerDescent.per\_sec, Formalism.L2.DIV.RatFullFam.buRat\_rrFull\_closed\_alt; also Formalism.BasicNotions.Rows.BuDefQ, Formalism.BasicNotions.Rows.Data.sec\_iota, Formalism.L2.DIV.RatFullPt.range\_op\_eq\_span}\par}
+
+\smallskip\noindent\emph{Relation to the formal roots.} The first Lean root proves \textup{(B$_\Q$)} directly from the concrete column-side package of a selected indefinite realisation \textup{(}the family condition at level~$s$, column facts, division rows, point-period compatibility and condition~\textup{(B)}\textup{)}, and the fourth root proves the full rank of $\Rrow$ from the column facts and division rows alone, supplying the data of \textup{(a)} and \textup{(b)} as in \cref{res:P13.S6.R05.rem}; here \textup{(b)} abstracts the fifth Lean root \textup{(}descent of periods\textup{)} together with condition~\textup{(B)}, and \textup{(a)} abstracts the lattice-isomorphism step of the fourth root.
+\begin{proof}
+(a) $\Rrow'$ is finitely generated over $\OL$ and spans $\LL^D$; $e_R$ is $\OL$-linear and bijective, so $e_R(\Rrow')$ is finitely generated and its $\LL$-span is $e_R(\LL^D)=V_R$.
+
+(b) Fix $u$ and $\xi\in\LL^{a_u}$; put $\varphi_0=\jmath_u(e_u\xi)\in\mathsf C_u$ and $\beta=B'_u(\xi)\in(\LL^D)^*$. The map $\Pi\colon F\mapsto\operatorname{per}_{u,\mu_0}(\varphi_0,F)$ is $\C$-linear on $\mathrm{Amb}_{\mu_0}$ (\cref{res:P3.S4.R02}~(P8): it is a column period, linear in its second argument, composed with a $\C$-linear isomorphism). Since $\jmath_R$ is $\sigma_0$-semilinear and carries the basis $b_R$ of $V_R$ to a $\C$-basis of $\mathsf E$ (P8), there is a $\C$-linear $\Lambda\colon\mathsf E\to\C$ with $\Lambda(\jmath_R\eta')=\sigma_0(\beta(e_R^{-1}\eta'))$ for all $\eta'\in V_R$: define $\Lambda$ on the basis $\jmath_R(b_R)$ and use semilinearity. By (iii) and (ii), $\Pi(\mathsf a(F))=\sigma_0(\beta(pF))=\Lambda(\jmath_Re_R(pF))=\Lambda(\iota_{\mu_0}\mathsf a(F))$ for every $F$; both sides are $\C$-linear in the vector $\mathsf a(F)$, so by (i) $\Pi=\Lambda\circ\iota_{\mu_0}$ on $V_0(\mu_0)$.
+
+Let $z\in\LL^D$ and choose $F$ with $pF=z$. Then $\mathsf a(F)\in V_0(\mu_0)$. Let $n_F$ be the orthogonal projection of $\mathsf a(F)$ onto the finite-dimensional subspace $U_{\mu_0}\subseteq V_0(\mu_0)$ (\cref{res:P3.S4.R15}~(a); $\mathrm{Amb}_{\mu_0}$ has a finite spanning set by (R6)). Then $\mathsf a(F)-n_F\in V_0(\mu_0)\cap U_{\mu_0}^\perp=Q_{\mu_0}$ and $\iota_{\mu_0}(\mathsf a(F)-n_F)=\iota_{\mu_0}\mathsf a(F)=\jmath_R(e_Rz)$, as $\iota_{\mu_0}$ vanishes on $U_{\mu_0}$. By \cref{res:P3.S4.R15}~(b), $\operatorname{sec}_{\mu_0}(\jmath_R(e_Rz))=\mathsf a(F)-n_F$. Hence, by (B),
+\begin{multline*}
+\mathcal B_u(\varphi_0,\jmath_R(e_Rz))=\Pi\bigl(\mathsf a(F)-n_F\bigr)=\Lambda\bigl(\iota_{\mu_0}(\mathsf a(F)-n_F)\bigr)\\
+=\Lambda(\jmath_Re_Rz)=\sigma_0(\beta(z))=\sigma_0\bigl(\Bu u(e_u\xi)(e_Rz)\bigr).
+\end{multline*}
+Since $e_u$ and $e_R$ are surjective, every $(\varphi,y)\in V_u\times V_R$ is of the form $(e_u\xi,e_Rz)$, which proves (B$_\Q$).
+\end{proof}
+
+\begin{remark}[The hypotheses at the points of the record]\label{res:P13.S6.R05.rem}
+In the formalization the data of (a) and (b) are supplied, at every point of a design of the record for $x$ large, by the column side of the indefinite realisation chosen at the point (\cref{res:P13.S1.R03}): $\Rrow'$ is its glued row lattice, a lattice by the column facts; $e_R$, $e_u$ are the coordinate identifications of the division rows, under which $\Bu u$ is the column map $B_{y_u}$; $\mathsf a$ is the level operator composed with the identification of the forms at the base tuple, $p=\iota_{\mu_0}P_{\mu_0}$ in coordinates (where $\iota_{\mu_0},P_{\mu_0}$ are the matrices of the column side $S_1$ of \cref{res:P13.S1.R03}, distinct from the map $\iota_{\mu_0}$ of \textup{(b)(ii)}; surjective, $\iota_{\mu_0}$ being bijective and $P_{\mu_0}$ surjective); (i) is the spanning of $V_0(\mu_0)$ by the level images of the forms; (ii) is the tie of the tower map at the base tuple; (iii) is (T4) of a tied column bridge (\cref{res:P13.S1.R05}) combined with the factorisation (C1) and $\zeta(y,\mu_0)=1$. The closed form on designs is the declaration below; it is used through \cref{res:P13.S6.R04}~(c).
+\end{remark}
+{\raggedright\Lean{Formalism.L2.DIV.RatFullFam.buRat\_rrFull\_closed\_alt}\par}
+
+%=====================================================================
+\begin{lemma}[A lower bound for the explicit height]\label{res:P13.S6.R04.L1}\Origin{F}
+Let $(\mathsf P,\mathsf L)$ be a point with size data satisfying the size conditions and carrying a parameter record, let $C_{Tu},C\in\R$ with $\log\Tu u\le C_{Tu}\,m\,\Lx$ for every word $u$, and let $h^{\rm expl}_u(C)$ be formed with positive $\kappa_R$. Then for every word $u$
+\[
+-\bigl(h^{\rm expl}_u(C)+\overline{\log\kappa_R}\bigr)\le\bigl(500+2\abs{C_{Tu}}+30\abs C\bigr)\Psi^9b .
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.DIV.Proofs.hExpl6\_lower\_at, Formalism.MainNotions.DIV.Proofs.hExpl6\_lower, Formalism.MainNotions.DIV.Proofs.szPol, Formalism.MainNotions.DIV.Proofs.HHParts.\{negSZbP\_le, neg\_size\_term\_le\_poly\_eighth, L6lo\_le, kerPlace\_lower, logHook\_le, logGamma\_le, sigPar\_step, sigPar\_anti, sigPar\_abs, aPlus\_arg, aPlus\_diff, nuRow\_abs, srcPar\_abs, u\_abs, e\_bounds, b\_abs, bT\_le, aT\_bounds, phF\_lower, sumT\_le, La\_bounds, Lprime\_bounds, logOm\_abs, eta\_le, Sc\_le', TT\_le\}}\par}
+\begin{proof}
+All variables are those of the point; $1\le b$, $1\le\Psi$, and each of $f,k,m,t,N_m,\Lx,n_V=k+m-1+t$ is $\le\Psi$. Write $W=\Psi^5b$. Split the right side of (H) of \cref{res:P3.S4.R15}, without its last term $-\overline{\log\kappa_R}$, into its three groups: $h_A(u;C)$, the first two lines; $h_{B,j}(u;C)=\sum_{\rho\in\Pl}\mathrm{kp}(u,j,\rho)+CfN_m^2\mathrm{La}+Cfm^3N_m^2\Lx$ with $\mathrm{kp}(u,j,\rho)=\sum_{i=1}^{N_{j-1}}\phi(\nu^u_{j,\rho,i})-\bigl(\sum_{i=1}^{N_{j-1}}\nu^u_{j,\rho,i}\bigr)\log\Om$; and $h_{X,j}(C)=\sum_{\rho\in\Pl}\log\operatorname{Hook}_{k+j-1}(a^+_{j,\rho})-Cfn_V^2L'$. Thus $h^{\rm expl}_u(C)+\overline{\log\kappa_R}=h_A(u;C)+\sum_{j=1}^m\bigl(h_{B,j}(u;C)-h_{X,j}(C)\bigr)$.
+
+\emph{Elementary bounds.} (1) $x\le k\le\Psi$ (Z3); $a=xb\le\Psi b$; $0\le b'\le a$; $w_\flat=b'/(xn)\le b'$; $S_c\le kS_c\le w_\flat\le\Psi b$ (Z17); $\eta\le b/(t^3fk^3)\le b$ (Z14); $\abs\Top\le N^*=2n\dOne\le f\le\Psi$ (Z8). (2) $\mathrm{La}=\log x+\Lx+\log\rd_E$ with $0\le\log\rd_E\le\Lx$ (as in the proof of \cref{res:P13.S6.R03}), so $0\le\mathrm{La}\le3\Psi$. (3) $\abs{\log\Om}\le\frac23+3+\abs{\log(\rd_E/2)}+\abs{\ell_d}\le7\Psi$, using $\abs{\log(\rd_E/2)}\le1+\Lx$ and $\abs{\ell_d}\le x^{\eps}$ (Z7). (4) $L'=\Lx+\log\rd_E+\log g_0+\log g_1+\log n_V\in[0,6\Psi^2]$: $g_i\ge(kb)^8\ge1$ and $\log g_i\le x^{\eps/100}\Lx\le\Psi^2$ (Z21), $1\le n_V$, $\log n_V\le\Psi$. (5) $0\le a_t\le2a\le2\Psi b$ (S2); $0\le b'\le b_t\le b'+N^*x^{\eps}\mathrm{La}_Gb'/k\le2W$ ((S2), (Z11), $\mathrm{La}_G\le x^{\eps+\eps/100}\le\Lx^2$ (Z9)). (6) $0\le e_j(\rho)=w_j(\rho)\le4W$ by the windows (S17) and (1), (5); hence $\abs{b_j(\rho)}\le5W$, as $\abs{b_j-e_j}\le\eta\le b$ (S18). (7) $\abs{u^u_i(\rho)}\le3W$: at a top place $u_1=a_t+\frac{k-1}2$, $u_k=-b_t-\frac{k-1}2$ (S3); at the other places $v_1<u_1\le v_1+2S_c$ and $u_k=v_{k-1}-\frac12$ (Q5), $0\le v_i\le S_c$ (S18); and $0\le u^u_i\le S_c$ for $2\le i\le k-1$ (S18). (8) For the parameters $\varsigma^u_{\rho,i}$ of (E1): $\abs{\varsigma^u_{\rho,i}}\le3W$ for $i\le k$ by (7), and $\abs{-e_{q+1}(\rho)+\frac12(t-2s)}\le4W+\frac t2\le5W$ in the block case. For $1\le i\le N_{j-1}$ the subtracted term $\frac12(N_{j-1}+N_j+1-2i)$ lies in $[0,N_m]\subseteq[0,\Psi]$. Hence $\abs{\nu^u_{j,\rho,i}}\le5W+4W+\Psi\le11W$.
+
+\emph{The part $h_A$.} $\sum_ta_t\log\Tu u\le\abs\Top\cdot2\Psi b\cdot\abs{C_{Tu}}\Psi^2\le2\abs{C_{Tu}}\Psi^4b$ (a term with $\log\Tu u\le0$ is $\le0$). The bracket $Q=\abs\Top b'N_m+f(m\eta+S_c)N_m+fN_m^2$ satisfies $0\le Q\le\Psi\cdot\Psi b\cdot\Psi+\Psi\cdot2\Psi b\cdot\Psi+\Psi^3\le4\Psi^3b$. Hence $-h_A(u;C)\le2\abs{C_{Tu}}\Psi^4b+\abs C\,Q\,\mathrm{La}\le(2\abs{C_{Tu}}+12\abs C)\Psi^4b$.
+
+\emph{The parts $h_{B,j}$.} Put $M=11W\ge1$; $\log M\le\log11+5\log\Psi+\Lx\le16\Psi$. For $\abs y\le M$, $\phi(y)\ge-(M\log M+M+1)$ (with $\log y$ read as $\log\abs y$, $\log0=0$: $\abs{y\log\abs y}\le M\log M+1$). So, with $N_{j-1}\le\Psi$ and (3),
+\[
+-\mathrm{kp}(u,j,\rho)\le N_{j-1}\bigl(M\log M+M+1+7\Psi M\bigr)\le\Psi\cdot265\,\Psi^6b\le300\,\Psi^7b,
+\]
+and $-h_{B,j}(u;C)\le f\cdot300\Psi^7b+\abs C(fN_m^2\mathrm{La}+fm^3N_m^2\Lx)\le(300+5\abs C)\Psi^8b$.
+
+\emph{The parts $h_{X,j}$.} Let $N=k+j-1$ and $\alpha=a^+_{j,\rho}$. By (H) of \cref{res:P3.S4.R15}, $\alpha_i=\varsigma^+_{\rho,i}+e_j(\rho)-\frac12(n_V+1-2i)-\frac12(k+2j-1-m)$, with the sequence $\varsigma^+_{\rho}=(v_1,\dots,v_{k-1},-b_1,\dots,-b_m)$. With $n_V=k+m-1+t$ and $N-i+1=k+j-i$ this gives
+\begin{align*}
+\alpha_i+N-i+1&=\varsigma^+_{\rho,i}+e_j(\rho)+\tfrac12(-2k-2j-t+1)+k+j\\
+&=\varsigma^+_{\rho,i}+e_j(\rho)-\tfrac{t-1}2,\\
+\alpha_i-\alpha_l+l-i&=\varsigma^+_{\rho,i}-\varsigma^+_{\rho,l}+(i-l)+(l-i)=\varsigma^+_{\rho,i}-\varsigma^+_{\rho,l}.
+\end{align*}
+The sequence $\varsigma^+_\rho$ decreases by at least $1$ at each step ($v_i>u_{i+1}>v_{i+1}$ in $\Z$; $v_{k-1}>u_k>-b_1$; $b_{c+1}-b_c\ge t+3$), so every $\log(\alpha_i-\alpha_l+l-i)$, $i<l\le N$, is $\ge0$, and $\varsigma^+_{\rho,i}\ge\varsigma^+_{\rho,N}+(N-i)=-b_j+(N-i)$, whence $y_i:=\alpha_i+N-i+1\ge e_j-b_j-\frac{t-1}2\ge2$. Also $y_i\le5W+4W+\frac12\le Y:=10W$. For $y\ge2$, $\log\Gamma(y)\le y\log y$ ($\Gamma$ is increasing on $[2,\infty)$ and $\Gamma(\lceil y\rceil)=(\lceil y\rceil-1)!\le(\lceil y\rceil-1)^{\lceil y\rceil-1}$ with $\lceil y\rceil-1\le y$). Hence, using (4) for the second inequality,
+\begin{gather*}
+\log\operatorname{Hook}_N(\alpha)\le N\,Y\log Y\le\Psi\cdot10W\cdot16\Psi=160\Psi^7b,\\
+h_{X,j}(C)\le f\cdot160\Psi^7b+\abs C\,f n_V^2L'\le(160+6\abs C)\Psi^8b.
+\end{gather*}
+
+\emph{Total.} By the splitting above (equivalently \cref{res:P13.S1.R02}~(c)), with $m\le\Psi$ and $\Psi^4,\Psi^8\le\Psi^9$:
+\begin{multline*}
+-\bigl(h^{\rm expl}_u(C)+\overline{\log\kappa_R}\bigr)\le\bigl(2\abs{C_{Tu}}+12\abs C+460+11\abs C\bigr)\Psi^9b\\
+\le\bigl(500+2\abs{C_{Tu}}+30\abs C\bigr)\Psi^9b.\qedhere
+\end{multline*}
+\end{proof}
+
+\begin{lemma}[The gain bound]\label{res:P13.S6.R04.L3}\Origin{F}
+Let $(\mathsf P,\mathsf L)$ be a point with size data at the scale $(x,\eps,J)$ carrying a parameter record (\cref{res:P3.S4.R04a}), $\mathsf X$ a gain instance on it (\cref{res:P3.S4.R07a}~(c)) and $\mathsf G$ a system of non-negative gain constants (\cref{res:P3.S4.R07}~(a)). Let $\mathbf a,\mathbf b\colon A\to\Z$ be weights with $a\le\mathbf a(t)\le a+a/(kx^{13})$ and $b'\le\mathbf b(t)$ for every $t\in\Top$, and let $\gain_{\mathsf X}(p,j)$ be formed with them (\cref{res:P7.S1.R03}~(6)). Then for every prime $p$ and every $1\le j\le m$
+\[
+0\le\gain_{\mathsf X}(p,j)\le4\abs\Top\,a/p .
+\]
+In particular this holds for the gain of \cref{res:P3.S4.R07a}~(j), which is formed with the top weights $(\mathfrak a,\mathfrak b)$ of the size data; these satisfy the two conditions by (S2) of \cref{res:P3.S4.R03}.
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.AuxBlock8.Pf.gain\_bounds, Formalism.MainNotions.AuxBlock8.Pf.orbit\_max\_le, Formalism.MainNotions.AuxBlock8.Pf.sum\_reps, Formalism.MainNotions.AuxBlock8.Pf.VV\_subset\_reps, Formalism.MainNotions.AuxBlock8.Pf.gam\_facts, Formalism.MainNotions.AuxBlock8.Pf.a\_bounds, Formalism.MainNotions.AuxBlock8.Pf.InWin, Formalism.MainNotions.AuxBlock8.Pf.inWin\_sizeData, Formalism.MainNotions.G.gainP}\par}
+\begin{proof}
+Fix $p$ and $j$. If $p$ is of inert class with $h_p=0$, or $p>X_{\flat\flat}$, the gain is $0$ (\cref{res:P3.S4.R07a}~(j), \cref{res:P7.S1.R03}~(6)). Otherwise it is the sum of the terms $\max\bigl(g_U^{(j)}-\operatorname{Pr}_j,\max(g_0^{(j)},0)\bigr)(p,t_0)$, $t_0\in\operatorname{VV}(p)$, and $\max(g_0^{(j)}(p,t_0),0)$, $t_0\in\operatorname{reps}(p)\smallsetminus\operatorname{VV}(p)$. Each term is $\ge\max(g_0^{(j)}(p,t_0),0)\ge0$, so the gain is $\ge0$. Our hypotheses are those of the setting of \cref{res:P7.S7.R13b.L4} (the weights are in the windows), so by \cref{res:P7.S7.R13b.L4}~(a) both $\max(g_0^{(j)}(p,t_0),0)$ and $g_U^{(j)}(p,t_0)-\operatorname{Pr}_j(p,t_0)$, hence every term, are at most $\varpi_p\sum_{s\in\Top(p,t_0)}\operatorname{al}(s)$, a number $\ge0$ by \cref{res:P7.S7.R13b.L2}~(b), (c). Since $\operatorname{VV}(p)\subseteq\operatorname{greps}(p)\subseteq\operatorname{reps}(p)$ (\cref{res:P7.S1.R03}~(3), (4)), adding these bounds gives
+\[
+\gain_{\mathsf X}(p,j)\le\sum_{t_0\in\operatorname{reps}(p)}\varpi_p\sum_{s\in\Top(p,t_0)}\operatorname{al}(s)=\varpi_p\sum_{s\in\Top}\operatorname{al}(s):
+\]
+by the definition $\operatorname{reps}(p)=\{\operatorname{bs}_{s_p}(t):t\in A\}$, the sets $\Top(p,t_0)=\{t\in\Top:\operatorname{bs}_{s_p}(t)=t_0\}$, $t_0\in\operatorname{reps}(p)$, are the fibres of $t\mapsto\operatorname{bs}_{s_p}(t)$ on $\Top$, so they partition $\Top$ (\cref{res:P3.S4.R07a}~(e)). Finally $0\le\operatorname{al}(s)\le\frac65a$ for $s\in\Top$ and $0\le\varpi_p\le\frac4{3p}$ (\cref{res:P7.S7.R13b.L2}~(b), (c)), so $\gain_{\mathsf X}(p,j)\le\frac4{3p}\cdot\abs\Top\cdot\frac65a=\frac85\abs\Top\,a/p\le4\abs\Top\,a/p$, as $a>0$. This is the argument of \cref{res:P7.S7.R13b.L6}~(i), which is stated there under further hypotheses that this part of its proof does not use.
+\end{proof}
+
+\begin{lemma}[Polynomial bounds for the ledgers]\label{res:P13.S6.R04.L2}\Origin{F}
+Let $(\mathsf P,\mathsf L)$ be a point with size data satisfying the size conditions and carrying a parameter record.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item If $x\ge9$, then $\Psi\le x^{M_t}$; consequently $c\,\Psi^e\,b\le x^{eM_t+1}b$ for every integer $e\ge0$ and every real $c\le x$, and $C\,m\,B_0\le\abs C\,\Psi^4b$ for every $C\in\R$.
+\item If the ledger $F$ is explicit (\cref{res:P3.S4.R06}~(F)), then $\Fo\le320\,\Psi^9b$.
+\item If the gain ledgers are explicit (\cref{res:P3.S4.R06}~(G)) for a gain instance $\mathsf X$ and a system $\mathsf G$ of non-negative gain constants, then $\Ga\le80\,\Psi^4b$.
+\item If the first inequality of (adm11) (\cref{res:P13.S6.R06}~(c)) holds with a constant $C'$, then $-\sum_{w\in S}\operatorname{sz}(w,E(u,j,w))\le C'B_0$ for every word $u$ and lift $j$, and $-\Ee(u)\le C'mB_0$.
+\end{enumerate}
+In particular, under the hypotheses of (b), (c), (d) and $x\ge\max(320,2+\abs{C'})$: $\Ga+\Fo-\Ee(u)\le x^{9M_t+2}\,b$ for every word $u$.
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.DIV.HookProducts.Row4C.gauge\_form\_bound\_of\_uniform\_size, Formalism.MainNotions.DIV.HookProducts.Row4C.negEe\_le, Formalism.MainNotions.DIV.HookProducts.Row4.ga\_pow, Formalism.MainNotions.DIV.HookProducts.Row4.ga\_le\_pol, Formalism.MainNotions.DIV.HookProducts.Row4.ga\_le\_at, Formalism.MainNotions.DIV.HookProducts.Row4.gainD\_sum\_le, Formalism.MainNotions.DIV.HookProducts.Row4.logX\_le, Formalism.MainNotions.DIV.HookProducts.HookProductWeightBounds.\{fo\_pow, fo\_le\_pol, F\_le, FInert\_le, sumSz\_le, wj\_bounds\}, Formalism.MainNotions.DIV.Proofs.szPol\_le\_rpow, Formalism.MainNotions.DIV.Proofs.bPol\_le, Formalism.MainNotions.DIV.Proofs.const\_rank\_base\_le\_poly\_fourth}\par}
+\begin{proof}
+(a) Put $X=x^{M_t-1}\ge1$ and $\theta_s=\eps/100$. By (Z1), (Z3), (Z2), (S20) and $\eps<\frac1{52}$: $f=2n\le2x^{2+8\eps+\theta_s}\le X$, $k\le x^{9/2+10\eps+\theta_s}\le X$, $m\le x^{\theta_s}\sqrt{x\dOne}\le x^{1/2+\theta_s}\le X$, $t\le x^{C_t}\le X$, $\Lx\le X$, and $N_m=k+m(t+1)\le X+x^{1/2+\theta_s}\cdot2x^{C_t}\le2X$ (as $1/2+\theta_s+1+\max(C_t,5)\le M_t-1$). So $\Psi\le8X\le x\,X=x^{M_t}$. Then $c\Psi^eb\le x\cdot x^{eM_t}b$. Finally $mB_0=fm^2b\Lx\le\Psi^4b$, and $CmB_0\le\abs C\,mB_0$.
+
+(b) Let $W=4\Psi^5b$, so $0\le w_j(\rho)\le W$ (proof of \cref{res:P13.S6.R04.L1}, (6)). We claim $F(j,w)\le g(p_w)$, where $g(p)=16\Psi^7b/p$ for $p\le X_{\flat\flat}$ and $g(p)=0$ otherwise. By (F), $F(j,w)=F_{p}(j)$ with $p=p_w$. If $p\in\{g_0,g_1\}$, $F^G(j)\le0$; if $p=d$, $F^D(j)\le0$ since $w_j\ge0$; in the remaining cases with $F_p(j)\ne0$, $p$ is of inert or signal class with $p\le X_{\flat\flat}$ and $F_p(j)=F^I(j,p)$. In the first case of $F^I$, $F^I\le f(k-1)W/(p^2-1)\le\Psi(k-1)W/p$. In the second, $\operatorname{lpF}(p,n_p,D)\le\frac p{p^2-1}\sum_sD(s)\le\frac2p\,n_p(k-1)W$, since the supremum in (F) is $\ge0$ ($x=0$ is admissible as $D\ge0$); summing over the $2n=f\le\Psi$ elements $z$ and dividing by $n_p$ gives $F^I\le\Psi\frac2p(k-1)W$. In both cases $F^I\le4\Psi(k-1)W/p\le16\Psi^7b/p$. Hence, with $\ell_we_w\ge0$ and $\sum_{w\in S,\,p_w=p}\ell_we_w\le\log p$ (\cref{res:P3.S1.R03}),
+\[
+\sum_{w\in S}\operatorname{sz}(w,F(j,w))\le2\sum_{p\le X_{\flat\flat}}\log p\cdot\frac{16\Psi^7b}p\le32\Psi^7b\bigl(\log X_{\flat\flat}+\log4+4\bigr)
+\]
+by \cref{res:P1.S4.R08}~(ii) applied to the integer $M=\floor{X_{\flat\flat}}\ge1$ (the primes $p\le X_{\flat\flat}$ are those $p\le M$, and $\log M\le\log X_{\flat\flat}$). Now $X_{\flat\flat}=xn\Xfl$ (\cref{res:P2.S4.R01a}), so $\log X_{\flat\flat}+\log4+4\le x+n+x^{\eps/3}+6\le10\Psi$. Summing over the $m\le\Psi$ lifts gives $\Fo\le320\Psi^9b$.
+
+(c) Let $w\in S$ and $p=p_w$. If $p\in\mathcal D$, then $\gain_{\mathcal D}(j,w)=0$ by definition (\cref{res:P3.S4.R03}); if $p$ is of neither signal nor inert class, $\gain(j,w)=0$ by (S8); otherwise $\gain(j,w)=\gain_{\mathsf X}(p,j)$ by (G)(iv), which is $0$ if $p>X_{\flat\flat}$ (\cref{res:P3.S4.R07a}~(j), as in \cref{res:P3.S4.R16}) and lies in $[0,4\abs\Top a/p]$ if $p\le X_{\flat\flat}$ by \cref{res:P13.S6.R04.L3}. So $0\le\gain_{\mathcal D}(j,w)\le4\abs\Top a/p_w$ if $p_w\le X_{\flat\flat}$ and $\gain_{\mathcal D}(j,w)=0$ if $p_w>X_{\flat\flat}$. Moreover $\tau(w)=\tau_{\mathsf X}(p)\ge0$ by (G)(v), $\tau_{\mathsf X}(p)$ being a natural number (the paragraph after \cref{res:P3.S4.R07a}). As in (b), $\Ga\le2\sum_{p\le X_{\flat\flat}}\log p\cdot\frac{4m\abs\Top a}p\le8m\abs\Top a\cdot10\Psi$. Since $\abs\Top\le2n$ (Z8) and $nx\le k$ ((Z1), (Z3)), $m\abs\Top a=m\abs\Top x\,b\le2mkb\le\Psi^2b$; so $\Ga\le80\Psi^3b\le80\Psi^4b$.
+
+(d) $a_t\ge a>0$ (S2) and $g_0g_1\ge1$, so $(\sum_ta_t)\log(g_0g_1)\ge0$, and the first inequality of (adm11) gives
+\[
+\sum_{w\in S}\operatorname{sz}(w,E(u,j,w))\ge\Bigl(\sum_ta_t\Bigr)\log(g_0g_1)-C'B_0\ge-C'B_0 .
+\]
+Summing over the $m$ lifts, $\Ee(u)=\sum_{j=1}^m\sum_{w\in S}\operatorname{sz}(w,E(u,j,w))\ge-mC'B_0$.
+
+\emph{The final bound.} By (a)--(d): $\Ga\le x^{4M_t+1}b\le x^{9M_t+1}b$, $\Fo\le x^{9M_t+1}b$, and $-\Ee(u)\le\abs{C'}\Psi^4b\le\abs{C'}x^{4M_t}b\le\abs{C'}x^{9M_t+1}b$. The sum is $\le(2+\abs{C'})x^{9M_t+1}b\le x^{9M_t+2}b$.
+\end{proof}
+
+\begin{remark}[On the formalization of (b) and (c)]\label{res:P13.S6.R04.L2.ledger}
+The gain bound used in (c) is \cref{res:P13.S6.R04.L3}; in the formalization it is the first declaration below, proved through the orbitwise bound (the third, which is \cref{res:P7.S7.R13b.L4}~(a)) and the bound $\varpi_p\le\frac4{3p}$ (the fourth). In (b), (c) the formalization uses its own Mertens bound $\sum_{p<y}\log p/p\le2\log y$ (the second declaration below) where we use \cref{res:P1.S4.R08}; the constants $256$ and $64$ of the formalization become $320$ and $80$ here. The bound $\tau(w)\ge0$, also used in (c), is proved in (c); in the formalization it is the last declaration below.
+\end{remark}
+{\raggedright\Lean{Formalism.MainNotions.AuxBlock8.Pf.gain\_bounds, Formalism.MainNotions.G.Joints.Lit.mertens\_bound, Formalism.MainNotions.AuxBlock8.Pf.orbit\_max\_le, Formalism.MainNotions.AuxBlock8.Pf.gam\_facts; also Formalism.MainNotions.AuxBlock8.Pf.a\_bounds, Formalism.MainNotions.G.TopChoiceBounds.tauP\_nonneg}\par}
+
+%=====================================================================
+\begin{proposition}[The frame bound]\label{res:P13.S6.R04}\Origin{F}
+Let $\Fam$ be a family of parameter $\eps$ with constants $C_t$, $C_{Tu}$, $C_{sz}$ (\cref{res:P3.S4.R09}), and let $M_t=\max(C_t,5)+3$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Let $E_b,E_c,E_F,\CH$ be real numbers with $\CH\ge1+\max(E_b,E_c,E_F,9M_t+1)$. Assume there are $C$ and $x_1$ such that for all $x\ge x_1$ with $x>\xF$, all $i\in I(x)$ and all words $u$ of $\mathsf P_{x,i}$:
+\begin{enumerate}[label=(H\arabic*),leftmargin=*]
+\item $\mumax(\Nu u)\le\mumax(\Mu u)+\Ga+\Fo-\Ee(u)+C\,m\,B_0$;
+\item $\rk\Nu u>0$, and $\Nu u$ is finitely generated and spans $V_u$;
+\item $\mumax(\Mu u)\le x^{E_b}b$;
+\item $\Ga+\Fo-\Ee(u)\le x^{E_c}b$;
+\item $\log\Tu u\le C_{Tu}\,m\,\Lx$;
+\item $\mumax(\Rrow)+\overline{\log\kappa_R}\le x^{E_F}b$.
+\end{enumerate}
+Then there is $x_0$ such that $s_W+\mumax(\Rrow)\le x^{\CH}b$ at $\mathsf P_{x,i}$ for all $x\ge x_0$, $x>\xF$, $i\in I(x)$; that is, (DIV2) holds eventually.
+\item (H4) holds eventually with $E_c=9M_t+2$ if there are $C'$ and $x_2$ such that the first inequality of (adm11) (\cref{res:P13.S6.R06}~(c)) holds with the constant $C'$ at every $\mathsf P_{x,i}$ with $x\ge x_2$.
+\item Let $\cls$ be a class of families and $\Cabs\in\R$. Let $\mathrm{TD}(\Fam)$ denote ``the size bounds of the level primes ($\Tu u\ge b^{m/2}$ and $\log\Tu u\le C_{Tu}m\Lx$, eventually) and of $D_\Gamma$ hold'' (\cref{res:P3.S4.R21}). Assume that the following properties are closed on $\cls$ (\cref{res:P3.S4.R10}): (C1) $\mathrm{TD}\Rightarrow$ eventually (L1) to (L4) of \cref{res:P3.S4.R22}; (C2) $\mathrm{TD}\Rightarrow\LG$; (C3) $\mathrm{TD}\Rightarrow$ there is a function $E_F$ of the list $c_{out}(\Fam)$ with $\CH\ge1+\max(9M_t+2,E_F(c_{out}))$ and such that the twisted-place budget (\cref{res:P3.S4.R18}~(b)) implies (H6) with $E_F(c_{out})$, eventually; (C4) $\mathrm{TD}\Rightarrow$ eventually (H3) with $E_b=4M_t+1$; (C5) $\mathrm{TD}\Rightarrow$ eventually the data of \cref{res:P13.S6.R05}~(a), (b) exist at $\mathsf P_{x,i}$; and that every family of $\cls$ satisfies the proviso (E6) of \cref{res:P3.S4.R21} with $C_0=3$ eventually. Then the following property is closed on $\cls$: if $\mathrm{TD}$ holds, then (i) if the first inequality of (adm11) holds eventually with some constant, then the twisted-place budget implies that (DIV2) holds eventually; (ii) eventually (B$_\Q$) holds; (iii) eventually $\Rrow$ is finitely generated and spans $V_R$; and (iv) eventually $\mathrm{La}\ge0$.
+\end{enumerate}
+\end{proposition}
+{\raggedright\Lean{Formalism.L2.DIV.RestAll.bRest\_all\_alt, Formalism.MainNotions.LocalQuadraticParts.FrameNumberBound, Formalism.MainNotions.LocalQuadraticParts.FrameNumberBoundFamily, Formalism.L2.DIV.LvlWire.hh\_of\_lvl, Formalism.MainNotions.DIV.Proofs.height\_bound\_of\_component\_bounds, Formalism.MainNotions.DIV.Proofs.hhRest\_of\_parts, Formalism.MainNotions.DIV.Proofs.hExpl6\_lower\_pow, Formalism.MainNotions.DIV.HookProducts.Row4C.gauge\_form\_bound\_of\_uniform\_size, Formalism.L2.DIV.SlopeMaxB.eventually\_muMax\_le\_pow\_ebMu\_mul\_of\_tuSize; also Formalism.MainNotions.DIV.Proofs.\{height\_bound\_of\_slope\_fullness, height\_bound\_of\_word\_slopes, HHRestB, thrHH, EdHH\}, Formalism.L2.Top4.RemainingDivisionBounds, Formalism.L2.DIV.SlopeMaxB.EbMu, Formalism.MainNotions.DIV.HookProducts.Row4C.EcHH, Formalism.MainNotions.LocalQuadraticParts.sExpl}\par}
+\begin{proof}
+(a) Put $x_0=\max\bigl(x_1,9,500+2\abs{C_{Tu}}+30\abs{C_{sz}},\abs C\bigr)$. Let $x\ge x_0$, $x>\xF$, $i\in I(x)$; then $\mathsf P_{x,i}$ has scale $x$, satisfies the size conditions, carries a parameter record, and $\hu u=h^{\rm expl}_u(C_{sz})$ (\cref{res:P3.S4.R09}~(F2), (F9), (F12)). Let $E=\max(E_b,E_c,E_F,9M_t+1)$. By \cref{res:P13.S6.R04.L1}, (H5) and \cref{res:P13.S6.R04.L2}~(a),
+\begin{gather*}
+-(\hu u+\overline{\log\kappa_R})\le\bigl(500+2\abs{C_{Tu}}+30\abs{C_{sz}}\bigr)\Psi^9b\le x^{9M_t+1}b,\\
+C\,mB_0\le\abs C\Psi^4b\le x^{4M_t+1}b .
+\end{gather*}
+For every word $u$, $\Nu u\ne0$ and spans $V_u$ by (H2), so $\slope(\Nu u)\le\mumax(\Nu u)$ by the definition of $\mumax$ as a supremum over the non-zero submodules (\cref{res:P3.S1.R01}). Hence, by (H1), (H3), (H4), (H6),
+\begin{align*}
+\slope(\Nu u)-\hu u+\mumax(\Rrow)&\le\mumax(\Mu u)+\bigl(\Ga+\Fo-\Ee(u)\bigr)+CmB_0\\
+&\qquad-\bigl(\hu u+\overline{\log\kappa_R}\bigr)+\bigl(\mumax(\Rrow)+\overline{\log\kappa_R}\bigr)\\
+&\le x^{E_b}b+x^{E_c}b+x^{4M_t+1}b+x^{9M_t+1}b+x^{E_F}b\\
+&\le5x^{E}b\le x^{E+1}b\le x^{\CH}b,
+\end{align*}
+using $x\ge9$. Multiply by $\rk\Nu u>0$ and sum over the (non-empty) word set: $\sum_u\rk\Nu u(\slope(\Nu u)-\hu u)\le(\sum_u\rk\Nu u)(x^{\CH}b-\mumax(\Rrow))$ with $\sum_u\rk\Nu u>0$; dividing gives $s_W+\mumax(\Rrow)\le x^{\CH}b$.
+
+(b) At every $\mathsf P_{x,i}$ with $x\ge x_2$ the hypothesis is that of \cref{res:P13.S6.R04.L2}~(d). For $x>\xF$ the ledger $F$ is explicit, the gain ledgers are explicit for the gain instance $\mathsf X_{x,i}$ and the gain constants of the family, which are non-negative, and the size conditions and a parameter record hold (\cref{res:P3.S4.R09}~(F9), (F10), (F14), \cref{res:P3.S4.R08a}~(A7)); \cref{res:P13.S6.R04.L2} gives $\Ga+\Fo-\Ee(u)\le x^{9M_t+2}b$ for $x\ge\max(x_2,320,2+\abs{C'})$.
+
+(c) By \cref{res:P3.S4.R11} the conjunction of (C1) to (C5) is closed on $\cls$, and a property implied, family by family and for every $\CH$, by a closed property is closed (with the same $\eps_1$ and thresholds). So it suffices to prove the conclusion for a family $\Fam\in\cls$ and a $\CH$ at which (C1) to (C5) hold. Assume $\mathrm{TD}$, the first inequality of (adm11) eventually with a constant $C'$, and the twisted-place budget. By (C1), (L1)--(L4) hold eventually; by \cref{res:P3.S4.R23}~(B) (with the proviso), eventually $\rk\Nu u>0$ and $\Nu u$ is finitely generated and spans $V_u$, which is (H2); by (C2), $\LG$ holds; by \cref{res:P3.S4.R25}~(B) the slope-shift link $\Lmu$ holds; then \cref{res:P3.S4.R29} gives (H1). (H3) is (C4), (H5) is part of $\mathrm{TD}$, (H6) and the condition on $\CH$ are (C3), and (H4) holds with $E_c=9M_t+2$ by (b). Part (a) gives (DIV2) eventually; this is (i). Condition (B) of \cref{res:P3.S4.R15} holds at every point of a family (\cref{res:P3.S4.R15}~(c), by \cref{res:P3.S4.R08a}~(A1) and \cref{res:P3.S4.R09}~(F14)); so, by (C5) and \cref{res:P13.S6.R05}, (B$_\Q$) and the full rank of $\Rrow$ hold eventually under $\mathrm{TD}$; these are (ii), (iii). Finally $\mathrm{La}=\log(a\rd_E)\ge0$ at every point with $x>\xF$, since $a=xb\ge1$ and $\rd_E\ge1$ (Z7); this is (iv), and it needs no hypothesis.
+\end{proof}
+
+\begin{remark}[The inputs in the formalization]\label{res:P13.S6.R04.rem}
+In the formalization the first root of this proposition is stated for the class of designs $\Des(\clsA)$ of a class $\clsA$ with a selection $\sigma$ of realisations (Part~XIV). There (C1) comes from the real-place conditions (R39) of the record (\cref{res:P14.S4.R06}); (C2) is the closedness of $\LG$ under the size bounds of the level primes and of $D_\Gamma$; (C3) is the sharp functional bound, whose bound for $\mumax(\Rrow)+\overline{\log\kappa_R}$ is the passage of the functional row (\cref{res:P13.S5.R12}~(b)); (C4) is \cref{res:P6.S10.R16} along $\sigma$; (C5) is the closed rationality and full-rank statement; and the proviso holds on the working class. The conclusion of (c) is a structure with four fields (the frame bound, (B$_\Q$), the full rank of $\Rrow$, and $\mathrm{La}\ge0$); it is consumed in \cref{res:P14.S7.R08}. The corresponding declarations, in the order (c), (C1), (C2), (C3), (C4), (C5), proviso, conclusion, are listed below.
+\end{remark}
+{\raggedright\Lean{Formalism.L2.DIV.RestAll.bRest\_all\_alt, Formalism.L2.DIV.LvlWire.lvlF\_of\_ties, Formalism.L2.DIV.LinkGCl.closed\_linkG\_of\_tuSize\_dGamSize, Formalism.L2.DIV.FunSharpTop.closed\_funSharp\_thr\_alt, Formalism.L2.DIV.SlopeMaxB.eventually\_muMax\_le\_pow\_ebMu\_mul\_of\_tuSize, Formalism.L2.DIV.RatFullFam.buRat\_rrFull\_closed\_alt, Formalism.L2.DIV.LvlWire.proviso\_of\_working\_class, Formalism.L2.Top4.RemainingDivisionBounds}\par}
+
+%=====================================================================
+\begin{remark}[Imported statements used by the assembly (interface list)]\label{res:P13.S6.R06}\Origin{F}
+At a point with size data the following statements are used by \cref{res:P13.S6.R07}; in a family they are imposed eventually. They are proved where indicated (for the closed forms on designs: Part~XIV).
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item \emph{Integrality clause} (adm2) (stated before \cref{res:P13.S1.R05}): for every word $u$, place $w$, $\varphi\in\Nzero u$ and $F\in\widetilde M_{\mu(w)}\cap V_0(\mu(w))$ there is $\beta\in\LL$ with $\sigma_0(\beta)=\operatorname{per}_{u,\mu(w)}(\jmath_u\varphi,F)$ and ($\beta=0$ or $v_w(\beta)\ge\floor{e_w\operatorname{sg}(u,w)}$). It follows from its unrounded form (the same with $v_w(\beta)\ge e_w\operatorname{sg}(u,w)$), since $\floor y\le y$. Its closed form on designs is \cref{res:P14.S7.R07b}.
+\item \emph{Bessel identity} (adm13): there is a linear isometry $V$ of $\mathsf E$ and, for every word $u$, a complex number $a_u\ne0$ and a linear isometry $U_u$ of $\mathsf C_u$ with $\mathcal B_u(\varphi,F)=a_u\,\mathrm{bes}_u(U_u\varphi,VF)$ for all $\varphi\in\mathsf C_u$, $F\in\mathsf E$ (the second half of (DIV4)). Closed form: \cref{res:P14.S7.R07c}.
+\item \emph{Second complement} (adm11) with a constant $C'$: for every word $u$ and lift $1\le j\le m$,
+\begin{gather*}
+\Bigl|\sum_{w\in S}\operatorname{sz}\bigl(w,E(u,j,w)\bigr)-\Bigl(\sum_{t\in\Top}a_t\Bigr)\log(g_0g_1)\Bigr|\le C'B_0,\\
+\sum_{\substack{w\in S\\ p_w\notin\{g_0,g_1\}}}\bigl|\operatorname{sz}\bigl(w,E(u,j,w)\bigr)\bigr|\le C'B_0 .
+\end{gather*}
+Only the first inequality is used (it is (DIV8), and it gives (H4) of \cref{res:P13.S6.R04}). It is supplied by the second-complement inputs (R34) of the record (\cref{res:P14.S4.R06}, \cref{res:P14.S4.R09}), from which it is proved in \cref{res:P14.S7.R08.L1}.
+\item \emph{Vanishing above $X_{\flat\flat}$}: (DIV3), proved for every family at $x>\xF$ in \cref{res:P3.S4.R16}.
+\item \emph{The rows of the two sides} of the chosen realisation (\cref{res:P13.S1.R03}), in the order of the clauses (a) to (i) of (R27) of the record (\cref{res:P14.S4.R06}): the places where the set $W_1$ of the numbers is non-trivial are twisted; the covolume row (L3) (the covolume bound of Theorem~X, \cref{res:P9.S9.R11}; see \cref{res:P13.S6.R02}); if the division in the norm holds, the theta-index row (ON) (proved from the leaf conditions in \cref{res:P13.S4.R10}); if the one-map row property holds at every lift, the hook row (L6) (it enters through \cref{res:P13.S2.R06}); the isometry of the row spaces; the twisted period identity; if the division in the norm holds, the functional row (FUN) (\cref{res:P13.S5.R11}, \cref{res:P13.S5.R13}); the passage (Pas) with its multiplicity input (\cref{res:P13.S3.R09}, \cref{res:P13.S3.R10}); and the $\kappa$ rows. They are supplied by (R27) (\cref{res:P14.S4.R09}).
+\item \emph{Factorisation through periods}: (C1) of \cref{res:P13.S1.R03}~(g),
+\[
+\mathrm{Pt}_{y,\tau}(\varphi)(F)=\zeta(y,\tau)\,B_y(\varphi)(\iota_\tau P_\tau F),
+\]
+with $\zeta(y,\mu_0)=1$, $\zeta\ne0$ and $v_w(\zeta(y,\mu(w)))=0$; it is part of the column side of the realisation package.
+\end{enumerate}
+\end{remark}
+{\raggedright\Lean{GlobalTheory.Top.closed\_family\_admissible\_twist\_link\_alt, Formalism.L2.G.Adm2InU.admissible\_family\_of\_inclusion, Formalism.MainNotions.LocalQuadraticParts.valuation\_bound\_of\_unrounded, Formalism.MainNotions.LocalQuadraticParts.ComplementCountFamily, GlobalTheory.Top.selection\_closed\_of\_wu\_decay\_alt, Formalism.MainNotions.LinkDIV\_at, Formalism.MainNotions.LocalQuadraticParts.ComplementTwoFamily, Formalism.L2.Top3.complement\_two\_of\_items, Formalism.MainNotions.WeightDegreeSizes.zero\_gain\_above\_family, Formalism.L2.Top4.RowsAt4; also Formalism.MainNotions.LocalQuadraticParts.\{adm2, adm11, adm13, UnroundedValuationBound\}, Formalism.MainNotions.DIV.prod\_gTypes, Formalism.L2.Indef.ColData.PairingFactorsThroughPeriods, Formalism.L2.Indef.Tree.on\_core}\par}
+
+%=====================================================================
+\begin{definition}[Rows faces and division packages]\label{res:P13.S6.R07.D1}\Origin{F}
+Let $(\mathsf P,\mathsf L)$ be a point with size data, with coefficient field $\LL$. A \emph{rows face} at $\mathsf P$ is a base $\mathrm{Bs}$ over $\LL$ (\cref{res:P13.S1.R03}~(a)) together with two well-formed sides $\mathrm{Df}_0,\mathrm{Df}_1$, a column system $\mathrm{Dc}$ with period data on $\mathrm{Df}_1$, and an indefinite datum $S_0$ on $\mathrm{Df}_0$ satisfying the conditions of a row side other than (L3) and (ON). In the formalization these objects are attached to an auxiliary choice (a sub-ambient) which is required to be stable and to lie in one block; these two requirements are not used in the proof of \cref{res:P13.S6.R07}, and are not defined in this paper. Let $C,\Cabs\in\R$. A \emph{division package with constants $(C,\Cabs)$} over a rows face consists of:
+\begin{enumerate}[label=(DP\arabic*),leftmargin=*]
+\item real numbers $C_p,C_{H,p}$, numbers $\mathsf N=(F_0,J_0,E_1,l_3,l_6,hh,la,de)$ in the sense of \cref{res:P13.S1.R03}~(f) (in the formalization they are computed from an indefinite scale and $(C_p,C_{H,p})$, with $hh=x^{C_{H,p}}b$), and a core for $\mathsf N$ (\cref{res:P13.S1.R03}~(g)) whose sides, column system and row side extend the rows face, with column side $S_1$ and column data $(B_y,\zeta,s_E)$; further data of the formalization (a convolution face and Hecke rows) are not used; we write $l_{3,j}=l_3(j)$ and $\mathcal E_{1,j}=E_1(j)$;
+\item for every word $u$ a member $y_u$ and an $\LL$-linear isomorphism $e_N(u)\colon\LL^{D^c_{y_u}}\to V_u$, an $\LL$-linear isomorphism $e_R\colon\LL^D\to V_R$, and $\OL$-submodules $N^C_u\subseteq\LL^{D^c_{y_u}}$, such that $L_u=e_N(u)(N^C_u)$, $L_R=e_R(RR_{S_1})$, both identifications are isometries at every infinite place for the frames $X^c_{y_u}$, $X^E$ and the frames of $\Nu u$, $\Rrow$, and $\Bu u(e_N(u)\xi)(e_Rz)=B_{y_u}(\xi)(z)$;
+\item maps $\tau\mapsto[\tau]$ and $e_V(\tau)$ which, with $u\mapsto y_u$, $e_N$ and the map $w\mapsto\mu(w)$ of $S_1$, form a tied column bridge to $\mathsf P$ (stated before \cref{res:P13.S1.R05});
+\item a finite set $\mathsf T$ and, for every word $u$, real numbers $\mathsf R_u$ satisfying the hypotheses (N1) to (N6) of \cref{res:P13.S6.R01} for $\mathcal J$ the set of lifts of $\mathrm{Bs}$ (we write $h^{\rm num}(\mathsf R_u)$ and $\mathrm{rhs}(\mathsf R_u)$ for its $h^{\rm num}$ and the right side of the conclusion), and an $\OL$-submodule $N^\natural_u\subseteq\LL^{D^c_{y_u}}$ with $N^C_u=I^\natural_uN^\natural_u$, the shift of $N^\natural_u$ by $w\mapsto\floor{e_w\operatorname{sg}(u,w)}$ (\cref{res:P3.S1.R08});
+\item for every word $u$ the \emph{division inputs}: $N^\natural_u$ is a lattice, $\floor{e_w\operatorname{sg}(u,w)}=0$ outside a finite set, the frames $X^c_{y_u,v}$ are invertible and $D^c_{y_u}>0$; the data and hypotheses of \cref{res:P13.S2.R06} for the record $\mathsf R_u$ (column chain, base frame, height numbers, class-block data and the inequality $\sum_jh_{X,j}\le\sum_jl_6(j)$); numbers $\mathcal E_0,\mathcal E_3,\mathcal E_{2,j},\gamma_w,\tilde\eta_{wj}$ and a finite set $S_y\supseteq\mathrm{Tw}$ for which (B2), (B4) and the last three inequalities of (B5) of \cref{res:P13.S3.R05} hold for $S_0$; a real $E_{l3}$ with
+\begin{gather*}
+\sum_jl_{3,j}\le\sum_j\sum_\rho\mathrm{pq}_jw_{j,\rho}\ell_\Om+E_{l3},\\
+E_{l3}+\mathcal E_0+\sum_j(\mathcal E_{1,j}+\mathcal E_{2,j})+\mathcal E_3\le c_e\,m\,x^{\eps}(B_0+N_c)
+\end{gather*}
+(the numbers of $\mathsf R_u$); and a real $Q$ with $0\le de$, $3\,de\,Q\le1$, $Q\ge1$, $\mathcal B+hh+28\,la\le Q$, $la\le\lambda_0$ and $C_0\ge28$, where $\mathcal B=\sum_jl_{3,j}+2F^\natural+\mathcal E_0+\sum_j(\mathcal E_{1,j}+\mathcal E_{2,j})+\mathcal E_3$ and $F^\natural=\sum_j\sum_{w\in\mathrm{Tw}}\ell_we_wF_0(w,j)$;
+\item the ties: $h^{\rm num}(\mathsf R_u)-\overline{\log\kappa}=\hu u$ for every word $u$ ($\overline{\log\kappa}$ the mean of $\log\kappa_v$ over the infinite places, for the $\kappa$ of $S_1$); $2F^\natural=\Fo$; and $\mathrm{rhs}(\mathsf R_u)\le\mathrm{MAIN}(u)+C\abs\Top a\,\mathrm{La}+C\,m(B_0+N_c)x^{\Cabs\eps}$ for every word $u$.
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{Formalism.L2.DIV.DivisionPackageFace, Formalism.L2.DIV.DivisionRowsFace, Formalism.L2.Indef.IndefPkgR, Formalism.L2.Indef.IndefRows, Formalism.L2.DIV.DivInputs0R}\par}
+
+\begin{theorem}[The division link]\label{res:P13.S6.R07}\Origin{F}
+Let $\Fam$ be a family of parameter $\eps$ and $\Cabs,\CH\in\R$. Assume:
+\begin{enumerate}[label=(T\arabic*),leftmargin=*]
+\item there is $x_R$ such that for all $x>\xF$ with $x\ge x_R$ and all $i\in I(x)$ a rows face at $\mathsf P_{x,i}$ (\cref{res:P13.S6.R07.D1}) is given;
+\item (\emph{package}) if $\Fam$ satisfies the twisted-place budget (\cref{res:P3.S4.R18}~(b)), there are $C_1$, $x_1$ such that for all $x\ge x_1$ with $x>\xF$, $x\ge x_R$ and all $i\in I(x)$ there is a division package with constants $(C_1,\Cabs)$ over the rows face of (T1);
+\item eventually (adm2) holds (\cref{res:P13.S6.R06}~(a));
+\item eventually every used label satisfies cut-up (stated before \cref{res:P13.S1.R05});
+\item there are $C_3$, $x_3$ such that (DIV9) holds with the constant $C_3$ and with $h^{\rm expl}_u(C_{sz})$ in place of $\hu u$, at all $\mathsf P_{x,i}$, $x\ge x_3$;
+\item if $\Fam$ satisfies the twisted-place budget, then eventually $s_W+\mumax(\Rrow)\le x^{\CH}b$, with $s_W$ formed with $h^{\rm expl}_u(C_{sz})$;
+\item there are $C_2$, $x_2$ such that (adm11) holds with the constant $C_2$ at all $\mathsf P_{x,i}$, $x\ge x_2$;
+\item eventually the Bessel identity (adm13) holds;
+\item eventually $\mathcal B_u$ is rational ((B$_\Q$) of \cref{res:P3.S4.R15});
+\item eventually $\Rrow$ is finitely generated and spans $V_R$;
+\item eventually $\mathrm{La}\ge0$.
+\end{enumerate}
+Then $\Fam$ satisfies the conditional division link $L^t_{\rm DIV}(\Cabs,\CH)$ of \cref{res:P3.S4.R18}~(c): if the twisted-place budget holds, then (DIV1) to (DIV9) hold at every $\mathsf P_{x,i}$ with $x\ge x_0$, with the constant $C=\max(C_1,C_3,C_2,0)$, for some $x_0$.
+\end{theorem}
+{\raggedright\Lean{Formalism.L2.DIV.linkDIVt\_of\_rowsF, Formalism.MainNotions.LinkDIV\_at, Formalism.BasicNotions.SizeData{\textsubscript{2}}.ZeroAbove, Formalism.MainNotions.LinkDIV, Formalism.L2.DIV.linkDIV\_at\_words, Formalism.L2.DIV.WordFacts, Formalism.L2.DIV.DivisionPackageFace.wordFacts, Formalism.L2.DIV.wordFacts\_of\_face, Formalism.L2.DIV.wordFacts\_of\_clauses; also Formalism.L2.DIV.BridgeRowsF, Formalism.L2.DIV.DivisionRowsFace, Formalism.L2.DIV.DivisionPackageFace, Formalism.L2.DIV.wordFacts\_of, Formalism.L2.DIV.linkDIV\_L2R\_face, Formalism.L2.DIV.divClausesR\_of (third clause), Formalism.L2.DIV.DivClausesR, Formalism.L2.DIV.DivInputsR, Formalism.L2.DIV.DivInputs0R, Formalism.L2.Indef.IndefPkgR, Formalism.L2.DIV.oneMap\_of\_coord, Formalism.MainNotions.DIV.HookProducts.RBTie.\{htMap\_tie, muDual\_tie\}, Formalism.L2.G.ServJointF.val2AllAtRF, Formalism.L2.G.ServJoint.nu\_into, Formalism.MainNotions.LinkDIVt}\par}
+\begin{proof}
+Assume the twisted-place budget. Let $C_1,x_1$ be as in (T2), let $x_a,x_o,x_H,x_5,x_b,x_r,x_l$ be the thresholds of (T3), (T4), (T6), (T8) to (T11), and put
+\begin{gather*}
+x_0=\max\bigl(x_1,x_3,x_H,x_2,x_5,x_b,x_r,x_l,x_a,x_o,x_R,\xF+1\bigr),\\
+C=\max(C_1,C_3,C_2,0).
+\end{gather*}
+Let $x\ge x_0$ and $i\in I(x)$; write $\mathsf P=\mathsf P_{x,i}$. Then $x>\xF$, so $L_u=I_u\Nzero u$ for every word $u$ (F12) and $\hu u=h^{\rm expl}_u(C_{sz})$ (F12). Fix a division package over the rows face of $\mathsf P$ (T2), with core $(\mathrm{Df}_0,\mathrm{Df}_1,\mathrm{Dc},S_0,S_1)$, records $\mathsf R_u$ and the other data of (DP1) to (DP6). Fix a word $u$.
+
+\emph{(DIV1).} By \cref{res:P13.S1.R05}~(d) applied to $e=e_N(u)$, $N=N^\natural_u$, $N^C=N^C_u$, we have $e_N(u)(N^\natural_u)=\Nzero u$. By (DP3), (T3), (T4) and \cref{res:P13.S1.R05}~(c), for every place $w$, $\varphi\in N^\natural_u$ and $F\in\mathcal M_{\tau(w)}$: $\mathrm{Pt}_{y_u,\tau(w)}(\varphi)(F)=0$ or $v_w(\mathrm{Pt}_{y_u,\tau(w)}(\varphi)(F))\ge\floor{e_w\operatorname{sg}(u,w)}$. This is (Div) of \cref{res:P13.S3.R05a} for the column side $S_1$, whose factorisation (C1) holds and whose glued lattice is $RR_{S_1}$, with $N=N^\natural_u$, which is a lattice, and $\varsigma_w=\floor{e_w\operatorname{sg}(u,w)}$, which vanishes outside a finite set (both by (DP5)); since $N^C_u$ is the shift of $N^\natural_u$ by $\varsigma$ (DP4), that proposition gives $B_{y_u}(N^C_u)\subseteq RR_{S_1}^\vee$. Now let $\varphi\in L_u$ and $y\in L_R$; by (DP2), $\varphi=e_N(u)\xi$, $y=e_Rz$ with $\xi\in N^C_u$, $z\in RR_{S_1}$, and $\Bu u(\varphi)(y)=B_{y_u}(\xi)(z)\in\OL$. Hence $\Bu u(\Nu u)\subseteq\Rdual$.
+
+\emph{(DIV6).} The division inputs (DP5) contain the hypotheses of \cref{res:P13.S2.R06} for $\mathsf R_u$, so, if $B_{y_u}\ne0$, $\hgt(B_{y_u})\le h^{\rm num}(\mathsf R_u)-\overline{\log\kappa}=\hu u$ by (DP6). Since $e_N(u)$ and $e_R$ are isomorphisms, $\Bu u\ne0$ if and only if $B_{y_u}\ne0$, and since they are isometries at every infinite place, the operator norms of $\Bu u$ and $B_{y_u}$ (for the dual frames) agree place by place; so $\hgt(\Bu u)=\hgt(B_{y_u})\le\hu u$ whenever $\Bu u\ne0$.
+
+\emph{(DIV7).} Let $\overline{\log\kappa}$ be as in (DP6); the cores have the same $\kappa$ on both sides by (LL). By (L3), (ON), (Unt) of the core and the inputs (DP5), the hypotheses (B1) to (B5) of \cref{res:P13.S3.R05} hold for $S_0$, with $\mathcal E_3$ as given; that proposition gives
+\[
+\mu_0:=\slope(RR_{S_0}^\vee)-\overline{\log\kappa}\le\sum_jl_{3,j}+2F^\natural+\mathcal E_0+\sum_j(\mathcal E_{1,j}+\mathcal E_{2,j})+\mathcal E_3=\mathcal B .
+\]
+By (FUN), $\mumax(RR_{S_0})\le hh-\overline{\log\kappa}=:H_0$; from $3\,de\,Q\le1$ and $Q\ge1$ we get $0\le de\le\frac13$; so (Pas) gives
+\[
+\mu_C:=\slope(RR_{S_1}^\vee)-\overline{\log\kappa}\le\mu_0+L_{\rm pass},\qquad L_{\rm pass}:=3\,de\,(\mu_0+hh+28\,la)+28\,la .
+\]
+Since $\mu_0+hh+28\,la\le\mathcal B+hh+28\,la\le Q$ and $de\ge0$, $3\,de(\mu_0+hh+28la)\le3\,de\,Q\le1$; and $28\,la\le28\lambda_0\le C_0m\lambda_0$ (as $\lambda_0\ge0$, $m\ge1$, $C_0\ge28$). Hence $L_{\rm pass}\le1+C_0m\lambda_0$; this is (D1), (D3) of \cref{res:P13.S6.R01} for $\mathsf R_u$ (the same computation as \cref{res:P13.S5.R12}~(a)). By the first inequality of (DP5) (\cref{res:P13.S6.R02}~(a)), $\mu_0\le\mathcal B\le\sum_j\sum_\rho\mathrm{pq}_jw_{j,\rho}\ell_\Om+2F^\natural+E_b$ with $E_b:=E_{l3}+\mathcal E_0+\sum_j(\mathcal E_{1,j}+\mathcal E_{2,j})+\mathcal E_3$, which is (D2), and the second inequality of (DP5) (\cref{res:P13.S6.R02}~(b)) is (D4). \Cref{res:P13.S6.R01} gives $\mu_C+h^{\rm num}(\mathsf R_u)-2F^\natural\le\mathrm{rhs}(\mathsf R_u)$. As $e_R$ is a lattice isomorphism which is isometric at the infinite places, $\slope(\Rdual)=\slope(RR_{S_1}^\vee)$ (\cref{res:P3.S1.R01}). With (DP6):
+\begin{multline*}
+\slope(\Rdual)+\hu u-\Fo=\mu_C+h^{\rm num}(\mathsf R_u)-2F^\natural\\
+\le\mathrm{MAIN}(u)+C_1\abs\Top a\,\mathrm{La}+C_1m(B_0+N_c)x^{\Cabs\eps}.
+\end{multline*}
+Since $C\ge C_1$, $\abs\Top a\,\mathrm{La}\ge0$ (T11) and $m(B_0+N_c)x^{\Cabs\eps}\ge0$, the same holds with $C$.
+
+\emph{The other clauses.} (DIV2) is (T6), as $\hu u=h^{\rm expl}_u(C_{sz})$. (DIV3) holds by \cref{res:P3.S4.R16}. (DIV4) is (T9) together with (T8). (DIV5) is (T10). (DIV8) is the first inequality of (T7) (\cref{res:P13.S6.R06}~(c)); it holds with $C\ge C_2$ because $B_0\ge0$. (DIV9) is (T5) with $\hu u=h^{\rm expl}_u(C_{sz})$; it holds with $C\ge C_3$ because $\abs\Top a\,\mathrm{La}+mB_0\ge0$. Hence (DIV1) to (DIV9) hold at $\mathsf P$ with the constant $C$, for all $x\ge x_0$ and $i\in I(x)$.
+\end{proof}
+
+\begin{remark}[Where the inputs come from; the ninth premise]\label{res:P13.S6.R07.rem}
+At the designs of the record the inputs are supplied as follows (\cref{res:P14.S7.R08}): (T1), (T2) by the kernel data of the selection (\cref{res:P14.S7.R07a}, \cref{res:P14.S7.R07a.Ledger}) and \cref{res:P14.S7.R07d}~(b); (T3) by \cref{res:P14.S7.R07b}; (T4) by \cref{res:P13.S1.R05}~(a) from the stability of the lattices $\widetilde M_\mu$; (T5) by \cref{res:P13.S6.R03}~(b) with $C_3=20+6/\eps$; (T6), (T9), (T10), (T11) by \cref{res:P13.S6.R04}~(c) (for (T6) under (T7) and the size bounds of $\Tu u$ and $D_\Gamma$); (T7) by the second-complement inputs (R34) of the record (\cref{res:P14.S4.R06}) through \cref{res:P14.S7.R08.L1}; (T8) by \cref{res:P14.S7.R07c}. In the formalization the conclusion is the conditional link in the form $L_\eta\Rightarrow$ [twisted-place budget $\Rightarrow\LDIV$] (the last declaration in the list after the theorem); the proof does not use $L_\eta$ (\cref{rem:P3.S4.R18.eta}). At its only call site $\Cabs=2$, and $C_1\ge\max(50C_0+10,60c_e)$ makes the tie on $\mathrm{rhs}$ in (DP6) hold.
+\end{remark}

@@ -1,0 +1,250 @@
+% P6_S6_h -- unit P6.S6.R45 (Bessel identity). Body only.
+
+We keep the notation of a point $\mathsf P$ (\cref{res:P3.S4.R02}): the row space $\mathsf E$, a finite-dimensional
+Hilbert space; the base label $\mu_0$, the good part $V_0(\mu_0)$, which is the image of the idempotent $e_{\mu_0}$ of
+$\mathrm{Amb}_{\mu_0}$, the tower map $\iota_{\mu_0}\colon\mathrm{Amb}_{\mu_0}\to\mathsf E$, the subspaces $U_{\mu_0}=V_0(\mu_0)\cap\ker\iota_{\mu_0}$ and
+$Q_{\mu_0}=V_0(\mu_0)\cap U_{\mu_0}^{\perp}$, and the section $\operatorname{sec}_{\mu_0}\colon\mathsf E\to\mathrm{Amb}_{\mu_0}$
+(\cref{res:P3.S4.R15}); for a word $u$ the column space $\mathsf C_u$, the column period $\operatorname{per}_{u,\mu_0}$ and
+the complex period pairing $\mathcal B_u\colon\mathsf C_u\times\mathsf E\to\C$ (\cref{res:P3.S4.R01b}~(R7)), and the
+isomorphism $\epsilon_u\colon\mathsf C_u\to\mathsf M^{\mathrm{ram}}_u\subseteq\mathsf M^{0}_u\subseteq\mathscr F_0(u)$
+(\cref{res:P3.S4.R02}, (P5), (P8)); and the Bessel datum of the point: the Hilbert space $\mathsf H$, the spaces
+$\mathsf C^{S}_u$ with the linear maps $\Pu u\colon\mathsf C^{S}_u\to\mathsf H$, the isometric isomorphisms
+$\kappa_u\colon\mathsf C^{S}_u\to\mathsf M^{0}_u$ and the conjugate-linear isometric embedding
+$s_{\mathsf E}\colon\mathsf E\to\mathsf H$ (\cref{res:P3.S4.R01e}, (X3)). Inner products are conjugate-linear in the first
+variable. Recall the Bessel pairing of the word $u$ (\cref{res:P3.S4.R02}, derived notation):
+\begin{equation}\label{eq:P6S6R45-bes}
+\mathrm{bes}_u(\varphi,F)=\bigl\langle s_{\mathsf E}F,\ \Pu u\bigl(\kappa_u^{-1}(\epsilon_u\varphi)\bigr)\bigr\rangle_{\mathsf H}
+\qquad(\varphi\in\mathsf C_u,\ F\in\mathsf E).
+\end{equation}
+A \emph{sign} is an automorphism $\mathfrak c$ of the field $\C$ which is the identity or complex conjugation; we write
+$z^{\mathfrak c}=\mathfrak c(z)$, also componentwise on $\C^{N}$. For a ring homomorphism $\sigma'\colon\mathsf K\to\C$ and
+$y\in\mathsf K^{N}$, $\sigma'(y)\in\C^{N}$ is taken componentwise; $\mathbf e_1,\mathbf e_2,\dots$ are the standard basis
+vectors of $\mathsf K^{N}$ and of $\C^{N}$, and $\abs{\cdot}$ is the euclidean norm of $\C^{N}$. For a square complex
+matrix $X$, $X^{-1}$ denotes the inverse of $X$ if $X$ is invertible and the zero matrix otherwise; no invertibility is
+assumed below.
+
+\begin{corollary}[Bessel identity]\label{res:P6.S6.R45}\Origin{F}
+Let $\mathsf P$ be a point and assume \textup{(I)} to \textup{(IV)}.
+\begin{enumerate}[label=\textup{(\Roman*)},leftmargin=*]
+\item \emph{An indefinite datum with the twisted period identity at the base tuple.} Given are: a number field
+$\mathsf K$ with an infinite place $v_0$ and an embedding $\sigma_{v_0}\colon\mathsf K\to\C$ of $v_0$; a
+finite-dimensional Hilbert space $\mathrm{EE}$ with a subspace $\mathrm{EE}^{(1)}$; an integer $\mathsf n_{\tau_0}\ge0$,
+a $\mathsf K$-vector space $\mathrm{FR}_{\tau_0}$, a finite-dimensional Hilbert space $\mathrm{FC}_{\tau_0}$, a
+$\mathsf K$-linear map $e^{V}_{\tau_0}\colon\mathsf K^{\mathsf n_{\tau_0}}\to\mathrm{FR}_{\tau_0}$, a
+$\sigma_{v_0}$-semilinear map $j^{R}_{\tau_0}\colon\mathrm{FR}_{\tau_0}\to\mathrm{FC}_{\tau_0}$ and a $\C$-linear map
+$\Theta_{\tau_0}\colon\mathrm{FC}_{\tau_0}\to\mathrm{EE}$; a set $\mathrm{Mem}$ (of \emph{members} $u'$) and for every
+$u'\in\mathrm{Mem}$ an integer $\mathsf a_{u'}\ge0$, a matrix $X^{c}_{u'}(v_0)\in M_{\mathsf a_{u'}}(\C)$ and a
+$\mathsf K$-bilinear map $(x,y)\mapsto\mathrm{Pt}_{u',\tau_0}(x)(y)$ on $\mathsf K^{\mathsf a_{u'}}\times\mathsf
+K^{\mathsf n_{\tau_0}}$; a complex inner product space $\mathrm{HH}$ with $\C$-linear maps
+$\mathrm{Pu}_{u'}\colon\C^{\mathsf a_{u'}}\to\mathrm{HH}$; and a conjugate-linear map $s\colon\mathrm{EE}\to\mathrm{HH}$.
+There are a $\C$-linear map $V'$ of $\mathrm{EE}$ and, for every $u'\in\mathrm{Mem}$, a number
+$\alpha'_{u'}\in\C^{\times}$ and a matrix $U'_{u'}\in M_{\mathsf a_{u'}}(\C)$, such that:
+\begin{enumerate}[label=\textup{(T\arabic*)},leftmargin=*]
+\item $V'(\mathrm{EE}^{(1)})\subseteq\mathrm{EE}^{(1)}$ and $\norm{V'e}=\norm{e}$ for $e\in\mathrm{EE}^{(1)}$;
+\item $\abs{X^{c}_{u'}(v_0)^{-1}U'_{u'}z}=\abs{X^{c}_{u'}(v_0)^{-1}z}$ for all $u'$ and $z\in\C^{\mathsf a_{u'}}$;
+\item for all $u'$, $x\in\mathsf K^{\mathsf a_{u'}}$ and $y\in\mathsf K^{\mathsf n_{\tau_0}}$:
+\[
+\sigma_{v_0}\bigl(\mathrm{Pt}_{u',\tau_0}(x)(y)\bigr)=\alpha'_{u'}\bigl\langle s\bigl(V'\Theta_{\tau_0}
+j^{R}_{\tau_0}e^{V}_{\tau_0}y\bigr),\ \mathrm{Pu}_{u'}\bigl(U'_{u'}\sigma_{v_0}(x)\bigr)\bigr\rangle_{\mathrm{HH}}.
+\]
+\end{enumerate}
+\item \emph{A Hida setting and its comparison with the Bessel datum.} A Hida setting $\mathscr X$ at $\mathsf P$
+satisfying the level conditions is given (\cref{res:P6.S6.R43a}), with the space $L^{2}_{\mathscr X}$ of square-integrable
+functions on its fundamental domain, its subspace $\mathrm{HH}_{\mathscr X}$ with the induced inner product, for every
+word $u$ the column space $C^{\mathscr X}_u$ (\cref{res:P6.S6.R43b}) and a right transversal of
+$S^{\mathrm{rat}}(u)\backslash G(F)$. It is assumed that the conclusions of \cref{res:P6.S6.R43f} hold for these
+transversals: for every $T\in C^{\mathscr X}_u$ the Poincar\'e series of $T$ converges absolutely at every point and is
+square integrable, its class $P^{\mathscr X}_uT$ lies in $\mathrm{HH}_{\mathscr X}$, and
+$P^{\mathscr X}_u\colon C^{\mathscr X}_u\to\mathrm{HH}_{\mathscr X}$ is linear. Further given are: for every word $u$ a
+$\C$-linear map $\mathrm{dict}_u\colon C^{\mathscr X}_u\to\mathscr F_0(u)$; a $\C$-linear isometry
+$j\colon\mathsf E\to L^{2}_{\mathscr X}$ such that the complex conjugate function $\overline{j(F)}$ lies in
+$\mathrm{HH}_{\mathscr X}$ for all $F$; a $\C$-linear isometry $e_{\mathsf H}\colon\mathsf H\to\mathrm{HH}_{\mathscr X}$;
+and $\C$-linear maps $e_u\colon\mathsf C^{S}_u\to C^{\mathscr X}_u$; such that
+\begin{enumerate}[label=\textup{(H\arabic*)},leftmargin=*]
+\item $e_{\mathsf H}(\Pu u z)=P^{\mathscr X}_u(e_uz)$ for every word $u$ and $z\in\mathsf C^{S}_u$;
+\item $e_{\mathsf H}(s_{\mathsf E}F)=\overline{j(F)}$ for all $F\in\mathsf E$;
+\item for every word $u$ there is a linear isometry $W_u$ of $\mathsf C_u$ onto itself with
+$\mathrm{dict}_u\bigl(e_u\,\kappa_u^{-1}\epsilon_u(W_u\psi)\bigr)=\epsilon_u\psi$ for all $\psi\in\mathsf C_u$.
+\end{enumerate}
+\item \emph{A join.} There are a sign $\mathfrak c$, a ring homomorphism $\sigma'\colon\mathsf K\to\C$ with
+$\sigma_{v_0}=\mathfrak c\circ\sigma'$, a map $u\mapsto\hat u$ from words to members, $\C$-linear isomorphisms
+$c^{\mathrm{col}}_u\colon\mathsf C_u\to\C^{\mathsf a_{\hat u}}$, a $\C$-linear map
+$c^{\mathrm{top}}\colon\C^{\mathsf n_{\tau_0}}\to\mathrm{Amb}_{\mu_0}$ and a $\mathfrak c$-semilinear map
+$e_{\mathsf E}\colon\mathsf E\to\mathrm{EE}$, such that:
+\begin{enumerate}[label=\textup{(J\arabic*)},leftmargin=*]
+\item $\operatorname{per}_{u,\mu_0}\bigl((c^{\mathrm{col}}_u)^{-1}\sigma'(x),\,c^{\mathrm{top}}(\sigma'(y))\bigr)
+=\sigma'\bigl(\mathrm{Pt}_{\hat u,\tau_0}(x)(y)\bigr)$ for every word $u$, $x\in\mathsf K^{\mathsf a_{\hat u}}$ and
+$y\in\mathsf K^{\mathsf n_{\tau_0}}$;
+\item $V_0(\mu_0)\subseteq c^{\mathrm{top}}\bigl(\C^{\mathsf n_{\tau_0}}\bigr)$;
+\item $e_{\mathsf E}(\mathsf E)=\mathrm{EE}^{(1)}$; there is $c>0$ with $\norm{e_{\mathsf E}F}=c\norm{F}$ for all
+$F\in\mathsf E$; and there is $\lambda\in\C^{\times}$ with
+$\Theta_{\tau_0}j^{R}_{\tau_0}(e^{V}_{\tau_0}y)=\lambda\,e_{\mathsf E}\bigl(\iota_{\mu_0}c^{\mathrm{top}}(\sigma'(y))\bigr)$
+for all $y\in\mathsf K^{\mathsf n_{\tau_0}}$;
+\item for every word $u$ there is $c_u'>0$ with
+$\bigl\lvert X^{c}_{\hat u}(v_0)^{-1}\bigl(c^{\mathrm{col}}_u\varphi\bigr)^{\mathfrak c}\bigr\rvert=c_u'\norm{\varphi}$ for
+all $\varphi\in\mathsf C_u$;
+\item for every word $u$ there is $\varpi_u\in\C^{\times}$ such that for all $F\in\mathsf E$, $\varphi\in\mathsf C_u$
+and $T\in C^{\mathscr X}_u$ with $\mathrm{dict}_u(T)=\epsilon_u\varphi$:
+\[
+\Bigl\langle s(e_{\mathsf E}F),\ \mathrm{Pu}_{\hat u}\bigl((c^{\mathrm{col}}_u\varphi)^{\mathfrak c}\bigr)\Bigr\rangle_{\mathrm{HH}}
+=\Bigl(\varpi_u\,\bigl\langle\overline{j(F)},\,P^{\mathscr X}_uT\bigr\rangle_{L^{2}_{\mathscr X}}\Bigr)^{\mathfrak c}.
+\]
+\end{enumerate}
+\item \emph{The pairing and the image of the good part.} \textup{(B)} of \cref{res:P3.S4.R15} holds, that is
+$\mathcal B_u(\varphi,y)=\operatorname{per}_{u,\mu_0}(\varphi,\operatorname{sec}_{\mu_0}y)$ for all words $u$,
+$\varphi\in\mathsf C_u$ and $y\in\mathsf E$; and $\iota_{\mu_0}\bigl(V_0(\mu_0)\bigr)=\mathsf E$.
+\end{enumerate}
+Then there are a linear isometry $V$ of $\mathsf E$ onto itself and, for every word $u$, a number $\alpha_u\in\C^{\times}$
+and a linear isometry $U_u$ of $\mathsf C_u$ onto itself, such that
+\begin{equation}\label{eq:P6S6R45-main}
+\mathcal B_u(\varphi,F)=\alpha_u\,\mathrm{bes}_u(U_u\varphi,VF)\qquad\text{for all words $u$, all $\varphi\in\mathsf C_u$
+and all $F\in\mathsf E$.}
+\end{equation}
+Consequently, if the pairing is rational at $\mathsf P$ (condition \textup{(B$_\Q$)} of \cref{res:P3.S4.R15}), the
+Bessel identity \textup{(DIV4)} of \cref{res:P3.S4.R18} holds at $\mathsf P$.
+\end{corollary}
+\Lean{{\raggedright Formalism.L2.SG.JoinSI.adm13\_of\_colJoin,
+Formalism.MainNotions.LocalQuadraticParts.adm13, Formalism.MainNotions.BesselId,
+Formalism.MainNotions.LinkDIV\_at, Formalism.L2.SG.JoinSI.JoinAt, Formalism.L2.SG.PackageTie2.FinX,
+Formalism.L2.SG.PackageTie2.SIso, Formalism.IndefR.Cx.CxData.MIstar2, Formalism.BasicNotions.Rows.BuDefQ,
+Formalism.BasicNotions.D7.BuRational, Formalism.BasicNotions.D7.besS; in the proof:
+Formalism.L2.SG.JoinSI.kerJoinS\_of\_joinAt2, Formalism.L2.SG.JoinSI.kernelJoin\_of\_multiplicity,
+Formalism.L2.SG.JoinSI.exists\_conj\_op, Formalism.L2.SG.KerJoinS.KerJoinS,
+Formalism.L2.SG.KerJoinS.ColJoinS, Formalism.L2.SG.KerJoinS.besselId\_of\_joins,
+Formalism.L2.SG.KerJoinS.exists\_Q\_iota, Formalism.L2.SG.KerJoinS.besS\_conc,
+Formalism.BasicNotions.Rows.Data.sec\_iota\par}}
+
+\begin{proof}
+Fix $V'$, $\alpha'_{u'}$, $U'_{u'}$ as in (I), $c$ and $\lambda$ as in (J3), and for every word $u$ fix $c'_u$,
+$\varpi_u$, $W_u$ as in (J4), (J5), (H3).
+
+\emph{Step 1: the operator $V$.} Since $\norm{e_{\mathsf E}F}=c\norm F$ with $c>0$, $e_{\mathsf E}$ is injective. For
+$F\in\mathsf E$ we have $e_{\mathsf E}F\in\mathrm{EE}^{(1)}$ by (J3), hence $V'e_{\mathsf E}F\in\mathrm{EE}^{(1)}
+=e_{\mathsf E}(\mathsf E)$ by (T1) and (J3); let $VF\in\mathsf E$ be the unique vector with
+\begin{equation}\label{eq:P6S6R45-V}
+e_{\mathsf E}(VF)=V'(e_{\mathsf E}F).
+\end{equation}
+By injectivity $V$ is additive, and for $z\in\C$:
+$e_{\mathsf E}(V(zF))=V'(z^{\mathfrak c}e_{\mathsf E}F)=z^{\mathfrak c}e_{\mathsf E}(VF)=e_{\mathsf E}(zVF)$, so $V$ is
+$\C$-linear. By (T1), $c\norm{VF}=\norm{V'e_{\mathsf E}F}=\norm{e_{\mathsf E}F}=c\norm F$. Thus $V$ is a linear isometry of
+the finite-dimensional space $\mathsf E$ into itself; it is injective, hence onto.
+
+\emph{Step 2: the operators $U^{\circ}_u$.} Fix a word $u$ and put $U'=U'_{\hat u}$. Define
+$U^{\circ}_u\varphi=(c^{\mathrm{col}}_u)^{-1}\bigl((U'(c^{\mathrm{col}}_u\varphi)^{\mathfrak c})^{\mathfrak c}\bigr)$. As
+a composite of linear maps and of the $\mathfrak c$-semilinear map $z\mapsto z^{\mathfrak c}$ taken twice, $U^{\circ}_u$ is
+$\C$-linear, and, $\mathfrak c$ being an involution,
+\begin{equation}\label{eq:P6S6R45-U}
+\bigl(c^{\mathrm{col}}_uU^{\circ}_u\varphi\bigr)^{\mathfrak c}=U'\bigl(c^{\mathrm{col}}_u\varphi\bigr)^{\mathfrak c}.
+\end{equation}
+With $X=X^{c}_{\hat u}(v_0)$, (J4), \eqref{eq:P6S6R45-U} and (T2) give
+$c'_u\norm{U^{\circ}_u\varphi}=\abs{X^{-1}U'(c^{\mathrm{col}}_u\varphi)^{\mathfrak c}}
+=\abs{X^{-1}(c^{\mathrm{col}}_u\varphi)^{\mathfrak c}}=c'_u\norm{\varphi}$. Since $c'_u>0$ and $\mathsf C_u\cong
+\C^{\mathsf a_{\hat u}}$ is finite dimensional, $U^{\circ}_u$ is a linear isometry of $\mathsf C_u$ onto itself.
+
+\emph{Step 3: the kernel identity.} Put $\alpha_u=(\alpha'_{\hat u}\lambda)^{\mathfrak c}\varpi_u$; it is non-zero since
+$\alpha'_{\hat u}$, $\lambda$ and $\varpi_u$ are. We show: for every word $u$, all $\varphi\in\mathsf C_u$,
+$F\in V_0(\mu_0)$ and $T\in C^{\mathscr X}_u$ with $\mathrm{dict}_u(T)=\epsilon_u(U^{\circ}_u\varphi)$,
+\begin{equation}\label{eq:P6S6R45-ker}
+\operatorname{per}_{u,\mu_0}(\varphi,F)=\alpha_u\,\bigl\langle\overline{j(V\iota_{\mu_0}F)},\,P^{\mathscr X}_uT
+\bigr\rangle_{L^{2}_{\mathscr X}}.
+\end{equation}
+Write $\mathsf n=\mathsf n_{\tau_0}$, $\mathsf a=\mathsf a_{\hat u}$, $U'=U'_{\hat u}$, and define on
+$\C^{\mathsf a}\times\C^{\mathsf n}$
+\begin{align*}
+B_1(z,y)&=\operatorname{per}_{u,\mu_0}\bigl((c^{\mathrm{col}}_u)^{-1}z,\,c^{\mathrm{top}}y\bigr),\\
+B_2(z,y)&=\Bigl(\alpha'_{\hat u}\lambda\,\bigl\langle s\bigl(V'e_{\mathsf E}(\iota_{\mu_0}c^{\mathrm{top}}y)\bigr),\
+\mathrm{Pu}_{\hat u}(U'z^{\mathfrak c})\bigr\rangle_{\mathrm{HH}}\Bigr)^{\mathfrak c}.
+\end{align*}
+Both are $\C$-bilinear. For $B_1$: $\operatorname{per}_{u,\mu_0}$ is bilinear, since by (P8) of \cref{res:P3.S4.R02}
+and by \cref{res:P3.S4.R01c}
+\[
+\operatorname{per}_{u,\mu_0}(\varphi,F)=\widetilde P_{\mathrm{col},u}\bigl(\epsilon_u\varphi,(\epsilon^{t}_u)^{-1}F\bigr)
+=\operatorname{per}\bigl(\operatorname{low}(\operatorname{ev}_z(\operatorname{col}\epsilon_u\varphi))\bigr)
+\bigl((\epsilon^{t}_u)^{-1}F\bigr),
+\]
+where $\operatorname{col}=K_{m-1}\circ\dots\circ K_0$ (each step operator $K_i$ is linear
+by its formula), $\operatorname{ev}_z$ and $\operatorname{low}$ are linear and $\operatorname{per}$ is linear with values
+in the dual space. For $B_2$: $z\mapsto\mathrm{Pu}_{\hat u}(U'z^{\mathfrak c})$ is $\mathfrak c$-semilinear and the inner
+product is linear in its second variable, so the inner product is $\mathfrak c$-semilinear in $z$ and $B_2$ is linear in
+$z$; $y\mapsto s(V'e_{\mathsf E}(\iota_{\mu_0}c^{\mathrm{top}}y))$ is semilinear for the automorphism
+$\overline{\mathfrak c(\cdot)}$ ($c^{\mathrm{top}}$, $\iota_{\mu_0}$, $V'$ are linear, $e_{\mathsf E}$ is
+$\mathfrak c$-semilinear, $s$ is conjugate-linear), and the inner product is conjugate-linear in its first variable, so
+the inner product is $\mathfrak c$-semilinear in $y$ and $B_2$ is linear in $y$.
+
+The two forms agree on pairs of standard basis vectors $\mathbf e_i\in\C^{\mathsf a}$, $\mathbf e_k\in\C^{\mathsf n}$.
+Since ring homomorphisms and $\mathfrak c$ fix $0$ and $1$, the complex basis vectors are fixed by $\mathfrak c$ and are
+the images under $\sigma'$ and under $\sigma_{v_0}$ of the basis vectors of $\mathsf K^{\mathsf a}$, $\mathsf K^{\mathsf n}$
+(denoted by the same letters). By (J1), $B_1(\mathbf e_i,\mathbf e_k)=\sigma'(\mathrm{Pt}_{\hat u,\tau_0}(\mathbf
+e_i)(\mathbf e_k))$. By (J3),
+$e_{\mathsf E}(\iota_{\mu_0}c^{\mathrm{top}}\mathbf e_k)=\lambda^{-1}\Theta_{\tau_0}j^{R}_{\tau_0}e^{V}_{\tau_0}\mathbf e_k$;
+since $s\circ V'$ is conjugate-linear and the inner product is conjugate-linear in its first variable,
+$\langle s(V'(\lambda^{-1}w)),h\rangle=\lambda^{-1}\langle s(V'w),h\rangle$. Hence, by (T3),
+\begin{align*}
+B_2(\mathbf e_i,\mathbf e_k)&=\Bigl(\alpha'_{\hat u}\bigl\langle s\bigl(V'\Theta_{\tau_0}j^{R}_{\tau_0}e^{V}_{\tau_0}
+\mathbf e_k\bigr),\ \mathrm{Pu}_{\hat u}\bigl(U'\sigma_{v_0}(\mathbf e_i)\bigr)\bigr\rangle\Bigr)^{\mathfrak c}\\
+&=\Bigl(\sigma_{v_0}\bigl(\mathrm{Pt}_{\hat u,\tau_0}(\mathbf e_i)(\mathbf e_k)\bigr)\Bigr)^{\mathfrak c}
+=\sigma'\bigl(\mathrm{Pt}_{\hat u,\tau_0}(\mathbf e_i)(\mathbf e_k)\bigr),
+\end{align*}
+the last step because $\sigma_{v_0}=\mathfrak c\circ\sigma'$ and $\mathfrak c\circ\mathfrak c=\mathrm{id}$. Expanding
+$B_l(z,y)=\sum_{i,k}z_iy_kB_l(\mathbf e_i,\mathbf e_k)$ ($l=1,2$) gives $B_1=B_2$.
+
+Now let $\varphi$, $F$, $T$ be as in \eqref{eq:P6S6R45-ker}. By (J2), $F=c^{\mathrm{top}}y$ for some
+$y\in\C^{\mathsf n}$. Then
+\begin{align*}
+\operatorname{per}_{u,\mu_0}(\varphi,F)&=B_1(c^{\mathrm{col}}_u\varphi,y)=B_2(c^{\mathrm{col}}_u\varphi,y)\\
+&=\Bigl(\alpha'_{\hat u}\lambda\,\bigl\langle s\bigl(e_{\mathsf E}(V\iota_{\mu_0}F)\bigr),\
+\mathrm{Pu}_{\hat u}\bigl((c^{\mathrm{col}}_uU^{\circ}_u\varphi)^{\mathfrak c}\bigr)\bigr\rangle\Bigr)^{\mathfrak c},
+\end{align*}
+by \eqref{eq:P6S6R45-V} and \eqref{eq:P6S6R45-U}. Apply (J5) to the vectors $V\iota_{\mu_0}F\in\mathsf E$ and
+$U^{\circ}_u\varphi\in\mathsf C_u$ and to $T$, which satisfies $\mathrm{dict}_u(T)=\epsilon_u(U^{\circ}_u\varphi)$: the
+inner product equals $(\varpi_u\langle\overline{j(V\iota_{\mu_0}F)},P^{\mathscr X}_uT\rangle)^{\mathfrak c}$. Since
+$\mathfrak c$ is multiplicative and an involution, the right-hand side is
+$(\alpha'_{\hat u}\lambda)^{\mathfrak c}\varpi_u\langle\overline{j(V\iota_{\mu_0}F)},P^{\mathscr X}_uT\rangle$, which is
+\eqref{eq:P6S6R45-ker}.
+
+\emph{Step 4: conclusion.} Fix a word $u$ and put $U_u=W_u\circ U^{\circ}_u$, a linear isometry of $\mathsf C_u$ onto
+itself. Let $\varphi\in\mathsf C_u$ and $x\in\mathsf E$.
+
+(a) There is $q\in Q_{\mu_0}$ with $\iota_{\mu_0}q=x$. Indeed, by (IV) $x=\iota_{\mu_0}p$ with $p\in V_0(\mu_0)$. Let
+$p_U$ be the orthogonal projection of $p$ onto the subspace $U_{\mu_0}$ of the finite-dimensional space
+$\mathrm{Amb}_{\mu_0}$, and $q=p-p_U$. Then $q\in V_0(\mu_0)$ (as $p,p_U\in V_0(\mu_0)$), $q\in U_{\mu_0}^{\perp}$, so
+$q\in Q_{\mu_0}$; and $\iota_{\mu_0}q=\iota_{\mu_0}p-\iota_{\mu_0}p_U=x$ because $p_U\in\ker\iota_{\mu_0}$.
+
+(b) By (B) and $\operatorname{sec}_{\mu_0}(\iota_{\mu_0}q)=q$ (\cref{res:P3.S4.R15} (b)),
+$\mathcal B_u(\varphi,x)=\operatorname{per}_{u,\mu_0}(\varphi,\operatorname{sec}_{\mu_0}x)=\operatorname{per}_{u,\mu_0}(\varphi,q)$.
+
+(c) Put $T=e_u\,\kappa_u^{-1}\epsilon_u(U_u\varphi)=e_u\,\kappa_u^{-1}\epsilon_u\bigl(W_u(U^{\circ}_u\varphi)\bigr)\in
+C^{\mathscr X}_u$. By (H3) with $\psi=U^{\circ}_u\varphi$, $\mathrm{dict}_u(T)=\epsilon_u(U^{\circ}_u\varphi)$. Since
+$q\in V_0(\mu_0)$ and $\iota_{\mu_0}q=x$, \eqref{eq:P6S6R45-ker} gives
+$\operatorname{per}_{u,\mu_0}(\varphi,q)=\alpha_u\langle\overline{j(Vx)},P^{\mathscr X}_uT\rangle_{L^{2}_{\mathscr X}}$.
+
+(d) By (H2), $\overline{j(Vx)}=e_{\mathsf H}(s_{\mathsf E}Vx)$, and by (H1),
+$P^{\mathscr X}_uT=e_{\mathsf H}\bigl(\Pu u(\kappa_u^{-1}\epsilon_uU_u\varphi)\bigr)$. Both vectors lie in
+$\mathrm{HH}_{\mathscr X}$, whose inner product is that of $L^{2}_{\mathscr X}$, and the linear isometry $e_{\mathsf H}$
+preserves inner products (polarisation identity). Hence, by \eqref{eq:P6S6R45-bes},
+$\langle\overline{j(Vx)},P^{\mathscr X}_uT\rangle=\langle s_{\mathsf E}Vx,\Pu u(\kappa_u^{-1}\epsilon_uU_u\varphi)
+\rangle_{\mathsf H}=\mathrm{bes}_u(U_u\varphi,Vx)$.
+
+Together, $\mathcal B_u(\varphi,x)=\alpha_u\,\mathrm{bes}_u(U_u\varphi,Vx)$, which is \eqref{eq:P6S6R45-main}. The Bessel
+identity (DIV4) of \cref{res:P3.S4.R18} is the conjunction of (B$_\Q$) and of \eqref{eq:P6S6R45-main}, which proves the
+last assertion.
+\end{proof}
+
+\begin{remark}[The form of the hypotheses]\label{rem:P6S6R45-hyp}
+In the formalization the hypotheses are bundled differently. The data of (I) are components of complex data on an
+ambient family with a face function (the general form of the data of \cref{res:P6.S6.R44}, where the field is $\LL$, the
+base tuple is written $\mu_0$ and the scalars $\alpha'_{u'}$ are written $a_u$), and the hypothesis is the twisted
+period identity for them, the predicate whose clauses are (1) to (6) of \cref{res:P6.S6.R44}: (T1) and (T2) are its
+clauses (1) and (2), (T3) is its clause (5) at the base tuple combined with (4), and $\alpha'_{u'}\ne0$ is (6); clause
+(3) and clause (5) at the other tuples are not used. (II) is part of three records: a finiteness record for the Hida
+setting, of which the proof uses only the properties of the Poincar\'e series listed in (II); an isomorphism of the
+Bessel datum of $\mathsf P$ with the Bessel datum built from the Hida setting, of which it uses only $e_{\mathsf H}$, the
+maps $e_u$ (there linear isometries for the inner product of \cref{res:P6.S6.R43b}) and (H1); and a good operator, of
+which it uses only that $\overline{j(F)}\in\mathrm{HH}_{\mathscr X}$ (there $j$ is a linear isometry of $\mathsf E$ onto
+the space of those $f\in L^2_{\mathscr X}$ whose conjugate lies in $\mathrm{HH}_{\mathscr X}$ and is fixed by the good
+operator). The map $\mathrm{dict}_u$ is, in the formalization, the column dictionary of a transport datum; the proof uses
+it only through (H3) and (J5). The convention for $X^{-1}$ is that of the formalization. The formal hypotheses therefore
+imply (I) to (IV), and the corollary contains the formal statement. The rationality (B$_\Q$) is not among the
+conclusions; in the formalization it is proved separately (Part XIII) and conjoined with \eqref{eq:P6S6R45-main} where the
+division link is assembled.
+\end{remark}

@@ -1,0 +1,130 @@
+{
+ "lib": {
+  "declarations": 110,
+  "agrees": 108,
+  "differs": 1,
+  "not_found": 1,
+  "sentences_to_change": [
+   "REQUIRED. P1_S1.tex line 124, proof of P1.S1.R06 (b). Present: \"there is a constant $\\mathrm{rn}(\\phi)\\in\\C$, the root number of $\\phi$, such that\". Proposed: \"there is a constant $\\mathrm{rn}(\\phi)\\in\\C$ of absolute value $1$ (the root number of $\\bar\\phi$, that is, the inverse of the root number of $\\phi$; in the library it is the root number of $\\phi^{-1}$) such that\". Reason: the archive applies DirichletCharacter.IsPrimitive.completedLFunction_one_sub to phi^{-1}, giving Lambda(1-z, phi-bar) = N^{z-1/2} rootNumber(phi^{-1}) Lambda(z, phi). rootNumber_mul_rootNumber_inv then gives rn(phi) = rootNumber(phi)^{-1}. A.1.1 (e) and Part 0's w(chi-bar) already agree with this.",
+   "RECOMMENDED. P15_S1.tex line 68, Lean line of A.1.4. Present: \"for (a) library theorem primorial\\_\\allowbreak{}le\\_\\allowbreak{}4\\_\\allowbreak{}pow\". Proposed: add \"(called primorial\\_\\allowbreak{}le\\_\\allowbreak{}four\\_\\allowbreak{}pow in the present library, with the same statement)\". The old name is gone from the current documentation. The archive, pinned to 2026-08-21, calls both spellings.",
+   "RECOMMENDED. P15_S1.tex line 148, Lean line of A.1.6. Print the full names: MeasureTheory.hasSum_integral_of_summable_integral_norm, MeasureTheory.integral_image_eq_integral_abs_deriv_smul, MeasureTheory.integrableOn_image_iff_integrableOn_abs_deriv_smul, ProperSpace.isCompact_closedBall, Complex.differentiableOn_compl_singleton_and_continuousAt_iff, Complex.differentiableOn_dslope, MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto'. Optionally note that HasFPowerSeriesAt.has_fpower_series_dslope_fslope is now an alias of HasFPowerSeriesAt.dslope_fslope (Mathlib.Analysis.Calculus.DSlope).",
+   "OPTIONAL. P1_S1.tex line 86, Lean line of P1.S1.R05. The \"Mathlib inputs\" cover rh_of_right and rh_of_every. Claim.zeta, on the same line, also uses riemannZeta_def_of_ne_zero, completedRiemannZeta_one_sub, Complex.Gammaℝ_eq_zero_iff and riemannZeta_ne_zero_of_one_le_re. Add them, or leave the list as it is: it names the printed route."
+  ],
+  "summary": "Wrote E:/Riemann Hypothesis/paper/tex/reviews/mathlib_P1.md; no source file edited. Checked 110 library declarations (about 55 on the Lean lines of P1_S1.tex at lines 57, 86 and 120, and of P15_S1.tex at lines 33, 44, 68, 148 and 167, plus every Mathlib name the four audits and appendix_P1.md left NOT CHECKED or INFERRED). Each was read in the current mathlib4_docs, with Loogle used to find modules, and compared with its archive call site. The archive pins Mathlib to rev 0df444a3 (2026-08-21) with toolchain v4.33.1; the documentation shows the library of 2026-11, so agreement with the pin rests on the call sites, all of which fit.\n\nVerdicts: 108 AGREES, 1 DIFFERS, 1 NOT FOUND.\n\nDIFFERS: P1_S1.tex line 124 calls rn(phi) \\\"the root number of phi\\\". By the library (and the standard convention) the constant in that equation is rootNumber(phi^{-1}) = rootNumber(phi)^{-1}, the root number of phi-bar. This is wording only: the value plays no role, and A.1.1 (e) and Part 0's w(chi-bar) are consistent with the library.\n\nNOT FOUND: primorial_le_4_pow is gone from the current library; it is now primorial_le_four_pow with the same statement, which is A.1.4 (a). The archive uses both names.\n\nClosed by this check: the INFERRED forms of Chebyshev.psi_le, psi_le_const_mul_self and the definition of Euler's constant. Also confirmed:\n- riemannZeta_ne_zero_of_one_le_re has no s ≠ 1 hypothesis, and the library's conventional value is ζ(1) = (γ − log 4π)/2 ≠ 0; this supports the convention sentences in P1_S1 and P1_S2 and the proof of A.1.2.\n- The namespaces missing on the A.1.6 Lean line are MeasureTheory., Complex. and ProperSpace. (finding 5 of appendix_P1.md).\n- HasFPowerSeriesAt.has_fpower_series_dslope_fslope is now an alias in Mathlib.Analysis.Calculus.DSlope.\n\nNo statement of Part I or A.1 needs to change.\n\nNOT CHECKED: the statements at the pinned commit itself, verbatim wording (the fetch tool restates; binders and instances were not compared), the export behind bare isCompact_closedBall, the deprecation date of row 31, and library names used in archive bodies but not named in the paper or the reports."
+ },
+ "close": {
+  "items": 103,
+  "applied": 29,
+  "confirmed": 25,
+  "corrected": 10,
+  "dismissed": 18,
+  "rewritten": 8,
+  "pages_joint_build": 179,
+  "required_of_part0": 12,
+  "statements_changed_or_added": [
+   "res:P1.S1.R02",
+   "res:P1.S2.R01",
+   "res:P1.S2.R02",
+   "res:P1.S2.R03",
+   "res:P1.S3.R16",
+   "res:P1.S3.R17",
+   "res:P1.S4.R01",
+   "res:P1.S5.R09",
+   "res:P1.S5.R10",
+   "res:P1.S5.R13",
+   "res:P1.S5.R14",
+   "res:P1.S5.R15",
+   "res:A.1.7"
+  ],
+  "proofs_changed": [
+   "res:P1.S1.R04",
+   "res:P1.S1.R05",
+   "res:P1.S1.R06",
+   "res:P1.S2.R04",
+   "res:P1.S2.R06",
+   "res:P1.S2.R08",
+   "res:P1.S2.R09",
+   "res:P1.S2.R10",
+   "res:P1.S3.R01",
+   "res:P1.S3.R02",
+   "res:P1.S3.R08",
+   "res:P1.S3.R11",
+   "res:P1.S3.R14",
+   "res:P1.S4.R03 (note after the statement only)",
+   "res:P1.S4.R05",
+   "res:P1.S4.R06",
+   "res:P1.S4.R09",
+   "res:P1.S5.R04",
+   "res:A.1.1 (proof of (g): references)",
+   "res:A.1.6 (proof: chapters and flag; Lean line: full library names)",
+   "res:A.1.4 (Lean line only)",
+   "res:P1.S5.R12 (Lean line only: Lnk.char_at removed)"
+  ],
+  "unresolved_references": [],
+  "ledger_remarks_left": [],
+  "open": [
+   "Mathlib at the commit pinned by the archive was not read; only the public documentation of November 2026 (report mathlib_P1.md). Said in the new paragraph 'How to read Part I' at the head of P1_S1.",
+   "Theorem numbers not compared with the books (no copy, no network): Rudin, Real and Complex Analysis 1.26, 1.34, 1.38, 7.26, 10.18, 10.20, 10.28; Rudin, Principles 2.41, 5.10; Serre, Ch. I, par. 3, Theorems 5 and 6; Titchmarsh 2.1; Montgomery-Vaughan Corollary 1.16. Bibliographic data of Apostol, Rudin, Serre as recalled. Said in the new 'Sources' paragraph of Appendix A.1 and at each proof concerned; Part I cites the appendix entry only.",
+   "The works of Knapowski-Turan, Pintz and Kaczorowski-Pintz were not read; P1.S3.R13 was not compared with them in detail. Said in rem:P1S3-landau, which makes no claim of priority.",
+   "The PDF was not looked at (no renderer on this machine); build logs, .aux and the generated bodies were read instead.",
+   "Formal declarations of Part XIV behind P1.S3.R17 and the gap (level_gm_le_on_family_scales body, EAt, FamCore, FamP, ChainTied; hypotheses of Deduction.ch_top) were not unfolded; no sentence of Part I rests on them.",
+   "rem:P1.S5.chid quotes the decomposition law of primes in quadratic fields without a reference (comparison only, not used in any proof; said so in the remark).",
+   "Standard facts used without a reference and left as they are: products and regrouping of absolutely convergent series, fundamental theorem of calculus, exponential series, Lagrange's theorem, Chinese remainder theorem.",
+   "Until the 12 changes listed under REQUIRED OF PART 0 are made, the joint PDF still shows the disagreements on the Part 0 side: letter G for the sign group (Part I: G^x, definition P1.S5.R09), lift index 0<=j<m in the preamble of Theorem B (Part 0 section 2 and Part I: 1<=j<=m), frame tuple, description of a raw host as 'a CM field' (CM is a derived fact), 'measurable' for 'Borel measurable', P0.S2.R01 (3) calling HP_prim the Main Theorem, two meanings of 'inert' and of the label (Z), and the sentences and the first page (front_part0.tex) that say Part I is not in the document.",
+   "Numbering of the appendix: inside its section the published entries keep places 1 to 6 (A.1.6, A.1.7 are 7 and 8), but the section number changes from 3 (published Part 0 + A.1) to 8 in the joint build because five sections of Part I precede it; only the build script can avoid this.",
+   "Later Parts (P2_S4_a, P2_S5, P14_S6, P14_S7_a, P14_S7_b, P14_S8) cite P1.S5.R13 and P1.S4.R01; where they use the old labels '(H) (i)-(v)', '(H1)-(H5)' for the axioms of a host datum, or G_K for the detector of a level, they must follow (H1)-(H5), (HD1)-(HD5) and G_{(K,o,xi^*)} when released; not examined line by line.",
+   "Blueprint-only corrections not applied anywhere: first root of P1.S3.R17 (level_of_tiedWin) and of P1.S5.R15 (core_gm); logDeriv_local out of the roots of P1.S2.R13; Lnk.char_at out of the roots of P1.S5.R12; design titles of P1.S5.R10/R14 ('archive host'); jsonl lines for A.1.6, A.1.7 (now with part (f)) and the sketch of A.1.1 (g); the design title of A.1.5 contains 'the windowed form is new'."
+  ],
+  "summary": "Part I (P1_S1 to P1_S5) and Appendix A.1 (P15_S1) are closed for the joint PDF with Part 0. Report: E:/Riemann Hypothesis/paper/tex/reviews/closure_P1.md (103 items in six tables, REQUIRED OF PART 0, CHANGED OR ADDED RESULTS, what remains open, final build). A section 'CLOSING EDIT (Part I, 2026-11-26)' was appended to the six evidence files. Backups of the twelve files and the edit log are in E:/Riemann Hypothesis/paper/tex/build/scratch_closure_P1/. Part 0 files and front_part0.tex were not edited.\n\nDone: (1) All 28 appendix citations applied (20 to A.1.6, 9 to A.1.7, 2 to A.1.1 (g)). The ten unconfirmed theorem numbers have one uniform form: Part I cites only the appendix entry; the appendix gives chapter and number marked 'as we recall the numbering', and a new 'Sources' paragraph names editions and says what was not compared. The 'we know no reference' sentences (rem:P1S3-landau, rem:A15-compare) are replaced: precedents named, not read, not compared in detail, no claim of priority. (2) NOT CHECKED items of the four audits settled: Lean re-read for level_of_tiedWin, exists_small_eps, core_gm, Lnk.char_at/Char_at, EAtH, HostFactsS, poleData_abstract, ch_top (signature); library statements through mathlib_P1.md (root-number wording corrected in P1.S1.R06; primorial name and full library names in the appendix Lean lines). Lean lines of P1.S3.R17 and P1.S5.R15 now begin with the declaration reproduced; Lnk.char_at removed from P1.S5.R12. Kronecker symbol at 2 defined in A.1.7, with a new part (f) (for a prime d = 7 mod 8, (-d/p) = (p/d) for all primes p != d), proved in the entry. A.1.6/A.1.7 stay after the remark. (3) Part 0 against Part I, 31 disagreements: on the Part I side the detector of a level is now G_{(K,o,xi^*)} (G_K is Part 0's list of growth constants), the host conditions of P1.S5.R13 are labelled (H1)-(H5) as in Part 0 and the axioms of P1.S4.R01 are (HD1)-(HD5), the numbering of the end results follows Part 0, P1.S5.R09 gains tau_2 and varpi(tau_2(t)) = th(t), and a paragraph 'Comparison with the Introduction' after P1.S5.R15 declares the remaining correspondences; 12 changes fall on Part 0 (2 only recommended) and are written with file, anchor and exact new text. (4) Reading pass: new paragraphs 'How to read Part I' (origin marks and Lean lines via P0.S1.R12 (b)) and on letters with other meanings than in Part 0's table; 'archive host' titles corrected; no process words in print. (5) Builds: all six files 0 undefined control sequences; joint build Part0_I_test OK, 179 pages, 0 unresolved references, 0 undefined control sequences; 117 references replaced by words, of which 10 in Part I (P14.S8.R01 x3, P14.S8.R02, P14.S8.R03a x2, P14.S7.R04 x2, P2.S1.R03, R05, R06), all reading correctly.\n\nStatements: 13 numbered results changed (all notation, labels, titles or citations except two with new content: P1.S5.R09 (e)(1) and A.1.7 (f)); no result added or removed in this pass, no label or origin mark changed, no proof changed in its mathematics. A.1.6, A.1.7 and A.1.1 (g) are new relative to the published appendix but were added by the earlier appendix extension, not by this pass. No Ledger remark was needed in Part I. Disposition counts: confirmed 25, corrected 10, rewritten 8, applied 29, dismissed 18, blueprint-only 4, Part 0 only 7, left open 2.\n\nPoints for decision: the 12 Part 0 changes including a new first page (the test PDF still carries the first page of the Part 0 installment, which says the proofs are not in the document); the appendix section number changes from 3 to 8 in the joint build; the PDF was not visually inspected; theorem numbers of Rudin, Serre, Titchmarsh 2.1 and Montgomery-Vaughan Cor. 1.16 remain unconfirmed and are marked as such in the text."
+ },
+ "p0": {
+  "required_applied": 12,
+  "required_refused": [
+   "None of the twelve items was found mistaken. Not applied, by instruction: the last bullet of R0-9 (E:/Riemann Hypothesis/paper/tex/front_part0.tex still says the proofs of the six theorems are not in the document, dates the installment 23 November 2026 and carries counts for Part 0 alone).",
+   "Applied with a changed wording (reasons in the report, section 1.1): R0-1 (b) and R0-5 (a reference to a result of Part II is a bare \\cref, because the build prints 'Part II (Proposition ...)' and 'proved in Part II (\\cref...)' would print the Part twice; R0-5 also says that (D1), (D2) for every raw host are proved outside this document); R0-3 (the weight is written w o varpi^{-1}; the d-term is described without repeating its arguments); R0-7 (P1.S1.R04 (b) gives only 'HP_prim implies HP', so the text says 'implies the Main Theorem and is therefore equivalent to it')."
+  ],
+  "todo_notes_total": 42,
+  "todo_applied": 27,
+  "todo_dismissed": 8,
+  "statements_changed": [
+   "res:P0.S1.R05",
+   "res:P0.S1.R07",
+   "res:P0.S1.R11",
+   "res:P0.S1.R12",
+   "res:P0.S2.R01",
+   "res:P0.S2.R03",
+   "res:P0.S2.R04",
+   "res:P0.S2.R04b",
+   "res:P0.S2.R04g",
+   "res:P0.S2.R06"
+  ],
+  "status_sentences_changed": 21,
+  "pages_joint_build": 183,
+  "unresolved_references": [],
+  "for_appendix_editor": [
+   "A.1.1 (b): say that the continuation is unique (identity theorem, A.1.6 (h)). [note 18]",
+   "A.1.1 (b): decide whether to add that for a non-principal character the series converges for Re s > 0, and whether to mention the alternating sum for zeta; neither is used by Part 0 or Part I, and each needs a source. [notes 19, 26, 39]",
+   "A.1.1 (d) and (f): the exception sets are stated without their reason (in (d): s = 1 and s = 0, -1, -2, ... are the poles of zeta(s) and Gamma(s); in (f): s = 1 for principal phi is the pole of both sides). One clause each. [note 42]",
+   "A.1.1 (d): state that the cosine factor vanishes exactly at the odd integers; the proof of P1.S1.R05 proves it and can be cited. [note 40]",
+   "After A.1.1 (e): proposed remarks, not checked here: with A.1.3 the zeros of a primitive L-function in the strip are symmetric about Re s = 1/2 (rho -> 1 - conj(rho)); for a non-real character they are not symmetric under conjugation. [notes 27, 41]",
+   "A.1.5 carries the origin mark R although only part (a) of its proof is a reduction and part (b) follows the formalization (its proof says so). Part 0, R12 (b), now says this; the entry could say it at the mark. [note 3]",
+   "P0.S2.R01 (2) now cites A.1.1 (b) 'where the sources are named; Davenport, Chapters 8 and 9, treats primitive chi': keep the proof of A.1.1 (b) in agreement. [note 20]",
+   "Status sentences in E:/Riemann Hypothesis/paper/tex/sections/P15_S1.tex that speak of Part I as outside the document: line 7 ('Parts I and II of the full paper'; 'In the Parts of the full paper that were written when this document was prepared'), line 74 ('proved in full in Part I, Section 4, of the full paper'), line 123, rem:A15-compare ('The windowed criterion of Part I of the full paper'; 'none in the Parts of the full paper written so far').",
+   "Part 0 now cites by part: A.1.1 (a) to (f) in the proof of P0.S1.R02, A.1.2 (named as not needed there), A.1.7 in P0.S2.R04g (V2) and A.1.7 (f) in P0.S2.R04b (S7). If a part letter of A.1.1 or A.1.7 changes, these places must follow."
+  ],
+  "open": [
+   "NOT CHECKED against the source: the new sentence after res:P0.S1.R03 that the Riemann hypothesis implies |sum_{n<=t} Lambda(n) - t| <= C sqrt(t) log^2 t for large t, with the reference L. Schoenfeld, Math. Comp. 30 (1976), 337-360. Appendix A.1 has no such entry, so the constant and the range were left out as instructed. Basis: the record in paper/HANDOFF.md (line 243) of a reading of a secondary source on 25 Nov 2026; bibliographic data from memory. The text says both, and R12 (d) repeats it. To remove it: the last two sentences of the paragraph 'The sums in terms of the primes' and one sentence of R12 (d).",
+   "NOT CHECKED against the public pages (no network): the new paragraph of R12 (a) explaining module, compile, kernel, compiled file, export, challenge file, comparison mode; it is marked in print as 'ours, not the page's'. The three sentences on propext, Classical.choice, Quot.sound were checked against one use of each in the archive (named in the report); the declarations in Lean's core library are not on this machine.",
+   "Dismissed for want of a check: a passage on other expositions in R12 (note 9; needs names and addresses verified online), the byline of the joint statement (note 13), the slope bound (S6) in the outline of the second level (note 21; Part III not read), 'the forced divisibility' (note 30; Part XIII not read), the clause dim x_w = dim y of Theorem G (note 36; formal statement not unfolded), why the export is byte-identical when one compiled file is not (part of note 15).",
+   "The form L^t_DIV in which the Master Theorem (P14.S6.R08a) assumes the division link was not unfolded; the new list of the eight properties says 'in the form in which that theorem assumes it'.",
+   "The relation between the two formal derivations of Theorem V was not traced; the text now says so (rhx.py users shows one user each).",
+   "HANDOFF.md has nine lists beginning 'PAPER TO-DOS' (lines 144, 149, 239, 240, 242, 243, 249, 250, 252); lines 172 and 177 only refer to them. A tenth list was not found.",
+   "front_part0.tex was not touched and still describes the document without Part I. Number this pass can supply for it: 10 numbered results of Part 0 have a changed statement in this revision.",
+   "Pre-existing defect of the published Part 0, not repaired here: 43 places print a Part twice in the joint PDF ('By Part II (Part II (Proposition ...)': 12 places; 'Part II, Part II (...)': 31 places), because the text has 'Part II (\\cref{...})' and the build turns the reference into 'Part II (Proposition ...)'. A matter for the build script or a pass over these places.",
+   "Theorem B is proved in this document for raw hosts with the derived facts (D1), (D2); that every raw host has them is proved in Part II (P2.S1.R05 (a), R06 (i); statements read). Part 0 now says this at three places (What this document contains; after Theorem B; R12 (d)).",
+   "Blueprint only, not applied anywhere: the design title of P0.S1.R07 still has 'windows of ratio 3/2'; the design entry of P0.S1.R05 may still carry the frame (pg, A, A_0) and the index j < m.",
+   "The PDF was not looked at (no renderer); build logs, the .aux file and the generated bodies were read. The six new sentences whose references are printed as words were read in the generated body and read correctly."
+  ],
+  "summary": "Part 0 is revised for its second release. Edited: E:/Riemann Hypothesis/paper/tex/sections/P0_S1.tex, P0_S2_a.tex, P0_S2_b.tex and their three evidence files (section \"SECOND RELEASE\" appended). Report: E:/Riemann Hypothesis/paper/tex/reviews/revision2_P0.md (task A table of the 12 items and the agreement table; the 42 clarity notes with what was done to each; the 21 status sentences before and after; CHANGED RESULTS; notes for the appendix editor; builds; what is not checked). Copies before the edit: E:/Riemann Hypothesis/paper/tex/build/scratch_revision2_P0/before/; every replacement with old and new text: .../scratch_revision2_P0/edits.log; scripts in .../scratch_revision2_P0/scripts/. front_part0.tex, the Part I files and P15_S1.tex were not edited.\n\nTASK A. All 12 items of \"REQUIRED OF PART 0\" applied after checking each against the present text and the Lean (Frame, HostRaw field by field, HostHyp, ASK/askP/askD, gapA/SizesA, PoleData, ZeroFreeAll, EveryCharacter, Top.imprimitive, Host extends HostAx, HasWindows, FormB, EAtH, Sz, Gz, Level.Gm, Level.cyc); none was mistaken; four were reworded (listed under required_refused with reasons). Main changes: the frame is (pg, n, A, h, a_0) and the sign group is G^x at 13 places; a raw host is a number field, Galois over Q, with an embedding, and CM is a derived fact; one sentence gives the dictionary to Part I's additive group; the count is A_N of P1.S4.R03 with N = N_A; lift index 1 to m; \"Borel measurable\"; P0.S2.R01 (3) names HP_prim; the proof of the corollary uses the notation of A.1.1 (e) and Part I. Read on both sides after the edits, these agree: lambda-windows, Theorem A, Theorem B (with the differences that Part I declares: every level, raw hosts with (D1), (D2), additive notation, x_1 with three arguments), detector, inert count with its d-term, main term, gap and bracket, host conditions (H1) to (H5), size conditions (Z1) to (Z5) term by term, the notion of host, and the numbering of the Main Theorem and of the corollary (nothing to change there).\n\nTASK B. Nine lists found in HANDOFF.md (not ten), 42 distinct notes: 27 applied (2 in part), 8 dismissed with reasons, 7 passed to the appendix editor. Applied among others: a paragraph after the detector's definition (von Mangoldt's function, why log p, the ramp sum as an average of the plain sums with weight y/t^2, the Mellin transform via P1.S2.R04 and R06, and one sentence on the Riemann hypothesis and the prime count without Schoenfeld's constant); the three axioms in one sentence each and a short glossary (compile, kernel, compiled file, export, challenge file) marked as ours; the name \"generalised Riemann hypothesis\" now used for corollary (ii) only; what Theorem G is used for; Theorem C's title (\"hosts exist on 3/2-windows\"); the eight properties of the Master Theorem named (checked against P14.S6.R08a); a label for the dependency diagram; R12 (d) tightened on Theorem D.\n\nTASK C. 21 status sentences corrected (17 in P0_S1, 3 in P0_S2_a, 1 in P0_S2_b), among them one the closing editor had not listed (opening of Section 2: \"Parts I to XIV ... are not contained\"). New and stated three times: this document proves Theorem B for raw hosts with (D1), (D2), and the proof that every raw host has them is in Part II. Sentences about Parts II to XIV were left; Parts IV, V, IX, X, XII are still unwritten.\n\nCHANGED RESULTS: 10 numbered results have a changed statement (statements_changed); of these only res:P0.S1.R05 (with its unnumbered preamble on hosts, count and gap) and res:P0.S2.R01, R03 change more than a pointer, a title or wording, and none changes mathematical content. No Lean line, origin mark or label changed; one label added (par:P0.S1.R11.diagram).\n\nBUILDS. P0_S1_rev2 35 pages, P0_S2_a_rev2 20, P0_S2_b_rev2 24: each 0 undefined control sequences, 0 multiply defined labels, no overfull box above 10 pt. Joint build Part0_I_test2: 183 pages (179 before), 0 unresolved references, 0 undefined control sequences, 122 references printed as words (5 more, all to Part II), 14 overfull boxes above 10 pt (Lean identifiers of Part I, as before); PDF at E:/Riemann Hypothesis/paper/tex/build/Part0_I_test2.pdf.\n\nFor decision: the Schoenfeld sentence and the glossary rest on sources this pass could not open (first two entries of \"open\"); the front page; the 43 pre-existing doubled \"Part II (Part II (...))\" prints."
+ }
+}

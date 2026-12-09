@@ -1,0 +1,233 @@
+% P7_S3_a.tex -- Part VII, Section 3 (chunk a of 4): The Gaussian class: a formal power-series engine.
+% Body only. Units P7.S3.R01 to P7.S3.R05 of blueprint/results_part7.jsonl, in file order.
+
+\section{The Gaussian class: a formal power-series engine}
+
+This section develops the $p$-adic calculus of formal power series behind the gain link $\LG$ at a prime $p$ inert in $\Q(\sqrt{-d})$. In the coordinate given by the logarithm $\mathcal L$ of the height-two Lubin--Tate group, rescaled as in \cref{res:P7.S3.R01}, the series coming from CM theta kernels at $p$ are, up to integral factors, exponentials of the explicit series $G_{c,c'}$ of \cref{res:P7.S3.R05} (\cref{res:P7.S3.R08,res:P7.S3.R10}); the Gaussian class $\Gcls p{hh}$ records how large a denominator such a series can carry, and the later results of the section turn membership in it into lower bounds for the valuations of jets. The results below set up the engine: the rescaled logarithm and its inverse (\cref{res:P7.S3.R01}) with the simplest instance of the gain (\cref{res:P7.S3.R02}), Dwork's lemma and the relation $\simeq$ (\cref{res:P7.S3.R03}), the class $\Gcls p{hh}$ with its closure rules (\cref{res:P7.S3.R04}), and the Gaussian prototype $G_{c,c'}$ with its exact rescaling (\cref{res:P7.S3.R05}). They are used in the cocycle and substitution theorems, in the jet bounds of this section, and through these in the orbit bounds for theta steps (\cref{res:P7.S4.R03}).
+
+\medskip\noindent\emph{Conventions.} In this section $p$ is a prime and $K$ is a field with an absolute value $\abs{\cdot}$ which is ultrametric, $\abs{c+c'}\le\max(\abs c,\abs{c'})$, and satisfies $\abs p=p^{-1}$; $K$ is not assumed complete. (In this section $K$ never denotes the imaginary quadratic field, which is written $\Q(\sqrt{-d})$.) The field $K$ has characteristic $0$: in characteristic $p$ we would have $p=0$ and $\abs p=0$, and in characteristic $\ell\ne p$ the element $p$ would be a non-zero element of the finite prime field, hence a root of unity, and $\abs p=1$. Moreover
+\begin{equation}\label{eq:P7S3a-normN}
+\abs N=p^{-v_p(N)}\qquad(N\in\Z,\ N\ne0),
+\end{equation}
+because $\abs N\le1$ for $N\in\Z$ by the ultrametric inequality, and a prime $\ell\ne p$ with $\abs\ell<1$ would give, writing $1=c_1\ell+c_2p$ with $c_1,c_2\in\Z$, $1\le\max(\abs{c_1}\abs\ell,\abs{c_2}\abs p)<1$. We put $v_p(c)=-\log_p\abs c$ for $c\in K^\times$ and $v_p(0)=+\infty$. The set $\cO=\{c\in K:\abs c\le1\}$ is a subring of $K$, and $p\cO=\{c\in K:\abs c\le p^{-1}\}$. We use Legendre's formula $(p-1)v_p(N!)=N-s_p(N)$, where $s_p(N)$ is the sum of the digits of $N$ in base $p$; in particular $v_p(N!)\le(N-1)/(p-1)\le N-1$ for $N\ge1$.
+
+For a set $\mathcal V$, $K[[X]]=K[[X_v:v\in\mathcal V]]$ is the ring of formal power series $g=\sum_\alpha g_\alpha X^\alpha$, where $\alpha$ runs over the finitely supported maps $\mathcal V\to\N$, $X^\alpha=\prod_vX_v^{\alpha_v}$ and $\abs\alpha=\sum_v\alpha_v$; we write $[X^\alpha]g=g_\alpha$ and $g(0)=g_0$, and $\operatorname{ord}g\ge M$ if $g_\alpha=0$ for all $\abs\alpha<M$. The series $g$ is \emph{integral} if all its coefficients lie in $\cO$; the integral series form a subring $\cO[[X]]$, each coefficient of a product being a finite sum of products of coefficients. An integral series $w$ with $w(0)=1$ is a unit of $\cO[[X]]$, with inverse $\sum_{i\ge0}(1-w)^i$. For $g,h\in K[[X]]$ we write $g\equiv h\pmod p$ if $\abs{[X^\alpha](g-h)}\le p^{-1}$ for all $\alpha$, that is, $g-h\in p\,\cO[[X]]$.
+
+A family $(g_i)_{i\in I}$ in $K[[X]]$ is \emph{summable} if for every $M$ only finitely many $g_i$ fail to have $\operatorname{ord}g_i\ge M$; then every coefficient of $\sum_ig_i$ is a finite sum, the sum may be regrouped and reordered at will, products of summable sums are computed termwise, and a summable sum of integral series is integral. Let $\mathcal V$ be finite and let $\varphi=(\varphi_v)_{v\in\mathcal V}$ be a family of series in $K[[Y]]=K[[Y_w:w\in\mathcal W]]$ with $\varphi_v(0)=0$. Then $(g_\alpha\varphi^\alpha)_\alpha$ is summable, and $g\mapsto g(\varphi)=\sum_\alpha g_\alpha\varphi^\alpha$ is a homomorphism of $K$-algebras $K[[X]]\to K[[Y]]$ with $g(\varphi)(0)=g(0)$ and $\operatorname{ord}g(\varphi)\ge\operatorname{ord}g$, which commutes with summable sums and satisfies $(g(\varphi))(\varphi')=g(\varphi(\varphi'))$ for every further such family $\varphi'$ (Bourbaki, \emph{Alg\`ebre}, chap.~IV, \S4). If $g$ and all $\varphi_v$ are integral, $g(\varphi)$ is integral. In one variable we also write $g\circ\varphi$. Reduction of coefficients along a ring homomorphism from $\cO$ to another ring (such as $\cO\to\cO/p\cO$) commutes with products and with substitutions of integral series. For $g(0)=0$ the family $(g^i/i!)_{i\ge0}$ is summable and $\exp g=\sum_{i\ge0}g^i/i!$; then $(\exp g)(0)=1$, $\exp0=1$, $\exp(g+h)=\exp g\cdot\exp h$ (binomial theorem and regrouping), hence $\exp(Ng)=(\exp g)^N$ for $N\in\N$, and $(\exp g)(\varphi)=\exp(g(\varphi))$.
+
+%=====================================================================
+\subsection{Logarithm coordinates}
+
+Throughout, $\mathcal L$ is the series of \cref{res:P7.S2.R09},
+\begin{equation}\label{eq:P7S3a-L}
+\mathcal L(X)=\sum_{l\ge0}p^{-l}X^{p^{2l}}\in K[[X]].
+\end{equation}
+
+% ------------------------------------------------------------------ P7.S3.R01
+\begin{lemma}[Rescaling the logarithm]\label{res:P7.S3.R01}\Origin{F}
+Let $\varpi\in K$ with $\varpi^{p^2-1}=p$, and put
+\[
+\lambda(X)=\sum_{N\ge1}\varpi^{N-1}\bigl([X^N]\mathcal L\bigr)X^N,\qquad \mathrm{alt}(X)=\sum_{l\ge0}(-1)^lX^{p^{2l}}.
+\]
+\begin{itemize}[leftmargin=2.2em]
+\item[(a)] $\mathcal L(\varpi X)=\varpi\lambda(X)$, and $\lambda(X)=\sum_{l\ge0}p^{e_l-l}X^{p^{2l}}$ with $e_l=(p^{2l}-1)/(p^2-1)\in\N$; in particular $\lambda\in\Z[[X]]$ and $\lambda\equiv X+X^{p^2}\pmod p$.
+\item[(b)] There is $\mu\in\cO[[X]]$ with $\mu(0)=0$, $\lambda(\mu(X))=X$, $\mu(\lambda(X))=X$ and $\mu\equiv\mathrm{alt}\pmod p$.
+\item[(c)] $\mu$ is the only series $\mu'\in K[[X]]$ with $\mu'(0)=0$ and $\lambda(\mu'(X))=X$.
+\end{itemize}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}logRescale, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}LogRescale, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}log\_rescale\_alt, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}LogarithmEquivalence.\allowbreak{}logRescale, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}LogRescaleUnique, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}logRescaleUnique, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}log\_rescale\_unique, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}lgF, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}lamF, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}altF}}
+
+\begin{proof}
+(a) For $N\ge1$, $[X^N]\mathcal L(\varpi X)=\varpi^N[X^N]\mathcal L=\varpi\cdot[X^N]\lambda$, and both sides of the first identity have constant term $0$. By \eqref{eq:P7S3a-L}, $[X^N]\mathcal L$ is $p^{-l}$ if $N=p^{2l}$ and $0$ if $N$ is not of this form. Since $p^{2l}-1=(p^2-1)e_l$ with $e_l=\sum_{i<l}p^{2i}$, we have $\varpi^{p^{2l}-1}=p^{e_l}$, which gives the formula for $\lambda$. Now $e_0=0$, $e_1=1$, and $e_l\ge1+4(l-1)\ge l+1$ for $l\ge2$. Hence $\lambda=X+X^{p^2}+\sum_{l\ge2}p^{e_l-l}X^{p^{2l}}$ with $e_l-l\ge1$, and the coefficients of $\lambda-X-X^{p^2}$ have absolute value at most $p^{-1}$ by \eqref{eq:P7S3a-normN}.
+
+(b) By (a), $\lambda\in X\cO[[X]]$ and $[X]\lambda=1$. Over any commutative ring $\mathcal B$, a series $P\in X\mathcal B[[X]]$ with $[X]P=1$ has a two-sided compositional inverse in $X\mathcal B[[X]]$: as $[X^N](P\circ Q)-Q_N$ is a polynomial over $\mathcal B$ in $Q_1,\dots,Q_{N-1}$, the equation $P\circ Q=X$ determines a right inverse $Q=\sum_{N\ge1}Q_NX^N$ recursively, with $Q_1=1$; a right inverse $Q'$ of $Q$ then satisfies $P=(P\circ Q)\circ Q'=Q'$, so $Q\circ P=X$. With $\mathcal B=\cO$ and $P=\lambda$ this gives $\mu\in X\cO[[X]]$ with $\lambda\circ\mu=\mu\circ\lambda=X$.
+
+Let $\bar\cO=\cO/p\cO$. It is a non-zero ring ($\abs1=1>p^{-1}$) in which $p=0$, so it has characteristic $p$; write $\bar g$ for the reduction of $g\in\cO[[X]]$. Reducing $\mu\circ\lambda=X$ and using (a) gives $\bar\mu\circ(X+X^{p^2})=X$. In $\bar\cO[[X]]$ the map $h\mapsto h^p$ is a ring endomorphism with $(\sum_Nh_NX^N)^p=\sum_Nh_N^pX^{pN}$: this holds for polynomials, and the coefficient of degree $M$ of either side depends only on the terms of $h$ of degree at most $M$. Since $(-1)^{p^2}=-1$ in $\bar\cO$ (for $p=2$ because $-1=1$ there),
+\[
+\overline{\mathrm{alt}}+\overline{\mathrm{alt}}^{\,p^2}=\sum_{l\ge0}(-1)^lX^{p^{2l}}+\sum_{l\ge1}(-1)^{l-1}X^{p^{2l}}=X,
+\]
+that is, $(X+X^{p^2})\circ\overline{\mathrm{alt}}=X$. Therefore $\bar\mu=\bar\mu\circ\bigl((X+X^{p^2})\circ\overline{\mathrm{alt}}\bigr)=\bigl(\bar\mu\circ(X+X^{p^2})\bigr)\circ\overline{\mathrm{alt}}=\overline{\mathrm{alt}}$, which is $\mu\equiv\mathrm{alt}\pmod p$.
+
+(c) If $\mu'(0)=0$ and $\lambda\circ\mu'=X$, then $\mu'=(\mu\circ\lambda)\circ\mu'=\mu\circ(\lambda\circ\mu')=\mu$. (Uniqueness holds for every $\varpi\in K$: then $[X]\lambda=1$ still, and the same argument applies with the two-sided inverse of $\lambda$ in $XK[[X]]$ given by the inversion in (b) over the ring $\mathcal B=K$.)
+\end{proof}
+
+% ------------------------------------------------------------------ P7.S3.R02
+\begin{corollary}[One-variable gain (the simplest case; expository corollary)]\label{res:P7.S3.R02}\Origin{F}
+Put
+\[
+\rho_p=\frac1{p^2-1},\qquad\gamma_p=\frac p{p^2-1},
+\]
+and for $N\in\N$ let $\mathrm{lg}_p(N)$ be the number of digits of $N$ in base $p$ ($\mathrm{lg}_p(0)=0$, $\mathrm{lg}_p(N)=\floor{\log_pN}+1$ for $N\ge1$; when $p$ is fixed we write $\mathrm{lg}(N)$).
+\begin{itemize}[leftmargin=2.2em]
+\item[(a)] $\gamma_p=\sum_{l\ge0}p^{-(2l+1)}=\frac1{p-1}-\rho_p$, and $v_p(N!)\ge\frac N{p-1}-\mathrm{lg}_p(N)$ for every $N\in\N$.
+\item[(b)] If $\varpi\in K$ and $\varpi^{p^2-1}=p$, then $\abs{\varpi^{(p+1)N}/N!}\le1$ for every $N\in\N$.
+\item[(c)] Let $d$, a lattice $\Lambda\subset\C$ with complex multiplication by the ring of integers of $\Q(\sqrt{-d})$, a prime $p\ge5$ with $p\nmid d$ such that $-d$ is not a square modulo $p$, an isomorphism $\iota:\C\cong\C_p$, and a good model $(g_2,g_3)$ of $\Lambda$ at $p$ be as in \cref{res:P7.S2.R09}, and let $\mathsf t=\mathsf t_{g_2,g_3}\in Z\,\C_p[[Z]]$ be the series of \cref{res:P7.S2.R05}(b) for this model, that is, the formal exponential of the Weierstrass equation of \cref{res:P7.S2.R05} with these $(g_2,g_3)$, which expresses the formal parameter in terms of the formal logarithm $Z$. Then for every integral $g\in\cO_{\C_p}[[T]]$ and every $N\in\N$, with $D$ the derivative with respect to $Z$,
+\[
+v_p\bigl(D^N(g\circ\mathsf t)(0)\bigr)\ \ge\ v_p(N!)-N\rho_p\ \ge\ N\gamma_p-\mathrm{lg}_p(N).
+\]
+\end{itemize}
+\end{corollary}
+{\raggedright\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}factorialValuationLowerBound, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}FactorialLg, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}lgN, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}PiFactorial, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}pi\_factorial, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}piFactorial, Formalism.\allowbreak{}GrowthSums.\allowbreak{}GammaIdentity, Formalism.\allowbreak{}GrowthSums.\allowbreak{}oddPowerInvSumIdentity, Formalism.\allowbreak{}GrowthSums.\allowbreak{}gamP, Formalism.\allowbreak{}GrowthSums.\allowbreak{}rhoP}}
+
+\noindent No single declaration of the formalization states (c); it is assembled here from \cref{res:P7.S3.R01}, \cref{res:P7.S2.R09} and (a). The arithmetic of (a) in the form needed for several letters is proved with the jet bounds of this section.
+
+\begin{proof}
+(a) The geometric series gives $\sum_{l\ge0}p^{-(2l+1)}=p^{-1}(1-p^{-2})^{-1}=p/(p^2-1)=\gamma_p$, and $\frac1{p-1}-\frac1{p^2-1}=\frac{p}{p^2-1}$. Every digit of $N$ in base $p$ is at most $p-1$, so $s_p(N)\le(p-1)\mathrm{lg}_p(N)$, and Legendre's formula gives $v_p(N!)=\frac{N-s_p(N)}{p-1}\ge\frac N{p-1}-\mathrm{lg}_p(N)$.
+
+(b) From $\abs\varpi^{p^2-1}=\abs p=p^{-1}$ we get $\abs{\varpi^{(p+1)N}}=p^{-(p+1)N/(p^2-1)}=p^{-N/(p-1)}$, and $\abs{N!}^{-1}=p^{v_p(N!)}\le p^{N/(p-1)}$ by \eqref{eq:P7S3a-normN} and Legendre's formula. Hence $\abs{\varpi^{(p+1)N}/N!}\le1$.
+
+(c) By \cref{res:P7.S2.R09} there is $\kappa\in\C_p$ with $\abs\kappa=1$ such that $h(X)=\mathsf t(\kappa\mathcal L(X))$ is integral; $h(0)=0$. The field $K=\C_p$ satisfies the conventions of this section, and since it is algebraically closed there is $\varpi\in\C_p$ with $\varpi^{p^2-1}=p$; let $\lambda,\mu$ be as in \cref{res:P7.S3.R01}. The series $(g\circ\mathsf t)\circ(\kappa\mathcal L)=g\circ h$ is integral, $g$ and $h$ being integral and $h(0)=0$; substituting the integral series $\varpi\mu(Y)$, which has constant term $0$, the series
+\[
+(g\circ h)(\varpi\mu(Y))=(g\circ\mathsf t)\bigl(\kappa\mathcal L(\varpi\mu(Y))\bigr)=(g\circ\mathsf t)\bigl(\kappa\varpi\lambda(\mu(Y))\bigr)=(g\circ\mathsf t)(\kappa\varpi Y)
+\]
+is integral, by \cref{res:P7.S3.R01}(a),(b). Its coefficient of $Y^N$ is $(\kappa\varpi)^N[Z^N](g\circ\mathsf t)$, and $\abs{\kappa\varpi}^N=p^{-N\rho_p}$; hence $v_p([Z^N](g\circ\mathsf t))\ge-N\rho_p$. Since $D^N(g\circ\mathsf t)(0)=N!\,[Z^N](g\circ\mathsf t)$, the first inequality follows, and the second is (a): $v_p(N!)-N\rho_p\ge N(\frac1{p-1}-\rho_p)-\mathrm{lg}_p(N)=N\gamma_p-\mathrm{lg}_p(N)$.
+\end{proof}
+
+% ------------------------------------------------------------------ P7.S3.R03
+\begin{theorem}[Dwork's lemma and integral exponentials]\label{res:P7.S3.R03}\Origin{F}
+\begin{itemize}[leftmargin=2.2em]
+\item[(a)] Let $\mathcal V$ be finite and let $\sigma:K\to K$ be a ring homomorphism with $\abs{\sigma(c)-c^p}\le p^{-1}$ for all $c\in\cO$. For $g\in K[[X]]$ put $g^\sigma(X^p)=\sum_\alpha\sigma(g_\alpha)X^{p\alpha}$. Then for every $\Psi\in K[[X]]$ with $\Psi(0)=0$:
+\[
+\exp\Psi\ \text{is integral}\iff\Psi^\sigma(X^p)-p\Psi\equiv0\pmod p .
+\]
+\item[(b)] ($\mathcal V$ arbitrary.) If $h\in K[[X]]$, $h(0)=0$ and $\abs{[X^\alpha]h}\le p^{-1/(p-1)}$ for all $\alpha$, then $\exp h$ is integral.
+\item[(c)] ($\mathcal V$ arbitrary.) For $g_1,g_2\in K[[X]]$ write $g_1\simeq g_2$ if $g_1(0)=g_2(0)$ and $\exp(g_1-g_2)$ is integral. Then $\simeq$ is an equivalence relation; $g_1\simeq g_2$ and $g_1'\simeq g_2'$ imply $g_1+g_1'\simeq g_2+g_2'$; and if $\mathcal V$ is finite and $\varphi=(\varphi_v)_{v\in\mathcal V}$ is a family of integral series in $K[[Y]]$ with $\varphi_v(0)=0$, then $g_1\simeq g_2$ implies $g_1(\varphi)\simeq g_2(\varphi)$.
+\end{itemize}
+\end{theorem}
+{\raggedright\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}dworkMv, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}DworkMv, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}dwork\_multivariable, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}ExpIntegral, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}exp\_integral, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}expIntegral, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Simeq, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}SimeqRules, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}simeqRules, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}equivalence\_rules, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}LogarithmEquivalence.\allowbreak{}simeqRules}}
+
+\begin{proof}
+(a) This is Dwork's lemma (\cref{res:A.8.3}) in additive form. In the form found in the literature it concerns a complete discretely valued field with a Frobenius lift $\sigma$ and states that a series $F$ with constant term $1$ is integral if and only if $F^\sigma(X^p)/F(X)^p\in1+p\,\cO[[X]]$; for $F=\exp\Psi$ this quotient is $\exp(\Psi^\sigma(X^p)-p\Psi)$ by step~(iv) below, and step~(iii) shows that $\exp D\equiv1$ if and only if $D\equiv0\pmod p$. The form used here has several variables and assumes neither completeness nor that $\sigma$ is an automorphism, so it is not the published statement; we prove it following the formalization, whose route is the classical one, and \cref{res:A.8.3} serves as the classical source only. Write $\mathrm{Fr}(g)=g^\sigma(X^p)$.
+
+(i) \emph{Properties of $\mathrm{Fr}$.} For $c\in\cO$, $\abs{\sigma(c)}\le\max(\abs c^p,\abs{\sigma(c)-c^p})\le1$, so $\sigma(\cO)\subseteq\cO$; and $\sigma$ fixes $\Q$. The map $\mathrm{Fr}$ is the ring endomorphism of $K[[X]]$ obtained by applying $\sigma$ to the coefficients followed by the substitution $X_v\mapsto X_v^p$; it maps $\cO[[X]]$ into itself, satisfies $\operatorname{ord}\mathrm{Fr}(g)\ge p\operatorname{ord}g$, commutes with summable sums, and $\mathrm{Fr}(g^i/i!)=\mathrm{Fr}(g)^i/i!$. Hence $\mathrm{Fr}(\exp g)=\exp(\mathrm{Fr}(g))$ when $g(0)=0$.
+
+(ii) \emph{For $g\in\cO[[X]]$: $\mathrm{Fr}(g)\equiv g^p\pmod p$.} If $g$ is a polynomial, then in $\bar\cO[X]$, $\bar\cO=\cO/p\cO$ of characteristic $p$, we have $\bar g^{\,p}=\sum_\alpha\bar g_\alpha^{\,p}X^{p\alpha}$, and $\bar g_\alpha^{\,p}=\overline{\sigma(g_\alpha)}$ by the hypothesis on $\sigma$. For a series $g$ and $M\in\N$, let $g_{\le M}$ be the sum of its terms of degree at most $M$, a polynomial since $\mathcal V$ is finite. Then $g^p-g_{\le M}^p$ is divisible by $g-g_{\le M}$, so it has order $>M$, and $\operatorname{ord}\mathrm{Fr}(g-g_{\le M})>M$; thus the coefficients of degree $M$ of $g^p-\mathrm{Fr}(g)$ and of $g_{\le M}^p-\mathrm{Fr}(g_{\le M})$ agree.
+
+(iii) \emph{For $D\in K[[X]]$ with $D(0)=0$: $D\equiv0$ if and only if $\exp D\equiv1\pmod p$.} If $D=pD_1$ with $D_1$ integral, then $\exp D-1=\sum_{i\ge1}(p^i/i!)D_1^i$ and $\abs{p^i/i!}=p^{-i+v_p(i!)}\le p^{-1}$, as $v_p(i!)\le i-1$; so $\exp D\equiv1$. Conversely let $\exp D\equiv1$, and suppose the coefficients of $D$ of degree $<N$ lie in $p\cO$ ($N\ge1$; for $N=1$ this is $D(0)=0$). Let $D_<$ be the sum of the terms of $D$ of degree $<N$ and $D_\ge=D-D_<$. Then $D_<\equiv0$, so $\exp D_<\equiv1$ by the first part, and
+\begin{align*}
+\exp D&=\exp D_<\cdot\exp D_\ge\\
+&=\exp D_<+D_\ge+(\exp D_<-1)D_\ge+(\exp D_\ge-1-D_\ge)\exp D_<,
+\end{align*}
+where the last two terms have order $\ge N+1$ (as $\operatorname{ord}(\exp D_<-1)\ge1$, $\operatorname{ord}D_\ge\ge N$ and $\operatorname{ord}(\exp D_\ge-1-D_\ge)\ge2N$). For $\abs\alpha=N$ this gives $[X^\alpha]D=[X^\alpha](\exp D-1)-[X^\alpha](\exp D_<-1)\in p\cO$. Induction on $N$ gives $D\equiv0$.
+
+(iv) \emph{The identity.} Put $F=\exp\Psi$ and $\Delta=\mathrm{Fr}(\Psi)-p\Psi$, so $\Delta(0)=0$. By (i),
+\begin{equation}\label{eq:P7S3a-dwork}
+\mathrm{Fr}(F)=\exp(\mathrm{Fr}(\Psi))=\exp(p\Psi)\exp(\Delta)=F^p\exp\Delta .
+\end{equation}
+
+(v) \emph{Integrality implies the congruence.} Let $F$ be integral. By (ii) and \eqref{eq:P7S3a-dwork}, $F^p(\exp\Delta-1)=\mathrm{Fr}(F)-F^p\in p\,\cO[[X]]$. As $F^p$ is integral with constant term $1$, it is a unit of $\cO[[X]]$, so $\exp\Delta-1\in p\,\cO[[X]]$, and $\Delta\equiv0$ by (iii).
+
+(vi) \emph{The congruence implies integrality.} Let $\Delta\equiv0$. Then $\mathcal G=\exp\Delta$ satisfies $\mathcal G\equiv1$ by (iii); in particular $\mathcal G$ is integral and $\operatorname{ord}(\mathcal G-1)\ge1$. We show by induction on $N$ that the coefficients of $F$ of degree $N$ are integral; for $N=0$, $F(0)=1$. Let $N\ge1$ and suppose the coefficients of degree $<N$ are integral. Let $F_<$ be the sum of the terms of $F$ of degree $<N$, an integral polynomial with $F_<(0)=1$, and $H=F-F_<$, so $\operatorname{ord}H\ge N$. Then $\operatorname{ord}\mathrm{Fr}(H)\ge pN>N$, and
+\[
+F^p=F_<^p+pH+pH(F_<^{p-1}-1)+\sum_{i=2}^p\tbinom piF_<^{p-i}H^i,
+\]
+where the last two terms have order $\ge N+1$; hence $F^p\mathcal G=F_<^p\mathcal G+pH+\Xi$ with $\operatorname{ord}\Xi\ge N+1$ (the extra term $pH(\mathcal G-1)$ has order $\ge N+1$). Comparing the coefficients of $X^\alpha$, $\abs\alpha=N$, on the two sides of \eqref{eq:P7S3a-dwork}:
+\[
+p\,[X^\alpha]F=p\,[X^\alpha]H=[X^\alpha]\bigl(\mathrm{Fr}(F_<)-F_<^p\bigr)-[X^\alpha]\bigl(F_<^p(\mathcal G-1)\bigr).
+\]
+Both terms on the right lie in $p\cO$, the first by (ii) and the second because $F_<^p$ is integral and $\mathcal G-1\in p\,\cO[[X]]$. Thus $[X^\alpha]F\in\cO$.
+
+(b) For $i\ge1$ the coefficients of $h^i$ have absolute value at most $p^{-i/(p-1)}$, by multiplicativity and the ultrametric inequality, and $\abs{1/i!}=p^{v_p(i!)}\le p^{(i-1)/(p-1)}$ by \eqref{eq:P7S3a-normN} and Legendre's formula. So the coefficients of $h^i/i!$ have absolute value at most $p^{-1/(p-1)}<1$, and each coefficient of $\exp h=1+\sum_{i\ge1}h^i/i!$ is a finite sum of elements of $\cO$.
+
+(c) Reflexivity: $\exp(g_1-g_1)=1$. Symmetry: if $g_1\simeq g_2$, then $\exp(g_2-g_1)\exp(g_1-g_2)=\exp0=1$, so $\exp(g_2-g_1)$ is the inverse of the integral series $\exp(g_1-g_2)$, which has constant term $1$; hence it is integral. Transitivity and additivity: $g_1-g_3=(g_1-g_2)+(g_2-g_3)$ and $(g_1+g_1')-(g_2+g_2')=(g_1-g_2)+(g_1'-g_2')$, and the exponential of a sum of two series with constant term $0$ is the product of their exponentials, a product of integral series. Substitution: $g_1(\varphi)-g_2(\varphi)=(g_1-g_2)(\varphi)$ has constant term $(g_1-g_2)(0)=0$, and $\exp\bigl((g_1-g_2)(\varphi)\bigr)=\bigl(\exp(g_1-g_2)\bigr)(\varphi)$ is integral, being an integral series evaluated at integral series without constant term.
+\end{proof}
+
+%=====================================================================
+\subsection{The class \texorpdfstring{$\Gcls p{hh}$}{C(p,hh)} and the Gaussian prototype}
+
+% ------------------------------------------------------------------ P7.S3.R04
+\begin{lemma}[The class $\Gcls p{hh}$]\label{res:P7.S3.R04}\Origin{F}
+Let $hh\in K[[X]]$ with $hh(0)=0$. A series $F\in K[[X]]$ belongs to the \emph{Gaussian class} $\Gcls p{hh}$ if there are integral series $U_0,U_1,U_2,\dots\in\cO[[X]]$ with
+\begin{equation}\label{eq:P7S3a-class}
+[X^\alpha]F=\sum_{i=0}^{\abs\alpha}p^{-i}\,[X^\alpha]\bigl(hh^iU_i\bigr)\qquad\text{for all }\alpha ;
+\end{equation}
+equivalently, $F=\sum_{i\ge0}p^{-i}hh^iU_i$, the family being summable. Then:
+\begin{itemize}[leftmargin=2.2em]
+\item[(i)] if $H\in\cO[[X]]$ and $H(0)=0$, then $\Gcls p{hh}\subseteq\Gcls p{hh+pH}$;
+\item[(ii)] if $F\in\Gcls p{hh}$ and $V\in\cO[[X]]$, then $FV\in\Gcls p{hh}$;
+\item[(iii)] if $\mathcal V$ is finite and $\varphi=(\varphi_v)_{v\in\mathcal V}$ is a family of integral series in $K[[Y]]$ with $\varphi_v(0)=0$, then $F\in\Gcls p{hh}$ implies $F(\varphi)\in\Gcls p{hh(\varphi)}$;
+\item[(iv)] if $\varpi\in K$ and $\varpi^{p^2-1}=p$, then $\exp\bigl(-\varpi^{p+1}hh/p\bigr)\in\Gcls p{hh}$.
+\end{itemize}
+In the formalization the class is defined with an arbitrary element $p'\in K$ in place of $p$ in \eqref{eq:P7S3a-class}, and (i) to (iii) are stated in that generality: (ii) and (iii) for every $p'$, and (i) for $p'\ne0$ with $\abs{p'}\le1$ and with $hh+p'H$ in place of $hh+pH$. For $p'\ne0$ the proofs below apply verbatim with $p'$ in place of $p$; for $p'=0$, where the formalization reads $(p')^{-i}$ as $0$ for $i\ge1$, the class consists of the integral series, and (ii), (iii) express that these are stable under products and under the substitutions of (iii). Only the case $p'=p$ is used in this paper.
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}class\_multiplication, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}InClass, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}ClassChange, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}ClassMul, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}ClassSubst, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}ClassExp, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}classChange\_statement, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}class\_substitution, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}class\_exponential, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}inClass\_iff, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}classChange, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}classMul, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}classSubst, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}classExp}}
+
+\begin{proof}
+Since $hh(0)=0$, $\operatorname{ord}(hh^iU_i)\ge i$, so the family $(p^{-i}hh^iU_i)_{i\ge0}$ is summable, and the coefficient of $X^\alpha$ in its sum is the right-hand side of \eqref{eq:P7S3a-class}; this proves the equivalence of the two descriptions. Let $F=\sum_ip^{-i}hh^iU_i$ with integral $U_i$.
+
+(ii) $FV=\sum_ip^{-i}hh^i(U_iV)$, and the $U_iV$ are integral.
+
+(iii) Substitution is a $K$-algebra homomorphism commuting with summable sums, so $F(\varphi)=\sum_ip^{-i}hh(\varphi)^iU_i(\varphi)$; the $U_i(\varphi)$ are integral, and $hh(\varphi)(0)=hh(0)=0$.
+
+(i) Put $hh'=hh+pH$; then $hh'(0)=0$ and $hh=hh'-pH$. By the binomial theorem, for every $i$,
+\[
+p^{-i}hh^iU_i=\sum_{i_1+i_2=i}T_{i_1,i_2},\qquad T_{i_1,i_2}=p^{-i_1}\,hh'^{\,i_1}\,\tbinom{i_1+i_2}{i_1}(-H)^{i_2}U_{i_1+i_2},
+\]
+the sum running over $i_1,i_2\ge0$.
+Since $hh'(0)=H(0)=0$, $\operatorname{ord}T_{i_1,i_2}\ge i_1+i_2$; so the family $(T_{i_1,i_2})_{i_1,i_2\ge0}$ is summable and may be summed first over $i_2$:
+\[
+F=\sum_{i_1\ge0}p^{-i_1}hh'^{\,i_1}U'_{i_1},\qquad U'_{i_1}=\sum_{i_2\ge0}\tbinom{i_1+i_2}{i_1}(-H)^{i_2}U_{i_1+i_2}.
+\]
+Each $U'_{i_1}$ is a summable sum (as $\operatorname{ord}H^{i_2}\ge i_2$) of integral series, since binomial coefficients are integers and $H$, $U_{i_1+i_2}$ are integral; so $U'_{i_1}$ is integral and $F\in\Gcls p{hh'}$.
+
+(iv) Since $hh(0)=0$,
+\[
+\exp\bigl(-\varpi^{p+1}hh/p\bigr)=\sum_{i\ge0}\frac{(-1)^i\varpi^{(p+1)i}}{p^i\,i!}hh^i=\sum_{i\ge0}p^{-i}hh^iU_i
+\]
+with the constants $U_i=(-1)^i\varpi^{(p+1)i}/i!\in K$, which are integral by \cref{res:P7.S3.R02}(b).
+\end{proof}
+
+% ------------------------------------------------------------------ P7.S3.R05
+\begin{lemma}[The Gaussian prototype]\label{res:P7.S3.R05}\Origin{F}
+Define $g_0\in K[[X]]$ and $A,A'\in K[[X,Y]]$ by
+\[
+g_0(X)=\sum_{l\ge0}p^{-(l+1)}X^{p^{2l+1}},\qquad A(X,Y)=\sum_{0\le i\le l}p^{-(i+l+1)}X^{p^{2i}}Y^{p^{2l+1}},
+\]
+$A'(X,Y)=A(Y,X)$, and for $c,c'\in K$ put $G_{c,c'}=cA-c'A'$. Then:
+\begin{itemize}[leftmargin=2.2em]
+\item[(a)] $g_0(X)=p^{-1}\mathcal L(X^p)$ and $g_0(X^p)=\mathcal L(X)-X$;
+\item[(b)] $A(X^p,Y^p)=p\,\bigl(g_0(X)\mathcal L(Y)-A'(X,Y)\bigr)$ and\\ $A'(X^p,Y^p)=p\,\bigl(\mathcal L(X)g_0(Y)-A(X,Y)\bigr)$;
+\item[(c)] $G_{c',c}(X^p,Y^p)-p\,G_{c,c'}(X,Y)=p\,\bigl(c'\,g_0(X)\mathcal L(Y)-c\,\mathcal L(X)g_0(Y)\bigr)$;
+\item[(d)] for integers $0\le i\le l$ put $w(i,l)=\frac{p^{2i}+p^{2l+1}}{p^2-1}-(i+l+1)$. Then $w(0,0)=\frac1{p-1}-1$ and $w(i,l)\ge\frac1{p-1}+p-2$ for $l\ge1$. If $\varpi\in K$ and $\varpi^{p^2-1}=p$, the monomials of $A(\varpi X,\varpi Y)$ are the $X^{p^{2i}}Y^{p^{2l+1}}$ with $0\le i\le l$, with coefficient $\varpi^{p^{2i}+p^{2l+1}}p^{-(i+l+1)}$ of valuation $w(i,l)$, and $A'(\varpi X,\varpi Y)$ has the same coefficients at the transposed monomials $X^{p^{2l+1}}Y^{p^{2i}}$;
+\item[(e)] let $\mathcal E$ be a finite set, $X_e,Y_e$ ($e\in\mathcal E$) variables, $\varpi\in K$ with $\varpi^{p^2-1}=p$ and $\abs c,\abs{c'}\le1$, and put
+\[
+G_{\mathrm{tot}}=\sum_{e\in\mathcal E}G_{c,c'}(\varpi X_e,\varpi Y_e),\qquad hh_1=\sum_{e\in\mathcal E}\bigl(c\,X_eY_e^{\,p}-c'\,X_e^{\,p}Y_e\bigr).
+\]
+There is an integral $V$ with $\exp(-G_{\mathrm{tot}})=\exp\bigl(-\varpi^{p+1}hh_1/p\bigr)\cdot V$. Consequently $\exp(-G_{\mathrm{tot}})\,U\in\Gcls p{hh_1}$ for every integral series $U$ in the variables $X_e,Y_e$ (in particular for $U=1$).
+\end{itemize}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}g0F, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Aser, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Aser', Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Gser, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Gtot, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}hh1, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}OddLogRelation, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}IdentityB, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}FrobExprG, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}ValTable, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}RescaleExact, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}RescaleCore, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}g\_zero\_relation\_holds, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}identity\_b, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}frobenius\_expression\_g, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}valuation\_table, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}RescaleExact\_of, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}RescaleCore\_of, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}g\_zero\_relation, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}identityB, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}frobExprG, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}valTable, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}rescaleExact, Formalism.\allowbreak{}InvariantFactorPaths.\allowbreak{}G7.\allowbreak{}Top.\allowbreak{}rescaleCore}}
+
+\begin{proof}
+Distinct pairs of exponents give distinct monomials, and the powers $p^0,p^1,p^2,\dots$ are pairwise distinct; so the identities (a)--(c) may be checked coefficient by coefficient on the monomials that occur.
+
+(a) We have $p^{-1}\mathcal L(X^p)=\sum_{l\ge0}p^{-l-1}X^{p^{2l+1}}=g_0(X)$, and
+\[
+g_0(X^p)=\sum_{l\ge0}p^{-(l+1)}X^{p^{2l+2}}=\sum_{l\ge1}p^{-l}X^{p^{2l}}=\mathcal L(X)-X.
+\]
+
+(b) We have $g_0(X)\mathcal L(Y)=\sum_{i,l\ge0}p^{-(i+l+1)}X^{p^{2i+1}}Y^{p^{2l}}$. The terms with $l\le i$ form
+\[
+A'(X,Y)=A(Y,X)=\sum_{0\le l\le i}p^{-(i+l+1)}X^{p^{2i+1}}Y^{p^{2l}}.
+\]
+The terms with $l\ge i+1$, written with $l=l'+1$, $0\le i\le l'$, form $\sum_{0\le i\le l'}p^{-(i+l'+2)}X^{p^{2i+1}}Y^{p^{2l'+2}}=p^{-1}A(X^p,Y^p)$. This is the first identity. Exchanging $X$ and $Y$ in it, and using $A'(Y,X)=A(X,Y)$, we obtain the second identity, $A'(X^p,Y^p)=A(Y^p,X^p)=p\,\bigl(g_0(Y)\mathcal L(X)-A(X,Y)\bigr)$.
+
+(c) By (b), $G_{c',c}(X^p,Y^p)=c'A(X^p,Y^p)-c\,A'(X^p,Y^p)=p\bigl(c'g_0(X)\mathcal L(Y)-c\,\mathcal L(X)g_0(Y)\bigr)+p\,(cA-c'A')$, and $cA-c'A'=G_{c,c'}$.
+
+(d) If $l=0$ then $i=0$, and $w(0,0)=\frac{1+p}{p^2-1}-1=\frac1{p-1}-1$. Let $l\ge1$. Bernoulli's inequality gives $p^{2i}=(1+(p^2-1))^i\ge1+i(p^2-1)$ and $p^{2(l-1)}\ge1+(l-1)(p^2-1)$, so
+\[
+p^{2i}+p^{2l+1}=p^{2i}+p^3p^{2(l-1)}\ge1+p^3+(i+l-1)(p^2-1),
+\]
+and $w(i,l)\ge\frac{1+p^3}{p^2-1}-2=\frac{p^2-p+1}{p-1}-2=\frac1{p-1}+p-2$. If $\varpi^{p^2-1}=p$, then $v_p(\varpi)=\frac1{p^2-1}$, and substituting $\varpi X,\varpi Y$ multiplies the coefficient of $X^{p^{2i}}Y^{p^{2l+1}}$ in $A$, which is $p^{-(i+l+1)}$, by $\varpi^{p^{2i}+p^{2l+1}}$; its valuation is $w(i,l)$. The statement for $A'$ follows from $A'(\varpi X,\varpi Y)=A(\varpi Y,\varpi X)$.
+
+(e) The term $i=l=0$ of $A$ is $p^{-1}XY^p$, and that of $A'$ is $p^{-1}YX^p$. Hence
+\begin{gather*}
+G_{c,c'}(\varpi X,\varpi Y)=\frac{\varpi^{p+1}}p\bigl(c\,XY^p-c'X^pY\bigr)+G_1(X,Y),\qquad\text{where}\\
+G_1(X,Y)=c\,\bigl(A-p^{-1}XY^p\bigr)(\varpi X,\varpi Y)-c'\bigl(A'-p^{-1}YX^p\bigr)(\varpi X,\varpi Y),
+\end{gather*}
+and $G_{\mathrm{tot}}=\varpi^{p+1}hh_1/p+G_{\mathrm{hi}}$ with $G_{\mathrm{hi}}=\sum_{e\in\mathcal E}G_1(X_e,Y_e)$. By (d), every non-zero coefficient of the series $(A-p^{-1}XY^p)(\varpi X,\varpi Y)$ and $(A'-p^{-1}YX^p)(\varpi X,\varpi Y)$ has valuation $w(i,l)$ for some $0\le i\le l$ with $l\ge1$, hence at least $\frac1{p-1}+p-2\ge\frac1{p-1}$. As $\abs c,\abs{c'}\le1$ and every coefficient of $G_{\mathrm{hi}}$ is a finite sum of such coefficients multiplied by $c$ or $-c'$, the ultrametric inequality shows that every coefficient of $G_{\mathrm{hi}}$ has absolute value at most $p^{-1/(p-1)}$; and $G_{\mathrm{hi}}(0)=0$. By \cref{res:P7.S3.R03}(b), applied to $-G_{\mathrm{hi}}$, the series $V=\exp(-G_{\mathrm{hi}})$ is integral, and since $hh_1(0)=0$,
+\[
+\exp(-G_{\mathrm{tot}})=\exp\bigl(-\varpi^{p+1}hh_1/p\bigr)\exp(-G_{\mathrm{hi}})=\exp\bigl(-\varpi^{p+1}hh_1/p\bigr)\,V .
+\]
+By \cref{res:P7.S3.R04}(iv), $\exp(-\varpi^{p+1}hh_1/p)\in\Gcls p{hh_1}$; by \cref{res:P7.S3.R04}(ii), applied with $V$ and then with $U$, $\exp(-G_{\mathrm{tot}})\,U\in\Gcls p{hh_1}$.
+\end{proof}

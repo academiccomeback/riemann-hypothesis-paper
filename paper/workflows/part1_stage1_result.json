@@ -1,0 +1,109 @@
+{
+ "audit": {
+  "batches": 4,
+  "done": 4,
+  "audited": 61,
+  "exact": 54,
+  "deviations": 7,
+  "wrong": 0,
+  "needs_proof_repair": [],
+  "results": [
+   {
+    "tag": "P1_a",
+    "results_audited": 18,
+    "exact": 18,
+    "deviations": 0,
+    "wrong": 0,
+    "not_checked": 0,
+    "statements_corrected": 0,
+    "needs_proof_repair": [],
+    "summary": "No statement or proof fault in P1_S1.tex, P1_S2.tex; nothing edited or rebuilt. Differences from Lean are all declared: s=1 excluded for the trivial character, y>0, values of Phi at poles, stronger forms proved. All listed archive bodies read and confirmed. Mathlib is not on disk: its lemmas checked only through call sites. Notation: S_rho cannot be confused with S_chi; P1.S3 uses v but C_0 (clash with reserved C_0), Part 0 uses C_g, u. Part 0: numbering (i)-(v) conflicts with corollary (i)-(iii); naming and letter differences. Appendix lacks zeta's Laurent constant at 1. Report: E:/Riemann Hypothesis/paper/tex/reviews/audit_P1_a.md"
+   },
+   {
+    "tag": "P1_b",
+    "results_audited": 17,
+    "exact": 16,
+    "deviations": 1,
+    "wrong": 0,
+    "statements_corrected": 5,
+    "not_checked": 15,
+    "needs_proof_repair": [],
+    "summary": "P1_S3: no false statement. R17 states the unfolded second Lean root, not the first (declared now in its remark). R16's lambda-windows definition was printed differently from Part 0 (equivalent); now Part 0's wording, proofs adapted. Growth constant C_0 collided in print with \\Czero (=3); renamed C_g as in Part 0 (R01, R05, R06, R07, notation only). R14(a) proof lacked the non-negativity needed for Rudin 7.26; added. poleData, level_family, P14.S8 application, lemmaL usage confirmed from bodies. Mathlib not on disk: 13 statements NOT CHECKED. Unresolved: G_K means two things across Part 0 and Part I. Report: E:/Riemann Hypothesis/paper/tex/reviews/audit_P1_b.md"
+   },
+   {
+    "tag": "P1_c",
+    "results_audited": 11,
+    "exact": 8,
+    "deviations": 3,
+    "wrong": 0,
+    "not_checked": 0,
+    "statements_corrected": 3,
+    "needs_proof_repair": [],
+    "summary": "No false statement. Three range or generality restrictions, corrected: R02(v) truncation only for Y>0 (Lean: all real Y); R03 main term and gap only for a>0 (Lean and Part 0: value 0 at a=0); R04 sum identity only for abelian groups (Lean: commutative monoids). All listed Lean bodies read; printed proofs correct; C_d re-derived; R05 Steps 1-2 made explicitly general; A.1.4 cross-reference made precise. Mathlib source not on disk: those items NOT CHECKED. Part 0 disagreements reported: group coordinates, index range j, letters for characters, labels (H1)-(H5), missing subscript N. Report: E:/Riemann Hypothesis/paper/tex/reviews/audit_P1_c.md"
+   },
+   {
+    "tag": "P1_d",
+    "results_audited": 15,
+    "exact": 12,
+    "deviations": 3,
+    "wrong": 0,
+    "not_checked": 0,
+    "statements_corrected": 3,
+    "needs_proof_repair": [],
+    "summary": "No false statement. R09 (f) replaced Lean's Frobenius values at non-prime indices, with a justification false for the d-term; (D1), (D2) were credited only to constructed hosts, though Lean proves them for every raw host. R06 and R15 are an instance and a composite of their first roots (declared; generality and gap definedness now stated). R08 moved before its proof, bridging sentences deleted. The chi_{-d} remark lacked its reason. Part 0: 14 notational or descriptive disagreements, none mathematical. Mathlib sources absent and Serre theorem numbers: not checked. Report: paper/tex/reviews/audit_P1_d.md."
+   }
+  ]
+ },
+ "cite": {
+  "citations": 31,
+  "verified": 17,
+  "partly": 10,
+  "wrong": 0,
+  "not_found": 0,
+  "uncited_facts": 18,
+  "novelty_sentence_safe": false,
+  "corrections": [
+   "P1_S3 l.555: replace 'we know no reference for the form above...' with wording that names the close precedents and claims no priority: Knapowski-Turan, Comparative prime-number theory II, Acta Math. Acad. Sci. Hungar. 13 (1962) (localized one-sided Omega results in [T^{1/3},T], via Turan's power-sum method); Pintz, and Kaczorowski-Pintz, Acta Math. Hungar. 48 (1986), 49 (1987); survey Martin-Scarfy arXiv:1202.3408. Add 'We have not compared ... in detail and make no claim of priority.' Full replacement text is in the report.",
+   "P1_S2 l.319: Titchmarsh title 'Zeta-function' -> 'Zeta-Function' (consistent with P1_S1 l.92). Optionally add DLMF 25.2.4-25.2.5 as a checkable reference for zeta(s)-1/(s-1) -> gamma.",
+   "State editions: Rudin, Real and Complex Analysis, 3rd ed. 1987; Ahlfors, Complex Analysis, 3rd ed. 1979 (Ch. 4 Sec. 2.3 'Higher Derivatives' confirmed); Davenport, 2nd ed. GTM 74 1980; Serre GTM 7 1973; Titchmarsh 2nd ed. 1986.",
+   "Optional precision: Apostol Ch. 12 -> 'Sec. 12.8' for the zeta functional equation (P1_S1 l.92); MV Ch. 10 -> 'Sec. 10.1' (P1_S1 l.124). Do not add 'Apostol Theorem 12.7' (unconfirmed).",
+   "Still to be confirmed in a library copy (PARTLY): Rudin Theorems 1.38, 7.26 (cited twice), 10.18, 10.20, 10.28; Titchmarsh Sec. 2.1; Montgomery-Vaughan Corollary 1.16; Serre Ch. I Sec. 3 Theorems 5 and 6. Otherwise mark them as unverified in the release.",
+   "P1_S5 l.692 (and P0_S2_a l.250): the claim that the Legendre symbol mod a prime d = 3 mod 4 is the quadratic character of Q(sqrt(-d)) has no citation or proof; add a reference (candidate MV Sec. 9.3, content unchecked), a short proof from reciprocity, or include it in the proposed A.1.7."
+  ],
+  "summary": "I wrote the report to E:/Riemann Hypothesis/paper/tex/reviews/citations_P1.md and edited no source file. It has 31 rows: 17 VERIFIED, 10 PARTLY, 0 WRONG, 0 NOT FOUND, 4 N/A.\n\nThe VERIFIED rows are the Davenport chapters 5, 8, 9 and 10 (2nd ed.), Montgomery-Vaughan Sec. 9.1 and Ch. 10, Apostol Ch. 12 (through a secondary outline, Sec. 12.6 and 12.8), Titchmarsh Ch. II, Whittaker-Watson ch. 12, and Ahlfors Ch. 4 Sec. 2.3, which the 3rd-ed. contents title \"Higher Derivatives\". They also include the attributions to Riemann, to Chebyshev and Mertens, and the description of Landau's theorem.\n\nThe PARTLY rows are all five Rudin theorem numbers (1.38, 7.26 cited twice, 10.18, 10.20, 10.28), Titchmarsh Sec. 2.1, Montgomery-Vaughan Corollary 1.16, and Serre I Sec. 3 Theorems 5 and 6. Their numbers are supported at most by search excerpts of pages I could not open. The web fetch tool could not read most PDFs, and Springer, Project Euclid and EuDML refused access.\n\nNovelty: the sentence \"we know no reference for the form above\" is not safe as worded. Knapowski-Turan (Comparative prime-number theory II, 1962), as combined in the Martin-Scarfy survey (arXiv:1202.3408, Theorem 3.7), give one-sided Omega results located in every window [T^{1/3},T]. Pintz's localized oscillation results (reported through Revesz, arXiv:2207.00665) and Kaczorowski-Pintz (1986-87) on sign changes are close relatives. The report gives a no-priority rewording.\n\nTask 4 lists 18 classical facts used without citation or proof. Most are routine (identity theorem, dominated and monotone convergence, Heine-Borel, Taylor expansion, Chinese remainder theorem, Lagrange's theorem). One is substantive: P1_S5 l.692 (also P0_S2_a l.250) says the Legendre symbol mod a prime d = 3 mod 4 is the quadratic character of Q(sqrt(-d)).\n\nSide effect: the fetch tool cached, without my asking, the unreadable PDFs (including a Cambridge sample excerpt of Montgomery-Vaughan and Springer front matter of Serre) under C:/Users/USER/.claude/projects/E--Riemann-Hypothesis/eae8672f-a385-4d85-9865-f99c16ffd6aa/tool-results/. I did not open or delete them, because the rules forbid touching .claude, so the user may want to remove them. A failed curl attempt left a 261-byte HTML error page in the scratchpad, at C:/Users/USER/AppData/Local/Temp/claude/19520545cfc57f68/eae8672f-a385-4d85-9865-f99c16ffd6aa/scratchpad/cit/dl1/hw01.pdf."
+ },
+ "appx": {
+  "compiled": true,
+  "parts_added": [
+   "A.1.1 (g): zeta(s) - 1/(s-1) tends to gamma as s -> 1 (s != 1), gamma = lim (sum_{l<=M} 1/l - log M); proof cites Titchmarsh 2.1 and Montgomery-Vaughan Cor. 1.16 (as Part I prints at P1_S2 l. 319); Lean: riemannZeta_residue_one, tendsto_riemannZeta_sub_one_div, Real.eulerMascheroniConstant (call site Deduction.poleData_char, PROOF-READ)",
+   "A.1.6 (a) monotone convergence; (b) dominated convergence; (c) termwise integration (Rudin RCA 1.38); (d) change of variables y = e^v on an interval (Rudin 7.26); (e) mean value theorem as a Lipschitz bound; (f) Taylor's formula with integral remainder for the exponential and |e^w-1-w| <= |w|^2 e^|w|/2 (two-line verification); (g) Heine-Borel for closed discs; (h) isolated zeros, local factorisation, identity theorem (Rudin 10.18); (i) removable singularities, 'holomorphic off z0 and continuous at z0' form (Rudin 10.20 plus reduction); (j) Weierstrass, with series form (Rudin 10.28); (k) Cauchy's integral formula for the derivatives on a circle, parametrised (Ahlfors Ch. 4 Sec. 2.3)",
+   "A.1.7 definitions of Legendre and Jacobi symbols; (a) Legendre symbol is a non-principal real Dirichlet character mod p; (b) first supplement; (c) second supplement; (d) reciprocity law (Serre Ch. I 3, Theorems 5 and 6); (e) the form used: (-M'/M) = (M/M') for odd M, M' >= 1 with M' = 3 mod 4 (Jacobi), Legendre case (-p'/p) = (p/p'), derived in the entry; Lean Formalism.HC.jacobi_neg_recip (PROOF-READ) and jacobiSym.* library theorems"
+  ],
+  "entries_added": [
+   "res:A.1.6 Standard theorems of real and complex analysis (theorem, origin C, parts (a)-(k), Lean line, proof by citation with short derivations)",
+   "res:A.1.7 The law of quadratic reciprocity (theorem, origin C, parts (a)-(e), Lean line, proof by citation and derivation of (e))"
+  ],
+  "existing_text_changed": [
+   "Opening paragraph of P15_S1: 'in Part~I, Section~1,' -> 'in Part~I, Sections~1 and~2,' for A.1.1 (it becomes true once the \\cref at P1_S2 l. 319 is added)",
+   "Opening paragraph of P15_S1: one sentence added after the A.1.5 sentence naming A.1.6 and A.1.7 and the Sections of Part I that use them",
+   "A.1.1 Lean line: '; for (g) riemannZeta_residue_one, tendsto_riemannZeta_sub_one_div, with the library's definition Real.eulerMascheroniConstant of gamma' appended at the end (existing names unchanged)",
+   "A.1.1 proof: '(g) Titchmarsh, The Theory of the Riemann Zeta-Function, 2.1; Montgomery and Vaughan, Multiplicative Number Theory I, Corollary 1.16.' appended at the end of the first paragraph",
+   "Comment line 2 of P15_S1.tex (not printed) notes the extension",
+   "No existing part letter, entry title or audited wording of A.1.1 (a)-(f), A.1.2, A.1.3, A.1.4, A.1.5 was changed (diff against build/scratch_appendix_P1/P15_S1.tex); A.1.2, A.1.3, A.1.4 were verified to already meet needs (2)-(4)"
+  ],
+  "places_in_part1_to_cite": 28,
+  "problems": [
+   "P1_S3.tex, P1_S4.tex, P1_S5.tex were modified by someone else during this work (time stamps 2026-11-26 00:58-01:03); the report's line numbers are those of the final versions and every anchor text was re-checked to be unique (build/scratch_appendix_P1/crefs.py); the editor should apply by anchor text, not line number",
+   "Printed numbers vs ids: A.1.6, A.1.7 were placed after Remark rem:A15-compare so that published numbers of A.1.1-A.1.5 and the remark do not move; they therefore print as the 7th and 8th items of the section (6.7, 6.8 in the joint test build). Editor's decision whether to move the remark",
+   "Remark rem:P1.S5.chid (rewritten by someone else during this work) uses the Kronecker symbol (-d/2); it is defined nowhere in Part I, A.1.7 or Part 0 (P0_S2_b l. 287 names it without definition). Suggest defining it in the remark",
+   "Titchmarsh title spelled 'Zeta-function' at P1_S2 l. 319 but 'Zeta-Function' at P1_S1 l. 92 and in P15_S1",
+   "References added in A.1.6 that Part I does not print (from memory, NOT CHECKED): Rudin RCA 1.26, 1.34; Rudin PMA 5.10, 2.41. All other references are as Part I prints them, also from memory (RefCheck pending); A.1.7 does not say which of Serre's Theorems 5, 6 is the reciprocity law",
+   "Mathlib names in the new Lean lines are spelled as at the archive call sites; Complex and MeasureTheory are open there, so some full names may carry those prefixes; dot calls expanded by receiver type: NOT CHECKED (Mathlib not in the archive); statements INFERRED",
+   "At the uses of A.1.6 (a), (b), (f), (j) the formalization takes another route (Gamma integral, closed improper integrals, differentiation under the integral sign, library Dirichlet series of -L'/L); the Lean line says so. For the identity theorem at P1.S1.R04 (a) and P1_S1 l. 33 no archive declaration was identified (formal statement is Mathlib's LFunction_changeLevel), so none is named",
+   "rhx.py index reports 0 users for LHost.jac_two_d although jac_of_dvd calls it (W8)",
+   "Unnamed standard facts in Part I not given an entry (editor's decision): power series expansion of holomorphic functions (P1_S3 l. 13; P1_S2 l. 10, optional \\cref to A.1.6 (h) proposed), equality of meromorphic functions off a discrete set (P1_S1 l. 136), products/grouping of absolutely convergent series (P1_S2 l. 201-205), fundamental theorem of calculus, exponential series",
+   "Blueprint not edited: results_part15.jsonl should gain the two proposed lines (in the report and in build/scratch_appendix_P1/proposed_A16_A17.jsonl); APPENDIX A LIST table and the entry count in blueprint.md, and the statement_sketch of A.1.1, would also need updating"
+  ],
+  "summary": "Appendix A.1 (E:/Riemann Hypothesis/paper/tex/sections/P15_S1.tex) now covers what Part I needs. Checked against the present text: A.1.1 already had (i)-(iv) and both normalisations; added part (g) (zeta(s)-1/(s-1) -> gamma) with Part I's references and the Lean names from Deduction.poleData_char. A.1.2, A.1.3, A.1.4 already met needs (2)-(4); unchanged. New A.1.6 'Standard theorems of real and complex analysis' (11 lettered parts, each in the form of its uses in P1_S1-P1_S4, book references as Part I prints them plus four added from memory, Lean line naming the library theorems used at each place or the other route taken). New A.1.7 'The law of quadratic reciprocity' (Legendre and Jacobi symbols, supplements, reciprocity, and the form used (-M'/M)=(M/M') matching Formalism.HC.jacobi_neg_recip, with a printed derivation). Existing letters, titles and audited wording untouched; new entries placed after the remark so published numbers do not move. Build: OK, 10 pages, 0 undefined control sequences, 0 overfull >10pt; a scratch joint build of Part I copies with all 28 proposed \\cref insertions plus the appendix resolves every res:A.1.* reference. Evidence appended to E:/Riemann Hypothesis/paper/tex/sections/P15_S1.evidence.md (section EXTENSION FOR PART I); report with the 28 insertions (exact present text and new text), the two proposed jsonl lines and findings at E:/Riemann Hypothesis/paper/tex/reviews/appendix_P1.md; scratch copies and scripts in E:/Riemann Hypothesis/paper/tex/build/scratch_appendix_P1/."
+ }
+}

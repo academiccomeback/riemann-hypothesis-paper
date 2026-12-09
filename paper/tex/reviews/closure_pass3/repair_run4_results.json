@@ -1,0 +1,423 @@
+[
+ {
+  "compiled": true,
+  "repaired": [
+   "res:P7.S5.R13.L2"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "The proof of R13.L2 now proves (Hyp*) from (Hyp) by applying R11.L16 for each (u,mu) and i<m with S_0=S(u,mu), then applies R11.L8. This follows comb_of_tied (kernel_combination_form applied to reading_is_kernel). The dead R11.LG citation is gone and the L2 Ledger remark is deleted. Evidence file has the AUDIT REPAIR section. Build: 0 undefined control sequences, 0 multiply defined labels.",
+  "label": "repair:R1_P7_S5_d"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "res:P9.S8.R16.L2"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "The proof of R16.L2(a) now sums the factor intervals using only: p odd, unramified in E, inert in K, M>=1. The lower end is the natural number A=floor(max(0,sum A_l)), with the +1 for rounding. The per-factor [0, rk c/(p-1)] pointer was corrected. Ledger deleted, statement unchanged. Evidence is in P9_S8_f.evidence.md. Build: 0 undefined control sequences, 0 multiply defined labels.",
+  "label": "repair:R1_P9_S8_f"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "res:P8.S4.R21.L22",
+   "res:P8.S4.R21.L16"
+  ],
+  "ledger_kept": [
+   "res:P8.S4.R27.L12: the PairingAdjointness clause is now proved (L14(iii) plus (d)) and the auditor's sentences are removed; the remark keeps its pre-audit text on the analytic proof of L14 (b_any_of_xi ~3460 decls; lemma_B_of_components ~1000), which other files cite"
+  ],
+  "statements_changed": [],
+  "notes": "L22: added a continuity argument for measurability (telescoping the moving Ad-directions). L16(c): reproduced (T4) using L14, L15 and L13. L12(b): added a paragraph for the second assertion. Both files build with 0 undefined control sequences and 0 multiply defined labels. Evidence appended to P8_S4_c.evidence.md and P8_S4_d.evidence.md. No statements changed.",
+  "label": "repair:R1_P8_S4_c+1"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "P10.S5.R08.L5",
+   "P10.S5.R16.L2",
+   "P10.S7.R11.L6"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "All three Ledger remarks deleted. R08.L5: smoothness and separatedness now come from P10.S3.R04/R06 and the open-closed generic model, with no scope condition. R16.L2: dictionary (a)-(d) proved from frame axioms alone. R11.L6: new Step 6 assembles L5(i), L3(b), L4, L5(ii)-(iii). Evidence sections appended. All three builds: 0 undefined control sequences, 0 multiply defined labels.",
+  "label": "repair:R1_P10_S5_b+2"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "P5.S3.R05.L2"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "Proof of (i) rewritten: Lean case split (Case 1: all fibre counts zero, so R_loc is empty; Case 2: alpha in O_{F,(p)}\\{0}), a shown discriminant bound, then A.4.40(a),(b) and A.4.4(b) prove finiteness. Steps 4-6 take a classical route, not Lean's global patching; the proof says so in one sentence. Ledger remark deleted; statement correct. Build: 0 undefined control sequences, 0 multiply defined labels. A.4.40 is not yet in label_index.tsv.",
+  "label": "repair:R1_P5_S3"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "res:P7.S5.R19.L15",
+   "res:P7.S5.R19.L17"
+  ],
+  "ledger_kept": [
+   "res:P7.S5.R19.L13: the chi_D values and seam algebraicity are now proved, and rationality is reduced to two properties of the true-column input, (R1) readsAt and (R2) eqTarget (parts of kernelsOver_of_ok, 112 decls); these two remain open"
+  ],
+  "statements_changed": [],
+  "notes": "L15(b): Pair from (a), Pos proved inline. L17: Pos and Pair justified; Pair's role in the scalar identity named. L13(a): chi_D argument and seam unfolding added; rationality reduced to R1/R2; adelic-data sentence corrected (Lean uses no chi_D there). Older L17 leaf items stay in L6.ledger. Build: 0 undefined control sequences, 0 multiply defined labels. Evidence in P7_S5_e.evidence.md.",
+  "label": "repair:R1_P7_S5_e"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "P4.S7.R08.L4"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "New Step 1 (1a-1e) proves the unipEx_of clauses for X and skew-hermitian W: frame, Levi maps, action on v_-/w_-, closedness, cocompactness via res:A.4.42(b), measure-1 domain, unimodularity, idele. Old steps renumbered; ledger remark deleted. Build: 0 undefined control sequences, 0 multiply defined labels. Evidence appended.",
+  "label": "repair:R1_P4_S7_a"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "P10.S8.R17.L2",
+   "P10.S8.R19.L4"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "R17.L2: added Claim (*) (solvable strong base change by induction via A.12.1(a)) and an explicit composition of strong lifts. R19.L4: added Step 0, which derives Galois invariance from A.7.2(b)(i) and split matching from R11a(b),(c). R11a(c) still has its own Ledger in P10_S8_b. Build: 0 undefined control sequences, 0 multiply defined labels.",
+  "label": "repair:R1_P10_S8_c"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "res:P7.S7.R38.L19",
+   "res:P7.S7.R40.L34",
+   "res:P7.S7.R33.L32"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "All three files build (0 undefined control sequences, 0 multiply defined labels). Statements were not changed. L19 got one proof covering every index set, following the Lean route. L34(c) now proves Rk from R21.L7(c). L32 Step 2 now cites the corrected threshold. One extra edit: item (4) of R40.R2 was removed, because it pointed to the deleted L34 Ledger.",
+  "label": "repair:R1_P7_S7_b+2"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "P10.S8.R08.L5",
+   "P10.S8.R11a"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "L5: new Step 0 shows the L3 pair is matched; Step 5 now uses the matching data, with injectivity by Schur, two invariant forms, Riesz, and A.6.7(b). R11a(c): proved from (a)(i) alone using A.4.1(a), Jacquet-Shalika A.7.2(b)(i) and the descent in A.12.1(b). Both Ledgers deleted, both files build. The one build 'ERROR' in P10_S8_b is an old log false positive outside the edited text.",
+  "label": "repair:R1_P10_S8_a+1"
+ },
+ {
+  "compiled": true,
+  "repaired": [],
+  "ledger_kept": [
+   "res:P13.S4.R10a.L3: the c_m gap is closed. c_m^* is now the maximum of c_m(z) over the finite set Z, c_a is fixed before C, and the L11(c) hypothesis is checked. The auditor's sentence is deleted. rem:P13S4i-ledger-L3 stays, holding only its earlier open items: the inner lemmas of L10(b), L11(b),(c) and L12(b),(c), about 220 Lean declarations. rem:P13S4i-R10a-lean cites it."
+  ],
+  "statements_changed": [],
+  "notes": "The L3 proof now fixes all exponents before C and adds step LS4. Its integrality check uses mem_of_integral and the relabelling condition. The Ledger remark was trimmed, not deleted: its older items on L10-L12 stay open. The build has 0 undefined control sequences and 0 multiply defined labels. Its 94 undefined references all point to other files. The AUDIT REPAIR section is appended to P13_S4_i.evidence.md. No statements were changed.",
+  "label": "repair:R1_P13_S4_i"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "res:P8.S6.R05.L12",
+   "res:P8.S6.R05.L14"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "L12(a) gained a full argument for the V0 clauses, following nf_full and jointSpanRadical/Complement. L14 got a five-step proof following frameC_holds: dual frames, Witt-type unipotent isometries, matrices in N_{k,r_S}, (Fr1)-(Fr5) by computation. Both Ledger remarks were deleted. Build: 0 undefined control sequences, 0 multiply defined labels; one overfull box (53pt) was already there. Statements unchanged.",
+  "label": "repair:R1_P8_S6_a"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "res:P8.S4.R07.L18",
+   "res:P8.S5.R24"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "L18: added proof of truncation clause (cutCpt). R24(i): Step 1 now derives all eight (MD) conditions; Step 5 cites Step 1. Forward cites R06.L2, R06.L13 (non-circular, stated). Both ledgers deleted; both files build clean. rem:P8.S5.R24.leaves still mentions (MD) by R06 (left unchanged).",
+  "label": "repair:R1_P8_S4_f+1"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "res:P7.S7.R13.L29",
+   "res:P7.S7.R13.L12"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "L29(a),(c) redone with h=g diag(c^-1,...); the core_id identity and hw primitivity are shown. L12 is redone with G_y Pi_c O^k. The old proof cited R40.L7 for HL(tgt e'') in R_e'', which R40.L7 does not give; that inclusion is now proved inline (steps_rev). Auditor confirmed. Build P7_S7_g_rep: 0 undefined control sequences, 0 multiply defined labels.",
+  "label": "repair:R1_P7_S7_g"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "res:P14.S7.R07d.L2"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "Proof of (c) now proves Fo<=256 Psi^9 b. It reuses the per-place bound from the proof of P13.S6.R04.L2(b) and replaces its last Mertens step with A.1.4(d) at y=X_bb+1, plus log(X_bb+1)<=4Psi. So B<=(272+2c_e)Psi^9 b. The 336 sentence in R07d.Ledger is updated and L2.Ledger deleted. Auditor confirmed. Build OK: 0 undefined control sequences, 0 multiply defined labels.",
+  "label": "repair:R1_P14_S7_b"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "res:P13.S2.R12.L1",
+   "res:P13.S3.R06.C1"
+  ],
+  "ledger_kept": [
+   "res:P13.S2.R03: Step 7 now proves (K4) from the Ok3(1) admissibility in (B6) and R03.L2(ii). It proves (K5), with equality, from three bundle-wiring facts that remain open: (W1) the Gram formula for the principal-level datum, (W2) the change of level by |P_s|, and (W3) the evaluation identity. Ledger (2) is narrowed to these three (entry ev_ipAt_le_normAt_sq_alt, about 42 declarations)."
+  ],
+  "statements_changed": [],
+  "notes": "Both files build with 0 undefined control sequences and 0 multiply defined labels. No statement changed; the Lean agrees with the auditor. Not edited: the parenthetical in (C2) before R03 says principal-level equivariance is unused in R03's proof, but Step 7 now uses it through (W3). This is recorded in P13_S2_b.evidence.md.",
+  "label": "repair:R1_P13_S2_b+1"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "res:P9.S2.R07.L2",
+   "res:P9.S2.R21.L2",
+   "res:P9.S4.R09.L4"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "All three files build with 0 undefined control sequences and 0 multiply defined labels. R07.L2's statement still ends with \"(by R06.L2(i))\", which covers only D>=1 and independent x. The rewritten proof (Step 5) proves r=deg(X_Q) in general, so that pointer should be updated. R09.L4 now also covers every odd prime l dividing n_0, not just the smallest one.",
+  "label": "repair:R1_P9_S2_b+2"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "res:P14.S4.R14d.L6",
+   "res:P14.S4.W20.L3",
+   "res:P14.S4.W20.L4"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "R14d.L6: added clauses (A) and (C) and deleted its Ledger. W20.L3: the formal-degree loss (1-eps_0)>=1/2 is absorbed by the 1/2 already in Step 2's bound, as the Lean does. W20.L4: proof now covers general C_0 and C_w. Both files build: 0 undefined control sequences, 0 multiply defined labels. Evidence files updated. No statements changed.",
+  "label": "repair:R1_P14_S4_c+1"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "P12.S8.R08c.L4"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "Proof of R08c.L4 now matches the corrected statement. (b)(i): R08 supplies exactly BPrime_s.aut; the irreducibility clauses are sketched; rigidity comes from R02(c). (a): added a paragraph showing each point of S_ring(u) is a characteristic-0 framed point, and rewrote M4. (b)(ii): level and weight are now derived from the point, not from G. Dropped the weight/level parenthetical in R08c's proof.",
+  "label": "repair:R1_P12_S8_l"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "res:P13.S4.R23.L20",
+   "res:P13.S4.R23.L8",
+   "res:P13.S4.R04.L4"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "L20(a): lower bound now from the max-with-0 definition. L8 j=m rewritten along SharesDefinite.sharesDef; p0=0 makes the level irrelevant. R04.L4: F_O descent written out (mem_span_of_map_mem, atDict_indep). Both sections build, 0 errors. The non-auditor ledger rem:P13.S4.R23.L8.ledger is untouched. Its phrase 'through L24, L25' is now loose at j=m.",
+  "label": "repair:R1_P13_S4_b+1"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "res:P9.S6.R11.L3",
+   "res:P9.S7.R06.L4",
+   "res:P9.S7.R06.L10"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "L3: Archimedean step now compares h_A with consecutive h-Gram ratios (local frame, continuity, compactness); no Hodge metric. L4: cites L5 at cut p. L10: e=id, injectivity, lift compatibility, norm identity sketched. Both files: 0 undefined control sequences, 0 multiply defined labels. Evidence appended.",
+  "label": "repair:R1_P9_S6_c+1"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "res:A.2.7 (P15_S2): the clause 1-beta_1 >= c_S/(M^2 log M) is now proved with c_S = c_EZ. The zero of L(s,chi_1) is passed to the primitive character chi_1* inducing chi_1 by A.1.1(a),(f); chi_1* is shown to be real and non-principal; Page's bound A.2.1(b) is applied; and N*^{1/2} log^2 N* <= M^2 log M. The formalization's own route is noted with a pointer to exists_dirichletLFunction_zero_gap_near_one. rem:A.2.7.ledger deleted"
+  ],
+  "ledger_kept": [
+   "res:A.12.6 (P15_S12): comparison paragraph fixed. Part X omits the chi∘det law; the generalised Steinberg law is the one-segment case of the Langlands law, which Part X keeps. Also fixed: the reduced-axiom list and the one-way supercuspidal and depth-zero laws. Art_w is unique by A.4.10(b). Still open: uniqueness of rec_w when the epsilon family is existential, because agreement of IsDeligneEps families when N != 0 is not established."
+  ],
+  "statements_changed": [],
+  "notes": "Both files build (P15_S2_rep, P15_S12_rep) with 0 undefined control sequences and 0 multiply defined labels; S12's two overfull boxes were already there. Evidence files: E:/Riemann Hypothesis/paper/tex/sections/P15_S2.evidence.md and P15_S12.evidence.md. A.12.6's open item: the pair identities with N=0 must be shown to determine rec_w (Henniart), or IsDeligneEps must be shown to fix the family when N != 0.",
+  "label": "repair:R1_P15_S2+1"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "res:P9.S7.R13.L14",
+   "res:P9.S7.R13.L16",
+   "res:P9.S7.R13.L7"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "L14(i) is now proved before (ii) via L1, with five chart facts sketched with pointers; (ii)'s induction cites (i). L16(i) treats A_G as the ring of G[p] and derives pN=0. L7(ii) proves a retract transfer and uses K0=j(K) (Lean), not j(K)+ker r. Build: 0 undefined control sequences, 0 multiply defined labels. Details are in P9_S7_c.evidence.md.",
+  "label": "repair:R1_P9_S7_c"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "P11.S2.R07.L15",
+   "P11.S2.R07.L11",
+   "P11.S2.R14.L25"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "L15: proved per-letter bound via (C5)+Delta-averaging; also rewrote goodness (G4)-(G7) to the formal route (old text cited wrong inputs). L11: applies L8 with Z1^F (naturality via (W5)), as Lean ZfN. L25(c): rewrote stability, fixing, descent; proved inline the unprinted L23 covering clauses. Both builds clean. Editors: L7 (R3) wording, L23 remark.",
+  "label": "repair:R1_P11_S2_b+1"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "res:P14.S2.R31e.L6"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "The proof of (a) now follows ties_at and TiesG.of_dat and uses the assumed IoExt directly. A closing paragraph proves the frames note, as the caller lu_of_multEq_at_data does. The ledger rem:P14.S2.R31e.L6.ledger was deleted. The proof still rests on one-map records already listed in rem:P14.S2.R31e.L1.ledger (1). Build: 0 undefined control sequences, 0 multiply defined labels.",
+  "label": "repair:R2_P14_S2_k"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "A.9.6"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "A.9.6: literature now cited only for (c)(i),(ii). The proof of (c)(iii) maps notation to P9.S1.R05, R02, R12 and R21, then proves both bounds by P9.S2.R21 and R22(a), each sketched. Lean G7 and ArithmeticVolumeNef proofs read; neither uses fibre-nefness. No circular citation. Ledger rem:A.9.6.ledger deleted. Build P15_S9_rep: 0 undefined control sequences, 0 multiply defined labels.",
+  "label": "repair:R2_P15_S9"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "P4.S3.R10.L3"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "R10.L3(a) now uses w'=g^{-1}w(p^T)^{-1}, the rule rho(wx^T) and two explicit chains following Box.dbl_comm; Ledger deleted. Two sentences added to (b) showing where the doubled-chart hypothesis enters (Box.D_box, Box.box_kfin). Statement unchanged; the auditor was right. P4_S3_a_rep build: 0 undefined control sequences, 0 multiply defined labels, 0 overfull boxes over 10pt.",
+  "label": "repair:R2_P4_S3_a"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "res:P11.S2.R25.L12",
+   "res:P11.S2.R25.L15",
+   "res:P11.S2.R25.L8"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "L12 and L15 now prove N_c in L_c and N_c in I_1 directly from (A1). L15 and L8 rely on checked claims that the printed proofs of (S1), (S3)-(S6), L10, L13 and L15 use only (A1), (A4), (A7), (dR) and (Di); the Lean agrees. Recommend dropping (A5) from the statements of L10, L12 and L13, and (A8) from L15. Build: 0 undefined control sequences, 0 multiply defined labels.",
+  "label": "repair:R2_P11_S2_e"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "res:P9.S8.R06"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "Step 2 now names the host, level and signature pins of the core laws. It derives q_j, p_j+q_j=r, good reduction of l_2 (shown by computation), |Psi|=f and the rd_E and L'/L agreement, and the component laws, following vs_laws/compLaws_of. Ledger deleted. Build: 0 undefined control sequences, 0 multiply defined labels. label_index.tsv still lists the removed Ledger label (not editable in this job).",
+  "label": "repair:R2_P9_S8_a"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "res:P11.S4.R10.L17"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "L17: H' removed; added proved Claim on choosing the new place (shows P_0 carries phi_{P_0}). Step 2 rebuilt on the cocycle-zero subgroup U plus inertia vanishing. Also fixed Step 3 (contradiction bound now degree < W+2r, not < W) and Step 1 (y takes values in A^r). Build: 0 undefined control sequences, 0 multiply defined labels; all undefined refs external.",
+  "label": "repair:R2_P11_S4_a"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "res:P12.S8.R32.L7",
+   "res:P12.S8.R40.L2"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "R32.L7: the proof now builds D_0 and checks every clause of D2(d), with v(Delta) even off S_G from L2(d); D in (b) is built the same way (fitEx/fitExt). R40.L2: added Step 5 (U_v-eigenvector forces principal series; linkage excluded by conductor off l and a norm computation above l; twist stability). Both files build cleanly; evidence files updated.",
+  "label": "repair:R2_P12_S8_f+1"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "P12.S8.R18.L2",
+   "P12.S8.R26.L1",
+   "P12.S8.R18.D4"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "L2: the proof of (a) is now five steps following detAsm, ann, oddPart, evenPart, detFin and detPush; its Ledger remark is deleted. R26.L1: added the four Dat.Ax facts and C_det; its Ledger remark is deleted. D4 had no Ledger remark. The point-theorem bullet in the L9 proof now carries Wit_A, and R18 carries it by reference. Both files build cleanly.",
+  "label": "repair:R2_P12_S8_b+1"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "res:P14.S2.R31i.L5",
+   "res:P14.S7.R07d.L3"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "R31i.L5 (i): the proof now says what (Std) asks (Dat.Std, i.e. BrgStd) and shows each ingredient is unchanged under the carried copy, ending with a pointer to std_copy. R07d.L3 (b): the floor clause now follows from (S4) of res:P3.S4.R03 (pointer sgRec_fin). Both Ledger remarks deleted. Both builds have 0 undefined control sequences and 0 multiply defined labels. Evidence appended to both files.",
+  "label": "repair:R3_P14_S2_l+1"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "res:P7.S7.R33.L25: clause (ii)(c) now has its own proof (Sy_mul, isKeyProduct_mul, bc_IT_mul, SyS_mul), the auditor's Ledger after L25 is deleted, and the proof of res:P7.S7.R33.L15 is restructured. L15 no longer uses the F_1, F_2 witnesses. It gets Z in Sy from (ii)(a), (b) and (c), groups the homogeneous generators into Z_v (SyS_compZ), proves the multidegree d - deg(D^flat) directly, then applies (iii). Clauses (i), (ii)(a), (ii)(b) and (iii) of L25 stay open under the unchanged rem:P7.S7.R33.ledger (B)."
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "The auditor's corrected statement matches Lean, so it is unchanged. L25's 'not reconstructed' line now names only (i), (ii)(a), (ii)(b) and (iii). The build has 0 undefined control sequences and 0 multiply defined labels; the 103 undefined references all point to other files. Evidence appended to E:/Riemann Hypothesis/paper/tex/sections/P7_S7_f.evidence.md.",
+  "label": "repair:R3_P7_S7_f"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "res:P11.S2.R07.L12",
+   "res:P11.S5.R07.L5"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "L12: the proof now shows each tau-part of D_dR has dimension dim V. Frobenius moves the D_cris letters, then L18(ii) transfers this to D_dR. L5: (G1) and (G4) are used for r alone; step (15) is stated in its formal form with (G1), (G2a), (G3'), (G4), and its hypotheses are checked. Both builds are clean. No statement edited; the auditor's corrections match the Lean.",
+  "label": "repair:R3_P11_S2_b+1"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "res:P4.S3.R11d",
+   "res:P4.S6.R04.L6"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "R11d: Step 4 now defines an admissible twist (IsTwist) and checks delta and products; new Step 5 proves xi_w is unramified above l_w and admissible away from S. L6: n_D, m_D and both off-block gaps are now derived from the printed hypotheses, and the negative branch is written out. Auditor was right in both cases. Both files build with 0 undefined control sequences and 0 multiply defined labels.",
+  "label": "repair:R3_P4_S3_a+1"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "P12.S8.R18.D4"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "Lean confirms the auditor. The L16(b) proof now covers every irreducible rho (Brauer-Nesbitt A.4.11(c), irreducibility transfer, attachment transfer), with the computation shown. There was no D4 Ledger remark in the file, so none was deleted. The construction of rho_0 and pi and the window step stay outlines, as before (R1 item 4, unedited). Build is clean.",
+  "label": "repair:R3_P12_S8_b"
+ },
+ {
+  "compiled": true,
+  "repaired": [
+   "P9.S4.R11.L1",
+   "P9.S8.R06a.L1"
+  ],
+  "ledger_kept": [],
+  "statements_changed": [],
+  "notes": "Neither result had an audit Ledger remark, so none was deleted. R11's own ledger is kept, with W=(1) wording fixed. Finding: ArcModel.nonempty_gtAn builds ArcPts.GtAn, not GlobalTheory.GtAn. The corrected D1 data come from ArcDictModel.nonempty_of_frameValues, which could be added to L1's Lean line. Both files build: 0 undefined control sequences, 0 multiply defined labels.",
+  "label": "repair:R3_P9_S4_b+1"
+ }
+]

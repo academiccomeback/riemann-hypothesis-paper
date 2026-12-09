@@ -1,0 +1,1333 @@
+% P6_S6_d.tex -- Part VI, section 6, chunk d: units P6.S6.R27, R28, R29, R30, R32 (file order).
+% Body only. Notation of P6.S6.R13 and P6.S6.R25 (referee repair, 23 Nov 2026).
+
+\paragraph{Conventions for \cref{res:P6.S6.R27} to \cref{res:P6.S6.R32}.}
+We use the common data $\mathfrak c$, the tuples $\mathfrak t_s$ and the family laws of \cref{res:P6.S6.R25}, with the
+notation of \cref{res:P6.S6.R13} and \cref{res:P6.S6.R25}. The index set of the twists is written $\mathfrak S$ (it is
+written $\mathcal T$ in \cref{res:P6.S6.R25}; here $\mathcal T$ is the top set of the global notation). The objects of
+$\mathfrak t_s$ carry the superscript $(s)$, which is often omitted. Thus $\mathbf e$ is the standard character of
+$\mathfrak c$, $m$ the number of lifts, and $\tau$ runs over the real places of $E^+$. For a hermitian space $V$ we abbreviate
+$G_V=\U(V)(\A)$, $G_{V,\infty}=\U(V)(\A)_\infty$, $G_{V,f}=\U(V)(\A)_f$ and $\Gamma_V=\U(V)(E)$; for a finite set $P$ of
+finite places, $G_{V,P}$ is the group of elements of $G_V$ trivial at the real places and at the finite places outside $P$,
+and $G^{P}_{V}$ that of elements trivial at the places of $P$. A function on $G_V$ is \emph{automorphic} if it is continuous
+automorphic (\cref{res:P6.S6.R13}~(a)) and right invariant under an open subgroup of $G_{V,f}$. For finitely supported $e$ on
+$G_V$ put $e*f=\sum_ge(g)R(g)f$.
+
+\emph{Data used.} Of $\mathfrak c$: the spaces $V_j$ with their models $M_j$, the cocompact space $\Upsilon$ with its model
+$M_\Upsilon$, the transports $\mathrm{It}_j(P)$ and $\mathrm{It}^\Upsilon_j(P)$ ($j+2=m$), the volume data $(\mu_V,\mathcal F_V)$
+of the $V_j$ and of $\Upsilon$, the definite spaces $X_j$ with definite data $x_j$, the Bessel data $B_{j,\rho}$ (spaces
+$(V_j,X_j)$, line $L_{B_{j,\rho}}$) and Jacobi data $J_{j,\rho}$ (spaces $(V_{j+1},X_{j+1})$) for $j+2\rho+2=m$, with groups
+$R_{B_{j,\rho}}\subset G_{V_j}$, $R_{J_{j,\rho}}\subset G_{V_{j+1}}$ (\cref{res:P6.S6.R13}~(f), (g)), the links
+$\lambda_{j,\sigma}$ and covolume-one data $\mu^L_{j,\sigma}$, the decomposition $o_\Upsilon:X_m=\Upsilon\perp L_z$, the Haar
+measures $\mu^f_j$ on $G_{V_j,f}$, $\mu^J_{j,\rho}$ on $R_{J_{j,\rho}}\cap G_{V_{j+1},f}$ and $\mu^B_{j,\rho}$ on
+$R_{B_{j,\rho}}\cap G_{V_j,f}$, and the index sets $\mathrm{Fr}_j$. Of $\mathfrak t$: the Weil-type operators $\omega_j$,
+$\omega^\Upsilon_j$, the polynomial theta functions $\mathrm{pt}_j(P)$, $\mathrm{pt}^\Upsilon_j(P)$, the steps
+$s^{BF}_{j,\rho}$, $s^{FB}_{j,\sigma}$, the coefficient spaces $CC_j$, $CC_\Upsilon$ with $\mathrm{io}_j$, $\mathrm{io}^\Upsilon_j$,
+the definite Weil data $\kappa\omega_j$, the channels $\mathrm{Ch}_j$ with $d_j(\alpha,\gamma)$, $e_j(\alpha)$, $e^\Upsilon(\beta)$,
+the columns $\mathrm{Col}_j\supseteq\mathrm{Ram}_j$ (elements written $\varsigma$) with $S_j$, $K_j$, the definite forms
+$\mathsf r_j(\alpha,\varsigma,y)$, the tail and the scalars $c_I,c_V,c_K,c_P$; and the derived objects $\mathrm{perF}_{j,\rho}$,
+$\mathrm{per}_{j,\rho}$, $\mathrm{two}_j$, $\mathrm{integrand}_{j,\sigma}$, $\mathrm{perT}$, $\mathrm{up}_n$, $\mathrm{dn}_j$,
+$c_{\rm Top}(n)$, $c_{\rm Bot}$, $\mathrm{comb}_c$, $\mathrm{biComb}$, $\mathrm{biLift}$ of \cref{res:P6.S6.R25}, and the
+lift $\ell_\omega(G,f)$ of \cref{res:P6.S6.R13}~(c). For $j+2(\sigma+1)+2=m$ and theta functions $\Phi_1,\Phi_2$ we write
+$\mathrm{hand}(\Phi_1,\Phi_2;\varphi;g,h_1,h_2)$ for the hand-over function of \cref{res:P6.S6.R20} formed from
+$(s^{BF}_{j,\sigma+1},s^{FB}_{j,\sigma},\lambda_{j,\sigma},\mu^L_{j,\sigma},\Phi_1,\Phi_2,\varphi)$, and $\mathrm{biLift}_j$ for
+$\mathrm{biLift}$ formed with $\kappa\omega_j,\kappa\omega_{j+1}$. A kernel is \emph{real} if it is a real bi-vacuum kernel
+(\cref{res:P6.S6.R25}). A function $f(q_1,q_2)$ has \emph{iterated quotient integral} $z$ over $R_1\backslash G_1$,
+$R_2\backslash G_2$ if there is $f_1$ on $G_1$ such that $f(q_1,\cdot)$ has quotient integral $f_1(q_1)$ over
+$R_2\backslash G_2$ for every $q_1$ and $f_1$ has quotient integral $z$ over $R_1\backslash G_1$ (\cref{res:P6.S6.R13}~(o)).
+
+\emph{Laws.} (com), (tup), (loc), (RealEq), (ValX), (ValLastX), (KerX), (PerX), (RdX) are the conditions of
+\cref{res:P6.S6.R25}. (TwoX) is the conclusion of \cref{res:P6.S6.R26} for the family: for $j+2\le m$, every real kernel $C$ and
+every $y\in\mathrm{Fr}_j$ there is a finitely supported $\mathbf a:\mathrm{Fr}_{j+2}\to\C$, independent of $s$, with
+$\mathrm{two}_j(\mathsf r_j(\cdot,\varsigma,y),C)(\beta)=c_K(j)c_K(j+1)\sum_{y'}\mathbf a(y')\,\mathsf r_{j+2}(\beta,K_{j+1}K_j\varsigma,y')$
+for all $s$, $\varsigma\in\mathrm{Ram}_j$, $\beta$. (StepX) and (LastX) are the conclusions of \cref{res:P6.S6.R28} and
+\cref{res:P6.S6.R29}.
+
+\emph{Multiplicity spaces.} The archimedean family of embeddings of $\mathfrak c$ satisfies (C1) of \cref{res:P6.S3.R01} (in the
+formalization this is part of (com)). For a hermitian space $V$, a model $M$ of discrete series of $G_{V,\infty}$
+(\cref{res:P6.S3.R01}), a subset $J\subseteq G_V$ and a function $\chi$ on $G_V$, the \emph{multiplicity space}
+$\mathcal M(M,J,\chi)$ is the space of linear maps $G$ from $\mathrm{Sm}(M)=\bigotimes_\tau\mathrm{Sm}(M_\tau)$ (algebraic tensor
+product of the spaces of smooth vectors) to the functions on $G_V$ spanned by the maps $\otimes_\tau v_\tau\mapsto T(v)$, $T$
+multilinear with (M1), (M2), (M4), (M5) of \cref{res:P6.S3.R01} and $T(v)(gk)=\chi(k)T(v)(g)$ for $k\in J$. By (tup) each
+$CC_j$ ($j<m$) and $CC_\Upsilon$ lies in one multiplicity space of its model. A \emph{$K$-finite pure tensor} is $\otimes_\tau
+v_\tau$ with every $v_\tau\in\mathrm{Sm}(M_\tau)$ $K$-finite.
+
+%=====================================================================================================
+\begin{lemma}[Bessel periods of multiplicity maps are separately Sobolev-continuous]\label{res:P6.S6.R27.L1}\Origin{F}
+Let the archimedean family of embeddings satisfy (C1) of \cref{res:P6.S3.R01}, let $\mathbf e$ be standard, let $B$ be a
+Bessel datum of level $\rho$ with spaces $(V,V_0,H,L)$ (\cref{res:P6.S6.R13}~(f)), $\varphi$ continuous automorphic on $G_H$,
+$t\in G_V$, $M$ a model of discrete series of $G_{V,\infty}$, $J\subseteq G_V$, $\chi$ a function on $G_V$ and
+$G_0\in\mathcal M(M,J,\chi)$. Then $\Lambda(x)=P_B\bigl(\varphi,R(t)\,G_0(x)\bigr)$ is a linear form on $\mathrm{Sm}(M)$
+which is \emph{separately Sobolev-continuous}: for every real place $\tau$ and every family $v=(v_{\tau'})_{\tau'}$ of smooth
+vectors there are a finite set $\mathcal S$ of finite words $(X_1,\dots,X_k)$ in $\mathfrak u(V)_\tau$ and $C\ge0$ with
+\[
+\abs{\Lambda(v[\tau{:=}w])}\le C\,\norm{w}_{\mathcal S}:=C\sum_{(X_1,\dots,X_k)\in\mathcal S}\norm{d\pi_\tau(X_1)\cdots d\pi_\tau(X_k)w}
+\]
+for all $w\in\mathrm{Sm}(M_\tau)$, where $v[\tau{:=}w]$ is the pure tensor with $\tau$-component $w$ and the other components
+$v_{\tau'}$.
+\end{lemma}
+\Lean{{\raggedright GlobalTheory.T.besselPeriod\_rightTranslate\_sobolevSepContinuous, GlobalTheory.Core.Mi.sepCont\_per\_rTrans,
+GlobalTheory.Core.Mi.SepPer.per\_add\_bound, GlobalTheory.Core.Mi.SepPer.mult\_bound,
+GlobalTheory.T.cuspFormMap\_values\_compact\_sobolev\_bound, GlobalTheory.SobUnif.unif\_model\par}}
+\begin{proof}
+By definition $\mathcal M(M,J,\chi)$ is spanned by maps $\otimes v\mapsto T(v)$ with every $T(v)$ a smooth automorphic (in
+particular continuous automorphic) function and with (M5): for each $g\in G_V$, each $\tau$ and each $v$ the form
+$w\mapsto T(v[\tau{:=}w])(g)$ is bounded by a Sobolev seminorm $\norm{\cdot}_{\mathcal S}$. Every $G_0(x)$ is a finite sum of
+such values, hence continuous automorphic.
+
+\emph{Step 1: a bound for $P_B$.} By \cref{res:P4.S3.R13c}~(a), (b) the group $R_B$ is closed and $\Gamma_V\cap
+R_B\backslash R_B$ is compact; precisely, there is a compact $\mathsf K\subset G_V$ such that every $r\in R_B$ has $\gamma
+r\in\mathsf K$ for some $\gamma\in\Gamma_V\cap R_B$. Since $H$ is cocompact and $\varphi$ is continuous automorphic,
+$C_\varphi=\sup\abs{\varphi}<\infty$. Let $f$ be continuous automorphic on $G_V$ with $\abs f\le c$ on $\mathsf K$. For
+$h\in\U(H)(\A)$ and $\varpi\in N(\A)$ we have $\varpi\iota_B(h)\in R_B$, so $\abs{f(\varpi\iota_B(h))}\le c$ by the left
+invariance of $f$, and $\abs{\mathbf e_B}=1$ because $\mathbf e$ is unitary. Hence the integrand
+$\varphi(h)f(\varpi\iota_B(h))\overline{\mathbf e_B(\varpi)}$ of $P_B$ (\cref{res:P6.S6.R13}~(f)) is continuous and bounded by
+$C_\varphi c$; the domain $\mathcal N$ of the inner integral has measure $1$ and $\mathcal F_H$ has finite measure. Therefore
+both integrals converge absolutely, $f\mapsto P_B(\varphi,f)$ is linear on the space of continuous automorphic functions, and
+\begin{equation}\label{eq:P6S6R27L1a}
+\abs{P_B(\varphi,f)}\le C_\varphi\,\mu_H(\mathcal F_H)\,\sup_{\mathsf K}\abs f .
+\end{equation}
+\emph{Step 2: a uniform Sobolev bound on compact sets.} Let $T$ be one of the spanning maps, $\mathsf K'=\mathsf Kt$
+(compact), $\tau$ and $v$ fixed. For $g\in\mathsf K'$ let $\ell_g(w)=T(v[\tau{:=}w])(g)$. By (M5) every $\ell_g$ is continuous
+on $\mathrm{Sm}(M_\tau)$ for the topology defined by the Sobolev seminorms; for fixed $w$ the function $g\mapsto\ell_g(w)$ is
+continuous, hence bounded on $\mathsf K'$. The space $\mathrm{Sm}(M_\tau)$ with its Sobolev seminorms is a Fréchet space (the
+space of smooth vectors of a unitary representation). By the Banach--Steinhaus theorem for Fréchet spaces (Rudin,
+\emph{Functional Analysis}, Thm.~2.6) the family $(\ell_g)_{g\in\mathsf K'}$ is equicontinuous: there are $\mathcal S$ and
+$C_T$ with $\abs{\ell_g(w)}\le C_T\norm w_{\mathcal S}$ for all $g\in\mathsf K'$ and $w$. For a finite linear combination
+$\sum_kc_kT_k$ the union of the sets $\mathcal S_k$ and the constant $\sum_k\abs{c_k}C_{T_k}$ give the same bound; this covers
+$G_0$.
+
+\emph{Step 3.} Linearity of $\Lambda$ follows from Step 1 and the linearity of $G_0$ and of $R(t)$. For $\tau$, $v$, put
+$f_w=R(t)G_0(v[\tau{:=}w])$; then $\sup_{\mathsf K}\abs{f_w}=\sup_{\mathsf Kt}\abs{G_0(v[\tau{:=}w])}\le
+C_{G_0}\norm w_{\mathcal S}$ by Step 2, and \eqref{eq:P6S6R27L1a} gives $\abs{\Lambda(v[\tau{:=}w])}\le
+C_\varphi\mu_H(\mathcal F_H)C_{G_0}\norm w_{\mathcal S}$.
+\end{proof}
+
+\begin{lemma}[Vanishing on $K$-finite pure tensors]\label{res:P6.S6.R27.L2}\Origin{F}
+Assume the theorems of \cref{res:A.6.2}. Let $M$ be a model of discrete series of $G_{V,\infty}$ and $\Lambda$ a separately
+Sobolev-continuous linear form on $\mathrm{Sm}(M)$ which vanishes on every $K$-finite pure tensor. Then $\Lambda=0$.
+\end{lemma}
+\Lean{{\raggedright GlobalTheory.Core.Mi.eq\_zero\_of\_sepCont, GlobalTheory.Core.Mi.tprod\_eq\_zero\_of\_kFin\_off,
+GlobalTheory.KFiniteDense.eq\_zero\_of\_kFin\par}}
+\begin{proof}
+\emph{One place.} Let $\tau$ be a real place and $\ell$ a linear form on $\mathrm{Sm}(M_\tau)$ with
+$\abs{\ell(w)}\le C\norm w_{\mathcal S}$ that vanishes on the $K$-finite vectors. The bound says that $\ell$ is continuous on
+the Fréchet space $\mathrm{Sm}(M_\tau)$, so it suffices that the $K$-finite vectors are dense in it. Let $K_\tau$ be the
+maximal compact subgroup. Since $d\pi_\tau(X)\pi_\tau(k)=\pi_\tau(k)\,d\pi_\tau(\mathrm{Ad}(k)^{-1}X)$, $\pi_\tau(k)$ is
+unitary and $\mathrm{Ad}(K_\tau)$ is bounded, for every finite $\mathcal S$ there are a finite $\mathcal S'$ and $c$ with
+$\norm{\pi_\tau(k)w}_{\mathcal S}\le c\norm w_{\mathcal S'}$ for all $k\in K_\tau$; and $k\mapsto\pi_\tau(k)w$ is continuous
+for the Sobolev seminorms. Hence for an approximate identity $(f_n)$ in $C(K_\tau)$, $\pi_\tau(f_n)w=\int f_n(k)\pi_\tau(k)w\,dk\to
+w$ in $\mathrm{Sm}(M_\tau)$, and $\norm{\pi_\tau(f_n)w-\pi_\tau(f')w}_{\mathcal S}\le c\,\norm{f_n-f'}_\infty\norm w_{\mathcal S'}$;
+choosing $f'$ a finite sum of matrix coefficients of irreducible representations of $K_\tau$ uniformly close to $f_n$
+(Peter--Weyl), $\pi_\tau(f')w$ is $K$-finite. So the $K$-finite vectors are dense and $\ell=0$.
+
+\emph{All places.} Let $s$ be a finite set of real places. We show by induction on $\abs s$: $\Lambda(\otimes v)=0$ for every
+pure tensor $v$ whose components $v_\tau$, $\tau\notin s$, are $K$-finite. For $s=\emptyset$ this is the hypothesis. Let
+$s=s'\cup\{a\}$ with $a\notin s'$ and let $v$ be such a tensor. The form $\ell(w)=\Lambda(v[a{:=}w])$ is Sobolev-bounded, and
+for $K$-finite $w$ the tensor $v[a{:=}w]$ has all components outside $s'$ $K$-finite, so $\ell(w)=0$ by induction. By the
+first part $\ell=0$; in particular $\Lambda(\otimes v)=\ell(v_a)=0$. Taking $s$ the set of all real places, $\Lambda$ vanishes on
+all pure tensors, which span $\mathrm{Sm}(M)$.
+\end{proof}
+
+\begin{lemma}[Density of archimedean transports for period relations]\label{res:P6.S6.R27}\Origin{F}
+Assume the theorems of \cref{res:A.6.2}. Let $\mathfrak c$ satisfy \textup{(com)} and let $(\mathfrak t_s)_{s\in\mathfrak S}$
+be tuples over $\mathfrak c$ each satisfying \textup{(tup)}. Let $j,\rho\ge0$ with $j+2\rho+2=m$, let $I$ be a finite set,
+$s:I\to\mathfrak S$, $\lambda:I\to\C$, and for $i\in I$ let $\varphi_i=(\varphi_{i,\alpha})_{\alpha\in\mathrm{Ch}^{(s_i)}_j}$ be
+continuous automorphic functions on $G_{X_j}$ and $G_i\in CC^{(s_i)}_j$. Let $M'$ be a model of discrete series of
+$G_{W',\infty}$ for a hermitian space $W'$ of rank $w'$, put $v_k=\rk V_k$, and let $\mathrm{It}'(P)(\cdot):\mathrm{Sm}(M')\to\mathrm{Sm}(M_{j+1})$
+be linear in the polynomial $P\in\mathrm{Pol}_\Pl(v_{j+1},w')$ (\cref{res:P6.S6.R01}~(e); likewise $\mathrm{Pol}_\Pl(v_k,v_{k+1})$ for $\mathrm{It}_k$ in \cref{res:P6.S6.R25}~(A)) and in the vector, and \emph{span}: every $K$-finite pure tensor of
+$\mathrm{Sm}(M_{j+1})$ lies in the span of the vectors $\mathrm{It}'(P)(y)$, $P\in\mathrm{Pol}_\Pl(v_{j+1},w')$, $y$ a $K$-finite pure tensor of $\mathrm{Sm}(M')$.
+If
+\[
+\sum_{i\in I}\lambda_i\,\mathrm{perF}^{(s_i)}_{j,\rho}\bigl(\varphi_i,\ G_i\bigl(\mathrm{It}_j(P_1)(\mathrm{It}'(P_2)(v'))\bigr)\bigr)=0
+\]
+for all polynomials $P_1\in\mathrm{Pol}_\Pl(v_j,v_{j+1})$, $P_2\in\mathrm{Pol}_\Pl(v_{j+1},w')$ and all $v'\in\mathrm{Sm}(M')$, then
+$\sum_i\lambda_i\,\mathrm{perF}^{(s_i)}_{j,\rho}(\varphi_i,G_i(v))=0$ for every $v\in\mathrm{Sm}(M_j)$.
+\end{lemma}
+\Lean{{\raggedright GlobalTheory.T.period\_linear\_relation\_density\_of\_unfolding\_steps, GlobalTheory.SeeSaw.perF\_rel\_of\_steps,
+GlobalTheory.SeeSaw.DenseRel.kill\_of\_itSpans, GlobalTheory.SeeSaw.DenseRel.isContAut\_multT,
+GlobalTheory.T.besselPeriod\_linear\_and\_translationCombination\par}}
+\begin{proof}
+Since $j<m$, (tup) gives for each $i$ a multiplicity space of $M_j$ containing $CC^{(s_i)}_j$; so every $G_i(x)$ is continuous
+automorphic, and \cref{res:P6.S6.R27.L1} (with (com): $\mathbf e$ standard, and (C1)) gives for each $i$, $\alpha$ and $g\in
+G_{V_j}$ a separately Sobolev-continuous linear form $\Lambda_{i,\alpha,g}(x)=P_{B_{j,\rho}}(\varphi_{i,\alpha},R(g)G_i(x))$. Put
+\[
+\Lambda=\sum_i\lambda_i\sum_{\alpha}\sum_{g}e^{(s_i)}_j(\alpha)(g)\,\Lambda_{i,\alpha,g}.
+\]
+By the linearity of $P_{B_{j,\rho}}(\varphi,\cdot)$ on continuous automorphic functions (Step 1 of \cref{res:P6.S6.R27.L1}),
+$P_{B_{j,\rho}}(\varphi_{i,\alpha},e*f)=\sum_ge(g)P_{B_{j,\rho}}(\varphi_{i,\alpha},R(g)f)$, so
+$\Lambda(x)=\sum_i\lambda_i\mathrm{perF}^{(s_i)}_{j,\rho}(\varphi_i,G_i(x))$ for all $x$. A finite linear combination of
+separately Sobolev-continuous forms is separately Sobolev-continuous (add the seminorms), so $\Lambda$ is.
+
+$\Lambda$ vanishes on $K$-finite pure tensors: as $j+1<m$, (com) says that $\mathrm{It}_j$ spans, so a $K$-finite pure tensor
+$x$ of $\mathrm{Sm}(M_j)$ is a finite combination of vectors $\mathrm{It}_j(P_1)(y)$ with $y$ a $K$-finite pure tensor of
+$\mathrm{Sm}(M_{j+1})$; each such $y$ is a finite combination of vectors $\mathrm{It}'(P_2)(v')$ by hypothesis, and
+$\Lambda(\mathrm{It}_j(P_1)(\mathrm{It}'(P_2)(v')))=0$ is the assumed relation. By linearity of $\mathrm{It}_j(P_1)$ and of
+$\Lambda$, $\Lambda(x)=0$. \Cref{res:P6.S6.R27.L2} gives $\Lambda=0$, which is the claim.
+\end{proof}
+
+%=====================================================================================================
+\begin{lemma}[Quotient integrals]\label{res:P6.S6.R28.L1}\Origin{F}
+Let $G$ be a second countable locally compact group with Haar measure $\mu_G$ and $R\subseteq G$ a closed unimodular subgroup
+with Haar measure $\mu_R$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $z$ and $z'$ are quotient integrals of the same $f$ over $R\backslash G$, then $z=z'$; $f$ is left $R$-invariant; and
+if $f=0$ then $z=0$.
+\item Quotient integrals and iterated quotient integrals are linear: if $z_i$ is one of $f_i$ ($i$ in a finite set), then
+$\sum_i\lambda_iz_i$ is one of $\sum_i\lambda_if_i$.
+\item (finitely many cells) Let $K\subseteq G$ be a compact open subgroup and $T\subset G$ finite. There are $T'\subseteq T$ and
+$w:T'\to\C$ such that for every $f$ that is left $R$-invariant, right $K$-invariant and vanishes outside $\bigcup_{q\in T}RqK$,
+$\sum_{q\in T'}w(q)f(q)$ is a quotient integral of $f$ over $R\backslash G$.
+\item (commuting product) Let $A,B\subseteq G$ be closed commuting subgroups such that $(a,b)\mapsto ab$ is a homeomorphism
+$A\times B\to G$ and $ab\in R$ implies $a,b\in R$; let $\mu_{R\cap B}$, $\mu_B$ be Haar measures on $R\cap B$ and $B$. If $z$ is
+a quotient integral of $f$ over $R\backslash G$ and for every $a\in A$ the number $0$ is a quotient integral of $b\mapsto
+f(ab)$ over $(R\cap B)\backslash B$, then $z=0$.
+\end{enumerate}
+\end{lemma}
+\Lean{{\raggedright GlobalTheory.Grow.IsQuotIntL1.unique, GlobalTheory.QuotZero.left\_and\_zero, GlobalTheory.SeeSaw.VanMany.quot\_lin,
+GlobalTheory.SeeSaw.VanMany.iteratedQuotientIntegral\_finite\_linearCombination, GlobalTheory.CellInt.quotInt\_finiteCells,
+GlobalTheory.T.quotientIntegral\_vanish\_of\_commutingProduct\par}}
+\begin{proof}
+(a) By the existence of Bruhat functions (Folland, \emph{A Course in Abstract Harmonic Analysis}, \S2.6, applied to
+$g\mapsto g^{-1}$ and using that $R$ is unimodular) there is a continuous $\beta\ge0$ on $G$ with $\int_R\beta(rg)\,dr=1$ for all
+$g$. Let $F$ be a witness for $(f,z)$. By Tonelli and the left invariance of $\mu_G$,
+$\int_G\beta(g)\int_R\abs{F(rg)}\,dr\,dg=\int_G\abs{F(g)}\int_R\beta(r^{-1}g)\,dr\,dg=\int_G\abs F<\infty$, using
+$\int_R\beta(r^{-1}g)dr=\int_R\beta(rg)dr$ (unimodularity). The same computation without absolute values gives
+$z=\int_GF=\int_G\beta f$, which depends only on $f$. Left invariance: $f(r_0g)=\int_RF(rr_0g)\,dr=\int_RF(rg)\,dr$ by right
+invariance of $\mu_R$. If $f=0$ then $z=\int\beta f=0$. (b) Take the same linear combination of witnesses (and, in the iterated
+case, of the intermediate functions).
+
+(c) Let $T'\subseteq T$ contain exactly one element of each of the distinct double cosets $RqK$, $q\in T$. For $q\in T'$ the
+group $R\cap qKq^{-1}$ is compact and open in $R$, so $0<c_q=\mu_R(R\cap qKq^{-1})<\infty$. Put
+$F=\sum_{q\in T'}c_q^{-1}f(q)\mathbf 1_{qK}$, a bounded function with compact support. For $g=r_0qk_0$ ($q\in T'$) one has
+$\{r\in R:\ rg\in q'K\}=\emptyset$ for $q'\in T'\smallsetminus\{q\}$ (the double cosets are disjoint) and
+$=(R\cap qKq^{-1})r_0^{-1}$ for $q'=q$, so $\int_RF(rg)dr=f(q)=f(g)$ by the invariances of $f$; for $g$ outside the cells both
+sides vanish. So $\sum_{q\in T'}w(q)f(q)$ with $w(q)=\mu_G(K)/c_q$ (left invariance: $\mu_G(qK)=\mu_G(K)$) is a quotient integral
+of $f$, and $w$ does not depend on $f$.
+
+(d) Put $R_A=R\cap A$, $R_B=R\cap B$; they are closed, $R=R_AR_B\cong R_A\times R_B$, and $R_A$, $R_B$ are unimodular since
+$R$ is (the modular function of a direct product is the product of the modular functions). By uniqueness of Haar measures,
+$\mu_G$ corresponds to $c\,\mu_A\otimes\mu_B$ and $\mu_R$ to $c'\,\mu_{R_A}\otimes\mu_{R\cap B}$ for Haar measures
+$\mu_A,\mu_{R_A}$ and constants $c,c'>0$. Let $F$ be a witness for $(f,z)$ and $H(a)=\int_BF(ab)\,d\mu_B(b)$, defined for almost
+every $a$, with $H\in L^1(A)$ and $z=c\int_AH$ (Fubini). Choose $\beta_A$ for $R_A\subseteq A$ as in (a). By Tonelli,
+$\int_A\beta_A(a)\int_{R_A}\int_B\abs{F(r_Aab)}\,d\mu_B\,dr_A\,da=\int_A\int_B\abs{F(ab)}<\infty$, so for almost every $a$ with
+$\beta_A(a)>0$ the function $F_a(b)=c'\int_{R_A}F(r_Aab)\,dr_A$ lies in $L^1(B)$. For such $a$ and every $b$, Fubini on
+$R_A\times R_B$ (allowed because $\int_R\abs{F(rab)}dr<\infty$) and the commutation of $A$ and $B$ give
+$\int_{R_B}F_a(r_Bb)\,d\mu_{R\cap B}=\int_RF(rab)\,dr=f(ab)$; so $\int_BF_a$ is a quotient integral of $b\mapsto f(ab)$ and equals
+$0$ by (a) and the hypothesis. But $\int_BF_a=c'\int_{R_A}H(r_Aa)\,dr_A$. Hence $h(a)=\int_{R_A}H(r_Aa)\,dr_A$ vanishes for almost
+every $a$ in $\{\beta_A>0\}$, and by the computation of (a), $\int_AH=\int_A\beta_Ah=0$. So $z=0$.
+\end{proof}
+
+\begin{lemma}[Vanishing from finite-adelic iterated integrals at real points]\label{res:P6.S6.R28.L2}\Origin{F}
+For $k=1,2$ let $G_k=A_kB_k$ and $R_k$ be as in \cref{res:P6.S6.R28.L1}~(d) ($A_k$ in the role of the real points, $B_k$ of the
+finite-adelic points), with Haar measures $\mu_{R_k}$ (inversion invariant), $\mu_{G_k}$, $\mu'_k$ on $R_k\cap B_k$ (inversion
+invariant) and $\mu_k$ on $B_k$. Let $K\subseteq B_1$ be a compact subgroup, open in $B_1$, $C\subseteq B_1$ compact and
+$T\subset B_1$ finite. Let $F_1:G_1\to\C$, $F_2:G_1\times G_2\to\C$ and $z\in\C$ be such that: $z$ is a quotient integral of $F_1$
+over $R_1\backslash G_1$; for every $h_1$, $F_1(h_1)$ is a quotient integral of $F_2(h_1,\cdot)$ over $R_2\backslash G_2$;
+$F_2(h_1k,\cdot)=F_2(h_1,\cdot)$ for $k\in K$; if $F_2(h_1,\cdot)\ne0$ then $h_1=raqk$ with $r\in R_1$, $a\in A_1$, $q\in T$,
+$k\in C$; and for all $a\in A_1$, $a'\in A_2$, $0$ is an iterated quotient integral of $(q_1,q_2)\mapsto F_2(aq_1,a'q_2)$ over
+$(R_1\cap B_1)\backslash B_1$, $(R_2\cap B_2)\backslash B_2$. Then $z=0$.
+\end{lemma}
+\Lean{{\raggedright GlobalTheory.T.quotient\_integral\_vanish\_of\_iterated\_finite\_integrals, GlobalTheory.VanCore.vanish,
+GlobalTheory.VanCore.quotient\_integral\_weighted\_sum\par}}
+\begin{proof}
+By \cref{res:P6.S6.R28.L1}~(a), $F_1(h_1k)=F_1(h_1)$ for $k\in K$ (the functions $F_2(h_1k,\cdot)$ and $F_2(h_1,\cdot)$ coincide),
+$F_1(h_1)=0$ whenever $F_2(h_1,\cdot)=0$, and $F_1$ is left $R_1$-invariant. As $C$ is compact and $K$ is open in $B_1$, there is a
+finite $S\subset B_1$ with $C\subseteq\bigcup_{g\in S}g^{-1}K$; put $T''=\{qg^{-1}:q\in T,\ g\in S\}$.
+
+\emph{Cells.} Let $a\in A_1$, $q\in B_1$ with $F_2(aq,\cdot)\ne0$. Then $aq=ra_0q_0k$ with $r\in R_1$, $a_0\in A_1$, $q_0\in T$,
+$k\in C$. Write $r=r_Ar_B$ ($r_A\in R_1\cap A_1$, $r_B\in R_1\cap B_1$). Since $A_1$ and $B_1$ commute,
+$aq=(r_Aa_0)(r_Bq_0k)$, and uniqueness of the decomposition $G_1=A_1\times B_1$ gives $q=r_Bq_0k$. Choose $g\in S$ with $gk\in K$;
+then $q=r_B\,(q_0g^{-1})\,(gk)$, so $q\in(R_1\cap B_1)\,T''\,K$.
+
+Fix $a\in A_1$. The function $b\mapsto F_1(ab)$ on $B_1$ is left $R_1\cap B_1$-invariant (since $a$ commutes with $R_1\cap B_1$),
+right $K$-invariant and supported in the cells $(R_1\cap B_1)q''K$, $q''\in T''$. By \cref{res:P6.S6.R28.L1}~(c) there are
+$T'\subseteq T''$ and weights $w$ (depending only on $T''$, $K$ and the measures) with: $\sum_{q\in T'}w(q)F_1(aq)$ is a quotient
+integral of $b\mapsto F_1(ab)$. By \cref{res:P6.S6.R28.L1}~(d) for $G_1$ it suffices to show $\sum_{q\in T'}w(q)F_1(aq)=0$ for every
+$a$. By \cref{res:P6.S6.R28.L1}~(b), $\sum_qw(q)F_1(aq)$ is a quotient integral over $R_2\backslash G_2$ of
+$h_2\mapsto\sum_qw(q)F_2(aq,h_2)$, so by \cref{res:P6.S6.R28.L1}~(d) for $G_2$ it suffices that, for every $a'\in A_2$, $0$ is a
+quotient integral of $b\mapsto\sum_qw(q)F_2(aq,a'b)$ over $(R_2\cap B_2)\backslash B_2$. Let $f_1$ be the intermediate function of
+the iterated quotient integral at $(a,a')$, so that $f_1(q)$ is a quotient integral of $F_2(aq,a'\,\cdot)$ and $0$ one of $f_1$.
+Then $\sum_qw(q)f_1(q)$ is one of $\sum_qw(q)F_2(aq,a'\,\cdot)$ by linearity. On the other hand $f_1$ is left
+$R_1\cap B_1$-invariant, right $K$-invariant (by uniqueness, as $F_2(aqk,\cdot)=F_2(aq,\cdot)$) and vanishes off the cells (if
+$F_2(aq,a'\cdot)=0$ then $f_1(q)=0$), so $\sum_qw(q)f_1(q)$ is a quotient integral of $f_1$ by the choice of $w$, hence equals $0$
+by uniqueness.
+\end{proof}
+
+\begin{lemma}[The adelic groups split]\label{res:P6.S6.R28.L3}\Origin{F}
+Let $V$ be a hermitian space. Then $G_{V,\infty}$ and $G_{V,f}$ are closed commuting subgroups of $G_V$, $(a,b)\mapsto ab$ is a
+homeomorphism $G_{V,\infty}\times G_{V,f}\to G_V$, and every Haar measure on $G_{V,f}$ is right invariant. Let $\mathfrak h$ be a
+hyperbolic decomposition of $V$ with core $V_0$ (\cref{res:P6.S6.R13}~(d)), and let $R$ be either
+$R_{\mathfrak h}=N_{\mathfrak h}(\A)\,\iota_{\mathfrak h}(\U(V_0)(\A))$ or, for an orthogonal decomposition $o:V_0=H\perp L$,
+$R_{\mathfrak h,o}=N_{\mathfrak h}(\A)\,\iota_{\mathfrak h}(o(\U(H)(\A),1))$ (the groups $R_J$ and $R_B$ of
+\cref{res:P6.S6.R13}~(f), (g)). Then $ab\in R$ with $a\in G_{V,\infty}$, $b\in G_{V,f}$ implies $a,b\in R$, and every Haar measure
+on $R$ and on $R\cap G_{V,f}$ is inversion invariant. In particular $(G_V,G_{V,\infty},G_{V,f},R)$ satisfies the hypotheses of
+\cref{res:P6.S6.R28.L1}~(d).
+\end{lemma}
+\Lean{{\raggedright GlobalTheory.T.unitaryAdelic\_inf\_fin\_split\_periods\_unimodular, GlobalTheory.AdelicSplit.adelic\_split,
+GlobalTheory.JacUnimod.jacGrp\_rightInv, GlobalTheory.FlagModulus.map\_conj\_smallerUnitary\_flagUnipotent\_haar,
+GlobalTheory.T.besselGroup\_haar\_isMulRightInvariant, GlobalTheory.Mem.AdelicGroupTop.adelic\_unitary\_topology,
+GlobalTheory.QuotZero.jac\_haar\_inv, GlobalTheory.QuotZero.bes\_haar\_inv\par}}
+\begin{proof}
+$G_V$ is the restricted product of the local groups $\U(V)(E^+_v)$, hence the direct product of the closed commuting subgroups
+$G_{V,\infty}$ and $G_{V,f}$, topologically; $G_{V,f}$ is unimodular, being a restricted product of unimodular (reductive)
+local groups with respect to compact open subgroups, so its Haar measures are right invariant. The group $R$ is the group of
+adelic points of an algebraic subgroup $N_{\mathfrak h}\rtimes\iota_{\mathfrak h}(\U(S))$ of $\U(V)$ ($S=V_0$, resp.\
+$S=H$ embedded by $o(\cdot,1)$), so $ab\in R$ iff $a\in R$ and $b\in R$, and $R$, $R\cap G_{V,f}$ are semidirect products of the
+corresponding points of $N_{\mathfrak h}$ and of $\U(S)$. The modular function of a semidirect product $N\rtimes U$ is
+$\Delta(nu)=\Delta_N(n)\Delta_U(u)\delta(u)^{-1}$, $\delta(u)$ the modulus of conjugation by $u$ on the Haar measure of $N$; we show
+that all three factors are $1$, as in the formalization. $\U(S)$ is reductive, so $\Delta_U=1$. $N_{\mathfrak h}$ is unipotent, so its
+groups of points are unimodular. For $k$ in the image of $\U(S)$ in $\U(V_0)$, conjugation by $\iota_{\mathfrak h}(k)$ fixes the
+elements $m(u)$ ($u$ unitriangular)
+and $n_C(c)$ of \cref{res:P6.S6.R13}~(d) and maps $n_B(b)$ to $n_B(bk^{-1})$ (evaluate on $i_0x$:
+$\iota(k)n_B(b)\iota(k)^{-1}(i_0x)=i_0x+ebk^{-1}x$); in the coordinates $(u,b,c)$ of $N_{\mathfrak h}$ its modulus is therefore that of
+$b\mapsto bk^{-1}$ on $M_{\rho\times v_0}$, namely $\abs{N_{E/E^+}(\det k)}^{-\rho}=1$, since $\det k\,\overline{\det k}=1$ at every place.
+So $\delta=1$. A Haar measure of a unimodular group is inversion invariant.
+\end{proof}
+
+\begin{lemma}[Invariance and support of the double-step integrand]\label{res:P6.S6.R28.L4}\Origin{F}
+Let $\mathfrak t$ satisfy \textup{(tup)}, $j+2(\sigma+1)+2=m$, $P_1,P_2$ polynomials, $\varphi=(\varphi_\alpha)_{\alpha\in
+\mathrm{Ch}_j}$ a family of functions on $G_{X_j}$ and $f$ a function on $G_{V_{j+2}}$. Let $K_1\subseteq G_{V_{j+1}}$ be a
+subgroup and $T_1\subset G_{V_{j+1}}$ a finite set such that (i) for $k\in K_1$ there is $\varkappa\ne0$ with
+$\omega_j(1,k)\mathrm{pt}_j(P_1)=\varkappa^{-1}\mathrm{pt}_j(P_1)$ and
+$\omega_{j+1}(k,1)\mathrm{pt}_{j+1}(P_2)=\varkappa\,\mathrm{pt}_{j+1}(P_2)$; (ii) for all $\alpha$, $g\in\operatorname{supp}e_j(\alpha)$
+and $h_1$: if $\mathrm{flat}_{BF}(\omega_j(g,h_1)\mathrm{pt}_j(P_1))\ne0$ (flattening of the step $s^{BF}_{j,\sigma+1}$,
+\cref{res:P6.S6.R13}~(l)), then $h_1\in R_{J_{j,\sigma+1}}\,G_{V_{j+1},\infty}\,q\,K_1$ for some $q\in T_1$. Then
+$\mathrm{integrand}_{j,\sigma}(P_1,P_2,\varphi,f)(h_1k,\cdot)=\mathrm{integrand}_{j,\sigma}(P_1,P_2,\varphi,f)(h_1,\cdot)$ for
+$k\in K_1$, and if $\mathrm{integrand}_{j,\sigma}(P_1,P_2,\varphi,f)(h_1,\cdot)\ne0$ then $h_1\in R_{J_{j,\sigma+1}}\,G_{V_{j+1},\infty}\,q\,K_1$
+for some $q\in T_1$.
+\end{lemma}
+\Lean{{\raggedright GlobalTheory.SeeSaw.VanMany.invsupp, GlobalTheory.HandHom.hand\_hom\par}}
+\begin{proof}
+By \cref{res:P6.S6.R20},
+\begin{multline*}
+\mathrm{hand}(\Phi_1,\Phi_2;\phi;g,h_1,h_2)\\
+=\mathrm{hand}_{FB}\bigl(\mathrm{hand}_{BF}(\phi,\mathrm{flat}_{BF}(\omega_j(g,h_1)\Phi_1)),\ \mathrm{flat}_{FB}(\omega_{j+1}(h_1,h_2)\Phi_2)\bigr),
+\end{multline*}
+where the Weil data of the steps are $\omega_j$, $\omega_{j+1}$ by (tup). The maps $\mathrm{flat}_{BF}$, $\mathrm{flat}_{FB}$ are
+linear, $\mathrm{hand}_{BF}(\phi,\cdot)$ is conjugate-linear and $\mathrm{hand}_{FB}$ is conjugate-linear in its first and linear
+in its second argument (\cref{res:P6.S6.R13}~(l), (m)); so $\mathrm{hand}$ is linear in $\Phi_1$ and in $\Phi_2$, replacing
+$(\Phi_1,\Phi_2)$ by $(\varkappa^{-1}\Phi_1,\varkappa\Phi_2)$ does not change it, $\mathrm{hand}=0$ if
+$\mathrm{flat}_{BF}(\omega_j(g,h_1)\Phi_1)=0$, and $P_{B}(0,\cdot)=0$. For $k\in K_1$, as $\omega_j,\omega_{j+1}$ are
+homomorphisms, $\omega_j(g,h_1k)\mathrm{pt}_j(P_1)=\omega_j(g,h_1)\omega_j(1,k)\mathrm{pt}_j(P_1)=\varkappa^{-1}\omega_j(g,h_1)\mathrm{pt}_j(P_1)$
+and $\omega_{j+1}(h_1k,h_2)\mathrm{pt}_{j+1}(P_2)=\varkappa\,\omega_{j+1}(h_1,h_2)\mathrm{pt}_{j+1}(P_2)$; so every hand-over
+function in $\mathrm{integrand}_{j,\sigma}$ is unchanged, which proves the invariance. If no cell condition holds for $h_1$,
+then by (ii) every $\mathrm{flat}_{BF}(\omega_j(g,h_1)\mathrm{pt}_j(P_1))$ ($g\in\operatorname{supp}e_j(\alpha)$) vanishes, every
+hand-over function in $\mathrm{integrand}_{j,\sigma}(\cdot)(h_1,\cdot)$ is $0$, and so is $\mathrm{integrand}_{j,\sigma}(\cdot)(h_1,\cdot)$.
+\end{proof}
+
+\begin{lemma}[Values of members of multiplicity spaces]\label{res:P6.S6.R28.L5}\Origin{F}
+Let $V$ be a hermitian space; in \textup{(a)}, \textup{(b)} and \textup{(d)}, let the archimedean family of embeddings satisfy (C1) of \cref{res:P6.S3.R01}, $M$ be a model of
+discrete series of $G_{V,\infty}$, $J\subseteq G_V$, $\chi$ a function on $G_V$ and $\mathcal M=\mathcal M(M,J,\chi)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $G\in\mathcal M$, $x\in\mathrm{Sm}(M)$, $k\in J$: $R(k)G(x)=\chi(k)G(x)$.
+\item For $a\in G_{V,\infty}$ there is a linear map $\pi_M(a)$ of $\mathrm{Sm}(M)$, depending only on $M$ and $a$ (not on $J$,
+$\chi$, $G$), with $R(a)G(x)=G(\pi_M(a)x)$ for all $G\in\mathcal M$ and $x$.
+\item For $\mathbf e$ standard, a Bessel datum $B$ with spaces $(V,V_0,H,L)$, a continuous automorphic $f$ on $G_V$ and
+continuous automorphic $\phi_i$ on $G_H$: $P_B(\sum_i\lambda_i\phi_i,f)=\sum_i\lambda_iP_B(\phi_i,f)$ for finite sums.
+\item Under \cref{res:A.6.3} (rapid decay of cusp forms), every $G(x)$, $G\in\mathcal M$, is rapidly decreasing.
+\end{enumerate}
+\end{lemma}
+\Lean{{\raggedright GlobalTheory.ValMoveProof.valMove, GlobalTheory.RealTransSm.rTrans\_eq\_map, GlobalTheory.SeeSaw.perSum\_all,
+GlobalTheory.SeeSaw.rapidVal\_of\_cuspRapidDecay\par}}
+\begin{proof}
+Statements (a), (b), (d) are linear in $G$ and $x$, so it suffices to treat a spanning map $T$ and a pure tensor $x=\otimes v$.
+(a) is the level property of $T$. (b) Put $\pi_M(a)=\bigotimes_\tau\pi_\tau(a_\tau)$ (the model action preserves smooth
+vectors); applying (M4) of \cref{res:P6.S3.R01} place by place gives $T(\pi_M(a)(\otimes v))=R(a)T(\otimes v)$, and $\pi_M(a)$
+depends only on $M$ and $a$. (c) The integrand of $P_B$ is linear in $\phi$, and each $P_B(\phi_i,f)$ converges absolutely
+(Step 1 of \cref{res:P6.S6.R27.L1}, which used only that $\mathbf e$ is standard, $f$ continuous automorphic and $\phi_i$
+continuous automorphic on the cocompact $G_H$). (d) $T(v)$ is a smooth automorphic form, of moderate growth with all its
+derivatives and cuspidal ((M1), (M2)), hence rapidly decreasing by \cref{res:A.6.3}; finite sums of rapidly decreasing functions
+are rapidly decreasing.
+\end{proof}
+
+\begin{lemma}[Finite-adelic vanishing gives vanishing of a double-step relation]\label{res:P6.S6.R28.L6}\Origin{F}
+Let $\mathfrak c$ satisfy \textup{(com)}, let the tuples satisfy \textup{(tup)} and \textup{(loc)}, and assume the double-step
+law (the conclusion of \cref{res:P6.S6.R20}, for all data as there). Let $j+2(\sigma+1)+2=m$, $P_1,P_2$ polynomials, $I$ finite,
+$s:I\to\mathfrak S$, $\lambda:I\to\C$, $\varphi_i=(\varphi_{i,\alpha})_{\alpha\in\mathrm{Ch}^{(s_i)}_j}$ continuous automorphic
+on $G_{X_j}$, and $f_i$ functions on $G_{V_{j+2}}$ such that $f_i$ and $\ell_{\omega^{(s_i)}_{j+1}}(f_i,\mathrm{pt}^{(s_i)}_{j+1}(P_2))$
+are rapidly decreasing. Suppose that for all $a\in G_{V_{j+1},\infty}$, $a'\in G_{V_{j+2},\infty}$ there are numbers $v_i$ with
+$\sum_i\lambda_iv_i=0$ such that $v_i$ is an iterated quotient integral of $(q_1,q_2)\mapsto\mathrm{integrand}^{(s_i)}_{j,\sigma}
+(P_1,P_2,\varphi_i,f_i)(aq_1,a'q_2)$ over $(R_{J_{j,\sigma+1}}\cap G_{V_{j+1},f})\backslash G_{V_{j+1},f}$ and
+$(R_{B_{j+2,\sigma}}\cap G_{V_{j+2},f})\backslash G_{V_{j+2},f}$ (measures $\mu^J_{j,\sigma+1},\mu^f_{j+1},\mu^B_{j+2,\sigma},\mu^f_{j+2}$). Then
+\[
+\sum_i\lambda_i\,\mathrm{perF}^{(s_i)}_{j,\sigma+1}\Bigl(\varphi_i,\ \ell_{\omega_j}\bigl(\ell_{\omega_{j+1}}(f_i,\mathrm{pt}_{j+1}(P_2)),\mathrm{pt}_j(P_1)\bigr)\Bigr)=0
+\]
+(the Weil-type operators and theta functions being those of $\mathfrak t_{s_i}$).
+\end{lemma}
+\Lean{{\raggedright GlobalTheory.T.seeSaw\_periods\_linearRelations\_doubleStep, GlobalTheory.SeeSaw.VanMany.vanMany,
+GlobalTheory.T.besselPeriod\_double\_step\_iterated\_quotient\_integral, GlobalTheory.SeeSaw.Assemble.doubleStep\_tuple\par}}
+\begin{proof}
+If $I=\emptyset$ there is nothing to prove. \emph{Per tuple.} Fix $i$ and write $\mathfrak t=\mathfrak t_{s_i}$,
+$\Theta_i=\ell_{\omega_j}(\ell_{\omega_{j+1}}(f_i,\mathrm{pt}_{j+1}(P_2)),\mathrm{pt}_j(P_1))$. For each $\alpha$ and $g$ the
+double-step law (\cref{res:P6.S6.R20}, applied to the steps $s^{BF}_{j,\sigma+1}$, $s^{FB}_{j,\sigma}$ of $\mathfrak t$, whose
+Weil data are $\omega_j,\omega_{j+1}$ and whose volume data are those of $V_{j+1},V_{j+2}$ by (tup), with the theta functions
+$\mathrm{pt}_j(P_1)$, $\mathrm{pt}_{j+1}(P_2)$ of (tup)) gives a function $f^{\alpha,g}_1$ on $G_{V_{j+1}}$ such that
+$P_{B_{j,\sigma+1}}(\varphi_{i,\alpha},R(g)\Theta_i)$ is a quotient integral of $f^{\alpha,g}_1$ over $R_J\backslash
+G_{V_{j+1}}$ and $f^{\alpha,g}_1(h_1)$ one of $h_2\mapsto P_{B_{j+2,\sigma}}(\mathrm{hand}(\mathrm{pt}_j(P_1),\mathrm{pt}_{j+1}(P_2);
+\varphi_{i,\alpha};g,h_1,h_2),R(h_2)f_i)$ over $R_B\backslash G_{V_{j+2}}$ ($R_J=R_{J_{j,\sigma+1}}$, $R_B=R_{B_{j+2,\sigma}}$). The
+lift $\Theta_i$ is continuous automorphic (theta lift of a rapidly decreasing function), so $P(\varphi_{i,\alpha},e_j(\alpha)*\Theta_i)
+=\sum_ge_j(\alpha)(g)P(\varphi_{i,\alpha},R(g)\Theta_i)$ (Step 1 of \cref{res:P6.S6.R27.L1}). By \cref{res:P6.S6.R28.L1}~(b),
+$F^{(i)}_1=\sum_{\alpha,g}e_j(\alpha)(g)f^{\alpha,g}_1$ has quotient integral $\mathrm{perF}^{(s_i)}_{j,\sigma+1}(\varphi_i,\Theta_i)$,
+and $F^{(i)}_1(h_1)$ is a quotient integral of $\mathrm{integrand}^{(s_i)}_{j,\sigma}(\cdots)(h_1,\cdot)$.
+
+\emph{Cells.} (loc) for $\mathfrak t_{s_i}$ gives a compact open subgroup $K^{(i)}_1$ of $G_{V_{j+1},f}$ and a finite
+$T^{(i)}_1\subset G_{V_{j+1},f}$ satisfying (i), (ii) of \cref{res:P6.S6.R28.L4}; by that lemma $\mathrm{integrand}^{(s_i)}_{j,\sigma}(h_1,\cdot)$
+is right $K^{(i)}_1$-invariant in $h_1$ and vanishes unless $h_1\in R_J\,G_{V_{j+1},\infty}\,T^{(i)}_1K^{(i)}_1$. Put
+$K=\bigcap_iK^{(i)}_1$ (compact, open in $G_{V_{j+1},f}$), $C=\bigcup_iK^{(i)}_1$ (compact), $T=\bigcup_iT^{(i)}_1$,
+$F_1=\sum_i\lambda_iF^{(i)}_1$, $F_2=\sum_i\lambda_i\mathrm{integrand}^{(s_i)}_{j,\sigma}$. By \cref{res:P6.S6.R28.L1}~(b) $F_1$ has
+quotient integral $z=\sum_i\lambda_i\mathrm{perF}^{(s_i)}_{j,\sigma+1}(\varphi_i,\Theta_i)$ and $F_1(h_1)$ is one of $F_2(h_1,\cdot)$;
+$F_2(h_1k,\cdot)=F_2(h_1,\cdot)$ for $k\in K$; if $F_2(h_1,\cdot)\ne0$ then some $\mathrm{integrand}^{(s_i)}_{j,\sigma}(h_1,\cdot)\ne0$
+and $h_1\in R_JG_{V_{j+1},\infty}TC$; and by linearity $\sum_i\lambda_iv_i=0$ is an iterated finite-adelic quotient integral of
+$F_2(a\,\cdot,a'\,\cdot)$. \Cref{res:P6.S6.R28.L3} gives the splitting hypotheses for $(G_{V_{j+1}},R_J)$ and $(G_{V_{j+2}},R_B)$,
+with the Haar measures of (com) and of the volume data, and \cref{res:P6.S6.R28.L2} gives $z=0$.
+\end{proof}
+
+\begin{lemma}[Double-step transport of relations]\label{res:P6.S6.R28}\Origin{F}
+Assume the theorems of \cref{res:A.6.2}, the double-step law (the conclusion of \cref{res:P6.S6.R20}, for all data as there), and
+that every value $G(x)$ of every member $G$ of every multiplicity space $\mathcal M(M,J,\chi)$ is rapidly decreasing. Let
+$\mathfrak c$ and $(\mathfrak t_s)_{s\in\mathfrak S}$ satisfy \textup{(com)}, \textup{(tup)} and \textup{(loc)} for every $s$,
+\textup{(ValX)}, \textup{(RdX)} and \textup{(TwoX)}. Let $j+2(\sigma+1)+2=m$, $I$ finite, $s:I\to\mathfrak S$, $\lambda:I\to\C$,
+$\varsigma_i\in\mathrm{Ram}^{(s_i)}_j$, $G_i\in CC^{(s_i)}_{j+2}$. If
+\[
+\sum_{i\in I}\lambda_i\,c^{(s_i)}_V(j)c^{(s_i)}_K(j)c^{(s_i)}_K(j+1)\,\mathrm{per}^{(s_i)}_{j+2,\sigma}\bigl(K_{j+1}K_jS_j\varsigma_i,\,G_i,\,y,\,v\bigr)=0
+\]
+for all $y\in\mathrm{Fr}_{j+2}$ and $v\in\mathrm{Sm}(M_{j+2})$, then
+\[
+\sum_i\lambda_i\,c^{(s_i)}_I(j)c^{(s_i)}_I(j+1)\,\mathrm{per}^{(s_i)}_{j,\sigma+1}\bigl(\varsigma_i,\,\mathrm{io}_j\mathrm{io}_{j+1}G_i,\,y,\,v\bigr)=0
+\]
+for all $y\in\mathrm{Fr}_j$, $v\in\mathrm{Sm}(M_j)$.
+\end{lemma}
+\Lean{{\raggedright GlobalTheory.T.seeSaw\_doubleStep\_linearRelations\_periods, GlobalTheory.SeeSawStep.stepX\_of\_laws, GlobalTheory.Unf.DoubleStep,
+GlobalTheory.SeeSaw.RapidVal, GlobalTheory.SeeSaw.ValMove, GlobalTheory.SeeSaw.PerSum, GlobalTheory.SeeSaw.ValX,
+GlobalTheory.SeeSaw.TwoX, GlobalTheory.SeeSaw.StepX, GlobalTheory.SeeSawStep.perF\_comb\par}}
+\begin{proof}
+(The formalization has the further hypotheses (a)--(c) of \cref{res:P6.S6.R28.L5}, which are theorems.) Fix $y\in\mathrm{Fr}_j$ and
+$v$. By (RdX) all $\phi_{i,\alpha}=\mathsf r^{(s_i)}_j(\alpha,\varsigma_i,y)$ are continuous automorphic. Since $j+2<m$, (com) says
+that $\mathrm{It}_{j+1}$ spans; apply \cref{res:P6.S6.R27} with $\rho=\sigma+1$, $M'=M_{j+2}$, $\mathrm{It}'=\mathrm{It}_{j+1}$,
+coefficients $\lambda_ic_I(j)c_I(j+1)$, families $\phi_i$ and $G'_i=\mathrm{io}_j\mathrm{io}_{j+1}G_i\in CC^{(s_i)}_j$. It remains to
+show, for all $P_1,P_2$ and $v''\in\mathrm{Sm}(M_{j+2})$, with $x''=\mathrm{It}_j(P_1)(\mathrm{It}_{j+1}(P_2)(v''))$,
+\begin{equation}\label{eq:P6S6R28a}
+\sum_i\lambda_ic_I(j)c_I(j+1)\,\mathrm{perF}^{(s_i)}_{j,\sigma+1}\bigl(\phi_i,\ G'_i(x'')\bigr)=0 .
+\end{equation}
+\emph{Reduction to lifts.} The coherence part of (tup), applied at $j+1$ and at $j$, and the linearity of theta lifts in the
+function lifted give
+\[
+c_I(j)c_I(j+1)\,(\mathrm{io}_j\mathrm{io}_{j+1}G)(x'')=\ell_{\omega_j}\bigl(\ell_{\omega_{j+1}}(G(v''),\mathrm{pt}_{j+1}(P_2)),\mathrm{pt}_j(P_1)\bigr).
+\]
+Since $\mathrm{perF}_{j,\sigma+1}(\phi,bf)=b\,\mathrm{perF}_{j,\sigma+1}(\phi,f)$, the left side of \eqref{eq:P6S6R28a} is
+$\sum_i\lambda_i\mathrm{perF}^{(s_i)}_{j,\sigma+1}(\phi_i,\Theta_i)$ with $\Theta_i=\ell_{\omega_j}(\ell_{\omega_{j+1}}(f_i,\mathrm{pt}_{j+1}(P_2)),\mathrm{pt}_j(P_1))$
+and $f_i=G_i(v'')$. The functions $f_i$ and
+$\ell_{\omega_{j+1}}(f_i,\mathrm{pt}_{j+1}(P_2))=c_I(j+1)\,(\mathrm{io}_{j+1}G_i)(\mathrm{It}_{j+1}(P_2)(v''))$ are multiples of
+values of members of multiplicity spaces (by (tup)), hence rapidly decreasing. By \cref{res:P6.S6.R28.L6} it suffices to produce, for real
+$a,a'$, numbers $v_i$ as there.
+
+\emph{The finite-adelic values.} Let $a\in G_{V_{j+1},\infty}$, $a'\in G_{V_{j+2},\infty}$. (ValX) gives a real kernel $C$,
+\emph{independent of the twist}, such that for every $i$
+\[
+v_i:=c_V(j)\,\mathrm{perF}_{j+2,\sigma}\bigl(\mathrm{two}_j(\mathsf r_j(\cdot,S_j\varsigma_i,y),C),\ R(a')f_i\bigr)\qquad(\text{objects of }\mathfrak t_{s_i})
+\]
+is an iterated finite-adelic quotient integral of $\mathrm{integrand}^{(s_i)}_{j,\sigma}(P_1,P_2,\phi_i,f_i)(aq_1,a'q_2)$. (TwoX) for
+this $C$ and $y$ gives a finitely supported $\mathbf a:\mathrm{Fr}_{j+2}\to\C$, independent of the twist, with
+\[
+\mathrm{two}_j(\mathsf r_j(\cdot,S_j\varsigma,y),C)=c_K(j)c_K(j+1)\sum_{y'}\mathbf a(y')\,\mathsf r_{j+2}(\cdot,K_{j+1}K_jS_j\varsigma,y')
+\]
+for every twist and $S_j\varsigma\in\mathrm{Ram}_j$ (true by the stability of $\mathrm{Ram}$ in (tup)). \Cref{res:P6.S6.R28.L5}~(b) gives
+$R(a')f_i=G_i(\pi_{M_{j+2}}(a')v'')$ with $\pi_{M_{j+2}}(a')$ independent of $i$. The forms
+$\mathsf r_{j+2}(\cdot,K_{j+1}K_jS_j\varsigma_i,y')$ are continuous automorphic by (RdX), $K_{j+1}K_jS_j\varsigma_i\in\mathrm{Ram}_{j+2}$,
+and $e_{j+2}(\beta)*R(a')f_i$ is continuous automorphic; so \cref{res:P6.S6.R28.L5}~(c) gives
+\[
+v_i=\sum_{y'}\mathbf a(y')\,c_V(j)c_K(j)c_K(j+1)\,\mathrm{per}_{j+2,\sigma}\bigl(K_{j+1}K_jS_j\varsigma_i,G_i,y',\pi_{M_{j+2}}(a')v''\bigr).
+\]
+Exchanging the finite sums, $\sum_i\lambda_iv_i=\sum_{y'}\mathbf a(y')\cdot0=0$ by the hypothesis at $(y',\pi_{M_{j+2}}(a')v'')$.
+\end{proof}
+
+%=====================================================================================================
+\begin{lemma}[Last two steps]\label{res:P6.S6.R29}\Origin{F}
+Assume the theorems of \cref{res:A.6.2} and that every value $G(x)$ of every member $G$ of every multiplicity space is rapidly
+decreasing. Let $\mathfrak c$ and $(\mathfrak t_s)_{s\in\mathfrak S}$ satisfy \textup{(com)}, \textup{(tup)} for every $s$,
+\textup{(ValLastX)}, \textup{(PerX)}, \textup{(RdX)} and \textup{(TwoX)}. Let $j+2=m$, $I$ finite, $s:I\to\mathfrak S$,
+$\lambda:I\to\C$, $\varsigma_i\in\mathrm{Ram}^{(s_i)}_j$, $F_i\in CC^{(s_i)}_\Upsilon$. If
+\[
+\sum_i\lambda_i\,c^{(s_i)}_V(j)c^{(s_i)}_K(j)c^{(s_i)}_K(j+1)c^{(s_i)}_P\,\mathrm{tail}^{(s_i)}\bigl(K_{j+1}K_jS_j\varsigma_i,F_i\bigr)=0,
+\]
+then
+$\sum_i\lambda_ic^{(s_i)}_I(j)c^{(s_i)}_I(j+1)\,\mathrm{per}^{(s_i)}_{j,0}\bigl(\varsigma_i,\mathrm{io}_j\mathrm{io}^\Upsilon_jF_i,y,v\bigr)=0$
+for all $y\in\mathrm{Fr}_j$ and $v\in\mathrm{Sm}(M_j)$.
+\end{lemma}
+\Lean{{\raggedright GlobalTheory.T.seeSaw\_lastTwoSteps\_transport\_linear\_relations, GlobalTheory.SeeSaw.lastX\_of\_laws,
+GlobalTheory.SeeSaw.LastStepsX.io\_ioT, GlobalTheory.SeeSaw.LastStepsX.perT\_comb, GlobalTheory.SeeSaw.LastStepsX.integrableOn\_contAut,
+GlobalTheory.SeeSaw.ValLastX, GlobalTheory.SeeSaw.PerX, GlobalTheory.SeeSaw.LastX\par}}
+\begin{proof}
+Fix $y,v$. By (RdX) the $\phi_{i,\beta}=\mathsf r^{(s_i)}_j(\beta,\varsigma_i,y)$ are continuous automorphic, and (com) says that
+$\mathrm{It}^\Upsilon_j$ spans. Apply \cref{res:P6.S6.R27} with $\rho=0$, $M'=M_\Upsilon$, $\mathrm{It}'=\mathrm{It}^\Upsilon_j$,
+coefficients $\lambda_ic_I(j)c_I(j+1)$ and $G'_i=\mathrm{io}_j\mathrm{io}^\Upsilon_jF_i$. It remains to show for all $P_1,P_2$ and
+$w\in\mathrm{Sm}(M_\Upsilon)$ that
+$\sum_i\lambda_ic_I(j)c_I(j+1)\mathrm{perF}^{(s_i)}_{j,0}(\phi_i,G'_i(\mathrm{It}_j(P_1)(\mathrm{It}^\Upsilon_j(P_2)(w))))=0$.
+
+By (tup) at $j$ and its last-step part,
+$c_I(j)c_I(j+1)(\mathrm{io}_j\mathrm{io}^\Upsilon_jF)(\mathrm{It}_j(P_1)(\mathrm{It}^\Upsilon_j(P_2)(w)))=\ell_{\omega_j}(\ell_{\omega^\Upsilon_j}(F(w),\mathrm{pt}^\Upsilon_j(P_2)),\mathrm{pt}_j(P_1))$.
+(ValLastX) gives a real kernel $C$, independent of the twist, with
+$\mathrm{perF}_{j,0}(\mathsf r_j(\cdot,\varsigma,y),\ell_{\omega_j}(\ell_{\omega^\Upsilon_j}(F(w),\mathrm{pt}^\Upsilon_j(P_2)),\mathrm{pt}_j(P_1)))
+=c_V(j)\,\mathrm{perT}\bigl(\mathrm{two}_j(\mathsf r_j(\cdot,S_j\varsigma,y),C),F(w)\bigr)$ for $\varsigma\in\mathrm{Ram}_j$. (TwoX)
+(applicable as $j+2\le m$, and $S_j\varsigma\in\mathrm{Ram}_j$) gives $\mathbf a$, independent of the twist, with
+$\mathrm{two}_j(\mathsf r_j(\cdot,S_j\varsigma,y),C)=c_K(j)c_K(j+1)\sum_{y'}\mathbf a(y')\mathsf r_m(\cdot,K_{j+1}K_jS_j\varsigma,y')$.
+The functional $\mathrm{perT}(\cdot,F(w))$ is linear in its first argument: each integrand
+$h\mapsto(e^\Upsilon(\beta)*F(w))(h)\,\mathsf r_m(\beta,\varsigma',y')(o_\Upsilon(h,1))$ is continuous and left
+$\Gamma_\Upsilon$-invariant ($F(w)$ is continuous automorphic, $o_\Upsilon$ is continuous and maps $\Gamma_\Upsilon$ into
+$\Gamma_{X_m}$), hence bounded and integrable on the fundamental domain $\mathcal F_\Upsilon$, of finite measure since $\Upsilon$ is
+cocompact. Finally (PerX) gives, for each $y'$, a number $\mathbf b(y')$, independent of the twist, with
+$\mathrm{perT}(\mathsf r_m(\cdot,\varsigma',y'),F(w))=c_P\,\mathbf b(y')\,\mathrm{tail}(\varsigma',F)$ for $\varsigma'\in\mathrm{Ram}_m$;
+we use it with $\varsigma'=K_{j+1}K_jS_j\varsigma_i$, which lies in $\mathrm{Ram}_m$ by the stability of $\mathrm{Ram}$ under $S$ and
+$K$ in (tup). Altogether the $i$-th term equals
+$\sum_{y'}\mathbf a(y')\mathbf b(y')\,\lambda_ic_V(j)c_K(j)c_K(j+1)c_P\,\mathrm{tail}(K_{j+1}K_jS_j\varsigma_i,F_i)$, and exchanging the
+finite sums the total vanishes by hypothesis.
+\end{proof}
+
+%=====================================================================================================
+\begin{theorem}[Transport of relations across twists]\label{res:P6.S6.R30}\Origin{F}
+Assume the theorems of \cref{res:A.6.2} and \cref{res:A.6.3}. Let $\mathfrak c$ be common data and $(\mathfrak t_s)_{s\in\mathfrak S}$
+tuples over $\mathfrak c$ ($\mathfrak S$ any index set) satisfying the family laws \textup{(com)}, \textup{(tup)}, \textup{(loc)},
+\textup{(RealEq)}, \textup{(ValX)}, \textup{(ValLastX)}, \textup{(KerX)}, \textup{(PerX)}, \textup{(RdX)} of \cref{res:P6.S6.R25},
+and let $m=2\mathsf h+2$. For every finite $I$, $s:I\to\mathfrak S$, $\lambda:I\to\C$, $\varsigma_i\in\mathrm{Ram}^{(s_i)}_0$ and
+$F_i\in CC^{(s_i)}_\Upsilon$:
+\begin{multline*}
+\sum_i\lambda_i\,c^{(s_i)}_{\rm Top}(\mathsf h+1)\,\mathrm{tail}^{(s_i)}\bigl(\mathrm{up}_{\mathsf h+1}\varsigma_i,F_i\bigr)=0\\
+\Longrightarrow\ \sum_i\lambda_i\,c^{(s_i)}_{\rm Bot}\,\mathrm{per}^{(s_i)}_{0,\mathsf h}\bigl(\varsigma_i,\mathrm{dn}_{2\mathsf h+1}(\mathrm{io}^\Upsilon_{2\mathsf h}F_i),y,v\bigr)=0
+\quad\text{for all }y\in\mathrm{Fr}_0,\ v\in\mathrm{Sm}(M_0).
+\end{multline*}
+\end{theorem}
+\Lean{{\raggedright GlobalTheory.SeeSaw.mainX\_of\_lawsX, GlobalTheory.T.seesawTransportRelations\_of\_familyLaws, GlobalTheory.SeeSaw.LawsX,
+GlobalTheory.SeeSaw.MainX, GlobalTheory.SeeSaw.mainX\_of\_stepX\_lastX, GlobalTheory.SeeSaw.DoubleInd.up\_ind,
+GlobalTheory.SeeSaw.DoubleInd.up\_mem\par}}
+\begin{proof}
+\emph{The four inputs.} (1) (TwoX) holds by \cref{res:P6.S6.R26}, from (com), (tup), (RealEq), (KerX), (RdX) (its three
+auxiliary inputs, the commutation of the Weil bi-action, the Fock property of central eigen-theta functions and the lift-sum
+law, are \cref{res:P6.S6.R26.L2}, \cref{res:P6.S6.R26.L4} and \cref{res:P6.S6.R26.L3}~(d), (e), and enter as in the proof of
+\cref{res:P6.S6.R26}). (2) By \cref{res:A.6.3} and \cref{res:P6.S6.R28.L5}~(d), all values of
+members of multiplicity spaces are rapidly decreasing. (3) The double-step law holds by \cref{res:P6.S6.R20} (in the
+formalization it is derived from the descent of Weil data, \cref{res:P6.S6.R15}); with (1), (2), (com), (tup), (loc), (ValX),
+(RdX), \cref{res:P6.S6.R28} gives (StepX): for $j+2(\sigma+1)+2=m$, a relation with coefficients $\lambda_ic_V(j)c_K(j)c_K(j+1)$
+among the periods $\mathrm{per}_{j+2,\sigma}(K_{j+1}K_jS_j\varsigma_i,G_i,\cdot,\cdot)$ implies the relation with coefficients
+$\lambda_ic_I(j)c_I(j+1)$ among the $\mathrm{per}_{j,\sigma+1}(\varsigma_i,\mathrm{io}_j\mathrm{io}_{j+1}G_i,\cdot,\cdot)$.
+(4) \Cref{res:P6.S6.R29}, from (2), (com), (tup), (ValLastX), (PerX), (RdX) and (1), gives (LastX).
+
+\emph{Notation.} $\Pi^{(s)}_k=\prod_{l<k}c_V(2l)c_K(2l)c_K(2l+1)$, so $c_{\rm Top}(k)=\Pi_kc_P$;
+$\mathrm{up}_{k+1}=K_{2k+1}K_{2k}S_{2k}\mathrm{up}_k$ and $\mathrm{dn}_{k+1}=\mathrm{dn}_k\circ\mathrm{io}_k$ by definition. By
+induction on $k$, using the stability of $\mathrm{Ram}$ in (tup), $\mathrm{up}_k\varsigma\in\mathrm{Ram}_{2k}$ for
+$\varsigma\in\mathrm{Ram}_0$ and $2k\le m$.
+
+\emph{Claim.} For $k\ge0$ and $\rho$ with $2k+2\rho+2=m$, finite $I$, $s$, $\beta:I\to\C$, $\varsigma_i\in\mathrm{Ram}^{(s_i)}_0$,
+$G_i\in CC^{(s_i)}_{2k}$: if $\sum_i\beta_i\Pi^{(s_i)}_k\mathrm{per}^{(s_i)}_{2k,\rho}(\mathrm{up}_k\varsigma_i,G_i,y,v)=0$ for all
+$y,v$, then $\sum_i\beta_i\bigl(\prod_{l<2k}c^{(s_i)}_I(l)\bigr)\mathrm{per}^{(s_i)}_{0,k+\rho}(\varsigma_i,\mathrm{dn}_{2k}G_i,y,v)=0$
+for all $y,v$. For $k=0$ both statements coincide ($\Pi_0=1$, the empty product is $1$, $\mathrm{dn}_0=\mathrm{id}$). Let the
+claim hold for $k$, and let $2(k+1)+2\rho+2=m$ and $G_i\in CC_{2k+2}$ satisfy the hypothesis at $k+1$. Then $2k+2(\rho+1)+2=m$,
+and since
+\[
+\Pi_{k+1}\mathrm{per}_{2k+2,\rho}(\mathrm{up}_{k+1}\varsigma,\cdot)=\Pi_k\,c_V(2k)c_K(2k)c_K(2k+1)\,\mathrm{per}_{2k+2,\rho}(K_{2k+1}K_{2k}S_{2k}\mathrm{up}_k\varsigma,\cdot),
+\]
+(StepX) at $j=2k$, $\sigma=\rho$, with coefficients $\beta_i\Pi_k$ and columns $\mathrm{up}_k\varsigma_i\in\mathrm{Ram}_{2k}$, gives
+$\sum_i\beta_i\Pi_k\,c_I(2k)c_I(2k+1)\,\mathrm{per}_{2k,\rho+1}(\mathrm{up}_k\varsigma_i,\mathrm{io}_{2k}\mathrm{io}_{2k+1}G_i,y,v)=0$.
+The claim for $k$ (with $\rho+1$), with coefficients $\beta_ic_I(2k)c_I(2k+1)$ and $\mathrm{io}_{2k}\mathrm{io}_{2k+1}G_i\in CC_{2k}$,
+gives the conclusion at $k+1$, because $\prod_{l<2k+2}c_I(l)=\bigl(\prod_{l<2k}c_I(l)\bigr)c_I(2k)c_I(2k+1)$ and
+$\mathrm{dn}_{2k+2}=\mathrm{dn}_{2k}\circ\mathrm{io}_{2k}\circ\mathrm{io}_{2k+1}$.
+
+\emph{Conclusion.} Assume the hypothesis of the theorem. Since
+\[
+c_{\rm Top}(\mathsf h+1)\mathrm{tail}(\mathrm{up}_{\mathsf h+1}\varsigma,F)=\Pi_{\mathsf h}\,c_V(2\mathsf h)c_K(2\mathsf h)c_K(2\mathsf h+1)c_P\,\mathrm{tail}(K_{2\mathsf h+1}K_{2\mathsf h}S_{2\mathsf h}\mathrm{up}_{\mathsf h}\varsigma,F),
+\]
+(LastX) at $j=2\mathsf h$ (so $j+2=m$), with coefficients $\lambda_i\Pi_{\mathsf h}$ and columns
+$\mathrm{up}_{\mathsf h}\varsigma_i\in\mathrm{Ram}_{2\mathsf h}$, gives, for all $y,v$,
+\[
+\sum_i\lambda_i\Pi_{\mathsf h}c_I(2\mathsf h)c_I(2\mathsf h+1)\mathrm{per}_{2\mathsf h,0}(\mathrm{up}_{\mathsf h}\varsigma_i,\mathrm{io}_{2\mathsf h}\mathrm{io}^\Upsilon_{2\mathsf h}F_i,y,v)=0 .
+\]
+The claim with $k=\mathsf h$, $\rho=0$, coefficients $\lambda_ic_I(2\mathsf h)c_I(2\mathsf h+1)$ and
+$G_i=\mathrm{io}_{2\mathsf h}\mathrm{io}^\Upsilon_{2\mathsf h}F_i$ gives
+\[
+\sum_i\lambda_i\Bigl(\prod_{l<2\mathsf h+2}c_I(l)\Bigr)\mathrm{per}_{0,\mathsf h}(\varsigma_i,\mathrm{dn}_{2\mathsf h}\mathrm{io}_{2\mathsf h}\mathrm{io}^\Upsilon_{2\mathsf h}F_i,y,v)=0,
+\]
+which is the assertion, since $\prod_{l<m}c_I(l)=c_{\rm Bot}$ and $\mathrm{dn}_{2\mathsf h}\circ\mathrm{io}_{2\mathsf h}=\mathrm{dn}_{2\mathsf h+1}$.
+\end{proof}
+
+%=====================================================================================================
+\begin{definition}[Place-wise descriptions and place laws]\label{res:P6.S6.R32.L1}\Origin{F}
+Let $\mathfrak c$ be common data. For a finite set $P$ of finite places and a lattice $N$ (an $\cO_E$-submodule, finitely generated and spanning $E^{\rk V}$ when self-dual) of $E^{\rk V}$, $K_P(N)$ is the group of elements of $G_{V,P}$ stabilising $N$ at the places of $P$; for an
+arbitrary set $P$ of finite places $G_{V,P}$ and $K_P(N)$ are defined in the same way. A Heisenberg combination $c$ on
+$\mathrm W(S,S')$ (a finitely supported function, acting by $\mathrm{comb}_c$, \cref{res:P6.S6.R25}) is \emph{supported at $P$} if
+every $u$ with $c(u)\ne0$ is zero at the real places and at the finite places outside $P$. A theta function $f$ on
+$\mathrm W(S,S')$ is a \emph{vacuum at $P$} for lattices $(N,N')$ if $H(2u)f=f$ for every $u$ in the group $\Lambda_P(N,N')$
+generated by the elements $\alpha\otimes\gamma_0\,y'\bar y^{\mathsf t}G_S$ ($\alpha\in\widehat\cO_{E^+}$ with $\alpha_v=0$ at
+the finite places $v\notin P$, $\gamma_0$ in the fractional ideal $\mathfrak a$ of the host datum, $y\in N$, $y'\in N'$; as
+$\Lambda_W$ in \cref{res:P6.S3.R01}~(10)), and $H(u)f=f$ for every $u\in\Lambda_P(N,N')$ in the image of an idempotent as in
+\cref{res:P6.S3.R01}~(8); a kernel $C$ on $\mathrm W(X_j,X_{j+1})\times\mathrm
+W(X_{j+1},X_{j+2})$ is a \emph{bi-vacuum at $P$} if every $C(\cdot,v)$ and every $C(u,\cdot)$ is a vacuum at $P$ for the lattices of
+the definite data. Vacua for $(V_j,V_{j+1})$, $(V_{j+1},\Upsilon)$ are always taken for the lattices $(N_j,N_{j+1})$, $(N_{j+1},N_\Upsilon)$
+below.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item A \emph{place-wise description} $\mathfrak v$ of $\mathfrak c$ consists of finite sets $P_G$, $P_T$ of finite places,
+lattices $N_j$ of $V_j$ and $N_\Upsilon$ of $\Upsilon$, base points $b_j\in G_{V_j}$, $b_\Upsilon\in G_\Upsilon$; functions
+$\Psi_j(\mathbf p;a,a')$ on $\mathrm W(V_j,V_{j+1})$ ($\mathbf p\in\mathrm{Pol}_\Pl(\rk V_j,\rk V_{j+1})$, $a\in G_{V_j}$, $a'\in G_{V_{j+1}}$) and $\Psi^\Upsilon_j(\mathbf p)$ on $\mathrm
+W(V_{j+1},\Upsilon)$ ($j+2=m$, $\mathbf p\in\mathrm{Pol}_\Pl(\rk V_{j+1},\rk\Upsilon)$); matrices $\tau_j\in M_{1\times\rk L_z}(E)$ ($j+2=m$); subgroups $J_j\subseteq G_{V_j}$;
+Heisenberg combinations $e^G_j$ on $\mathrm W(V_j,V_{j+1})$, $e^{G\Upsilon}_j$ on $\mathrm W(V_{j+1},\Upsilon)$, $d^G_j$ and
+$d^T_j$ on $\mathrm W(X_j,X_{j+1})$; scalars $c_G(j)$; sets $\mathcal R_j$ of functions on $G_{X_j}$ with maps
+$S^{\mathrm{ad}}_j$ of functions on $G_{X_j}$; and bi-operators $\mathrm{op}_j=(u_i,u'_i)_{i<n_j}$ ($u_i$, $u'_i$
+Heisenberg combinations on $\mathrm W(X_j,X_{j+1})$, $\mathrm W(X_{j+1},X_{j+2})$) acting on kernels by
+$\mathrm{op}_j(C)=\sum_i\mathrm{biComb}(u_i,u'_i,C)$. It is \emph{admissible} if $P_G\cap P_T=\emptyset$; $N_j$ ($j<m$) and
+$N_\Upsilon$ are self-dual; $b_j\in G_{V_j,f}$, $b_\Upsilon\in G_{\Upsilon,f}$; $\Psi_j(\mathbf p;a,a')$ ($j+1<m$, $a,a'$ real) and
+$\Psi^\Upsilon_j(\mathbf p)$ ($j+2=m$) are vacua at all finite places; $J_j\subseteq G_{V_j,P_G}$ is compact and open in $G_{V_j,P_G}$ ($j<m$);
+$e^G_j,d^G_j,e^{G\Upsilon}_j$ are supported at $P_G$ and $d^T_j,u_i,u'_i$ at $P_T$; every $\phi\in\mathcal R_j$ is continuous
+automorphic and $S^{\mathrm{ad}}_j\phi\in\mathcal R_j$.
+\item A \emph{place-wise description} $\mathfrak w$ of a tuple $\mathfrak t$ consists of a finite set $Q$ of finite places, scalars
+$\mathrm{sc}(j),c_Q(j),c_T(j)$, Heisenberg combinations $e^Q_j$ on $\mathrm W(V_j,V_{j+1})$, $e^{Q\Upsilon}_j$ on $\mathrm
+W(V_{j+1},\Upsilon)$ and $d^Q_j(\alpha,\gamma)$ on $\mathrm W(X_j,X_{j+1})$, finitely supported $\tilde e_{j,\alpha}$ on $G_{V_j}$
+and $\tilde e^\Upsilon_\beta$ on $G_\Upsilon$, and sets $\mathcal F^X_{j,\alpha},\mathcal F^Y_j,\mathcal F^\Upsilon$ of functions on
+$G_{X_j}$, $G_{V_j}$, $G_\Upsilon$.
+\item \emph{Kernels.} For $j+2(\sigma+1)+2=m$ and theta functions $\Psi_1$ on $\mathrm W(V_j,V_{j+1})$, $\Psi_2$ on $\mathrm
+W(V_{j+1},V_{j+2})$, $\mathrm{ctr}(\Psi_1,\Psi_2)$ is the contraction $\mathrm{contr}$ of \cref{res:P6.S6.R21} formed with
+$\Xi_1=\mathrm{flat}_{BF}(\Psi_1)$, $\Xi_2=\mathrm{flat}_{FB}(\Psi_2)$ (flattenings of the steps $s^{BF}_{j,\sigma+1}$,
+$s^{FB}_{j,\sigma}$), the link $\lambda_{j,\sigma}$ and $\mu^L_{j,\sigma}$. For $j+2=m$ and theta functions $\Psi_1$ on $\mathrm
+W(V_j,V_{j+1})$, $\Psi_2$ on $\mathrm W(V_{j+1},\Upsilon)$ put $\Xi=\mathrm{flat}_{BF}(\Psi_1)$ (step $s^{BF}_{j,0}$), a function on
+$\mathrm W(V_{j,0},X_{j+1})$ where $o:V_{j,0}=X_j\perp L_{B_{j,0}}$ is the core of $B_{j,0}$, and
+\[
+\mathrm{lst}(\Psi_1,\Psi_2)(u,\cdot)=(\Psi_2\circ\varepsilon_0)\boxtimes\Xi[u,\kappa_{\tau_j}(\cdot)]\qquad(u\in\mathrm W(X_j,X_{j+1})),
+\]
+a function on $\mathrm W(X_{j+1},X_m)$: here $\Xi[u,v]=\Xi(o_*^{-1}(u,v))$, $\kappa_{\tau_j}(w)=-\xi_0^{-1}G_{X_{j+1}}^{-1}(\tau_jw)^*G_{L_{B_{j,0}}}$
+for $w\in\mathrm W(X_{j+1},L_z)$, $\varepsilon_0(w)=wp_0$ ($p_0$ of the hyperbolic decomposition of index $0$ of $J_{j,0}$,
+\cref{res:P6.S6.R13}~(d)), and $\boxtimes$ is the tensor of \cref{res:P6.S6.R21.L1}~(b) for $o_\Upsilon$ (this is the kernel on the
+right-hand side of \cref{res:P6.S6.R22}).
+\item The \emph{place laws} for $(\mathfrak v,\mathfrak w)$, with $P_{\mathrm{off}}$ the set of finite places outside $P_G\cup Q$,
+are the following; in (PL3)--(PL8), (PL10) and (PL11) the indices satisfy $j+2(\sigma+1)+2=m$, $R_J=R_{J_{j,\sigma+1}}$,
+$R_B=R_{B_{j+2,\sigma}}$, and in the last-step clauses $j+2=m$.
+\begin{enumerate}[label=\textup{(PL\arabic*)},leftmargin=3.2em]
+\item (form) $Q\cap P_G=Q\cap P_T=\emptyset$; for $j+1<m$, $\mathbf p\in\mathrm{Pol}_\Pl(\rk V_j,\rk V_{j+1})$ and real $a,a'$, and in the second line $j+2=m$ and $\mathbf p\in\mathrm{Pol}_\Pl(\rk V_{j+1},\rk\Upsilon)$:
+\[
+\begin{aligned}
+&\omega_j(ab_j,a'b_{j+1})\mathrm{pt}_j(\mathbf p)=\mathrm{sc}(j)\,\mathrm{comb}_{e^G_j}\mathrm{comb}_{e^Q_j}\Psi_j(\mathbf p;a,a'),\\
+&\omega^\Upsilon_j(b_{j+1},b_\Upsilon)\mathrm{pt}^\Upsilon_j(\mathbf p)=\mathrm{sc}(j+1)\,\mathrm{comb}_{e^{G\Upsilon}_j}\mathrm{comb}_{e^{Q\Upsilon}_j}\Psi^\Upsilon_j(\mathbf p);
+\end{aligned}
+\]
+$e^Q_j,e^{Q\Upsilon}_j,d^Q_j(\alpha,\gamma)$ are supported at $Q$; $e_j(\alpha)(gb_j)=\tilde e_{j,\alpha}(g)$ for all $g$, with
+$\operatorname{supp}\tilde e_{j,\alpha}\subseteq G_{V_j,Q}$, and $e^\Upsilon(\beta)(gb_\Upsilon)=\tilde e^\Upsilon_\beta(g)$ with
+$\operatorname{supp}\tilde e^\Upsilon_\beta\subseteq G_{\Upsilon,Q}$; $\mathrm{comb}_{d_j(\alpha,\gamma)}f=\mathrm{comb}_{d^Q_j(\alpha,\gamma)}\mathrm{comb}_{d^G_j}\mathrm{comb}_{d^T_j}f$
+for theta functions $f$ ($j<m$); for $j+2\le m$, $\varsigma\in\mathrm{Ram}_j$, $\alpha$, $y$:
+$\mathsf r_j(\alpha,\varsigma,y)\in\mathcal R_j\cap\mathcal F^X_{j,\alpha}$ and $\mathsf r_j(\alpha,S_j\varsigma,y)=S^{\mathrm{ad}}_j\mathsf r_j(\alpha,\varsigma,y)$;
+for $j<m$, $G\in CC_j$, $x$ and real $a$: $R(ab_j)G(x)\in\mathcal F^Y_j$ and it is right invariant under $K_{P_{\mathrm{off}}}(N_j)$;
+$R(b_\Upsilon)F(x)\in\mathcal F^\Upsilon$ for $F\in CC_\Upsilon$; and for $j+1<m$ and $k\in J_{j+1}$ there is $\varkappa\ne0$ such
+that $\omega_j(1,k)\mathrm{comb}_{e^G_j}f=\varkappa^{-1}\mathrm{comb}_{e^G_j}f$ for every vacuum $f$ at $P_G$ for $(V_j,V_{j+1})$,
+if $j+2<m$ also $\omega_{j+1}(k,1)\mathrm{comb}_{e^G_{j+1}}f'=\varkappa\,\mathrm{comb}_{e^G_{j+1}}f'$ for every vacuum $f'$ at $P_G$
+for $(V_{j+1},V_{j+2})$, and $R(k)R(b_{j+1})G(x)=\varkappa\,R(b_{j+1})G(x)$ for $G\in CC_{j+1}$ and all $x$.
+\item (Weil) Write $(\chi^{BF}_1,\chi^{BF}_2)$ and $(\chi^{FB}_1,\chi^{FB}_2)$ for the characters (source, target) of the steps
+$s^{BF}_{j,\sigma+1}$, $s^{FB}_{j,\sigma}$ (\cref{res:P6.S6.R13}~(k)). (mid) For $j+2(\sigma+1)+2=m$ there are characters
+$\chi_A,\chi'_A,\chi_z$ of $\A_E^\times$ with values of absolute value $1$ and Weil-type operators $\omega_z$ for
+$(L_{B_{j,\sigma+1}},X_{j+1})$ and $\omega_{z'}$ for $(X_{j+1},L_{B_{j+2,\sigma}})$ such that $\chi^{BF}_1=\chi_A\chi_z$,
+$\chi^{FB}_2=\chi'_A\chi_z$, and $\kappa\omega_j$, $\omega_z$, $\kappa\omega_{j+1}$, $\omega_{z'}$ are Weil data (with character
+$\mathbf e$) with splitting characters $(\chi_A,\chi^{BF}_2)$, $(\chi_z,\chi^{BF}_2)$, $(\chi^{FB}_1,\chi'_A)$, $(\chi^{FB}_1,\chi_z)$.
+(last) For $j+2=m$, with $(\chi^{BF}_1,\chi^{BF}_2)$ the characters of $s^{BF}_{j,0}$, there are characters
+$\chi_A,\chi_z,\chi'_S,\chi_\Upsilon$ and Weil-type operators $\omega_z$ for $(L_{B_{j,0}},X_{j+1})$, $\omega'_\Upsilon$ for
+$(X_{j+1},\Upsilon)$ and $\omega_{z''}$ for $(X_{j+1},L_z)$ such that $\chi^{BF}_1=\chi_A\chi_z$ and $\kappa\omega_j$, $\omega_z$,
+$\kappa\omega_{j+1}$, $\omega'_\Upsilon$, $\omega^\Upsilon_j$, $\omega_{z''}$ are Weil data with splitting characters
+$(\chi_A,\chi^{BF}_2)$, $(\chi_z,\chi^{BF}_2)$, $(\chi'_S,\chi_\Upsilon\chi_z^{-1})$, $(\chi'_S,\chi_\Upsilon)$,
+$(\chi'_S,\chi_\Upsilon)$, $(\chi'_S,\chi_z^{-1})$. ($\tau$) For $j+2=m$: $\rk L_z=1$ and
+$\tau_j^*\,G_{L_{B_{j,0}}}\,\tau_j=-\xi_0\bar\xi_0\,G_{L_z}$.
+\item (off) For vacua $\Phi_1$, $\Phi_2$ at $P_{\mathrm{off}}$ for $(V_j,V_{j+1})$, $(V_{j+1},V_{j+2})$:
+$\omega_j(1,\kappa)\Phi_1=\Phi_1$ and $\omega_{j+1}(\kappa,1)\Phi_2=\Phi_2$ for $\kappa\in K_{P_{\mathrm{off}}}(N_{j+1})$;
+$\omega_{j+1}(1,\kappa)\Phi_2=\Phi_2$ for $\kappa\in K_{P_{\mathrm{off}}}(N_{j+2})$; with $R^{\rm off}_J=R_J\cap
+G_{V_{j+1},P_{\mathrm{off}}}$ and $R^{\rm off}_B=R_B\cap G_{V_{j+2},P_{\mathrm{off}}}$: if
+$\mathrm{flat}_{BF}(\omega_j(1,h_1)\Phi_1)\ne0$ then $h_1$ lies in
+$R^{\rm off}_J\,G^{P_{\mathrm{off}}}_{V_{j+1}}\,K_{P_{\mathrm{off}}}(N_{j+1})$; and for $\phi\in\mathcal R_j$, if
+$\mathrm{hand}(\Phi_1,\Phi_2;\phi;1,1,h_2)\ne0$ then $h_2$ lies in
+$R^{\rm off}_B\,G^{P_{\mathrm{off}}}_{V_{j+2}}\,K_{P_{\mathrm{off}}}(N_{j+2})$.
+\item (support at $P_G$) For vacua $\Psi_1,\Psi_2$ at $P_G$: if $x\in G_{V_{j+1},P_G}$ and
+$\mathrm{flat}_{BF}(\omega_j(1,x)\mathrm{comb}_{e^G_j}\Psi_1)\ne0$ then $x\in(R_J\cap G_{V_{j+1},P_G})J_{j+1}$; if $x\in
+G_{V_{j+2},P_G}$ and $\mathrm{ctr}(\mathrm{comb}_{e^G_j}\Psi_1,\omega_{j+1}(1,x)\mathrm{comb}_{e^G_{j+1}}\Psi_2)\ne0$ then
+$x\in(R_B\cap G_{V_{j+2},P_G})J_{j+2}$.
+\item (value at $P_G$) For vacua $\Psi_1,\Psi_2$ at $P_G$, and in the second line $j+2=m$:
+\[
+\begin{aligned}
+&\mathrm{ctr}(\mathrm{comb}_{e^G_j}\Psi_1,\mathrm{comb}_{e^G_{j+1}}\Psi_2)=c_G(j)\,\mathrm{biComb}(d^G_j,d^G_{j+1},\mathrm{ctr}(\Psi_1,\Psi_2)),\\
+&\mathrm{lst}(\mathrm{comb}_{e^G_j}\Psi_1,\mathrm{comb}_{e^{G\Upsilon}_j}\Psi_2)=c_G(j)\,\mathrm{biComb}(d^G_j,d^G_{j+1},\mathrm{lst}(\Psi_1,\Psi_2)).
+\end{aligned}
+\]
+\item (vacua off $P_T$) For vacua $\Psi_1,\Psi_2$ at the finite places outside $P_T$: $\mathrm{ctr}(\Psi_1,\Psi_2)$, and for $j+2=m$
+$\mathrm{lst}(\Psi_1,\Psi_2)$, is a bi-vacuum at the finite places outside $P_T$.
+\item (twist places) For vacua $\Psi_1,\Psi_2$ at $P_T$, Heisenberg combinations $d,d'$ supported at the finite places outside
+$P_T$ and $\phi\in\mathcal R_j$, writing $\Lambda'=\mathrm{biComb}\bigl(d,d',\mathrm{biComb}(d^T_j,d^T_{j+1},\mathrm{op}_j(\Lambda))\bigr)$
+for a kernel $\Lambda$: with $\Lambda=\mathrm{ctr}(\Psi_1,\Psi_2)$, $\mathrm{op}_j(\Lambda)$ is a bi-vacuum at $P_T$ and
+\[
+\mathrm{biLift}_j\bigl(\phi,\mathrm{biComb}(d,d',\Lambda)\bigr)=c_T(j)\,\mathrm{biLift}_j\bigl(S^{\mathrm{ad}}_j\phi,\Lambda'\bigr);
+\]
+and for $j+2=m$, with $\Lambda=\mathrm{lst}(\Psi_1,\Psi_2)$: $\mathrm{op}_j(\Lambda)$ is a bi-vacuum at $P_T$ and, for every continuous
+automorphic $f$ on $G_\Upsilon$ right invariant under $K_{P_T}(N_\Upsilon)$,
+\begin{multline*}
+\int_{\mathcal F_\Upsilon}f(h)\,\mathrm{biLift}_j\bigl(\phi,\mathrm{biComb}(d,d',\Lambda)\bigr)(o_\Upsilon(h,1))\,d\mu_\Upsilon(h)\\
+=c_T(j)\int_{\mathcal F_\Upsilon}f(h)\,\mathrm{biLift}_j\bigl(S^{\mathrm{ad}}_j\phi,\Lambda'\bigr)(o_\Upsilon(h,1))\,d\mu_\Upsilon(h).
+\end{multline*}
+\item (value at $Q$) For Haar measures $\mu_1$ on $G_{V_{j+1},Q}$, $\mu'_1$ on $R_J\cap G_{V_{j+1},Q}$, $\mu_2$ on $G_{V_{j+2},Q}$,
+$\mu'_2$ on $R_B\cap G_{V_{j+2},Q}$ giving $K_Q(N_{j+1})$, $R_J\cap K_Q(N_{j+1})$, $K_Q(N_{j+2})$, $R_B\cap K_Q(N_{j+2})$ volume $1$,
+vacua $\Psi_1,\Psi_2$ at $Q$, $\phi=(\phi_\alpha)$ with $\phi_\alpha$ continuous automorphic in $\mathcal F^X_{j,\alpha}$, and $f$
+automorphic in $\mathcal F^Y_{j+2}$: the function
+\[
+(q_1,q_2)\mapsto\sum_{\alpha}\sum_{g}\tilde e_{j,\alpha}(g)\,P_{B_{j+2,\sigma}}\bigl(\mathrm{hand}(\mathrm{comb}_{e^Q_j}\Psi_1,\mathrm{comb}_{e^Q_{j+1}}\Psi_2;\phi_\alpha;g,q_1,q_2),R(q_2)f\bigr)
+\]
+on $G_{V_{j+1},Q}\times G_{V_{j+2},Q}$ has iterated quotient integral
+\[
+c_Q(j)\sum_\beta P_{B_{j+2,\sigma}}\Bigl(\sum_{\alpha,\gamma}\mathrm{biLift}_j\bigl(\phi_\alpha,D_{\alpha\gamma\beta}\bigr),\ \tilde e_{j+2,\beta}*f\Bigr),
+\]
+with $D_{\alpha\gamma\beta}=\mathrm{biComb}(d^Q_j(\alpha,\gamma),d^Q_{j+1}(\gamma,\beta),\mathrm{ctr}(\Psi_1,\Psi_2))$, over $(R_J\cap G_{V_{j+1},Q})\backslash G_{V_{j+1},Q}$ and $(R_B\cap G_{V_{j+2},Q})\backslash G_{V_{j+2},Q}$ (measures
+$\mu'_1,\mu_1,\mu'_2,\mu_2$).
+\item (last value at $Q$) For $j+2=m$, vacua $\Psi_1,\Psi_2$ at $Q$ for $(V_j,V_{j+1})$, $(V_{j+1},\Upsilon)$, $\phi$ as in
+(PL8) and $f$ automorphic on $G_\Upsilon$ in $\mathcal F^\Upsilon$:
+\begin{multline*}
+\sum_{\alpha}\sum_g\tilde e_{j,\alpha}(g)\int_{\mathcal F_\Upsilon}f(h)\,\mathrm{biLift}_j\bigl(\phi_\alpha,\Lambda_g\bigr)(o_\Upsilon(h,1))\,d\mu_\Upsilon(h)\\
+=c_Q(j)\sum_\beta\int_{\mathcal F_\Upsilon}(\tilde e^\Upsilon_\beta*f)(h)\sum_{\alpha,\gamma}\mathrm{biLift}_j\bigl(\phi_\alpha,\Lambda_{\alpha\gamma\beta}\bigr)(o_\Upsilon(h,1))\,d\mu_\Upsilon(h),
+\end{multline*}
+where $\Lambda_g=\mathrm{lst}(\omega_j(g,1)\mathrm{comb}_{e^Q_j}\Psi_1,\mathrm{comb}_{e^{Q\Upsilon}_j}\Psi_2)$ and
+$\Lambda_{\alpha\gamma\beta}=\mathrm{biComb}(d^Q_j(\alpha,\gamma),d^Q_{j+1}(\gamma,\beta),\mathrm{lst}(\Psi_1,\Psi_2))$.
+\item (finiteness at $Q$) There are a compact subgroup $K^Q$ of $G_{V_{j+1},Q}$, open in $G_{V_{j+1},Q}$, and a finite
+$T^Q\subset G_{V_{j+1},Q}$ such that: for every $k\in K^Q$ there is $\varkappa\ne0$ with
+$\omega_j(1,k)\mathrm{comb}_{e^Q_j}\Psi_1=\varkappa^{-1}\mathrm{comb}_{e^Q_j}\Psi_1$ and
+$\omega_{j+1}(k,1)\mathrm{comb}_{e^Q_{j+1}}\Psi_2=\varkappa\,\mathrm{comb}_{e^Q_{j+1}}\Psi_2$ for all vacua $\Psi_1,\Psi_2$ at $Q$ (one
+$\varkappa$ for all of them); and for every vacuum $\Psi_1$ at $Q$, $\alpha$, $g\in\operatorname{supp}\tilde e_{j,\alpha}$ and $x\in
+G_{V_{j+1},Q}$: if $\mathrm{flat}_{BF}(\omega_j(g,x)\mathrm{comb}_{e^Q_j}\Psi_1)\ne0$ then $x\in(R_J\cap G_{V_{j+1},Q})\,T^Q\,K^Q$.
+\item (scalars) $c_V(j)=\varpi_j(\sigma)\,\mathrm{sc}(j)\mathrm{sc}(j+1)\,c_Q(j)\,c_G(j)\,c_T(j)$, where
+$\varpi_j(\sigma)=\frac{\mu^f_{j+1}(K'_{j+1})}{\mu^J_{j,\sigma+1}(R_J\cap K'_{j+1})}\cdot\frac{\mu^f_{j+2}(K'_{j+2})}{\mu^B_{j+2,\sigma}(R_B\cap K'_{j+2})}$
+with $K'_{j'}=K_{P'_G}(N_{j'})\,J_{j'}$, $P'_G$ the set of finite places outside $P_G$ (the formalization takes finite real values of the measures, mapping $\infty$ to $0$, and divides with $x/0:=0$; when $K'_{j'}$ is a compact open subgroup of $G_{V_{j'},f}$, as under admissibility by (F3) of the proof of
+\cref{res:P6.S6.R32.L2}, the four volumes are positive and finite and the convention is not used); and
+$c_V(j)=\mathrm{sc}(j)\mathrm{sc}(j+1)c_Q(j)c_G(j)c_T(j)$ for $j+2=m$.
+\item (spherical top) $R(b_\Upsilon)F(x)$ is right invariant under $K_{P_T}(N_\Upsilon)$ for $F\in CC_\Upsilon$ and all $x$.
+\end{enumerate}
+\end{enumerate}
+The common data satisfy the \emph{last volume tie} if, for $j+2=m$, the volume measure of $V_{j+1}$ is the image of that of
+$X_{j+1}$ under the embedding $\iota$ of the level-$0$ Jacobi datum $J_{j,0}$.
+\end{definition}
+\Lean{{\raggedright GlobalTheory.SeeSaw.VCom, GlobalTheory.SeeSaw.VCom.Is, GlobalTheory.SeeSaw.VTup, GlobalTheory.SeeSaw.PlaceLaws,
+GlobalTheory.SeeSaw.VForm, GlobalTheory.SeeSaw.WeilOK, GlobalTheory.SeeSaw.OffLaw, GlobalTheory.SeeSaw.GSupp, GlobalTheory.SeeSaw.GValue,
+GlobalTheory.SeeSaw.VacLaw, GlobalTheory.SeeSaw.TLaw, GlobalTheory.SeeSaw.QLaw, GlobalTheory.SeeSaw.QLast, GlobalTheory.SeeSaw.QFin,
+GlobalTheory.SeeSaw.CVEq, GlobalTheory.SeeSaw.TopSph, GlobalTheory.SeeSaw.Comm.VolLast, GlobalTheory.SeeSaw.Comm.ctr,
+GlobalTheory.SeeSaw.Comm.lst, GlobalTheory.FinPl.lastBi, GlobalTheory.FinPl.kap, GlobalTheory.SeeSaw.VCom.kap\par}}
+
+\begin{lemma}[Local finiteness from the place laws]\label{res:P6.S6.R32.L2}\Origin{F}
+Let $\mathfrak c$ satisfy \textup{(com)}, $\mathfrak v$ be an admissible place-wise description of $\mathfrak c$, and $\mathfrak t$ a
+tuple satisfying \textup{(tup)} with a place-wise description $\mathfrak w$ satisfying \textup{(PL1)}, \textup{(PL3)}, \textup{(PL4)}
+and \textup{(PL10)}. Then $\mathfrak t$ satisfies \textup{(loc)}.
+\end{lemma}
+\Lean{{\raggedright GlobalTheory.T.locally\_finite\_of\_tuple\_conditions, GlobalTheory.FirstCells.locFin, GlobalTheory.FirstCells.exists\_level,
+GlobalTheory.FirstCells.split\_off, GlobalTheory.FirstCells.comm\_at, GlobalTheory.DisjComb.main, GlobalTheory.OffPlaceWeil.vac\_off\par}}
+\begin{proof}
+Fix $j,\sigma$ with $j+2(\sigma+1)+2=m$ and $P_1,P_2$; write $b=b_{j+1}$, $\Psi_1=\Psi_j(P_1;1,1)$, $\Psi_2=\Psi_{j+1}(P_2;1,1)$ (vacua at
+all finite places). We use, for disjoint sets $P,P'$ of finite places:
+(F1) $G_{V,P}$ and $G_{V,P'}$ commute with each other and with $G_{V,\infty}$ (the multiplication of the restricted product is
+componentwise), and every $z\in G^{P_{\mathrm{off}}}_V$ decomposes as $z=a\,x_Q\,x_G$ with $a\in G_{V,\infty}$, $x_Q\in G_{V,Q}$,
+$x_G\in G_{V,P_G}$ (the finite places are the disjoint union of $P_{\mathrm{off}}$, $Q$ and $P_G$, and $Q$, $P_G$ are finite);
+(F2) Heisenberg combinations supported at $P$ and at $P'$ commute, a combination supported at $P$ maps vacua at $P'$ to vacua at
+$P'$, and for $(g,h)$ trivial at the places of $P$, $\omega(g,h)$ commutes on theta functions with every combination supported at
+$P$, and maps vacua at $P$ to vacua at $P$. Indeed, for $u,u'$ supported at disjoint sets every component of $\langle u,u'\rangle$
+vanishes, so $H(u)H(u')=\mathbf e(\tfrac12\langle u,u'\rangle)H(u+u')=H(u')H(u)$ (\cref{res:P6.S6.R13}~(b)); $H(u)$ maps theta
+functions to theta functions (it preserves ($\Theta$1), by the same computation, and ($\Theta$2)--($\Theta$4)); and by (W2),
+$\omega(g,h)H(u)=H(hug^{-1})\omega(g,h)=H(u)\omega(g,h)$ on theta functions when $u$ is supported where $g,h$ are trivial.
+(F3) The set $K=b^{-1}\bigl(K_{P_{\mathrm{off}}}(N_{j+1})\,J_{j+1}\,K^Q\bigr)b$ is a compact subgroup of $G_{V_{j+1},f}$, open in it:
+the stabiliser $K_{P_{\mathrm{off}}}(N_{j+1})$ of the lattice is compact and open in $G_{V_{j+1},P_{\mathrm{off}}}$, $J_{j+1}$ and $K^Q$
+are compact and open in $G_{V_{j+1},P_G}$ and $G_{V_{j+1},Q}$, the group $G_{V_{j+1},f}$ is the topological direct product of the
+commuting subgroups $G_{V_{j+1},P}$ for $P=P_{\mathrm{off}},P_G,Q$, and conjugation by $b$ is a homeomorphism (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}FirstCells.\allowbreak{}exists\_\allowbreak{}level}).
+(F4) Write $\omega_{1,0}$ for the Weil datum of the step $s^{BF}_{j,\sigma+1}$ on the cores. For every theta function $\Phi$ for
+$(V_j,V_{j+1})$ and every $r\in R_J$: $\mathrm{flat}_{BF}(\omega_j(1,r)\Phi)=0$ if and only if $\mathrm{flat}_{BF}(\Phi)=0$. Indeed
+$r=\varpi\iota_J(h')$ with $\varpi$ in the flag unipotent group of $J=J_{j,\sigma+1}$ and $h'\in G_{X_{j+1}}$, and the equivariance
+law of the BF flattening under the Jacobi group, established in the proof of \cref{res:P6.S6.R18} (Step~1; formalized as
+\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}besselToJacobiFlatSchwartz\_\allowbreak{}equivariant}), gives
+$\mathrm{flat}_{BF}(\omega_j(1,\varpi\iota_J(h'))\Phi)=\overline{\mathbf e_N(\varpi)}\,\mathbf e(c_T(\varpi))\,H(p_T(\varpi))\,
+\omega_{1,0}(1,h')\,\mathrm{flat}_{BF}(\Phi)$ (notation of \cref{res:P6.S6.R13}~(e), (j)); the scalar has absolute value $1$, $H(p)$ is
+invertible with inverse $H(-p)$ (as $\langle p,p\rangle=0$), and $\omega_{1,0}(1,h')$ has inverse $\omega_{1,0}(1,h'^{-1})$
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}flatMap\_\allowbreak{}handedFunction\_\allowbreak{}vanishing\_\allowbreak{}period\_\allowbreak{}invariant}).
+
+\emph{Character law.} Let $k=b^{-1}\kappa xyb$ with $\kappa\in K_{P_{\mathrm{off}}}(N_{j+1})$, $x\in J_{j+1}$, $y\in K^Q$, and put
+$\Xi_1=\mathrm{comb}_{e^G_j}\mathrm{comb}_{e^Q_j}\Psi_1$, so that $\omega_j(b_j,b)\mathrm{pt}_j(P_1)=\mathrm{sc}(j)\Xi_1$ by
+(PL1). By (F2), $\omega_j(1,\kappa xy)$ acts on $\Xi_1$ as follows: $y$ (supported at $Q$) commutes with $\mathrm{comb}_{e^G_j}$ and
+multiplies $\mathrm{comb}_{e^Q_j}\Psi_1$ by $\varkappa_y^{-1}$ ((PL10)); $x$ (supported at $P_G$) commutes with $\mathrm{comb}_{e^Q_j}$
+and multiplies $\mathrm{comb}_{e^G_j}\Psi_1$ by $\varkappa_x^{-1}$ ((PL1) at $x\in J_{j+1}$); $\kappa$ commutes with both
+combinations and fixes the vacuum $\Psi_1$ at $P_{\mathrm{off}}$ ((PL3)). Hence $\omega_j(1,\kappa xy)\Xi_1=(\varkappa_x\varkappa_y)^{-1}\Xi_1$
+and, symmetrically, $\omega_{j+1}(\kappa xy,1)\Xi_2=\varkappa_x\varkappa_y\,\Xi_2$ for
+$\Xi_2=\mathrm{comb}_{e^G_{j+1}}\mathrm{comb}_{e^Q_{j+1}}\Psi_2$ (here $j+2<m$). Since
+$\omega_j(1,k)=\omega_j(b_j,b)^{-1}\omega_j(1,\kappa xy)\,\omega_j(b_j,b)$ and similarly for $\omega_{j+1}$, this is the character law
+of (loc) at $k$ with $\varkappa=\varkappa_x\varkappa_y\ne0$.
+
+\emph{Cells.} Let $g\in\operatorname{supp}e_j(\alpha)$, so $g=g_0b_j$ with $g_0\in G_{V_j,Q}$ ((PL1)), and let $h_1=xb$ with
+$\mathrm{flat}_{BF}(\omega_j(g,h_1)\mathrm{pt}_j(P_1))\ne0$, i.e.\ $\mathrm{flat}_{BF}(\omega_j(g_0,x)\Xi_1)\ne0$. The function
+$\omega_j(g_0,1)\Xi_1$ is a vacuum at $P_{\mathrm{off}}$ ((F2); $g_0$ is trivial there), so (PL3) gives $x=rz\kappa$ with $r\in R_J\cap
+G_{V_{j+1},P_{\mathrm{off}}}$, $z\in G^{P_{\mathrm{off}}}_{V_{j+1}}$, $\kappa\in K_{P_{\mathrm{off}}}(N_{j+1})$. Since $\kappa$ fixes
+this vacuum ((PL3)), $\omega_j(g_0,rz\kappa)\Xi_1=\omega_j(1,r)\,\omega_j(g_0,z)\Xi_1$, and (F4) gives
+$\mathrm{flat}_{BF}(\omega_j(g_0,z)\Xi_1)\ne0$. By (F1), $z=ax_Qx_G=ax_Gx_Q$ with $a$ real, $x_G\in G_{V_{j+1},P_G}$, $x_Q\in G_{V_{j+1},Q}$.
+Writing $\omega_j(g_0,z)\Xi_1=\omega_j(1,x_G)\mathrm{comb}_{e^G_j}\bigl(\omega_j(g_0,ax_Q)\mathrm{comb}_{e^Q_j}\Psi_1\bigr)$ by (F2), with
+$\omega_j(g_0,ax_Q)\mathrm{comb}_{e^Q_j}\Psi_1$ a vacuum at $P_G$, (PL4) gives $x_G=r_Gk_G$ with $r_G\in R_J\cap G_{V_{j+1},P_G}$,
+$k_G\in J_{j+1}$; writing it as $\omega_j(g_0,x_Q)\mathrm{comb}_{e^Q_j}\bigl(\omega_j(1,ax_G)\mathrm{comb}_{e^G_j}\Psi_1\bigr)$, with a
+vacuum at $Q$ inside, (PL10) gives $x_Q=r_Qqk_Q$ with $r_Q\in R_J\cap G_{V_{j+1},Q}$, $q\in T^Q$, $k_Q\in K^Q$. Using (F1) and the
+commutation of the components of $R_J$ at disjoint places,
+$h_1=(rr_Gr_Q)\,a\,(qb)\,\bigl(b^{-1}k_Gk_Q\kappa\,b\bigr)$, with $rr_Gr_Q\in R_J$, $a$ real, $qb\in T^Qb$ (finite) and
+$b^{-1}k_Gk_Q\kappa b\in K$. This is the cell condition of (loc) with $K_1=K$, $T_1=T^Qb$.
+\end{proof}
+
+\begin{remark}[Formal sources of \cref{res:P6.S6.R32.L2}]\label{res:P6.S6.R32.L2a}
+{\raggedright
+The facts (F1)--(F4) used in the proof of \cref{res:P6.S6.R32.L2} are, in the formalization,
+\texttt{GlobalTheory.\allowbreak{}FirstCells.\allowbreak{}split\_\allowbreak{}off}, \texttt{GlobalTheory.\allowbreak{}FirstCells.\allowbreak{}comm\_\allowbreak{}at} and
+\texttt{GlobalTheory.\allowbreak{}T.\allowbreak{}unitaryFiniteAdelicGroup\_\allowbreak{}split\_\allowbreak{}finitePlaceSet} (F1); \texttt{GlobalTheory.\allowbreak{}DisjComb.\allowbreak{}main} and
+\texttt{GlobalTheory.\allowbreak{}OffPlaceWeil.\allowbreak{}vac\_\allowbreak{}off} (F2); \texttt{GlobalTheory.\allowbreak{}FirstCells.\allowbreak{}exists\_\allowbreak{}level} (F3); and
+\texttt{GlobalTheory.\allowbreak{}T.\allowbreak{}flatMap\_\allowbreak{}handedFunction\_\allowbreak{}vanishing\_\allowbreak{}period\_\allowbreak{}invariant} (F4). The proof of the lemma follows
+\texttt{GlobalTheory.\allowbreak{}FirstCells.\allowbreak{}locFin}.
+\par}
+\end{remark}
+
+\begin{lemma}[The kernels of the value laws are real]\label{res:P6.S6.R32.L6}\Origin{F}
+Call a function $C$ on $\mathrm W(A,S)\times\mathrm W(S,A')$ a \emph{bi-theta kernel} if it is jointly continuous; jointly
+smooth along archimedean directions (for all continuous additive $L:\R^n\to\mathrm W(A,S)$, $L':\R^n\to\mathrm W(S,A')$ with
+values of trivial finite component and all $u,v$, the function $t\mapsto C(u+L(t),v+L'(t))$ is $C^\infty$); satisfies
+($\Theta$1) of \cref{res:P6.S6.R13}~(b) in each variable; and there are open subgroups $U\subseteq\mathrm W(A,S)$,
+$U'\subseteq\mathrm W(S,A')$ with $H(w)C(\cdot,v)=C(\cdot,v)$ for all $v$ and all $w\in U$ of trivial archimedean component,
+and $H(w')C(u,\cdot)=C(u,\cdot)$ for all $u$ and all $w'\in U'$ of trivial archimedean component. Let $\mathfrak c$ satisfy
+\textup{(com)}, $\mathfrak v$ be an admissible place-wise description of $\mathfrak c$, and $\mathfrak t$ a tuple satisfying
+\textup{(tup)} with a place-wise description $\mathfrak w$ such that $(\mathfrak v,\mathfrak w)$ satisfies \textup{(PL6)} and
+\textup{(PL7)}; $\mathrm{ctr}$ and $\mathrm{lst}$ are formed with the steps of $\mathfrak t$ (\cref{res:P6.S6.R32.L1}~(c)).
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $j+2(\sigma+1)+2=m$ and vacua $\Psi_1,\Psi_2$ at all finite places for $(V_j,V_{j+1})$, $(V_{j+1},V_{j+2})$,
+$\mathrm{ctr}(\Psi_1,\Psi_2)$ is a bi-theta kernel and $\mathrm{op}_j(\mathrm{ctr}(\Psi_1,\Psi_2))$ is a real bi-vacuum kernel.
+\item If $(\mathfrak v,\mathfrak w)$ satisfies \textup{(PL2)} as well, then for $j+2=m$ and vacua $\Psi_1,\Psi_2$ at all finite
+places for $(V_j,V_{j+1})$, $(V_{j+1},\Upsilon)$, $\mathrm{lst}(\Psi_1,\Psi_2)$ is a bi-theta kernel and
+$\mathrm{op}_j(\mathrm{lst}(\Psi_1,\Psi_2))$ is a real bi-vacuum kernel.
+\end{enumerate}
+\end{lemma}
+\Lean{{\raggedright GlobalTheory.T.seeSaw\_commonRealDatum\_biTheta\_vacuum\_contraction, GlobalTheory.VReal.v\_real,
+GlobalTheory.VReal.real\_of, GlobalTheory.VReal.vac\_union, GlobalTheory.VReal.biTheta\_app,
+GlobalTheory.ContrComb.contr\_comb\_main, GlobalTheory.LastBiTheta.isBiTheta\_lastBi, GlobalTheory.SeeSaw.IsBiTheta\par}}
+\begin{proof}
+We follow \texttt{GlobalTheory.\allowbreak{}VReal.\allowbreak{}v\_\allowbreak{}real}. (The formalization has the flattening law as a further hypothesis; it is
+\cref{res:P6.S6.R16}.) \emph{(a), bi-theta.} By (tup) and \cref{res:P6.S6.R16}~(b), $\Xi_1=\mathrm{flat}_{BF}(\Psi_1)$ and
+$\Xi_2=\mathrm{flat}_{FB}(\Psi_2)$ are theta functions, and $\mathrm{ctr}(\Psi_1,\Psi_2)(u,v)=\int_{\mathcal F_L}\Xi_2[v,w]\,
+\Xi_1[u,\kappa_\lambda(w)]\,d\mu_L(w)$ (\cref{res:P6.S6.R21}). This is a bi-theta kernel: it is the integral, over a domain of
+measure $1$, of a product of two theta functions composed with continuous additive maps, so joint continuity and joint
+smoothness follow by continuity and differentiation under the integral sign from ($\Theta$3), ($\Theta$4) and the boundedness of
+theta functions and of their archimedean derivatives; ($\Theta$1) in each variable follows from ($\Theta$1) for $\Xi_1$, $\Xi_2$,
+as $o_*$, $o^*$ and $\kappa_\lambda$ preserve rational points (\cref{res:P6.S6.R21.L2}~(d)); and the open subgroups are those of
+($\Theta$2) for $\Xi_1$, $\Xi_2$, pulled back along the extensions by zero $u\mapsto o_*^{-1}(u,0)$ and $v\mapsto
+o'^{*-1}(v,0)$ from the summands $X_j$ and $X_{j+2}$ of the cores of $B_{j,\sigma+1}$ and $B_{j+2,\sigma}$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}ContrComb.\allowbreak{}contr\_\allowbreak{}comb\_\allowbreak{}main}). Each
+$\mathrm{biComb}(u_i,u'_i,\cdot)$ is a finite linear combination of Heisenberg translates in the two variables by finite-adelic
+elements, which preserve the four properties ((F2) of the proof of \cref{res:P6.S6.R32.L2}); so $C=\mathrm{op}_j(C_0)$,
+$C_0=\mathrm{ctr}(\Psi_1,\Psi_2)$, is a bi-theta kernel (formalized as \LeanRef{GlobalTheory.\allowbreak{}VReal.\allowbreak{}biTheta\_\allowbreak{}app}).
+
+\emph{(a), vacua.} The $\Psi_i$ are vacua at the finite places outside $P_T$, so $C_0$ is a bi-vacuum there by (PL6). For fixed
+$v$, $u\mapsto C(u,v)=\sum_i\mathrm{comb}_{u_i}\bigl[u'\mapsto\mathrm{comb}_{u'_i}(C_0(u',\cdot))(v)\bigr](u)$; the function
+$u'\mapsto\mathrm{comb}_{u'_i}(C_0(u',\cdot))(v)$ is a finite linear combination of slices $C_0(\cdot,v+w)$, hence a vacuum outside
+$P_T$, and $\mathrm{comb}_{u_i}$, supported at $P_T$ by admissibility, maps vacua outside $P_T$ to vacua outside $P_T$ ((F2));
+the same holds for $v\mapsto C(u,v)$. So $C$ is a bi-vacuum at the finite places outside $P_T$, and by (PL7) it is a bi-vacuum at
+$P_T$. Finally, for self-dual lattices a theta function which is a vacuum at a set $P$ of finite places and at its complement is a
+vacuum at all finite places: $\Lambda_{\rm all}=\Lambda_P+\Lambda_{P^c}$ (split $\alpha=\alpha\mathbf 1_P+\alpha\mathbf 1_{P^c}$
+in the generators), and for $u\in\Lambda_P$, $u'\in\Lambda_{P^c}$ one has $\langle u,u'\rangle=0$, so $H(2u+2u')=H(2u)H(2u')$, and
+likewise for the elements in the image of an idempotent (formalized as \LeanRef{GlobalTheory.\allowbreak{}VReal.\allowbreak{}vac\_\allowbreak{}union}, from
+\LeanRef{GlobalTheory.\allowbreak{}DisjComb.\allowbreak{}main}). The lattices of the definite data are self-dual by (com). Hence every slice of $C$ is a
+lattice vacuum for the lattices of the definite data, and $C$ is a real bi-vacuum kernel (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}VReal.\allowbreak{}real\_\allowbreak{}of}).
+
+\emph{(b).} The same argument applies to $\mathrm{lst}(\Psi_1,\Psi_2)(u,\cdot)=(\Psi_2\circ\varepsilon_0)\boxtimes
+\Xi[u,\kappa_{\tau_j}(\cdot)]$, with (PL6), (PL7) for $\mathrm{lst}$: $\Xi=\mathrm{flat}_{BF}(\Psi_1)$ and $\Psi_2\circ\varepsilon_0$
+are theta functions (\cref{res:P6.S6.R16}~(b); $\varepsilon_0$ is an isometry at level $0$), and by ($\tau$) of (PL2) the map
+$\kappa_{\tau_j}$ has the properties of a link map used above (\cref{res:P6.S6.R21.L2}), so that the tensor rules of
+\cref{res:P6.S6.R21.L1} give the four properties of a bi-theta kernel (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}LastBiTheta.\allowbreak{}isBiTheta\_\allowbreak{}lastBi}).
+\end{proof}
+
+\begin{lemma}[Quotient integrals over a product of place groups]\label{res:P6.S6.R32.L7}\Origin{F}
+Let $\mathcal H$ be a second countable locally compact Hausdorff group and $G,G_1,G_2,R$ closed subgroups such that
+$G_1,G_2\subseteq G$, every element of $G_1$ commutes with every element of $G_2$, $(a,b)\mapsto ab$ is a homeomorphism
+$G_1\times G_2\to G$, and $ab\in R$ with $a\in G_1$, $b\in G_2$ implies $a,b\in R$. Let $K_1\subseteq G_1$, $K_2\subseteq G_2$ be
+compact subgroups, open in $G_1$, resp.\ $G_2$. Let $\rho,\mu,\rho_1,\mu_1$ be Haar measures on $R\cap G$, $G$, $R\cap G_1$, $G_1$,
+with $\rho$ inversion invariant, $\mu_1(K_1)=1$ and $\rho_1(R\cap K_1)=1$. Let $f:\mathcal H\to\C$ satisfy $f(rg)=f(g)$ and
+$f(gk)=f(g)$ for $r\in R\cap G$, $g\in G$, $k\in K_2$, and $f(g)=0$ for $g\in G\smallsetminus(R\cap G)G_1K_2$. If
+$f|_{G_1}$ has quotient integral $z$ over $(R\cap G_1)\backslash G_1$ (measures $\rho_1,\mu_1$), then $f|_G$ has quotient integral
+\[
+\frac{\mu(K_1K_2)}{\rho(R\cap K_1K_2)}\,z
+\]
+over $(R\cap G)\backslash G$ (measures $\rho,\mu$), where both volumes are positive and finite (the formalization writes the factor
+as a quotient of real numbers, with $x/0:=0$; the convention is not used).
+\end{lemma}
+\Lean{{\raggedright GlobalTheory.T.integral\_quotient\_eq\_integral\_factor\_quotient, GlobalTheory.CollapseFactor.collapse\_factor\par}}
+\begin{proof}
+Put $R_i=R\cap G_i$. By the hypothesis on $R$, every $r\in R\cap G$ is $r_1r_2$ with $r_i\in R_i$, so $R\cap G$ is the
+topological direct product of the closed subgroups $R_1,R_2$; likewise $R\cap K_1K_2=(R_1\cap K_1)(R_2\cap K_2)$. $K_1K_2$ is a
+compact open subgroup of $G$ and $R\cap K_1K_2$ a compact open subgroup of $R\cap G$, so both volumes are positive and finite.
+$R\cap G$ is unimodular ($\rho$ is inversion invariant), hence so is its direct factor $R_2$. By the uniqueness of Haar measures
+there are Haar measures $\mu_2$ on $G_2$, $\rho_2$ on $R_2$ and constants $c,c'>0$ with $\mu=c\,\mu_1\otimes\mu_2$ and
+$\rho=c'\rho_1\otimes\rho_2$ under the product decompositions; then $\mu(K_1K_2)=c\,\mu_2(K_2)$ and
+$\rho(R\cap K_1K_2)=c'\rho_2(R_2\cap K_2)$. Let $F_1$ be a witness for the quotient integral of $f|_{G_1}$ and put
+$F(ab)=d\,F_1(a)\mathbf 1_{K_2}(b)$ ($a\in G_1$, $b\in G_2$) with $d=(c'\rho_2(R_2\cap K_2))^{-1}$; $F\in L^1(G,\mu)$. For
+$g=ab\in G$ and $r=r_1r_2$, $rg=(r_1a)(r_2b)$, so
+$\int_{R\cap G}F(rg)\,d\rho(r)=d\,c'\int_{R_1}F_1(r_1a)\,d\rho_1\cdot\rho_2(\{r_2:r_2b\in K_2\})$. If $b=r_0k$ with $r_0\in R_2$,
+$k\in K_2$, the last set is $(R_2\cap K_2)r_0^{-1}$, of measure $\rho_2(R_2\cap K_2)$ ($R_2$ unimodular), and the expression equals
+$f(a)=f(r_0ak)=f(g)$ by the invariances of $f$ and the commutation of $a$ and $r_0$. If $b\notin R_2K_2$, the set is empty, and
+$f(g)=0$: otherwise $g=r'xk$ with $r'=r'_1r'_2$, $x\in G_1$, $k\in K_2$, and the uniqueness of the decomposition gives
+$b=r'_2k\in R_2K_2$. So $F$ is a witness for $f|_G$, and $\int_GF\,d\mu=d\,c\,\mu_2(K_2)\int_{G_1}F_1\,d\mu_1=
+\mu(K_1K_2)\rho(R\cap K_1K_2)^{-1}z$.
+\end{proof}
+
+\begin{lemma}[Invariance of the hand-over function]\label{res:P6.S6.R32.L8}\Origin{F}
+Let $B,J,B',s_1,s_2,\lambda,(\mu_L,\mathcal F_L)$ be as in \cref{res:P6.S6.R20} (Bessel data $B$, $B'$ of levels $\sigma+1$,
+$\sigma$ with spaces $(V,V_0,H,L)$, $(V',V'_0,H',L')$, a Jacobi datum $J$ of level $\sigma+1$ with spaces $(W,W_0)$, a BF step
+$s_1$ for $(B,J)$ with Weil data $\omega_1,\omega_{1,0}$, an FB step $s_2$ for $(J,B')$ with Weil data $\omega_2,\omega_{2,0}$, a
+link $\lambda$ from $B$ to $(L',\zeta')$ and a covolume-one datum on $\mathrm W(W_0,L')$), let $\Phi_1,\Phi_2$ be theta functions
+for $(V,W)$, $(W,V')$, $\varphi$ continuous automorphic on $\U(H)(\A)$, and $\mathrm{hand}(g,h_1,h_2)$ the function of
+\cref{res:P6.S6.R20}. For all $g\in\U(V)(\A)$, $h_1\in\U(W)(\A)$, $h_2\in\U(V')(\A)$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\mathrm{hand}(g,rh_1,h_2)=\mathrm{hand}(g,h_1,h_2)$ for every $r\in R_J$;
+\item $P_{B'}\bigl(\mathrm{hand}(g,h_1,rh_2),R(rh_2)G\bigr)=P_{B'}\bigl(\mathrm{hand}(g,h_1,h_2),R(h_2)G\bigr)$ for every
+continuous automorphic $G$ on $\U(V')(\A)$ and every $r\in R_{B'}$.
+\end{enumerate}
+\end{lemma}
+\Lean{{\raggedright GlobalTheory.T.doubleStepIntegrandBesselPeriodInvariant\_proof, GlobalTheory.FinPl.HandInv,
+GlobalTheory.FinPl.HandInvPf.handInv, GlobalTheory.FinPl.HandInvPf.flatFB\_source, GlobalTheory.FinPl.HandInvPf.handBF\_heis,
+GlobalTheory.FinPl.HandInvPf.pairKer\_heis, GlobalTheory.FinPl.HandInvPf.handFB\_smul\_om, GlobalTheory.FinPl.HandInvPf.per\_flag,
+GlobalTheory.Unf.LinkPoint.link\_point, GlobalTheory.Unf.FB.UnipAct.flatFB\_flagN\par}}
+\begin{proof}
+We follow \texttt{GlobalTheory.\allowbreak{}FinPl.\allowbreak{}HandInvPf.\allowbreak{}handInv}. Let $c_S,p_S$ be the functions of \cref{res:P6.S6.R13}~(i) for $J$ and
+$(L',\zeta')$, $c_T,p_T$ those of \cref{res:P6.S6.R13}~(j) for $(J,B)$, and $\mathbf e_N$, $\mathbf e_{B'}$ the characters of
+\cref{res:P6.S6.R13}~(e), (f). Three equivariance laws of the flattening maps are used, for theta functions $\Psi$, $\varpi$ in the
+flag unipotent group $N_W(\A)$ of $J$, resp.\ $N_{V'}(\A)$ of $B'$, $h'\in\U(W_0)(\A)$ and $h\in\U(H')(\A)$.
+
+(E1)
+\[
+\mathrm{flat}_{BF}(\omega_1(1,\varpi\iota_J(h'))\Psi)=\overline{\mathbf e_N(\varpi)}\,\mathbf e(-c_S(\varpi))\,
+H\bigl(o_*^{-1}(0,\kappa_\lambda(p_S(\varpi)))\bigr)\,\omega_{1,0}(1,h')\,\mathrm{flat}_{BF}(\Psi).
+\]
+This is the equivariance law
+of the BF flattening established in the proof of \cref{res:P6.S6.R18} (Step~1), with $e(c_T(\varpi))H(p_T(\varpi))$ rewritten by
+the link identities $p_T(\varpi)=o_*^{-1}(0,\kappa_\lambda(p_S(\varpi)))$ and $c_T(\varpi)=-c_S(\varpi)$ of the proof of
+\cref{res:P6.S6.R19}~(c) (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}besselToJacobiFlatSchwartz\_\allowbreak{}equivariant} and
+\LeanRef{GlobalTheory.\allowbreak{}Unf.\allowbreak{}LinkPoint.\allowbreak{}link\_\allowbreak{}point}).
+
+(E2)
+\[
+\mathrm{flat}_{FB}(\omega_2(\varpi\iota_J(h'),1)\Psi)=\mathbf e_N(\varpi)\,\mathbf e(c_S(\varpi))\,
+H\bigl(o'^{*-1}(0,p_S(\varpi))\bigr)\,\omega_{2,0}(h',1)\,\mathrm{flat}_{FB}(\Psi).
+\]
+This is the same computation on the source side
+of the FB step: $\mathrm{flat}_{FB}=\mathrm{fl}(\cdot\,;x_B,0)$ integrates $\mathrm{ev}(\cdot\,;x_Bu,0)$ over $u\in U_{\sigma+1}(\A_E)$
+(\cref{res:P6.S6.R13}~(l), $x_B$ formed with $B'$), and for $\varpi=m(u')n_B(b)n_C(c)$ the source formulas (M3), (M2), (M1) of the
+proof of \cref{res:P6.S6.R17.L1} give: the substitution $u\mapsto uu'$, which after the change of variables in the integral produces
+the factor $\mathbf e_U(u')=\mathbf e_N(\varpi)$; the Heisenberg operator $H(x_Bu\,b)$, whose components along the isotropic vectors of
+$V'$ are absorbed by the target mixed model at $0$ (by ($\Theta$1)) and whose remaining component is $o'^{*-1}(0,p_S(\varpi))$, as the
+last row of a unitriangular $u$ is $\varepsilon^{\mathsf T}_{\sigma+1}$; and the phase $\mathbf e(c_S(\varpi))$, independent of $u$
+because $\mathrm{Gr}(x_Bu)=u^*\mathrm{Gr}(x_B)u=\mathrm{Gr}(x_B)$ ($\mathrm{Gr}(x_B)$ is $\zeta'^*G_{L'}\zeta'$ times the last diagonal
+unit matrix); finally $\iota_J(h')$ acts on the cores through $\omega_{2,0}(h',1)$ by (M4) (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}FinPl.\allowbreak{}HandInvPf.\allowbreak{}flatFB\_\allowbreak{}source} and \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}jacobiToBesselFlat\_\allowbreak{}intertwines\_\allowbreak{}weilAction}).
+
+(E3)
+\[
+\mathrm{flat}_{FB}(\omega_2(1,\varpi\iota_{B'}(h))\Psi)=\overline{\mathbf e_{B'}(\varpi)}\,\omega_{2,0}(1,o'(h,1))\,
+\mathrm{flat}_{FB}(\Psi).
+\]
+On the target side, $\mathrm{ev}(\omega_2(1,\varpi)\Psi;x,0)=\mathrm{ev}(\Psi;\varpi^{-1}x,0)$ by the target
+form of (M4) (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}doubleMixedModel\_\allowbreak{}valueAtZero\_\allowbreak{}equivariant}); moreover $\varpi x_B=x_B\gamma$ with
+$\gamma\in U_{\sigma+1}(\A_E)$ and $\mathbf e_{B'}(\varpi)=\mathbf e_U(\gamma)$, and the substitution $u\mapsto\gamma u$ gives the factor
+$\overline{\mathbf e_{B'}(\varpi)}$; $\iota_{B'}(h)$ acts on the cores through $\omega_{2,0}(1,o'(h,1))$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}Unf.\allowbreak{}FB.\allowbreak{}UnipAct.\allowbreak{}flatFB\_\allowbreak{}flagN} and \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}jacobiToBesselFlat\_\allowbreak{}intertwines\_\allowbreak{}weilAction}).
+
+\emph{(a).} Let $r=\varpi\iota_J(h')\in R_J$, $\Xi_1=\mathrm{flat}_{BF}(\omega_1(g,h_1)\Phi_1)$,
+$\Xi_2=\mathrm{flat}_{FB}(\omega_2(h_1,h_2)\Phi_2)$, $p=p_S(\varpi)$, $a=\overline{\mathbf e_N(\varpi)}\mathbf e(-c_S(\varpi))$ and
+$b=\mathbf e_N(\varpi)\mathbf e(c_S(\varpi))$, so that $ab=1$. By (E1), (E2),
+$\mathrm{flat}_{BF}(\omega_1(g,rh_1)\Phi_1)=a\,H(o_*^{-1}(0,\kappa_\lambda(p)))\,\omega_{1,0}(1,h')\Xi_1$ and
+$\mathrm{flat}_{FB}(\omega_2(rh_1,h_2)\Phi_2)=b\,H(o'^{*-1}(0,p))\,\omega_{2,0}(h',1)\Xi_2$. By (W2) for $\omega_{1,0}$, the identity
+$(o(x,1),h)\cdot o_*^{-1}(0,\kappa_\lambda(p))=o_*^{-1}(0,\kappa_\lambda(ph^{-1}))$ (equivariance of $\kappa_\lambda$) and
+$\langle\kappa_\lambda(w),\kappa_\lambda(w')\rangle=-\langle w,w'\rangle$ (proof of \cref{res:P6.S6.R19}~(c)), the first gives, with
+$Y=\mathrm{hand}_{BF}(\varphi,\Xi_1)$ and $Y'=\mathrm{hand}_{BF}(\varphi,a\,H(o_*^{-1}(0,\kappa_\lambda(p)))\omega_{1,0}(1,h')\Xi_1)$,
+\[
+Y'(h,w)=\bar a\,\mathbf e\bigl(\tfrac12\langle w,ph^{-1}\rangle\bigr)\,Y(hh',w+ph^{-1})\qquad(h\in\U(W_0)(\A),\ w\in\mathrm W(W_0,L'))
+\]
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}FinPl.\allowbreak{}HandInvPf.\allowbreak{}handBF\_\allowbreak{}heis}). In $\mathrm{hand}_{FB}(Y',\cdot)(x)=\int_{\mathcal F_{W_0}}k'(h,x)\,dh$, the inner integrand
+\begin{gather*}
+k'(h,x)=\int_{\mathcal F_L}(\omega_{2,0}(h,o'(x,1))\Xi'_2)(o'^{*-1}(0,v))\,\overline{Y'(h,v)}\,d\mu_L(v),\\
+\Xi'_2=b\,H(o'^{*-1}(0,p))\omega_{2,0}(h',1)\Xi_2,
+\end{gather*}
+becomes, by (W2) for $\omega_{2,0}$, the same phases (which cancel, $ab=1$) and the
+substitution $v\mapsto v-ph^{-1}$ (allowed: the integrand is periodic under the rational points by ($\Theta$1) for both factors, and
+$\mu_L$ has covolume one), the inner integrand $k(hh',x)$ formed with $(Y,\Xi_2)$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}FinPl.\allowbreak{}HandInvPf.\allowbreak{}pairKer\_\allowbreak{}heis}). The function $h\mapsto k(h,x)$ is left $\U(W_0)(E)$-invariant (proof of
+\cref{res:P6.S6.R19}~(b)), so its integral over $\mathcal F_{W_0}$ is unchanged by the right translation by $h'$ ($\U(W_0)(\A)$ is
+unimodular; formalized as \LeanRef{GlobalTheory.\allowbreak{}ChainOnto.\allowbreak{}setIntegral\_\allowbreak{}fd\_\allowbreak{}mul\_\allowbreak{}right}). Hence
+$\mathrm{hand}(g,rh_1,h_2)=\mathrm{hand}_{FB}(Y,\Xi_2)=\mathrm{hand}(g,h_1,h_2)$.
+
+\emph{(b).} Let $r=\varpi\iota_{B'}(h)\in R_{B'}$, $\Xi_2$ as above and $Y=\mathrm{hand}_{BF}(\varphi,\mathrm{flat}_{BF}(\omega_1(g,h_1)
+\Phi_1))$. By (E3) and the definition of $\mathrm{hand}_{FB}$ (\cref{res:P6.S6.R13}~(n)),
+\[
+\mathrm{hand}(g,h_1,rh_2)=\mathrm{hand}_{FB}\bigl(Y,\overline{\mathbf e_{B'}(\varpi)}\,\omega_{2,0}(1,o'(h,1))\Xi_2\bigr)=
+\overline{\mathbf e_{B'}(\varpi)}\,R(h)\,\mathrm{hand}_{FB}(Y,\Xi_2)
+\]
+(formalized as
+\LeanRef{GlobalTheory.\allowbreak{}FinPl.\allowbreak{}HandInvPf.\allowbreak{}handFB\_\allowbreak{}smul\_\allowbreak{}om}). Put $\varphi'=\mathrm{hand}_{FB}(Y,\Xi_2)$, continuous automorphic by
+\cref{res:P6.S6.R19}~(b), and $f'=R(h_2)G$; then $R(rh_2)G=R(\varpi)R(\iota_{B'}(h))f'$. Two changes of variables in the integral
+defining $P_{B'}$ (\cref{res:P6.S6.R13}~(f)), with $h_0$ the variable in $\mathcal F_{H'}$, conclude:
+$P_{B'}(\overline{\mathbf e_{B'}(\varpi)}\varphi'',R(\varpi)f)=P_{B'}(\varphi'',f)$ for $f$ left $\U(V')(E)$-invariant (substitute
+$\varpi''\mapsto\varpi''\varpi_{h_0}^{-1}$ in the integral over $\mathcal N$, where $\varpi_{h_0}=\iota_{B'}(h_0)\varpi\iota_{B'}(h_0)^{-1}$
+has $\mathbf e_{B'}(\varpi_{h_0})=\mathbf e_{B'}(\varpi)$; formalized as \LeanRef{GlobalTheory.\allowbreak{}FinPl.\allowbreak{}HandInvPf.\allowbreak{}per\_\allowbreak{}flag}), and
+$P_{B'}(R(h)\varphi'',R(\iota_{B'}(h))f)=P_{B'}(\varphi'',f)$ for $\varphi'',f$ continuous automorphic (substitute $h_0\mapsto
+h_0h^{-1}$; formalized as \LeanRef{GlobalTheory.\allowbreak{}Core.\allowbreak{}Mi.\allowbreak{}per\_\allowbreak{}rTrans}). Apply the first with $\varphi''=R(h)\varphi'$,
+$f=R(\iota_{B'}(h))f'$, then the second with $\varphi''=\varphi'$, $f=f'$.
+\end{proof}
+
+\begin{lemma}[Invariances and support of the twisted double-step integrand]\label{res:P6.S6.R32.L9}\Origin{F}
+Let $\mathfrak c$ satisfy \textup{(com)}, $\mathfrak v$ be admissible, and $\mathfrak t$ a tuple satisfying \textup{(tup)} with a
+place-wise description $\mathfrak w$ such that $(\mathfrak v,\mathfrak w)$ satisfies \textup{(PL1)}, \textup{(PL2)}, \textup{(PL3)},
+\textup{(PL4)} and \textup{(PL10)}. Let $j+2(\sigma+1)+2=m$, $\Psi_1,\Psi_2$ vacua at all finite places for $(V_j,V_{j+1})$,
+$(V_{j+1},V_{j+2})$, $\phi=(\phi_\alpha)_{\alpha\in\mathrm{Ch}_j}$ with $\phi_\alpha\in\mathcal R_j$, $G\in CC_{j+2}$, $x\in
+\mathrm{Sm}(M_{j+2})$, $a\in G_{V_{j+2},\infty}$ and $f=R(ab_{j+2})G(x)$. Put $\Phi_1=\mathrm{comb}_{e^G_j}\mathrm{comb}_{e^Q_j}\Psi_1$,
+$\Phi_2=\mathrm{comb}_{e^G_{j+1}}\mathrm{comb}_{e^Q_{j+1}}\Psi_2$ and, for $q_1\in G_{V_{j+1}}$, $q_2\in G_{V_{j+2}}$,
+\[
+\mathcal J(q_1,q_2)=\sum_{\alpha}\sum_g\tilde e_{j,\alpha}(g)\,P_{B_{j+2,\sigma}}\bigl(\mathrm{hand}(\Phi_1,\Phi_2;\phi_\alpha;g,q_1,q_2),
+R(q_2)f\bigr).
+\]
+With $R_J=R_{J_{j,\sigma+1}}$, $R_B=R_{B_{j+2,\sigma}}$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\mathcal J(rq_1,q_2)=\mathcal J(q_1,q_2)$ for $r\in R_J$;
+\item $\mathcal J(q_1\kappa,q_2)=\mathcal J(q_1,q_2)$ for $\kappa\in K_{P_{\mathrm{off}}}(N_{j+1})$;
+\item $\mathcal J(q_1k,q_2)=\mathcal J(q_1,q_2)$ for $k\in J_{j+1}$;
+\item if $q_1\in G_{V_{j+1},f}$ and $\mathcal J(q_1,q_2)\ne0$, then $q_1=ry\kappa k$ with $r\in R_J\cap G_{V_{j+1},f}$,
+$y\in G_{V_{j+1},Q}$, $\kappa\in K_{P_{\mathrm{off}}}(N_{j+1})$, $k\in J_{j+1}$;
+\item $\mathcal J(q_1,rq_2)=\mathcal J(q_1,q_2)$ for $r\in R_B$;
+\item $\mathcal J(q_1,q_2\kappa)=\mathcal J(q_1,q_2)$ for $\kappa\in K_{P_{\mathrm{off}}}(N_{j+2})$;
+\item $\mathcal J(q_1,q_2k)=\mathcal J(q_1,q_2)$ for $k\in J_{j+2}$;
+\item if $q_1\in G_{V_{j+1},Q}$, $q_2\in G_{V_{j+2},f}$ and $\mathcal J(q_1,q_2)\ne0$, then $q_2=ry\kappa k$ with $r\in R_B\cap
+G_{V_{j+2},f}$, $y\in G_{V_{j+2},Q}$, $\kappa\in K_{P_{\mathrm{off}}}(N_{j+2})$, $k\in J_{j+2}$.
+\end{enumerate}
+\end{lemma}
+\Lean{{\raggedright GlobalTheory.T.doubleStep\_integrand\_leftInvariant\_fourierJacobi\_first,
+GlobalTheory.T.doubleStepIntegrand\_rightInvariant\_first\_offLevel, GlobalTheory.T.doubleStepIntegrand\_rightInvariant\_first\_fixedLevel,
+GlobalTheory.T.seeSaw\_doubleStep\_integrand\_vanishes\_off\_fourierJacobi, GlobalTheory.T.doubleStep\_integrand\_leftInvariant\_bessel\_second,
+GlobalTheory.T.doubleStepIntegrand\_rightInvariant\_second\_offLevel, GlobalTheory.T.doubleStepIntegrand\_rightInvariant\_second\_fixedLevel,
+GlobalTheory.T.seeSaw\_doubleStep\_integrand\_vanishes\_off\_bessel, GlobalTheory.DStepCell.integ, GlobalTheory.DStepSupp.main,
+GlobalTheory.DStepSuppSecond.integ\_support, GlobalTheory.DStepLev.integ\_lev, GlobalTheory.DStepOff.main\par}}
+\begin{proof}
+(The formalization has the contraction law and the flattening law as further hypotheses; they are \cref{res:P6.S6.R21} and
+\cref{res:P6.S6.R16}.) By admissibility and (F2) of the proof of \cref{res:P6.S6.R32.L2}, $\Phi_1$, $\Phi_2$ are vacua at
+$P_{\mathrm{off}}$, $\mathrm{comb}_{e^Q}\Psi_i$ are vacua at $P_G$ and $\mathrm{comb}_{e^G}\Psi_i$ vacua at $Q$, and by (PL1) every $g$
+with $\tilde e_{j,\alpha}(g)\ne0$ lies in $G_{V_j,Q}$. The function $\mathrm{hand}$ is linear in each of $\Phi_1$, $\Phi_2$ and vanishes
+when $\mathrm{flat}_{BF}(\omega_j(g,h_1)\Phi_1)=0$ (proof of \cref{res:P6.S6.R28.L4}), and $P_B(\cdot,\cdot)$ is linear in each argument.
+(i) and (v) are \cref{res:P6.S6.R32.L8}~(a), (b), applied to the steps of $\mathfrak t$ ($\phi_\alpha$ is continuous automorphic as
+$\phi_\alpha\in\mathcal R_j$, and $f$ is continuous automorphic). (ii) and (vi): by (PL3), $\omega_j(1,\kappa)$ and
+$\omega_{j+1}(\kappa,1)$ fix $\Phi_1$, $\Phi_2$ for $\kappa\in K_{P_{\mathrm{off}}}(N_{j+1})$, and $\omega_{j+1}(1,\kappa)$ fixes
+$\Phi_2$ for $\kappa\in K_{P_{\mathrm{off}}}(N_{j+2})$; for (vi) moreover $R(\kappa)f=f$ by (PL1) (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}doubleStepIntegrand\_\allowbreak{}rightInvariant\_\allowbreak{}first\_\allowbreak{}offLevel} and
+\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}doubleStepIntegrand\_\allowbreak{}rightInvariant\_\allowbreak{}second\_\allowbreak{}offLevel}). (iii) and (vii): by (PL1) at $j+1$, $k\in J_{j+1}$ multiplies $\Phi_1$ through
+$\omega_j(1,k)$ by $\varkappa^{-1}$ and $\Phi_2$ through $\omega_{j+1}(k,1)$ by $\varkappa$; by (PL1) at $j+2$, $k\in J_{j+2}$
+multiplies $\Phi_2$ through $\omega_{j+1}(1,k)$ by $\varkappa^{-1}$ and $f$ through $R(k)$ by $\varkappa$ ($k$ commutes with $a$); in
+both cases the factors cancel in each term of $\mathcal J$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}doubleStepIntegrand\_\allowbreak{}rightInvariant\_\allowbreak{}first\_\allowbreak{}fixedLevel} and
+\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}doubleStepIntegrand\_\allowbreak{}rightInvariant\_\allowbreak{}second\_\allowbreak{}fixedLevel}).
+
+(iv) If $\mathcal J(q_1,q_2)\ne0$ there are $\alpha$ and $g\in G_{V_j,Q}$ with $\mathrm{flat}_{BF}(\omega_j(g,q_1)\Phi_1)\ne0$. The
+argument of the step \emph{Cells} of the proof of \cref{res:P6.S6.R32.L2} applies with $\Xi_1$ replaced by $\Phi_1$ and $x$ by $q_1$:
+(PL3) gives $q_1=rz\kappa$ ($r\in R_J\cap G_{V_{j+1},P_{\mathrm{off}}}$, $z\in G^{P_{\mathrm{off}}}_{V_{j+1}}$, $\kappa\in
+K_{P_{\mathrm{off}}}(N_{j+1})$), (F4) gives $\mathrm{flat}_{BF}(\omega_j(g,z)\Phi_1)\ne0$, $z$ is finite-adelic and splits as $z=yx_G$
+with $y\in G_{V_{j+1},Q}$, $x_G\in G_{V_{j+1},P_G}$, and (PL4) gives $x_G=r_Gk$ with $r_G\in R_J\cap G_{V_{j+1},P_G}$, $k\in J_{j+1}$.
+As elements supported at disjoint sets of places commute, $q_1=(rr_G)\,y\,\kappa k$ (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}DStepSupp.\allowbreak{}main}).
+
+(viii) If $\mathcal J(q_1,q_2)\ne0$, there are $\alpha$ and $g\in G_{V_j,Q}$ with $\mathrm{hand}(\Phi'_1,\Phi'_2;\phi_\alpha;1,1,q_2)\ne0$,
+where $\Phi'_1=\omega_j(g,q_1)\Phi_1$ and $\Phi'_2=\omega_{j+1}(q_1,1)\Phi_2$ are vacua at $P_{\mathrm{off}}$ ($g$, $q_1$ are trivial
+there). The last clause of (PL3) gives $q_2=rz\kappa$ with $r\in R_B\cap G_{V_{j+2},P_{\mathrm{off}}}$, $z\in
+G^{P_{\mathrm{off}}}_{V_{j+2}}$, $\kappa\in K_{P_{\mathrm{off}}}(N_{j+2})$; $z$ is finite-adelic, $z=yx_G$ with $y\in G_{V_{j+2},Q}$,
+$x_G\in G_{V_{j+2},P_G}$. As $\omega_{j+1}(1,\kappa)$ fixes $\Phi'_2$ and, by (E3) of the proof of \cref{res:P6.S6.R32.L8} and
+$\mathrm{hand}_{FB}(Y,c\,\omega_{2,0}(1,o'(h,1))\Xi)=c\,R(h)\mathrm{hand}_{FB}(Y,\Xi)$, the vanishing of $\mathrm{hand}_{FB}(Y,
+\mathrm{flat}_{FB}(\omega_{j+1}(1,r)\Psi))$ is equivalent to that of $\mathrm{hand}_{FB}(Y,\mathrm{flat}_{FB}(\Psi))$ for $r\in R_B$
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}flatMap\_\allowbreak{}handedFunction\_\allowbreak{}vanishing\_\allowbreak{}period\_\allowbreak{}invariant}), we get
+\[
+\mathrm{hand}\bigl(\Phi'_1,\omega_{j+1}(1,x_G)\omega_{j+1}(1,y)\Phi'_2;\phi_\alpha;1,1,1\bigr)\ne0.
+\]
+By \cref{res:P6.S6.R21}~(c) (applicable
+with the characters and Weil data supplied by (mid) of (PL2)), this hand-over function is a double definite lift of the contraction
+of the two flattenings, which therefore does not vanish:
+$\mathrm{ctr}\bigl(\mathrm{comb}_{e^G_j}\Psi'_1,\omega_{j+1}(1,x_G)\mathrm{comb}_{e^G_{j+1}}\Psi'_2\bigr)\ne0$ with
+$\Psi'_1=\omega_j(g,q_1)\mathrm{comb}_{e^Q_j}\Psi_1$ and $\Psi'_2=\omega_{j+1}(q_1,y)\mathrm{comb}_{e^Q_{j+1}}\Psi_2$, vacua at $P_G$
+((F2)). The second clause of (PL4) gives $x_G=r_Gk$ with $r_G\in R_B\cap G_{V_{j+2},P_G}$, $k\in J_{j+2}$, and $q_2=(rr_G)\,y\,\kappa
+k$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}DStepSuppSecond.\allowbreak{}integ\_\allowbreak{}support}).
+\end{proof}
+
+\begin{lemma}[Collapse of the finite-adelic integral to the places of $Q$]\label{res:P6.S6.R32.L10}\Origin{F}
+In the situation of \cref{res:P6.S6.R32.L9}, let $\mu_1,\mu'_1,\mu_2,\mu'_2$ be Haar measures on $G_{V_{j+1},Q}$,
+$R_J\cap G_{V_{j+1},Q}$, $G_{V_{j+2},Q}$, $R_B\cap G_{V_{j+2},Q}$ giving $K_Q(N_{j+1})$, $R_J\cap K_Q(N_{j+1})$, $K_Q(N_{j+2})$,
+$R_B\cap K_Q(N_{j+2})$ volume $1$. If $(q_1,q_2)\mapsto\mathcal J(q_1,q_2)$ on $G_{V_{j+1},Q}\times G_{V_{j+2},Q}$ has iterated quotient
+integral $z$ over $(R_J\cap G_{V_{j+1},Q})\backslash G_{V_{j+1},Q}$ and $(R_B\cap G_{V_{j+2},Q})\backslash G_{V_{j+2},Q}$ (measures
+$\mu'_1,\mu_1,\mu'_2,\mu_2$), then $(q_1,q_2)\mapsto\mathcal J(q_1,q_2)$ on $G_{V_{j+1},f}\times G_{V_{j+2},f}$ has iterated quotient
+integral $\varpi_j(\sigma)\,z$ over $(R_J\cap G_{V_{j+1},f})\backslash G_{V_{j+1},f}$ and $(R_B\cap G_{V_{j+2},f})\backslash
+G_{V_{j+2},f}$ (measures $\mu^J_{j,\sigma+1},\mu^f_{j+1},\mu^B_{j+2,\sigma},\mu^f_{j+2}$), with $\varpi_j(\sigma)$ as in (PL11).
+\end{lemma}
+\Lean{{\raggedright GlobalTheory.T.seeSawDoubleStep\_finiteIntegral\_collapse\_twistPlaces, GlobalTheory.DStepCell.cell\_collapse,
+GlobalTheory.T.integral\_quotient\_eq\_integral\_factor\_quotient, GlobalTheory.T.exists\_latticeStabilizer\_twist\_and\_level\_away,
+GlobalTheory.T.unitaryFiniteAdelicGroup\_split\_finitePlaceSet\par}}
+\begin{proof}
+We follow \texttt{GlobalTheory.\allowbreak{}DStepCell.\allowbreak{}cell\_\allowbreak{}collapse}. For $j'=j+1,j+2$ let $Q'$ be the set of finite places outside $Q$. The
+group $G_{V_{j'},f}$ is the topological direct product of the commuting closed subgroups $G_{V_{j'},Q}$ and $G_{V_{j'},Q'}$, and
+$R_J$, $R_B$ split along it ($ab\in R$ with $a\in G_{V_{j'},Q}$, $b\in G_{V_{j'},Q'}$ implies $a,b\in R$, as $R$ is the group of
+adelic points of an algebraic subgroup; formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}unitaryFiniteAdelicGroup\_\allowbreak{}split\_\allowbreak{}finitePlaceSet}); the
+measures $\mu^J_{j,\sigma+1}$, $\mu^B_{j+2,\sigma}$ are inversion invariant (\cref{res:P6.S6.R28.L3}). Put $K^{(j')}_1=K_Q(N_{j'})$,
+compact open in $G_{V_{j'},Q}$, and $K^{(j')}_2=K_{P_{\mathrm{off}}}(N_{j'})J_{j'}$, a compact subgroup open in $G_{V_{j'},Q'}$ (as in
+(F3) of the proof of \cref{res:P6.S6.R32.L2}); then $K^{(j')}_1K^{(j')}_2=K'_{j'}$ of (PL11) (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}latticeStabilizer\_\allowbreak{}twist\_\allowbreak{}and\_\allowbreak{}level\_\allowbreak{}away}). Let $f_1$ be the intermediate function of the hypothesis
+on $G_{V_{j+1},Q}$.
+
+\emph{Inner integral.} For $q_1\in G_{V_{j+1},Q}$, \cref{res:P6.S6.R32.L7} applies to $q_2\mapsto\mathcal J(q_1,q_2)$ with $G=
+G_{V_{j+2},f}$, $G_1=G_{V_{j+2},Q}$, $G_2=G_{V_{j+2},Q'}$, $R=R_B$, $K_i=K^{(j+2)}_i$: the invariances are (v), (vi), (vii) and the support
+condition is (viii) of \cref{res:P6.S6.R32.L9}. So $q_2\mapsto\mathcal J(q_1,q_2)$ on $G_{V_{j+2},f}$ has quotient integral
+$\varpi^{(2)}f_1(q_1)$, $\varpi^{(2)}=\mu^f_{j+2}(K'_{j+2})/\mu^B_{j+2,\sigma}(R_B\cap K'_{j+2})$.
+
+\emph{All $q_1$.} For $q_1\in G_{V_{j+1},f}$, either $\mathcal J(q_1,\cdot)$ vanishes on $G_{V_{j+2},f}$, and $0$ is a quotient integral of
+it, or by \cref{res:P6.S6.R32.L9}~(iv) $q_1=ry\kappa k$ with $y\in G_{V_{j+1},Q}$, and by (i)--(iii) $\mathcal J(q_1,\cdot)=
+\mathcal J(y,\cdot)$, which has a quotient integral by the previous step. Let $f^\natural_1(q_1)$ be this quotient integral, unique by
+\cref{res:P6.S6.R28.L1}~(a). By uniqueness and (i)--(iii), $f^\natural_1$ is left $R_J\cap G_{V_{j+1},f}$-invariant and right
+$K^{(j+1)}_2$-invariant; it vanishes when $\mathcal J(q_1,\cdot)=0$, hence, by (iv), outside $(R_J\cap G_{V_{j+1},f})G_{V_{j+1},Q}
+K^{(j+1)}_2$; and on $G_{V_{j+1},Q}$ it equals $\varpi^{(2)}f_1$, which has quotient integral $\varpi^{(2)}z$
+(\cref{res:P6.S6.R28.L1}~(b)). \Cref{res:P6.S6.R32.L7} for $G_{V_{j+1},f}=G_{V_{j+1},Q}G_{V_{j+1},Q'}$, $R=R_J$, $K_i=K^{(j+1)}_i$
+shows that $f^\natural_1$ has quotient integral $\varpi^{(1)}\varpi^{(2)}z=\varpi_j(\sigma)z$,
+$\varpi^{(1)}=\mu^f_{j+1}(K'_{j+1})/\mu^J_{j,\sigma+1}(R_J\cap K'_{j+1})$. This is the claim.
+\end{proof}
+
+\begin{lemma}[The finite-adelic double-step value law from the place laws]\label{res:P6.S6.R32.L3}\Origin{F}
+Let $\mathfrak c$ satisfy \textup{(com)}, $\mathfrak v$ be admissible, and every tuple $\mathfrak t_s$ satisfy \textup{(tup)} and have a
+place-wise description $\mathfrak w_s$ satisfying \textup{(PL1)} to \textup{(PL12)}. Then \textup{(ValX)} holds. If
+$\mathfrak S\ne\emptyset$ it holds with the real kernel
+\[
+C=\mathrm{op}_j\bigl(\mathrm{ctr}(\Psi_j(P_1;1,a),\Psi_{j+1}(P_2;a,a'))\bigr),
+\]
+formed with the steps of any $\mathfrak t_s$ (the result does not depend on $s$), so $C$ depends only on $\mathfrak c$,
+$\mathfrak v$, $j,\sigma,P_1,P_2,a,a'$; if $\mathfrak S=\emptyset$ it holds with $C=0$.
+\end{lemma}
+\Lean{{\raggedright GlobalTheory.T.seeSaw\_finiteIntegrals\_doubleStep\_value, GlobalTheory.ValFin.valX, GlobalTheory.ValFin.ctr\_indep,
+GlobalTheory.T.seeSaw\_commonRealDatum\_biTheta\_vacuum\_contraction, GlobalTheory.T.seeSawDoubleStep\_finiteIntegral\_collapse\_twistPlaces,
+GlobalTheory.T.seeSaw\_iteratedIntegrand\_vacuumForm\_base\_points, GlobalTheory.T.seeSaw\_unfoldedData\_eq\_kernelData\_at\_level\par}}
+\begin{proof}
+Fix $j,\sigma,P_1,P_2$ and real $a,a'$; put $\Psi_1=\Psi_j(P_1;1,a)$, $\Psi_2=\Psi_{j+1}(P_2;a,a')$ (vacua at all finite places by
+admissibility). If $\mathfrak S=\emptyset$, (ValX) asks only for a real kernel, and $C=0$ is one. Otherwise fix $s_0\in\mathfrak S$.
+\emph{(i) The kernel.} On theta functions the flattening maps $\mathrm{flat}_{BF}$, $\mathrm{flat}_{FB}$ of two BF (resp.\ FB)
+steps for the same Bessel and Jacobi data coincide: by \cref{res:P6.S6.R13}~(l) a step enters them only through its covolume-one
+data $\mu_S,\mu_T$ and its unit datum $\nu_U$; the first two enter through integrals over fundamental domains of functions which
+are periodic under the rational points (by ($\Theta$1) for $\Psi$ and for its source mixed model, (M5) in the proof of
+\cref{res:P6.S6.R17.L1}), and these integrals are the same for all covolume-one data by the uniqueness of Haar measure; and a unit
+datum is unique (formalized as \LeanRef{GlobalTheory.\allowbreak{}FlatIndep.\allowbreak{}flat\_\allowbreak{}indep}). So $\mathrm{ctr}(\Psi_1,\Psi_2)$ is the same for all
+twists (formalized as \LeanRef{GlobalTheory.\allowbreak{}ValFin.\allowbreak{}ctr\_\allowbreak{}indep}), and $C$ is a real bi-vacuum kernel by
+\cref{res:P6.S6.R32.L6}~(a).
+\emph{(ii) Value at a twist $s$.} Let $\varsigma\in\mathrm{Ram}_j$, $y$, $G\in CC_{j+2}$, $x$, and
+$\phi_\alpha=\mathsf r_j(\alpha,\varsigma,y)$; by (PL1) $\phi_\alpha\in\mathcal R_j\cap\mathcal F^X_{j,\alpha}$ is continuous
+automorphic, and $f=R(a'b_{j+2})G(x)$ is automorphic ((M1)) and lies in $\mathcal F^Y_{j+2}$. By (F2) of the proof of
+\cref{res:P6.S6.R32.L2}, $\mathrm{comb}_{e^G}\Psi$ is a vacuum at $Q$ and $\mathrm{comb}_{e^G}$, $\mathrm{comb}_{e^Q}$ commute. With Haar
+measures normalised at $Q$, (PL8) applied to $\mathrm{comb}_{e^G_j}\Psi_1$, $\mathrm{comb}_{e^G_{j+1}}\Psi_2$ gives the iterated
+$Q$-integral of the $Q$-integrand as
+\[
+c_Q(j)\sum_\beta P_B\Bigl(\sum_{\alpha,\gamma}\mathrm{biLift}_j(\phi_\alpha,D_{\alpha\gamma\beta}),\ \tilde e_{j+2,\beta}*f\Bigr),
+\]
+where
+\[
+D_{\alpha\gamma\beta}=\mathrm{biComb}\bigl(d^Q_j(\alpha,\gamma),d^Q_{j+1}(\gamma,\beta),\mathrm{ctr}^G\bigr),\qquad
+\mathrm{ctr}^G=\mathrm{ctr}(\mathrm{comb}_{e^G_j}\Psi_1,\mathrm{comb}_{e^G_{j+1}}\Psi_2).
+\]
+The $Q$-integrand is the function $\mathcal J$ of \cref{res:P6.S6.R32.L9} (formed with $\Psi_1$, $\Psi_2$, $\phi$, $G$, $x$ and
+$a'$), restricted to $G_{V_{j+1},Q}\times G_{V_{j+2},Q}$. By \cref{res:P6.S6.R32.L10}, $\mathcal J$ on $G_{V_{j+1},f}\times
+G_{V_{j+2},f}$ has iterated finite-adelic quotient integral, for the measures of (com), equal to $\varpi_j(\sigma)$ times the last
+display. \emph{Base points.} For finite-adelic $p_1,p_2$, (PL1) gives
+\begin{gather*}
+\omega_j(gb_j,ap_1b_{j+1})\mathrm{pt}_j(P_1)=\mathrm{sc}(j)\,\omega_j(g,p_1)\Phi_1,\\
+\omega_{j+1}(ap_1b_{j+1},a'p_2b_{j+2})\mathrm{pt}_{j+1}(P_2)=\mathrm{sc}(j+1)\,\omega_{j+1}(p_1,p_2)\Phi_2
+\end{gather*}
+($\Phi_i$ as in \cref{res:P6.S6.R32.L9}; real and finite-adelic elements commute), and $e_j(\alpha)(gb_j)=\tilde e_{j,\alpha}(g)$; with
+the linearity of $\mathrm{hand}$ in $\Phi_1,\Phi_2$ and of $P_B$ this gives
+\[
+\mathrm{integrand}_{j,\sigma}(P_1,P_2,\phi,G(x))(ap_1b_{j+1},a'p_2b_{j+2})=\mathrm{sc}(j)\mathrm{sc}(j+1)\mathcal J(p_1,p_2);
+\]
+as $\mu^f_{j+1},\mu^f_{j+2}$ are right invariant
+(\cref{res:P6.S6.R28.L3}), right translation by $b_{j+1},b_{j+2}$ preserves iterated quotient integrals, so $(q_1,q_2)\mapsto
+\mathrm{integrand}_{j,\sigma}(P_1,P_2,\phi,G(x))(aq_1,a'q_2)$ has iterated finite-adelic quotient integral
+$\mathrm{sc}(j)\mathrm{sc}(j+1)\varpi_j(\sigma)$ times the last display (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}seeSaw\_\allowbreak{}iteratedIntegrand\_\allowbreak{}vacuumForm\_\allowbreak{}base\_\allowbreak{}points}). \emph{Kernel data.} Let $C_0=\mathrm{ctr}(\Psi_1,\Psi_2)$,
+so $C=\mathrm{op}_j(C_0)$. By (PL5), $\mathrm{ctr}^G=c_G(j)\,\mathrm{biComb}(d^G_j,d^G_{j+1},C_0)$. A composite of Heisenberg combinations
+supported at $Q$ and at $P_G$ is a combination supported at $Q\cup P_G$ ((F2)); so
+\[
+\mathrm{biComb}\bigl(d^Q_j(\alpha,\gamma),d^Q_{j+1}(\gamma,\beta),\mathrm{biComb}(d^G_j,d^G_{j+1},C_0)\bigr)=
+\mathrm{biComb}(d'_{\alpha\gamma},d''_{\gamma\beta},C_0)
+\]
+with $d'_{\alpha\gamma},d''_{\gamma\beta}$ supported at $Q\cup P_G$, hence outside $P_T$. (PL7) then gives
+\begin{multline*}
+\mathrm{biLift}_j\bigl(\phi_\alpha,\mathrm{biComb}(d'_{\alpha\gamma},d''_{\gamma\beta},C_0)\bigr)\\
+=c_T(j)\,\mathrm{biLift}_j\bigl(S^{\mathrm{ad}}_j\phi_\alpha,\mathrm{biComb}(d'_{\alpha\gamma},d''_{\gamma\beta},
+\mathrm{biComb}(d^T_j,d^T_{j+1},C))\bigr),
+\end{multline*}
+and by (PL1) for $d_j$
+(applicable since the slices of $C$ are theta functions, \cref{res:P6.S6.R32.L6}) the combined combinations are
+$d_j(\alpha,\gamma)$, $d_{j+1}(\gamma,\beta)$. Summing over $\alpha,\gamma$,
+$\sum_{\alpha,\gamma}\mathrm{biLift}_j(\phi_\alpha,D_{\alpha\gamma\beta})=c_G(j)c_T(j)\,\mathrm{two}_j(S^{\mathrm{ad}}_j\phi,C)(\beta)$
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}seeSaw\_\allowbreak{}unfoldedData\_\allowbreak{}eq\_\allowbreak{}kernelData\_\allowbreak{}at\_\allowbreak{}level}), and
+$S^{\mathrm{ad}}_j\phi_\alpha=\mathsf r_j(\alpha,S_j\varsigma,y)$ by (PL1). Since $e_{j+2}(\beta)*R(a')G(x)=\tilde e_{j+2,\beta}*R(a'b_{j+2})G(x)$
+(as $b_{j+2}$ is finite-adelic and commutes with $a'$), and $P_B(c\,\phi,f)=c\,P_B(\phi,f)$, the product of the scalars is
+$\varpi_j(\sigma)\mathrm{sc}(j)\mathrm{sc}(j+1)c_Q(j)c_G(j)c_T(j)=c_V(j)$ by (PL11), and the iterated finite-adelic quotient integral of
+$\mathrm{integrand}_{j,\sigma}(\cdots)(aq_1,a'q_2)$ equals
+\[
+c_V(j)\,\mathrm{perF}_{j+2,\sigma}\bigl(\mathrm{two}_j(\mathsf r_j(\cdot,S_j\varsigma,y),C),R(a')G(x)\bigr),
+\]
+which is (ValX).
+\end{proof}
+
+\begin{remark}[Formal sources of \cref{res:P6.S6.R32.L3}]\label{res:P6.S6.R32.L3a}
+{\raggedright
+The proof of \cref{res:P6.S6.R32.L3} follows the assembly \texttt{GlobalTheory.\allowbreak{}ValFin.\allowbreak{}valX}. Its inputs are, in the formalization:
+the reality of the kernel, \texttt{GlobalTheory.\allowbreak{}T.\allowbreak{}seeSaw\_\allowbreak{}commonRealDatum\_\allowbreak{}biTheta\_\allowbreak{}vacuum\_\allowbreak{}contraction} (\cref{res:P6.S6.R32.L6});
+the collapse to the places of $Q$, \texttt{GlobalTheory.\allowbreak{}T.\allowbreak{}seeSawDoubleStep\_\allowbreak{}finiteIntegral\_\allowbreak{}collapse\_\allowbreak{}twistPlaces}
+(\cref{res:P6.S6.R32.L7,res:P6.S6.R32.L8,res:P6.S6.R32.L9,res:P6.S6.R32.L10}); the change of base points,
+\texttt{GlobalTheory.\allowbreak{}T.\allowbreak{}seeSaw\_\allowbreak{}iteratedIntegrand\_\allowbreak{}vacuumForm\_\allowbreak{}base\_\allowbreak{}points}; the identification of the kernel data,
+\texttt{GlobalTheory.\allowbreak{}T.\allowbreak{}seeSaw\_\allowbreak{}unfoldedData\_\allowbreak{}eq\_\allowbreak{}kernelData\_\allowbreak{}at\_\allowbreak{}level}; and the independence of the flattening maps from the step,
+\texttt{GlobalTheory.\allowbreak{}T.\allowbreak{}theta\_\allowbreak{}flatMap\_\allowbreak{}indep\_\allowbreak{}unfoldingStep}. The formalization carries the contraction law, the flattening law and
+the commutation of the Weil bi-action as hypotheses of \texttt{GlobalTheory.\allowbreak{}ValFin.\allowbreak{}valX}; the first two are
+\cref{res:P6.S6.R21} and \cref{res:P6.S6.R16}, and the third is not used in this proof.
+\par}
+\end{remark}
+
+\begin{lemma}[The last-step period as an integral over the cocompact space]\label{res:P6.S6.R32.L11}\Origin{F}
+Let $\mathfrak c$ satisfy \textup{(com)} and the last volume tie, $\mathfrak v$ be a place-wise description of $\mathfrak c$, and
+$\mathfrak t$ a tuple satisfying \textup{(tup)} with a place-wise description $\mathfrak w$ such that $(\mathfrak v,\mathfrak w)$
+satisfies \textup{(PL2)}. Let $j+2=m$, $\Phi_1,\Phi_2$ theta functions for $(V_j,V_{j+1})$, $(V_{j+1},\Upsilon)$, $\phi$ continuous
+automorphic on $G_{X_j}$ and $F$ continuous automorphic on $G_\Upsilon$, and put
+$\Theta=\ell_{\omega_j}(\ell_{\omega^\Upsilon_j}(F,\Phi_2),\Phi_1)$. Then $\Theta$ is continuous automorphic on $G_{V_j}$, and for
+all $g\in G_{V_j}$, $b\in G_{V_{j+1}}$, $b_\Upsilon\in G_\Upsilon$,
+\begin{multline*}
+P_{B_{j,0}}\bigl(\phi,R(g)\Theta\bigr)\\
+=\int_{\mathcal F_\Upsilon}R(b_\Upsilon)F(h')\,\mathrm{biLift}_j\bigl(\phi,\mathrm{lst}
+(\omega_j(g,b)\Phi_1,\omega^\Upsilon_j(b,b_\Upsilon)\Phi_2)\bigr)(o_\Upsilon(h',1))\,d\mu_\Upsilon(h').
+\end{multline*}
+\end{lemma}
+\Lean{{\raggedright GlobalTheory.T.lastTwoSteps\_doubleLiftPeriod\_eq\_integral, GlobalTheory.LastRed.main,
+GlobalTheory.LastRed.val\_zero, GlobalTheory.LastRed.liftS\_trans, GlobalTheory.LastRed.liftS\_contAut,
+GlobalTheory.LastRed.integral\_automorphic\_rankZeroWittEmbedding, GlobalTheory.WeilSrc.om0\_ext0\_eq\_om\_emb0\_of\_isWeilDatumO,
+GlobalTheory.T.seeSawWeilBiAction\_commutes\par}}
+\begin{proof}
+We follow \texttt{GlobalTheory.\allowbreak{}LastRed.\allowbreak{}main}. (The formalization has the last law and the last seesaw identity as further
+hypotheses; they are \cref{res:P6.S6.R23} and \cref{res:P6.S6.R22}.) Write $s=s^{BF}_{j,0}$, a BF step for
+$(B_{j,0},J_{j,0})$ with Weil data $\omega_j$ (by (tup)) and $\omega_{j,0}$ on the cores, and $\iota$ for the embedding of the
+level-$0$ Jacobi datum $J_{j,0}$ (an isometry from $X_{j+1}$ onto $V_{j+1}$, the index being $0$).
+\emph{(1) Translations.} $V_{j+1}$ is cocompact ($X_{j+1}$ is), so lifts of continuous automorphic functions along $\omega_j$ and
+$\omega^\Upsilon_j$ are continuous automorphic, and $\ell_{\omega^\Upsilon_j}(R(b_\Upsilon)F,\omega^\Upsilon_j(b,b_\Upsilon)\Phi_2)=
+R(b)\ell_{\omega^\Upsilon_j}(F,\Phi_2)$, $\ell_{\omega_j}(R(b)G',\omega_j(g,b)\Phi_1)=R(g)\ell_{\omega_j}(G',\Phi_1)$ for continuous
+automorphic $G'$, by the substitution $h\mapsto hb^{-1}$ in the integral over the fundamental domain (the theta kernel is left
+invariant under the rational points and the Haar measure is right invariant) (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}LastRed.\allowbreak{}liftS\_\allowbreak{}contAut} and \LeanRef{GlobalTheory.\allowbreak{}LastRed.\allowbreak{}liftS\_\allowbreak{}trans}). So
+$R(g)\Theta=\ell_{\omega_j}(\ell_{\omega^\Upsilon_j}(F',\Phi'_2),\Phi'_1)$ with $F'=R(b_\Upsilon)F$, $\Phi'_1=\omega_j(g,b)\Phi_1$,
+$\Phi'_2=\omega^\Upsilon_j(b,b_\Upsilon)\Phi_2$; put $\Xi=\mathrm{flat}_{BF}(\Phi'_1)$.
+\emph{(2) Last law.} By \cref{res:P6.S6.R23} (for $s$, the cocompact $\Upsilon$ and $\omega^\Upsilon_j$),
+\[
+P_{B_{j,0}}(\phi,R(g)\Theta)=\int_{\mathcal F_\Upsilon}F'(h')\int_{\mathcal F_{V_{j+1}}}\theta_\Upsilon(x,h';\Phi'_2)\int_{\mathcal F_{X_j}}
+\phi(h_0)\,\theta(\iota_{B_{j,0}}(h_0),x;\Phi'_1)\,dh_0\,dx\,dh'.
+\]
+\emph{(3) Level $0$.} At level $0$ the flattening is a transport along the isometries of the cores:
+$\theta(\iota_{B_{j,0}}(h_0),\iota(h_1);\Phi'_1)=(\omega_{j,0}(o(h_0,1),h_1)\Xi)(0)$, and $\Xi$ is a theta function (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}LastRed.\allowbreak{}val\_\allowbreak{}zero}); likewise $\theta_\Upsilon(\iota(h_1),h';\Phi'_2)=(\omega'_\Upsilon(h_1,h')
+(\Phi'_2\circ\varepsilon_0))(0)$ for the Weil datum $\omega'_\Upsilon$ for $(X_{j+1},\Upsilon)$ of (last) in (PL2) (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}WeilSrc.\allowbreak{}om0\_\allowbreak{}ext0\_\allowbreak{}eq\_\allowbreak{}om\_\allowbreak{}emb0\_\allowbreak{}of\_\allowbreak{}isWeilDatumO}). By the last volume tie, the integral over
+$\mathcal F_{V_{j+1}}$ of a function left invariant under $\U(V_{j+1})(E)$ equals the integral over $\mathcal F_{X_{j+1}}$ of its
+composite with $\iota$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}LastRed.\allowbreak{}integral\_\allowbreak{}automorphic\_\allowbreak{}rankZeroWittEmbedding}); the integrand
+of (2) in $x$, after the integration in $h_0$, is such a function (the theta kernels are invariant under the rational points).
+\emph{(4) Seesaw.} By \cref{res:P6.S6.R22}, applied with the decompositions $o:V_{j,0}=X_j\perp L_{B_{j,0}}$ and
+$o_\Upsilon:X_m=\Upsilon\perp L_z$, the matrix $\tau_j$ (by ($\tau$) of (PL2)) and the Weil data and characters of (last) in (PL2),
+\begin{multline*}
+(\omega'_\Upsilon(h_1,h')(\Phi'_2\circ\varepsilon_0))(0)\,(\omega_{j,0}(o(h_0,1),h_1)\Xi)(0)\\
+=\Bigl(\kappa\omega_j(h_0,h_1)\Bigl[u\mapsto\bigl(\kappa\omega_{j+1}(h_1,o_\Upsilon(h',1))\,\mathrm{lst}(\Phi'_1,\Phi'_2)(u,\cdot)
+\bigr)(0)\Bigr]\Bigr)(0).
+\end{multline*}
+\emph{(5) Order of the Weil actions.} $\mathrm{lst}(\Phi'_1,\Phi'_2)$ is a bi-theta kernel (proof of \cref{res:P6.S6.R32.L6}~(b)),
+and for a bi-theta kernel the Weil actions of $\kappa\omega_j$ on the first variable and of $\kappa\omega_{j+1}$ on the second
+commute: this is the commutation of the Weil bi-action, \cref{res:P6.S6.R26.L2}~(b) (formalized as
+\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}seeSawWeilBiAction\_\allowbreak{}commutes}). So the right side of (4) is the integrand of
+$\mathrm{biLift}_j(\phi,\mathrm{lst}(\Phi'_1,\Phi'_2))(o_\Upsilon(h',1))$ at $(h_0,h_1)$, up to the factor $\phi(h_0)$. Inserting
+(3), (4), (5) into (2), with Fubini's theorem on the finite measure space $\mathcal F_{X_j}\times\mathcal F_{X_{j+1}}$ (continuous
+bounded integrands, as in the proof of \cref{res:P6.S6.R23}), gives the claim.
+\end{proof}
+
+\begin{lemma}[The last-step value law from the place laws]\label{res:P6.S6.R32.L4}\Origin{F}
+Under the hypotheses of \cref{res:P6.S6.R32.L3} and the last volume tie, \textup{(ValLastX)} holds; if $\mathfrak S\ne\emptyset$, with the
+real kernel $C=\mathrm{op}_j(\mathrm{lst}(\Psi_j(P_1;1,1),\Psi^\Upsilon_j(P_2)))$, formed with the step of any $\mathfrak t_s$ and
+independent of $s$, and if $\mathfrak S=\emptyset$ with $C=0$.
+\end{lemma}
+\Lean{{\raggedright GlobalTheory.T.seeSawLastTwoSteps\_doubleLiftPeriod\_value, GlobalTheory.SeeSawLastValue.valLast,
+GlobalTheory.SeeSawLastValue.left\_side, GlobalTheory.SeeSawLastValue.right\_side, GlobalTheory.FlatIndep.flat\_indep,
+GlobalTheory.T.lastTwoSteps\_doubleLiftPeriod\_eq\_integral\par}}
+\begin{proof}
+Fix $j$ with $j+2=m$, $P_1,P_2$, and put $\Psi_1=\Psi_j(P_1;1,1)$, $\Psi_2=\Psi^\Upsilon_j(P_2)$. The case $\mathfrak S=\emptyset$ is as
+in \cref{res:P6.S6.R32.L3}. As there, $\mathrm{lst}(\Psi_1,\Psi_2)$ does not depend on the step (the flattening maps of steps for
+the same data coincide on theta functions, step (i) of the proof of \cref{res:P6.S6.R32.L3}), and $C$ is a real bi-vacuum kernel
+by \cref{res:P6.S6.R32.L6}~(b). Let $s$,
+$\varsigma\in\mathrm{Ram}_j$, $y$, $F\in CC_\Upsilon$, $x$, $\phi_\alpha=\mathsf r_j(\alpha,\varsigma,y)$ and $f=F(x)$, which is
+automorphic; $R(b_\Upsilon)f$ is automorphic and lies in $\mathcal F^\Upsilon$ by (PL1).
+
+\emph{Left side.} By \cref{res:P6.S6.R32.L11} (which rests on the last law \cref{res:P6.S6.R23}, the last seesaw identity
+\cref{res:P6.S6.R22}, (PL2) and the last volume tie), the period $P_{B_{j,0}}(\phi_\alpha,R(g')\ell_{\omega_j}(\ell_{\omega^\Upsilon_j}
+(f,\Xi_2),\Xi_1))$ is, for theta functions $\Xi_1,\Xi_2$ and $g'=gb_j$, the integral over $\mathcal F_\Upsilon$ of $R(b_\Upsilon)f$
+against the double definite lift of $\phi_\alpha$ along $\mathrm{lst}(\omega_j(gb_j,b_{j+1})\Xi_1,\omega^\Upsilon_j(b_{j+1},b_\Upsilon)
+\Xi_2)$, evaluated at $o_\Upsilon(h,1)$. Inserting (PL1) for $\mathrm{pt}_j(P_1)$, $\mathrm{pt}^\Upsilon_j(P_2)$
+and for $e_j(\alpha)$, and using the linearity of $P_B$ and of $\mathrm{lst}$ and (F2), the left side of (ValLastX) becomes, with
+$\Psi^G_1=\mathrm{comb}_{e^G_j}\Psi_1$ and $\Psi^G_2=\mathrm{comb}_{e^{G\Upsilon}_j}\Psi_2$,
+\begin{multline*}
+\mathrm{sc}(j)\mathrm{sc}(j+1)\sum_{\alpha,g}\tilde e_{j,\alpha}(g)\int_{\mathcal F_\Upsilon}R(b_\Upsilon)f(h)\\
+\cdot\mathrm{biLift}_j\bigl(\phi_\alpha,\mathrm{lst}(\omega_j(g,1)\mathrm{comb}_{e^Q_j}\Psi^G_1,\mathrm{comb}_{e^{Q\Upsilon}_j}\Psi^G_2)\bigr)(o_\Upsilon(h,1))\,dh .
+\end{multline*}
+\emph{Value at $Q$.} (PL9), applied to the vacua $\Psi^G_1$, $\Psi^G_2$ at $Q$ ((F2)), turns this into
+\begin{multline*}
+\mathrm{sc}(j)\mathrm{sc}(j+1)c_Q(j)\sum_\beta\int_{\mathcal F_\Upsilon}(\tilde e^\Upsilon_\beta*R(b_\Upsilon)f)(h)\\
+\cdot\sum_{\alpha,\gamma}\mathrm{biLift}_j\bigl(\phi_\alpha,\mathrm{biComb}(d^Q_j,d^Q_{j+1},\mathrm{lst}(\Psi^G_1,\Psi^G_2))\bigr)(o_\Upsilon(h,1))\,dh .
+\end{multline*}
+\emph{Right side.} For each $\beta$, (PL5) gives
+\[
+\mathrm{lst}(\Psi^G_1,\Psi^G_2)=c_G(j)\,\mathrm{biComb}(d^G_j,d^G_{j+1},\mathrm{lst}(\Psi_1,\Psi_2));
+\]
+the combinations at $Q$ and at $P_G$ combine into single
+combinations supported at $Q\cup P_G$, hence outside $P_T$ ((F2)); the last-step part of (PL7), applicable because
+$\tilde e^\Upsilon_\beta*R(b_\Upsilon)f$ is continuous automorphic and right invariant under $K_{P_T}(N_\Upsilon)$ ((PL12), with
+$\operatorname{supp}\tilde e^\Upsilon_\beta$ at $Q$, disjoint from $P_T$), gives the factor $c_T(j)$, inserts
+$\mathrm{biComb}(d^T_j,d^T_{j+1},\mathrm{op}_j(\cdot))$ and replaces $\phi$ by $S^{\mathrm{ad}}_j\phi$; and by (PL1) for $d_j$ the
+resulting combinations are the kernel coefficients $d_j(\alpha,\gamma)$, $d_{j+1}(\gamma,\beta)$ applied to $C$. The integrals
+converge as integrals of continuous functions over the fundamental domain of the cocompact $\Upsilon$ (the double definite lifts are
+continuous automorphic). Hence the left side equals
+$\mathrm{sc}(j)\mathrm{sc}(j+1)c_Q(j)c_G(j)c_T(j)\,\mathrm{perT}(\mathrm{two}_j(S^{\mathrm{ad}}_j\phi,C),f)$ (using
+$e^\Upsilon(\beta)*f=\tilde e^\Upsilon_\beta*R(b_\Upsilon)f$ by (PL1)), and $S^{\mathrm{ad}}_j\phi_\alpha=\mathsf r_j(\alpha,S_j\varsigma,y)$
+and (PL11) give (ValLastX).
+\end{proof}
+
+\begin{proposition}[Place laws give the finite-integral laws]\label{res:P6.S6.R32}\Origin{F}
+Let $\mathfrak c$ be common data satisfying \textup{(com)} and the last volume tie, $\mathfrak v$ an admissible place-wise description
+of $\mathfrak c$, and $(\mathfrak t_s)_{s\in\mathfrak S}$ tuples satisfying \textup{(tup)} with place-wise descriptions $\mathfrak w_s$
+such that $(\mathfrak v,\mathfrak w_s)$ satisfies the place laws \textup{(PL1)} to \textup{(PL12)} of \cref{res:P6.S6.R32.L1} for every
+$s$. Then every $\mathfrak t_s$ satisfies \textup{(loc)}, and the family satisfies \textup{(ValX)} and \textup{(ValLastX)}.
+\end{proposition}
+\Lean{{\raggedright GlobalTheory.SeeSaw.placeLaws\_finiteIntegrals, GlobalTheory.T.seesaw\_place\_laws\_give\_finite\_integral\_laws,
+GlobalTheory.SeeSaw.VCom, GlobalTheory.SeeSaw.VTup, GlobalTheory.SeeSaw.ValX, GlobalTheory.SeeSaw.ValLastX, GlobalTheory.ValFin.valX,
+GlobalTheory.DStepCell.cell\_collapse, GlobalTheory.DStepSupp.main, GlobalTheory.DStepSuppSecond.integ\_support\par}}
+\begin{proof}
+(loc) for each $s$ is \cref{res:P6.S6.R32.L2}. (ValX) is \cref{res:P6.S6.R32.L3}; the contraction law of \cref{res:P6.S6.R21} and the
+flattening law of \cref{res:P6.S6.R16} enter its proof as stated there (the formalization carries them as hypotheses of
+\cref{res:P6.S6.R32.L3} and discharges them by those results). (ValLastX) is \cref{res:P6.S6.R32.L4}, which uses in addition, through
+\cref{res:P6.S6.R32.L11}, the last law \cref{res:P6.S6.R23}, the last seesaw identity \cref{res:P6.S6.R22} and the commutation of the
+Weil bi-action.
+\end{proof}
+
+\begin{remark}[Dependencies of \cref{res:P6.S6.R32}]\label{res:P6.S6.R32.L5}
+{\raggedright
+\Cref{res:P6.S6.R32} is proved from \cref{res:P6.S6.R32.L2,res:P6.S6.R32.L3,res:P6.S6.R32.L4} and the lemmas
+\cref{res:P6.S6.R32.L6,res:P6.S6.R32.L7,res:P6.S6.R32.L8,res:P6.S6.R32.L9,res:P6.S6.R32.L10,res:P6.S6.R32.L11}, together with the
+following results of other sections: the flattening lemma \cref{res:P6.S6.R16}, the equivariance of the BF flattening proved for
+\cref{res:P6.S6.R18}, \cref{res:P6.S6.R19}~(b), (c), \cref{res:P6.S6.R20,res:P6.S6.R21,res:P6.S6.R22,res:P6.S6.R23}, the mixed model
+formulas of the proof of \cref{res:P6.S6.R17.L1}, and \cref{res:P6.S6.R28.L1,res:P6.S6.R28.L3}. The commutation of the Weil bi-action,
+used in step (5) of the proof of \cref{res:P6.S6.R32.L11}, is \cref{res:P6.S6.R26.L2}~(b) (with (a), that the actions preserve
+bi-theta functions, and (c), their joint continuity).
+\par}
+\end{remark}
+
+\begin{remark}[Proofs written for this exposition]\label{res:P6.S6.R32.rem}
+The proof of \cref{res:P6.S6.R28.L1}~(d), the modulus computation in the proof of \cref{res:P6.S6.R28.L3}, the
+one-place step of \cref{res:P6.S6.R27.L2} and the proof of \cref{res:P6.S6.R32.L7} (whose formal proof is
+\texttt{GlobalTheory.\allowbreak{}CollapseFactor.\allowbreak{}collapse\_\allowbreak{}factor}) are written for this exposition from the Lean statements; they are not the formalization's
+proofs (which use, respectively, a product of coset cut-off functions, the product Haar measures of the semidirect
+products together with the invariance of the Haar measure of the flag unipotent group under conjugation by the smaller unitary
+group, and the analyticity of $K$-finite vectors from the theorems of \cref{res:A.6.2}, while in \cref{res:P6.S6.R28.L1}~(a) and (c) the formalization likewise uses a coset cut-off function and the indicator witnesses on $qK$; the formal proof of
+\cref{res:P6.S6.R32.L7} was not followed). The statements proved are the Lean statements (in
+\cref{res:P6.S6.R28.L1}~(c) and \cref{res:P6.S6.R28.L2} without the Lean hypothesis that $\mu_G$, resp.\ $\mu_1$, is right
+invariant, which the printed proofs do not use, and in \cref{res:P6.S6.R28.L1}~(d) without the Lean hypothesis that $\mu_{R\cap B}$ is inversion invariant, which follows from the unimodularity of $R$).
+\end{remark}

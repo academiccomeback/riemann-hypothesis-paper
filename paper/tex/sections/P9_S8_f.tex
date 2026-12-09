@@ -1,0 +1,513 @@
+% P9_S8_f.tex -- Part IX, section 8: Deep covers (units P9.S8.R13 and P9.S8.R16, file order).
+\begingroup\setlength{\emergencystretch}{5em}%
+
+\paragraph{Conventions of \cref{res:P9.S8.R13.L1}--\cref{res:P9.S8.R16}.}
+Throughout this chunk, notation and reserved letters ($x, \eps, b, a, m, k, t, n, f, r, o, q, d, u, u_0, j$) follow Section~0.2 and \cref{res:P9.S8.R01,res:P9.S8.R08}. For an admissible family $\Fam$ of parameter $\eps \in (0, 1/52)$, a point $\mathsf{P}$ of $\Fam$ at scale $x > \xF$ has CM host datum $(E, H, d, \dots)$ with totally real degree $f = [E^+ : \Q] = [E : \Q]/2 = \abs{\Pl}$ (so $[E : \Kd] = f$ for $\Kd = \Q(\sqrt{-d})$), chain parameters $(k, m)$ with common rank $r = k + m - 1$, and size data $b, \Lx = x^\eps, P_*, \err := f m b \Lx \log\log x$. At a stage $1 \le j < m$, the $j$-th unitary Shimura datum $\mathrm{Dw}_j$ has signature $\sig{p_j}{q_j} = \sig{k + j - 1}{m - j}$ ($p_j + q_j = r$), flag dimension $d_{\mathrm{Fl}} := f\binom{r}{2}$, run length $T := \ceil{P_*^2 d_{\mathrm{Fl}}^2 k / m}$, lift weight $\kappa_j$ of $\ell^1$-norm $\Pi(\kappa_j)$, and $u_1$ ranging over quotient weights attached to $(u_{\mathrm{wt}}(\kappa_j), c_0, k-2, T)$ (\cref{res:P9.S8.R01}, \cref{res:P9.S8.R08}), with Vandermonde defect ratio $\rho_B(u_1) := 1 - \mathrm{Vdm}(u_1 - 3r\eta)/\mathrm{Vdm}(u_1)$ and $z(u_1) := 7\bigl(d_{\mathrm{Fl}}^2 / T + d_{\mathrm{Fl}}\,\rho_B(u_1)\bigr)$. For a deep cover $Y$ over coefficient field $F_Y$ and component $Z$ of $Y$, we write $S_w(Z)_{\cO_{F_Y}} := \Lambda^{\mathrm{alg}}(Z, w)$ for the integral cusp-form lattice, $\rk_Z(w) := \rk_{\cO_{F_Y}} \Lambda^{\mathrm{alg}}(Z, w)$ for its lattice rank (equal to $\dim_{F_Y} S_w(Z)$ whenever $Z$ is good at $w$), and $\rk_Y(w) := \rk_{\cO_{F_Y}} \Lambda^{\mathrm{alg}}(Y, w)$. Over a finite place $\lambda$ of $F_Y$ (or $F_0$), a discrete valuation ring $(T, \iota, e_0)$ over $\lambda$ has ramification index $e_0 \in \N_{>0}$ (satisfying $v_T(\iota(z)) = e_0\, v_\lambda(z)$ on the coefficient field) and normalised valuation $v_T(\cdot)/e_0 \in \R \cup \{+\infty\}$ (sending $0 \mapsto +\infty$). In \cref{res:P9.S8.R13,res:P9.S8.R16.L3,res:P9.S8.R16.L4,res:P9.S8.R16}, an assertion \emph{for admissible families at large scale} means that it is closed (\cref{res:P3.S4.R10}) on the class $\clsA_{\mathrm{hyp}}$ of families satisfying the standing family hypotheses (\cref{res:P9.S9.R11}): there exists $\eps_1 > 0$ such that for every $\eps \in (0, \eps_1]$ there is a largeness threshold $\mathbf{K}$ such that for every family $\Fam \in \clsA_{\mathrm{hyp}}$ of parameter $\eps$ and every $\CH \in \R$ at which $\Fam$ is $\mathbf{K}$-large, there exists $x_0$ (depending on $\Fam$ and $\CH$) such that the conclusion holds for all $x > \max(\xF, x_0)$, all points $\mathsf{P}$ of $\Fam$ at scale $x$ satisfying the standing point conditions (\cref{res:P9.S8.R08}), and all stages $1 \le j < m$; the hypotheses stated ``for admissible families at large scale'' are read in the same closed sense. A \emph{good $\Lx$-cover} of $\mathsf{P}$ at stage $j$ is a good $\Lx$-cover of $\mathrm{Sh}_j$ in the sense of \cref{res:P9.S8.R01}~\textup{(a)} (so $e = \floor{3\Lx/\log 3}_+$ and $o = 391(fr\Lx)^2$); a good deep cover with unspecified $(e,o)$ is not enough for these closed statements. Local auxiliary integers, weights, indices, and primes are denoted with sans-serif, bold, or distinct letters ($\mathsf{r}', \mathsf{K}, \mathsf{d}, \mathsf{s}, \mathbf{a}, \mathsf{n}_0, \mathbf{c}, \ell, p$) to avoid colliding with the reserved global symbols.
+
+%=====================================================================
+\begin{lemma}[Nefness of dominant weight line bundles on toroidal flag models]\label{res:P9.S8.R13.L1}\Origin{F}
+Let $E$ be a CM number field with CM type $\Pl$ and host datum $H$, let $D$ be a unitary PEL datum for $H$ of signature $\sig{p_0}{q_0}$ ($p_0, q_0 \in \N$, $r_0 := p_0 + q_0$), let $l$ be a level with moduli scheme $X_o$ and coefficient field $F$ such that $F$ is algebraically closed in the function field $\Omega(Z)$ of every irreducible component $Z$ of $(X_o)_F$, and let $\mathcal{F}$ be a toroidal flag compactification over $F$ (\cref{res:P9.S8.R01}, \cref{res:P9.S8.R09}) with component $Z$ and structural flag scheme $Y_0(\mathcal{F}, Z)$ over $\operatorname{Spec} F$. Assume the standard projective/nefness, toroidal compactification, and semi-abelian $\Lie$ semi-negativity inputs (\cref{res:A.9.2}, \cref{res:A.9.8}, \cref{res:A.9.12}).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item On any integral toroidal model $Y_0$ of $X_o$ over a ring $\mathcal{O}$ mapping to $F$, the Lie algebra bundle $\Lie(G^{\mathrm{univ}})$ admits a compatible family of local basis frames over the standard chart open subsets whose transition matrices match the integral flag-model change-of-basis matrices. More generally, for any scheme $S$, any $\mathcal{O}_S$-module $\mathcal{E}$, any integer $\mathsf{r}' \in \N$, and any line bundle $\mathcal{L}$ on $S$ with open cover $(U_\alpha)$ and transition cocycles $(g_{\alpha\beta})$, whenever local sections $s_{\alpha,1},\dots,s_{\alpha,\mathsf{r}'} \in \mathcal{E}(U_\alpha)$ are $\mathcal{O}_S(V)$-linearly independent on every open $V \subseteq U_\alpha$ and transform on overlaps by $s_{\beta,\nu} = \sum_{\mu=1}^{\mathsf{r}'} A_{\alpha\beta,\mu\nu} s_{\alpha,\mu}$ with matrices $A_{\alpha\beta} \in M_{\mathsf{r}'}(\mathcal{O}_S(U_\alpha \cap U_\beta))$ satisfying $\det(A_{\alpha\beta}) = g_{\alpha\beta}$, there exists a locally free subsheaf $\mathcal{W} \hookrightarrow \mathcal{E}$ of rank $\mathsf{r}'$ with $\det(\mathcal{W}) \cong \mathcal{L}$.
+\item For every integer weight vector $\lambda = (\lambda_{\tau, s})_{\tau \in \Pl,\, 0 \le s < r_0} \in \Z^{\Pl \times \{0,\dots,r_0-1\}}$ having non-negative consecutive gaps, meaning $\lambda_{\tau, s} - \lambda_{\tau, s+1} \ge 0$ for every $\tau \in \Pl$ and every $0 \le s < r_0 - 1$, the associated weight line bundle $L_0(\lambda)$ on $Y_0(\mathcal{F}, Z)$ is nef over $F$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}NefWt.\allowbreak{}weight\_line\_bundle\_isNef, GlobalTheory.\allowbreak{}T.\allowbreak{}hodgeBundle\_tailWeight\_nef, GlobalTheory.\allowbreak{}T.\allowbreak{}hodgeBundle\_headWeight\_nef, GlobalTheory.\allowbreak{}T.\allowbreak{}hodgeBundle\_unitWeight\_nef, GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_lieBundle\_frames\_charts\_change\_basis, GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_locallyFree\_subsheaf\_det\_iso, GlobalTheory.\allowbreak{}SubGlue.\allowbreak{}exists\_sub\_isVB\_lbIso\_det, GlobalTheory.\allowbreak{}NefHodge.\allowbreak{}curveTest\_stepEx, GlobalTheory.\allowbreak{}NefHodge.\allowbreak{}isNef\_stepEx, GlobalTheory.\allowbreak{}NefStep.\allowbreak{}isNef\_hodgeBundle\_tailWeight, GlobalTheory.\allowbreak{}NefUnit.\allowbreak{}isGenerated\_unitWt, GlobalTheory.\allowbreak{}NefWt.\allowbreak{}decomp}\par}
+
+\begin{proof}
+We first establish \textup{(a)} and then decompose $\lambda$ in \textup{(b)} into fundamental head, tail, and unit pieces.
+
+\medskip\noindent\emph{Step 1: Chart frames and determinant subsheaves.}
+For each flag chart $M$ on the integral model $Y_0$, the local trivialisation of the universal semi-abelian Lie bundle $\Lie(G^{\mathrm{univ}})$ selects a generating family of local sections on the chart open set $U_M$, whose uniqueness property ensures that on any overlap $U_M \cap U_{M'}$ the frame on $U_{M'}$ transforms by the integral flag-model change-of-basis matrix (formalised as \LeanRef{GlobalTheory.\allowbreak{}ChartLieFrame.\allowbreak{}exists\_lieFrame}). Given a line bundle $\mathcal{L}$ on a scheme $S$ with open cover $(U_\alpha)$, $\mathcal{O}_S$-module $\mathcal{E}$, integer $\mathsf{r}' \in \N$, and local sections $(s_{\alpha,1},\dots,s_{\alpha,\mathsf{r}'})$ that are $\mathcal{O}_S(V)$-linearly independent on every open $V \subseteq U_\alpha$ and transform by $s_{\beta,\nu} = \sum_{\mu=1}^{\mathsf{r}'} A_{\alpha\beta,\mu\nu} s_{\alpha,\mu}$ with $\det(A_{\alpha\beta}) = g_{\alpha\beta}$ (the cocycle of $\mathcal{L}$), consider the subsheaf $\mathcal{W} \subseteq \mathcal{E}$ generated locally on $U_\alpha$ by $s_{\alpha,1},\dots,s_{\alpha,\mathsf{r}'}$. On every $V \subseteq U_\alpha$, the transition relations imply that every section in $\mathcal{W}(V)$ lies in the $\mathcal{O}_S(V)$-span of $s_{\alpha,1},\dots,s_{\alpha,\mathsf{r}'}$, so $(s_{\alpha,\nu})$ is a local frame of $\mathcal{W}$, making $\mathcal{W}$ locally free of rank $\mathsf{r}'$ with $\det(\mathcal{W}) \cong \mathcal{L}$.
+
+\medskip\noindent\emph{Step 2: Nefness of head, tail, and unit weights.}
+Since $Y_0(\mathcal{F}, Z)$ is smooth and projective over $F$ (since $F$ is algebraically closed in $\Omega(Z)$, by the toroidal flag construction), it admits an ample line bundle, and a line bundle on $Y_0(\mathcal{F}, Z)$ is nef over $F$ if and only if its pullback along every morphism $g \colon C \to Y_0(\mathcal{F}, Z)$ from a smooth projective curve $C$ over any characteristic-zero field extension has non-negative degree (\cref{res:A.9.2}).
+
+For $\tau \in \Pl$ and $0 \le s < p_0$, define the \emph{head weight} $\mathrm{head}(\tau, s)$ taking the value $1$ at $(\tau, \nu)$ for $0 \le \nu \le s$ and $0$ elsewhere. The line bundle $L_0(\mathrm{head}(\tau, s))$ is the dual determinant of the rank-$(s+1)$ step subbundle in the $\tau$-flag filtration. Pulling the flag charts back along a curve $g \colon C \to Y_0(\mathcal{F}, Z)$ yields, via Step~1 applied to the tautological rank-$(s+1)$ step subbundle inside $\Lie(G^{\mathrm{univ}}_C)$, a locally free subsheaf $\mathcal{W} \hookrightarrow \Lie(G^{\mathrm{univ}}_C)$ of rank $s+1$ with $\det(\mathcal{W})^\vee \cong g^* L_0(\mathrm{head}(\tau, s))$. By semi-negativity of $\Lie$ of a semi-abelian scheme over a curve (\cref{res:A.9.12}), $\deg_C \det(\mathcal{W})^\vee \ge 0$. Thus $L_0(\mathrm{head}(\tau, s))$ is nef.
+
+For $\tau \in \Pl$ and $p_0 \le s < r_0 - 1$, define the \emph{tail weight} $\mathrm{tail}(\tau, s)$ taking the value $-1$ at $(\tau, \nu)$ for $s < \nu < r_0$ and $0$ elsewhere. By the polarisation symmetry between $\tau$ and its complex conjugate $\bar\tau$ (swapping signatures $p_0$ and $q_0$), $L_0(\mathrm{tail}(\tau, s))$ is isomorphic to the step line bundle at $(\bar\tau, r_0 - 1 - s)$, where $0 \le r_0 - 1 - s < q_0$ because $p_0 \le s < r_0 - 1$ (formalised as \LeanRef{GlobalTheory.\allowbreak{}NefStep.\allowbreak{}L₀\_tailWt}). Since $q_0$ is the multiplicity of $\bar\tau$, the same semi-negativity argument for $\Lie(G^{\mathrm{univ}}_C)$ along $\bar\tau$ shows that $L_0(\mathrm{tail}(\tau, s))$ is nef.
+
+For $\tau \in \Pl$ and $\epsilon \in \{1, -1\}$, define the \emph{unit weight} $\mathrm{unit}(\tau, \epsilon)$ taking the constant value $\epsilon$ at $(\tau, \nu)$ for all $0 \le \nu < r_0$ and $0$ elsewhere. By triviality of the determinant line bundle on the toroidal compactification (\cref{res:P9.S8.R11}, \cref{res:A.9.8}), the global section over the regular open stratum pulls back to a base-point-free generating section of $L_0(\mathrm{unit}(\tau, \pm 1))$ on $Y_0(\mathcal{F}, Z)$. Every globally generated line bundle on a projective variety is nef (\cref{res:A.9.2}).
+
+\medskip\noindent\emph{Step 3: Weight decomposition.}
+Suppose $\lambda \in \Z^{\Pl \times \{0,\dots,r_0-1\}}$ satisfies $\gap(\lambda_{\tau})_s := \lambda_{\tau, s} - \lambda_{\tau, s+1} \ge 0$ for all $\tau \in \Pl$ and $0 \le s < r_0 - 1$. If $r_0 = 0$, then $\lambda = 0$ and $L_0(0)$ is trivial, hence nef. When $r_0 \ge 1$, for each $\tau \in \Pl$ set
+\[
+c_\tau := \lambda_{\tau, r_0 - 1} + \sum_{s = p_0}^{r_0 - 2} \gap(\lambda_\tau)_s \in \Z.
+\]
+Summing by parts from $\lambda_{\tau, \nu} = \lambda_{\tau, r_0-1} + \sum_{s=\nu}^{r_0-2} \gap(\lambda_\tau)_s$ decomposes $\lambda$ as a non-negative integer combination of the fundamental nef weights:
+\begin{multline*}
+\lambda = \sum_{\tau \in \Pl} \Biggl(\, \sum_{s = 0}^{p_0 - 1} \gap(\lambda_\tau)_s\,\mathrm{head}(\tau, s) + \sum_{s = p_0}^{r_0 - 2} \gap(\lambda_\tau)_s\,\mathrm{tail}(\tau, s) \\
++ \pos{c_\tau}\,\mathrm{unit}(\tau, 1) + \pos{-c_\tau}\,\mathrm{unit}(\tau, -1) \Biggr)
+\end{multline*}
+(an elementary finite telescoping verification, formalised as \LeanRef{GlobalTheory.\allowbreak{}NefWt.\allowbreak{}decomp}). Since all coefficients are non-negative integers and each summand defines a nef line bundle on $Y_0(\mathcal{F}, Z)$ by Step~2, the Picard class of $L_0(\lambda)$ is a non-negative integer combination of nef classes, so $L_0(\lambda)$ is nef.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Intersection-theoretic lower and upper bounds for cusp-form ranks]\label{res:P9.S8.R13.L2}\Origin{F}
+Let $Y$ be an $(e,o)$-good deep cover of stage $j$ ($1 \le j < m$, with signature $\sig{p_j}{q_j}$ satisfying $p_j, q_j \ge 1$ and $f > 2$) of a chain core satisfying the level and pinning laws of \cref{res:P9.S6.R01,res:P9.S8.R01} (for some $e \in \N$, $o \in \R$), let $Z$ be an irreducible component of $Y$ with flag dimension $d_{\mathrm{Fl}} := f \binom{r}{2} \ge 1$, let $\deg_Z(w) \in \N$ denote the projective image degree of $Z$ under weight-$w$ cusp forms (\cref{res:P9.S8.R11}), and let $\mathrm{topDeg}_Z(w) := v_0(Z)\,\mathrm{Vdm}(w) \in \R$ be its proportionality top degree (\cref{res:P9.S8.R09}). Assume the projective/nefness, Nadel vanishing, principalisation, arithmetic Hilbert--Samuel, toroidal compactification, proportionality, Grothendieck deformation, and semi-abelian $\Lie$ semi-negativity inputs (\cref{res:P9.S2.R18}, \cref{res:P9.S8.R09}, \cref{res:P9.S8.R11}, \cref{res:A.9.1}, \cref{res:A.9.2}, \cref{res:A.9.3}, \cref{res:A.9.6}, \cref{res:A.9.7}, \cref{res:A.9.8}, \cref{res:A.9.10}, \cref{res:A.9.12}). Set
+\[
+G_{\mathrm{wt}} := (d_{\mathrm{Fl}} + 3)\Bigl(\binom{d_{\mathrm{Fl}}+1}{2} + 4r + d_{\mathrm{Fl}} + 3\Bigr).
+\]
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Let $P$ be a weight-partition tuple (\cref{res:P9.S8.R01}) of step length $T \ge d_{\mathrm{Fl}} + 1$ with quotient weights $u_1, u_2$ and run weights $P.\mathrm{wt}(s)$ ($0 \le s \le T$). Suppose that $\gap(u_1) \ge G_{\mathrm{wt}}$ and that the weight-$u_1$ cusp-form ratio map is birational on $Z$. Then
+\[
+\binom{T-1}{d_{\mathrm{Fl}}}\,\deg_Z(u_1) \le \rk_Z\bigl(P.\mathrm{wt}(T)\bigr).
+\]
+\item Let $w, \lambda \in \Z^{\Pl \times \{0,\dots,r-1\}}$ be integer weights such that $\gap(w) \ge G_{\mathrm{wt}}$, both $\lambda_\tau$ and $N_0 w_\tau - \lambda_\tau$ are antitone for every $\tau \in \Pl$, and $N_0, a_0 \in \N$ satisfy
+\[
+N_0 \cdot \mathrm{topDeg}_Z(w) < (a_0 + 1)\,\deg_Z(w).
+\]
+Then $\rk_Z(\lambda) \le \binom{a_0 + d_{\mathrm{Fl}}}{d_{\mathrm{Fl}}}\,\deg_Z(w)$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}ShareRowsNef.\allowbreak{}nef\_share\_lower\_bound, GlobalTheory.\allowbreak{}HSCore.\allowbreak{}CompShare.\allowbreak{}choose\_mul\_compDeg\_le, GlobalTheory.\allowbreak{}T.\allowbreak{}arithHilbertSamuel\_rankDegree\_share\_le, GlobalTheory.\allowbreak{}HSApp.\allowbreak{}exists\_weight\_sections\_nonvanishing, GlobalTheory.\allowbreak{}HSApp.\allowbreak{}hodge\_bundle\_nef\_and\_big, GlobalTheory.\allowbreak{}HSApp.\allowbreak{}ratGen\_of\_birOn, GlobalTheory.\allowbreak{}HSApp.\allowbreak{}birational\_of\_ratGen, GlobalTheory.\allowbreak{}JetRank.\allowbreak{}jet\_bundle\_rank\_le, GlobalTheory.\allowbreak{}JetRank.\allowbreak{}finrank\_cusp\_le, GlobalTheory.\allowbreak{}JetRank.\allowbreak{}globalSections\_dim\_le\_of\_intersection\_bound, GlobalTheory.\allowbreak{}JetRank.\allowbreak{}exists\_step, GlobalTheory.\allowbreak{}JetRank.\allowbreak{}topSelf\_moving, GlobalTheory.\allowbreak{}NefCuspGrowth.\allowbreak{}topSelf\_le\_growthOn, GlobalTheory.\allowbreak{}JetRank.\allowbreak{}interNum\_cons\_le}\par}
+
+\begin{proof}
+Fix a smooth projective toroidal flag compactification $Y_0(\mathcal{F}, Z)$ over $F_Y$ (existing because $d_{\mathrm{Fl}} \ge 1$ and $Y$ satisfies the function-field algebraic-closure condition; \cref{res:P9.S8.R01}). By toroidal extension and vanishing (\cref{res:P9.S8.R09}, \cref{res:A.9.8}), the cusp-form space $S_w(Z)$ injects into $H^0(Y_0(\mathcal{F}, Z), L_0(w))$ for every weight $w$.
+
+\medskip\noindent\emph{Step 1: Proof of \textup{(a)}.}
+From $\gap(u_1) \ge G_{\mathrm{wt}}$ and the weight-partition identities, $u_1$, $u_2$, and all run weights $P.\mathrm{wt}(s)$ ($0 \le s \le T$) have consecutive gaps at least $1$, hence are good on $Y$ and on $Z$ by domain lattice regularity (\cref{res:P9.S8.R08}; \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}covering\_domain\_lattice\_regularity}). Using Nadel vanishing (\cref{res:P9.S8.R11}, \cref{res:A.9.3}) and the logarithmic Kodaira--Spencer isomorphism on the flag resolution produces cusp frames at $u_1$ and $u_2$ together with a resolution $R \to Y_0(\mathcal{F}, Z)$ carrying the Hilbert--Samuel flag data. Consider the mixed weight $\tilde\lambda := u_2 + d_{\mathrm{Fl}} u_1$. By \cref{res:P9.S8.R13.L1}\textup{(b)}, $L_0(\tilde\lambda)$ is nef on $Y_0(\mathcal{F}, Z)$, and its pullback to $R$ remains nef. Moreover, on the regular open locus $U_0 \subseteq Y_0(\mathcal{F}, Z)$, a large tensor multiple $m_0 \tilde\lambda$ dominates an ample line bundle $\mathcal{A}$ up to an effective nef weight bundle $L_0(\mu)$ (via Kodaira-type positivity of the Hodge metric, \cref{res:P9.S8.R09}); hence $m_0 m' L_0(\tilde\lambda)$ has class $\mathcal{A}^{\otimes m'} \otimes L_0(\mu)^{\otimes m'} \otimes \mathcal{D}$ with $\mathcal{D}$ effective, so $L_0(\tilde\lambda)$ is big on $Y_0(\mathcal{F}, Z)$ (\cref{res:A.9.2}) and its birational pullback $L_R$ to $R$ is both nef and big. Next, because cusp-form ratios at weight $u_1$ generate the function field of $Z$ and sections match global sections over the open locus, the rational map defined by the moving line bundle on $R$ is birational onto its image, and its image degree $\delta$ agrees with $\deg_Z(u_1)$. Applying the Hilbert--Samuel rank-degree lower bound (\cref{res:P9.S2.R18}, \cref{res:A.9.6}, via the rank-degree adapter formalised as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}arithHilbertSamuel\_\allowbreak{}rankDegree\_share\_le}) to $L_R$ and step $T$ yields
+\[
+\binom{T-1}{d_{\mathrm{Fl}}}\,\deg_Z(u_1) \le \dim_{F_Y} S_{P.\mathrm{wt}(T)}(Z) = \rk_Z\bigl(P.\mathrm{wt}(T)\bigr),
+\]
+where the final equality uses goodness of $P.\mathrm{wt}(T)$ on $Z$.
+
+\medskip\noindent\emph{Step 2: Hyperplane-cut global section bound.}
+We claim that on any integral projective scheme $X$ over a field $\mathsf{K}$ with $\dim X \le \mathsf{d}$ ($\mathsf{d} \in \N$), any globally generated line bundle $\mathcal{M}$ on $X$, and any $\mathsf{a}_0 \in \N$, if a line bundle $\mathcal{B}$ satisfies
+\[
+\bigl(\mathcal{B} \cdot \mathcal{M}^{\mathsf{d}-1}\bigr) < (\mathsf{a}_0 + 1)\,\mathcal{M}^{\mathsf{d}} \quad\text{(when $\mathsf{d} \ge 1$)},
+\]
+then $h^0(X, \mathcal{B}) \le \binom{\mathsf{a}_0 + \mathsf{d}}{\mathsf{d}}\,\mathcal{M}^{\mathsf{d}}$. For $\mathsf{d} = 0$, the identity $\chi(\mathcal{B}) = h^0(\mathcal{B})$ and $\mathcal{M}^0 = 1$ give $h^0(\mathcal{B}) = 1 \le 1 \cdot 1$ (since $X$ is integral and finite over $\mathsf{K}$). For $\mathsf{d} \ge 1$, passing to a purely transcendental base change $K = \mathrm{Frac}(\mathsf{K}[T_1,\dots,T_M])$ determined by a generating system of sections of $\mathcal{M}$, the generic hyperplane section $H \subset X_K$ cut out by a generic section $\mathsf{s} \in H^0(X_K, \mathcal{M}_K)$ is integral (or empty) of Krull dimension at most $\mathsf{d}-1$, preserves intersection numbers ($\mathcal{M}_H^{\mathsf{d}-1} = \mathcal{M}^{\mathsf{d}}$ and $(\mathcal{B}|_H \cdot \mathcal{M}_H^{\mathsf{d}-2}) = (\mathcal{B} \cdot \mathcal{M}^{\mathsf{d}-1})$), and fits into the exact restriction bound $h^0(X, \mathcal{B}) \le h^0(X, \mathcal{B} \otimes \mathcal{M}^{-1}) + h^0(H, \mathcal{B}|_H)$. Inducting first on $\mathsf{d}$ (which bounds $h^0(H, \mathcal{B}|_H) \le \binom{\mathsf{a}' + \mathsf{d} - 1}{\mathsf{d} - 1}\mathcal{M}^{\mathsf{d}}$) and then on $\mathsf{a}' \le \mathsf{a}_0 + 1$ (where the base $\mathsf{a}' = 0$ forces $h^0(X, \mathcal{B}) = 0$ because a non-zero section would give $(\mathcal{B} \cdot \mathcal{M}^{\mathsf{d}-1}) \ge 0$ by nefness of $\mathcal{M}$), the Pascal identity $\binom{\mathsf{a}'+\mathsf{d}}{\mathsf{d}} = \binom{\mathsf{a}'+\mathsf{d}-1}{\mathsf{d}} + \binom{\mathsf{a}'+\mathsf{d}-1}{\mathsf{d}-1}$ yields $h^0(X, \mathcal{B}) \le \binom{\mathsf{a}_0 + \mathsf{d}}{\mathsf{d}}\mathcal{M}^{\mathsf{d}}$.
+
+\medskip\noindent\emph{Step 3: Proof of \textup{(b)}.}
+Because $\gap(w) \ge G_{\mathrm{wt}}$, the weight-$w$ cusp-form bundle is base-point-free on the open flag locus $U_0 \subseteq Y_0(\mathcal{F}, Z)$ and defines a birational map on $Z$ (\cref{res:P9.S8.R11}, \cref{res:A.9.3}). Principalisation (\cref{res:A.9.1}) gives a smooth projective modification $\sigma \colon R \to Y_0(\mathcal{F}, Z)$ on which the linear system $S_w(Z)$ moves cleanly: there is an effective Cartier divisor $\Delta_1$ with globally generated moving bundle $\mathcal{M} := \sigma^* L_0(w)(-\Delta_1)$ whose top self-intersection satisfies $\mathcal{M}^{d_{\mathrm{Fl}}} = \deg_Z(w)$. Since $\lambda$ and $N_0 w - \lambda$ are antitone in each row (hence have non-negative gaps), \cref{res:P9.S8.R13.L1}\textup{(b)} shows that $L_0(w)$, $L_0(\lambda)$, and $L_0(N_0 w - \lambda)$ are nef on $Y_0(\mathcal{F}, Z)$, and hence their pullbacks to $R$ are nef. By proportionality and nef top-intersection comparison (using \cref{res:P9.S8.R09}), we have $L_0(w)^{d_{\mathrm{Fl}}} \le \mathrm{topDeg}_Z(w)$. Moreover, because $\sigma^* L_0(w) = \mathcal{M} \otimes \mathcal{O}(\Delta_1)$ with $\Delta_1$ effective and $N_0\,\sigma^* L_0(w) = \sigma^* L_0(\lambda) \otimes \sigma^* L_0(N_0 w - \lambda)$ with $\sigma^* L_0(N_0 w - \lambda)$ nef, intersection monotonicity for nef classes gives
+\begin{multline*}
+\bigl(\sigma^* L_0(\lambda) \cdot \mathcal{M}^{d_{\mathrm{Fl}} - 1}\bigr)
+\le N_0\, L_0(w)^{d_{\mathrm{Fl}}}
+\le N_0\,\mathrm{topDeg}_Z(w) \\
+< (a_0 + 1)\,\deg_Z(w)
+= (a_0 + 1)\,\mathcal{M}^{d_{\mathrm{Fl}}}.
+\end{multline*}
+Applying Step~2 to $(R, \mathcal{M}, \sigma^* L_0(\lambda))$ with $\mathsf{d} = d_{\mathrm{Fl}}$ and $\mathsf{a}_0 = a_0$ bounds $\rk_Z(\lambda) \le \dim_{F_Y} S_\lambda(Z) \le h^0(Y_0(\mathcal{F},Z), L_0(\lambda)) \le h^0(R, \sigma^* L_0(\lambda)) \le \binom{a_0 + d_{\mathrm{Fl}}}{d_{\mathrm{Fl}}}\,\deg_Z(w)$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Binomial jet-count inequalities and flat-twist rank invariance]\label{res:P9.S8.R13.L3}\Origin{F}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Let $D_0 \ge 2$ and $T \ge D_0 + 1$ be integers, let $0 \le \rho \le \frac12$, and let $\delta, r_{\mathrm{c}} \ge 0$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item If $a_0 \in \N$ satisfies $T + D_0 + 3 \le a_0 \le \frac{T + D_0 + 3}{1 - \rho}$ and $r_{\mathrm{c}} \le \binom{a_0 + D_0}{D_0}\delta$, then
+\[
+\Bigl(1 - 7\Bigl(\frac{D_0^2}{T} + D_0\rho\Bigr)\Bigr) r_{\mathrm{c}} \le \binom{T - 1}{D_0}\delta.
+\]
+\item If $1000 D_0^2 \le T$ and $7\bigl(D_0^2/T + D_0\rho\bigr) \le \frac12$, then $a_0 := \floor{(T + D_0 + 4)/(1 - \rho)}$ satisfies $T + D_0 + 4 < (a_0 + 1)(1 - \rho)$ and
+\[
+\binom{a_0 + D_0}{D_0} \le \Bigl(1 + 7\Bigl(\frac{D_0^2}{T} + D_0\rho\Bigr)\Bigr)\binom{T - 1}{D_0}.
+\]
+\end{enumerate}
+\item Let $Y$ be an $(e,o)$-good deep cover of stage $j$ ($1 \le j < m$, $p_j, q_j \ge 1$, $f > 2$) of a chain core satisfying the level and pinning laws of \cref{res:P9.S6.R01,res:P9.S8.R01}, and suppose flat sections exist on $Y$ with a common degree (\cref{res:P9.S7.R15}): there is $c_1 \in \R$ such that for every component $Z$ and every $\tau \in \Pl$ a flat section of $Y$ over $Z$ at $\tau$ exists and every such flat section has degree $-c_1$. Then twisting by any parallel weight $(w_\tau)_{\tau \in \Pl} \in \Z^{\Pl}$ preserves every component lattice rank: $\rk_Z(\lambda + \mathrm{par}(w_\bullet)) = \rk_Z(\lambda)$ for every integral weight $\lambda \in \Z^{\Pl \times \{0,\dots,r-1\}}$ and every component $Z$. Moreover, let $(\mathbf{a}, \mathsf{n})$ be a weight datum ($\mathbf{a} \colon \Hom(E,\C) \times \N \to \N$ antitone in the second variable for every embedding, $\mathsf{n} \in 2\N$), write $\lambda_0(\mathbf{a},\mathsf{n})_{\tau,i} := \mathbf{a}(\tau,i) + \mathsf{n}/2$ for $i < p_j$ and $\lambda_0(\mathbf{a},\mathsf{n})_{\tau,i} := -\mathbf{a}(\bar\tau, q_j - 1 - (i - p_j)) - \mathsf{n}/2$ for $i \ge p_j$ ($\tau \in \Pl$), and for a cutoff $k_{\mathrm{c}} \in \N$ put $i_{\mathrm{c}} := \max(k_{\mathrm{c}}, 1) - 1$, $\mathrm{anchor}_\tau := \lambda_0(\mathbf{a},\mathsf{n})_{\tau, i_{\mathrm{c}}}$ if $i_{\mathrm{c}} < r$ and $0$ otherwise, $u_{\mathrm{wt}}(\mathbf{a}, \mathsf{n}, k_{\mathrm{c}}) := \lambda_0(\mathbf{a},\mathsf{n}) - \mathrm{par}(\mathrm{anchor})$, and, for $s \in \Z$, let $G(s) := (\mathbf{a}, \mathsf{n}) + \mathrm{wt}(s\eta, 0)$ be the shifted Borel weight pair (sum of weight pairs, \cref{res:P9.S8.R01}~\textup{(b)}). Then for every cutoff $k_{\mathrm{c}} \in \N$ and every $s \in \Z$ such that $Y$ is good at $G(s)$,
+\[
+\rk_Y\bigl(G(s)\bigr) = \sum_{Z} \rk_Z\bigl(u_{\mathrm{wt}}(\mathbf{a}, \mathsf{n}, k_{\mathrm{c}}) + s\eta\bigr),
+\]
+where the sum runs over the finite set of components $Z$ of $Y$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}share\_bound\_of\_jet\_count, GlobalTheory.\allowbreak{}choose\_mul\_one\_sub\_le\_choose, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}HodgeSteps.\allowbreak{}exists\_jet\_order, GlobalTheory.\allowbreak{}choose\_rank\_ratio\_le, GlobalTheory.\allowbreak{}TwistRank.\allowbreak{}flat\_twist\_rank\_eq, GlobalTheory.\allowbreak{}T.\allowbreak{}twisted\_flat\_bundle\_ranks, GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_twisted\_section\_with\_deep\_root}\par}
+
+\begin{proof}
+\emph{Part \textup{(a)}.} We first note that for integers $D_0 \le M_0 \le N_0$ and any real $\xi \ge 0$ satisfying $N_0 - M_0 \le \xi (N_0 - D_0 + 1)$, one has
+\[
+\binom{N_0}{s}(1 - s\xi) \le \binom{M_0}{s} \qquad \text{for all } 0 \le s \le D_0,
+\]
+by induction on $s$: the step reduces via $(s+1)\binom{M}{s+1} = (M-s)\binom{M}{s}$ to $(N_0 - s)(1 - (s+1)\xi) \le (M_0 - s)(1 - s\xi)$, which expands to $N_0 - M_0 \le \xi(N_0 - s + (N_0 - M_0)s) \le \xi(N_0 - D_0 + 1)$ whenever $s \le D_0$ (\LeanRef{GlobalTheory.\allowbreak{}choose\_mul\_one\_sub\_le\_choose}). For \textup{(i)}, set $N_0 := a_0 + D_0$, $M_0 := T - 1$, and $\xi := 4D_0/T + \rho$. Then $N_0 - M_0 = a_0 + D_0 - T + 1$. Using $a_0(1-\rho) \le T + D_0 + 3$, $4D_0 \le \frac{4D_0}{T}(a_0 + 1)$, and $D_0 \ge 2$, we obtain $N_0 - M_0 \le \xi(N_0 - D_0 + 1)$. Hence $\binom{a_0 + D_0}{D_0}(1 - D_0\xi) \le \binom{T-1}{D_0}$; since $1 - 7(D_0^2/T + D_0\rho) \le 1 - D_0\xi = 1 - (4D_0^2/T + D_0\rho)$, multiplying by $\delta$ (or trivially when the left factor is non-positive) proves \textup{(i)}.
+
+For \textup{(ii)}, $a_0 = \floor{(T + D_0 + 4)/(1 - \rho)}$ satisfies $T + D_0 + 4 < (a_0 + 1)(1 - \rho)$ immediately. Because $7(D_0^2/T + D_0\rho) \le \frac12$ and $D_0 \ge 2$, we have $\rho \le \frac{1}{28} \le \frac14$ and $1000 D_0^2 \le T$ gives $2000 D_0 \le T$ (so $20 D_0 \le T$). Write $b_0 := T - 1 - D_0$ and $\eta_0 := \frac{2D_0 + 5 + \rho T}{(1-\rho)(T - D_0)}$. Since $\frac{T+D_0+4}{1-\rho} \le b_0 + \frac{2D_0 + 5 + \rho T}{1-\rho} = b_0 + \eta_0 (b_0 + 1)$, an induction on $s \le D_0$ using $\binom{a_0 + s + 1}{s + 1} = \frac{a_0 + s + 1}{s+1}\binom{a_0 + s}{s}$ (\LeanRef{GlobalTheory.\allowbreak{}choose\_add\_le\_pow\_mul\_choose\_add}) gives
+\[
+\binom{a_0 + D_0}{D_0} \le (1 + \eta_0)^{D_0}\binom{T - 1}{D_0} \le e^{D_0 \eta_0}\binom{T - 1}{D_0}.
+\]
+Using $(1 - \rho)(T - D_0) \ge \frac{27}{28}\cdot\frac{1999}{2000}\,T$, together with $D_0(2D_0+5) \le \frac{9}{2}D_0^2 \le \frac{9}{2000}T$ and $D_0\rho \le \frac{1}{14}$, yields
+\[
+D_0\eta_0 = \frac{D_0(2D_0+5)/T + D_0\rho}{(1-\rho)(1 - D_0/T)} \le \frac{\frac{9}{2000} + \frac{1}{14}}{\frac{27}{28}\cdot\frac{1999}{2000}} = \frac{4252}{53973} < \frac{1}{10}.
+\]
+The third-order Taylor bound for $\exp$ on $[0, 1/10]$ gives $e^y \le 1 + \frac{53}{50}y$ (\LeanRef{GlobalTheory.\allowbreak{}exp\_le\_one\_add\_of\_le\_tenth}). Weakening $(1 - \rho)(T - D_0)$ via $\rho \le \frac14$ and $20 D_0 \le T$ to $\frac{3}{4}\cdot\frac{19}{20}T = \frac{57}{80}T$, we obtain
+\begin{multline*}
+e^{D_0\eta_0} \le 1 + \frac{53}{50}\cdot \frac{80}{57}\Bigl(\frac{D_0(2D_0+5)}{T} + D_0\rho\Bigr) \\
+\le 1 + \Bigl(7\frac{D_0^2}{T} + \frac{3}{2} D_0\rho\Bigr) \le 1 + 7\Bigl(\frac{D_0^2}{T} + D_0\rho\Bigr),
+\end{multline*}
+since $\frac{53}{50}\cdot\frac{80}{57} = \frac{424}{285} \le \frac{3}{2}$ and $\frac{424}{285}\cdot\frac{9}{2} = \frac{1908}{285} < 7$ (formalised as \LeanRef{GlobalTheory.\allowbreak{}choose\_rank\_ratio\_le}).
+
+\medskip\noindent\emph{Part \textup{(b)}.}
+Fix a component $Z$ of $Y$. By the existence of flat sections (\cref{res:P9.S7.R15}), for any parallel weight $w_\bullet = (w_\tau)_{\tau \in \Pl}$ the product of powers of generating flat sections yields a nowhere-vanishing twisting section of parallel weight $\mathrm{par}(w_\bullet)$ whose Petersson and $v$-adic norms are constant and globally unit-balanced. Multiplication by this twisting section induces an $\cO_{F_Y}$-linear isomorphism between integral cusp-form lattices $\Lambda^{\mathrm{alg}}(Z, w)$ and $\Lambda^{\mathrm{alg}}(Z, w + \mathrm{par}(w_\bullet))$, preserving lattice ranks. Next, for any good even-parity shifted weight $G(s)$ ($s \in \Z$), the global lattice rank decomposes over the finitely many components as $\rk_Y(G(s)) = \sum_Z \rk_Z(G(s))$. On each component $Z$, $G(s)$ differs from $u_{\mathrm{wt}}(\mathbf{a}, \mathsf{n}, k_{\mathrm{c}}) + s\eta$ by a non-zero flat root-power twist $\mathrm{wt}(0, \mathsf{n}/2)$ together with a parallel anchor weight $\mathrm{par}(\mathrm{anchor}(\mathbf{a}, \mathsf{n}, k_{\mathrm{c}}))$. Raising a nowhere-vanishing deep-root twisting section (\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_twisted\_section\_with\_deep\_root}) to power $\mathsf{n}/2$ together with the parallel twist invariance already proved gives $\rk_Z(G(s)) = \rk_Z(u_{\mathrm{wt}}(\mathbf{a}, \mathsf{n}, k_{\mathrm{c}}) + s\eta)$, and summing over $Z$ proves the formula (formalised as \LeanRef{GlobalTheory.\allowbreak{}TwistRank.\allowbreak{}flat\_twist\_rank\_eq}).
+\end{proof}
+
+%=====================================================================
+\begin{proposition}[Ranks of cusp spaces on covers (\textsc{Share}, \textsc{Rk})]\label{res:P9.S8.R13}\Origin{F}
+Assume the classical algebraic/analytic inputs of \cref{res:P9.S8.R13.L2} and \cref{res:A.9.12}, and assume that for admissible families $\Fam$ at large scale the deep-goodness, size, flat-degree (\cref{res:P9.S7.R15}), and cover-degree (\cref{res:P9.S8.R11}) conditions hold (\cref{res:P9.S8.R08}). Then for admissible families $\Fam$ at large scale, for every good $\Lx$-cover $Y$ of the point $\mathsf{P}$ at stage $j$ ($1 \le j < m$, with Shimura datum $\mathrm{Dw}_j$ of signature $\sig{p_j}{q_j}$; \cref{res:P9.S8.R01,res:P9.S8.R08}) and every quotient weight $u_1$ attached to $(u_{\mathrm{wt}}(\kappa_j), c_0, k-2, T)$, setting $\deg_Z := \deg_Z(u_1)$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \textup{(\textsc{Share})} For every component $Z$ of $Y$,
+\begin{multline*}
+\binom{T-1}{d_{\mathrm{Fl}}}\,\deg_Z \le \rk_Z(u_M)
+\qquad\text{and}\qquad \\
+\bigl(1 - z(u_1)\bigr)\,\rk_Z(u_M) \le \binom{T-1}{d_{\mathrm{Fl}}}\,\deg_Z,
+\end{multline*}
+where $u_M = u_{\mathrm{wt}}(\kappa_j) - c_0\eta$.
+\item \textup{(\textsc{Rk})} For every $s \in \{1, 2\}$,
+\[
+\rk_Y(\kappa_j + s c_0 \eta) \le \Bigl(1 + \min\!\Bigl(\frac{1}{2},\, \frac{b}{P_*\,\Pi(\kappa_j)}\Bigr)\Bigr)\,\rk_Y(\kappa_j - c_0\eta),
+\]
+whence in particular
+\[
+\rk_Y(\kappa_j + c_0 \eta) \le \Bigl(1 + \frac{b}{P_*\,\Pi(\kappa_j)}\Bigr)\,\rk_Y(\kappa_j - c_0\eta).
+\]
+\end{enumerate}
+\end{proposition}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}ShareRowsNef.\allowbreak{}share\_alt\_alt, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}ShareRowsNef.\allowbreak{}nef\_share\_lower\_bound, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}ShareRowsNef.\allowbreak{}nef\_share\_upper\_bound, GlobalTheory.\allowbreak{}T.\allowbreak{}birOn\_weightPair\_both\_components\_alt, GlobalTheory.\allowbreak{}T.\allowbreak{}twisted\_flat\_bundle\_ranks, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}covering\_rank\_of\_descent\_steps\_alt, GlobalTheory.\allowbreak{}T.\allowbreak{}rank\_growth\_bound\_small\_scale\_alt\_alt, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}ShareAt, GlobalTheory.\allowbreak{}CovTop.\allowbreak{}RkAt}\par}
+
+\begin{proof}
+Since $f > 2$ and $p_j, q_j \ge 1$ with $r = p_j + q_j \ge 2$, the flag dimension satisfies $d_{\mathrm{Fl}} \ge 2$ (and $d_{\mathrm{Fl}} \ge 3$ at large scale). Fix a component $Z$ of $Y$. By the parameter size bounds (\LeanRef{GlobalTheory.\allowbreak{}HSApp.\allowbreak{}wtBig\_run\_alt}, \LeanRef{GlobalTheory.\allowbreak{}HSApp.\allowbreak{}gaps\_u₁\_u₂\_of\_wtBig}), the quotient weight-partition tuple $P$ attached to $(u_{\mathrm{wt}}(\kappa_j), c_0, k-2, T)$ satisfies the large-gap condition $\gap(u_1) \ge G_{\mathrm{wt}}$ and $T \ge d_{\mathrm{Fl}} + 1$, and moreover the cusp-form ratio maps at $u_1$ and $u_2$ are birational on every component $Z$ (\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}birOn\_weightPair\_both\_components\_alt}).
+
+\medskip\noindent\emph{Step 1: Proof of \textup{(a)} (\textsc{Share}).}
+By definition of the quotient run, $P.\mathrm{wt}(T)$ and $u_M = u_{\mathrm{wt}}(\kappa_j) - c_0\eta$ coincide. Applying \cref{res:P9.S8.R13.L2}\textup{(a)} gives the lower bound
+\[
+\binom{T-1}{d_{\mathrm{Fl}}}\,\deg_Z \le \rk_Z\bigl(P.\mathrm{wt}(T)\bigr) = \rk_Z(u_M).
+\]
+For the upper bound, proportionality on toroidal compactifications and valuation multiplicity along the run (\cref{res:P9.S8.R09}, \cref{res:P9.S8.R11}\textup{(a)}) yield
+\[
+\bigl(1 - \rho_B(u_1)\bigr)\,\mathrm{topDeg}_Z(u_1) \le \deg_Z,
+\]
+with $\rho_B(u_1) \in [0, \frac12]$. Set $N_0 := T + d_{\mathrm{Fl}} + 3$ and $a_0 := \floor{N_0 / (1 - \rho_B(u_1))}$. Since $N_0 / (1 - \rho_B(u_1)) < a_0 + 1$ and $\deg_Z > 0$ (\cref{res:P9.S8.R11}), we have
+\[
+N_0\,\mathrm{topDeg}_Z(u_1) \le \frac{N_0}{1 - \rho_B(u_1)}\,\deg_Z < (a_0 + 1)\,\deg_Z.
+\]
+Moreover, both $u_M$ and $N_0 u_1 - u_M$ are antitone in each row (a direct consequence of the quotient-weight size and antitonicity bounds). Applying \cref{res:P9.S8.R13.L2}\textup{(b)} with $(w, \lambda) = (u_1, u_M)$ gives $\rk_Z(u_M) \le \binom{a_0 + d_{\mathrm{Fl}}}{d_{\mathrm{Fl}}}\,\deg_Z$. Since $N_0 \le a_0 \le N_0 / (1 - \rho_B(u_1))$, \cref{res:P9.S8.R13.L3}\textup{(a)(i)} yields
+\[
+\bigl(1 - z(u_1)\bigr)\,\rk_Z(u_M) \le \binom{T - 1}{d_{\mathrm{Fl}}}\,\deg_Z,
+\]
+completing \textup{(a)} (formalised as \LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}ShareRowsNef.\allowbreak{}share\_alt\_alt}).
+
+\medskip\noindent\emph{Step 2: Proof of \textup{(b)} (\textsc{Rk}).}
+Let $s \in \{1, 2\}$. For large $x$, the family estimates guarantee $1000\,d_{\mathrm{Fl}}^2 \le T$ and $z(u_1) \le \min\bigl(\frac12, \frac{b}{P_*\,\Pi(\kappa_j)}\bigr)$. Set $N_1 := T + d_{\mathrm{Fl}} + 4$ and choose $a_1 := \floor{N_1 / (1 - \rho_B(u_1))}$ via \cref{res:P9.S8.R13.L3}\textup{(a)(ii)}, so that $N_1 < (a_1 + 1)(1 - \rho_B(u_1))$ and
+\[
+\binom{a_1 + d_{\mathrm{Fl}}}{d_{\mathrm{Fl}}} \le \bigl(1 + z(u_1)\bigr)\binom{T - 1}{d_{\mathrm{Fl}}}.
+\]
+Shifting $\kappa_j$ by $s c_0 \eta$ yields $w_s := u_{\mathrm{wt}}(\kappa_j) + s c_0\eta = u_M + (s+1)c_0\eta$. By strict antitonicity of the run family (also verifying the gap condition across $p_j$), both $w_s$ and $N_1 u_1 - w_s$ are antitone in every row, and $w_s$ (hence $\kappa_j + s c_0\eta$) is good on $Y$ by \cref{res:P9.S8.R08}. Because $(1 - \rho_B(u_1))\mathrm{topDeg}_Z(u_1) \le \deg_Z$ and $N_1 < (a_1 + 1)(1 - \rho_B(u_1))$, we have $N_1\,\mathrm{topDeg}_Z(u_1) < (a_1 + 1)\,\deg_Z$. Hence \cref{res:P9.S8.R13.L2}\textup{(b)} with $(w, \lambda) = (u_1, w_s)$ combined with \cref{res:P9.S8.R13.L3}\textup{(a)(ii)} and Step~1 gives, on every component $Z$ of $Y$,
+\begin{multline*}
+\rk_Z(w_s)
+\le \binom{a_1 + d_{\mathrm{Fl}}}{d_{\mathrm{Fl}}}\,\deg_Z \\
+\le \bigl(1 + z(u_1)\bigr)\binom{T - 1}{d_{\mathrm{Fl}}}\,\deg_Z
+\le \bigl(1 + z(u_1)\bigr)\,\rk_Z(u_M).
+\end{multline*}
+Applying \cref{res:P9.S8.R13.L3}\textup{(b)} at $s$ and at $-1$ (noting $\kappa_j - c_0\eta$ gives $u_M$) and summing over the finite set of components $Z$ of $Y$, we obtain
+\begin{align*}
+\rk_Y(\kappa_j + s c_0 \eta)
+&= \sum_Z \rk_Z(w_s) \\
+&\le \bigl(1 + z(u_1)\bigr) \sum_Z \rk_Z(u_M) \\
+&= \bigl(1 + z(u_1)\bigr)\,\rk_Y(\kappa_j - c_0\eta) \\
+&\le \Bigl(1 + \min\!\Bigl(\frac{1}{2},\, \frac{b}{P_*\,\Pi(\kappa_j)}\Bigr)\Bigr)\,\rk_Y(\kappa_j - c_0\eta).
+\end{align*}
+Specialising to $s = 1$ and bounding $\min(\frac12, b/(P_*\Pi(\kappa_j))) \le b/(P_*\Pi(\kappa_j))$ gives the final claim (\LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}covering\_\allowbreak{}rank\_\allowbreak{}of\_\allowbreak{}descent\_\allowbreak{}steps\_alt}).
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Column-polynomial local depth and global harmonic approximation]\label{res:P9.S8.R16.L1}\Origin{F}
+Let $D_{\mathrm{pt}}$ be a point datum with CM host field $E$, CM type $\Pl$, host conductor $\mathrm{cond}_N$, local host discriminant exponents $\mathrm{vd}_H$, unitary PEL datum $D_w$, level $l$, moduli scheme $X_o$, and coefficient datum $c$ of field $F_0$ (\cref{res:P3.S4.R02}, \cref{res:P9.S8.R06c}). Let $p$ be a prime and $\lambda$ a height-one prime of $\cO_{F_0}$ over $p$ (so $v_\lambda(p) > 0$).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Let $\mathrm{Lt}_1(D_w) := \{(\tau, \iota_0) : \tau \in \Hom(E, \C),\, 0 \le \iota_0 < \mathrm{mult}(\tau)\}$ denote the full embedding-rank index set (over both $\Pl$ and $\overline{\Pl}$), let $\mathbf{c} \colon \mathrm{Lt}_1(D_w) \to \N$ be an exponent profile, and let $\mathsf{n}_0 \in \N$. For a discrete valuation ring $(T, \iota, e_0)$ over $\lambda$ (so $v_T(p) = e_0\, v_\lambda(p) \in \N_{>0}$), an integral framed point $y$ of $X_o$ over $T$, and an integral host chart $\mathrm{Ch}$ around $y$ (\cref{res:P9.S8.R06c}), suppose $B = (B_\ell)_{\ell \in \mathrm{Lt}_1(D_w)}$ ($B_\ell \in T^{\rk(\ell)\times \mathsf{n}_0}$) is a \emph{valid column matrix} for $\mathbf{c}$ at $p$ (meaning there exist disjoint $2\rk(\ell)$-column blocks $S_\ell \subseteq \{1,\dots,\mathsf{n}_0\}$ for the indices $\ell$ with $\mathbf{c}(\ell) \neq 0$, each $B_\ell$ vanishes outside $S_\ell$, has a unit $\rk(\ell)\times \rk(\ell)$ minor over $T$, and lifts modulo every $p^N$ to a matrix of $\cO_E$-vectors pairwise $H$-orthogonal modulo $p^N$). Over any valued extension $X$ of $(T, p)$ with residue-closed field $C_X$ and additive valuation $v_X$, every $v_X$-integral power-series germ on the $\mathbf{c}$-copies is matched modulo $p^N$ ($N \in \N$) by the canonical differential operator $\nabla_{k_0}(\mathsf{g})$ applied to a $v_X$-integral power-series germ $\mathsf{g}$ on $\mathsf{n}_0$ copies, and conversely every $v_X$-integral $\mathsf{g}$ is approximated modulo $p^N$ by $\nabla_{k_0}$-evaluated germs on the $\mathbf{c}$-copies. Consequently, for all $k_0 \in \N$, the local chart depth $\nu_{\mathrm{loc}}(\mathrm{Ch}, v_T(p), k_0, P_B)$ of the column polynomial $P_B$ equals the sum $\nu_p(y, \mathbf{c})$ of the local isotropic-factor depths.
+\item Let $\mathbf{a} = (\mathbf{a}_{\tau, s})$ be antitone in $s$ with $\mathsf{n}_0 \ge \sum_{\ell \in \mathrm{Lt}_1(D_w)} 2\rk(\ell)$, and suppose there exist $A, B_0 \in \R$ such that $A \le \nu_p(y, \gap(\mathbf{a}))$ for every integral framed point $y$ over $\lambda$ (over every $(T, \iota, e_0)$ above $\lambda$) and $\nu_p(y, \gap(\mathbf{a})) \le B_0$ whenever $y$ is algebraic. Then there exists a global harmonic polynomial $P_1 \in \mathcal{H}_{\mathbf{a}}(\mathsf{n}_0)$ over $F_0$ such that
+\[
+A \le \nu_{\mathrm{loc}}(\mathrm{Ch}, v_T(p), k_0, P_1) \le B_0
+\]
+for every $(T, \iota, e_0)$ over $\lambda$, every algebraic framed point $y$ over $T$, every integral host chart $\mathrm{Ch}$ around $y$, and every $k_0 \in \N$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_integral\_germ\_on\_copies\_same\_value, GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_integral\_germ\_on\_columns\_same\_value, GlobalTheory.\allowbreak{}ColumnGerm.\allowbreak{}exists\_nabX\_eq, GlobalTheory.\allowbreak{}ColApprox.\allowbreak{}exists\_germ\_close, GlobalTheory.\allowbreak{}ColDepth.\allowbreak{}nuLocOf\_eq\_nuP, GlobalTheory.\allowbreak{}RefSum.\allowbreak{}GlobalPoly.\allowbreak{}exists\_polyBetween, GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_harmonicPolynomial\_localDepth\_between}\par}
+
+\begin{proof}
+\emph{Part \textup{(a)}.} Fix a valued extension $X$ over $(T, p)$ and $k_0 \in \N$. By the formal biextension gauge and coordinate-linearised logarithm theory (\cref{res:P9.S8.R06b}), on the formal group of $\mathrm{Ch}$ the logarithmic coordinates satisfy integral additivity and $\cO_E$-action linearity, and the canonical frame series $\mathrm{frame}_X$ has constant coefficient $1$.
+
+For the forward approximation, the inclusion $\psi$ of the $\mathsf{n}_0$-copy coordinate ring into the $\mathbf{c}$-copy ring sends $\mathrm{frame}_X$ to an invertible power series with constant coefficient $1$, hence yields an integral unit $U'$ inverting $\psi(\mathrm{frame}_X)$ so that $(U')^{k_0}$ cancels $\mathrm{frame}_X^{k_0}$ in the connection factor of $\nabla_{k_0}$. Given any $v_X$-integral $\mathbf{c}$-copy germ $\mathsf{f}$, pushing $\mathsf{f} \cdot (U')^{k_0}$ back along the retraction $\rho$ (constructed via idempotent prime approximations and closed limit matrices) produces a $v_X$-integral $\mathsf{n}_0$-copy germ $\mathsf{g}$ satisfying $\nabla_{k_0}(\mathsf{g}) = \partial_0(P_H)(\mathrm{exp}_H^*(\mathsf{f}))$ identically.
+
+For the converse approximation, let $\mathsf{g}$ be a $v_X$-integral $\mathsf{n}_0$-copy germ and $N \in \N$. Using the host formal biextension $\mathcal{B}_T$ on $\mathrm{Ch}$, its eigenvectors in $\Lie$ match the $\cO_E$-action embeddings $\iota_X \circ \iota \circ \mathrm{emb}_K(\ell_1)$ (where $\mathrm{emb}_K \colon \cO_E \to F_0$ is the coefficient embedding of $c$), and the Lipschitz continuity of $\partial_0(P_H)$ under linear coordinate substitutions in formal exponential coordinates (using canonical gauge vanishing from \cref{res:P9.S8.R06b}) supplies an error constant $K_{\mathrm{L}} \ge 0$ depending only on $(P_H, k_0, \mathsf{g}, \mathcal{B}_T)$. Taking $N' \ge N + K_{\mathrm{L}}$ and approximating the valid $p$-integral columns $B_\ell$ modulo $p^{N'}$ by $\cO_E$-vectors pairwise $H$-orthogonal modulo $p^{N'}$ produces an integral $\mathbf{c}$-copy germ $\mathsf{f}$ such that
+\[
+v_X\bigl(\nabla_{k_0}(\mathsf{g}) - \partial_0(P_H)(\mathrm{exp}_H^*(\mathsf{f}))\bigr) \ge N' - K_{\mathrm{L}} \ge N
+\]
+(identifying the constant coefficient of the $\nabla$-polynomial operator with $\partial_0(P_H)$ after substitution is a routine formal-series expansion verification, formalised as \LeanRef{GlobalTheory.\allowbreak{}ExpCoord.\allowbreak{}constantCoeff\_\allowbreak{}dpolyN\_\allowbreak{}eq\_\allowbreak{}derivAt0}).
+
+Taking infima over all $v_X$-integral germs on both sides shows that $\nu_{\mathrm{loc}, X}(\mathrm{Ch}, B, k_0)$ equals the isotropic-factor infimum $\nu_{H, X}(\mathrm{Ch}, \mathbf{c})$. Descending from $X$ to the discrete valuation ring $T$ and decomposing the isotropic-factor infimum into the sum of factor depths yields $\nu_{\mathrm{loc}}(\mathrm{Ch}, v_T(p), k_0, P_B) = \nu_p(y, \mathbf{c})$.
+
+\medskip\noindent\emph{Part \textup{(b)}.}
+Choose an integer $N > B_0 + \frac12 \sum_{q' \mid \mathrm{cond}_N} \mathrm{vd}_H(q')\,\mathrm{DF}(\mathbf{a})$. Since $\mathbf{a}$ is antitone and $\mathsf{n}_0 \ge \sum_{\ell \in \mathrm{Lt}_1(D_w)} 2\rk(\ell)$, the Chinese remainder theorem and harmonic interpolation produce a single global harmonic polynomial $P_1 \in \mathcal{H}_{\mathbf{a}}(\mathsf{n}_0)$ over $F_0$ such that, for every $(T, \iota, e_0)$ over $\lambda$, there exist a valid $p$-integral column matrix $B_{\mathrm{c}}$ for $\gap(\mathbf{a})$ at $p$ and a remainder polynomial $R$ with $P_1 = P_{B_{\mathrm{c}}} + p^N R$ over $T$ (\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}exists\_\allowbreak{}global\_\allowbreak{}harmonic\_\allowbreak{}congr\_\allowbreak{}column\_\allowbreak{}polynomial}). Now fix any $(T, \iota, e_0)$ over $\lambda$, any algebraic framed point $y$ over $T$, any integral host chart $\mathrm{Ch}$ around $y$, and any $k_0 \in \N$. Since $v_\lambda(p) > 0$ and $e_0 > 0$, we have $v_T(p) \in \N_{>0}$, and \cref{res:P9.S8.R06c} provides the chart remainder lower bound with error parameter $\rho_{\mathrm{ch}} \le \frac12 \sum_{q' \mid \mathrm{cond}_N} \mathrm{vd}_H(q')\,\mathrm{DF}(\mathbf{a})$ (noting $v_T(q')/v_T(p) \le 1$ when $q' = p$ and $0$ otherwise). By Part~\textup{(a)} and the algebraic upper bound, $\nu_{\mathrm{loc}}(\mathrm{Ch}, v_T(p), k_0, P_{B_{\mathrm{c}}}) = \nu_p(y, \gap(\mathbf{a})) \le B_0$, so $B_0 + \rho_{\mathrm{ch}} < N$. Hence $p^N$-perturbation invariance (\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}localDepth\_\allowbreak{}stable\_\allowbreak{}under\_\allowbreak{}prime\_pow\_\allowbreak{}perturbation}) forces $\nu_{\mathrm{loc}}(\mathrm{Ch}, v_T(p), k_0, P_1) = \nu_{\mathrm{loc}}(\mathrm{Ch}, v_T(p), k_0, P_{B_{\mathrm{c}}}) = \nu_p(y, \gap(\mathbf{a})) \in [A, B_0]$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Prime-by-prime depth oscillation and base-locus bounds away from level primes]\label{res:P9.S8.R16.L2}\Origin{F}
+Let $E$ be a CM number field with host datum $H$ (parameter $d$, $K = \Q(\sqrt{-d})$, CM type $\Pl$) and totally real degree $F_E := [E^+ : \Q]$ (so $[E : \Q] = 2 F_E$ and $[E : K] = F_E$), and let $D_w$ be a unitary PEL datum of signature $\sig{p_0}{q_0}$ satisfying $p_0 + q_0 + 1 = \mathsf{k} + \mathsf{m}$ with $q_0 \le \mathsf{m} \le \mathsf{k}$, $\mathsf{m} \ge 1$, and $\mathsf{k} \ge 2$. Let $\mathbf{c} \colon \mathrm{Lt}_1(D_w) \to \N$ be an exponent gap family bounded by $\mathbf{c}(\ell) \le \mathsf{M}$, $\sum_{\ell \text{ big},\, \ell_1 = \tau} \mathbf{c}(\ell) \le M_b$ for all $\tau \in \Hom(E, \C)$, and $\sum_{\ell \text{ small}} \rk(\ell)\,\mathbf{c}(\ell) \le S_m$, where $\ell$ is called \emph{big} when $\ell_1 \in \Pl$ and $\rk(\ell) + 1 \ge \mathsf{k}$ (and \emph{small} otherwise). Let $\mathcal{S}, \mathcal{R}$ be finite sets of primes with $2 \in \mathcal{S}$ and $d \in \mathcal{R}$ such that every prime $p \notin \mathcal{S} \cup \mathcal{R}$ satisfies $p \nmid \operatorname{disc}(E)$, and let $\mathrm{vd} \colon \N \to \R_{\ge 0}$ satisfy the host split-place condition at every prime $p \in \mathcal{S}$ (for every valued closure, the $p$-adic places above $p$ split completely between $\Pl$ and $\overline{\Pl}$ with degree-weighted exponent sum $F_E\,\mathrm{vd}(p)$). Fix a level $l$, a moduli scheme $X_o$ of $D_w$ at level $l$ and a coefficient datum $c$ with coefficient field $F_0$ (in~\textup{(c)}: the stage-$j$ moduli scheme of the core tower and its coefficient datum); \textup{(a)} and \textup{(b)} hold for every such choice. For a prime $p$, an exponent family $\mathbf{c}' \colon \mathrm{Lt}_1(D_w) \to \N$ and $B_{\mathrm{osc}} \in \R$, write $\mathrm{Osc}(p, \mathbf{c}') \le B_{\mathrm{osc}}$ if for every height-one prime $\lambda$ of $\cO_{F_0}$ over $p$ there is an integer $A \in \N$ such that $A \le \nu_p(y, \mathbf{c}')$ for every integral framed point $y$ of $X_o$ over every discrete valuation ring $(T, \iota, e_0)$ above $\lambda$, and $\nu_p(y, \mathbf{c}') \le A + B_{\mathrm{osc}}$ whenever such a $y$ is algebraic.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item For every odd prime $p$ unramified in $E$ and inert in $K$, the formal group of any integral chart admits a Frobenius-invariant parity grading of Lie types with $\mu$-action whose odd-typed pieces have total rank at most $q_0$. For each big factor $\ell$ with $\mathbf{c}(\ell) \ge 1$, the saturated even-type determinant depth lower bound gives
+\[
+A_\ell \le \nu_p\bigl(y, \ell, \mathbf{c}(\ell)\bigr)
+\qquad\text{and}\qquad
+\bigl(\text{for algebraic } y\bigr)\;\; \nu_p\bigl(y, \ell, \mathbf{c}(\ell)\bigr) \le B_\ell
+\]
+uniformly over $\lambda$, where $B_\ell := \mathbf{c}(\ell)\bigl(\frac{q_0}{p-1} + \frac{(p_0 - q_0)p}{p^2 - 1}\bigr)$ and
+\begin{multline*}
+A_\ell := \frac{\bigl(\rk(\ell) - q_0\bigl(\frac32 + \frac12\log_p \mathbf{c}(\ell)\bigr)\bigr)\,\mathbf{c}(\ell)\,p}{p^2 - 1} - \rk(\ell)^2\bigl(\log_p \mathbf{c}(\ell) + 1\bigr),
+\end{multline*}
+so that
+\begin{multline*}
+B_\ell - A_\ell \le \mathbf{c}(\ell)\Bigl(\frac{q_0}{p-1} + \frac{(p_0 - q_0)p}{p^2 - 1}\Bigr) \\
+- \frac{\bigl(\rk(\ell) - q_0(\frac32 + \frac12\log_p \mathbf{c}(\ell))\bigr)\,\mathbf{c}(\ell)\,p}{p^2 - 1} + \rk(\ell)^2\bigl(\log_p \mathbf{c}(\ell) + 1\bigr).
+\end{multline*}
+When $\mathsf{M} \ge 1$, summing over all factors yields the oscillation bound
+\begin{multline*}
+\mathrm{Osc}(p, \mathbf{c}) \le e_{\mathrm{small}}(p) + 1 \\
+:= \frac{F_E \mathsf{m} M_b(4 + \frac12 \log_p \mathsf{M}) + S_m}{p - 1} + F_E(\mathsf{m}+1)(p_0+q_0)^2(\log_p \mathsf{M} + 1) + 1.
+\end{multline*}
+\item For every prime $p$, the product depth oscillation satisfies $\mathrm{Osc}(p, \mathbf{c}) \le e_{\mathrm{of}}(p)$, where
+\[
+e_{\mathrm{of}}(p) :=
+\begin{cases}
+0 & \text{if } p > \mathsf{M}, \\
+F_E \mathsf{m} \bigl(1 + \tfrac12\mathrm{vd}(p)\bigr) M_b + S_m & \text{if } p \le \mathsf{M},\; p \in \mathcal{S}, \\
+\frac{F_E(p_0+q_0) M_b + S_m}{p - 1} & \text{if } p \le \mathsf{M},\; p \in \mathcal{R} \setminus \mathcal{S}, \\
+e_{\mathrm{small}}(p) + 1 & \text{if } p \le \mathsf{M},\; p \notin \mathcal{S}\cup\mathcal{R},\; \mathsf{m} p < \mathsf{k}, \\
+\frac{6 F_E \mathsf{m} M_b + S_m}{p - 1} + 1 & \text{otherwise.}
+\end{cases}
+\]
+\item Let $D_{\mathrm{pt}}$ be a point datum with core tower satisfying the core level and error-datum axioms, let $1 \le j < m$, and write $\mathrm{Dw}_j$ for the stage-$j$ Shimura datum of signature $(p_j, q_j)$ and rank $r = k + m - 1$ ($F_E = f$). Let $\mathbf{a} = (\mathbf{a}_{\tau, s})$ and $\mathsf{n}_0 \in 2\N$ satisfy: $\mathbf{a}_{\tau, \cdot}$ is antitone for all $\tau$, $\mathbf{a}_{\tau, \mathrm{mult}(\tau)-1} > 0$ for every $\tau \in \Pl$ with $\mathrm{mult}(\tau) > 0$, $\mathsf{n}_0 \ge \max\bigl(\sum_{\ell \in \mathrm{Lt}_1(\mathrm{Dw}_j)} 2\rk(\ell),\, 2r\bigr)$, and the jet-number bounds hold at $\frac{1}{2500}$ relative to the core level primes $g_0, g_1$:
+\begin{gather*}
+4\,\mathrm{DF}(\mathbf{a}) + 4 \le g_\nu, \qquad
+2\,\mathrm{DF}(\mathbf{a})\sqrt{2 f m} < g_\nu, \\
+\frac{r_{\mathrm{rel}}(2 f m)^3\bigl(\frac{r(2fm)}{4} + 2\,\mathrm{DF}(\mathbf{a})^2\bigr)}{g_\nu} \le \frac{1}{2500}
+\end{gather*}
+for $\nu \in \{0, 1\}$, where $r_{\mathrm{rel}} := \abs{\operatorname{disc}(E)}^{1/f}/(4f)$. Then for every prime $p \notin \{g_0, g_1\}$ with $\mathrm{Osc}(p, \gap(\mathbf{a})) \le b'$, the reference exponent satisfies
+\[
+\mathrm{refExp}_p\bigl(\tfrac{1}{2500},\, \mathrm{wtZ}(\mathbf{a}, \mathsf{n}_0)\bigr) \le b'.
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}PrimePart.\allowbreak{}formalGroupTypes, GlobalTheory.\allowbreak{}T.\allowbreak{}formalGroup\_rootsOfUnity\_typed\_lieRanks, GlobalTheory.\allowbreak{}RefSum.\allowbreak{}facBetween\_fine, GlobalTheory.\allowbreak{}RefSum.\allowbreak{}oscLe\_eSmall\_of\_inert, GlobalTheory.\allowbreak{}T.\allowbreak{}depthOscillation\_le\_at\_small\_odd\_inertPrime, GlobalTheory.\allowbreak{}DepthLow.\allowbreak{}detDepth\_lower, GlobalTheory.\allowbreak{}RefSum.\allowbreak{}oscLe\_eOf, GlobalTheory.\allowbreak{}T.\allowbreak{}depthOscillation\_le\_bound\_every\_prime, GlobalTheory.\allowbreak{}RefSum.\allowbreak{}InertOsc.\allowbreak{}oscLe\_inert\_large, GlobalTheory.\allowbreak{}RefSum.\allowbreak{}oscLe\_two, GlobalTheory.\allowbreak{}OscSplit.\allowbreak{}oscLe\_split, GlobalTheory.\allowbreak{}RefSum.\allowbreak{}oscLe\_zero\_above\_and\_degree, GlobalTheory.\allowbreak{}RefAway.\allowbreak{}refExp\_le\_of\_oscLe, GlobalTheory.\allowbreak{}T.\allowbreak{}baseLocusExponent\_le\_oscillation\_nonTypePrime, GlobalTheory.\allowbreak{}RefSum.\allowbreak{}iInf\_thRule\_le\_nuLocOf, GlobalTheory.\allowbreak{}RefSum.\allowbreak{}LowP.\allowbreak{}thRule\_lower, GlobalTheory.\allowbreak{}RefSum.\allowbreak{}TermLoc.\allowbreak{}harmonic\_value\_ge\_local\_depth}\par}
+
+\begin{proof}
+\emph{Part \textup{(a)}.}
+Let $p$ be an odd prime unramified in $E$ and inert in $K$. Over any valuation closure $(C_X, v_X)$ over $(T, p)$, the Frobenius element on the residue field permutes the unramified root-of-unity eigenspaces of $\Lie$ on an integral chart $\mathrm{Ch}$ and reverses membership in the CM type $\Pl$ at inert primes. Consequently, in the Frobenius-orbit decomposition of types modulo $h$ (an even orbit length $h > 0$), odd cyclic positions correspond to embeddings outside $\Pl$, whose multiplicity sum is bounded by $q_0$. For any big factor $\ell$ with $\mathbf{c}(\ell) \ge 1$, its Lie frame sits inside the even Frobenius type $\tau_0 = 0 \pmod h$ as a saturated integral frame; applying the saturated even-type determinant depth lower bound gives a core correction $c_r \le q_0(\frac32 + \frac12\log_p \mathbf{c}(\ell))$ such that $\nu_p(y, \ell, \mathbf{c}(\ell)) \ge A_\ell$ at all integral framed points $y$ over $\lambda$. Combined with the odd-unramified upper bound $B_\ell$ at algebraic $y$, the factor oscillation $B_\ell - A_\ell$ satisfies the stated inequality. These factor bounds use only that $p$ is odd, unramified in $E$ and inert in $K$.
+
+For every factor $\ell$ (big or not) and every prime $p$ one also has $0 \le \nu_p(y, \ell, \mathbf{c}(\ell))$ at every integral framed point $y$ over $\lambda$, and $\nu_p(y, \ell, \mathbf{c}(\ell)) \le \rk(\ell)\,\mathbf{c}(\ell)/(p-1)$ at every algebraic one. Indeed, the factor depth is the depth of the $\mathbf{c}(\ell)$-th power of the $\rk(\ell)\times\rk(\ell)$ determinant on a saturated integral frame. It is non-negative because this power has integer coefficients and the frame is integral. It is at most the divided-power content of this power, which is a minimum over its monomials. At the diagonal monomial $\prod_a x_{aa}^{\mathbf{c}(\ell)}$, whose coefficient is $1$, the quantity minimized is $v_p\bigl((\mathbf{c}(\ell)!)^{\rk(\ell)}\bigr) \le \rk(\ell)\,\mathbf{c}(\ell)/(p-1)$ by Legendre's formula (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}factorDepth\_\allowbreak{}between\_\allowbreak{}zero\_\allowbreak{}and\_\allowbreak{}bound}). For the factors that are not big, and for the big factors with $\mathbf{c}(\ell) = 0$, put $A_\ell := 0$ and $B_\ell := \rk(\ell)\,\mathbf{c}(\ell)/(p-1)$. Then for every factor $\ell$, $A_\ell \le \nu_p(y, \ell, \mathbf{c}(\ell))$ at every integral framed point $y$ over $\lambda$, and $\nu_p(y, \ell, \mathbf{c}(\ell)) \le B_\ell$ when $y$ is algebraic.
+
+\smallskip\noindent\emph{Summation of the factor intervals.} The summation uses the standing hypotheses on $D_w$ and $\mathbf{c}$, and otherwise only that $p$ is odd, unramified in $E$ and inert in $K$ (through the factor bounds above) and that $\mathsf{M} \ge 1$. No comparison between $\mathsf{m} p$ and $\mathsf{k}$ is needed. Put
+\[
+X := \frac{\mathsf{m}\bigl(4 + \frac12\log_p \mathsf{M}\bigr)}{p-1},
+\qquad
+Y := (p_0+q_0)^2\bigl(\log_p \mathsf{M} + 1\bigr).
+\]
+Both are $\ge 0$ because $p \ge 3$ and $\mathsf{M} \ge 1$. We claim that $B_\ell - A_\ell \le \mathbf{c}(\ell)\,X + Y$ for every big $\ell$. If $\mathbf{c}(\ell) = 0$, the left side is $0$. Otherwise write $\ell = (\tau, \iota_0)$, $c := \mathbf{c}(\ell) \ge 1$, $i := \rk(\ell) = \iota_0 + 1$ and $N := p_0 + q_0$. Since $\tau \in \Pl$ we have $i \le \mathrm{mult}(\tau) = p_0 \le N$. Bigness ($\mathsf{k} \le i + 1$) and $p_0 + q_0 + 1 = \mathsf{k} + \mathsf{m}$ give $N \le \mathsf{m} + i$, hence $N - 2q_0 - i \le \mathsf{m}$. Finally $1 \le c \le \mathsf{M}$ gives $0 \le \log_p c \le \log_p \mathsf{M}$. Rearranging the definitions of $A_\ell$ and $B_\ell$ gives
+\[
+B_\ell - A_\ell = \frac{c\,(N - 2q_0 - i)\,p}{p^2-1} + c\,q_0\Bigl(\frac{1}{p-1} + \frac{(\frac32 + \frac12\log_p c)\,p}{p^2-1}\Bigr) + i^2\bigl(\log_p c + 1\bigr).
+\]
+We use $\frac{p}{p^2-1} \le \frac{1}{p-1}$, $N - 2q_0 - i \le \mathsf{m}$, $q_0 \le \mathsf{m}$, $\frac52 \le 3$ and $i \le N$. The three terms are then at most $\frac{c\,\mathsf{m}}{p-1}$, $\frac{c\,\mathsf{m}(3 + \frac12\log_p \mathsf{M})}{p-1}$ and $N^2(\log_p \mathsf{M} + 1)$, and these sum to $c X + Y$. For a small $\ell$, $B_\ell - A_\ell = \rk(\ell)\,\mathbf{c}(\ell)/(p-1)$.
+
+Now group the big factors by $\tau = \ell_1 \in \Pl$. The big indices over $\tau$ are the $(\tau, \iota_0)$ with $\mathsf{k} - 2 \le \iota_0 < p_0$. So there are at most $p_0 - \mathsf{k} + 2 = \mathsf{m} - q_0 + 1 \le \mathsf{m} + 1$ of them, and their exponents sum to at most $M_b$. The big factors over $\tau$ therefore contribute at most $M_b X + (\mathsf{m}+1) Y$. This is $\ge 0$, since $M_b$ bounds a sum of natural numbers and so $M_b \ge 0$. Complex conjugation maps $\Pl$ injectively into $\Hom(E, \C) \setminus \Pl$, so $\abs{\Pl} \le \frac12 [E:\Q] = F_E$. Hence all big factors together contribute at most $F_E(M_b X + (\mathsf{m}+1) Y)$. The small factors contribute $\sum_{\ell \text{ small}} \rk(\ell)\,\mathbf{c}(\ell)/(p-1) \le S_m/(p-1)$. Therefore
+\[
+\sum_{\ell} (B_\ell - A_\ell) \le F_E M_b X + F_E(\mathsf{m}+1) Y + \frac{S_m}{p-1} = e_{\mathrm{small}}(p)
+\]
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}RefSum.\allowbreak{}OscInert.\allowbreak{}sum\_bound\_le}).
+
+\smallskip\noindent\emph{Rounding the lower end to a natural number.} Fix a height-one prime $\lambda$ of $\cO_{F_0}$ over $p$ and put $s := \sum_\ell A_\ell \in \R$. Let $y$ be an integral framed point over some $(T, \iota, e_0)$ above $\lambda$. The product depth $\nu_p(y, \mathbf{c}) = \sum_\ell \nu_p(y, \ell, \mathbf{c}(\ell))$ is at least $s$, and at least $0$ because each factor depth is $\ge 0$. If $y$ is algebraic, then $\nu_p(y, \mathbf{c})$ is at most $\sum_\ell B_\ell = s + \sum_\ell (B_\ell - A_\ell) \le s + e_{\mathrm{small}}(p)$. Let $A := \lfloor \max(0, s) \rfloor \in \N$. Then $A \le \max(0, s) \le \nu_p(y, \mathbf{c})$ for every such $y$, and for algebraic $y$
+\[
+\nu_p(y, \mathbf{c}) \le \max(0, s) + e_{\mathrm{small}}(p) < A + e_{\mathrm{small}}(p) + 1.
+\]
+So the natural number $A$ satisfies the definition of $\mathrm{Osc}(p, \mathbf{c}) \le e_{\mathrm{small}}(p) + 1$ at $\lambda$. The term $+1$ pays for rounding the lower end $s$ down to a natural number (this rounding step is formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}productDepth\_\allowbreak{}sum\_\allowbreak{}rounding\_\allowbreak{}oscillation}). Since $\lambda$ was arbitrary, $\mathrm{Osc}(p, \mathbf{c}) \le e_{\mathrm{small}}(p) + 1$.
+
+\medskip\noindent\emph{Part \textup{(b)}.}
+The case split for $e_{\mathrm{of}}(p)$ matches the five regimes (\LeanRef{GlobalTheory.\allowbreak{}RefSum.\allowbreak{}oscLe\_eOf}):
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item If $p > \mathsf{M}$, then $\mathbf{c}(\ell) < p$ for every $\ell$, so every factor depth vanishes identically and $\mathrm{Osc}(p, \mathbf{c}) = 0$.
+\item If $p \le \mathsf{M}$ and $p \in \mathcal{S}$, the host split-place parameter $\mathrm{vd}(p)$ bounds the sum of big-factor mean lengths by $F_E q_0(1 + \mathrm{vd}(p)/2) \le F_E \mathsf{m}(1 + \mathrm{vd}(p)/2)$, yielding $F_E \mathsf{m} (1 + \mathrm{vd}(p)/2) M_b + S_m$.
+\item If $p \le \mathsf{M}$ and $p \in \mathcal{R}\setminus\mathcal{S}$, every factor depth is bounded by $\frac{\rk(\ell)\mathbf{c}(\ell)}{p-1}$, and summing big and small factors gives $\frac{F_E(p_0+q_0) M_b + S_m}{p-1}$.
+\item If $p \le \mathsf{M}$ and $p \notin \mathcal{S}\cup\mathcal{R}$, then $p$ is odd and unramified in $E$ ($p \neq 2$ as $2 \in \mathcal{S}$, and $p \neq d$ as $d \in \mathcal{R}$). If $p$ splits in $K$, the split unramified upper bound $\mathbf{c}(\ell) q_0 / (p-1)$ on big factors yields $\frac{F_E \mathsf{m} M_b + S_m}{p-1}$, which is bounded above by both $e_{\mathrm{small}}(p)+1$ and $\frac{6 F_E \mathsf{m} M_b + S_m}{p-1} + 1$.
+\item If $p$ is inert in $K$, Part~\textup{(a)} handles $\mathsf{m} p < \mathsf{k}$, while for $\mathsf{k} \le \mathsf{m} p$ the large-inert factor bound (at most $\frac{5 \mathsf{m} \mathbf{c}(\ell)}{p-1}$ since $\rk(\ell)+1 \le \mathsf{k} + \mathsf{m}$ and $q_0 \le \mathsf{m}$, formalised as \LeanRef{GlobalTheory.\allowbreak{}RefSum.\allowbreak{}InertOsc.\allowbreak{}big\_bound}) sums to at most $\frac{6 F_E \mathsf{m} M_b + S_m}{p-1} + 1$.
+\end{enumerate}
+
+\medskip\noindent\emph{Part \textup{(c)}.}
+Let $p \notin \{g_0, g_1\}$ be a prime with $\mathrm{Osc}(p, \gap(\mathbf{a})) \le b'$. Fix an integral place $\lambda$ over $p$, an algebraic integral framed point $y$ over $(T, \iota, e_0)$ over $\lambda$ (with $v := v_T(p) \in \N_{>0}$), and a local slope parameter $\varphi$ attached to a semi-abelian model and quadratic form at $y$ (\cref{res:P9.S8.R06c}). Because $\mathrm{Osc}(p, \gap(\mathbf{a})) \le b'$, there exists $A \in \N$ with $\nu_p(y', \gap(\mathbf{a})) \ge A$ for every point $y'$ over $\lambda$ and $\nu_p(y', \gap(\mathbf{a})) \le A + b'$ for algebraic $y'$. By \cref{res:P9.S8.R16.L1}\textup{(b)}, there exists a global harmonic polynomial $P_1 \in \mathcal{H}_{\mathbf{a}}(\mathsf{n}_0)$ with $\nu_{\mathrm{loc}}(\mathrm{Ch}, v_{T'}(p), M_l, P_1) \in [A, A + b']$ on every chart around an algebraic point over $\lambda$ (where $M_l = g_0 g_1$).
+
+Extend $T$ to a uniformised chart ring $T'$ of ramification scale $r_T \ge 1$ over $T$ (with $v_{T'}(p) = r_T v$ and $v_{T'}/e' = v_T/e_0$ on $T$) admitting a short balanced period-lattice basis of $\mathcal{Q}$-form $\varpi$ of rank $\rho_L \le [E : \Q] q_j \le 2 f m$, norm $\Phi \le r_{\mathrm{rel}} \rho_L^3 (r_T \varphi)$, and threshold $2\sqrt{\rho_L} < M_l$ (\cref{res:P9.S8.R06c}). Since $p \notin \{g_0, g_1\}$ is coprime to $M_l = g_0 g_1$, $M_l$ is a unit in $T'$. Comparing the infimum over theta rules attached to $P_1$ against $\nu_{\mathrm{loc}}(\mathrm{Ch}, r_T v, M_l, P_1)$ via Tate isometries on product copies yields
+\begin{multline*}
+\inf_{\mathsf{f} \in \mathrm{ThRule}(P_1)} \frac{v_{T'}(\mathsf{f}(y'))}{r_T v}
+\le \nu_{\mathrm{loc}}(\mathrm{Ch}, r_T v, M_l, P_1) + \frac{\mathrm{DF}(\mathbf{a})^2 \Phi}{M_l\, (r_T v)} \\
+\le A + b' + \frac{\mathrm{DF}(\mathbf{a})^2 \bigl(r_{\mathrm{rel}} (2fm)^3 r_T \varphi\bigr)}{g_0 \cdot 1 \cdot (r_T v)}
+\le A + b' + \frac{\varphi}{2500\, v},
+\end{multline*}
+using $\rho_L \le 2fm$, $g_1 \ge 1$, and the jet-number inequality $\frac{r_{\mathrm{rel}}(2fm)^3(r(2fm)/4 + 2\,\mathrm{DF}(\mathbf{a})^2)}{g_0} \le \frac{1}{2500}$. On the other hand, for every theta-rule cusp form $\mathsf{f}$ attached to $P_1$, pulling back along $M_l^2$-torsion translates on the chart proves $A \le v_{T_1}(\mathsf{f}(y_1)) / v_{T_1}(p)$ at every point $(T_1, \iota_1, e_1, y_1)$ over $\lambda$. Clearing $S$-denominators away from $\lambda$ produces a cusp form $\mathsf{g} \in \Lambda^{\mathrm{alg}}(X_o, \mathrm{wtZ}(\mathbf{a}, \mathsf{n}_0))$ satisfying $\mathrm{depth}_p(y) \le v_T(\mathsf{g}(y))/e_0 = v_{T'}(\mathsf{f}(y'))/(r_T v) - A$ (taking $r_T v = (r_T e_0) v_\lambda(p)$). Combining both bounds and subtracting $\frac{\varphi}{2500\, e_0 v_\lambda(p)}$ gives $\mathrm{depth}_p(y) - \frac{\varphi}{2500\, e_0 v_\lambda(p)} \le b'$, and taking the supremum over $(\lambda, T, y, \varphi)$ proves $\mathrm{refExp}_p(\frac{1}{2500}, \mathrm{wtZ}(\mathbf{a}, \mathsf{n}_0)) \le b'$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Reference-weight prime sum on deep covers]\label{res:P9.S8.R16.L3}\Origin{F}
+Assume the classical inputs of \cref{res:P9.S8.R06c} and \cref{res:P9.S7.R15}, and assume that for admissible families $\Fam$ at large scale the deep-goodness, size, and flat-degree (\cref{res:P9.S7.R15}) conditions hold (\cref{res:P9.S8.R08}). Then there exists $\eps_1 > 0$ such that for every $\eps \in (0, \eps_1]$ there is a largeness threshold $\mathbf{K}$ such that for every family $\Fam \in \clsA_{\mathrm{hyp}}$ of parameter $\eps$ and every $\CH \in \R$ at which $\Fam$ is $\mathbf{K}$-large (\cref{res:P3.S4.R10}), there exist $C_1 \ge 0$ and $x_1$ (depending on $\Fam$ and $\CH$) such that for all $x > \max(\xF, x_1)$, all points $\mathsf{P}$ of $\Fam$ at scale $x$ meeting the standing point conditions (\cref{res:P9.S8.R08}), all stages $1 \le j < m$, every good $\Lx$-cover $Y$ of $\mathsf{P}$ at stage $j$, and every quotient weight $u_1$ attached to $(u_{\mathrm{wt}}(\kappa_j), c_0, k-2, T)$, there exist a finite set of primes $\mathcal{S}_{\mathrm{ref}}$, non-negative weights $e_{\mathrm{ref}}(p) \ge 0$ supported on $\mathcal{S}_{\mathrm{ref}}$, and $s_{\mathrm{ref}} \ge 0$ satisfying
+\begin{gather*}
+\sum_{p \in \mathcal{S}_{\mathrm{ref}}} e_{\mathrm{ref}}(p) \log p \le s_{\mathrm{ref}},
+\qquad
+T \cdot s_{\mathrm{ref}} \le C_1\,\err, \\
+\mathrm{refExp}_p\bigl(Y;\, \tfrac{1}{2500},\, u_1\bigr) \le e_{\mathrm{ref}}(p)
+\end{gather*}
+for every prime $p$.
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}RefSum.\allowbreak{}refinedSum\_weight\_of\_size\_alt, GlobalTheory.\allowbreak{}T.\allowbreak{}refW\_of\_prints\_deepGood\_size\_flatDeg, GlobalTheory.\allowbreak{}RefSum.\allowbreak{}ToWeight.\allowbreak{}refinedSum\_weight\_of\_refinedTheta\_alt, GlobalTheory.\allowbreak{}RefSum.\allowbreak{}refTheta\_of\_refCore\_alt, GlobalTheory.\allowbreak{}RefSum.\allowbreak{}refCore\_of\_size\_sumPt, GlobalTheory.\allowbreak{}RefSum.\allowbreak{}sumPt\_of\_sizes\_alt, GlobalTheory.\allowbreak{}RefSum.\allowbreak{}sumAt\_of\_sizes, GlobalTheory.\allowbreak{}SumBound.\allowbreak{}primeSum\_eOf, GlobalTheory.\allowbreak{}RefSum.\allowbreak{}refExp\_vp\_cover\_le, GlobalTheory.\allowbreak{}RefSum.\allowbreak{}WFree.\allowbreak{}refExp\_vp\_le\_of\_laws, GlobalTheory.\allowbreak{}T.\allowbreak{}supLatticeReferenceExponent\_thetaWeight\_level\_le\_one, GlobalTheory.\allowbreak{}RefLevel.\allowbreak{}refExp\_level\_le\_one}\par}
+
+\begin{proof}
+We assemble the reference-weight bound in three steps along the cover hierarchy.
+
+\medskip\noindent\emph{Step 1: Weighted prime-log sum for $e_{\mathrm{of}}(p)$ on the core variety.}
+Using the weight-numerator and numerical point bounds (\LeanRef{GlobalTheory.\allowbreak{}RefSum.\allowbreak{}DivWt.\allowbreak{}wtAt\_of\_wtNum}, \LeanRef{GlobalTheory.\allowbreak{}RefSum.\allowbreak{}NumSizes.\allowbreak{}numAt}, and the glue \LeanRef{GlobalTheory.\allowbreak{}RefSum.\allowbreak{}sumPt\_of\_sizes\_alt}), the gap profile $\mathbf{c} = \gap(\mathbf{a}(u_1))$ attached to a quotient weight $u_1$ satisfies the hypotheses of \cref{res:P9.S8.R16.L2} with $F_E = f$, $B_1 := \floor{8 b / T}$, $\mathsf{M} := B_1 + 1$, $M_b := 2B_1 + 1$, $S_m := f(S_g + 2 q_j B_1)$ (where $B_1, S_g$ are bounded in terms of $\Lx, b, T, k, m$), $\mathcal{S} = \mathcal{S}_0$ (containing $2$), and $\mathcal{R} = \{q_H, d\}$ (with $q_H$ the auxiliary host prime). By Mertens-type prime sums and Chebyshev bounds, splitting the prime range $p \le \mathsf{M}$ into $\mathcal{S}_0$, $\mathcal{R}$, small inert primes ($m p < k$), and the remaining primes gives
+\[
+\sum_{p \le \mathsf{M}} e_{\mathrm{of}}(p)\log p \le 40\bigl((f m M_b + S_m) L_2 \ell + f r^3 L_2 + \mathsf{M}\bigr),
+\]
+where $L_2 \asymp \Lx$ and $\ell \asymp \log\log x$, and multiplying by $T$ brings the right-hand side under $C_0'\,\err$. Together with \cref{res:P9.S8.R16.L2}\textup{(b)}, this bounds $\mathrm{Osc}(p, \gap(\mathbf{a}(u_1))) \le e_{\mathrm{of}}(p)$ for all $p \notin \{g_0, g_1\}$.
+
+\medskip\noindent\emph{Step 2: Extension to all primes on the core and transfer to $Y$.}
+Adjoining $\{g_0, g_1\}$ with weight $1$ to $e_{\mathrm{of}}$ adds at most $\log g_0 + \log g_1$ (controlled relative to $\err / T$ by the size bounds). Put $n_{\mathrm{col}} := 8\bigl(\floor{\sum_{\ell \in \mathrm{Lt}_1(\mathrm{Dw}_j)} 2\rk(\ell)/8} + \abs{\mathrm{Lt}_1(\mathrm{Dw}_j)} + 1\bigr) = O(f r^2)$. Applying the level-prime bound at $p \in \{g_0, g_1\}$ (\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}supLatticeReferenceExponent\_\allowbreak{}thetaWeight\_\allowbreak{}level\_le\_one}, via half-split level estimates from \cref{res:P9.S8.R06c}) and \cref{res:P9.S8.R16.L2}\textup{(c)} at every prime $p \notin \{g_0, g_1\}$ (with the required jet-number and gap bounds supplied by the size conditions) bounds $\mathrm{refExp}_p(X_o;\, \frac{1}{2500}, \mathrm{wtZ}(\mathbf{a}(u_1), n_{\mathrm{col}}))$ by the augmented weight $e_1(p)$. Next, since $Y \to X_o$ has degree-preserving integral level transfer, any integral framed point $y_2$ on $Y$ restricts to an integral framed point $y$ on $X_o$, and pulling cusp forms from $X_o$ up to $Y$ matches evaluations, yielding
+\begin{multline*}
+\mathrm{refExp}_p\bigl(Y;\, \tfrac{1}{2500},\, \mathrm{wtZ}(\mathbf{a}(u_1), n_{\mathrm{col}})\bigr) \\
+\le \mathrm{refExp}_p\bigl(X_o;\, \tfrac{1}{2500},\, \mathrm{wtZ}(\mathbf{a}(u_1), n_{\mathrm{col}})\bigr) \le e_1(p)
+\end{multline*}
+for every prime $p$ (with the size-condition wrapper \LeanRef{GlobalTheory.\allowbreak{}RefSum.\allowbreak{}refTheta\_of\_refCore\_alt}).
+
+\medskip\noindent\emph{Step 3: Un-twisting to the quotient weight $u_1$.}
+Finally, the weight $\mathrm{wtZ}(\mathbf{a}(u_1), n_{\mathrm{col}})$ differs from $u_1$ by a parallel anchor twist $\mathrm{par}(\mathrm{anchor})$ and the even flat exponent $n_{\mathrm{col}} = 2 \cdot (n_{\mathrm{col}}/2)$. By \cref{res:P9.S7.R15} and the inverse-root key twisting section, there exists on each component $Z$ a twisting section $z$ of this difference weight whose local order gap $z_{\mathrm{hi}}(w) - z_{\mathrm{lo}}(w)$ is $0$ away from the bad primes of $Y$ (primes dividing $2 d \abs{\operatorname{disc}(E)} M'_{l_2}$, where $M'_{l_2} = 15^e g_0 g_1$) and at most $\frac{n_{\mathrm{col}}}{2} f r\,\mathrm{different}_{v_p}(E) + 1$ at bad primes $p$, where $\mathrm{different}_{v_p}(E) := v_p(\abs{\operatorname{disc}(E)})/[E : \Q]$ (since $\sum_{\tau \in \Hom(E,\C)} \mathrm{mult}(\tau) = f r$). Adding $\frac{n_{\mathrm{col}}}{2} f r\,\mathrm{different}_{v_p}(E) + 1$ at the bad primes of $Y$ gives the support $\mathcal{S}_{\mathrm{ref}}$ and weights $e_{\mathrm{ref}}(p)$. Because the weighted log-sum over bad primes of $Y$ is bounded by $O(\err/T)$ (using $f r \Lx \le b$, $\log M'_{l_2} = O(\Lx)$, and $n_{\mathrm{col}} = O(f r^2)$), we obtain $\sum_{p \in \mathcal{S}_{\mathrm{ref}}} e_{\mathrm{ref}}(p)\log p \le s_{\mathrm{ref}}$ with $T \cdot s_{\mathrm{ref}} \le C_1\,\err$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Archimedean Bergman-kernel lower bound and construction of the carrying section]\label{res:P9.S8.R16.L4}\Origin{F}
+Assume the classical analytic inputs (toroidal chart, thin-part, theta-constant, and Hörmander/Poincar\'e peak estimates for Hermitian metrics on Shimura covers) and assume that for admissible families $\Fam$ at large scale the deep-goodness, size, and flat-degree (\cref{res:P9.S7.R15}) conditions hold (\cref{res:P9.S8.R08}). Then there exists $\eps_1 > 0$ such that for every $\eps \in (0, \eps_1]$ there is a largeness threshold $\mathbf{K}$ such that for every family $\Fam \in \clsA_{\mathrm{hyp}}$ of parameter $\eps$ and every $\CH \in \R$ at which $\Fam$ is $\mathbf{K}$-large (\cref{res:P3.S4.R10}), there exist $C_2 \ge 0$ and $x_2$ (depending on $\Fam$ and $\CH$) such that for all $x > \max(\xF, x_2)$, all points $\mathsf{P}$ of $\Fam$ at scale $x$ meeting the standing point conditions (\cref{res:P9.S8.R08}), all stages $1 \le j < m$, every good $\Lx$-cover $Y$ of $\mathsf{P}$ at stage $j$, and every quotient weight $u_1$ attached to $(u_{\mathrm{wt}}(\kappa_j), c_0, k-2, T)$, there exists $c_{\mathrm{c}} \ge 0$ satisfying $T \cdot c_{\mathrm{c}} \le C_2\,\err$ such that on every component $Z$ of $Y$ there exist a cusp-bundle section $\theta$ of weight $8(u_1 - u') = 24 r \eta$ (where $u' := u_1 - 3r\eta$), a finitely supported finite-place divisor $e_{\mathrm{fin}} \colon \mathrm{Places}(F_Y) \to \R$, and a conjugation-invariant archimedean family $(s_\sigma)_{\sigma : F_Y \hookrightarrow \C}$ ($s_{\bar\sigma} = s_\sigma$) with
+\[
+\mathrm{cost}(e_{\mathrm{fin}}, s) := \frac{1}{[F_Y : \Q]}\Biggl(\sum_{\lambda} e_{\mathrm{fin}}(\lambda)\log N\lambda + \sum_{\sigma : F_Y \hookrightarrow \C} s_\sigma\Biggr) \le c_{\mathrm{c}}
+\]
+satisfying the following three properties:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item $\theta \neq 0$ at the generic point of $Z$, and $\theta^{\mathsf{k}} S_{8\mathsf{k} u'}(Z) \subseteq S_{8\mathsf{k} u_1}(Z)$ for every $\mathsf{k} \in \N$;
+\item for every finite place $\lambda$ of $F_Y$, discrete valuation ring $T$ with embedding $\iota \colon F_Y \hookrightarrow K_T$ of ramification index $e_0$ over $\lambda$, and algebraic integral framed point $y$ over $T$ on which some cusp form $g \in S_{G'}(Z)$ (for some Borel weight pair $G'$) satisfies $g(y) \neq 0$, and for every local slope parameter $\varphi$ attached to a semi-abelian model and $\mathcal{Q}$-form at $y$ (\cref{res:P9.S8.R06c}),
+\[
+\frac{8}{2500}\frac{\varphi}{e_0} - 8 e_{\mathrm{fin}}(\lambda) \le \frac{v_T(\theta(y))}{e_0};
+\]
+\item for every good complex embedding $\sigma \colon F_Y \hookrightarrow \C$ and every frame $y$ supported on $Z$,
+\[
+\mathrm{homN}_{Z,\sigma}\bigl(8(u_1 - u'),\, \theta,\, y\bigr)^2 \le e^{16 s_\sigma}\,\mathrm{Berg}_{Z,\sigma}(u_1, y)^8.
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}CovHt.\allowbreak{}KeySection.\allowbreak{}cover\_height\_section\_bound\_alt, GlobalTheory.\allowbreak{}CovHt.\allowbreak{}KeySection.\allowbreak{}theta\_function\_le\_bergman\_kernel\_alt, GlobalTheory.\allowbreak{}T.\allowbreak{}bergman\_kernel\_thin\_part\_estimate\_alt, GlobalTheory.\allowbreak{}ThinBerg.\allowbreak{}bergman\_kernel\_bound\_thin\_part\_alt, GlobalTheory.\allowbreak{}T.\allowbreak{}thin\_divisor\_pivot\_bound\_alt, GlobalTheory.\allowbreak{}T.\allowbreak{}cusp\_form\_bounded\_on\_frames\_alt\_alt, GlobalTheory.\allowbreak{}T.\allowbreak{}exp\_neg\_B\_le\_bergOn\_of\_la1sq\_bound, GlobalTheory.\allowbreak{}ThickBerg.\allowbreak{}exp\_neg\_B\_le\_bergOn\_of\_mem\_framesOn, GlobalTheory.\allowbreak{}PeakThick.\allowbreak{}peak, GlobalTheory.\allowbreak{}T.\allowbreak{}cuspForm\_lower\_bound\_bergmanFunction\_on\_component, GlobalTheory.\allowbreak{}T.\allowbreak{}normSq\_thetaConstant\_spanning\_classes\_le\_exp, GlobalTheory.\allowbreak{}CovHt.\allowbreak{}KeySection.\allowbreak{}exists\_twist, GlobalTheory.\allowbreak{}CovHt.\allowbreak{}KeySection.\allowbreak{}exists\_section, GlobalTheory.\allowbreak{}ThetaSteep.\allowbreak{}tau\_bound, GlobalTheory.\allowbreak{}CovHt.\allowbreak{}KeySection.\allowbreak{}twist\_cost\_le}\par}
+
+\begin{proof}
+We first bound an auxiliary theta-constant square against the Bergman kernel on both the thin and thick parts of every component, and then twist the $12$-th power of a spanning $5^4$-rule by flat and inverse-root sections.
+
+\medskip\noindent\emph{Step 1: Thin and thick Bergman-kernel estimates.}
+We claim that there exist $C_1' \ge 0$ and $x_1'$ such that for $x > \max(\xF, x_1')$ and every quotient weight $u_1$, there exists $\beta \ge 0$ with $T \beta \le C_1'\,\err$ such that for every component $Z$, every spanning $5^4$-lattice tuple $\mathbf{x}$ of rank $r$, every $5$-tau-rule cusp form $f_0$, every good embedding $\sigma \colon F_Y \hookrightarrow \C$, and every frame $y$ on $Z$,
+\begin{multline*}
+\mathrm{homN}_{Z,\sigma}\bigl(\mathrm{wtZ}(0, 2r),\, f_0^2,\, y\bigr) \le e^\beta
+\qquad\text{and}\qquad \\
+\mathrm{homN}_{Z,\sigma}\bigl(\mathrm{wtZ}(0, 2r),\, f_0^2,\, y\bigr)^3 \le e^\beta\,\mathrm{Berg}_{Z,\sigma}(u_1, y).
+\end{multline*}
+For the $5^4$-rule bound, the theta-constant bound bounds $\mathrm{homN}(f_0^2, y)$ by $\exp\bigl((p_{16} - \phi_{\mathrm{FD}}(y))/625\bigr)$, where $p_{16} \ge 0$ satisfies $T p_{16} \le C_{\eta}\,\err$ (\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}eta\_\allowbreak{}bound\_\allowbreak{}length\_\allowbreak{}unit\_alt}) and $\phi_{\mathrm{FD}}(y) \ge 0$ equals $\varphi_{\mathrm{thin}}(y) := \frac{2 f}{\rd_E^2 \lambda_1(y)^2}$ when $\lambda_1(y) < \mathrm{th}$ (the thin-part analytic threshold) and $0$ otherwise; this already yields the first inequality upon setting $\beta := p_{16} + B_{\mathrm{th}}$.
+
+For the second inequality, split according to the first successive minimum $\lambda_1(y)^2$ scaled by the cover level $M_Y$:
+\begin{itemize}[leftmargin=*]
+\item \emph{Thin part ($M_Y\,\lambda_1(y)^2 < b$).} On this locus, $\sqrt{\lambda_1(y)^2}$ falls below the analytic threshold $\mathrm{th}$ (\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}eta\_\allowbreak{}bound\_\allowbreak{}length\_\allowbreak{}unit\_alt}), so $\phi_{\mathrm{FD}}(y) = \varphi_{\mathrm{thin}}(y)$. The thin-divisor pivot estimate produces a cusp form peaking at $y$ relative to frames on $Z$ up to $\exp(-\frac{1}{1250}\varphi_{\mathrm{thin}}(y))$, which lifts to a weight-$u_1$ cusp form on $Z$. Taking the squared supremum quotient defining $\mathrm{Berg}_{Z,\sigma}(u_1, y)$ gives $\exp(-\frac{1}{625}\varphi_{\mathrm{thin}}(y)) \le \mathrm{Berg}_{Z,\sigma}(u_1, y)$. Because $p_{16}, B_{\mathrm{th}}, \varphi_{\mathrm{thin}}(y) \ge 0$ imply
+\[
+\frac{3(p_{16} - \varphi_{\mathrm{thin}}(y))}{625} \le p_{16} + B_{\mathrm{th}} - \frac{\varphi_{\mathrm{thin}}(y)}{625} = \beta - \frac{\varphi_{\mathrm{thin}}(y)}{625},
+\]
+exponentiating yields $\mathrm{homN}(f_0^2, y)^3 \le e^{\beta} \exp(-\varphi_{\mathrm{thin}}(y)/625) \le e^\beta\,\mathrm{Berg}_{Z,\sigma}(u_1, y)$.
+\item \emph{Thick part ($M_Y\,\lambda_1(y)^2 \ge b$).} On this complementary locus, we have $\exp(-B_{\mathrm{th}}) \le \mathrm{Berg}_{Z,\sigma}(u_1, y)$ with $T B_{\mathrm{th}} \le C_3'\,\err$: transferring $y$ to an orthogonal frame $x_1$, noting that $M_Y \lambda_1(y)^2 \ge b$ ensures injectivity of the ball of radius $\frac{1}{100 r^2}$ inside the locally symmetric domain, and applying the Hörmander/Poincar\'e $L^2$-peak construction at weight $u_1$ (whose gaps satisfy the threshold $C_{\mathrm{pk}} (f r)^8$) produces a holomorphic cusp form $P$ non-vanishing at $x_1$ with $L^2$-integral bound transferred to $\mathrm{Berg}_{Z,\sigma}(u_1, y)$. Combining with $\mathrm{homN}(f_0^2, y)^3 \le \exp(3 p_{16}/625) \le \exp(p_{16})$ yields $e^\beta\,\mathrm{Berg}_{Z,\sigma}(u_1, y)$.
+\end{itemize}
+
+\medskip\noindent\emph{Step 2: Twisting and construction of $\theta$.}
+For the deep cover $Y$ (for large $x$, its level satisfies $5^4 \mid M_Y$ because $15^e \mid M_Y$ with $e = \floor{3\Lx/\log 3} \ge 4$), fix a component $Z$. Using the flat-degree theorem (\cref{res:P9.S7.R15}), form a flat constant-norm section $S$ of parallel weight $-12 r \cdot \mathbf{1}$ whose degree equals
+\[
+\deg(S) = 12 r \cdot f\,\frac{p_j - q_j}{2}\,\omega_{\mathrm{cm}},
+\]
+where $\abs{\omega_{\mathrm{cm}}} \le 3\Lx$. Likewise, form the inverse-root key twisting section $K$ of weight $(0, -4\cdot 3r)$ satisfying $\log c_{\infty}(K, \sigma) \le \kappa_{\mathrm{tw}} := 3r \cdot 2 f r \log(2\pi)$ and bounded finite-place valuation. Since $5$ is odd and $5^4 \mid M_Y$, there exists a spanning $5^4$-rule cusp form $f_0$ on $Z$ non-vanishing at the generic point of $Z$. Set
+\[
+\theta := (f_0^2)^{12}\, K\, S.
+\]
+Summing the weights gives $12\,\mathrm{wtZ}(0, 2r) + \mathrm{wt}(0, -12r) + \mathrm{par}(-12r) = \mathrm{wt}(24r\eta, 0) = 8(u_1 - u')$, and since $f_0$, $K$, and $S$ are all non-zero at the generic point of $Z$, so is $\theta$.
+
+Let us verify \textup{(a)}, \textup{(b)}, and \textup{(c)} for $\theta$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item By Step~1, $\mathrm{homN}(f_0^2, y) \le e^\beta$ on all frames of $Z$, so $\mathrm{homN}(\theta, y) = \mathrm{homN}(f_0^2, y)^{12} c_\infty(K, \sigma) c_\infty(S, \sigma)$ is bounded on frames on $Z$ at every good $\sigma$. Since $8(u_1 - u') = 24r\eta$ is antitone on both blocks and $\theta$ vanishes off $Z$, holomorphic reading (\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}isSec\_\allowbreak{}reading\_\allowbreak{}decreasing\_\allowbreak{}integer\_\allowbreak{}exponents}) and the bounded-section cusp-membership lemma (\LeanRef{GlobalTheory.\allowbreak{}BddCusp.\allowbreak{}mul\_\allowbreak{}mem\_\allowbreak{}cuspOn\_\allowbreak{}of\_\allowbreak{}bdd}) yield $\theta S_G(Z) \subseteq S_{G + 8(u_1 - u')}(Z)$ for every weight $G$; iterating $\mathsf{k}$ times gives $\theta^{\mathsf{k}} S_{8\mathsf{k} u'}(Z) \subseteq S_{8\mathsf{k} u_1}(Z)$ for all $\mathsf{k} \in \N$.
+\item At any algebraic point $y$ over $\lambda$ (over $(T, \iota, e_0)$ with slope $\varphi$), when $f_0(y) \neq 0$ (if $f_0(y) = 0$ or $y$ lies off $Z$, $v_T(\theta(y))/e_0 = +\infty$ trivially), the semi-abelian model extension and $5^4$-tau-rule valuation bound (\LeanRef{GlobalTheory.\allowbreak{}ThetaSteep.\allowbreak{}tau\_bound}) give $v_T(f_0(y)) \ge \varphi / 625$, whence $v_T(f_0(y))/e_0 \ge \varphi / (625 e_0)$. Taking the $24$-th power and adding the normalised finite-place lower bounds for $K$ and $S$ produces a finitely supported divisor $e_{\mathrm{fin}}$ (determined by $S$ and $K$) with
+\[
+\frac{v_T(\theta(y))}{e_0} \ge 24\frac{\varphi}{625\,e_0} + \frac{v_T(K(y))}{e_0} + \frac{v_T(S(y))}{e_0} \ge \frac{8}{2500}\frac{\varphi}{e_0} - 8\,e_{\mathrm{fin}}(\lambda),
+\]
+using $\frac{24}{625} \ge \frac{8}{2500}$.
+\item Setting $s_\sigma := \frac{\beta}{2} + \frac{\kappa_{\mathrm{tw}}}{8} + \frac{1}{8}\log c_\infty(S, \sigma)$ (conjugation-invariant because $c_\infty(S, \bar\sigma) = c_\infty(S, \sigma)$), we have $e^{16 s_\sigma} = (e^{\kappa_{\mathrm{tw}}} c_\infty(S, \sigma))^2 (e^\beta)^8$. Raising the second inequality of Step~1 to the $8$-th power and multiplying by $(c_\infty(K,\sigma) c_\infty(S,\sigma))^2 \le (e^{\kappa_{\mathrm{tw}}} c_\infty(S,\sigma))^2$ yields
+\begin{multline*}
+\mathrm{homN}_{Z,\sigma}(8(u_1-u'), \theta, y)^2 \\
+\le \bigl(e^\beta\bigr)^8 (e^{\kappa_{\mathrm{tw}}} c_\infty(S,\sigma))^2\,\mathrm{Berg}_{Z,\sigma}(u_1, y)^8 = e^{16 s_\sigma}\,\mathrm{Berg}_{Z,\sigma}(u_1, y)^8.
+\end{multline*}
+\item Finally, by definition of $\deg(S)$ (equal to the adelic log-norm sum of $S$ divided by $[F_Y : \Q]$, up to sign), the total cost satisfies
+\[
+\mathrm{cost}(e_{\mathrm{fin}}, s) = \frac{\beta}{2} + \frac{\kappa_{\mathrm{tw}}}{8} - \frac{\deg(S)}{8} \le \frac{\beta}{2} + 10 P_*
+\]
+(elementary arithmetic verification, formalised as \LeanRef{GlobalTheory.\allowbreak{}CovHt.\allowbreak{}KeySection.\allowbreak{}twist\_cost\_le}, using $(fr\Lx)^{12} \le P_*$, $\log(2\pi) \le 7$, and $\abs{\omega_{\mathrm{cm}}} \le 3\Lx$). Since $T\beta \le C_1'\,\err$ and $T P_* \le \err$ (by $f r \Lx \le b$ and the size bounds on $T$ and $\err$), choosing $c_{\mathrm{c}} := \beta/2 + 10 P_*$ satisfies $T \cdot c_{\mathrm{c}} \le C_2\,\err$ with $C_2 := C_1' + 10$.
+\end{enumerate}
+\end{proof}
+
+%=====================================================================
+\begin{proposition}[A carrying section of small cost]\label{res:P9.S8.R16}\Origin{F}
+Assume the classical algebraic/analytic inputs of \cref{res:P9.S8.R16.L3} and \cref{res:P9.S8.R16.L4} (including \cref{res:A.4.3}, \cref{res:A.8.8}, \cref{res:A.9.7}, and the Hodge-bundle, toroidal, and analytic peak hypotheses), and assume that for admissible families $\Fam$ at large scale the deep-goodness, size (including quotient-gap and lift weight-numerator size bounds), flat-degree (\cref{res:P9.S7.R15}), and host-chart/biextension bounds (\cref{res:P9.S8.R06a,res:P9.S8.R06b,res:P9.S8.R06c}) hold (\cref{res:P9.S8.R08}).
+
+Then there exists $\eps_1 > 0$ such that for every $\eps \in (0, \eps_1]$ there is a largeness threshold $\mathbf{K}$ such that for every family $\Fam \in \clsA_{\mathrm{hyp}}$ of parameter $\eps$ and every $\CH \in \R$ at which $\Fam$ is $\mathbf{K}$-large (\cref{res:P3.S4.R10}), there exist $C \ge 0$ and $x_0$ (depending on $\Fam$ and $\CH$) such that for every $x > \max(\xF, x_0)$, every point $\mathsf{P}$ of $\Fam$ at scale $x$ meeting the standing point conditions (\cref{res:P9.S8.R08}), every stage $1 \le j < m$ with Shimura datum $\mathrm{Dw}_j$ of signature $\sig{p_j}{q_j}$, every good $\Lx$-cover $Y$ of $\mathsf{P}$ at stage $j$ (\cref{res:P9.S8.R01}, \cref{res:P9.S8.R08}), and every quotient weight $u_1$ attached to $(u_{\mathrm{wt}}(\kappa_j), c_0, k-2, T)$, there exists $c_{\mathrm{c}} \ge 0$ satisfying
+\[
+T \cdot c_{\mathrm{c}} \le C\,\err
+\]
+such that for every component $Z$ of $Y$, setting $u' := u_1 - 3r\eta$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item (\emph{No base locus}) The integral weight-$u_1$ cusp-form lattice $S_{u_1}(Z)_{\cO_{F_Y}}$ has no base component at any algebraic valuation $v$ on $Z$: for every finite place $\lambda$ of $F_Y$, every algebraic valuation $v$ attached to $\lambda$, every Borel weight pair $G'$, and every cusp form $g \in S_{G'}(Z)$ with $v(g) < \infty$, there exists $w \in S_{u_1}(Z)_{\cO_{F_Y}}$ with $v(w) < \infty$.
+\item (\emph{Carrying section, finite and archimedean bounds, and small cost}) There exist a cusp-bundle section $\theta$ of weight $8(u_1 - u') = 24r\eta$, a finitely supported finite-place exponent function $e \colon \mathrm{Places}(F_Y) \to \R$, and a conjugation-invariant family $(s_\sigma)_{\sigma : F_Y \hookrightarrow \C}$ ($s_{\bar\sigma} = s_\sigma$) such that:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $\theta$ is non-zero at the generic point of $Z$, and $\theta^{\mathsf{k}} S_{8\mathsf{k} u'}(Z) \subseteq S_{8\mathsf{k} u_1}(Z)$ for all $\mathsf{k} \in \N$;
+\item for every finite place $\lambda$ of $F_Y$ and every algebraic valuation $v$ attached to $\lambda$ on which $S_{u_1}(Z)_{\cO_{F_Y}}$ does not identically vanish (that is, $v(w) < \infty$ for some $w \in S_{u_1}(Z)_{\cO_{F_Y}}$),
+\[
+8\,\mathrm{depth}_v\bigl(S_{u_1}(Z)_{\cO_{F_Y}}\bigr) \le v(\theta) + 8 e(\lambda),
+\]
+where $\mathrm{depth}_v(S_{u_1}(Z)_{\cO_{F_Y}}) := \inf_{w \in S_{u_1}(Z)_{\cO_{F_Y}}} v(w) \in \R \cup \{\pm\infty\}$;
+\item for every good complex embedding $\sigma \colon F_Y \hookrightarrow \C$ and every frame $y$ supported on $Z$,
+\[
+\mathrm{homN}_{Z,\sigma}\bigl(8(u_1 - u'),\, \theta,\, y\bigr)^2 \le e^{16 s_\sigma}\,\mathrm{Berg}_{Z,\sigma}(u_1, y)^8;
+\]
+\item $\mathrm{cost}(e, s) := \frac{1}{[F_Y : \Q]}\bigl(\sum_\lambda e(\lambda)\log N\lambda + \sum_\sigma s_\sigma\bigr) \le c_{\mathrm{c}}$.
+\end{enumerate}
+\end{enumerate}
+\end{proposition}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}carrying\_section\_integral\_frame\_alt, GlobalTheory.\allowbreak{}CovMult.\allowbreak{}multC\_of\_refW\_alt, GlobalTheory.\allowbreak{}CovMult.\allowbreak{}mult\_of, GlobalTheory.\allowbreak{}CovMult.\allowbreak{}exists\_spread, GlobalTheory.\allowbreak{}CovMult.\allowbreak{}exists\_bound, GlobalTheory.\allowbreak{}CovHt.\allowbreak{}Mult, GlobalTheory.\allowbreak{}CovHt.\allowbreak{}MultAt, GlobalTheory.\allowbreak{}CovHt.\allowbreak{}Carries, GlobalTheory.\allowbreak{}CovHt.\allowbreak{}FinBd, GlobalTheory.\allowbreak{}CovHt.\allowbreak{}InfBd, GlobalTheory.\allowbreak{}CovHt.\allowbreak{}NoBase}\par}
+
+\begin{proof}
+Let $C_1, x_1$ be given by \cref{res:P9.S8.R16.L3} and $C_2, x_2$ by \cref{res:P9.S8.R16.L4} (incorporating the lift weight-numerator size bound \LeanRef{GlobalTheory.\allowbreak{}CovTop.\allowbreak{}WtShape.\allowbreak{}wtN\_z} over the common small-$\eps$ threshold). Set $C := C_1 + C_2$ and $x_0 := \max(x_1, x_2)$. For $x > \max(\xF, x_0)$, stage $1 \le j < m$, good cover $Y$, and quotient weight $u_1$, \cref{res:P9.S8.R16.L3} produces $(\mathcal{S}_{\mathrm{ref}}, e_{\mathrm{ref}}, s_{\mathrm{ref}})$ with $T s_{\mathrm{ref}} \le C_1\,\err$ and $\mathrm{refExp}_p(Y; \frac{1}{2500}, u_1) \le e_{\mathrm{ref}}(p)$ for every prime $p$, while \cref{res:P9.S8.R16.L4} yields $c_{\mathrm{c}}' \ge 0$ with $T c_{\mathrm{c}}' \le C_2\,\err$ and on each component $Z$ a triple $(\theta, e_{\mathrm{fin}}, s)$ of cost at most $c_{\mathrm{c}}'$ satisfying \cref{res:P9.S8.R16.L4}\textup{(a)}--\textup{(c)}. Set $c_{\mathrm{c}} := c_{\mathrm{c}}' + s_{\mathrm{ref}} \ge 0$; since $T s_{\mathrm{ref}} \le C_1\,\err$ and $T c_{\mathrm{c}}' \le C_2\,\err$, we immediately have $T \cdot c_{\mathrm{c}} \le (C_1 + C_2)\,\err = C\,\err$ (\LeanRef{GlobalTheory.\allowbreak{}CovMult.\allowbreak{}budget\_add}).
+
+Fix a component $Z$ of $Y$, and define the finite-place exponent function $e \colon \mathrm{Places}(F_Y) \to \R$ by spreading $e_{\mathrm{ref}}$ over places of $F_Y$:
+\[
+e(\lambda) := e_{\mathrm{fin}}(\lambda) + \sum_{p \in \mathcal{S}_{\mathrm{ref}}} v_\lambda(p)\,e_{\mathrm{ref}}(p).
+\]
+Because $\sum_{\lambda \mid p} v_\lambda(p)\log N\lambda = [F_Y : \Q]\log p$ for every rational prime $p$ and $e_{\mathrm{ref}}(p) = 0$ outside $\mathcal{S}_{\mathrm{ref}}$, summing over $\lambda$ gives
+\[
+\mathrm{cost}(e, s) = \mathrm{cost}(e_{\mathrm{fin}}, s) + \sum_{p \in \mathcal{S}_{\mathrm{ref}}} e_{\mathrm{ref}}(p)\log p \le c_{\mathrm{c}}' + s_{\mathrm{ref}} = c_{\mathrm{c}},
+\]
+which proves \textup{(b)(iv)}. Moreover, \textup{(b)(i)} and \textup{(b)(iii)} hold directly for $(\theta, s)$ by \cref{res:P9.S8.R16.L4}\textup{(a)} and \textup{(c)}.
+
+It remains to deduce both \textup{(a)} (no base component) and \textup{(b)(ii)} (the finite-place bound) from the combined estimate. Let $\lambda$ be a finite place of $F_Y$, let $v$ be an algebraic valuation attached to $\lambda$, and suppose there exist a Borel weight pair $G'$ and a cusp form $g \in S_{G'}(Z)$ with $v(g) < \infty$. By definition of algebraic valuations, $v$ is realised as the normalised valuation $v_T / e_0$ at an algebraic integral framed point $y$ over a discrete valuation ring $(T, \iota, e_0)$ lying over $\lambda$. Passing to a valuation-ring extension $(T', \iota', e_1)$ admitting a local slope parameter $\varphi$ (\cref{res:P9.S8.R06c}), we have $g(y') \neq 0$ (since $v(g) < \infty$), whence $y'$ lies on $Z$. Let $p \in \N$ be the rational prime below $\lambda$ (so $p \in \lambda$ and $v_\lambda(p) \ge 1$). Using $\mathrm{refExp}_p(Y; \frac{1}{2500}, u_1) \le e_{\mathrm{ref}}(p)$ (\LeanRef{GlobalTheory.\allowbreak{}CovMult.\allowbreak{}depthOn\_le}), the lattice depth at $y'$ satisfies
+\[
+\mathrm{depth}_v\bigl(S_{u_1}(Z)_{\cO_{F_Y}}\bigr) \le B_v := \frac{\varphi}{2500\,e_1} + v_\lambda(p)\,e_{\mathrm{ref}}(p) \in \R.
+\]
+In particular, $\mathrm{depth}_v(S_{u_1}(Z)_{\cO_{F_Y}}) \le B_v < \infty$, so there must exist $w \in S_{u_1}(Z)_{\cO_{F_Y}}$ with $v(w) < \infty$, establishing \textup{(a)}.
+
+Finally, if $w \in S_{u_1}(Z)_{\cO_{F_Y}}$ satisfies $v(w) < \infty$, taking $(G', g) = (u_1, w)$ above produces $B_v \in \R$ with $\mathrm{depth}_v(S_{u_1}(Z)_{\cO_{F_Y}}) \le B_v$ and, by \cref{res:P9.S8.R16.L4}\textup{(b)} together with $e(\lambda) \ge e_{\mathrm{fin}}(\lambda) + v_\lambda(p) e_{\mathrm{ref}}(p)$,
+\begin{align*}
+8\,\mathrm{depth}_v\bigl(S_{u_1}(Z)_{\cO_{F_Y}}\bigr)
+&\le 8 B_v \\
+&= \Bigl(\frac{8}{2500}\frac{\varphi}{e_1} - 8 e_{\mathrm{fin}}(\lambda)\Bigr) + 8\bigl(e_{\mathrm{fin}}(\lambda) + v_\lambda(p)\,e_{\mathrm{ref}}(p)\bigr) \\
+&\le \frac{v_{T'}(\theta(y'))}{e_1} + 8 e(\lambda) \\
+&= v(\theta) + 8 e(\lambda)
+\end{align*}
+(using the section norm match between $T$ and $T'$). This establishes \textup{(b)(ii)} and finishes the proof (\LeanRef{GlobalTheory.\allowbreak{}CovMult.\allowbreak{}multC\_of\_refW\_alt}).
+\end{proof}
+
+\endgroup

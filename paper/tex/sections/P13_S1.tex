@@ -1,0 +1,317 @@
+% P13_S1.tex -- Part XIII, Section 1: the generic division theorem (units P13.S1.R02 to P13.S1.R10, file order).
+% Body only.
+
+\section{The generic division theorem}
+
+This section fixes the objects of the division link and proves the elementary estimates on which its proof rests. It recalls the division datum of a point and splits its explicit height into the four parts estimated in this Part (\cref{res:P13.S1.R02}); it defines the abstract row side and column side to which the generic division theorem applies (\cref{res:P13.S1.R03}); it converts the dividing ideal into a shift of slopes (\cref{res:P13.S1.R04}) and generating forms into all integral forms (\cref{res:P13.S1.R05}); and it develops the operator-norm calculus which bounds the height of a map factoring through a chain of kernel matrices (\cref{res:P13.S1.R07,res:P13.S1.R08,res:P13.S1.R09,res:P13.S1.R10}). The results are used in the later sections of this Part (integrality, the height bound $\hgt(\Bu u)\le\hu u$, the numerical division inequality) and in Part~XIV. The only error term of the bracket $\Brk$ in this section is the slope shift of \cref{res:P13.S1.R04}, whose budget line is that of \cref{res:P3.S4.R25}.
+
+\smallskip
+\noindent\emph{Conventions of this section.} $\mathbb K$ is a number field, $\cO$ its ring of integers, $S_\infty$ its set of infinite places, $\sigma_v\colon\mathbb K\to\C$ a fixed embedding inducing $v\in S_\infty$; finite places $w$ are identified with the non-zero primes $\fp_w$ of $\cO$, and $v_w$, $\ell_w$, $e_w$, $p_w$, $A_{(w)}$, lattices (finitely generated $\cO$-submodules spanning the ambient space), $\operatorname{idx}_w$ and $j_w$ are as in \cref{res:P3.S1.R01,res:P3.S1.R17,res:P3.S1.R08a}; $v_w(0)=+\infty$. Where an involution $\alpha\mapsto\alpha^*$ of $\mathbb K$ is given, $\bar w$ is the place with $\fp_{\bar w}=\fp_w^*$ and, for a matrix $M$ over $\mathbb K$, $M^*$ is its transpose with $*$ applied to the entries; for a complex matrix, $M^*$ is the conjugate transpose. A \emph{frame} on $\mathbb K^{D}$ is a family $X=(X_v)_{v\in S_\infty}$ of matrices $X_v\in M_D(\C)$; when $X_v$ is invertible we put, for $z,z'\in\C^D$,
+\[
+\langle z,z'\rangle_{X_v}=(X_v^{-1}z)^*(X_v^{-1}z'),\qquad \abs z_{X_v}=\abs{X_v^{-1}z},
+\]
+and for $\varphi,\varphi'\in\mathbb K^D$ we write $\langle\varphi,\varphi'\rangle_{X,v}=\langle\sigma_v\varphi,\sigma_v\varphi'\rangle_{X_v}$ ($\sigma_v$ applied to the coordinates); these are the frame inner products of \cref{res:P3.S1.R01}~(ii) for the standard basis. When $X_v$ is not invertible we put $\langle z,z'\rangle_{X_v}=0$ and $\abs z_{X_v}=0$ (the convention of the formalization, in which a singular matrix has inverse $0$); this enters only the definitions of \cref{res:P13.S1.R03} on sides that are not well formed and the frames of a column system, and every result below assumes the frames it uses to be invertible. $X$ \emph{represents} $H\in M_D(\mathbb K)$ at $v$ if $X_v$ is invertible and $(X_v^{-1})^*X_v^{-1}=\sigma_v(H)$; then $\langle z,z'\rangle_{X_v}=z^*\sigma_v(H)z'$. For a matrix $\varphi\in M_{D'\times D}(\mathbb K)$, frames $X$ on $\mathbb K^D$ and $X'$ on $\mathbb K^{D'}$, a subset $A\subseteq\mathbb K^D$ and $s\in\R$, $\varphi$ is \emph{scalar $s$ on $A$ at $v$} if $\langle\varphi\varphi_1,\varphi\varphi_2\rangle_{X',v}=s\,\langle\varphi_1,\varphi_2\rangle_{X,v}$ for all $\varphi_1\in A$ and $\varphi_2\in\mathbb K^D$. Operator norms $\norm\cdot_v$ and heights $\hgt(\cdot)$ of linear maps are those of \cref{res:P3.S1.R01}~(v) for the standard bases; for a $\mathbb K$-linear map $B\colon\mathbb K^{c}\to(\mathbb K^D)^*$ they are taken for a frame on $\mathbb K^c$ and the dual frame $X^\vee_v=(X_v^{\mathsf T})^{-1}$ of a frame $X$ on $\mathbb K^D$ (\cref{res:P3.S1.R01}~(iv)), and the \emph{pairing} of $B$ at $v$ is the bilinear form
+\[
+\operatorname{pair}_v(B)(z,z')=\sum_{i,i'}z_i\,z'_{i'}\,\sigma_v\bigl(B(e_i)(e_{i'})\bigr)\qquad(z\in\C^c,\ z'\in\C^D),
+\]
+$e_i$, $e_{i'}$ the standard basis vectors. For a finite non-empty set $I$ and $g\colon I\to\R$, $\min_I g$ is the least value.
+
+%=====================================================================
+\begin{definition}[The division datum of a member]\label{res:P13.S1.R02}\Origin{F}
+Let $P$ be a point with size data (\cref{res:P3.S4.R02}, \cref{res:P3.S4.R03}), with coefficient field $\LL$, finite word set $\mathcal W$, places $w\in\mathrm{Pl}$ identified with the primes $\fp_w$ of $\OL$, support $S$ and numbers $\operatorname{sg}(u,w)$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item \emph{The division datum} of $P$ is the tuple of \cref{res:P3.S4.R02}~(P7)
+\[
+\bigl(\Rrow,(\Nu u)_{u},(\Bu u)_u,(\hu u)_u,H_{\rm div},\eta_F,\Dall,\delta\bigr):
+\]
+framed lattices $\Rrow=(V_R,b_R,\Xi_R,L_R)$ and $\Nu u=(V_u,b_u,\Xi_u,L_u)$ over $\LL$ (\cref{res:P3.S1.R01}), whose frames are invertible at every infinite place; $\LL$-linear maps $\Bu u\colon V_u\to V_R^*$ (the \emph{divided period maps}); real numbers $\hu u$ (the \emph{heights}); a real number $H_{\rm div}$ with
+\[
+s_W+\mumax(\Rrow)\le H_{\rm div},\qquad s_W=\frac{\sum_{u}\rk\Nu u\,\bigl(\slope(\Nu u)-\hu u\bigr)}{\sum_u\rk\Nu u}
+\]
+(the \emph{frame number}; $s_W=0$ if the denominator vanishes, and a term with $\rk\Nu u=0$ is $0$ whatever value is given to $\slope(\Nu u)$); a real number $\eta_F$; an integer $\Dall\ge0$; and a real number $\delta\le1$.
+\item \emph{The divided lattices.} For a word $u$ the \emph{dividing ideal} is
+\[
+I_u=\prod_{w\in S}\fp_w^{-\floor{e_w\operatorname{sg}(u,w)}}.
+\]
+The division datum is \emph{attached to the size data} if $L_u=I_u\Nzero u$ for every $u$ (condition (N4)), the conditions (N1) to (N3) of \cref{res:P3.S4.R14} hold, and the row lattice satisfies (RR) of \cref{res:P3.S4.R15}. At the points of a family this holds for $x>\xF$ (\cref{res:P3.S4.R09}~(F12)).
+\item \emph{The explicit height and its parts.} Let $C\in\R$ and let $\kappa_R$ be the positive function on the embeddings $e\colon\LL\to\C$, with $\kappa_R(\bar e)=\kappa_R(e)$, of the division extras (d). With the notation of \cref{res:P3.S4.R15}~(H) ($\phi(y)=y\log y-y$, $\nu^u_{j,\rho,i}$, $a^+_{j,\rho}$, $\log\operatorname{Hook}$, $\mathrm{La}=\log(a\,\rd_E)$, $n_V=r+t$, $L'=\log(b\,\rd_Eg_0g_1n_V)$) put, for a word $u$ and a lift $1\le j\le m$,
+\begin{align*}
+h_A(u;C)&=-\sum_{t\in\Top}a_t\log\Tu u+C\bigl(\abs{\Top}\,b'N_m+f(m\eta+S_c)N_m+fN_m^2\bigr)\mathrm{La},\\
+h_{B,j}(u;C)&=\sum_{\rho\in\Pl}\Bigl(\sum_{i=1}^{N_{j-1}}\phi(\nu^u_{j,\rho,i})-\Bigl(\sum_{i=1}^{N_{j-1}}\nu^u_{j,\rho,i}\Bigr)\log\Om\Bigr)\\
+&\qquad+C\,fN_m^2\,\mathrm{La}+C\,f\,m^3N_m^2\,\Lx,\\
+h_{X,j}(C)&=\sum_{\rho\in\Pl}\log\operatorname{Hook}_{k+j-1}\bigl(a^+_{j,\rho}\bigr)-C\,f\,n_V^2\,L',\\
+\overline{\log\kappa_R}&=\frac1{[\LL:\Q]}\sum_{e\colon\LL\to\C}\log\kappa_R(e).
+\end{align*}
+The \emph{explicit height} is $h^{\rm expl}_u(C)=h_A(u;C)+\sum_{j=1}^m\bigl(h_{B,j}(u;C)-h_{X,j}(C)\bigr)-\overline{\log\kappa_R}$. It is the number $h^{\rm expl}_u(C)$ of \cref{res:P3.S4.R15}~(H), the terms being regrouped; $h_A$ depends on $u$ only through $\Tu u$, $h_{B,j}$ only through the source parameters in $\nu^u_{j,\rho,i}$, and $h_{X,j}$ and $\overline{\log\kappa_R}$ not at all. At the points of a family, $\hu u=h^{\rm expl}_u(C_{sz})$ for $x>\xF$ (\cref{res:P3.S4.R09}~(F12)).
+\item \emph{Division extras.} The data (F14) of a family (\cref{res:P3.S4.R09}) include at every point a record of \emph{division extras}, whose components are introduced where they are used. Two of them are used by name: the function $\kappa_R$ of (c); and for every label $\mu$ a finite set $Q_p(\mu)$ of natural numbers with $Q_p(\mu_0)=\emptyset$, $p_w\notin Q_p(\mu(w))$ for every place $w$, and $g_0,g_1\notin Q_p(\mu)$ whenever $\mu=\mu_0$ or $\mu=\mu(w)$ for some place $w$.
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{Formalism.BasicNotions.DivData, Formalism.BasicNotions.sFrame, Formalism.BasicNotions.dU, Formalism.BasicNotions.Rsum, Formalism.BasicNotions.DV.Iu, Formalism.BasicNotions.DV.NprimeDef, Formalism.BasicNotions.DV.RRDef, Formalism.BasicNotions.DV.NuDef, Formalism.BasicNotions.DV.hExpl6, Formalism.BasicNotions.DV.SZbP, Formalism.BasicNotions.DV.kernelPlaceMeanBound, Formalism.BasicNotions.DV.kerPlace, Formalism.BasicNotions.DV.L6lo, Formalism.BasicNotions.DV.meanE, Formalism.MainNotions.FamP (fields nuDef, nprimeDef, rrDef, h\_eq, Csz, X), Formalism.BasicNotions.DivX (fields kapR, kapR\_pos, kapR\_conj, Qp, degreeZero\_partial\_set\_empty, Qp\_muAt, Qp\_g)}\par}
+
+%=====================================================================
+\begin{definition}[Row side, column side]\label{res:P13.S1.R03}\Origin{F}
+Let $\mathbb K$ be a number field with an involution $*$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item \emph{Base.} A \emph{base} is $\mathrm{Bs}=(\mathbb K_0,v_0,\mathrm{Tup},\mu_0,\mathrm{Ix},J)$: a subfield $\mathbb K_0\subseteq\mathbb K$, an infinite place $v_0$, a set $\mathrm{Tup}$ of \emph{tuples} $\tau$ with a \emph{base tuple} $\mu_0$, a finite set $\mathrm{Ix}$ of \emph{Hecke types} $\varpi$ and a finite set $J$ of \emph{lifts} $j$.
+\item \emph{Side.} A \emph{side} $\mathrm{Df}$ over $\mathrm{Bs}$ assigns to every tuple $\tau$: integers $D^V_\tau,D^Q_\tau\ge0$, a matrix $H_\tau\in M_{D^V_\tau}(\mathbb K)$, an $\cO$-submodule $\mathcal M_\tau\subseteq\mathbb K^{D^V_\tau}$, a matrix $P_\tau\in M_{D^Q_\tau\times D^V_\tau}(\mathbb K)$, a frame $X^Q_\tau$ on $\mathbb K^{D^Q_\tau}$ and subspaces $Q_\tau(\varpi)\subseteq\mathbb K^{D^Q_\tau}$ ($\varpi\in\mathrm{Ix}$); and to every lift $j$ and tuple $\tau$: an integer $D^Z_{j,\tau}\ge0$, a matrix $H_{j,\tau}\in M_{D^Z_{j,\tau}}(\mathbb K)$, a frame $X^T_{j,\tau}$, an $\cO$-submodule $\mathcal T_{j,\tau}\subseteq\mathbb K^{D^Z_{j,\tau}}$ and subspaces $Z_{j,\tau}(\varpi)$. Derived objects: $\Lambda_\tau=P_\tau\mathcal M_\tau$, $U_\tau=\ker P_\tau$, and for a finite family $e=(e_1,\dots,e_s)$ in $\mathbb K^{D^Q_\tau}$ the \emph{Gram element} $G_\tau(e)=\det\bigl(e_{a_1}^*\Gamma_\tau e_{a_2}\bigr)_{a_1,a_2}$ with $\Gamma_\tau=(P_\tau H_\tau^{-1}P_\tau^*)^{-1}$; for a well formed side both inverses exist, since $\sigma_{v_0}$ maps $H_\tau$ and $P_\tau H_\tau^{-1}P_\tau^*$ to positive definite matrices by (W1), (W2). The side is \emph{well formed} if:
+\begin{enumerate}[label=(W\arabic*),leftmargin=*]
+\item $\sigma(\alpha^*)=\overline{\sigma(\alpha)}$ for every embedding $\sigma\colon\mathbb K\to\C$ and $\alpha\in\mathbb K_0$; and $\sigma_{v_0}(\alpha^*)=\overline{\sigma_{v_0}(\alpha)}$ for every $\alpha\in\mathbb K$;
+\item for every $\tau$: $H_\tau$ has entries in $\mathbb K_0$ and $\sigma_v(H_\tau)$ is positive definite hermitian for every $v$; $\mathcal M_\tau$ and $\Lambda_\tau$ are lattices; $P_\tau$ is surjective; $X^Q_\tau$ is the \emph{quotient frame}: $X^Q_{\tau,v}$ is invertible and $(X^{Q\,-1}_{\tau,v})^*X^{Q\,-1}_{\tau,v}=\bigl(\sigma_v(P_\tau)\sigma_v(H_\tau)^{-1}\sigma_v(P_\tau)^*\bigr)^{-1}$ for every $v$;
+\item the sum of the subspaces $Q_{\mu_0}(\varpi)$ is direct and equals $\mathbb K^{D^Q_{\mu_0}}$;
+\item for all $j,\tau$: $X^T_{j,\tau,v}$ is invertible for every $v$ and $X^T_{j,\tau}$ represents $H_{j,\tau}$ at $v_0$; $\mathcal T_{j,\tau}$ is a lattice; and the sum of the $Z_{j,\mu_0}(\varpi)$ is direct.
+\end{enumerate}
+Further conditions: \emph{positivity} $D^Q_{\mu_0}>0$; the \emph{proviso}: for every $j$, $H_{j,\mu_0}$ has entries in $\mathbb K_0$ and $X^T_{j,\mu_0}$ represents it at every $v$; \emph{types}: $\sum_\varpi Z_{j,\mu_0}(\varpi)=\mathbb K^{D^Z_{j,\mu_0}}$ for every $j$.
+\item \emph{Column system and period data.} A \emph{column system} $\mathrm{Dc}$ on $\mathrm{Df}$ is a set $\mathrm{Mem}$ of \emph{members} $y$ with integers $D^c_y\ge0$, frames $X^c_y$ on $\mathbb K^{D^c_y}$ and $\mathbb K$-linear \emph{point maps} $\mathrm{Pt}_{y,\tau}\colon\mathbb K^{D^c_y}\to(\mathbb K^{D^V_\tau})^*$. \emph{Period data} on it are a complex inner product space $\mathcal H$ (antilinear in the first variable), $\C$-linear maps $\mathrm{Pu}_y\colon\C^{D^c_y}\to\mathcal H$ and a subspace $\mathcal R\subseteq\mathcal H$.
+\item \emph{Indefinite datum.} An \emph{indefinite datum} $S$ on $\mathrm{Df}$ consists of a map $w\mapsto\mu(w)\in\mathrm{Tup}$ on the finite places, a finite set $\mathrm{Tw}$ of places, an integer $D\ge0$, a frame $X^E$ on $\mathbb K^D$, subspaces $E_\varpi\subseteq\mathbb K^D$, matrices $\iota_\tau\in M_{D\times D^Q_\tau}(\mathbb K)$, integers $D^W_j\ge0$ with frames $X^W_j$ on $\mathbb K^{D^W_j}$, subspaces $W_j(\varpi)\subseteq\mathbb K^{D^W_j}$, $\cO$-submodules $M_j\subseteq\mathbb K^{D^W_j}$, matrices $\theta_{j,\tau}\in M_{D^W_j\times D^Z_{j,\tau}}(\mathbb K)$, and real numbers $\kappa_v$ ($v\in S_\infty$), $\lambda_j(\tau,\varpi,v)$ and $\mathrm{err}_0(w,j)$. Derived objects: the integers $I_w(j,\tau)=\operatorname{idx}_w(M_j,\theta_{j,\tau}\mathcal T_{j,\tau})$ and $A_w(j)=I_w(j,\mu(w))+I_{\bar w}(j,\mu(w))+j_w\bigl(H_{j,\mu(w)},\mathcal T_{j,\mu(w)}\bigr)$; the \emph{glued row lattice} $RR=\bigcap_w\bigl(\iota_{\mu(w)}\Lambda_{\mu(w)}\bigr)_{(w)}$, with $\slope(RR^\vee)$ and $\mumax(RR)$ formed for the framed lattice $(\mathbb K^D,\text{standard basis},X^E,RR)$ and its dual (\cref{res:P3.S1.R01}); and $Q^S_\tau(\varpi)=\iota_\tau^{-1}(E_\varpi)$, $Z^S_{j,\tau}(\varpi)=\theta_{j,\tau}^{-1}(W_j(\varpi))$. Conditions:
+\begin{enumerate}[label=(I\arabic*),leftmargin=*]
+\item $\mu(\bar w)=\mu(w)$ for every $w$, and $w\in\mathrm{Tw}$ if and only if $\mu(w)\ne\mu_0$;
+\item $X^E_v$ is invertible for every $v$; (I2$^+$) is (I2) together with: $X^W_{j,v}$ is invertible for all $j,v$ and every $M_j$ is a lattice;
+\item $\iota_{\mu_0}(Q_{\mu_0}(\varpi))=E_\varpi$ for every $\varpi$; (I3$^+$) means (I3) and, for all $j$ and $\varpi$, the equality $\theta_{j,\mu_0}(Z_{j,\mu_0}(\varpi))=W_j(\varpi)$;
+\item every $\iota_\tau$ is bijective; $\kappa_v>0$; $\lambda_j(\tau,\varpi,v)>0$; and for all $(\tau,v)$ with $\tau=\mu_0$ or $v=v_0$ and all $\varpi$, $\iota_\tau$ is scalar $\kappa_v\prod_{j\in J}\lambda_j(\tau,\varpi,v)$ on $Q^S_\tau(\varpi)$ at $v$ for the frames $X^Q_\tau$, $X^E$; (I4$^+$) is (I4) together with: every $\theta_{j,\tau}$ is bijective and, for the same $(\tau,v)$ and all $\varpi$, $\theta_{j,\tau}$ is scalar $\lambda_j(\tau,\varpi,v)$ on $Z^S_{j,\tau}(\varpi)$ at $v$ for the frames $X^T_{j,\tau}$, $X^W_j$;
+\item $\dim W_j(\varpi)=\dim E_\varpi$ for all $j,\varpi$.
+\end{enumerate}
+If $\mathrm{Df}$ is well formed and $S$ satisfies (I1), (I2) and (I4), then every $\iota_\tau\Lambda_\tau$ is a lattice in $\mathbb K^D$ ((W2) and the bijectivity of $\iota_\tau$), and $\mu(w)=\mu_0$ outside the finite set $\mathrm{Tw}$; so $RR$ is a lattice by \cref{res:P3.S1.R17}~(c), non-zero when $D>0$, the frame $X^E$ is invertible, and $\slope(RR^\vee)$, $\mumax(RR)$ are the numbers of \cref{res:P3.S1.R01}. This is the case for the row sides and column sides of (g) on well formed sides, where positivity and the bijectivity of $\iota_{\mu_0}$ give $D=D^Q_{\mu_0}>0$; outside this case the two numbers are not defined in this paper (the formalization gives them conventional values).
+\item \emph{Numbers and numerical conditions.} \emph{Numbers} $\mathsf N$ over $\mathrm{Bs}$ are real numbers $F_0(w,j)$, $J_0(\tau,w,j)$, $E_1(j)$, $l_3(j)$, $l_6(j)$, $hh$, $la$, $de$. Conditions on an indefinite datum $S$ relative to $\mathsf N$:
+\begin{enumerate}[leftmargin=*]
+\item[(L3)] $\lcv(M_j)/D\le l_3(j)$ for every $j$, $\lcv$ formed with the frame $X^W_j$;
+\item[(ON)] for every $w\in\mathrm{Tw}$, $\mathrm{err}_0(w,j)\ge0$ for all $j$ and
+\[
+\sum_j\bigl(I_w(j,\mu(w))+I_{\bar w}(j,\mu(w))\bigr)\le\Bigl(\sum_j\bigl(2e_wF_0(w,j)+e_w\mathrm{err}_0(w,j)\bigr)+\frac{2e_w}{p_w^2}\Bigr)D;
+\]
+and for every $j$: $\sum_{w\in\mathrm{Tw}}\ell_w\bigl(e_w\mathrm{err}_0(w,j)+e_wJ_0(\mu(w),w,j)\bigr)\le E_1(j)$;
+\item[(L6)] $l_6(j)\le\log\lambda_j(\mu_0,\varpi,v)$ for all $j,\varpi,v$;
+\item[(Unt)] $A_w(j)=0$ and $F_0(w,j)=0$ for every $w\notin\mathrm{Tw}$ and every $j$;
+\item[(FUN)] $\mumax(RR)\le hh-\abs{S_\infty}^{-1}\sum_v\log\kappa_v$.
+\end{enumerate}
+For indefinite data $S$ on $\mathrm{Df}$ and $S'$ on another side $\mathrm{Df}'$ over $\mathrm{Bs}$: (LL) $S$ and $S'$ have the same $\mu$, $\kappa$ and $\lambda$; (Pas) if $0\le de\le\frac13$ and $H_0\in\R$ satisfies $\mumax(RR_S)\le H_0$, then $\mumax(RR_{S'})\le H_0+14\,la$ and $\slope(RR_{S'}^\vee)\le\slope(RR_S^\vee)+3\,de\,\bigl(\slope(RR_S^\vee)+H_0+28\,la\bigr)+28\,la$.
+\item \emph{Column data.} Column data $\mathsf C$ on $(\mathrm{Dc},\text{period data},S)$ are $\mathbb K$-linear maps $B_y\colon\mathbb K^{D^c_y}\to(\mathbb K^D)^*$, elements $\zeta(y,\tau)\in\mathbb K$ and a conjugate-linear map $s_E\colon\C^D\to\mathcal H$; the \emph{Bessel pairing} is $\mathrm{bes}_y(z,z')=\langle s_Ez',\mathrm{Pu}_yz\rangle_{\mathcal H}$. Conditions:
+\begin{enumerate}[leftmargin=*]
+\item[(C1)] $\mathrm{Pt}_{y,\tau}(\varphi)(F)=\zeta(y,\tau)\,B_y(\varphi)(\iota_\tau P_\tau F)$ for all $y,\tau,\varphi,F$; $\zeta(y,\mu_0)=1$; $\zeta(y,\tau)\ne0$; $v_w(\zeta(y,\mu(w)))=0$ for all $y,w$;
+\item[(C2)] $\norm{s_Ez}=\abs z_{X^E_{v_0}}$ and $s_Ez\in\mathcal R$ for $z\in\C^D$; $\dim\mathcal R=D$; and there is $V\in M_D(\C)$ with $\abs{Vz}_{X^E_{v_0}}=\abs z_{X^E_{v_0}}$ such that for every member $y$ there are $\alpha_y\in\C^\times$ and $U_y\in M_{D^c_y}(\C)$ with $\abs{U_yz}_{X^c_{y,v_0}}=\abs z_{X^c_{y,v_0}}$ and $\operatorname{pair}_{v_0}(B_y)(z,z')=\alpha_y\,\mathrm{bes}_y(U_yz,Vz')$ for all $z\in\C^{D^c_y}$, $z'\in\C^D$.
+\end{enumerate}
+\item \emph{Row side, column side, core.} Let $\mathsf N$ be numbers. A \emph{row side} (base-level side) for $\mathsf N$ is an indefinite datum satisfying positivity, the proviso, types, (I1), (I2$^+$), (I3$^+$), (I4$^+$), (I5), (L3) and (ON). A \emph{column side} for $\mathsf N$ on $(\mathrm{Df},\mathrm{Dc},\text{period data})$ is an indefinite datum $S$ satisfying positivity, (I1), (I2), (I3), (I4) and (L6), with column data satisfying (C1) and (C2). A \emph{core} for $\mathsf N$ consists of two sides $\mathrm{Df}_0,\mathrm{Df}_1$ over $\mathrm{Bs}$, a column system on $\mathrm{Df}_1$ with period data, a row side $S_0$ on $\mathrm{Df}_0$ and a column side $S_1$ on $\mathrm{Df}_1$ such that $S_0$ satisfies (Unt) and (FUN) and $(S_0,S_1)$ satisfies (LL) and (Pas).
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{Formalism.L2.Indef.DefBase, Formalism.L2.Indef.DefSide, Formalism.L2.Indef.DefSide.WF, Formalism.L2.Indef.DefSide.Proviso, Formalism.L2.Indef.DefSide.Types, Formalism.L2.Indef.DefCols, Formalism.L2.Indef.IndefData, Formalism.L2.Indef.IndefData.H0, Formalism.L2.Indef.IndefData.Frames, Formalism.L2.Indef.IndefData.BaseTypeSubspacesMapOntoBothSides; also Formalism.L2.Indef.DefSide.Pos, Formalism.L2.Indef.DefSide.abelian$_2$, Formalism.L2.Indef.DefSide.U, Formalism.L2.Indef.DefSide.Gm, Formalism.L2.Indef.SPer, Formalism.L2.Indef.IndefNum, Formalism.L2.Indef.IsScalarOn, Formalism.L2.Indef.IndefData.\{Iw, Aw, RR, muCC, muMaxRR, Qpart, Zpart, RowLatticeBoundForBasis, DimensionsOfPartsAgree, L3, ON, L6, Untwisted, FUN, FramesR, BaseTypeSubspacesMapOnto, BijectivityAndPositivity\}, Formalism.L2.Indef.LevelLink, Formalism.L2.Indef.Passage, Formalism.L2.Indef.ColData, Formalism.L2.Indef.ColData.\{bes, PairingFactorsThroughPeriods, L1e\}, Formalism.L2.Indef.IndefRows, Formalism.L2.Indef.IndefSide, Formalism.L2.Indef.IndefCols, Formalism.L2.Indef.IndefCols.toR, Formalism.L2.Indef.IndefColsR, Formalism.L2.Indef.IndefExtraR, Formalism.L2.Indef.IndefCoreR, Formalism.DivisionValues.\{IsCMSub, IsConjAt, IsQuotMetric, IsHermAt, IsRatHerm, matLat, quotGram, gramR, glueLat, pairC, meanLog\}}\par}
+
+\smallskip
+\noindent In the formalization the field and the involution are a number field with a star-ring structure, a lattice is a finitely generated $\cO$-submodule spanning the ambient space over $\mathbb K$, and a row side is the indefinite datum together with the listed conditions, (L3) and (ON) being added last. The formalization also has a stronger column side (the conditions of a row side except (L3), (ON), together with (L6), (C1), (C2)); it yields a column side by forgetting conditions.
+
+%=====================================================================
+\begin{lemma}[Division converts guaranteed divisibility into slope, up to $O(X_{\flat\flat})$]\label{res:P13.S1.R04}\Origin{F}
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Let $P$ be a point with size data and $u$ a word such that $\Nu u=I_u\Nzero u$, $\Nu u$ is finitely generated and $\Nu u\ne0$ (\cref{res:P13.S1.R02}). Then
+\[
+\Bigl|\slope(\Nu u)-\slope(\Nzero u)-\sum_{w\in S}\operatorname{sz}\bigl(w,\operatorname{sg}(u,w)\bigr)\Bigr|\le2\sum_{w\in S,\ \operatorname{sg}(u,w)\ne0}\ell_w .
+\]
+If moreover the vanishing clause (DIV3) of \cref{res:P3.S4.R18} holds at $P$, the right-hand side is at most $2\bigl(X_{\flat\flat}\log4+\log\Tu u+\log g_0+\log g_1+\log d+\log D_\Gamma(u)\bigr)$; and if in addition the size conditions (Z7), (Z21) of \cref{res:P3.S4.R05} hold, $\log\Tu u\le C_TX_{\flat\flat}$ and $\log D_\Gamma(u)\le C_GX_{\flat\flat}$, it is at most $2(\log4+3+C_T+C_G)X_{\flat\flat}$.
+\item Let $\Fam$ be a family of parameter $\eps$ (\cref{res:P3.S4.R09}) and $\Cabs,\CH$ real numbers such that $\Fam$ satisfies the division link $\LDIV(\Cabs,\CH)$ of \cref{res:P3.S4.R18}~(a). Assume there are $C_T,C_G\in\R$ and $x_1$ such that for all $x\ge x_1$, $i\in I(x)$ and words $u$ of $P_{x,i}$ the lattice $\Nu u$ is finitely generated, spans $V_u$ and has $\rk\Nu u>0$, and
+\[
+\log\Tu u\le C_TX_{\flat\flat},\qquad\log D_\Gamma(u)\le C_GX_{\flat\flat}.
+\]
+Then $\Fam$ satisfies the slope-shift link $\Lmu$ (\cref{res:P3.S4.R25}~(B)) with the constant $C=2(\log4+3+C_T+C_G)$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.J.nprimeMu\_at, Formalism.MainNotions.J.nprimeMuR\_at, Formalism.MainNotions.J.sg\_eq\_zero, Formalism.MainNotions.J.sum\_lwP\_le\_primes, Formalism.MainNotions.J.sum\_log\_primes\_le, Formalism.MainNotions.J.sum\_log\_primeFactors\_le, Formalism.MainNotions.J.linkMu, Formalism.MainNotions.J.linkMu\_of\_linkDIV, Formalism.MainNotions.NprimeMuR; also Formalism.MainNotions.J.muZero\_of\_linkDIV, Formalism.MainNotions.J.\{MuZero, MuFG, MuRank, MuTu, MuDGam\}, Formalism.MainNotions.NuFullF, Formalism.BasicNotions.D7.NuFull, Formalism.MainNotions.LinkMu}\par}
+\begin{proof}
+(a) is \cref{res:P3.S4.R25}~(A), which has the same hypotheses and the same three bounds; its proof is the one of the formalization (a rounding loss of at most $2\ell_w$ at each place $w$ with $\operatorname{sg}(u,w)\ne0$, which lie over primes $\le X_{\flat\flat}$, over $\Tu u,g_0,g_1,d$ or over divisors of $D_\Gamma(u)$, and $\prod_{p\le N}p\le4^N$).
+
+(b) Let $C'$, $x_D$ be constants for which the nine statements of $\LDIV(\Cabs,\CH)$ hold at every $P_{x,i}$ with $x\ge x_D$, and put $x_0=\max(\xF+1,x_D,x_1)$. Let $x\ge x_0$, $i\in I(x)$ and $u$ a word of $P=P_{x,i}$. Since $x>\xF$: $L_u=I_u\Nzero u$ (\cref{res:P3.S4.R09}~(F12)), and the size conditions of \cref{res:P3.S4.R05}, among them (Z7) and (Z21), hold (\cref{res:P3.S4.R09}~(F9)). Since $x\ge x_D$, (DIV3) holds at $P$. Since $x\ge x_1$, $\Nu u$ is finitely generated, $\rk\Nu u>0$ (so $\Nu u\ne0$), and the two bounds on $\log\Tu u$ and $\log D_\Gamma(u)$ hold. The frames of $\Nu u$ are invertible (\cref{res:P13.S1.R02}~(a)). The third bound of (a) gives $\bigl|\slope(\Nu u)-\slope(\Nzero u)-\sum_{w\in S}\operatorname{sz}(w,\operatorname{sg}(u,w))\bigr|\le CX_{\flat\flat}$ with $C=2(\log4+3+C_T+C_G)$, for all $x\ge x_0$, $i$, $u$. This is $\Lmu$ with the constants $C$, $x_0$. (Only the finite generation is used from the hypothesis that $\Nu u$ spans $V_u$.)
+\end{proof}
+
+%=====================================================================
+\noindent For \cref{res:P13.S1.R05} let $P$ be a point with size data. We use the following objects of its rows datum and of $P$ (\cref{res:P3.S4.R01b}, \cref{res:P3.S4.R02}, \cref{res:P3.S4.R15}): the embedding $\sigma_0\colon\LL\to\C$; the labels $\mu$ with the top spaces $\mathrm{Amb}_\mu$, the finite spanning sets $\mathrm{gen}(\widetilde M_\mu)\subseteq\mathrm{Amb}_\mu$ and the $\mathsf O$-lattices $\widetilde M_\mu$ they generate, and the good subspaces $V_0(\mu)=e_\mu(\mathrm{Amb}_\mu)$; the column periods $\operatorname{per}_{u,\mu}$, which are $\C$-linear in the second variable (by \cref{res:P3.S4.R02}~(P8) $\operatorname{per}_{u,\mu}(\varphi,\cdot)$ is the column period of a member, linear in its second argument, composed with a $\C$-linear isomorphism); the $\sigma_0$-semilinear maps $\jmath_u\colon V_u\to\mathsf C_u$; and $\mu(w)$, $e_w$, $\operatorname{sg}(u,w)$. A label is \emph{used} if it is $\mu_0$, $\mu_*$, $\mu'_*$ or $\mu(w)$ for a place $w$. The label $\mu$ satisfies \emph{cut-up} if every $F'\in V_0(\mu)$ of the form $F'=\sum_{\gamma\in\mathrm{gen}(\widetilde M_\mu)}\sigma_0(c_\gamma)\gamma$ with $c_\gamma\in\OL$ can be written $F'=\sum_{F\in\mathcal F}\sigma_0(c'_F)F$ with a finite set $\mathcal F\subseteq\widetilde M_\mu\cap V_0(\mu)$ and $c'_F\in\OL$. The point satisfies the \emph{integrality clause} (adm2) if for every word $u$, place $w$, $\varphi\in\Nzero u$ and $F\in\widetilde M_{\mu(w)}\cap V_0(\mu(w))$ there is $\beta\in\LL$ with
+\[
+\sigma_0(\beta)=\operatorname{per}_{u,\mu(w)}(\jmath_u\varphi,F)\qquad\text{and}\qquad \beta=0\ \text{or}\ v_w(\beta)\ge\floor{e_w\operatorname{sg}(u,w)}.
+\]
+A \emph{column bridge} $\mathsf B$ to $P$ consists of a base $\mathrm{Bs}$ over $\LL$, a side $\mathrm{Df}_1$ over $\mathrm{Bs}$ and a column system on it (\cref{res:P13.S1.R03}), a map $u\mapsto y_u$ from words to members, maps $e_N(u)\colon\LL^{D^c_{y_u}}\to V_u$, a map $\tau\mapsto[\tau]$ from tuples to labels, maps $e_V(\tau)\colon\LL^{D^V_\tau}\to\mathrm{Amb}_{[\tau]}$, and a map $w\mapsto\tau(w)$ from the places of $\LL$ to tuples. It is \emph{tied} if: (T1) $\mu(w)=[\tau(w)]$ for every $w$; (T2) $e_V(\tau)F\in V_0([\tau])$ for every $F\in\mathcal M_\tau$; (T3) every $e_V(\tau)F$, $F\in\mathcal M_\tau$, is of the form $\sum_{\gamma\in\mathrm{gen}(\widetilde M_{[\tau]})}\sigma_0(c_\gamma)\gamma$ with $c_\gamma\in\OL$; (T4) $\sigma_0\bigl(\mathrm{Pt}_{y_u,\tau}(\xi)(F)\bigr)=\operatorname{per}_{u,[\tau]}\bigl(\jmath_u(e_N(u)\xi),e_V(\tau)F\bigr)$ for all $u,\tau$, $\xi\in\LL^{D^c_{y_u}}$, $F\in\LL^{D^V_\tau}$.
+
+\begin{lemma}[From generating forms in the good subspace to all integral forms]\label{res:P13.S1.R05}\Origin{F}
+Let $P$ be a point with size data and $\mathsf B$ a column bridge to $P$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item If $\sigma_0(c)F\in\widetilde M_\mu$ for all $c\in\OL$ and $F\in\widetilde M_\mu$, then $\mu$ satisfies cut-up.
+\item Let $\mathsf B$ be tied, $u$ a word, $\tau$ a tuple such that $[\tau]$ satisfies cut-up, $w$ a place, $s\in\R$, and $\mathcal N\subseteq\LL^{D^c_{y_u}}$ a set such that for every $\xi\in\mathcal N$ and every $F\in\widetilde M_{[\tau]}\cap V_0([\tau])$ there is $\beta\in\LL$ with $\sigma_0(\beta)=\operatorname{per}_{u,[\tau]}(\jmath_u(e_N(u)\xi),F)$ and ($\beta=0$ or $v_w(\beta)\ge s$). Then for every $\varphi$ in the $\OL$-span of $\mathcal N$ and every $F\in\mathcal M_\tau$: $\mathrm{Pt}_{y_u,\tau}(\varphi)(F)=0$ or $v_w\bigl(\mathrm{Pt}_{y_u,\tau}(\varphi)(F)\bigr)\ge s$.
+\item Let $\mathsf B$ be tied, let every used label satisfy cut-up, let $P$ satisfy (adm2), and let $u$ be a word and $N\subseteq\LL^{D^c_{y_u}}$ an $\OL$-submodule with $e_N(u)(N)\subseteq\Nzero u$. Then for every place $w$, $\varphi\in N$ and $F\in\mathcal M_{\tau(w)}$: $\mathrm{Pt}_{y_u,\tau(w)}(\varphi)(F)=0$ or $v_w\bigl(\mathrm{Pt}_{y_u,\tau(w)}(\varphi)(F)\bigr)\ge\floor{e_w\operatorname{sg}(u,w)}$.
+\item Let $u$ be a word with $L_u=I_u\Nzero u$, let $e\colon\LL^{c}\to V_u$ be an $\LL$-linear isomorphism and let $N,N^C\subseteq\LL^c$ be $\OL$-submodules with $L_u=e(N^C)$ and $N^C=I_uN$ (for a lattice $N$, the shift of $N$ by $w\mapsto e_w\operatorname{sg}(u,w)$ of \cref{res:P3.S1.R08}). Then $e(N)=\Nzero u$; in particular $e(\xi)\in\Nzero u$ for every $\xi\in N$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.L2.G.ServJointF.perToVal2F, Formalism.L2.G.ServJointF.val2AllAtRF, Formalism.L2.G.ServJointF.ColBrF.Tied, Formalism.L2.G.ServJoint.CutUp, Formalism.L2.G.ServJoint.cutUp\_of\_stable, Formalism.L2.G.ServJoint.nu\_into, Formalism.MainNotions.LocalQuadraticParts.adm2; also Formalism.L2.G.ServJointF.ColBrF, Formalism.L2.DIV.LocalValuationBoundAt, Formalism.L2.G.ServJoint.\{VGeq, carrier\_sum, perCol\_lin, nu\_map\_eq, shiftIdeal\_sgFl, sgFl\}, Formalism.BasicNotions.DV.Used, Formalism.BasicNotions.vAdd}\par}
+\begin{proof}
+For $s\in\R$ call $\alpha\in\LL$ \emph{$s$-divisible} if $\alpha=0$ or $v_w(\alpha)\ge s$. The $s$-divisible elements form an $\OL$-submodule of $\LL$: $0$ is $s$-divisible; if $\alpha,\beta$ are and $\alpha+\beta\ne0$, then $v_w(\alpha+\beta)\ge\min(v_w(\alpha),v_w(\beta))\ge s$ (a zero summand contributes nothing); and $v_w(c\alpha)=v_w(c)+v_w(\alpha)\ge v_w(\alpha)$ for $0\ne c\in\OL$.
+
+(a) Let $F'=\sum_\gamma\sigma_0(c_\gamma)\gamma\in V_0(\mu)$ with $c_\gamma\in\OL$. Every generator lies in $\widetilde M_\mu$ (take the coefficient $1$ at $\gamma$ and $0$ elsewhere), so $\sigma_0(c_\gamma)\gamma\in\widetilde M_\mu$ by hypothesis, and $F'\in\widetilde M_\mu$ because $\widetilde M_\mu$ is closed under finite sums (add the coefficient vectors). Take $\mathcal F=\{F'\}$ and $c'_{F'}=1$.
+
+(b) Fix $F\in\mathcal M_\tau$ and write $\mu=[\tau]$, $\mathrm{Pt}=\mathrm{Pt}_{y_u,\tau}$. By (T2) and (T3), $e_V(\tau)F$ lies in $V_0(\mu)$ and is an $\OL$-combination of the generators, so cut-up gives a finite set $\mathcal F\subseteq\widetilde M_\mu\cap V_0(\mu)$ and $c'_{F_1}\in\OL$ with $e_V(\tau)F=\sum_{F_1\in\mathcal F}\sigma_0(c'_{F_1})F_1$. Let $\xi\in\mathcal N$. For each $F_1\in\mathcal F$ the hypothesis gives $\beta_{F_1}\in\LL$, $s$-divisible, with $\sigma_0(\beta_{F_1})=\operatorname{per}_{u,\mu}(\jmath_u(e_N(u)\xi),F_1)$. By (T4) and the linearity of $\operatorname{per}_{u,\mu}$ in the second variable,
+\[
+\sigma_0\bigl(\mathrm{Pt}(\xi)(F)\bigr)=\sum_{F_1\in\mathcal F}\sigma_0(c'_{F_1})\operatorname{per}_{u,\mu}\bigl(\jmath_u(e_N(u)\xi),F_1\bigr)=\sigma_0\Bigl(\sum_{F_1\in\mathcal F}c'_{F_1}\beta_{F_1}\Bigr),
+\]
+and since $\sigma_0$ is injective, $\mathrm{Pt}(\xi)(F)=\sum_{F_1}c'_{F_1}\beta_{F_1}$ is $s$-divisible. As $\varphi\mapsto\mathrm{Pt}(\varphi)(F)$ is $\LL$-linear and the $s$-divisible elements form an $\OL$-module, the set of $\varphi$ with $\mathrm{Pt}(\varphi)(F)$ $s$-divisible is an $\OL$-submodule; it contains $\mathcal N$, hence its $\OL$-span.
+
+(c) Let $w$ be a place, $\tau=\tau(w)$, and $s=\floor{e_w\operatorname{sg}(u,w)}$. By (T1), $[\tau]=\mu(w)$, a used label, so it satisfies cut-up. For $\xi\in N$, $e_N(u)\xi\in\Nzero u$, and (adm2) applied to $\varphi=e_N(u)\xi$ gives the hypothesis of (b) with $\mathcal N=N$. Since $N$ is an $\OL$-module, (b) gives the claim for all $\varphi\in N$.
+
+(d) For a fractional ideal $\mathfrak a$ and an $\OL$-submodule $X$, $\mathfrak aX$ is the $\OL$-span of the products. Since $e$ is $\LL$-linear, $e(I_uN)=I_ue(N)$. Hence $I_u\,e(N)=e(N^C)=L_u=I_u\Nzero u$. The ideal $I_u$ is a finite product of integral powers of non-zero primes, hence invertible; multiplying by $I_u^{-1}$ and using $(\mathfrak a\mathfrak b)X=\mathfrak a(\mathfrak bX)$ and $\OL X=X$ gives $e(N)=\Nzero u$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Quotient metrics, descent and composition of operator norms]\label{res:P13.S1.R07}\Origin{F}
+Let $\mathbb K$ be a number field and $v\in S_\infty$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item \emph{Quotient metric.} Let $H\in M_{D'}(\mathbb K)$, $X^0$ a frame on $\mathbb K^{D'}$ representing $H$ at $v$, $P\in M_{D\times D'}(\mathbb K)$ surjective, and $X^Q$ a frame on $\mathbb K^D$ with $X^Q_v$ invertible and $(X^{Q\,-1}_v)^*X^{Q\,-1}_v=(\sigma_v(P)\sigma_v(H)^{-1}\sigma_v(P)^*)^{-1}$ (the matrix inverted on the right is invertible, see the proof). Then $\abs{\sigma_v(P)z}_{X^Q_v}\le\abs z_{X^0_v}$ for every $z\in\C^{D'}$, and every $z'\in\C^D$ has a lift $z\in\C^{D'}$ with $\sigma_v(P)z=z'$, $\abs z_{X^0_v}=\abs{z'}_{X^Q_v}$ and $\langle z,z_1\rangle_{X^0_v}=0$ for every $z_1\in\ker\sigma_v(P)$.
+\item \emph{Composition.} Let $c_0,\dots,c_{\mathit{mm}}\ge0$, let $X^{(i)}$ be frames on $\mathbb K^{c_i}$ invertible at every place, $\mathbf K_i\in M_{c_{i+1}\times c_i}(\mathbb K)$ for $0\le i<\mathit{mm}$, and $\mathbf K^{(0)}=1$, $\mathbf K^{(i+1)}=\mathbf K_i\mathbf K^{(i)}$. Then $\norm{\mathbf K^{(\mathit{mm})}}_v\le\prod_{i<\mathit{mm}}\norm{\mathbf K_i}_v$ for every $v$ (norms for the frames $X^{(i)}$), and if $\mathbf K^{(\mathit{mm})}\ne0$, then $\hgt(\mathbf K^{(\mathit{mm})})\le\sum_{i<\mathit{mm}}\hgt(\mathbf K_i)$.
+\item \emph{Norms into a dual frame.} Let $X$, $Y$ be frames on $\mathbb K^c$, $\mathbb K^D$, invertible at every place, and $B\colon\mathbb K^c\to(\mathbb K^D)^*$ $\mathbb K$-linear, with matrix $[B]_{i',i}=B(e_i)(e_{i'})$. Then $\norm B_v=\norm{Y_v^{\mathsf T}\sigma_v([B])X_v}$, and for every $c'\ge0$: $\norm B_v\le c'$ if and only if $\abs{\operatorname{pair}_v(B)(z,z')}\le c'\,\abs z_{X_v}\abs{z'}_{Y_v}$ for all $z\in\C^c$, $z'\in\C^D$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.DivisionValues.quotient\_metric\_representation, Formalism.DivisionValues.QuotMetricRep, Formalism.DivisionValues.composition\_norm\_at\_place, Formalism.DivisionValues.CompNormAt, Formalism.DivisionValues.OperatorNormFrames.opNormAt\_dual\_eq, Formalism.DivisionValues.OpNormDual, Formalism.DivisionValues.operator\_norm\_dual, Formalism.DivisionValues.chain\_spectrum, Formalism.DivisionValues.ChainSpec, Formalism.DivisionValues.chainMat; also Formalism.DivisionValues.OperatorNormFrames.\{quot\_rep, quot\_le, cnorm\_le\_of\_orth, opNorm\_le\_iff, pairC\_eq, toMatrix\_dual, dot\_frames, nrm\_mul\_le, opNormAt\_mulVecLin\}, Formalism.DivisionValues.DescendNorm, Formalism.DivisionValues.DescendNormAt}\par}
+\begin{proof}
+(a) Write $H_v=\sigma_v(H)$, $P_v=\sigma_v(P)$. $H_v=(X^{0\,-1}_v)^*X^{0\,-1}_v$ is hermitian positive definite, and $\abs z^2_{X^0_v}=z^*H_vz$. A field embedding preserves ranks of matrices, so $P_v$ has rank $D$; hence $M_v=P_vH_v^{-1}P_v^*$ is hermitian positive definite ($z'^*M_vz'=\abs{H_v^{-1/2}P_v^*z'}^2>0$ for $z'\ne0$, as $P_v^*$ is injective), in particular invertible, and $\abs{z'}^2_{X^Q_v}=z'^*M_v^{-1}z'$. Given $z'$, put $z=H_v^{-1}P_v^*M_v^{-1}z'$. Then $P_vz=z'$; $\abs z^2_{X^0_v}=z'^*M_v^{-1}P_vH_v^{-1}H_vH_v^{-1}P_v^*M_v^{-1}z'=z'^*M_v^{-1}z'=\abs{z'}^2_{X^Q_v}$; and for $z_1\in\ker P_v$, $\langle z,z_1\rangle_{X^0_v}=z^*H_vz_1=z'^*M_v^{-1}P_vz_1=0$. For the inequality let $z\in\C^{D'}$, $z'=P_vz$ and $z_0$ the lift just constructed; then $z-z_0\in\ker P_v$ is orthogonal to $z_0$, so $\abs z^2_{X^0_v}=\abs{z_0}^2_{X^0_v}+\abs{z-z_0}^2_{X^0_v}\ge\abs{z'}^2_{X^Q_v}$.
+
+(b) By definition $\norm{\mathbf K}_v=\norm{X'^{-1}_v\sigma_v(\mathbf K)X_v}$ for frames $X$, $X'$ of source and target. By induction on $i$, $\norm{X^{(i)-1}_v\sigma_v(\mathbf K^{(i)})X^{(0)}_v}\le\prod_{i'<i}\norm{\mathbf K_{i'}}_v$: for $i=0$ the matrix is the identity, of norm at most $1$; and
+\[
+X^{(i+1)-1}_v\sigma_v(\mathbf K^{(i+1)})X^{(0)}_v=\bigl(X^{(i+1)-1}_v\sigma_v(\mathbf K_i)X^{(i)}_v\bigr)\bigl(X^{(i)-1}_v\sigma_v(\mathbf K^{(i)})X^{(0)}_v\bigr),
+\]
+so submultiplicativity of the operator norm gives the step. If $\mathbf K^{(\mathit{mm})}\ne0$, then $\norm{\mathbf K^{(\mathit{mm})}}_v>0$ for every $v$ (\cref{res:P3.S1.R01}~(v)); hence every factor $\norm{\mathbf K_i}_v$ is positive, $\log\norm{\mathbf K^{(\mathit{mm})}}_v^2\le\sum_i\log\norm{\mathbf K_i}_v^2$, and averaging over $v\in S_\infty$ gives the bound for the heights.
+
+(c) The matrix of $B$ for the standard basis and the dual basis is $[B]$, and the dual frame is $(Y_v^{\mathsf T})^{-1}$, so $\norm B_v=\norm{Y_v^{\mathsf T}\sigma_v([B])X_v}$ by \cref{res:P3.S1.R01}~(iv), (v). For a complex matrix $A$ and $c'\ge0$, $\norm A\le c'$ if and only if $\abs{z'^{\mathsf T}Az}\le c'\abs z\abs{z'}$ for all $z,z'$: one direction is the Cauchy--Schwarz inequality $\abs{z'^{\mathsf T}Az}\le\abs{z'}\abs{Az}$, the other follows by taking $z'=\overline{Az}$, which gives $\abs{Az}^2\le c'\abs z\abs{Az}$. Apply this to $A=Y_v^{\mathsf T}\sigma_v([B])X_v$ and substitute $z=X_v^{-1}z_2$, $z'=Y_v^{-1}z_2'$ (bijections of $\C^c$, $\C^D$): since $z'^{\mathsf T}Y_v^{\mathsf T}\sigma_v([B])X_vz=z_2'^{\mathsf T}\sigma_v([B])z_2=\operatorname{pair}_v(B)(z_2,z_2')$, the condition becomes $\abs{\operatorname{pair}_v(B)(z_2,z_2')}\le c'\abs{z_2}_{X_v}\abs{z_2'}_{Y_v}$.
+\end{proof}
+
+\begin{remark}\label{rem:P13.S1.R07.descent}
+The formalization also states, as propositions, the descent of a bilinear map vanishing on $\ker P$ to the quotient, uniquely and with the same operator norm at every place, and (listed in the Lean line of \cref{res:P13.S1.R08}) a converse of the scalar relations: if the parts $Q_\varpi$ are mutually orthogonal, span, and $\norm{\iota(\sum_\varpi f_\varpi)}^2=\sum_\varpi s_\varpi\norm{f_\varpi}^2$ for $f_\varpi\in Q_\varpi$, then $\iota$ is scalar $s_\varpi$ on $Q_\varpi$. It neither proves nor uses these three propositions (they occur nowhere outside their definitions), and they are not needed in this paper: the maps of \cref{res:P13.S1.R09} are given on the quotient from the start.
+\end{remark}
+
+%=====================================================================
+\begin{lemma}[Lower bound for a map that is scalar on spanning parts]\label{res:P13.S1.R08}\Origin{F}
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Let $\mathbb K$ be a number field, $v\in S_\infty$, $X^Q$, $X^E$ frames on $\mathbb K^D$ with $X^Q_v$, $X^E_v$ invertible, $\iota\in\GL_D(\mathbb K)$, $(Q_\varpi)_{\varpi\in\mathrm{Ix}}$ a finite family of subspaces of $\mathbb K^D$ with $\sum_\varpi Q_\varpi=\mathbb K^D$, and real numbers $s_\varpi$ and $s_{\min}>0$ with $s_{\min}\le s_\varpi$ for all $\varpi$, such that $\iota$ is scalar $s_\varpi$ on $Q_\varpi$ at $v$ for the frames $X^Q$, $X^E$. Let $Q^{\C}_\varpi\subseteq\C^D$ be the complex span of $\sigma_v(Q_\varpi)$. Then $\langle W,W'\rangle_{X^Q_v}=0$ for $W\in Q^{\C}_\varpi$, $W'\in Q^{\C}_{\varpi'}$ whenever $s_\varpi\ne s_{\varpi'}$, and
+\[
+s_{\min}\,\abs z^2_{X^Q_v}\le\abs{\sigma_v(\iota)z}^2_{X^E_v}\qquad\text{for every }z\in\C^D.
+\]
+\item Let $\mathrm{Ix}$ be finite and non-empty, $J$ finite, $\kappa>0$ and $\lambda_j(\varpi)>0$ for $j\in J$, $\varpi\in\mathrm{Ix}$, and put $\lambda_{\min}=\min_{\varpi}\prod_j\lambda_j(\varpi)$. Then $\kappa\lambda_{\min}>0$, $\kappa\lambda_{\min}\le\kappa\prod_j\lambda_j(\varpi)$ for every $\varpi$ with equality for some $\varpi$, and
+\[
+\log(\kappa\lambda_{\min})=\log\kappa+\min_{\varpi}\sum_j\log\lambda_j(\varpi).
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.DivisionValues.successive\_minimum\_log, Formalism.DivisionValues.SminLog, Formalism.DivisionValues.SpecOfNorm (stated, never proved, never used; \cref{rem:P13.S1.R07.descent}), Formalism.DivisionValues.minOver; for (a): the step SPEC of Formalism.DivisionValues.OperatorNormFrames.place\_bound}\par}
+\begin{proof}
+(a) Write $\iota'=\sigma_v(\iota)$, $G_Q=(X^{Q\,-1}_v)^*X^{Q\,-1}_v$, $G_E=(X^{E\,-1}_v)^*X^{E\,-1}_v$ and $A=\iota'^*G_E\iota'$; $G_Q$, $A$ are hermitian, $\abs z^2_{X^Q_v}=z^*G_Qz$ and $\abs{\iota'z}^2_{X^E_v}=z^*Az$. For $\varphi\in Q_\varpi$ and the standard basis vectors $e_{i'}$, the hypothesis reads $\sigma_v(\varphi)^*Ae_{i'}=s_\varpi\,\sigma_v(\varphi)^*G_Qe_{i'}$ (note $\sigma_v(\iota\varphi)=\iota'\sigma_v(\varphi)$); taking adjoints, $A\sigma_v(\varphi)=s_\varpi G_Q\sigma_v(\varphi)$, and by linearity $AW=s_\varpi G_QW$ for $W\in Q^{\C}_\varpi$. For $W\in Q^{\C}_\varpi$, $W'\in Q^{\C}_{\varpi'}$ we get $W^*AW'=s_{\varpi'}W^*G_QW'$ and $W^*AW'=(AW)^*W'=s_\varpi W^*G_QW'$, so $(s_\varpi-s_{\varpi'})\langle W,W'\rangle_{X^Q_v}=0$. This is the orthogonality.
+
+Since the $Q_\varpi$ span $\mathbb K^D$, every standard basis vector is $e_i=\sum_\varpi y_{i,\varpi}$ with $y_{i,\varpi}\in Q_\varpi$; so every $z\in\C^D$ is $z=\sum_\varpi W_\varpi$ with $W_\varpi=\sum_iz_i\sigma_v(y_{i,\varpi})\in Q^{\C}_\varpi$. Put $g_{\varpi\varpi'}=W_\varpi^*G_QW_{\varpi'}$ and $\varrho_\varpi=(s_\varpi-s_{\min})^{1/2}$. For every pair, $(s_{\varpi'}-s_{\min})g_{\varpi\varpi'}=\varrho_\varpi\varrho_{\varpi'}g_{\varpi\varpi'}$: if $s_\varpi=s_{\varpi'}$ this is $\varrho_{\varpi'}^2=\varrho_\varpi\varrho_{\varpi'}$, and otherwise $g_{\varpi\varpi'}=0$. Therefore
+\begin{align*}
+\abs{\iota'z}^2_{X^E_v}-s_{\min}\abs z^2_{X^Q_v}&=\sum_{\varpi,\varpi'}(s_{\varpi'}-s_{\min})\,g_{\varpi\varpi'}\qquad(\text{as }AW_{\varpi'}=s_{\varpi'}G_QW_{\varpi'})\\
+&=\sum_{\varpi,\varpi'}\varrho_\varpi\varrho_{\varpi'}\,g_{\varpi\varpi'}=\Bigl|\sum_\varpi\varrho_\varpi W_\varpi\Bigr|^2_{X^Q_v}\ge0 .
+\end{align*}
+
+(b) The minimum of the finitely many positive numbers $\prod_j\lambda_j(\varpi)$ is attained at some $\varpi_1$; as $\kappa>0$ this gives the positivity, the inequalities and the equality at $\varpi_1$, and as $\log$ is increasing, $\sum_j\log\lambda_j(\varpi_1)=\log\prod_j\lambda_j(\varpi_1)$ is the least of the numbers $\sum_j\log\lambda_j(\varpi)$, which gives the formula.
+\end{proof}
+
+\noindent The parts $Q_\varpi$ need not be mutually orthogonal: only parts with different scalars are, which is what (a) states and what its proof uses.
+
+%=====================================================================
+\begin{proposition}[Height of a map that factors through a chain]\label{res:P13.S1.R09}\Origin{F}
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Let $\mathbb K$ be a number field; $c_0,\dots,c_{\mathit{mm}}$, frames $X^{(i)}$ and matrices $\mathbf K_i$ with the chain $\mathbf K^{(\mathit{mm})}$ as in \cref{res:P13.S1.R07}~(b); $H$, $X^0$ (representing $H$ at every $v$), $P$ and the quotient frame $X^Q$ as in \cref{res:P13.S1.R07}~(a), at every $v$; a frame $X^E$ on $\mathbb K^D$ invertible at every place; $\iota\in\GL_D(\mathbb K)$; finite sets $\mathrm{Ix}\ne\emptyset$ and $J$; subspaces $Q_\varpi\subseteq\mathbb K^D$ with $\sum_\varpi Q_\varpi=\mathbb K^D$; positive reals $\kappa_v$; reals $\lambda_j(\varpi,v)$ and $\lambda^L_j(\varpi,v)$ with $0<\lambda^L_j(\varpi,v)\le\lambda_j(\varpi,v)$, such that $\iota$ is scalar $\kappa_v\prod_j\lambda_j(\varpi,v)$ on $Q_\varpi$ at $v$ for the frames $X^Q$, $X^E$, for all $\varpi,v$; $\mathbb K$-linear maps $\mathrm{Pt}\colon\mathbb K^{c_{\mathit{mm}}}\to(\mathbb K^{D'})^*$ and $B\colon\mathbb K^{c_0}\to(\mathbb K^D)^*$ with
+\[
+B(\varphi)(\iota PF)=\mathrm{Pt}\bigl(\mathbf K^{(\mathit{mm})}\varphi\bigr)(F)\qquad(\varphi\in\mathbb K^{c_0},\ F\in\mathbb K^{D'}),\qquad B\ne0;
+\]
+and reals $p_v$, $\mathsf k_{i,v}$ with $\norm{\mathrm{Pt}}_v\le p_v$ (frames $X^{(\mathit{mm})}$ and the dual of $X^0$) and $\norm{\mathbf K_i}_v\le \mathsf k_{i,v}$. Then $p_v>0$ and $\mathsf k_{i,v}>0$, and for every $v$, with $\norm B_v$ for $X^{(0)}$ and the dual of $X^E$,
+\begin{gather*}
+\norm B_v\le\frac{p_v\prod_i\mathsf k_{i,v}}{\bigl(\kappa_v\min_\varpi\prod_j\lambda^L_j(\varpi,v)\bigr)^{1/2}},\\
+\log\norm B_v^2\le\log p_v^2+\sum_i\log \mathsf k_{i,v}^2-\log\kappa_v-\min_\varpi\sum_j\log\lambda^L_j(\varpi,v),
+\end{gather*}
+and $\hgt(B)\le\abs{S_\infty}^{-1}\sum_v\bigl(\log p_v^2+\sum_i\log \mathsf k_{i,v}^2-\min_\varpi\sum_j\log\lambda^L_j(\varpi,v)\bigr)-\abs{S_\infty}^{-1}\sum_v\log\kappa_v$.
+\item \emph{Column chains.} Let $\mathrm{Dc}$ be a column system on a side $\mathrm{Df}$ over a base $\mathrm{Bs}$ (\cref{res:P13.S1.R03}) and $y$ a member. A \emph{column chain} of $y$ consists of a length $\mathit{mm}\in\N$ and a map $\mathrm{lf}\colon J\to\{0,\dots,\mathit{mm}-1\}$; integers $c_0,\dots,c_{\mathit{mm}}$ with $c_0=D^c_y$; frames $X^{(i)}$ on $\mathbb K^{c_i}$ invertible at every place, with $X^{(0)}=X^c_y$; matrices $\mathbf K_i\in M_{c_{i+1}\times c_i}(\mathbb K)$; and a $\mathbb K$-linear $\mathrm{PtL}\colon\mathbb K^{c_{\mathit{mm}}}\to(\mathbb K^{D^V_{\mu_0}})^*$ with $\mathrm{Pt}_{y,\mu_0}(\varphi)(F)=\mathrm{PtL}(\mathbf K^{(\mathit{mm})}\varphi)(F)$ for all $\varphi$, $F$.
+\item Let $\mathrm{Df}$ be well formed with $\mathrm{Ix}\ne\emptyset$, $S$ a column side on it for numbers $\mathsf N$, with column data $(B_y,\zeta,s_E)$ (\cref{res:P13.S1.R03}~(f), (g)), $y$ a member with $B_y\ne0$, $X^0$ a frame on $\mathbb K^{D^V_{\mu_0}}$ representing $H_{\mu_0}$ at every $v$, and a column chain of $y$. Let $h_P\in\R$ and $h_K\colon J\times S_\infty\to\R$ satisfy $\norm{\mathrm{PtL}}^2_v\le e^{h_P}$ (frames $X^{(\mathit{mm})}$ and the dual of $X^0$) and $\norm{\mathbf K_i}^2_v\le\exp\bigl(\sum_{l\in J,\ \mathrm{lf}(l)=i}h_K(l,v)\bigr)$ for all $i,v$. Then for every $v$
+\[
+\log\norm{B_y}^2_v\le h_P+\sum_{l\in J}h_K(l,v)-\log\kappa_v-\min_\varpi\sum_{l\in J}\log\lambda_l(\mu_0,\varpi,v),
+\]
+and, for the frame $X^c_y$ and the dual of $X^E$,
+\[
+\hgt(B_y)\le h_P+\sum_{l\in J}\frac1{\abs{S_\infty}}\sum_vh_K(l,v)-\sum_{l\in J}l_6(l)-\frac1{\abs{S_\infty}}\sum_v\log\kappa_v .
+\]
+\end{enumerate}
+\end{proposition}
+{\raggedright\Lean{Formalism.DivisionValues.height\_constant\_first, Formalism.DivisionValues.HeightBoundConstant, Formalism.L2.DIV.complex\_height\_cast\_at, Formalism.L2.DIV.height\_chain\_atR, Formalism.L2.DIV.ColChain (field fact); also Formalism.DivisionValues.OperatorNormFrames.\{place\_bound, pairC\_transfer, opNormAt\_nonneg\}, Formalism.DivisionValues.height\_constant\_bound, Formalism.L2.Indef.IndefColsR.\{Qpart\_base, dQ\_eq, log\_eigenvalue\_sum\_le\_min\}, Formalism.L2.DIV.\{le\_exp\_half, log\_exp\_half\_sq\}}\par}
+\begin{proof}
+(a) Fix $v$ and write $\mathsf k_v=\prod_i\mathsf k_{i,v}$, $s_\varpi=\kappa_v\prod_j\lambda_j(\varpi,v)$ and $s_{\min}=\kappa_v\min_{\varpi'}\prod_j\lambda^L_j(\varpi',v)$. By \cref{res:P13.S1.R08}~(b) (for the $\lambda^L$), $s_{\min}>0$ and $s_{\min}\le\kappa_v\prod_j\lambda^L_j(\varpi,v)\le s_\varpi$, the last step because $0<\lambda^L\le\lambda$ and $\kappa_v>0$. Operator norms are non-negative, so $p_v\ge0$ and $\mathsf k_{i,v}\ge0$; by \cref{res:P13.S1.R07}~(b), $\norm{\mathbf K^{(\mathit{mm})}}_v\le\prod_i\norm{\mathbf K_i}_v\le \mathsf k_v$.
+
+\emph{The place bound.} By \cref{res:P13.S1.R07}~(c) it suffices to show, for $z\in\C^{c_0}$ and $z'\in\C^D$,
+\[
+\abs{\operatorname{pair}_v(B)(z,z')}\le p_v\mathsf k_vs_{\min}^{-1/2}\abs z_{X^{(0)}_v}\abs{z'}_{X^E_v}.
+\] Let $\iota'=\sigma_v(\iota)$, invertible. By \cref{res:P13.S1.R07}~(a) there is $F\in\C^{D'}$ with $\sigma_v(P)F=\iota'^{-1}z'$ and $\abs F_{X^0_v}=\abs{\iota'^{-1}z'}_{X^Q_v}$; thus $\sigma_v(\iota P)F=z'$. The factorisation, evaluated on standard basis vectors, says
+\[
+\sum_{i_1}(\iota P)_{i_1i_2}B(e_i)(e_{i_1})=\sum_{i'}\mathbf K^{(\mathit{mm})}_{i'i}\mathrm{Pt}(e_{i'})(e_{i_2}),
+\]
+that is, $(\iota P)^{\mathsf T}[B]=[\mathrm{Pt}]\mathbf K^{(\mathit{mm})}$ with $[\mathrm{Pt}]_{i_2,i'}=\mathrm{Pt}(e_{i'})(e_{i_2})$. Applying $\sigma_v$,
+\begin{align*}
+\operatorname{pair}_v(B)(z,z')&=(\sigma_v(\iota P)F)^{\mathsf T}\sigma_v([B])z\\
+&=F^{\mathsf T}\sigma_v([\mathrm{Pt}])\sigma_v(\mathbf K^{(\mathit{mm})})z=\operatorname{pair}_v(\mathrm{Pt})\bigl(\sigma_v(\mathbf K^{(\mathit{mm})})z,F\bigr).
+\end{align*}
+By \cref{res:P13.S1.R07}~(c) for $\mathrm{Pt}$, its absolute value is at most
+\[
+p_v\,\abs{\sigma_v(\mathbf K^{(\mathit{mm})})z}_{X^{(\mathit{mm})}_v}\abs F_{X^0_v}.
+\]
+First, writing $\mathbf K=\mathbf K^{(\mathit{mm})}$ and $X'=X^{(\mathit{mm})}$,
+\[
+X'^{-1}_v\sigma_v(\mathbf K)z=\bigl(X'^{-1}_v\sigma_v(\mathbf K)X^{(0)}_v\bigr)X^{(0)-1}_vz,\qquad\text{so}\qquad\abs{\sigma_v(\mathbf K)z}_{X'_v}\le \mathsf k_v\abs z_{X^{(0)}_v}.
+\] Second, \cref{res:P13.S1.R08}~(a), applied to the $Q_\varpi$, the scalars $s_\varpi\ge s_{\min}$ and the vector $\iota'^{-1}z'$, gives $s_{\min}\abs{\iota'^{-1}z'}^2_{X^Q_v}\le\abs{z'}^2_{X^E_v}$, so $\abs F_{X^0_v}\le s_{\min}^{-1/2}\abs{z'}_{X^E_v}$. Multiplying proves the place bound.
+
+\emph{Positivity and logarithms.} As $B\ne0$ and the frames are invertible, $\norm B_v>0$ (\cref{res:P3.S1.R01}~(v)), so $p_v\mathsf k_v>0$ by the place bound; with $p_v\ge0$ and $\mathsf k_{i,v}\ge0$ this gives $p_v>0$ and every $\mathsf k_{i,v}>0$. Squaring the place bound and taking logarithms, $\log\norm B_v^2\le\log p_v^2+\sum_i\log \mathsf k_{i,v}^2-\log s_{\min}$, and $\log s_{\min}=\log\kappa_v+\min_\varpi\sum_j\log\lambda^L_j(\varpi,v)$ by \cref{res:P13.S1.R08}~(b). Averaging over $v\in S_\infty$ gives the bound for $\hgt(B)=\abs{S_\infty}^{-1}\sum_v\log\norm B_v^2$.
+
+(b) is a definition.
+
+(c) We apply (a) with $H=H_{\mu_0}$, $P=P_{\mu_0}$, $X^Q=X^Q_{\mu_0}$, $\iota=\iota_{\mu_0}$, $Q_\varpi=Q_{\mu_0}(\varpi)$, $\lambda_j(\varpi,v)=\lambda^L_j(\varpi,v)=\lambda_j(\mu_0,\varpi,v)$, the chain of the column chain, $\mathrm{Pt}=\mathrm{PtL}$, $B=B_y$, $p_v=e^{h_P/2}$ and $\mathsf k_{i,v}=\exp\bigl(\frac12\sum_{\mathrm{lf}(l)=i}h_K(l,v)\bigr)$. The hypotheses hold: $X^0$ represents $H_{\mu_0}$, $P_{\mu_0}$ is surjective and $X^Q_{\mu_0}$ is the quotient frame by (W2); $X^E$ is invertible by (I2); $\iota_{\mu_0}$ is bijective by (I4), so $D^Q_{\mu_0}=D$ and $\iota_{\mu_0}\in\GL_D(\mathbb K)$; the $Q_{\mu_0}(\varpi)$ span by (W3); $\kappa_v>0$ and $\lambda>0$ by (I4); by (I3) and the injectivity of $\iota_{\mu_0}$, $Q^S_{\mu_0}(\varpi)=\iota_{\mu_0}^{-1}(\iota_{\mu_0}Q_{\mu_0}(\varpi))=Q_{\mu_0}(\varpi)$, so (I4) with $\tau=\mu_0$ says that $\iota_{\mu_0}$ is scalar $\kappa_v\prod_j\lambda_j(\mu_0,\varpi,v)$ on $Q_{\mu_0}(\varpi)$ at every $v$; by (C1) with $\zeta(y,\mu_0)=1$ and the column chain, $B_y(\varphi)(\iota_{\mu_0}P_{\mu_0}F)=\mathrm{Pt}_{y,\mu_0}(\varphi)(F)=\mathrm{PtL}(\mathbf K^{(\mathit{mm})}\varphi)(F)$. For a real $\vartheta$ with $\vartheta^2\le e^{h}$ we have $\vartheta\le e^{h/2}$, so $\norm{\mathrm{PtL}}_v\le p_v$ and $\norm{\mathbf K_i}_v\le \mathsf k_{i,v}$; and $\log(e^{h/2})^2=h$. Since the fibres of $\mathrm{lf}$ partition $J$, $\sum_i\sum_{\mathrm{lf}(l)=i}h_K(l,v)=\sum_{l\in J}h_K(l,v)$, and (a) gives the bound at each $v$. Averaging over $v$, $\hgt(B_y)$ is at most $h_P+\sum_l\abs{S_\infty}^{-1}\sum_vh_K(l,v)-\abs{S_\infty}^{-1}\sum_v\min_\varpi\sum_l\log\lambda_l(\mu_0,\varpi,v)-\abs{S_\infty}^{-1}\sum_v\log\kappa_v$. Finally (L6) gives $\sum_ll_6(l)\le\sum_l\log\lambda_l(\mu_0,\varpi,v)$ for every $\varpi$ and $v$, hence $\sum_ll_6(l)\le\min_\varpi\sum_l\log\lambda_l(\mu_0,\varpi,v)$ for every $v$, and the average over $v$ of the minima is at least $\sum_ll_6(l)$.
+\end{proof}
+
+%=====================================================================
+\noindent\emph{Class-block data.} Let $\mathbb K$ be a number field, $c_0,\dots,c_{\mathit{mm}}$, frames $X^{(i)}$ and matrices $\mathbf K_i$ as in \cref{res:P13.S1.R07}~(b). \emph{Class-block data} for this chain consist of: finite sets $AA_i$ and, for $\alpha\in AA_i$, finite sets $\mathrm{Cl}_i(\alpha)$ ($0\le i\le\mathit{mm}$), with $\mathcal P_i=\{(\alpha,L):\alpha\in AA_i,\ L\in\mathrm{Cl}_i(\alpha)\}$; complex normed spaces $\mathcal W_{i,v}$ ($v\in S_\infty$); real weights $\gamma_i\colon\mathcal P_i\to\R$; maps $\Phi_{i,v}\colon\C^{c_i}\to\mathcal W_{i,v}^{\mathcal P_i}$ (no linearity is required); complex numbers $\omega_{i,v}(p,p')$ and bounded $\C$-linear maps $T_{i,v}(p,p')\colon\mathcal W_{i,v}\to\mathcal W_{i+1,v}$ for $p\in\mathcal P_i$, $p'\in\mathcal P_{i+1}$, $i<\mathit{mm}$; and reals $h_i$ and $t_{\max}(i,v)$; subject to:
+\begin{enumerate}[label=(CB\arabic*),leftmargin=*]
+\item $X^{(i)}_v$ is invertible for all $i,v$;
+\item $0<\gamma_i(p)\le1$ for all $i$, $p$;
+\item $\sum_{p\in\mathcal P_i}\gamma_i(p)\norm{\Phi_{i,v}(z)(p)}^2=\abs z^2_{X^{(i)}_v}$ for all $i,v$ and $z\in\C^{c_i}$;
+\item for all $i<\mathit{mm}$, $v$, $z\in\C^{c_i}$ and $p'\in\mathcal P_{i+1}$,
+\[
+\Phi_{i+1,v}(\sigma_v(\mathbf K_i)z)(p')=\sum_{p\in\mathcal P_i}\gamma_i(p)\,\omega_{i,v}(p,p')\,T_{i,v}(p,p')\bigl(\Phi_{i,v}(z)(p)\bigr);
+\]
+\item $\abs{\omega_{i,v}(p,p')}=1$;
+\item $\norm{T_{i,v}(p,p')}^2\le t_{\max}(i,v)$ and $t_{\max}(i,v)\ge0$;
+\item $\abs{\mathrm{Cl}_i(\alpha)}\le h_i$ for all $i$ and $\alpha\in AA_i$.
+\end{enumerate}
+Put $\mathrm{cb}(i,v)=\abs{AA_i}\,\abs{AA_{i+1}}\,h_ih_{i+1}\,t_{\max}(i,v)$ for $i<\mathit{mm}$.
+
+\begin{lemma}[Class-block bound for a kernel matrix]\label{res:P13.S1.R10}\Origin{F}
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Let $AA$, $AA'$ be finite sets with finite sets $\mathrm{Cl}(\alpha)$ ($\alpha\in AA$), $\mathrm{Cl}'(\alpha')$ ($\alpha'\in AA'$), and $\mathcal P$, $\mathcal P'$ as above, $\mathcal W$, $\mathcal W'$ complex normed spaces, $\gamma\colon\mathcal P\to(0,1]$, $\gamma'\colon\mathcal P'\to(0,1]$, complex numbers $\omega(p,p')$ of absolute value $1$, bounded linear maps $T(p,p')\colon\mathcal W\to\mathcal W'$ with $\norm{T(p,p')}^2\le t_{\max}$, $t_{\max}\ge0$, and $\abs{\mathrm{Cl}(\alpha)}\le h$, $\abs{\mathrm{Cl}'(\alpha')}\le h'$ for all $\alpha,\alpha'$. For $G\colon\mathcal P\to\mathcal W$ let $(\Lambda G)(p')=\sum_p\gamma(p)\omega(p,p')T(p,p')G(p)$. Then
+\[
+\sum_{p'\in\mathcal P'}\gamma'(p')\norm{(\Lambda G)(p')}^2\le\abs{AA}\,\abs{AA'}\,hh'\,t_{\max}\sum_{p\in\mathcal P}\gamma(p)\norm{G(p)}^2 .
+\]
+\item Given class-block data, $\norm{\mathbf K_i}_v\le\mathrm{cb}(i,v)^{1/2}$ for all $i<\mathit{mm}$ and $v$ (norm for the frames $X^{(i)}$, $X^{(i+1)}$); in particular $\norm{\mathbf K_i}_v^2\le\mathrm{cb}(i,v)$.
+\item If moreover $\mathbf K^{(\mathit{mm})}\ne0$, then for all $i<\mathit{mm}$ and $v$ the five numbers $\abs{AA_i}$, $\abs{AA_{i+1}}$, $h_i$, $h_{i+1}$, $t_{\max}(i,v)$ are positive, and
+\begin{gather*}
+\log\mathrm{cb}(i,v)=\log t_{\max}(i,v)+\log h_i+\log h_{i+1}+\log\abs{AA_i}+\log\abs{AA_{i+1}},\\
+\log\norm{\mathbf K^{(\mathit{mm})}}_v^2\le\sum_i\log\norm{\mathbf K_i}^2_v\le\sum_i\log\mathrm{cb}(i,v),\\
+\hgt(\mathbf K^{(\mathit{mm})})\le\frac1{\abs{S_\infty}}\sum_v\sum_i\log\mathrm{cb}(i,v).
+\end{gather*}
+\item Given class-block data and reals $B(i,v)$ with $\log\mathrm{cb}(i,v)\le B(i,v)$ whenever $\mathrm{cb}(i,v)>0$, we have $\norm{\mathbf K_i}^2_v\le e^{B(i,v)}$ for all $i,v$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.DimensionVariation.sharp\_norm, Formalism.DimensionVariation.CBHyp, Formalism.DimensionVariation.cbSq, Formalism.DimensionVariation.SharpNorm, Formalism.DimensionVariation.chain\_coupled\_bound, Formalism.DimensionVariation.ChainCB, Formalism.L2.DIV.CBData, Formalism.L2.DIV.nK\_of\_cb; also Formalism.L2.DIV.CBData.sq, Formalism.DimensionVariation.liftOp, Formalism.DimensionVariation.liftNormSq, Formalism.DimensionVariation.CB.\{card\_sigma\_le, const\_le, cbSq\_nonneg, pos\_pair, nrm\_le\_sqrt\}}\par}
+\begin{proof}
+(a) Put $g_p=\norm{G(p)}$ and fix $p'$. By the triangle inequality, $\abs{\omega}=1$, $\gamma>0$ and $\norm{T(p,p')}\le t_{\max}^{1/2}$: $\norm{(\Lambda G)(p')}\le t_{\max}^{1/2}\sum_p\gamma(p)g_p$. By the Cauchy--Schwarz inequality with weights $\gamma(p)$ and $\gamma\le1$,
+\[
+\Bigl(\sum_p\gamma(p)g_p\Bigr)^2\le\Bigl(\sum_p\gamma(p)\Bigr)\sum_p\gamma(p)g_p^2\le\abs{\mathcal P}\sum_p\gamma(p)g_p^2 .
+\]
+Hence $\norm{(\Lambda G)(p')}^2\le t_{\max}\abs{\mathcal P}\sum_p\gamma(p)g_p^2$, and summing over $p'$ with $\gamma'(p')\le1$ gives the bound with $\abs{\mathcal P}\abs{\mathcal P'}t_{\max}$ in place of $\abs{AA}\abs{AA'}hh't_{\max}$. Finally $0\le\abs{\mathcal P}=\sum_\alpha\abs{\mathrm{Cl}(\alpha)}\le\abs{AA}h$ and $0\le\abs{\mathcal P'}\le\abs{AA'}h'$, so $\abs{\mathcal P}\abs{\mathcal P'}\le\abs{AA}h\abs{AA'}h'$, and $t_{\max}\ge0$ and $\sum_p\gamma(p)g_p^2\ge0$.
+
+(b) Fix $i,v$. By (CB3), (CB4) and (a) (with the data of steps $i$, $i+1$ and $G=\Phi_{i,v}(z)$), for $z\in\C^{c_i}$:
+\begin{align*}
+\abs{\sigma_v(\mathbf K_i)z}^2_{X^{(i+1)}_v}&=\sum_{p'}\gamma_{i+1}(p')\norm{\Phi_{i+1,v}(\sigma_v(\mathbf K_i)z)(p')}^2\\
+&\le\mathrm{cb}(i,v)\sum_p\gamma_i(p)\norm{\Phi_{i,v}(z)(p)}^2=\mathrm{cb}(i,v)\abs z^2_{X^{(i)}_v}.
+\end{align*}
+In particular $\mathrm{cb}(i,v)\ge\abs{\mathcal P_i}\abs{\mathcal P_{i+1}}t_{\max}(i,v)\ge0$, by the last step of the proof of (a). For $z_2\in\C^{c_i}$ put $z=X^{(i)}_vz_2$; then $\abs{X^{(i+1)-1}_v\sigma_v(\mathbf K_i)X^{(i)}_vz_2}=\abs{\sigma_v(\mathbf K_i)z}_{X^{(i+1)}_v}\le\mathrm{cb}(i,v)^{1/2}\abs{z_2}$, which is $\norm{\mathbf K_i}_v\le\mathrm{cb}(i,v)^{1/2}$.
+
+(c) As in the proof of \cref{res:P13.S1.R07}~(b), $\mathbf K^{(\mathit{mm})}\ne0$ gives $\norm{\mathbf K^{(\mathit{mm})}}_v>0$ and then $\norm{\mathbf K_i}_v>0$ for all $i,v$; by (b), $\mathrm{cb}(i,v)\ge\norm{\mathbf K_i}^2_v>0$. Hence $\abs{AA_i}$, $\abs{AA_{i+1}}$ are non-zero, so $AA_i$, $AA_{i+1}$ are non-empty and $h_i,h_{i+1}\ge0$ by (CB7); with $t_{\max}(i,v)\ge0$ (CB6), the five factors of $\mathrm{cb}(i,v)$ are non-negative with positive product, hence positive. The formula for $\log\mathrm{cb}$ follows from $\log$ of a product of positive numbers. \Cref{res:P13.S1.R07}~(b) and the positivity give $\log\norm{\mathbf K^{(\mathit{mm})}}_v^2\le\sum_i\log\norm{\mathbf K_i}^2_v$, and (b) gives $\log\norm{\mathbf K_i}^2_v\le\log\mathrm{cb}(i,v)$. Averaging over $v$ gives the bound for the height.
+
+(d) If $\mathrm{cb}(i,v)>0$, then $\norm{\mathbf K_i}^2_v\le\mathrm{cb}(i,v)=e^{\log\mathrm{cb}(i,v)}\le e^{B(i,v)}$. If $\mathrm{cb}(i,v)=0$ (it is $\ge0$ by (b)), then $\norm{\mathbf K_i}^2_v\le0<e^{B(i,v)}$.
+\end{proof}
+
+\noindent The formalization states (d) with the hypothesis $\log\mathrm{cb}(i,v)\le B(i,v)$ for all $i,v$, reading $\log0$ by Mathlib's convention ($\log0=0$); the form above has a weaker hypothesis, avoids that convention and implies the formal statement, and its proof is the case distinction of the formal proof. The bound of (a) is a crude one (triangle inequality and Cauchy--Schwarz in each output class), not a Schur test: it pays the factor $\abs{\mathcal P}\abs{\mathcal P'}$, which the class counts $h_i$ and the numbers of blocks $\abs{AA_i}$ control.

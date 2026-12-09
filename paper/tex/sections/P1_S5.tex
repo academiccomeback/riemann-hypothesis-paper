@@ -1,0 +1,823 @@
+% Part I, Section 5: From the gap bound to the detector bound.
+% Units P1.S5.R01, R02, R03, R07, R04, R05, R06, R08, R09 to R15 (blueprint/results_part1.jsonl).
+% Final text after review P1_S5.review.md (base: draft X). Statement audit P1_d (reviews/audit_P1_d.md): the statement of R08,
+% which stood between R07 and R04, now stands directly before its proof (after the proof of R06); its proof uses R04, R06, R07.
+\section{From the gap bound to the detector bound}
+
+This section proves Theorem~B (\cref{res:P1.S5.R15}; stated in the Introduction as \cref{res:P0.S1.R05}): for a host of a primitive character $\psi$, a bound $\gap(u)\le x^{c\eps}\Brk$ for the gap of the inert-prime count at the classes $u$ of the subgroup $\Azero$ implies the bound $\Gdet(x)\le x^{1/2+(c+4)\eps}$ for the detector. The first half (\cref{res:P1.S5.R01} to \cref{res:P1.S5.R08}) works over an arbitrary host datum in the sense of \cref{res:P1.S4.R01}. The balance identity (\cref{res:P1.S4.R07}) expresses the gap through the functions $w\,G_\varphi(a/w)$; the weights at the thick places are replaced by one number $b$ and the other places are discarded (\cref{res:P1.S5.R02}); averaging over $u\in\Azero$ keeps only the characters that are trivial on $\mathrm{top}(\Azero)$ (\cref{res:P1.S5.R03,res:P1.S5.R04}); summing over a top set whose shares in the cosets of $\Azero$ are prescribed gives every kept character its weight (\cref{res:P1.S5.R05,res:P1.S5.R06}); and an elementary computation with the bracket $\Brk$ (\cref{res:P1.S5.R07}) gives the abstract upper bound (\cref{res:P1.S5.R08}). The second half (\cref{res:P1.S5.R09} to \cref{res:P1.S5.R15}) specialises to the host datum of a raw host: its coefficients are values of primitive Dirichlet characters (\cref{res:P1.S5.R11}), so that its detectors are the normalised sums of \cref{res:P1.S2.R01} (\cref{res:P1.S5.R12}), and under the host conditions (H) (\cref{res:P1.S5.R13}) the kept characters are those of the level (\cref{res:P1.S5.R14}). Theorem~B is combined with Theorems A, C, D and V in the proof of the Main Theorem (\cref{res:P0.S1.R10}; with all quantifiers in \cref{res:P14.S8.R01}); its form in the packaging of the formalization is \cref{res:P14.S7.R04}.
+
+\medskip\noindent\emph{Conventions of this section.} The notation and the conventions of the preceding section are in force: $H$ is a finite abelian group, written additively; $E_0=(\Z/2\Z)^2$ and $G=E_0\times H$, with elements $g=((g_1,g_2),h)$; $\Pl=\{g\in G:\ g_1=0\}$; $c=((1,1),0)$, $s_d=((1,0),0)$, $\mathrm{top}(h)=((0,0),h)$ and $e_1(h)=((1,0),h)$; the place map is $\pl{t}(g)=c+g+\mathrm{top}(t)=((g_1+1,g_2+1),h+t)$; $\widehat G$ is the group of characters $\varphi$ of $G$, $\mathbf 1$ is its trivial element, and $\varphi_C(g)=(-1)^{g_1}$. For a datum $D$ for $H$ and a function $\ell\colon\widehat G\to\C$, the coefficients $\varphi(n)$ and the functions $G_\varphi$ are those of \cref{res:P1.S4.R02}, and $\ASK_N$, $\MAIN$, $\mathrm{De}$ and $\gap$ are those of \cref{res:P1.S4.R03}; in particular the lift index $j$ runs over $\{1,\dots,m\}$. The balance sum $\mathrm{De}(a,t,w)$ involves $D$ only through the functions $G_\varphi$, and its defining formula is used for every datum. For a statement $P$ we write $[P]=1$ if $P$ holds and $[P]=0$ otherwise. In \cref{res:P1.S5.R01} to \cref{res:P1.S5.R08} and in \cref{res:P1.S5.R15} the letter $N$ is the truncation parameter of the count; the moduli in \cref{res:P1.S5.R09} to \cref{res:P1.S5.R14} are written $N_0$ and $N_{\mathcal H}$.
+
+A \emph{character} of a finite abelian group $B$ is a homomorphism $\vartheta\colon B\to\C^\times$. For $y\in B$ we have $\vartheta(y)^{\abs B}=\vartheta(\abs B\,y)=1$ by Lagrange's theorem, so $\abs{\vartheta(y)}=1$ and $\overline{\vartheta(y)}=\vartheta(y)^{-1}=\vartheta(-y)$. Moreover $\sum_{y\in B}\vartheta(y)$ equals $\abs B$ if $\vartheta$ is trivial and $0$ otherwise: if $\vartheta(y')\ne1$ for some $y'\in B$, the sum $\Sigma$ satisfies $\Sigma=\sum_{y\in B}\vartheta(y+y')=\vartheta(y')\,\Sigma$, so $\Sigma=0$. By \cref{res:P1.S4.R05}, Step~2 of the proof (which applies to $E_0\times H'$ for every finite abelian group $H'$), a group of the form $E_0\times H'$ has exactly $\abs{E_0\times H'}$ characters. In particular $\abs{\widehat G}=\abs G=2\abs\Pl$ and $\abs{G\smallsetminus\Pl}=\abs\Pl=2\abs H$, by \cref{res:P1.S4.R04}~(i).
+
+For real $x>0$ and real $s$ we put $x^s=e^{s\log x}$. Then $x^s>0$, $x^{s+s'}=x^sx^{s'}$ and $(x^s)^{s'}=x^{ss'}$; if $x\ge1$, then $x^s\ge1$ for $s\ge0$ and $x^s\le x^{s'}$ for $s\le s'$; and for $s>0$ the function $x\mapsto x^s$ is increasing on $(0,\infty)$. In this section the letters $b$, $b'$, $a$, $k$, $m$ and $\Xfl$ denote arbitrary numbers, subject only to the conditions stated in each result; the values that they take at the points of a family in later parts play no role here.
+
+% ------------------------------------------------------------------ R01
+\begin{definition}[Thick places, thick signal, size, thin-scale and cost conditions]\label{res:P1.S5.R01}\Origin{F}
+Let $H$ be a finite abelian group, $D$ a datum for $H$ and $\ell\colon\widehat G\to\C$ a function; the functions $G_\varphi$ are formed with $D$ and $\ell$.
+\begin{enumerate}[label=(\alph*)]
+\item For $h\in H$ put $\mathrm{th}(h)=((0,1),h)$; this is an element of $\Pl$. Let $\Thick\subseteq H$ and $u_0\in H$. An element $\rho\in G$ is \emph{thick at $u_0$} (relative to $\Thick$) if $\rho=\mathrm{th}(s+u_0)$ for some $s\in\Thick$. Every element that is thick at $u_0$ lies in $\Pl$.
+\item Let $\Thick\subseteq H$ and $b\in\R$. For $u_0,t\in H$ and real $y>0$ the \emph{thick signal} is the complex number
+\[
+\Theta_{u_0,t}(y)=\frac b{\abs\Pl}\sum_{s\in\Thick}\ \sum_{\varphi\in\widehat G}\overline{\varphi\bigl(e_1(s+u_0-t)\bigr)}\;G_\varphi(y).
+\]
+It depends on $D$, $\ell$, $\Thick$ and $b$, which are suppressed from the notation.
+\item For $\Thick\subseteq H$ put $\delta_2=\abs{\Thick}/\abs H$.
+\item For a subgroup $\Azero\le H$ put
+\[
+\Psi_{\Azero}=\bigl\{\varphi\in\widehat G:\ \varphi(\mathrm{top}(s))=1\ \text{for all }s\in\Azero\bigr\}.
+\]
+\item Let $\Azero\le H$ be a subgroup, $\Top,\Thick\subseteq H$, $m,N\in\N$, let $a_t\in\R$ for $t\in\Top$, let $w_{u_0,j}\colon\Pl\to\R$ be a function for every $u_0\in\Azero$ and every $j\in\{1,\dots,m\}$, and let $x,b,b',\eta,\Xfl,\theta$ be real numbers with $x>0$ and $b>0$. We consider the following three conditions.
+\begin{description}[font=\normalfont]
+\item[\textup{(Size)}] The following six statements hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\eta\ge0$, $\theta\ge0$, $\Xfl>0$, $b'>0$ and $b'\,\Xfl\le x\,b$.
+\item $\abs{a_t/b-x}\le1$ for every $t\in\Top$.
+\item $w_{u_0,j}(\rho)>0$ for all $u_0\in\Azero$, all $j$ and all $\rho\in\Pl$.
+\item $b\le w_{u_0,j}(\rho)\le b+\eta+1$ for all $u_0\in\Azero$, all $j$ and every $\rho$ that is thick at $u_0$.
+\item $w_{u_0,j}(\rho)\le2b'$ for all $u_0\in\Azero$, all $j$ and every $\rho\in\Pl$ that is not thick at $u_0$.
+\item $a_t/w_{u_0,j}(\rho)\le N$ for all $u_0\in\Azero$, all $j$, all $t\in\Top$ and all $\rho\in\Pl$.
+\end{enumerate}
+\item[\textup{(Thin)}] $\Xfl>0$, and $\abs{G_\varphi(y)}\le\theta\,y$ for every $\varphi\in\widehat G$ and every real $y\ge\Xfl/3$.
+\item[\textup{(Cost)}] $4\abs H\,(x+1)\,\theta\le\dfrac1x$ and $12\abs H\,(x+1)(\eta+1)\le\dfrac bx$.
+\end{description}
+\end{enumerate}
+Assume that \textup{(Size)} holds, that $x>1$ and that $d\ge1$ in $D$. Then $a_t\ge(x-1)b>0$ for every $t\in\Top$ by (ii), and the functions $w_{u_0,j}$ $(u_0\in\Azero)$ take values in $(0,\infty)$ by (iii). The formula of \cref{res:P1.S4.R03}~(d) for $\gap(u)$ involves, for a given $u$, only the numbers $a_t$ and the functions $w_{u,j}$, $1\le j\le m$; so $\gap(u)$ is defined for every $u\in\Azero$ (extend the family of weights arbitrarily, for instance by $w_{u,j}=1$, to the classes $u\notin\Azero$; this does not change $\gap(u)$ for $u\in\Azero$).
+\end{definition}
+\begingroup\raggedright
+\Lean{Formalism.D5.IsThickAt, Formalism.D5.thickPl, Deduction.CharacterBalanceMoves.Th, Deduction.CH.PsiA, Deduction.CH.SizesA, Formalism.LFunctionChainParameters.ThickSetMeanBounds.ThinScales, Formalism.LFunctionChainParameters.ThickSetMeanBounds.delta2, Formalism.LFunctionChainParameters.ThickSetMeanBounds.fPl, Formalism.LFunctionChainParameters.LChain.CostWindows}
+\endgroup
+
+% ------------------------------------------------------------------ R02
+\begin{lemma}[Thick replacement]\label{res:P1.S5.R02}\Origin{F}
+Let $H$ be a finite abelian group, $D$ a datum for $H$, $\ell\colon\widehat G\to\C$ a function, $\Thick\subseteq H$ and $u_0,t\in H$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item We have
+\[
+\bigl\{g\in G\smallsetminus\Pl:\ \pl{t}(g)\ \text{is thick at }u_0\bigr\}=\bigl\{e_1(s+u_0-t):\ s\in\Thick\bigr\},
+\]
+and the map $H\to G$, $s\mapsto e_1(s+u_0-t)$, is injective.
+\item Let $x\ge3$, $b>0$, $b'>0$, $\eta\ge0$, $\theta\ge0$ and $\Xfl>0$ be real numbers with $b'\,\Xfl\le x\,b$, let $a'\in\R$ satisfy $\abs{a'/b-x}\le1$, and let $w\colon\Pl\to\R$ be a function such that $w(\rho)>0$ for every $\rho\in\Pl$, $b\le w(\rho)\le b+\eta+1$ for every $\rho$ that is thick at $u_0$, and $w(\rho)\le2b'$ for every $\rho\in\Pl$ that is not thick at $u_0$. Assume \textup{(Thin)}. Then $a'>0$ and
+\[
+\re\Theta_{u_0,t}\Bigl(\frac{a'}b\Bigr)\le\re\mathrm{De}(a',t,w)+2\abs\Pl\,\bigl(3(x+1)(\eta+1)+(x+1)\,b\,\theta\bigr).
+\]
+\item If, in the situation of \textup{(ii)}, the condition \textup{(Cost)} holds, then
+\[
+2\abs\Pl\,\bigl(3(x+1)(\eta+1)+(x+1)\,b\,\theta\bigr)\le\frac{2b}x.
+\]
+\end{enumerate}
+\end{lemma}
+\begingroup\raggedright
+\Lean{Deduction.CharacterBalanceMoves.th\_le, Formalism.D5.thick\_filter, Formalism.D5.thick\_inj, Formalism.LFunctionChainParameters.ThickSetMeanBounds.CR.norm\_avg\_le, Formalism.LFunctionChainParameters.ThickSetMeanBounds.CR.card\_S\_le, Formalism.LFunctionChainParameters.ThickSetMeanBounds.CR.partner\_inPhi, Formalism.LFunctionChainParameters.ThickSetMeanBounds.CR.De\_re, Formalism.LFunctionChainParameters.ThickSetMeanBounds.CR.card\_char}
+\endgroup
+\begin{proof}
+(i) Let $g=((g_1,g_2),h)\in G$. Then $g\notin\Pl$ if and only if $g_1=1$, and in this case $\pl{t}(g)=((0,g_2+1),h+t)$. This element is thick at $u_0$ if and only if there is $s\in\Thick$ with $((0,g_2+1),h+t)=((0,1),s+u_0)$, that is, with $g_2=0$ and $h=s+u_0-t$. Hence $g\notin\Pl$ and $\pl{t}(g)$ is thick at $u_0$ if and only if $g=((1,0),s+u_0-t)=e_1(s+u_0-t)$ for some $s\in\Thick$. The map $s\mapsto e_1(s+u_0-t)$ is injective because $s$ is recovered from the $H$-component $s+u_0-t$.
+
+(ii) From $\abs{a'/b-x}\le1$ and $b>0$ we get
+\begin{equation}\label{eq:P1S5-aprime}
+(x-1)\,b\le a'\le(x+1)\,b,
+\end{equation}
+and $a'\ge2b>0$ because $x\ge3$. For $g\in G\smallsetminus\Pl$ put $W_g=w(\pl{t}(g))$; by \cref{res:P1.S4.R04}~(i), $\pl{t}(g)\in\Pl$, so $W_g>0$. Let $\Gamma$ be the set of the $g\in G\smallsetminus\Pl$ such that $\pl{t}(g)$ is thick at $u_0$. By (i), $s\mapsto e_1(s+u_0-t)$ is a bijection from $\Thick$ onto $\Gamma$. Changing the summation variable in the definition of the thick signal, we get
+\[
+\Theta_{u_0,t}\Bigl(\frac{a'}b\Bigr)=\frac1{\abs\Pl}\sum_{g\in G\smallsetminus\Pl}\ \sum_{\varphi\in\widehat G}\overline{\varphi(g)}\;[g\in\Gamma]\,b\,G_\varphi\Bigl(\frac{a'}b\Bigr).
+\]
+Subtracting this from the definition of $\mathrm{De}(a',t,w)$ gives
+\begin{equation}\label{eq:P1S5-diff}
+\mathrm{De}(a',t,w)-\Theta_{u_0,t}\Bigl(\frac{a'}b\Bigr)=\frac1{\abs\Pl}\sum_{g\in G\smallsetminus\Pl}\ \sum_{\varphi\in\widehat G}\overline{\varphi(g)}\,F(g,\varphi),
+\end{equation}
+where
+\[
+F(g,\varphi)=W_g\,G_\varphi\Bigl(\frac{a'}{W_g}\Bigr)-[g\in\Gamma]\,b\,G_\varphi\Bigl(\frac{a'}b\Bigr).
+\]
+Put $\Delta=3(x+1)(\eta+1)+(x+1)\,b\,\theta$; both summands of $\Delta$ are non-negative. We claim that $\abs{F(g,\varphi)}\le\Delta$ for all $g\in G\smallsetminus\Pl$ and all $\varphi\in\widehat G$.
+
+\emph{Case $g\in\Gamma$.} Then $b\le W_g\le b+\eta+1$, so $\min(W_g,b)=b$ and $0\le W_g-b\le\eta+1$. By \cref{res:P1.S4.R11}, applied with $(a,w,w')=(a',W_g,b)$, and by \eqref{eq:P1S5-aprime},
+\[
+\abs{F(g,\varphi)}\le\frac{3a'}b\,(W_g-b)\le3(x+1)(\eta+1)\le\Delta.
+\]
+
+\emph{Case $g\notin\Gamma$.} Then $F(g,\varphi)=W_g\,G_\varphi(a'/W_g)$ and $W_g\le2b'$, since $\pl{t}(g)$ is an element of $\Pl$ that is not thick at $u_0$. As $\Xfl>0$, $b'\,\Xfl\le x\,b$ and $x\ge3$,
+\[
+\frac{\Xfl}3\,W_g\le\frac23\,b'\,\Xfl\le\frac23\,x\,b\le(x-1)\,b\le a'.
+\]
+Hence $a'/W_g\ge\Xfl/3$, and \textup{(Thin)} gives $\abs{G_\varphi(a'/W_g)}\le\theta\,a'/W_g$. Therefore, by \eqref{eq:P1S5-aprime} and $\theta\ge0$,
+\[
+\abs{F(g,\varphi)}\le\theta\,a'\le(x+1)\,b\,\theta\le\Delta.
+\]
+
+This proves the claim. In \eqref{eq:P1S5-diff} we have $\abs{\overline{\varphi(g)}}=1$, the outer sum has $\abs{G\smallsetminus\Pl}=\abs\Pl$ terms and the inner sum has $\abs{\widehat G}=2\abs\Pl$ terms. Hence
+\[
+\Bigl|\mathrm{De}(a',t,w)-\Theta_{u_0,t}\Bigl(\frac{a'}b\Bigr)\Bigr|\le\frac1{\abs\Pl}\cdot\abs\Pl\cdot2\abs\Pl\cdot\Delta=2\abs\Pl\,\Delta,
+\]
+and $\re\Theta_{u_0,t}(a'/b)-\re\mathrm{De}(a',t,w)\le2\abs\Pl\,\Delta$, which is the assertion.
+
+(iii) Since $\abs\Pl=2\abs H$, \textup{(Cost)} says that $2\abs\Pl(x+1)\theta\le1/x$ and $6\abs\Pl(x+1)(\eta+1)\le b/x$. Multiplying the first inequality by $b>0$ and adding the second, we get
+\[
+2\abs\Pl\,\bigl(3(x+1)(\eta+1)+(x+1)\,b\,\theta\bigr)=6\abs\Pl(x+1)(\eta+1)+b\cdot2\abs\Pl(x+1)\theta\le\frac bx+\frac bx.\qedhere
+\]
+\end{proof}
+
+% ------------------------------------------------------------------ R03
+\begin{lemma}[Averaging over a subgroup]\label{res:P1.S5.R03}\Origin{F}
+Let $H$ be a finite abelian group, $D$ a datum for $H$, $\ell\colon\widehat G\to\C$ a function and $\Azero\le H$ a subgroup.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every $\varphi\in\widehat G$, every $s\in\Azero$ and every $t\in H$,
+\[
+\sum_{u\in\Azero}\overline{\varphi\bigl(e_1(s+u-t)\bigr)}=
+\begin{cases}\abs{\Azero}\,\varphi(e_1(t))&\text{if }\varphi\in\Psi_{\Azero},\\ 0&\text{otherwise.}\end{cases}
+\]
+\item Let $\Thick\subseteq\Azero$, $b\in\R$, $t\in H$ and $y>0$. Then
+\[
+\sum_{u\in\Azero}\Theta_{u,t}(y)=\abs{\Azero}\;b\;\frac{\delta_2}2\sum_{\varphi\in\Psi_{\Azero}}\varphi(e_1(t))\,G_\varphi(y).
+\]
+\item $\abs{\Psi_{\Azero}}=4\,[H:\Azero]$.
+\end{enumerate}
+\end{lemma}
+\begingroup\raggedright
+\Lean{Deduction.CharacterBalanceMoves.sum\_A, Deduction.CharacterBalanceMoves.sum\_Th, Deduction.CharacterBalanceMoves.mem\_psi, card\_PsiA\_index, exists\_comp\_eq, UpperTheory.Comparison\textsubscript{2}.card\_PsiA}
+\endgroup
+\begin{proof}
+(i) In $E_0$ every element is its own negative, so $-e_1(h)=((1,0),-h)=e_1(-h)$ for $h\in H$, and
+\[
+-e_1(s+u-t)=((1,0),t-s-u)=e_1(t)+\mathrm{top}(-s)+\mathrm{top}(-u).
+\]
+Hence
+\[
+\overline{\varphi(e_1(s+u-t))}=\varphi(-e_1(s+u-t))=\varphi(e_1(t))\,\varphi(\mathrm{top}(-s))\,\varphi(\mathrm{top}(-u)),
+\]
+and
+\[
+\sum_{u\in\Azero}\overline{\varphi\bigl(e_1(s+u-t)\bigr)}=\varphi(e_1(t))\,\varphi(\mathrm{top}(-s))\sum_{u\in\Azero}\varphi(\mathrm{top}(-u)).
+\]
+The map $u\mapsto\varphi(\mathrm{top}(-u))$ is a character of the group $\Azero$. If $\varphi\in\Psi_{\Azero}$, it is trivial, the last sum is $\abs{\Azero}$, and $\varphi(\mathrm{top}(-s))=1$ because $-s\in\Azero$. If $\varphi\notin\Psi_{\Azero}$, there is $s'\in\Azero$ with $\varphi(\mathrm{top}(s'))\ne1$; the character is non-trivial at $u=-s'$, and the last sum is $0$ by the conventions of this section.
+
+(ii) All sums are finite. Interchanging the sums over $u$, $s$ and $\varphi$ in the definition of the thick signal and applying (i), which is permitted because every $s\in\Thick$ lies in $\Azero$,
+\begin{align*}
+\sum_{u\in\Azero}\Theta_{u,t}(y)&=\frac b{\abs\Pl}\sum_{s\in\Thick}\ \sum_{\varphi\in\widehat G}G_\varphi(y)\sum_{u\in\Azero}\overline{\varphi\bigl(e_1(s+u-t)\bigr)}\\
+&=\frac b{\abs\Pl}\,\abs{\Thick}\,\abs{\Azero}\sum_{\varphi\in\Psi_{\Azero}}\varphi(e_1(t))\,G_\varphi(y).
+\end{align*}
+Since $\abs\Pl=2\abs H$, we have $b\,\abs{\Thick}/\abs\Pl=b\,\delta_2/2$.
+
+(iii) Put $\overline G=E_0\times(H/\Azero)$ and let $\pi\colon G\to\overline G$ be the homomorphism $((g_1,g_2),h)\mapsto((g_1,g_2),h+\Azero)$. It is surjective, and its kernel is $\mathrm{top}(\Azero)$. For a character $\bar\varphi$ of $\overline G$ the composition $\bar\varphi\circ\pi$ is a character of $G$ that is trivial on $\mathrm{top}(\Azero)$, that is, an element of $\Psi_{\Azero}$. The map $\bar\varphi\mapsto\bar\varphi\circ\pi$ is injective, because $\pi$ is surjective. It is onto $\Psi_{\Azero}$: if $\varphi\in\Psi_{\Azero}$ and $\pi(g)=\pi(g')$, then $g-g'\in\mathrm{top}(\Azero)$ and $\varphi(g)=\varphi(g')\varphi(g-g')=\varphi(g')$; so $\bar\varphi(\pi(g))=\varphi(g)$ defines a map on $\overline G$, which is a character with $\bar\varphi\circ\pi=\varphi$. Therefore $\abs{\Psi_{\Azero}}$ is the number of characters of $\overline G=E_0\times(H/\Azero)$, which is $\abs{\overline G}=4\,[H:\Azero]$ by the conventions of this section (\cref{res:P1.S4.R05}, Step~2 of the proof, applied with $H/\Azero$ in place of $H$).
+\end{proof}
+
+% ------------------------------------------------------------------ R07
+\begin{lemma}[Size bracket]\label{res:P1.S5.R07}\Origin{F}
+For real numbers $x>0$, $\eps$, $b$, $a$, $k$ with $k>0$ and natural numbers $n,n_T,n_2,m$ with $n\ge1$, the \emph{bracket} is the real number
+\begin{equation}\label{eq:P1S5-bracket}
+\Brk(x,\eps;n,n_T,n_2,m,b,k,a)=n_T\,a\Bigl(1+\frac{m^2}k\Bigr)+m\Bigl(2\,n\,m\,b\,x^{\eps}+\frac{n_2\,k\,b\,x^{2\eps}}{n^2}\Bigr),
+\end{equation}
+and \textup{(Rest)} is the conjunction of the five inequalities
+\begin{gather*}
+a\le2xb,\qquad\frac{x^{-\eps/8}\,n}2\le n_T,\qquad x^{-\eps}\le\frac{n_2}n,\\
+x^{1/2-\eps}\le m,\qquad k\le n^2\,x^{1/2-\eps}.
+\end{gather*}
+Let $x\ge3$, $\eps>0$, $C\ge0$, $b>0$, $a\ge0$, $k>0$ and $\mathrm{Err}$ be real numbers and let $n,n_T,n_2,m$ be natural numbers with $n\ge1$ and $n_2\le n$. Assume \textup{(Rest)},
+\begin{gather*}
+m\le x^{1/2+\eps/2},\qquad x\,m\le k,\qquad x^{3\eps/8}\ge26,\\
+\mathrm{Err}\le x^{C\eps}\,\Brk(x,\eps;n,n_T,n_2,m,b,k,a).
+\end{gather*}
+If a real number $\mathcal G$ satisfies
+\begin{equation}\label{eq:P1S5-sizehyp}
+n_T\,m\,b\,\frac{n_2}{2n}\,\bigl(\mathcal G-4\,x^{1/2+\eps}\bigr)\le\mathrm{Err}+\frac{2\,n_T\,m\,b}x,
+\end{equation}
+then $\mathcal G\le x^{1/2+(C+3)\eps}$.
+\end{lemma}
+\begingroup\raggedright
+\Lean{Formalism.LFunctionChainParameters.ThickSetMeanBounds.proposition\_size\_bound, Formalism.LFunctionChainParameters.ThickSetMeanBounds.GrowthSizeBound, Formalism.LFunctionChainParameters.ThickSetMeanBounds.SizeWindows, Formalism.LFunctionChainParameters.LChain.RestSize, Formalism.LFunctionChainParameters.LChain.size\_windows\_split, Formalism.LFunctionChainParameters.LErr.errorBracketSizeWindows, Formalism.LFunctionChainParameters.ThickSetMeanBounds.SZ.rp, Formalism.LFunctionChainParameters.ThickSetMeanBounds.SZ.nT\_bound, Formalism.LFunctionChainParameters.ThickSetMeanBounds.SZ.T1, Formalism.LFunctionChainParameters.ThickSetMeanBounds.SZ.T2, Formalism.LFunctionChainParameters.ThickSetMeanBounds.SZ.T3, Formalism.LFunctionChainParameters.ThickSetMeanBounds.SZ.T4}
+\endgroup
+\begin{proof}
+Put
+\[
+P=x^{C\eps},\qquad Y=x^{1/2+13\eps/8},\qquad X=x^{1/2+\eps},\qquad Q=n_T\,m\,b.
+\]
+Since $x\ge1$, $C\eps\ge0$ and $\eps>0$, we have $P\ge1$, $Y\ge1$ and $X\le Y$. By \textup{(Rest)}, $m\ge x^{1/2-\eps}>0$ and $n_T\ge x^{-\eps/8}n/2>0$; hence $Q>0$. We record two consequences of \textup{(Rest)}. First, $X\,x^{1/2-\eps}=x$ and $m\ge x^{1/2-\eps}$ give
+\begin{equation}\label{eq:P1S5-sz1}
+x\le X\,m\le Y\,m.
+\end{equation}
+Second, multiplying $x^{-\eps/8}n/2\le n_T$ by $2x^{\eps/8}>0$ gives
+\begin{equation}\label{eq:P1S5-sz2}
+n\le2\,n_T\,x^{\eps/8}.
+\end{equation}
+We bound the four terms of $\Brk=\Brk(x,\eps;n,n_T,n_2,m,b,k,a)$ after expanding \eqref{eq:P1S5-bracket}.
+
+\emph{First term.} By $a\le2xb$ and \eqref{eq:P1S5-sz1}, $n_T\,a\le2\,n_T\,x\,b\le2\,n_T\,(Y m)\,b=2\,Y\,Q$.
+
+\emph{Second term.} From $x\,m\le k$ and $m>0$ we get $m^2x\le m\,k$, that is, $0\le m^2/k\le m/x$. With $n_T\,a\le2\,n_T\,x\,b$ this gives
+\[
+n_T\,a\,\frac{m^2}k\le2\,n_T\,x\,b\cdot\frac mx=2\,Q\le2\,Y\,Q.
+\]
+
+\emph{Third term.} By $m\le x^{1/2+\eps/2}$ we have $m\,x^{\eps}x^{\eps/8}\le x^{1/2+\eps/2+\eps+\eps/8}=Y$. With \eqref{eq:P1S5-sz2},
+\[
+2\,n\,m\,x^{\eps}\le4\,n_T\,x^{\eps/8}\,m\,x^{\eps}\le4\,n_T\,Y,
+\]
+and multiplying by $m\,b>0$ we get $m\cdot2\,n\,m\,b\,x^{\eps}\le4\,Y\,Q$.
+
+\emph{Fourth term.} By $n_2\le n$, $0<k\le n^2x^{1/2-\eps}$ and \eqref{eq:P1S5-sz2},
+\begin{align*}
+\frac{n_2\,k\,x^{2\eps}}{n^2}&\le\frac{n\cdot n^2\,x^{1/2-\eps}\,x^{2\eps}}{n^2}=n\,x^{1/2+\eps}\\
+&\le2\,n_T\,x^{\eps/8}\,x^{1/2+\eps}=2\,n_T\,x^{1/2+9\eps/8}\le2\,n_T\,Y,
+\end{align*}
+and multiplying by $m\,b>0$ we get $m\cdot n_2\,k\,b\,x^{2\eps}/n^2\le2\,Y\,Q$.
+
+Adding the four bounds, $\Brk\le(2+2+4+2)\,Y\,Q=10\,Y\,Q$, and therefore $\mathrm{Err}\le P\,\Brk\le10\,P\,Y\,Q$. Put $\delta=n_2/n$. By \eqref{eq:P1S5-sizehyp},
+\[
+Q\,\frac\delta2\,(\mathcal G-4X)\le10\,P\,Y\,Q+\frac{2Q}x.
+\]
+Dividing by $Q>0$ and using $2/x\le1\le P\,Y$, we get $\tfrac\delta2(\mathcal G-4X)\le11\,P\,Y$, that is,
+\[
+\delta\,(\mathcal G-4X)\le22\,P\,Y.
+\]
+By \textup{(Rest)}, $\delta\ge x^{-\eps}$, so $x^{\eps}\delta\ge1$. If $\mathcal G-4X\le0$, then $\mathcal G-4X\le22\,P\,Y\,x^{\eps}$ because the right side is positive. If $\mathcal G-4X>0$, then $\mathcal G-4X\le x^{\eps}\delta\,(\mathcal G-4X)\le22\,P\,Y\,x^{\eps}$. In both cases
+\[
+\mathcal G\le4X+22\,Z,\qquad Z=P\,Y\,x^{\eps}=x^{1/2+(C+21/8)\eps}.
+\]
+Since $1\le C+\tfrac{21}8$, we have $X\le Z$, hence $\mathcal G\le26\,Z$. Finally $26\le x^{3\eps/8}$ and $x^{3\eps/8}Z=x^{1/2+(C+3)\eps}$, so $\mathcal G\le x^{1/2+(C+3)\eps}$.
+\end{proof}
+
+% ------------------------------------------------------------------ notation for R06, R08, R14
+\medskip\noindent\emph{Notation for the abstract upper bound.} The following notation is used in \cref{res:P1.S5.R06,res:P1.S5.R08,res:P1.S5.R14,res:P1.S5.R15}; the abstract upper bound itself is \cref{res:P1.S5.R08}. Let $H$ be a finite abelian group, $D$ a datum for $H$, $\ell\colon\widehat G\to\C$ a function and $\Azero\le H$ a subgroup. For $\kappa\in\R$ and $\varphi\in\widehat G$ put
+\[
+\mathrm{wt}_\kappa(\varphi)=\begin{cases}1&\text{if }\varphi(\mathrm{top}(h))=1\text{ for all }h\in H,\\ \kappa&\text{otherwise.}\end{cases}
+\]
+For a subset $\mathcal K\subseteq\widehat G$, a real number $\kappa$ and real $y>0$ put
+\begin{equation}\label{eq:P1S5-GK}
+G_{\mathcal K}(y)=\sum_{\varphi\in\mathcal K}\mathrm{wt}_\kappa(\varphi)\,\re G_\varphi(y),\qquad\Sigma_{\mathcal K}(y)=\sum_{\varphi\in\Psi_{\Azero}\smallsetminus\mathcal K}\abs{G_\varphi(y)}.
+\end{equation}
+For real numbers $M$, $K_o$, $C_L$ put
+\begin{equation}\label{eq:P1S5-cstar}
+c_*=5+C_d+\abs{K_o}+\abs M\,\bigl(4+C_d+\abs{K_o}\bigr)+4\,\abs{C_L},
+\end{equation}
+where $C_d$ is the absolute constant of \cref{res:P1.S4.R10}. For a set $\Top\subseteq H$ and real numbers $x>0$, $\eps$, $\kappa$, $M$, $K_o$, $C_L$ we consider the following conditions on a subset $\mathcal K\subseteq\widehat G$.
+\begin{enumerate}[label=\textup{(K\arabic*)},start=0]
+\item $\mathbf 1\in\mathcal K\subseteq\Psi_{\Azero}$; $\varphi(s_d)=1$ for every $\varphi\in\mathcal K$; and $\abs{\Psi_{\Azero}}\le M$.
+\item For every $\varphi\in\mathcal K$ that is not trivial on $\mathrm{top}(H)$,
+\[
+\Bigl|\sum_{t\in\Top}\varphi(\mathrm{top}(t))-\kappa\,\abs\Top\Bigr|\le M\,x^{-1+\eps}\,\abs\Top.
+\]
+\item $\abs{\ell(\varphi)}\le K_o$ for every $\varphi\in\mathcal K$ with $\varphi\ne\mathbf 1$.
+\item $\abs{\ell(\varphi)}\le C_L\log x$ for every $\varphi\in\Psi_{\Azero}\smallsetminus\mathcal K$.
+\end{enumerate}
+Since $\mathbf 1\in\Psi_{\Azero}$, the condition \textup{(K0)} forces $M\ge1$. Finally, for data as in \cref{res:P1.S5.R01}~\textup{(e)} and real numbers $\eps$, $k$, $a$, we say that the \emph{size conditions} \textup{(Z)} hold if
+\[
+b>0,\qquad k>0,\qquad a\ge0,\qquad m\le x^{1/2+\eps/2},\qquad x\,m\le k,
+\]
+if \textup{(Size)}, \textup{(Thin)} and \textup{(Cost)} of \cref{res:P1.S5.R01} hold, and if \textup{(Rest)} of \cref{res:P1.S5.R07} holds with $n=\abs H$, $n_T=\abs\Top$ and $n_2=\abs\Thick$.
+
+% ------------------------------------------------------------------ R04
+\begin{proposition}[Averaged inequality]\label{res:P1.S5.R04}\Origin{F}
+Let $H$ be a finite abelian group, $S\subset\N$ a finite set, $D$ a host datum for $H$ relative to $S$, $\ell\colon\widehat G\to\C$ a function, and let $\Azero$, $\Top$, $\Thick$, $m$, $N$, $(a_t)$, $(w_{u_0,j})$ and $x,b,b',\eta,\Xfl,\theta$ be as in \cref{res:P1.S5.R01}~\textup{(e)}. Assume $x\ge3$, $b>0$, $\Thick\subseteq\Azero$ and \textup{(Size)}, \textup{(Thin)}, \textup{(Cost)}. Let $\mathrm{Err}$ and $Y$ be real numbers such that $\gap(u_0)\le\mathrm{Err}$ for every $u_0\in\Azero$ and
+\[
+\abs\Top\,Y\le\sum_{t\in\Top}\re\sum_{\varphi\in\Psi_{\Azero}}\varphi(e_1(t))\,G_\varphi\Bigl(\frac{a_t}b\Bigr).
+\]
+Then
+\[
+\abs\Top\;m\;b\;\frac{\delta_2}2\;Y\le\mathrm{Err}+\frac{2\,\abs\Top\,m\,b}x.
+\]
+\end{proposition}
+\begingroup\raggedright
+\Lean{Deduction.CharacterBalanceMoves.core}
+\endgroup
+\begin{proof}
+By \textup{(Size)}~(ii) and $x\ge3$ we have $a_t\ge(x-1)b>0$ for $t\in\Top$, and by \textup{(Size)}~(iii) the weights $w_{u_0,j}$ are positive on $\Pl$; since $d$ is prime by (HD1) of \cref{res:P1.S4.R01}, $\gap(u_0)$ is defined for $u_0\in\Azero$ (\cref{res:P1.S5.R01}).
+
+\emph{Step 1 (one class, one top element, one index).} Fix $u_0\in\Azero$, $t\in\Top$ and $j\in\{1,\dots,m\}$. The hypotheses of \cref{res:P1.S5.R02}~(ii) and (iii) hold for $a'=a_t$ and $w=w_{u_0,j}$, by \textup{(Size)}~(i) to (v), \textup{(Thin)} and \textup{(Cost)}. Hence
+\[
+\re\Theta_{u_0,t}\Bigl(\frac{a_t}b\Bigr)\le\re\mathrm{De}(a_t,t,w_{u_0,j})+\frac{2b}x.
+\]
+By \textup{(Size)}~(vi), $N\ge a_t/w_{u_0,j}(\rho)$ for every $\rho\in\Pl$. So the balance identity (\cref{res:P1.S4.R07}) applies to the host datum $D$ and gives $\mathrm{De}(a_t,t,w_{u_0,j})=\ASK_N(a_t,t,w_{u_0,j})-\MAIN(a_t,w_{u_0,j})$. As $\ASK_N$ is real,
+\[
+\re\Theta_{u_0,t}\Bigl(\frac{a_t}b\Bigr)\le\ASK_N(a_t,t,w_{u_0,j})-\re\MAIN(a_t,w_{u_0,j})+\frac{2b}x.
+\]
+
+\emph{Step 2 (sum over $t$ and $j$).} The left side does not depend on $j$. Summing over $t\in\Top$ and over the $m$ values of $j$, and using the definition of the gap and the hypothesis $\gap(u_0)\le\mathrm{Err}$,
+\begin{equation}\label{eq:P1S5-core1}
+m\sum_{t\in\Top}\re\Theta_{u_0,t}\Bigl(\frac{a_t}b\Bigr)\le\gap(u_0)+\frac{2\,\abs\Top\,m\,b}x\le\mathrm{Err}+\frac{2\,\abs\Top\,m\,b}x\qquad(u_0\in\Azero).
+\end{equation}
+
+\emph{Step 3 (sum over $u_0$).} Sum \eqref{eq:P1S5-core1} over $u_0\in\Azero$. On the left we interchange the sums over $u_0$ and $t$ and apply \cref{res:P1.S5.R03}~(ii) with $y=a_t/b>0$; since $\abs{\Azero}\,b\,\delta_2/2$ is real, we get
+\[
+\abs{\Azero}\,m\,b\,\frac{\delta_2}2\sum_{t\in\Top}\re\sum_{\varphi\in\Psi_{\Azero}}\varphi(e_1(t))\,G_\varphi\Bigl(\frac{a_t}b\Bigr)\le\abs{\Azero}\Bigl(\mathrm{Err}+\frac{2\,\abs\Top\,m\,b}x\Bigr).
+\]
+Divide by $\abs{\Azero}\ge1$. Since $m\,b\,\delta_2/2\ge0$, multiplying the hypothesis on $Y$ by this number gives
+\[
+\abs\Top\,m\,b\,\frac{\delta_2}2\,Y\le m\,b\,\frac{\delta_2}2\sum_{t\in\Top}\re\sum_{\varphi\in\Psi_{\Azero}}\varphi(e_1(t))\,G_\varphi\Bigl(\frac{a_t}b\Bigr)\le\mathrm{Err}+\frac{2\,\abs\Top\,m\,b}x.\qedhere
+\]
+\end{proof}
+
+% ------------------------------------------------------------------ R05
+\begin{lemma}[Character sums over a set with prescribed coset shares]\label{res:P1.S5.R05}\Origin{F}
+Let $H$ be a finite abelian group, $\Azero\le H$ a subgroup of index $o=[H:\Azero]$, and $\vartheta\colon H\to\C^\times$ a non-trivial character with $\vartheta(s)=1$ for all $s\in\Azero$. Let $\Top\subseteq H$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let $\beta_1,\beta_2,\tau$ be real numbers such that
+\[
+\Bigl|\,\abs{\Top\cap(g+\Azero)}-\bigl(\beta_1+\beta_2\,[g\in\Azero]\bigr)\Bigr|\le\tau\qquad\text{for every }g\in H.
+\]
+Then $\bigl|\sum_{t\in\Top}\vartheta(t)-\beta_2\bigr|\le o\,\tau$.
+\item For $g\in H$ put $\lambda(g)=\dfrac4{3o+1}$ if $g\in\Azero$ and $\lambda(g)=\dfrac3{3o+1}$ if $g\notin\Azero$. Let $\delta\in\R$. We say that $\Top$ \emph{has the shares $4:3$ in the cosets of $\Azero$ up to $\delta$} if
+\[
+\Bigl|\,\abs{\Top\cap(g+\Azero)}-\lambda(g)\,\abs\Top\Bigr|\le\delta\,\abs\Top\qquad\text{for every }g\in H.
+\]
+If this holds, then
+\[
+\Bigl|\sum_{t\in\Top}\vartheta(t)-\frac{\abs\Top}{3o+1}\Bigr|\le o\,\delta\,\abs\Top.
+\]
+\end{enumerate}
+\end{lemma}
+\begingroup\raggedright
+\Lean{UpperTheory.Comparison\textsubscript{2}.tops\_sum, tops\_sum\_gen, tops\_sum\_coset, Formalism.HC.Frame.lam, Formalism.HC.Frame.Shares}
+\endgroup
+\begin{proof}
+(i) Let $t\in H$. The map $s\mapsto t-s$ is a bijection from $\Azero$ onto $\{g\in H:\ t-g\in\Azero\}=t+\Azero$, and $\vartheta(t-s)=\vartheta(t)\,\vartheta(-s)=\vartheta(t)$ for $s\in\Azero$. Hence
+\begin{equation}\label{eq:P1S5-coset}
+\sum_{g\in t+\Azero}\vartheta(g)=\abs{\Azero}\,\vartheta(t).
+\end{equation}
+For $t\in H$ and $g\in H$ we have $g\in t+\Azero$ if and only if $t\in g+\Azero$. Summing \eqref{eq:P1S5-coset} over $t\in\Top$ and interchanging the two finite sums,
+\[
+\abs{\Azero}\sum_{t\in\Top}\vartheta(t)=\sum_{g\in H}\vartheta(g)\,\abs{\Top\cap(g+\Azero)}.
+\]
+Moreover $\sum_{g\in H}\vartheta(g)=0$, because $\vartheta$ is non-trivial, and $\sum_{g\in H}\vartheta(g)[g\in\Azero]=\abs{\Azero}$, because $\vartheta=1$ on $\Azero$. Put $e(g)=\abs{\Top\cap(g+\Azero)}-\beta_1-\beta_2\,[g\in\Azero]$. Then
+\[
+\sum_{g\in H}\vartheta(g)\,e(g)=\abs{\Azero}\sum_{t\in\Top}\vartheta(t)-\beta_1\cdot0-\beta_2\,\abs{\Azero}=\abs{\Azero}\Bigl(\sum_{t\in\Top}\vartheta(t)-\beta_2\Bigr).
+\]
+Since $\abs{\vartheta(g)}=1$ and $\abs{e(g)}\le\tau$ for all $g$,
+\[
+\abs{\Azero}\,\Bigl|\sum_{t\in\Top}\vartheta(t)-\beta_2\Bigr|\le\sum_{g\in H}\abs{e(g)}\le\abs H\,\tau=o\,\abs{\Azero}\,\tau,
+\]
+and dividing by $\abs{\Azero}\ge1$ gives the assertion.
+
+(ii) Put $\beta_1=3\abs\Top/(3o+1)$, $\beta_2=\abs\Top/(3o+1)$ and $\tau=\delta\abs\Top$. Then $\beta_1+\beta_2\,[g\in\Azero]=\lambda(g)\abs\Top$ for every $g\in H$, so the hypothesis of (i) holds, and (i) gives the assertion.
+\end{proof}
+
+% ------------------------------------------------------------------ R06
+\begin{lemma}[Isolating the kept characters]\label{res:P1.S5.R06}\Origin{F}
+Let $H$ be a finite abelian group, $D$ a datum for $H$, $\ell\colon\widehat G\to\C$ a function, $\Azero\le H$ a subgroup, $\Top\subseteq H$ and $\mathcal K\subseteq\widehat G$. Let $\eps>0$, $x\ge3$ and $\kappa,M,K_o,C_L$ be real numbers such that the conditions \textup{(K0)} to \textup{(K3)} of the notation paragraph before \cref{res:P1.S5.R04} hold and
+\[
+x^{1/4}\ge\abs M\,c_*,
+\]
+with $c_*$ as in \eqref{eq:P1S5-cstar}. Then, for all real numbers $y_t$ $(t\in\Top)$ with $\abs{y_t-x}\le1$,
+\[
+\sum_{t\in\Top}\re\sum_{\varphi\in\Psi_{\Azero}}\varphi(e_1(t))\,G_\varphi(y_t)\ \ge\ \abs\Top\,\Bigl(G_{\mathcal K}(x)-\Sigma_{\mathcal K}(x)-4\,x^{1/2+\eps}\Bigr),
+\]
+with $G_{\mathcal K}$ and $\Sigma_{\mathcal K}$ as in \eqref{eq:P1S5-GK}. More precisely, put $R=c_*\,x^{1/4}\,\Lx$, where $\Lx=x^{\eps}$, and, for $\varphi\in\Psi_{\Azero}$,
+\[
+v(\varphi)=\begin{cases}\mathrm{wt}_\kappa(\varphi)\,\re G_\varphi(x)&\text{if }\varphi\in\mathcal K,\\ -\abs{G_\varphi(x)}&\text{if }\varphi\notin\mathcal K.\end{cases}
+\]
+Then, for every $\varphi\in\Psi_{\Azero}$,
+\begin{equation}\label{eq:P1S5-onechar}
+\sum_{t\in\Top}\re\bigl(\varphi(e_1(t))\,G_\varphi(y_t)\bigr)\ \ge\ \abs\Top\,\bigl(v(\varphi)-R\bigr),
+\end{equation}
+and $\abs{\Psi_{\Azero}}\,R\le x^{1/2+\eps}$.
+\end{lemma}
+\begingroup\raggedright
+\Lean{Deduction.CharacterBalanceMoves.one\_char, Deduction.CharacterBalanceMoves.vv, Deduction.CharacterBalanceMoves.sum\_vv}
+\endgroup
+\noindent In the formalization \eqref{eq:P1S5-onechar} is a lemma of its own, stated more generally: arbitrary real numbers stand in the places of $\abs M\,x^{-1+\eps}$ and $\abs{K_o}$ (both required to be non-negative), of $\abs{C_L}\log x$ and of $R$; the bounds of \textup{(K1)}, \textup{(K2)} and \textup{(K3)} are assumed with these numbers on their right sides, and the three inequalities \eqref{eq:P1S5-r1}, \eqref{eq:P1S5-r2} and \eqref{eq:P1S5-r3} of Step~2 of the proof below, written with these numbers, are hypotheses; neither $\eps$ nor a bound for $\abs{\Psi_{\Azero}}$ occurs in it. The statement above is its instance used in the proof of \cref{res:P1.S5.R08}, and the remaining assertions form the first part of the formal proof of that statement.
+\begin{proof}
+We have $x^{1/4}\ge1$, $\Lx\ge1$ and $x^{1/2+\eps}=x^{1/4}\cdot x^{1/4}\,\Lx$. By \eqref{eq:P1S5-cstar}, $c_*\ge5+C_d\ge0$, since $C_d\ge0$; so $R\ge0$.
+
+\emph{Step 1 (logarithms).} For real $z>0$ we have $\log z\le z-1<z$; with $z=x^{1/4}$ this gives $\tfrac14\log x\le x^{1/4}$, that is,
+\[
+0\le\log x\le4\,x^{1/4}.
+\]
+Moreover $x+1\le2x$ and $\log2\le1\le x^{1/4}$, so $\log(x+1)\le\log2+\log x\le5\,x^{1/4}$.
+
+\emph{Step 2 (three bounds for $R$).} Put $\beta_0=\abs M\,x^{-1+\eps}\ge0$; then $\beta_0\,x=\abs M\,\Lx$. We claim
+\begin{align}
+C_d&\le R,\label{eq:P1S5-r1}\\
+\log(x+1)+C_d+\abs{K_o}+\beta_0\,x\,\bigl(\log x+C_d+\abs{K_o}\bigr)&\le R,\label{eq:P1S5-r2}\\
+\log(x+1)+C_d+\abs{C_L}\log x&\le R.\label{eq:P1S5-r3}
+\end{align}
+Since $x^{1/4}\Lx\ge1$, every non-negative number $v$ satisfies $v\le v\,x^{1/4}\Lx$; and $x^{1/4}\le x^{1/4}\Lx$. Inequality \eqref{eq:P1S5-r1} follows from $C_d\le C_d\,x^{1/4}\Lx\le c_*\,x^{1/4}\Lx$. For \eqref{eq:P1S5-r2} we use Step 1 and $C_d\le C_d\,x^{1/4}$, $\abs{K_o}\le\abs{K_o}\,x^{1/4}$:
+\begin{gather*}
+\beta_0\,x\,\bigl(\log x+C_d+\abs{K_o}\bigr)\le\abs M\,\bigl(4+C_d+\abs{K_o}\bigr)\,x^{1/4}\,\Lx,\\
+\log(x+1)+C_d+\abs{K_o}\le\bigl(5+C_d+\abs{K_o}\bigr)\,x^{1/4}\,\Lx,
+\end{gather*}
+and the sum of the two right sides is at most $c_*\,x^{1/4}\Lx=R$. For \eqref{eq:P1S5-r3},
+\begin{align*}
+\log(x+1)+C_d+\abs{C_L}\log x&\le5\,x^{1/4}+C_d+4\abs{C_L}\,x^{1/4}\\
+&\le\bigl(5+C_d+4\abs{C_L}\bigr)\,x^{1/4}\,\Lx\le R.
+\end{align*}
+
+\emph{Step 3 (proof of \eqref{eq:P1S5-onechar}).} Let $\varphi\in\Psi_{\Azero}$. For $t\in\Top$ we have $y_t\ge x-1\ge2$. We distinguish three cases.
+
+\emph{Case $\varphi=\mathbf 1$.} Then $\varphi\in\mathcal K$ by \textup{(K0)}, $\mathrm{wt}_\kappa(\mathbf 1)=1$, $G_{\mathbf 1}=\Gz$ is real, and $v(\mathbf 1)=\Gz(x)$. By \cref{res:P1.S4.R10}~(b) and \eqref{eq:P1S5-r1}, $\abs{\Gz(y_t)-\Gz(x)}\le C_d\,\abs{y_t-x}\le C_d\le R$ for every $t\in\Top$. Hence $\re(\mathbf 1(e_1(t))\,\Gz(y_t))=\Gz(y_t)\ge\Gz(x)-R$, and summing over $t\in\Top$ gives \eqref{eq:P1S5-onechar}.
+
+\emph{Case $\varphi\in\mathcal K$, $\varphi\ne\mathbf 1$.} Since $e_1(t)=s_d+\mathrm{top}(t)$ and $\varphi(s_d)=1$ by \textup{(K0)}, we have $\varphi(e_1(t))=\varphi(\mathrm{top}(t))$. Put $\varkappa=\mathrm{wt}_\kappa(\varphi)$, a real number. Then
+\begin{multline}\label{eq:P1S5-split}
+\sum_{t\in\Top}\varphi(e_1(t))\,G_\varphi(y_t)-\varkappa\,\abs\Top\,G_\varphi(x)\\
+=\sum_{t\in\Top}\varphi(\mathrm{top}(t))\bigl(G_\varphi(y_t)-G_\varphi(x)\bigr)+\Bigl(\sum_{t\in\Top}\varphi(\mathrm{top}(t))-\varkappa\,\abs\Top\Bigr)\,G_\varphi(x).
+\end{multline}
+By \textup{(K2)}, $\abs{\ell(\varphi)}\le K_o\le\abs{K_o}$. By \cref{res:P1.S4.R10}~(d), each term of the first sum on the right of \eqref{eq:P1S5-split} has modulus at most $\log(x+1)+C_d+\abs{K_o}$. For the second term we note that
+\[
+\Bigl|\sum_{t\in\Top}\varphi(\mathrm{top}(t))-\varkappa\,\abs\Top\Bigr|\le\beta_0\,\abs\Top:
+\]
+if $\varphi$ is trivial on $\mathrm{top}(H)$, then $\varkappa=1$ and the left side is $0$; otherwise $\varkappa=\kappa$, and the bound is \textup{(K1)} together with $M\le\abs M$. By \cref{res:P1.S4.R10}~(c), $\abs{G_\varphi(x)}\le x\,(\log x+C_d+\abs{K_o})$. Hence, by \eqref{eq:P1S5-r2}, the modulus of the left side of \eqref{eq:P1S5-split} is at most
+\[
+\abs\Top\,\Bigl(\log(x+1)+C_d+\abs{K_o}+\beta_0\,x\,\bigl(\log x+C_d+\abs{K_o}\bigr)\Bigr)\le\abs\Top\,R.
+\]
+Taking real parts, and using that $\varkappa\,\abs\Top$ is real, we get
+\[
+\sum_{t\in\Top}\re\bigl(\varphi(e_1(t))G_\varphi(y_t)\bigr)\ge\varkappa\,\abs\Top\,\re G_\varphi(x)-\abs\Top\,R=\abs\Top\,(v(\varphi)-R).
+\]
+
+\emph{Case $\varphi\notin\mathcal K$.} Then $\varphi\ne\mathbf 1$, because $\mathbf 1\in\mathcal K$, and $\abs{\ell(\varphi)}\le C_L\log x\le\abs{C_L}\log x$ by \textup{(K3)} and $\log x\ge0$. For $t\in\Top$, by \cref{res:P1.S4.R10}~(d) and \eqref{eq:P1S5-r3},
+\begin{align*}
+\abs{G_\varphi(y_t)}&\le\abs{G_\varphi(x)}+\abs{G_\varphi(y_t)-G_\varphi(x)}\\
+&\le\abs{G_\varphi(x)}+\log(x+1)+C_d+\abs{C_L}\log x\le\abs{G_\varphi(x)}+R.
+\end{align*}
+As $\abs{\varphi(e_1(t))}=1$, this gives $\re(\varphi(e_1(t))\,G_\varphi(y_t))\ge-\abs{G_\varphi(y_t)}\ge v(\varphi)-R$, and summing over $t\in\Top$ gives \eqref{eq:P1S5-onechar}.
+
+\emph{Step 4 (sum over the characters).} Since $\mathcal K\subseteq\Psi_{\Azero}$ by \textup{(K0)},
+\[
+\sum_{\varphi\in\Psi_{\Azero}}v(\varphi)=\sum_{\varphi\in\mathcal K}\mathrm{wt}_\kappa(\varphi)\,\re G_\varphi(x)-\sum_{\varphi\in\Psi_{\Azero}\smallsetminus\mathcal K}\abs{G_\varphi(x)}=G_{\mathcal K}(x)-\Sigma_{\mathcal K}(x).
+\]
+Summing \eqref{eq:P1S5-onechar} over $\varphi\in\Psi_{\Azero}$ and interchanging the sums over $t$ and $\varphi$ and the real part,
+\[
+\sum_{t\in\Top}\re\sum_{\varphi\in\Psi_{\Azero}}\varphi(e_1(t))\,G_\varphi(y_t)\ \ge\ \abs\Top\,\Bigl(G_{\mathcal K}(x)-\Sigma_{\mathcal K}(x)-\abs{\Psi_{\Azero}}\,R\Bigr).
+\]
+By \textup{(K0)}, $\abs{\Psi_{\Azero}}\le M\le\abs M$, and by hypothesis $\abs M\,c_*\le x^{1/4}$; as $R\ge0$,
+\[
+\abs{\Psi_{\Azero}}\,R\le\abs M\,c_*\,x^{1/4}\,\Lx\le x^{1/4}\cdot x^{1/4}\,\Lx=x^{1/2+\eps}\le4\,x^{1/2+\eps}.
+\]
+This proves all assertions.
+\end{proof}
+
+% ------------------------------------------------------------------ R08 (statement moved here, directly before its proof, by the statement audit P1_d)
+\begin{theorem}[Abstract upper bound]\label{res:P1.S5.R08}\Origin{F}
+Let $C\ge0$ and $\eps>0$ be real numbers, let $C_L$, $K_o$, $\kappa$ and $M$ be real numbers, let $c_*$ be the number \eqref{eq:P1S5-cstar}, and put
+\[
+x_1=\max\Bigl(3,\ 26^{8/(3\eps)},\ \bigl(\abs M\,c_*\bigr)^4\Bigr).
+\]
+Let $x\ge x_1$. Let $H$ be a finite abelian group, $S\subset\N$ a finite set, $D$ a host datum for $H$ relative to $S$, $\ell\colon\widehat G\to\C$ a function, $m,N\in\N$, $\Azero\le H$ a subgroup, $\Top\subseteq H$, $\Thick\subseteq\Azero$, $a_t\in\R$ for $t\in\Top$, $w_{u,j}\colon\Pl\to\R$ for $u\in\Azero$ and $1\le j\le m$, let $b,b',k,a,\eta,\Xfl,\theta$ be real numbers, and let $\mathcal K\subseteq\widehat G$. Assume that the size conditions \textup{(Z)} hold, that \textup{(K0)} to \textup{(K3)} hold, and that
+\[
+\gap(u)\le x^{C\eps}\,\Brk\bigl(x,\eps;\abs H,\abs\Top,\abs\Thick,m,b,k,a\bigr)\qquad\text{for every }u\in\Azero,
+\]
+where the gap, which is defined by the last paragraph of \cref{res:P1.S5.R01}, is formed with $D$, $\ell$, $N$, $\Top$, $(a_t)$ and $(w_{u,j})$. Then
+\[
+G_{\mathcal K}(x)\le x^{1/2+(C+3)\eps}+\Sigma_{\mathcal K}(x).
+\]
+The threshold $x_1$ depends only on $\eps$, $M$, $K_o$ and $C_L$; it does not depend on $C$, on $\kappa$, on $H$, on the datum, or on any of the other data.
+\end{theorem}
+\begingroup\raggedright
+\Lean{Deduction.ch\_core, Deduction.CH.CharsA, Deduction.CH.wtA, Deduction.CH.GmA, Deduction.CH.SigA, Formalism.LFunctionChainParameters.LChain.RestSize, Formalism.LFunctionChainParameters.LErr.errorBracketSizeWindows}
+\endgroup
+\noindent The formalized statement of \cref{res:P1.S5.R08} asserts, for given $C$, $\eps$, $C_L$, $K_o$, $\kappa$ and $M$, the existence of a threshold with this property, and it carries the additional hypothesis $\abs\kappa\le1$, which its proof does not use. That proof uses of $x$ only that $x\ge3$, $x^{3\eps/8}\ge26$ and $x^{1/4}\ge\abs M\,c_*$; these three inequalities hold for $x\ge x_1$, as the first lines of the proof below show.
+\begin{proof}
+Let $x\ge x_1$ and let the data satisfy the hypotheses. Then $x\ge3$. Since $x\ge26^{8/(3\eps)}$ and $v\mapsto v^{3\eps/8}$ is increasing on $(0,\infty)$, $x^{3\eps/8}\ge26$. Since $\abs M\,c_*\ge0$ and $x\ge(\abs M\,c_*)^4$, we have $x^{1/4}\ge\abs M\,c_*$.
+
+\emph{Step 1.} Put $y_t=a_t/b$ for $t\in\Top$. By \textup{(Size)}~(ii), $\abs{y_t-x}\le1$. The hypotheses of \cref{res:P1.S5.R06} hold, and it gives
+\[
+\abs\Top\,Y\le\sum_{t\in\Top}\re\sum_{\varphi\in\Psi_{\Azero}}\varphi(e_1(t))\,G_\varphi\Bigl(\frac{a_t}b\Bigr),\qquad Y=G_{\mathcal K}(x)-\Sigma_{\mathcal K}(x)-4\,x^{1/2+\eps}.
+\]
+
+\emph{Step 2.} Put $\Brk=\Brk(x,\eps;\abs H,\abs\Top,\abs\Thick,m,b,k,a)$ and $\mathrm{Err}=x^{C\eps}\,\Brk$. The hypotheses of \cref{res:P1.S5.R04} hold: $D$ is a host datum, $x\ge3$, $b>0$, $\Thick\subseteq\Azero$, the conditions \textup{(Size)}, \textup{(Thin)} and \textup{(Cost)} are part of \textup{(Z)}, the gap bound is assumed, and the inequality for $Y$ is Step 1. Hence
+\[
+\abs\Top\;m\;b\;\frac{\delta_2}2\;Y\le\mathrm{Err}+\frac{2\,\abs\Top\,m\,b}x.
+\]
+
+\emph{Step 3.} Apply \cref{res:P1.S5.R07} with $n=\abs H$, $n_T=\abs\Top$, $n_2=\abs\Thick$ and $\mathcal G=G_{\mathcal K}(x)-\Sigma_{\mathcal K}(x)$. Its hypotheses hold: $x\ge3$, $\eps>0$, $C\ge0$; $n\ge1$ and $n_2\le n$ because $\Thick\subseteq H$; $b>0$, $a\ge0$, $k>0$, $m\le x^{1/2+\eps/2}$, $x\,m\le k$ and \textup{(Rest)} are part of \textup{(Z)}; $x^{3\eps/8}\ge26$; and $\mathrm{Err}=x^{C\eps}\Brk$. Since $\delta_2/2=n_2/(2n)$ and $Y=\mathcal G-4\,x^{1/2+\eps}$, the inequality of Step 2 is \eqref{eq:P1S5-sizehyp}. Therefore $G_{\mathcal K}(x)-\Sigma_{\mathcal K}(x)\le x^{1/2+(C+3)\eps}$.
+\end{proof}
+
+% ------------------------------------------------------------------ conventions of the second half
+\medskip\noindent\emph{Conventions for \cref{res:P1.S5.R09} to \cref{res:P1.S5.R15}.} The letter $l$ denotes an integer, and a residue class modulo an integer is denoted by $z$. Dirichlet characters, their conductors and the primitive character $\chi^*$ inducing a Dirichlet character $\chi$ are as in \cref{res:P1.S1.R02}~(2): the conductor $N^*$ of a character $\chi$ modulo $N_0$ is the least positive divisor of $N_0$ modulo which some character induces $\chi$, and $\chi^*$ is the unique character modulo $N^*$ that induces $\chi$; it is primitive. We use the following four facts. Let $N_0\ge1$, let $M\ge1$ divide $N_0$, and let $\delta$ be a Dirichlet character modulo $N_0$ with conductor $N^*$ and primitive character $\delta^*$.
+\begin{enumerate}[label=\textup{(I\arabic*)}]
+\item For every integer $l$ with $\gcd(l,M)=1$ there is an integer $l'$ with $l'\equiv l\pmod M$ and $\gcd(l',N_0)=1$; that is, the reduction map $(\Z/N_0\Z)^\times\to(\Z/M\Z)^\times$ is surjective.
+\item $\delta$ is induced by a character modulo $M$ if and only if $\delta(l)=1$ for every integer $l$ with $\gcd(l,N_0)=1$ and $l\equiv1\pmod M$.
+\item $\delta$ is induced by a character modulo $M$ if and only if $N^*$ divides $M$.
+\item If a primitive character $\xi'$ whose modulus $M'$ divides $N_0$ induces $\delta$, then $M'=N^*$ and $\xi'=\delta^*$.
+\end{enumerate}
+\begin{proof}[Proof of \textup{(I1)} to \textup{(I4)}]
+(I1) Let $M_1$ be the product of the prime powers $p^{v_p(N_0)}$ over the primes $p$ dividing both $N_0$ and $M$, and $M_2=N_0/M_1$, the product of the $p^{v_p(N_0)}$ over the primes $p\mid N_0$ with $p\nmid M$. Then $\gcd(M_1,M_2)=1$, and $M\mid M_1$, because $v_p(M)\le v_p(N_0)$ for every prime $p\mid M$. By the Chinese remainder theorem there is an integer $l'$ with $l'\equiv l\pmod{M_1}$ and $l'\equiv1\pmod{M_2}$. Then $l'\equiv l\pmod M$. A prime $p\mid N_0$ divides $M_1$ or $M_2$; in the first case $p\mid M$, so $p\nmid l$ and $l'\equiv l\pmod p$; in the second case $l'\equiv1\pmod p$. So $\gcd(l',N_0)=1$.
+
+(I2) Let $\phi$ be a character modulo $M$ inducing $\delta$, and let $\gcd(l,N_0)=1$ and $l\equiv1\pmod M$. Then $\delta(l)=\phi(l)=\phi(1)=1$, by the periodicity of $\phi$. Conversely, assume the condition. For a class $z\in(\Z/M\Z)^\times$ choose, by (I1), an integer $l'$ in $z$ with $\gcd(l',N_0)=1$, and put $\phi_0(z)=\delta(l')$. This does not depend on the choice: if $l''$ is another such integer, choose $l'''$ with $l'l'''\equiv1\pmod{N_0}$; then $\gcd(l''',N_0)=1$, $l''l'''\equiv l'l'''\equiv1\pmod M$, and by the condition and the multiplicativity of $\delta$, $\delta(l'')\delta(l''')=1=\delta(l')\delta(l''')$; as $\delta(l''')\ne0$, $\delta(l'')=\delta(l')$. Since a product of integers coprime to $N_0$ is coprime to $N_0$, the multiplicativity of $\delta$ shows that $\phi_0\colon(\Z/M\Z)^\times\to\C^\times$ is a homomorphism. Let $\phi$ be the Dirichlet character modulo $M$ defined by $\phi_0$. If $\gcd(l,N_0)=1$, then $\gcd(l,M)=1$ and $\phi(l)=\phi_0(l\bmod M)=\delta(l)$ (choose $l'=l$). So $\phi$ induces $\delta$.
+
+(I3) If $N^*\mid M$, the character $\phi$ modulo $M$ induced by $\delta^*$ satisfies $\phi(l)=\delta^*(l)=\delta(l)$ whenever $\gcd(l,N_0)=1$; so $\phi$ induces $\delta$. Conversely, let $\phi$ be a character modulo $M$ that induces $\delta$, and put $M_0=\gcd(M,N^*)$. We show that $\delta(l)=1$ for every integer $l$ with $\gcd(l,N_0)=1$ and $l\equiv1\pmod{M_0}$. Then, by (I2), $\delta$ is induced by a character modulo the divisor $M_0$ of $N_0$; by the minimality of $N^*$, $N^*\le M_0$, and as $M_0\mid N^*$ we get $M_0=N^*$, that is, $N^*\mid M$. So let $l$ be such an integer. Write $M_0=l_1M+l_2N^*$ with integers $l_1,l_2$ and $l-1=l_3M_0$ with $l_3\in\Z$, and put $l_4=l-l_3l_1M=1+l_3l_2N^*$. Then $l_4\equiv l\pmod M$ and $l_4\equiv1\pmod{N^*}$. Let $M_3$ be the least common multiple of $M$ and $N^*$; it divides $N_0$. Every prime $p\mid M_3$ divides $M$ or $N^*$, and does not divide $l_4$: if $p\mid M$, then $l_4\equiv l\pmod p$ and $p\nmid l$; if $p\mid N^*$, then $l_4\equiv1\pmod p$. So $\gcd(l_4,M_3)=1$, and (I1), applied to the divisor $M_3$, gives an integer $l_5$ with $l_5\equiv l_4\pmod{M_3}$ and $\gcd(l_5,N_0)=1$. Then $l_5\equiv l\pmod M$ and $l_5\equiv1\pmod{N^*}$, and
+\[
+\delta(l)=\phi(l)=\phi(l_5)=\delta(l_5)=\delta^*(l_5)=\delta^*(1)=1.
+\]
+
+(I4) By (I3), $N^*\mid M'$. Let $\phi$ be the character modulo $M'$ induced by $\delta^*$. Let $l$ be an integer with $\gcd(l,M')=1$ and choose, by (I1), $l'\equiv l\pmod{M'}$ with $\gcd(l',N_0)=1$. As $N^*\mid M'$, also $l'\equiv l\pmod{N^*}$, and
+\[
+\xi'(l)=\xi'(l')=\delta(l')=\delta^*(l')=\delta^*(l)=\phi(l).
+\]
+If $\gcd(l,M')>1$, then $\xi'(l)=0=\phi(l)$. Hence $\xi'=\phi$: the character $\xi'$ modulo $M'$ is induced by the character $\delta^*$ modulo the divisor $N^*$ of $M'$. Since $\xi'$ is primitive, its conductor is $M'$, so $M'\le N^*$; together with $N^*\mid M'$ this gives $M'=N^*$. Now $\xi'$ and $\delta^*$ are characters modulo $N^*$ that induce $\delta$, and $\xi'=\delta^*$ by the uniqueness in \cref{res:P1.S1.R02}~(2).
+\end{proof}
+
+% ------------------------------------------------------------------ R09
+\begin{definition}[Raw hosts (Artin map with congruence axioms) and the dictionary]\label{res:P1.S5.R09}\Origin{F}
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Frames.} A \emph{frame} is a quadruple $(\pg,A,h,a_0)$ consisting of a natural number $\pg$, a finite abelian group $A$, written additively, a surjective homomorphism $h\colon A\to(\Z/2^{\pg+2}\Z)^\times/\{\pm1\}$ and an element $a_0\in A$ such that, for every integer $l$, $h(l\,a_0)=1$ implies $l\,a_0=0$. We put $\Azero=\Z a_0$, the cyclic subgroup generated by $a_0$; the condition on $a_0$ says that $h$ is injective on $\Azero$. Part~0 writes a frame as $(\pg,n,A,h,a_0)$, with the further entry $n=\abs A$ (\cref{res:P0.S2.R02}~(2)).
+\item \emph{The sign group.} For a frame, $G^\times=\{\pm1\}\times\{\pm1\}\times A$ is the product group; its elements are written $\omega=(\omega_q,\omega_d,\omega_A)$, and $(\omega\omega')_q=\omega_q\omega'_q$, $(\omega\omega')_d=\omega_d\omega'_d$, $(\omega\omega')_A=\omega_A+\omega'_A$. We put
+\begin{gather*}
+\mathbf c=(-1,-1,0),\qquad\iota_d=(1,-1,0),\\
+\tau_1(t)=(1,1,t),\qquad\tau_2(t)=(-1,1,t)\qquad(t\in A).
+\end{gather*}
+Part~0 writes the element $(\omega_q,\omega_d,\omega_A)$ as $((\omega_q,\omega_d),\omega_A)$ (\cref{res:P0.S2.R02}~(2)). The maps $\omega\mapsto\omega_q$ and $\omega\mapsto\omega_d$ are characters of $G^\times$, the \emph{$q$-sign character} and the \emph{$d$-sign character}. $X^+$ (respectively $X^-$) is the set of the characters $\vartheta$ of $G^\times$ with $\vartheta(\tau_1(s))=1$ for all $s\in\Azero$ and $\vartheta(\iota_d)=1$ (respectively $\vartheta(\iota_d)=-1$).
+\item \emph{Raw hosts.} A \emph{raw host} $\mathcal H$ over a frame $(\pg,A,h,a_0)$ consists of the following data, subject to \textup{(R1)} to \textup{(R5)}.
+\begin{enumerate}[label=\textup{(R\arabic*)}]
+\item Prime numbers $q$ and $d$ with $q\equiv3\pmod 8$, $d\equiv7\pmod{16}$ and $\bigl(\tfrac{-d}q\bigr)=1$ (Legendre symbol, \cref{res:A.1.7}).
+\item An integer $Q_S\ge1$. It is required that $\pg\ge2$, that $2^{\pg+2}$ divides $Q_S$, that $\gcd(Q_S,qd)=1$, and that $\bigl(\tfrac{-d}{p}\bigr)=1$ for every odd prime $p$ dividing $Q_S$. We put $N_{\mathcal H}=Q_S\,q\,d$.
+\item A number field $E$ that is Galois over $\Q$, an isomorphism of groups $\mathrm{gal}\colon\Gal(E/\Q)\to G^\times$, and an element $\varsigma\in E$ with $\varsigma^2=-d$ and $\sigma(\varsigma)=\mathrm{gal}(\sigma)_d\cdot\varsigma$ for every $\sigma\in\Gal(E/\Q)$.
+\item A field $\Q(\zeta)$ generated over $\Q$ by a primitive $N_{\mathcal H}$-th root of unity $\zeta$, and a homomorphism of fields $\jmath\colon E\to\Q(\zeta)$.
+\item A homomorphism $\mathrm{art}\colon(\Z/N_{\mathcal H}\Z)^\times\to G^\times$ (the \emph{Artin map}) with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $z\in(\Z/N_{\mathcal H}\Z)^\times$ is the class of the integer $l$ and $\sigma_l$ is an automorphism of the field $\Q(\zeta)$ with $\sigma_l(\zeta)=\zeta^l$, then
+\[
+\jmath\bigl(\mathrm{gal}^{-1}(\mathrm{art}(z))(y)\bigr)=\sigma_l(\jmath(y))\qquad\text{for all }y\in E.
+\]
+\item $\mathrm{art}(-1)=\mathbf c$.
+\item For every $z\in(\Z/N_{\mathcal H}\Z)^\times$, $h(\mathrm{art}(z)_A)$ is the class of $z$ modulo $2^{\pg+2}$ in $(\Z/2^{\pg+2}\Z)^\times/\{\pm1\}$.
+\item If $z\equiv1\pmod{Q_S\,q}$, then $\mathrm{art}(z)=1$ or $\mathrm{art}(z)=\iota_d$.
+\item If $z\equiv1\pmod{Q_S\,d}$, then $\mathrm{art}(z)^2=1$.
+\end{enumerate}
+\end{enumerate}
+\item \emph{Derived facts.} For a raw host we consider the two statements
+\begin{enumerate}[label=\textup{(D\arabic*)}]
+\item the Artin map $\mathrm{art}\colon(\Z/N_{\mathcal H}\Z)^\times\to G^\times$ is surjective;
+\item $\mathrm{art}(z)_d=\bigl(\tfrac zd\bigr)$ for every $z\in(\Z/N_{\mathcal H}\Z)^\times$, where $\bigl(\tfrac zd\bigr)\in\{\pm1\}$ is the Legendre symbol of the class of $z$ modulo $d$ (recall that $d$ divides $N_{\mathcal H}$).
+\end{enumerate}
+A \emph{raw host with derived facts} is a raw host that satisfies \textup{(D1)} and \textup{(D2)}.
+\item \emph{The dictionary.} For $\omega_0\in\{\pm1\}$ let $\overline{\omega_0}\in\Z/2\Z$ be $0$ if $\omega_0=1$ and $1$ if $\omega_0=-1$. For a frame, with $G=E_0\times A$, we define
+\[
+\varpi\colon G^\times\to G,\qquad\varpi(\omega)=\bigl((\overline{\omega_d},\overline{\omega_q}),\omega_A\bigr).
+\]
+Let $\varphi_Q\in\widehat G$ be the character $\varphi_Q(g)=(-1)^{g_2}$. The following hold.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\varpi$ is an isomorphism of groups, $\varpi(\iota_d)=s_d$, $\varpi(\mathbf c)=c$, $\varpi(\tau_1(t))=\mathrm{top}(t)$ and $\varpi(\tau_2(t))=\mathrm{th}(t)$ for $t\in A$ \textup{(}with $\mathrm{th}(t)=((0,1),t)$ as in \cref{res:P1.S5.R01}~\textup{(a))}, and $\varpi(\omega)\in\Pl$ if and only if $\omega_d=1$.
+\item The map $\vartheta\mapsto\vartheta\circ\varpi^{-1}$ is a bijection from the set of characters of $G^\times$ onto $\widehat G$. It maps the trivial character to $\mathbf 1$, the $d$-sign character to $\varphi_C$, the $q$-sign character to $\varphi_Q$, the set $X^+$ onto $\{\varphi\in\Psi_{\Azero}:\ \varphi(s_d)=1\}$ and the set $X^-$ onto $\{\varphi\in\Psi_{\Azero}:\ \varphi(s_d)=-1\}$.
+\end{enumerate}
+\item \emph{The datum of a homomorphism; the host datum.} Let $H$ be a finite abelian group, $G=E_0\times H$, $N_0\ge1$ an integer, $\alpha\colon(\Z/N_0\Z)^\times\to G$ a homomorphism, and $q,d\in\N$. For a prime $p$ write $N_0=p^{v_p(N_0)}N_0^{(p)}$ with $p\nmid N_0^{(p)}$, and put
+\[
+U_p=\bigl\{z\in(\Z/N_0\Z)^\times:\ z\equiv1\pmod{N_0^{(p)}}\bigr\}.
+\]
+Let $z_p\in(\Z/N_0\Z)^\times$ be the class with $z_p\equiv p\pmod{N_0^{(p)}}$ and $z_p\equiv1\pmod{p^{v_p(N_0)}}$; it exists and is unique by assertion \textup{(3)} below. The \emph{datum of $(N_0,\alpha,q,d)$} is the datum $(q,d,(I_p)_p,(F_p)_p)$ for $H$ with
+\[
+I_p=\alpha(U_p),\qquad F_p=\alpha(z_p)\qquad(p\text{ prime}),
+\]
+and, if $p$ is not prime, with $I_p=\{0\}$ and with $F_p=\alpha(p\bmod N_0)$ if $\gcd(p,N_0)=1$, $F_p=0$ if $\gcd(p,N_0)>1$. The values at the natural numbers $p$ that are not prime enter none of the results of this section: the coefficients $\varphi(n)$ involve $I_p$ and $F_p$ only for primes $p$ (\cref{res:P1.S4.R02}), and the count is formed only for host data, for which $d$ is prime (\cref{res:P1.S4.R01}). For a raw host $\mathcal H$ over a frame $(\pg,A,h,a_0)$, the \emph{host datum} $D_{\mathcal H}$ is the datum of $(N_{\mathcal H},\ \varpi\circ\mathrm{art},\ q,\ d)$; it is a datum for $A$.
+\begin{enumerate}[label=\textup{(\arabic*)},start=3]
+\item For every integer $N_0\ge1$ and every prime $p$, $U_p$ is a subgroup of $(\Z/N_0\Z)^\times$, so that $I_p$ is a subgroup of $G$; the class $z_p$ exists and is unique; and the reduction map $(\Z/N_0\Z)^\times\to(\Z/N_0^{(p)}\Z)^\times$ is surjective with kernel $U_p$.
+\end{enumerate}
+\end{enumerate}
+The arguments of this section use, of a raw host, only \textup{(R1)}, \textup{(R2)}, \textup{(R5)}\,\textup{(d)} and the derived facts \textup{(D1)} and \textup{(D2)}; the field $E$ does not enter them. Every raw host satisfies \textup{(D1)} and \textup{(D2)}: this is proved in Part~II from the axioms \textup{(R3)} to \textup{(R5)} (\cref{res:P2.S1.R05}~(a) and \cref{res:P2.S1.R06}~(i); for the raw hosts constructed in \cref{res:P2.S1.R03} both statements can also be read off the formula for $\mathrm{art}$ given there). In this section they are hypotheses, so that the section does not depend on Part~II. In the formalization the results below are stated for raw hosts together with a longer list of derived facts about the field $E$, which contains \textup{(D1)} and \textup{(D2)} and which the formalization proves for every raw host; the proofs of the results below use only these two. The values of $I_p$ and $F_p$ at the natural numbers $p$ that are not prime, given in \textup{(f)}, are those of the formalization, which applies the formulas for primes at every natural number $p$, with $v_p(N_0)=0$ and $N_0^{(p)}=N_0$ when $p$ is not prime, and which puts $F_p=0$ when no class $z_p$ exists.
+
+The Introduction describes the objects of Theorem~B in the sign group $\{\pm1\}^2\times A$ of the frame, that is, in $G^\times$ (the paragraphs before \cref{res:P0.S1.R05}). By assertion \textup{(1)} of \textup{(e)}, the subgroup $\{\omega\in G^\times:\omega_d=1\}$, which consists of the elements $\tau_1(t)$ and $\tau_2(t)$, $t\in A$, corresponds under $\varpi$ to the set $\Pl$ of places; the map $\omega\mapsto\mathbf c\,\omega\,\tau_1(t)$ of $G^\times$ corresponds to the place map $\pl t$, because $\varpi$ is a homomorphism with $\varpi(\mathbf c)=c$ and $\varpi(\tau_1(t))=\mathrm{top}(t)$; and for $\Thick\subseteq A$ and $u\in A$ the elements $\tau_2(s+u)$, $s\in\Thick$, correspond to the elements $\mathrm{th}(s+u)$, which are the elements of $G$ that are thick at $u$ (\cref{res:P1.S5.R01}~(a)). These are the set $\Pl$, the place map and the thick places of the Introduction.
+\end{definition}
+\begingroup\raggedright
+\Lean{Formalism.HC.Frame, Formalism.HC.Frame.A0, Formalism.HC.Frame.GG, Formalism.HC.Frame.cc, Formalism.HC.Frame.iod, Formalism.HC.Frame.tau1, Formalism.HC.Frame.chD, Formalism.HC.Frame.chQ, Formalism.HC.Frame.psC, Formalism.HC.Frame.Xp, Formalism.HC.Frame.Xm, Formalism.FrobeniusOrbits.HostHyp, Formalism.HC.HostRaw, Formalism.HC.HostDer, Formalism.HC.HostAx, UpperTheory.Comparison\textsubscript{2}.toE, UpperTheory.Comparison\textsubscript{2}.recH, UpperTheory.Comparison\textsubscript{2}.arith, UpperTheory.Comparison\textsubscript{2}.chr, UpperTheory.Comparison\textsubscript{2}.toE\_bij, UpperTheory.Comparison\textsubscript{2}.chr\_bij, Formalism.LFunctionChainParameters.LHost.cftData, Formalism.LFunctionChainParameters.LHost.localUnits, Formalism.LFunctionChainParameters.LHost.IsFrobUnit, Formalism.LFunctionChainParameters.LHost.frobUnit, Formalism.LFunctionChainParameters.LHost.frobenius\_unit\_spec, Formalism.LFunctionChainParameters.LHost.mem\_localUnits\_iff, Formalism.LFunctionChainParameters.LHost.exists\_unit\_crt}
+\endgroup
+\begin{proof}[Proof of the assertions \textup{(1)} to \textup{(3)} in \cref{res:P1.S5.R09}]
+(1) The map $\omega_0\mapsto\overline{\omega_0}$ is an isomorphism from the group $\{\pm1\}$ onto $\Z/2\Z$. So $\varpi$ is the composition of the isomorphism of $G^\times$ that exchanges its first two factors with a product of three isomorphisms, and is an isomorphism. By the definition, $\varpi(\iota_d)=((\overline{-1},\overline{1}),0)=((1,0),0)=s_d$, $\varpi(\mathbf c)=((1,1),0)=c$, $\varpi(\tau_1(t))=((0,0),t)=\mathrm{top}(t)$ and $\varpi(\tau_2(t))=((\overline{1},\overline{-1}),t)=((0,1),t)=\mathrm{th}(t)$. The first coordinate of $\varpi(\omega)$ is $\overline{\omega_d}$, which is $0$ if and only if $\omega_d=1$.
+
+(2) Composition with the isomorphism $\varpi^{-1}$ is a bijection between the two sets of characters, and it maps the trivial character to the trivial character. Let $g=((g_1,g_2),t)\in G$ and $\omega=\varpi^{-1}(g)$; then $\overline{\omega_d}=g_1$ and $\overline{\omega_q}=g_2$, that is, $\omega_d=(-1)^{g_1}=\varphi_C(g)$ and $\omega_q=(-1)^{g_2}=\varphi_Q(g)$. This gives the images of the two sign characters. Let $\vartheta$ be a character of $G^\times$ and $\varphi=\vartheta\circ\varpi^{-1}$. By (1), $\vartheta(\tau_1(s))=\varphi(\mathrm{top}(s))$ for $s\in\Azero$ and $\vartheta(\iota_d)=\varphi(s_d)$. Hence $\vartheta\in X^+$ if and only if $\varphi\in\Psi_{\Azero}$ and $\varphi(s_d)=1$, and $\vartheta\in X^-$ if and only if $\varphi\in\Psi_{\Azero}$ and $\varphi(s_d)=-1$.
+
+(3) The integers $p^{v_p(N_0)}$ and $N_0^{(p)}$ are coprime and their product is $N_0$. By the Chinese remainder theorem, reduction is an isomorphism of rings $\Z/N_0\Z\to\Z/p^{v_p(N_0)}\Z\times\Z/N_0^{(p)}\Z$, and it restricts to an isomorphism of the groups of units. The reduction map $(\Z/N_0\Z)^\times\to(\Z/N_0^{(p)}\Z)^\times$ is the composition of this isomorphism with the second projection; so it is a surjective homomorphism, and its kernel is $U_p$, which is therefore a subgroup. The pair $(1,\ p\bmod N_0^{(p)})$ consists of units, because $p\nmid N_0^{(p)}$; the class $z_p$ is its preimage, which exists and is unique. Finally $I_p=\alpha(U_p)$ is the image of a subgroup under a homomorphism.
+\end{proof}
+
+% ------------------------------------------------------------------ R10
+\begin{proposition}[A raw host gives a host datum]\label{res:P1.S5.R10}\Origin{F}
+Let $\mathcal H$ be a raw host over a frame $(\pg,A,h,a_0)$ that satisfies \textup{(D2)}. Then its host datum $D_{\mathcal H}$ is a host datum for $A$, in the sense of \cref{res:P1.S4.R01}, relative to the finite set
+\[
+S=\{p:\ p\text{ is prime and }p\mid Q_S\,q\}.
+\]
+\end{proposition}
+\begingroup\raggedright
+\Lean{UpperTheory.Comparison\textsubscript{2}.hostFactsS, hostFactsS\_pf, inPhi\_of\_jac, jac\_of\_dvd, d\_dvd\_ordCompl, Formalism.LFunctionChainParameters.LHost.unramified\_spec, Formalism.LFunctionChainParameters.LHost.mem\_inertia\_iff, Formalism.LFunctionChainParameters.LHost.mem\_localUnits\_iff, Formalism.LFunctionChainParameters.LHost.frobUnit\_modEq, Formalism.LFunctionChainParameters.LHost.parts\_of\_eq, Formalism.LFunctionChainParameters.LHost.jac\_two\_d, Formalism.LFunctionChainParameters.LHost.exists\_unit\_crt, Formalism.HC.jacobi\_neg\_recip, Formalism.HC.jacobi\_congr, Formalism.HC.HostDer.art\_ch}
+\endgroup
+\begin{proof}
+Put $N_0=N_{\mathcal H}=Q_S\,q\,d$ and $\alpha=\varpi\circ\mathrm{art}$. We use the quadratic reciprocity law and its two supplements for Legendre symbols (\cref{res:A.1.7}).
+
+\emph{Preliminaries.} (a) By \textup{(R1)}, $q\equiv3$ and $d\equiv7\pmod 8$, so $q\ne d$, both are odd, and $d\equiv3\pmod 4$. By \textup{(R2)}, $\gcd(Q_S,d)=1$; as $q$ and $d$ are distinct primes, $d\nmid Q_S\,q$. Hence $v_d(N_0)=1$ and $N_0^{(d)}=Q_S\,q$.
+
+(b) For $z\in(\Z/N_0\Z)^\times$, the first coordinate of $\alpha(z)=\varpi(\mathrm{art}(z))$ is $\overline{\mathrm{art}(z)_d}$, which by \textup{(D2)} is $0$ if $\bigl(\tfrac zd\bigr)=1$ and $1$ if $\bigl(\tfrac zd\bigr)=-1$. Hence
+\begin{equation}\label{eq:P1S5-phi-leg}
+\alpha(z)\in\Pl\iff\Bigl(\frac zd\Bigr)=1.
+\end{equation}
+
+(c) For every prime $p$ dividing $Q_S\,q$ we have $\bigl(\tfrac pd\bigr)=1$. If $p=2$, this is the second supplement (\cref{res:A.1.7}~(c)), because $d\equiv7\pmod 8$. Let $p$ be odd. Then $\bigl(\tfrac{-d}p\bigr)=1$: by \textup{(R2)} if $p\mid Q_S$, and by \textup{(R1)} if $p=q$. Moreover $p\ne d$ by (a). By the multiplicativity of the Legendre symbol, the first supplement and the reciprocity law (\cref{res:A.1.7}~(a), (b) and~(d); the resulting identity is the last assertion of \cref{res:A.1.7}~(e)), and because $\tfrac{d-1}2$ is odd,
+\[
+\Bigl(\frac{-d}p\Bigr)=(-1)^{\frac{p-1}2}\Bigl(\frac dp\Bigr)=(-1)^{\frac{p-1}2}\,(-1)^{\frac{p-1}2\cdot\frac{d-1}2}\Bigl(\frac pd\Bigr)=\Bigl(\frac pd\Bigr).
+\]
+Hence $\bigl(\tfrac pd\bigr)=1$.
+
+\emph{Verification of \textup{(HD1)} to \textup{(HD5)} of \cref{res:P1.S4.R01}.} \textup{(HD1)}: $d$ is prime by \textup{(R1)}.
+
+\textup{(HD2)}: $2\in S$ because $2$ divides $2^{\pg+2}$, which divides $Q_S$; $q\in S$ because $q$ is a prime dividing $Q_S\,q$; and $d\notin S$ by (a).
+
+\textup{(HD3)}: Let $p$ be a prime with $p\notin S$ and $p\ne d$. Then $p$ divides neither $Q_S\,q$ nor $d$, so $p\nmid N_0$ and $N_0^{(p)}=N_0$. Hence $U_p=\{1\}$ and $I_p=\alpha(U_p)=\{0\}$.
+
+\textup{(HD4)}: Let $p\in S$. Then $p$ is prime, $p\mid Q_S\,q$ and $p\ne d$ by (a). The prime $d$ divides $N_0=p^{v_p(N_0)}N_0^{(p)}$ and is different from $p$, so $d\mid N_0^{(p)}$. Let $y\in I_p$, say $y=\alpha(z)$ with $z\in U_p$. Then $z\equiv1\pmod{N_0^{(p)}}$, hence $z\equiv1\pmod d$ and $\bigl(\tfrac zd\bigr)=1$; by \eqref{eq:P1S5-phi-leg}, $y\in\Pl$. Thus $I_p\subseteq\Pl$. Next, $z_p\equiv p\pmod{N_0^{(p)}}$, hence $z_p\equiv p\pmod d$ and $\bigl(\tfrac{z_p}d\bigr)=\bigl(\tfrac pd\bigr)=1$ by (c); by \eqref{eq:P1S5-phi-leg}, $F_p=\alpha(z_p)\in\Pl$.
+
+\textup{(HD5)}: We show $I_d=\{0,s_d\}$. By (a), $U_d=\{z:\ z\equiv1\pmod{Q_S\,q}\}$. Let $z\in U_d$. By \textup{(R5)}\,(d), $\mathrm{art}(z)=1$ or $\mathrm{art}(z)=\iota_d$, hence $\alpha(z)=0$ or $\alpha(z)=\varpi(\iota_d)=s_d$ by \cref{res:P1.S5.R09}~(e)\,(1). So $I_d\subseteq\{0,s_d\}$. Conversely, $0=\alpha(1)\in I_d$. Since $\gcd(Q_S\,q,d)=1$, the Chinese remainder theorem gives a class $z$ modulo $N_0$ with $z\equiv1\pmod{Q_S\,q}$ and $z\equiv-1\pmod d$; it is a unit, and $z\in U_d$. By \textup{(D2)} and the first supplement (\cref{res:A.1.7}~(b)), $\mathrm{art}(z)_d=\bigl(\tfrac{-1}d\bigr)=-1$, because $d\equiv3\pmod 4$. So $\mathrm{art}(z)\ne1$, hence $\mathrm{art}(z)=\iota_d$ and $s_d=\alpha(z)\in I_d$.
+\end{proof}
+
+% ------------------------------------------------------------------ R11
+\begin{proposition}[Coset means are values of the primitive character]\label{res:P1.S5.R11}\Origin{F}
+Let $H$ be a finite abelian group, $G=E_0\times H$, $N_0\ge1$ an integer, $\alpha\colon(\Z/N_0\Z)^\times\to G$ a homomorphism, $q,d\in\N$, and let $D$ be the datum of $(N_0,\alpha,q,d)$ (\cref{res:P1.S5.R09}~\textup{(f)}); the coefficients $\varphi(n)$ of \cref{res:P1.S4.R02} are formed with $D$. For $\varphi\in\widehat G$ let $\delta_\varphi$ be the Dirichlet character modulo $N_0$ with
+\[
+\delta_\varphi(l)=\begin{cases}\varphi\bigl(\alpha(l\bmod N_0)\bigr)&\text{if }\gcd(l,N_0)=1,\\ 0&\text{if }\gcd(l,N_0)>1,\end{cases}
+\]
+let $N_\varphi$ be the conductor of $\delta_\varphi$, which divides $N_0$, and let $\xi_\varphi=\delta_\varphi^*$ be the primitive character modulo $N_\varphi$ that induces $\delta_\varphi$ (\cref{res:P1.S1.R02}~(2)). Then, for every $\varphi\in\widehat G$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item for every prime $p$, the following are equivalent: $\varphi$ is trivial on $I_p$; $N_\varphi$ divides $N_0^{(p)}$; $p$ does not divide $N_\varphi$;
+\item for every prime $p$ and every integer $i\ge1$, $\varphi(p^i)=\xi_\varphi(p)^i$;
+\item for every integer $n\ge1$, $\varphi(n)=\xi_\varphi(n)$.
+\end{enumerate}
+\end{proposition}
+\begingroup\raggedright
+\Lean{Formalism.LFunctionChainParameters.LHost.primitive\_value\_primitive, Formalism.LFunctionChainParameters.LHost.PrimValPrimitive, Formalism.LFunctionChainParameters.LHost.cosetMean\_eq\_primitive, Formalism.LFunctionChainParameters.LHost.trivial\_on\_inertia\_iff, Formalism.LFunctionChainParameters.LHost.inertia\_conductor, Formalism.LFunctionChainParameters.LHost.cosetMean\_of\_trivial, Formalism.LFunctionChainParameters.LHost.cosetMean\_of\_nontrivial, Formalism.LFunctionChainParameters.LHost.dirChar, Formalism.LFunctionChainParameters.LHost.dirChar\_unit, Formalism.LFunctionChainParameters.LHost.frobUnit\_modEq}
+\endgroup
+\noindent This is the classical description of the conductor of a character of $(\Z/N_0\Z)^\times$ by its restrictions to the subgroups $U_p$, stated for the coefficients of \cref{res:P1.S4.R02}; we prove it in full, from the facts \textup{(I1)} to \textup{(I3)} stated before \cref{res:P1.S5.R09}.
+\begin{proof}
+Fix $\varphi$ and write $\delta=\delta_\varphi$, $\xi=\xi_\varphi$, $N^*=N_\varphi$. The function $\delta$ is a Dirichlet character modulo $N_0$ in the sense of \cref{res:P1.S1.R02}~(1), because $z\mapsto\varphi(\alpha(z))$ is a homomorphism $(\Z/N_0\Z)^\times\to\C^\times$. Since $\xi$ induces $\delta$, we have
+\begin{equation}\label{eq:P1S5-ind}
+\delta(l)=\xi(l)\qquad\text{for every integer $l$ with }\gcd(l,N_0)=1.
+\end{equation}
+
+\emph{Step 1: proof of \textup{(i)}.} Let $p$ be a prime and put $M=N_0^{(p)}$, a divisor of $N_0$. Assume first that $\varphi$ is trivial on $I_p=\alpha(U_p)$. Let $l$ be an integer with $\gcd(l,N_0)=1$ and $l\equiv1\pmod M$, and let $z$ be its class modulo $N_0$. Then $z\in U_p$, so $\delta(l)=\varphi(\alpha(z))=1$. By (I2), $\delta$ is induced by a character modulo $M$, and by (I3), $N^*\mid M$. Conversely, assume $N^*\mid M$. By (I3) and (I2), $\delta(l)=1$ for every integer $l$ with $\gcd(l,N_0)=1$ and $l\equiv1\pmod M$. Let $z\in U_p$ and let $l$ be an integer in the class $z$. Then $\gcd(l,N_0)=1$ and $l\equiv1\pmod M$, so $\varphi(\alpha(z))=\delta(l)=1$. Hence $\varphi$ is trivial on $I_p$. Finally, $N^*$ divides $N_0=p^{v_p(N_0)}M$. If $N^*\mid M$, then $p\nmid N^*$ because $p\nmid M$. If $p\nmid N^*$, then $N^*$ is coprime to $p^{v_p(N_0)}$ and therefore divides $M$.
+
+\emph{Step 2: proof of \textup{(ii)}.} Let $p$ be a prime and $i\ge1$. By \cref{res:P1.S4.R02}~(i),
+\[
+\varphi(p^i)=\frac1{\abs{I_p}}\sum_{y\in I_p}\varphi(iF_p+y)=\varphi(F_p)^i\cdot\frac1{\abs{I_p}}\sum_{y\in I_p}\varphi(y).
+\]
+If $\varphi$ is trivial on $I_p$, the last mean is $1$ and $\varphi(p^i)=\varphi(F_p)^i=\varphi(\alpha(z_p))^i$. Let $l$ be an integer in the class $z_p$. Then $\gcd(l,N_0)=1$ and $l\equiv p\pmod{N_0^{(p)}}$; by (i), $N^*\mid N_0^{(p)}$, so $l\equiv p\pmod{N^*}$. By \eqref{eq:P1S5-ind} and the periodicity of $\xi$, $\varphi(\alpha(z_p))=\delta(l)=\xi(l)=\xi(p)$. Hence $\varphi(p^i)=\xi(p)^i$. If $\varphi$ is not trivial on $I_p$, its restriction to the group $I_p$ is a non-trivial character, so $\sum_{y\in I_p}\varphi(y)=0$ by the conventions of this section and $\varphi(p^i)=0$. By (i), $p$ divides $N^*$, so $\xi(p)=0$ and $\xi(p)^i=0$, as $i\ge1$.
+
+\emph{Step 3: proof of \textup{(iii)}.} Let $n\ge1$. By the definition of the coefficients and by \cref{res:P1.S4.R02}~(i), $\varphi(n)=\prod_{p\mid n}\varphi(p^{v_p(n)})$. By (ii) and the complete multiplicativity of $\xi$,
+\[
+\varphi(n)=\prod_{p\mid n}\xi(p)^{v_p(n)}=\xi\Bigl(\prod_{p\mid n}p^{v_p(n)}\Bigr)=\xi(n).\qedhere
+\]
+\end{proof}
+
+% ------------------------------------------------------------------ R12
+\begin{corollary}[Host detectors are the classical ones]\label{res:P1.S5.R12}\Origin{F}
+Let $\mathcal H$ be a raw host over a frame $(\pg,A,h,a_0)$ that satisfies \textup{(D1)}, let $D_{\mathcal H}$ be its host datum, and for $\varphi\in\widehat G$ let $\delta_\varphi$ and $\xi_\varphi$ be the characters of \cref{res:P1.S5.R11} for $N_0=N_{\mathcal H}$ and $\alpha=\varpi\circ\mathrm{art}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\xi_\varphi$ is the character $1$ modulo $1$ if and only if $\varphi=\mathbf 1$. In particular, if $\varphi\ne\mathbf 1$ then $\xi_\varphi$ is non-principal and $L(1,\xi_\varphi)\ne0$.
+\item The map $\varphi\mapsto\xi_\varphi$ from $\widehat G$ to the set of primitive Dirichlet characters is injective.
+\item Define $\ell_{\mathcal H}\colon\widehat G\to\C$ by $\ell_{\mathcal H}(\varphi)=\LdL{\xi_\varphi}$ for $\varphi\ne\mathbf 1$ and $\ell_{\mathcal H}(\mathbf 1)=0$, and form the functions $G_\varphi$ of \cref{res:P1.S4.R02} with $D_{\mathcal H}$ and $\ell_{\mathcal H}$. Then
+\[
+G_\varphi(y)=\gch{\xi_\varphi}(y)\qquad\text{for every }\varphi\in\widehat G\text{ and every }y>0,
+\]
+where $\gch{\xi}$ is the normalised sum of \cref{res:P1.S2.R01}; in particular $G_{\mathbf 1}=\Gz$.
+\item If $\varphi\ne\mathbf 1$ and $\xi'$ is a primitive Dirichlet character with $\xi'(n)=\varphi(n)$ for all integers $n\ge1$ (coefficients formed with $D_{\mathcal H}$), then $\xi'=\xi_\varphi$; in particular $\xi'$ is non-principal. Let $\ell\colon\widehat G\to\C$ be a function such that $\ell(\varphi)=\LdL{\xi'}$ for every $\varphi\ne\mathbf 1$ and every such $\xi'$. Then $\ell(\varphi)=\ell_{\mathcal H}(\varphi)$ for every $\varphi\ne\mathbf 1$, and the functions $G_\varphi$ formed with $D_{\mathcal H}$ and $\ell$ are those of \textup{(iii)}. The function $\ell_{\mathcal H}$ has this property.
+\end{enumerate}
+\end{corollary}
+\begingroup\raggedright
+\Lean{UpperTheory.Comparison\textsubscript{2}.prim\_read, UpperTheory.Comparison\textsubscript{2}.prim\_inj, UpperTheory.Comparison\textsubscript{2}.HostAddCharCompatible, UpperTheory.Comparison\textsubscript{2}.Gz\_eq, UpperTheory.Comparison\textsubscript{2}.gChi\_eq, Formalism.HC.HostRaw.dir, Formalism.HC.HostRaw.IsPrimOf, Formalism.HC.HostRaw.prim, Formalism.HC.HostRaw.isPrimOf\_iff, Formalism.HC.An.Induces.unique, Formalism.MainNotions.Lnk.log\_deriv\_L\_one\_congr\_primitive}
+\endgroup
+\begin{proof}
+Put $N_0=N_{\mathcal H}$ and $\alpha=\varpi\circ\mathrm{art}$. By \textup{(D1)} and \cref{res:P1.S5.R09}~(e)\,(1), $\alpha\colon(\Z/N_0\Z)^\times\to G$ is surjective.
+
+(i) By \cref{res:P1.S1.R02}~(2)\,(ii), $\xi_\varphi$ is the character $1$ modulo $1$ if and only if $\delta_\varphi$ is principal, that is, if and only if $\varphi(\alpha(z))=1$ for all $z\in(\Z/N_0\Z)^\times$. As $\alpha$ is surjective, this holds if and only if $\varphi=\mathbf 1$. By the same reference the character modulo $1$ is the only primitive character that is principal; so $\xi_\varphi$ is non-principal for $\varphi\ne\mathbf 1$, and then $L(1,\xi_\varphi)\ne0$, as recalled in \cref{res:P1.S2.R01}.
+
+(ii) Let $\xi_\varphi=\xi_{\varphi'}$. For $z\in(\Z/N_0\Z)^\times$ and an integer $l$ in the class $z$ we have $\gcd(l,N_0)=1$ and, since $\xi_\varphi$ induces $\delta_\varphi$ and $\xi_{\varphi'}$ induces $\delta_{\varphi'}$,
+\[
+\varphi(\alpha(z))=\delta_\varphi(l)=\xi_\varphi(l)=\xi_{\varphi'}(l)=\delta_{\varphi'}(l)=\varphi'(\alpha(z)).
+\]
+As $\alpha$ is surjective, $\varphi=\varphi'$.
+
+(iii) For $\varphi=\mathbf 1$ we have $G_{\mathbf 1}=\Gz$ by \cref{res:P1.S4.R02}, $\xi_{\mathbf 1}$ is the character modulo $1$ by (i), and $\gch{1}=\Gz$ by \cref{res:P1.S2.R01}. Let $\varphi\ne\mathbf 1$ and $y>0$. By \cref{res:P1.S5.R11}~(iii), $\varphi(n)=\xi_\varphi(n)$ for all $n\ge1$. Hence, by the definitions of $G_\varphi$ and of $\ell_{\mathcal H}$,
+\begin{align*}
+G_\varphi(y)&=\sum_{1\le n\le y}\vM(n)\,\xi_\varphi(n)\Bigl(\frac yn-1\Bigr)+y\,\LdL{\xi_\varphi}\\
+&=\Sramp{\xi_\varphi}(y)+y\,\LdL{\xi_\varphi}=\gch{\xi_\varphi}(y),
+\end{align*}
+the last equality because $\xi_\varphi$ is non-principal by (i).
+
+(iv) Let $\varphi\ne\mathbf 1$ and let $\xi'$, of modulus $M_2$, be primitive with $\xi'(n)=\varphi(n)$ for all $n\ge1$. By \cref{res:P1.S5.R11}~(iii), $\xi'(n)=\xi_\varphi(n)$ for all $n\ge1$. Let $M_1=N_\varphi$ be the modulus of $\xi_\varphi$. For an integer $l$ choose an integer $s\ge0$ with $l+s\,M_1M_2\ge1$; by periodicity, $\xi_\varphi(l)=\xi_\varphi(l+sM_1M_2)=\xi'(l+sM_1M_2)=\xi'(l)$. So $\xi_\varphi$ and $\xi'$ agree on all integers, and the character $\delta'$ modulo $M_1M_2$ induced by $\xi_\varphi$ is also induced by $\xi'$. By \textup{(I4)}, applied with $N_0=M_1M_2$ and $\delta=\delta'$, both $\xi_\varphi$ and $\xi'$ are equal to $\delta'^*$; so $\xi'=\xi_\varphi$, which is non-principal by (i). In particular $\LdL{\xi'}=\ell_{\mathcal H}(\varphi)$ for every such $\xi'$, so $\ell_{\mathcal H}$ has the property. If $\ell$ has the property, then, applying it to $\xi'=\xi_\varphi$, which satisfies $\xi_\varphi(n)=\varphi(n)$ for all $n\ge1$ by \cref{res:P1.S5.R11}~(iii), we get $\ell(\varphi)=\ell_{\mathcal H}(\varphi)$ for $\varphi\ne\mathbf 1$. The functions $G_\varphi$ depend on $\ell$ only through the values $\ell(\varphi)$, $\varphi\ne\mathbf 1$.
+\end{proof}
+
+\begin{remark}[The character of the main term]\label{rem:P1.S5.chid}
+Let $\mathcal H$ be a raw host with derived facts. Then $\xi_{\varphi_C}$ is the Legendre symbol $l\mapsto\bigl(\tfrac ld\bigr)$ modulo $d$; this character is denoted by $\chid$ (\cref{res:P0.S2.R04b}~(S7)). Indeed, for $\gcd(l,N_{\mathcal H})=1$ and $z=l\bmod N_{\mathcal H}$, \cref{res:P1.S5.R09}~(e) and \textup{(D2)} give $\delta_{\varphi_C}(l)=\varphi_C(\varpi(\mathrm{art}(z)))=\mathrm{art}(z)_d=\bigl(\tfrac ld\bigr)$. So the Legendre symbol, a character modulo the divisor $d$ of $N_{\mathcal H}$, induces $\delta_{\varphi_C}$. It is non-principal (\cref{res:A.1.7}~(a)), and it is primitive: the only divisors of $d$ are $1$ and $d$, and a character induced by the character modulo $1$ is principal (\cref{res:P1.S1.R02}~(2)\,(ii)). By \textup{(I4)}, it is $\xi_{\varphi_C}$. The character $\chid$ is the quadratic character of $\Q(\sqrt{-d})$, in the sense that for every prime $p\ne d$ the value $\bigl(\tfrac pd\bigr)$ is the Kronecker symbol $\bigl(\tfrac{-d}p\bigr)$ (\cref{res:A.1.7}~(f), which applies because $d\equiv7\pmod 8$ by \textup{(R1)}). Consequently $\ell_{\mathcal H}(\varphi_C)=\LdL{\chid}$, and the main term of \cref{res:P1.S4.R03}, formed with $\ell_{\mathcal H}$, is
+\[
+\MAIN(a,w)=a\Bigl(\log a-1-\gamma+\LdL{\chid}-\frac1{\abs\Pl}\sum_{\rho\in\Pl}\log w(\rho)\Bigr).
+\]
+In the same way, the inert primes of the host datum $D_{\mathcal H}$ (\cref{res:P1.S4.R03}) are the primes $p$ that do not divide $N_{\mathcal H}$ and satisfy $\bigl(\tfrac pd\bigr)=-1$. Indeed, a prime $p$ dividing $Q_S\,q$ is not inert, because $F_p\in\Pl$ by \textup{(HD4)} (\cref{res:P1.S5.R10}); and for a prime $p\nmid N_{\mathcal H}$ we have $N_0^{(p)}=N_0$ for $N_0=N_{\mathcal H}$, so that $z_p$ is the class of $p$ and $F_p=\varpi(\mathrm{art}(z_p))$ lies outside $\Pl$ exactly when $\bigl(\tfrac pd\bigr)=-1$, by \eqref{eq:P1S5-phi-leg}; such a prime is different from $2$, $q$ and $d$, which divide $N_{\mathcal H}$. By \cref{res:A.1.7}~(f), and because $\bigl(\tfrac pd\bigr)=1$ for the primes $p$ dividing $Q_S\,q$ (step~(c) of the proof of \cref{res:P1.S5.R10}), these are the primes $p\ne d$ whose Kronecker symbol $\bigl(\tfrac{-d}p\bigr)$ is $-1$; by the decomposition law of primes in quadratic fields they are the primes that are inert in $\Q(\sqrt{-d})$, which is how the Introduction describes them. That law is quoted for this comparison only; it is not used in this Part. In the classification of primes of \cref{res:P0.S2.R03}~(a7), which is made for the hosts over ranks of Part~II, the same primes are those of the two classes called signal and inert there: in that classification, and only there, the word inert has a narrower meaning.
+
+This remark is not used in the proofs of this section.
+\end{remark}
+
+% ------------------------------------------------------------------ R13
+\begin{definition}[The host conditions (H) at scale $x$]\label{res:P1.S5.R13}\Origin{F}
+Let $(K,o,\xi^*)$ be a level (\cref{res:P1.S2.R02}), let $\mathcal H$ be a raw host with derived facts over a frame $(\pg,A,h,a_0)$, with the characters $\xi_\varphi$ $(\varphi\in\widehat G)$ of \cref{res:P1.S5.R12}, let $\Top\subseteq A$, and let $x>0$, $\eps$ and $C_L$ be real numbers. The \emph{host conditions} \textup{(H)} at scale $x$, with exponent $\eps$ and constant $C_L$, are the following five statements.
+\begin{enumerate}[label=\textup{(H\arabic*)}]
+\item $[A:\Azero]=o$.
+\item For every $\xi\in K$ there is $\varphi\in\Psi_{\Azero}$ with $\varphi(s_d)=1$ and $\xi_\varphi=\xi$.
+\item If $\xi^*$ is present, then $\xi^*=\xi_{\varphi_Q}$; if $\xi^*$ is absent, then $\xi_{\varphi_Q}\notin K$.
+\item $\Top$ has the shares $4:3$ in the cosets of $\Azero$ up to $x^{-1+\eps}$ (\cref{res:P1.S5.R05}~\textup{(ii)}, with $A$ in place of $H$).
+\item For every $\varphi\in\Psi_{\Azero}$ such that either $\varphi(s_d)=-1$, or $\varphi(s_d)=1$ and $\xi_\varphi\notin K$:
+\[
+\abs{\gch{\xi_\varphi}(x)}\le x^{1/2+\eps}\qquad\text{and}\qquad\Bigl|\LdL{\xi_\varphi}\Bigr|\le C_L\log x.
+\]
+\end{enumerate}
+In \textup{(H5)} the character $\varphi$ is not $\mathbf 1$, because $\mathbf 1(s_d)=1$ and $\xi_{\mathbf 1}=1\in K$; so $\xi_\varphi$ is non-principal by \cref{res:P1.S5.R12}~\textup{(i)}, and both quantities are defined. For the cyclic level $(\Lev,o,\text{absent})$ of a primitive character $\psi$ of order $o$, condition \textup{(H3)} reads $\xi_{\varphi_Q}\notin\Lev$.
+\end{definition}
+\begingroup\raggedright
+\Lean{Formalism.HC.EAtH, Formalism.HC.HostRaw.KeptInXp, Formalism.HC.HostRaw.ExceptionalCharacterKept, Formalism.HC.HostRaw.Kept, Formalism.HC.HostRaw.Bounded, Formalism.HC.HostRaw.BoundedCharsPointwise, Formalism.HC.Frame.Shares, Formalism.HC.Frame.o, Formalism.HC.Frame.index\_A0\_eq\_o}
+\endgroup
+\noindent By \cref{res:P1.S5.R09}~(e)\,(2), the characters $\varphi$ in \textup{(H2)} correspond to the elements of $X^+$, and those in \textup{(H5)} to the elements of $X^-$ together with the elements $\vartheta$ of $X^+$ whose primitive character is not in $K$; this is the form in which the conditions are stated in the formalization, in Part~II and, for the cyclic level, in the Introduction. The conditions \textup{(H1)} to \textup{(H5)} stated before \cref{res:P0.S1.R05} are the conditions above for the cyclic level of $\psi$, written for the characters of $G^\times$; the constant $C_L$ is called $C$ there, and the Introduction says ``\textup{(H)} with constant $C$ at $(x,\eps)$''.
+
+% ------------------------------------------------------------------ R14
+\begin{lemma}[The kept set of a raw host]\label{res:P1.S5.R14}\Origin{F}
+Let $(K,o,\xi^*)$ be a level, $\mathcal H$ a raw host with derived facts over a frame $(\pg,A,h,a_0)$, $\Top\subseteq A$, and let $x>0$, $\eps$, $C_L$ be real numbers such that \textup{(H)} holds at scale $x$ with exponent $\eps$ and constant $C_L$. Form the functions $G_\varphi$ with $D_{\mathcal H}$ and $\ell_{\mathcal H}$ (\cref{res:P1.S5.R12}), and put
+\[
+\mathcal K=\{\varphi\in\widehat G:\ \xi_\varphi\in K\},\qquad\kappa=\frac1{3o+1},\qquad M=4\,o,
+\]
+\[
+K_o=\sum_{\xi\in K,\ \xi\ne1}\Bigl|\LdL{\xi}\Bigr|.
+\]
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A character $\varphi\in\widehat G$ with $\varphi(s_d)=1$ is trivial on $\mathrm{top}(A)$ if and only if $\varphi=\mathbf 1$ or $\varphi=\varphi_Q$.
+\item $\mathbf 1\in\mathcal K\subseteq\Psi_{\Azero}$, $\varphi(s_d)=1$ for every $\varphi\in\mathcal K$, and $\abs{\Psi_{\Azero}}=4\,o$. The map $\varphi\mapsto\xi_\varphi$ is a bijection from $\mathcal K$ onto $K$.
+\item The conditions \textup{(K0)} to \textup{(K3)} of the notation paragraph before \cref{res:P1.S5.R04} hold for $A$ in place of $H$, the subgroup $\Azero$, the set $\Top$, the function $\ell_{\mathcal H}$, the set $\mathcal K$ and the numbers $x$, $\eps$, $\kappa$, $M$, $K_o$, $C_L$.
+\item $G_{\mathcal K}(y)=G_{(K,o,\xi^*)}(y)$ for every $y>0$, where $G_{\mathcal K}$ is formed with the weight $\kappa$ as in \eqref{eq:P1S5-GK} and $G_{(K,o,\xi^*)}$ is the detector of the level (\cref{res:P1.S2.R02}).
+\item $\Sigma_{\mathcal K}(x)\le4\,o\,x^{1/2+\eps}$.
+\end{enumerate}
+\end{lemma}
+\begingroup\raggedright
+\Lean{UpperTheory.Comparison\textsubscript{2}.charsA, UpperTheory.Comparison\textsubscript{2}.gmA\_eq, UpperTheory.Comparison\textsubscript{2}.gmA\_eq\_triv, UpperTheory.Comparison\textsubscript{2}.sigA\_le, UpperTheory.Comparison\textsubscript{2}.keptA, UpperTheory.Comparison\textsubscript{2}.koOf, UpperTheory.Comparison\textsubscript{2}.card\_PsiA, Formalism.HC.Frame.index\_A0\_eq\_o, Formalism.HC.HostRaw.kept\_iff}
+\endgroup
+\begin{proof}
+(i) Every $g=((g_1,g_2),t)\in G$ can be written $g=g_1\,s_d+g_2\,\mathrm{th}(0)+\mathrm{top}(t)$, where $g_1,g_2\in\{0,1\}$ and $\mathrm{th}(0)=((0,1),0)$. Let $\varphi(s_d)=1$ and let $\varphi$ be trivial on $\mathrm{top}(A)$. Then $\varphi(g)=\varphi(\mathrm{th}(0))^{g_2}$. Since $2\,\mathrm{th}(0)=0$, we have $\varphi(\mathrm{th}(0))=\pm1$. If it is $1$, then $\varphi=\mathbf 1$; if it is $-1$, then $\varphi(g)=(-1)^{g_2}=\varphi_Q(g)$. Conversely, $\mathbf 1$ and $\varphi_Q$ are trivial on $\mathrm{top}(A)$ and at $s_d$.
+
+(ii) By \cref{res:P1.S5.R12}~(i), $\xi_{\mathbf 1}$ is the character $1$ modulo $1$, which belongs to $K$; so $\mathbf 1\in\mathcal K$. Let $\varphi\in\mathcal K$. By \textup{(H2)} there is $\varphi'\in\Psi_{\Azero}$ with $\varphi'(s_d)=1$ and $\xi_{\varphi'}=\xi_\varphi$; by \cref{res:P1.S5.R12}~(ii), $\varphi=\varphi'$. Hence $\varphi\in\Psi_{\Azero}$ and $\varphi(s_d)=1$. By \cref{res:P1.S5.R03}~(iii) and \textup{(H1)}, $\abs{\Psi_{\Azero}}=4\,[A:\Azero]=4\,o$. The map $\varphi\mapsto\xi_\varphi$ maps $\mathcal K$ into $K$ by definition; it is injective by \cref{res:P1.S5.R12}~(ii); and it is onto $K$, because for $\xi\in K$ the character $\varphi$ given by \textup{(H2)} satisfies $\xi_\varphi=\xi\in K$, that is, $\varphi\in\mathcal K$.
+
+(iii) \textup{(K0)} is contained in (ii), since $\abs{\Psi_{\Azero}}=4\,o=M$.
+
+\textup{(K1)}: Let $\varphi\in\mathcal K$ be not trivial on $\mathrm{top}(A)$. Then $\vartheta(t)=\varphi(\mathrm{top}(t))$ is a non-trivial character of $A$, and it is trivial on $\Azero$ because $\varphi\in\Psi_{\Azero}$. By \textup{(H1)} and \textup{(H4)}, \cref{res:P1.S5.R05}~(ii) applies with $A$ in place of $H$ and $\delta=x^{-1+\eps}$, and gives, as $x^{-1+\eps}>0$ and $o\le4\,o$,
+\[
+\Bigl|\sum_{t\in\Top}\varphi(\mathrm{top}(t))-\kappa\,\abs\Top\Bigr|\le o\,x^{-1+\eps}\,\abs\Top\le M\,x^{-1+\eps}\,\abs\Top.
+\]
+
+\textup{(K2)}: Let $\varphi\in\mathcal K$, $\varphi\ne\mathbf 1$. Then $\xi_\varphi\in K$ and $\xi_\varphi\ne1$ by \cref{res:P1.S5.R12}~(i), so $\abs{\ell_{\mathcal H}(\varphi)}=\abs{\LdL{\xi_\varphi}}$ is one of the non-negative terms of the sum $K_o$.
+
+\textup{(K3)}: Let $\varphi\in\Psi_{\Azero}\smallsetminus\mathcal K$. Since $2s_d=0$, we have $\varphi(s_d)=\pm1$; and if $\varphi(s_d)=1$, then $\xi_\varphi\notin K$ because $\varphi\notin\mathcal K$. So $\varphi$ is one of the characters of \textup{(H5)}, $\varphi\ne\mathbf 1$, and $\abs{\ell_{\mathcal H}(\varphi)}=\abs{\LdL{\xi_\varphi}}\le C_L\log x$.
+
+(iv) Let $y>0$. By \cref{res:P1.S5.R12}~(iii), $G_{\mathcal K}(y)=\sum_{\varphi\in\mathcal K}\mathrm{wt}_\kappa(\varphi)\,\re\gch{\xi_\varphi}(y)$. We compare $\mathrm{wt}_\kappa(\varphi)$, for $\varphi\in\mathcal K$, with the weight $w_{\xi_\varphi}$ of the level. Recall that $w_\xi=1$ if $\xi^*$ is present and $\xi=\xi^*$, and $w_\xi=(3o+1)^{-1}=\kappa$ otherwise. Let $\varphi\in\mathcal K$; then $\varphi(s_d)=1$ by (ii), and by (i) $\mathrm{wt}_\kappa(\varphi)=1$ if $\varphi\in\{\mathbf 1,\varphi_Q\}$ and $\mathrm{wt}_\kappa(\varphi)=\kappa$ otherwise.
+
+If $\varphi=\varphi_Q$, then $\xi_{\varphi_Q}\in K$, so by \textup{(H3)} the element $\xi^*$ is present and $\xi^*=\xi_{\varphi_Q}$; hence $w_{\xi_\varphi}=1=\mathrm{wt}_\kappa(\varphi)$. If $\varphi\notin\{\mathbf 1,\varphi_Q\}$, then $\xi_\varphi\ne\xi^*$ in case $\xi^*$ is present, since otherwise $\xi_\varphi=\xi_{\varphi_Q}$ by \textup{(H3)} and $\varphi=\varphi_Q$ by \cref{res:P1.S5.R12}~(ii); hence $w_{\xi_\varphi}=\kappa=\mathrm{wt}_\kappa(\varphi)$. If $\varphi=\mathbf 1$, then $\mathrm{wt}_\kappa(\varphi)=1$ and $\gch{\xi_{\mathbf 1}}=\Gz$ is real. Therefore, by the bijection of (ii),
+\begin{align*}
+G_{\mathcal K}(y)&=\Gz(y)+\sum_{\varphi\in\mathcal K,\ \varphi\ne\mathbf 1}w_{\xi_\varphi}\,\re\gch{\xi_\varphi}(y)\\
+&=\Gz(y)+\sum_{\xi\in K,\ \xi\ne1}w_\xi\,\re\gch{\xi}(y)=G_{(K,o,\xi^*)}(y).
+\end{align*}
+
+(v) By \cref{res:P1.S5.R12}~(iii) and the argument for \textup{(K3)}, every $\varphi\in\Psi_{\Azero}\smallsetminus\mathcal K$ is one of the characters of \textup{(H5)}, so $\abs{G_\varphi(x)}=\abs{\gch{\xi_\varphi}(x)}\le x^{1/2+\eps}$. The number of these characters is at most $\abs{\Psi_{\Azero}}=4\,o$, and $x^{1/2+\eps}>0$. Hence $\Sigma_{\mathcal K}(x)\le4\,o\,x^{1/2+\eps}$.
+\end{proof}
+
+\begin{remark}\label{rem:P1.S5.count}
+In the situation of \cref{res:P1.S5.R14}, the characters of \textup{(H5)} are exactly the elements of $\Psi_{\Azero}\smallsetminus\mathcal K$: one inclusion is shown in the proof of \textup{(K3)}, and conversely an element of $\mathcal K$ satisfies $\varphi(s_d)=1$ and $\xi_\varphi\in K$. Their number is $4\,o-\abs K$ by \cref{res:P1.S5.R14}~(ii). For the cyclic level of a primitive character $\psi$ of order $o$ we have $\abs{\Lev}=o$, because two characters of the same modulus with the same primitive character are equal; so \textup{(H5)} concerns $3\,o$ characters.
+\end{remark}
+
+% ------------------------------------------------------------------ R15
+\begin{theorem}[Theorem B: the gap bound on $\Azero$ implies the detector bound]\label{res:P1.S5.R15}\Origin{F}
+Let $(K,o,\xi^*)$ be a level, and let $\eps>0$, $c\ge0$ and $C_L$ be real numbers (the number $c$ is not related to the element $c$ of $G$ of \cref{res:P1.S4.R01}). Put
+\[
+K_o=\sum_{\xi\in K,\ \xi\ne1}\Bigl|\LdL{\xi}\Bigr|,\qquad c_*=5+C_d+K_o+4\,o\,(4+C_d+K_o)+4\,\abs{C_L},
+\]
+\[
+x_1=\max\Bigl(3,\ 26^{8/(3\eps)},\ (4\,o\,c_*)^4,\ (1+4\,o)^{1/\eps}\Bigr),
+\]
+where $C_d$ is the absolute constant of \cref{res:P1.S4.R10}. Let $x\ge x_1$. Let $\mathcal H$ be a raw host with derived facts over a frame $(\pg,A,h,a_0)$, with host datum $D_{\mathcal H}$ and function $\ell_{\mathcal H}$ (\cref{res:P1.S5.R09,res:P1.S5.R12}). Let $\Top\subseteq A$ and $\Thick\subseteq\Azero$, let $m,N\in\N$, let $a_t\in\R$ for $t\in\Top$, let $w_{u,j}\colon\Pl\to\R$ be functions for $u\in\Azero$ and $1\le j\le m$, and let $b,b',k,a,\eta,\Xfl,\theta$ be real numbers. Assume:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item the host conditions \textup{(H)} hold at scale $x$ with exponent $\eps$ and constant $C_L$ for the level $(K,o,\xi^*)$, the host $\mathcal H$ and the set $\Top$ (\cref{res:P1.S5.R13});
+\item the size conditions \textup{(Z)} (stated in the notation paragraph before \cref{res:P1.S5.R04}) hold for $A$ in place of $H$, the datum $D_{\mathcal H}$, the function $\ell_{\mathcal H}$ and the data $\Azero$, $\Top$, $\Thick$, $m$, $N$, $(a_t)$, $(w_{u,j})$, $x$, $\eps$, $b$, $b'$, $k$, $a$, $\eta$, $\Xfl$, $\theta$;
+\item for every $u\in\Azero$,
+\[
+\gap(u)\le x^{c\eps}\,\Brk\bigl(x,\eps;\abs A,\abs\Top,\abs\Thick,m,b,k,a\bigr),
+\]
+where the gap (\cref{res:P1.S4.R03}) is formed with $D_{\mathcal H}$, $\ell_{\mathcal H}$, $N$, $\Top$, $(a_t)$, $(w_{u,j})$, and $\Brk$ is the bracket \eqref{eq:P1S5-bracket}; the gap is defined at every $u\in\Azero$ by the last paragraph of \cref{res:P1.S5.R01}, because \textup{(Size)} is part of \textup{(2)}, $x\ge3$, and the number $d$ of a raw host is prime.
+\end{enumerate}
+Then the detector of the level satisfies
+\[
+G_{(K,o,\xi^*)}(x)\le x^{1/2+(c+3)\eps}+4\,o\,x^{1/2+\eps}\le x^{1/2+(c+4)\eps}.
+\]
+In particular, let $\psi$ be a primitive Dirichlet character of order $o$, consider its cyclic level, which consists of $\Lev$, of $o$ and of no element $\xi^*$, and let $x_1(\psi,\eps,C_L)$ denote the number $x_1$ defined above with
+\[
+K_o=\Kopsi=\sum_{\xi\in\Lev,\ \xi\ne1}\Bigl|\LdL{\xi}\Bigr|.
+\]
+If $x\ge x_1$ and \textup{(1)} to \textup{(3)} hold for this level, then
+\[
+\Gdet(x)\le x^{1/2+(c+4)\eps}.
+\]
+The threshold $x_1$ depends on $\psi$, through $o$ and $\Kopsi$, on $\eps$ and on $C_L$; it does not depend on $c$, on the host, or on any of the other data.
+\end{theorem}
+\begingroup\raggedright
+\Lean{UpperTheory.Comparison\textsubscript{2}.core\_gm, Deduction.ch\_core, UpperTheory.Comparison\textsubscript{2}.hostFactsS, UpperTheory.Comparison\textsubscript{2}.charsA, UpperTheory.Comparison\textsubscript{2}.gmA\_eq, UpperTheory.Comparison\textsubscript{2}.sigA\_le}
+\endgroup
+\noindent In the formalization the gap bound \textup{(3)} is not a hypothesis: it is derived there from the skeleton inequality of Part~III, and the resulting statement, which is the first declaration of the \textsc{Lean} line, is \cref{res:P14.S7.R04}. The statement above is the part of the proof of that declaration which follows the gap bound; the other declarations of the line are the formal statements of its steps, which are stated in \cref{res:P1.S5.R08,res:P1.S5.R10,res:P1.S5.R14}.
+
+\smallskip\noindent\emph{Comparison with the Introduction.} The Introduction states Theorem~B for the cyclic level of a primitive character $\psi$ only (\cref{res:P0.S1.R05}), and in the sign group $\{\pm1\}^2\times A$ of the frame, which is the group $G^\times$ of \cref{res:P1.S5.R09}: its set of places, its place map, its thick places and its count correspond to those of this Part under the isomorphism $\varpi$ (closing paragraph of \cref{res:P1.S5.R09}), the inert primes and the main term being described there as in \cref{rem:P1.S5.chid}. Its conditions \textup{(H1)} to \textup{(H5)} are those of \cref{res:P1.S5.R13}, and its conditions \textup{(Z1)} to \textup{(Z5)} are, in this order, the five scalar conditions of \textup{(Z)} and the conditions \textup{(Size)}, \textup{(Thin)}, \textup{(Cost)} and \textup{(Rest)}. It writes $C$ for $C_L$, $\vartheta$ for the number $\theta$ of \textup{(Thin)} and $N_{\ASK}$ for $N$, and it writes $\beta$, $\chi_\beta$ and $G_\beta$ where this Part writes $\varphi\circ\varpi$, $\xi_\varphi$ and $G_\varphi$ for a character $\varphi$ of $G$. It speaks of raw hosts where the statement above speaks of raw hosts with derived facts; the two statements agree, because every raw host has the derived facts \textup{(D1)} and \textup{(D2)}, which is proved in Part~II (closing paragraph of \cref{res:P1.S5.R09}). Its threshold $x_1(\psi,\eps,c,C)$ may be taken to be the number $x_1(\psi,\eps,C_L)$ defined above with $C_L=C$, whatever $c\ge0$ is.
+\begin{proof}
+Put $\kappa=(3o+1)^{-1}$, $M=4\,o$ and $\mathcal K=\{\varphi\in\widehat G:\ \xi_\varphi\in K\}$. Since $o\ge0$ and $K_o\ge0$, the number $c_*$ defined in the statement is the number \eqref{eq:P1S5-cstar} for $M=4\,o$, $K_o$ and $C_L$, and $x\ge\max(3,26^{8/(3\eps)},(\abs Mc_*)^4)$, which is the threshold of \cref{res:P1.S5.R08} for $(\eps,M,K_o,C_L)$. In particular $x\ge3>0$.
+
+We verify the hypotheses of \cref{res:P1.S5.R08} for $C=c$, the numbers $\eps$, $C_L$, $K_o$, $\kappa$, $M$, the group $A$ in place of $H$, the datum $D_{\mathcal H}$, the function $\ell_{\mathcal H}$ and the given data. By \cref{res:P1.S5.R10}, $D_{\mathcal H}$ is a host datum for $A$ relative to the finite set of the primes dividing $Q_S\,q$. \textup{(Z)} holds by (2), and $\Thick\subseteq\Azero$. The conditions \textup{(K0)} to \textup{(K3)} hold by \cref{res:P1.S5.R14}~(iii), whose hypotheses are (1) and $x>0$. The gap bound is (3). Hence
+\[
+G_{\mathcal K}(x)\le x^{1/2+(c+3)\eps}+\Sigma_{\mathcal K}(x).
+\]
+By \cref{res:P1.S5.R14}~(iv) and (v), $G_{\mathcal K}(x)=G_{(K,o,\xi^*)}(x)$ and $\Sigma_{\mathcal K}(x)\le4\,o\,x^{1/2+\eps}$. This is the first inequality. For the second, $x\ge1$ and $\eps\le(c+3)\eps$ give $x^{1/2+\eps}\le x^{1/2+(c+3)\eps}$, and $x\ge(1+4\,o)^{1/\eps}$ gives $1+4\,o\le x^{\eps}$. Hence
+\[
+x^{1/2+(c+3)\eps}+4\,o\,x^{1/2+\eps}\le(1+4\,o)\,x^{1/2+(c+3)\eps}\le x^{\eps}\,x^{1/2+(c+3)\eps}=x^{1/2+(c+4)\eps}.
+\]
+For the cyclic level of $\psi$ the detector is $\Gdet$ by \cref{res:P1.S2.R02}~(4), and $K_o=\Kopsi$; so the last assertion is a special case.
+\end{proof}

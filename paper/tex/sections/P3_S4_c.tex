@@ -1,0 +1,580 @@
+% P3_S4_c.tex -- Part III, Section 4 (third chunk): from the level prime to the slopes of N_u; the links.
+% Body only. Units P3.S4.R22 to P3.S4.R30 of blueprint/results_part3.jsonl, in file order.
+
+\medskip\noindent\emph{Conventions for this part of the section.} Throughout, $\cO_w\subset\LL$ is the ring of elements of $\LL$ that are integral at the finite place $w$, that is, the localisation of $\OL$ at $\fp_w$ (written $\cO_{(w)}$ in \cref{res:P3.S4.R14}); it is a discrete valuation ring with fraction field $\LL$. For an $\OL$-submodule $A$ of an $\LL$-vector space, $\cO_wA$ is the set of $y$ with $sy\in A$ for some $s\in\OL\smallsetminus\fp_w$. The notation of the integral structure of a word $u$ is that of \cref{res:P3.S4.R01c}, \cref{res:P3.S4.R01d}, \cref{res:P3.S4.R14} and \cref{res:P3.S4.R21a}: the lattice of forms $\Mu u=\Lambda_0(u)=(V_0(u),b_0(u),\Xi_0(u),L_0(u))$; the $\sigma_0$-semilinear injective map $\operatorname{emb}_0\colon V_0(u)\to\mathscr F_0(u)$, which carries the basis $b_0(u)$ to a $\C$-basis of $\mathsf M^0_u$; the ramified subspace $V^{\rm ram}(u)=\operatorname{emb}_0^{-1}(\mathsf M^{\rm ram}_u)$; the local lattices $S_w(0)=\cO_wL_0(u)$ and the $\cO_w$-submodules $B_w(0,v)$ of (I7); the set $\mathsf v_T$, the fields $\F_v$, the homomorphisms $\varrho_{T,v}$ and $\mathrm{Nm}_v=\sum_{c\in\F_v^\times}\varrho_{T,v}(c)$; the operators $U_v$, $D_v$, the sets $V_T(w)$, the lattices $S^{\rm ram}_w$ and $N^\lambda_w(u)$ of \cref{res:P3.S4.R14}~(c) and \cref{res:P3.S4.R21a}. The divided column lattice is $\Nu u=(V_u,b_u,\Xi_u,L_u)$, and $\nu_u\colon V_u\to V_0(u)$ is the injective map of \cref{res:P3.S4.R14} with image $V^{\rm ram}(u)$, so that $\Mram u=\nu_u^{-1}(L_0(u))$. We put $d_u=\dim_\C\mathsf M^0_u$ and $r_u=\dim_\C\mathsf M^{\rm ram}_u$. For a vector $\lambda=(\lambda_1,\dots,\lambda_N)$ of integers, $\abs\lambda=\sum_c\lambda_c$ denotes the (signed) sum of its entries. We write $X_{\flat\flat}=a/w_\flat=xn\Xfl$ (\cref{res:P2.S4.R01a}), as in \cref{res:P3.S4.R16} and \cref{res:P3.S4.R17}. All lengths are lengths of modules over $\cO_w$; a length is an element of $\N\cup\{\infty\}$. Division by zero does not occur below except where a convention is stated.
+
+%=====================================================================
+\begin{lemma}[The local length at the level prime]\label{res:P3.S4.R22.L1}
+\Origin{F}
+Let $P$ be a point with size data, $u$ a word and $w$ a place of $\LL$ with $p_w=\Tu u$, and assume the condition (N5) at the level prime (\cref{res:P3.S4.R14}~(c)): for $y\in V_u$, $y\in\cO_w\Nzero u$ if and only if $\nu_u(y)\in N^\lambda_w(u)$. Then
+\begin{align*}
+&\len_{\cO_w}\Bigl(\bigl(\Mram u/(\Nzero u\cap\Mram u)\bigr)_{\fp_w}\Bigr)\\
+&\qquad=\len_{\cO_w}\Bigl(S^{\rm ram}_w\big/\bigl(N^\lambda_w(u)\cap S^{\rm ram}_w\bigr)\Bigr),
+\end{align*}
+that is, the local length $\len_{\fp_w}(\Mram u/\Nzero u)$ of \cref{res:P3.S4.R14}~(a) equals the length of $S^{\rm ram}_w/(N^\lambda_w(u)\cap S^{\rm ram}_w)$.
+\end{lemma}
+{\raggedright\Lean{Formalism.BasicNotions.D7.lenLoc\_atT, Formalism.BasicNotions.D7.Sram\_eq, Formalism.MainNotions.J.lenAtT}}
+\begin{proof}
+Localisation at $\fp_w$ is exact and commutes with finite intersections of submodules of a vector space, so the left side is the length of $\cO_w\Mram u/(\cO_w\Nzero u\cap\cO_w\Mram u)$. The map $\nu_u$ is injective and $\cO_w$-linear. We have $\nu_u(\cO_w\Mram u)=\cO_w(L_0(u)\cap V^{\rm ram}(u))=\cO_wL_0(u)\cap V^{\rm ram}(u)=S^{\rm ram}_w$: the inclusion $\subseteq$ is clear, and if $y\in V^{\rm ram}(u)$ and $sy\in L_0(u)$ with $s\notin\fp_w$, then $sy\in L_0(u)\cap V^{\rm ram}(u)$ because $V^{\rm ram}(u)$ is an $\LL$-subspace. By (N5), $\nu_u(\cO_w\Nzero u)=N^\lambda_w(u)\cap V^{\rm ram}(u)$. Hence $\nu_u$ maps $\cO_w\Nzero u\cap\cO_w\Mram u$ onto $N^\lambda_w(u)\cap S^{\rm ram}_w$ and induces an isomorphism of the two quotients.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Level-prime package]\label{res:P3.S4.R22}
+\Origin{F}
+Let $\Fam$ be a family of parameter $\eps$ with level primes of the right size (\cref{res:P3.S4.R21}~(c)). Assume that there is $x_1$ such that for all $x\ge x_1$, all $i\in I(x)$ and every word $u$ of the point $P_{x,i}$ the following four statements hold (notation of \cref{res:P3.S4.R21a}; $r_u=\dim\mathsf M^{\rm ram}_u$, $d_u=\dim\mathsf M^0_u$; for a place $w$ and $v\in\mathsf v_T$ we write $\Psi_u(w,v)=\frac{a_{\max}(u)}k+2\,\mathrm{Wt}(u,\tau_w(v))+k+b^{\rm top}(\tau_w(v))$):
+\begin{enumerate}
+\item[(L1)] (rank line) $r_u=d_u\bigl(1-\frac1{\Tu u-1}\bigr)^{f}$;
+\item[(L2)] (slope line) $\slope(L_0(u)\cap V^{\rm ram}(u))=\slope(\Mu u)-\dfrac{f\log(\Tu u-1)}{\Tu u-2}$;
+\item[(L3)] $\mumax(L_0(u)\cap V^{\rm ram}(u))\le\mumax(\Mu u)$;
+\item[(L4)] (congruence-length bound) for every place $w$ of $\LL$ with $p_w=\Tu u$: $N^\lambda_w(u)\subseteq S^{\rm ram}_w$, the $\cO_w$-module $S^{\rm ram}_w/N^\lambda_w(u)$ has finite length, and
+$$\len_{\cO_w}\bigl(S^{\rm ram}_w/N^\lambda_w(u)\bigr)\ \le\ e_w\,m\,d_u\sum_{v\in V_T(w)}\Psi_u(w,v).$$
+\end{enumerate}
+In (L2), (L3) the lattice $L_0(u)\cap V^{\rm ram}(u)$ carries the frame of $\Mu u$; in (b), (c) below $\Mram u$ carries the frame of $\Nu u$. Then there is $x_0$ such that for all $x\ge x_0$, all $i\in I(x)$ and every word $u$ of $P_{x,i}$:
+\begin{enumerate}
+\item[(a)] $r_u=\bigl(1-\frac1{\Tu u-1}\bigr)^{f}d_u$;
+\item[(b)] $\slope(\Mram u)=\slope(\Mu u)-\dfrac{f\log(\Tu u-1)}{\Tu u-2}$;
+\item[(c)] $\mumax(\Mram u)\le\mumax(\Mu u)$;
+\item[(d)] for every place $w$ with $p_w=\Tu u$: $\Nzero u\subseteq\Mram u$ locally at $w$;
+\item[(e)] for every finite set $F$ of places $w$ of $\LL$ with $p_w=\Tu u$:
+$$\frac1{r_u}\sum_{w\in F}\operatorname{sz}\bigl(w,\operatorname{len}(u,w)\bigr)\ \le\ 36\,\abs{\Top}\,m\Bigl(\frac ak+b'\Bigr)\log\Tu u,$$
+where $\operatorname{sz}(w,y)=2\ell_we_wy$ and the left side is read as $0$ if $r_u=0$.
+\end{enumerate}
+A family for which there are $C$ and $x_0$ such that (a) to (e) hold, with $C$ in place of $36$, for all $x\ge x_0$, $i\in I(x)$ and $u$, is said to satisfy the \emph{level-prime package with constant $C$}.
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.J.lemma\_five\_one\_of\_theorem\_two, Formalism.MainNotions.J.division\_rank\_slopes\_of\_lines, Formalism.MainNotions.LocalQuadraticParts.adm26, Formalism.MainNotions.LocalQuadraticParts.LevelTFamily, Formalism.MainNotions.J.LvlF, Formalism.MainNotions.product\_first\_zeroth\_parts.family\_property\_and, Formalism.L2.GlobalTheoryTheory.LocalLatticeBases.CongruenceLatticeLengthBound, Formalism.MainNotions.J.RamifiedRankLines, Formalism.MainNotions.lvlF\_of, Formalism.MainNotions.TuSize}}
+\begin{proof}
+Let $x_2$ be the threshold of \cref{res:P3.S4.R21b} for $\Fam$, and put $x_0=\max(x_1,x_2,\xF+1)$. Fix $x\ge x_0$, $i\in I(x)$ and a word $u$; write $T=\Tu u$. By \cref{res:P3.S4.R21b} (i), $u$ is in the Hida setting, so $T>2f+1$.
+
+(a), (b), (c). Statement (a) is (L1). The lattice $L_0(u)\cap V^{\rm ram}(u)$ with the frame of $\Mu u$ and the lattice $\Mram u$ with the frame of $\Nu u$ have the same slope and the same maximal slope (\cref{res:P3.S4.R21a.rem}: $\nu_u$ is a norm-preserving bijection of the one onto the other); so (b) and (c) are (L2) and (L3).
+
+(d). Let $y\in\Nzero u$. Then $y\in\cO_w\Nzero u$, so $\nu_u(y)\in N^\lambda_w(u)$ by (N5) (\cref{res:P3.S4.R14}~(c); it holds in a family by \cref{res:P3.S4.R08a}~(A6)). By (L4), $\nu_u(y)\in S^{\rm ram}_w\subseteq S_w(0)=\cO_wL_0(u)$. Writing $\nu_u(y)$ as an $\cO_w$-combination of finitely many elements of $L_0(u)$ and taking a common denominator gives $s\in\OL\smallsetminus\fp_w$ with $\nu_u(sy)=s\nu_u(y)\in L_0(u)$, that is $sy\in\Mram u$.
+
+(e). Let $w\in F$. By \cref{res:P3.S4.R22.L1} and (L4) (which gives $N^\lambda_w(u)\cap S^{\rm ram}_w=N^\lambda_w(u)$), the local length $\len_{\fp_w}(\Mram u/\Nzero u)$ equals the finite number $n_w:=\len_{\cO_w}(S^{\rm ram}_w/N^\lambda_w(u))$. By (N3) of \cref{res:P3.S4.R14}, $e_w\operatorname{len}(u,w)=n_w$. By (L4) and \cref{res:P3.S4.R21b}~(ii), $n_w\le e_w\,m\,d_u\,B$ with $B:=9\abs{\Top}(a/k+b')\ge0$. Hence $\operatorname{sz}(w,\operatorname{len}(u,w))=2\ell_wn_w\le2\ell_we_w\,m\,d_uB$, and by \cref{res:P3.S1.R03} ($\sum_{w\in F}\ell_we_w\le\sum_{w\mid T}\ell_we_w=\log T$, the weights being non-negative)
+\[
+\sum_{w\in F}\operatorname{sz}\bigl(w,\operatorname{len}(u,w)\bigr)\le2\,m\,d_uB\log T .
+\]
+If $d_u=0$ then $r_u=0$ by (a) and the left side of (e) is $0$ by convention. If $d_u>0$: since $0<\frac1{T-1}\le1$ and $T-1>2f$, Bernoulli's inequality gives $\bigl(1-\frac1{T-1}\bigr)^f\ge1-\frac f{T-1}\ge\frac12$, so $r_u\ge d_u/2>0$ by (a), and the left side of (e) is at most $4mB\log T=36\abs{\Top}m(a/k+b')\log T$.
+\emph{Budget.} By \cref{res:P3.S4.R21} (c), $\log\Tu u\le C_{Tu}m\Lx$, and $b'=a/\Xfl\le a/k$ for large $x$; the bound (e) is therefore at most $72\,C_{Tu}\,x^{\eps}\,\abs{\Top}\,a\,m^2/k$, paid by the term $\abs{\Top}a\,m^2/k$ of $\Brk$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Lengths under a twisted Hecke pair]\label{res:P3.S4.R22a.L1}
+\Origin{F}
+Let $\cO$ be a discrete valuation ring with uniformiser $\varpi$, $M$ an $\cO$-module, $P\subseteq M$ a submodule with $\varpi x\in P\Rightarrow x\in P$, and $A_1,A_2\subseteq M$ submodules with $A_1$ free of finite rank $\rho$. Let $\phi_1,\phi_2$ be $\cO$-linear endomorphisms of $M$ and $\alpha,\beta\in\N$ with
+\begin{gather*}
+\varpi^\beta A_1\subseteq A_2,\quad \phi_1(A_2)\subseteq A_1,\quad \phi_2(A_1)\subseteq A_2,\\
+\phi_1(P)\subseteq P,\quad \phi_2(P)\subseteq P,\quad \phi_1\phi_2=\varpi^\alpha\ \text{on }A_1\cap P .
+\end{gather*}
+Then $\varpi^\beta\phi_1(A_1\cap P)\subseteq A_1\cap P$ and
+\[
+\len_{\cO}\Bigl(\frac{A_1\cap P}{\varpi^\beta\phi_1(A_1\cap P)}\Bigr)\ \le\ \len_{\cO}\Bigl(\frac{A_2}{\varpi^\beta A_1}\Bigr)+\alpha\rho .
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.HermitianLattices.RamifiedHeckeModels.lemma\_c\_twist\_ramified, Formalism.HermitianLattices.RamifiedHeckeModels.LemmaC\_twist\_ram, Formalism.HermitianLattices.RamifiedHeckeModels.lemma\_c\_under\_twist, Formalism.HermitianLattices.RamifiedHeckeModels.length\_quotient\_bound\_general}}
+\begin{proof}
+Put $A_1'=A_1\cap P$, $A_2'=A_2\cap P$. The hypotheses give $\varpi^\beta A_1'\subseteq A_2'$, $\phi_1(A_2')\subseteq A_1'$, $\phi_2(A_1')\subseteq A_2'$, hence $\varpi^\beta\phi_1(A_1')\subseteq\phi_1(A_2')\subseteq A_1'$. By additivity of length,
+\[
+\len\bigl(A_1'/\varpi^\beta\phi_1(A_1')\bigr)=\len\bigl(\phi_1(A_2')/\varpi^\beta\phi_1(A_1')\bigr)+\len\bigl(A_1'/\phi_1(A_2')\bigr).
+\]
+The first term is at most $\len(A_2'/\varpi^\beta A_1')$, since $\phi_1$ maps $A_2'/\varpi^\beta A_1'$ onto $\phi_1(A_2')/\varpi^\beta\phi_1(A_1')$. The natural map $A_2'/\varpi^\beta A_1'\to A_2/\varpi^\beta A_1$ is injective: if $y\in A_2'$ and $y=\varpi^\beta z$ with $z\in A_1$, then $z\in P$ by the saturation of $P$, so $y\in\varpi^\beta A_1'$; hence the first term is at most $\len(A_2/\varpi^\beta A_1)$. For the second term, $\varpi^\alpha A_1'=\phi_1\phi_2(A_1')\subseteq\phi_1(A_2')$, so $A_1'/\phi_1(A_2')$ is a quotient of $A_1'/\varpi^\alpha A_1'$. As $A_1'$ is a submodule of the free module $A_1$ of rank $\rho$ over a principal ideal domain, it is free of rank $\rho'\le\rho$, and $\len(A_1'/\varpi^\alpha A_1')=\alpha\rho'\le\alpha\rho$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Congruence-length bound at the level prime from level-zero integrality]\label{res:P3.S4.R22a}
+\Origin{F}
+Let $P$ be a point and $u$ a word in the Hida setting (\cref{res:P3.S4.R21a}~(4)); $T=\Tu u$. Assume:
+\begin{enumerate}
+\item[(i)] (second branch) for every seen place $w$ of $\LL$ with $p_w=T$ and every $v\in\mathsf v_T$ with $\beta_v:=b^{\rm top}(\tau_w(v))\ge0$: $\ T^{\beta_v}S_w(0)\subseteq B_w(0,v)$, and $\len_{\cO_w}\bigl(B_w(0,v)/T^{\beta_v}S_w(0)\bigr)$ is finite and equal to $e_w\,d_u\bigl(\abs{\lambda_0(\tau_w(v))}+k\beta_v\bigr)/k$, where $\abs{\lambda_0(\tau)}=\sum_{c=1}^k\lambda_0(\tau)_c$ is the signed sum of the entries;
+\item[(ii)] (integrality at level zero) for every seen place $w$ with $p_w=T$ and every $v\in\mathsf v_T$: $U_v$ maps $B_w(0,v)$ into $S_w(0)$ and $D_v$ maps $S_w(0)$ into $B_w(0,v)$ (in the sense of \cref{res:P3.S4.R21a}~(3));
+\item[(iii)] (ramified part at level zero) for every $v\in\mathsf v_T$ and every $\varphi\in\mathsf M^{\rm ram}_u$: $U_v\varphi\in\mathsf M^{\rm ram}_u$, $D_v\varphi\in\mathsf M^{\rm ram}_u$ and $U_vD_v\varphi=T^{\,k-1}\varphi$.
+\end{enumerate}
+Then for every place $w$ of $\LL$ with $p_w=T$: $N^\lambda_w(u)\subseteq S^{\rm ram}_w$, the quotient $S^{\rm ram}_w/N^\lambda_w(u)$ has finite length over $\cO_w$, and, with $\Psi_u(w,v)$ as in \cref{res:P3.S4.R22},
+$$\len_{\cO_w}\bigl(S^{\rm ram}_w/N^\lambda_w(u)\bigr)\ \le\ e_w\,m\,d_u\sum_{v\in V_T(w)}\Psi_u(w,v),$$
+that is, (L4) of \cref{res:P3.S4.R22} holds at $u$.
+\end{lemma}
+{\raggedright\Lean{Formalism.L2.GlobalTheoryTheory.LocalLatticeBases.congruence\_no\_kernel\_minimal, Formalism.L2.GlobalTheoryTheory.LocalLatticeBases.CongruenceLatticeLengthBound, Formalism.L2.GlobalTheoryTheory.LocalLatticeBases.SecondBranchInclusionLength, Formalism.L2.GlobalTheoryTheory.LocalLatticeBases.HeckeIntegralLevelZero, Formalism.L2.GlobalTheoryTheory.LocalLatticeBases.HeckeRamifiedLevelZero}}
+\begin{proof}
+Fix $w$ with $p_w=T$. If $w$ is not seen, then $V_T(w)=\emptyset$, the exponent $e_T(w)$ in the definition of $N^\lambda_w(u)$ is $0$ and $U_w$ is the identity, so $N^\lambda_w(u)=S^{\rm ram}_w$ by injectivity of $\operatorname{emb}_0$; the length is $0$ and the right side is the empty sum. Assume from now on that $w$ is seen.
+
+\emph{Step 1: rational operators.} By (ii), $U_v$ maps $B_w(0,v)$ into $S_w(0)$; as $B_w(0,v)$ spans $V_0(u)$ over $\LL$ (\cref{res:P3.S4.R01d}~(I7)), $\operatorname{emb}_0$ is $\sigma_0$-semilinear and $U_v$ is $\C$-linear, every $x\in V_0(u)$ (an $\LL$-combination of elements of $B_w(0,v)$) has some $y\in V_0(u)$ with $\operatorname{emb}_0(y)=U_v\operatorname{emb}_0(x)$, and $y$ is unique because $\operatorname{emb}_0$ is injective. Hence there is a unique $\LL$-linear endomorphism $U_v^{\LL}$ of $V_0(u)$ with $\operatorname{emb}_0\circ U^{\LL}_v=U_v\circ\operatorname{emb}_0$. In the same way, since $S_w(0)$ spans $V_0(u)$, there is $D^{\LL}_v$ with $\operatorname{emb}_0\circ D^{\LL}_v=D_v\circ\operatorname{emb}_0$. By (ii), $U^{\LL}_v(B_w(0,v))\subseteq S_w(0)$ and $D^{\LL}_v(S_w(0))\subseteq B_w(0,v)$; by (iii), both preserve $V^{\rm ram}(u)=\operatorname{emb}_0^{-1}(\mathsf M^{\rm ram}_u)$, and $U^{\LL}_vD^{\LL}_v=T^{k-1}$ on $V^{\rm ram}(u)$.
+
+\emph{Step 2: one place of $V_T(w)$.} Let $v\in V_T(w)$; then $\tau_w(v)$ is a top place, so $\beta_v=b^{\rm top}(\tau_w(v))\ge0$ by (H4) of the Hida setting. Let $\varpi$ be a uniformiser of $\cO_w$; since $T$ has $w$-adic valuation $e_w$, $T=c_T\varpi^{e_w}$ with $c_T\in\cO_w^\times$. Apply \cref{res:P3.S4.R22a.L1} with $\cO=\cO_w$, $M=V_0(u)$, $P=V^{\rm ram}(u)$ (an $\LL$-subspace, hence saturated), $A_1=S_w(0)$, $A_2=B_w(0,v)$, $\phi_1=U^{\LL}_v$, $\phi_2=c_T^{-(k-1)}D^{\LL}_v$, $\alpha=e_w(k-1)$, $\beta=e_w\beta_v$. The module $S_w(0)$ is finitely generated (by a finite generating set of $L_0(u)$) and torsion-free over $\cO_w$, hence free, and it spans $V_0(u)$, which has dimension $d_u$ because $\operatorname{emb}_0$ carries the basis $b_0(u)$ to a $\C$-basis of $\mathsf F_0=\mathsf M^0_u$ (\cref{res:P3.S4.R01d}~(I5), (I6)); so $\rho=d_u$. The hypotheses of the lemma are: $\varpi^{e_w\beta_v}S_w(0)=T^{\beta_v}S_w(0)\subseteq B_w(0,v)$ by (i); the two mapping properties by Step 1 ($c_T$ is a unit); and $\phi_1\phi_2=c_T^{-(k-1)}T^{k-1}=\varpi^{e_w(k-1)}$ on $V^{\rm ram}(u)$. Put $g_v=T^{\beta_v}U^{\LL}_v$. Since $\varpi^{e_w\beta_v}$ and $T^{\beta_v}$ differ by a unit, $g_v(S^{\rm ram}_w)=\varpi^{e_w\beta_v}U^{\LL}_v(S^{\rm ram}_w)$, and $S^{\rm ram}_w=S_w(0)\cap V^{\rm ram}(u)$. The lemma and (i) give $g_v(S^{\rm ram}_w)\subseteq S^{\rm ram}_w$ and
+\[
+\len\bigl(S^{\rm ram}_w/g_v S^{\rm ram}_w\bigr)\le n_v+e_w(k-1)d_u,
+\]
+where $n_v:=e_w\,d_u\bigl(\abs{\lambda_0(\tau_w(v))}+k\beta_v\bigr)/k$.
+
+\emph{Step 3: composition and powers.} If $g,h$ are endomorphisms of a module $A$ with $g(A)\subseteq A$ and $h(A)\subseteq A$, then $A\supseteq g(A)\supseteq gh(A)$ and $g(A)/gh(A)$ is the image under $g$ of $A/h(A)$, so $\len(A/ghA)\le\len(A/gA)+\len(A/hA)$. Let $G=g_{v_1}\circ\dots\circ g_{v_s}$, where $v_1,\dots,v_s$ is the fixed enumeration of $V_T(w)$ used to define $U_w$. By induction on the number of factors and on the exponent, $G$ preserves $S^{\rm ram}_w$ and
+\begin{align*}
+\len\bigl(S^{\rm ram}_w/G^mS^{\rm ram}_w\bigr)&\le m\,\len\bigl(S^{\rm ram}_w/GS^{\rm ram}_w\bigr)\\
+&\le m\sum_{v\in V_T(w)}\bigl(n_v+e_w(k-1)d_u\bigr).
+\end{align*}
+
+\emph{Step 4: identification of $N^\lambda_w(u)$.} The rational scalars $T^{\beta_v}$ commute with the $\C$-linear maps $U_v$ and are fixed by $\sigma_0$, so $\operatorname{emb}_0(G^mx)=T^{e_T(w)}U_w^{\,m}\operatorname{emb}_0(x)$ for $x\in V_0(u)$, where $e_T(w)=m\sum_{v\in V_T(w)}\beta_v$. Comparing with the definition of $N^\lambda_w(u)$ (\cref{res:P3.S4.R14}~(c)) and using the injectivity of $\operatorname{emb}_0$, $N^\lambda_w(u)=G^m(S^{\rm ram}_w)$. Hence $N^\lambda_w(u)\subseteq S^{\rm ram}_w$ and the quotient has length at most $m\sum_v(n_v+e_w(k-1)d_u)$, which is finite.
+
+\emph{Step 5: the weights.} Let $\tau=\tau_w(v)$, a top place. The first entry of $\lambda_0(\tau)$ is $a^{\rm top}(\tau)\le a_{\max}(u)$; every other entry $\lambda_0(\tau)_c$ ($c\ne1$) satisfies $\lambda_0(\tau)_c\le\abs{\lambda_0(\tau)_c-0}\le\mathrm{Wt}(u,\tau)$, because the pair $(i,c)=(0,c)$ occurs in the maximum defining $\mathrm{Wt}$; and $\beta_v=-\lambda_0(\tau)_k\le\mathrm{Wt}(u,\tau)$ (here $c=k\ne1$, as $k\ge m+3\ge5$ for ranks, \cref{res:P2.S4.R01b}~(1)). Bounding each entry from above, the signed sum satisfies $\abs{\lambda_0(\tau)}\le a_{\max}(u)+(k-1)\mathrm{Wt}(u,\tau)$, so $(\abs{\lambda_0(\tau)}+k\beta_v)/k\le a_{\max}(u)/k+2\mathrm{Wt}(u,\tau)$. Using $k-1\le k$ and $d_u\beta_v\ge0$,
+\[
+n_v+e_w(k-1)d_u\le e_wd_u\Bigl(\frac{a_{\max}(u)}k+2\mathrm{Wt}(u,\tau)+k+b^{\rm top}(\tau)\Bigr),
+\]
+and summing over $v\in V_T(w)$ and multiplying by $m$ gives the assertion.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Rank line and maximal slope of the ramified part from a free torus action]\label{res:P3.S4.R22b}
+\Origin{F}
+Let $P$ be a point and $u$ a word in the Hida setting (\cref{res:P3.S4.R21a}~(4)); $T=\Tu u$, $G_u=\prod_{v\in\mathsf v_T}\F_v^\times$. Assume that there are a finite set $\mathcal X$ with an action of $G_u$ all of whose stabilisers are trivial and a $\C$-linear isomorphism $\Theta\colon\mathsf M^0_u\to\C^{\mathcal X}$ such that for all $v\in\mathsf v_T$, $c\in\F_v^\times$, $\varphi\in\mathsf M^0_u$ and $z\in\mathcal X$: $\Theta(\varrho_{T,v}(c)\varphi)(z)=\Theta(\varphi)(c_v\cdot z)$, where $c_v\in G_u$ has component $c$ at $v$ and $1$ elsewhere. Then
+$$r_u=d_u\Bigl(1-\frac1{T-1}\Bigr)^{f}\qquad\text{and}\qquad\mumax(L_0(u)\cap V^{\rm ram}(u))\le\mumax(\Mu u)$$
+(the lattice $L_0(u)\cap V^{\rm ram}(u)$ with the frame of $\Mu u$; by \cref{res:P3.S4.R21a.rem} the second statement says equally $\mumax(\Mram u)\le\mumax(\Mu u)$). Consequently, if moreover the slope line $\slope(L_0(u)\cap V^{\rm ram}(u))=\slope(\Mu u)-\frac{f\log(T-1)}{T-2}$ holds, then (L1), (L2), (L3) of \cref{res:P3.S4.R22} hold at $u$.
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.product\_first\_zeroth\_parts.division\_side\_conditions\_at\_sizeData, Formalism.MainNotions.product\_first\_zeroth\_parts.rank\_line, Formalism.MainNotions.product\_first\_zeroth\_parts.muMax\_line', Formalism.MainNotions.product\_first\_zeroth\_parts.FreeT, Formalism.MainNotions.product\_first\_zeroth\_parts.SlopeLine, Formalism.MainNotions.product\_first\_zeroth\_parts.family\_property\_and, Formalism.MainNotions.product\_first\_zeroth\_parts.rank\_nat, Formalism.LogVandermondeBounds.product\_first\_zeroth\_parts.finrankFiberSumZero}}
+\begin{proof}
+\emph{The rank line.} Each $\F_v^\times$ has order $T-1$, as $\abs{\F_v}=T$. For $\xi\in\C^{\mathcal X}$ let $(\mathrm{Nm}'_v\xi)(z)=\sum_{c\in\F_v^\times}\xi(c_v\cdot z)$. The intertwining property gives $\Theta\circ\mathrm{Nm}_v=\mathrm{Nm}'_v\circ\Theta$ on $\mathsf M^0_u$ (which is stable under every $\varrho_{T,v}(c)$, \cref{res:P3.S4.R01c}~(b)), so $\Theta$ maps $\mathsf M^{\rm ram}_u=\mathsf M^0_u\cap\bigcap_v\ker\mathrm{Nm}_v$ isomorphically onto $\mathcal K:=\bigcap_v\ker\mathrm{Nm}'_v$. Since the action is free, choosing one point in each orbit identifies $\mathcal X$ with $\mathcal Q\times G_u$ ($\mathcal Q$ the set of orbits, $G_u$ acting by multiplication on the second factor), and $\C^{\mathcal X}=\bigoplus_{\mathcal Q}\C[G_u]$ with $\C[G_u]=\bigotimes_{v\in\mathsf v_T}\C[\F_v^\times]$; the operator $\mathrm{Nm}'_v$ acts on the $v$-th tensor factor as $\xi\mapsto(h\mapsto\sum_c\xi(ch))=(\sum_c\xi(c))\cdot\mathbf 1$ and as the identity on the others. Each $\mathrm{Nm}'_v$ is a multiple of an idempotent acting on a single tensor factor, so $\mathcal K=\bigoplus_{\mathcal Q}\bigotimes_v\C[\F_v^\times]_0$, where $\C[\F_v^\times]_0$ is the space of functions with sum $0$, of dimension $T-2$. With $\abs{\mathsf v_T}=f$ (\cref{res:P3.S4.R01c}~(b)) we get $r_u=\abs{\mathcal Q}(T-2)^f$ and $d_u=\abs{\mathcal X}=\abs{\mathcal Q}(T-1)^f$, hence $r_u(T-1)^f=d_u(T-2)^f$, which is the rank line ($T\ge2$, so $T-1\ne0$).
+
+\emph{The maximal slope.} If $d_u=0$ then $V_0(u)=0$, $V^{\rm ram}(u)=0$ and $L_0(u)\cap V^{\rm ram}(u)=L_0(u)$, so the two maximal slopes are equal. If $d_u>0$, then $T-2>0$ (Hida setting: $T>2fN_m+1\ge3$) and the rank line gives $r_u>0$; so $V^{\rm ram}(u)\ne0$, because $\dim_{\LL}V^{\rm ram}(u)=\dim_{\LL}V_u=r_u$ ($\nu_u$ is injective with image $V^{\rm ram}(u)$, \cref{res:P3.S4.R14}; and $\dim_{\LL}V_u=\dim_\C\mathsf C_u=\dim_\C\mathsf M^{\rm ram}_u$, since $\jmath_u$ carries the basis $b_u$ to a $\C$-basis of $\mathsf C_u$ and $\epsilon_u\colon\mathsf C_u\to\mathsf M^{\rm ram}_u$ is an isomorphism, \cref{res:P3.S4.R02}~(P8)); and for $0\ne x\in V^{\rm ram}(u)$ some $0\ne s\in\OL$ has $sx\in L_0(u)$, whence $L_0(u)\cap V^{\rm ram}(u)\ne0$. This submodule of the finitely generated $\OL$-module $L_0(u)$ is finitely generated ($\OL$ is noetherian), and monotonicity of the maximal slope (\cref{res:P3.S1.R06}~(a), for the frame of $\Mu u$) gives $\mumax(L_0(u)\cap V^{\rm ram}(u))\le\mumax(\Mu u)$. The last sentence of the lemma is now a restatement.
+\end{proof}
+
+%=====================================================================
+\begin{proposition}[The level-zero facts at the level prime]\label{res:P3.S4.R22c}
+\Origin{F}
+Let $\Fam$ be a family of parameter $\eps$ with level primes of the right size (\cref{res:P3.S4.R21}~(c)). Assume that there is $x_1$ such that for all $x\ge x_1$ with $x>\xF$, all $i\in I(x)$ and every word $u$ of $P_{x,i}$ which is in the Hida setting:
+\begin{enumerate}
+\item[(F1)] the hypothesis of \cref{res:P3.S4.R22b} (a free action of $G_u$ and an intertwining isomorphism $\Theta$) holds at $u$;
+\item[(F2)] the slope line $\slope(L_0(u)\cap V^{\rm ram}(u))=\slope(\Mu u)-\frac{f\log(\Tu u-1)}{\Tu u-2}$ holds at $u$;
+\item[(F3)] the hypotheses (i), (ii), (iii) of \cref{res:P3.S4.R22a} hold at $u$.
+\end{enumerate}
+Then there is $x_0$ such that (L1) to (L4) of \cref{res:P3.S4.R22} hold for all $x\ge x_0$, $i\in I(x)$ and every word $u$ of $P_{x,i}$.
+\end{proposition}
+{\raggedright\Lean{Formalism.L2.DIV.LvlWire.level\_lines\_of\_form\_tie, Formalism.MainNotions.freeTT\_holds, Formalism.MainNotions.slopeLineT\_holds, Formalism.L2.GlobalTheoryTheory.LemB.second\_branch\_all\_members, PI.IntegralAtBasePointLattice.integral\_at\_t0\_lattice, Formalism.L2.GlobalTheoryTheory.UnramifiedTrace.hecke\_ramified\_zero\_all, Formalism.MainNotions.RT.slope\_free\_branch\_family, Formalism.MainNotions.RT.hI\_tied, Formalism.MainNotions.RT.ConcreteFormsLevelZero, Formalism.L2.DIV.LvlWire.lvlF\_of\_ties, Formalism.MainNotions.lvlF\_of, Formalism.MainNotions.FamU}}
+
+\noindent The formal statement (the first name of the Lean line) has the hypotheses ``the column forms are tied at level zero, eventually at every word in the Hida setting'' and ``level primes of the right size''; it derives (F1) to (F3) from the first by the five statements of \cref{res:P14.S7.R06b} (see the remark after the proof) and then argues as in the proof that follows. The proposition printed takes (F1) to (F3) as hypotheses; with \cref{res:P14.S7.R06b} it gives the formal statement.
+\begin{proof}
+Let $x_2$ be the threshold of \cref{res:P3.S4.R21b} and $x_0=\max(x_1,x_2,\xF+1)$. For $x\ge x_0$, every word $u$ of $P_{x,i}$ is in the Hida setting by \cref{res:P3.S4.R21b}~(i), so (F1) to (F3) hold at $u$. By \cref{res:P3.S4.R22b} (with (F1), (F2)) the statements (L1), (L2), (L3) hold at $u$, and by \cref{res:P3.S4.R22a} (with (F3)) the statement (L4) holds at $u$.
+\end{proof}
+
+\begin{remark}[Where the hypotheses (F1) to (F3) come from]\label{rem:P3.S4.R22c.ledger}
+\raggedright Let $u$ be a word whose column forms are tied at level zero in the sense of \cref{res:P14.S7.R06b} (tied symmetric column forms of \cref{res:P14.S4.O12.D1}~(II) whose character at level zero has finite order and takes values in the image of $\LL$ under the fixed embedding, and trivial stabilisers of all classes of level $0$ of the column chain of $u$), and which is in the Hida setting. Then (F1) at $u$ is \cref{res:P14.S7.R06b}~(i), (F2) is \cref{res:P14.S7.R06b}~(ii), and the hypotheses (i), (ii), (iii) of \cref{res:P3.S4.R22a} which form (F3) are \cref{res:P14.S7.R06b}~(v), (iii), (iv); these five statements are proved in \cref{res:P14.S4.O12.L1}~(i) to (v), for the level-zero part of the forms. This is the route of the formalization, where the family-level hypothesis of the first Lean root is ``tied at level zero eventually at every word in the Hida setting''.
+\end{remark}
+
+%=====================================================================
+\begin{lemma}[Commensurability, full rank, positivity of ranks]\label{res:P3.S4.R23}
+\Origin{F}
+\textbf{(A) At a point.} Let $P$ be a point with size data. Assume the conditions (N1), (N2), (N3) of \cref{res:P3.S4.R14} for the column lattices, and moreover
+\begin{enumerate}
+\item[(T)] for every word $u$ and every place $w$ with $p_w=\Tu u$: $\Nzero u\subseteq\Mram u$ locally at $w$.
+\end{enumerate}
+Then for every word $u$:
+\begin{enumerate}
+\item[(i)] $\Nzero u\subseteq\Mram u$;
+\item[(ii)] $\Nzero u$ is a finitely generated $\OL$-module;
+\item[(iii)] there is $c\in\OL$, $c\ne0$, with $c\,\Mram u\subseteq\Nzero u$.
+\end{enumerate}
+If in addition (N4) holds ($\Nu u=I_u\Nzero u$ with $I_u=\prod_{w\in S}\fp_w^{-\floor{e_w\operatorname{sg}(u,w)}}$), then for every $u$: (iv) $\Nu u$ is finitely generated and spans $V_u$ over $\LL$; (v) $\rk\Nu u=\rk\Nzero u=\rk\Mram u=r_u$.
+
+\textbf{(B) In a family.} Let $\Fam$ be a family of parameter $\eps$ such that, for some $x_1$ and all $x\ge x_1$, $i\in I(x)$, all words $u$ and all places $w$ over $\Tu u$: $N^\lambda_w(u)\subseteq S^{\rm ram}_w$ (this is part of (L4) of \cref{res:P3.S4.R22}). Then there is $x_0$ such that (i) to (v) hold at $P_{x,i}$ for all $x\ge x_0$, $i\in I(x)$. If moreover $\Fam$ has level primes of the right size, (L1) of \cref{res:P3.S4.R22} holds eventually, and the proviso (E6) of \cref{res:P3.S4.R21} holds eventually for some $C_0>0$, then there is $x_0$ such that $\rk\Nu u=r_u>0$ for all $x\ge x_0$, $i\in I(x)$ and all words $u$ (``positive ranks'').
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.Lnk.nuCommens\_of, Formalism.MainNotions.Lnk.NuCommens, Formalism.MainNotions.Lnk.nu\_le\_mram, Formalism.MainNotions.Lnk.nuAtT\_of, Formalism.MainNotions.Lnk.exists\_free\_prime, Formalism.MainNotions.Lnk.exists\_common\_mul, Formalism.MainNotions.Lnk.mramSpan, Formalism.MainNotions.Lnk.nuFull\_of, Formalism.MainNotions.Lnk.nuFullF\_of, Formalism.MainNotions.nuCommensF\_min, Formalism.MainNotions.muRank\_min, Formalism.MainNotions.J.MuRank, Formalism.MainNotions.NuFullF, Formalism.L2.GlobalTheoryTheory.Places.rk\_nu, Formalism.BasicNotions.D7.NuFull.rank}}
+\begin{proof}
+(i) Let $y\in\Nzero u$ and let $\mathfrak I=\{s\in\OL:sy\in\Mram u\}$, an ideal. For every non-zero prime $\fp=\fp_w$ there is $s\in\mathfrak I\smallsetminus\fp$: by (N1) if $p_w\ne\Tu u$ and by (T) if $p_w=\Tu u$. So $\mathfrak I$ is contained in no maximal ideal, $\mathfrak I=\OL$ and $y\in\Mram u$.
+
+(ii) $\Mram u=\nu_u^{-1}(L_0(u))$ is isomorphic through $\nu_u$ to the submodule $L_0(u)\cap V^{\rm ram}(u)$ of the finitely generated module $L_0(u)$, hence finitely generated ($\OL$ is noetherian); by (i), $\Nzero u$ is a submodule of it, hence finitely generated.
+
+(iii) Choose a prime $p\ne\Tu u$ which is neither of signal nor of inert class: $p=2$ if $\Tu u\ne2$ ($2\mid Q_S$, so $2$ is of the class ramified at $2$, \cref{res:P3.S4.R16a}~(1)), and $p=q$ if $\Tu u=2$ (of the class ramified at $q$, and $q\ne2$). Let $w$ be a place of $\LL$ over $p$. By (N2), $\Mram u\subseteq\Nzero u$ locally at $w$. Let $y_1,\dots,y_N$ generate $\Mram u$ and choose $s_l\in\OL\smallsetminus\fp_w$ with $s_ly_l\in\Nzero u$; then $c=\prod_ls_l\ne0$ and $cy_l\in\Nzero u$ for all $l$, so $c\Mram u\subseteq\Nzero u$.
+
+(iv) $I_u$ is a non-zero fractional ideal, so $dI_u\subseteq\OL$ for some $0\ne d\in\OL$; then $d\Nu u\subseteq\Nzero u$, and $\Nu u\cong d\Nu u$ is finitely generated by (ii). Choose $0\ne a_0\in I_u\cap\OL$; then $a_0c\,\Mram u\subseteq\Nu u$. The lattice $\Mram u$ spans $V_u$: for $x\in V_u$, $\nu_u(x)$ lies in the $\LL$-span of $L_0(u)$, so $d'\nu_u(x)\in L_0(u)$ for some $0\ne d'\in\OL$, that is $d'x\in\Mram u$. Hence $\Nu u$ spans $V_u$.
+
+(v) By (iii) and (i), $c\Mram u\subseteq\Nzero u\subseteq\Mram u$, and by the proof of (iv), $a_0\Nzero u\subseteq\Nu u\subseteq d^{-1}\Nzero u$. Since $\Mram u$ spans $V_u$, so do $\Nzero u$ and $\Nu u$, and the three ranks equal $\dim_{\LL}V_u$. This dimension is $r_u$: the semilinear map $\jmath_u$ carries the basis $b_u$ of $V_u$ to a $\C$-basis of $\mathsf C_u$, and $\epsilon_u\colon\mathsf C_u\to\mathsf M^{\rm ram}_u$ is a $\C$-linear isomorphism (\cref{res:P3.S4.R02}~(P8)), so $\dim_{\LL}V_u=\abs{b_u}=\dim_\C\mathsf C_u=\dim_\C\mathsf M^{\rm ram}_u=r_u$.
+
+(B) For $x>\xF$ the conditions (N1) to (N4) hold at $P_{x,i}$ (\cref{res:P3.S4.R09}~(F12)), and (N5) holds there by \cref{res:P3.S4.R08a}~(A6) (through (F14)). For $x\ge\max(x_1,\xF+1)$, (T) holds: if $y\in\Nzero u$ and $p_w=\Tu u$, then $\nu_u(y)\in N^\lambda_w(u)\subseteq S^{\rm ram}_w\subseteq\cO_wL_0(u)$ by (N5) and the hypothesis, and clearing denominators as in the proof of \cref{res:P3.S4.R22}~(d) gives $s\notin\fp_w$ with $sy\in\Mram u$. So (A) applies. For the positivity, let $x$ also exceed the threshold of \cref{res:P3.S4.R21b}, of (L1) and of (E6). By (E6), $C_0^{-1}\le d_u\Gamma^2/\Dstar$ with $C_0^{-1}>0$, $\Gamma>1$ and $\Dstar>0$ (\cref{res:P3.S4.R01c}~(b), \cref{res:P3.S4.R02}~(P6)), so $d_u>0$. By \cref{res:P3.S4.R21b}~(i) and the Hida setting, $\Tu u>2fN_m+1\ge3$, so $1-\frac1{\Tu u-1}>0$, and (L1) gives $r_u>0$; by (v), $\rk\Nu u=r_u$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Exact slope of $N_u$ and bound for its maximal slope]\label{res:P3.S4.R24}
+\Origin{F}
+Let $P$ be a point with size data and $u$ a word. Assume: $\Nu u=I_u\Nzero u$ with $I_u=\prod_{w\in S}\fp_w^{-\floor{e_w\operatorname{sg}(u,w)}}$; the conditions (N1), (N2), (N3) of \cref{res:P3.S4.R14}; $\Nzero u$ finitely generated and $c\,\Mram u\subseteq\Nzero u$ for some $0\ne c\in\OL$; and $\rk\Nu u>0$. All slopes are taken with the frame $(b_u,\Xi_u)$ of $\Nu u$ on $V_u$ (\cref{res:P3.S4.R14}), which is invertible at every infinite place (\cref{res:P3.S4.R02}~(P7)); $\ell_w=\log N\fp_w/[\LL:\Q]$.
+\begin{enumerate}
+\item[(a)] $\displaystyle\slope(\Nu u)-\slope(\Nzero u)=\sum_{w\in S}2\ell_w\floor{e_w\operatorname{sg}(u,w)}$ (this needs only $\Nu u=I_u\Nzero u$, $\Nu u$ finitely generated and non-zero).
+\item[(b)] If $\Nzero u\subseteq\Mram u$ and, for every place $w\notin S$, $\len_{\fp_w}(\Mram u/\Nzero u)=0$ or $\operatorname{len}(u,w)=0$, then
+$$\slope(\Nu u)=\slope(\Mram u)+\sum_{w\in S}2\ell_w\floor{e_w\operatorname{sg}(u,w)}-\frac1{\rk\Nu u}\sum_{w\in S}2\ell_we_w\operatorname{len}(u,w).$$
+\item[(c)] Let $\kappa_w\ge0$ be integers ($w\in S$). If $\Nzero u\subseteq\fp_w^{\kappa_w}\Mram u$ locally at $w$ for every $w\in S$ and $\Nzero u\subseteq\Mram u$ locally at $w$ for every $w\notin S$, then
+$$\mumax(\Nu u)\le\mumax(\Mram u)+\sum_{w\in S}2\ell_w\bigl(\floor{e_w\operatorname{sg}(u,w)}-\kappa_w\bigr).$$
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.L2.GlobalTheoryTheory.Places.mu\_eq, Formalism.L2.GlobalTheoryTheory.Places.muMax\_le, Formalism.MainNotions.J.mu\_diff, Formalism.MainNotions.J.log\_absNorm\_Iu, Formalism.MainNotions.J.Iu\_ne\_zero, Formalism.BasicNotions.DV.NuDef, Formalism.BasicNotions.DV.NprimeDef, Formalism.BasicNotions.DV.Iu}}
+\begin{proof}
+(a) $I_u$ is a non-zero fractional ideal (a finite product of integral powers of non-zero primes), and $\log N(I_u)=-\sum_{w\in S}\floor{e_w\operatorname{sg}(u,w)}\log N\fp_w$ by multiplicativity of the absolute norm. Since $I_u$ is invertible, $\Nzero u=I_u^{-1}\Nu u$, which is finitely generated (generated by the products of generators of $I_u^{-1}$ and of $\Nu u$) and non-zero because $\Nu u$ is. By \cref{res:P3.S1.R04}, $\slope(I_u\Nzero u)=\slope(\Nzero u)-2\log N(I_u)/[\LL:\Q]$, which is (a).
+
+(b) As $c\Mram u\subseteq\Nzero u\subseteq\Mram u$ with $c\ne0$, the two lattices span the same space, so $\rk\Nzero u=\rk\Mram u$, and this common rank is $\rk\Nu u$ because $\Nu u=I_u\Nzero u$ spans the same space as $\Nzero u$. The lattice $\Mram u$ is finitely generated and $\Nzero u\ne0$. The index formula (\cref{res:P3.S1.R05}) gives: every local length $\ell'_w:=\len_{\fp_w}(\Mram u/\Nzero u)$ is finite, almost all vanish, and $\slope(\Nzero u)=\slope(\Mram u)-\frac1{\rk\Nu u}\sum_w2\ell_w\ell'_w$ (sum over all finite places). For $w\in S$, (N3) gives $\ell'_w=e_w\operatorname{len}(u,w)$. For $w\notin S$, either $\ell'_w=0$, or $\operatorname{len}(u,w)=0$ and then $\ell'_w=e_w\cdot0=0$ by (N3). Finally (a) applies: $\Nu u=I_u\Nzero u$ is finitely generated, being generated by the products of the finitely many generators of $I_u$ and of $\Nzero u$, and it is non-zero as its rank is positive. Inserting the index formula in (a) gives (b).
+
+(c) By \cref{res:P3.S1.R06}~(b), $\Nzero u\subseteq J\Mram u$ with $J=\prod_{w\in S}\fp_w^{\kappa_w}$, so $\Nu u=I_u\Nzero u\subseteq I_uJ\Mram u$; in particular $c\Mram u\subseteq\Nzero u\subseteq\Mram u$, so, as in (b), $\rk\Mram u=\rk\Nu u>0$ and both $\Nu u$ and $\Mram u$ are non-zero. Monotonicity of $\mumax$ (\cref{res:P3.S1.R06}) and \cref{res:P3.S1.R04} for $\mumax$ give
+\[
+\mumax(\Nu u)\le\mumax(I_uJ\Mram u)\le\mumax(\Mram u)-\frac{2\log N(I_uJ)}{[\LL:\Q]},
+\]
+and $\log N(I_uJ)=\sum_{w\in S}(\kappa_w-\floor{e_w\operatorname{sg}(u,w)})\log N\fp_w$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Slope shift under division (the slope-shift link)]\label{res:P3.S4.R25}
+\Origin{F}
+\textbf{(A) At a point.} Let $P$ be a point with size data and $u$ a word such that $\Nu u=I_u\Nzero u$ (\cref{res:P3.S4.R14}), $\Nu u$ is finitely generated and $\Nu u\ne0$. Then
+$$\Bigl|\slope(\Nu u)-\slope(\Nzero u)-\sum_{w\in S}\operatorname{sz}\bigl(w,\operatorname{sg}(u,w)\bigr)\Bigr|\ \le\ 2\sum_{w\in S,\ \operatorname{sg}(u,w)\ne0}\ell_w .$$
+If moreover the ledgers vanish above $X_{\flat\flat}$ in the sense of \cref{res:P3.S4.R03} (for every lift $1\le j\le m$ and every place $w$ with $p_w>X_{\flat\flat}$, $p_w\notin\{\Tu u,g_0,g_1,d\}$ and $p_w\nmid D_\Gamma(u)$: $\gain(j,w)=0$ and $E(u,j,w)=0$), then the right-hand side is at most
+$$2\bigl(X_{\flat\flat}\log4+\log\Tu u+\log g_0+\log g_1+\log d+\log D_\Gamma(u)\bigr);$$
+and if in addition the size conditions (Z7) and (Z21) of \cref{res:P3.S4.R05} hold, $\log\Tu u\le C_TX_{\flat\flat}$ and $\log D_\Gamma(u)\le C_GX_{\flat\flat}$, it is at most $2(\log4+3+C_T+C_G)\,X_{\flat\flat}$.
+
+\textbf{(B) Definition (slope-shift link).} A family $\Fam$ satisfies the \emph{slope-shift link} $\Lmu$ if there are $C$, $x_0$ such that for all $x\ge x_0$, all $i\in I(x)$ and all words $u$ of $P_{x,i}$:
+$$\Bigl|\slope(\Nu u)-\slope(\Nzero u)-\sum_{w\in S}\operatorname{sz}\bigl(w,\operatorname{sg}(u,w)\bigr)\Bigr|\ \le\ C\,X_{\flat\flat} .$$
+
+\textbf{(C) In a family.} Let $\Fam$ be a family of parameter $\eps>0$ with level primes of the right size (\cref{res:P3.S4.R21} (c)) and denominators of the right size (\cref{res:P3.S4.R21} (d), constant $C_D$), such that eventually every $\Nu u$ is finitely generated and spans $V_u$, and eventually $\rk\Nu u>0$ for all $u$. Then $\Fam$ satisfies the slope-shift link with $C=2(\log4+3+2+10\abs{C_D})$.
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.J.round\_le, Formalism.MainNotions.LinkMu, Formalism.MainNotions.NprimeMuR, Formalism.MainNotions.J.nprimeMuR\_at, Formalism.MainNotions.J.linkMu, Formalism.SlopeId.linkMu\_of\_full, Formalism.MainNotions.muTu\_of\_tuSize, Formalism.MainNotions.J.muDGam\_of\_fact, Formalism.MainNotions.J.log\_DGam\_le, Formalism.MainNotions.J.MuTu, Formalism.MainNotions.J.MuDGam, Formalism.MainNotions.J.MuZero, Formalism.MainNotions.J.nprimeMu\_at, Formalism.MainNotions.J.fN\_le, Formalism.MainNotions.J.log\_T\_le}}
+\begin{proof}
+(A) By \cref{res:P3.S4.R24} (a), the quantity inside the absolute value is $\sum_{w\in S}2\ell_w(\floor{e_w\operatorname{sg}(u,w)}-e_w\operatorname{sg}(u,w))$, since $\operatorname{sz}(w,y)=2\ell_we_wy$. Each term vanishes if $\operatorname{sg}(u,w)=0$ and has absolute value at most $2\ell_w$ otherwise ($\abs{\floor y-y}<1$, $\ell_w\ge0$). This is the first bound.
+
+Assume the vanishing above $X_{\flat\flat}$, and let $\mathcal P$ be the set consisting of the primes $p\le X_{\flat\flat}$, of $\Tu u$, $g_0$, $g_1$, $d$, and of the prime divisors of $D_\Gamma(u)$ (an integer $\ge1$). If $w\in S$ has $p_w\notin\mathcal P$, then $p_w>X_{\flat\flat}$, $p_w\notin\{\Tu u,g_0,g_1,d\}$, $p_w\nmid D_\Gamma(u)$, so $\gain(j,w)=E(u,j,w)=0$ by hypothesis (hence $\gain_{\mathcal D}(j,w)=0$) and $F(j,w)=0$ by (S10) of \cref{res:P3.S4.R03}, for all $1\le j\le m$; hence $\operatorname{sg}(u,w)=0$. So every $w$ in the last sum has residue characteristic in $\mathcal P$, and by \cref{res:P3.S1.R03}
+\begin{align*}
+\sum_{w\in S,\ \operatorname{sg}(u,w)\ne0}\ell_w&\le\sum_{p\in\mathcal P}\log p\\
+&\le\sum_{p\le X_{\flat\flat}}\log p+\log\Tu u+\log g_0+\log g_1+\log d+\log D_\Gamma(u),
+\end{align*}
+where we used that the logarithms of primes are positive and $\sum_{p\mid D}\log p\le\log D$ for an integer $D\ge1$ (the product of the prime divisors divides $D$). Finally $\sum_{p\le X_{\flat\flat}}\log p=\log\prod_{p\le\floor{X_{\flat\flat}}}p\le\floor{X_{\flat\flat}}\log4\le X_{\flat\flat}\log4$ by the bound $\prod_{p\le N}p\le4^N$ for integers $N\ge0$ (Step~1 of the proof of \cref{res:P1.S4.R08}; $X_{\flat\flat}>0$).
+
+Under (Z21) and (Z7) we have $\log g_i\le x^{\theta_s}\Lx=x^{\eps+\eps/100}\le x$ and $\log d\le x^{\eps/5+\theta_s}\le x$ ($\theta_s=\eps/100$, $\eps<\tfrac1{52}$, $x>1$), and $x\le X_{\flat\flat}=xn\Xfl$ ($n\ge1$, $\Xfl\ge1$). Inserting the hypotheses on $\Tu u$ and $D_\Gamma(u)$ gives the third bound.
+
+(B) is a definition.
+
+(C) For $x>\xF$ the size conditions of \cref{res:P3.S4.R05} hold (\cref{res:P3.S4.R09}~(F9)), $\Nu u=I_u\Nzero u$ holds (\cref{res:P3.S4.R09}~(F12)), and the ledgers vanish above $X_{\flat\flat}$ (\cref{res:P3.S4.R16}). Let $x_0$ exceed $\xF+1$, the thresholds of the four hypotheses, and $x_3$ with $x^{\eps/100}\ge C_{Tu}$ for $x\ge x_3$ (it exists as $\eps>0$). Let $x\ge x_0$, $i\in I(x)$, $u$ a word. Then $\Nu u$ is finitely generated and $\Nu u\ne0$ (its rank is positive).
+
+\emph{The level prime.} $\log\Tu u\le C_{Tu}m\Lx\le x^{\theta_s}m\,x^{\eps}\le mx\le2nx\le2X_{\flat\flat}$, using $\theta_s+\eps\le1$, $m\le2n=f$ (\cref{res:P2.S4.R01b}~(1)) and $\Xfl\ge1$. So $C_T=2$.
+
+\emph{The denominator.} By \cref{res:P3.S4.R21}~(d), $\log D_\Gamma(u)\le C_D\,fN_m\log(fN_m)$. We show $0\le fN_m\log(fN_m)\le8X_{\flat\flat}$: $fN_m\ge1$; by (Z15) (with $h_0=\eta/m$, \cref{res:P3.S4.R04a}), $N_mm^{10}\le\eta/m$, so $N_m\le\eta$, and by (Z14), $\log\eta\le x^{\eps/4}\le x^{\eps/3}$, so $N_m\le\Xfl$; by (Z1), $n\le x^{2+8\eps+\theta_s}\le x^3$, so $\log n\le3\log x$; and $\log N_m\le\log\eta\le x$. Hence, with $\log x\le x-1$ and $\log2<1$,
+\begin{align*}
+fN_m\log(fN_m)&=2nN_m\bigl(\log2+\log n+\log N_m\bigr)\\
+&\le2n\Xfl(1+3\log x+x)\le2n\Xfl\cdot4x=8X_{\flat\flat}.
+\end{align*}
+So $\log D_\Gamma(u)\le\abs{C_D}\cdot8X_{\flat\flat}\le10\abs{C_D}X_{\flat\flat}$, and $C_G=10\abs{C_D}$.
+
+Part (A), third bound, now gives $\Lmu$ with $C=2(\log4+3+2+10\abs{C_D})$. \emph{Budget.} $C X_{\flat\flat}=C\,xn\Xfl\le C\,nb\le\tfrac C2\cdot2nm^2bx^{\eps}$ for large $x$ (as $x\Xfl\le b$), paid by the term $2nm^2bx^{\eps}$ of $\Brk$ (the term $m\cdot2nmbx^\eps$).
+\end{proof}
+
+%=====================================================================
+\noindent For the next lemmas recall the objects of the gain record (\cref{res:P3.S4.R07a}, \cref{res:P3.S4.R16a}, \cref{res:P3.S4.R16b}): $h_G=2+8\eps$, $K_G=\ceil{8(h_G+2)/\eps}$, $r_G=K_G+1$, $c_\ast=\ceil{1/\dOne}$, the search range $M_0$, the long window $G'=(M_0+5)(6r_G+1)c_\ast$, the long-window bound $N_1$, $\pzero=\pzero(k)=k^2x^{26}$, $c_G=4S_c=16k\Delta$, $Q_p=p^{G'}$, $N^{+}(n')=40n'\dOne$, $c_0=2b'+2c_G$, $\mathrm{La}(K)=K_{\rm La}N_1^2\log a$, the base points $\operatorname{bs}_h$, the sets $\operatorname{reps}(p)\supseteq\operatorname{greps}(p)$, the patterns $\operatorname{tp}(p,t_0)$, the candidates, the served sets $\operatorname{VV}(p)$, $N_v(p,t_0)$, the thresholds $\operatorname{tv}(p,t_0)$, $D_p$, $\operatorname{ep}$, $\operatorname{Sig}(p)$, $S_v$, and the ledger functions; we abbreviate $\tau_p=\tau_{\mathsf X}(p)$ and $\io_p=\io_{\mathsf X}(p)$. A good orbit is one whose pattern is good in the sense of \cref{res:P2.S4.R05a}~(2), with tiles of length $(6r_G+1)c_\ast$, each the union of $6r_G+1$ cells of length $c_\ast$, and conditions (GA), (GT), (GI); we write $W_{n'}(i,L')$ for its cyclic windows. We write $\Upsilon=\exp(x^{\eps/2})$, and $C_e$ for the first extra constant of the family (\cref{res:P3.S4.R09}~(F11)).
+
+\begin{lemma}[Counting tops on a good orbit]\label{res:P3.S4.R25a.L1}
+\Origin{F}
+Let $0<\eps<\tfrac1{52}$ and put $c_{\mathrm{seg}}=2(6r_G+1)\bigl((h_G+3)10^{6r_G+1}+6\bigr)$ and $C_{\mathrm{orb}}=20c_{\mathrm{seg}}$ (they depend only on $\eps$). Let $x\ge x_1(\eps):=\max\bigl(3,(48c_{\mathrm{seg}}/\eps)^{16/\eps}\bigr)$. At a point with size data at a scale with parameters $(x,\eps)$:
+\begin{enumerate}
+\item[(a)] $G'\dOne\le c_{\mathrm{seg}}\log x$, $\ N_1\le16.8\,G'\dOne\le C_{\mathrm{orb}}\log x$, and $3G'\le n'$ for every integer $n'\ge x^{\eps/4}$;
+\item[(b)] for every prime $p$ of inert class with $n':=\mathrm{ord}(h_p)\ge x^{\eps/4}$ and every $t_0\in\operatorname{greps}(p)$:
+$$\frac{n'\dOne}{C_{\mathrm{orb}}\log x}\le N_v(p,t_0)\le40\,n'\dOne .$$
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.G.TopChoiceBounds.master\_orbit\_sizes\_hold, Formalism.MainNotions.G.TopChoiceBounds.segment\_count\_log\_bounds, Formalism.MainNotions.G.TopChoiceBounds.bc\_size, Formalism.MainNotions.G.TopChoiceBounds.bc\_size\_real, Formalism.MainNotions.G.TopChoiceBounds.period\_ge\_three\_gap\_eventually, Formalism.GrowthSums.Top.topCount, Formalism.GrowthSums.TopCount, Formalism.MainNotions.CornerGLContinuity.OrbitSizeBounds}}
+\begin{proof}
+(a) As $0<\dOne\le1$, $1\le c_\ast\dOne\le2$. As $x\ge3$, $\log x\ge1$, so $M_0\le(h_G+3)10^{6r_G+1}\log x+1$ gives $M_0+5\le((h_G+3)10^{6r_G+1}+6)\log x$, and $G'\dOne=(M_0+5)(6r_G+1)c_\ast\dOne\le c_{\mathrm{seg}}\log x$. Also $G'\dOne\ge M_0+5\ge5$ and $M_0\ge(h_G+3)\log x$. Since $\log_2x\le2\log x$, $(h_G+3)\log_2x\le2M_0\le6G'\dOne$, so the maximum in the definition of $N_1$ is $6e\,G'\dOne$, and $N_1\le6eG'\dOne+2\le16.8\,G'\dOne$ ($6e<16.31$, $2\le0.4\,G'\dOne$). For the last claim put $y=x^{\eps/16}$; then $y\ge A:=48c_{\mathrm{seg}}/\eps$, and $\log x\le y/(\eps/16)$ (the inequality $\log z\le z^s/s$ for $z>0$, $s>0$). Hence $3c_{\mathrm{seg}}\log x\le Ay\le y^2$ and $3G'\le3c_{\mathrm{seg}}\log x\cdot x^{\eps/8}\le y^2\cdot y^2=x^{\eps/4}\le n'$.
+
+(b) For $p$ of inert class $s_p=h_p$, and $\operatorname{bs}_{h_p}$ is constant on the cosets of $\langle h_p\rangle$ with $t\in\operatorname{bs}_{h_p}(t)+\N h_p$ (\cref{res:P3.S4.R07a}~(c)); so $\operatorname{bs}_{h_p}(t_0)=t_0$ for $t_0\in\operatorname{reps}(p)$, $\Top(p,t_0)=\Top\cap(t_0+\langle h_p\rangle)$, and $i\mapsto t_0+ih_p$ is a bijection from $\operatorname{tp}(p,t_0)$ onto $\Top(p,t_0)$. Hence $N_v(p,t_0)=\abs{\operatorname{tp}(p,t_0)}$. Write $\mathsf P=\operatorname{tp}(p,t_0)\subseteq\Z/n'$, $c'=(6r_G+1)c_\ast$ (the tile length) and $N=\floor{n'/c'}$; since $3G'\le n'$, $N\ge M_0+1\ge1$ and $G'<n'$.
+
+\emph{Every window $W_{n'}(i,G')$ meets $\mathsf P$.} The window is an arc of $G'=(M_0+5)c'$ consecutive residues. Arrange $\Z/n'$ cyclically as the tiles $[sc',(s+1)c')$, $0\le s<N$, followed by the remainder $[Nc',n')$, of length $<c'$. Starting from $i$, the beginning of a tile is reached after fewer than $2c'$ residues (fewer than $c'$ to leave the current tile, and fewer than $c'$ more if the remainder follows). From there, $M_0+1$ cyclically consecutive tiles, with indices $s_0,s_0+1,\dots,s_0+M_0$ modulo $N$, occupy fewer than $(M_0+2)c'$ residues: as $M_0+1\le N$, they pass the remainder at most once. Since $2c'+(M_0+2)c'<G'$, the window contains these $M_0+1$ tiles. By condition (GT) of a good pattern one of them is marked, and a marked tile contains exactly one element of $\mathsf P$ in each of its even cells (there is one, as $6r_G+1\ge3$). So $\mathsf P\ne\emptyset$, and if $t\in\mathsf P$ then the next element of $\mathsf P$ in the cyclic order is at distance at most $G'$ from $t$ (apply the claim to the window starting at $t+1$; since $G'<n'$, this window does not contain $t$). The distances between cyclically consecutive elements of $\mathsf P$ add up to $n'$, so $n'\le\abs{\mathsf P}G'$.
+
+\emph{Upper bound.} The windows $W_{n'}(jG',G')$, $0\le j<\ceil{n'/G'}$, cover $\Z/n'$ and each contains at most $N_1$ elements of $\mathsf P$ by condition (GI). So $\abs{\mathsf P}\le N_1\ceil{n'/G'}\le N_1(n'+G')/G'$.
+
+Combining with (a): $N_v\ge n'/G'\ge n'\dOne/(c_{\mathrm{seg}}\log x)\ge n'\dOne/(C_{\mathrm{orb}}\log x)$, and, as $n'+G'\le\frac43n'$, $N_v\le16.8\,G'\dOne\cdot\frac43n'/G'=22.4\,n'\dOne\le40n'\dOne$.
+\end{proof}
+
+\begin{lemma}[The size package]\label{res:P3.S4.R25a.L2}
+\Origin{F}
+Let $\Fam$ be a family of parameter $\eps$ with gain constants $K\ge0$. There is $x_2$ such that at every point $P_{x,i}$ with $x\ge x_2$ (so $x>\xF$), the number $\Upsilon=\exp(x^{\eps/2})$ satisfies:
+$\Upsilon\ge40$; $\ C_{\mathrm{orb}}\log x\le\Upsilon$; $\ 1/\dOne\le\Upsilon$; $\ k,n,r_G\le\Upsilon$; $\ 2\log a\le\Upsilon$; $\ c_G\le\Upsilon$; $\ x^{26}\le\Upsilon$; $\ \Xfl^{\,G'}\le\Upsilon$; $\ K_{D\rm I},K_{\kappa2}\le\Upsilon$; $\ \Upsilon^{20}\le b'$; $\ N_1\mathrm{La}(K)\le k$; $\ N_1\le\pzero$; $\ 120\,C_{\mathrm{orb}}\log x\cdot\pzero\le\Xfl$; $\ N_1\le C_{\mathrm{orb}}\log x$; $\ b_t\le2b'$ for all $t\in\Top$; and the conclusion (b) of \cref{res:P3.S4.R25a.L1}.
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.G.TopChoiceBounds.bt\_H\_ev, Formalism.MainNotions.G.TopChoiceBounds.bt\_H\_of, Formalism.MainNotions.G.TopChoiceBounds.bt\_H}}
+\begin{proof}
+Put $y=x^{\eps/2}$, so $\Upsilon=e^y\ge y$ and $x^\eps=y^2$. Choose $x_2\ge\max(x_1(\eps),\xF+1)$ such that for $x\ge x_2$: $y\ge48$; $26\log x\le y$; $C_{\mathrm{orb}}\log x\le x^{\eps/24}$; $r_G,K_{D\rm I},K_{\kappa2}\le y$; $x^{\eps/4}\ge\frac32$; $K_{\rm La}\le x^{1/2}$; $C_{\mathrm{orb}}\log x\le x^{1/2}$; $120\,C_{\mathrm{orb}}\log x\le x$; $37\log x\le x^{\eps/3}$. Each of these holds for large $x$ because $\eps>0$. Let $x\ge x_2$; the size conditions of \cref{res:P3.S4.R05} hold (\cref{res:P3.S4.R09} (F9)); with $\theta_s=\eps/100$ they give $n\le x^3$ (Z1) and $x^4\le k\le x^5$ (Z3).
+$\Upsilon\ge y\ge48$. $C_{\mathrm{orb}}\log x\le x^{\eps/24}\le y$. $1/\dOne=x^{\eps/8}\le y$. $k\le x^5=e^{5\log x}\le e^y$ and $n\le x^3\le e^y$; $r_G,K_{D\rm I},K_{\kappa2}\le y$. $\log a=\log x+y^2$, and $e^y\ge y^3/6\ge8y^2\ge2(\log x+y^2)$. $c_G=16k\Delta$ with $16\le e^{y/3}$, $k\le x^5\le e^{y/3}$, and $\log\Delta\le\frac12x^{\eps/4}\le\frac y3$ by (Z17) (as $(x^{\eps/4})^2=y$ and $x^{\eps/4}\ge\frac32$), so $c_G\le e^y$. $x^{26}=e^{26\log x}\le e^y$. By \cref{res:P3.S4.R25a.L1} (a), $G'\le c_{\mathrm{seg}}\log x\,x^{\eps/8}\le x^{\eps/24+\eps/8}$, so $G'x^{\eps/3}\le x^{\eps/2}$, which is $\Xfl^{G'}\le\Upsilon$. $\Upsilon^{20}\le b'=xe^{y^2}/e^{x^{\eps/3}}$ because $20y+x^{\eps/3}\le21y\le y^2$. With $z=x^{1/2}$: $N_1\le C_{\mathrm{orb}}\log x\le z$ (\cref{res:P3.S4.R25a.L1} (a)), $K_{\rm La}\le z$, $\log a\le2z^2$, so $N_1\mathrm{La}(K)=K_{\rm La}N_1^3\log a\le2z^6\le z^8=x^4\le k$. $N_1\le z\le x^{26}\le\pzero$. $120C_{\mathrm{orb}}\log x\cdot\pzero\le x\cdot x^{10}x^{26}=e^{37\log x}\le\Xfl$. By (Z11) and (Z10), $b_t\le b'+N^*x^\eps\mathrm{La}_Gb'/k\le2b'$. Finally the conclusion of \cref{res:P3.S4.R25a.L1} (b) holds because $x\ge x_1(\eps)$.
+\end{proof}
+
+\begin{lemma}[Cut sizes: bounds for the entries of the operator cost]\label{res:P3.S4.R25a}
+\Origin{F}
+Let $\Fam$ be a family of parameter $\eps$ (\cref{res:P3.S4.R09}), with its gain records and non-negative gain constants $K$ (\cref{res:P3.S4.R16a}, \cref{res:P3.S4.R16b}). Put
+\[
+C=6K_{t\rm II}r_G+5r_G+K_{D\rm II}+2K_{\kappa1}+K_{\kappa2}+K_{D\rm I}+6+\bigl(\max(C_e,0)+1\bigr).
+\]
+Then there is $x_0$ such that for all $x\ge x_0$, all $i\in I(x)$ and every natural number $p<\Xfl$, at the point $P_{x,i}$:
+\begin{enumerate}
+\item[(i)] for every served orbit $t_0\in\operatorname{VV}(p)$: $\ \ceil{\operatorname{tv}(p,t_0)}_+\le C\,N_v(p,t_0)\,a/p\ $ and $\ D_p\le C\,N_v(p,t_0)\,a/p$;
+\item[(ii)] if $\operatorname{VV}(p)\ne\emptyset$ then $\ \operatorname{ep}(p)\le C\,f\,k^2\log_pa$.
+\end{enumerate}
+Moreover, for these $x$, $N_v(p,t_0)\,a/p\ge1$ for every $p<\Xfl$ and every $t_0\in\operatorname{VV}(p)$.
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.G.TopChoiceBounds.family\_exponent\_sizes\_hold, Formalism.MainNotions.CornerGLContinuity.FamilyCutSizes, Formalism.MainNotions.CornerGLContinuity.CutSizes, Formalism.MainNotions.G.TopChoiceBounds.bt\_H\_ev, Formalism.MainNotions.G.TopChoiceBounds.bt\_at, Formalism.MainNotions.G.TopChoiceBounds.bt\_O\_of, Formalism.MainNotions.G.TopChoiceBounds.bt\_NB, Formalism.MainNotions.G.TopChoiceBounds.bt\_C, Formalism.MainNotions.G.TopChoiceBounds.bt\_II, Formalism.MainNotions.G.TopChoiceBounds.bt\_I}}
+\begin{proof}
+Let $x_0=x_2$ of \cref{res:P3.S4.R25a.L2}; fix $x\ge x_0$, $i$, and write $\Upsilon$, $a$, \dots\ for the quantities of $P_{x,i}$. For a real $Z\ge1$, $c_1\ge0$ and $c_1+1\le C$: if $y\le c_1Z$ then $\ceil y_+=\max(0,\ceil y)<c_1Z+1\le CZ$ (\emph{rounding}).
+
+\emph{Facts on a served orbit.} Let $p<\Xfl$ and $t_0\in\operatorname{VV}(p)$; put $n'=\mathrm{ord}(h_p)$ and $N_v=N_v(p,t_0)$. As $\operatorname{VV}(p)\ne\emptyset$, $p$ is a candidate (prime, of inert class, $n'\ge x^{\eps/4}$) and $t_0\in\operatorname{greps}(p)$. By \cref{res:P3.S4.R25a.L2} and \cref{res:P3.S4.R25a.L1} (b): $n'\dOne\le C_{\mathrm{orb}}\log x\,N_v\le\Upsilon N_v$, hence $N_v\ge1$ and $n'\le\Upsilon^2N_v$ ($1/\dOne\le\Upsilon$); $N_v\le40n'\dOne\le40\Upsilon\le\Upsilon^2$, because $n'\mid n\le\Upsilon$; $N^{+}(n')=40n'\dOne\le40C_{\mathrm{orb}}\log x\,N_v\le40\Upsilon N_v$ and $N^{+}(n')\le40\Upsilon$. Moreover $b'=a/\Xfl\le a/p$, so $\Upsilon^{20}\le a/p$; $0\le\log_pa\le2\log a\le\Upsilon$; $Q_p=p^{G'}\le\Xfl^{G'}\le\Upsilon$. In particular $N_va/p\ge\Upsilon^{20}\ge1$: this is the last sentence of the lemma. Further: $n'c_G\le\Upsilon^2N_v\cdot\Upsilon\le N_va/p$; $c_0=2b'+2c_G\le3b'\le3a/p$ (as $c_G\le\Upsilon\le\Upsilon^{20}/2\le b'/2$); $\mathrm{La}(K)\le N_1\mathrm{La}(K)\le k$ ($N_1\ge1$); $kQ_p\le\Upsilon^2\le a/p$.
+
+\emph{Case $p<\pzero$.} Here $\operatorname{tv}(p,t_0)=t_{\rm II}(p,n_p,N_v)$ and $D_p=D_{\rm II}(p,n_p)$, with $n_p=n'$ ($p$ is not signal). The four terms in the bracket of $t_{\rm II}$ satisfy $\mathrm{La}(K)a/(pk)\le a/p$, $ap^{-L_1(p)}\le a/p$ ($L_1(p)\ge1$, since $p<\pzero$ and $\pzero=k^2x^{26}\le(kx^{26})^4$), $c_0\le3a/p$, $kQ_p\le a/p$; together with $2r_Gn'c_G\le2r_GN_va/p$ this gives $t_{\rm II}\le(6K_{t\rm II}r_G+2r_G)N_va/p$, and rounding gives the bound for $\ceil{\operatorname{tv}(p,t_0)}_+$. For $D_{\rm II}$: $N^{+}(n')(N_1^3+r_G^5+k^2)\log_pa\le40\Upsilon N_v\cdot3\Upsilon^5\cdot\Upsilon\le N_v\Upsilon^{20}\le N_va/p$ (each of $N_1,r_G,k$ is at most $\Upsilon$, and $120\Upsilon^7\le\Upsilon^{20}$); $2r_Gn'c_G\le2r_GN_va/p$; and $N^{+}(n')c_0\le40C_{\mathrm{orb}}\log x\,N_v\cdot3a/\Xfl\le N_va/p$, since $120C_{\mathrm{orb}}\log x\cdot p$ is at most $120C_{\mathrm{orb}}\log x\cdot\pzero\le\Xfl$. So the quantity rounded in $D_{\rm II}$ is at most $(K_{D\rm II}+3r_G)N_va/p$, and rounding gives $D_p\le CN_va/p$.
+
+\emph{Case $p\ge\pzero$.} Here $\operatorname{tv}(p,t_0)=t_{\rm I}(p,n',\operatorname{tp}(p,t_0),\mathfrak a_{t_0},\mathfrak b_{t_0})$ and $D_p=D_{\rm I}(p,n')$. First, $D_{\rm I}\le\Upsilon^{13}$ and $D_{\rm I}\le(K_{D\rm I}+1)N_va/p$: the quantity rounded is $K_{D\rm I}N^{+}(n')x^{26}(N_1^5+k^3)\log_pa$, and $x^{26}(N_1^5+k^3)\le2\Upsilon^6\le\Upsilon^8$, $K_{D\rm I}\le\Upsilon$, $N^{+}\le40\Upsilon$, $\log_pa\le\Upsilon$, so it is at most $40\Upsilon^{11}$, while also $N^{+}x^{26}(N_1^5+k^3)\log_pa\le40\Upsilon N_v\Upsilon^8\Upsilon\le N_va/p$. Next the four parts of $t_{\rm I}$, with $\abs{\operatorname{tp}(p,t_0)}=N_v$: the minimum-sum has at most $N_v$ terms, each at most $\mathfrak b_{t_0}(y)=b_t\le2b'\le2a/p$ ($t=t_0+yh_p\in\Top$); the second part is $K_{\kappa1}N_vN_1(a/p^2+\mathrm{La}(K)a/(pk))\le K_{\kappa1}N_v\cdot2a/p$, because $N_1\le\pzero\le p$ and $N_1\mathrm{La}(K)\le k$; the third part is $K_{\kappa2}N_v(Q_pc_{\rm f}(p,n')+kQ_p+k\log_pa+c_G)$, and with $c_{\rm f}(p,n')=8(D_{\rm I}+1)+K_{\kappa2}N^{+}k\log_pa+4N^{+}c_G+2n'c_G$ and all of $Q_p,K_{\kappa2},k,\log_pa,c_G,n'$ at most $\Upsilon$, $N^{+}\le\Upsilon^2$, $D_{\rm I}\le\Upsilon^{13}$, the bracket is at most $8\Upsilon^{14}+\Upsilon^6+4\Upsilon^4+2\Upsilon^3+2\Upsilon^2+9\Upsilon\le\Upsilon^{20}\le a/p$; the fourth part is $2n'c_G\le2N_va/p$. Hence $t_{\rm I}\le(4+2K_{\kappa1}+K_{\kappa2})N_va/p$, and rounding gives the bound for $\ceil{\operatorname{tv}(p,t_0)}_+$; and $D_p=D_{\rm I}\le CN_va/p$.
+
+In both cases the constants used, $c_1+1$ with $c_1\in\{6K_{t\rm II}r_G+2r_G,\ K_{D\rm II}+3r_G,\ 4+2K_{\kappa1}+K_{\kappa2},\ K_{D\rm I}\}$, are at most $C$, since $K\ge0$.
+
+(ii) Let $\operatorname{VV}(p)\ne\emptyset$; then $p$ is prime and $p<\Xfl\le a$ ($b'\ge1$). The family fixes $\operatorname{ep}(p)=\max\bigl(0,\ceil{C_efk^2\log_pa}\bigr)$ (\cref{res:P3.S4.R08a}~(A5)). As $p\le a$, $f\ge1$, $k\ge1$: $Y:=fk^2\log_pa\ge1$. If $C_eY\ge0$ then $\operatorname{ep}(p)<C_eY+1\le\max(C_e,0)Y+Y$; otherwise $\operatorname{ep}(p)=0$. In both cases $\operatorname{ep}(p)\le(\max(C_e,0)+1)Y\le CY$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Facts about $\tau$ and $\io$]\label{res:P3.S4.R26}
+\Origin{F}
+Let $\Fam$ be a family of parameter $\eps$ (\cref{res:P3.S4.R09}). Recall the axioms of a family used here, valid at every point $P_{x,i}$ with $x>\xF$: the ledger entries at a place $w$ are those of the gain record at $p_w$, $\tau(w)=\tau_{p_w}$ and $\io(w)=\io_{p_w}$ (\cref{res:P3.S4.R06}~(G)(v), \cref{res:P3.S4.R16b}~(7)); the gain constants are non-negative and $\kappa_{\rm I}$ is the infimum of a set of non-negative reals (\cref{res:P3.S4.R08a}~(A5); $\inf\emptyset=0$); the error ledger is explicit (\cref{res:P3.S4.R06}~(E2); \cref{res:P3.S4.R08a}~(A8)); every place $w$ with $p_w\le X_{\flat\flat}$ lies in the support $S$; and $\operatorname{len}(u,w)=0$ whenever $\operatorname{VV}(p_w)=\emptyset$ and $p_w\ne\Tu u$ (\cref{res:P3.S4.R09}~(F10)). Then at every point $P_{x,i}$ with $x>\xF$:
+\begin{enumerate}
+\item[(a)] $\tau(w)\in\N$ for every place $w$; hence $\max(0,\floor{e_w\tau(w)})$ equals $e_w\tau(w)$;
+\item[(b)] $\operatorname{VV}(p)=\emptyset$ and $\tau_p=0$ for every $p\ge\Xfl$; in particular $\tau(w)=0$ if $p_w\ge\Xfl$;
+\item[(c)] $\io(w)\ge0$ for every $w$, and $\mathrm{IO}:=\sum_{w\in S}\ell_we_w\,\io(w)\ge0$;
+\item[(d)] let $u$ be a word and $w\notin S$ a place. If $p_w=\Tu u$, then $\len_{\fp_w}(\Mram u/\Nzero u)=0$. If $p_w\ne\Tu u$, then $\operatorname{len}(u,w)=0$.
+\end{enumerate}
+Moreover:
+\begin{enumerate}
+\item[(e)] (Mertens-type bound) with $C$ the constant of \cref{res:P3.S4.R25a}, $C_T=4(2\max(C,0)+1)$ and $\delta(x)=8x^{-\eps/2}$, there is $x_0$ such that for all $x\ge x_0$ and $i\in I(x)$:
+$$\mathrm{Ta}:=\sum_{w\in S}\operatorname{sz}\bigl(w,\tau(w)\bigr)\ \le\ C_T\,m\,\abs{\Top}\,a\,\log\Xfl+b^{\delta(x)};$$
+consequently $\mathrm{Ta}\le b^2$ for all large $x$;
+\item[(f)] if $\Fam$ has level primes of the right size, then for all large $x$, all $i\in I(x)$ and all words $u$: $\ \Tu u\ge b^3\ge\Xfl$ (so $\tau(w)=0$ for $w$ over $\Tu u$), $\ \Tu u>2$, $\ 2f/\Tu u\le\tfrac12$ and
+$$\frac{4f}{\Tu u}\,b^2+\frac{f\log(\Tu u-1)}{\Tu u-2}\ \le\ 1 .$$
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.G.TopChoiceBounds.tau\_sum\_family\_of\_mertens, Formalism.L2.GlobalTheoryTheory.Places.exists\_tau\_eq\_natCast, Formalism.MainNotions.CornerGLContinuity.WeightSumBound, Formalism.L2.GlobalTheoryTheory.Places.tau\_eq\_zero\_of\_le, Formalism.L2.GlobalTheoryTheory.Places.VV\_empty\_of\_ge, Formalism.MainNotions.Lnk.ioP\_nonneg, Formalism.MainNotions.Lnk.IOsum\_nonneg, Formalism.L2.GlobalTheoryTheory.Places.lenLoc\_atT\_zero, Formalism.MainNotions.CornerGLContinuity.FamilyWeightSumBound, Formalism.MainNotions.G.TopChoiceBounds.stmtFTa\_proved, Formalism.MainNotions.G.TopChoiceBounds.bt\_Ta\_at, Formalism.L2.GlobalTheoryTheory.Places.mertens, Formalism.L2.GlobalTheoryTheory.Places.ta\_le, Formalism.L2.GlobalTheoryTheory.Places.size\_alt, Formalism.L2.GlobalTheoryTheory.Places.sizes\_at}}
+\begin{proof}
+Fix $x>\xF$ and $i$.
+
+(a) If $\operatorname{VV}(p)=\emptyset$ then $\tau_p=0$; otherwise $\tau_p=\operatorname{ep}(p)+\sum_{t_0\in\operatorname{VV}(p)}m(\ceil{\operatorname{tv}(p,t_0)}_++D_p+1)$ (\cref{res:P3.S4.R07a}~(j)) with $\operatorname{ep}(p)\in\N$, $\ceil{\operatorname{tv}(p,t_0)}_+\in\N$ and $D_p\in\N$ (positive parts of ceilings). So $\tau(w)=\tau_{p_w}\in\N$ and $e_w\tau(w)$ is a non-negative integer.
+
+(b) A served orbit exists only at a candidate, and candidates satisfy $p<\Xfl$.
+
+(c) $\io_p=0$ if $\operatorname{VV}(p)=\emptyset$, and otherwise $\io_p=2\operatorname{Sig}(p)\max_{t_0\in\operatorname{VV}(p)}S_v(p,t_0)$. Here $S_v\ge0$ (the ceiling of a sum of non-negative terms), and $\operatorname{Sig}(p)=m\sum_{t_0\in\operatorname{greps}(p)}\kappa_v(p,t_0)\ge0$ because $\kappa_{\rm loc}\ge0$: for $p<\pzero$ it is $\kappa_{\rm II}(\abs{\operatorname{tp}(p,t_0)})=\min(1,K_{k\rm II}\abs{\operatorname{tp}(p,t_0)}r_G^2kx^{-26})$ with $K_{k\rm II}\ge0$, and for $p\ge\pzero$ it is a value of $\kappa_{\rm I}\ge0$. So $\io(w)\ge0$, and $\mathrm{IO}\ge0$ as $\ell_we_w\ge0$.
+
+(d) Let $w\notin S$. If $p_w=\Tu u$: all ledgers vanish off $S$ (\cref{res:P3.S4.R03}~(S4)), so $E(u,1,w)=0$ (note $m\ge1$); as the error ledger is explicit and $p_w=\Tu u$, $E(u,1,w)=E_T(u,w)$, which is $[\operatorname{seen}_u(w)]$ times $2\sum_\rho W_\rho(u)+fN_m+\abs{\Top}(t+1)(m+1)/4\ge fN_m>0$ (\cref{res:P3.S4.R06}~(E2)). Hence $w$ is not seen, so $V_T(w)=\emptyset$ and $N^\lambda_w(u)=S^{\rm ram}_w$ (\cref{res:P3.S4.R14}~(c); see the first case of the proof of \cref{res:P3.S4.R22a}); by \cref{res:P3.S4.R22.L1} (with (N5), \cref{res:P3.S4.R08a}~(A6)) the local length is the length of $S^{\rm ram}_w/S^{\rm ram}_w$, that is $0$. If $p_w\ne\Tu u$: since $w\notin S$, $p_w>X_{\flat\flat}\ge\Xfl$, so $\operatorname{VV}(p_w)=\emptyset$ by (b) and $\operatorname{len}(u,w)=0$ by the axiom recalled.
+
+(e) Let $x_0$ exceed the threshold of \cref{res:P3.S4.R25a} (which is that of \cref{res:P3.S4.R25a.L2}) and be such that $\Upsilon=\exp(x^{\eps/2})\ge\max(C,0)$ for $x\ge x_0$; write $C^+=\max(C,0)$. Fix $x\ge x_0$, $i$. Grouping the places of $S$ by residue characteristic and using $\tau(w)=\tau_{p_w}\ge0$ and \cref{res:P3.S1.R03},
+\[
+\mathrm{Ta}=2\sum_{w\in S}\ell_we_w\tau_{p_w}\le2\sum_p\log p\cdot\tau_p ,
+\]
+the sum over the primes $p$ with $\tau_p\ne0$, all of which are $<\Xfl$ by (b). Let $p$ be such a prime, so $\operatorname{VV}(p)\ne\emptyset$. By \cref{res:P3.S4.R25a}, $\ceil{\operatorname{tv}(p,t_0)}_++D_p+1\le(2C^++1)N_v(p,t_0)a/p$ for $t_0\in\operatorname{VV}(p)$ (using $N_va/p\ge1$), and $\operatorname{ep}(p)\le C^+fk^2\log_pa$. Since the sets $\Top(p,t_0)$, $t_0\in\operatorname{reps}(p)$, are disjoint subsets of $\Top$, $\sum_{t_0\in\operatorname{VV}(p)}N_v(p,t_0)\le\abs{\Top}$, and therefore
+\[
+\log p\cdot\tau_p\le C^+fk^2\log a+(2C^++1)\,m\abs{\Top}a\,\frac{\log p}p .
+\]
+Summing over the primes $p<\Xfl$, of which there are at most $\ceil{\Xfl}$, and using the Mertens-type bound $\sum_{p<y}\frac{\log p}p\le2\log y$ for $y\ge1$ (\cref{res:A.1.4}~(d); directly: $\sum_{p\le N}\frac{\log p}p\le\log N+\log4$ for $N\ge1$, which follows from $N\log N\ge\log N!=\sum_{p\le N}v_p(N!)\log p\ge\sum_{p\le N}(N/p-1)\log p$ and $\sum_{p\le N}\log p\le N\log4$ (Step~1 of the proof of \cref{res:P1.S4.R08}); for $y\ge4$ apply it with $N=\ceil y-1<y$, and for $1\le y<4$ check the at most two primes directly) we get
+\[
+\mathrm{Ta}\le2C^+fk^2\log a\,\ceil{\Xfl}+4(2C^++1)\,m\abs{\Top}a\log\Xfl .
+\]
+For the first term, with $f=2n$, $n,k\le\Upsilon$, $2\log a\le\Upsilon$, $C^+\le\Upsilon$ and $\ceil{\Xfl}\le\Xfl+1\le2\Upsilon$ (\cref{res:P3.S4.R25a.L2}; $\Xfl\le\Upsilon$): $2C^+fk^2\log a\ceil{\Xfl}\le4\Upsilon^6\le\Upsilon^8=\exp(8x^{\eps/2})=b^{\delta(x)}$, because $b^{\delta(x)}=\exp(x^\eps\cdot8x^{-\eps/2})$.
+
+For the consequence, let also $x\ge5$, $x^9\le b$, $4\abs{C_T}+1\le x$ and $\delta(x)\le1$. By the size conditions, $m\le f\le2x^3$, $\abs{\Top}\le2n\dOne\le2x^3$ (Z8), $\log\Xfl=x^{\eps/3}\le x$, and $b^{\delta(x)}\le b$. Hence $\mathrm{Ta}\le\abs{C_T}\cdot2x^3\cdot2x^3\cdot xb\cdot x+b=(4\abs{C_T}x^8+1)b\le x^9b\le b^2$.
+\emph{Budget.} $\mathrm{Ta}$ enters the slope inequalities of \cref{res:P3.S4.R28} only multiplied by the deficit $1-r_u/d_u\le2f/\Tu u$, where it contributes at most $1$ to $\Lo(u)$ (\cref{res:P3.S4.R27}).
+
+(f) Let $x$ be so large that $x>\xF$, $x\ge5$, $x^9\le b$, $m\ge6$ (by (Z2), $m\ge x^{-\eps/100}(x\dOne)^{1/2}\ge x^{2/5}$, which is $\ge6$ for $x\ge6^{5/2}$), and level primes have the right size. Then $\Tu u\ge b^{m/2}\ge b^3$, and $b\ge\Xfl$ as $\eps/3\le\eps$; so $\tau(w)=0$ over $\Tu u$ by (b). The size conditions give $f=2n\le2x^3$, so $16f\le32x^3\le x^9\le b$, and $b\ge4$. For real $f\ge0$, $b$ and $T$ with $16f\le b$, $b\ge4$, $T\ge b^3$: $T\ge b^3\ge64$, so $T>2$ and $2f/T\le b/(8T)\le\frac12$; $\frac{4f}Tb^2\le\frac{b^3}{4T}\le\frac14$; and as $\log(T-1)\le\log T=2\log\sqrt T\le2\sqrt T$ and $16f\le b\le\sqrt T$, $\frac{f\log(T-1)}{T-2}\le\frac{2f\sqrt T}{T-2}\le\frac{T/8}{T-2}\le\frac14$. The sum is at most $\frac12\le1$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Weight-partition arithmetic]\label{res:P3.S4.R27}
+\Origin{F}
+Let $W$ be a finite set, $W_T\subseteq W$, $\mathcal J$ a finite set, and let real numbers be given: $l_w$, $\tau_w$, $\io_w$, $\operatorname{len}_w$, $s'_w$ ($w\in W$), $\gain(j,w)$, $F(j,w)$, $E(j,w)$ ($j\in\mathcal J$, $w\in W$), and $d_M$, $d_N$, $d_e$, $\mu_M$, $\mu_{Mu}$, $\mu_N$, $\mu^{\max}_M$, $\mu^{\max}_{Mu}$, $\mu^{\max}_N$, $P_T$, $R_d$, $L_T$, $R_X$, $f$, $T$, $b$, $\mathrm{IO}'$ (in \cref{res:P3.S4.R28}, $f$, $T$, $b$ are the numbers of those names and $d_M=d_u$, $d_N=r_u$). Put $\operatorname{sg}_w=\sum_{j\in\mathcal J}(\gain+F-E)(j,w)$,
+\begin{gather*}
+\mathrm{Sg}(s)=\sum_{w\in W}2l_w(s_w-\tau_w),\qquad \Ga=2\sum_{w\in W}l_w\Bigl(\sum_j\gain(j,w)-\tau_w\Bigr),\\
+\Fo=2\sum_j\sum_wl_wF(j,w),\qquad \Ee=2\sum_j\sum_wl_wE(j,w),
+\end{gather*}
+$\mathrm{Ta}=2\sum_wl_w\tau_w$ and $\mathrm{IO}=\sum_w2l_w\io_w$.
+\begin{enumerate}
+\item[(Id)] $\mathrm{Sg}(\operatorname{sg})=\Ga+\Fo-\Ee$.
+\item[(Low)] Assume $l_w\ge0$ ($w\in W$); $d_M>0$, $0\le d_e<1$, $d_N=(1-d_e)d_M$; $\tau_w=0$ for $w\in W_T$; $\io_w\ge0$; $\operatorname{len}_w\le d_M(\tau_w+\io_w)$ for $w\in W\smallsetminus W_T$; $\sum_{w\in W_T}2l_w\operatorname{len}_w/d_N\le P_T$; $\sum_{w\in W}2l_w(\operatorname{sg}_w-s'_w)\le R_d$; and
+\[
+\mu_N=\mu_{Mu}+\mathrm{Sg}(s')-\sum_{w\in W}2l_w\frac{\operatorname{len}_w-d_N\tau_w}{d_N}.
+\]
+Assume moreover $T>2$ (so that the quotients and the logarithm below are defined; the formal statement imposes no condition on $T$ and reads these terms, for $T\le2$, by its conventions for division by $0$ and for the logarithm of a non-positive number), $\mu_{Mu}=\mu_M-\frac{f\log(T-1)}{T-2}$, $d_e\le2f/T\le\frac12$, $\tau_w\ge0$ ($w\in W$), $\mathrm{Ta}\le b^2$, $\frac{4f}Tb^2+\frac{f\log(T-1)}{T-2}\le1$, $\mathrm{IO}=2\,\mathrm{IO}'$, $P_T\le L_T$ and $R_d\le R_X$. Then
+\[
+\mu_M+\Ga+\Fo-\Ee-(4\,\mathrm{IO}'+L_T+R_X+1)\le\mu_N .
+\]
+\item[(High)] If $l_w\ge0$, $s'_w\le\operatorname{sg}_w$ ($w\in W$), $\mu^{\max}_N\le\mu^{\max}_{Mu}+\mathrm{Sg}(s')$ and $\mu^{\max}_{Mu}\le\mu^{\max}_M$, then $\mu^{\max}_N\le\mu^{\max}_M+\Ga+\Fo-\Ee$.
+\item[(Deficit)] If $f\in\N$, $d_M>0$, $T>2$ and $d_N=d_M(1-\frac1{T-1})^f$, then $0\le1-d_N/d_M\le2f/T$ and $1-d_N/d_M<1$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.LFunctionChainParameters.UnitWeightPartition.lower\_bound\_simplified, Formalism.LFunctionChainParameters.UnitWeightPartition.claimHigh\_valid, Formalism.LFunctionChainParameters.UnitWeightPartition.deficit\_bounds, Formalism.LFunctionChainParameters.UnitWeightPartition.weightedSlopeExcess\_decomposition, Formalism.LFunctionChainParameters.UnitWeightPartition.HypLow, Formalism.LFunctionChainParameters.UnitWeightPartition.HypLow2, Formalism.LFunctionChainParameters.UnitWeightPartition.HypHigh, Formalism.LFunctionChainParameters.UnitWeightPartition.ClaimLow2, Formalism.LFunctionChainParameters.UnitWeightPartition.ClaimHigh}}
+\begin{proof}
+(Id) Expand $\mathrm{Sg}(\operatorname{sg})=\sum_w2l_w(\sum_j(\gain+F-E)(j,w)-\tau_w)$ and interchange the two finite sums.
+
+(Low) Write $\mathrm{Be}=\sum_{w\in W}2l_w(\operatorname{len}_w-d_N\tau_w)/d_N$; note $d_N>0$. By (Id) and $\sum_w2l_w(\operatorname{sg}_w-s'_w)\le R_d$ we have $\mathrm{Sg}(s')\ge\Ga+\Fo-\Ee-R_d$. Split $\mathrm{Be}$ over $W_T$ and $W\smallsetminus W_T$. On $W_T$, $\tau_w=0$ and the part is at most $P_T$. For $w\in W\smallsetminus W_T$, using $d_M=d_N/(1-d_e)$ and $\operatorname{len}_w\le d_M(\tau_w+\io_w)$,
+\[
+2l_w\frac{\operatorname{len}_w-d_N\tau_w}{d_N}\le\frac{2l_w\io_w}{1-d_e}+\frac{d_e}{1-d_e}\,2l_w\tau_w ,
+\]
+since the difference of the two sides is $2l_w(d_M(\tau_w+\io_w)-\operatorname{len}_w)/d_N\ge0$. Summing, and using $l_w\io_w\ge0$ and $\tau_w=0$ on $W_T$, $\mathrm{Be}\le P_T+\frac{\mathrm{IO}}{1-d_e}+\frac{d_e}{1-d_e}\mathrm{Ta}$. Hence
+\[
+\mu_N\ge\mu_{Mu}+\Ga+\Fo-\Ee-R_d-P_T-\frac{\mathrm{IO}}{1-d_e}-\frac{d_e}{1-d_e}\mathrm{Ta}.
+\]
+Now $\mathrm{IO}'\ge0$ and $\mathrm{Ta}\ge0$ (as $l_w,\io_w,\tau_w\ge0$), and $d_e\le\frac12$ gives $\frac1{1-d_e}\le2$ and $\frac{d_e}{1-d_e}\le2d_e$. So $\frac{\mathrm{IO}}{1-d_e}=\frac{2\mathrm{IO}'}{1-d_e}\le4\mathrm{IO}'$ and $\frac{d_e}{1-d_e}\mathrm{Ta}\le2d_e\mathrm{Ta}\le\frac{4f}Tb^2$. Insert $\mu_{Mu}=\mu_M-\frac{f\log(T-1)}{T-2}$, $R_d\le R_X$, $P_T\le L_T$ and $\frac{4f}Tb^2+\frac{f\log(T-1)}{T-2}\le1$.
+
+(High) $l_w\ge0$ and $s'_w\le\operatorname{sg}_w$ give $\mathrm{Sg}(s')\le\mathrm{Sg}(\operatorname{sg})=\Ga+\Fo-\Ee$.
+
+(Deficit) Put $y=1-\frac1{T-1}\in(0,1)$ (as $T-1>1$). Then $d_N/d_M=y^f\in(0,1]$, so $0\le1-d_N/d_M<1$. Bernoulli's inequality gives $y^f\ge1-\frac f{T-1}$, and $\frac f{T-1}\le\frac{2f}T$ because $T\le2(T-1)$.
+\end{proof}
+
+%=====================================================================
+\begin{proposition}[Slopes of $N_u$ against $M_u$ (quotient-slope clause)]\label{res:P3.S4.R28}
+\Origin{F}
+Let $\Fam$ be a family of parameter $\eps$ (\cref{res:P3.S4.R09}). Assume:
+\begin{enumerate}
+\item[(H1)] $\Fam$ satisfies the level-prime package (\cref{res:P3.S4.R22}, (a) to (e)) with a constant $C_{26}$;
+\item[(H2)] eventually, for every word $u$: $\Nzero u$ is finitely generated and $c\,\Mram u\subseteq\Nzero u$ for some $0\ne c\in\OL$ (\cref{res:P3.S4.R23} (ii), (iii));
+\item[(H3)] $\Fam$ has level primes of the right size (\cref{res:P3.S4.R21} (c));
+\item[(H4)] eventually $\rk\Nu u>0$ for every word $u$;
+\item[(H5)] $\Fam$ satisfies the gain link (\cref{res:P3.S4.R17}); only the first two assertions of (G1) are used;
+\item[(H6)] $\Fam$ satisfies the slope-shift link (\cref{res:P3.S4.R25} (B)) with a constant $C_{\mu}$.
+\end{enumerate}
+Put $C=\max(C_{26},C_\mu,4)$. Then there is $x_0$ such that for all $x\ge x_0$, all $i\in I(x)$ and every word $u$ of the point $P_{x,i}$, with $\mathrm{IO}=\sum_{w\in S}\ell_we_w\,\io(w)\ge0$ and
+$$\Lo(u)=C\,\mathrm{IO}+C\,\abs{\Top}\,m\Bigl(\frac ak+b'\Bigr)\log\Tu u+C\,X_{\flat\flat}+1:$$
+\begin{gather*}
+\mumax(\Nu u)\ \le\ \mumax(\Mu u)+\Ga+\Fo-\Ee(u),\\
+\slope(\Mu u)+\Ga+\Fo-\Ee(u)-\Lo(u)\ \le\ \slope(\Nu u).
+\end{gather*}
+In particular (the form recorded by the formalization) $\mumax(\Nu u)\le\mumax(\Mu u)+\Ga+\Fo-\Ee(u)+C\,m\,B_0$ with $B_0=f\,m\,b\,x^{\eps}$. Here $\Ga$, $\Fo$, $\Ee(u)$ are the totals of \cref{res:P3.S4.R03}.
+\end{proposition}
+{\raggedright\Lean{Formalism.L2.GlobalTheoryTheory.Places.placesF\_min', Formalism.MainNotions.Lnk.slopesNF\_of, Formalism.MainNotions.Lnk.SlopesNF, Formalism.MainNotions.Lnk.SlopesN\_at, Formalism.L2.GlobalTheoryTheory.Places.places\_at\_of, Formalism.MainNotions.Lnk.Places\_at, Formalism.MainNotions.Lnk.PlacesF, Formalism.MainNotions.Lnk.slopesN\_at\_of, Formalism.MainNotions.Lnk.LoU, Formalism.MainNotions.Lnk.IOsum}}
+\begin{proof}
+Let $x_0$ be at least the thresholds of (H1), (H2), (H4), (H5), (H6), of \cref{res:P3.S4.R26} (e), (f) (including the consequence $\mathrm{Ta}\le b^2$), and $\xF+1$. Fix $x\ge x_0$, $i\in I(x)$, a word $u$, and write $T=\Tu u$. The conditions (N1) to (N4) hold (\cref{res:P3.S4.R09}~(F12)), and (N5) holds (\cref{res:P3.S4.R08a}~(A6)). By (H1)(d), (N1) and (the argument of) \cref{res:P3.S4.R23}~(i), $\Nzero u\subseteq\Mram u$; by (H2), (H4) and \cref{res:P3.S4.R23}~(iv), (v), $\Nu u$ is finitely generated and spans $V_u$, and $\rk\Nu u=r_u>0$. By (H1)(a), $d_u>0$ (otherwise $r_u=0$).
+
+We apply \cref{res:P3.S4.R27} with $W=S$, $W_T=\{w\in S:p_w=T\}$, $\mathcal J=\{1,\dots,m\}$, $l_w=\ell_we_w$, $\gain=\gain_{\mathcal D}$, $F$, $E=E(u,\cdot,\cdot)$, $\tau_w=\tau(w)$, $\io_w=\io(w)$, $\operatorname{len}_w=\operatorname{len}(u,w)$, $s'_w=\floor{e_w\operatorname{sg}(u,w)}/e_w$, $d_M=d_u$, $d_N=r_u$, $d_e=1-r_u/d_u$, $\mu_M=\slope(\Mu u)$, $\mu_{Mu}=\slope(\Mram u)$, $\mu_N=\slope(\Nu u)$, the maximal slopes likewise, $P_T=L_T=\sum_{w\in W_T}2l_w\operatorname{len}(u,w)/r_u$, $R_d=R_X=\sum_{w\in S}2l_w(\operatorname{sg}(u,w)-s'_w)$, $f$, $T$, $b$ and $\mathrm{IO}'=\mathrm{IO}$. Then $\operatorname{sg}_w=\operatorname{sg}(u,w)$, and the totals $\Ga,\Fo,\Ee$ of \cref{res:P3.S4.R27} are those of \cref{res:P3.S4.R03} (as $\operatorname{sz}(w,y)=2\ell_we_wy$).
+
+\emph{Hypotheses of (Low).} $l_w\ge0$; $d_M>0$; by (H1)(a) $r_u=d_u(1-\frac1{T-1})^f$, so \cref{res:P3.S4.R27} (Deficit) (with $T>2$ from \cref{res:P3.S4.R26} (f)) gives $0\le d_e<1$, $d_e\le2f/T$, and $r_u=(1-d_e)d_u$. $\tau=0$ on $W_T$ by \cref{res:P3.S4.R26} (f). $\io\ge0$ by \cref{res:P3.S4.R26} (c). For $w\in S\smallsetminus W_T$, $\operatorname{len}(u,w)\le d_u(\tau(w)+\io(w))$ by (G1). The bound for $P_T$ holds with equality. The identity for $\mu_N$: by \cref{res:P3.S4.R24} (b), whose off-support hypothesis is \cref{res:P3.S4.R26} (d),
+\begin{multline*}
+\slope(\Nu u)=\slope(\Mram u)+\sum_{w\in S}2\ell_w\floor{e_w\operatorname{sg}(u,w)}\\
+-\frac1{r_u}\sum_{w\in S}2\ell_we_w\operatorname{len}(u,w),
+\end{multline*}
+and
+\begin{gather*}
+\sum_w2\ell_w\floor{e_w\operatorname{sg}(u,w)}=\mathrm{Sg}(s')+\sum_w2l_w\tau_w,\\
+\frac1{r_u}\sum_w2l_w\operatorname{len}_w=\sum_w2l_w\frac{\operatorname{len}_w-r_u\tau_w}{r_u}+\sum_w2l_w\tau_w ;
+\end{gather*}
+the two terms $\sum_w2l_w\tau_w$ cancel. The second group: $\mu_{Mu}=\mu_M-\frac{f\log(T-1)}{T-2}$ by (H1)(b); $2f/T\le\frac12$, $\tau\ge0$ (\cref{res:P3.S4.R26} (a)), $\mathrm{Ta}\le b^2$ (\cref{res:P3.S4.R26} (e)) and $\frac{4f}Tb^2+\frac{f\log(T-1)}{T-2}\le1$ (\cref{res:P3.S4.R26} (f)); $\mathrm{IO}=2\,\mathrm{IO}'$ in the normalisation of \cref{res:P3.S4.R27} ($\sum2l_w\io_w=2\sum\ell_we_w\io(w)$). So (Low) gives
+\[
+\slope(\Mu u)+\Ga+\Fo-\Ee(u)-(4\,\mathrm{IO}+L_T+R_X+1)\le\slope(\Nu u).
+\]
+Now $L_T=\frac1{r_u}\sum_{w\in W_T}\operatorname{sz}(w,\operatorname{len}(u,w))\le C_{26}\abs{\Top}m(\frac ak+b')\log T$ by (H1)(e); and by \cref{res:P3.S4.R24} (a) and (H6),
+\[
+R_X=\sum_{w\in S}\operatorname{sz}\bigl(w,\operatorname{sg}(u,w)\bigr)-\bigl(\slope(\Nu u)-\slope(\Nzero u)\bigr)\le C_\mu X_{\flat\flat} .
+\]
+With $4\mathrm{IO}\le C\,\mathrm{IO}$ ($\mathrm{IO}\ge0$), $C_{26},C_\mu\le C$ and $\abs{\Top}m(a/k+b')\log T\ge0$, $X_{\flat\flat}\ge0$, we obtain the second inequality.
+
+\emph{Hypotheses of (High).} $s'_w\le\operatorname{sg}(u,w)$ as $\floor y\le y$ and $e_w>0$. For $w\in S$ put $\kappa_w=e_w\tau(w)$ if $p_w\ne T$ and $\kappa_w=0$ if $p_w=T$; these are non-negative integers by \cref{res:P3.S4.R26}~(a). If $p_w\ne T$, $\Nzero u\subseteq\fp_w^{\max(0,\floor{e_w\tau(w)})}\Mram u=\fp_w^{\kappa_w}\Mram u$ locally at $w$ by (G1); if $p_w=T$, $\Nzero u\subseteq\Mram u$ locally at $w$ by (H1)(d); for $w\notin S$ the same holds by (N1) and (H1)(d). \Cref{res:P3.S4.R24}~(c) gives $\mumax(\Nu u)\le\mumax(\Mram u)+\sum_{w\in S}2\ell_w(\floor{e_w\operatorname{sg}}-\kappa_w)=\mumax(\Mram u)+\mathrm{Sg}(s')$, because $\tau(w)=0$ over $T$ (\cref{res:P3.S4.R26}~(f)). With $\mumax(\Mram u)\le\mumax(\Mu u)$ ((H1)(c)), (High) gives the first inequality. As $C\ge0$, $m\ge0$ and $B_0\ge0$, the recorded form follows.
+
+\emph{Budget.} In $\Lo(u)$: the term $C\abs{\Top}m(a/k+b')\log\Tu u$ is paid by $\abs{\Top}a\,m^2/k$ of $\Brk$ with a factor $x^{\eps}$ (as after \cref{res:P3.S4.R22}); the term $CX_{\flat\flat}$ by $2nm^2bx^{\eps}$ (as after \cref{res:P3.S4.R25}); the term $C\,\mathrm{IO}$ is bounded in the loss clause (\cref{res:P14.S6.R08}) by a multiple of $\abs{\Top}m\,b\,x^{e_L\eps}$, which is at most $\abs{\Top}a\,x^{e_L\eps}$ (as $m\le x$, so $mb\le xb=a$), paid by the term $\abs{\Top}a$ of $\Brk$.
+\end{proof}
+
+%=====================================================================
+\begin{definition}[Division link, twisted-place budget]\label{res:P3.S4.R18}
+\Origin{F}
+Let $\Fam$ be a family of parameter $\eps$ (\cref{res:P3.S4.R09}) and $\Cabs$, $\CH$ real numbers. At a point: $\Nu u$ ($u$ a word) and $\Rrow$ are the divided column lattices and the glued row lattice, framed hermitian lattices over $\OL$ in the $\LL$-vector spaces $V_u$ and $V_R$ (\cref{res:P3.S4.R02}~(P7), \cref{res:P3.S4.R14}, \cref{res:P3.S4.R15}); $\Rdual\subset V_R^{\ast}=\Hom_{\LL}(V_R,\LL)$ is the dual lattice with the dual frame (\cref{res:P3.S1.R01}); $\Bu u\colon V_u\to V_R^{\ast}$ is the divided period map and $\hu u\in\R$ the explicit height (\cref{res:P3.S4.R02} (P7), \cref{res:P3.S4.R15} (H)); $\hgt(\Bu u)$ is the height of $\Bu u$ for the frame of $\Nu u$ and the dual frame of $\Rrow$ (\cref{res:P3.S1.R01}). Put
+$$s_W=\frac{\sum_u\rk(\Nu u)\bigl(\slope(\Nu u)-\hu u\bigr)}{\sum_u\rk(\Nu u)}\qquad(\text{read as }0\text{ if the denominator vanishes}),$$
+and recall from \cref{res:P3.S4.R03}: $B_0=f\,m\,b\,x^{\eps}$, $N_c=\abs{\Thick}\,k\,b\,x^{2\eps}/n^{2}$, $\mathrm{La}=\log(a\,\rd_E)$, $\mathrm{ph}(y)=y\log y-y$, $\log\Om=\gamma+\log(2\pi/\rd_E)-\re\LdL{\chid}$ and
+$$\mathrm{MAIN}(u)=\sum_{t\in\Top}\Bigl(m\bigl(\mathrm{ph}(a_t)-a_t\log\Om\bigr)-a_t\log\Tu u\Bigr)$$
+(the number written $\mathcal M(u)$, with one argument, in \cref{res:P3.S4.R03}; it is not the main term $\MAIN(a,w)$ of the inert count).
+
+\textbf{(a) Division link.} The family satisfies the \emph{division link} $\LDIV(\Cabs,\CH)$ if there are $C$, $x_0$ such that for all $x\ge x_0$ and $i\in I(x)$ the following nine statements hold at $P_{x,i}$:
+\begin{enumerate}
+\item[(DIV1)] (integrality) $\Bu u(\Nu u)\subseteq\Rdual$ for every word $u$;
+\item[(DIV2)] (frame bound) $s_W+\mumax(\Rrow)\le x^{\CH}\,b$;
+\item[(DIV3)] (vanishing above $X_{\flat\flat}$) for every word $u$, every lift $1\le j\le m$ and every place $w$ with $p_w>X_{\flat\flat}$, $p_w\notin\{\Tu u,g_0,g_1,d\}$ and $p_w\nmid D_\Gamma(u)$: $\gain(j,w)=0$ and $E(u,j,w)=0$;
+\item[(DIV4)] (Bessel identity) the complex pairing $\mathcal B_u$ between the column space $\mathsf C_u$ and the row space $\mathsf E$ of the point is rational in the sense (B$_\Q$) of \cref{res:P3.S4.R15}: $\mathcal B_u(\jmath_u\varphi,\jmath_Ry)=\sigma_0\bigl(\Bu u(\varphi)(y)\bigr)$ for all words $u$, $\varphi\in V_u$, $y\in V_R$; and there are a linear isometry $V$ of $\mathsf E$ and, for every word $u$, a complex number $a_u\ne0$ and a linear isometry $U_u$ of $\mathsf C_u$ such that for all $\varphi\in\mathsf C_u$, $F\in\mathsf E$:
+$$\mathcal B_u(\varphi,F)=a_u\,\mathrm{bes}_u(U_u\varphi,VF)=a_u\,\bigl\langle s_{\mathsf E}(VF),\ \Pu u\bigl(\kappa_u^{-1}(\epsilon_u(U_u\varphi))\bigr)\bigr\rangle_{\mathsf H} ,$$
+where $\mathrm{bes}_u$ is the Bessel pairing of \cref{res:P3.S4.R02} (derived notation): $\Pu u\colon\mathsf C^S_u\to\mathsf H$ is the Bessel--Poincar\'e map of the Bessel datum, $\kappa_u\colon\mathsf C^S_u\to\mathsf M^0_u$ its isometric isomorphism and $s_{\mathsf E}\colon\mathsf E\to\mathsf H$ its conjugate-linear isometric embedding (\cref{res:P3.S4.R01e}~(X3)), $\epsilon_u\colon\mathsf C_u\to\mathsf M^{\rm ram}_u\subseteq\mathsf M^0_u$ is the isomorphism of \cref{res:P3.S4.R02}~(P8), and the inner product is antilinear in the first variable;
+\item[(DIV5)] (full rank) $\Rrow$ is finitely generated and spans $V_R$ over $\LL$;
+\item[(DIV6)] (height) for every word $u$ with $\Bu u\ne0$: $\hgt(\Bu u)\le\hu u$;
+\item[(DIV7)] (division inequality) for every word $u$:
+$$\slope(\Rdual)+\hu u-\Fo\ \le\ \mathrm{MAIN}(u)+C\,\abs{\Top}\,a\,\mathrm{La}+C\,m\,(B_0+N_c)\,x^{\Cabs\eps};$$
+\item[(DIV8)] (exponent row) for every word $u$ and every lift $1\le j\le m$:
+$$\Bigl|\sum_{w\in S}\operatorname{sz}\bigl(w,E(u,j,w)\bigr)-\Bigl(\sum_{t\in\Top}a_t\Bigr)\log(g_0g_1)\Bigr|\le C\,B_0;$$
+\item[(DIV9)] (height comparison) for all words $u$, $u'$:
+$$\Bigl|\Bigl(\hu u+\sum_{t\in\Top}a_t\log\Tu u\Bigr)-\Bigl(\hu{u'}+\sum_{t\in\Top}a_t\log\Tu{u'}\Bigr)\Bigr|\le C\bigl(\abs{\Top}\,a\,\mathrm{La}+m\,B_0\bigr).$$
+\end{enumerate}
+
+\textbf{(b) Twisted-place budget.} A place $w$ of $\LL$ is \emph{twisted} if its label $\mu(w)$ differs from the base label $\mu_0$ (\cref{res:P3.S4.R02}). For a lift $j$ put $\eta\Sigma_j=\sum_{w\in S,\ w\ \mathrm{twisted}}\ell_we_w\,\etaj jw$. The family satisfies the \emph{twisted-place budget} if there are $C$, $x_0$ such that for all $x\ge x_0$, $i\in I(x)$ and $1\le j\le m$:
+$$\eta\Sigma_j\ \le\ D_0\cdot C\,x^{\eps}\,(B_0+N_c),$$
+where $D_0$ is the dimension of the base row space of the point (\cref{res:P3.S4.R02}).
+
+\textbf{(c) Conditional division link.} The family satisfies $L^{t}_{\mathrm{DIV}}(\Cabs,\CH)$ if the twisted-place budget (b) implies the division link (a). (The notion of the formalization named first in the Lean line below is the weaker implication ``$L_\eta$ and (b) imply (a)'', with the additional premise $L_\eta$ stated in \cref{rem:P3.S4.R18.eta}; the property defined here implies it.)
+\end{definition}
+{\raggedright\Lean{Formalism.MainNotions.LinkDIVt, Formalism.MainNotions.LinkDIV\_at, Formalism.MainNotions.LinkDIV, Formalism.MainNotions.DIVinN, Formalism.MainNotions.DIVinN\_at, Formalism.MainNotions.BesselId, Formalism.MainNotions.etaSum, Formalism.MainNotions.LinkEta, Formalism.MainNotions.N.LocsCoverTw, Formalism.BasicNotions.sFrame, Formalism.BasicNotions.DivData.OneMapIntoCC, Formalism.BasicNotions.D7.BuRational, Formalism.BasicNotions.D7.besS, Formalism.BasicNotions.D7.RRFull}}
+
+\begin{remark}[The ninth hypothesis]\label{rem:P3.S4.R18.eta}
+In the formalization the conditional link has one further premise, the covering condition $L_\eta$ on the twisted places, whose statement uses the local Hecke data of Part~XI: there is $x_0$ such that at every point $P_{x,i}$ with $x\ge x_0$, for every lift $1\le j\le m$ and every twisted place $w$ of $\LL$, the ranks of the local modules of the local Hecke datum of the point (\cref{res:P3.S4.R01e}~(X6)) over their coefficient rings, summed over the local indices of that datum attached to $(j,w)$, add up to $\dim_{\LL}\mathsf M^{t}_{\mu_{\rm tw}(w),j,\LL}$ (\cref{res:P3.S4.R01b}~(R9)). The proof of the conditional link (\cref{res:P13.S6.R07}), through which every later derivation of it passes, does not use this premise. It is therefore not part of Definition~\ref{res:P3.S4.R18}~(c); it is recorded in Appendix B.
+\end{remark}
+
+%=====================================================================
+\begin{definition}[Near-orthogonality link and irreducibility link]\label{res:P3.S4.R19}
+\Origin{F}
+Let $\Fam$ be a family of parameter $\eps$ (\cref{res:P3.S4.R09}); let $J\ge1$ be its constant of that name (the constant $J$ of the scales of its points, \cref{res:P2.S4.R01a}).
+
+\textbf{Gram blocks.} The Gram data of a point are part of its Bessel datum (\cref{res:P3.S4.R02}~(P10), \cref{res:P3.S4.R01e}~(X3)): a complex Hilbert space $\mathsf H$ of dimension $\Dall$, for every word $u$ a complex Hilbert space $\mathsf C^S_u$ with an isometric isomorphism $\kappa_u\colon\mathsf C^S_u\to\mathsf M^0_u$ (so $\dim\mathsf C^S_u=d_u=\du u$) and a linear map $\Pu u\colon\mathsf C^S_u\to\mathsf H$ (the Bessel--Poincar\'e map), and positive real numbers $\vol_N(u)$, $\vol_H(u)$. Let $\dim\pi_u=\prod_{\tau\in\Pl}\dim\pi_{u,\tau}$, where $\dim\pi_{u,\tau}\in\N$ is the least dimension of a complex Hilbert space carrying a unitary realisation of $\U(k)$ of Harish-Chandra type $(u_1(\tau),\dots,u_k(\tau))$, the first component of the Harish-Chandra parameter of the word $u$ at $\tau$, and $\dim\pi_{u,\tau}=0$ if there is none. Here,\label{rem:P3.S4.R19.ledger}% label of the former Ledger remark, kept; it now points to this definition
+ for $\mathbf u\in\R^k$, a \emph{unitary realisation of $\U(k)$ of Harish-Chandra type $\mathbf u$} on a complex Hilbert space $H$ is a map $\pi$ from $M_k(\C)$ to the bounded operators of $H$ such that: $H\ne0$ is finite-dimensional; the restriction of $\pi$ to $\U(k)$ is a continuous unitary representation ($\pi(1)=1$, $\pi(gh)=\pi(g)\pi(h)$ and $\norm{\pi(g)v}=\norm v$ for $g,h\in\U(k)$, $v\in H$, and $g\mapsto\pi(g)v$ is continuous on $\U(k)$); and $H$ itself is a $K$-type of highest weight $\mathbf u-\rho_{\rm c}$ in the sense of \cref{res:P6.S8.R02.L1}~(b), for the signature $\varsigma\equiv1$ of length $k$, for which $K_\varsigma=\U(k)$ and $\rho_{\rm c}(\alpha)=\tfrac12(k+1-2\alpha)$ (so the highest weight is the vector $\lambda_0(\tau)$ of the integral structure of $u$, \cref{res:P3.S4.R01d}~(I4)). Put
+$$c_u=\frac{\vol_N(u)\,\vol_H(u)}{\dim\pi_u}\quad(\text{read as }0\text{ if }\dim\pi_u=0),$$
+$$\Kuu u{u'}=(c_uc_{u'})^{-1/2}\,\Pu u^{*}\,\Pu{u'}\colon\ \mathsf C^S_{u'}\to\mathsf C^S_u\quad(\text{read as }0\text{ if }c_uc_{u'}=0).$$ $\norm{\cdot}_{\HS}$ is the Hilbert--Schmidt norm; $\Dstar>0$ and $\Dall$ are the target and total dimensions of the point, $\delta\le1$ its defect ($\dim\mathsf E=(1-\delta)\Dall$), and $\Gamma=\exp(C_\Gamma m^5f\Lx)$.
+
+\textbf{(a) Near-orthogonality link.} For a real number $C_0$ the family satisfies $\LS(C_0)$ if there is $x_0$ such that for every $x\ge x_0$ and every $i\in I(x)$ there are real numbers $\eta_0$, $\eta_1$ and $e_0\ge0$ with
+$$\eta_0\le e^{-x^{\eps/8}},\qquad\eta_1\le e^{-x^{\eps/8}},\qquad\sqrt{e_0}\le e^{-x^{\eps/8}},$$
+such that at the point $P_{x,i}$: \emph{if} $C_0^{-1}\le d_u\Gamma^2/\Dstar\le C_0$ for every word $u$ (for $C_0=0$ read with $0$ in place of $C_0^{-1}$, as in \cref{res:P3.S4.R12}~(Ch6)), \emph{then}
+\begin{enumerate}
+\item[(S-off)] $\norm{\Kuu u{u'}}_{\HS}^2\le(1+\eta_0)\,d_ud_{u'}/\Dstar$ for all words $u\ne u'$;
+\item[(S-diag)] $\norm{\Kuu uu-\mathrm{id}}_{\HS}^2\le e_0\,d_u$ for every word $u$;
+\item[(S-tot)] $\Dall\le(1+\eta_1)\Dstar$.
+\end{enumerate}
+The numbers $\eta_0,\eta_1,e_0$ may depend on the point; $x$ and $\eps$ in the three bounds are the real number $x$ and the parameter of the family.
+
+\textbf{(b) Irreducibility link.} The family satisfies $\LIRR$ if there is $x_0$ such that for every $x\ge x_0$ and every $i\in I(x)$: $\ 0\le\delta\le\exp\bigl(-x^{\eps/(7J)}\bigr)$ at $P_{x,i}$.
+\end{definition}
+{\raggedright\Lean{Formalism.MainNotions.LinkS, Formalism.MainNotions.LinkIRR, Formalism.MainNotions.LinkS\_at, Formalism.MainNotions.hsDiagFull, Formalism.MainNotions.GamOf, Formalism.MainNotions.S.Kmat, Formalism.MainNotions.S.KD, Formalism.MainNotions.S.c0, Formalism.MainNotions.S.dimPi, Formalism.MainNotions.S.dimPiU, Formalism.MainNotions.S.hsNormSq, Formalism.BasicNotions.Rows.DelpNonneg, Formalism.MainNotions.S.IsHCTypeU, Formalism.MainNotions.S.IsURepOn, Formalism.MainNotions.S.IsKTypeOf, Formalism.MainNotions.S.CDom}}
+
+
+%=====================================================================
+\begin{definition}[Congruence-length link, Sha hypothesis, rank equality]\label{res:P3.S4.R20}
+\Origin{F}
+Let $\Fam$ be a family of parameter $\eps$ (\cref{res:P3.S4.R09}). At a point: $E$ is the host field, $t$ the step of the chain, $\ShaOne Ei$ and $\VE t=\sum_{\ell}\log\ell\sum_{0<i<t}\len_{\Zl}\ShaOne Ei$ are as in Theorem~V (\cref{res:P0.S1.R06}; they do not depend on the algebraic closure of $E$ nor on the local data used to define them); $\etaj jw\ge0$ are the congruence lengths of the point, $\eta\Sigma_j=\sum_{w\in S,\ w\ \mathrm{twisted}}\ell_we_w\,\etaj jw$ (\cref{res:P3.S4.R18} (b)), $\dZ j=\dim_{\C}Z_j(\mu_0)$ is the theta rank of lift $j$ at the base label $\mu_0$ and $D_0$ the dimension of the base row space (\cref{res:P3.S4.R02}, \cref{res:P3.S4.R03}); $B_0$ and $N_c$ are as in \cref{res:P3.S4.R18}.
+
+\textbf{(a) Congruence-length link.} The family satisfies $\LN$ if there are $C$, $x_0$ such that for every $x\ge x_0$, every $i\in I(x)$ and every lift $1\le j\le m$: if all groups $\ShaOne Ei$ ($\ell$ prime, $0<i<t$) of the host field of $P_{x,i}$ are finite and $\VE t<\infty$, then
+$$\eta\Sigma_j\ \le\ \dZ j\,\Bigl(C\bigl(f\,m\,b\,\Lx^{2}+(\log x)^{2}N_c\bigr)+\VE t\Bigr).$$
+
+\textbf{(b) Sha hypothesis.} The family satisfies the \emph{Sha hypothesis} if there is $x_0$ such that for every $x\ge x_0$ and $i\in I(x)$, for the host field $E$ and the step $t$ of $P_{x,i}$: all groups $\ShaOne Ei$ ($\ell$ prime, $0<i<t$) are finite and $\VE t\le\sqrt b$.
+
+\textbf{(c) Rank equality at small level.} The family satisfies the \emph{rank equality at small level} if there is $x_0$ such that for every $x\ge x_0$, $i\in I(x)$ and $1\le j\le m$: $\ \dZ j=D_0$.
+\end{definition}
+{\raggedright\Lean{Formalism.MainNotions.LinkN, UpperTheory.Top.HypV, Formalism.MainNotions.SmallLevelRankEq, Formalism.MainNotions.LinkN\_at, Formalism.MainNotions.vvTerm, Formalism.MainNotions.ShaFinOdd, UpperTheory.Top.VVle, Formalism.GaloisCohomology.Sha, Formalism.GaloisCohomology.shaLen, Formalism.BasicNotions.SizeData₂.dZ0, UpperTheory.Top.vvRecord}}
+
+\begin{remark}[The Lean form of (a) and (b)]\label{rem:P3.S4.R20.lean}
+In the formalization (a) is stated for the local data carried by the point and for the rational numbers $\operatorname{sl}(\ell,i)$ recorded in its row data as the lengths of the groups $\ShaOne Ei$; the point identifies them with the true lengths when these are finite (\cref{res:P3.S4.R01e}~(X6)), and (b) is stated for every algebraic closure of $E$ and every choice of local data. Definition~\ref{res:P3.S4.R20} is the reading under these identifications and under the independence of $\ShaOne Ei$ of these choices recorded with Theorem~V (\cref{res:P0.S1.R06}).
+\end{remark}
+
+%=====================================================================
+\begin{corollary}[The quotient-slope clause from the level-zero hypotheses (form consumed by the frame bound)]\label{res:P3.S4.R29}
+\Origin{F}
+Let $\Fam$ be a family of parameter $\eps$ (\cref{res:P3.S4.R09}) such that: (L1) to (L4) of \cref{res:P3.S4.R22} hold eventually; $\Fam$ has level primes of the right size (\cref{res:P3.S4.R21} (c)); eventually $\rk\Nu u>0$ for every word $u$; $\Fam$ satisfies the gain link (\cref{res:P3.S4.R17}) and the slope-shift link (\cref{res:P3.S4.R25} (B)). Then there are $C\ge4$ and $x_0$ such that for all $x\ge x_0$, all $i\in I(x)$ and every word $u$ of $P_{x,i}$:
+\begin{gather*}
+\mumax(\Nu u)\le\mumax(\Mu u)+\Ga+\Fo-\Ee(u)+C\,m\,B_0,\\
+\slope(\Mu u)+\Ga+\Fo-\Ee(u)-\Lo(u)\le\slope(\Nu u),
+\end{gather*}
+with $\Lo(u)=C\,\mathrm{IO}+C\abs{\Top}m(a/k+b')\log\Tu u+C\,X_{\flat\flat}+1$ as in \cref{res:P3.S4.R28} (and the first inequality also holds without the term $C\,m\,B_0$).
+\end{corollary}
+{\raggedright\Lean{Formalism.L2.DIV.LvlWire.slope\_lemma\_division\_side, Formalism.MainNotions.LocalQuadraticParts.SlopeLemmaFamily, Formalism.MainNotions.LocalQuadraticParts.Conclusion4, Formalism.L2.DIV.LvlWire.nuFullF\_of\_lvl, Formalism.L2.DIV.LvlWire.muRank\_of\_lvl}}
+\begin{proof}
+By \cref{res:P3.S4.R22}, $\Fam$ satisfies the level-prime package with constant $36$; this is (H1) of \cref{res:P3.S4.R28} with $C_{26}=36$. By \cref{res:P3.S4.R23} (B), whose hypothesis is part of (L4), (H2) holds. (H3) to (H6) are hypotheses. \Cref{res:P3.S4.R28} gives the two inequalities with $C=\max(36,C_\mu,4)\ge4$, the first one without and hence (as $C\,m\,B_0\ge0$) with the term $C\,m\,B_0$.
+\emph{Budget.} The terms of $\Lo(u)$ are paid as after \cref{res:P3.S4.R28}; the slack $C\,m\,B_0=C\,fm^2b\,x^{\eps}=2C\,nm^2bx^{\eps}$ is paid by the term $m\cdot2nmbx^{\eps}$ of $\Brk$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Lattice facts for the record]\label{res:P3.S4.R30}
+\Origin{F}
+\textbf{(a)} At a point: if $\Rrow$ and all $\Nu u$ are finitely generated and span their spaces, $\rk\Nu u>0$ for all $u$ and $\rk\Rrow>0$, then for all $u$: $\slope(\Nu u)\le\mumax(\Nu u)$, and $\mumin(\Rdual)=-\mumax(\Rrow)$.
+
+\textbf{(b)} At a point: if $\Rrow$ is finitely generated and spans $V_R$, $\delta<1$, and for some word $u_0$ with $d_{u_0}>0$ the diagonal Gram bound $\norm{\Kuu{u_0}{u_0}-\mathrm{id}}^2_{\HS}\le e_0\,d_{u_0}$ holds with $e_0<1$, then $\Dall>0$ and $\rk\Rrow=(1-\delta)\Dall>0$.
+
+\textbf{(c)} In a family: if $\Fam$ satisfies $\LS(C_0)$ for some $C_0>0$, the proviso (E6) of \cref{res:P3.S4.R21} eventually for the same $C_0$, $\LIRR$ and $\LDIV(\Cabs,\CH)$ for some $\Cabs,\CH$, then eventually $\rk\Rrow>0$.
+\end{lemma}
+{\raggedright\Lean{Formalism.MainNotions.Lnk.lat\_at, Formalism.MainNotions.Lnk.Lat\_at, Formalism.MainNotions.Lnk.rrRankF\_of, Formalism.MainNotions.Lnk.dall\_pos, Formalism.MainNotions.Lnk.RRRankF}}
+\begin{proof}
+(a) Each $\Nu u$ is a good framed lattice of positive rank (frames invertible by \cref{res:P3.S4.R02}~(P7)), so $\slope(\Nu u)\le\mumax(\Nu u)$ by \cref{res:P3.S1.R02}~(a). The lattice $\Rrow$ is good of positive rank, so \cref{res:P3.S1.R07} (equally \cref{res:P3.S1.R10l}) gives $\mumin(\Rdual)=-\mumax(\Rrow)$.
+
+(b) Suppose $\Dall=0$. Then $\mathsf H=0$ (it has dimension $\Dall$, \cref{res:P3.S4.R01e}~(X3)(ii)), so $\Pu{u_0}=0$ and $\Kuu{u_0}{u_0}=0$; hence $\norm{\Kuu{u_0}{u_0}-\mathrm{id}}^2_{\HS}=\norm{\mathrm{id}_{\mathsf C^S_{u_0}}}^2_{\HS}=\dim\mathsf C^S_{u_0}=d_{u_0}>e_0d_{u_0}$ ($\kappa_{u_0}$ is an isomorphism onto $\mathsf M^0_{u_0}$), a contradiction. So $\Dall>0$. As $\Rrow$ spans $V_R$, $\rk\Rrow=\dim_{\LL}V_R$. The map $\jmath_R$ carries the basis $b_R$ of $V_R$ to a $\C$-basis of the row space $\mathsf E$ (\cref{res:P3.S4.R02}~(P8)), so this dimension is $\dim\mathsf E=(1-\delta)\Dall$ (\cref{res:P3.S4.R19}); it is positive since $\delta<1$.
+
+(c) Let $x$ exceed the thresholds of the four hypotheses and be positive. $\LS(C_0)$ gives $e_0\ge0$ with $\sqrt{e_0}\le e^{-x^{\eps/8}}<1$, so $e_0<1$; the proviso holds, so (S-diag) holds for every word, in particular for the base word $u_\ast$ (\cref{res:P3.S4.R02}~(P4)), and the proviso gives $d_{u_\ast}>0$ (as $C_0^{-1}>0$, $\Gamma>1$ and $\Dstar>0$). $\LIRR$ gives $\delta\le e^{-x^{\eps/(7J)}}<1$, and (DIV5) of $\LDIV$ gives that $\Rrow$ is finitely generated and spans $V_R$. Now apply (b) with $u_0=u_\ast$.
+\end{proof}

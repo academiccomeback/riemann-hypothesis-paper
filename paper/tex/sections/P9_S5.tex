@@ -1,0 +1,551 @@
+% P9_S5.tex -- Part IX, section 5:
+% Root polynomials and heights of flag varieties (units P9.S5.R01..R04, file order).
+\section{Root polynomials and heights of flag varieties}\label{sec:P9.S5}
+\begingroup\setlength{\emergencystretch}{8em}%
+
+This section develops the polynomial calculus, remainder estimates, wall-stability theorem, and integral flag-variety height bounds needed to analyse arithmetic intersection numbers on root towers over unitary Shimura varieties. We define root polynomials, flag degrees, and the test polynomial, prove the Weyl evaluation formula, the gap upper bound, and the identification with the geometric degree polynomial on the integral flag variety (\cref{res:P9.S5.R01}); establish the coinvariant power-sum decomposition above the top degree together with prime-tail remainder bounds for linear root powers and for the test polynomial (\cref{res:P9.S5.R02}); prove that block-antisymmetric polynomials small on the dividing walls are approximated in coefficients by multiples of the Vandermonde discriminant (\cref{res:P9.S5.R03}); and construct the integral flag-variety height functional together with its vanishing, non-negativity, permutation-invariance, and Grassmannian height bounds (\cref{res:P9.S5.R04}). These four results feed directly into proportionality (\cref{res:P9.S6.R12}), the wall estimate (\cref{res:P9.S7.R02}), antisymmetry of the defect (\cref{res:P9.S7.R06}), Theorem~B and Galois averaging (\cref{res:P9.S7.R07,res:P9.S7.R08}), determinant lines and the base lower bound (\cref{res:P9.S7.R16,res:P9.S7.R20}), the one-sided arithmetic volume theorem on towers (\cref{res:P9.S7.R21}), and mean volume slopes on deep covers (\cref{res:P9.S8.R06}).
+
+\paragraph{Conventions.}
+Throughout this section, $\Psi$ denotes a finite set (assumed non-empty whenever an arithmetic variety is formed), $N\ge 2$ an integer rank, and $j\in\{1,\dots,N-1\}$ a cut index splitting $\{0,\dots,N-1\}$ into the two blocks $\{i<j\}$ and $\{i\ge j\}$. We write
+\[
+d_{\mathrm{Fl}} := \abs{\Psi}\frac{N(N-1)}{2} = \abs{\Psi}\binom{N}{2},
+\qquad
+d_X := \abs{\Psi}\,j(N-j).
+\]
+Following the global symbol conventions (C.1), we reserve $x$, $\varepsilon$, $b$, $a$, $m$, $k$, $t$, $n$, $f$, $r$, $o$, $q$, $d$, $u$, $u_0$ and denote polynomial indeterminates by $\mathsf x_{\tau,i}$ ($\tau\in\Psi$, $i\in\{0,\dots,N-1\}$), weights by $\lambda,w\in\R^{\Psi\times\{0,\dots,N-1\}}$, monomial exponents by $\mathsf m\colon\Psi\times\{0,\dots,N-1\}\to\N$, power-sum indices by $\ell\in\{1,\dots,N\}$, and perturbation tolerances by $\eta>0$. On $\mathrm{Wt}(\Psi,N):=\R^{\Psi\times\{0,\dots,N-1\}}$, we write $\norm{w}_\infty:=\max_{\tau\in\Psi,\,0\le i<N}\abs{w_{\tau,i}}$ (set to $0$ if $\Psi=\emptyset$).
+
+% ------------------------------------------------------------------ P9.S5.R01.L1
+\begin{definition}[Root polynomials, weight conditions, remainder sums, and the flag variety]\label{res:P9.S5.R01.L1}\Origin{F}
+Let $\Psi$ be a finite set, let $N\ge 2$, and let $1\le j<N$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=2pt,topsep=2pt]
+\item \emph{Root polynomial ring and flag degree.} Put $RP(\Psi,N):=\R[\mathsf x_{\tau,i}:\tau\in\Psi,\,0\le i<N]$. For $\sigma=(\sigma_\tau)_{\tau\in\Psi}\in S_N^\Psi$, let $\mathsf e(\sigma)\in\N^{\Psi\times\{0,\dots,N-1\}}$ be the exponent tuple $\mathsf e(\sigma)_{\tau,i}:=N-1-\sigma_\tau(i)$, and define the $\R$-linear \emph{flag degree} functional $\deg_{\mathrm{Fl}}\colon RP(\Psi,N)\to\R$ by
+\[
+\deg_{\mathrm{Fl}}(F) := (-1)^{d_{\mathrm{Fl}}}\sum_{\sigma\in S_N^\Psi}\Bigl(\prod_{\tau\in\Psi}\operatorname{sgn}(\sigma_\tau)\Bigr)\,\bigl[\mathsf x^{\mathsf e(\sigma)}\bigr]F,
+\]
+where $[\mathsf x^{\mathsf e(\sigma)}]F$ denotes the coefficient of $\prod_{\tau,i}\mathsf x_{\tau,i}^{\mathsf e(\sigma)_{\tau,i}}$ in $F$. For a weight $w=(w_{\tau,i})\in\mathrm{Wt}(\Psi,N)$, set
+\[
+L(w) := -\sum_{\tau\in\Psi}\sum_{i=0}^{N-1} w_{\tau,i}\,\mathsf x_{\tau,i}\in RP(\Psi,N),
+\qquad
+\mathrm{flagDeg}(w) := \deg_{\mathrm{Fl}}\bigl(L(w)^{d_{\mathrm{Fl}}}\bigr).
+\]
+
+\item \emph{Power sums, Lie classes, and shift/total functionals.} For $\tau\in\Psi$ and $\ell\in\N$, define
+\[
+p_\ell(\tau) := \sum_{i=0}^{N-1}\mathsf x_{\tau,i}^\ell,
+\qquad
+p_\ell^{<j}(\tau) := \sum_{i=0}^{j-1}\mathsf x_{\tau,i}^\ell,
+\]
+and for $\sigma\in\Psi\sqcup\Psi$ define the Lie power-sum class $p_{\mathrm{Lie},j,\ell}(\sigma)\in RP(\Psi,N)$ by
+\[
+p_{\mathrm{Lie},j,\ell}(\sigma) :=
+\begin{cases}
+p_\ell^{<j}(\tau) & \text{if }\sigma=\mathrm{inl}(\tau),\\
+\sum_{i=j}^{N-1}(-\mathsf x_{\tau,i})^\ell & \text{if }\sigma=\mathrm{inr}(\tau).
+\end{cases}
+\]
+For $F\in RP(\Psi,N)$ and $\tau\in\Psi$, put
+\[
+\mathrm{Sh}_{j,\tau}(F) := \deg_{\mathrm{Fl}}\Bigl(\sum_{i=0}^{j-1}\frac{\partial F}{\partial\mathsf x_{\tau,i}}\Bigr),
+\qquad
+\mathrm{Tot}_\tau(F) := \deg_{\mathrm{Fl}}\Bigl(\sum_{i=0}^{N-1}\frac{\partial F}{\partial\mathsf x_{\tau,i}}\Bigr).
+\]
+
+\item \emph{Dominance, gaps, and weight hypotheses.} For $w\in\mathrm{Wt}(\Psi,N)$ and $\tau\in\Psi$, set $\mathrm{gap}_j(w,\tau):=w_{\tau,j-1}-w_{\tau,j}$. A weight $w$ is \emph{dominant} ($w\in\mathrm{Dom}$) if $w_{\tau,i'}\le w_{\tau,i}$ whenever $i\le i'$, and \emph{regular dominant} ($w\in\mathrm{RegDom}$) if $w_{\tau,i'}<w_{\tau,i}$ whenever $i<i'$. For $c\in\R$, $w$ has \emph{compact gaps at least $c$} ($\mathrm{CompactGaps}_{\ge}(j,c,w)$) if $w_{\tau,i}-w_{\tau,i+1}\ge c$ for all $\tau\in\Psi$ and all $0\le i<N-1$ with $i+1\ne j$. Define the smaller block indicator $\mathrm{InSmall}(j,i)$ to hold if $i<j$ when $j\le N-j$, and if $i\ge j$ when $j>N-j$. Given $g\in\R$, $w$ satisfies $\mathrm{WeightHyp}(j,w,g)$ if $g>0$, $w\in\mathrm{RegDom}$, $\mathrm{gap}_j(w,\tau)\ge g$ for all $\tau\in\Psi$, and $\abs{w_{\tau,i}-w_{\tau,i'}}\ge g$ whenever $\mathrm{InSmall}(j,i)$ holds and $i\ne i'$. Put
+\begin{align*}
+B_0(w,g) &:= 4\abs{\Psi}N^2\Bigl(1+\frac{\norm{w}_\infty}{g}\Bigr)
+\quad\text{for }g>0,\\
+\mathrm{spread}(w) &:= \sum_{\tau\in\Psi}\bigl(\max_{0\le i<N}w_{\tau,i}-\min_{0\le i<N}w_{\tau,i}\bigr),\\
+\Lambda_B(B,\mathrm{rd},\ell_1) &:=\log(B\,\mathrm{rd})+\abs{\ell_1}
+\quad\text{for }B,\mathrm{rd}>0,\;\ell_1\in\R.
+\end{align*}
+
+\item \emph{Decomposition, remainder terms, and test polynomial.} For $F\in RP(\Psi,N)$, a family $Q=(Q_{\tau,\ell})_{\tau\in\Psi,\,1\le\ell\le N}$ is a \emph{top power-sum decomposition} of $F$ ($\mathrm{IsDecomp}(F,Q)$) if each $Q_{\tau,\ell}$ is homogeneous of degree $d_{\mathrm{Fl}}+1-\ell$ and $F=\sum_{\tau\in\Psi}\sum_{\ell=1}^N p_\ell(\tau)Q_{\tau,\ell}$. Given a polynomial $Q\in RP(\Psi,N)$, a prime $p$, a Frobenius labelling $\mathrm{fr}\colon\N\to\Psi\sqcup\Psi$ (or $\mathrm{fr}_p(\tau)\colon\N\to\Psi\sqcup\Psi$), a finite set $\mathrm{bad}\subset\N$, and $B_0\in\N$, define
+\begin{align*}
+\delta_p(j,\tau,\mathrm{fr},\ell,Q) &:= (\log p)\,\ell\,\biggl(\\
+&\qquad \sum_{s=0}^\infty p^{-\ell(s+1)}\deg_{\mathrm{Fl}}\bigl(p_{\mathrm{Lie},j,\ell-1}(\mathrm{fr}(s))\,Q\bigr)\\
+&\qquad - \frac{\deg_{\mathrm{Fl}}\bigl(p_{\ell-1}^{<j}(\tau)\,Q\bigr)}{p-1}\biggr),\\
+\mathrm{restTerm}(j,p,\mathrm{fr},\ell,Q) &:= \mathbf{1}_{\ell\ge 2}\,(\log p)\,\ell\\
+&\qquad \times\sum_{s=0}^\infty p^{-\ell(s+1)}\deg_{\mathrm{Fl}}\bigl(p_{\mathrm{Lie},j,\ell-1}(\mathrm{fr}(s))\,Q\bigr),\\
+\mathrm{restSum}(j,\mathrm{bad},\mathrm{fr},B_0,\tau,\ell,Q) &:= \sum_{\substack{p\text{ prime}\\ p>B_0,\,p\notin\mathrm{bad}}}\mathrm{restTerm}(j,p,\mathrm{fr}_p(\tau),\ell,Q),
+\end{align*}
+whenever the series converge (by Lean's totality convention, a divergent series evaluates to $0$; convergence is proved whenever used below). Define
+\begin{align*}
+\mu_{\mathrm{small}}(j) &:=
+\begin{cases}
+\sum_{\tau\in\Psi}\sum_{i=j}^{N-1}\mathsf x_{\tau,i} & \text{if }N-j\le j,\\
+-\sum_{\tau\in\Psi} p_1^{<j}(\tau) & \text{if }N-j>j,
+\end{cases}\\
+\mathrm{fibClass}(j) &:= \prod_{\tau\in\Psi}\prod_{\substack{0\le i_1<i_2<N\\ (i_1<j)\leftrightarrow(i_2<j)}}(\mathsf x_{\tau,i_2}-\mathsf x_{\tau,i_1}),\\
+\mathrm{testPoly}_j &:= \mu_{\mathrm{small}}(j)^{d_X+1}\,\mathrm{fibClass}(j),\\
+\mathrm{testDeg}(\Psi,N,j) &:= \deg_{\mathrm{Fl}}\bigl(\mu_{\mathrm{small}}(j)^{d_X}\,\mathrm{fibClass}(j)\bigr).
+\end{align*}
+
+\item \emph{The integral flag variety and its degree polynomial.} Assume $\Psi\ne\emptyset$. Set $K_{\mathrm{Fl}}:=\Psi\times\{0,\dots,N-2\}$, and for each $\kappa=(\tau,i)\in K_{\mathrm{Fl}}$ let $\iota_{\mathrm{Fl}}(\kappa)$ be the set of strictly increasing tuples $\mathbf c\colon\{0,\dots,i\}\to\{0,\dots,N-1\}$. Over $\Omega_{\mathrm{Fl}}:=\operatorname{Frac}(\Q[Y_{\tau,\nu_1,\nu_2}:\tau\in\Psi,\,0\le \nu_1,\nu_2<N])$, consider the generic minor point $y_{\mathrm{Fl}}(\kappa,\mathbf c):=\det\bigl(Y_{\tau,\nu_1,\mathbf c(\nu_2)}\bigr)_{0\le \nu_1,\nu_2\le i}$, and let $X_{\mathrm{Fl}}(\Psi,N):=V(\fp_{\mathrm{Fl}})\subseteq\prod_{\kappa\in K_{\mathrm{Fl}}}\mathbb P^{\abs{\iota_{\mathrm{Fl}}(\kappa)}-1}_\Z$ be the projective scheme defined by $\fp_{\mathrm{Fl}}:=\fp_{y_{\mathrm{Fl}}}$ \textup{(\cref{res:P9.S1.R01})}. For $(\tau,i)\in\Psi\times\{0,\dots,N-1\}$, let $x_{\mathrm{deg}}(\tau,i)\in\Z^{K_{\mathrm{Fl}}}$ assign $1$ to $(\tau,i)$ (if $i<N-1$), $-1$ to $(\tau,i-1)$ (if $i\ge 1$), and $0$ elsewhere, and let $\bar{\mathcal L}_{\mathrm{root}}(\tau,i)$ be the smooth conjugation-invariant Fubini--Study bundle of multidegree $x_{\mathrm{deg}}(\tau,i)$ with metric $\prod_{\kappa\in K_{\mathrm{Fl}}}\norm{z_\kappa}_2^{x_{\mathrm{deg}}(\tau,i)_\kappa}$ \textup{(\cref{res:P9.S1.R02})}. The \emph{flag degree polynomial} is the symmetric polarization
+\begin{multline*}
+\deg_{\mathrm{Fl}}^{\mathrm{poly}}(\Psi,N) :=\\
+\sum_{\mathbf w\in(\Psi\times\{0,\dots,N-1\})^{d_{\mathrm{Fl}}}} \biggl(\int_{X_{\mathrm{Fl}}(\Psi,N)(\C)}\bigwedge_{\nu=1}^{d_{\mathrm{Fl}}} c_1\bigl(\bar{\mathcal L}_{\mathrm{root}}(\mathbf w_\nu)\bigr)\biggr)\prod_{\nu=1}^{d_{\mathrm{Fl}}}\mathsf x_{\mathbf w_\nu}\in RP(\Psi,N),
+\end{multline*}
+where the complex integral is the Monge--Amp\`ere degree of \cref{res:P9.S1.R04} (which agrees with the generic algebraic intersection number by \cref{res:P9.S1.R12}).
+\end{enumerate}
+\end{definition}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}degFl, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}flagDeg, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}pk, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}pLie, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}Sh, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}Tot, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}Dominant, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}RegDominant, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}CompactGapsGE, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}InSmall, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}WeightHyp, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}bigB0, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}spread, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}bigLam, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}IsDecomp, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}deltaTerm, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}restTerm, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}restSum, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}muSmall, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}fibClass, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}testPoly, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}testDeg, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}LowerBoundFree.\allowbreak{}PFl, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}LowerBoundFree.\allowbreak{}xLine, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}PB.\allowbreak{}degFlPoly}\par}
+
+% ------------------------------------------------------------------ P9.S5.R01
+\begin{proposition}[Root polynomials and flag degrees]\label{res:P9.S5.R01}\Origin{F}
+Let $\Psi$ be a finite set and let $N\ge 2$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=2pt,topsep=2pt]
+\item \emph{Weyl formula and positivity.} For every weight $\lambda\in\mathrm{Wt}(\Psi,N)$,
+\[
+\mathrm{flagDeg}(\lambda) = d_{\mathrm{Fl}}!\prod_{\tau\in\Psi}\prod_{0\le i<i'<N}\frac{\lambda_{\tau,i}-\lambda_{\tau,i'}}{i'-i}.
+\]
+In particular, $\mathrm{flagDeg}(\lambda)>0$ if $\lambda\in\mathrm{RegDom}$, and $\mathrm{flagDeg}(\lambda)\ge 0$ if $\lambda\in\mathrm{Dom}$.
+
+\item \emph{Gap bound.} For every $j\in\{1,\dots,N-1\}$, there exists $C\ge 0$ depending only on $\Psi,N,j$ (namely $C=d_{\mathrm{Fl}}!\,2^{\abs{\Psi}N^2}$) such that for every $\lambda\in\mathrm{Dom}$ with $\norm{\lambda}_\infty\le 1$ and every $\tau_0\in\Psi$,
+\[
+\mathrm{flagDeg}(\lambda)\le C\,\mathrm{gap}_j(\lambda,\tau_0).
+\]
+
+\item \emph{Evaluation of the geometric degree polynomial.} Assume $\Psi\ne\emptyset$ and let $I$ be a full arithmetic intersection system \textup{(\cref{res:P9.S1.R21,res:P9.S1.R24})} satisfying the foundational intersection and Kleiman package \textup{(\cref{res:P9.S1.R06}--\cref{res:P9.S1.R08},\cref{res:P9.S1.R12},\cref{res:P9.S1.R14},\cref{res:P9.S1.R16},\cref{res:P9.S1.R22},\cref{res:P9.S1.R23},\cref{res:P9.S2.R10},\cref{res:P9.S2.R12},\cref{res:P9.S2.R25})}. Then for every $\lambda\in\mathrm{Wt}(\Psi,N)$, evaluating $\deg_{\mathrm{Fl}}^{\mathrm{poly}}(\Psi,N)$ at $\mathsf x_{\tau,i}=\lambda_{\tau,i}$ yields
+\[
+\mathrm{eval}_\lambda\bigl(\deg_{\mathrm{Fl}}^{\mathrm{poly}}(\Psi,N)\bigr) = \mathrm{flagDeg}(\lambda).
+\]
+\end{enumerate}
+\end{proposition}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}flag\_\allowbreak{}degree\_\allowbreak{}polynomial\_\allowbreak{}eval, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}flagDeg\_\allowbreak{}eq\_\allowbreak{}weyl, Formalism.\allowbreak{}DegreeFormula.\allowbreak{}flagDegFormula\_\allowbreak{}statement, GlobalTheory.\allowbreak{}T.\allowbreak{}flag\_\allowbreak{}degree\_\allowbreak{}le\_\allowbreak{}gap}\par}
+
+\begin{proof}
+\emph{(a)} By multinomial expansion of $L(\lambda)^{d_{\mathrm{Fl}}}=\bigl(\sum_{\tau,i}(-\lambda_{\tau,i})\mathsf x_{\tau,i}\bigr)^{d_{\mathrm{Fl}}}$, for any $\sigma\in S_N^\Psi$ the exponent tuple $\mathsf e(\sigma)$ satisfies $\sum_{\tau,i}\mathsf e(\sigma)_{\tau,i}=d_{\mathrm{Fl}}$ and $\prod_{\tau,i}\mathsf e(\sigma)_{\tau,i}!=\bigl(\prod_{i=0}^{N-1} i!\bigr)^{\abs{\Psi}}=:\mathsf s_N^{\abs{\Psi}}$, so
+\[
+\bigl[\mathsf x^{\mathsf e(\sigma)}\bigr]\bigl(L(\lambda)^{d_{\mathrm{Fl}}}\bigr) = (-1)^{d_{\mathrm{Fl}}}\frac{d_{\mathrm{Fl}}!}{\mathsf s_N^{\abs{\Psi}}}\prod_{\tau\in\Psi}\prod_{i=0}^{N-1}\lambda_{\tau,i}^{N-1-\sigma_\tau(i)}.
+\]
+Inserting this into the definition of $\deg_{\mathrm{Fl}}$ cancels $(-1)^{2d_{\mathrm{Fl}}}=1$ and factors the sum over $\sigma\in S_N^\Psi$ into a product over $\tau\in\Psi$. For each $\tau$, the alternating sum $\sum_{s\in S_N}\operatorname{sgn}(s)\prod_{i=0}^{N-1}\lambda_{\tau,i}^{N-1-s(i)}$ is the Vandermonde determinant $\det\bigl(\lambda_{\tau,i}^{N-1-i'}\bigr)_{0\le i,i'<N}=\prod_{0\le i<i'<N}(\lambda_{\tau,i}-\lambda_{\tau,i'})$ (formalized as \LeanRef{Formalism.\allowbreak{}DegreeFormula.\allowbreak{}PFlagDeg.\allowbreak{}vandermonde\_\allowbreak{}sum}). Dividing each block by $\mathsf s_N=\prod_{0\le i<i'<N}(i'-i)$ (formalized as \LeanRef{Formalism.\allowbreak{}DegreeFormula.\allowbreak{}PFlagDeg.\allowbreak{}pairs\_\allowbreak{}nat}) yields the Weyl formula. Since $i'-i>0$ for $i<i'$, every factor is strictly positive when $\lambda\in\mathrm{RegDom}$ and non-negative when $\lambda\in\mathrm{Dom}$.
+
+\emph{(b)} For $\lambda\in\mathrm{Dom}$ with $\norm{\lambda}_\infty\le 1$, each factor $\phi(\tau,i,i'):=\frac{\lambda_{\tau,i}-\lambda_{\tau,i'}}{i'-i}$ ($i<i'$) satisfies $0\le \phi(\tau,i,i')\le\frac{\abs{\lambda_{\tau,i}}+\abs{\lambda_{\tau,i'}}}{1}\le 2$. Isolating the factor at $(\tau_0,j-1,j)$, which equals $\lambda_{\tau_0,j-1}-\lambda_{\tau_0,j}=\mathrm{gap}_j(\lambda,\tau_0)$, and bounding the remaining at most $\abs{\Psi}N^2$ factors in $[0,2]$ by $2$ gives $\mathrm{flagDeg}(\lambda)\le d_{\mathrm{Fl}}!\,2^{\abs{\Psi}N^2}\mathrm{gap}_j(\lambda,\tau_0)$ by~\textup{(a)}.
+
+\emph{(c)} Write $\Delta:=\prod_{\tau\in\Psi}\prod_{0\le i<i'<N}(\mathsf x_{\tau,i}-\mathsf x_{\tau,i'})\in RP(\Psi,N)$. First, verify that $X_{\mathrm{Fl}}(\Psi,N)$ is an arithmetic variety of dimension $d_{\mathrm{Fl}}+1$ (\cref{res:P9.S1.R01}): by construction $\fp_{\mathrm{Fl}}=\fp_{y_{\mathrm{Fl}}}$ is prime, multihomogeneous, horizontal ($\Z\hookrightarrow\Omega_{\mathrm{Fl}}$), and relevant (each leading $(i+1)\times(i+1)$ minor $y_{\mathrm{Fl}}(\kappa,\mathbf c_0)$ with $\mathbf c_0=\{0,\dots,i\}$ is non-zero). Over $\Q$, specializing $Y_\tau$ to an upper-unitriangular matrix with free entries $Y_{\tau,i,i'}$ ($i<i'<N$) sends the pivot minor ratio $\det(Y_{\tau,\le i,\{0,\dots,i-1,i'\}})/y_{\mathrm{Fl}}((\tau,i),\mathbf c_0)$ to $Y_{\tau,i,i'}$, showing that the $d_{\mathrm{Fl}}$ pivot ratios are algebraically independent over $\Q$, while Gaussian elimination on the rows expresses every Pl\"ucker ratio $y_{\mathrm{Fl}}(\kappa,\mathbf c)/y_{\mathrm{Fl}}(\kappa,\mathbf c_0)$ rationally in terms of them (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}LowerBoundFree.\allowbreak{}FlagRatioTrdeg.\allowbreak{}full}). Hence the cone-ratio field has transcendence degree $d_{\mathrm{Fl}}$ over $\Q$, giving $\dim(\Z[\mathsf y]/\fp_{\mathrm{Fl}})-\abs{K_{\mathrm{Fl}}}=d_{\mathrm{Fl}}+1$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}LowerBoundFree.\allowbreak{}FlagArithVar.\allowbreak{}proof}).
+
+Next we show that $\deg_{\mathrm{Fl}}^{\mathrm{poly}}(\Psi,N)=c\,\Delta$ for some $c\in\R$. By the Gram--Schmidt ($QR$) decomposition $Y_\tau=R_\tau U_\tau$ ($R_\tau$ lower-triangular with positive diagonal, $U_\tau\in\mathrm{U}(N)$) on $\mathrm{GL}_N(\C)$, the complex flag locus $X_{\mathrm{Fl}}(\Psi,N)(\C)$ is a smooth compact complex manifold $\mathrm{U}(N)^\Psi$-equivariantly diffeomorphic to $\prod_{\tau\in\Psi}T\backslash\mathrm{U}(N)$ ($T=\mathrm{U}(1)^N$), covered by the $S_N^\Psi$-translates of the open Bruhat chart where leading minors are non-zero. These charts supply local holomorphic sheets (\cref{res:P9.S1.R04}), so by projection independence (\cref{res:P9.S1.R08}~(a)) the Monge--Amp\`ere integral $\int_{X_{\mathrm{Fl}}(\Psi,N)(\C)}\bigwedge_{\nu=1}^{d_{\mathrm{Fl}}} c_1(\bar{\mathcal L}_{\mathrm{root}}(\mathbf w_\nu))$ equals the intrinsic manifold integral of $\bigwedge_{\nu=1}^{d_{\mathrm{Fl}}}\omega_{\mathbf w_\nu}$ over $\prod_\tau T\backslash\mathrm{U}(N)$, where $\omega_{\tau,i}$ is the $\mathrm{U}(N)$-invariant curvature $2$-form of the quotient Hermitian bundle $\mathrm{U}(N)\times_T\C_{\chi_i^{-1}}$ (corresponding to the $i$-th row of $U_\tau$). For any $\sigma=(\sigma_\tau)_{\tau\in\Psi}\in S_N^\Psi$ with permutation matrices $w_{\sigma_\tau}\in N_{\mathrm{U}(N)}(T)$, the diffeomorphism $\phi_\sigma\colon(Tg_\tau)_\tau\mapsto(Tw_{\sigma_\tau}^{-1}g_\tau)_\tau$ sends the $i$-th row of $g_\tau$ to the $\sigma_\tau(i)$-th row (so $\phi_\sigma^*\omega_{\tau,i}=\omega_{\tau,\sigma_\tau(i)}$) and acts on the tangent space $\bigoplus_{\tau\in\Psi}\bigoplus_{0\le i_1<i_2<N}\C E_{i_1 i_2}$ at the identity coset by permuting the root spaces and conjugating the $\mathrm{inv}(\sigma_\tau)$ inverted pairs, multiplying the orientation by $\prod_{\tau\in\Psi}\operatorname{sgn}(\sigma_\tau)$. Change of variables yields
+\begin{multline*}
+\int_{X_{\mathrm{Fl}}(\Psi,N)(\C)}\bigwedge_{\nu=1}^{d_{\mathrm{Fl}}} c_1\bigl(\bar{\mathcal L}_{\mathrm{root}}(\sigma\cdot\mathbf w_\nu)\bigr)\\
+= \Bigl(\prod_{\tau\in\Psi}\operatorname{sgn}(\sigma_\tau)\Bigr)\int_{X_{\mathrm{Fl}}(\Psi,N)(\C)}\bigwedge_{\nu=1}^{d_{\mathrm{Fl}}} c_1\bigl(\bar{\mathcal L}_{\mathrm{root}}(\mathbf w_\nu)\bigr),
+\end{multline*}
+so $\deg_{\mathrm{Fl}}^{\mathrm{poly}}(\Psi,N)$ is alternating under $S_N^\Psi$. In particular, it vanishes on each hyperplane $\{\mathsf x_{\tau,i}=\mathsf x_{\tau,i'}\}$ ($i<i'$) and is therefore divisible in the UFD $RP(\Psi,N)$ by all $d_{\mathrm{Fl}}$ pairwise non-associate primes $\mathsf x_{\tau,i}-\mathsf x_{\tau,i'}$ (\LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}AntisymDivisible.\allowbreak{}prod\_\allowbreak{}dvd\_\allowbreak{}of\_\allowbreak{}primes}), hence by $\Delta$. Since both have degree $d_{\mathrm{Fl}}$, we have $\deg_{\mathrm{Fl}}^{\mathrm{poly}}(\Psi,N)=c\,\Delta$ for some $c\in\R$. (In the formalization, this proportionality is deduced from a general antisymmetry theorem for uniformised analytic systems proved in \cref{res:P9.S6.R12}, which does not depend on \cref{res:P9.S5.R01}.)
+
+It remains to show that
+\[
+c\prod_{\tau\in\Psi}\prod_{0\le i<i'<N}(i'-i) = d_{\mathrm{Fl}}!.
+\]
+For each $\kappa=(\tau,i)\in K_{\mathrm{Fl}}$, let $\bar{\mathcal M}_{\mathrm{fund}}(\kappa)$ be the smooth Fubini--Study line bundle on $X_{\mathrm{Fl}}(\Psi,N)$ of multidegree $\mathbf e_\kappa\in\Z^{K_{\mathrm{Fl}}}$ ($1$ at $\kappa$ and $0$ elsewhere), and set $\bar{\mathcal M}_{\mathrm{fund}}(\tau,N-1):=(0,1)$. Let $\mathrm{toWt}\colon\R[\mathsf y_{\tau,i}:\tau\in\Psi,\,0\le i<N]\to RP(\Psi,N)$ be the injective $\R$-algebra homomorphism $\mathrm{toWt}(\mathsf y_{\tau,i}):=\mathsf x_{\tau,i}-\mathsf x_{\tau,i+1}$ ($\mathsf x_{\tau,N}:=0$). Since $x_{\mathrm{deg}}(\tau,i)=\mathbf e_{(\tau,i)}-\mathbf e_{(\tau,i-1)}$ ($\mathbf e_{(\tau,-1)}:=0$), \cref{res:P9.S1.R12}~(b) and multilinearity of $I_\Q$ give $\deg_{\mathrm{Fl}}^{\mathrm{poly}}(\Psi,N)=\mathrm{toWt}\bigl(\deg_{\mathrm{fund}}^{\mathrm{poly}}(\Psi,N)\bigr)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}PB.\allowbreak{}flLines\_\allowbreak{}polys}), where $\deg_{\mathrm{fund}}^{\mathrm{poly}}(\Psi,N)$ is the degree polynomial of $\bar{\mathcal M}_{\mathrm{fund}}$. Putting $\Delta_{\mathrm{gap}}:=\prod_{\tau\in\Psi}\prod_{0\le i<i'<N}\sum_{s=i}^{i'-1}\mathsf y_{\tau,s}$, we have $\mathrm{toWt}(\Delta_{\mathrm{gap}})=\Delta$, so $\deg_{\mathrm{fund}}^{\mathrm{poly}}(\Psi,N)=c\,\Delta_{\mathrm{gap}}$. Let $\mathsf e_0(\tau,i):=N-1-i$ be the staircase tuple ($\sum_{\tau,i}\mathsf e_0(\tau,i)=d_{\mathrm{Fl}}$). Writing $P_{\mathrm{fund}}(\mathbf w):=\int_{X_{\mathrm{Fl}}(\Psi,N)(\C)}\bigwedge_{\nu=1}^{d_{\mathrm{Fl}}}c_1(\bar{\mathcal M}_{\mathrm{fund}}(\mathbf w_\nu))$, symmetry of the Monge--Amp\`ere integral (\cref{res:P9.S1.R08}) makes $P_{\mathrm{fund}}(\mathbf w)$ invariant under permuting $\mathbf w$. Choosing any word $\mathbf w_0\in(\Psi\times\{0,\dots,N-1\})^{d_{\mathrm{Fl}}}$ of multiplicities $\mathsf e_0$ and comparing coefficients of $\mathsf y^{\mathsf e_0}$ in $\deg_{\mathrm{fund}}^{\mathrm{poly}}(\Psi,N)=c\,\Delta_{\mathrm{gap}}$ (where $[\mathsf y^{\mathsf e_0}]\Delta_{\mathrm{gap}}=1$, \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}rho\_\allowbreak{}coeff\_\allowbreak{}gap\_\allowbreak{}delta\_\allowbreak{}one}) gives
+\[
+\frac{d_{\mathrm{Fl}}!}{\prod_{\tau,i}(N-1-i)!}\,P_{\mathrm{fund}}(\mathbf w_0) = c,
+\]
+matching the staircase monomials rationally (formalized as \LeanRef{GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}IndefiniteRowSideFullHecke.\allowbreak{}FlDegC.\allowbreak{}alg\_\allowbreak{}const}), and it remains to show $P_{\mathrm{fund}}(\mathbf w_0)=1$. Let $\bar{\mathcal O}(-1)_{\mathrm{const}}:=(0,e^1)$ be the constant twist of $(0,1)$ by $-1$. By \cref{res:P9.S1.R21}~(iii) applied to the constant section $s=1$ (with $\log\norm{1}_{\bar{\mathcal O}(-1)_{\mathrm{const}}}=-1$, or equivalently \cref{res:P9.S1.R22}~(b) with $\mathsf u=-1$ and multilinearity for $(0,1)$), $P_{\mathrm{fund}}(\mathbf w_0)$ equals the arithmetic intersection number of $\bar{\mathcal O}(-1)_{\mathrm{const}}$ together with $\bar{\mathcal M}_{\mathrm{fund}}(\mathbf w_0(1)),\dots,\bar{\mathcal M}_{\mathrm{fund}}(\mathbf w_0(d_{\mathrm{Fl}}))$ on $X_{\mathrm{Fl}}(\Psi,N)$. Inducting over downward-closed sub-chains $K\subseteq K_{\mathrm{Fl}}$, removing a maximal block $\kappa_0=(\tau,i)\in K$ defines a block projection along which the remaining bundles $\bar{\mathcal M}_{\mathrm{fund}}(\kappa)$ ($\kappa\in K\setminus\{\kappa_0\}$) have degree $0$ at $\kappa_0$ and pull back from $K\setminus\{\kappa_0\}$, while $\bar{\mathcal M}_{\mathrm{fund}}(\kappa_0)$ occurs $N-1-i$ times. Over the generic fibre of the projection, fixing the $i$-plane $V_i\subset\Omega^N$ leaves the choice of an $(i+1)$-plane $V_{i+1}\supset V_i$; the Pl\"ucker map $\xi\mapsto v_0\wedge\xi$ (for a generator $v_0$ of $\bigwedge^i V_i$, or $\xi\mapsto\xi$ if $i=0$) embeds $\mathbb P(\Omega^N/V_i)\cong\mathbb P^{N-1-i}$ linearly into $\mathbb P^{\binom{N}{i+1}-1}$ with projective degree~$1$ (\cref{res:P9.S1.R16}), so the arithmetic projection formula (\cref{res:P9.S1.R23}~(a)) reduces the integral to $K\setminus\{\kappa_0\}$. At the single-block base $K=\{(\tau_0,0)\}$, the variety is $\mathbb P^{N-1}_\Z$ with $N-1$ copies of $\overline{\mathcal O}(1)_{\mathrm{FS}}$ and $\bar{\mathcal O}(-1)_{\mathrm{const}}$, where \cref{res:P9.S1.R21}~(iii) ($s=1$) and \cref{res:P9.S1.R12}~(a) at $p=2$ yield $1$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}IndefiniteRowSideFullHecke.\allowbreak{}FlDegC.\allowbreak{}tower}). Hence $P_{\mathrm{fund}}(\mathbf w_0)=1$, so $c=d_{\mathrm{Fl}}!/\prod_{\tau\in\Psi}\prod_{0\le i<i'<N}(i'-i)$, and evaluating $c\,\Delta$ at $\lambda$ gives $\mathrm{flagDeg}(\lambda)$ by~\textup{(a)}.
+\end{proof}
+
+% ------------------------------------------------------------------ P9.S5.R02.L1
+\begin{lemma}[Coinvariant reduction above top degree]\label{res:P9.S5.R02.L1}\Origin{F}
+Let $\Psi$ be a finite set, let $N\ge 2$, and let $\mathsf d\in\N$ satisfy $\mathsf d>d_{\mathrm{Fl}}$. Then for every homogeneous polynomial $F\in RP(\Psi,N)$ of degree $\mathsf d$, there exists a family $(Q_{\tau,\ell})_{\tau\in\Psi,\,1\le\ell\le N}$ in $RP(\Psi,N)$ such that each $Q_{\tau,\ell}$ is homogeneous of degree $\mathsf d-\ell$ (in particular $Q_{\tau,\ell}=0$ if $\mathsf d<\ell$) and
+\[
+F = \sum_{\tau\in\Psi}\sum_{\ell=1}^N p_\ell(\tau)\,Q_{\tau,\ell}.
+\]
+\end{lemma}
+{\raggedright\sloppy\Lean{RootFieldNumerics.\allowbreak{}coinv\_\allowbreak{}above\_\allowbreak{}top, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}RestTerms.\allowbreak{}CoinvAboveTopGeneral.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}RestTerms.\allowbreak{}CoinvAboveTop.\allowbreak{}proof, GlobalTheory.\allowbreak{}T.\allowbreak{}homogeneous\_\allowbreak{}power\_\allowbreak{}sum\_\allowbreak{}decomposition, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}form\_\allowbreak{}top\_\allowbreak{}succ\_\allowbreak{}eq\_\allowbreak{}sum\_\allowbreak{}pk}\par}
+
+\begin{proof}
+Identify $\Psi$ with $\{0,\dots,\abs{\Psi}-1\}$ and work over $\R[\mathsf x_{\tau,i}]$. Let $I_{\mathrm{ps}}\subseteq RP(\Psi,N)$ be the ideal generated by $\{p_\ell(\tau):\tau\in\Psi,\,1\le\ell\le N\}$. For a fixed $\tau$, by Newton's identities over $\R$ (since $\operatorname{char}\R=0$), the elementary symmetric polynomials $e_1,\dots,e_N$ in $(\mathsf x_{\tau,0},\dots,\mathsf x_{\tau,N-1})$ lie in the subalgebra generated by $p_1(\tau),\dots,p_N(\tau)$ and have no constant term, hence lie in $I_{\mathrm{ps}}$. Consequently, in the polynomial ring $(RP(\Psi,N)/I_{\mathrm{ps}})[T]$,
+\[
+\prod_{s=0}^{N-1}(T+\mathsf x_{\tau,s}) = T^N + \sum_{\nu=1}^N e_\nu(\mathsf x_{\tau,0},\dots,\mathsf x_{\tau,N-1})\,T^{N-\nu} \equiv T^N \pmod{I_{\mathrm{ps}}}.
+\]
+For any $0\le i<N$, dividing $T^N$ by the monic polynomial $A'_i(T):=\prod_{s=i+1}^{N-1}(T+\mathsf x_{\tau,s})\in\R[\mathsf x_{\tau,i+1},\dots,\mathsf x_{\tau,N-1}][T]$ yields a monic quotient $S_i(T)$ of degree $i+1$ in $T$ with coefficients in $\R[\mathsf x_{\tau,i+1},\dots,\mathsf x_{\tau,N-1}]$ and homogeneous total degree $i+1$ (viewing $T$ as having degree~$1$). Since $\prod_{s=0}^{N-1}(T+\mathsf x_{\tau,s})=A'_i(T)\prod_{s=0}^i(T+\mathsf x_{\tau,s})$, uniqueness of Euclidean division by the monic polynomial $A'_i(T)$ modulo $I_{\mathrm{ps}}$ forces $S_i(T)\equiv\prod_{s=0}^i(T+\mathsf x_{\tau,s})\pmod{I_{\mathrm{ps}}}$. Evaluating at $T=-\mathsf x_{\tau,i}$ annihilates the right-hand side and yields $S_i(-\mathsf x_{\tau,i})\in I_{\mathrm{ps}}$, which expresses $\mathsf x_{\tau,i}^{i+1}$ modulo $I_{\mathrm{ps}}$ as an $\R$-linear combination of products of $\mathsf x_{\tau,i}^\nu$ ($0\le\nu\le i$) with monomials in $(\mathsf x_{\tau,i+1},\dots,\mathsf x_{\tau,N-1})$ of total degree $i+1-\nu$. Thus any monomial $\mathsf x^{\mathsf m}$ with $\mathsf m(\tau,i)\ge i+1$ is congruent modulo $I_{\mathrm{ps}}$ to an $\R$-linear combination of monomials of the same total degree whose exponent at $(\tau,i)$ is strictly smaller than $\mathsf m(\tau,i)$ and whose exponents at all variables strictly preceding $(\tau,i)$ in lexicographic order are unchanged (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}RestTerms.\allowbreak{}CoinvStepReduction.\allowbreak{}proof}).
+
+By well-founded induction on the lexicographic monomial order, every monomial $\mathsf x^{\mathsf m}$ is congruent modulo $I_{\mathrm{ps}}$ to an $\R$-linear combination $v$ of \emph{under-staircase} monomials $\mathsf x^{\mathsf m'}$ satisfying $\mathsf m'(\tau,i)\le i$ for all $\tau\in\Psi$ and $0\le i<N$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}RestTerms.\allowbreak{}CoinvMonomialReduction.\allowbreak{}proof}). By linearity, $F-v\in I_{\mathrm{ps}}$ for some under-staircase combination $v$ (\LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}RestTerms.\allowbreak{}CoinvPolynomialReduction.\allowbreak{}proof}). Every under-staircase monomial has total degree $\sum_{\tau,i}\mathsf m'(\tau,i)\le\sum_{\tau\in\Psi}\sum_{i=0}^{N-1} i=d_{\mathrm{Fl}}<\mathsf d$, so the degree-$\mathsf d$ homogeneous component of $v$ is zero. Taking degree-$\mathsf d$ homogeneous components in $F-v=\sum_{\tau,\ell} p_\ell(\tau)\tilde Q_{\tau,\ell}$ (since $p_\ell(\tau)$ is homogeneous of degree $\ell$) yields $F=\sum_{\tau\in\Psi}\sum_{\ell=1}^N p_\ell(\tau)\,Q_{\tau,\ell}$ where $Q_{\tau,\ell}$ is the degree-$(\mathsf d-\ell)$ homogeneous component of $\tilde Q_{\tau,\ell}$ (set to $0$ if $\mathsf d<\ell$, formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}RestTerms.\allowbreak{}CoinvIdealComponent.\allowbreak{}proof}).
+\end{proof}
+
+% ------------------------------------------------------------------ P9.S5.R02.L2
+\begin{lemma}[Shift, total, and partial-sum identities for weights and the test polynomial]\label{res:P9.S5.R02.L2}\Origin{F}
+Let $\Psi$ be a finite set and let $N\ge 2$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=2pt,topsep=2pt]
+\item \emph{Shift and total on $L(w)^{d_{\mathrm{Fl}}+1}$.} For every $j\in\{1,\dots,N-1\}$, $\tau\in\Psi$, and $w\in\mathrm{Wt}(\Psi,N)$,
+\begin{align*}
+\mathrm{Sh}_{j,\tau}\bigl(L(w)^{d_{\mathrm{Fl}}+1}\bigr) &= -(d_{\mathrm{Fl}}+1)\,\mathrm{flagDeg}(w)\sum_{i=0}^{j-1} w_{\tau,i},\\
+\mathrm{Tot}_\tau\bigl(L(w)^{d_{\mathrm{Fl}}+1}\bigr) &= -(d_{\mathrm{Fl}}+1)\,\mathrm{flagDeg}(w)\sum_{i=0}^{N-1} w_{\tau,i}.
+\end{align*}
+
+\item \emph{Partial-sum bounds for non-increasing rows.} For any $0\le j\le N$ and non-increasing real tuple $v_0\ge v_1\ge\dots\ge v_{N-1}$, putting $S_0:=\sum_{i=0}^{j-1}v_i$ and $T_0:=\sum_{i=0}^{N-1}v_i$, we have
+\[
+0 \le S_0 - \frac{j}{N}\,T_0 \le \sum_{i=0}^{N-1}\abs{v_i},
+\qquad
+\abs{T_0}\le\sum_{i=0}^{N-1}\abs{v_i}.
+\]
+
+\item \emph{Properties of the test polynomial.} For $1\le j<N$, $\mathrm{testPoly}_j$ is homogeneous of degree $d_{\mathrm{Fl}}+1$, $\mathrm{testDeg}(\Psi,N,j)>0$, and for every $\tau\in\Psi$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=1pt]
+\item if $N-j\le j$, then $\mathrm{Sh}_{j,\tau}(\mathrm{testPoly}_j)=0$ and $\mathrm{Tot}_\tau(\mathrm{testPoly}_j)=(d_X+1)(N-j)\,\mathrm{testDeg}(\Psi,N,j)$;
+\item if $N-j>j$, then $\mathrm{Sh}_{j,\tau}(\mathrm{testPoly}_j)=\mathrm{Tot}_\tau(\mathrm{testPoly}_j)=-(d_X+1)\,j\,\mathrm{testDeg}(\Psi,N,j)$.
+\end{itemize}
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}flag\_\allowbreak{}shift\_\allowbreak{}total\_\allowbreak{}lin\_\allowbreak{}root\_\allowbreak{}power, GlobalTheory.\allowbreak{}T.\allowbreak{}dominant\_\allowbreak{}partial\_\allowbreak{}sum\_\allowbreak{}bounds, GlobalTheory.\allowbreak{}T.\allowbreak{}test\_\allowbreak{}polynomial\_\allowbreak{}shift\_\allowbreak{}total, RootFieldNumerics.\allowbreak{}test\_\allowbreak{}polynomial\_\allowbreak{}shift\_\allowbreak{}values}\par}
+
+\begin{proof}
+\emph{(a)} Since $\partial_{\tau,i}L(w)=-w_{\tau,i}$, the chain rule gives $\partial_{\tau,i}(L(w)^{d_{\mathrm{Fl}}+1})=-(d_{\mathrm{Fl}}+1)w_{\tau,i}L(w)^{d_{\mathrm{Fl}}}$. Summing over $0\le i<j$ (respectively $0\le i<N$) and applying the linear functional $\deg_{\mathrm{Fl}}$ yields~\textup{(a)}.
+
+\emph{(b)} Put $A:=\{0,\dots,j-1\}$ and $B:=\{j,\dots,N-1\}$. Since $v_i\ge v_{i'}$ for all $i\in A$ and $i'\in B$, summing over $(i,i')\in A\times B$ gives $(N-j)\sum_{i\in A}v_i\ge j\sum_{i'\in B}v_{i'}=j(T_0-S_0)$, which rearranges to $N S_0\ge j T_0$, i.e.\ $S_0-\frac{j}{N}T_0\ge 0$. For the upper bound, $\sum_{i\in A}v_i\le\sum_{i\in A}\abs{v_i}$ and $-\sum_{i'\in B}v_{i'}\le\sum_{i'\in B}\abs{v_{i'}}$, so with $\theta:=j/N\in[0,1]$ we get
+\[
+S_0 - \theta T_0 = (1-\theta)\sum_{i\in A}v_i - \theta\sum_{i'\in B}v_{i'} \le (1-\theta)\sum_{i\in A}\abs{v_i} + \theta\sum_{i'\in B}\abs{v_{i'}} \le \sum_{i=0}^{N-1}\abs{v_i}.
+\]
+Finally $\abs{T_0}\le\sum_{i=0}^{N-1}\abs{v_i}$ by the triangle inequality.
+
+\emph{(c)} Each factor in $\mathrm{fibClass}(j)$ is linear homogeneous, and the number of pairs $(i_1,i_2)$ with $i_1<i_2$ lying in the same block $\{i<j\}$ or $\{i\ge j\}$ is $\binom{j}{2}+\binom{N-j}{2}=\binom{N}{2}-j(N-j)$, so $\mathrm{fibClass}(j)$ is homogeneous of degree $d_{\mathrm{Fl}}-d_X$. Multiplying by $\mu_{\mathrm{small}}(j)^{d_X+1}$ (degree $d_X+1$) shows that $\mathrm{testPoly}_j$ is homogeneous of degree $d_{\mathrm{Fl}}+1$.
+
+To show $\mathrm{testDeg}(\Psi,N,j)>0$, let $\mu_0:=\sum_{\tau\in\Psi}\sum_{i=j}^{N-1}\mathsf x_{\tau,i}$. Either $\mu_{\mathrm{small}}(j)=\mu_0$ (when $N-j\le j$) or $\mu_0-\mu_{\mathrm{small}}(j)=\sum_{\tau\in\Psi}p_1(\tau)$ (when $N-j>j$). Since $\deg_{\mathrm{Fl}}(p_1(\tau)G)=0$ for every $\tau$ and every $G\in RP(\Psi,N)$ (formalized as \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}Geo.\allowbreak{}flag\_\allowbreak{}integral\_\allowbreak{}kills\_\allowbreak{}power\_\allowbreak{}sums}, an immediate cancellation between adjacent indices in the alternating sum over $S_N$), replacing $\mu_{\mathrm{small}}(j)$ by $\mu_0$ leaves $\deg_{\mathrm{Fl}}$ unchanged:
+\[
+\mathrm{testDeg}(\Psi,N,j) = \deg_{\mathrm{Fl}}\bigl(\mu_0^{d_X}\,\mathrm{fibClass}(j)\bigr).
+\]
+Write $\mathrm{fib}$ for the product of the $d_{\mathrm{Fl}}-d_X$ same-block linear forms $\mathsf x_{\tau,i_1}-\mathsf x_{\tau,i_2}$ ($i_1<i_2$, $(i_1<j)\leftrightarrow(i_2<j)$), so $\mathrm{fibClass}(j)=(-1)^{d_{\mathrm{Fl}}-d_X}\mathrm{fib}$, and let $e_W\in\mathrm{Wt}(\Psi,N)$ be the indicator weight $e_W(\tau,i):=-\mathbf{1}_{i\ge j}$ (so $L(e_W)=\mu_0$). Evaluating $\mathrm{flagDeg}(e_W+\mathsf t w)=\deg_{\mathrm{Fl}}\bigl((\mu_0+\mathsf t L(w))^{d_{\mathrm{Fl}}}\bigr)$ via~\textup{(a)} of \cref{res:P9.S5.R01} as a polynomial in $\mathsf t$, notice that $e_W(\tau,i_1)-e_W(\tau,i_2)$ vanishes on every same-block pair $(i_1,i_2)$ and equals $1$ on every cross-block pair ($i_1<j\le i_2$). Extracting the $[\mathsf t^{d_{\mathrm{Fl}}-d_X}]$ coefficient therefore kills the $\binom{d_{\mathrm{Fl}}}{d_X}$ binomial coefficient against $d_{\mathrm{Fl}}!$ and yields
+\[
+\Phi\bigl(L(w)^{d_{\mathrm{Fl}}-d_X}\bigr) := \deg_{\mathrm{Fl}}\bigl(\mu_0^{d_X} L(w)^{d_{\mathrm{Fl}}-d_X}\bigr) = K_0\,\mathrm{eval}_w(\mathrm{fib}),
+\]
+where $K_0:=\frac{d_{\mathrm{Fl}}!}{\binom{d_{\mathrm{Fl}}}{d_X}}\prod_{\tau\in\Psi}\prod_{0\le i_1<i_2<N}\frac{1}{i_2-i_1}>0$. On the other hand, defining the apolarity inner product $\langle P,G\rangle:=\sum_{\mathsf m}([\mathsf x^{\mathsf m}]P)([\mathsf x^{\mathsf m}]G)\prod_{\tau,i}\mathsf m(\tau,i)!$ on $RP(\Psi,N)$, multinomial expansion shows that $\langle\mathrm{fib},(\sum_{\tau,i} c_{\tau,i}\mathsf x_{\tau,i})^{d_{\mathrm{Fl}}-d_X}\rangle = (d_{\mathrm{Fl}}-d_X)!\,\mathrm{eval}_c(\mathrm{fib})$ for any homogeneous $\mathrm{fib}$ of degree $d_{\mathrm{Fl}}-d_X$, so $\Phi(L(w)^{d_{\mathrm{Fl}}-d_X})=c\,\langle\mathrm{fib},L(w)^{d_{\mathrm{Fl}}-d_X}\rangle$ with $c:=K_0(-1)^{d_{\mathrm{Fl}}-d_X}/(d_{\mathrm{Fl}}-d_X)!$. By polarization of $\bigl(\sum_{\ell\in S}\ell\bigr)^{\abs S}=\abs S!\prod_{\ell\in S}\ell$ over the subset of linear forms in $\mathrm{fib}$ (each form $\mathsf x_{\tau,i_1}-\mathsf x_{\tau,i_2}$ is $L(w)$ for a weight $w$), $\mathrm{fib}$ lies in the linear span of $\{L(w)^{d_{\mathrm{Fl}}-d_X}\}$; hence $\Phi(\mathrm{fib})=c\,\langle\mathrm{fib},\mathrm{fib}\rangle$. Since $\mathrm{fib}\ne 0$ and $\langle\mathrm{fib},\mathrm{fib}\rangle=\sum_{\mathsf m}([\mathsf x^{\mathsf m}]\mathrm{fib})^2\prod_{\tau,i}\mathsf m(\tau,i)!>0$, we obtain
+\[
+\mathrm{testDeg}(\Psi,N,j) = (-1)^{d_{\mathrm{Fl}}-d_X}\Phi(\mathrm{fib}) = \frac{K_0}{(d_{\mathrm{Fl}}-d_X)!}\langle\mathrm{fib},\mathrm{fib}\rangle > 0.
+\]
+
+Finally, let $\mathsf D_{\tau,S}:=\sum_{i\in S}\frac{\partial}{\partial\mathsf x_{\tau,i}}$ for any $S\subseteq\{0,\dots,N-1\}$ that is a union of the two blocks $\{i<j\}$ and $\{i\ge j\}$ (namely $S=\{0,\dots,j-1\}$ for $\mathrm{Sh}_{j,\tau}$ and $S=\{0,\dots,N-1\}$ for $\mathrm{Tot}_\tau$). Each difference $\mathsf x_{\sigma,i_2}-\mathsf x_{\sigma,i_1}$ in $\mathrm{fibClass}(j)$ satisfies $(i_1<j)\leftrightarrow(i_2<j)$, so $\mathsf D_{\tau,S}(\mathrm{fibClass}(j))=0$. By the Leibniz rule,
+\[
+\mathsf D_{\tau,S}(\mathrm{testPoly}_j) = (d_X+1)\,\mathsf D_{\tau,S}(\mu_{\mathrm{small}}(j))\,\mu_{\mathrm{small}}(j)^{d_X}\,\mathrm{fibClass}(j).
+\]
+Computing the constant $\mathsf D_{\tau,S}(\mu_{\mathrm{small}}(j))$ in the two cases ($0$ and $N-j$ when $N-j\le j$; $-j$ and $-j$ when $N-j>j$) and applying $\deg_{\mathrm{Fl}}$ yields the four identities.
+\end{proof}
+
+% ------------------------------------------------------------------ P9.S5.R02.L3
+\begin{lemma}[Lie-term flag-degree bound for linear root powers]\label{res:P9.S5.R02.L3}\Origin{F}
+Let $\Psi$ be a finite set, let $N\ge 2$, and let $1\le j<N$. Suppose $w\in\mathrm{Wt}(\Psi,N)$ and $g\in\R$ satisfy $\mathrm{WeightHyp}(j,w,g)$, and let $Q=(Q_{\tau,\ell})_{\tau\in\Psi,\,1\le\ell\le N}$ be a top power-sum decomposition of $L(w)^{d_{\mathrm{Fl}}+1}$. Then for every $\tau\in\Psi$, $\sigma\in\Psi\sqcup\Psi$, and $2\le\ell\le N$,
+\begin{multline*}
+\abs{\ell\,\deg_{\mathrm{Fl}}\bigl(p_{\mathrm{Lie},j,\ell-1}(\sigma)\,Q_{\tau,\ell}\bigr)}
+\le (d_{\mathrm{Fl}}+1)\,\mathrm{flagDeg}(w)\,\min(j,N-j)\,\frac{2^{\ell-1}}{\ell!}\\
+\times \Bigl(\max_{0\le i<N}w_{\tau,i}-\min_{0\le i<N}w_{\tau,i}\Bigr)\Bigl(N\bigl(1+2\norm{w}_\infty/g\bigr)\Bigr)^{\ell-1}.
+\end{multline*}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}lie\_\allowbreak{}term\_\allowbreak{}flag\_\allowbreak{}bound, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}kappa\_\allowbreak{}bound\_\allowbreak{}of\_\allowbreak{}decomp, RootFieldNumerics.\allowbreak{}M5.\allowbreak{}one\_\allowbreak{}bound, RootFieldNumerics.\allowbreak{}M5.\allowbreak{}lam\_\allowbreak{}bound, RootFieldNumerics.\allowbreak{}M5.\allowbreak{}gdet\_\allowbreak{}bump}\par}
+
+\begin{proof}
+For any exponent tuple $\alpha\colon\Psi\times\{0,\dots,N-1\}\to\N$, define the alternating functional
+\[
+\mathrm{alt}_\alpha(G) := \sum_{\pi\in S_N^\Psi}\Bigl(\prod_{\tau'\in\Psi}\operatorname{sgn}(\pi_{\tau'})\Bigr)\,[\mathsf x^{\alpha\circ\pi^{-1}}]G,
+\]
+so that $\deg_{\mathrm{Fl}}(G)=(-1)^{d_{\mathrm{Fl}}}\mathrm{alt}_\rho(G)$ where $\rho(\tau',i):=N-1-i$. Note that $\mathrm{alt}_\rho(p_{\ell'}(\tau')G)=0$ for all $\ell'\ge 1$ and $\tau'\in\Psi$ (multiplying by $\mathsf x_{\tau',i}^{\ell'}$ repeats an exponent in the $\tau'$-row of $\rho$, which cancels by antisymmetry of $\mathrm{alt}$, formalized as \LeanRef{RootFieldNumerics.\allowbreak{}M5.\allowbreak{}alt\_\allowbreak{}rho\_\allowbreak{}pk}). Consequently, if $\sigma=\mathrm{inr}(\tau')$, summing over $i\ge j$ gives the negative of the sum over $i<j$ (up to $(-1)^{\ell-1}$), and the same identity allows swapping between $\{i<j\}$ and $\{i\ge j\}$, so there exist $\tau'\in\Psi$ and a block $I\subseteq\{0,\dots,N-1\}$ of cardinality $\abs{I}=\min(j,N-j)$ consisting entirely of indices satisfying $\mathrm{InSmall}(j,i)$ such that
+\[
+\abs{\deg_{\mathrm{Fl}}\bigl(p_{\mathrm{Lie},j,\ell-1}(\sigma)\,Q_{\tau,\ell}\bigr)}
+= \Bigl\lvert\sum_{i\in I}\mathrm{alt}_\rho\bigl(\mathsf x_{\tau',i}^{\ell-1}Q_{\tau,\ell}\bigr)\Bigr\rvert
+\]
+(formalized as \LeanRef{RootFieldNumerics.\allowbreak{}M5.\allowbreak{}small\_\allowbreak{}block}). It therefore suffices to bound $\abs{\ell\,\mathrm{alt}_\rho(\mathsf x_{\tau',i}^{\ell-1}Q_{\tau,\ell})}$ uniformly for each $i\in I$.
+
+For $\tau\in\Psi$ and $\ell\in\{1,\dots,N\}$, define the linear functional
+\[
+\lambda_{\tau,\ell}(H) := \sum_{c=0}^{N-1}\mathrm{alt}_{\mathrm{bump}(\tau,c,\ell)}(H),
+\]
+where $\mathrm{bump}(\tau,c,\ell)$ adds $\ell$ to $\rho(\tau,c)$ and leaves all other entries unchanged. A direct cancellation of repeated exponents shows that $\lambda_{\tau,\ell}(p_{\ell'}(\tau')G)=\mathbf{1}_{\tau'=\tau,\,\ell'=\ell}\,\ell\,\mathrm{alt}_\rho(G)$ for $1\le \ell'\le N$ (formalized as \LeanRef{RootFieldNumerics.\allowbreak{}M5.\allowbreak{}lam\_\allowbreak{}pk}); applying this to $F=L(w)^{d_{\mathrm{Fl}}+1}=\sum_{\tau',\ell'}p_{\ell'}(\tau')Q_{\tau',\ell'}$ gives
+\[
+\ell\,\mathrm{alt}_\rho\bigl(\mathsf x_{\tau',i}^{\ell-1}Q_{\tau,\ell}\bigr) = \lambda_{\tau,\ell}\bigl(\mathsf x_{\tau',i}^{\ell-1}L(w)^{d_{\mathrm{Fl}}+1}\bigr)
+\]
+(formalized as \LeanRef{RootFieldNumerics.\allowbreak{}M5.\allowbreak{}lam\_\allowbreak{}decomp}). Moreover, shifting the $\tau$-row of $w$ by the constant $w_{\min}(\tau):=\min_{0\le s<N}w_{\tau,s}$ changes $L(w)$ by a multiple of $p_1(\tau)$, which is killed by $\lambda_{\tau,\ell}$ for $\ell\ge 2$ (formalized as \LeanRef{RootFieldNumerics.\allowbreak{}M5.\allowbreak{}lam\_\allowbreak{}shift}), while preserving $\mathrm{flagDeg}(w)$ and all differences $w_{\tau',i}-w_{\tau',s}$. Replacing $w$ by this shifted weight $w'$, we have $0\le w'_{\tau,s}\le U:=\max_s w_{\tau,s}-\min_s w_{\tau,s}$ for all $s$, and $\abs{w'_{\tau',i}-w'_{\tau',s}}\ge g$ for all $s\ne i$ by $\mathrm{WeightHyp}(j,w,g)$ (note $U>0$ since $w\in\mathrm{RegDom}$ and $N\ge 2$).
+
+Now for any exponent tuple $\alpha$ with $\sum_{\tau'',s}\alpha(\tau'',s)=d_{\mathrm{Fl}}+\ell$, multinomial expansion expresses $\mathrm{alt}_\alpha\bigl(\mathsf x_{\tau',i}^{\ell-1}L(w')^{d_{\mathrm{Fl}}+1}\bigr)$ as
+\[
+(-1)^{d_{\mathrm{Fl}}+1}(d_{\mathrm{Fl}}+1)!(\ell-1)!\,[T^{\ell-1}]\prod_{\tau''\in\Psi}\det\Bigl(\frac{v_{\tau'',s}(T)^{\alpha(\tau'',c)}}{\alpha(\tau'',c)!}\Bigr)_{0\le c,s<N},
+\]
+where $v_{\tau'',s}(T):=w'_{\tau'',s}+\mathbf{1}_{(\tau'',s)=(\tau',i)}T\in\R[T]$ (formalized as \LeanRef{RootFieldNumerics.\allowbreak{}M5.\allowbreak{}alt\_\allowbreak{}pow}). Say a polynomial $P(T)=\sum_s c_s T^s\in\R[T]$ is \emph{$(C,A)$-majorized} if $\abs{c_s}\le C\,\frac{A^s}{s!}$ for all $s\ge 0$; majorization is closed under addition, and by the binomial theorem $\sum_{s_1+s_2=s}\frac{A_1^{s_1}}{s_1!}\frac{A_2^{s_2}}{s_2!}=\frac{(A_1+A_2)^s}{s!}$ it is closed under multiplication via $(C_1,A_1)\cdot(C_2,A_2)\mapsto(C_1 C_2,A_1+A_2)$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt,topsep=1pt]
+\item For $\alpha=\rho$, the determinant at $\tau''$ is a constant multiple of the Vandermonde $\prod_{s<s'}(v_{\tau'',s'}(T)-v_{\tau'',s}(T))$. Since $\abs{w'_{\tau',i}-w'_{\tau',s}}\ge g$ for $s\ne i$, each linear factor involving $(\tau',i)$ is $(1,1/g)$-majorized relative to its constant term (as $0!=1!=1$), and the remaining factors have no $T$-dependence; multiplying over all pairs gives that $\prod_{\tau''}g_{\mathrm{det}}(\rho_{\tau''},v_{\tau''})$ is $(M_0, N/g)$-majorized, where $d_{\mathrm{Fl}}!\,M_0=\mathrm{flagDeg}(w')=\mathrm{flagDeg}(w)$ (formalized as \LeanRef{RootFieldNumerics.\allowbreak{}M5.\allowbreak{}maj\_\allowbreak{}rho} and \LeanRef{RootFieldNumerics.\allowbreak{}M5.\allowbreak{}flagDeg\_\allowbreak{}coeff}).
+\item Expressing $v_{\tau,s}(T)^{N-1-c+\ell}$ as a linear combination of $v_{\tau,s}(T)^{N-1-c'}$ ($0\le c'<N$) via the Frobenius row-reduction polynomials (evaluating the symmetric quotient polynomial of degree $\ell$ at $N$ nodes), multilinearity in the bumped row gives
+\[
+\sum_{c=0}^{N-1} g_{\mathrm{det}}\bigl(\rho_\tau+\ell\,\mathbf 1_c,\,v_\tau\bigr) = R_0(T)\,g_{\mathrm{det}}(\rho_\tau,v_\tau)
+\]
+for a polynomial $R_0(T)$ that is $\bigl(\frac{2^{\ell-1}}{\ell!}U^\ell,\,\frac{\ell}{U}\bigr)$-majorized, using $\sum_{c=0}^{N-1}\binom{\ell-1}{c}\le 2^{\ell-1}$ and the fact that each $v_{\tau,s}(T)$ is $(U,1/U)$-majorized (formalized as \LeanRef{RootFieldNumerics.\allowbreak{}M5.\allowbreak{}gdet\_\allowbreak{}bump}).
+\end{enumerate}
+Multiplying the two majorizations shows that $R_0(T)\prod_{\tau''}g_{\mathrm{det}}(\rho_{\tau''},v_{\tau''})$ is $\bigl(M_0\frac{2^{\ell-1}}{\ell!}U^\ell,\,\frac{\ell}{U}+\frac{N}{g}\bigr)$-majorized; extracting $[T^{\ell-1}]$ cancels both $d_{\mathrm{Fl}}!$ and $(\ell-1)!$ against $\frac{1}{(\ell-1)!}$ and yields
+\[
+\abs{\lambda_{\tau,\ell}(\mathsf x_{\tau',i}^{\ell-1}L(w')^{d_{\mathrm{Fl}}+1})} \le (d_{\mathrm{Fl}}+1)\,\mathrm{flagDeg}(w)\,\frac{2^{\ell-1}}{\ell!}\,U\,\Bigl(\ell+\frac{N U}{g}\Bigr)^{\ell-1}.
+\]
+Since $\ell\le N$ and $U\le 2\norm{w}_\infty$, we have $\ell+NU/g\le N(1+2\norm{w}_\infty/g)$. Summing over the $\min(j,N-j)$ indices $i\in I$ completes the proof.
+\end{proof}
+
+% ------------------------------------------------------------------ P9.S5.R02.L4
+\begin{lemma}[Schur-character remainder bound for the test polynomial]\label{res:P9.S5.R02.L4}\Origin{F}
+Let $\Psi$ be a finite non-empty set, let $N\ge 2$, and let $1\le j<N$. Let $\mathrm{fr}_p(\tau)\colon\N\to\Psi\sqcup\Psi$, let $B_0\in\N$ satisfy $4\abs{\Psi}N^2\le B_0$, and let $Q=(Q_{\tau,\ell})_{\tau\in\Psi,\,1\le\ell\le N}$ be a top power-sum decomposition of $\mathrm{testPoly}_j$. Then for every prime $p>B_0$, the series defining $\mathrm{restTerm}(j,p,\mathrm{fr}_p(\tau),\ell,Q_{\tau,\ell})$ converges, and for every finite set $S$ of primes $>B_0$,
+\[
+\Bigl\lvert\sum_{p\in S}\sum_{\tau\in\Psi}\sum_{\ell=1}^N \mathrm{restTerm}(j,p,\mathrm{fr}_p(\tau),\ell,Q_{\tau,\ell})\Bigr\rvert
+\le 1.6\,(d_X+1)\,\mathrm{testDeg}(\Psi,N,j).
+\]
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}TestRest.\allowbreak{}finite\_\allowbreak{}bound, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}RestTerms.\allowbreak{}RestBound.\allowbreak{}full, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}RestTerms.\allowbreak{}RestPrimeBound.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}RestTerms.\allowbreak{}RestBoundOfPrimeBound.\allowbreak{}proof}\par}
+
+\begin{proof}
+Write $\mathsf a:=N-j\ge 1$ and $\psi:=\abs{\Psi}\ge 1$, so $N=j+\mathsf a$ and $d_X=\psi j\mathsf a$. Identify $\Psi$ with $\{0,\dots,\psi-1\}$ and set $X_{j,\mathsf a}:=2(j\mathsf a+j+\mathsf a)\le\frac{3}{2}N^2$ (since $4j\mathsf a\le N^2$ and $2N\le N^2$ for $N\ge 2$). By \cref{res:P9.S5.R02.L2}~(c), $\mathrm{testDeg}(\Psi,N,j)>0$. Notice that $\mathrm{restTerm}$ vanishes for $\ell=1$.
+
+First, we claim that for every $\tau\in\Psi$, $\sigma\in\Psi\sqcup\Psi$, and $2\le\ell\le N$,
+\begin{equation}\label{eq:R02L4-factor}
+\abs{\ell\,\deg_{\mathrm{Fl}}\bigl(p_{\mathrm{Lie},j,\ell-1}(\sigma)\,Q_{\tau,\ell}\bigr)}
+\le (d_X+1)\,\mathrm{testDeg}(\Psi,N,j)\,\frac{X_{j,\mathsf a}^{\ell-1}}{\ell!}.
+\end{equation}
+We prove~\eqref{eq:R02L4-factor} in four algebraic steps in $RP(\Psi,N)$ (working over $\Q$ on the rational representatives and transferring to $\R$ by \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}RestTerms.\allowbreak{}RestBoundEq.\allowbreak{}flagIntegralReal\_\allowbreak{}transfer\_\allowbreak{}of\_\allowbreak{}syzygy}):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=1pt,topsep=1pt]
+\item \emph{Antisymmetrization, divided differences, and root-of-unity extraction.} Define the antisymmetrization operator $\mathscr A(H):=\sum_{\pi\in S_N^\Psi}\bigl(\prod_{\tau'}\operatorname{sgn}(\pi_{\tau'})\bigr)\,\pi\cdot H$. Because $\mathscr A(H)$ is alternating in each $\tau'$-block, it is divisible by $\Delta$ in $RP(\Psi,N)$ (as in \cref{res:P9.S5.R03} Step~1); since $[\mathsf x^{\mathsf e(\mathrm{id})}]\mathscr A(H)=(-1)^{d_{\mathrm{Fl}}}\deg_{\mathrm{Fl}}(H)$ when $\deg H=d_{\mathrm{Fl}}$ and $[\mathsf x^{\mathsf e(\mathrm{id})}]\Delta=1$, we have $\mathscr A(H)=(-1)^{d_{\mathrm{Fl}}}\deg_{\mathrm{Fl}}(H)\,\Delta$. Given a homogeneous $G\in RP(\Psi,N)$ of degree $\ell-1$ ($2\le\ell\le N$) and $F=\sum_{\tau',\ell'}p_{\ell'}(\tau')Q_{\tau',\ell'}$ of degree $d_{\mathrm{Fl}}+1$, write $\mathscr A(GQ_{\tau',\ell'})=\Delta\,R_{\tau',\ell'}$ (using $S_N^\Psi$-invariance of $p_{\ell'}(\tau')$), so $\mathscr A(GF)/\Delta=\sum_{\tau',\ell'}p_{\ell'}(\tau')R_{\tau',\ell'}$ with $\deg R_{\tau',\ell'}=\ell-\ell'$ and $R_{\tau,\ell}=(-1)^{d_{\mathrm{Fl}}}\deg_{\mathrm{Fl}}(GQ_{\tau,\ell})\in\R$. Specializing $\mathsf x_{\tau'',i}\mapsto 0$ for $\tau''\ne\tau$ yields a symmetric polynomial $S(\mathsf x_{\tau,0},\dots,\mathsf x_{\tau,N-1})$ of degree $\ell$ whose sole linear term in $p_\ell(\tau)$ is $R_{\tau,\ell}\,p_\ell(\tau)$ (every term $p_{\ell'}(\tau)R_{\tau,\ell'}$ with $\ell'<\ell$ is a product of symmetric polynomials of positive degrees $<\ell$). Evaluating $S$ at $(\mathsf x_{\tau,0},\dots,\mathsf x_{\tau,N-1})=(1,\zeta_\ell,\dots,\zeta_\ell^{\ell-1},0,\dots,0)$ ($\zeta_\ell:=e^{2\pi\mathrm i/\ell}$), where $p_{\ell'}=0$ for $1\le \ell'<\ell$ and $p_\ell=\ell$, isolates $(-1)^{d_{\mathrm{Fl}}}\ell\,\deg_{\mathrm{Fl}}(GQ_{\tau,\ell})$ independently of the decomposition $Q$.
+
+\item \emph{Schur bialternant reduction and Frobenius character expansion.} Set $\mathsf r:=\min(j,\mathsf a)\ge 1$ and $s_0:=\max(j,\mathsf a)\ge 1$, so $\mathsf r+s_0=N$ and $\mathsf r s_0=j\mathsf a$. Let $\mathsf w_{\tau'}$ be the $\mathsf r$-tuple of variables appearing in $\mu_{\mathrm{small}}(j)$ on block $\tau'$ and $\mathsf u_{\tau'}$ the complementary $s_0$-tuple (so $\mu_{\mathrm{small}}(j)=\pm\sum_{\tau'}p_1(\mathsf w_{\tau'})$). Because $p_{\ell-1}(\tau')$ vanishes at $(1,\zeta_\ell,\dots,\zeta_\ell^{\ell-1},0,\dots,0)$ when $\tau'=\tau$ and under $\mathsf x_{\tau'',i}\mapsto 0$ when $\tau'\ne\tau$, substituting $p_{\mathrm{Lie},j,\ell-1}(\sigma)$ reduces up to sign to $p_{\ell-1}(\mathsf w_{\tau'})$ for one $\tau'\in\Psi$. On each block $\tau'$, for any partition $\lambda=(\lambda_0\ge\dots\ge\lambda_{\mathsf r-1}\ge 0)$, multiplying $s_\lambda(\mathsf w_{\tau'})\Delta(\mathsf w_{\tau'})=\det(\mathsf w_{\tau',\nu_1}^{\lambda_{\nu_2}+\mathsf r-1-\nu_2})_{0\le \nu_1,\nu_2<\mathsf r}$ by $\Delta(\mathsf u_{\tau'})$ and antisymmetrizing over $S_N$ produces $\pm \mathsf r!\,s_0!$ times the $N$-variable alternant with exponents $(\lambda_0+\mathsf r-1,\dots,\lambda_{\mathsf r-1},s_0-1,\dots,0)$ if $\lambda_{\mathsf r-1}\ge s_0$, and $0$ if $\lambda_{\mathsf r-1}<s_0$ (as two exponents then coincide in $\{0,\dots,s_0-1\}$); dividing by $\Delta(\mathsf w_{\tau'},\mathsf u_{\tau'})$ yields $\pm \mathsf r!\,s_0!\,s_{\lambda-(s_0^{\mathsf r})}(\mathsf x_{\tau',0},\dots,\mathsf x_{\tau',N-1})$ when $\lambda_{\mathsf r-1}\ge s_0$, and $0$ otherwise. For $\nu\vdash\ell$ with length $\len(\nu)\le\mathsf r$, write $(s_0^{\mathsf r}+\nu):=(s_0+\nu_0,\dots,s_0+\nu_{\mathsf r-1})$ ($\abs{s_0^{\mathsf r}+\nu}=\mathsf r s_0+\ell$). Applying the Frobenius character formula $p_1^{\mathsf n}=\sum_{\lambda\vdash \mathsf n}\mathsf f^\lambda s_\lambda$ and $p_{\ell-1}p_1^{\mathsf n-\ell+1}=\sum_{\lambda\vdash \mathsf n}\chi^\lambda((\ell-1,1^{\mathsf n-\ell+1}))s_\lambda$ (Macdonald, \emph{Symmetric Functions and Hall Polynomials}, I.7) to the multinomial expansion of $\mu_{\mathrm{small}}(j)^{d_X}$ (respectively $p_{\ell-1}(\mathsf w_{\tau'})\mu_{\mathrm{small}}(j)^{d_X+1}$):
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=1pt]
+\item in $\mathrm{testDeg}(\Psi,N,j)$, only the balanced term has degree $\ge \mathsf r s_0$ in every block, leaving $\mathrm{testDeg}(\Psi,N,j)=c_0\frac{d_X!}{(\mathsf r s_0)!^\psi}(\mathsf f^{(s_0^{\mathsf r})})^\psi$ with $c_0=(\mathsf r!\,s_0!)^\psi$ and $\mathsf f^{(s_0^{\mathsf r})}=\operatorname{SYT}(s_0^{\mathsf r})>0$;
+\item in the same-factor case ($\tau'=\tau$), $\mathscr A(p_{\ell-1}(\mathsf w_\tau)\mathrm{testPoly}_j)/\Delta$ gives (up to $\pm 1$ and the $\tau''\ne\tau$ symmetric factors vanishing at $0$)
+\[
+c_0\frac{(d_X+1)!}{(\mathsf r s_0+1)!(\mathsf r s_0)!^{\psi-1}}(\mathsf f^{(s_0^{\mathsf r})})^{\psi-1}\sum_{\substack{\nu\vdash\ell\\ \len(\nu)\le\mathsf r}}\chi^{(s_0^{\mathsf r}+\nu)}\bigl((\ell-1,1^{\mathsf r s_0+1})\bigr)s_\nu(\mathsf x_\tau);
+\]
+\item in the cross-factor case ($\tau'\ne\tau$, possible only when $\psi\ge 2$), setting $\mathsf x_{\tau'',i}=0$ for $\tau''\ne\tau$ collapses the $\tau'$-factor to the constant coefficient $\chi^{(s_0^{\mathsf r})}\bigl((\ell-1,1^{\mathsf r s_0-\ell+1})\bigr)$ (zero if $\ell-1>\mathsf r s_0$) and gives
+\begin{multline*}
+c_0\frac{(d_X+1)!}{(\mathsf r s_0+\ell)!(\mathsf r s_0-\ell+1)!(\mathsf r s_0)!^{\psi-2}}(\mathsf f^{(s_0^{\mathsf r})})^{\psi-2}\\
+\times \chi^{(s_0^{\mathsf r})}\bigl((\ell-1,1^{\mathsf r s_0-\ell+1})\bigr)\sum_{\substack{\nu\vdash\ell\\ \len(\nu)\le\mathsf r}}\mathsf f^{(s_0^{\mathsf r}+\nu)}s_\nu(\mathsf x_\tau).
+\end{multline*}
+\end{itemize}
+
+\item \emph{Jacobi--Trudi evaluation at $\ell$-th roots of unity.} At $(\mathsf x_{\tau,0},\dots,\mathsf x_{\tau,N-1})=(1,\zeta_\ell,\dots,\zeta_\ell^{\ell-1},0,\dots,0)$, we have $p_{\ell'}=0$ for $1\le \ell'<\ell$ and $p_\ell=\ell$, so $\sum_{s\ge 0}h_s z^s=\exp(\sum_{\ell'\ge 1}p_{\ell'} z^{\ell'}/\ell')=1+z^\ell+O(z^{\ell+1})$, i.e.\ $h_0=h_\ell=1$ and $h_s=0$ for $1\le s<\ell$ (and $s<0$). For $\nu\vdash\ell$, consider the $\ell\times\ell$ Jacobi--Trudi matrix $M_\nu=(h_{\nu_{i_1}-i_1+i_2})_{0\le i_1,i_2<\ell}$ whose determinant is $s_\nu$. If $\nu_1\ge 2$ (not a hook), then $\nu_0\le \ell-2$ and at row $i_0:=\ell-\nu_0\ge 2$ we must have $\nu_{i_0}=0$ (else $\sum_{s=0}^{i_0}\nu_s\ge \nu_0+\nu_1+(i_0-1)\ge \ell+1>\ell$); hence row $0$ and row $i_0$ of $M_\nu$ both have a single $1$ at column $\ell-\nu_0$ and $0$ elsewhere, so $s_\nu=0$. If $\nu=(\ell-s,1^s)$ is a hook ($0\le s<\ell$), the non-zero entries of $M_\nu$ lie at $(0,s)$, $(i_1,i_1-1)$ for $1\le i_1\le s$, and $(i_1,i_1)$ for $i_1>s$, forming the permutation matrix of the $(s+1)$-cycle $(0\;1\;\dots\;s)$, so $s_\nu=(-1)^s$. Dividing by $\ell$ from~\textup{(i)} gives $\abs{[p_\ell(\tau)]s_\nu}=1/\ell$ for hooks and $0$ otherwise.
+
+\item \emph{Hook-sum bound and factorial comparison.} For every partition $\nu\vdash\ell$ of length $\le \mathsf r$, removing the $\mathsf r s_0$ boxes of $(s_0^{\mathsf r})$ from a standard Young tableau of shape $(s_0^{\mathsf r}+\nu)$ leaves a standard Young tableau of shape $\nu$ on columns $\ge s_0$; choosing which $\ell$ of the $\mathsf r s_0+\ell$ entries occupy $\nu$ yields the branching bound $\mathsf f^{(s_0^{\mathsf r}+\nu)}\le \binom{\mathsf r s_0+\ell}{\ell}\mathsf f^{(s_0^{\mathsf r})}\mathsf f^\nu$. Since a hook $(\ell-s,1^s)$ has $\mathsf f^{(\ell-s,1^s)}=\binom{\ell-1}{s}$ tableaux (determined by which $s$ entries of $\{2,\dots,\ell\}$ lie in column~$0$), using $\abs{\chi^\mu}\le \mathsf f^\mu$ gives
+\[
+\sum_{\substack{\nu\vdash\ell\text{ hook}\\ \len(\nu)\le \mathsf r}}\mathsf f^{(s_0^{\mathsf r}+\nu)}
+\le \binom{j\mathsf a+\ell}{\ell}\mathsf f^{(s_0^{\mathsf r})}\sum_{s=0}^{\min(\mathsf r,\ell)-1}\binom{\ell-1}{s}
+\le \binom{j\mathsf a+\ell}{\ell}2^{\ell-1}\mathsf f^{(s_0^{\mathsf r})}.
+\]
+Combining this with the multinomial factors from~\textup{(ii)} and multiplying by $\ell$ (from the left-hand side of~\eqref{eq:R02L4-factor}) against $1/\ell$ (from~\textup{(iii)}) yields $(d_X+1)\,\mathrm{testDeg}(\Psi,N,j)\cdot \binom{j\mathsf a+\ell}{\ell}\frac{2^{\ell-1}}{j\mathsf a+1}$ in the same-factor case ($\tau'=\tau$) and $(d_X+1)\,\mathrm{testDeg}(\Psi,N,j)\cdot (j\mathsf a)_{\underline{\ell-1}}2^{\ell-1}/\ell!$ in the cross-factor case ($\tau'\ne\tau$). Both are at most $(d_X+1)\,\mathrm{testDeg}(\Psi,N,j)\,X_{j,\mathsf a}^{\ell-1}/\ell!$ since $(j\mathsf a+\ell)_{\underline{\ell}}2^{\ell-1}\le (j\mathsf a+1)X_{j,\mathsf a}^{\ell-1}$ (cancelling $j\mathsf a+1$ and bounding each of the $\ell-1$ remaining factors $j\mathsf a+\nu\le j\mathsf a+N=X_{j,\mathsf a}/2$ for $2\le\nu\le\ell$) and $2j\mathsf a\le X_{j,\mathsf a}$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}RestTerms.\allowbreak{}SameFactorBound.\allowbreak{}proof} and \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}RestTerms.\allowbreak{}OtherFactorBound.\allowbreak{}proof}).
+\end{enumerate}
+
+Next, for each prime $p>B_0\ge 4\psi N^2$, we have $p\ge 2$ and $\frac{X_{j,\mathsf a}}{p}\le \frac{\frac{3}{2}N^2}{4\psi N^2}\le \frac{3}{8}$. By~\eqref{eq:R02L4-factor} and the geometric tail bound $\sum_{s=0}^\infty p^{-\ell(s+1)} = \frac{p^{-\ell}}{1-p^{-\ell}} \le 2 p^{-\ell}$ (since $p^\ell\ge 2$, formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}RestTerms.\allowbreak{}RestInnerTsumBound.\allowbreak{}proof}), the series defining $\mathrm{restTerm}(j,p,\mathrm{fr}_p(\tau),\ell,Q_{\tau,\ell})$ converges absolutely with
+\[
+\bigl\lvert\mathrm{restTerm}(j,p,\mathrm{fr}_p(\tau),\ell,Q_{\tau,\ell})\bigr\rvert
+\le (\log p)\,(d_X+1)\,\mathrm{testDeg}(\Psi,N,j)\,\frac{2 p^{-\ell} X_{j,\mathsf a}^{\ell-1}}{\ell!}.
+\]
+Summing over $\ell\in\{2,\dots,N\}$ and $\tau\in\Psi$, since $2/\ell!\le 1/(\ell-2)!$ for $\ell\ge 2$ and $e^{3/8}\le 1.5$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}RestTerms.\allowbreak{}RestKSumBound.\allowbreak{}proof}), we get
+\[
+\sum_{\ell=2}^N \frac{2 p^{-\ell} X_{j,\mathsf a}^{\ell-1}}{\ell!}
+\le \frac{X_{j,\mathsf a}}{p^2}\sum_{s=0}^\infty \frac{(X_{j,\mathsf a}/p)^s}{s!}
+\le \frac{e^{3/8}X_{j,\mathsf a}}{p^2}
+\le \frac{1.5\,X_{j,\mathsf a}}{p^2},
+\]
+whence for every prime $p>B_0$,
+\begin{multline*}
+\Bigl\lvert\sum_{\tau\in\Psi}\sum_{\ell=1}^N\mathrm{restTerm}(j,p,\mathrm{fr}_p(\tau),\ell,Q_{\tau,\ell})\Bigr\rvert\\
+\le 1.5\,\psi\,X_{j,\mathsf a}\,(d_X+1)\,\mathrm{testDeg}(\Psi,N,j)\,\frac{\log p}{p^2}.
+\end{multline*}
+
+Finally, by Chebyshev's bound $\vartheta(T):=\sum_{p\le T\text{ prime}}\log p \le T\log 4$ (from $p\le\prod_{p\le T}p\le 4^{\floor{T}}$, formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}RestTerms.\allowbreak{}ChebyshevThetaBound.\allowbreak{}intersectionNumber\_\allowbreak{}baseChange}), partial summation over any finite range $[0,M)$ gives
+\[
+\sum_{\substack{p>B_0,\,p<M\\ p\text{ prime}}}\frac{\log p}{p^2} \le \frac{2\log 4}{B_0} \le \frac{2.78}{4\psi N^2}
+\]
+(formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}RestTerms.\allowbreak{}Elem.\allowbreak{}prime\_\allowbreak{}partial\_\allowbreak{}le} and \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}RestTerms.\allowbreak{}RestBoundOfPrimeBound.\allowbreak{}proof}). Multiplying by $1.5\,\psi\,X_{j,\mathsf a}\le 1.5\cdot \psi\cdot \frac{3}{2}N^2$ cancels $\psi N^2$ and leaves $\frac{1.5\cdot 1.5\cdot 2.78}{4} = 1.56375 \le 1.6$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}RestTerms.\allowbreak{}RestConstants.\allowbreak{}intersectionNumber\_\allowbreak{}baseChange}), yielding the bound over any finite set $S$ of primes $>B_0$.
+\end{proof}
+
+% ------------------------------------------------------------------ P9.S5.R02
+\begin{proposition}[Power-sum decomposition in top degree]\label{res:P9.S5.R02}\Origin{F}
+Let $\Psi$ be a finite set, let $N\ge 2$, and let $1\le j<N$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=2pt,topsep=2pt]
+\item \emph{Decomposition.} Every homogeneous $F\in RP(\Psi,N)$ of degree $d_{\mathrm{Fl}}+1$ admits a top power-sum decomposition $F=\sum_{\tau\in\Psi}\sum_{\ell=1}^N p_\ell(\tau)\,Q_{\tau,\ell}$ with each $Q_{\tau,\ell}$ homogeneous of degree $d_{\mathrm{Fl}}+1-\ell$.
+\item \emph{Shift and total on $L(w)^{d_{\mathrm{Fl}}+1}$.} For every $w\in\mathrm{Wt}(\Psi,N)$ and $\tau\in\Psi$, $\mathrm{Sh}_{j,\tau}(L(w)^{d_{\mathrm{Fl}}+1})=-(d_{\mathrm{Fl}}+1)\mathrm{flagDeg}(w)\sum_{i=0}^{j-1}w_{\tau,i}$ and $\mathrm{Tot}_\tau(L(w)^{d_{\mathrm{Fl}}+1})=-(d_{\mathrm{Fl}}+1)\mathrm{flagDeg}(w)\sum_{i=0}^{N-1}w_{\tau,i}$.
+\item \emph{Partial-sum bounds.} For any non-increasing row $v_0\ge\dots\ge v_{N-1}$, putting $S_0:=\sum_{i=0}^{j-1}v_i$ and $T_0:=\sum_{i=0}^{N-1}v_i$, we have $0\le S_0-\frac{j}{N}T_0\le\sum_{i=0}^{N-1}\abs{v_i}$ and $\abs{T_0}\le\sum_{i=0}^{N-1}\abs{v_i}$.
+\item \emph{Remainder bounds.} Let $\mathrm{bad}\subset\N$ be finite and $\mathrm{fr}_p(\tau)\colon\N\to\Psi\sqcup\Psi$.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=1pt]
+\item For any $w\in\mathrm{Wt}(\Psi,N)$ and $g\in\R$ satisfying $\mathrm{WeightHyp}(j,w,g)$, any $B\in\N$ with $B+1>B_0(w,g)$, and any top power-sum decomposition $Q$ of $L(w)^{d_{\mathrm{Fl}}+1}$, the series defining $\mathrm{restSum}$ converge and
+\begin{multline*}
+\Bigl\lvert\sum_{\tau\in\Psi}\sum_{\ell=1}^N\mathrm{restSum}(j,\mathrm{bad},\mathrm{fr},B,\tau,\ell,Q_{\tau,\ell})\Bigr\rvert\\
+\le 2\,(d_{\mathrm{Fl}}+1)\,\mathrm{flagDeg}(w)\,\min(j,N-j)\,\mathrm{spread}(w).
+\end{multline*}
+\item For any $B_0\in\N$ with $4\abs{\Psi}N^2\le B_0$ and any top power-sum decomposition $Q$ of $\mathrm{testPoly}_j$, the series defining $\mathrm{restSum}$ converge and
+\begin{multline*}
+\Bigl\lvert\sum_{\tau\in\Psi}\sum_{\ell=1}^N\mathrm{restSum}(j,\mathrm{bad},\mathrm{fr},B_0,\tau,\ell,Q_{\tau,\ell})\Bigr\rvert\\
+\le 1.6\,(d_X+1)\,\mathrm{testDeg}(\Psi,N,j).
+\end{multline*}
+\end{itemize}
+\end{enumerate}
+\end{proposition}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}test\_\allowbreak{}polynomial\_\allowbreak{}remainder\_\allowbreak{}bound, GlobalTheory.\allowbreak{}T.\allowbreak{}homogeneous\_\allowbreak{}power\_\allowbreak{}sum\_\allowbreak{}decomposition, GlobalTheory.\allowbreak{}T.\allowbreak{}flag\_\allowbreak{}shift\_\allowbreak{}total\_\allowbreak{}lin\_\allowbreak{}root\_\allowbreak{}power, GlobalTheory.\allowbreak{}T.\allowbreak{}dominant\_\allowbreak{}partial\_\allowbreak{}sum\_\allowbreak{}bounds, GlobalTheory.\allowbreak{}T.\allowbreak{}lin\_\allowbreak{}root\_\allowbreak{}remainder\_\allowbreak{}bound, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}RestTerms.\allowbreak{}RestBound.\allowbreak{}full}\par}
+
+\begin{proof}
+Parts~\textup{(a)}, \textup{(b)}, and~\textup{(c)} are \cref{res:P9.S5.R02.L1} (at $\mathsf d=d_{\mathrm{Fl}}+1$) and \cref{res:P9.S5.R02.L2}~\textup{(a),(b)}.
+
+For the first bound in~\textup{(d)}, fix $w,g,B,Q$ as stated and set $b_0:=B_0(w,g)>0$, $E:=(d_{\mathrm{Fl}}+1)\,\mathrm{flagDeg}(w)>0$ (by \cref{res:P9.S5.R01}~(a)), $j':=\min(j,N-j)$, and $A:=N(1+2\norm{w}_\infty/g)$. Since $b_0=4\abs{\Psi}N^2(1+\norm{w}_\infty/g)$ and $\abs{\Psi}\ge 1$ (if $\Psi=\emptyset$ the sum is $0$), we have $2A/b_0\le 1/2$. For each $\tau\in\Psi$ and $2\le\ell\le N$, let $U_\tau:=\max_i w_{\tau,i}-\min_i w_{\tau,i}$. By \cref{res:P9.S5.R02.L3}, for every prime $p>B$ (so $p\ge B+1>b_0$ since $p,B\in\N$ and $p>B$) and every $\sigma$,
+\[
+\bigl\lvert\ell\,\deg_{\mathrm{Fl}}\bigl(p_{\mathrm{Lie},j,\ell-1}(\sigma)\,Q_{\tau,\ell}\bigr)\bigr\rvert
+\le M_{\tau,\ell} := E\,j'\,\frac{2^{\ell-1}}{\ell!}\,U_\tau\,A^{\ell-1}.
+\]
+Summing the geometric series $\sum_{s=0}^\infty p^{-\ell(s+1)}\le 2p^{-\ell}$ (as in \cref{res:P9.S5.R02.L4}) gives $\abs{\mathrm{restTerm}(j,p,\mathrm{fr}_p(\tau),\ell,Q_{\tau,\ell})}\le (\log p) M_{\tau,\ell}(2/p^\ell)$ (formalized as \LeanRef{RootFieldNumerics.\allowbreak{}rest\_\allowbreak{}term\_\allowbreak{}prime\_\allowbreak{}bound}). Comparing against the convergent prime weight sum $\sum_{p>b_0\text{ prime}}\frac{\log p}{p^2}\le \frac{2\log 4}{b_0}\le \frac{2.78}{b_0}$ (since $p^{\ell-2}\ge b_0^{\ell-2}$ for $p>b_0$, formalized as \LeanRef{RootFieldNumerics.\allowbreak{}rest\_\allowbreak{}sum\_\allowbreak{}primes\_\allowbreak{}bound}) yields
+\begin{multline*}
+\bigl\lvert\mathrm{restSum}(j,\mathrm{bad},\mathrm{fr},B,\tau,\ell,Q_{\tau,\ell})\bigr\rvert
+\le M_{\tau,\ell}\frac{5.56}{b_0^{\ell-1}}\\
+= 5.56\,E\,j'\,U_\tau\,\frac{(2A/b_0)^{\ell-1}}{\ell!}
+\le 5.56\,E\,j'\,U_\tau\,\frac{(1/2)^{\ell-1}}{\ell!}.
+\end{multline*}
+Since $(\nu+2)!\ge 2\cdot 3^\nu$ for all $\nu\ge 0$ by induction, we have $\sum_{\ell=2}^N \frac{(1/2)^{\ell-1}}{\ell!}\le\sum_{\nu=0}^{N-2}\frac{1}{4}\bigl(\frac{1}{6}\bigr)^\nu\le 0.3$ (formalized as \LeanRef{RootFieldNumerics.\allowbreak{}factorial\_\allowbreak{}half\_\allowbreak{}power\_\allowbreak{}sum\_\allowbreak{}le}). As $5.56\cdot 0.3 = 1.668 \le 2$, summing over $\ell=1,\dots,N$ (noting $\mathrm{restTerm}=0$ at $\ell=1$) and then over $\tau\in\Psi$ gives $2 E j'\sum_{\tau\in\Psi}U_\tau = 2(d_{\mathrm{Fl}}+1)\mathrm{flagDeg}(w)\min(j,N-j)\mathrm{spread}(w)$.
+
+For the second bound in~\textup{(d)}, the case $\Psi=\emptyset$ is trivial because $\mathrm{testDeg}(\emptyset,N,j)>0$ by \cref{res:P9.S5.R02.L2}~(c). When $\Psi\ne\emptyset$, the prime series defining $\mathrm{restSum}(j,\mathrm{bad},\mathrm{fr},B_0,\tau,\ell,Q_{\tau,\ell})$ converges absolutely, and its finite partial sums over $B_0<p\le B$ ($p\notin\mathrm{bad}$) converge to $\mathrm{restSum}(j,\mathrm{bad},\mathrm{fr},B_0,\tau,\ell,Q_{\tau,\ell})$ as $B\to\infty$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}remainder\_\allowbreak{}term\_\allowbreak{}summable}). Passing to the limit $B\to\infty$ in \cref{res:P9.S5.R02.L4} applied to the finite prime sets $S_B:=\{p\text{ prime}:B_0<p\le B,\,p\notin\mathrm{bad}\}$ yields the bound $1.6\,(d_X+1)\,\mathrm{testDeg}(\Psi,N,j)$.
+\end{proof}
+
+% ------------------------------------------------------------------ P9.S5.R03
+\begin{proposition}[Antisymmetric polynomials that are small on walls]\label{res:P9.S5.R03}\Origin{F}
+Let $\Psi$ be a finite set, let $N\ge 2$, and let $1\le j<N$. Put
+\[
+\Delta := \prod_{\tau\in\Psi}\prod_{0\le i_1<i_2<N}(\mathsf x_{\tau,i_1}-\mathsf x_{\tau,i_2})\in RP(\Psi,N)
+\]
+(homogeneous of degree $d_{\mathrm{Fl}}$). For any $\sigma\in\operatorname{Sym}(\Psi\times\{0,\dots,N-1\})$ and $F\in RP(\Psi,N)$, write $(\sigma\cdot F)(\mathsf x):=F\bigl((\mathsf x_{\sigma(\tau,i)})_{\tau,i}\bigr)$. Let $\mathcal A_j\subseteq RP(\Psi,N)$ be the subspace of homogeneous polynomials of degree $d_{\mathrm{Fl}}+1$ that satisfy $\sigma\cdot F = -F$ for every adjacent transposition $\sigma=((\tau,i)\;\;(\tau,i+1))$ lying within one block (i.e.\ $i+1<j$ or $i\ge j$), and let $\mathcal I_j\subseteq RP(\Psi,N)$ be the subspace of linear forms invariant under the block Weyl group
+\begin{multline*}
+W_j:=\bigl\{\sigma\in\operatorname{Sym}(\Psi\times\{0,\dots,N-1\}):\\
+\sigma(\tau,i)\in\{\tau\}\times\{0,\dots,N-1\}\text{ and }(\sigma(\tau,i)_2<j)\leftrightarrow(i<j)\bigr\}.
+\end{multline*}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=2pt,topsep=2pt]
+\item \emph{Wall-perturbation stability.} Fix $h\in RP(\Psi,N)$ and, for each $\tau\in\Psi$, a compact subset $K_\tau$ of the wall $H_{\tau,j-1,j}:=\{\lambda\in\mathrm{Wt}(\Psi,N):\lambda_{\tau,j-1}=\lambda_{\tau,j}\}$ that contains a non-empty relatively open subset of $H_{\tau,j-1,j}$ and satisfies $h|_{K_\tau}\equiv 0$. Then there exists $C\ge 0$ (depending only on $\Psi,N,j,h,(K_\tau)_\tau$) such that for all $P\in RP(\Psi,N)$ and $v,\eta\in\R$ satisfying $P-vh\in\mathcal A_j$ and $\abs{\mathrm{eval}_\lambda(P)}\le\eta$ for all $\tau\in\Psi$ and $\lambda\in K_\tau$, there exists $l\in\mathcal I_j$ such that every monomial coefficient of $P-vh-\Delta l$ has absolute value at most $C\eta$.
+\item \emph{Monomial consequence.} Suppose in addition that $\mathcal L,hh\colon RP(\Psi,N)\to\R$ are $\R$-linear functionals, $v>0$, $\eta\in\R$, $P\in RP(\Psi,N)$ is homogeneous of degree $d_{\mathrm{Fl}}+1$ with $\mathrm{eval}_\lambda(P)=\mathcal L(L(\lambda)^{d_{\mathrm{Fl}}+1})$ for all $\lambda\in\mathrm{Wt}(\Psi,N)$, and $h\in RP(\Psi,N)$ is homogeneous of degree $d_{\mathrm{Fl}}+1$ with $\mathrm{eval}_\lambda(h)=hh(L(\lambda)^{d_{\mathrm{Fl}}+1})$. If $l\in\mathcal I_j$ satisfies $\abs{[\mathsf x^{\mathsf m}](P-vh-\Delta l)}\le\eta$ for every $\mathsf m$, then there exist $\alpha,\beta\colon\Psi\to\R$ such that for every monomial $\mathsf x^{\mathsf m}$ of degree $d_{\mathrm{Fl}}+1$,
+\[
+\Bigl\lvert\mathcal L(\mathsf x^{\mathsf m}) - v\Bigl(hh(\mathsf x^{\mathsf m}) - \sum_{\tau\in\Psi}(\alpha_\tau-\beta_\tau)\mathrm{Sh}_{j,\tau}(\mathsf x^{\mathsf m}) - \sum_{\tau\in\Psi}\beta_\tau\mathrm{Tot}_\tau(\mathsf x^{\mathsf m})\Bigr)\Bigr\rvert \le \eta.
+\]
+\end{enumerate}
+\end{proposition}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Link.\allowbreak{}antisymPerturbation\_\allowbreak{}holds, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}AntisymPerturbation.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}AntisymPerturbation.\allowbreak{}proof, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}AntisymDivisible.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}AntisymStability.\allowbreak{}Statement, GlobalTheory.\allowbreak{}T.\allowbreak{}antisymmetric\_\allowbreak{}perturbation\_\allowbreak{}bound, GlobalTheory.\allowbreak{}T.\allowbreak{}polarization\_\allowbreak{}polynomial\_\allowbreak{}coeff\_\allowbreak{}bound}\par}
+
+\begin{proof}
+\emph{(a)} We prove the statement in three steps.
+
+\emph{Step 1: Divisibility when vanishing on cross walls.} Suppose $R\in\mathcal A_j$ vanishes on a non-empty relatively open subset of every cross hyperplane $H_{\tau,i_1,i_2}:=\{\lambda:\lambda_{\tau,i_1}=\lambda_{\tau,i_2}\}$ with $i_1<j\le i_2$. Because adjacent transpositions generate all transpositions within each block, $\sigma\cdot R=-R$ for every block transposition $\sigma=((\tau,i_1)\;\;(\tau,i_2))$ ($i_1<i_2<j$ or $j\le i_1<i_2$), whence $R$ vanishes identically on $H_{\tau,i_1,i_2}$ whenever $i_1,i_2$ lie in the same block. On a cross hyperplane $H_{\tau,i_1,i_2}$ ($i_1<j\le i_2$), specializing $\mathsf x_{\tau,i_1}\mapsto\mathsf x_{\tau,i_2}$ produces a polynomial vanishing on a non-empty open cube in the remaining coordinates, hence identically zero (\LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}AntisymDivisible.\allowbreak{}vanish\_\allowbreak{}of\_\allowbreak{}open}). Thus every linear form $\mathsf x_{\tau,i_1}-\mathsf x_{\tau,i_2}$ ($0\le i_1<i_2<N$) divides $R$ in $RP(\Psi,N)$. Since these linear forms are pairwise non-associate primes in the UFD $RP(\Psi,N)$ (each quotient by $(\mathsf x_{\tau,i_1}-\mathsf x_{\tau,i_2})$ is a polynomial ring, hence a domain), their product $\Delta$ divides $R$: $R=\Delta l$ for some $l\in RP(\Psi,N)$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}AntisymDivisible.\allowbreak{}prod\_\allowbreak{}dvd\_\allowbreak{}of\_\allowbreak{}primes}). Taking homogeneous components of degree $d_{\mathrm{Fl}}+1$ replaces $l$ by its degree-$1$ homogeneous part $l_1$. Since $\Delta\ne 0$ and every block transposition negates both $R$ and $\Delta$, we have $\sigma\cdot l_1=l_1$, so the coefficients of $l_1$ are constant on each block of each $\tau\in\Psi$; hence $l_1\in\mathcal I_j$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}AntisymDivisible.\allowbreak{}proof}).
+
+\emph{Step 2: Stability for $v=0$.} Suppose $\Omega_{\tau,i_1,i_2}\subset H_{\tau,i_1,i_2}$ ($i_1<j\le i_2$) are compact sets each containing a non-empty relatively open piece of $H_{\tau,i_1,i_2}$, and put $\Omega:=\bigcup_{\tau,i_1<j\le i_2}\Omega_{\tau,i_1,i_2}$, which is compact. The subspace $\mathcal A_j\subseteq RP(\Psi,N)$ is finite-dimensional, and restriction defines an $\R$-linear map $\Phi\colon\mathcal A_j\to C(\Omega,\R)$ equipped with the supremum norm $\norm{\cdot}_\infty$. Choosing a linear right inverse $s_{\mathrm{inv}}\colon\operatorname{im}\Phi\to\mathcal A_j$ of $\Phi$ ($\Phi\circ s_{\mathrm{inv}}=\mathrm{id}_{\operatorname{im}\Phi}$), finiteness of dimension yields $C\ge 0$ such that $\abs{[\mathsf x^{\mathsf m}]s_{\mathrm{inv}}(y)}\le C\norm{y}_\infty$ for all $y\in\operatorname{im}\Phi$ and all $\mathsf m$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}exists\_\allowbreak{}uniform\_\allowbreak{}coeff\_\allowbreak{}bound}). Given $R\in\mathcal A_j$ with $\abs{\mathrm{eval}_\lambda(R)}\le M$ on $\Omega$, set $Q:=s_{\mathrm{inv}}(\Phi(R))\in\mathcal A_j$. Then $\Phi(R-Q)=0$, so $R-Q$ vanishes on every $\Omega_{\tau,i_1,i_2}$, hence by Step~1 equals $\Delta l$ for some $l\in\mathcal I_j$. Consequently, $\abs{[\mathsf x^{\mathsf m}](R-\Delta l)}=\abs{[\mathsf x^{\mathsf m}]Q}\le C\norm{\Phi(R)}_\infty\le C M$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}AntisymStability.\allowbreak{}proof}).
+
+\emph{Step 3: General $v$ and single-wall transport.} For each $\tau\in\Psi$ and $i_1<j\le i_2$, let $\sigma_{\tau,i_1,i_2}:=((\tau,i_1)\;\;(\tau,j-1))((\tau,i_2)\;\;(\tau,j))\in W_j$, and set $\Omega_{\tau,i_1,i_2}:=\{\lambda\circ\sigma_{\tau,i_1,i_2}:\lambda\in K_\tau\}\subseteq H_{\tau,i_1,i_2}$. Each $\Omega_{\tau,i_1,i_2}$ is compact and contains a non-empty relatively open piece of $H_{\tau,i_1,i_2}$. Let $C\ge 0$ be the constant of Step~2 for $(\Omega_{\tau,i_1,i_2})$. If $\Psi=\emptyset$, we may take $C=0$ trivially; otherwise $\eta\ge 0$ since $K_\tau\ne\emptyset$. Given $P,v,\eta$ with $R:=P-vh\in\mathcal A_j$ and $\abs{\mathrm{eval}_\lambda(P)}\le\eta$ on all $K_\tau$, note that $\sigma_{\tau,i_1,i_2}$ is a product of two block permutations, each either fixing $R$ or negating $R$ (by expanding into adjacent swaps within the blocks, formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}AntisymPerturbation.\allowbreak{}rename\_\allowbreak{}swap\_\allowbreak{}eq\_\allowbreak{}or\_\allowbreak{}neg}), so $\mathrm{eval}_{\lambda\circ\sigma_{\tau,i_1,i_2}}(R)=\pm\mathrm{eval}_\lambda(P-vh)=\pm\mathrm{eval}_\lambda(P)$ for $\lambda\in K_\tau$ (since $h|_{K_\tau}=0$). Hence $\abs{\mathrm{eval}_\mu(R)}\le\eta$ on every $\Omega_{\tau,i_1,i_2}$, and Step~2 produces $l\in\mathcal I_j$ with $\abs{[\mathsf x^{\mathsf m}](P-vh-\Delta l)}\le C\eta$ for all $\mathsf m$.
+
+\emph{(b)} Put $\mathcal R:=\mathcal L-v\,hh\colon RP(\Psi,N)\to\R$ and $P_{\mathcal R}:=P-vh$. Since $l\in\mathcal I_j$ is linear and $W_j$-invariant, there exist $A_\tau,B_\tau\in\R$ ($\tau\in\Psi$) such that
+\[
+\mathrm{eval}_\lambda(l) = \sum_{\tau\in\Psi}(A_\tau-B_\tau)\sum_{i=0}^{j-1}\lambda_{\tau,i} + \sum_{\tau\in\Psi} B_\tau\sum_{i=0}^{N-1}\lambda_{\tau,i}
+\]
+for all $\lambda\in\mathrm{Wt}(\Psi,N)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}inv\_\allowbreak{}linear\_\allowbreak{}eval}). By \cref{res:P9.S5.R01}~(a), $\mathrm{flagDeg}(\lambda)=c\,\mathrm{eval}_\lambda(\Delta)$ where $c:=d_{\mathrm{Fl}}!/\prod_{\tau\in\Psi}\prod_{0\le i_1<i_2<N}(i_2-i_1)>0$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}flagDeg\_\allowbreak{}eq\_\allowbreak{}delta}). Put $K:=v(d_{\mathrm{Fl}}+1)c>0$, set $\alpha_\tau:=-A_\tau/K$ and $\beta_\tau:=-B_\tau/K$, and define the linear functional
+\[
+\Phi(F) := \mathcal R(F) - v\Bigl(\sum_{\tau\in\Psi}(\alpha_\tau-\beta_\tau)\mathrm{Sh}_{j,\tau}(F) + \sum_{\tau\in\Psi}\beta_\tau\mathrm{Tot}_\tau(F)\Bigr).
+\]
+By \cref{res:P9.S5.R02}~(b), for every $\lambda\in\mathrm{Wt}(\Psi,N)$,
+\[
+\Phi\bigl(L(\lambda)^{d_{\mathrm{Fl}}+1}\bigr) = \mathrm{eval}_\lambda(P_{\mathcal R}) - \mathrm{eval}_\lambda(\Delta l) = \mathrm{eval}_\lambda(P_{\mathcal R}-\Delta l).
+\]
+On the other hand, expanding
+\[
+L(\lambda)^{d_{\mathrm{Fl}}+1}=\sum_{\deg\mathsf m=d_{\mathrm{Fl}}+1}(-1)^{d_{\mathrm{Fl}}+1}\binom{d_{\mathrm{Fl}}+1}{\mathsf m}\lambda^{\mathsf m}\,\mathsf x^{\mathsf m}
+\]
+shows that the unique homogeneous polynomial $P'$ of degree $d_{\mathrm{Fl}}+1$ with $\mathrm{eval}_\lambda(P')=\Phi(L(\lambda)^{d_{\mathrm{Fl}}+1})$ satisfies $[\mathsf x^{\mathsf m}]P'=(-1)^{d_{\mathrm{Fl}}+1}\binom{d_{\mathrm{Fl}}+1}{\mathsf m}\Phi(\mathsf x^{\mathsf m})$ for every $\mathsf m$ of degree $d_{\mathrm{Fl}}+1$ (formalized as \LeanRef{RootFieldNumerics.\allowbreak{}polarization\_\allowbreak{}coefficients\_\allowbreak{}bound}). Since $P'=P_{\mathcal R}-\Delta l$ as polynomials (agreeing on all $\lambda\in\mathrm{Wt}(\Psi,N)$) and the multinomial coefficient $\binom{d_{\mathrm{Fl}}+1}{\mathsf m}$ is at least $1$, we conclude that for every monomial $\mathsf x^{\mathsf m}$ of degree $d_{\mathrm{Fl}}+1$,
+\[
+\abs{\Phi(\mathsf x^{\mathsf m})} \le \bigl\lvert[\mathsf x^{\mathsf m}](P_{\mathcal R}-\Delta l)\bigr\rvert \le \eta,
+\]
+which is the claimed inequality (with $(\alpha_\tau,\beta_\tau)$ as above, noting that in Lean the sign of $\alpha_\tau,\beta_\tau$ is absorbed into $+v(\dots)$).
+\end{proof}
+
+% ------------------------------------------------------------------ P9.S5.R04.L1
+\begin{lemma}[Dimension drop and Grassmannian height bound on the flag variety]\label{res:P9.S5.R04.L1}\Origin{F}
+Assume the hypotheses of \cref{res:P9.S5.R01}~\textup{(c)} ($\Psi$ finite non-empty, $N\ge 2$, and $I$ a full arithmetic intersection system satisfying the foundational intersection and Kleiman package).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*,itemsep=2pt,topsep=2pt]
+\item \emph{Dimension and boundary dimension drop.} The flag ideal $\fp_{\mathrm{Fl}}\subseteq\Z[\mathsf y]$ defines an arithmetic variety $X_{\mathrm{Fl}}(\Psi,N)$ of dimension $d_{\mathrm{Fl}}+1$. Moreover, for any $\kappa_0\in K_{\mathrm{Fl}}=\Psi\times\{0,\dots,N-2\}$, if $K_{\mathrm{Fl}}\setminus\{\kappa_0\}\ne\emptyset$, then the image of $X_{\mathrm{Fl}}(\Psi,N)$ under forgetting the $\kappa_0$-block is an arithmetic variety of dimension strictly less than $d_{\mathrm{Fl}}+1$.
+
+\item \emph{Grassmannian height bound.} For $1\le j<N$, put $\mu_{\mathrm{Gr}}:=\sum_{\tau\in\Psi}\sum_{i=j}^{N-1}\mathsf x_{\tau,i}\in RP(\Psi,N)$ and
+\[
+\mathrm{fib}:=\prod_{\tau\in\Psi}\prod_{\substack{0\le i_1<i_2<N\\ (i_1<j)\leftrightarrow(i_2<j)}}(\mathsf x_{\tau,i_1}-\mathsf x_{\tau,i_2})\in RP(\Psi,N),
+\]
+and set $\mathrm{FA}_j:=(-1)^{d_X}\mu_{\mathrm{Gr}}^{d_X+1}\mathrm{fib}$, $J_j:=(-1)^{d_{\mathrm{Fl}}+d_X}\deg_{\mathrm{Fl}}(\mu_{\mathrm{Gr}}^{d_X}\mathrm{fib})=\mathrm{testDeg}(\Psi,N,j)>0$. Define $h_{\mathrm{Fl}}^0\colon RP(\Psi,N)\to\R$ linearly by setting
+\[
+h_{\mathrm{Fl}}^0(\mathsf x^{\mathsf m}) := I\bigl(X_{\mathrm{Fl}}(\Psi,N);\,\bar{\mathcal L}_{\mathrm{root}}(\mathbf w_1),\dots,\bar{\mathcal L}_{\mathrm{root}}(\mathbf w_{d_{\mathrm{Fl}}+1})\bigr)
+\]
+for any word $\mathbf w$ representing $\mathsf m$ when $\deg\mathsf m=d_{\mathrm{Fl}}+1$, and $h_{\mathrm{Fl}}^0(\mathsf x^{\mathsf m}):=0$ otherwise. Then
+\[
+-h_{\mathrm{Fl}}^0(\mathrm{FA}_j) \le (d_X+1)\,J_j\,\abs{\Psi}\,\frac{\min(j,N-j)}{2}\log(N+1).
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}flag\_\allowbreak{}variety\_\allowbreak{}boundary\_\allowbreak{}dimension\_\allowbreak{}drop, PositivityTheory.\allowbreak{}Xgp.\allowbreak{}t\_\allowbreak{}fl\_\allowbreak{}arith, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}LowerBoundFree.\allowbreak{}GrassmannianHeightZTwo.\allowbreak{}Statement, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}LowerBoundFree.\allowbreak{}GrassmannianHeightZTwo.\allowbreak{}proof, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Giv.\allowbreak{}grassmann\_\allowbreak{}height\_\allowbreak{}Z2\_\allowbreak{}of\_\allowbreak{}push, GlobalTheory.\allowbreak{}T.\allowbreak{}flag\_\allowbreak{}grassmann\_\allowbreak{}push\_\allowbreak{}of\_\allowbreak{}inputs, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}HhTestProof.\allowbreak{}half\_\allowbreak{}log\_\allowbreak{}det\_\allowbreak{}le}\par}
+
+\begin{proof}
+\emph{(a)} The transcendence degree over $\Q$ of the subfield generated by the Pl\"ucker ratios $y_{\mathrm{Fl}}(\kappa,\mathbf c)/y_{\mathrm{Fl}}(\kappa,\mathbf c_0)$ ($\mathbf c_0=\{0,\dots,i\}$ for $\kappa=(\tau,i)$) equals $d_{\mathrm{Fl}}=\abs{\Psi}\binom{N}{2}$, and this cone-ratio field identifies $\dim(\Z[\mathsf y]/\fp_{\mathrm{Fl}})-\abs{K_{\mathrm{Fl}}}=d_{\mathrm{Fl}}+1$ (formalized as \LeanRef{PositivityTheory.\allowbreak{}Xgp.\allowbreak{}fl\_\allowbreak{}arith.\allowbreak{}arith\_\allowbreak{}of\_\allowbreak{}trdeg} and \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}LowerBoundFree.\allowbreak{}FlagArithVar.\allowbreak{}proof}). For a fixed block $\kappa_0=(\tau_0,i_0)$ with $K_{\mathrm{Fl}}\setminus\{\kappa_0\}\ne\emptyset$, consider the $\Q$-automorphism family $\sigma_\nu$ ($\nu\in\N$) on the generic $N\times N$ matrices that adds $\nu$ times row $i_0+1$ to row $i_0$ in block $\tau_0$. Adding row $i_0+1$ to row $i_0$ leaves unchanged all minors of size $i+1$ for $i>i_0$ and all minors in other blocks or of size $<i_0+1$, so $\sigma_\nu$ fixes the subfield generated by the Pl\"ucker ratios of $K_{\mathrm{Fl}}\setminus\{\kappa_0\}$; on the other hand, evaluating at the identity matrix shows that $\sigma_\nu$ sends the ratio of the $(0,\dots,i_0-1,i_0+1)$-minor to the leading minor in block $\kappa_0$ to $\nu$, so this ratio is transcendental over the smaller ratio field. Consequently the transcendence degree drops strictly below $d_{\mathrm{Fl}}$, giving dimension $d_0+1<d_{\mathrm{Fl}}+1$ for the projected variety (formalized as \LeanRef{PositivityTheory.\allowbreak{}Xgp.\allowbreak{}fl\_\allowbreak{}arith.\allowbreak{}trdeg\_\allowbreak{}lt} and \LeanRef{PositivityTheory.\allowbreak{}Xgp.\allowbreak{}t\_\allowbreak{}fl\_\allowbreak{}arith}).
+
+\emph{(b)} Put $\mathsf a:=N-j\ge 1$ and $\psi:=\abs{\Psi}\ge 1$. Under the projection from $X_{\mathrm{Fl}}(\Psi,N)$ to the product of Grassmannians $G:=\prod_{\tau\in\Psi}\operatorname{Gr}(j,N)_{\Z}$ (keeping only the $j$-th block in each $\tau$, embedded by Pl\"ucker coordinates), the pull-back of $\overline{\mathcal O}(-1,\dots,-1)_{\mathrm{FS}}$ on $G$ equals the line bundle attached to $\mu_{\mathrm{Gr}}$, and the generic fibre has degree matching the complementary flag factors $\mathrm{fib}$. Since $\mathrm{fib}=(-1)^{d_{\mathrm{Fl}}-d_X}\mathrm{fibClass}(j)$ and $\mu_{\mathrm{Gr}}-\mu_{\mathrm{small}}(j)\in\{0,\sum_{\tau\in\Psi}p_1(\tau)\}$, \cref{res:P9.S5.R02.L2}~(c) and $\deg_{\mathrm{Fl}}(p_1(\tau)H)=0$ give $J_j=(-1)^{d_{\mathrm{Fl}}+d_X}\deg_{\mathrm{Fl}}(\mu_{\mathrm{Gr}}^{d_X}\mathrm{fib})=\deg_{\mathrm{Fl}}(\mu_{\mathrm{Gr}}^{d_X}\mathrm{fibClass}(j))=\mathrm{testDeg}(\Psi,N,j)>0$. By the arithmetic projection formula (\cref{res:P9.S1.R23}) and multilinear expansion of $h_{\mathrm{Fl}}^0(\mathrm{FA}_j)$ into root lines,
+\[
+-h_{\mathrm{Fl}}^0(\mathrm{FA}_j)\,\deg_{\mathcal O(1)_{\mathrm{FS}}}(G_\Q)
+= J_j\,I\bigl(G;\,\overline{\mathcal O}(1,\dots,1)_{\mathrm{FS}}^{d_X+1}\bigr)
+\]
+(formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}LowerBoundFree.\allowbreak{}FlagGrassPush.\allowbreak{}proof} and \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}flag\_\allowbreak{}grassmann\_\allowbreak{}push\_\allowbreak{}of\_\allowbreak{}inputs}, noting $\deg_{\mathcal O(1)_{\mathrm{FS}}}(G_\Q)>0$ by \cref{res:P9.S2.R10} and \cref{res:P9.S1.R12}).
+
+To bound $I\bigl(G;\,\overline{\mathcal O}(1,\dots,1)_{\mathrm{FS}}^{d_X+1}\bigr)$, take any Zariski-dense family of arithmetic curves $W_\zeta\subset G$ parametrized by $\psi$-tuples of root-of-unity matrices $\zeta=(\zeta_\tau)_{\tau\in\Psi}\in M_{\mathsf a\times j}(\mu_\infty(\C))^\psi$ (whose points in each factor $\operatorname{Gr}(j,N)(\C)$ are spanned by the rows of $(I_j\mid Z_\tau)$ with $Z_\tau:=\zeta_\tau^*\in M_{j\times\mathsf a}(\mu_\infty(\C))$). Over each $W_\zeta$, the anchor Pl\"ucker coordinate section (corresponding to the $\{0,\dots,j-1\}$-minor in each factor) has no horizontal zeros, and at every complex point of $W_\zeta$ its Fubini--Study norm satisfies
+\[
+-\log\norm{s_{\mathrm{anchor}}}_{\overline{\mathcal O}(1,\dots,1)_{\mathrm{FS}}}
+= \sum_{\tau\in\Psi}\frac{1}{2}\log\det\bigl(I_j+Z_\tau Z_\tau^*\bigr)
+= \sum_{\tau\in\Psi}\frac{1}{2}\log\det\bigl(I_{\mathsf a}+\zeta_\tau\zeta_\tau^*\bigr)
+\]
+by the Cauchy--Binet formula for the $j\times j$ minors of $(I_j\mid Z_\tau)$ and Sylvester's identity $\det(I_j+Z_\tau Z_\tau^*)=\det(I_{\mathsf a}+Z_\tau^* Z_\tau)=\det(I_{\mathsf a}+\zeta_\tau\zeta_\tau^*)$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}LowerBoundFree.\allowbreak{}GrassHeightEAux.\allowbreak{}log\_\allowbreak{}block} and \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}LowerBoundFree.\allowbreak{}RootLogNormBoundE.\allowbreak{}full}). Since every entry of $\zeta_\tau$ and $Z_\tau$ has modulus $1$, the diagonal entries of $I_{\mathsf a}+\zeta_\tau\zeta_\tau^*$ equal $1+j$ and those of $I_j+Z_\tau Z_\tau^*$ equal $1+\mathsf a$. By Hadamard's determinant inequality for positive definite Hermitian matrices,
+\[
+\det(I_{\mathsf a}+\zeta_\tau\zeta_\tau^*)\le (1+j)^{\mathsf a}\le (N+1)^{\mathsf a},
+\qquad
+\det(I_j+Z_\tau Z_\tau^*)\le (1+\mathsf a)^j\le (N+1)^j,
+\]
+so $\frac{1}{2}\log\det(I_{\mathsf a}+\zeta_\tau\zeta_\tau^*)\le \frac{\min(j,\mathsf a)}{2}\log(N+1)=:\theta_0$ for every $\tau$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}HhTestProof.\allowbreak{}half\_\allowbreak{}log\_\allowbreak{}det\_\allowbreak{}le}). Applying the section recursion (\cref{res:P9.S1.R21}) along $s_{\mathrm{anchor}}$ on $W_\zeta$ gives $I(W_\zeta;\overline{\mathcal O}(1,\dots,1)_{\mathrm{FS}})\le \psi\theta_0\deg_\C(W_\zeta)$ (formalized as \LeanRef{GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}LowerBoundFree.\allowbreak{}RootHeightE.\allowbreak{}full}). Since $\overline{\mathcal O}(1,\dots,1)_{\mathrm{FS}}$ is fibre-nef and semipositive (\cref{res:P9.S1.R02.L1}~(iv)) and the curves $W_\zeta$ are Zariski-dense in $G$, Zhang's upper bound (\cref{res:P9.S2.R25}~(b)) gives
+\[
+I\bigl(G;\,\overline{\mathcal O}(1,\dots,1)_{\mathrm{FS}}^{d_X+1}\bigr)
+\le (d_X+1)\,(\psi\theta_0)\,\deg_{\mathcal O(1)_{\mathrm{FS}}}(G_\Q).
+\]
+Dividing by $\deg_{\mathcal O(1)_{\mathrm{FS}}}(G_\Q)>0$ and multiplying by $J_j>0$ yields the claimed inequality.
+\end{proof}
+
+% ------------------------------------------------------------------ P9.S5.R04
+\begin{proposition}[Heights of the integral flag variety]\label{res:P9.S5.R04}\Origin{F}
+Assume the hypotheses of \cref{res:P9.S5.R01}~\textup{(c)} ($\Psi$ finite non-empty, $N\ge 2$, and $I$ a full arithmetic intersection system satisfying the foundational intersection and Kleiman package). Define the $\R$-linear functional $h_{\mathrm{Fl}}\colon RP(\Psi,N)\to\R$ on monomials by
+\[
+h_{\mathrm{Fl}}(\mathsf x^{\mathsf m}) :=
+\begin{cases}
+(-1)^{d_{\mathrm{Fl}}+1}\,I\bigl(X_{\mathrm{Fl}}(\Psi,N);\,\bar{\mathcal L}_{\mathrm{root}}(\mathbf w_1),\dots,\\
+\qquad\qquad\qquad\qquad\quad\bar{\mathcal L}_{\mathrm{root}}(\mathbf w_{d_{\mathrm{Fl}}+1})\bigr) & \text{if }\deg\mathsf m=d_{\mathrm{Fl}}+1,\\
+0 & \text{otherwise},
+\end{cases}
+\]
+where $\mathbf w=(\mathbf w_1,\dots,\mathbf w_{d_{\mathrm{Fl}}+1})\in(\Psi\times\{0,\dots,N-1\})^{d_{\mathrm{Fl}}+1}$ is any word whose letter multiplicities equal $\mathsf m$ (independent of $\mathbf w$ by symmetry of $I$, \cref{res:P9.S1.R21}). Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=2pt,topsep=2pt]
+\item \emph{Vanishing on walls.} If $\lambda\in\mathrm{Wt}(\Psi,N)$ is dominant and $\lambda_{\tau,i}=\lambda_{\tau,i+1}$ for some $\tau\in\Psi$ and $0\le i<N-1$, then $h_{\mathrm{Fl}}\bigl(L(\lambda)^{d_{\mathrm{Fl}}+1}\bigr)=0$.
+\item \emph{Non-negativity on dominant weights.} For every $\lambda\in\mathrm{Dom}$, $h_{\mathrm{Fl}}\bigl(L(\lambda)^{d_{\mathrm{Fl}}+1}\bigr)\ge 0$.
+\item \emph{Annihilation of $p_1(\tau)$.} For every $\tau\in\Psi$ and every homogeneous $Q\in RP(\Psi,N)$ of degree $d_{\mathrm{Fl}}$, $h_{\mathrm{Fl}}(p_1(\tau)Q)=0$.
+\item \emph{Permutation invariance.} For every $\sigma\in\operatorname{Sym}(\Psi)$ and $F\in RP(\Psi,N)$, $h_{\mathrm{Fl}}(\sigma\cdot F)=h_{\mathrm{Fl}}(F)$, where $(\sigma\cdot F)(\mathsf x_{\tau,i}):=F(\mathsf x_{\sigma(\tau),i})$.
+\item \emph{Test-polynomial bound.} For every $j\in\{1,\dots,N-1\}$,
+\[
+h_{\mathrm{Fl}}(\mathrm{testPoly}_j) \le (d_X+1)\,\mathrm{testDeg}(\Psi,N,j)\,\abs{\Psi}\,\frac{\min(j,N-j)}{2}\log(N+1).
+\]
+\end{enumerate}
+\end{proposition}
+{\raggedright\sloppy\Lean{GlobalTheory.\allowbreak{}T.\allowbreak{}flag\_\allowbreak{}height\_\allowbreak{}test\_\allowbreak{}bound, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}hhFl, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}LowerBoundFree.\allowbreak{}hFlMono, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}I9, GlobalTheory.\allowbreak{}T.\allowbreak{}flag\_\allowbreak{}height\_\allowbreak{}I9\_\allowbreak{}properties, GlobalTheory.\allowbreak{}T.\allowbreak{}flag\_\allowbreak{}height\_\allowbreak{}label\_\allowbreak{}invariant, GlobalTheory.\allowbreak{}T.\allowbreak{}flag\_\allowbreak{}variety\_\allowbreak{}boundary\_\allowbreak{}dimension\_\allowbreak{}drop, GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}HhTestBound, GroundTheory.\allowbreak{}Heights\textsubscript{2}.\allowbreak{}Heights.\allowbreak{}LowerBoundFree.\allowbreak{}GrassmannianHeightZTwo.\allowbreak{}Statement, GlobalTheory.\allowbreak{}T.\allowbreak{}flag\_\allowbreak{}height}\par}
+
+\begin{proof}
+Note first that if $h_{\mathrm{Fl}}^0$ is the functional of \cref{res:P9.S5.R04.L1}~(b), then $h_{\mathrm{Fl}}(F)=h_{\mathrm{Fl}}^0(F^-)$ where $F^-(\mathsf x):=F(-\mathsf x)$, so $h_{\mathrm{Fl}}\bigl(L(\lambda)^{d_{\mathrm{Fl}}+1}\bigr)=\mathrm{eval}_\lambda(H_{\mathrm{Fl}})$ where $H_{\mathrm{Fl}}\in RP(\Psi,N)$ is the homogeneous polarization polynomial of degree $d_{\mathrm{Fl}}+1$ with $H_{\mathrm{Fl}}(\lambda)=h_{\mathrm{Fl}}^0\bigl((\sum_{\tau,i}\lambda_{\tau,i}\mathsf x_{\tau,i})^{d_{\mathrm{Fl}}+1}\bigr)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}flag\_\allowbreak{}height\_\allowbreak{}polynomial\_\allowbreak{}eval} and \LeanRef{GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}HhTestProof.\allowbreak{}hhFl\_\allowbreak{}eq}). For each $\kappa=(\tau,i)\in K_{\mathrm{Fl}}$, let $\bar{\mathcal M}_{\mathrm{fund}}(\kappa)$ be the Fubini--Study line bundle on $X_{\mathrm{Fl}}(\Psi,N)$ of multidegree $\mathbf e_\kappa\in\Z^{K_{\mathrm{Fl}}}$ ($1$ at $\kappa$ and $0$ elsewhere). For every $\lambda\in\Z^{\Psi\times\{0,\dots,N-1\}}$, writing $\delta\lambda_{\tau,i}:=\lambda_{\tau,i}-\lambda_{\tau,i+1}$ for $(\tau,i)\in K_{\mathrm{Fl}}$, the definition of $x_{\mathrm{deg}}$ gives $\sum_{\varpi\in\Psi\times\{0,\dots,N-1\}}\lambda_\varpi x_{\mathrm{deg}}(\varpi)=\sum_{\kappa\in K_{\mathrm{Fl}}}(\delta\lambda_\kappa)\,\mathbf e_\kappa$, and multilinearity of $I$ yields the fundamental-line change of coordinates
+\begin{multline*}
+\mathrm{eval}_\lambda(H_{\mathrm{Fl}}) =\\
+\sum_{\mathbf w\in K_{\mathrm{Fl}}^{d_{\mathrm{Fl}}+1}} I\bigl(X_{\mathrm{Fl}}(\Psi,N);\,\bar{\mathcal M}_{\mathrm{fund}}(\mathbf w_1),\dots,\bar{\mathcal M}_{\mathrm{fund}}(\mathbf w_{d_{\mathrm{Fl}}+1})\bigr)\prod_{\nu=1}^{d_{\mathrm{Fl}}+1}\delta\lambda_{\mathbf w_\nu}
+\end{multline*}
+(formalized as \LeanRef{GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}PB.\allowbreak{}flLines\_\allowbreak{}polys}).
+
+\emph{(i)} Suppose $\lambda_{\tau_0,i_0}=\lambda_{\tau_0,i_0+1}$ for some $\kappa_0=(\tau_0,i_0)\in K_{\mathrm{Fl}}$. In the expansion of $\mathrm{eval}_\lambda(H_{\mathrm{Fl}})$ above, every term with some $\mathbf w_\nu=\kappa_0$ vanishes because $\lambda_{\tau_0,i_0}-\lambda_{\tau_0,i_0+1}=0$. Any remaining word $\mathbf w$ avoids $\kappa_0$, so every bundle $\bar{\mathcal M}_{\mathrm{fund}}(\mathbf w_\nu)$ has degree $0$ at $\kappa_0$ and is therefore the pullback along the block-forgetting projection $K_{\mathrm{Fl}}\setminus\{\kappa_0\}\hookrightarrow K_{\mathrm{Fl}}$ of the corresponding Fubini--Study bundle on the projected variety. When $K_{\mathrm{Fl}}\setminus\{\kappa_0\}\ne\emptyset$, \cref{res:P9.S5.R04.L1}~(a) shows that the projected variety has dimension $d_0+1<d_{\mathrm{Fl}}+1$, so mixed vanishing (\cref{res:P9.S1.R24}) forces $I\bigl(X_{\mathrm{Fl}}(\Psi,N);\,\bar{\mathcal M}_{\mathrm{fund}}(\mathbf w_1),\dots,\bar{\mathcal M}_{\mathrm{fund}}(\mathbf w_{d_{\mathrm{Fl}}+1})\bigr)=0$. When $K_{\mathrm{Fl}}=\{\kappa_0\}$, all bundles are trivial $(0,1)$, whose intersection number vanishes by multilinearity (\cref{res:P9.S1.R21}). Thus $\mathrm{eval}_\lambda(H_{\mathrm{Fl}})=0$ (formalized as \LeanRef{PositivityTheory.\allowbreak{}Xgp.\allowbreak{}block\_\allowbreak{}hermitian\_\allowbreak{}pullback.\allowbreak{}flZero\_\allowbreak{}main} and \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}flag\_\allowbreak{}height\_\allowbreak{}I9\_\allowbreak{}properties}).
+
+\emph{(ii)} For non-negative integer coefficients $c_\kappa\in\N$ ($\kappa\in K_{\mathrm{Fl}}$), $\bar{\mathcal A}:=\bigotimes_{\kappa\in K_{\mathrm{Fl}}}\bar{\mathcal M}_{\mathrm{fund}}(\kappa)^{\otimes c_\kappa}$ is a conjugation-invariant smooth Fubini--Study bundle of non-negative multidegree $(c_\kappa)_\kappa\in\N^{K_{\mathrm{Fl}}}$, hence semipositive everywhere (\cref{res:P9.S1.R02.L1}~(iv)) and monomially bounded on $X_{\mathrm{Fl}}(\Psi,N)$ (since $\abs{z_{\kappa,\mathbf c}}\le\norm{z_\kappa}_2$ on every block, formalized as \LeanRef{PositivityTheory.\allowbreak{}Xgp.\allowbreak{}block\_\allowbreak{}hermitian\_\allowbreak{}pullback.\allowbreak{}FlPos.\allowbreak{}fsHerm\_\allowbreak{}monomials}). By monomial non-negativity (\cref{res:P9.S2.R25}~(c)) on $X_{\mathrm{Fl}}(\Psi,N)$ (using a birational generic point from \cref{res:P9.S1.R01} and \cref{res:P9.S1.R23}), we have $I(X_{\mathrm{Fl}}(\Psi,N);\bar{\mathcal A}^{d_{\mathrm{Fl}}+1})\ge 0$. Expanding multilinearily shows that $\mathrm{eval}_\lambda(H_{\mathrm{Fl}})\ge 0$ whenever all gaps $\lambda_{\tau,i}-\lambda_{\tau,i+1}$ ($0\le i<N-1$) are non-negative integers; approximating any dominant $\lambda\in\mathrm{Dom}$ via $\floor{\lambda_\varpi(\nu+1)}/(\nu+1)$ ($\nu\to\infty$) and using continuity of polynomial evaluation gives $\mathrm{eval}_\lambda(H_{\mathrm{Fl}})\ge 0$ for all $\lambda\in\mathrm{Dom}$ (formalized as \LeanRef{PositivityTheory.\allowbreak{}Xgp.\allowbreak{}block\_\allowbreak{}hermitian\_\allowbreak{}pullback.\allowbreak{}flHeight\_\allowbreak{}nonneg\_\allowbreak{}dominant} and \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}flag\_\allowbreak{}height\_\allowbreak{}I9\_\allowbreak{}properties}).
+
+\emph{(iii)} By linearity it suffices to take $Q=\mathsf x^{\mathsf m}$ of degree $d_{\mathrm{Fl}}$, represented by a word $\mathbf w$ of length $d_{\mathrm{Fl}}$. Then $p_1(\tau)Q=\sum_{i=0}^{N-1}\mathsf x_{\tau,i}\mathsf x^{\mathsf m}$ has total degree $d_{\mathrm{Fl}}+1$, and by multilinearity of $I$ (\cref{res:P9.S1.R21}),
+\begin{multline*}
+h_{\mathrm{Fl}}\bigl(p_1(\tau)\mathsf x^{\mathsf m}\bigr)\\
+= (-1)^{d_{\mathrm{Fl}}+1} I\Bigl(X_{\mathrm{Fl}}(\Psi,N);\,\bar{\mathcal L}_{\mathrm{root}}(\mathbf w_1),\dots,\bar{\mathcal L}_{\mathrm{root}}(\mathbf w_{d_{\mathrm{Fl}}}),\,\bigotimes_{i=0}^{N-1}\bar{\mathcal L}_{\mathrm{root}}(\tau,i)\Bigr).
+\end{multline*}
+By telescoping in the definition of $x_{\mathrm{deg}}(\tau,i)$, we have $\sum_{i=0}^{N-1}x_{\mathrm{deg}}(\tau,i)=0\in\Z^{K_{\mathrm{Fl}}}$ (formalized as \LeanRef{RootFieldNumerics.\allowbreak{}HH.\allowbreak{}sum\_\allowbreak{}xDeg}), so $\bigotimes_{i=0}^{N-1}\bar{\mathcal L}_{\mathrm{root}}(\tau,i)$ has multidegree $0$ and is the trivial bundle $(0,1)$ (cancelling all Fubini--Study norms in the telescoping product, or directly by multilinearity in the last slot of the induced multilinear map on $\Z^{K_{\mathrm{Fl}}}$, formalized as \LeanRef{RootFieldNumerics.\allowbreak{}flag\_\allowbreak{}height\_\allowbreak{}power\_\allowbreak{}sum\_\allowbreak{}zero}). Hence $h_{\mathrm{Fl}}(p_1(\tau)Q)=0$.
+
+\emph{(iv)} Any $\sigma\in\operatorname{Sym}(\Psi)$ induces an isomorphism of the coordinate ring $\Q[Y_{\tau,\nu_1,\nu_2}]$ permuting the $\Psi$-factor, which preserves $\fp_{\mathrm{Fl}}$, acts bijectively on blocks $K_{\mathrm{Fl}}$ with generic-fibre degree~$1$, and maps $\bar{\mathcal L}_{\mathrm{root}}(\tau,i)$ isometrically to $\bar{\mathcal L}_{\mathrm{root}}(\sigma(\tau),i)$. By the projection formula (\cref{res:P9.S1.R23}~(a)), $I$ is invariant on every word $\mathbf w$ of length $d_{\mathrm{Fl}}+1$ under replacing $\mathbf w_\nu=(\tau_\nu,i_\nu)$ by $(\sigma(\tau_\nu),i_\nu)$, and linearity gives $h_{\mathrm{Fl}}(\sigma\cdot F)=h_{\mathrm{Fl}}(F)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}hhFl\_\allowbreak{}labelInv}).
+
+\emph{(v)} Recall $\mu_{\mathrm{Gr}}=\sum_{\tau\in\Psi}\sum_{i=j}^{N-1}\mathsf x_{\tau,i}$, and note that $\mathrm{testPoly}_j$ equals $\mu_{\mathrm{small}}(j)^{d_X+1}\mathrm{fibClass}(j)$ while $\mathrm{fibClass}(j)=(-1)^{d_{\mathrm{Fl}}-d_X}\mathrm{fib}$ and $\mathrm{fibClass}(j)^-=\mathrm{fib}$ (under $\mathsf x\mapsto-\mathsf x$). Since either $\mu_{\mathrm{small}}(j)=\mu_{\mathrm{Gr}}$ (when $N-j\le j$) or $\mu_{\mathrm{Gr}}-\mu_{\mathrm{small}}(j)=\sum_{\tau\in\Psi}p_1(\tau)$ (when $N-j>j$), expanding $\mu_{\mathrm{Gr}}^{d_X+1}-\mu_{\mathrm{small}}(j)^{d_X+1}$ as a multiple of $\sum_{\tau\in\Psi}p_1(\tau)$ and applying~\textup{(iii)} shows that
+\[
+h_{\mathrm{Fl}}(\mathrm{testPoly}_j)
+= h_{\mathrm{Fl}}\bigl(\mu_{\mathrm{Gr}}^{d_X+1}\mathrm{fibClass}(j)\bigr)
+= h_{\mathrm{Fl}}^0\bigl((-\mu_{\mathrm{Gr}})^{d_X+1}\mathrm{fib}\bigr)
+= -h_{\mathrm{Fl}}^0\bigl(\mathrm{FA}_j\bigr)
+\]
+(using $d_X+1+d_X\equiv 1\pmod 2$, formalized as \LeanRef{GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}HhTestProof.\allowbreak{}hhFl\_\allowbreak{}test} and \LeanRef{GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}HhTestProof.\allowbreak{}hhFl\_\allowbreak{}muR}). Moreover, by the same reduction modulo $\sum_\tau p_1(\tau)$ using $\deg_{\mathrm{Fl}}(p_1(\tau)G)=0$, we have $J_j=\mathrm{testDeg}(\Psi,N,j)$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}CompanionTheory.\allowbreak{}Ar.\allowbreak{}Top.\allowbreak{}HhTestProof.\allowbreak{}testDeg\_\allowbreak{}eq}). Substituting $J_j=\mathrm{testDeg}(\Psi,N,j)$ into \cref{res:P9.S5.R04.L1}~(b) yields~\textup{(v)}.
+\end{proof}
+
+\endgroup

@@ -1,0 +1,28 @@
+[
+ {
+  "compiled": true,
+  "blockers": 0,
+  "majors": 6,
+  "minors": 4,
+  "origin_R_now": 130,
+  "rows_status_changed": 8,
+  "fields_checked": 443,
+  "sample_checked": 118,
+  "sample_wrong": 17,
+  "summary": "Ran 10:38-10:57 PST; P10_S5_a as at 10:54 (new lemmas F). R recount 130=102+28, rows exact. Column 5 was stale on 8 rows: 5 have ledgers (P8.S4.R31's lists an unwritten step) and 3 proofs say they follow Lean; legend now 77/21/15/5. Appendix A count stale (276, not 269). Other repairs: P9.S8.R02 misquote, P8.S7.R02 column 2, six non-verbatim quotes, eight (+N) counts. B.3: 30 records plus JoinOut match Lean (443), 262 adapters exist, modes consistent; 71 rows sampled, no wrong assignment. Two statements fixed (Chebotarev x3, chowInt). Builds clean; text dated 9 Dec. Review: reviews/P16_S13_b.review2.md.",
+  "label": "stageF:B23"
+ },
+ {
+  "compiled": true,
+  "rows": 5085,
+  "results_in_paper": 5201,
+  "missing_rows": 0,
+  "dead_rows": 0,
+  "left_out": 117,
+  "referee_repairs_kept": 75,
+  "sample_checked": 40,
+  "sample_wrong": 12,
+  "summary": "I regenerated B.1 by script from the section files as they stood at 11:18 PST, after P10_S5_a's last edit at 11:14. The build has 0 undefined control sequences and 0 duplicate labels. My independent audit passed: every declaration, place and printed count checks out. I kept the referee's def:P1S3-window row and its fixes to the evidence reader; 74 of its 100 hand-set codes come out the same today. 12 sampled codes disagreed (wrong attribution within a line, missed tags, range headings, a stray INFERRED); I fixed the script and they come out right now. A fresh 32-row check found 2 more, also fixed. Doubts: the evidence codes are still a heuristic reading of the reports. 17 names on \\Lean lines are not in the index. label_index.tsv is stale.",
+  "label": "stageF:B1"
+ }
+]

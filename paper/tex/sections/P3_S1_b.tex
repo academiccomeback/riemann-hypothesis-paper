@@ -1,0 +1,326 @@
+% P3_S1_b.tex -- Part III, Section 1 (chunk 2 of 3): units P3.S1.R10d to P3.S1.R19 of
+% blueprint/results_part3.jsonl, in file order. Body only.
+
+% ---------------------------------------------------------------- R10d
+\begin{theorem}[The canonical steps]\label{res:P3.S1.R10d}\Origin{C}
+Let $\mathcal R$ be a ring, $V$ a left $\mathcal R$-module, $\mathcal E$ a finite-dimensional real inner product space, $\rho\colon V\to\mathcal E$ additive, $L\subseteq V$ a $\rho$-lattice \textup{(\cref{res:P3.S1.R10})} and $\theta\in\R$. Then \textup{(a)} $L_{\ge\theta}$ is saturated in $L$; \textup{(b)} if $L_{\ge\theta}\ne0$, then $\mumin^{\rho}(L_{\ge\theta})\ge\theta$; \textup{(c)} every non-zero $\mathcal R$-submodule $N\subseteq L$ with $\mumin^{\rho}(N)\ge\theta$ is contained in $L_{\ge\theta}$; \textup{(d)} for every $\mathcal R$-submodule $N$ with $L_{\ge\theta}\subsetneq N\subseteq L$, $\deg_\rho N-\deg_\rho L_{\ge\theta}<\theta\,(\rk_\rho N-\rk_\rho L_{\ge\theta})$.
+\end{theorem}
+{\raggedright\Lean{Formalism.HN.hnStep\_spec, Formalism.HN.hnStep\_of}}
+
+\begin{proof}
+This is the step of slopes $\ge\theta$ of the Harder--Narasimhan filtration (\cref{res:A.3.2}). As the statement concerns submodules over an arbitrary ring, we give the deduction from \cref{res:P3.S1.R10a,res:P3.S1.R10b,res:P3.S1.R10c} made in the formalization. ``Submodule'' means $\mathcal R$-submodule of $L$ (a $\rho$-lattice by \cref{res:P3.S1.R10a}~(a)); $\rk,\deg$ are $\rk_\rho,\deg_\rho$; $\gamma(N)=\deg N-\theta\rk N$.
+
+(1) $\gamma(A)+\gamma(B)\le\gamma(A+B)+\gamma(A\cap B)$ for submodules $A,B$ (\cref{res:P3.S1.R10b}; the rank identity cancels the terms in $\theta$).
+(2) Say that $M$ has (P) if $\gamma(N)\le\gamma(M)$ for all submodules $N\subseteq M$. For $M\ne0$, \cref{res:P3.S1.R10c}~(b) for $M$ says that $\theta\le\mumin^\rho(M)$ if and only if $M$ has (P); $0$ has (P) as $\gamma(0)=0$.
+(3) If $F$ has (P) and $N$ is a submodule, then $\gamma(N)\le\gamma(N+F)$, by (1) and $\gamma(N\cap F)\le\gamma(F)$.
+(4) If $A,B$ have (P), so has $A+B$: for $N\subseteq A+B$, $\gamma(N)\le\gamma(N+A)$ by (3), and, as $N+A+B=A+B$, $\gamma(N+A)+\gamma(B)\le\gamma(A+B)+\gamma((N+A)\cap B)\le\gamma(A+B)+\gamma(B)$ by (1).
+
+Let $\mathcal S$ be the set of non-zero submodules $N$ with $\mumin^\rho(N)\ge\theta$ and $F=L_{\ge\theta}=\sum_{N\in\mathcal S}N$. By \cref{res:P3.S1.R10a}~(f), $F=N_1+\dots+N_p$ with $N_i\in\mathcal S$ ($p\ge0$), so $F$ has (P) by (2) and (4). This gives (b) by (2); (c) is the definition of $F$.
+
+(a) By \cref{res:P3.S1.R10a}~(e) there is $F'\supseteq F$ with $\rho(F')=\rho(L)\cap\R\rho(F)$; then $\R\rho(F')=\R\rho(F)$, so $F'$ is saturated, and $\rk F'=\rk F$ by (G3) after \cref{res:P3.S1.R01}. If $F'\ne0$ and $M\subseteq F'$, then $\gamma(M)\le\gamma(M+F)$ by (3), and $F\subseteq M+F\subseteq F'$ gives $\rk(M+F)=\rk F'$ and $\deg(M+F)\le\deg F'$ (\cref{res:P3.S1.R10a}~(b)); so $F'$ has (P), $F'\in\mathcal S$, and $F=F'$. If $F'=0$, $F=0$ is saturated.
+
+(d) Suppose $F\subsetneq N\subseteq L$ and $\gamma(N)\ge\gamma(F)$. As $F$ is saturated, $\rk Z>\rk F$ whenever $F\subsetneq Z\subseteq L$ (\cref{res:P3.S1.R10a}~(b),(c)). \Cref{res:P3.S1.R10c}~(a) with $S=F$ gives a saturated $N_0\supsetneq F$ with
+\begin{equation}\label{eq:R10d-ratio}
+(\deg N'-\deg F)\,\delta_0\le y_0\,(\rk N'-\rk F)\qquad(F\subsetneq N'\subseteq L),
+\end{equation}
+where $\delta_0=\rk N_0-\rk F>0$, $y_0=\deg N_0-\deg F$. For $N'=N$ this gives $y_0\ge\theta\delta_0$. Let $M\subseteq N_0$; $\gamma(M)\le\gamma(M+F)$ by (3). If $M+F=F$, then $\gamma(M+F)=\gamma(F)\le\gamma(N_0)$. Otherwise $\delta'=\rk(M+F)-\rk F\in(0,\delta_0]$ and by \eqref{eq:R10d-ratio}
+$\delta_0(\gamma(M+F)-\gamma(F))\le(y_0-\theta\delta_0)\delta'\le\delta_0(\gamma(N_0)-\gamma(F))$. So $N_0$ has (P), $N_0\in\mathcal S$ and $N_0\subseteq F$, a contradiction.
+\end{proof}
+
+% ---------------------------------------------------------------- R10e
+\begin{theorem}[Slope list and polygon]\label{res:P3.S1.R10e}\Origin{C}
+In the situation of \cref{res:P3.S1.R10d}, let $s=\rk_\rho L$, $\lambda_1(L),\dots,\lambda_s(L)$ the slope list and $P_L$ the polygon of $L$. Then \textup{(a)} the $\lambda_i(L)$ are real numbers and $\lambda_1(L)\ge\dots\ge\lambda_s(L)$; \textup{(b)} $\#\{i:\lambda_i(L)\ge\theta\}=\rk_\rho(L_{\ge\theta})$ for every $\theta\in\R$; \textup{(c)} $\sum_{i=1}^{s}\lambda_i(L)=\deg_\rho L$; \textup{(d)} $\deg_\rho N\le P_L(\rk_\rho N)$ for every $\mathcal R$-submodule $N\subseteq L$; \textup{(e)} $\deg_\rho(L_{\ge\theta})=P_L(\rk_\rho L_{\ge\theta})$ for every $\theta\in\R$.
+\end{theorem}
+{\raggedright\Lean{Formalism.HN.polygon\_slopes\_characterization, Formalism.HN.hnSlopes, Formalism.HN.hnSlopes\_of}}
+
+\begin{proof}
+Classical (\cref{res:A.3.2}); we deduce it from \cref{res:P3.S1.R10d} as the formalization does. Write $\rk,\deg$ for $\rk_\rho,\deg_\rho$, $\lambda_i=\lambda_i(L)$, $H(\theta)=L_{\ge\theta}$, $\beta(\theta)=\rk H(\theta)$. For $\theta\le\theta'$ the family defining $H(\theta')$ is contained in that defining $H(\theta)$, so $H(\theta')\subseteq H(\theta)$ and $\beta(\theta')\le\beta(\theta)\le s$. If $L\ne0$, $H(\mumin^\rho(L))=L$. If $H(\theta)\ne0$, \cref{res:P3.S1.R10d}~(b) and \cref{res:P3.S1.R10c}~(b) give $\theta\le\mumin^\rho(H(\theta))\le\operatorname{slope}_\rho H(\theta)\le\mumax^\rho(L)$ (the last as $H(\theta)$ is a non-zero submodule of $L$).
+
+\emph{Key claim: for $1\le i\le s$, $\beta(\theta)\ge i$ if and only if $\theta\le\lambda_i$.} The set $T_i=\{\theta:\beta(\theta)\ge i\}$ contains $\mumin^\rho(L)$ and is bounded by $\mumax^\rho(L)$; so $\lambda_i=\sup T_i\in\R$ and ``only if'' holds. For $\theta<\lambda_i$ some $\theta'>\theta$ lies in $T_i$, so $\beta(\theta)\ge i$; let $c\ge i$ be the least value of $\beta$ on $(-\infty,\lambda_i)$, attained at $\theta_0$. For $\theta_0\le\theta<\lambda_i$, $H(\theta)\subseteq H(\theta_0)$ are saturated of rank $c$, hence equal (\cref{res:P3.S1.R10d}~(a), \cref{res:P3.S1.R10a}~(c)), so $\theta\le\mumin^\rho(H(\theta_0))$ by \cref{res:P3.S1.R10d}~(b). Thus $\lambda_i\le\mumin^\rho(H(\theta_0))$, $H(\theta_0)\subseteq H(\lambda_i)$ (\cref{res:P3.S1.R10d}~(c)) and $\beta(\lambda_i)\ge i$; ``if'' follows by monotonicity.
+
+(a) For $i\le i'$, $\beta(\lambda_{i'})\ge i'\ge i$, so $\lambda_{i'}\le\lambda_i$. (b) The left side is $\#\{i\le s:i\le\beta(\theta)\}=\beta(\theta)$.
+
+(e) Induction on $c=\beta(\theta)$; for $c=0$ both sides vanish. Let $c\ge1$ and $\vartheta=\lambda_c$. Then $\theta\le\vartheta$, $c\le\beta(\vartheta)\le\beta(\theta)=c$, so $H(\vartheta)=H(\theta)$. For $\eta>0$ let $c'=\beta(\vartheta+\eta)<c$; by induction $\deg H(\vartheta+\eta)=P_L(c')$. By \cref{res:P3.S1.R10d}~(d) at level $\vartheta+\eta$, and \cref{res:P3.S1.R10c}~(b) for $H(\vartheta)$ (whose $\mumin^\rho$ is $\ge\vartheta$), $\deg H(\vartheta)-P_L(c')$ lies in $[\vartheta(c-c'),(\vartheta+\eta)(c-c')]$. So does $P_L(c)-P_L(c')=\sum_{c'<i\le c}\lambda_i$, as $\vartheta=\lambda_c\le\lambda_i<\vartheta+\eta$ for $c'<i\le c$ by (a) and the key claim. Hence $\abs{\deg H(\theta)-P_L(c)}\le\eta s$ for all $\eta>0$.
+
+(c) For $L\ne0$ apply (e) at $\theta=\mumin^\rho(L)$; for $L=0$ both sides are $0$.
+
+(d) For $N=0$ both sides vanish. If $N\ne0$, let $l=\rk N$, $\vartheta=\lambda_l$, $H=H(\vartheta)$, $c=\rk H\ge l$ and $\gamma(Z)=\deg Z-\vartheta\rk Z$. By (1), (2) of the proof of \cref{res:P3.S1.R10d} and \cref{res:P3.S1.R10d}~(b),(d), $\gamma(N)+\gamma(H)\le\gamma(N+H)+\gamma(N\cap H)\le2\gamma(H)$. By (e) and (a), $\deg N-\vartheta l=\gamma(N)\le\gamma(H)=P_L(c)-\vartheta c=P_L(l)-\vartheta l+\sum_{l<i\le c}(\lambda_i-\vartheta)\le P_L(l)-\vartheta l$.
+\end{proof}
+
+% ---------------------------------------------------------------- R10f
+\begin{lemma}[Degree under a bounded additive map]\label{res:P3.S1.R10f.L1}\Origin{F}
+Let $G$ be an abelian group, $\mathcal E,\mathcal F$ finite-dimensional real inner product spaces, $\alpha\colon G\to\mathcal E$, $\beta\colon G\to\mathcal F$ additive with $\ker\alpha=\ker\beta$ and discrete images, and $C>0$ with $\norm{\beta(g)}\le C\norm{\alpha(g)}$ for all $g\in G$. Then $\rk\beta(G)=\rk\alpha(G)=:s$ and $\deg\beta(G)\ge\deg\alpha(G)-s\log C$.
+\end{lemma}
+{\raggedright\Lean{Formalism.HN.rank\_range\_eq\_and\_degree\_le, Formalism.F.GramDetLe}}
+
+\begin{proof}
+$\alpha(g)\mapsto\beta(g)$ is a well-defined group isomorphism $\jmath\colon\alpha(G)\to\beta(G)$. Let $(e_i)$ be a $\Z$-basis of $\alpha(G)$, $e'_i=\jmath(e_i)$, and $\operatorname{Gram}(e)=(\langle e_i,e_l\rangle)_{i,l}$. Then $\norm{\sum c_ie'_i}\le C\norm{\sum c_ie_i}$ for $c\in\Z^s$, hence for $c\in\Q^s$ by homogeneity and for $c\in\R^s$ by continuity: $\operatorname{Gram}(e')\le C^2\operatorname{Gram}(e)$ as quadratic forms, $\operatorname{Gram}(e)$ being positive definite ($(e_i)$ is $\R$-linearly independent by (G1) after \cref{res:P3.S1.R01}). By monotonicity of the determinant on positive semi-definite matrices (Horn--Johnson, \emph{Matrix Analysis}, Cor.~7.7.4), $\det\operatorname{Gram}(e')\le C^{2s}\det\operatorname{Gram}(e)$, i.e.\ $\covol\beta(G)\le C^s\covol\alpha(G)$.
+\end{proof}
+
+\begin{lemma}[Projections and bounded additive maps]\label{res:P3.S1.R10f.L2}\Origin{F}
+Let $G,\mathcal E,\mathcal F,\alpha,\beta$ be as in \cref{res:P3.S1.R10f.L1} without the conditions on kernels and images, $C\in\R$ with $\norm{\beta(g)}\le C\norm{\alpha(g)}$ for all $g$, $S\subseteq G$, $U'\subseteq\mathcal F$ a subspace with $\beta(S)\subseteq U'$, and $p,p'$ the orthogonal projections onto $(\R\alpha(S))^\perp$, $U'^\perp$. Then $\norm{p'\beta(g)}\le C\norm{p\,\alpha(g)}$ for all $g\in G$.
+\end{lemma}
+{\raggedright\Lean{Formalism.HN.norm\_starProjection\_le}}
+
+\begin{proof}
+Let $g\in G$. If $C<0$, then $0\le\norm{\beta(g)}\le C\norm{\alpha(g)}\le0$, so $\beta(g)=0$ and $C\norm{\alpha(g)}=0$, hence $\alpha(g)=0$ as $C\ne0$; since $p'$ and $p$ are linear, both sides of the assertion are $0$.
+
+Let now $C\ge0$. Write $\alpha(g)-p\alpha(g)=\sum_{i\le l}c_i\alpha(s_i)$ with $s_i\in S$, $c_i\in\R$ (this vector lies in $(\R\alpha(S))^{\perp\perp}=\R\alpha(S)$, $\mathcal E$ being finite-dimensional). For an integer $\vartheta\ge1$ choose integers $c_i(\vartheta)$ with $\abs{\vartheta c_i-c_i(\vartheta)}\le\frac12$ and let $g_\vartheta=\vartheta g-\sum_ic_i(\vartheta)s_i$. Then $p'\beta(g_\vartheta)=\vartheta p'\beta(g)$ (as $p'\beta(s_i)=0$) and $\alpha(g_\vartheta)=\vartheta p\alpha(g)+\sum_i(\vartheta c_i-c_i(\vartheta))\alpha(s_i)$, so $\norm{\alpha(g_\vartheta)}\le\vartheta\norm{p\alpha(g)}+\sum_i\norm{\alpha(s_i)}$ by the triangle inequality. Using $\norm{p'v}\le\norm v$ for $v\in\mathcal F$, the hypothesis at $g_\vartheta$, and multiplying the last inequality by $C\ge0$, we get
+$\vartheta\norm{p'\beta(g)}\le\norm{\beta(g_\vartheta)}\le C\norm{\alpha(g_\vartheta)}\le C\vartheta\norm{p\alpha(g)}+C\sum_i\norm{\alpha(s_i)}$. Divide by $\vartheta$ and let $\vartheta\to\infty$.
+\end{proof}
+
+\begin{theorem}[Slope inequality for a bounded module map]\label{res:P3.S1.R10f}\Origin{C}
+Let $\mathcal R$ be a ring, $V,W$ left $\mathcal R$-modules, $\mathcal E,\mathcal F$ finite-dimensional real inner product spaces, $\rho\colon V\to\mathcal E$, $\rho'\colon W\to\mathcal F$ additive, $L\subseteq V$ a $\rho$-lattice, $M\subseteq W$ a $\rho'$-lattice, $\varphi\colon L\to M$ $\mathcal R$-linear and $C>0$ with $\norm{\rho'(\varphi z)}\le C\norm{\rho(z)}$ for $z\in L$. Then \textup{(a)} if $\varphi\ne0$: $\mumin^\rho(L)-\log C\le\mumin^{\rho'}(\varphi(L))$ and $\mumin^\rho(L)\le\mumax^{\rho'}(M)+\log C$; \textup{(b)} if $\varphi$ is injective and $L\ne0$: $\mumax^\rho(L)\le\mumax^{\rho'}(M)+\log C$.
+\end{theorem}
+{\raggedright\Lean{Formalism.HN.slope\_inequality\_general, Formalism.HN.slopeIneq, Formalism.HN.slopeIneq\_of}}
+
+\begin{proof}
+Bost's slope inequality in its Euclidean form (\cref{res:A.3.3}); we give the proof of the formalization in this generality. Ranks and degrees are taken for $\rho$ or $\rho'$ as the module requires.
+
+(a) $I=\varphi(L)\ne0$ is a $\rho'$-lattice, and $L\ne0$. By \cref{res:P3.S1.R10c}~(b) for $I$ we must show $(\mumin^\rho(L)-\log C)(\rk I-\rk N')\le\deg I-\deg N'$ for every submodule $N'\subseteq I$. Let $N''$ be the saturation of $N'$ in $I$ (\cref{res:P3.S1.R10a}~(e)); $N''$ is saturated, $\rk N''=\rk N'$ by (G3) after \cref{res:P3.S1.R01}, and $\deg N'\le\deg N''$ (\cref{res:P3.S1.R10a}~(b)). Let $N=\{z\in L:\varphi(z)\in N''\}$ and $p,p'$ the projections onto $(\R\rho(N))^\perp$, $(\R\rho'(N''))^\perp$. \Cref{res:P3.S1.R10f.L2} ($G=L$, $\alpha=\rho$, $\beta=\rho'\varphi$, $S=N$, $U'=\R\rho'(N'')$) gives $\norm{p'\rho'(\varphi z)}\le C\norm{p\rho(z)}$. If $p\rho(z)=0$, then $\rho'(\varphi z)\in\rho'(I)\cap\R\rho'(N'')=\rho'(N'')$, so $\varphi z\in N''$ ($\rho'$ is injective on $M$) and $z\in N$. Hence $N$ is saturated in $L$, and $p\rho(z)=0$ if and only if $p'\rho'(\varphi z)=0$. The images of $p\rho|_L$ and $p'\rho'\varphi$ are $\rho(L)/\!\!/\rho(N)$ and $\rho'(I)/\!\!/\rho'(N'')$, discrete with degrees $\deg L-\deg N$, $\deg I-\deg N''$ and ranks $\rk L-\rk N$, $\rk I-\rk N''$ (\cref{res:P3.S1.R10a}~(d)). By \cref{res:P3.S1.R10f.L1} these ranks are equal, to $s_0=\rk I-\rk N'$, and with \cref{res:P3.S1.R10c}~(b) for $L$:
+$\deg I-\deg N'\ge\deg I-\deg N''\ge\deg L-\deg N-s_0\log C\ge(\mumin^\rho(L)-\log C)s_0$.
+Then $\mumin^\rho(L)-\log C\le\mumin^{\rho'}(I)\le\operatorname{slope}_{\rho'}I\le\mumax^{\rho'}(M)$ by \cref{res:P3.S1.R10c}~(b).
+
+(b) $M\ne0$. For $N\subseteq L$, \cref{res:P3.S1.R10f.L1} ($G=N$, $\alpha=\rho$, $\beta=\rho'\varphi$, both injective) gives $\rk\varphi N=\rk N$ and $\deg N\le\deg\varphi(N)+\rk N\log C\le(\mumax^{\rho'}(M)+\log C)\rk N$ (\cref{res:P3.S1.R10c}~(b) for $M$); conclude by \cref{res:P3.S1.R10c}~(b) for $L$.
+\end{proof}
+
+% ---------------------------------------------------------------- R10g
+\begin{theorem}[Sums of semistable pieces; orthogonal sums]\label{res:P3.S1.R10g}\Origin{C}
+Let $\mathcal R,V,\mathcal E,\rho$ be as in \cref{res:P3.S1.R10d}. \textup{(a)} If $L\subseteq V$ is a $\rho$-lattice, $\theta\in\R$ and $(A_i)_{i\in I}$ a finite non-empty family of non-zero $\mathcal R$-submodules of $L$ with $\mumin^\rho(A_i)\ge\theta$, then $\mumin^\rho(\sum_iA_i)\ge\theta$. \textup{(b)} If $A,B\subseteq V$ are $\rho$-lattices with $\langle\rho(z),\rho(y)\rangle=0$ for $z\in A$, $y\in B$, then $A+B$ is a $\rho$-lattice, $A\cap B=0$, $\deg_\rho(A+B)=\deg_\rho A+\deg_\rho B$, and if $A\ne0\ne B$,
+\begin{gather*}
+\mumax^\rho(A+B)=\max\bigl(\mumax^\rho(A),\mumax^\rho(B)\bigr),\\
+\mumin^\rho(A+B)=\min\bigl(\mumin^\rho(A),\mumin^\rho(B)\bigr).
+\end{gather*}
+\end{theorem}
+{\raggedright\Lean{Formalism.HN.polygon\_slope\_sum, Formalism.HN.hnSum, Formalism.HN.hnSum\_of, Formalism.HN.hnSum\_orth}}
+
+\begin{proof}
+Classical (\cref{res:A.3.2}); we follow the formalization. (a) By (2) and (4) of the proof of \cref{res:P3.S1.R10d}, $\sum_iA_i\ne0$ has property (P), so (2) applies.
+
+(b) $\R\rho(A)\perp\R\rho(B)$. If $\rho(y_1+y_2)=\rho(y'_1+y'_2)$ ($y_1,y'_1\in A$, $y_2,y'_2\in B$), then $\rho(y_1-y'_1)=\rho(y'_2-y_2)$ is orthogonal to itself, so $y_1=y'_1$, $y_2=y'_2$; likewise $A\cap B=0$. The projections onto $\R\rho(A)$, $\R\rho(B)$ map $\rho(A+B)=\rho(A)\oplus\rho(B)$ onto $\rho(A)$, $\rho(B)$, so $\rho(A+B)$ is discrete; the union of $\Z$-bases has block-diagonal Gram matrix, so ranks add and covolumes multiply. For $N\subseteq A+B$, put $B_N=B\cap(N+A)$; then $N+A=A+B_N$ (orthogonal), and \cref{res:P3.S1.R10b} for $N,A$ gives $\deg N\le\deg(N\cap A)+\deg B_N$, $\rk N=\rk(N\cap A)+\rk B_N$; by \cref{res:P3.S1.R10c}~(b) for $A$ and $B$, $\deg N\le\max(\mumax^\rho(A),\mumax^\rho(B))\rk N$. This gives $\mumax^\rho(A+B)\le\max$; the reverse inequality holds as submodules of $A$ and of $B$ are submodules of $A+B$. $\mumin^\rho(A+B)\ge\min$ by (a). For $N\subseteq A$, \cref{res:P3.S1.R10c}~(b) for $A+B$ at $\theta=\mumin^\rho(A+B)$ applied to the orthogonal sum $N+B$ gives $\theta(\rk A-\rk N)\le\deg A-\deg N$, so $\theta\le\mumin^\rho(A)$; likewise for $B$.
+\end{proof}
+
+% ---------------------------------------------------------------- R10h
+\begin{theorem}[Shift invariance]\label{res:P3.S1.R10h}\Origin{C}
+Let $\mathcal R$ be a ring, $V$ a left $\mathcal R$-module, $\mathcal E,\mathcal E_2$ finite-dimensional real inner product spaces, $\rho\colon V\to\mathcal E$, $\rho_2\colon V\to\mathcal E_2$ additive, $L\subseteq V$ an $\mathcal R$-submodule which is a $\rho$-lattice and a $\rho_2$-lattice, and $c\in\R$ with $\rk_{\rho_2}N=\rk_\rho N$ and $\deg_{\rho_2}N=\deg_\rho N+c\rk_\rho N$ for all $\mathcal R$-submodules $N\subseteq L$. Then \textup{(a)} an $\mathcal R$-submodule is saturated in $L$ for $\rho_2$ if and only if it is for $\rho$; \textup{(b)} if $L\ne0$: $\mumax^{\rho_2}(L)=\mumax^\rho(L)+c$, $\mumin^{\rho_2}(L)=\mumin^\rho(L)+c$; \textup{(c)} the canonical step of level $\theta+c$ for $\rho_2$ equals that of level $\theta$ for $\rho$; \textup{(d)} $P^{\rho_2}_L(l)=P^\rho_L(l)+c\min(l,\rk_\rho L)$ for every integer $l\ge0$.
+\end{theorem}
+{\raggedright\Lean{Formalism.HN.shiftInvariance, Formalism.HN.shiftInvariance\_of}}
+
+\begin{proof}
+Elementary; we follow the formalization. (a) $N\subseteq L$ is saturated if and only if every $N'$ with $N\subseteq N'\subseteq L$ and $\rk N'=\rk N$ equals $N$: ``only if'' is \cref{res:P3.S1.R10a}~(c); for ``if'' take for $N'$ the saturation of $N$ (\cref{res:P3.S1.R10a}~(e)), of the same rank by (G3) after \cref{res:P3.S1.R01}. The criterion only involves ranks. (b) By \cref{res:P3.S1.R10c}~(b), $\mumax^{\rho_2}(L)\le\theta$ iff $\deg_\rho N\le(\theta-c)\rk N$ for all $N$ iff $\mumax^\rho(L)\le\theta-c$; similarly $\theta\le\mumin^{\rho_2}(L)$ iff $\theta-c\le\mumin^\rho(L)$. (c) Apply (b) to every non-zero $N\subseteq L$: the families defining the two steps coincide. (d) By (c) and \cref{res:P3.S1.R10e}~(a),(b), $\rk L^{\rho_2}_{\ge\theta}\ge i$ iff $\theta-c\le\lambda_i(L)$; so the slope list for $\rho_2$ is $(\lambda_i(L)+c)_i$, of the same length $\rk_\rho L$.
+\end{proof}
+
+% ---------------------------------------------------------------- R10i
+\begin{theorem}[Duality of discrete subgroups of a Euclidean space]\label{res:P3.S1.R10i}\Origin{C}
+Let $\mathcal E$ be a finite-dimensional real inner product space and $\Lambda\subseteq\mathcal E$ a discrete subgroup with dual $\Lambda^*$ \textup{(\cref{res:P3.S1.R10}~(i))}. Then $\Lambda^*$ is discrete, $\R\Lambda^*=\R\Lambda$, $\rk\Lambda^*=\rk\Lambda$, $\deg\Lambda^*=-\deg\Lambda$ and $\Lambda^{**}=\Lambda$; if $(e_i)$ is a $\Z$-basis of $\Lambda$, the $e_i^*\in\R\Lambda$ with $\langle e_i^*,e_l\rangle=\delta_{il}$ form a $\Z$-basis of $\Lambda^*$.
+\end{theorem}
+{\raggedright\Lean{Formalism.HN.duality\_basic}}
+
+\begin{proof}
+Classical (\cref{res:A.3.2}). $(e_i)$ is an $\R$-basis of $\R\Lambda$ ((G1) after \cref{res:P3.S1.R01}) with Gram matrix $\Gamma>0$; $e_i^*=\sum_l(\Gamma^{-1})_{li}e_l$. The $e_i^*\in\R\Lambda$ are $\R$-linearly independent (as $\langle e_i^*,e_l\rangle=\delta_{il}$) and every $y\in\R\Lambda$ equals $\sum_i\langle y,e_i\rangle e_i^*$; hence $\Lambda^*=\bigoplus\Z e_i^*$ is discrete ((G1) after \cref{res:P3.S1.R01}) with $\R\Lambda^*=\R\Lambda$, $\rk\Lambda^*=\rk\Lambda$, and Gram matrix $\Gamma^{-1}$, so $\covol\Lambda^*=\covol(\Lambda)^{-1}$. The dual basis of $(e_i^*)$ is $(e_i)$, so $\Lambda^{**}=\Lambda$.
+\end{proof}
+
+% ---------------------------------------------------------------- R10j
+\begin{lemma}[Gram determinants and orthogonal decompositions]\label{res:P3.S1.R10j.L1}\Origin{F}
+Let $P$ be a finite set, $\mathcal E,\mathcal E'$ finite-dimensional real inner product spaces with families $(\mathcal E_v)_{v\in P}$, $(\mathcal E'_v)_{v\in P}$ of pairwise orthogonal subspaces, $T\colon\mathcal E\to\mathcal E'$ linear and $c_v\ge0$ with $T(\mathcal E_v)\subseteq\mathcal E'_v$ and $\norm{Tz}\le c_v\norm z$ for $z\in\mathcal E_v$. Let $W\subseteq\mathcal E$ be a subspace with $W=\sum_v(W\cap\mathcal E_v)$ and $e=(e_i)$ a basis of $W$. Then $\det\operatorname{Gram}(Te)\le\prod_vc_v^{2\dim(W\cap\mathcal E_v)}\det\operatorname{Gram}(e)$, with equality if $\langle Tz,Ty\rangle=c_v^2\langle z,y\rangle$ for $z,y\in\mathcal E_v$, for every $v$.
+\end{lemma}
+{\raggedright\Lean{Formalism.HN.gram\_block\_determinant, Formalism.HN.GramBlock}}
+
+\begin{proof}
+Replacing $e$ by $eQ$ ($Q$ invertible) multiplies both sides by $\det(Q)^2$, so we may take for $e$ a union of orthonormal bases of the pairwise orthogonal $W_v=W\cap\mathcal E_v$ (then $W=\bigoplus_vW_v$); then $\operatorname{Gram}(e)=1$. By Hadamard's inequality (\cref{res:A.3.6}), $\det\operatorname{Gram}(Te)\le\prod_i\norm{Te_i}^2\le\prod_vc_v^{2\dim W_v}$. In the isometric case $\operatorname{Gram}(Te)$ is diagonal with entries $c_v^2$, since $T(W_v)\subseteq\mathcal E'_v$ and the $\mathcal E'_v$ are pairwise orthogonal.
+\end{proof}
+
+\paragraph{Framed spaces.} From here to \cref{res:P3.S1.R15}, $\mathbb K$ is totally complex, so $[\mathbb K:\Q]=2\abs{S_\infty}$, and we use the notation of \cref{res:P3.S1.R01} and \cref{res:P3.S1.R16} for a framed space $(V,\beta,X)$ with index set $\iota$: the frame coordinates $[y]_v$, the norms $\abs y_v$, the hermitian forms $h_v$, the realisation $\rho=\rho_{\beta,X}\colon V\to\mathcal E_\iota$, so that $\norm{\rho(y)}^2=\sum_v\abs y_v^2$, and $\rk N=\rk_{\mathbb K}N$, $\operatorname{ht}$, $\operatorname{size}$, $\operatorname{ht}(N,S)$, $\operatorname{size}(N,S)$. Let $\mathcal E_v\subseteq\mathcal E_\iota$ be the vectors supported on $\{v\}\times\iota$, so that $\mathcal E_\iota=\bigoplus_v\mathcal E_v$ orthogonally and $\mathcal E_v=\C^\iota$. A second framed space is written $(W,\beta',X')$, with index set $\iota'$, $[\cdot]'_v$, $\abs\cdot'_v$, $\rho'$ and $\mathcal E_{\iota'}=\bigoplus_v\mathcal E'_v$. We write $\operatorname{size}_{\min}(N)$ and $\operatorname{size}_{\max}(N)$ for the least and the largest size of a non-zero finitely generated $N$ (\cref{res:P3.S1.R01}~(iii)), and use the formula defining $\operatorname{ht}(N,S)$ also for $S=N$, where it gives $1$. Since $[\alpha y]_v=\sigma_v(\alpha)[y]_v$ for $\alpha\in\mathbb K$, $\rho$ is $\Q$-linear; every element of $\mathbb KN$ is $y/\vartheta$ with $y\in N$ and an integer $\vartheta\ge1$, so $\R\rho(N)=\R\rho(\mathbb KN)$ for an $\cO$-submodule $N$; if $N$ is finitely generated, $\rho(N)$ is discrete of rank $2\abs{S_\infty}\rk N$ (\cref{res:P3.S1.R16}~(a)). For a $\mathbb K$-linear $\varphi\colon V\to W$ put $T_v(\varphi)=X'^{-1}_v\sigma_v([\varphi])X_v$; then $[\varphi(y)]'_v=T_v(\varphi)[y]_v$ and $\norm\varphi_v$ is the operator norm of $T_v(\varphi)$ (\cref{res:P3.S1.R01}~(v), \cref{res:P3.S1.R16}~(c)). Finally, with the constant $c_{\mathbb K}$ of \cref{res:P3.S1.R16}~(e), for finitely generated $N\ne0$ (\cref{res:P3.S1.R10}~(iv)),
+\begin{equation}\label{eq:cK}
+\slope(N)=2\operatorname{slope}_\rho(N)-2c_{\mathbb K},\qquad c_{\mathbb K}=\tfrac12\log2-\frac{\log\abs{d_{\mathbb K}}}{2[\mathbb K:\Q]}.
+\end{equation}
+
+\begin{lemma}[Place decomposition]\label{res:P3.S1.R10j.L2}\Origin{F}
+For a framed space $(V,\beta,X)$ and a finitely generated $\cO$-submodule $N\subseteq V$, $\R\rho(N)=\bigoplus_v(\R\rho(N)\cap\mathcal E_v)$, and $\R\rho(N)\cap\mathcal E_v$ is the $\C$-span of $\{[y]_v:y\in N\}$, of complex dimension $\rk N$.
+\end{lemma}
+{\raggedright\Lean{Formalism.HN.place\_decomposition, Formalism.HN.PlaceSplit}}
+
+\begin{proof}
+The argument is the one of the proof of \cref{res:P3.S1.R16}~(f). Let $U=\R\rho(N)$ and, for $\gamma=(\gamma_v)_v\in\C^{S_\infty}$, let $\Delta_\gamma$ act on $\mathcal E_\iota$ by multiplication by $\gamma_v$ on $\mathcal E_v$. Since $\rho(\alpha y)=\Delta_{(\sigma_v\alpha)_v}\rho(y)$, $U$ is stable under $\Delta_{(\sigma_v\alpha)_v}$ for $\alpha\in\cO$; as these vectors $(\sigma_v\alpha)_v$ span $\C^{S_\infty}$ over $\R$ ($\mathbb K$ is totally complex; Neukirch, \emph{Algebraic Number Theory}, chap.~I, (5.2)), $U$ is stable under every $\Delta_\gamma$, in particular under the projections onto the $\mathcal E_v$ and under multiplication by $i$ on each $\mathcal E_v$. So $U=\bigoplus_v(U\cap\mathcal E_v)$, and $U\cap\mathcal E_v$, the projection of $U$ to $\mathcal E_v$, is a $\C$-subspace spanned over $\R$ by $\{[y]_v:y\in N\}$, hence equal to its $\C$-span; its complex dimension is $\rk N$ by \cref{res:P3.S1.R16}~(b).
+\end{proof}
+
+\begin{theorem}[Height of an image; the size form of the slope inequality]\label{res:P3.S1.R10j}\Origin{R}
+Let $(V,\beta,X)$, $(W,\beta',X')$ be framed spaces with realisations $\rho,\rho'$ and $\varphi\colon V\to W$ $\mathbb K$-linear; all modules are $\cO$-submodules.
+\textup{(a)} For finitely generated $A\subseteq V$, $S=A\cap\ker\varphi$ is saturated in $A$ and
+\[
+\operatorname{ht}(\varphi(A))\le\Bigl(\prod_v\norm\varphi_v^{2\rk\varphi(A)}\Bigr)\operatorname{ht}(A,S).
+\]
+\textup{(b)} For finitely generated $A\subseteq V$, $B\subseteq W$ with $0\ne\varphi(A)\subseteq B$:
+\[
+\operatorname{size}_{\min}(B)/\operatorname{size}_{\max}(A)\le\Bigl(\prod_v\norm\varphi_v\Bigr)^{1/\abs{S_\infty}}.
+\]
+\end{theorem}
+{\raggedright\Lean{Formalism.HN.height\_image\_formula, Formalism.HN.sizeIneq, Formalism.HN.htImage, Formalism.HN.htImage\_of, Formalism.HN.sizeIneq\_of}}
+
+\begin{proof}
+(b) is the slope inequality $\mumin(A)\le\mumax(B)+\hgt(\varphi)$ (\cref{res:A.3.3}) written with sizes; we follow the formalization.
+
+(a) Let $T\colon\mathcal E_\iota\to\mathcal E_{\iota'}$ map $\mathcal E_v=\C^\iota$ to $\mathcal E'_v=\C^{\iota'}$ by $T_v(\varphi)$. Then $T\rho=\rho'\varphi$, $T(\mathcal E_v)\subseteq\mathcal E'_v$, $\norm{Ty}\le\norm\varphi_v\norm y$ for $y\in\mathcal E_v$, and $T$ vanishes on $U=\R\rho(S)$. If $z\in A$ and $\rho(z)\in U$, then $\rho'(\varphi z)=T\rho(z)=0$, so $z\in S$: $S$ is saturated. Let $p$ be the orthogonal projection onto $U^\perp$ and $Q=p\rho(A)=\rho(A)/\!\!/\rho(S)$, discrete (\cref{res:P3.S1.R10a}~(d)). As $T(y-py)=0$, $T$ maps $Q$ onto $\rho'(\varphi A)$, injectively ($Tp\rho(z)=\rho'(\varphi z)=0$ forces $z\in S$, i.e.\ $p\rho(z)=0$); so for a $\Z$-basis $e$ of $Q$, $Te$ is a $\Z$-basis of $\rho'(\varphi A)$. By \cref{res:P3.S1.R10j.L2} for $S$ and for $A$, $p$ commutes with the projections onto the $\mathcal E_v$, and $W_Q=\R Q=\bigoplus_vp(\R\rho(A)\cap\mathcal E_v)$ with $\dim_\R(W_Q\cap\mathcal E_v)=2(\rk A-\rk S)$. Since $\mathbb KS=\mathbb KA\cap\ker\varphi$ (write an element of the right side as $y/\vartheta$ with $y\in A$ and an integer $\vartheta\ge1$), $s_\varphi:=\rk\varphi(A)=\rk A-\rk S$. \Cref{res:P3.S1.R10j.L1} (with $W=W_Q$, $c_v=\norm\varphi_v$) gives $\covol\rho'(\varphi A)\le\prod_v\norm\varphi_v^{2s_\varphi}\covol Q$; multiply by $2^{\abs{S_\infty}s_\varphi}\abs{d_{\mathbb K}}^{-s_\varphi/2}$.
+
+(b) Here $\varphi\ne0$, so all $\norm\varphi_v>0$, $S=A\cap\ker\varphi\ne A$ and $s_\varphi>0$. Taking $2\abs{S_\infty}s_\varphi$-th roots in (a), $\operatorname{size}(\varphi A)\le(\prod_v\norm\varphi_v)^{1/\abs{S_\infty}}\operatorname{size}(A,S)$. Moreover $\operatorname{size}_{\min}(B)\le\operatorname{size}(\varphi A)$ as $0\ne\varphi A\subseteq B$, and $\operatorname{size}(A,S)\le\operatorname{size}_{\max}(A)$, which is a positive real number by \cref{res:P3.S1.R16}~(e). Divide.
+\end{proof}
+
+% ---------------------------------------------------------------- R10k
+\begin{lemma}[Change of realisation; realisation of a quotient]\label{res:P3.S1.R10k}\Origin{F}
+Let $(V,\beta,X)$, $(W,\beta',X')$ be framed spaces with realisations $\rho,\rho'$.
+\textup{(a)} \textup{(}In this part $\mathbb K$ may be an arbitrary number field.\textup{)} Let $\Psi\colon V\to W$ be injective $\mathbb K$-linear with $\abs{\Psi y}'_v=\abs y_v$ for all $y\in V$ and $v$. For every finitely generated $A\subseteq V$, $\operatorname{ht}$, $\operatorname{size}$, $\operatorname{slope}_\rho$, $\mumax^\rho$, $\mumin^\rho$, $\operatorname{size}_{\min}$, $\operatorname{size}_{\max}$ take the same values on $\Psi(A)$ \textup{(}for $(W,\beta',X')$\textup{)} as on $A$, whenever defined.
+\textup{(b)} Let $A\subseteq V$ be finitely generated, $S$ saturated in $A$, $\pi\colon V\to V/\mathbb KS$ the projection, $U_v\subseteq\C^\iota$ the $\C$-span of $\{[y]_v:y\in S\}$ and $\mathrm{pr}^\perp_v$ the orthogonal projection onto $U_v^\perp$. There are a basis $\beta''$ of $V/\mathbb KS$ and a frame $X''$, all $X''_v$ invertible, such that, with $\abs\cdot''_v$, $\operatorname{ht}''$, $\operatorname{size}''$ computed for $(V/\mathbb KS,\beta'',X'')$: \textup{(i)} $\abs{\pi y}''_v=\abs{\mathrm{pr}_v^\perp[y]_v}$ for all $y\in V$ and $v$; \textup{(ii)} $\operatorname{ht}(N,S)=\operatorname{ht}''(\pi N)$ for $S\subseteq N\subseteq A$, and $\operatorname{size}(N,S)=\operatorname{size}''(\pi N)$ if moreover $N\ne S$.
+\end{lemma}
+{\raggedright\Lean{Formalism.HN.lattice\_rerealization, Formalism.HN.quotient\_lattice\_realization, Formalism.HN.rerealize, Formalism.HN.quotRealize}}
+
+\begin{proof}
+$(\ast)$ If $\jmath\colon\Lambda_1\to\Lambda_2$ is a bijective additive map between subgroups of real inner product spaces with $\norm{\jmath y}=\norm y$, it preserves inner products (polarisation) and extends to a linear isometry $\R\Lambda_1\to\R\Lambda_2$; so $\Lambda_1$ is discrete iff $\Lambda_2$ is, and then a $\Z$-basis and its image have the same Gram matrix: equal ranks and covolumes.
+
+(a) $\norm{\rho'(\Psi y)}^2=\sum_v(\abs{\Psi y}'_v)^2=\norm{\rho(y)}^2$, so $\rho(y)\mapsto\rho'(\Psi y)$ is well defined ($\rho$ is injective) and, by $(\ast)$, extends to a linear isometry $\mathcal J$ of $\R\rho(V)$ onto $\R\rho'(\Psi V)$ with $\mathcal J\rho(N)=\rho'(\Psi N)$. $N\mapsto\Psi N$ is an inclusion-preserving bijection between the submodules of $A$ and those of $\Psi A$, preserving $\rk$ and saturation, and $\mathcal J$ maps $\rho(A)/\!\!/\rho(N)$ onto $\rho'(\Psi A)/\!\!/\rho'(\Psi N)$. By $(\ast)$ all ranks and degrees agree, and the listed quantities are functions of them. (This part uses no property of $\mathbb K$.)
+
+(b) Choose a basis $(\beta''_l)_{l\in\kappa}$ of $V/\mathbb KS$ and $c_l\in V$ with $\pi c_l=\beta''_l$. Fix $v$. The $\C$-linear extension $V\otimes_{\mathbb K,\sigma_v}\C\to\C^\iota$ of $y\mapsto[y]_v$ is an isomorphism ($\beta_i\otimes1\mapsto X_v^{-1}e_i$, $e_i$ the standard basis) carrying $\mathbb KS\otimes\C$ onto $U_v$. Hence $\tau_v\colon\C^\kappa\to U_v^\perp$, $e_l\mapsto\mathrm{pr}^\perp_v[c_l]_v$, is injective (if $\sum_l\alpha_l\mathrm{pr}^\perp_v[c_l]_v=0$, then $\sum_lc_l\otimes\alpha_l\in\mathbb KS\otimes\C$, and $\pi\otimes1$ gives $\alpha=0$), hence bijective, as $\abs\kappa=\abs\iota-\rk S=\dim_\C U_v^\perp$ (\cref{res:P3.S1.R16}~(b)). Let $M_v$ be the matrix of $\tau_v$ followed by orthonormal coordinates on $U_v^\perp$, and $X''_v=M_v^{-1}$. If $\pi y=\sum_l\alpha_l\beta''_l$, then $y-\sum_l\alpha_lc_l\in\mathbb KS$, so $\mathrm{pr}^\perp_v[y]_v=\tau_v(\sigma_v(\alpha))$ and $\abs{\pi y}''_v=\abs{M_v\sigma_v(\alpha)}=\abs{\mathrm{pr}^\perp_v[y]_v}$: this is (i). For (ii), let $\rho''$ be the realisation of $(V/\mathbb KS,\beta'',X'')$. By \cref{res:P3.S1.R10j.L2}, $\R\rho(S)=\bigoplus_vU_v$ ($U_v$ placed in $\mathcal E_v$), so the projection $p$ onto $(\R\rho(S))^\perp$ is $\bigoplus_v\mathrm{pr}^\perp_v$ and $\norm{p\rho(y)}=\norm{\rho''(\pi y)}$ by (i). Since $\norm{p\rho(y_1-y_2)}=\norm{\rho''(\pi(y_1-y_2))}$, the map $p\rho(y)\mapsto\rho''(\pi y)$ is a well-defined norm-preserving additive bijection of $\rho(N)/\!\!/\rho(S)$ onto $\rho''(\pi N)$; both are discrete ($S$, saturated in $A$, is saturated in $N$; \cref{res:P3.S1.R10a}~(d), \cref{res:P3.S1.R16}~(a)), so $(\ast)$ gives equal covolumes. Finally $\rk\pi N=\rk N-\rk S$, which is $>0$ if $N\ne S$ (\cref{res:P3.S1.R10a}~(c)).
+\end{proof}
+
+% ---------------------------------------------------------------- R10l
+\begin{lemma}[Duality for realised modules]\label{res:P3.S1.R10l.L1}\Origin{R}
+Let $\mathcal R$ be a ring, $\mathcal E$ a finite-dimensional real inner product space, $\rho\colon V\to\mathcal E$, $\rho'\colon V'\to\mathcal E$ additive maps on left $\mathcal R$-modules, $L\subseteq V$ a $\rho$-lattice with $\R\rho(L)=\mathcal E$ and $L'\subseteq V'$ a $\rho'$-lattice with $\rho'(L')=\rho(L)^*$. Assume that $N^\perp=\{y\in L':\rho'(y)\perp\rho(N)\}$ and $M^\perp=\{z\in L:\rho(z)\perp\rho'(M)\}$ are $\mathcal R$-submodules for all $\mathcal R$-submodules $N\subseteq L$, $M\subseteq L'$. Then $\deg_{\rho'}L'=-\deg_\rho L$, and if $L\ne0$, $\mumax^{\rho'}(L')=-\mumin^\rho(L)$ and $\mumin^{\rho'}(L')=-\mumax^\rho(L)$.
+\end{lemma}
+{\raggedright\Lean{Formalism.HN.DualPolygon.key\_lemma, Formalism.HN.DualPolygon.mu\_dual}}
+
+\begin{proof}
+Let $\Lambda=\rho(L)$; by \cref{res:P3.S1.R10i}, $\Lambda^*$ spans $\mathcal E$, $\Lambda^{**}=\Lambda$ and $\deg_{\rho'}L'=\deg\Lambda^*=-\deg\Lambda=-\deg_\rho L$; so the situation is symmetric in $(L,\rho)$ and $(L',\rho')$. (1) Let $N\ne L$ be saturated in $L$, $W_N=\R\rho(N)$, $p$ the projection onto $W_N^\perp$. Then $\rho'(N^\perp)=\Lambda^*\cap W_N^\perp=(p\Lambda)^*$ (both lie in $W_N^\perp=\R(p\Lambda)$, and $\langle\zeta,p\lambda\rangle=\langle\zeta,\lambda\rangle$ for $\zeta\in W_N^\perp$, $\lambda\in\Lambda$). As $p\Lambda=\Lambda/\!\!/\rho(N)$ is discrete, \cref{res:P3.S1.R10i} and \cref{res:P3.S1.R10a}~(d) give $\rk N^\perp=\rk L-\rk N>0$ and $\operatorname{slope}_{\rho'}(N^\perp)=-\operatorname{slope}(\Lambda/\!\!/\rho(N))$; $N^\perp$ is saturated, as $\Lambda^*\cap\R\rho'(N^\perp)\subseteq\Lambda^*\cap W_N^\perp$. (2) Let $M\ne0$ be saturated in $L'$, $W'=\R\rho'(M)$. If $M=L'$, $M^\perp=0$ and $(M^\perp)^\perp=L'$. Otherwise (1) with the roles exchanged gives $\rho(M^\perp)=(p'\Lambda^*)^*$ ($p'$ the projection onto $W'^\perp$), so $\R\rho(M^\perp)=W'^\perp$, $M^\perp\ne L$ (as $W'\ne0$) is saturated, and by (1) for $N=M^\perp$, $\rho'((M^\perp)^\perp)=\Lambda^*\cap W'=\rho'(M)$, i.e.\ $(M^\perp)^\perp=M$. (3) Saturating a non-zero $M\subseteq L'$ does not decrease its slope (\cref{res:P3.S1.R10a}~(b),(e)), and by (1), (2) the non-zero saturated $M$ are exactly the $N^\perp$ with $N\ne L$ saturated. So $\mumax^{\rho'}(L')=-\inf_N\operatorname{slope}(\Lambda/\!\!/\rho(N))=-\mumin^\rho(L)$, and by symmetry $\mumax^\rho(L)=-\mumin^{\rho'}(L')$.
+\end{proof}
+
+\begin{theorem}[Duality of framed lattices over a number field]\label{res:P3.S1.R10l}\Origin{R}
+Let $(V,\beta,X)$ be a framed space, $D=\dim V$, $(V^*,\beta^*,X^\vee)$ the dual framed space and $A\mapsto A^\vee$ the duality of \cref{res:P3.S1.R01}~(iv); let $\rho^\vee$ be the realisation of $(V^*,\beta^*,X^\vee)$, for which all quantities on $V^*$ are computed. If $A\subseteq V$ is a finitely generated $\cO$-submodule with $\mathbb KA=V$, then $A^\vee$ is finitely generated, $\mathbb KA^\vee=V^*$, $\operatorname{ht}(A^\vee)=\operatorname{ht}(A)^{-1}$, $A^{\vee\vee}=A$ under $V=V^{**}$, and if $D\ge1$,
+\begin{gather*}
+\operatorname{size}(A^\vee)=\operatorname{size}(A)^{-1},\\
+\operatorname{size}_{\min}(A^\vee)=\operatorname{size}_{\max}(A)^{-1},\qquad\operatorname{size}_{\max}(A^\vee)=\operatorname{size}_{\min}(A)^{-1};
+\end{gather*}
+the last two are equivalent to $\mumax(A^\vee)=-\mumin(A)$, $\mumin(A^\vee)=-\mumax(A)$.
+\end{theorem}
+{\raggedright\Lean{Formalism.HN.dual\_polygon\_identity, Formalism.HN.dualPl, Formalism.HN.DualPolygon.key\_lemma, Formalism.HN.DualPolygon.mu\_dual}}
+
+\begin{proof}
+Classical for hermitian vector bundles on arithmetic curves (\cref{res:A.3.2}); we reduce it to \cref{res:P3.S1.R10l.L1}. Let $\mathfrak D$ be the different, $\mathfrak D^{-1}=\{\alpha\in\mathbb K:\operatorname{Tr}_{\mathbb K/\Q}(\alpha\cO)\subseteq\Z\}$, $\mathrm N\mathfrak D=\abs{d_{\mathbb K}}$ (Neukirch, chap.~III, (2.9)). Both $V$ and $V^*$ (with the index set $\iota$ of $\beta^*$) are realised in $\mathcal E_\iota$; for $\zeta\in\mathcal E_\iota$ let $\bar\zeta$ be the vector of complex conjugate coordinates, so that $\zeta\mapsto\bar\zeta$ is a real-linear isometry of $\mathcal E_\iota$.
+
+\emph{Step 1.} The frame coordinates of $f\in V^*$ are $[f]^\vee_v=X_v^{\mathsf T}\sigma_v((f(\beta_i))_i)$, so $\sigma_v(f(z))=\sum_i[f]^\vee_{v,i}[z]_{v,i}$; as $\operatorname{Tr}=\sum_v2\re\sigma_v$,
+\begin{equation}\label{eq:R10l-trace}
+\operatorname{Tr}_{\mathbb K/\Q}f(z)=\langle2\overline{\rho^\vee(f)},\rho(z)\rangle\qquad(f\in V^*,\ z\in V).
+\end{equation}
+\emph{Step 2.} Let $A^\dagger=\{f\in V^*:\operatorname{Tr}f(A)\subseteq\Z\}$ and $\rho'=2\overline{\rho^\vee}$. $A$ has a $\Z$-basis $(g_l)_{l\le2\abs{S_\infty}D}$, a $\Q$-basis of $V$. As $(f,z)\mapsto\operatorname{Tr}f(z)$ is a non-degenerate $\Q$-bilinear form on $V^*\times V$ (Neukirch, chap.~I, (2.8)), there is a $\Q$-basis $(f_l)$ of $V^*$ with $\operatorname{Tr}f_l(g_{l'})=\delta_{ll'}$, and $A^\dagger=\bigoplus_l\Z f_l$. The $\rho(g_l)$ are $\R$-linearly independent ((G1) after \cref{res:P3.S1.R01}, \cref{res:P3.S1.R16}~(a)) and $2\abs{S_\infty}D=\dim_\R\mathcal E_\iota$ in number, so they form an $\R$-basis of $\mathcal E_\iota$, and by \eqref{eq:R10l-trace} the $\rho'(f_l)$ are the dual basis; so $\rho'(A^\dagger)=\rho(A)^*$ (\cref{res:P3.S1.R10i}).
+\emph{Step 3.} As $A$ is an $\cO$-module, $f\in A^\dagger$ iff $f(A)\subseteq\mathfrak D^{-1}$. Hence $\mathfrak DA^\dagger\subseteq A^\vee$, and writing $1=\sum\delta_i\delta'_i$ ($\delta_i\in\mathfrak D$, $\delta'_i\in\mathfrak D^{-1}$), $f=\sum\delta_i(\delta'_if)\in\mathfrak DA^\dagger$ for $f\in A^\vee$: $A^\vee=\mathfrak DA^\dagger$, $A^\dagger=\mathfrak D^{-1}A^\vee$. So $A^\vee\subseteq A^\dagger$ is finitely generated, and $\mathbb KA^\vee=V^*$ since $A^\vee\supseteq\vartheta A^\dagger$ for an integer $\vartheta\ge1$ in $\mathfrak D$.
+\emph{Step 4.} If $D=0$ all is trivial; let $D\ge1$. By Step 2 and \cref{res:P3.S1.R10i}, $\covol(\rho A)^{-1}=\covol(\rho'A^\dagger)=2^{2\abs{S_\infty}D}\covol(\rho^\vee A^\dagger)$. By \cref{res:P3.S1.R04}~(b) ($I=\mathfrak D^{-1}$, $\mathrm N(\mathfrak D^{-1})=\abs{d_{\mathbb K}}^{-1}$, $M=A^\vee$) and the definition of $\slope$ in \cref{res:P3.S1.R01}~(iii) ($\rk_{\rho^\vee}=2\abs{S_\infty}D$), $\covol(\rho^\vee A^\vee)=\abs{d_{\mathbb K}}^D\covol(\rho^\vee A^\dagger)$. Hence $\operatorname{ht}(A^\vee)=2^{\abs{S_\infty}D}\abs{d_{\mathbb K}}^{-D/2}\covol(\rho^\vee A^\vee)=2^{-\abs{S_\infty}D}\abs{d_{\mathbb K}}^{D/2}\covol(\rho A)^{-1}=\operatorname{ht}(A)^{-1}$, and $\operatorname{size}(A^\vee)=\operatorname{size}(A)^{-1}$.
+\emph{Step 5.} \Cref{res:P3.S1.R10l.L1} applies to $\mathcal R=\cO$, $(A,\rho)$, $(A^\dagger,\rho')$: $\R\rho(A)=\mathcal E_\iota$, and by \eqref{eq:R10l-trace} $\langle\rho'(\alpha y),\rho(z)\rangle=\operatorname{Tr}(\alpha y(z))=\langle\rho'(y),\rho(\alpha z)\rangle$ for $y\in V^*$, $z\in V$, $\alpha\in\cO$, so the orthogonals are submodules. So $\mumax^{\rho'}(A^\dagger)=-\mumin^\rho(A)$, $\mumin^{\rho'}(A^\dagger)=-\mumax^\rho(A)$. Since $\deg_{\rho'}M=\deg_{\rho^\vee}M-\rk_\Z\rho^\vee(M)\log2$, \cref{res:P3.S1.R10h} ($c=-\log2$) gives $\mumax^{\rho^\vee}(A^\dagger)=\log2-\mumin^\rho(A)$, $\mumin^{\rho^\vee}(A^\dagger)=\log2-\mumax^\rho(A)$. $M\mapsto\mathfrak DM$ is an inclusion- and rank-preserving bijection from the submodules of $A^\dagger$ onto those of $A^\vee$ (inverse $M'\mapsto\mathfrak D^{-1}M'$), so it preserves saturation (criterion in the proof of \cref{res:P3.S1.R10h}~(a)), and $\deg_{\rho^\vee}(\mathfrak DM)=\deg_{\rho^\vee}M-\rk M\log\abs{d_{\mathbb K}}$ (\cref{res:P3.S1.R04}~(b) for $M\ne0$). So every slope and every quotient slope drops by the same amount $\log\abs{d_{\mathbb K}}/(2\abs{S_\infty})$, and since $2c_{\mathbb K}=\log2-\log\abs{d_{\mathbb K}}/(2\abs{S_\infty})$,
+\[
+\mumax^{\rho^\vee}(A^\vee)=2c_{\mathbb K}-\mumin^\rho(A),\qquad\mumin^{\rho^\vee}(A^\vee)=2c_{\mathbb K}-\mumax^\rho(A).
+\]
+By \eqref{eq:cK} and \cref{res:P3.S1.R16}~(e) (least size $\exp(c_{\mathbb K}-\mumax^\rho)$, largest size $\exp(c_{\mathbb K}-\mumin^\rho)$) these are the claimed identities.
+\emph{Step 6.} $A\subseteq A^{\vee\vee}$. If $z\in A^{\vee\vee}$ and $f\in A^\dagger$, then $\delta f(z)\in\cO$ for $\delta\in\mathfrak D$ (as $\delta f\in A^\vee$), so $f(z)\in\mathfrak D^{-1}$ and $\operatorname{Tr}f(z)\in\Z$; thus $z=\sum_l\operatorname{Tr}(f_l(z))g_l\in A$.
+\end{proof}
+
+% ---------------------------------------------------------------- R10m
+\begin{lemma}[Rescaling a frame at the infinite places]\label{res:P3.S1.R10m}\Origin{F}
+Let $D\ge1$, $X$ a frame on $\mathbb K^D$ \textup{(}standard basis\textup{)} with all $X_v$ invertible, $\tau=(\tau_v)_v$ positive reals, $X^{(\tau)}_v=\tau_v^{-1/2}X_v$ and $\operatorname{mlog}(\tau)=\frac1{\abs{S_\infty}}\sum_v\log\tau_v$. For an integer $c'\ge0$, a family $Y=(Y_v)_v$ of invertible $c'\times c'$ matrices, $y_1,\dots,y_s\in\mathbb K^{c'}$ and $v$, let $G_{Y,v}(y)=\bigl(\sum_i\overline{(Y_v^{-1}\sigma_vy_l)_i}(Y_v^{-1}\sigma_vy_{l'})_i\bigr)_{l,l'}$ \textup{(}the matrix $G_v(y)$ of \cref{res:P3.S1.R16}~(d) for the frame $Y$\textup{)}. A subscript indicates the frame in which a quantity of \cref{res:P3.S1.R01} is computed \textup{(}$\lcv_X$, $\slope_X$, $\mu_{\max,X}$, $\hgt_{X_N,X^\vee}$\textup{)}, and $X^\vee$ is the dual frame. Then:
+\textup{(a)} all $X^{(\tau)}_v$ are invertible and $((X^{(\tau)}_v)^{-1})^*(X^{(\tau)}_v)^{-1}=\tau_v(X_v^{-1})^*X_v^{-1}$;
+\textup{(b)} for $c\ge0$, $\varphi\in M_{D\times c}(\mathbb K)$ and $\varphi e=(\varphi e_1,\dots,\varphi e_c)$: $\re\det G_{X^{(\tau)},v}(\varphi e)=\tau_v^c\re\det G_{X,v}(\varphi e)$; hence for an invertible frame $X_S$ on $\mathbb K^c$ the ratio $\operatorname{dr}_{X_S,X}(\varphi;v)=\re\det G_{X,v}(\varphi e)/\re\det G_{X_S,v}(e_1,\dots,e_c)$ \textup{(}positive denominator\textup{)} satisfies $\operatorname{dr}_{X_S,X^{(\tau)}}(\varphi;v)=\tau_v^c\operatorname{dr}_{X_S,X}(\varphi;v)$;
+\textup{(c)} $\operatorname{mlog}(\tau\kappa)=\operatorname{mlog}(\tau)+\operatorname{mlog}(\kappa)$ for positive families $\kappa=(\kappa_v)_v$;
+\textup{(d)} for finitely generated $L\subseteq\mathbb K^D$ with $\mathbb KL=\mathbb K^D$:
+\begin{gather*}
+\lcv_{X^{(\tau)}}(L)=\lcv_X(L)+D\operatorname{mlog}(\tau),\qquad\slope_{(X^{(\tau)})^\vee}(L^\vee)=\slope_{X^\vee}(L^\vee)+\operatorname{mlog}(\tau),\\
+\slope_{X^{(\tau)}}(L)=\slope_X(L)-\operatorname{mlog}(\tau),\qquad\mu_{\max,X^{(\tau)}}(L)=\mu_{\max,X}(L)-\operatorname{mlog}(\tau);
+\end{gather*}
+\textup{(e)} for $D'\ge1$, a frame $X_N$ on $\mathbb K^{D'}$ with all $X_{N,v}$ invertible and non-zero $\mathbb K$-linear $\varphi\colon\mathbb K^{D'}\to(\mathbb K^D)^*$: $\hgt_{X_N,(X^{(\tau)})^\vee}(\varphi)=\hgt_{X_N,X^\vee}(\varphi)-\operatorname{mlog}(\tau)$.
+\end{lemma}
+{\raggedright\Lean{Formalism.DivisionValues.kappa\_invariance, Formalism.DivisionValues.KappaInvariance, Formalism.DivisionValues.scaleFrame, Formalism.DivisionValues.detRatio, Formalism.DivisionValues.meanLog, Formalism.DivisionValues.dual\_lattice\_measure}}
+
+\begin{proof}
+(a) $(X^{(\tau)}_v)^{-1}=\tau_v^{1/2}X_v^{-1}$. (b) By (a) the entries of $G_{X^{(\tau)},v}$ are $\tau_v$ times those of $G_{X,v}$. (c) $\log(\tau_v\kappa_v)=\log\tau_v+\log\kappa_v$. (d) Third and fourth: \cref{res:P3.S1.R16}~(f) with $c_v=\tau_v^{-1/2}$ shifts $\slope$ and $\mumax$ by $\frac2{\abs{S_\infty}}\sum_v\log\tau_v^{-1/2}=-\operatorname{mlog}(\tau)$. Second: $L^\vee\ne0$ is finitely generated (\cref{res:P3.S1.R10l}), and $(X^{(\tau)})^\vee_v=\tau_v^{1/2}X^\vee_v$, so \cref{res:P3.S1.R16}~(f) with $c_v=\tau_v^{1/2}$ applies. First: by \cref{res:P3.S1.R10l} and $\slope=-2\log\operatorname{size}$ (\cref{res:P3.S1.R16}~(e)), $\slope_{X^\vee}(L^\vee)=2\log\operatorname{size}_X(L)=\lcv_X(L)/D$ for every invertible frame $X$; apply this to $X$ and $X^{(\tau)}$ and use the second. (e) $T_v(\varphi)$ for $(X_N,(X^{(\tau)})^\vee)$ is $\tau_v^{-1/2}$ times $T_v(\varphi)$ for $(X_N,X^\vee)$, so $\log\norm\varphi_v^2$ drops by $\log\tau_v$.
+\end{proof}
+
+% ---------------------------------------------------------------- R11
+\begin{proposition}[Euclidean one-step slope inequality; two consequences]\label{res:P3.S1.R11}\Origin{C}
+\textup{(a)} Let $\mathcal E,\mathcal F$ be finite-dimensional real inner product spaces, $L\subseteq\mathcal E$, $M\subseteq\mathcal F$ discrete subgroups, $\varphi\colon L\to M$ a homomorphism and $C>0$ with $\norm{\varphi z}\le C\norm z$ for $z\in L$. If $\varphi\ne0$: $\mumin(L)-\log C\le\mumin(\varphi L)$ and $\mumin(L)\le\mumax(M)+\log C$. If $\varphi$ is injective and $L\ne0$: $\operatorname{slope}(L)\le\mumax(L)\le\mumax(M)+\log C$. \textup{(}Slopes of \cref{res:P3.S1.R10} for $\mathcal R=\Z$, $\rho$ the inclusion.\textup{)}
+\textup{(b)} Let $(V,\beta,X)$ be a framed space, $B\subseteq V$ finitely generated and non-zero, $\lambda\in\R$ and $Y\subseteq B$ with $B\subseteq\operatorname{span}_{\mathbb K}Y$ and $\abs y_v\le e^\lambda$ for $y\in Y$ and all $v$. Then $\mumin(B)\ge-2\lambda$.
+\textup{(c)} Let $\varphi\colon V\to W$ be an injective $\mathbb K$-linear map of framed spaces, and $A\subseteq V$, $B\subseteq W$ finitely generated with $A\ne0$, $\varphi(A)\subseteq B$. Then $\rk A\,(\slope(A)-\hgt(\varphi))+(\rk B-\rk A)\mumin(B)\le\rk B\,\slope(B)$.
+\end{proposition}
+{\raggedright\Lean{Formalism.HN.slopeIneq, Formalism.HN.slope\_inequality\_general, Formalism.F.SlopeInequality, Formalism.ExtensionFiltration.DescentSlope, Formalism.ExtensionFiltration.spanMuMin, Formalism.ExtensionFiltration.SpanMuMin, Formalism.ExtensionFiltration.span\_min\_slope, Formalism.ExtensionFiltration.descent\_slope}}
+
+\begin{proof}
+(a) is \cref{res:P3.S1.R10f} for $\mathcal R=\Z$ (\cref{res:A.3.3}) with $\operatorname{slope}(L)\le\mumax(L)$ (\cref{res:P3.S1.R10c}~(b)).
+
+For (b) and (c) recall from \cref{res:P3.S1.R16}~(e) that, for every non-zero finitely generated $N$,
+\begin{equation}\label{eq:R11-ht}
+\slope(N)=-2\log\operatorname{size}(N)=-\frac{\log\operatorname{ht}(N)}{\abs{S_\infty}\rk N}.
+\end{equation}
+
+(b) Let $\theta=c_{\mathbb K}-\lambda$; by \eqref{eq:cK}, $\operatorname{slope}_\rho\ge\theta$ means $\slope\ge-2\lambda$. For $0\ne y\in Y$, $\operatorname{ht}(\cO y)=\prod_v\abs y_v^2$ (\cref{res:P3.S1.R16}~(d) with $s=1$), so $\slope(\cO y)=-\frac1{\abs{S_\infty}}\sum_v\log\abs y_v^2\ge-2\lambda$. Any non-zero $\cO$-submodule $S\subseteq\cO y$ has $\rk S=1=\rk(\cO y)$, hence $\rk_\rho S=\rk_\rho(\cO y)$ (\cref{res:P3.S1.R16}~(a)), so the only saturated proper $\cO$-submodule of $\cO y$ is $0$ (\cref{res:P3.S1.R10a}~(c)); thus $\mumin^\rho(\cO y)=\operatorname{slope}_\rho(\cO y)\ge\theta$ and $y\in B_{\ge\theta}$ (\cref{res:P3.S1.R10d}~(c)). Thus $\mathbb KB_{\ge\theta}=\mathbb KB$, so $\rk_\rho B_{\ge\theta}=\rk_\rho B$ (\cref{res:P3.S1.R16}~(a)); as $B_{\ge\theta}$ is saturated (\cref{res:P3.S1.R10d}~(a)), it equals $B$ (\cref{res:P3.S1.R10a}~(c)), and $\mumin^\rho(B)\ge\theta$ (\cref{res:P3.S1.R10d}~(b)).
+
+(c) Let $I=\varphi(A)\ne0$; then $B\ne0$. By \cref{res:P3.S1.R10j}~(a) ($A\cap\ker\varphi=0$, $\operatorname{ht}(A,0)=\operatorname{ht}(A)$), $\rk I=\rk A$ and $\log\operatorname{ht}(I)\le2\rk A\sum_v\log\norm\varphi_v+\log\operatorname{ht}(A)$, so $\slope(I)\ge\slope(A)-\hgt(\varphi)$. \Cref{res:P3.S1.R10c}~(b) for $B$ at $\theta=\mumin^{\rho'}(B)$ and $N=I$, rewritten with $\rk_\Z=2\abs{S_\infty}\rk$, $\deg=\rk_\Z\operatorname{slope}$ and \eqref{eq:cK}, reads $(\rk B-\rk I)\mumin(B)\le\rk B\,\slope(B)-\rk I\,\slope(I)$. As $\rk I=\rk A$ and $\rk A\,\slope(I)\ge\rk A\,(\slope(A)-\hgt(\varphi))$, the claim follows.
+\end{proof}
+
+% ---------------------------------------------------------------- R12
+\begin{theorem}[Slope inequality with mean height]\label{res:P3.S1.R12}\Origin{R}
+Let $\varphi\colon V\to W$ be a $\mathbb K$-linear map of framed spaces and $A\subseteq V$ finitely generated with $\varphi(A)\ne0$. Then \textup{(a)} $\mumin(A)-\hgt(\varphi)\le\mumin(\varphi(A))$; \textup{(b)} for finitely generated $B\supseteq\varphi(A)$: $\mumin(A)\le\mumax(B)+\hgt(\varphi)$, and $\mumax(A)\le\mumax(B)+\hgt(\varphi)$ if $\varphi$ is injective on $A$; \textup{(c)} if $\varphi$ is injective, $B\ne0$ finitely generated, $T$ a finite set of finite places, $c\colon T\to\Z$ and $\varphi(A)\subseteq\mathfrak IB$ with $\mathfrak I=\prod_{w\in T}\fp_w^{-c_w}$, then $\mumax(A)\le\mumax(B)+\hgt(\varphi)+2\sum_{w\in T}\ell_wc_w$, with $\ell_w=\log\mathrm N\fp_w/[\mathbb K:\Q]$ \textup{(\cref{res:P3.S1.R01}~(vi))}.
+\end{theorem}
+{\raggedright\Lean{Formalism.HN.slope\_inequality\_mean, Formalism.HN.slopeIneqMean\_of, Formalism.AtG.SlopeInequalityDenominators, Formalism.AtG.grid\_lemma\_A}}
+
+\begin{proof}
+The slope inequality with mean height (\cref{res:A.3.3}); we reduce it to \cref{res:P3.S1.R10f} as the formalization does. As $\varphi\ne0$, all $\norm\varphi_v>0$. Let $s_\varphi=\hgt(\varphi)/2=\frac1{\abs{S_\infty}}\sum_v\log\norm\varphi_v$, $c_v=\norm\varphi_ve^{-s_\varphi}$, and give $W$ the frame $X''_v=c_vX'_v$, realisation $\rho''$. As $\sum_v\log c_v=0$, \cref{res:P3.S1.R16}~(f) gives $\mumax^{\rho''}=\mumax^{\rho'}$ and $\mumin^{\rho''}=\mumin^{\rho'}$ on finitely generated non-zero modules. The operator norm of $T_v(\varphi)$ in the new frame is $c_v^{-1}\norm\varphi_v=e^{s_\varphi}$, so $\norm{\rho''(\varphi z)}\le e^{s_\varphi}\norm{\rho(z)}$. \Cref{res:P3.S1.R10f} with $C=e^{s_\varphi}$, for $\varphi\colon A\to\varphi(A)$ and $\varphi\colon A\to B$, gives $\mumin^\rho(A)-s_\varphi\le\mumin^{\rho'}(\varphi A)$, $\mumin^\rho(A)\le\mumax^{\rho'}(B)+s_\varphi$, and $\mumax^\rho(A)\le\mumax^{\rho'}(B)+s_\varphi$ if $\varphi|_A$ is injective; with \eqref{eq:cK} this is (a), (b). (c) $\mathfrak IB$ is finitely generated and non-zero; by (b), $\mumax(A)\le\mumax(\mathfrak IB)+\hgt(\varphi)$, and by \cref{res:P3.S1.R04}~(c), $\mumax(\mathfrak IB)\le\mumax(B)-2\log\mathrm N\mathfrak I/[\mathbb K:\Q]=\mumax(B)+2\sum_w\ell_wc_w$.
+\end{proof}
+
+% ---------------------------------------------------------------- R13
+\begin{lemma}[Slope descent for a jointly injective family of maps]\label{res:P3.S1.R13}\Origin{F}
+Let $(V,\beta,X)$, $(W,\beta',X')$ be framed spaces, $A\subseteq V$, $B\subseteq W$ finitely generated with $A\ne0$, and $\varphi_1,\dots,\varphi_s\colon V\to W$ $\mathbb K$-linear with $\varphi_i(A)\subseteq B$ and $\bigcap_i\ker\varphi_i=0$. Let $\alpha,\theta\in\R$, $\lambda,\eta\ge0$, and assume $\sum_i(\abs{\varphi_iz}'_v)^2\le e^{2\alpha}\abs z_v^2$ for all $z\in V$ and $v$; $B\subseteq\operatorname{span}_{\mathbb K}Y$ for some $Y\subseteq B$ with $\abs y'_v\le e^\lambda$ for $y\in Y$ and all $v$; $s\rk B\le(1+\eta)\rk A$; $\theta\le\slope(A)-2\alpha$. Then $\slope(B)\ge\theta-\eta(\abs\theta+2\lambda)$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.DescentFamily.descent, GlobalTheory.DescentFamily.numeric, GlobalTheory.DescentFamily.htMap\_le\_of\_points}}
+
+\begin{proof}
+Give $W^s$ the basis formed by the copies of $\beta'$ and the block-diagonal frame $\operatorname{diag}(X'_v,\dots,X'_v)$, as in \cref{res:P3.S1.R02}~(d); the norm at $v$ of $(y_i)_i\in W^s$ is then $(\sum_i(\abs{y_i}'_v)^2)^{1/2}$. $\Phi=(\varphi_i)_i\colon V\to W^s$ is injective with $\Phi(A)\subseteq B^s$; so $s\ge1$ and $B\ne0$. (i) The norm of $\Phi z$ at $v$ is $\le e^\alpha\abs z_v$ for $z\in V$; it is $\abs{T_v(\Phi)[z]_v}$, and $\{[z]_v:z\in V\}=X_v^{-1}\sigma_v(\mathbb K)^\iota$ is dense in $\C^\iota$ ($\sigma_v(\mathbb K)$ contains $\Q$ and a non-real number, so is dense in $\C$); by continuity $\norm\Phi_v\le e^\alpha$, and $\hgt(\Phi)\le2\alpha$ ($\Phi\ne0$). (ii) By \cref{res:P3.S1.R02}~(d), $\rk B^s=s\rk B$ and $\slope(B^s)=\slope(B)$; the images of $Y$ in the $s$ factors have a $\mathbb K$-span containing $B^s$ and the same norms as the elements of $Y$, so $\mumin(B^s)\ge-2\lambda$ by \cref{res:P3.S1.R11}~(b). (iii) Put $\kappa_A=\rk A>0$ and $\kappa_B=\rk B^s=s\rk B$; $\kappa_B\ge\rk\Phi(A)=\kappa_A$ since $\Phi$ is injective and $\Phi(A)\subseteq B^s$. \Cref{res:P3.S1.R11}~(c) for $\Phi$ gives $\kappa_A(\slope(A)-\hgt(\Phi))+(\kappa_B-\kappa_A)\mumin(B^s)\le\kappa_B\slope(B)$. Using $\kappa_A\theta\le\kappa_A(\slope(A)-\hgt(\Phi))$, $\mumin(B^s)\ge-2\lambda$, $0\le\kappa_B-\kappa_A\le\eta\kappa_A\le\eta\kappa_B$ and $\abs\theta+2\lambda\ge0$:
+$\kappa_B\slope(B)\ge\kappa_A\theta-2\lambda(\kappa_B-\kappa_A)=\kappa_B\theta-(\kappa_B-\kappa_A)(\theta+2\lambda)\ge\kappa_B\theta-\eta\kappa_B(\abs\theta+2\lambda)$.
+\end{proof}
+
+% ---------------------------------------------------------------- R15
+\begin{lemma}[Splitting along an idempotent]\label{res:P3.S1.R15.L1}\Origin{F}
+Let $(V,\beta,X)$ be a framed space, $e\colon V\to V$ a $\mathbb K$-linear idempotent with $h_v(ez,y)=h_v(z,ey)$ for all $z,y\in V$ and $v$, $g\ge1$ an integer and $N\subseteq V$ finitely generated with $g\,e(N)\subseteq N$. Let $N_+=N\cap\operatorname{im}e$, $N_-=N\cap\ker e$, and $\operatorname{dg}(N')=\rk N'\cdot\slope(N')$ for finitely generated $N'$ \textup{(}$\operatorname{dg}(0)=0$\textup{)}. Then $\rk N=\rk N_++\rk N_-$, $\operatorname{dg}(N)\le\operatorname{dg}(N_+)+\operatorname{dg}(N_-)+2\rk N_-\log g$, and $\operatorname{dg}(N_-)\le\rk N_-\,\mumax(M)$ for every finitely generated $M\supseteq N$, $M\ne0$.
+\end{lemma}
+{\raggedright\Lean{Formalism.ExtensionFiltration.good\_bad\_split, Formalism.ExtensionFiltration.goodBadCut, Formalism.ExtensionFiltration.GoodBadCut}}
+
+\begin{proof}
+By \eqref{eq:R11-ht}, $\operatorname{dg}(N')=-\log\operatorname{ht}(N')/\abs{S_\infty}$, also for $N'=0$. For $z\in N$, $gz=g\,e(z)+g(z-e(z))$ with summands in $N_+$, $N_-$; so $gN\subseteq N_++N_-$ and, as $\operatorname{im}e\cap\ker e=0$, $\mathbb KN=\mathbb KN_+\oplus\mathbb KN_-$. Let $\varphi=g(1-e)$: $\ker\varphi=\operatorname{im}e$, $N\cap\ker\varphi=N_+$, $\varphi(N)\subseteq N_-$ and $gN_-=\varphi(N_-)\subseteq\varphi(N)$, so $\rk\varphi(N)=\rk N_-$. Self-adjointness gives $h_v(ez,z-ez)=h_v(ez,z)-h_v(z,e^2z)=0$, so $\abs z_v^2=\abs{ez}_v^2+\abs{z-ez}_v^2$, $\abs{\varphi z}_v\le g\abs z_v$ and, by the density argument of the proof of \cref{res:P3.S1.R13}~(i), $\norm\varphi_v\le g$. By \cref{res:P3.S1.R10j}~(a), $\operatorname{ht}(\varphi N)\le g^{2\abs{S_\infty}\rk N_-}\operatorname{ht}(N,N_+)$; also $\operatorname{ht}(N_-)\le\operatorname{ht}(\varphi N)$ (trivially if $N_-=0$, since then $\varphi N=0$; otherwise $\varphi N\supseteq gN_-\ne0$ has the same rank as $N_-\supseteq\varphi N$, so \cref{res:P3.S1.R16}~(e) applies) and $\operatorname{ht}(N,N_+)=\operatorname{ht}(N)/\operatorname{ht}(N_+)$ ($N_+$ is saturated in $N$ by \cref{res:P3.S1.R10j}~(a); \cref{res:P3.S1.R10a}~(d)). Apply $-\frac1{\abs{S_\infty}}\log$. The last claim is $\slope(N_-)\le\mumax(M)$ for $N_-\ne0$ (\cref{res:P3.S1.R10c}~(b)).
+\end{proof}
+
+\begin{lemma}[Cutting off a small bad part by an idempotent]\label{res:P3.S1.R15}\Origin{F}
+Let $(V,\beta,X)$ be a framed space, $L\subseteq M$ $\cO$-submodules with $M$ finitely generated and $L\ne0$, $e$ a $\mathbb K$-linear idempotent of $V$ with $\abs{ez+(y-ey)}_v^2=\abs{ez}_v^2+\abs{y-ey}_v^2$ for all $z,y\in V$ and $v$, $g\ge1$ an integer with $g\,e(L)\subseteq L$, and $\delta,Q\in\R$ with $0\le\delta\le\frac1{12}$, $\rk(L\cap\ker e)\le3\delta\rk L$, $\mumax(M)\le Q$, $\slope(L)\ge-Q$, $2\log g\le Q$. Then $L\cap\operatorname{im}e\ne0$ and $\slope(L\cap\operatorname{im}e)\ge\slope(L)-12\delta Q$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.CutNum.slope\_good\_ge, GlobalTheory.CutNum.numeric}}
+
+\begin{proof}
+For $y_1\in\operatorname{im}e$, $y_2\in\ker e$ and $\alpha',\alpha''\in\mathbb K$, the hypothesis with $z=\alpha'y_1$, $y=\alpha''y_2$ gives $\re\bigl(\overline{\sigma_v(\alpha')}\sigma_v(\alpha'')h_v(y_1,y_2)\bigr)=0$; with $\alpha'=1$ and $\alpha''\in\{1,\vartheta\}$, where $\sigma_v(\vartheta)\notin\R$ ($\mathbb K$ is totally complex), we get $h_v(y_1,y_2)=0$, hence $h_v(ez,y)=h_v(ez,ey)=h_v(z,ey)$. Apply \cref{res:P3.S1.R15.L1} to $N=L$ (finitely generated, as $\cO$ is Noetherian), with $L_\pm$ as there, $\kappa_+=\rk L_+$, $\kappa_-=\rk L_-$: $(\kappa_++\kappa_-)\slope(L)\le\operatorname{dg}(L_+)+\kappa_-(\mumax(M)+2\log g)$. From $\kappa_-\le3\delta(\kappa_++\kappa_-)$ and $\delta\le\frac1{12}$, $\kappa_-\le\frac{3\delta}{1-3\delta}\kappa_+\le4\delta\kappa_+$, so $\kappa_+>0$ (as $\kappa_++\kappa_-=\rk L>0$), i.e.\ $L\cap\operatorname{im}e\ne0$; and $Q\ge2\log g\ge0$. Hence
+$\kappa_+(\slope(L)-\slope(L_+))\le\kappa_-(\mumax(M)+2\log g-\slope(L))\le3Q\kappa_-\le12\delta Q\kappa_+$.
+\end{proof}
+
+% ---------------------------------------------------------------- R18
+\begin{lemma}[Integrality into the dual from local valuation bounds]\label{res:P3.S1.R18}\Origin{F}
+Let $\mathbb K$ be a number field, $R\subseteq\mathbb K^D$ an $\cO$-submodule and $B\colon\mathbb K^c\times\mathbb K^D\to\mathbb K$ bilinear. For every finite place $w$ \textup{(}valuation $v_w$, prime $\fp_w$\textup{)} let $M_w\subseteq\mathbb K^{D_w}$ be an $\cO$-submodule, $\pi_w\in M_{D\times D_w}(\mathbb K)$, $\iota_w\in M_D(\mathbb K)$, $\zeta_w\in\mathbb K^\times$ with $v_w(\zeta_w)=0$, and $P_w(\phi,F)=\zeta_wB(\phi,\iota_w\pi_wF)$. For an $\cO$-submodule $Z$ let $Z_{(w)}=\{y:\gamma y\in Z$ for some $\gamma\in\cO\smallsetminus\fp_w\}$. Let $N,N'\subseteq\mathbb K^c$ be $\cO$-submodules, $\varsigma_w\in\R$, $\tau_w\in\Z$, and assume: \textup{(i)} for all $w$, $\phi\in N$, $F\in M_w$: $P_w(\phi,F)=0$ or $v_w(P_w(\phi,F))\ge\varsigma_w$; \textup{(ii)} $\tau_w\le\lceil\varsigma_w\rceil$; \textup{(iii)} $N'$ is the shift of $N$ by $\tau$ \textup{(\cref{res:P3.S1.R08})}: for every $w$ there is $\alpha_w\in\mathbb K^\times$ with $v_w(\alpha_w)=-\tau_w$ and $N'_{(w)}=(\alpha_wN)_{(w)}$; \textup{(iv)} $R_{(w)}=(\iota_w\pi_wM_w)_{(w)}$ for all $w$. Then $B(\phi,z)\in\cO$ for all $\phi\in N'$, $z\in R$.
+\end{lemma}
+{\raggedright\Lean{Formalism.DivisionValues.divisor\_into\_dual\_shift, Formalism.DivisionValues.DivIntoDualShift, Formalism.DivisionValues.shift\_pairing\_formula, Formalism.DivisionValues.ShiftPairing, Formalism.DivisionValues.divisor\_into\_dual\_lattice, Formalism.DivisionValues.DivIntoDual, Formalism.DivisionValues.reduction\_first\_step, Formalism.DivisionValues.DualLatticeDivisor.mem\_range\_of\_vw\_nonneg}}
+
+\begin{proof}
+\emph{Step 1.} Fix $w$, $F\in M_w$ and $l=P_w(\cdot,F)$. For $\phi\in N$, $l(\phi)=0$ or $v_w(l(\phi))\ge\lceil\varsigma_w\rceil\ge\tau_w$ (valuations are integers). For $\phi\in N'\subseteq(\alpha_wN)_{(w)}$ there are $\gamma\in\cO\smallsetminus\fp_w$ (so $\gamma\ne0$ and $v_w(\gamma)=0$) and $\phi'\in N$ with $\gamma\phi=\alpha_w\phi'$, so $\gamma\,l(\phi)=\alpha_wl(\phi')$: either $l(\phi)=0$, or $l(\phi')\ne0$ and $v_w(l(\phi))=-\tau_w+v_w(l(\phi'))-v_w(\gamma)\ge0$.
+\emph{Step 2.} Let $\phi\in N'$, $z\in R$ (if $B(\phi,z)=0$ it lies in $\cO$; assume $B(\phi,z)\ne0$), and $w$ finite. By (iv), $\gamma z=\iota_w\pi_wF$ for some $\gamma\in\cO\smallsetminus\fp_w$, $F\in M_w$; then $P_w(\phi,F)=\zeta_w\gamma B(\phi,z)\ne0$, and Step 1 gives $v_w(B(\phi,z))=v_w(P_w(\phi,F))\ge0$. An element of $\mathbb K^\times$ with $v_w\ge0$ at all finite $w$ lies in $\cO$ (Neukirch, chap.~I, (3.8)).
+\end{proof}
+
+% ---------------------------------------------------------------- R19
+\begin{lemma}[Index and covolume formulas for free lattices]\label{res:P3.S1.R19}\Origin{F}
+\textup{(a)} Let $S$ be a commutative ring, free of finite rank as a $\Z$-module, $M$ a free $S$-module with finite basis $(\beta_i)_{i\in\iota}$ and $N\subseteq M$ a submodule free with basis $(c_i)_{i\in\iota}$. Then $\#(M/N)=\abs{\mathrm N_{S/\Z}(\det_\beta(c))}$, where $\det_\beta(c)$ is the determinant of the matrix of $(c_i)$ in $(\beta_i)$ \textup{(}$\#(M/N):=0$ if infinite\textup{)}.
+\textup{(b)} Let $S$ be a commutative ring, $\mathbb K$ a field with involution $\alpha\mapsto\bar\alpha$, $S\to\mathbb K$ injective with image stable under the involution, $V$ a finite-dimensional $\mathbb K$-space with basis $(\beta_i)_{i\in\iota}$, $B\colon V\times V\to\mathbb K$ conjugate-linear in the first and linear in the second variable, $\Lambda=\bigoplus_iS\beta_i$, and $L^\#=\{z\in V:B(y,z)\in S\ \forall y\in L\}$ for $L\subseteq V$. Then \textup{(i)} $\Lambda\subseteq\Lambda^\#$ iff all $B(\beta_i,\beta_l)\in S$; \textup{(ii)} if $S$ is free of finite rank over $\Z$, $G\in M_\iota(S)$ with $B(\beta_i,\beta_l)=G_{il}$ and $\det G\ne0$, then $[\Lambda^\#:\Lambda]=\abs{\mathrm N_{S/\Z}(\det G)}$, and $\Lambda^\#=\Lambda$ iff $\det G\in S^\times$.
+\textup{(c)} If $(\beta_i)$ is a basis of a finite-dimensional real inner product space $\mathcal E$ with Lebesgue measure normalised by orthonormal cubes, a fundamental domain of $\bigoplus_i\Z\beta_i$ has volume $\sqrt{\det(\langle\beta_i,\beta_l\rangle)}$.
+\end{lemma}
+{\raggedright\Lean{Formalism.E.hermDual, Formalism.E.HermDual, Formalism.E.hermDual\_of, Formalism.E.subIndexNorm, Formalism.E.indexEqNormDet, Formalism.E.SubIndexNorm, Formalism.E.covolumeEqSqrtDetGram, Formalism.E.CovolGram, Formalism.E.hdual}}
+
+\begin{proof}
+(a) The $S$-linear $g\colon M\to M$, $\beta_i\mapsto c_i$, is injective with image $N$ and $\det_Sg=\det_\beta(c)$; as an endomorphism of the free $\Z$-module $M$, $\det_\Z g=\mathrm N_{S/\Z}(\det_Sg)$ (Bourbaki, \emph{Alg\`ebre}, chap.~III, \S9, no.~4), and $\#(M/g(M))=\abs{\det_\Z g}$ by the Smith normal form (\cref{res:A.3.4}).
+(b) As $B(\sum s_i\beta_i,z)=\sum\bar s_iB(\beta_i,z)$ and $\bar S=S$, $z\in\Lambda^\#$ iff all $B(\beta_i,z)\in S$, and $\Lambda^\#$ is an $S$-module: (i) follows. (ii) $\Lambda\subseteq\Lambda^\#$ by (i). Let $\beta^\#_l=\sum_{i'}(G^{-1})_{i'l}\beta_{i'}$, so $B(\beta_i,\beta^\#_l)=\delta_{il}$; as $\det G\ne0$, $B(\beta_i,y)=0$ for all $i$ forces $y=0$, so $z=\sum_lB(\beta_l,z)\beta^\#_l$ and $\Lambda^\#=\bigoplus_lS\beta^\#_l$. Since $\beta_{i'}=\sum_lG_{li'}\beta^\#_l$, (a) gives the index. It is $1$ iff $\mathrm N_{S/\Z}(\det G)=\pm1$ iff $\det G\in S^\times$: $\mathrm N(s)\mathrm N(s^{-1})=1$ for units; conversely, by Cayley--Hamilton $s$ annihilates the characteristic polynomial of multiplication by $s$, whose constant term is $\pm\mathrm N(s)$, so $s$ divides $\mathrm N(s)$.
+(c) If $P$ is the matrix of $(\beta_i)$ in an orthonormal basis, the parallelepiped of the $\beta_i$ has volume $\abs{\det P}$ and $(\langle\beta_i,\beta_l\rangle)=P^{\mathsf T}P$, and every fundamental domain has the same volume (\cref{res:A.3.8}~(b), trivial if $\dim\mathcal E=0$).
+\end{proof}

@@ -1,0 +1,940 @@
+% P11_S2_c.tex -- Part XI, Section 2, chunk c: unit P11.S2.R14 ("Theorem T"), preceded by the lemmas of its split
+% (labels res:P11.S2.R14.L1 to res:P11.S2.R14.L23). Body only. Revised after the referee report reviews/P11_S2_c.review.md;
+% closing edit 2026-11-30 (reviews/closure/P11_S2_c.closure.md).
+\begingroup\sloppy % local: lets lines break before long inline Lean names
+
+\medskip
+\noindent\textbf{Lifting for potentially crystalline lattices with tame inertia.}
+This part proves the lifting theorem used at the level primes. Take a surjection of lattices in potentially crystalline representations of $G_{\Q_\ell}$. Suppose that inertia acts through few tame characters, and that the Hodge--Tate weights are few and small compared with $\ell$. Then an explicit power of $\ell$ kills the cokernel of the map on $\Hf$ (\cref{res:P11.S2.R14}). The proof follows the formalization, in five stages.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item It reduces to the tamely ramified field $K_\alpha=\Q_{\ell^\alpha}(\varpi_0)$, $\varpi_0^{e}=-\ell$, over which the lattices are crystalline (\cref{res:P11.S2.R14.L4}), and to coefficient fields that contain the needed roots of unity (\cref{res:P11.S2.R14.L5}).
+\item Over $K_\alpha$ the lattices are described by Breuil--Kisin modules over $\cO[[X]]$ with a descent datum for $\Gal(K_\alpha/\Q_\ell)$ (\cref{res:P11.S2.R14.L6,res:P11.S2.R14.L7,res:P11.S2.R14.L8}).
+\item A crystalline class becomes a vector $y$ of the Breuil--Kisin module whose \emph{monodromy} $\operatorname{Mon}(y)$ vanishes (\cref{res:P11.S2.R14.L12}), and conversely (\cref{res:P11.S2.R14.L15}).
+\item Lifting a class along $T_1\to T_2$ becomes lifting such a vector along an exact triple of Breuil--Kisin modules (\cref{res:P11.S2.R14.L14}). The obstruction lives in a ``polar'' module, on which the monodromy is annihilated by a polynomial with roots $he\ell$, where $h$ runs over at most $(N+1)\eta$ shifted weights. When $40(HN^2+N^3)<\ell$ these roots have valuation exactly $1$; this is the source of the exponent (\cref{res:P11.S2.R14.L13}).
+\item The exponents are added up in \cref{res:P11.S2.R14.L16}.
+\end{enumerate}
+
+\smallskip
+\noindent\emph{Conventions.} $\ell$ is a prime and $G=\Gal(\Qlbar/\Q_\ell)$. For a finite extension $K\subset\Qlbar$ of $\Q_\ell$, $G_K\le G$ is its fixing group and $K_0=K\cap\Q_\ell^{\mathrm{ur}}$ its maximal unramified subfield; $I_{\Q_\ell}\le G$ is the inertia group. The coefficient field is a finite extension $\mathsf L\subset\Qlbar$ of $\Q_\ell$, with ring of integers $\cO=\cO_{\mathsf L}$.
+
+The period rings are those of a local theory at $\ell$ \emph{tied to Fontaine's rings}. Such a theory consists of rings $B$ and $B_{\mathrm{dR}}$ with an action of $G$, a Frobenius $\varphi$ on $B$, an injection $B\to B_{\mathrm{dR}}$ and a filtration on $B_{\mathrm{dR}}$. It comes with ring isomorphisms onto Fontaine's $B_{\mathrm{cris}}$ and $B_{\mathrm{dR}}$ (as constructed in the formalization from $A_{\inf}$). These isomorphisms respect:
+\begin{itemize}[leftmargin=*]
+\item the Galois actions, the Frobenius, the inclusion and the filtrations;
+\item the images of $\Z_\ell$, of $\Qlbar$ and of $A_{\inf}$;
+\item Fontaine's element, the logarithm of the Teichm\"uller lift of a compatible system of primitive $\ell$-power roots of unity.
+\end{itemize}
+We write $B=B_{\mathrm{cris}}$ and $B_{\mathrm{dR}}$ accordingly. The local theory of the master datum at $\ell$ is such a datum.
+
+Let $V$ be a finite-dimensional $\mathsf L$-vector space with an $\mathsf L$-linear action of $G$ whose orbit maps $g\mapsto gv$ are continuous, and let $K$ be as above.
+\begin{itemize}[leftmargin=*]
+\item $D_{\mathrm{cris},K}(V)=(V\otimes_{\Q_\ell}B)^{G_K}$. The representation $V$ is \emph{crystalline over $K$} if $\dim_{\mathsf L}D_{\mathrm{cris},K}(V)=[K_0:\Q_\ell]\dim_{\mathsf L}V$.
+\item $\operatorname{Fil}^iD_{\mathrm{dR}}(V)=(V\otimes_{\Q_\ell}B_{\mathrm{dR}})^{G}\cap\big(V\otimes\operatorname{Fil}^iB_{\mathrm{dR}}\big)$. An integer $i$ is a \emph{Hodge--Tate jump} of $V$ if $\operatorname{Fil}^{i+1}D_{\mathrm{dR}}(V)\ne\operatorname{Fil}^iD_{\mathrm{dR}}(V)$.
+\item A \emph{$G$-lattice} is such a $V$ together with a $G$-stable, finitely generated, free $\cO$-submodule $T\subset V$ that spans $V$. A morphism $h\colon T\to T'$ of $G$-lattices is a continuous $G$-equivariant $\mathsf L$-linear map $V\to V'$ with $h(T)\subseteq T'$. It is a \emph{surjection} if $h(T)=T'$.
+\item $Z^1(T)$ is the $\cO$-module of continuous maps $c\colon G\to T$ with $c(gg')=c(g)+g\,c(g')$, and $B^1(T)=\{g\mapsto gz-z:\ z\in T\}$. $Z^1_f(T)$ is the set of $c\in Z^1(T)$ for which there is $\mathfrak b\in V\otimes_{\Q_\ell}B$ with $c(g)\otimes1=g\mathfrak b-\mathfrak b$ for all $g\in G$. Then $B^1(T)\subseteq Z^1_f(T)$ (take $\mathfrak b=z\otimes1$), and $Z^1_f(T)/B^1(T)$ is the Bloch--Kato group $\Hf(\Q_\ell,T)$, a finitely generated $\cO$-module.
+\item A morphism $\pi\colon T_1\to T_2$ \emph{lifts on $\Hf$ with exponent $s\in\N$} if $\ell^s c\in\pi_*Z^1_f(T_1)+B^1(T_2)$ for every $c\in Z^1_f(T_2)$, where $\pi_*\kappa=\pi\circ\kappa$. Equivalently, $\ell^s$ kills the cokernel of $\Hf(\Q_\ell,T_1)\to\Hf(\Q_\ell,T_2)$.
+\end{itemize}
+
+\smallskip
+\noindent\emph{Potentially crystalline lattices with tame inertia.} Let $K'\subset\Qlbar$ be a finite Galois extension of $\Q_\ell$, and let $I'=G_{K'_0}$ be the group of $g\in G$ fixing $K'_0$. It contains $G_{K'}$ and $I_{\Q_\ell}$, and $I'/G_{K'}$ is the inertia group of $K'/\Q_\ell$.
+\begin{itemize}[leftmargin=*]
+\item A $G$-lattice is \emph{potentially crystalline over $K'$} if $V$ is crystalline over $K'$. Then $D_{\mathrm{pcris}}(V)=D_{\mathrm{cris},K'}(V)$ is stable under $I'$.
+\item For a character $\chi\colon I'\to\mathsf L^\times$ let $D_{\mathrm{pcris}}(V)^{\chi}=\{v:gv=\chi(g)v\ \forall g\in I'\}$.
+\item Let $\Sigma$ be a finite set of characters $I'\to\mathsf L^\times$. \emph{Inertia acts on $V$ through $\Sigma$} if every $\chi\in\Sigma$ is trivial on $G_{K'}$ and of finite order prime to $\ell$, and $D_{\mathrm{pcris}}(V)=\sum_{\chi\in\Sigma}D_{\mathrm{pcris}}(V)^{\chi}$.
+\item An element $\mathrm{Fr}\in G$ is a \emph{Frobenius} if it acts on $K'_0$ as the Frobenius automorphism of $K'_0$. The set $\Sigma$ is \emph{Frobenius-stable} if $\chi^{\mathrm{Fr}}\colon g\mapsto\chi(\mathrm{Fr}^{-1}g\,\mathrm{Fr})$ lies in $\Sigma$ for each $\chi\in\Sigma$.
+\item For a character $\psi$ of $I'$ trivial on $G_{K'}$, let $\operatorname{ol}(\psi)$ be the least $s\ge1$ with $\psi(\mathrm{Fr}^{-s}g\,\mathrm{Fr}^{s})=\psi(g)$ for all $g\in I'$. It exists, because conjugation by $\mathrm{Fr}$ induces an automorphism of the finite group $I'/G_{K'}$. Put $\operatorname{per}(\Sigma)=\max_{\chi,\chi'\in\Sigma}\operatorname{ol}(\chi\chi'^{-1})$.
+\end{itemize}
+
+Let $\pi\colon T_1\to T_2$ be a surjection of $G$-lattices over $\cO_{\mathsf L}$, $\mathrm{Fr}$ a Frobenius, $\Sigma$ a finite set of characters $I'\to\mathsf L^\times$, $U\subset\Z$ finite, and $N,\eta,H,C$ natural numbers. Consider the conditions
+\begin{enumerate}[label=(T\arabic*),leftmargin=*]
+\item $T_1$ and $T_2$ are potentially crystalline over $K'$, and inertia acts on both through $\Sigma$;
+\item $\Sigma$ is Frobenius-stable, contains the trivial character, $\abs{\Sigma}\le N$ and $N\ge2$;
+\item $U\subseteq[-\eta,H]$, $0\in U$, $\abs U\le N+1$, $1\le\eta<H$, and all Hodge--Tate jumps of $V_1$ and of $V_2$ lie in $U$;
+\item $C\,(HN^2+N^3)<\ell$;
+\end{enumerate}
+and the conclusion
+\begin{enumerate}[label=(TC),leftmargin=*]
+\item $4\operatorname{per}(\Sigma)\le N^2$, and $\pi$ lifts on $\Hf$ with exponent $C\big(N\operatorname{per}(\Sigma)+\eta\,(N+\operatorname{per}(\Sigma))\big)$.
+\end{enumerate}
+
+\smallskip
+\noindent\emph{The tame field.} Put $\alpha=(\ell-1)!$ and $e=\ell^{\alpha}-1$; then $\ell\nmid\alpha$ and $\ell\nmid e$.
+\begin{itemize}[leftmargin=*]
+\item Fix $\varpi=(\varpi_s)_{s\ge0}$ in $\Qlbar$ with $\varpi_0^{e}=-\ell$ and $\varpi_{s+1}^{\ell}=\varpi_s$.
+\item Let $\Q_{\ell^\alpha}$ be the unramified extension of degree $\alpha$, $K_\alpha=\Q_{\ell^\alpha}(\varpi_0)$, and $K_\infty=\Q_\ell(\varpi_s^{e}:s\ge0)$, the Kummer tower of $-\ell$.
+\item For $g\in I_{\Q_\ell}$ define $\omega(g)\in\mu_e$ by $g(\varpi_0)=\omega(g)\varpi_0$.
+\item Let $\Gamma=\mu_e\rtimes\Z/\alpha$, with $1\in\Z/\alpha$ acting on $\mu_e$ by $\theta\mapsto\theta^\ell$; it is the Galois group of $K_\alpha/\Q_\ell$. The characters of $\mu_e$ are $\theta\mapsto\theta^{c}$, $c\in\Z/e$.
+\item For $c\in\Z/e$ let $\operatorname{ol}_\ell(c)$ be the least period of $c$ under $c\mapsto\ell c$. For a finite $\Sigma'\subset\Z/e$ put $\operatorname{per}_\ell(\Sigma')=\max_{c,c'\in\Sigma'}\operatorname{ol}_\ell(c-c')$.
+\end{itemize}
+
+%=====================================================================
+\begin{definition}[Good lattices; numerical conditions]\label{res:P11.S2.R14.L1}\Origin{F}
+Let $\Sigma'\subset\Z/e$ and $U\subset\Z$ be finite. A $G$-lattice $T$ over $\cO_{\mathsf L}$ is \emph{good for $(\Sigma',U)$} if
+\begin{enumerate}[label=(G\arabic*),leftmargin=*]
+\item $V$ is crystalline over $K_\alpha$;
+\item (tame type) for every $g\in I_{\Q_\ell}$ with $\omega(g)\in\mathsf L$, and every $v\in D_{\mathrm{cris},K_\alpha}(V)\subset V\otimes B$, one has $\prod_{c\in\Sigma'}\big(g-\omega(g)^{c}\big)v=0$. Here $g$ acts diagonally on $V\otimes B$ and $c$ is represented in $\{0,\dots,e-1\}$. When $\Q_{\ell^\alpha}\subseteq\mathsf L$ (as in every use below), $\mu_e\subset\mathsf L$ and the condition concerns all $g\in I_{\Q_\ell}$;
+\item all Hodge--Tate jumps of $V$ lie in $U$.
+\end{enumerate}
+The \emph{numerical conditions} $\mathrm{Num}(N,\eta,H,\Sigma',U)$ are: $\ell\Sigma'\subseteq\Sigma'$, $0\in\Sigma'$, $\abs{\Sigma'}\le N$, $N\ge2$, $U\subseteq[-\eta,H]$, $0\in U$, $\abs U\le N+1$, $1\le\eta<H$ and $40(HN^2+N^3)<\ell$.
+\end{definition}
+{\raggedright\Lean{GlobalTheory.BKGal.IsGood, GlobalTheory.BKGal.TameType, GlobalTheory.BKReal.PiSys, GlobalTheory.BKReal.PiSys.field, GlobalTheory.BKReal.PiSys.Kinf, GlobalTheory.BK.TameGal, GlobalTheory.BK.frobPeriod, GlobalTheory.BK.maxPeriod, GlobalTheory.IndefiniteRowSideFullHecke.ConductorExponents.Numerics}\par}
+
+\begin{lemma}[Orbit lengths]\label{res:P11.S2.R14.L2}\Origin{F}
+Let $\Sigma'\subset\Z/e$ be finite with $\ell\Sigma'\subseteq\Sigma'$, $0\in\Sigma'$, $\abs{\Sigma'}\le N$ and $N\ge2$. Then $1\le\operatorname{per}_\ell(\Sigma')$, $4\operatorname{per}_\ell(\Sigma')\le N^2$, and $\operatorname{ol}_\ell(c)\le\operatorname{per}_\ell(\Sigma')$ for every $c\in\Sigma'$.
+\end{lemma}
+\Lean{GlobalTheory.T.maxFrobeniusOrbitLengthDiff\_bounds\_zmod}
+\begin{proof}
+Multiplication by $\ell$ is a permutation of $\Z/e$, since $\ell$ is a unit modulo $e$. So every $c$ is periodic, and $\operatorname{per}_\ell(\Sigma')\ge\operatorname{ol}_\ell(0)=1$. Since $0\in\Sigma'$, $\operatorname{ol}_\ell(c)=\operatorname{ol}_\ell(c-0)\le\operatorname{per}_\ell(\Sigma')$.
+
+As $\ell\Sigma'\subseteq\Sigma'$ and $\Sigma'$ is finite, $\Sigma'$ is a union of orbits, one of which is $\{0\}$. Let $c,c'\in\Sigma'$ have orbits of lengths $p,p'$. Then $\ell^{s}(c-c')=c-c'$ for $s=\operatorname{lcm}(p,p')$, so $\operatorname{ol}_\ell(c-c')\le\operatorname{lcm}(p,p')$. Two cases remain.
+\begin{itemize}[leftmargin=*]
+\item The two orbits coincide. If the orbit is $\{0\}$, then $\operatorname{ol}_\ell(c-c')=1$. Otherwise it is disjoint from $\{0\}$, so $p\le N-1$ and $4p\le4(N-1)\le N^2$.
+\item The two orbits are disjoint. Then $p+p'\le N$, and $\operatorname{lcm}(p,p')\le pp'\le N^2/4$.
+\end{itemize}
+In both cases $4\operatorname{ol}_\ell(c-c')\le N^2$.
+\end{proof}
+
+\begin{lemma}[Numerical consequences]\label{res:P11.S2.R14.L3}\Origin{F}
+Let $\ell,H,N,\eta,\mathsf p$ be natural numbers with $N\ge2$, $1\le\eta<H$, $4\mathsf p\le N^2$ and $40(HN^2+N^3)<\ell$. Then
+\[
+2(H+\eta+2(N-1)\mathsf p+1)+2<\ell,\quad 10H+2\le\ell,\quad 14H+(N+2)\eta<\ell,
+\]
+\[
+8H+1<\ell,\quad 4\eta\mathsf p+4<\ell,\quad (\mathsf p+2)\eta<\ell+1.
+\]
+\end{lemma}
+\Lean{GlobalTheory.T.numerical\_conditions\_theorem\_T\_large\_prime}
+\begin{proof}
+Each inequality follows from $\eta<H$, $\mathsf p\le N^2/4$, $N\ge2$ and $40(HN^2+N^3)<\ell$ by comparing monomials (formalized as \LeanRef{GlobalTheory.T.numerical\_conditions\_theorem\_T\_large\_prime}).
+\end{proof}
+
+\begin{lemma}[Reduction to the tame field]\label{res:P11.S2.R14.L4}\Origin{F}
+Let $K'/\Q_\ell$ be finite Galois and $\mathrm{Fr}$ a Frobenius, and assume $\Q_{\ell^\alpha}\subseteq\mathsf L$. Let $\Sigma$ be a Frobenius-stable finite set of characters $I'\to\mathsf L^\times$, each trivial on $G_{K'}$ and of finite order prime to $\ell$, with $1\in\Sigma$ and $\abs\Sigma\le N<\ell$. Then there is $\Sigma'\subset\Z/e$ with the following properties:
+\begin{itemize}[leftmargin=*]
+\item $\ell\Sigma'\subseteq\Sigma'$, $0\in\Sigma'$, $\abs{\Sigma'}\le N$ and $\operatorname{per}_\ell(\Sigma')=\operatorname{per}(\Sigma)$;
+\item every $G$-lattice over $\cO_{\mathsf L}$ which is potentially crystalline over $K'$, and on which inertia acts through $\Sigma$, satisfies (G1) and (G2) of \cref{res:P11.S2.R14.L1} for $\Sigma'$.
+\end{itemize}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.T.exists\_tameField\_goodLattice\_potentiallyCrystalline, GlobalTheory.GoodLatt.main}\par}
+\begin{proof}
+Write $I=I_{\Q_\ell}$. Three facts are used.
+
+(A) Every element of $I'$ is a product of an element of $I$ and an element of $G_{K'}$. Indeed, $IG_{K'}$ is a closed subgroup ($G_{K'}$ being open and normal), and its fixed field is $\Q_\ell^{\mathrm{ur}}\cap K'=K'_0$ (formalized as \LeanRef{GlobalTheory.InertiaDecomp.iner\_decomp}). Hence a character of $I'$ trivial on $G_{K'}$ is determined by its restriction to $I$.
+
+(B) Let $\mathrm{Fr}_0\in G$ induce the arithmetic Frobenius on $\Q_\ell^{\mathrm{ur}}$. Then $\mathrm{Fr}_1=\mathrm{Fr}_0^{-1}\mathrm{Fr}$ fixes $K'_0$, so $\mathrm{Fr}_1\in I'$ (formalized as \LeanRef{GlobalTheory.T.exists\_frob\_inv\_mul\_mem\_inertia}). Let $\psi$ be a character of $I'$ and $g\in I'$. Since $I'$ is normal in $G$ and $\psi$ is a homomorphism on $I'$,
+\[
+\psi(\mathrm{Fr}^{-1}g\mathrm{Fr})=\psi(\mathrm{Fr}_1^{-1}\cdot\mathrm{Fr}_0^{-1}g\mathrm{Fr}_0\cdot \mathrm{Fr}_1)=\psi(\mathrm{Fr}_0^{-1}g\mathrm{Fr}_0).
+\]
+
+(C) (Tame inertia; Serre, \emph{Local fields}, IV~\S2, and Kummer theory over $\Q_\ell^{\mathrm{ur}}$.) Let $\psi$ be a character of $I$ with open kernel and finite order prime to $\ell$. Then $\psi$ is trivial on wild inertia. Since conjugation $\sigma\mapsto\mathrm{Fr}_0\sigma\mathrm{Fr}_0^{-1}$ acts on tame inertia as $\sigma\mapsto\sigma^\ell$, one has $\psi(g)=\psi(\mathrm{Fr}_0^{-1}g\mathrm{Fr}_0)^\ell$ for $g\in I$. Moreover, if $\psi^e=1$, then $\psi=\omega^{c}$ for a unique $c\in\Z/e$, because $\omega\colon I\to\mu_e$ is the maximal quotient of tame inertia of exponent dividing $e$. The formalization proves these facts in the form used here (\LeanRef{GlobalTheory.T.tame\_inertia\_characters\_powers\_of\_omega}).
+
+\emph{Construction of $\Sigma'$.} The map $\chi\mapsto\chi^{\mathrm{Fr}}$ is injective (conjugation is bijective on the normal subgroup $I'$) and maps $\Sigma$ into $\Sigma$. Hence it is a permutation of $\Sigma$. Let $\chi\in\Sigma$, and let $s_\chi\le\abs\Sigma\le N<\ell$ be the length of its orbit. The restriction $\chi|_I$ has open kernel (as $\chi$ is trivial on $G_{K'}$) and order prime to $\ell$.
+\begin{itemize}[leftmargin=*]
+\item By (B) and (C), $\chi|_I=(\chi^{\mathrm{Fr}}|_I)^{\ell}$. Iterating, $\chi|_I=(\chi^{\mathrm{Fr}^{s_\chi}}|_I)^{\ell^{s_\chi}}=(\chi|_I)^{\ell^{s_\chi}}$, so the order of $\chi|_I$ divides $\ell^{s_\chi}-1$.
+\item As $s_\chi<\ell$, $s_\chi$ divides $(\ell-1)!=\alpha$, so $\ell^{s_\chi}-1$ divides $e$. By (C), $\chi|_I=\omega^{c_\chi}$ for a unique $c_\chi\in\Z/e$, and the first item gives $c_\chi=\ell\,c_{\chi^{\mathrm{Fr}}}$.
+\end{itemize}
+Put $\Sigma'=\{c_\chi:\chi\in\Sigma\}$. Then $c_{\mathbf 1}=0$ for the trivial character $\mathbf 1$, and $\abs{\Sigma'}\le N$. Moreover $\ell\Sigma'\subseteq\Sigma'$: given $\chi$, choose $\chi'\in\Sigma$ with $\chi'^{\mathrm{Fr}}=\chi$; then $\ell c_\chi=c_{\chi'}\in\Sigma'$. (The formalization carries out this construction in an abstract group-theoretic setting, \LeanRef{GlobalTheory.GoodLatt.chars\_main}.)
+
+\emph{Orbit lengths.} Let $\chi,\chi'\in\Sigma$ and $\psi=\chi\chi'^{-1}$; then $\psi|_I=\omega^{c}$ with $c=c_\chi-c_{\chi'}$. The same computation gives $\psi^{\mathrm{Fr}^s}|_I=\omega^{\ell^{-s}c}$. By (A), $\psi^{\mathrm{Fr}^s}=\psi$ if and only if $\ell^{-s}c=c$, that is, $\ell^sc=c$. Hence $\operatorname{ol}(\psi)=\operatorname{ol}_\ell(c_\chi-c_{\chi'})$, and $\operatorname{per}_\ell(\Sigma')=\operatorname{per}(\Sigma)$.
+
+\emph{The field $K''$.} Regard $V$ as a $\Q_\ell$-representation and put $K''=K'K_\alpha$; as $K'/\Q_\ell$ is Galois, $K''/K_\alpha$ is finite and Galois. By \cref{res:A.10.8}~(a), $V$ is crystalline over $K''$ and $D_{\mathrm{cris},K''}(V)=K''_0\otimes_{K'_0}D_{\mathrm{cris},K'}(V)$; that is, $D_{\mathrm{cris},K''}(V)$ is the $K''_0$-span of $D_{\mathrm{cris},K'}(V)$ inside $V\otimes B$. An element of $I$ fixes $K''_0\subset\Q_\ell^{\mathrm{ur}}$, hence acts $K''_0$-linearly on $V\otimes B$. Consequently, for $g\in I$ and a polynomial $P$, if $P(g)$ kills $D_{\mathrm{cris},K'}(V)$, then $P(g)$ kills $D_{\mathrm{cris},K''}(V)$.
+
+(G1) Let $g\in I\cap G_{K_\alpha}$. Then $g$ fixes $\varpi_0$, so $\chi(g)=\omega(g)^{c_\chi}=1$ for every $\chi\in\Sigma$. Since $D_{\mathrm{pcris}}(V)$ is the sum of the $\chi$-eigenspaces, the inertia group $I\cap G_{K_\alpha}$ of $K_\alpha$ acts trivially on $D_{\mathrm{cris},K'}(V)$, hence, by the previous paragraph with $P(X)=X-1$, on $D_{\mathrm{cris},K''}(V)$. By the last assertion on crystalline representations in \cref{res:A.10.8}~(a), applied to the Galois extension $K''/K_\alpha$, $V$ is crystalline over $K_\alpha$.
+
+(G2) Let $g\in I$ and $P(X)=\prod_{c\in\Sigma'}(X-\omega(g)^c)$. On the summand $D_{\mathrm{pcris}}(V)^\chi$, $g$ acts by $\chi(g)=\omega(g)^{c_\chi}$, so $P(g)$ kills $D_{\mathrm{cris},K'}(V)$, hence $D_{\mathrm{cris},K''}(V)$. The latter contains $D_{\mathrm{cris},K_\alpha}(V)$, as $G_{K''}\le G_{K_\alpha}$, which proves (G2).
+
+The formalization derives (G1) and (G2) from Fontaine's theory in the same way, through the field $K''$ (\LeanRef{GlobalTheory.T.crystalline\_of\_inertia\_trivial\_on\_crystallinePeriods}).
+\end{proof}
+
+\begin{lemma}[Enlarging the coefficients]\label{res:P11.S2.R14.L5}\Origin{F}
+(a) For every finite $\mathsf L/\Q_\ell$ there is a finite $\mathsf L'\supseteq\mathsf L$ containing $\Q_{\ell^\alpha}$, and every such field contains a primitive $e$-th root of unity.
+
+(b) Let $\mathsf L\subseteq\mathsf L'$, and fix $K'$ and $C$. If (TC) holds for all data over $\cO_{\mathsf L'}$ satisfying (T1) to (T4), then (TC) holds for all data over $\cO_{\mathsf L}$ satisfying (T1) to (T4).
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.T.exists\_coeffField\_containsUnramifiedWitt\_tameDescent, GlobalTheory.T.theoremT\_descend\_smaller\_coefficients, GlobalTheory.BaseCoef.thmT\_descend}\par}
+\begin{proof}
+(a) Take $\mathsf L'=\mathsf L\Q_{\ell^\alpha}$; then $\Q_{\ell^\alpha}$ contains $\mu_{\ell^\alpha-1}=\mu_e$ (formalized as \LeanRef{GlobalTheory.T.exists\_coeffField\_containsUnramifiedWitt\_tameDescent}).
+
+(b) \emph{Base change.} Given data over $\cO_{\mathsf L}$, choose $\cO_{\mathsf L}$-bases of $T_1,T_2$ and extend scalars: $T_i'=T_i\otimes_{\cO_{\mathsf L}}\cO_{\mathsf L'}$ and $\pi'=\pi\otimes1$. Let $\Sigma_{\mathsf L'}$ be the image of $\Sigma$ under $\mathsf L^\times\subseteq\mathsf L'^\times$. Base change preserves (T1) to (T4), and $\operatorname{per}(\Sigma_{\mathsf L'})=\operatorname{per}(\Sigma)$; each is a direct check on the tensor product (formalized as \LeanRef{GlobalTheory.T.isPotentiallyCrystalline\_latticeCoefficientExtension}, \LeanRef{GlobalTheory.T.inertiaThroughCharacters\_latticeCoefficientExtension}, \LeanRef{GlobalTheory.T.hodgeJumps\_mem\_latticeCoefficientExtension}, \LeanRef{GlobalTheory.T.latticeHomBaseChange\_onto} and \LeanRef{GlobalTheory.T.characterSetMapCoefficientField\_properties}). The hypothesis then gives $4\operatorname{per}(\Sigma)\le N^2$, and the lifting property for $\pi'$ with the exponent $s$ of (TC).
+
+\emph{An integral retraction.} Choose an $\mathsf L$-linear map $\mathrm{pr}\colon\mathsf L'\to\mathsf L$ with $\mathrm{pr}|_{\mathsf L}=\mathrm{id}$ and $\mathrm{pr}(\cO_{\mathsf L'})\subseteq\cO_{\mathsf L}$. It exists because $\cO_{\mathsf L'}/\cO_{\mathsf L}$ is torsion-free, so the element $1$ extends to an $\cO_{\mathsf L}$-basis of $\cO_{\mathsf L'}$; take $\mathrm{pr}$ to be the coefficient of $1$ (formalized as \LeanRef{GlobalTheory.T.exists\_integral\_retraction\_finiteExtension\_ql}).
+
+\emph{Descent of the lifting property.} Let $c\in Z^1_f(T_2)$. Then $c\otimes1\in Z^1_f(T_2')$, so
+\[
+\ell^s(c\otimes1)=\pi'\circ\kappa'+(g\mapsto gz'-z')\qquad\text{with }\kappa'\in Z^1_f(T_1'),\ z'\in T_2'.
+\]
+The map $1\otimes\mathrm{pr}\colon V_i\otimes_{\mathsf L}\mathsf L'\to V_i$ is continuous and $G$-equivariant, maps $T_i'$ into $T_i$, is the identity on $V_i$, and commutes with $\pi$. Applying it gives $\ell^sc=\pi\circ\kappa+(g\mapsto gz-z)$ with $\kappa=(1\otimes\mathrm{pr})\circ\kappa'\in Z^1_f(T_1)$ and $z=(1\otimes\mathrm{pr})(z')\in T_2$ (formalized as \LeanRef{GlobalTheory.T.liftable\_descends\_from\_larger\_coefficientField}).
+\end{proof}
+
+%---------------------------------------------------------------------
+\medskip
+\noindent\textbf{Breuil--Kisin modules with tame descent.}
+In \cref{res:P11.S2.R14.L6} to \cref{res:P11.S2.R14.L16} assume $\Q_{\ell^\alpha}\subseteq\mathsf L$ (so $\mu_e\subset\mathsf L$). Index the embeddings of $\Q_{\ell^\alpha}$ into $\mathsf L$ by $\tau\in\Z/\alpha$, the Frobenius moving $\tau$ to $\tau+1$.
+
+\begin{definition}[Breuil--Kisin data with tame descent]\label{res:P11.S2.R14.L6}\Origin{F}
+Let $\iota$ be a finite set and $\eta,H\in\N$. Inside the power series ring $\mathsf L[[X]]$ consider the following rings and elements.
+\begin{itemize}[leftmargin=*]
+\item $A=\cO[[X]]$ (coefficients of norm $\le1$), $A[1/E]$ and $A[1/\ell]$, where $E=X^e+\ell$ (a unit of $\mathsf L[[X]]$).
+\item Breuil's ring $S$: the ring of series $\sum\lambda_iX^i$ with $\norm{\lambda_i}\,\norm{\lfloor i/e\rfloor!}\le1$ for all $i$ and $\norm{\lambda_i}\,\norm{\lfloor i/e\rfloor!}\to0$; and $S[1/\ell]$.
+\item $R_\pi$: the ring of series converging on the closed disc $\abs X\le\ell^{-1/e}=\abs{\varpi_0}$.
+\end{itemize}
+Let $\mathrm{Vec}=\prod_{\tau\in\Z/\alpha}\mathsf L[[X]]^{\iota}$ and $\varphi_0(P)(X)=P(X^\ell)$ for $P\in\mathsf L[[X]]$. Let $\mathrm{Vec}_0=\prod_\tau\mathsf L^\iota$ (constant vectors), with reduction map $\mathrm{red}\colon\mathrm{Vec}\to\mathrm{Vec}_0$, $X\mapsto0$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item \emph{$\varphi$-modules.} A $\varphi$-module is a family of matrices $\Phi_\tau\in\GL_\iota(A[1/E])$, $\tau\in\Z/\alpha$. Its Frobenius on $\mathrm{Vec}$ is $\varphi(v)_\tau=\Phi_\tau\,\varphi_0(v_{\tau-1})$.
+  \begin{itemize}[leftmargin=*]
+  \item For a subring $R$ of $\mathsf L[[X]]$ containing $A$ put $M_R=\prod_\tau R^\iota$ and $L_R=\prod_\tau \Phi_\tau R^\iota$.
+  \item Write $M=M_A$, $L=L_A$ (the Breuil--Kisin lattice), $\mathrm{MM}=L_S$, $\mathrm{MM}_\ell=L_{S[1/\ell]}$, $M^{\mathrm{an}}=M_{R_\pi}$ and $\mathrm{EM}_\eta=\{y:E^\eta y\in M\}$.
+  \item The \emph{jumps} are the $i\in\Z$ with $\operatorname{fil}(i+1)\ne\operatorname{fil}(i)$, where $\operatorname{fil}(i)=(L_{A[1/\ell]}\cap E^{i}M_{A[1/\ell]})+E\,L_{A[1/\ell]}$.
+  \item A \emph{morphism} to a $\varphi$-module $(\Phi'_\tau)$ is a family of matrices $F_\tau$ over $A$ with $F_\tau \Phi_\tau=\Phi'_\tau\varphi_0(F_{\tau-1})$. It acts on $\mathrm{Vec}$ by $(Fv)_\tau=F_\tau v_\tau$, linearly over $\prod_\tau\mathsf L[[X]]$, and commutes with $\varphi$.
+  \end{itemize}
+\item \emph{Canonical section and connection.} The canonical section $\xi_\tau$ is the unique matrix over $\mathsf L[[X]]$ with $\xi_\tau(0)=1$ and $\Phi_\tau\,\varphi_0(\xi_{\tau-1})=\xi_\tau\,\Phi_\tau(0)$. It is the $X$-adic limit of the iteration $\xi\mapsto \Phi_\tau\varphi_0(\xi_{\tau-1})\Phi_\tau(0)^{-1}$ started at $\xi=1$. Put $\xi(\bar v)=(\xi_\tau \bar v_\tau)_\tau$ for $\bar v\in\mathrm{Vec}_0$. The connection is $\nabla=\xi\circ\frac{d}{dX}\circ\xi^{-1}$ on $\mathrm{Vec}$; put $\operatorname{conn}=X\nabla$, $\operatorname{EN}=E\cdot\operatorname{conn}$, and
+\[
+\zeta=-\sum_{s\ge1}(\ell\varphi)^{s}\circ\operatorname{conn},
+\]
+the series converging $X$-adically.
+\item \emph{Polar module and monodromy.} The polar module is $\operatorname{Pol}=\mathrm{Vec}/M^{\mathrm{an}}$, with class map $\operatorname{cls}$. If $\operatorname{EN}(M^{\mathrm{an}})\subseteq M^{\mathrm{an}}$ (which holds under (e)), $\operatorname{EN}$ induces an endomorphism $\operatorname{Lc}$ of $\operatorname{Pol}$. The \emph{monodromy} of $y\in\mathrm{Vec}$ is
+\[
+\operatorname{Mon}(y)=\operatorname{cls}\big(\operatorname{EN}(y)-E\,\zeta(y)\big)\in\operatorname{Pol}.
+\]
+\item \emph{Tame descent data.} A tame descent datum is an $\mathsf L$-linear representation $\Delta$ of $\Gamma$ on $\mathrm{Vec}$ with three properties: it is semilinear for the action of $\Gamma$ on $\prod_\tau\mathsf L[[X]]$, in which $\gamma$ shifts $\tau$ and rescales $X$ in each component by a root of unity $\varsigma_\tau(\gamma)$; it preserves $M$; and it commutes with $\varphi$.
+  \begin{itemize}[leftmargin=*]
+  \item It induces actions on $\operatorname{Pol}$ and on $\mathrm{Vec}_0$.
+  \item Its \emph{characters at $\tau$} are the $c\in\Z/e$ for which some $\bar v\in\mathrm{Vec}_0$ with $\bar v_\tau\ne0$ satisfies $(\theta\cdot\bar v)_\tau=\varsigma_\tau(\theta)^{c}\bar v_\tau$ for all $\theta\in\mu_e$.
+  \item Write $\mathrm{Vec}^{\Delta}$ for the invariants and put
+\[
+M^{\Delta}=M\cap\mathrm{Vec}^{\Delta},\quad Y=\mathrm{EM}_\eta\cap\mathrm{Vec}^{\Delta},\quad Y'=X^eY,\quad Y_\ell=\{y:\exists s,\ \ell^sy\in Y\},
+\]
+\[
+Z=\operatorname{cls}(\mathrm{EM}_\eta)\cap\operatorname{Pol}^{\Delta},\qquad Z_\ell=\operatorname{cls}\{y:E^\eta y\in M^{\mathrm{an}}\}\cap\operatorname{Pol}^{\Delta}.
+\]
+Here $M^\Delta,Y,Y',Y_\ell,Z$ are $\cO$-modules and $Z_\ell$ is an $\mathsf L$-vector space.
+  \end{itemize}
+\item \emph{Breuil--Kisin data.} A Breuil--Kisin datum with tame descent of type $(\eta,H)$ is a $\varphi$-module with a tame descent datum such that $\nabla(\mathrm{MM})\subseteq\mathrm{MM}$, $\operatorname{EN}(M)\subseteq M^{\mathrm{an}}$, $E^HM\subseteq L$ and $E^\eta L\subseteq M$. It is \emph{of type $(\Sigma',U)$} if its characters at every $\tau$ lie in $\Sigma'$ and its jumps lie in $U$.
+
+A morphism of such data is a morphism of $\varphi$-modules that commutes with the descent data. Such a morphism $F$ satisfies $F\circ\xi=\xi'\circ F(0)$: both sides satisfy the functional equation of the canonical section of the target and have the same constant term (formalized as \LeanRef{GlobalTheory.BK.Hom.app\_xi}). Hence $F$ commutes with $\nabla$, $\operatorname{conn}$, $\zeta$ and $\operatorname{EN}$, and maps $M^{\mathrm{an}}$ into $M'^{\mathrm{an}}$. It therefore induces maps on $\operatorname{Pol}$, $Z$ and $Z_\ell$ that commute with $\operatorname{Lc}$, and $\operatorname{Mon}(Fy)=F\operatorname{Mon}(y)$ (formalized as \LeanRef{GlobalTheory.BK.Hom.onPol\_Mon}).
+\item \emph{Exact triples.} A triple $D_0\xrightarrow{F}D_1\xrightarrow{\Pi}D_2$ of morphisms is \emph{exact} if $F$ is injective on $M_0$, $\{v\in M_1:\Pi v=0\}=F(M_0)$, and $M_2/\Pi(M_1)$ has finite length over $A$.
+\end{enumerate}
+\end{definition}
+{\raggedright\Lean{GlobalTheory.BK.PhiMod, GlobalTheory.BK.Hom, GlobalTheory.BK.BKDat, GlobalTheory.BK.BKHom, GlobalTheory.BK.Descent, GlobalTheory.BK.IsExactTriple, GlobalTheory.BK.BKDat.IsOfType, GlobalTheory.BK.PhiMod.jumps, GlobalTheory.BK.PhiMod.filL, GlobalTheory.BK.PhiMod.xiMat, GlobalTheory.BK.PhiMod.nabla, GlobalTheory.BK.PhiMod.conn, GlobalTheory.BK.PhiMod.zeta, GlobalTheory.BK.PhiMod.Mon, GlobalTheory.BK.PhiMod.Man, GlobalTheory.BK.BKDat.Lc, GlobalTheory.BK.Descent.Y, GlobalTheory.BK.Descent.Y', GlobalTheory.BK.Descent.Z, GlobalTheory.BK.Descent.Zl, GlobalTheory.BK.Descent.chars, GlobalTheory.BK.A, GlobalTheory.BK.S, GlobalTheory.BK.E, GlobalTheory.BK.Rpi}\par}
+
+\begin{definition}[Realisations; periods; represented classes]\label{res:P11.S2.R14.L7}\Origin{F}
+Let $\mathcal OW=\cO\otimes_{\Z_\ell}W(C^\flat)$, where $C^\flat$ is the fraction field of the tilt of $\cO_{\mathbb C_\ell}$; let $\mathcal OA=\cO\otimes_{\Z_\ell}A_{\inf}$ and $\mathcal OB=\cO\otimes_{\Z_\ell}B_{\mathrm{cris}}$. Let $T$ be a $G$-lattice over $\cO$ and $D$ a Breuil--Kisin datum with tame descent of type $(\eta,H)$ on the index set $\iota$. A \emph{realisation} of $T$ by $D$ consists of:
+\begin{enumerate}[label=(R\arabic*),leftmargin=*]
+\item a Frobenius-equivariant isomorphism $\Theta\colon\mathcal OW^{\iota}\to T\otimes_{\cO}\mathcal OW$ under which $M$ is the Breuil--Kisin lattice of the prismatic $F$-crystal attached to $T|_{G_{K_\alpha}}$ by \cref{res:A.10.6};
+\item an isomorphism $\Theta_B\colon\mathcal OB^{\iota}\to T\otimes_{\cO}\mathcal OB$ (the comparison in $L$-coordinates), compatible with $\Theta$ on vectors coming from $\mathcal OA^\iota$: if $\Theta(\Phi v)$ comes from $T\otimes\mathcal OA$ for some $v\in\mathcal OA^\iota$, then $\Theta_B(v)$ is its image in $T\otimes\mathcal OB$;
+\item compatibility with Galois, in three parts:
+  \begin{itemize}[leftmargin=*]
+  \item $g\circ\Theta=\Theta\circ\Delta(\gamma)$ on the image of $M_{A[1/E]}$, whenever $g\in G$ acts on the $A_{\inf}$-coordinates as $\gamma\in\Gamma$ acts on $\prod_\tau\mathsf L[[X]]$;
+  \item the image of $L$ is $G$-stable;
+  \item $G_{K_\alpha}$ fixes $\Theta_B(\xi(\bar v))$ for every $\bar v\in\mathrm{Vec}_0$ with $\xi(\bar v)\in\mathrm{MM}_\ell$.
+  \end{itemize}
+\end{enumerate}
+Here vectors of $M_{A[1/E]}$ are sent to $\mathcal OW^\iota$, and vectors of $\mathrm{MM}_\ell$ to $\mathcal OB^\iota$, by $X\mapsto[\varpi^\flat]$ (where $\varpi^\flat$ is the element of the tilt defined by $\varpi$) and the decomposition $\cO\otimes_{\Z_\ell}W(\mathbb F_{\ell^\alpha})=\prod_\tau\cO$. Vectors of $L$ and of $\mathrm{MM}_\ell$ are written in their $L$-coordinates, that is, in the basis given by the columns of the $\Phi_\tau$; $\Phi v$ denotes the vector with $L$-coordinates $v$, and $\Theta_B(\sigma)$ for $\sigma\in\mathrm{MM}_\ell$ means $\Theta_B$ applied to the $L$-coordinates of $\sigma$. A \emph{crystalline value} of $w\in\mathcal OW^\iota$ is an element $\mathfrak b_0\in T\otimes_{\cO}\mathcal OB$ such that $\lambda w=\Phi v$ and $\lambda\mathfrak b_0=\Theta_B(v)$ for some $\lambda\in\mathcal OA$ invertible in $\mathcal OB$ and some $v\in\mathcal OA^{\iota}$.
+
+For $y\in Y$, a \emph{period} of $y$ is an element $\mathfrak b=\Theta_B(\sigma)-\mathfrak b_0$ of $T\otimes_{\cO}\mathcal OB$ built from the following data:
+\begin{itemize}[leftmargin=*]
+\item $\sigma\in\mathrm{MM}_\ell$ is $\Delta$-invariant with $\operatorname{conn}(\sigma)=\zeta(y)$;
+\item $\beta_0\in\mathcal OW^{\iota}$ satisfies $\varphi(\beta_0)-\beta_0=y$ in $\mathcal OW^{\iota}$;
+\item $\mathfrak b_0$ is a crystalline value of $\varphi(\beta_0)$.
+\end{itemize}
+Finally, $y$ \emph{represents} $\kappa\colon G\to V$, written $y\leadsto\kappa$, if $y$ has a period $\mathfrak b$ such that $1\otimes z=\ell^{s}(g\mathfrak b-\mathfrak b)$ whenever $g\in G$, $s\in\N$, $z\in T$ and $z=\ell^s\kappa(g)$.
+\end{definition}
+{\raggedright\Lean{GlobalTheory.BKGal.Pack, GlobalTheory.BKGal.GalDat, GlobalTheory.BKReal.Ident, GlobalTheory.BKReal.IsBK, GlobalTheory.BKGal.IsCrisCmp, GlobalTheory.BKGal.IsGalDesc, GlobalTheory.BKGal.IsHoriz, GlobalTheory.BKGal.IsCrisVal, GlobalTheory.BKGal.GalDat.IsPotential, GlobalTheory.BKGal.GalDat.ClassOf, GlobalTheory.BKGal.IsCobOf, GlobalTheory.BKReal.IsMapOf}\par}
+
+\begin{lemma}[Integral connection and Galois Taylor formula]\label{res:P11.S2.R14.L24}\Origin{F}
+Assume $\ell\ne2$ and $\Q_{\ell^\alpha}\subseteq\mathsf L$. Let $T$ be a $G$-lattice over $\cO$ crystalline over $K_\alpha$, let $(\Phi_\tau)$ be the $\varphi$-module over $A$ attached to $T|_{G_{K_\alpha}}$ by \cref{res:A.10.6}~(a)(i) at the Breuil--Kisin prism, with Frobenius-equivariant comparison $\Theta\colon\mathcal OW^\iota\to T\otimes_{\cO}\mathcal OW$ satisfying (R1). Then $\nabla(\mathrm{MM})\subseteq\mathrm{MM}$, and for every $g\in G_{K_\alpha}$ there exists a matrix $\Gamma_g$ over $\mathcal OA$ representing the $g$-action in $L$-coordinates (i.e.\ $g\Theta(\Phi v)=\Theta(\Phi(\Gamma_g\,g(v)))$ for all $v\in\mathcal OA^\iota$) such that for every $v\in\mathrm{MM}$,
+\[
+\Gamma_g\,g\big(\iota_{\mathrm{cris}}(v)\big)\equiv\sum_{0\le i<s}\mu(g)^{[i]}\iota_{\mathrm{cris}}\big(\operatorname{desc}_i(v)\big)\pmod{\ell^r}
+\]
+in $(\cO\otimes_{\Z_\ell}A_{\mathrm{cris}})^\iota$ for all $r\in\N$ and all sufficiently large $s$, where $\mu(g)=g([\varpi^\flat])-[\varpi^\flat]$, $\mu(g)^{[i]}=\mu(g)^i/i!$, $\iota_{\mathrm{cris}}$ is the canonical embedding of $\mathrm{MM}$ into $(\cO\otimes_{\Z_\ell}A_{\mathrm{cris}})^\iota$ in $L$-coordinates (sending $v\in\mathrm{MM}$ to the image of $\Phi^{-1}v\in\prod_\tau S^\iota$), and $\operatorname{desc}_i$ are the iterates of $\nabla$ with $\operatorname{desc}_0=\mathrm{id}$ and $\operatorname{desc}_{i+1}=\nabla\circ\operatorname{desc}_i$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.T.integralConnection\_taylorFormula\_tameBreuilKisin, GlobalTheory.IntConnTaylor.main}\par}
+\begin{proof}
+Let $\mathrm{sh}\colon\mathsf L[[X]]\to\mathsf L[[X]][[Y]]$ be the Taylor shift $\mathrm{sh}(h)(X,Y)=\sum_{i\ge0}(h^{(i)}(X)/i!)Y^i$, and let $\varphi_2$ be the endomorphism of $\mathsf L[[X]][[Y]]$ sending $Y\mapsto (X+Y)^\ell-X^\ell$ and extending $\varphi_0$ on $\mathsf L[[X]]$, so that $\varphi_2\circ\mathrm{sh}=\mathrm{sh}\circ\varphi_0$ (routine power-series verification, formalized as \LeanRef{GlobalTheory.T.exists\_taylorShift\_frobenius\_twoVariable\_compatible}).
+
+Evaluating the prismatic $F$-crystal attached to $T|_{G_{K_\alpha}}$ at a crystalline prism $\mathcal P$ over $\cO[[X,Y]]$ equipped with prism maps $p_0,p_1$ from the Breuil--Kisin prism corresponding to $X\mapsto X$ and $X\mapsto\mathrm{sh}(X)=X+Y$ produces a stratification matrix $\Upsilon_\tau$ over $\mathsf L[[X]][[Y]]$ satisfying $\Upsilon_\tau|_{Y=0}=1$, the Frobenius compatibility
+\[
+\Upsilon_\tau\,\mathrm{sh}\big(\varphi_0(\Phi_{\tau-1})\big)=\varphi_0(\Phi_{\tau-1})\,\varphi_2(\Upsilon_{\tau-1}),
+\]
+and $i!\operatorname{coeff}_i(\Upsilon_\tau)_{pq}\in S$ for all $\tau,p,q,i$ (formalized as \LeanRef{GlobalTheory.T.exists\_integral\_crystal\_stratification\_matrix}).
+
+We identify $\Upsilon_\tau$ with $\Upsilon_{0,\tau}=\Phi_\tau^{-1}\xi_\tau\cdot\mathrm{sh}(\xi_\tau^{-1}\Phi_\tau)$. Since $\xi_\tau\Phi_\tau(0)=\Phi_\tau\varphi_0(\xi_{\tau-1})$ (\cref{res:P11.S2.R14.L6}~(b)), $\Upsilon_{0,\tau}|_{Y=0}=1$ and $\Upsilon_{0,\tau}$ satisfies the same Frobenius relation. Using that $\varphi_0(\Phi_{\tau-1})$ is invertible over $\mathsf L[[X]]$ and $\varphi_2$ maps the ideal $(X,Y)^s$ into $(X,Y)^{\ell s}$ ($\ell\ge2$), induction on $s$ shows $\Upsilon_\tau-\Upsilon_{0,\tau}\in(X,Y)^s$ for every $s\ge1$, whence $\Upsilon_\tau=\Upsilon_{0,\tau}$. Since $\varphi(e_q)_\tau=(\Phi_\tau)_{\cdot,q}=\xi_\tau(\xi_\tau^{-1}\Phi_\tau)_{\cdot,q}$ for the standard basis vector $e_q$ and $\nabla$ acts in the $\xi$-trivialisation as $\frac{d}{dX}$, differentiating at $Y=0$ yields
+\[
+i!\operatorname{coeff}_i(\Upsilon_\tau)_{pq}=\big(\Phi_\tau^{-1}\nabla^i(\varphi e_q)_\tau\big)_p .
+\]
+Hence $\nabla^i(\varphi e_q)\in\mathrm{MM}$ for all $i,q$. As $\varphi(e_q)$ span $L$ over $A$ and $S$ is stable under $\frac{d}{dX}$, the Leibniz rule gives $\nabla(\mathrm{MM})\subseteq\mathrm{MM}$ (formalized as \LeanRef{GlobalTheory.BK.PhiMod.nabla\_mem\_MM\_of\_basis}). Moreover $X^i(\Phi_\tau^{-1}\nabla^i(\varphi e_q)_\tau)_p\in S$.
+
+For $g\in G_{K_\alpha}$, evaluating $\mathcal P$ at $A_{\mathrm{cris}}$ along $p_0\mapsto(A_{\inf}\to A_{\mathrm{cris}})$ and $p_1\mapsto(A_{\inf}\xrightarrow{g}A_{\inf}\to A_{\mathrm{cris}})$ expresses the Galois matrix $\Gamma_g$ on the basis $\varphi(e_q)$ as the $\ell$-adic limit of $\sum_{i<s}\mu(g)^{[i]}\iota_{\mathrm{cris}}(X^i\Phi^{-1}\nabla^i(\varphi e_q))$ (\LeanRef{GlobalTheory.T.galois\_dividedTaylor\_expansion\_frobeniusBasis}). Expanding an arbitrary $v\in\mathrm{MM}$ in the $L$-basis and forming the Cauchy product with the divided-power Taylor expansion of elements of $S$ yields the Taylor formula on $\mathrm{MM}$ (\LeanRef{GlobalTheory.TaylorBasis.main}).
+\end{proof}
+
+\begin{lemma}[Comparison $\Theta_B$, fixed horizontal vectors, and descent datum]\label{res:P11.S2.R14.L25}\Origin{F}
+Under the hypotheses of \cref{res:P11.S2.R14.L24}:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item There exists an isomorphism $\Theta_B\colon\mathcal OB^\iota\to T\otimes_{\cO}\mathcal OB$ satisfying (R2) of \cref{res:P11.S2.R14.L7}.
+\item For every $\bar v\in\mathrm{Vec}_0$ with $\xi(\bar v)\in\mathrm{MM}_\ell$, $G_{K_\alpha}$ fixes $\Theta_B(\xi(\bar v))$.
+\item The images under $\Theta$ of the $\mathcal OA$-submodules $\mathcal OA^\iota$ and $\{\Phi v:v\in\mathcal OA^\iota\}$ of $\mathcal OW^\iota$ (the $\mathcal OA$-spans of the images of $M$ and of $L$) are $G_{K_\alpha}$-stable, and the second of them is $G$-stable; the image of $M_{A[1/E]}$ under $\Theta$ is fixed pointwise by $G_{K_{\alpha,\infty}}:=G_{K_\alpha}\cap G_{K_\infty}$ (the fixing group of $K_\alpha(\varpi_s:s\ge0)$); and there exists a tame descent datum $\Delta$ on $(\Phi_\tau)$ such that $g\circ\Theta=\Theta\circ\Delta(\gamma)$ on the image of $M_{A[1/E]}$ whenever $g\in G$ acts on the $A_{\inf}$-coordinates as $\gamma\in\Gamma$ acts on $\prod_\tau\mathsf L[[X]]$. Together with (b), $\Delta$ satisfies (R3) of \cref{res:P11.S2.R14.L7}, the $G$-stable ``image of $L$'' there being $\Theta(\{\Phi v:v\in\mathcal OA^\iota\})$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.T.breuilKisin\_bcris\_comparison\_frobenius\_naturality, GlobalTheory.T.galois\_fixes\_crystalline\_image\_descentDatum, GlobalTheory.T.breuilKisin\_tensorAinf\_galoisStable\_kummerFixed, GlobalTheory.T.kummerTowerGalois\_preserves\_breuilKisinModule, GlobalTheory.T.exists\_galoisDescentDatum\_and\_stable}\par}
+\begin{proof}
+(a) By (R1) and the comparison between the Breuil--Kisin lattice and the $A_{\inf}$-lattice of the crystal, there exist $\alpha_0,\beta_0\in\N$ such that $\mathfrak u^{\alpha_0}L\subset T\otimes\mathcal OA$ and $\mathfrak u^{\beta_0}(T\otimes\mathcal OA)\subset L$, where $\mathfrak u=[\mathfrak e]-1\in A_{\inf}$ is invertible in $B_{\mathrm{cris}}$ (as in \cref{res:P11.S2.R14.L10}~(a)). Inverting $\mathfrak u$ defines $\Theta_B\colon\mathcal OB^\iota\to T\otimes_{\cO}\mathcal OB$ satisfying (R2) (formalized as \LeanRef{GlobalTheory.BKGal.exists\_isCrisCmp}).
+
+(b) Let $\bar v\in\mathrm{Vec}_0$ with $\xi(\bar v)\in\mathrm{MM}_\ell$, and choose $s\in\N$ with $\ell^s\xi(\bar v)\in\mathrm{MM}$. Since $\nabla(\xi(\bar v))=0$, all higher iterates $\operatorname{desc}_i(\ell^s\xi(\bar v))$ ($i\ge1$) vanish. Applying the Taylor formula of \cref{res:P11.S2.R14.L24} to $\ell^s\xi(\bar v)$ and $g\in G_{K_\alpha}$ gives $\Gamma_g\,g(\iota_{\mathrm{cris}}(\ell^s\xi(\bar v)))\equiv\iota_{\mathrm{cris}}(\ell^s\xi(\bar v))\pmod{\ell^r}$ for all $r\in\N$, hence equality in $(\cO\otimes A_{\mathrm{cris}})^\iota$. Mapping to $\mathcal OB^\iota$, applying $\Theta_B$ (which agrees with $\Theta$ on $\mathcal OA^\iota$ via (R2)), and cancelling the unit $\ell^s$ gives $g\,\Theta_B(\xi(\bar v))=\Theta_B(\xi(\bar v))$.
+
+(c) Let $E_{\mathrm{cr}}$ be the prismatic $F$-crystal attached to $T|_{G_{K_\alpha}}$, and let $\mathrm{ev}$ be the map of prisms from the Breuil--Kisin prism to $A_{\inf}$ given by $X\mapsto[\varpi^\flat]$. Condition (R1) means (formalized as \LeanRef{GlobalTheory.BKReal.IsBK}): $E_{\mathrm{cr}}$ realises $T|_{G_{K_\alpha}}$ in the sense of \cref{res:A.10.6}~(a), through a realisation map on $E_{\mathrm{cr}}(A_{\inf})$ that intertwines the action of $g\in G_{K_\alpha}$ on $T$ with the transition map of $E_{\mathrm{cr}}$ along the prism automorphism $g$ of $A_{\inf}$; and $\Theta(M)$ is the image of the transitions along $\mathrm{ev}$ of the elements of the value of $E_{\mathrm{cr}}$ at the Breuil--Kisin prism. Write $e_q$ ($q\in\iota$) for the vector of $\mathrm{Vec}$ whose $\tau$-component is the $q$-th standard basis vector for every $\tau$; the $e_q$ form a basis of $\mathrm{Vec}$ over $\prod_\tau\mathsf L[[X]]$ and of $M=M_A$ over $\prod_\tau A$, their images form a basis of $\mathcal OW^\iota$ over $\mathcal OW$, the image of $M$ lies in $\mathcal OA^\iota$, and $\varphi(e_q)=\Phi e_q$.
+
+\emph{$G_{K_\alpha}$-stability of the two spans.} Let $g\in G_{K_\alpha}$ and $m\in M$, with $\Theta(m)$ the image of the transition of $x$ along $\mathrm{ev}$. Then $g\Theta(m)$ is the image of the transition of $x$ along the prism map $g\circ\mathrm{ev}$. By the base-change property of the crystal, $E_{\mathrm{cr}}(A_{\inf})$ is spanned over $A_{\inf}$ by the transitions along $\mathrm{ev}$; so the image of $E_{\mathrm{cr}}(A_{\inf})$ in $T\otimes_{\cO}\mathcal OW$ is the $\mathcal OA$-span of $\Theta(M)$, which is $\Theta(\mathcal OA^\iota)$. Thus $g\Theta(m)\in\Theta(\mathcal OA^\iota)$ (formalized as \LeanRef{GlobalTheory.BKGal.StableFix.core}). Since $\Theta$ is $\mathcal OW$-linear and $g$ acts on $T\otimes_{\cO}\mathcal OW$ semilinearly over its action on $\mathcal OW$, which preserves $\mathcal OA$, $g\Theta(\sum_qc_qe_q)=\sum_qg(c_q)\,g\Theta(e_q)\in\Theta(\mathcal OA^\iota)$ for $c_q\in\mathcal OA$: the module $\Theta(\mathcal OA^\iota)$ is $G_{K_\alpha}$-stable (formalized as \LeanRef{GlobalTheory.BKGal.StableFix.act\_MA}). For the second span recall that $\Theta$ is Frobenius-equivariant, the Frobenius of $\mathcal OW^\iota$ being $v\mapsto\Phi\,\varphi(v)$ with $\varphi$ acting on the coordinates (as on $\mathrm{Vec}$, \cref{res:P11.S2.R14.L6}~(a)), and that the Frobenius $1\otimes\varphi$ of $T\otimes_{\cO}\mathcal OW$ commutes with $G$. Writing $g\Theta(e_q)=\Theta(d_q)$ with $d_q\in\mathcal OA^\iota$, we get $g\Theta(\Phi e_q)=g\varphi(\Theta(e_q))=\varphi(\Theta(d_q))=\Theta(\Phi\varphi(d_q))$ with $\varphi(d_q)\in\mathcal OA^\iota$. Hence for $v=\sum_qc_qe_q\in\mathcal OA^\iota$, $g\Theta(\Phi v)=\sum_qg(c_q)\,g\Theta(\Phi e_q)\in\Theta(\{\Phi v':v'\in\mathcal OA^\iota\})$ (formalized as \LeanRef{GlobalTheory.BKGal.StableFix.act\_LA}). These two stabilities are formalized together as \LeanRef{GlobalTheory.BKGal.StableFix.main}. (The modules $\Theta(M)$ and $\Theta(L)$ themselves need not be $G_{K_\alpha}$-stable: an element of $G_{K_\alpha}$ moving $\varpi^\flat$ multiplies $[\varpi^\flat]$ by a Teichm\"uller unit, which is not the image of an element of $A$.)
+
+\emph{Pointwise fixing by $G_{K_{\alpha,\infty}}$.} If $g\in G_{K_{\alpha,\infty}}$, then $g$ fixes every $\varpi_s$, hence $\varpi^\flat$ and $[\varpi^\flat]$, so $g\circ\mathrm{ev}=\mathrm{ev}$ and $g\Theta(m)=\Theta(m)$ for $m\in M$ by the description above. Moreover $g$ fixes $\Q_{\ell^\alpha}\subseteq K_\alpha$, hence acts trivially on $\cO\otimes_{\Z_\ell}W(\mathbb F_{\ell^\alpha})$; so $g$ fixes the image in $\mathcal OW$ of every element of $\prod_\tau A[1/E]$, and for $v=\sum_qf_qe_q\in M_{A[1/E]}$ ($f_q\in\prod_\tau A[1/E]$), $g\Theta(v)=\sum_qg(f_q)\,g\Theta(e_q)=\Theta(v)$ (formalized as \LeanRef{GlobalTheory.BKGal.StableFix.act\_fix}).
+
+\emph{Elements covering $\gamma\in\Gamma$.} Let $k\in G$ cover $\gamma\in\Gamma$ (for instance $k\in G_{K_\infty}$, \cref{res:P11.S2.R14.L23}~(b)). Then $k$ acts on $A_{\inf}$ by a Frobenius lift $\sigma_k$ and on $\prod_\tau A$ by $\gamma$, giving a prism morphism $H_k$ on the Breuil--Kisin prism. Comparing the pullback crystal $\sigma_k^*E_{\mathrm{cr}}$ with $E_{\mathrm{cr}}$ along $k\colon T\to T$ via the full faithfulness in \cref{res:A.10.6}~(a)(ii) yields an isomorphism $\sigma_k^*E_{\mathrm{cr}}\simeq E_{\mathrm{cr}}$, whose evaluation at the Breuil--Kisin prism shows that $k$ preserves $\Theta(M)$ (formalized as \LeanRef{GlobalTheory.GKinfStable.main}). The roots of unity by which $\gamma$ rescales $X$ lie in $\mu_e$, so $\gamma$ preserves $A$ and fixes $E=X^e+\ell$; as $k$ maps the image of every $f\in\prod_\tau A[1/E]$ to that of $\gamma\cdot f$, the computations of the paragraph on $G_{K_\alpha}$, with $k\Theta(e_q)=\Theta(m_q)$, $m_q\in M\subseteq\mathcal OA^\iota$, shows that $k$ preserves $\Theta(M_{A[1/E]})$, $\Theta(\mathcal OA^\iota)$ and $\Theta(\{\Phi v:v\in\mathcal OA^\iota\})$.
+
+\emph{Covering is multiplicative, and only $G_{K_{\alpha,\infty}}$ covers $1$.} If $k$ covers $\gamma$ and $k'$ covers $\gamma'$, then $kk'$ covers $\gamma\gamma'$ (apply the definition to $f$ and to $\gamma'\cdot f$), and $k^{-1}$ covers $\gamma^{-1}$ (apply it to $\gamma^{-1}\cdot f$). If $k\in G$ covers $1$, then $k$ fixes $[\varpi^\flat]$ (the image of $X$) and $1\otimes W(\mathbb F_{\ell^\alpha})$ (the images of the constants); hence $k$ fixes $\varpi^\flat$, so every $\varpi_s$, and acts trivially on $\mathbb F_{\ell^\alpha}$, so fixes $\Q_{\ell^\alpha}$; thus $k$ fixes $K_\alpha(\varpi_s:s\ge0)$, that is, $k\in G_{K_{\alpha,\infty}}$. (These are two of the clauses of the formal statement on the Lean line of \cref{res:P11.S2.R14.L23} that are not printed there; the second is formalized as \LeanRef{GlobalTheory.T.mem\_kummerTowerUnramified\_of\_covers\_one}.)
+
+\emph{The descent datum.} For $\gamma\in\Gamma$ choose $k_\gamma\in G_{K_\infty}$ covering $\gamma$ (\cref{res:P11.S2.R14.L23}~(c)) and write $k_\gamma\Theta(e_q)=\Theta(m_{\gamma,q})$ with $m_{\gamma,q}\in M$. Let $\Delta(\gamma)$ be the map of $\mathrm{Vec}$, semilinear for the action of $\gamma$ on $\prod_\tau\mathsf L[[X]]$, with $\Delta(\gamma)e_q=m_{\gamma,q}$. By the covering property and the $\mathcal OW$-linearity of $\Theta$, $k_\gamma\circ\Theta=\Theta\circ\Delta(\gamma)$ on $M_{A[1/E]}$. If $g\in G$ covers $\gamma$, then $k_\gamma^{-1}g$ covers $1$, so it lies in $G_{K_{\alpha,\infty}}$ and fixes $\Theta(M_{A[1/E]})$ pointwise; hence $g\circ\Theta=\Theta\circ\Delta(\gamma)$ on $M_{A[1/E]}$. This is the first part of (R3), and it shows that $\Delta(\gamma)$ does not depend on the choice of $k_\gamma$. Applied to $k_\gamma k_{\gamma'}$, which covers $\gamma\gamma'$, it gives $\Delta(\gamma\gamma')e_q=\Delta(\gamma)\Delta(\gamma')e_q$, hence $\Delta(\gamma\gamma')=\Delta(\gamma)\Delta(\gamma')$, both sides being $\gamma\gamma'$-semilinear; and $\Delta(1)=\mathrm{id}$ because $k_1\in G_{K_{\alpha,\infty}}$. The map $\Delta(\gamma)$ preserves $M$, since $m_{\gamma,q}\in M$ and $\gamma$ preserves $\prod_\tau A$, and it commutes with $\varphi$: for $m\in M$ we have $\varphi(m)\in L\subseteq M_{A[1/E]}$ and $\Theta(\Delta(\gamma)\varphi(m))=k_\gamma\Theta(\varphi(m))=\varphi(k_\gamma\Theta(m))=\Theta(\varphi(\Delta(\gamma)m))$; and $\Delta(\gamma)\circ\varphi$ and $\varphi\circ\Delta(\gamma)$ are semilinear for the same ring map, because the action of $\Gamma$ on $\prod_\tau\mathsf L[[X]]$ commutes with $\varphi_0$ (formalized as \LeanRef{GlobalTheory.BK.ringAct\_frobTot}), so, agreeing on the basis $(e_q)$, they agree on $\mathrm{Vec}$. Thus $\Delta$ is a tame descent datum satisfying the first part of (R3) (formalized as \LeanRef{GlobalTheory.BKGal.GalDescent.exists\_desc}).
+
+\emph{$G$-stability of $\Theta(\{\Phi v:v\in\mathcal OA^\iota\})$.} Let $g\in G$. By \cref{res:P11.S2.R14.L23}~(a), $g=g_\alpha g_\infty$ with $g_\alpha\in G_{K_\alpha}$ and $g_\infty\in G_{K_\infty}$, and $g_\infty$ covers some $\gamma\in\Gamma$ by \cref{res:P11.S2.R14.L23}~(b). Both $g_\infty$ (previous paragraphs) and $g_\alpha$ (first paragraph) preserve $\Theta(\{\Phi v:v\in\mathcal OA^\iota\})$, hence so does $g$ (formalized as \LeanRef{GlobalTheory.BKGal.GalDescent.exists\_galDesc\_and\_stable}). Together with (b), $\Delta$ satisfies (R3), the $G$-stable ``image of $L$'' there being $\Theta(\{\Phi v:v\in\mathcal OA^\iota\})$.
+\end{proof}
+
+\begin{lemma}[Stability of $\operatorname{EN}(M)$ and comparison of jumps]\label{res:P11.S2.R14.L26}\Origin{F}
+Under the hypotheses of \cref{res:P11.S2.R14.L24} and \cref{res:P11.S2.R14.L25}:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $\operatorname{EN}(M)\subseteq M^{\mathrm{an}}$.
+\item Every jump of $(\Phi_\tau)$ is a Hodge--Tate jump of $V$.
+\item For $\eta,H\in\N$, the jumps of $(\Phi_\tau)$ lie in $[-\eta,H]$ if and only if $E^HM\subseteq L\subseteq E^{-\eta}M$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.T.breuilKisin\_lattice\_stable\_and\_hodgeTate\_jumps, GlobalTheory.BK.PhiMod.jumps\_subset\_Icc\_iff}\par}
+\begin{proof}
+(a) Let $v\in M$. By $\nabla(\mathrm{MM})\subseteq\mathrm{MM}$ and $E^HM\subseteq L$ for some $H$, there exists $s_0\in\N$ with $E^{s_0}\operatorname{EN}(v)\in M^{\mathrm{an}}$ (\LeanRef{GlobalTheory.T.exists\_eisensteinPow\_smul\_monodromy\_mem\_breuilKisin}). Also $E^{\beta_0+s_0}v\in L\subseteq\mathrm{MM}_\ell$ (where $E^{\beta_0}M\subseteq L$), so by \cref{res:P11.S2.R14.L17} $E^{\beta_0+s_0}v=\xi(w)$ for some $w\in M_{S[1/\ell]}$. Let $\widehat{A}_{\mathrm{dR}}$ be the $(E)$-adic completion of $A$ (so $R_\pi$ embeds into $\widehat{A}_{\mathrm{dR}}[1/E]$) and $\widehat{D}=\cO\otimes_{\Z_\ell}B_{\mathrm{dR}}^+$, with comparison isomorphism $\Theta_{\mathrm{dR}}\colon\widehat{D}^\iota\xrightarrow{\sim}T\otimes_{\cO}\widehat{D}$ induced by $\Theta$ and $\Theta_B$ (\LeanRef{GlobalTheory.T.kisinModule\_tensor\_bdRPlus\_eq\_lattice}). Choose $g\in G_{K_\alpha}$ and a compatible system $\mathfrak e$ with $g(\varpi^\flat)=\mathfrak e^c\varpi^\flat$, $c\ne0$ (\LeanRef{GlobalTheory.T.exists\_galois\_element\_moving\_tilted\_uniformizer}); writing $q=[\mathfrak e]^c\in B_{\mathrm{dR}}^+$, one has $q-1=E(\varpi^\flat)u_{\mathrm{dR}}$ with $u_{\mathrm{dR}}\in(B_{\mathrm{dR}}^+)^\times$ (\LeanRef{GlobalTheory.T.teichmuller\_eps\_pow\_sub\_one\_eq\_eisenstein\_mul\_unit}). Applying the $B_{\mathrm{dR}}^+$-Taylor formula for $g^k$ ($k\in\N$) to $E^{\alpha_0}\xi(w)=E^{\alpha_0+\beta_0+s_0}v$ (\LeanRef{GlobalTheory.GalStep.taylor\_rho}) gives, modulo $E(\varpi^\flat)^{\alpha_0+\beta_0+s_0}\widehat{D}^\iota$,
+\[
+\sum_{0\le i<\alpha_0+\beta_0+s_0}\frac{(q^k-1)^i}{i!}\,z_i\in\big(E(\varpi^\flat)^{\alpha_0+\beta_0+s_0}\big)\qquad\text{for all }k\in\N,
+\]
+where $z_i$ comes from $E^{\alpha_0}\xi(\operatorname{desc}_i(w))$. Modulo $E(\varpi^\flat)^{\alpha_0+\beta_0+s_0}$, $(q^k-1)^i$ is a polynomial in $k$ since $q-1$ is nilpotent and nonzero integers are units in $\widehat{D}$. Differentiating the resulting vanishing polynomial at $k=0$ shows $E(\varpi^\flat)z_1\in(E(\varpi^\flat)^{\alpha_0+\beta_0+s_0})$ (formalized as \LeanRef{GlobalTheory.T.divided\_difference\_ideal\_power\_mem}). Since $E X\xi(\operatorname{desc}_1(w))=\operatorname{EN}(E^{\beta_0+s_0}v)=E^{\beta_0+s_0}\operatorname{EN}(v)+(\beta_0+s_0)eX^e E^{\beta_0+s_0}v$ and $[\varpi^\flat]\in\widehat{D}^\times$, it follows that $E(\varpi^\flat)^{\alpha_0+\beta_0}(E^{s_0}\operatorname{EN}(v))\in(E(\varpi^\flat)^{\alpha_0+\beta_0+s_0})$, whence $E^{s_0}\operatorname{EN}(v)$ is divisible by $E^{s_0}$ in $\widehat{A}_{\mathrm{dR}}$ and therefore $\operatorname{EN}(v)\in M^{\mathrm{an}}$ (\LeanRef{GlobalTheory.T.monodromyOperator\_maps\_into\_completion}).
+
+(b) Let $i$ be a jump of $(\Phi_\tau)$, so $\operatorname{fil}(i+1)\ne\operatorname{fil}(i)$. Pass to the $(E)$-adic completion $\widehat{M}$ of $M_{A[1/\ell]}$ and identify $A[1/\ell]/(E)\simeq\mathsf L[X]/(E)$. Since $\operatorname{EN}(M)\subseteq M^{\mathrm{an}}$, the operator $E\nabla$ stabilizes $E^i\widehat{M}$. Writing $\widehat{M}$ in the basis $\xi(e_q)$ over $\widehat{A}_{\mathrm{dR}}[1/\ell]$, any $(\mathsf L[X]/(E))[[E]]$-submodule stable under $E\frac{d}{dE}$ and containing a power of $E$ is closed under taking constant terms $E\mapsto0$; this yields constant vectors $d_k\in\mathrm{Vec}_0$ and coefficients $c_k\in\mathsf L[X]/(E)$ such that $\sum_k c_k\xi(d_k)$ lies in $E^i\widehat{M}$ but not in $E^{i+1}\widehat{M}$ (\LeanRef{GlobalTheory.T.exists\_horizontal\_vector\_of\_breuilKisin\_jump}). Under $\Theta_B$, the $E$-adic filtration on $\widehat{M}$ matches the de Rham filtration $\operatorname{Fil}^j(V\otimes_{\Q_\ell}B_{\mathrm{dR}})$ (\LeanRef{GlobalTheory.T.mem\_completionFiltration\_iff\_deRhamFiltration}). Since $G_{K_\alpha}$ fixes $\Theta_B(\xi(d_k))$ by \cref{res:P11.S2.R14.L25}~(b) and acts trivially on $c_k$, the image of $\sum_k c_k\xi(d_k)$ is a $G_{K_\alpha}$-invariant element of $\operatorname{Fil}^i(V\otimes B_{\mathrm{dR}})\setminus\operatorname{Fil}^{i+1}(V\otimes B_{\mathrm{dR}})$. By Galois descent of $D_{\mathrm{dR}}$ for $K_\alpha/\Q_\ell$, $i$ is a Hodge--Tate jump of $V$ (\LeanRef{GlobalTheory.T.isHodgeTateJump\_of\_galois\_fixed\_filtration\_vector}).
+
+(c) Choose $N_0\in\N$ with $E^{N_0}M\subseteq L\subseteq E^{-N_0}M$. Then $\operatorname{fil}(i)=L_{A[1/\ell]}$ for $i\le -N_0$ and $\operatorname{fil}(i)=EL_{A[1/\ell]}$ for $i\ge N_0+1$. If the jumps lie in $[-\eta,H]$, then $\operatorname{fil}(-\eta)=L_{A[1/\ell]}$ and $\operatorname{fil}(H+1)=EL_{A[1/\ell]}$. From $\operatorname{fil}(H+1)=EL_{A[1/\ell]}$ and $E^{H+1+N_0}M_{A[1/\ell]}\subseteq EL_{A[1/\ell]}$, descending step by step in the exponent shows $E^HM_{A[1/\ell]}\subseteq L_{A[1/\ell]}$; using that $E^{N_0}\Phi_\tau^{-1}$ is integral over $A$ yields $E^HM\subseteq L$, and dually $\operatorname{fil}(-\eta)=L_{A[1/\ell]}$ yields $E^\eta L\subseteq M$ (formalized as \LeanRef{GlobalTheory.BK.PhiMod.jumps\_subset\_Icc\_iff}). Conversely, if $E^HM\subseteq L$ and $E^\eta L\subseteq M$, then $\operatorname{fil}(i)=L_{A[1/\ell]}$ for $i\le -\eta$ and $\operatorname{fil}(i)=EL_{A[1/\ell]}$ for $i\ge H+1$, so all jumps lie in $[-\eta,H]$.
+\end{proof}
+
+\begin{lemma}[Tame descent characters]\label{res:P11.S2.R14.L27}\Origin{F}
+Under the hypotheses of \cref{res:P11.S2.R14.L24} and \cref{res:P11.S2.R14.L25}, if $T$ satisfies (G2) for $\Sigma'\subset\Z/e$, then every character of $\Delta$ at every $\tau\in\Z/\alpha$ lies in $\Sigma'$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.T.tameInertiaCharacters\_subset\_tameType, GlobalTheory.CharsDesc.chars\_subset\_sig}\par}
+\begin{proof}
+Because $\Delta$ commutes with $\varphi$ and $\varphi$ shifts $\tau$ to $\tau+1$, the set of characters of $\Delta$ is independent of $\tau$, so we may assume $\tau=0$ (\LeanRef{GlobalTheory.T.tameDescent\_characters\_eq\_and\_frobenius\_stable}). Let $c$ be a character at $\tau=0$, witnessed by $\bar v\in\mathrm{Vec}_0$ with $\bar v_0\ne0$. Replacing $\bar v$ by its component at $\tau=0$ gives $\bar v'\ne0$ supported at $\tau=0$ on which $\theta\in\mu_e$ acts through $\Delta$ by $\varsigma_0(\theta)^c$. Fix a generator $\theta_0\in\mu_e$. By \cref{res:P11.S2.R14.L23} (last clause, and covering by $G_{K_\infty}$), there exists $k'\in I_{\Q_\ell}$ covering $\theta_0\in\mu_e\le\Gamma$ with $\omega(k')=\theta_0$. Let $\sigma=\xi(\bar v')\in\mathrm{MM}_\ell$ (\cref{res:P11.S2.R14.L17}). By (R3), $G_{K_\alpha}$ fixes $w=\Theta_B(\sigma)$, so $w\in D_{\mathrm{cris},K_\alpha}(V)$ (under the identification $T\otimes\mathcal OB\subset V\otimes B$ of \LeanRef{GlobalTheory.T.exists\_bcrisTensorLattice\_equiv\_periodRing}); moreover $w\ne0$ because $\mathrm{red}(\xi(\bar v'))=\bar v'\ne0$ and $\Theta_B$ is injective. Since $\Delta(\theta_0)\sigma=\xi(\Delta(\theta_0)\bar v')=\theta_0^c\sigma$, the action of $k'$ through $\Delta$ (\LeanRef{GlobalTheory.T.kisinInfGalois\_acts\_through\_descentDatum}) gives $k'w=\theta_0^cw=\omega(k')^cw$. Thus $w$ is a nonzero eigenvector of $k'$ in $D_{\mathrm{cris},K_\alpha}(V)$ with eigenvalue $\omega(k')^c$. By (G2), $\prod_{c'\in\Sigma'}(\omega(k')^c-\omega(k')^{c'})=0$, so $\omega(k')^c=\omega(k')^{c'}$ for some $c'\in\Sigma'$. Since $\theta_0$ has order $e$, $c=c'\in\Sigma'$.
+\end{proof}
+
+\begin{proposition}[Existence of realisations]\label{res:P11.S2.R14.L8}\Origin{F}
+Assume $\ell\ne2$ and $U\subseteq[-\eta,H]$. Every $G$-lattice over $\cO$ which is good for $(\Sigma',U)$ has a realisation by a Breuil--Kisin datum with tame descent of type $(\eta,H)$ which is of type $(\Sigma',U)$.
+\end{proposition}
+{\raggedright\Lean{GlobalTheory.T.exists\_breuilKisinModule\_tameDescent\_goodLattice, GlobalTheory.BKGal.exists\_pack\_isOfType}\par}
+\begin{proof}
+$T|_{G_{K_\alpha}}$ is crystalline by (G1). \Cref{res:A.10.6}~(a)(i) over $K_\alpha$, for $\cO$-lattices, evaluated at the Breuil--Kisin prism defined by $\varpi$, gives a $\varphi$-module over $A$ with the comparison (R1) (formalized as \LeanRef{GlobalTheory.nonempty\_crysBKFunctorOL\_of\_bhattScholze}). By \cref{res:P11.S2.R14.L24} it has $\nabla(\mathrm{MM})\subseteq\mathrm{MM}$ and the Galois Taylor formula; by \cref{res:P11.S2.R14.L25} it admits $\Theta_B$ satisfying (R2) and a tame descent datum $\Delta$ satisfying (R3). By \cref{res:P11.S2.R14.L26}~(a), (b), $\operatorname{EN}(M)\subseteq M^{\mathrm{an}}$ and the jumps of the $\varphi$-module lie among the Hodge--Tate jumps of $V$, hence in $U\subseteq[-\eta,H]$ by (G3); by \cref{res:P11.S2.R14.L26}~(c) this gives $E^HM\subseteq L\subseteq E^{-\eta}M$, so the datum is of type $(\eta,H)$. Finally, by \cref{res:P11.S2.R14.L27} and (G2), all characters of $\Delta$ lie in $\Sigma'$.
+\end{proof}
+
+\begin{lemma}[The Kummer tower and $\Gamma$]\label{res:P11.S2.R14.L23}\Origin{F}
+Assume $\Q_{\ell^\alpha}\subseteq\mathsf L$. Say that $k\in G$ \emph{covers} $\gamma\in\Gamma$ if $k$ acts on the $A_{\inf}$-coordinates as $\gamma$ acts on $\prod_\tau\mathsf L[[X]]$: for all $f,f'\in\prod_{\tau}A$ with $f'=\gamma\cdot f$, $k$ maps the image of $f$ in $\cO\otimes_{\Z_\ell}A_{\inf}$ (under $X\mapsto[\varpi^\flat]$ and $\cO\otimes_{\Z_\ell}W(\mathbb F_{\ell^\alpha})=\prod_\tau\cO$) to the image of $f'$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Every $g\in G$ is a product $g=g_\alpha g_\infty$ with $g_\alpha\in G_{K_\alpha}$ and $g_\infty\in G_{K_\infty}$.
+\item Every $k\in G_{K_\infty}$ covers some $\gamma\in\Gamma$.
+\item Every $\gamma\in\Gamma$ is covered by some $k\in G_{K_\infty}$.
+\end{enumerate}
+(These are the first three of the seven clauses of the first formal statement on the Lean line; the other four, which are not used in this paper, are the uniqueness of the element of $\Gamma$ covered by an element of $G$, the multiplicativity of covering, the description of the elements of $G$ covering the identity, and the existence, for every element of $\mu_e\le\Gamma$ that is covered, of an element of the inertia group covering it and acting on $\varpi_0$ through it.)
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.T.galois\_eq\_mul\_kisinInf\_tameSemidirect, GlobalTheory.TameCover.main}\par}
+\begin{proof}
+(a) $[K_\alpha:\Q_\ell]=\alpha e$ is prime to $\ell$. Every finite subextension of $K_\infty/\Q_\ell$ lies in some $\Q_\ell(\varpi_s^e)$, which has degree $\ell^s$, since $\varpi_s^e$ is a root of the Eisenstein polynomial $X^{\ell^s}+\ell$. Hence $K_\alpha\cap K_\infty=\Q_\ell$. As $K_\alpha/\Q_\ell$ is Galois, restriction maps $G_{K_\infty}$ onto $\Gal(K_\alpha/\Q_\ell)$; given $g$, choose $g_\infty\in G_{K_\infty}$ with the same restriction to $K_\alpha$ as $g$, and put $g_\alpha=gg_\infty^{-1}$.
+
+(b) Let $k\in G_{K_\infty}$. It fixes every $\varpi_s^e$, so $k(\varpi_s)=\theta_s\varpi_s$ with $\theta_s\in\mu_e$ and $\theta_{s+1}^\ell=\theta_s$. Hence $k(\varpi^\flat)=\theta^\flat\varpi^\flat$, where $\theta^\flat=(\theta_s)_s$ is a compatible system of roots of unity of order dividing $e$; its Teichm\"uller lift is the root of unity $\theta_0\in\mu_e\subset W(\mathbb F_{\ell^\alpha})$. So $k([\varpi^\flat])=\theta_0[\varpi^\flat]$, and $k$ acts on $W(\mathbb F_{\ell^\alpha})$ by a power of the Frobenius. In the coordinates $\prod_\tau$, this is the action of the element of $\Gamma=\mu_e\rtimes\Z/\alpha$ given by $\theta_0$ and that power (formalized as \LeanRef{GlobalTheory.TameCover.main}).
+
+(c) The element of $\Gamma$ covered by $k\in G_{K_\infty}$ in (b) is determined by the restriction of $k$ to $K_\alpha=\Q_{\ell^\alpha}(\varpi_0)$, and this gives the identification of $\Gamma$ with $\Gal(K_\alpha/\Q_\ell)$. As $G_{K_\infty}$ maps onto $\Gal(K_\alpha/\Q_\ell)$ by (a), every $\gamma$ is covered.
+\end{proof}
+
+\begin{lemma}[Kernels, morphisms, exactness]\label{res:P11.S2.R14.L9}\Origin{F}
+(a) Let $\pi\colon T_1\to T_2$ be a surjection of $G$-lattices with $T_1$ good for $(\Sigma',U)$. Put $V_0=\ker(\pi\colon V_1\to V_2)$ and $T_0=V_0\cap T_1$. Then $T_0$ is a $G$-lattice in $V_0$, good for $(\Sigma',U)$, and $0\to T_0\to T_1\to T_2\to0$ is exact.
+
+(b) If $T,T'$ have realisations by $D,D'$ of the same type $(\eta,H)$, every morphism $h\colon T\to T'$ is induced by a morphism $F\colon D\to D'$, in the sense that $\Theta'\circ F=(h\otimes1)\circ\Theta$.
+
+(c) Let $0\to T_0\xrightarrow{h}T_1\xrightarrow{\pi}T_2\to0$ be a short exact sequence of $G$-lattices: $h$ is injective, $\pi$ is a surjection, $\ker(\pi\colon V_1\to V_2)=h(V_0)$, and $h^{-1}(T_1)=T_0$. (The sequences of (a) are of this form.) Suppose $T_0,T_1,T_2$ have realisations by $D_0,D_1,D_2$, and let $F,\Pi$ be the morphisms inducing $h,\pi$ as in (b). Then $D_0\xrightarrow{F}D_1\xrightarrow{\Pi}D_2$ is exact.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.T.isGoodLattice\_kernel\_of\_surjection\_goodLattice, GlobalTheory.KerGood.main, GlobalTheory.T.latticeHom\_lifts\_breuilKisinDescentHom, GlobalTheory.T.isExactTriple\_breuilKisin\_of\_shortExactLattices, GlobalTheory.BKExact.isExactTriple\_of\_isSESLat}\par}
+\begin{proof}
+(a) $V_0$ is $G$-stable, and $T_0$ is free, being a submodule of a finitely generated free module over the principal ideal domain $\cO$. A subrepresentation of a representation crystalline over $K_\alpha$ is crystalline over $K_\alpha$, with $D_{\mathrm{cris},K_\alpha}(V_0)\subseteq D_{\mathrm{cris},K_\alpha}(V_1)$, and its Hodge--Tate jumps are among those of $V_1$ (Fontaine's theory, \cref{res:A.10.8}). So (G1) to (G3) pass to $T_0$ (formalized as \LeanRef{GlobalTheory.KerGood.main}).
+
+(b) Restricted to $G_{K_\alpha}$, $h$ is a morphism between lattices realised, through (R1), by the prismatic $F$-crystals underlying $D$ and $D'$. By the full faithfulness in \cref{res:A.10.6}~(a)(ii) it lifts to a morphism of these $F$-crystals. Evaluated at the Breuil--Kisin prism, this lift is a morphism $F$ of $\varphi$-modules with $\Theta'\circ F=(h\otimes1)\circ\Theta$ (formalized as \LeanRef{GlobalTheory.BKReal.Full.main}). It remains to see that $F$ commutes with the descent data. Let $\gamma\in\Gamma$, and choose $k\in G_{K_\infty}$ covering $\gamma$ (\cref{res:P11.S2.R14.L23}~(c)). For $v\in M$, (R3) for $D$ and $D'$ and the $G$-equivariance of $h$ give
+\[
+\Theta'(F\Delta(\gamma)v)=(h\otimes1)\Theta(\Delta(\gamma)v)=(h\otimes1)\big(k\,\Theta(v)\big)=k\,\Theta'(Fv)=\Theta'(\Delta'(\gamma)Fv),
+\]
+and $\Theta'$ is injective (formalized as \LeanRef{GlobalTheory.BKGal.PackMap.main}).
+
+(c) Let $F_\tau$ and $\Pi_\tau$ be the matrices of $F$ and $\Pi$ over $A$, and let $\varphi_W\colon\prod_\tau A\to\mathcal OW$ be the canonical embedding ($X\mapsto[\varpi^\flat]$). By \cref{res:A.10.6}~(a)(ii) and exactness of $0\to T_0\xrightarrow{h}T_1\xrightarrow{\pi}T_2\to0$ over $\mathcal OW$, the sequences over $\mathcal OW$ split: there exist matrices $Z$ and $Y_W$ over $\mathcal OW$ such that $\Pi_\tau Z=1$ and $Y_W F_\tau=1$ in $\mathcal OW$ (more precisely, after applying $\varphi_W$, \LeanRef{GlobalTheory.T.phiModuleHom\_shortExact\_split\_wittTilt\_alt}), and exactness holds on the $M_{A[1/E]}\otimes\mathcal OW$-modules (\LeanRef{GlobalTheory.T.tame\_setting\_group\_action\_compat}).
+
+Expanding $\det(\Pi_\tau Z)=1$ by Cauchy--Binet expresses $1$ as an $\mathcal OW$-linear combination of maximal minors of $\Pi_\tau$ over $\prod_\tau A$; hence for each $\tau$ at least one maximal minor $g_\tau\in A$ of $\Pi_\tau$ has a coefficient of norm $1$ (\LeanRef{GlobalTheory.T.exists\_unit\_coeff\_wittTilt\_relation}). Multiplying $\Pi_\tau$ on the right by the selected columns and the adjugate matrix gives a matrix $Y_{\Pi,\tau}$ over $A$ with $\Pi_\tau Y_{\Pi,\tau}=g_\tau I$, where $g_\tau\in A$ is primitive (some coefficient has norm $1$, in particular $g_\tau\ne0$). Applying the same argument to $F_\tau^{\mathsf T}$ gives matrices $Y_{F,\tau}$ over $A$ and primitive $c_{F,\tau}\in A$ with $Y_{F,\tau} F_\tau=c_{F,\tau} I$.
+
+From $Y_{F,\tau}F_\tau=c_{F,\tau}I$ with $c_{F,\tau}\ne0$, if $Fv=0$ for $v\in M_0$, then $c_{F,\tau}v_\tau=0$ for all $\tau$, so $v=0$; thus $F$ is injective on $M_0$. Moreover, $\Pi_\tau F_\tau=0$ because $\pi\circ h=0$ and $\Theta_2$ is injective on $M_2$ (evaluated over $\mathcal OW$).
+
+For exactness at $M_1$ and finite-length cokernel of $\Pi$, consider the Frobenius-linked ideals $J_{\mathrm{r},\tau}$ (resp.\ $J_{\mathrm{l},\tau}$) of bounded-coefficient power series $h_0\in\mathsf L[[X]]$ for which $h_0 I$ lies in $\Pi_\tau$ times bounded-coefficient matrices (resp.\ $Y F_\tau=h_0 I$ for a bounded-coefficient matrix $Y$). They contain the primitive series $g_\tau$ (resp.\ $c_{F,\tau}$), and the $\varphi$-module relations $\Pi_\tau\Phi_{1,\tau}=\Phi_{2,\tau}\varphi_0(\Pi_{\tau-1})$ and $F_\tau\Phi_{0,\tau}=\Phi_{1,\tau}\varphi_0(F_{\tau-1})$ link $J_\tau$ with $\varphi_0(J_{\tau-1})$ and its Frobenius slices up to powers of $E$. Selecting minimal primitive generators $\Delta_\tau\in A$ in each $J_\tau$ (\LeanRef{GlobalTheory.T.exists\_primitive\_generator\_boundedMultiple\_set}), the Frobenius cycle forces $\norm{\Delta_\tau(0)}=1$ (\LeanRef{GlobalTheory.T.norm\_constantCoeff\_eq\_one\_of\_eisenstein\_frobenius\_cycle}), so $\Delta_\tau\in A^\times$ and therefore $1\in J_{\mathrm{r},\tau},J_{\mathrm{l},\tau}$ (\LeanRef{GlobalTheory.T.one\_mem\_of\_frobenius\_linked\_boundedSeries\_ideals}).
+\begin{itemize}[leftmargin=*]
+\item From $1\in J_{\mathrm{r},\tau}$, scaling a bounded-coefficient right inverse of $\Pi_\tau$ by $\ell^s$ gives $\Pi_\tau Y_{1,\tau}=\ell^s I$ with $Y_{1,\tau}$ over $A$. Together with $\Pi_\tau Y_{\Pi,\tau}=g_\tau I$ ($g_\tau\in A$ primitive), Weierstrass division shows that $A/(g_\tau,\ell^s)$ is finite, so $M_2/\Pi(M_1)$ is finite, hence of finite length over $A$ (\LeanRef{GlobalTheory.T.coker\_finite\_length\_of\_primitive\_divisor}).
+\item From $1\in J_{\mathrm{l},\tau}$, scaling a bounded-coefficient left inverse of $F_\tau$ shows that $M_1/F(M_0)$ is torsion-free over $A$: if $f_0 v\in F(M_0)$ for $v\in M_1$ and $0\ne f_0\in A$, then $v\in F(M_0)$ (\LeanRef{GlobalTheory.T.cokernel\_torsionFree\_of\_bounded\_leftInverse}). Now let $v\in M_1$ with $\Pi v=0$. Over $\mathcal OW$, exactness yields $w\in\mathcal OW^\iota$ with $F(w)=v$ (in $\mathcal OW$-coordinates), and multiplying by $Y_{F,\tau}$ gives $Y_{F,\tau} v_\tau=c_{F,\tau} w_\tau$, whence $c_{F,\tau}\cdot v_\tau$ agrees with $F_\tau(Y_{F,\tau}v_\tau)$ over $\mathcal OW$ and hence in $\prod_\tau A$. Multiplying over $\tau$, $\big(\prod_\tau c_{F,\tau}\big)v\in F(M_0)$, so $v\in F(M_0)$ by torsion-freeness (\LeanRef{GlobalTheory.BKExact.isExactTriple\_of\_isSESLat}).
+\end{itemize}
+\end{proof}
+
+%---------------------------------------------------------------------
+\medskip
+\noindent\textbf{Classes represented by vectors.}
+Two lemmas on the $\varphi$-modules of \cref{res:P11.S2.R14.L6} come first. For $k\in\R$ let $R_k$ be the ring of series $\sum\lambda_iX^i\in\mathsf L[[X]]$ with $\norm{\lambda_i}\ell^{-ki}\to0$ (those converging on the closed disc $\abs X\le\ell^{-k}$; thus $R_\pi=R_{1/e}$). For $w\in\mathrm{Vec}$ put $\xi(w)=(\xi_\tau w_\tau)_\tau$.
+
+\begin{lemma}[The canonical section after inverting $\ell$]\label{res:P11.S2.R14.L17}\Origin{F}
+Let $(\Phi_\tau)$ be a $\varphi$-module. Then $R_k\subseteq S[1/\ell]$ for every real $k<1/(e(\ell-1))$, and for every $w\in\mathrm{Vec}$ one has $\xi(w)\in\mathrm{MM}_\ell$ if and only if $w\in M_{S[1/\ell]}$. In particular $\xi(\bar v)\in\mathrm{MM}_\ell$ for every $\bar v\in\mathrm{Vec}_0$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.T.breuilKisin\_section\_trivialises\_invertPrime\_tensor, GlobalTheory.BK.xi\_trivialises\_invL\_S}\par}
+\begin{proof}
+\emph{$R_k\subseteq S[1/\ell]$.} By Legendre's formula, $v_\ell(\lfloor i/e\rfloor!)\ge i/(e(\ell-1))-O(\log i)$. If $\norm{\lambda_i}\ell^{-ki}\to0$ with $k<1/(e(\ell-1))$, then $\norm{\lambda_i}\,\norm{\lfloor i/e\rfloor!}\to0$, so a power of $\ell$ times the series lies in $S$ (formalized as \LeanRef{GlobalTheory.BK.R\_le\_invL\_S}).
+
+\emph{Convergence of $\xi$.} Fix $k$ with $1/(e\ell)<k<1/(e(\ell-1))$. On the disc $\abs X\le\ell^{-k}$ one has $\abs{X^{e\ell}}<\abs{\ell}$, so $\varphi_0(E)=X^{e\ell}+\ell$ is a unit of $R_k$, and the matrices $\varphi_0(\Phi_\tau)^{\pm1}$, whose entries lie in $A[1/\varphi_0(E)]$, have entries in $R_k$. By the functional equation, $\Phi_\tau^{-1}\xi_\tau=\varphi_0(\xi_{\tau-1})\Phi_\tau(0)^{-1}$, and iterating it expresses $\Phi_\tau^{-1}\xi_\tau$ and its inverse as limits of products of the matrices $\varphi_0^n(\Phi_{\tau-n})^{\pm1}$ ($n\ge1$) and of constant matrices. Consecutive partial products differ by a multiple of $X^{\ell^n}$, whose size on the disc decays faster than the constant factors grow; so the products converge in $R_k$, and $\Phi_\tau^{-1}\xi_\tau$ and $\xi_\tau^{-1}\Phi_\tau$ have entries in $R_k$ (formalized as \LeanRef{GlobalTheory.T.breuilKisin\_xiExt\_mem\_rigidTensor\_iff}).
+
+\emph{Conclusion.} $\mathrm{MM}_\ell$ consists of the vectors $(\Phi_\tau u_\tau)_\tau$ with $u_\tau\in S[1/\ell]^\iota$, and $M_{S[1/\ell]}$ of the vectors with coordinates in $S[1/\ell]$. Since $\Phi_\tau^{-1}\xi_\tau w_\tau$ and $w_\tau=(\xi_\tau^{-1}\Phi_\tau)(\Phi_\tau^{-1}\xi_\tau w_\tau)$ are obtained from each other by matrices with entries in $R_k\subseteq S[1/\ell]$, the two conditions are equivalent. Constant vectors lie in $M_{S[1/\ell]}$.
+\end{proof}
+
+\begin{lemma}[Integrality of Frobenius potentials]\label{res:P11.S2.R14.L18}\Origin{F}
+Let $(\Phi_\tau)$ be a $\varphi$-module, and $\eta_0,H_0\in\N$ with $E^{\eta_0}L\subseteq M$ and $E^{H_0}M\subseteq L$. Let $\mathfrak e$ be a compatible system of primitive $\ell$-power roots of unity in the tilt of $\cO_{\mathbb C_\ell}$, $\mathfrak d$ an element of the tilt with $\mathfrak d^\ell=\mathfrak e$, and $\mathfrak u=[\mathfrak e]-1$, $\mathfrak u'=[\mathfrak d]-1\in A_{\inf}$. Let $y\in M_{A[1/E]}$ with $E^{\eta_0}y\in M$, and $\beta_0\in\mathcal OW^\iota$ with $\varphi(\beta_0)-\beta_0=y$. Then $\mathfrak u'^{\,H_0+\eta_0}\beta_0\in\mathcal OA^\iota$, and $\mathfrak u^{H_0+\eta_0}\varphi(\beta_0)=\Phi v$ for some $v\in\mathcal OA^\iota$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.T.breuilKisin\_mu\_pow\_smul\_frobenius\_mem\_ainf, GlobalTheory.BKGal.LiftStep.mu\_pow\_smul\_mem}\par}
+\begin{proof}
+Write $\mathcal E=E([\varpi^\flat])\in A_{\inf}$, and $\varphi_W$ for the Witt vector Frobenius on each coordinate, so that $\varphi(w)=\Phi\,\varphi_W(w)$ on $\mathcal OW^\iota$. Two classical facts on $A_{\inf}$ are used, both proved in the formalization: $\varphi_W(\mathfrak u')=\mathfrak u$; and $\mathcal E$ and $\mathfrak u/\mathfrak u'$ both generate the kernel of Fontaine's map $\theta\colon A_{\inf}\to\cO_{\mathbb C_\ell}$, so that $\mathfrak u=\epsilon\,\mathcal E\,\mathfrak u'$ with $\epsilon\in A_{\inf}^\times$ (formalized as \LeanRef{GlobalTheory.T.teichmullerSubOneAinf\_properties\_compatibleRoots} and \LeanRef{GlobalTheory.BKGal.LiftStep.ev\_eis\_mul\_mu}). The hypotheses say that $\mathcal E^{H_0}\Phi^{-1}$ and $\mathcal E^{\eta_0}y$ have entries in $\mathcal OA$. Put $n=H_0+\eta_0$ and $z=\mathfrak u'^{\,n}\beta_0$. From $\varphi_W(\beta_0)=\Phi^{-1}(\beta_0+y)$,
+\[
+\varphi_W(z)=\mathfrak u^{n}\varphi_W(\beta_0)=\epsilon^n\mathcal E^{\eta_0}(\mathcal E^{H_0}\Phi^{-1})\,z+\epsilon^n\mathfrak u'^{\,n}(\mathcal E^{H_0}\Phi^{-1})(\mathcal E^{\eta_0}y)=Yz+w,
+\]
+with $Y$ and $w$ having entries in $\mathcal OA$. A vector $z\in\mathcal OW^\iota$ with $\varphi_W(z)=Yz+w$, $Y$ and $w$ integral, is integral: modulo $\ell$, the Frobenius raises the Teichm\"uller components to the $\ell$-th power, so a component of negative valuation would make the valuation of the left side strictly smaller than that of the right side; one concludes by induction on the $\ell$-adic digits (formalized as \LeanRef{GlobalTheory.T.frobenius\_integrality\_coeffTensorAinf\_vector}). So $z\in\mathcal OA^\iota$, and $\mathfrak u^n\varphi(\beta_0)=\Phi\,\varphi_W(z)$ with $v=\varphi_W(z)\in\mathcal OA^\iota$.
+\end{proof}
+
+\begin{lemma}[Represented classes]\label{res:P11.S2.R14.L10}\Origin{F}
+Let $D$ realise $T$ and $D'$ realise $T'$, both of type $(\eta,H)$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Every $y\in Y$ has a period.
+\item If $y\leadsto\kappa$ and $y\leadsto\kappa'$, then $\kappa-\kappa'\in B^1(T)$.
+\item If $y\leadsto\kappa$, then $\ell^sy\leadsto\ell^s\kappa$ for every $s\in\N$.
+\item If $y\leadsto\kappa$ and $\beta\in M^{\Delta}$, then $y+(\varphi\beta-\beta)\leadsto\kappa$.
+\item If $h\colon T\to T'$ is induced by $F\colon D\to D'$ and $y\leadsto\kappa$, then $Fy\leadsto h\circ\kappa$.
+\item (This holds for every Breuil--Kisin datum with tame descent of type $(\eta,H)$.) For every $y\in Y_\ell$ there is a $\Delta$-invariant $\sigma\in\mathrm{MM}_\ell$ with $\operatorname{conn}(\sigma)=\zeta(y)$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.T.exists\_frobeniusPotential\_cocycle\_class, GlobalTheory.GalPot.potential\_class, GlobalTheory.T.tame\_breuil\_kisin\_datum\_exists, GlobalTheory.BK.BKDat.exists\_conn\_eq\_zeta}\par}
+\begin{proof}
+(f) is proved at the end. Two further facts are used.
+
+(W) \emph{Witt vectors.} Since $C^\flat$ is algebraically closed, $\varphi-1$ is surjective on $W(C^\flat)$ and $W(C^\flat)^{\varphi=1}=\Z_\ell$ (Artin--Schreier--Witt). Through the Frobenius-equivariant isomorphism $\Theta$ of (R1), this gives two statements: $\varphi-1$ is surjective on $\mathcal OW^\iota$, and the $\varphi$-fixed vectors of $\mathcal OW^\iota$ are exactly the vectors $\Theta^{-1}(1\otimes z)$, $z\in T$ (formalized as \LeanRef{GlobalTheory.BKReal.Ident.exists\_phiW\_sub} and \LeanRef{GlobalTheory.BKReal.Ident.range\_ofT}).
+
+(D) \emph{Decomposition of $G$.} Every $g\in G$ is a product $g=g_\alpha g_\infty$ with $g_\alpha\in G_{K_\alpha}$ and $g_\infty\in G_{K_\infty}$ (\cref{res:P11.S2.R14.L23}~(a)).
+
+(a) Let $y\in Y$. As $E^\eta y\in M$ and $E$ is a unit of $A[1/E]$, $y\in M_{A[1/E]}$, so $y$ has an image in $\mathcal OW^\iota$. By (W) there is $\beta_0\in\mathcal OW^\iota$ with $\varphi(\beta_0)-\beta_0=y$. By (f), applied to $y\in Y\subseteq Y_\ell$, there is a $\Delta$-invariant $\sigma\in\mathrm{MM}_\ell$ with $\operatorname{conn}(\sigma)=\zeta(y)$.
+
+It remains to find a crystalline value of $\varphi(\beta_0)$. Let $\mathfrak u=[\mathfrak e]-1\in A_{\inf}$, where $\mathfrak e$ is a compatible system of primitive $\ell$-power roots of unity in the tilt. Then $\mathfrak u^{H+\eta}\varphi(\beta_0)=\Phi v$ for a vector $v\in\mathcal OA^\iota$, by \cref{res:P11.S2.R14.L18} with $(\eta_0,H_0)=(\eta,H)$ (\cref{res:P11.S2.R14.L6}~(e)). Moreover $\mathfrak u$ is invertible in $B_{\mathrm{cris}}$, hence in $\mathcal OB$; this is classical (Fontaine), and the formalization proves it (\LeanRef{GlobalTheory.T.teichmullerSubOneAinf\_properties\_compatibleRoots}). Thus $\mathfrak b_0=\mathfrak u^{-(H+\eta)}\Theta_B(v)$ is a crystalline value of $\varphi(\beta_0)$, with $\lambda=\mathfrak u^{H+\eta}$, and $\Theta_B(\sigma)-\mathfrak b_0$ is a period of $y$.
+
+(b) Let $y\leadsto\kappa$ through a period $\mathfrak b$ with data $(\sigma,\beta_0,\mathfrak b_0)$, and $y\leadsto\kappa'$ through a period $\mathfrak b'$ with data $(\sigma',\beta_0',\mathfrak b_0')$.
+
+\emph{Step 1: the $W$-parts.} $\beta_0-\beta_0'$ is $\varphi$-fixed, so by (W) $\beta_0-\beta_0'=\Theta^{-1}(1\otimes z)$ for some $z\in T$. Hence $\varphi(\beta_0)=\varphi(\beta_0')+\Theta^{-1}(1\otimes z)$.
+
+\emph{Step 2: the crystalline values.} Crystalline values are additive (formalized as \LeanRef{GlobalTheory.GalPot.isCrisVal\_add}). They are unique, because $\lambda$ is invertible in $\mathcal OB$ (formalized as \LeanRef{GlobalTheory.BKGal.UnitModel.isCrisVal\_unique}). And $1\otimes z$ is a crystalline value of $w=\Theta^{-1}(1\otimes z)$: by \cref{res:P11.S2.R14.L18}, applied with $y=0$ and $\beta_0=w$ (which is $\varphi$-fixed), $\lambda w=\Phi v$ with $\lambda=\mathfrak u^{H+\eta}$ and $v\in\mathcal OA^\iota$; then $\Theta(\Phi v)=\lambda(1\otimes z)$ comes from $T\otimes\mathcal OA$, so $\Theta_B(v)=\lambda(1\otimes z)$ by (R2). Hence $\mathfrak b_0=\mathfrak b_0'+1\otimes z$.
+
+\emph{Step 3: the horizontal part.} The vector $\sigma-\sigma'$ is $\Delta$-invariant with $\operatorname{conn}(\sigma-\sigma')=0$. A vector killed by $\operatorname{conn}$ is $\xi$ of its reduction (formalized as \LeanRef{GlobalTheory.T.eq\_xi\_red\_of\_conn\_eq\_zero'}), so $\sigma-\sigma'=\xi(\bar v)$ with $\bar v=\mathrm{red}(\sigma-\sigma')$. The vector $\Theta_B(\sigma-\sigma')$ is fixed by $G$. To see this, write $g=g_\alpha g_\infty$ as in (D). Then $g_\alpha$ fixes $\Theta_B(\xi(\bar v))$ by (R3). The element $g_\infty$ covers some $\gamma\in\Gamma$ (\cref{res:P11.S2.R14.L23}~(b)), and then $g_\infty\Theta_B(\sigma'')=\Theta_B(\Delta(\gamma)\sigma'')$ for every $\sigma''\in\mathrm{MM}_\ell$. This is a verification from (R2) and (R3): $g_\infty$ acts on the image of $S[1/\ell]$ in $\mathcal OB$ as $\gamma$ acts on series, and $\Delta(\gamma)$ is semilinear for that action (formalized as \LeanRef{GlobalTheory.T.kisinInfGalois\_acts\_through\_descentDatum}). As $\sigma-\sigma'$ is $\Delta$-invariant, $g_\infty$ fixes $\Theta_B(\sigma-\sigma')$.
+
+\emph{Step 4: the coboundary.} So $\mathfrak b-\mathfrak b'=\Theta_B(\sigma-\sigma')-1\otimes z$, and for every $g\in G$
+\[
+(g\mathfrak b-\mathfrak b)-(g\mathfrak b'-\mathfrak b')=1\otimes(z-gz).
+\]
+Given $g$, choose $s$ with $\ell^s\kappa(g),\ell^s\kappa'(g)\in T$. The defining relations of $\leadsto$ give $1\otimes\ell^s(\kappa(g)-\kappa'(g))=1\otimes\ell^s(z-gz)$. As $z'\mapsto1\otimes z'$ is injective on $T$ and $V$ is torsion-free, $\kappa(g)-\kappa'(g)=z-gz$ (formalized as \LeanRef{GlobalTheory.GalPot.sub\_mem\_B1T}). Thus $\kappa-\kappa'$ is the coboundary of $-z$, and lies in $B^1(T)$.
+
+(c) Let $\mathfrak b=\Theta_B(\sigma)-\mathfrak b_0$ be a period of $y$ obtained from $(\sigma,\beta_0,\mathfrak b_0)$. The data $(\ell^s\sigma,\ell^s\beta_0,\ell^s\mathfrak b_0)$ give the period $\ell^s\mathfrak b$ of $\ell^sy$, since $\operatorname{conn}$, $\zeta$, $\varphi$ and $\Theta_B$ are linear. The defining relation of $\leadsto$ is multiplied by $\ell^s$ (formalized as \LeanRef{GlobalTheory.GalPot.potential\_class}).
+
+(d) The vector $\varphi\beta-\beta$ has the period $0$, with data $(\varphi\beta,\beta,\Theta_B(\varphi\beta))$:
+\begin{itemize}[leftmargin=*]
+\item $\varphi\beta\in L\subseteq\mathrm{MM}_\ell$ is $\Delta$-invariant, and $\operatorname{conn}(\varphi\beta)=\zeta(\varphi\beta-\beta)$ (formalized as \LeanRef{GlobalTheory.BK.PhiMod.zeta\_phi\_sub});
+\item $\Theta_B(\varphi\beta)$ is a crystalline value of $\varphi(\beta)$ by (R2), with $\lambda=1$ (formalized as \LeanRef{GlobalTheory.BKGal.UnitModel.isPotential\_phi\_sub}).
+\end{itemize}
+The data of periods add (formalized as \LeanRef{GlobalTheory.GalPot.isPotential\_add}). Hence, if $\mathfrak b$ is a period of $y$ realising $y\leadsto\kappa$, then $\mathfrak b+0$ is a period of $y+(\varphi\beta-\beta)$ with the same coboundary relation.
+
+(e) Let $y\leadsto\kappa$ through a period $\mathfrak b=\Theta_B(\sigma)-\mathfrak b_0$ with data $(\sigma,\beta_0,\mathfrak b_0)$. Since $F$ has matrices over $A$, it acts on $\mathcal OW$-, $\mathcal OA$- and $\mathcal OB$-coordinates, and $\Theta'\circ F=(h\otimes1)\circ\Theta$ together with (R2) gives: $\Theta'_B\circ F=(h\otimes1)\circ\Theta_B$ on $\mathrm{MM}_\ell$, and $(h\otimes1)\mathfrak b_0$ is a crystalline value of $F\varphi(\beta_0)$ (formalized as \LeanRef{GlobalTheory.T.bcrisTensorIdentification\_natural}). The data $(F\sigma,F\beta_0,(h\otimes1)\mathfrak b_0)$ therefore define a period of $Fy$: $F\sigma\in\mathrm{MM}'_\ell$ is $\Delta'$-invariant with $\operatorname{conn}(F\sigma)=F\zeta(y)=\zeta(Fy)$ (\cref{res:P11.S2.R14.L6}~(e)), and $\varphi(F\beta_0)-F\beta_0=Fy$. This period is $\mathfrak b'=(h\otimes1)\mathfrak b$. Let $g\in G$, $s\in\N$ and $z'\in T'$ with $z'=\ell^sh(\kappa(g))$, and choose $s'$ with $\ell^{s'}\kappa(g)\in T$. Applying $h\otimes1$ to the defining relation for $\ell^{s'}\kappa(g)$ gives $1\otimes\ell^{s'}h(\kappa(g))=\ell^{s'}(g\mathfrak b'-\mathfrak b')$, hence $\ell^{s'}\big(1\otimes z'-\ell^s(g\mathfrak b'-\mathfrak b')\big)=0$; as $\ell$ is invertible in $\mathcal OB$, $Fy\leadsto h\circ\kappa$ (formalized as \LeanRef{GlobalTheory.T.tame\_breuil\_kisin\_datum\_exists}).
+
+(f) Let $y\in Y_\ell$, and choose $s$ with $\ell^sy\in Y$. As $\operatorname{conn}$ and $\zeta$ are linear and $\mathrm{MM}_\ell$ is stable under $\ell^{-1}$, we may replace $y$ by $\ell^sy$; so let $y\in Y$. Then $y\in M_{A[1/E]}$ and $y$ is $\Delta$-invariant. Following the formalization, we adjoin to $D$ a vector $x$ with $\varphi(x)=x+y$.
+\begin{itemize}[leftmargin=*]
+\item Let $D^+$ be the $\varphi$-module on $\iota\sqcup\{*\}$ with matrices $\Phi^+_\tau=\begin{pmatrix}\Phi_\tau&y_\tau\\0&1\end{pmatrix}$, invertible over $A[1/E]$, and let $x$ be the vector with coordinate $1$ at $*$ in every component $\tau$ and $0$ elsewhere. Regard $\mathrm{Vec}\subset\mathrm{Vec}^+$ as the vectors with vanishing $*$-coordinates. Then $\varphi^+(x)=x+y$, and the inclusion $D\to D^+$ and the projection $D^+\to D_{\mathbf 1}$ onto the $*$-coordinates are morphisms; here $D_{\mathbf 1}$ is the rank-one $\varphi$-module with $\Phi=1$.
+\item The descent datum extends to $D^+$, $\Gamma$ fixing $x$; this commutes with $\varphi^+$ because $y$ is invariant (formalized as \LeanRef{GlobalTheory.BK.Descent.tameDescent\_extended\_action\_extraVector}).
+\end{itemize}
+Put $t=\varphi^+(x)-\xi^+(\mathrm{red}\,\varphi^+(x))$.
+\begin{itemize}[leftmargin=*]
+\item $\operatorname{conn}(t)=\zeta(y)$: $\operatorname{conn}$ kills $\xi^+(\mathrm{Vec}^+_0)$, and $\operatorname{conn}(\varphi^+x)=\zeta(\varphi^+x-x)=\zeta(y)$ by the identity $\zeta(\varphi m-m)=\operatorname{conn}(\varphi m)$ (formalized as \LeanRef{GlobalTheory.BK.PhiMod.zeta\_phi\_sub}) and the compatibility of $\zeta$ with the inclusion (\cref{res:P11.S2.R14.L6}~(e)).
+\item $t\in\mathrm{Vec}$: $\mathrm{red}(t)=0$, so the projection of $t$ to $D_{\mathbf 1}$ has reduction $0$; it is killed by $\operatorname{conn}$, which is $X\frac{d}{dX}$ on $D_{\mathbf 1}$, because the projection of $\zeta(y)\in\mathrm{Vec}$ is $0$; so it is $0$.
+\item $t\in\mathrm{MM}^+_\ell$: $\varphi^+x\in L^+\subseteq\mathrm{MM}^+$, and $\xi^+(\mathrm{Vec}^+_0)\subseteq\mathrm{MM}^+_\ell$ by \cref{res:P11.S2.R14.L17}. The block-triangular form of $\Phi^+$ gives $\mathrm{MM}^+_\ell\cap\mathrm{Vec}=\mathrm{MM}_\ell$, so $\sigma:=t\in\mathrm{MM}_\ell$.
+\item $\sigma$ is $\Delta$-invariant: the extended descent datum commutes with $\varphi^+$, with $\mathrm{red}$ and with $\xi^+$ (uniqueness of the canonical section), and fixes $x$.
+\end{itemize}
+So $\sigma$ is as required (formalized as \LeanRef{GlobalTheory.BK.BKDat.exists\_conn\_eq\_zeta}, through \LeanRef{GlobalTheory.BK.BKDat.exists\_conn\_eq\_zeta\_of\_mem\_Y}).
+\end{proof}
+
+\smallskip
+\noindent\emph{Three lemmas for \cref{res:P11.S2.R14.L11}.} For $c'\in\Z/e$ let $\langle c'\rangle\in\{0,\dots,e-1\}$ be its representative.
+
+\begin{lemma}[An $\ell$-adic Bezout identity]\label{res:P11.S2.R14.L19}\Origin{F}
+Let $N\in\N$, let $\Sigma'\subset\Z/e$ be finite with $\abs{\Sigma'}\le N$, let $c\in\Z/e$, and let $A'\in\N$ with $2A'+2<\ell$. Put
+\[
+\mathcal I_1=\{\langle c-c'\rangle+ne:\ c'\in\Sigma',\ 0\le n<A'\},
+\]
+\[
+\mathcal I_2=\{\langle c-c'\rangle+ne:\ c'\in\Sigma',\ A'\le n<2A'\},
+\]
+and $P_j=\prod_{i\in\mathcal I_j}(X-i)\in\Z[X]$ for $j=1,2$. Then there are $\mathsf q_1,\mathsf q_2\in\Z_\ell[X]$ with $\ell^{2(N-1)\operatorname{per}_\ell(\Sigma')}=\mathsf q_1P_1+\mathsf q_2P_2$. (The formal statement allows $e=\ell^a-1$ for any integer $a\ge1$; it is used here for $e=\ell^\alpha-1$ as fixed above, and the proof below holds verbatim with $\alpha$ replaced by $a$.)
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.T.lagrange\_prime\_pow\_mem\_isotypicDegreePoly\_span, GlobalTheory.lagrange\_C\_rho\_eq\_comb\_degrees}\par}
+\begin{proof}
+Put $\mathsf p=\operatorname{per}_\ell(\Sigma')$, $\rho=2(N-1)\mathsf p$ and $C=\{\langle c-c'\rangle:c'\in\Sigma'\}$, so that $\abs C\le N$. As $C\subset[0,e)$, the map $(x,n)\mapsto x+ne$ is injective on $C\times\N$; so $\mathcal I_1\cap\mathcal I_2=\emptyset$ and $\mathcal I_1\cup\mathcal I_2=\{x+ne:x\in C,\ 0\le n<2A'\}$. (If $\Sigma'=\emptyset$, then $\mathsf p=0$, $P_1=P_2=1$ and there is nothing to prove.)
+
+\emph{Step 1 (Lagrange interpolation).} Let $\mathcal I_1,\mathcal I_2\subset\Z$ be disjoint finite sets such that $\sum_{j\in\mathcal I_1\cup\mathcal I_2,\,j\ne i}v_\ell(i-j)\le\rho$ for every $i\in\mathcal I_1$. Then $\ell^\rho\in P_1\Z_\ell[X]+P_2\Z_\ell[X]$. Indeed, put $P=P_1P_2$; then $1=\sum_iP(X)/\big((X-i)P'(i)\big)$, the sum over $i\in\mathcal I_1\cup\mathcal I_2$. The terms with $i\in\mathcal I_1$ add up to $P_2Q$ with $\ell^\rho Q\in\Z_\ell[X]$, because $v_\ell(P'(i))=\sum_{j\ne i}v_\ell(i-j)\le\rho$. The terms with $i\in\mathcal I_2$ are multiples of $P_1$ in $\Q_\ell[X]$. So $\ell^\rho-P_2\,\ell^\rho Q\in\Z_\ell[X]$ is divisible by the monic polynomial $P_1\in\Z_\ell[X]$, and the quotient lies in $\Z_\ell[X]$ (formalized as \LeanRef{Formalism.IrreducibleCountingLemmas.WindowSums.lagrange\_resolvent\_T}).
+
+\emph{Step 2 (the valuations).} Let $i=x+ne\in\mathcal I_1$ with $x\in C$, $0\le n<A'$. We bound $\sum_{j\ne i}v_\ell(i-j)$ over $j\in\mathcal I_1\cup\mathcal I_2$.
+\begin{itemize}[leftmargin=*]
+\item For $j=x+me$ with $m\ne n$: $i-j=(n-m)e$ with $0<\abs{n-m}<2A'<\ell$ and $\ell\nmid e$, so $v_\ell(i-j)=0$.
+\item Fix $y\in C$, $y\ne x$, and let $j=y+me$, $0\le m<2A'$. Two such differences $i-j$ differ by $(m-m')e$ with $0<\abs{m-m'}<\ell$, which has valuation $0$; so at most one $m$ gives $v_\ell(i-j)>0$. For it we show $v_\ell(i-j)\le o$, where $o=\operatorname{ol}_\ell(x-y)\le\mathsf p$ (note $x-y\equiv c''-c'$ for some $c',c''\in\Sigma'$). Let $d'\in(0,e)$ represent $x-y$ modulo $e$; then $i-j=d'+ke$ with $\abs k\le2A'<\ell$. Write $d'$ with $\alpha$ digits in base $\ell$. Multiplication by $\ell$ modulo $e=\ell^\alpha-1$ rotates these digits cyclically, so $\ell^od'\equiv d'$ means that the digit sequence of $d'$ is periodic of period $o$. As $e\equiv-1\pmod{\ell^\alpha}$, $i-j\equiv d'-k\pmod{\ell^\alpha}$. Suppose $\ell^v\mid d'-k$ with $o<v\le\alpha$. If $k\ge0$, the lowest $v$ digits of $d'$ are $k,0,\dots,0$; periodicity gives $k=0$ (digit at place $o$), and then all digits vanish, $d'=0$: impossible. If $k<0$, they are $\ell-\abs k,\ell-1,\dots,\ell-1$; periodicity gives $\abs k=1$, and then all digits equal $\ell-1$, $d'=e$: impossible. Moreover $0<\abs{i-j}<\ell^{\alpha+1}$, so $v_\ell(i-j)\le\alpha$. Hence $v_\ell(i-j)\le o$.
+\end{itemize}
+So $\sum_{j\ne i}v_\ell(i-j)\le(\abs C-1)\mathsf p\le\rho$ (formalized as \LeanRef{Formalism.IrreducibleCountingLemmas.WindowSums.sumPadicValDifferencesLe}), and Step 1 applies.
+\end{proof}
+
+For a Breuil--Kisin datum with tame descent and $c\in\Z/e$, let $\mathrm{Vec}_c$ be the set of $v\in\mathrm{Vec}$ with $(\theta\cdot v)_\tau=\varsigma_\tau(\theta)^{\langle c\rangle}v_\tau$ for all $\theta\in\mu_e\le\Gamma$ and all $\tau$ (the $c$-isotypic part). For a subset $W\subseteq\mathrm{Vec}$ put $W_c=W\cap\mathrm{Vec}_c$, and $W_\ast=W$. Let $S^{\mathrm{hi}}=\{f\in S: X^{e\ell}\mid f\text{ in }\mathsf L[[X]]\}$, and $\mathrm{MM}^{\mathrm{hi}}=S^{\mathrm{hi}}\mathrm{MM}$, the $S$-submodule generated by the products $fm$, $f\in S^{\mathrm{hi}}$, $m\in\mathrm{MM}$.
+
+\begin{lemma}[Reduction modulo high degree]\label{res:P11.S2.R14.L20}\Origin{F}
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $S=A+S^{\mathrm{hi}}$, $A\cap S^{\mathrm{hi}}=X^{e\ell}A$, and $X\frac{d}{dX}$ maps $S^{\mathrm{hi}}$ into itself.
+\item Let $D$ be a Breuil--Kisin datum with tame descent of type $(\eta,H)$, and let $\bullet$ be $\ast$ or an element of $\Z/e$. Then $\mathrm{MM}_\bullet=L_\bullet+\mathrm{MM}^{\mathrm{hi}}_\bullet$ and $L_\bullet\cap\mathrm{MM}^{\mathrm{hi}}_\bullet=(X^{e\ell}L)_\bullet$. The map $\operatorname{conn}$ sends each of $\mathrm{MM}_\bullet$, $\mathrm{MM}^{\mathrm{hi}}_\bullet$ and $(X^iL)_\bullet+\mathrm{MM}^{\mathrm{hi}}_\bullet$ ($i\in\N$) into itself, and $\operatorname{conn}(x)-ix\in(X^{i+1}L)_\bullet+\mathrm{MM}^{\mathrm{hi}}_\bullet$ for $i<e\ell$ and $x\in(X^iL)_\bullet$. Moreover $\operatorname{conn}$ commutes with the action of $\mu_e\le\Gamma$.
+\item Let $F\colon D_1\to D_2$ be a morphism of Breuil--Kisin data with tame descent of type $(\eta,H)$. Then $F(\mathrm{MM}_1)\subseteq\mathrm{MM}_2$ and $F(\operatorname{conn}x)=\operatorname{conn}(Fx)$ for $x\in\mathrm{MM}_1$; and $\operatorname{conn}$ sends $F(L_1)_\bullet+\mathrm{MM}^{\mathrm{hi}}_{2,\bullet}$ into itself, for $\bullet=\ast$ and $\bullet\in\Z/e$.
+\item Let $\Sigma'\subset\Z/e$ be finite, $c\in\Z/e$ and $A'\in\N$ with $2A'\le\ell$, and define $\mathcal I_1,\mathcal I_2,P_1,P_2$ as in \cref{res:P11.S2.R14.L19}. Then $\mathcal I_1\subset[0,eA')$, $\mathcal I_2\subset[eA',2eA')$, $P_1$ and $P_2$ are monic without common root, and $\abs{\mathcal I_j}\le\abs{\Sigma'}A'$. If $D$ is as in (b) and its characters at every $\tau$ lie in $\Sigma'$, then:
+  \begin{itemize}[leftmargin=*]
+  \item $(X^iL)_c\subseteq X^{i+1}L$ for every $i\in\N$ that is not of the form $\langle c-c'\rangle+ne$ with $c'\in\Sigma'$ and $n\in\N$;
+  \item $P_1(\operatorname{conn})$ maps $L_c$ into $X^{eA'}L+\mathrm{MM}^{\mathrm{hi}}$;
+  \item $P_2(\operatorname{conn})$ maps $(X^{eA'}L)_c$ into $X^{2eA'}L+\mathrm{MM}^{\mathrm{hi}}$.
+  \end{itemize}
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.T.monodromy\_reduction\_modulo\_high\_degree, GlobalTheory.T.isotypic\_monodromy\_polynomials\_raise\_degree, GlobalTheory.NModHigh.reduction, GlobalTheory.DegreeRaise.main}\par}
+\begin{proof}
+(a) For $i<e\ell$ one has $\lfloor i/e\rfloor<\ell$, so $\lfloor i/e\rfloor!$ is a unit and the coefficients of degree $<e\ell$ of an element of $S$ lie in $\cO$. Cutting a series at degree $e\ell$ gives $S=A+S^{\mathrm{hi}}$ and $A\cap S^{\mathrm{hi}}=X^{e\ell}A$. The operator $X\frac d{dX}$ multiplies the coefficient of $X^i$ by $i$, of norm $\le1$, so it preserves $S$ and $S^{\mathrm{hi}}$ (formalized as \LeanRef{GlobalTheory.T.breuilRing\_mod\_high\_degree\_property}).
+
+(b) Case $\bullet=\ast$. A vector lies in $\mathrm{MM}$, resp.\ $\mathrm{MM}^{\mathrm{hi}}$, resp.\ $L$, if and only if its $L$-coordinates lie in $S$, resp.\ $S^{\mathrm{hi}}$, resp.\ $A$; so the two identities follow from (a). Since $\nabla(\mathrm{MM})\subseteq\mathrm{MM}$, $\operatorname{conn}=X\nabla$ maps $\mathrm{MM}$ into $X\mathrm{MM}$, and it satisfies $\operatorname{conn}(fm)=X\frac{df}{dX}m+f\operatorname{conn}(m)$. With (a) this gives $\operatorname{conn}(\mathrm{MM}^{\mathrm{hi}})\subseteq\mathrm{MM}^{\mathrm{hi}}$ and, for $v\in L$,
+\[
+\begin{aligned}
+\operatorname{conn}(X^iv)-iX^iv&=X^{i+1}\nabla(v)\in X^{i+1}\mathrm{MM}\\
+&=X^{i+1}L+X^{i+1}\mathrm{MM}^{\mathrm{hi}}\subseteq X^{i+1}L+\mathrm{MM}^{\mathrm{hi}},
+\end{aligned}
+\]
+which gives the last two assertions. The action of $\theta\in\mu_e$ is semilinear for $X\mapsto\varsigma_\tau(\theta)X$, which commutes with $X\frac d{dX}$, and it commutes with $\varphi$, hence with $\xi$ (uniqueness of the canonical section) and with $\operatorname{conn}$ (formalized as \LeanRef{GlobalTheory.BK.Descent.act\_conn}).
+
+Case $\bullet=c$. The projector $\mathrm e_c$ onto $\mathrm{Vec}_c$ is an average over $\mu_e$, whose order is invertible in $\cO$; it preserves $L$, $\mathrm{MM}$ and $\mathrm{MM}^{\mathrm{hi}}$, commutes with $\operatorname{conn}$, and satisfies $\mathrm e_c(X^iv)=X^i\mathrm e_{c-i}(v)$, so that $(X^iL)_c=\mathrm e_c(X^iL)$. Applying $\mathrm e_c$ to the case $\ast$ gives the case $c$ (formalized as \LeanRef{GlobalTheory.NModHigh.reduction}).
+
+(c) $F$ has matrices over $A$, so $F(\mathrm{MM}_1)\subseteq\mathrm{MM}_2$ and $F(\mathrm{MM}^{\mathrm{hi}}_1)\subseteq\mathrm{MM}^{\mathrm{hi}}_2$, and $F$ commutes with $\operatorname{conn}$ (\cref{res:P11.S2.R14.L6}~(e)) and with $\mathrm e_c$. For $v\in L_1$, $\operatorname{conn}(Fv)=F(\operatorname{conn}v)\in F(L_1+\mathrm{MM}^{\mathrm{hi}}_1)\subseteq F(L_1)+\mathrm{MM}^{\mathrm{hi}}_2$ by (b) for $D_1$; with (b) for $D_2$ and $\mathrm e_c$ this gives the claim.
+
+(d) The bounds on $\mathcal I_1,\mathcal I_2$ hold because $0\le\langle c-c'\rangle<e$; the rest of the first sentence is clear. For the first item, let $x=X^iv\in\mathrm{Vec}_c$ with $v\in L$, and suppose $v(0)\ne0$. For $\theta\in\mu_e$, $\theta\cdot x=\varsigma(\theta)^iX^i\,\theta\cdot v$, so $(\theta\cdot v(0))_\tau=\varsigma_\tau(\theta)^{\langle c-i\rangle}v(0)_\tau$: $c-i$ is a character of $\Delta$, hence lies in $\Sigma'$, and $i=\langle c-(c-i)\rangle+ne$ for some $n$, which is excluded. So $v(0)=0$. As $\Phi_\tau(0)$ is invertible over $\mathsf L$ (its determinant is a unit of $A[1/E]$ evaluated at $X=0$, where $E(0)=\ell\ne0$), the $L$-coordinates of $v$ vanish at $0$, that is, $v\in XL$. For the second item, apply the factors $X-i$ of $P_1$ to $x\in L_c$ in increasing order of $i$. By (b) (note $i<2eA'\le e\ell$), $\operatorname{conn}-i$ maps $(X^iL)_c+\mathrm{MM}^{\mathrm{hi}}_c$ into $(X^{i+1}L)_c+\mathrm{MM}^{\mathrm{hi}}_c$; and for $i\in[0,eA')\setminus\mathcal I_1$ the first item gives $(X^iL)_c\subseteq(X^{i+1}L)_c$, as such $i$ is not of the excluded form. After the degrees $0,\dots,eA'-1$ one lands in $X^{eA'}L+\mathrm{MM}^{\mathrm{hi}}$. The third item is the same argument on the degrees $eA',\dots,2eA'-1$ (formalized as \LeanRef{GlobalTheory.DegreeRaise.climb} and \LeanRef{GlobalTheory.DegreeRaise.main}).
+\end{proof}
+
+\begin{lemma}[A Frobenius bound for cokernels]\label{res:P11.S2.R14.L21}\Origin{F}
+Let $F\colon D_1\to D_2$ be a morphism of Breuil--Kisin data with tame descent of type $(\eta,H)$ such that $M_2/F(M_1)$ has finite length over $A$, and let $b\in\N$ with $1\le b$ and $H+\eta+b\le\ell$. Then for every $v\in L_2$ there are $y\in L_1$ and $z\in L_2$ with $X^{e(H+\eta+b)}v=F(y)+\ell^bz$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.T.vPow\_lattice\_le\_image\_add\_lPow\_of\_finite\_cokernel, GlobalTheory.LiftCoker.vPow\_mem\_imL\_add\_lPow, GlobalTheory.frobenius\_ideal\_degree\_bound}\par}
+\begin{proof}
+Let $\iota,\kappa$ be the index sets of $D_1,D_2$, and $F_\tau$ the matrices of $F$, so that $F_\tau\Phi_{1,\tau}=\Phi_{2,\tau}\varphi_0(F_{\tau-1})$. Let $J_\tau$ be the ideal of the $f\in\cO[[X]]$ with $fA^\kappa\subseteq F_\tau A^\iota$. For an ideal $J$ of $\cO[[X]]$ let $J^{(\ell)}$ be the ideal generated by $\varphi_0(J)$. Recall that $\cO[[X]]=\bigoplus_{k<\ell}X^k\varphi_0(\cO[[X]])$; so $J^{(\ell)}=\bigoplus_{k<\ell}X^k\varphi_0(J)$, and the components of an element of $J^{(\ell)}+\ell^b\cO[[X]]$ lie in $J+\ell^b\cO[[X]]$.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item $X^s\in J_\tau$ for some $s$, because the finite-length module $M_2/F(M_1)$ is killed by a power of $X$ (formalized as \LeanRef{GlobalTheory.T.exists\_variable\_pow\_smul\_eq\_zero\_of\_finiteLength}).
+\item $E^{H+\eta}J_\tau\subseteq J_{\tau-1}^{(\ell)}$. Let $f\in J_\tau$ and $w\in A^\kappa$. As $E^\eta L_2\subseteq M_2$, $E^\eta\Phi_{2,\tau}w\in A^\kappa$, so $fE^\eta\Phi_{2,\tau}w=F_\tau m'$ with $m'\in A^\iota$. As $E^HM_1\subseteq L_1$, $m=E^H\Phi_{1,\tau}^{-1}m'\in A^\iota$, and $\varphi_0(F_{\tau-1})m=\Phi_{2,\tau}^{-1}F_\tau\Phi_{1,\tau}m=E^{H+\eta}fw$. Decomposing $E^{H+\eta}f$, $w$ and $m$ into their components $X^k\varphi_0(\,\cdot\,)$ shows that the components of $E^{H+\eta}f$ lie in $J_{\tau-1}$ (formalized as \LeanRef{GlobalTheory.T.eisenstein\_pow\_mul\_mem\_colonIdeal\_frobenius} and \LeanRef{GlobalTheory.T.colonIdeal\_frobenius\_le\_map\_expand}).
+\item $X^{e(H+\eta+b)}\in J_\tau^{(\ell)}+\ell^b\cO[[X]]$ for every $\tau$. Put $h=H+\eta$. Expanding $X^{e(h+b-1)}=(E-\ell)^{h+b-1}$ shows $X^{e(h+b-1)}\in E^h\cO[[X]]+\ell^b\cO[[X]]$. Let $s_\tau$ be the least $s$ with $X^s\in J_\tau+\ell^b\cO[[X]]$ (it exists by (1)). By (2), $X^{s_\tau+e(h+b-1)}\in J^{(\ell)}_{\tau-1}+\ell^b\cO[[X]]$, and taking the component of index $\equiv s_\tau+e(h+b-1)\pmod\ell$ gives $\ell s_{\tau-1}\le s_\tau+e(h+b-1)$. At an index where $s_\tau$ is maximal this yields $(\ell-1)s_\tau\le e(h+b-1)\le e(\ell-1)$; so $s_\tau\le e$ for all $\tau$, and $X^{e(h+b)}\in J^{(\ell)}_{\tau-1}+\ell^b\cO[[X]]$ for all $\tau$ (formalized as \LeanRef{GlobalTheory.frobenius\_ideal\_degree\_bound}).
+\item Let $v\in L_2$, $v_\tau=\Phi_{2,\tau}w_\tau$ with $w_\tau\in A^\kappa$. By (3) and the definition of $J_{\tau-1}$, $X^{e(h+b)}w_\tau=\varphi_0(F_{\tau-1})m_\tau+\ell^bw'_\tau$ with $m_\tau\in A^\iota$ and $w'_\tau\in A^\kappa$ (formalized as \LeanRef{GlobalTheory.T.colonIdeal\_map\_expand\_le\_frobenius}). Multiplying by $\Phi_{2,\tau}$: $X^{e(h+b)}v=F(y)+\ell^bz$ with $y_\tau=\Phi_{1,\tau}m_\tau$ and $z_\tau=\Phi_{2,\tau}w'_\tau$.
+\end{enumerate}
+\end{proof}
+
+\begin{proposition}[Cokernels of morphisms of Breuil--Kisin data]\label{res:P11.S2.R14.L11}\Origin{F}
+Assume $\mathrm{Num}(N,\eta,H,\Sigma',U)$. Let $F\colon D_1\to D_2$ be a morphism of Breuil--Kisin data with tame descent of type $(\eta,H)$, with $D_1$ of type $(\Sigma',U)$ and the characters of $D_2$ in $\Sigma'$, such that $M_2/F(M_1)$ has finite length over $A$. Put $\rho=2(N-1)\operatorname{per}_\ell(\Sigma')$. Consider each of the pairs
+\[
+(L_1,L_2),\ (M_1,M_2),\ (\mathrm{EM}_{\eta,1},\mathrm{EM}_{\eta,2}),\ (M_1^{\Delta},M_2^{\Delta}),\ (Y_1,Y_2),\ (Y'_1,Y'_2).
+\]
+For every $v_2$ in the second module of the pair there is $v_1$ in the first with $F(v_1)=\ell^{\rho}v_2$.
+\end{proposition}
+{\raggedright\Lean{GlobalTheory.T.cokernel\_latticeMap\_killed\_by\_prime\_pow, GlobalTheory.Proof.cokernel\_latticeMap\_killed\_by\_prime\_pow.main, GlobalTheory.T.breuilKisin\_pow\_kills\_lattice\_cokernel, GlobalTheory.CokerL.kills\_cokerL, GlobalTheory.T.killsCoker\_all\_of\_killsCoker\_phiModuleLattice}\par}
+\begin{proof}
+The pair $(L_1,L_2)$ is treated first; the other five pairs are deduced from it in (v). Put $\varkappa=H+\eta+\rho+1$. By \cref{res:P11.S2.R14.L2,res:P11.S2.R14.L3}, $2\varkappa+2<\ell$. Let $S^{\mathrm{hi}}$ be as in \cref{res:P11.S2.R14.L20}.
+
+(i) By \cref{res:P11.S2.R14.L21} with $b=\rho+1$ (note $H+\eta+\rho+1=\varkappa\le\ell$), $X^{e\varkappa}L_2\subseteq F(L_1)+\ell^{\rho+1}L_2$.
+
+(ii) Let $\mathrm e_c$, $c\in\Z/e$, be the isotypic projectors of the action of $\mu_e\le\Gamma$ on $\mathrm{Vec}$. Their sum is the identity, $e$ being prime to $\ell$ (formalized as \LeanRef{GlobalTheory.T.sum\_isotypicProjectors\_eq\_id}). The isotypic step states: for every $c\in\Z/e$ and $v\in L_2$,
+\[
+\ell^\rho\,\mathrm e_c(X^{e\varkappa}v)\in X^{e\varkappa}F(L_1)+\ell^{\rho+1}L_2+S^{\mathrm{hi}}\mathrm{MM}_2 .
+\]
+\emph{Proof of the isotypic step.} Fix $c$ and $v$, put $b=\rho+1$, and let $\mathcal T$ be the $\cO$-module on the right side.
+\begin{itemize}[leftmargin=*]
+\item $\mathcal T$ is stable under $\operatorname{conn}$, by \cref{res:P11.S2.R14.L20}~(b), (c): $\operatorname{conn}(X^{e\varkappa}Fu)=e\varkappa X^{e\varkappa}Fu+X^{e\varkappa}\operatorname{conn}(Fu)$ lies in $X^{e\varkappa}(F(L_1)+\mathrm{MM}^{\mathrm{hi}}_2)$ for $u\in L_1$, $\operatorname{conn}(\ell^bL_2)\subseteq\ell^b\mathrm{MM}_2=\ell^bL_2+\ell^b\mathrm{MM}^{\mathrm{hi}}_2$, and $\operatorname{conn}(\mathrm{MM}^{\mathrm{hi}}_2)\subseteq\mathrm{MM}^{\mathrm{hi}}_2$ (formalized as \LeanRef{GlobalTheory.T.eulerDerivation\_preserves\_breuilKisin\_sum\_submodule}).
+\item By (i), $X^{e\varkappa}v=F(y_0)+\ell^bz_0$ with $y_0\in L_1$, $z_0\in L_2$. As $X^e$ is $\mu_e$-invariant, $x:=\mathrm e_c(X^{e\varkappa}v)=X^{e\varkappa}\mathrm e_c(v)\in(X^{e\varkappa}L_2)_c$, and $x=F(\mathrm e_cy_0)+\ell^b\mathrm e_cz_0$ with $\mathrm e_cy_0\in L_{1,c}$ and $\mathrm e_cz_0\in L_{2,c}$.
+\item By \cref{res:P11.S2.R14.L19} with $A'=\varkappa$, $\ell^\rho=\mathsf q_1P_1+\mathsf q_2P_2$ with $\mathsf q_j\in\Z_\ell[X]$. Hence $\ell^\rho x=\mathsf q_1(\operatorname{conn})P_1(\operatorname{conn})x+\mathsf q_2(\operatorname{conn})P_2(\operatorname{conn})x$, and, $\mathcal T$ being a $\operatorname{conn}$-stable $\cO$-module, it suffices to show $P_1(\operatorname{conn})x,P_2(\operatorname{conn})x\in\mathcal T$.
+\item $P_1(\operatorname{conn})x=F(P_1(\operatorname{conn})\mathrm e_cy_0)+\ell^bP_1(\operatorname{conn})\mathrm e_cz_0$. By \cref{res:P11.S2.R14.L20}~(d) for $D_1$, whose characters lie in $\Sigma'$, $P_1(\operatorname{conn})\mathrm e_cy_0\in X^{e\varkappa}L_1+\mathrm{MM}^{\mathrm{hi}}_1$, whose image under $F$ lies in $\mathcal T$. By \cref{res:P11.S2.R14.L20}~(b), $P_1(\operatorname{conn})\mathrm e_cz_0\in\mathrm{MM}_2=L_2+\mathrm{MM}^{\mathrm{hi}}_2$, so its product with $\ell^b$ lies in $\mathcal T$.
+\item By \cref{res:P11.S2.R14.L20}~(d) for $D_2$, $P_2(\operatorname{conn})x\in X^{2e\varkappa}L_2+\mathrm{MM}^{\mathrm{hi}}_2$, and $X^{2e\varkappa}L_2=X^{e\varkappa}X^{e\varkappa}L_2\subseteq X^{e\varkappa}(F(L_1)+\ell^bL_2)\subseteq\mathcal T$ by (i).
+\end{itemize}
+This proves the isotypic step (formalized as \LeanRef{GlobalTheory.CokerL.isotypic\_step}). Summing over $c$ gives $\ell^\rho X^{e\varkappa}v=X^{e\varkappa}F(y')+\ell^{\rho+1}z'+h'$ with $y'\in L_1$, $z'\in L_2$ and $h'\in S^{\mathrm{hi}}\mathrm{MM}_2$.
+
+(iii) We show: for every $v\in L_2$ there are $y\in L_1$ and $z\in L_2$ with $\ell^\rho v=F(y)+\ell^{\rho+1}z$.
+\begin{itemize}[leftmargin=*]
+\item By (ii), $h'$ lies in $L_2$. By \cref{res:P11.S2.R14.L20}~(b), $L_2\cap S^{\mathrm{hi}}\mathrm{MM}_2=X^{e\ell}L_2$, so $h'=X^{e\ell}h_0$ with $h_0\in L_2$.
+\item Then $X^{e\varkappa}w=\ell^{\rho+1}z'$, where $w=\ell^\rho v-F(y')-X^{e(\ell-\varkappa)}h_0\in L_2$. The module $L_2$ is free over $A$ (its basis is given by the columns of the $\Phi_\tau$), and $X$ is a non-zero-divisor on $A/\ell^{\rho+1}A=(\cO/\ell^{\rho+1})[[X]]$. Hence $w\in\ell^{\rho+1}L_2$ (formalized as \LeanRef{GlobalTheory.T.mem\_prime\_pow\_lattice\_of\_X\_pow\_smul\_mem}).
+\item Finally $X^{e(\ell-\varkappa)}h_0=X^{e\varkappa}\cdot X^{e(\ell-2\varkappa)}h_0$ lies in $F(L_1)+\ell^{\rho+1}L_2$ by (i), as $2\varkappa\le\ell$.
+\end{itemize}
+
+(iv) Applying (iii) to $z$ and multiplying by $\ell^{s_2}$, an induction on $s_2$ gives: for every $v\in L_2$ and $s_2\in\N$ there are $y\in L_1$ and $z\in L_2$ with
+\[
+\ell^\rho v=F(y)+\ell^{\rho+s_2}z .
+\]
+A module of finite length over the local ring $A$ is killed by a power of its maximal ideal. Hence $\ell^{s_1}M_2\subseteq F(M_1)$ for some $s_1\in\N$ (formalized as \LeanRef{GlobalTheory.T.exists\_prime\_pow\_kills\_finiteLength\_integralPowerSeries}). $L_2$ is the $A$-span of $\varphi(M_2)$ (formalized as \LeanRef{GlobalTheory.BK.PhiMod.L\_eq\_span}), and $F$ commutes with $\varphi$, so also $\ell^{s_1}L_2\subseteq F(L_1)$. Take $s_2=s_1$: then $\ell^{\rho+s_1}z=\ell^\rho F(y_3)$ with $y_3\in L_1$, and $\ell^\rho v=F(y+\ell^\rho y_3)$. This is the case $(L_1,L_2)$.
+
+(v) \emph{The other pairs.} The formalization deduces them from the case of $L$ as follows (\LeanRef{GlobalTheory.T.killsCoker\_all\_of\_killsCoker\_phiModuleLattice}).
+\begin{itemize}[leftmargin=*]
+\item $(M_1,M_2)$. Let $v\in M_2$. The case of $L$, applied to $\varphi(v)\in L_2$, gives $y\in L_1$ with $F(y)=\ell^\rho\varphi(v)$. Write $y_\tau=\Phi_{1,\tau}u_\tau$ with $u_\tau\in A^\iota$; by $F_\tau\Phi_{1,\tau}=\Phi_{2,\tau}\varphi_0(F_{\tau-1})$ this says $\varphi_0(F_{\tau-1})u_\tau=\ell^\rho\varphi_0(v_{\tau-1})$. Let $\psi(\sum\lambda_iX^i)=\sum\lambda_{\ell i}X^i$; it maps $A$ into $A$ and satisfies $\psi(\varphi_0(g)h)=g\,\psi(h)$ and $\psi\varphi_0=\mathrm{id}$. Applying it gives $F_{\tau-1}\psi(u_\tau)=\ell^\rho v_{\tau-1}$, so $v_1=(\psi(u_{\tau+1}))_\tau\in M_1$ satisfies $F(v_1)=\ell^\rho v$.
+\item $(\mathrm{EM}_{\eta,1},\mathrm{EM}_{\eta,2})$: apply the case of $M$ to $E^\eta v$ and divide by the unit $E^\eta$ of $\mathsf L[[X]]$.
+\item $(M_1^\Delta,M_2^\Delta)$ and $(Y_1,Y_2)$: if $v_2$ is invariant and $F(v_1)=\ell^\rho v_2$, replace $v_1$ by its average over $\Gamma$, whose order $\alpha e$ is prime to $\ell$; it stays in $M_1$, resp.\ $\mathrm{EM}_{\eta,1}$, and $F$ commutes with $\Delta$.
+\item $(Y'_1,Y'_2)$: $Y'=X^eY$.
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[From a crystalline class to a vector of vanishing monodromy]\label{res:P11.S2.R14.L12}\Origin{F}
+Assume $\mathrm{Num}(N,\eta,H,\Sigma',U)$. Let $T$ be good for $(\Sigma',U)$, with a realisation by $D$ (of type $(\eta,H)$). For every $c\in Z^1_f(T)$ there is $y\in Y$ with $\operatorname{Mon}(y)=0$ and $y\leadsto\ell^{2(N-1)\operatorname{per}_\ell(\Sigma')}c$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.T.crystalline\_class\_from\_monodromy\_kernel\_element, GlobalTheory.BKGal.ExtClass.main}\par}
+\begin{proof}
+Put $\rho=2(N-1)\operatorname{per}_\ell(\Sigma')$; $\ell\ne2$ since $40\cdot8<\ell$.
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item The cocycle $c$ defines an extension $0\to T\xrightarrow{\mathrm{in}}T_c\xrightarrow{p}\cO\to0$ of the trivial lattice by $T$: $T_c=T\oplus\cO$ with $g(z,\lambda)=(gz+\lambda c(g),\lambda)$. Here $T=(V\oplus0)\cap T_c$, so the sequence is short exact in the sense of \cref{res:P11.S2.R14.L9}~(c). The trivial lattice $\cO$ is good for $(\Sigma',U)$, as $0\in\Sigma'$ and $0\in U$. The lattice $T_c$, with $V_c=V\oplus\mathsf L$, is good for $(\Sigma',U)$ (formalized as \LeanRef{GlobalTheory.T.extensionLattice\_isCrysTameTypeWithJumps}):
+  \begin{itemize}[leftmargin=*]
+  \item (G1): the restriction of $c$ to $G_{K_\alpha}$ still cobounds in $V\otimes B$, and $V$ is crystalline over $K_\alpha$. By the characterisation of crystalline extensions in \cref{res:A.10.8}~(b) over $K_\alpha$, applied to the extensions of $\Q_\ell$ by $V$ with classes $\lambda c$, $\lambda$ in a $\Q_\ell$-basis of $\mathsf L$, and since $V_c$ is a quotient of their direct sum, $V_c$ is crystalline over $K_\alpha$ (formalized as \LeanRef{GlobalTheory.T.crystalline\_of\_extension\_lattice}).
+  \item (G2): let $g\in I_{\Q_\ell}$ and $P(X)=\prod_{c'\in\Sigma'}(X-\omega(g)^{c'})$. As $g$ fixes $\Q_\ell^{\mathrm{ur}}$ and $\omega(g)^e=1$, $g^e\in G_{K_\alpha}$; as $G_{K_\alpha}$ is normal in $G$, $g$ acts on $\mathcal D=D_{\mathrm{cris},K_\alpha}(V_c)$, and $g^e$ acts trivially. So $g$ is diagonalisable on $\mathcal D$ over $\mathsf L\supseteq\mu_e$. Its eigenvalues on $D_{\mathrm{cris},K_\alpha}(V)\subseteq\mathcal D$ are roots of $P$, by (G2) for $T$; and $\mathcal D/D_{\mathrm{cris},K_\alpha}(V)$ embeds into $D_{\mathrm{cris},K_\alpha}(\mathsf L)=\mathsf L\otimes K_{\alpha,0}$, on which $g$ acts trivially, while $1=\omega(g)^0$ is a root of $P$ as $0\in\Sigma'$. So $P(g)=0$ on $\mathcal D$. (The formalization argues instead through the factor $X-1$ of $P$; \LeanRef{GlobalTheory.T.tame\_type\_of\_extension\_lattice}.)
+  \item (G3): $V$ and $V_c$ are de Rham, being potentially crystalline, and in the exact sequence $0\to V\to V_c\to\mathsf L\to0$ the Hodge--Tate jumps of $V_c$ lie among those of $V$ and of $\mathsf L$ (strict exactness of $D_{\mathrm{dR}}$, \cref{res:A.10.8}~(a)); these lie in $U$, as $0\in U$ (formalized as \LeanRef{GlobalTheory.T.crystalline\_extension\_of\_jumps}).
+  \end{itemize}
+\item By \cref{res:P11.S2.R14.L8,res:P11.S2.R14.L9} there are realisations $D_c$ of $T_c$ and $D_{\mathbf 1}$ of $\cO$, and morphisms $F\colon D\to D_c$ and $\Pi\colon D_c\to D_{\mathbf 1}$ inducing $\mathrm{in}$ and $p$. The triple is exact; $D_c$ is of type $(\Sigma',U)$, and the characters of $D_{\mathbf 1}$ lie in $\Sigma'$. As $p\circ\mathrm{in}=0$ and the $\Theta$ are injective, $\Pi\circ F=0$.
+\item \emph{The vector $\upsilon$.} The trivial lattice is also realised by the standard datum $D_{\mathrm{st}}$: one basis vector, $\Phi=1$, trivial descent datum, $\Theta_{\mathrm{st}}(1)=1\otimes1$. By the full faithfulness in \cref{res:A.10.6}~(a)(ii), the identity of $\cO$ lifts to a morphism $F_0\colon D_{\mathrm{st}}\to D_{\mathbf 1}$ of $\varphi$-modules with $\Theta_{\mathbf 1}\circ F_0=\Theta_{\mathrm{st}}$. Put $\upsilon=F_0(1)\in M_{\mathbf 1}$, so $\Theta_{\mathbf 1}(\upsilon)=1\otimes1$. Then $\Theta_{\mathbf 1}(\varphi\upsilon)=\varphi(1\otimes1)=1\otimes1$, so $\varphi\upsilon=\upsilon$. For $\gamma\in\Gamma$ choose $k\in G_{K_\infty}$ covering $\gamma$ (\cref{res:P11.S2.R14.L23}~(c)); by (R3), $\Theta_{\mathbf 1}(\Delta(\gamma)\upsilon)=k(1\otimes1)=1\otimes1$, so $\upsilon$ is $\Delta$-invariant (formalized as \LeanRef{GlobalTheory.T.breuilKisinDescent\_unitLattice\_datum}). By \cref{res:P11.S2.R14.L11} for $\Pi$ and the pair $(M_c^\Delta,M_{\mathbf 1}^\Delta)$, there is $\beta_c\in M_c^{\Delta}$ with $\Pi\beta_c=\ell^{\rho}\upsilon$.
+\item \emph{The vector $y$.} $\Pi(\varphi\beta_c-\beta_c)=\ell^\rho(\varphi\upsilon-\upsilon)=0$. As $\varphi\beta_c\in L_c$ and $E^\eta L_c\subseteq M_c$, $E^\eta(\varphi\beta_c-\beta_c)\in M_c$; it is killed by $\Pi$, so by exactness it equals $F(w)$ with $w\in M$. Put $y=E^{-\eta}w\in\mathrm{EM}_\eta$; then $F(y)=\varphi\beta_c-\beta_c$. As $F$ is injective on $M$, hence on $E^{-\eta}M$, and commutes with $\Delta$, $y$ is $\Delta$-invariant, so $y\in Y$. Finally $\operatorname{Mon}(\varphi\beta-\beta)=-\operatorname{cls}\operatorname{EN}(\beta)$ for every $\beta\in\mathrm{Vec}$ (formalized as \LeanRef{GlobalTheory.BK.PhiMod.Mon\_phi\_sub}), which vanishes for $\beta\in M$; so $F(\operatorname{Mon}y)=\operatorname{Mon}(\varphi\beta_c-\beta_c)=0$, and $F$ is injective on $\operatorname{Pol}$ (\cref{res:P11.S2.R14.L13}~(e)). So $\operatorname{Mon}(y)=0$ (formalized as \LeanRef{GlobalTheory.BKGal.ExtClass.lift\_phi\_sub}).
+\item \emph{The vector $\sigma$.} Let $\bar v=\mathrm{red}(\varphi\beta_c)$. The vector $\varphi\beta_c-\xi(\bar v)$ lies in $\mathrm{MM}_{\ell,c}$ (\cref{res:P11.S2.R14.L17}). It is killed by $\Pi$: $\Pi$ commutes with $\varphi$, $\mathrm{red}$ and $\xi$, and $\upsilon=\xi(\mathrm{red}\,\upsilon)$, because $\upsilon-\xi(\mathrm{red}\,\upsilon)$ is $\varphi$-fixed with reduction $0$, hence $0$ by $X$-adic contraction. Exactness persists after extending scalars to $S[1/\ell]$: with $n$ such that $\ell^nM_{\mathbf 1}\subseteq\Pi(M_c)$, preimages of $\ell^n$ times the basis vectors and $\ker(\Pi|_{M_c})=F(M)$ give matrices $W_\tau,X_\tau$ over $A$ with $F_\tau W_\tau+X_\tau\Pi_\tau=\ell^n$. If $v=(\Phi_{c,\tau}u_\tau)_\tau\in\mathrm{MM}_{\ell,c}$ and $\Pi v=0$, then $\varphi_0(\Pi_{\tau-1})u_\tau=0$, and applying $\varphi_0$ to the identity at $\tau-1$ gives $v_\tau=\ell^{-n}F_\tau\Phi_{\tau}\varphi_0(W_{\tau-1})u_\tau$, where $\Phi_\tau$ are the matrices of $D$; so $v=F(\sigma')$ with $\sigma'\in\mathrm{MM}_\ell$ (formalized as \LeanRef{GlobalTheory.T.exists\_preimage\_invertedPrime\_breuil\_of\_exactTriple}). Hence $\varphi\beta_c-\xi(\bar v)=F(\sigma)$ with $\sigma\in\mathrm{MM}_\ell$. This $\sigma$ is $\Delta$-invariant, because $F$ is injective and commutes with $\Delta$, and $\beta_c$ is invariant. Moreover $F(\operatorname{conn}\sigma)=\operatorname{conn}(\varphi\beta_c)=\zeta(\varphi\beta_c-\beta_c)=F(\zeta(y))$, so $\operatorname{conn}(\sigma)=\zeta(y)$.
+\item \emph{The class.} Let $v_c=(0,1)\in T_c$; then $p(v_c)=1$ and $gv_c-v_c=\mathrm{in}(c(g))$.
+  \begin{itemize}[leftmargin=*]
+  \item There is $\beta_0\in\mathcal OW^\iota$ with $\varphi(\beta_0)-\beta_0=y$ and $F(\beta_0)=\beta_c-\ell^\rho\Theta_c^{-1}(1\otimes v_c)$. Indeed, take $\beta_1$ with $\varphi(\beta_1)-\beta_1=y$ ((W) in the proof of \cref{res:P11.S2.R14.L10}). Then $F(\beta_1)-\beta_c+\ell^\rho\Theta_c^{-1}(1\otimes v_c)$ is $\varphi$-fixed, so it equals $\Theta_c^{-1}(1\otimes z')$ with $z'\in T_c$. Applying $\Pi$, with $\Pi F=0$, $\Pi\beta_c=\ell^\rho\upsilon$ and $\Theta_{\mathbf 1}\circ\Pi=(p\otimes1)\circ\Theta_c$, gives $p(z')=0$; so $z'=\mathrm{in}(s)$ with $s\in T$, and $\beta_0=\beta_1-\Theta^{-1}(1\otimes s)$ works.
+  \item Let $\mathfrak b_0$ be a crystalline value of $\varphi(\beta_0)$ (proof of \cref{res:P11.S2.R14.L10}~(a)); then $\mathfrak b=\Theta_B(\sigma)-\mathfrak b_0$ is a period of $y$. By naturality (proof of \cref{res:P11.S2.R14.L10}~(e)), $(\mathrm{in}\otimes1)\mathfrak b_0$ is a crystalline value of $F\varphi(\beta_0)=\varphi\beta_c-\ell^\rho\Theta_c^{-1}(1\otimes v_c)$. So is $\Theta_{c,B}(\varphi\beta_c)-\ell^\rho(1\otimes v_c)$: $\Theta_{c,B}(\varphi\beta_c)$ is a crystalline value of $\varphi\beta_c\in L_c$ (with $\lambda=1$), $1\otimes v_c$ one of $\Theta_c^{-1}(1\otimes v_c)$ (Step 2 of the proof of \cref{res:P11.S2.R14.L10}~(b)), and crystalline values add. By uniqueness they are equal, and with $\Theta_{c,B}\circ F=(\mathrm{in}\otimes1)\circ\Theta_B$:
+  \[
+  (\mathrm{in}\otimes1)\mathfrak b=\Theta_{c,B}(F\sigma-\varphi\beta_c)+\ell^\rho(1\otimes v_c)=-\Theta_{c,B}(\xi(\bar v))+\ell^\rho(1\otimes v_c).
+  \]
+  \item $\Theta_{c,B}(\xi(\bar v))$ is fixed by $G$, by the argument of Step 3 of the proof of \cref{res:P11.S2.R14.L10}~(b), $\xi(\bar v)$ being horizontal and invariant. So $(\mathrm{in}\otimes1)(g\mathfrak b-\mathfrak b)=\ell^\rho(1\otimes(gv_c-v_c))=(\mathrm{in}\otimes1)\big(\ell^\rho(1\otimes c(g))\big)$. As $T_c/\mathrm{in}(T)\cong\cO$ is free, $\mathrm{in}\otimes1$ is injective on $T\otimes\mathcal OB$, and $g\mathfrak b-\mathfrak b=\ell^\rho(1\otimes c(g))$. This is the defining relation of $y\leadsto\ell^\rho c$ (formalized as \LeanRef{GlobalTheory.T.extensionClass\_eq\_lPow\_smul\_galois}).
+  \end{itemize}
+\end{enumerate}
+\end{proof}
+
+%---------------------------------------------------------------------
+\medskip
+\noindent\textbf{The polar module.}
+For a finite $U\subset\Z$ and $\eta\in\N$ let $\operatorname{sh}(U,\eta)=\{i+s:\ i\in U,\ 1\le s\le\eta\}$ and
+\[
+Q_{U,\eta}(X)=\prod_{h\in\operatorname{sh}(U,\eta)\setminus\{0\}}\big(X-he\ell\big)\in\Z[X],
+\]
+and write $Q_{U,\eta}(X)=Q_{U,\eta}(0)+X\,Q^{1}_{U,\eta}(X)$.
+
+\begin{lemma}[A filtration argument]\label{res:P11.S2.R14.L22}\Origin{F}
+Let $V$ be a vector space over a field, $T$ an endomorphism of $V$, and $(F_j)_{j\in\Z}$ subspaces and $(\lambda_j)_{j\in\Z}$ scalars with $(T-\lambda_j)F_j\subseteq F_{j+1}$ for all $j$. Let $W\subseteq W'$ be $T$-stable subspaces, $a\le b$ integers with $F_b\subseteq W$ and $W'\subseteq F_a$, and $J\subset\Z$ finite, such that $W'\cap F_j\subseteq(W\cap F_j)+F_{j+1}$ for every $j\notin J$ with $a\le j<b$. Then $\prod_{j\in J}(T-\lambda_j)$ maps $W'$ into $W$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.LcSemisimple.chain\_aeval\_mem}\par}
+\begin{proof}
+We show by descending induction on $k\in[a,b]$: for $x\in W'\cap F_k$ and every finite $J'\supseteq J\cap[k,b)$, $\prod_{j\in J'}(T-\lambda_j)x\in W$. For $k=b$, $x\in F_b\subseteq W$, which is $T$-stable. Let $a\le k<b$ and $x\in W'\cap F_k$. If $k\in J'$, then $(T-\lambda_k)x\in W'\cap F_{k+1}$, and the induction hypothesis applies to it and $J'\setminus\{k\}$. If $k\notin J'$, then $k\notin J$, so $x=w+f$ with $w\in W\cap F_k$ and $f\in F_{k+1}$; then $f=x-w\in W'$, the product maps $w$ into $W$, and the induction hypothesis applies to $f$. The case $k=a$, $J'=J$ is the claim, as $W'\subseteq F_a$.
+\end{proof}
+
+\begin{lemma}[Orbit-bound estimate for $\zeta(\varphi\beta)$]\label{res:P11.S2.R14.L28}\Origin{F}
+Let $D$ be a Breuil--Kisin datum with tame descent of type $(\eta,H)$, $\ell\ne2$, and let $\mathsf p\ge1$ be a natural number with $\operatorname{ol}_\ell(c)\le\mathsf p$ for all characters $c$ of $D$ and $(\mathsf p+2)\eta<\ell+1$. Then $\ell^{\eta(\mathsf p+1)}\zeta(\varphi\beta)\in\mathrm{MM}$ for every $\beta\in M^\Delta$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.T.prime\_pow\_smul\_descent\_phi\_mem\_lattice\_of\_orbit\_bound, GlobalTheory.BK.l\_pow\_smul\_zeta\_phi\_mem\_MM}\par}
+\begin{proof}
+Since $E^\eta L\subseteq M$ and $\Phi_\tau\in\GL_\iota(A[1/E])$, we have $\ell^\eta\varphi(\mathrm{MM})\subseteq\mathrm{MM}$ (formalized as \LeanRef{GlobalTheory.BK.PhiMod.pow\_smul\_phi\_mem\_MM}). Let $w=\operatorname{conn}(\varphi\beta)\in\mathrm{MM}\cap X\mathrm{Vec}$; since $\beta$ is $\Delta$-invariant and $\Delta$ commutes with $\varphi$ and $\operatorname{conn}$, $w$ is fixed by $\mu_e\le\Gamma$.
+
+We claim there exists $s\in\N$ with $1\le s\le e$, $e\le s\ell^{\mathsf p}$ and $w\in X^s\mathrm{Vec}$. Indeed, if $w\in X^s\mathrm{Vec}$ ($1\le s<e$) and $-\langle s\rangle\pmod e$ is not a character of $\Delta$, then looking at the $X^s$-coefficient of $\theta\cdot w=w$ ($\theta\in\mu_e$) forces that coefficient to vanish, so $w\in X^{s+1}\mathrm{Vec}$. Hence the minimal $s\le e$ with $w\in X^s\mathrm{Vec}$ and either $s=e$ or $-\langle s\rangle$ a character $c$ of $\Delta$ satisfies $e\le s\ell^{\mathsf p}$: if $s=e$ this is clear, while if $-\langle s\rangle=c$ has $\ell$-orbit length $\varrho\le\mathsf p$, then $(\ell^\varrho-1)c=0$ in $\Z/e$ (since $\ell^\alpha\equiv 1\pmod e$ and $\ell$ is invertible modulo $e$), so $e\mid (\ell^\varrho-1)s$ and thus $e\le (\ell^\varrho-1)s<s\ell^{\mathsf p}$.
+
+Because $w\in\mathrm{MM}\cap X^s\mathrm{Vec}$ with $s\le e$, every entry $f$ of its $L$-coordinates lies in $S\cap X^s\mathsf L[[X]]$, and a coefficient check using $\norm{\lfloor (q+s)/e\rfloor!}=\norm{q!}$ for $q+s<2e$ gives $\varphi_0(f)=X^{s\ell}g$ with $g\in S$; hence $\varphi(w)=X^{s\ell}v$ for some $v\in\mathrm{Vec}$ with $\ell^\eta v\in\mathrm{MM}$. Iterating $\ell\varphi$ yields, for every $i\ge0$,
+\[
+(\ell\varphi)^{i+1}(w)=\ell^{i+1}X^{s\ell^{i+1}}\varphi^i(v),\qquad \ell^{(i+1)\eta}\varphi^i(v)\in\mathrm{MM}.
+\]
+For $0\le i\le\mathsf p$, $\eta(\mathsf p+1)+i+1\ge(i+1)\eta$, so $\ell^{\eta(\mathsf p+1)}(\ell\varphi)^{i+1}(w)\in\mathrm{MM}$. For $i=\mathsf p+t$ with $t\ge1$, we have $e\ell^{t+1}\le s\ell^{\mathsf p+t+1}$, and the monomial $\ell^{-\ell^t}X^{e\ell^{t+1}}$ lies in $S$ because $v_\ell(\ell^{t+1}!)\ge\ell^t$. Pulling out $\ell^{\ell^t}$, the remaining $\ell$-exponent is
+\[
+\eta(\mathsf p+1)+(\mathsf p+t+1)+\ell^t-(\mathsf p+t+1)\eta=\ell^t-t\eta+\mathsf p+t+1\ge\ell^t-t\ell+t+\mathsf p+1\ge t,
+\]
+using $(\mathsf p+2)\eta<\ell+1$ (so $\eta\le\ell$) and $t\ell\le\ell^t$ (valid for all $\ell\ge2$, $t\ge1$). Thus $\ell^{\eta(\mathsf p+1)}(\ell\varphi)^{i+1}(w)\in\ell^{i-\mathsf p}\mathrm{MM}$ for every $i\ge\mathsf p$. Summing the geometric-type series $\zeta(\varphi\beta)=-\sum_{i\ge0}(\ell\varphi)^{i+1}(w)$ in the $X$-adic topology and using that $\mathrm{MM}$ is $\ell$-adically closed inside $\mathrm{Vec}$ gives $\ell^{\eta(\mathsf p+1)}\zeta(\varphi\beta)\in\mathrm{MM}$.
+\end{proof}
+
+\begin{lemma}[Structure of the polar module]\label{res:P11.S2.R14.L13}\Origin{F}
+Let $D$ be a Breuil--Kisin datum with tame descent of type $(\eta,H)$, $\ell\ne2$, $1\le\eta<H$. Let $U\subseteq[-\eta,H]$ with $\abs U\le N+1$ contain the jumps of $D$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item (Image) $\operatorname{Lc}$ preserves $Z_\ell$, and:
+  \begin{itemize}[leftmargin=*]
+  \item every $w\in\operatorname{Lc}(Z_\ell)$ satisfies $Q_{U,\eta}(\operatorname{Lc})w=0$ and $Q_{U,\eta}(0)\,w=-\operatorname{Lc}\,Q^1_{U,\eta}(\operatorname{Lc})w$;
+  \item $\operatorname{Lc}(Z_\ell)\cap W=\operatorname{Lc}(W)$ for every $\operatorname{Lc}$-stable subspace $W\subseteq Z_\ell$;
+  \item if $10H+2\le\ell$: for $s\in\Z$ and $w\in\operatorname{Lc}(Z_\ell)$ with $\ell^sw\in Z$ there is $z\in Z_\ell$ with $\ell^sz\in Z$ and $Q_{U,\eta}(0)\,w=\operatorname{Lc}(z)$.
+  \end{itemize}
+\item (Valuation) If $H+\eta<\ell$, then $\abs h<\ell$ for $h\in\operatorname{sh}(U,\eta)$, $Q_{U,\eta}(0)\ne0$, and $v_\ell(Q_{U,\eta}(0))=\abs{\operatorname{sh}(U,\eta)\setminus\{0\}}\le\abs U\eta\le(N+1)\eta$.
+\item Assume $14H<\ell$, $10H+2\le\ell$ and $(\mathsf p+2)\eta<\ell+1$, where $\mathsf p\ge1$ is a natural number with $\operatorname{ol}_\ell(c)\le\mathsf p$ for all characters $c$ of $D$. Then $\ell^{\eta(\mathsf p+1)}\operatorname{Mon}(y+\varphi\beta)\in Z$ for all $y\in Y'$ and $\beta\in M^\Delta$.
+\item For every $y\in Y_\ell$ there is $w\in Z_\ell$ with $\operatorname{Lc}(w)=\operatorname{Mon}(y)$.
+\item Let $D_0\xrightarrow{F}D_1\xrightarrow{\Pi}D_2$ be exact. Then the jumps and the characters of $D_0$ are among those of $D_1$, and $F$ is injective on $\operatorname{Pol}$. If $s\in\N$ is such that $\ell^sM_2\subseteq \Pi(M_1)$, then every $w\in Z_1$ with $\Pi(w)=0$ satisfies $\ell^sw=F(w_0)$ for some $w_0\in Z_0$.
+\item Let $F\colon D_0\to D_1$ be a morphism such that (a) holds for $D_1$. Let $\Omega\in\operatorname{Lc}(Z_{\ell,1})$, and suppose $F(w_0)=\ell^s\Omega$ for some $w_0\in Z_{\ell,0}$ and $s\in\N$. Then $\Omega=F(\operatorname{Lc}w)$ for some $w\in Z_{\ell,0}$.
+\item Assume $H+\eta<\ell$ and $10H+2\le\ell$. Let $s\in\N$ and $w\in Z_\ell$ with $\ell^s\operatorname{Lc}(w)\in Z$. Then there is $y\in Y'$ with $\operatorname{Lc}(\operatorname{cls}y)=\ell^{s+\eta+(N+1)\eta}\operatorname{Lc}(w)$.
+\item Assume $14H+(N+2)\eta<\ell$ and $10H+2\le\ell$, that $Y'$ is $\ell$-adically complete, and that $Z$ is $\ell$-adically separated. Then for every $y\in Y'$ there is $y_0\in Y'$ with $\operatorname{Mon}(y_0)=\operatorname{Lc}(\operatorname{cls}y)$.
+\item (Divisibility) For $w\in Z$ there is $z\in Z$ with $\ell^\eta w=X^e z$; and $\ell^\eta Y\subseteq Y'+M^{\Delta}$.
+\item ($\zeta$-bound) If $\mathrm{Num}(N,\eta,H,\Sigma',U)$ holds and $D$ is of type $(\Sigma',U)$, then $\ell^{\eta(\operatorname{per}_\ell(\Sigma')+1)}\zeta(y+\varphi\beta)\in\mathrm{MM}$ for all $y\in Y'$ and $\beta\in M^\Delta$ with $\operatorname{Mon}(y+\varphi\beta)=0$.
+\item (Finiteness) $Z$ is a finite free $\cO$-module, hence $\ell$-adically separated. The $\cO$-module $Y'$ is $\ell$-adically complete.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.T.breuilKisinDescent\_monodromy\_image\_valuation, GlobalTheory.T.breuilKisinDescent\_pow\_smul\_monodromy\_add\_phi\_mem, GlobalTheory.T.monodromy\_mem\_range\_of\_invariant\_vector, GlobalTheory.T.breuilKisin\_exactTriple\_jumps\_characters\_lift, GlobalTheory.T.lift\_image\_eulerE\_invariants\_quotient, GlobalTheory.T.exists\_mem\_tameDescent\_class\_eq\_of\_pow\_mem, GlobalTheory.T.exists\_monodromy\_eq\_leadingCoeff\_breuilKisinDescent, GlobalTheory.T.prime\_pow\_divisibility\_of\_descentDatum, GlobalTheory.T.zeta\_mem\_pow\_inv\_phiModule\_lattice, GlobalTheory.IndefiniteRowSideFullHecke.ImagePolynomialAction.Image, GlobalTheory.IndefiniteRowSideFullHecke.ImagePolynomialAction.Valuation, GlobalTheory.IndefiniteRowSideFullHecke.ImagePolynomialAction.Divisible, GlobalTheory.IndefiniteRowSideFullHecke.AdmissibleSignatures.ZetaBound, GlobalTheory.T.breuilKisinDescent\_finite\_free\_invertPrime, GlobalTheory.T.isHausdorff\_invariants\_quotient\_of\_finiteFree, GlobalTheory.T.isAdicComplete\_twistedInvariantLattice, GlobalTheory.IndefiniteRowSideFullHecke.ImagePolynomialAction.IntegralImage}\par}
+\begin{proof}
+(a) Put $L^{\mathrm{an}}=L_{R_\pi}$, $\mathcal W=M^{\mathrm{an}}$, $\mathcal W'=\{x\in\mathrm{Vec}:E^\eta x\in M^{\mathrm{an}}\}$, and $F_j=E^jL^{\mathrm{an}}$ for $j\in\Z$ ($E$ is a unit of $\mathsf L[[X]]$). These are $\mathsf L$-subspaces of $\mathrm{Vec}$.
+\begin{itemize}[leftmargin=*]
+\item $(\operatorname{EN}+je\ell)F_j\subseteq F_{j+1}$. Indeed $X\frac{dE}{dX}=eX^e=e(E-\ell)$, so for $v\in L^{\mathrm{an}}$
+\[
+\operatorname{EN}(E^jv)=-je\ell\,E^jv+E^{j+1}\big(je\,v+\operatorname{conn}(v)\big),
+\]
+and $\operatorname{conn}(L^{\mathrm{an}})\subseteq L^{\mathrm{an}}$ by $\nabla(\mathrm{MM})\subseteq\mathrm{MM}$ and $S\subseteq R_\pi$ (formalized as \LeanRef{GlobalTheory.T.eulerE\_add\_smul\_mem\_eisenstein\_shift\_graded}).
+\item $\mathcal W\subseteq\mathcal W'$ are $\operatorname{EN}$-stable (as $\operatorname{EN}(E^kx)=E^k\operatorname{EN}(x)+keX^eE^kx$ and $\operatorname{EN}(M)\subseteq M^{\mathrm{an}}$), $F_\eta\subseteq\mathcal W$ as $E^\eta L\subseteq M$, and $\mathcal W'\subseteq F_{-(\eta+H)}$ as $E^HM\subseteq L$.
+\item Let $-(\eta+H)\le j<\eta$ with $-j\notin\operatorname{sh}(U,\eta)$. Then $\mathcal W'\cap F_j\subseteq(\mathcal W\cap F_j)+F_{j+1}$. Indeed, no $i\in[-j-\eta,-j-1]$ is a jump of $D$ (otherwise $-j=i+(-j-i)\in\operatorname{sh}(U,\eta)$), so $\operatorname{fil}(i)$ is constant for $-j-\eta\le i\le-j$. By Weierstrass division of the coordinates by a large power of $E$ in $R_\pi$, $(L^{\mathrm{an}}\cap E^iM^{\mathrm{an}})+EL^{\mathrm{an}}=\operatorname{fil}(i)+EL^{\mathrm{an}}$ for every $i$ (formalized as \LeanRef{GlobalTheory.T.mem\_analytic\_filtration\_iff\_lattice\_filtration\_add}). For $x\in\mathcal W'\cap F_j$, $z=E^{-j}x$ lies in $L^{\mathrm{an}}\cap E^{-j-\eta}M^{\mathrm{an}}$, hence in $(L^{\mathrm{an}}\cap E^{-j}M^{\mathrm{an}})+EL^{\mathrm{an}}$; multiplying by $E^j$ gives the claim.
+\end{itemize}
+By \cref{res:P11.S2.R14.L22} with $T=\operatorname{EN}$, $\lambda_j=-je\ell$, $a=-(\eta+H)$, $b=\eta$ and $J=\{-h:h\in\operatorname{sh}(U,\eta)\}$, the operator $\prod_{h\in\operatorname{sh}(U,\eta)}(\operatorname{EN}-he\ell)$ maps $\mathcal W'$ into $M^{\mathrm{an}}$. Passing to $\operatorname{Pol}$: the polynomial $R(X)=\prod_{h\in\operatorname{sh}(U,\eta)}(X-he\ell)$ satisfies $R(\operatorname{Lc})=0$ on $\operatorname{cls}(\mathcal W')\supseteq Z_\ell$. As $\operatorname{Lc}$ preserves $Z_\ell$ (formalized as \LeanRef{GlobalTheory.BK.BKDat.Lc\_mem\_Zl}) and $R$ divides $X\,Q_{U,\eta}(X)$, $Q_{U,\eta}(\operatorname{Lc})\operatorname{Lc}=0$ on $Z_\ell$. (The formalization also records that $\operatorname{Lc}$ is semisimple on $Z_\ell$ with eigenvalues among the $he\ell$, $R$ having distinct roots; \LeanRef{GlobalTheory.T.tameDescent\_connection\_semisimple\_eigenvalues}.)
+\begin{itemize}[leftmargin=*]
+\item If $w=\operatorname{Lc}(u)$ with $u\in Z_\ell$, then $Q_{U,\eta}(\operatorname{Lc})w=0$, and $Q_{U,\eta}=Q_{U,\eta}(0)+XQ^1_{U,\eta}$ gives $Q_{U,\eta}(0)w=-\operatorname{Lc}\,Q^1_{U,\eta}(\operatorname{Lc})w$.
+\item Let $W\subseteq Z_\ell$ be $\operatorname{Lc}$-stable, and $w\in\operatorname{Lc}(Z_\ell)\cap W$. The previous identity gives $Q_{U,\eta}(0)w\in\operatorname{Lc}(W)$, and $Q_{U,\eta}(0)$, a product of the non-zero integers $-he\ell$, is non-zero; so $w\in\operatorname{Lc}(W)$. The other inclusion is clear.
+\item Assume $10H+2\le\ell$. Then $\operatorname{Lc}(Z)\subseteq Z$ (shown next). Given $w\in\operatorname{Lc}(Z_\ell)$ and $s\in\Z$ with $\ell^sw\in Z$, put $z=-Q^1_{U,\eta}(\operatorname{Lc})w\in Z_\ell$. As $Q^1_{U,\eta}$ has integer coefficients, $\ell^sz=-Q^1_{U,\eta}(\operatorname{Lc})(\ell^sw)\in Z$, and $Q_{U,\eta}(0)w=\operatorname{Lc}(z)$ (formalized as \LeanRef{GlobalTheory.LcImage.image\_valuation\_integralImage}).
+\end{itemize}
+\emph{$\operatorname{Lc}(Z)\subseteq Z$ when $\eta<H$ and $10H+2\le\ell$.} For $j\in\N$ let $\operatorname{Fil}^jS$ be the set of $f\in S$ which, for every $n$, lie in the ideal of $S$ generated by $\ell^n$ and the $E^i/i!$ with $i\ge j$, and put $\operatorname{Fil}^j\mathrm{MM}=\operatorname{Fil}^jS\cdot\mathrm{MM}$. Two properties of Breuil's ring are used: $S=A+\operatorname{Fil}^jS$ for $j<\ell$ (write $X^i=X^r(E-\ell)^q$ for $i=qe+r$ and use $\ell^m/m!\in\Z_\ell$), and $\operatorname{Fil}^jS\subseteq E^jR_\pi$ (formalized as \LeanRef{GlobalTheory.T.breuilRing\_eq\_integral\_add\_eisensteinFiltration} and \LeanRef{GlobalTheory.T.mem\_eisensteinFiltration\_eq\_eisenstein\_pow\_mul\_disc}). Let $w=\operatorname{cls}(y)\in Z$ with $y\in\mathrm{EM}_\eta$.
+\begin{itemize}[leftmargin=*]
+\item $E^{2H}\operatorname{EN}(y)\in L+\operatorname{Fil}^{10H}\mathrm{MM}$: $E^{H+\eta}y\in L$, so $\operatorname{conn}(E^{H+\eta}y)\in\mathrm{MM}$, and
+\[
+E^{2H}\operatorname{EN}(y)=E^{H-\eta}E\operatorname{conn}(E^{H+\eta}y)-(H+\eta)eX^eE^{H-\eta}E^{H+\eta}y,
+\]
+where the first term lies in $\mathrm{MM}=L+\operatorname{Fil}^{10H}\mathrm{MM}$ (as $10H<\ell$) and the second in $L$.
+\item $E^{-2H}\operatorname{Fil}^{10H}\mathrm{MM}\subseteq M^{\mathrm{an}}$: for $f=E^{10H}q\in\operatorname{Fil}^{10H}S$ ($q\in R_\pi$) and $m\in\mathrm{MM}$, $E^{-2H}fm=E^{8H-\eta}q\,E^\eta m$ with $E^\eta m\in M_S\subseteq M^{\mathrm{an}}$.
+\item Hence $\operatorname{EN}(y)=E^{-2H}p+f'$ with $p\in L$ and $f'\in M^{\mathrm{an}}$, and $\operatorname{Lc}(w)=\operatorname{cls}(E^{-2H}p)$. Moreover $E^{-2H}p\in\mathrm{EM}_\eta$: $E^{2H}\cdot E^\eta E^{-2H}p=E^\eta p\in M$, and $E^\eta E^{-2H}p=E^\eta\operatorname{EN}(y)-E^\eta f'\in M^{\mathrm{an}}$ as $\operatorname{EN}(y)\in\mathcal W'$; and an element of $M^{\mathrm{an}}$ whose product with a power of $E$ lies in $M$ lies in $M$ (Weierstrass division by $E$; formalized as \LeanRef{GlobalTheory.BK.PhiMod.mem\_M\_of\_mem\_Man}). As $\operatorname{Lc}$ commutes with the descent datum, $\operatorname{Lc}(w)$ is invariant, so $\operatorname{Lc}(w)\in Z$ (formalized as \LeanRef{GlobalTheory.T.breuilKisin\_descent\_operator\_preserves\_lattice}).
+\end{itemize}
+
+(b) Let $h=i+s\in\operatorname{sh}(U,\eta)$. Then $-\eta+1\le h\le H+\eta$, so $\abs h<\ell$ when $H+\eta<\ell$. For $h\ne0$ this gives $\ell\nmid h$; also $\ell\nmid e$, so $v_\ell(he\ell)=1$. Hence $Q_{U,\eta}(0)=\prod_{h\ne0}(-he\ell)\ne0$, of valuation $\abs{\operatorname{sh}(U,\eta)\setminus\{0\}}\le\abs{\operatorname{sh}(U,\eta)}\le\abs U\eta\le(N+1)\eta$.
+
+(d) Let $y\in Y_\ell$. By \cref{res:P11.S2.R14.L10}~(f) there is a $\Delta$-invariant $\sigma\in\mathrm{MM}_\ell$ with $\operatorname{conn}(\sigma)=\zeta(y)$. Put $w=\operatorname{cls}(y-\sigma)$; it is $\Delta$-invariant. It lies in $Z_\ell$, by two observations.
+\begin{itemize}[leftmargin=*]
+\item $E^\eta y\in M_{A[1/\ell]}\subseteq M^{\mathrm{an}}$, since some $\ell^sy$ lies in $Y\subseteq\mathrm{EM}_\eta$.
+\item $E^\eta\sigma\in E^\eta L_{S[1/\ell]}\subseteq M_{S[1/\ell]}\subseteq M^{\mathrm{an}}$, since $S[1/\ell]$ and $A[1/\ell]$ are contained in $R_\pi$.
+\end{itemize}
+Finally $\operatorname{Lc}(w)=\operatorname{cls}(\operatorname{EN}y-E\operatorname{conn}\sigma)=\operatorname{cls}(\operatorname{EN}y-E\zeta(y))=\operatorname{Mon}(y)$ (formalized as \LeanRef{GlobalTheory.BK.BKDat.Mon\_mem\_range\_Lc}).
+
+(f) Let $W=Z_{\ell,1}\cap F(Z_{\ell,0})$. It is an $\operatorname{Lc}$-stable subspace of $Z_{\ell,1}$, for two reasons. First, $F$ commutes with $\operatorname{Lc}$ (\cref{res:P11.S2.R14.L6}~(e)). Second, $\operatorname{Lc}$ preserves $Z_\ell$ for every Breuil--Kisin datum, since $\operatorname{EN}$ commutes with the descent datum and preserves $\{y:E^\eta y\in M^{\mathrm{an}}\}$ (formalized as \LeanRef{GlobalTheory.BK.BKDat.Lc\_mem\_Zl}). It contains $\Omega=F(\ell^{-s}w_0)$. Since $\Omega\in\operatorname{Lc}(Z_{\ell,1})$, (a) for $D_1$ gives $\Omega\in\operatorname{Lc}(Z_{\ell,1})\cap W=\operatorname{Lc}(W)$. That is, $\Omega=\operatorname{Lc}(Fw)=F(\operatorname{Lc}w)$ for some $w\in Z_{\ell,0}$ (formalized as \LeanRef{GlobalTheory.Proof.LiftImage.lift\_image}).
+
+(g) By the last clause of (a), applied to $\operatorname{Lc}(w)$, there is $z\in Z_\ell$ with $\ell^sz\in Z$ and $Q_{U,\eta}(0)\operatorname{Lc}(w)=\operatorname{Lc}(z)$. By (b), $v_\ell(Q_{U,\eta}(0))\le(N+1)\eta$, so $\varrho_0=\ell^{(N+1)\eta}/Q_{U,\eta}(0)$ lies in $\Z_\ell\subseteq\cO$. Then $\varrho_0\ell^sz\in Z$ and $\operatorname{Lc}(\varrho_0\ell^sz)=\ell^{s+(N+1)\eta}\operatorname{Lc}(w)$.
+
+By (i), $\ell^\eta \varrho_0\ell^sz=X^ez''$ with $z''\in Z$. Averaging over $\Gamma$, whose order $\alpha e$ is prime to $\ell$, shows $Z=\operatorname{cls}(Y)$ (formalized as \LeanRef{GlobalTheory.BK.Descent.map\_Y}). So $z''=\operatorname{cls}(y'')$ with $y''\in Y$. Then $y=X^ey''\in Y'$, and
+\[
+\operatorname{Lc}(\operatorname{cls}y)=\ell^\eta\operatorname{Lc}(\varrho_0\ell^sz)=\ell^{s+\eta+(N+1)\eta}\operatorname{Lc}(w)
+\]
+(formalized as \LeanRef{GlobalTheory.LcImage.exists\_mem\_Y'\_Lc\_cls\_eq}).
+
+(i) As $E-\ell=X^e$, $\ell^\eta=E^\eta-X^e\sum_{i<\eta}\ell^iE^{\eta-1-i}$. Multiplication by $E$ commutes with the descent datum, since $E(\theta X)=E(X)$ for $\theta\in\mu_e$ and $E$ has integer coefficients. Let $y\in Y$ and $s=\sum_{i<\eta}\ell^iE^{\eta-1-i}y\in Y$. Then $\ell^\eta y=E^\eta y-X^es$ with $E^\eta y\in M^\Delta$ and $-X^es\in Y'$. Let $w=\operatorname{cls}(y)\in Z$ with $y\in\mathrm{EM}_\eta$; the same $s$ lies in $\mathrm{EM}_\eta$ with $\operatorname{cls}(s)$ invariant, and $\operatorname{cls}(E^\eta y)=0$ as $E^\eta y\in M\subseteq M^{\mathrm{an}}$; so $\ell^\eta w=X^ez$ with $z=-\operatorname{cls}(s)\in Z$ (formalized as \LeanRef{GlobalTheory.T.prime\_pow\_divisibility\_of\_descentDatum}).
+
+(c) By \cref{res:P11.S2.R14.L28}, $\ell^{\eta(\mathsf p+1)}\zeta(\varphi\beta)\in\mathrm{MM}$. Since $\varphi\beta\in L$, $\operatorname{conn}(\varphi\beta)\in\mathrm{MM}$, and by the integrality computation in (a) ($\mathrm{MM}=L+\operatorname{Fil}^{10H}\mathrm{MM}$ and $E\,\operatorname{Fil}^{10H}\mathrm{MM}\subseteq M^{\mathrm{an}}$), $\operatorname{cls}(E\,\mathrm{MM})\subseteq\operatorname{cls}(\mathrm{EM}_\eta)$. Thus $\ell^{\eta(\mathsf p+1)}\operatorname{Mon}(\varphi\beta)=\operatorname{cls}(E\operatorname{conn}(\varphi\beta)-E\ell^{\eta(\mathsf p+1)}\zeta(\varphi\beta))$ has image in $\operatorname{cls}(\mathrm{EM}_\eta)$ (and is $\Delta$-invariant). For $y\in Y'$, a fine estimate for $\zeta$ on $Y'$ writes $\zeta(y)=\ell^{\ell-14H}p+\ell^{-3H}f$ with $p\in L$ and $f\in\operatorname{Fil}^{10H}\mathrm{MM}$ (formalized as \LeanRef{GlobalTheory.T.breuilKisin\_zeta\_fine\_bound\_second\_basis}); here $E f\in M^{\mathrm{an}}$ vanishes in $\operatorname{Pol}$ and $Ep\in\mathrm{EM}_\eta$, so $\operatorname{Mon}(y)=\operatorname{Lc}(\operatorname{cls}y)-\operatorname{cls}(E\zeta(y))$ lies in $\operatorname{cls}(\mathrm{EM}_\eta)$ by (a) and hence in $Z$. Adding the two terms gives $\ell^{\eta(\mathsf p+1)}\operatorname{Mon}(y+\varphi\beta)\in Z$ (formalized as \LeanRef{GlobalTheory.BK.pow\_smul\_Mon\_add\_phi\_mem\_Z}).
+
+(e) Since $M_2/\Pi(M_1)$ has finite length over $A$, $\ell^n M_2\subseteq\Pi(M_1)$ for some $n\in\N$ (\LeanRef{GlobalTheory.T.exists\_prime\_pow\_smul\_mem\_range\_of\_finiteLength\_coker}). Lifting $\ell^n$ times the standard basis of $M_2$ gives matrices $X_\tau$ over $A$ with $\Pi_\tau X_\tau=\ell^n I$. As $\Pi_\tau F_\tau=0$, the matrix $\ell^n I-X_\tau\Pi_\tau$ has columns killed by $\Pi_\tau$, hence equal to $F_\tau W_\tau$ for matrices $W_\tau$ over $A$ by exactness. Then $F_\tau(W_\tau F_\tau-\ell^n I)=(F_\tau W_\tau-\ell^n I)F_\tau=-X_\tau\Pi_\tau F_\tau=0$, and injectivity of $F$ gives $W_\tau F_\tau=\ell^n I$ (formalized as \LeanRef{GlobalTheory.T.exists\_integral\_leftInverse\_of\_phiModule\_exactTriple}).
+\begin{itemize}[leftmargin=*]
+\item \emph{Jumps:} if $\operatorname{fil}_1(i+1)=\operatorname{fil}_1(i)$, then $F(\operatorname{fil}_0(i))\subseteq\operatorname{fil}_1(i)=\operatorname{fil}_1(i+1)$; pulling back by the left inverse $W_\tau$ over $A$ and dividing out the unit $\ell^n$ in $A[1/\ell]$, using that $E\nabla$ stabilizes $M^{\mathrm{an}}$ to clear the $E\,L_{A[1/\ell]}$ term in $\operatorname{fil}_0(i+1)$, yields $\operatorname{fil}_0(i)=\operatorname{fil}_0(i+1)$ (formalized as \LeanRef{GlobalTheory.T.breuilKisin\_jumps\_subset\_of\_split\_mono}). Thus the jumps of $D_0$ lie among those of $D_1$.
+\item \emph{Characters:} reducing $W_\tau F_\tau=\ell^n I$ modulo $X$ gives $W_\tau(0)F_\tau(0)=\ell^n I$. Hence $F_\tau(0)$ is injective on $\mathrm{Vec}_0$, and since $F$ commutes with $\Delta$, any $\mu_e$-eigenvector of $D_0$ maps to a nonzero $\mu_e$-eigenvector of $D_1$ of the same character.
+\item \emph{Injectivity on $\operatorname{Pol}$:} if $Fv\in M_1^{\mathrm{an}}$, then $\ell^n v_\tau=W_\tau(Fv)_\tau\in R_\pi^\iota$ since $A\subseteq R_\pi$; dividing by $\ell^n$ gives $v\in M_0^{\mathrm{an}}$.
+\item \emph{Lifting $Z_1\cap\ker\Pi$:} let $w=\operatorname{cls}(y_1)\in Z_1$ ($y_1\in\mathrm{EM}_{\eta,1}$) with $\Pi(w)=0$, and let $s\in\N$ satisfy $\ell^s M_2\subseteq\Pi(M_1)$. Since $\Pi(y_1)\in\mathrm{EM}_{\eta,2}\cap M_2^{\mathrm{an}}=M_2$ (by \LeanRef{GlobalTheory.BK.PhiMod.mem\_M\_of\_mem\_Man}), there is $x\in M_1$ with $\Pi(x)=\ell^s\Pi(y_1)$. Then $E^\eta(\ell^s y_1-x)\in M_1$ lies in $\ker\Pi=F(M_0)$, say $E^\eta(\ell^s y_1-x)=F(m_0)$ with $m_0\in M_0$. Putting $y_0=E^{-\eta}m_0\in\mathrm{EM}_{\eta,0}$, we have $F(y_0)=\ell^s y_1-x$, so $F(\operatorname{cls}y_0)=\ell^s w$. Since $F$ is injective on $\operatorname{Pol}$ and commutes with $\Delta$, $\operatorname{cls}(y_0)$ is $\Delta$-invariant, hence lies in $Z_0$ (formalized as \LeanRef{GlobalTheory.exactTriple\_jumps\_chars\_lift}).
+\end{itemize}
+
+(h) Fix $y\in Y'$ and set $k=\ell-14H$; by hypothesis $\eta+(N+1)\eta=(N+2)\eta<k$ and $k<\ell$. Define $\mathrm{Lc}'\colon Y'\to Z$ by $\mathrm{Lc}'(v)=\operatorname{Lc}(\operatorname{cls}v)$ (well defined by (a)) and $P\colon Y'\to Z$ by $P(v)=-\ell^{-k}\operatorname{cls}(E\zeta(v))$. Using the fine estimate $\zeta(v)=\ell^{\ell-14H}p+\ell^{-3H}f$ ($p\in L$, $f\in\operatorname{Fil}^{10H}\mathrm{MM}$) as in (c), we have $\ell-14H=k$ and $\operatorname{cls}(Ef)=0$, so $P(v)=\operatorname{cls}(-Ep)\in Z$, and $\mathrm{Lc}'+\ell^k P=\operatorname{Mon}$ on $Y'$. Let $W=\{z\in Z:\exists w\in Z_\ell,\ \operatorname{Lc}(w)=z\}\subseteq Z$. Then $\mathrm{Lc}'(v)\in W$, $\operatorname{Mon}(v)\in W$ by (d), $z\in W$ whenever $\ell z\in W$ (scale $w$ by $\ell^{-1}$ in $Z_\ell$), and by (g) (with $s=0$) $\ell^{\eta+(N+1)\eta}W\subseteq\mathrm{Lc}'(Y')$. Starting from $y_0^{(0)}=y$, set $r_m=\mathrm{Lc}'(y)-\operatorname{Mon}(y_0^{(m)})$; at $m=0$, $\ell^k P(y_0^{(0)})=\operatorname{Mon}(y_0^{(0)})-\mathrm{Lc}'(y_0^{(0)})\in W$, so $r_0=-\ell^k P(y_0^{(0)})\in\ell^k W$. Inductively, if $r_m=\ell^{k+m(k-\eta-(N+1)\eta)}w_m$ with $w_m\in W$, choose $u_m\in Y'$ with $\mathrm{Lc}'(u_m)=\ell^{\eta+(N+1)\eta}w_m$ and put $y_0^{(m+1)}=y_0^{(m)}+\ell^{(m+1)(k-\eta-(N+1)\eta)}u_m$; then $r_{m+1}=-\ell^{k+(m+1)(k-\eta-(N+1)\eta)}P(u_m)$ with $P(u_m)\in W$ (since $\ell^k P(u_m)=\operatorname{Mon}(u_m)-\mathrm{Lc}'(u_m)\in W$). Since $k-\eta-(N+1)\eta\ge1$, $(y_0^{(m)})$ is a Cauchy sequence in the $\ell$-adically complete module $Y'$ whose limit $y_0\in Y'$ satisfies $\operatorname{Mon}(y_0)=(\mathrm{Lc}'+\ell^k P)(y_0)=\mathrm{Lc}'(y)=\operatorname{Lc}(\operatorname{cls}y)$ because $Z$ is $\ell$-adically separated (formalized as \LeanRef{GlobalTheory.Proof.exists\_monodromy\_eq\_leadingCoeff\_breuilKisinDescent.exists\_Mon\_eq\_Lc\_cls}).
+
+(j) Put $c_1=\eta(\operatorname{per}_\ell(\Sigma')+1)$ and $u_y=y+\varphi\beta$. By \cref{res:P11.S2.R14.L2,res:P11.S2.R14.L3}, $\operatorname{ol}_\ell(c)\le\operatorname{per}_\ell(\Sigma')$ for $c\in\Sigma'$, $(\operatorname{per}_\ell(\Sigma')+2)\eta<\ell+1$, $14H<\ell$, $10H+2\le\ell$, and $\ell\ne2$. By \cref{res:P11.S2.R14.L28}, $\ell^{c_1}\zeta(\varphi\beta)\in\mathrm{MM}$. Combining the fine estimate for $\zeta(y)$ of (c) with the integrality decomposition $\mathrm{MM}=L+\operatorname{Fil}^{10H}\mathrm{MM}$ of (a) yields $P_0\in L$ and $F_0\in\operatorname{Fil}^{10H}\mathrm{MM}$ with $E^{-2H}F_0\in M^{\mathrm{an}}$ and
+\[
+\ell^{c_1}E^{2H}\big(E\zeta(u_y)-\operatorname{EN}(u_y)\big)=P_0+\ell^{-3H}F_0
+\]
+(\LeanRef{GlobalTheory.T.breuilKisin\_lpow\_eisensteinPow\_twisted\_decomp}). Put $X_0=E^{-2H}P_0$ and $Q=\ell^{-3H}E^{-2H}F_0$, so $\ell^{c_1}(E\zeta(u_y)-\operatorname{EN}(u_y))=X_0+Q$. Since $\operatorname{Mon}(u_y)=0$, $E\zeta(u_y)-\operatorname{EN}(u_y)\in M^{\mathrm{an}}$, and $Q\in M^{\mathrm{an}}$, whence $X_0\in M^{\mathrm{an}}$. Also $E^{2H+\eta}X_0=E^\eta P_0\in M$, so $X_0\in M^{\mathrm{an}}\cap E^{-(2H+\eta)}M=M$ (by \LeanRef{GlobalTheory.BK.PhiMod.mem\_M\_of\_mem\_Man}), and thus $\varphi(X_0)\in L\subseteq\mathrm{MM}$. Next, since $10H<\ell$, $\varphi_0(\operatorname{Fil}^{10H}S)\subseteq\ell^{10H}S$ and $E^\eta L\subseteq M$ give $\ell^\eta\varphi(F_0)=\ell^{10H}v'$ for some $v'\in\mathrm{MM}$ (\LeanRef{GlobalTheory.T.prime\_pow\_smul\_phi\_mem\_lattice\_of\_mem\_filtration}). Also $\varphi_0(E)=X^{e\ell}+\ell=\ell(1+X^{e\ell}/\ell)$ has $\mathsf c_0=\ell\,\varphi_0(E)^{-1}\in S$ (formalized as \LeanRef{GlobalTheory.BK.exists\_mul\_frob\_E}), so $\ell^{2H}\varphi_0(E^{-2H})=\mathsf c_0^{2H}$ and hence $\varphi(Q)=\mathsf c_0^{2H}\ell^{5H-\eta}v'\in\mathrm{MM}$ (as $\eta<H$). Finally $\zeta(u_y)=\ell\varphi(\zeta(u_y)-\operatorname{conn}(u_y))=\mathsf c_0\,\varphi(E\zeta(u_y)-\operatorname{EN}(u_y))$, so $\ell^{c_1}\zeta(u_y)=\mathsf c_0(\varphi(X_0)+\varphi(Q))\in\mathrm{MM}$ (\LeanRef{GlobalTheory.ZetaDenominator.zetaBound}).
+
+(k) For the first assertion, by Weierstrass division by $E^\eta$ in $A=\cO[[X]]$, every element of $E^{-\eta}M/M$ is represented modulo $M$ by a tuple of polynomials of degree $<e\eta$ times $E^{-\eta}$, so $E^{-\eta}M/M$ is finitely generated over $\cO$ (\LeanRef{GlobalTheory.T.weierstrass\_division\_eisensteinPow\_integral}). Since $M^{\mathrm{an}}\cap E^{-\eta}M=M$ (\LeanRef{GlobalTheory.BK.PhiMod.mem\_M\_of\_mem\_Man}), the natural map $Z\to (E^{-\eta}M/M)^\Delta\subseteq E^{-\eta}M/M$ is injective. As $\cO$ is a principal ideal domain and $Z\subseteq\operatorname{Pol}$ is torsion-free, $Z$ is a finite free $\cO$-module (\LeanRef{GlobalTheory.T.breuilKisinDescent\_finite\_free\_invertPrime}). The other assertions of (k) are routine: a finite free $\cO$-module is $\ell$-adically separated, and $Y'$ is $\ell$-adically complete, its subspace topology in $E^{-\eta}M$ being $\ell$-adic since $\ell^sv$ invariant implies $v$ invariant (formalized as \LeanRef{GlobalTheory.T.isHausdorff\_invariants\_quotient\_of\_finiteFree} and \LeanRef{GlobalTheory.T.isAdicComplete\_twistedInvariantLattice}).
+\end{proof}
+
+\begin{proposition}[Lifting along an exact triple]\label{res:P11.S2.R14.L14}\Origin{F}
+Assume $\mathrm{Num}(N,\eta,H,\Sigma',U)$. Let $D_0\xrightarrow{F}D_1\xrightarrow{\Pi}D_2$ be an exact triple of Breuil--Kisin data with tame descent of type $(\eta,H)$, with $D_1$ of type $(\Sigma',U)$ and the characters of $D_2$ in $\Sigma'$. Put $\mathsf p=\operatorname{per}_\ell(\Sigma')$ and
+\[
+e_W=2(N-1)\mathsf p,\quad e_Q=(N+1)\eta,\quad s_\zeta=\eta(\mathsf p+1),
+\]
+\[
+s_\omega=s_\zeta+e_W,\quad s_{\mathrm{lift}}=s_\omega+\eta+e_Q+e_W.
+\]
+For all $y_2\in Y'_2$ and $\beta_2\in M_2^{\Delta}$ with $\operatorname{Mon}(y_2+\varphi\beta_2)=0$ there are $y\in Y'_1$ and $\beta\in M_1^{\Delta}$ with
+\[
+\operatorname{Mon}(y+\varphi\beta)=0,\qquad \Pi(y+\varphi\beta)=\ell^{s_{\mathrm{lift}}}(y_2+\varphi\beta_2).
+\]
+\end{proposition}
+{\raggedright\Lean{GlobalTheory.T.liftingTheorem\_phiModules\_exact\_triple, GlobalTheory.InertiaEigenvalues.lifting\_along\_exact\_triple, GlobalTheory.IndefiniteRowSideFullHecke.ConductorExponents.Lifting, GlobalTheory.IndefiniteRowSideFullHecke.ConductorExponents.kExp}\par}
+\begin{proof}
+By \cref{res:P11.S2.R14.L2}, $1\le\mathsf p$, $4\mathsf p\le N^2$ and $\operatorname{ol}_\ell(c)\le\mathsf p$ for $c\in\Sigma'$. By \cref{res:P11.S2.R14.L3}, $10H+2\le\ell$, $14H+(N+2)\eta<\ell$ and $(\mathsf p+2)\eta<\ell+1$; hence also $14H<\ell$ and $H+\eta<\ell$. Finally $\ell\ne2$ because $40\cdot8<\ell$.
+
+\emph{Step 1 (lifting the vectors).} The cokernel of $\Pi$ on $M$ has finite length by exactness. So \cref{res:P11.S2.R14.L11} for $\Pi$ gives $y_1\in Y'_1$ and $\beta_1\in M_1^\Delta$ with $\Pi y_1=\ell^{e_W}y_2$ and $\Pi\beta_1=\ell^{e_W}\beta_2$. As $\Pi$ commutes with $\varphi$,
+\begin{equation}\label{eq:P11S2R14-G1}
+\Pi(y_1+\varphi\beta_1)=\ell^{e_W}(y_2+\varphi\beta_2).
+\end{equation}
+
+\emph{Step 2 (the obstruction).} Let $\Omega=\operatorname{Mon}(y_1+\varphi\beta_1)\in\operatorname{Pol}_1$. The characters of $D_1$ lie in $\Sigma'$, so their orbit lengths are $\le\mathsf p$, and \cref{res:P11.S2.R14.L13}~(c) gives $\ell^{s_\zeta}\Omega\in Z_1$. By \eqref{eq:P11S2R14-G1} and the hypothesis, $\Pi(\ell^{s_\zeta}\Omega)=\ell^{s_\zeta+e_W}\operatorname{Mon}(y_2+\varphi\beta_2)=0$. \Cref{res:P11.S2.R14.L11} for the pair $(M_1,M_2)$ gives $\ell^{e_W}M_2\subseteq \Pi(M_1)$. So \cref{res:P11.S2.R14.L13}~(e) with $s=e_W$ gives $w_0\in Z_0$ with
+\[
+F(w_0)=\ell^{e_W+s_\zeta}\Omega=\ell^{s_\omega}\Omega.
+\]
+
+\emph{Step 3 (the obstruction is a monodromy of $D_0$).} The vector $y_1+\varphi\beta_1$ lies in $Y_{\ell,1}$: $y_1\in Y'_1\subseteq Y_1$, and $\varphi\beta_1\in L_1\subseteq E^{-\eta}M_1$ is $\Delta$-invariant.
+\begin{itemize}[leftmargin=*]
+\item By \cref{res:P11.S2.R14.L13}~(d), $\Omega\in\operatorname{Lc}(Z_{\ell,1})$.
+\item By (a) for $D_1$ (whose jumps lie in $U$) and (f), applied to $w_0\in Z_0\subseteq Z_{\ell,0}$, there is $w'\in Z_{\ell,0}$ with $F(\operatorname{Lc}w')=\Omega$. Then $F(\ell^{s_\omega}\operatorname{Lc}w')=\ell^{s_\omega}\Omega=F(w_0)$, and $F$ is injective on $\operatorname{Pol}$ by (e), so $\ell^{s_\omega}\operatorname{Lc}(w')=w_0\in Z_0$.
+\item The jumps of $D_0$ lie in $U$ by (e). By (g) with $s_3=s_\omega+\eta+e_Q$, there is $y^\flat\in Y'_0$ with $\operatorname{Lc}(\operatorname{cls}y^\flat)=\ell^{s_3}\operatorname{Lc}(w')$.
+\item The module $Y'_0$ is $\ell$-adically complete and $Z_0$ is $\ell$-adically separated by (k). So (h) gives $y_0\in Y'_0$ with $\operatorname{Mon}(y_0)=\operatorname{Lc}(\operatorname{cls}y^\flat)$.
+\end{itemize}
+Hence
+\[
+F(\operatorname{Mon}y_0)=\ell^{s_3}F(\operatorname{Lc}w')=\ell^{s_3}\Omega.
+\]
+
+\emph{Step 4 (correction).} Put $y=\ell^{s_3}y_1-F(y_0)\in Y'_1$ and $\beta=\ell^{s_3}\beta_1\in M_1^\Delta$. Then $y+\varphi\beta=\ell^{s_3}(y_1+\varphi\beta_1)-F(y_0)$, so
+\[
+\operatorname{Mon}(y+\varphi\beta)=\ell^{s_3}\Omega-F(\operatorname{Mon}y_0)=0 .
+\]
+Moreover $\Pi\circ F=0$ on $\mathrm{Vec}_0$. Indeed, for the standard basis vectors $\mathrm e_i\in M_0$ one has $F(\mathrm e_i)\in F(M_0)=\ker(\Pi|_{M_1})$, and $\Pi\circ F$ is linear over $\prod_\tau\mathsf L[[X]]$. With \eqref{eq:P11S2R14-G1},
+\[
+\Pi(y+\varphi\beta)=\ell^{s_3}\Pi(y_1+\varphi\beta_1)=\ell^{s_3+e_W}(y_2+\varphi\beta_2)=\ell^{s_{\mathrm{lift}}}(y_2+\varphi\beta_2),
+\]
+since $s_3+e_W=s_\omega+\eta+e_Q+e_W=s_{\mathrm{lift}}$.
+\end{proof}
+
+%---------------------------------------------------------------------
+\medskip
+\noindent\textbf{From vectors of vanishing monodromy to Galois classes.}
+
+\begin{lemma}[$G_{K_\alpha}$-coboundaries for vanishing monodromy]\label{res:P11.S2.R14.L29}\Origin{F}
+Under the hypotheses of \cref{res:P11.S2.R14.L15}, let $\mathfrak b=\Theta_B(\sigma)-\mathfrak b_0$ be a period of $y$ and let $g\in G_{K_\alpha}$. Then there exists $z_\alpha\in T$ such that $\ell^s(g\mathfrak b-\mathfrak b)=1\otimes z_\alpha$ in $T\otimes_{\cO}\mathcal OB$.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.T.galois\_coboundary\_mem\_lattice\_inv\_l\_of\_monodromy\_eq\_zero, GlobalTheory.T.potentialCocycle\_mem\_lPow\_lattice}\par}
+\begin{proof}
+We first show that $\ell^n(g\mathfrak b-\mathfrak b)=1\otimes z_0$ for some $n\in\N$ and $z_0\in T$. Let $\beta_0\in\mathcal OW^\iota$ satisfy $\varphi(\beta_0)-\beta_0=y$, so $\mathfrak b_0$ is a crystalline value of $\varphi(\beta_0)$.
+\begin{itemize}[leftmargin=*]
+\item \emph{Frobenius invariance:} since $\varphi(\varphi(\beta_0)-\beta_0)=\varphi(y)$, uniqueness and Frobenius compatibility of crystalline values give $\varphi(\mathfrak b_0)-\mathfrak b_0=\mathfrak b_{\varphi y}$, a crystalline value of $\varphi(y)$. Moreover $\operatorname{conn}(\varphi\sigma-\sigma-\varphi y)=\ell\varphi(\operatorname{conn}\sigma)-\operatorname{conn}\sigma-\ell\varphi(\operatorname{conn}y)=\ell\varphi(\zeta(y)-\operatorname{conn}y)-\zeta(y)=0$ (since $\operatorname{conn}(\sigma)=\zeta(y)$ and $\operatorname{conn}\circ\varphi=\ell\varphi\circ\operatorname{conn}$), so $\varphi\sigma-\sigma-\varphi y=\xi(\bar v)$ for some $\bar v\in\mathrm{Vec}_0$ with $\xi(\bar v)\in\mathrm{MM}_\ell$ (formalized as \LeanRef{GlobalTheory.T.phi\_sub\_sub\_mem\_xi\_of\_monodromy\_eq}). By (R2) and (R3), $(\varphi-1)(g\mathfrak b-\mathfrak b)=(g-1)\Theta_B(\xi(\bar v))=0$ (\LeanRef{GlobalTheory.T.galoisCoboundary\_frobenius\_fixed}).
+\item \emph{Filtration $0$:} writing $\mathfrak b=\Theta_B(\sigma)-\mathfrak b_0$, split $\mathfrak b=(\Theta_B(\sigma)-\mathfrak b_y)+(\mathfrak b_y-\mathfrak b_0)$, where $\mathfrak b_y$ is a crystalline value of $y$. Because $\varphi(\beta_0)-\beta_0=y$, $\mathfrak b_0-\mathfrak b_y$ is a crystalline value of $\beta_0$, whose $g$-coboundary lies in $\operatorname{Fil}^0(T\otimes_{\cO}B_{\mathrm{dR}})$ (\LeanRef{GlobalTheory.T.value\_mem\_filtration\_zero\_tame}). For $\Theta_B(\sigma)-\mathfrak b_y$, since $\operatorname{Mon}(y)=0$ gives $E\zeta(y)-\operatorname{EN}(y)\in M^{\mathrm{an}}$ and $\operatorname{conn}(\sigma)=\zeta(y)$, approximating $\sigma-y$ modulo high powers of $E$ by horizontal vectors $\xi(w)$ (using \LeanRef{GlobalTheory.BKGal.sub\_sub\_xi\_mem\_Man}, \LeanRef{GlobalTheory.T.xi\_value\_galois\_sub\_mem\_filZero} and \LeanRef{GlobalTheory.T.breuilKisin\_hat\_value\_mem\_filZero}) shows that $(g-1)(\Theta_B(\sigma)-\mathfrak b_y)\in\operatorname{Fil}^0(T\otimes_{\cO}B_{\mathrm{dR}})$ (\LeanRef{GlobalTheory.T.galoisAction\_sub\_mem\_filtrationZero\_of\_monodromy}).
+\end{itemize}
+By Fontaine's fundamental exact sequence $B_{\mathrm{cris}}^{\varphi=1}\cap\operatorname{Fil}^0B_{\mathrm{dR}}=\Q_\ell$ (\cref{res:A.10.8}), $g\mathfrak b-\mathfrak b\in T\otimes_{\cO}\cO[1/\ell]$, so $\ell^n(g\mathfrak b-\mathfrak b)=1\otimes z_0$ for some $n\in\N$ and $z_0\in T$ (\LeanRef{GlobalTheory.T.exists\_prime\_pow\_smul\_eq\_tmul\_of\_frobenius\_fixed\_fil\_zero}).
+
+It remains to reduce the exponent to $s$. Let $\mathfrak u=[\mathfrak e]-1\in A_{\inf}$ as in \cref{res:P11.S2.R14.L18}. Since $\ell^s\operatorname{conn}(\sigma)=\ell^s\zeta(y)\in\mathrm{MM}$ and $E^HM\subseteq L\subseteq E^{-\eta}M$, multiplying by $\mathfrak u^{H+\eta}$ clears denominators and puts $\ell^s\mathfrak u^{H+\eta}(g\Theta_B(\sigma)-\Theta_B(\sigma))$ in $T\otimes\mathcal OA_{\mathrm{cris}}$ (\LeanRef{GlobalTheory.T.prime\_pow\_galois\_sub\_one\_mem\_tensorAcris\_image}, \LeanRef{GlobalTheory.T.mu\_pow\_smul\_acrisLattice\_mem\_acrisTensor}). Similarly, since $\mathfrak b_0$ is a crystalline value of $\varphi(\beta_0)$, $\mathfrak u^{H+2\eta}(g\mathfrak b_0-\mathfrak b_0)$ lies in $T\otimes\mathcal OA_{\inf}$ (\LeanRef{GlobalTheory.T.muPow\_smul\_crystallineValue\_mem\_ainfLattice}, \LeanRef{GlobalTheory.T.muOf\_pow\_smul\_actB\_sub\_self\_mem\_range\_TWincl}). Combining these with $\ell^n(g\mathfrak b-\mathfrak b)=1\otimes z_0$ shows $\mathfrak u^{H+2\eta}\ell^s(g\mathfrak b-\mathfrak b)\in T\otimes\mathcal OA_{\mathrm{cris}}$. Since $2(H+2\eta)<6H<\ell-1$ (as $\eta<H$ and $8H+1<\ell$), the $A_{\mathrm{cris}}$-divisibility bound for $\mathfrak u^{H+2\eta}$ (\LeanRef{GlobalTheory.T.pow\_smul\_mem\_lattice\_of\_acris\_bound}) forces $z_\alpha=\ell^{s-n}z_0\in T$, i.e.\ $\ell^s(g\mathfrak b-\mathfrak b)=1\otimes z_\alpha$.
+\end{proof}
+
+\begin{lemma}[Continuity of $B_{\mathrm{cris}}$-coboundaries]\label{res:P11.S2.R14.L30}\Origin{F}
+Assume $\ell\ne2$, let $T$ be a $G$-lattice over $\cO$, let $\mathfrak b\in T\otimes_{\cO}\mathcal OB$, and suppose $\kappa\colon G\to V$ satisfies $1\otimes z=\ell^n(g\mathfrak b-\mathfrak b)$ whenever $g\in G$, $n\in\N$, and $z\in T$ satisfy $z=\ell^n\kappa(g)$. Then $\kappa\colon G\to V$ is a continuous cocycle.
+\end{lemma}
+{\raggedright\Lean{GlobalTheory.T.coboundary\_mem\_cocycles\_odd\_prime, GlobalTheory.CobCont.main}\par}
+\begin{proof}
+The cocycle identity $\kappa(gh)=\kappa(g)+g\,\kappa(h)$ follows by scaling $g,h,gh$ by a common $\ell^n$ into $T$ and using the injectivity of $T\hookrightarrow T\otimes_{\cO}\mathcal OB$. By the cocycle identity and continuity of $G$ on $V$, it suffices to show continuity at $1\in G$: for every $m\in\N$, $\kappa(g)\in\ell^m T$ for $g$ in an open neighbourhood of $1$.
+
+Choose $s_0\in A_{\inf}$ with nonzero image in $\cO_{\mathbb C_\ell}^\flat$ and $\beta\in T\otimes\mathcal OA_{\mathrm{cris}}$ such that $a\mathfrak b=\beta$ in $T\otimes_{\cO}\mathcal OB$, where $a=\iota_{\mathrm{cris}}(s_0)\in A_{\mathrm{cris}}$ (\LeanRef{GlobalTheory.T.exists\_smul\_eq\_acrisLattice\_image}). By the divisibility bound in $A_{\mathrm{cris}}$ for elements of the Teichm\"uller multiplicative monoid (\LeanRef{GlobalTheory.T.acris\_lpow\_dvd\_bound\_teichmullerMonoid}), there exists $C\in\N$ such that $\ell^N\mid a^2 z$ in $A_{\mathrm{cris}}$ ($0\ne z\in\Z_\ell$) implies $N\le v_\ell(z)+C$. Put $m'=m+C+1$. For $g$ in a sufficiently small neighbourhood of $1\in G$, $g(\beta)-\beta\in\ell^{m'}(T\otimes\mathcal OA_{\mathrm{cris}})$ and $g(a)-a\in\ell^{m'}A_{\mathrm{cris}}$ (continuity of the $G$-actions on $T$ and $A_{\mathrm{cris}}/\ell^{m'}$). Pick $n\in\N$ with $x=\ell^n\kappa(g)\in T$. Multiplying $1\otimes x=\ell^n(g\mathfrak b-\mathfrak b)$ by $a\,g(a)$ gives
+\[
+a\,g(a)(1\otimes x)=\ell^n\big(a\,g(\beta)-g(a)\beta\big)=\ell^n\big(a(g(\beta)-\beta)-(g(a)-a)\beta\big).
+\]
+For every $\Z_\ell$-linear functional $\psi\colon T\to\Z_\ell$, extending scalars to $A_{\mathrm{cris}}$ and writing $g(a)=a+\ell^{m'}w_0$ shows $\ell^{\min(n+m',\,m'+v_\ell(\psi(x)))}\mid a^2\psi(x)$ in $A_{\mathrm{cris}}$ when $\psi(x)\ne0$. The divisibility bound forces $v_\ell(\psi(x))\ge n+m$ for all such $\psi$ (and $\ell^{n+m}\mid\psi(x)$ trivially if $\psi(x)=0$), whence $x\in\ell^{n+m}T$ (\LeanRef{GlobalTheory.T.mem\_pow\_smul\_lattice\_of\_coord\_dvd}), i.e.\ $\kappa(g)\in\ell^m T$.
+\end{proof}
+
+\begin{proposition}[Galois classes from vanishing monodromy]\label{res:P11.S2.R14.L15}\Origin{F}
+Let $T$ be a $G$-lattice with a realisation by a Breuil--Kisin datum $D$ of type $(\eta,H)$, where $\eta<H$ and $8H+1<\ell$. Let $y\in Y$ with $\operatorname{Mon}(y)=0$, and $s\in\N$ with $\ell^s\zeta(y)\in\mathrm{MM}$. Then there is $\kappa_1\in Z^1_f(T)$ with $\ell^sy\leadsto\kappa_1$.
+\end{proposition}
+{\raggedright\Lean{GlobalTheory.T.galoisClass\_of\_monodromy\_eq\_zero, GlobalTheory.BKGal.classOf\_of\_mon\_eq\_zero, GlobalTheory.BKGal.MonZero.exists\_cob, GlobalTheory.BKGal.MonZero.step\_mul}\par}
+\begin{proof}
+$\ell\ne2$ as $8H+1<\ell$. Let $\mathfrak b=\Theta_B(\sigma)-\mathfrak b_0$ be a period of $y$ (\cref{res:P11.S2.R14.L10}~(a)), with data $(\sigma,\beta_0,\mathfrak b_0)$. By \cref{res:P11.S2.R14.L23}~(a), every $g\in G$ is a product $g=g_\alpha g_\infty$ with $g_\alpha\in G_{K_\alpha}$ and $g_\infty\in G_{K_\infty}$. Then
+\[
+g\mathfrak b-\mathfrak b=g_\alpha\,(g_\infty\mathfrak b-\mathfrak b)+(g_\alpha\mathfrak b-\mathfrak b).
+\]
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item For $g_\infty\in G_{K_\infty}$, $g_\infty\mathfrak b-\mathfrak b=1\otimes z_\infty$ with $z_\infty\in T$. Indeed, $g_\infty$ covers some $\gamma\in\Gamma$ (\cref{res:P11.S2.R14.L23}~(b)). As $\sigma$ and $y$ are $\Delta$-invariant, $g_\infty$ fixes $\Theta_B(\sigma)$ (Step 3 of the proof of \cref{res:P11.S2.R14.L10}~(b)) and the image $\Theta(y)$ of $y$ (by (R3)). Letting $g_\infty$ act on $\mathcal OW^\iota$ through $\Theta$, the vector $w=g_\infty\beta_0-\beta_0$ satisfies $\varphi(w)-w=g_\infty y-y=0$, so $w=\Theta^{-1}(1\otimes x)$ with $x\in T$ ((W) in the proof of \cref{res:P11.S2.R14.L10}). Crystalline values are compatible with the action of $G$, the image of $L$ being $G$-stable by (R3) (formalized as \LeanRef{GlobalTheory.T.breuilKisin\_bcris\_comparison\_frobenius\_naturality}). So $g_\infty\mathfrak b_0$ is a crystalline value of $g_\infty\varphi(\beta_0)=\varphi(\beta_0)+\Theta^{-1}(1\otimes x)$, as is $\mathfrak b_0+1\otimes x$ (Step 2 of the proof of \cref{res:P11.S2.R14.L10}~(b)). By uniqueness $g_\infty\mathfrak b_0=\mathfrak b_0+1\otimes x$, and $z_\infty=-x$ (formalized as \LeanRef{GlobalTheory.T.cocycle\_mem\_lattice\_on\_kummerTowerGalois}).
+\item For $g_\alpha\in G_{K_\alpha}$, \cref{res:P11.S2.R14.L29} gives $z_\alpha\in T$ with $\ell^s(g_\alpha\mathfrak b-\mathfrak b)=1\otimes z_\alpha$.
+\end{enumerate}
+Hence $\ell^s(g\mathfrak b-\mathfrak b)=1\otimes z_g$ with $z_g=\ell^s g_\alpha z_\infty+z_\alpha\in T$, for every $g\in G$. Put $\kappa(g)=\ell^{-s}z_g\in V$. By construction $\kappa$ satisfies the defining relation of $y\leadsto\kappa$ with the period $\mathfrak b$, and $\ell^s\kappa(g)\in T$. By \cref{res:P11.S2.R14.L30}, $\kappa$ is a continuous cocycle; under the $G$-equivariant identification of $T\otimes\mathcal OB$ with a lattice in $V\otimes_{\Q_\ell}B$ (formalized as \LeanRef{GlobalTheory.T.exists\_bcrisTensorLattice\_equiv\_periodRing}), $\kappa(g)\otimes1=g\mathfrak b-\mathfrak b$, so $\kappa\in Z^1_f$. Finally $\kappa_1=\ell^s\kappa$ is a continuous cocycle with values in $T$, it lies in $Z^1_f(T)$, and $\ell^sy\leadsto\kappa_1$ by \cref{res:P11.S2.R14.L10}~(c).
+\end{proof}
+
+%---------------------------------------------------------------------
+\medskip
+\noindent\textbf{Lifting for good lattices, and Theorem T.}
+
+\begin{proposition}[Lifting for good lattices]\label{res:P11.S2.R14.L16}\Origin{F}
+Assume $\mathrm{Num}(N,\eta,H,\Sigma',U)$. Let $\pi\colon T_1\to T_2$ be a surjection of $G$-lattices over $\cO$, both good for $(\Sigma',U)$. Then $\pi$ lifts on $\Hf$ with exponent $7\big(N\operatorname{per}_\ell(\Sigma')+\eta(N+\operatorname{per}_\ell(\Sigma'))\big)$.
+\end{proposition}
+{\raggedright\Lean{GlobalTheory.T.lift\_surjection\_good\_crystalline\_lattices, GlobalTheory.TheoremT.liftF\_of\_isGood}\par}
+\begin{proof}
+Write $\mathsf p=\operatorname{per}_\ell(\Sigma')$, and define $e_W,e_Q,s_\zeta,s_\omega,s_{\mathrm{lift}}$ as in \cref{res:P11.S2.R14.L14}. From $N\ge2$ and $40(HN^2+N^3)<\ell$: $\ell\ne2$ and $8H+1<\ell$.
+
+\emph{Set-up.} By \cref{res:P11.S2.R14.L9}~(a), $T_0=V_0\cap T_1$, with $V_0=\ker\pi$, is good, and $0\to T_0\xrightarrow{i}T_1\xrightarrow{\pi}T_2\to0$ is exact. By \cref{res:P11.S2.R14.L8} the three lattices have realisations $D_0,D_1,D_2$ of type $(\Sigma',U)$. By \cref{res:P11.S2.R14.L9}~(b), (c), $i$ and $\pi$ are induced by morphisms $F\colon D_0\to D_1$ and $\Pi\colon D_1\to D_2$, and the triple is exact.
+
+\emph{Step 1.} Let $c\in Z^1_f(T_2)$. By \cref{res:P11.S2.R14.L12} there is $y_2\in Y_2$ with $\operatorname{Mon}(y_2)=0$ and $y_2\leadsto\ell^{e_W}c$.
+
+\emph{Step 2.} By \cref{res:P11.S2.R14.L13}~(i), $\ell^\eta y_2=y_2'+\beta_2$ with $y'_2\in Y'_2$ and $\beta_2\in M^\Delta_2$. Then $y_2'+\varphi\beta_2=\ell^\eta y_2+(\varphi\beta_2-\beta_2)$. For every $\beta\in\mathrm{Vec}$ one has $\zeta(\varphi\beta-\beta)=\operatorname{conn}(\varphi\beta)$ (formalized as \LeanRef{GlobalTheory.BK.PhiMod.zeta\_phi\_sub}), hence
+\[
+\operatorname{Mon}(\varphi\beta-\beta)=\operatorname{cls}\big(\operatorname{EN}(\varphi\beta)-\operatorname{EN}(\beta)-E\operatorname{conn}(\varphi\beta)\big)=-\operatorname{cls}\operatorname{EN}(\beta)
+\]
+(formalized as \LeanRef{GlobalTheory.BK.PhiMod.Mon\_phi\_sub}). This vanishes for $\beta\in M$, because $\operatorname{EN}(M)\subseteq M^{\mathrm{an}}$. So $\operatorname{Mon}(y'_2+\varphi\beta_2)=\ell^\eta\operatorname{Mon}(y_2)=0$, and by \cref{res:P11.S2.R14.L10}~(c), (d),
+\[
+y_2'+\varphi\beta_2\leadsto\ell^{\eta+e_W}c .
+\]
+
+\emph{Step 3.} By \cref{res:P11.S2.R14.L14} there are $y'\in Y'_1$ and $\beta\in M^\Delta_1$ with $\operatorname{Mon}(y'+\varphi\beta)=0$ and $\Pi(y'+\varphi\beta)=\ell^{s_{\mathrm{lift}}}(y'_2+\varphi\beta_2)$.
+
+\emph{Step 4.} By \cref{res:P11.S2.R14.L13}~(j), $\ell^{s_\zeta}\zeta(y'+\varphi\beta)\in\mathrm{MM}_1$. The vector $y'+\varphi\beta$ lies in $Y_1$: $y'\in Y'_1\subseteq Y_1$, and $\varphi\beta\in L_1\subseteq E^{-\eta}M_1$ is invariant. By \cref{res:P11.S2.R14.L15} with $s=s_\zeta$ there is $\kappa_1\in Z^1_f(T_1)$ with $\ell^{s_\zeta}(y'+\varphi\beta)\leadsto\kappa_1$.
+
+\emph{Step 5.} By \cref{res:P11.S2.R14.L10}~(e), $\Pi(\ell^{s_\zeta}(y'+\varphi\beta))\leadsto\pi\circ\kappa_1$. As $\Pi$ is linear over $\prod_\tau\mathsf L[[X]]$, $\Pi(\ell^{s_\zeta}(y'+\varphi\beta))=\ell^{s_\zeta+s_{\mathrm{lift}}}(y_2'+\varphi\beta_2)$. By Step 2 and \cref{res:P11.S2.R14.L10}~(c), this vector also represents $\ell^{s_0}c$, where $s_0=s_\zeta+s_{\mathrm{lift}}+\eta+e_W$. By \cref{res:P11.S2.R14.L10}~(b),
+\[
+\ell^{s_0}c=\pi\circ\kappa_1-\delta\qquad\text{with }\delta\in B^1(T_2).
+\]
+
+\emph{Step 6 (the exponent).}
+\[
+\begin{aligned}
+s_0&=s_\zeta+\big(s_\zeta+e_W+\eta+e_Q+e_W\big)+\eta+e_W\\
+&=6(N-1)\mathsf p+2\eta\mathsf p+(N+5)\eta\le7\big(N\mathsf p+\eta(N+\mathsf p)\big),
+\end{aligned}
+\]
+because $6(N-1)\mathsf p\le7N\mathsf p$, $2\eta\mathsf p\le7\eta\mathsf p$ and $N+5\le7N$ (as $N\ge2$). With $s=7(N\mathsf p+\eta(N+\mathsf p))$,
+\[
+\ell^sc=\pi\circ(\ell^{s-s_0}\kappa_1)-\ell^{s-s_0}\delta,
+\]
+where $\ell^{s-s_0}\kappa_1\in Z^1_f(T_1)$ and $\ell^{s-s_0}\delta\in B^1(T_2)$. So $\ell^sc\in\pi_*Z^1_f(T_1)+B^1(T_2)$.
+\end{proof}
+
+%=====================================================================
+\begin{theorem}[Lifting for potentially crystalline lattices with tame inertia and few weights (``Theorem T'')]\label{res:P11.S2.R14}\Origin{F}
+Let $C\ge40$ be an integer, $\ell$ a prime, $K'/\Q_\ell$ a finite Galois extension and $\mathsf L/\Q_\ell$ a finite extension. Let $\pi\colon T_1\to T_2$ be a surjection of $G$-lattices over $\cO_{\mathsf L}$, $\mathrm{Fr}\in G$ a Frobenius, $\Sigma$ a finite set of characters $I'\to\mathsf L^\times$, $U\subset\Z$ finite, and $N,\eta,H\in\N$, satisfying (T1) to (T4). Then $4\operatorname{per}(\Sigma)\le N^2$, and $\pi$ lifts on $\Hf$ with exponent
+\[
+C\big(N\operatorname{per}(\Sigma)+\eta\,(N+\operatorname{per}(\Sigma))\big).
+\]
+\end{theorem}
+{\raggedright\Lean{GlobalTheory.T.crystallinePeriodBound\_all\_constant\_ge\_forty, Formalism.MainNotions.ElementDenominator.Conclusion2, Formalism.MainNotions.ElementDenominator.CorollaryALocal, Formalism.MainNotions.ElementDenominator.thmT, Formalism.MainNotions.ElementDenominator.rPrime, Formalism.MainNotions.ElementDenominator.orbLen, Formalism.WeaklyAdmissibleFiltrations.LatHom.LiftF, Formalism.WeaklyAdmissibleFiltrations.PotCrysData, GlobalTheory.InertiaEigenvalues.theoremT\_all\_records, GlobalTheory.T.liftingStep\_theoremT\_of\_bhattScholze\_fontaine, GlobalTheory.TheoremTClosing.main}\par}
+\begin{proof}
+By \cref{res:P11.S2.R14.L5} it suffices to treat coefficient fields containing $\Q_{\ell^\alpha}$, hence $\mu_e$: if (TC) holds over $\mathsf L'=\mathsf L\Q_{\ell^\alpha}$ for all data satisfying (T1) to (T4), it holds over $\mathsf L$. Assume therefore $\Q_{\ell^\alpha}\subseteq\mathsf L$. Since $C\ge40$, (T4) gives $40(HN^2+N^3)<\ell$, and $N\le N^3$ gives $N<\ell$. By (T1) every $\chi\in\Sigma$ is trivial on $G_{K'}$ and of finite order prime to $\ell$.
+
+By \cref{res:P11.S2.R14.L4} there is $\Sigma'\subset\Z/e$ with $\ell\Sigma'\subseteq\Sigma'$, $0\in\Sigma'$, $\abs{\Sigma'}\le N$ and $\operatorname{per}_\ell(\Sigma')=\operatorname{per}(\Sigma)$, such that $T_1$ and $T_2$ satisfy (G1) and (G2) for $\Sigma'$. With (T3) they are good for $(\Sigma',U)$, and with (T2), (T3) the conditions $\mathrm{Num}(N,\eta,H,\Sigma',U)$ hold. By \cref{res:P11.S2.R14.L2}, $4\operatorname{per}(\Sigma)=4\operatorname{per}_\ell(\Sigma')\le N^2$.
+
+By \cref{res:P11.S2.R14.L16}, $\pi$ lifts on $\Hf$ with exponent $7(N\operatorname{per}(\Sigma)+\eta(N+\operatorname{per}(\Sigma)))$. Hence it lifts with every larger exponent (multiply by a power of $\ell$; formalized as \LeanRef{GlobalTheory.TheoremTClosing.liftF\_of\_le}), in particular with $C(N\operatorname{per}(\Sigma)+\eta(N+\operatorname{per}(\Sigma)))$, since $7\le C$.
+\end{proof}
+
+\begin{remark}[Form of the formal statement]\label{res:P11.S2.R14.rem}
+(a) The formal statement has five classical hypotheses: the integral classification of lattices in crystalline representations by prismatic $F$-crystals (\cref{res:A.10.6}); Fontaine's theory of $B_{\mathrm{cris}}$ and the local Bloch--Kato theory (\cref{res:A.10.8}); and local Tate duality and the local Euler characteristic formula (\cref{res:A.11.1}). Under these, it asserts the conclusion of \cref{res:P11.S2.R14} for the local theory of the datum at every prime $\ell$, for every master datum, every Wach-module datum, Fontaine datum and comparison for its local theory, and every $C\ge40$.
+\begin{itemize}[leftmargin=*]
+\item The conclusion depends on the master datum only through its local theory at $\ell$ and the tie of that theory to Fontaine's rings, and the proof uses no more.
+\item The Wach-module datum, Fontaine datum and comparison are bound but not used; they exist by \cref{res:P11.S2.R01a}. In particular, Theorem~T does not use the Wach-module formalism and is disjoint from the unramified Wach-module local lifting theorems (Local Theorems~B and~C), which are stated, decomposed and accounted for in \cref{res:P11.S4.R04.L4,res:P11.S4.R04.L7,res:P11.S4.R04.L8,res:P11.S4.R04.L9,res:P11.S4.R04.L10,res:P11.S4.R04.L12,res:P11.S4.R04.L13,res:P11.S4.R04.L14,res:P11.S4.R04.L15,res:P11.S4.R04.L16} and \cref{rem:P11.S4.R04.ledger}.
+\item Of the classical inputs only the first two are used. From the other three the formal proof derives a list of local hypotheses, which the closing argument then discards.
+\end{itemize}
+(b) The formal statement assumes in addition that $K'_0\subset B$ is $G$-stable. This holds for every finite $K'$. The field $K'_0=K'\cap\Q_\ell^{\mathrm{ur}}$ is unramified, hence Galois, over $\Q_\ell$. In the formalization the map $K'_0\to B$ is the restriction of the inclusion of $\Q_\ell^{\mathrm{ur}}$, and $G$ acts on the image of $\Q_\ell^{\mathrm{ur}}$ through its action on $\Q_\ell^{\mathrm{ur}}$ (an axiom of the period datum).
+
+(c) The formal hypothesis on the order of $\chi\in\Sigma$ is $\gcd(\operatorname{ord}\chi,\ell)=1$, with the convention $\operatorname{ord}\chi=0$ for elements of infinite order. So it includes the finiteness of the order.
+
+(d) The exponent of \cref{res:P11.S2.R14.L16} is $s_0=s_\zeta+s_{\mathrm{lift}}+\eta+e_W$. Its terms are paid as follows.
+\begin{itemize}[leftmargin=*]
+\item $e_W=2(N-1)\operatorname{per}$ is paid three times: twice in the lifting along the exact triple (Steps 1 and 2 of \cref{res:P11.S2.R14.L14}) and once in the passage from a class to a vector, all through \cref{res:P11.S2.R14.L11}.
+\item $s_\zeta=\eta(\operatorname{per}+1)$ is paid twice, for the integrality of the monodromy and of $\zeta$ (\cref{res:P11.S2.R14.L13}~(c), (j)).
+\item $e_Q=(N+1)\eta$ bounds the valuation of $Q_{U,\eta}(0)$ (\cref{res:P11.S2.R14.L13}~(b)) and enters through (g).
+\item $\eta$ is paid twice, for the divisibility (i) and in (g).
+\end{itemize}
+The constant $40$ serves the inequalities of \cref{res:P11.S2.R14.L3}; only $7\le C$ is used in the last step.
+\end{remark}
+\par\endgroup

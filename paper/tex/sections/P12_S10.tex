@@ -1,0 +1,210 @@
+% P12_S10.tex -- Part XII, Section 10: Theorem V.
+% Body only. Units P12.S10.R01, P12.S10.R02 (with helper lemmas P12.S10.R02.L1 to L3), P12.S10.R03
+% of blueprint/results_part12.jsonl, in file order.
+
+\section{Theorem V}
+\begingroup\setlength{\emergencystretch}{3em}%
+
+This final section of Part~XII proves Theorem~V, the weak Vandiver bound on windows (\cref{res:P12.S10.R02}), which supplies the Galois-cohomological bound $(\mathrm V_{\psi,401})$ consumed in Part~II to construct hosts on $\tfrac32$-windows (Theorem~C, \cref{res:P2.S5.R09}, and \cref{res:P0.S1.R06}). First, \cref{res:P12.S10.R01} combines Theorem~B(a,b) (\cref{res:P12.S3.R13}) with Theorem~HV (\cref{res:P12.S8.R08e}) into a single joint window delivering simultaneously the $2$-part bound and the odd-prime plus-part bound for host fields of a primitive character~$\psi$. After three auxiliary lemmas (\cref{res:P12.S10.R02.L1,res:P12.S10.R02.L2,res:P12.S10.R02.L3}) verifying the CM and conductor properties of host fields and translating window-pair and page-function hypotheses into exponential absorptions, \cref{res:P12.S10.R02} establishes Theorem~V from Theorem~G (\cref{res:P10.S9.R01}), isobaric base change (\cref{res:P10.S8.R10a}), and the functoriality and counting theorems of Part~XII. Finally, \cref{res:P12.S10.R03} records the relation to Vandiver's conjecture and algebraic $K$-groups.
+
+\medskip\noindent\emph{Conventions of this section.}
+Throughout, $\psi$ denotes a primitive Dirichlet character of conductor $\cond\ge 1$ and order $\ord=\operatorname{ord}(\psi)$, with abelian datum $A_\psi=(\cond,\ker\psi)$ of degree $[(\Z/\cond\Z)^\times:\ker\psi]=\ord$. For a number field $E\hookrightarrow\Q(\zeta_N)$, set $\operatorname{cond}(E):=\min\{M\ge 1: E\hookrightarrow\Q(\zeta_M)\}$. We write $p_K(\psi)$ for the least prime $p\equiv 3\pmod 4$ with $p\ge 7$ and $\gcd(p,\cond)=1$, $h^*(\psi)$ for the class number of $\Q(\sqrt{-p_K(\psi)})$, $p_1(\psi)$ for the least prime $p\equiv 1\pmod{\ord_{\mathrm{odd}}}$ ($\ord_{\mathrm{odd}}$ the odd part of $\ord$) with $\gcd(p,2\cond p_K(\psi))=1$, and
+\[
+B_\psi:=\{3\}\cup\bigl\{\ell\ \text{odd prime}:\ \ell\mid \ord\,\cond\,p_K(\psi)\,h^*(\psi)\,p_1(\psi)\bigr\}
+\]
+as in \cref{res:P12.S5.R01}, with cyclotomic data $L_\psi(\ell):=(\ell\cond,\{1\})$ for $\ell\in B_\psi$. As in \cref{res:P12.S1.R01,res:P12.S1.R03,res:P2.S5.R07a}, $i\in\N$ is the Tate twist index, $\pg\colon\R\to\N$ denotes a layer-exponent function (specifically a page function when $x^{2+8\eps}\le 2^{\pg(x)}\le 2x^{2+8\eps}$ for $x\ge 1$), and $t\colon\R\to\N$ denotes the twist cut-off. A pair $(q,d)$ of primes is a \emph{prime pair for $\cond$} if $q\equiv 3\pmod 8$, $d\equiv 7\pmod{16}$, and $\gcd(qd,\cond)=1$; it is a \emph{window pair at $(\eps,Y)$} if it satisfies \cref{res:P2.S3.R01}. Host fields for $(\psi,\pg,q,d)$ and the Sha sum bound $\VE{t}\le B$ are as in \cref{res:P2.S5.R07a}.
+
+% ======================================================================
+\begin{theorem}[Joint window]\label{res:P12.S10.R01}\Origin{F}
+Let $C_t>0$ be a real number.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Assume that there exists a constant bundle $K=(R_0,R_\ell,C_K)$ with $C_K>0$ satisfying the window property of Theorem~B(a,b) \textup{(\cref{res:P12.S3.R13}, extended to the given $C_t>0$, which \cref{res:P12.S3.R13} supplies unconditionally when $C_t\ge 1$)} and Theorem~HV \textup{(\cref{res:P12.S8.R08e})} at exponent $C_t$. Then the following \emph{joint window property} holds at exponent~$C_t$: for every primitive Dirichlet character $\psi$, every $\eps\in(0,\tfrac1{52})$, every $A_1\in\R$, and all functions $\pg,t\colon\R\to\N$ that are $(A_1,C_t)$-admitted \textup(that is, $2\le\pg(x)$, $2^{\pg(x)}\le x^{A_1}$, and $2\le t(x)\le x^{C_t}$ for all $x\ge 2$\textup), there exist real numbers $J>0$, $C$, $P$, and $X_0$ such that for every $X\ge X_0$ and every prime pair $(q,d)$ for $\cond$ satisfying
+\[
+q>2X^{C_t}+1,\quad d>2X^{C_t}+1,\quad q>P,\quad d>P,\quad \log(qd)\le X^{\eps/(4J)},
+\]
+there exists $Y\in\R$ with $X^{1/J}\le Y$ and $Y^2\le X$ such that for all $x\in[Y,Y^2]$ and every number field $E$ that is a host field for $(\psi,\pg(x),q,d)$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+\item \textup{(2-part bound)} for every algebraic closure $\Omega$ of $E$ and every local datum at $2$, $\len_{\Z_2}\Sha^1_2(E,i)<\infty$ for all $1\le i<t(x)$, and $\sum_{1\le i<t(x)}\len_{\Z_2}\Sha^1_2(E,i)\le\exp(x^{4\eps/5})$;
+\item \textup{(plus-part bound)} whenever $E$ is a CM field, for every algebraic closure $\Omega$ of $E$ and every family of local data at all primes, $\len_{\Zl}\Sha^+_\ell(E,i)<\infty$ for every odd prime $\ell$ and all $1\le i<t(x)$, and for every finite set $S$ of odd primes,
+\[
+\sum_{\ell\in S}\log\ell\sum_{1\le i<t(x)}\len_{\Zl}\Sha^+_\ell(E,i)\;\le\;\bigl(\operatorname{cond}(E)\,t(x)\bigr)^C+C\exp(x^{4\eps/5}).
+\]
+\end{enumerate}
+\item In particular, for $C_t=401$, the joint window property follows from local finiteness and local Tate duality \textup{(\cref{res:A.11.1})}, Poitou--Tate duality \textup{(\cref{res:A.11.2})}, Lemma~K \textup{(\cref{res:P12.S2.R01})}, Theorem~B(a,b) \textup{(\cref{res:P12.S3.R13})} at $C_t=401$, Case~Z \textup{(\cref{res:P12.S5.R02})}, Case~IV \textup{(\cref{res:P12.S5.R03})}, Case~$\mathrm V_s$ \textup{(\cref{res:P12.S5.R04})}, Summation of the cases \textup{(\cref{res:P12.S8.R08d})}, Theorem~HV \textup{(\cref{res:P12.S8.R08e})}, Count~I \textup{(\cref{res:P12.S8.R08b})}, Counts~II and~III \textup{(\cref{res:P12.S8.R40a})}, and Count~V \textup{(\cref{res:P12.S8.R08c})}.
+\end{enumerate}
+\end{theorem}
+{\raggedright\sloppy\Lean{UpperTheory.\allowbreak{}V.\allowbreak{}JointWin, UpperTheory.\allowbreak{}V.\allowbreak{}jointWin\_\allowbreak{}of, UpperTheory.\allowbreak{}V.\allowbreak{}HV.\allowbreak{}jointWin\_\allowbreak{}of\_\allowbreak{}counts, UpperTheory.\allowbreak{}V.\allowbreak{}primeSetBoundData\_\allowbreak{}of\_\allowbreak{}primitiveChar}\par}
+\begin{proof}
+(a) First, for every primitive $\psi$, the set $B_\psi$ and family $L_\psi$ satisfy the root-of-unity requirement of \cref{res:P12.S3.R13}: every $\ell\in B_\psi$ is an odd prime, and $L_\psi(\ell)=(\ell\cond,\{1\})$ has $\ell\mid\ell\cond$ with trivial subgroup $\{1\}\le(\Z/\ell\cond\Z)^\times$, so any $\alpha\equiv 1\pmod{\ell\cond}$ satisfies $\alpha\equiv 1\pmod\ell$ (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}primeSetBoundData\_\allowbreak{}of\_\allowbreak{}primitiveChar}).
+
+Fix $\psi$, $\eps\in(0,\tfrac1{52})$, $A_1\in\R$, and $(A_1,C_t)$-admitted functions $\pg,t\colon\R\to\N$. Applying Theorem~B(a,b) (\cref{res:P12.S3.R13}) to $(A_\psi,B_\psi,L_\psi)$ at $(\eps,A_1)$ produces a threshold $X_0'$, and applying Theorem~HV (\cref{res:P12.S8.R08e}) to $\psi$ produces $C\in\R$, primes $\mathsf r_1,\mathsf r_2$, and at $(\eps,A_1)$ a threshold $X_1$ (namely $2^{J_\psi}$ in \cref{res:P12.S8.R08e}). Set
+\[
+R_\psi:=R_0(A_\psi)+\sum_{\ell\in B_\psi}R_\ell\bigl(L_\psi(\ell)\bigr),\qquad J:=2^{R_\psi+2}\Bigl(\frac{2C_K C_t}{\eps}\Bigr)^{R_\psi}>0,
+\]
+\[
+P:=\cond+\ord+p_K(\psi)+h^*(\psi)+p_1(\psi)+\mathsf r_1+\mathsf r_2,\qquad X_0:=\max(X_0',X_1).
+\]
+
+Let $X\ge X_0$, and let $(q,d)$ be a prime pair for $\cond$ with $q,d>2X^{C_t}+1$, $q,d>P$, and $\log(qd)\le X^{\eps/(4J)}$. Since $X\ge X_0'$, \cref{res:P12.S3.R13} produces $Y\in\R$ with $X^{1/J}\le Y$ and $Y^2\le X$ such that for all $x\in[Y,Y^2]$ both the $2$-part bound~(i) for every composite field of $(A_\psi,\pg(x),q,d)$ and the exceptional-layer bound at every $\ell\in B_\psi$ hold. Identifying composite fields of $A_\psi=(\cond,\ker\psi)$ with host fields for $(\psi,\pg(x),q,d)$ (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}isCompField\_\allowbreak{}ofChar}) gives~(i). Because $P$ is the sum of the seven positive integers $\cond,\ord,p_K(\psi),h^*(\psi),p_1(\psi),\mathsf r_1,\mathsf r_2$, the bounds $q,d>P$ imply that $q$ and $d$ strictly exceed each of them; since $X\ge X_1$ and $(X,Y)$ satisfies the window property of \cref{res:P12.S3.R13}, Theorem~HV (\cref{res:P12.S8.R08e}) yields~(ii).
+
+(b) Combining \cref{res:A.11.1,res:A.11.2}, Lemma~K (\cref{res:P12.S2.R01}), Count~I (\cref{res:P12.S8.R08b}), Counts~II and~III (\cref{res:P12.S8.R40a}), Count~V (\cref{res:P12.S8.R08c}), and Case~Z (\cref{res:P12.S5.R02}), together with Cases~$\mathrm V_s$ and~IV (\cref{res:P12.S5.R04,res:P12.S5.R03}) via Summation of the cases (\cref{res:P12.S8.R08d}) and Theorem~HV (\cref{res:P12.S8.R08e}), yields Theorem~HV for $K$ and $C_t=401$ (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}HV.\allowbreak{}pointHV\_\allowbreak{}of\_\allowbreak{}counts}, \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}HV.\allowbreak{}thmHV\_\allowbreak{}of\_\allowbreak{}counts}). Applying~(a) with $C_t=401$ completes~(b).
+\end{proof}
+
+% ======================================================================
+\begin{lemma}[CM property and conductor bounds for host fields]\label{res:P12.S10.R02.L1}\Origin{F}
+Let $\psi$ be a primitive Dirichlet character of conductor $\cond\ge 1$, let $\pg,q,d\in\N$, and let $E$ be a host field for $(\psi,\pg,q,d)$ \textup(\cref{res:P2.S5.R07a}~\textup{(c))}.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item If $q$ is a prime satisfying $q\equiv 3\pmod 4$, then $E$ is a CM field.
+\item If $q\ge 1$ and $d\ge 1$, then
+\[
+1\le \operatorname{cond}(E)\le 2^{\pg+2}\cond\,q\,d\qquad\text{and}\qquad [E:\Q]\le\operatorname{cond}(E).
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{UpperTheory.\allowbreak{}V.\allowbreak{}isCMField\_\allowbreak{}of\_\allowbreak{}isChiField, UpperTheory.\allowbreak{}V.\allowbreak{}conductor\_\allowbreak{}bounds\_\allowbreak{}of\_\allowbreak{}isChiField, HostParam.\allowbreak{}SlopeTestRemainingChoices.\allowbreak{}GaussRoot.\allowbreak{}exists\_\allowbreak{}gauss}\par}
+\begin{proof}
+By \cref{res:P2.S5.R07a}~(c), there exist an integer $N\ge 1$ divisible by $2^{\pg+2}$, $\cond$, $q$, and $d$, a $\Q$-algebra embedding $\jmath\colon E\hookrightarrow\Q(\zeta_N)$, and a primitive $N$-th root of unity $\zeta\in\Q(\zeta_N)$ such that $\tau\in\Gal(\Q(\zeta_N)/\Q)$ with $\tau(\zeta)=\zeta^\alpha$ ($\alpha\in\N$) fixes $\jmath(E)$ pointwise if and only if
+\begin{equation}\label{eq:P12S10-hostfix}
+\alpha\equiv\pm 1\pmod{2^{\pg+2}},\qquad \psi(\alpha)=1,\qquad \Bigl(\frac{\alpha}{q}\Bigr)=1,\qquad \Bigl(\frac{\alpha}{d}\Bigr)=1.
+\end{equation}
+In particular, $E/\Q$ is abelian Galois.
+
+(a) Assume $q$ is prime and $q\equiv 3\pmod 4$. Put $\zeta_q:=\zeta^{N/q}$, a primitive $q$-th root of unity, and $G:=\sum_{z\in\Z/q\Z}\bigl(\tfrac{z}{q}\bigr)\zeta_q^z\in\Q(\zeta_N)$. Since $q\equiv 3\pmod 4$, we have $\bigl(\tfrac{-1}{q}\bigr)=-1$, so $G^2=\bigl(\tfrac{-1}{q}\bigr)q=-q$; moreover, for any $\tau\in\Gal(\Q(\zeta_N)/\Q)$ with $\tau(\zeta)=\zeta^\alpha$, $\zeta^\alpha$ is a primitive $N$-th root of unity, so $\gcd(\alpha,N)=1$ and hence $\gcd(\alpha,q)=1$, and $\tau(\zeta_q^z)=\zeta_q^{\alpha z}$ yields $\tau(G)=\bigl(\tfrac{\alpha}{q}\bigr)G$ (\LeanRef{HostParam.\allowbreak{}SlopeTestRemainingChoices.\allowbreak{}GaussRoot.\allowbreak{}exists\_\allowbreak{}gauss}). Every $\tau$ fixing $\jmath(E)$ satisfies $\bigl(\tfrac{\alpha}{q}\bigr)=1$ by \eqref{eq:P12S10-hostfix}, so $\tau(G)=G$. Hence $G\in\jmath(E)$ by Galois theory, giving $s_q\in E$ with $s_q^2=-q$. Any embedding $w\colon E\hookrightarrow\C$ satisfies $w(s_q)^2=-q<0$, so $w(s_q)\notin\R$ and $E$ is totally complex. Since $E/\Q$ is abelian Galois and totally complex, $E$ is a CM field (\cref{res:P2.S1.R12a}~\textup{(i)}; \LeanRef{NumberField.\allowbreak{}IsCMField.\allowbreak{}of\_\allowbreak{}isAbelianGalois}).
+
+(b) Put $L:=\operatorname{lcm}(2^{\pg+2},\cond,q,d)\mid N$ and write $N=LM$ ($M\ge 1$). Then $\zeta^M$ is a primitive $L$-th root of unity generating $F:=\Q(\zeta^M)\cong\Q(\zeta_L)$ inside $\Q(\zeta_N)$. Any $\tau\in\Gal(\Q(\zeta_N)/\Q)$ fixing $F$ has $\tau(\zeta)=\zeta^\alpha$ with $\zeta^{\alpha M}=\zeta^M$, so $\alpha\equiv 1\pmod L$; reducing modulo $2^{\pg+2},\cond,q,d$ shows that $\alpha$ satisfies \eqref{eq:P12S10-hostfix} (using $\bigl(\tfrac{1}{q}\bigr)=\bigl(\tfrac{1}{d}\bigr)=1$ for all $q,d\ge 1$), hence $\tau$ fixes $\jmath(E)$ (\cref{res:P2.S1.R12a}~\textup{(ii)}). Thus $\jmath(E)\subseteq F\cong\Q(\zeta_L)$, so $1\le\operatorname{cond}(E)\le L\le 2^{\pg+2}\cond\,q\,d$. Writing $c:=\operatorname{cond}(E)$, an embedding $E\hookrightarrow\Q(\zeta_c)$ gives $[E:\Q]\le[\Q(\zeta_c):\Q]=\varphi(c)\le c$.
+\end{proof}
+
+% ======================================================================
+\begin{lemma}[Admissibility, window-pair growth, and logarithmic bounds]\label{res:P12.S10.R02.L2}\Origin{F}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item Let $0<\eps<\tfrac1{52}$, let $C_t\ge 1$, and let $\pg\colon\R\to\N$ be a page function for $\eps$. Then the pair $(\pg,t)$ with $t(x):=\floor{x^{C_t}}$ is $(4,C_t)$-admitted: for all $x\ge 2$,
+\[
+2\le\pg(x),\qquad 2^{\pg(x)}\le x^4,\qquad 2\le t(x)\le x^{C_t}.
+\]
+\item For every $\eps>0$ there exists $Y_0>1$ such that for all $Y\ge Y_0$ and every window pair $(q,d)$ at $(\eps,Y)$, one has $\log(qd)\le Y^{\eps/4}$.
+\item For all real numbers $\eps>0$, $J>0$, $C_t\in\R$, and $P\in\R$, there exists $X_0\in\R$ such that for all $X\ge X_0$ and every window pair $(q,d)$ at $(\eps,X^{1/J})$, one has $q>2X^{C_t}+1$, $d>2X^{C_t}+1$, $q>P$, and $d>P$.
+\item For every $\eps\in(0,\tfrac1{52})$, every $C_t\in\R$, and every integer $\mathsf m\ge 1$, there exists $x_0\in\R$ such that for all $x\ge x_0$, all $\pg\in\N$, and all integers $N,t_0,q,d\ge 1$ satisfying $N\le 2^{\pg+2}\mathsf m\,q\,d$, $x^{2+8\eps}\le 2^{\pg}\le 2x^{2+8\eps}$, $t_0\le x^{C_t}$, and $\log(qd)\le x^{\eps/4}$, one has $\log(N t_0)\le 2x^{\eps/4}$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{UpperTheory.\allowbreak{}V.\allowbreak{}admissible\_\allowbreak{}of\_\allowbreak{}pageN, UpperTheory.\allowbreak{}V.\allowbreak{}log\_\allowbreak{}mul\_\allowbreak{}le\_\allowbreak{}rpow\_\allowbreak{}of\_\allowbreak{}winPair, UpperTheory.\allowbreak{}V.\allowbreak{}eventually\_\allowbreak{}winPair\_\allowbreak{}gt\_\allowbreak{}power, UpperTheory.\allowbreak{}V.\allowbreak{}log\_\allowbreak{}conductor\_\allowbreak{}mul\_\allowbreak{}height\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}pageN}\par}
+\begin{proof}
+(a) For $x\ge 2$, $2<2+8\eps<3$ gives $4\le x^2\le x^{2+8\eps}\le 2^{\pg(x)}$ (hence $\pg(x)\ge 2$) and $2^{\pg(x)}\le 2x^{2+8\eps}\le x\cdot x^3=x^4$; since $C_t\ge 1$, $2\le x\le x^{C_t}$, so $2\le\floor{x^{C_t}}\le x^{C_t}$.
+
+(b) Since $(\log Y)^2=o(Y^{\eps/20})$ and $Y^{\eps/20}\to\infty$, choose $Y_0\ge 2$ so that $(\log Y)^2\le\tfrac12 Y^{\eps/20}$ and $Y^{\eps/20}\ge 2$ for $Y\ge Y_0$. By \cref{res:P2.S3.R01},
+\[
+\log(qd)=\log q+\log d\le Y^{\eps/5}\bigl(1+(\log Y)^2\bigr)\le Y^{\eps/5}\Bigl(\frac{Y^{\eps/20}}{2}+\frac{Y^{\eps/20}}{2}\Bigr)=Y^{\eps/4}.
+\]
+
+(c) Set $\delta:=\eps/(5J)>0$, $C_+:=\max(C_t,0)\ge 0$, $N_0:=\ceil{(C_++1)/\delta}\in\N$ (so $C_++1\le\delta N_0$), $M:=2^{N_0}N_0!>0$, and $X_0:=\max\bigl(e^J, M(\abs P+3)+1\bigr)$. For $X\ge X_0$, we have $\log(X^{1/J})=\tfrac1J\log X\ge 1$. Putting $y:=\tfrac12 X^\delta\ge 0$,
+\[
+e^y\;\ge\;\frac{y^{N_0}}{N_0!}\;=\;\frac{X^{\delta N_0}}{M}\;\ge\;\frac{X^{C_++1}}{M}\;>\;X^{C_+}(\abs P+3)\;\ge\;\max(2X^{C_t}+1,P).
+\]
+By \cref{res:P2.S3.R01}, $\log q>\tfrac12 X^\delta=y$ and $\log d>\tfrac12 X^\delta(\log(X^{1/J}))^2\ge y$, so $q,d>e^y>\max(2X^{C_t}+1,P)$.
+
+(d) Choose $x_0\ge 1$ so that $(3+\abs{C_t})\log x\le\tfrac12 x^{\eps/4}$ and $3\log 2+\log\mathsf m\le\tfrac12 x^{\eps/4}$ for all $x\ge x_0$. Taking logarithms in $2^{\pg}\le 2x^{2+8\eps}$ and $N\le 2^{\pg+2}\mathsf m\,q\,d$ gives $\log N\le 3\log 2+(2+8\eps)\log x+\log\mathsf m+x^{\eps/4}$. Since $\log t_0\le\abs{C_t}\log x$ and $2+8\eps\le 3$, we obtain $\log(Nt_0)\le(3+\abs{C_t})\log x+(3\log 2+\log\mathsf m)+x^{\eps/4}\le 2x^{\eps/4}$.
+\end{proof}
+
+% ======================================================================
+\begin{lemma}[Exponential absorption of the three-part bounds]\label{res:P12.S10.R02.L3}\Origin{F}
+For integers $\ord,N,t_0\ge 1$ and $\mathsf n_E\ge 0$ and real $C$, write $\mathrm{minusBound}(C,\ord,\mathsf n_E,N,t_0)$ for the minus-part bound expression occurring on the right-hand side of Theorem~B(c) \textup{(\cref{res:P12.S4.R08})}, namely
+\[
+\mathrm{minusBound}(C,\ord,\mathsf n_E,N,t_0):=3\mathsf n_E t_0^2\log(t_0 N)+C\sum_{\substack{\ell\mid\ord\\ \ell\ne 2\text{ prime}}}\ell\,\mathsf n_E^2 t_0^2\log^2(t_0\ell N).
+\]
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item For every $C\in\R$ and every integer $\ord\ge 1$, there exists $K\ge 0$ such that for all integers $N,t_0\ge 1$ and $0\le\mathsf n_E\le N$ and every $W\in\R$ with $\log(Nt_0)\le 2W$,
+\[
+\mathrm{minusBound}(C,\ord,\mathsf n_E,N,t_0)\;\le\;K\exp(8W).
+\]
+\item For all $\eps>0$ and $K,C\in\R$, there exists $x_0\in\R$ such that for all $x\ge x_0$ and all real $w\ge 1$ satisfying $\log w\le 2x^{\eps/4}$,
+\begin{multline*}
+\exp\bigl(x^{4\eps/5}\bigr)\log 2+K\exp\bigl(8x^{\eps/4}\bigr)+\bigl(w^C+C\exp\bigl(x^{4\eps/5}\bigr)\bigr)\\
+\le\;\sqrt{\exp(x^\eps)}\;=\;\exp\bigl(\tfrac12 x^\eps\bigr).
+\end{multline*}
+\end{enumerate}
+\end{lemma}
+{\raggedright\sloppy\Lean{UpperTheory.\allowbreak{}V.\allowbreak{}minusBound\_\allowbreak{}le\_\allowbreak{}exp\_\allowbreak{}of\_\allowbreak{}log\_\allowbreak{}le, UpperTheory.\allowbreak{}V.\allowbreak{}error\_\allowbreak{}terms\_\allowbreak{}le\_\allowbreak{}sqrt\_\allowbreak{}exp\_\allowbreak{}rpow}\par}
+\begin{proof}
+(a) Put $K:=3+\abs C\sum_{\ell\mid\ord,\,\ell\ne 2}\ell^3\ge 0$. From $\mathsf n_E\le N$, $t_0,N\ge 1$ (so $1\le t_0 N\le t_0\ell N$ and $\log(t_0 N),\log(t_0\ell N)\ge 0$), and $\log y\le y$ ($y>0$), we have $3\mathsf n_E t_0^2\log(t_0 N)\le 3(Nt_0)^3\le 3(Nt_0)^4$ and $\ell\,\mathsf n_E^2 t_0^2\log^2(t_0\ell N)\le\ell(Nt_0)^2(\ell Nt_0)^2=\ell^3(Nt_0)^4$ for every odd prime $\ell\mid\ord$. Replacing $C$ by $\abs C$ and using $Nt_0\le e^{2W}$ gives
+\[
+\mathrm{minusBound}(C,\ord,\mathsf n_E,N,t_0)\;\le\;K(Nt_0)^4\;\le\;K\exp(8W).
+\]
+
+(b) Set $N_1:=\log 2+\abs C+\abs K+1\ge 1$, $D:=9+2\abs C\ge 9$, $T:=2(D+\log N_1+1)\ge 0$, and $x_0:=\max(1,T^{5/\eps})$. Fix $x\ge x_0$ and $w\ge 1$ with $\log w\le 2x^{\eps/4}$, and put $\mathsf a_0:=x^{\eps/4}$, $\mathsf b_0:=x^{4\eps/5}$, $\mathsf s_0:=x^{\eps/5}$. Then $\mathsf a_0\le\mathsf b_0$, $\mathsf b_0\ge 1$, $\mathsf b_0\mathsf s_0=x^\eps$, and $\mathsf s_0\ge T$. Since $w\ge 1$ and $\log w\le 2\mathsf a_0$, we have
+\[
+w^C=\exp(C\log w)\le\exp(2\abs C\mathsf a_0)\le\exp(D\mathsf b_0),
+\]
+while $8\mathsf a_0\le 9\mathsf b_0\le D\mathsf b_0$ and $\mathsf b_0\le D\mathsf b_0$ bound $K\exp(8\mathsf a_0)\le\abs K\exp(D\mathsf b_0)$, $\exp(\mathsf b_0)\le\exp(D\mathsf b_0)$, and $C\exp(\mathsf b_0)\le\abs C\exp(D\mathsf b_0)$. Adding these four bounds yields
+\begin{align*}
+\exp(\mathsf b_0)\log 2+K\exp(8\mathsf a_0)+w^C+C\exp(\mathsf b_0)&\;\le\;N_1\exp(D\mathsf b_0)\\
+&=\;\exp(D\mathsf b_0+\log N_1)\\
+&\;\le\;\exp\bigl(\mathsf b_0(D+\log N_1+1)\bigr)\\
+&\;\le\;\exp\bigl(\tfrac12\mathsf b_0\mathsf s_0\bigr)\;=\;\sqrt{\exp(x^\eps)},
+\end{align*}
+since $\log N_1\ge 0$ and $\mathsf b_0\ge 1$ imply $D\mathsf b_0+\log N_1\le\mathsf b_0(D+\log N_1+1)$, while $\mathsf s_0\ge T=2(D+\log N_1+1)$ gives the final inequality.
+\end{proof}
+
+% ======================================================================
+\begin{theorem}[Theorem~V: the weak Vandiver bound]\label{res:P12.S10.R02}\Origin{F}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item For every primitive Dirichlet character $\psi$, the weak Vandiver bound $(\mathrm V_{\psi,401})$ of \cref{res:P2.S5.R07a}~\textup{(d)} holds: for every $\eps\in(0,\tfrac1{52})$ and every page function $\pg\colon\R\to\N$ for $\eps$ \textup(satisfying $x^{2+8\eps}\le 2^{\pg(x)}\le 2x^{2+8\eps}$ for all $x\ge 1$\textup), there exist real numbers $J\ge 1$ and $X_0\ge 2$ such that for every $X\ge X_0$ and every window pair $(q,d)$ at $(\eps,X^{1/J})$ \textup(\cref{res:P2.S3.R01}\textup), there exists $Y\in\R$ with $X^{1/J}\le Y$ and $Y^2\le X$ such that for all $x\in[Y,Y^2]$ and every number field $E$ that is a host field for $(\psi,\pg(x),q,d)$, every $\ShaOne{E}{i}$ \textup($\ell$ prime, $1\le i<\floor{x^{401}}$\textup) has finite $\Zl$-length and
+\[
+\VE{\floor{x^{401}}}=\sum_{\ell}\log\ell\sum_{1\le i<\floor{x^{401}}}\len_{\Zl}\ShaOne{E}{i}\;\le\;\exp\bigl(\tfrac12 x^\eps\bigr)
+\]
+\textup(for every algebraic closure $\Omega$ of $E$ and every family of local data\textup).
+
+\item More generally, for every real $C_t\ge 1$, if the joint window property of \cref{res:P12.S10.R01} holds at exponent $C_t$ and the total minus-part bound \textup(\cref{res:P12.S4.R08}\textup) holds \textup(as they do for every $C_t\ge 1$\textup), then $(\mathrm V_{\psi,C_t})$ holds for every primitive $\psi$; moreover, where $C_b$ is the constant of \cref{res:P12.S4.R08} and $C$ is the constant produced by \cref{res:P12.S10.R01} for $(\psi,\eps,A_1=4,\pg,t)$ with $t(x):=\floor{x^{C_t}}$ \textup(in the unconditional construction, $C$ depends only on $\psi$ and $C_t$\textup), the bound on $[Y,Y^2]$ takes the refined three-part form
+\begin{align*}
+\VE{\floor{x^{C_t}}}&\;\le\;\exp\bigl(x^{4\eps/5}\bigr)\log 2+\mathrm{minusBound}\bigl(C_b,\ord,[E:\Q],\operatorname{cond}(E),\floor{x^{C_t}}\bigr)\\
+&\qquad\qquad+\bigl(\operatorname{cond}(E)\floor{x^{C_t}}\bigr)^C+C\exp\bigl(x^{4\eps/5}\bigr)\;\le\;\exp\bigl(\tfrac12 x^\eps\bigr).
+\end{align*}
+\end{enumerate}
+\end{theorem}
+{\raggedright\sloppy\Lean{UpperTheory.\allowbreak{}One.\allowbreak{}vwin\_\allowbreak{}of\_\allowbreak{}row, UpperTheory.\allowbreak{}One.\allowbreak{}Join.\allowbreak{}automorphic\_\allowbreak{}window\_\allowbreak{}of\_\allowbreak{}inputs, UpperTheory.\allowbreak{}One.\allowbreak{}Join.\allowbreak{}v\_\allowbreak{}window\_\allowbreak{}of\_\allowbreak{}depth\_\allowbreak{}zero\_\allowbreak{}residual\_\allowbreak{}bc\_\allowbreak{}cm, UpperTheory.\allowbreak{}V.\allowbreak{}v\_\allowbreak{}window\_\allowbreak{}of\_\allowbreak{}literal\_\allowbreak{}automorphy\_\allowbreak{}n, UpperTheory.\allowbreak{}V.\allowbreak{}HV.\allowbreak{}DescentVanishingReductions.\allowbreak{}v\_\allowbreak{}window\_\allowbreak{}of\_\allowbreak{}automorphy\_\allowbreak{}csd\_\allowbreak{}ss\_\allowbreak{}mono\_\allowbreak{}odd, UpperTheory.\allowbreak{}V.\allowbreak{}HV.\allowbreak{}DescentVanishingReductions.\allowbreak{}vwin\_\allowbreak{}of\_\allowbreak{}hypotheses\_\allowbreak{}H\_\allowbreak{}E\_\allowbreak{}alt, UpperTheory.\allowbreak{}V.\allowbreak{}HV.\allowbreak{}Core.\allowbreak{}of\_\allowbreak{}four\_\allowbreak{}alt, UpperTheory.\allowbreak{}V.\allowbreak{}HV.\allowbreak{}vwin\_\allowbreak{}of\_\allowbreak{}counts, UpperTheory.\allowbreak{}V.\allowbreak{}vwin\_\allowbreak{}of\_\allowbreak{}joint, UpperTheory.\allowbreak{}V.\allowbreak{}vwinAt\_\allowbreak{}of\_\allowbreak{}joint, UpperTheory.\allowbreak{}Top.\allowbreak{}VWin, UpperTheory.\allowbreak{}Top.\allowbreak{}VWinAt, UpperTheory.\allowbreak{}Top.\allowbreak{}VAt, UpperTheory.\allowbreak{}Top.\allowbreak{}VVle}\par}
+\begin{proof}
+We first prove the conditional deduction in~(b), and then discharge all hypotheses at $C_t=401$ (noting why they hold for every $C_t\ge 1$) to obtain~(a).
+
+\emph{Step 1: From the joint window and the minus-part bound to $(\mathrm V_{\psi,C_t})$.}
+Let $C_t\ge 1$, assume the joint window property at exponent $C_t$ (\cref{res:P12.S10.R01}) and the total minus-part bound of \cref{res:P12.S4.R08} with constant $C_b\in\R$. Fix a primitive $\psi$, $\eps\in(0,\tfrac1{52})$, and a page function $\pg\colon\R\to\N$ for $\eps$, and put $t(x):=\floor{x^{C_t}}$.
+
+By \cref{res:P12.S10.R02.L2}~(a), $(\pg,t)$ is $(4,C_t)$-admitted. Applying \cref{res:P12.S10.R01} at exponent $C_t$ to $(\psi,\eps,A_1=4,\pg,t)$ yields $J>0$, $C,P,X_J\in\R$. Since $A_\psi=(\cond,\ker\psi)$ has degree $\ord$, \cref{res:P12.S10.R02.L3}~(a) applied to $(C_b,\ord)$ yields $K\ge 0$; \cref{res:P12.S10.R02.L3}~(b) applied to $(\eps,K,C)$ yields $x_T$; \cref{res:P12.S10.R02.L2}~(d) applied to $(\eps,C_t,\cond)$ yields $x_N$; and \cref{res:P12.S10.R02.L2}~(b) applied to $\eps$ yields $Y_0$. Set $J':=\max(J,1)\ge 1$ and $P':=\max(P,\cond)$, and apply \cref{res:P12.S10.R02.L2}~(c) to $(\eps,J',C_t,P')$ to obtain $X_B$. Put $L:=\max(x_T,x_N,Y_0,2)\ge 2$ and $X_0:=\max(X_J,X_B,L^{J'})\ge L^{J'}\ge 2$. (Although $(\mathrm V_{\psi,C_t})$ formally quantifies $J'$ after $\pg$, the value $J$ constructed in \cref{res:P12.S10.R01} depends only on $K,C_t,\eps,\psi$.)
+
+Let $X\ge X_0$ and let $(q,d)$ be a window pair at $(\eps,X^{1/J'})$. Since $X\ge L^{J'}$, $L\ge 2$, and $J'\ge 1$, we have $X\ge 2\ge 1$ and $X^{1/J'}\ge L\ge\max(x_T,x_N,Y_0,2)$. By \cref{res:P12.S10.R02.L2}~(c) ($X\ge X_B$), $q,d>2X^{C_t}+1$ and $q,d>P'=\max(P,\cond)$; as $q,d$ are primes exceeding $\cond$, $\gcd(qd,\cond)=1$, so $(q,d)$ is a prime pair for $\cond$ with $q,d>P$. By \cref{res:P12.S10.R02.L2}~(b) ($X^{1/J'}\ge Y_0$) and $J\le J'$, $\log(qd)\le (X^{1/J'})^{\eps/4}=X^{\eps/(4J')}\le X^{\eps/(4J)}$. Since $X\ge X_J$, \cref{res:P12.S10.R01} gives $Y\in\R$ with $X^{1/J'}\le X^{1/J}\le Y$ and $Y^2\le X$ such that~(i) and~(ii) of \cref{res:P12.S10.R01} hold on $[Y,Y^2]$.
+
+Fix $x\in[Y,Y^2]$ and a host field $E$ for $(\psi,\pg(x),q,d)$. Note $x\ge Y\ge X^{1/J'}\ge L\ge\max(x_T,x_N,Y_0,2)$. Because $q$ is prime with $q\equiv 3\pmod 8$, \cref{res:P12.S10.R02.L1}~(a) shows that $E$ is a CM field. Clauses~(i) and~(ii) of \cref{res:P12.S10.R01} give finiteness and the $2$-part bound $B_2:=\exp(x^{4\eps/5})$ and plus-part bound $B_+:=\bigl(\operatorname{cond}(E)\,t(x)\bigr)^C+C\exp(x^{4\eps/5})$. Since $\pg(x)\ge 2$, $t(x)\ge 2$, $(q,d)$ is a prime pair for $\cond$, and $E$ is a CM composite field of $(A_\psi,\pg(x),q,d)$ (\LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}isCompField\_\allowbreak{}ofChar}), \cref{res:P12.S4.R08} gives finiteness and the minus-part bound $\mathrm{minusBound}(C_b,\ord,[E:\Q],\operatorname{cond}(E),t(x))$ (where the free/bundled forms of \cref{res:P12.S4.R08} match via \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}thmBc\_\allowbreak{}iff}). By \cref{res:P12.S10.R02.L1}~(b), $1\le\operatorname{cond}(E)\le 2^{\pg(x)+2}\cond\,q\,d$ and $[E:\Q]\le\operatorname{cond}(E)$. Since $\log(qd)\le(X^{1/J'})^{\eps/4}\le x^{\eps/4}$ and $x\ge x_N$, \cref{res:P12.S10.R02.L2}~(d) yields $\log(\operatorname{cond}(E)\,t(x))\le 2x^{\eps/4}$, whence \cref{res:P12.S10.R02.L3}~(a) (with $W=x^{\eps/4}$) bounds $\mathrm{minusBound}$ by $B_-:=K\exp(8x^{\eps/4})$. Three-part assembly (\cref{res:P12.S1.R03}~(c); formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}vvle\_\allowbreak{}of\_\allowbreak{}parts}) yields finiteness of every $\ShaOne{E}{i}$ ($1\le i<t(x)$) and the refined three-part bound in~(b); since $\operatorname{cond}(E)\,t(x)\ge 1$ and $x\ge x_T$, \cref{res:P12.S10.R02.L3}~(b) yields $\VE{t(x)}\le\exp(\tfrac12 x^\eps)$ (only primality, the congruences mod~$8$ and~$16$, and the logarithmic size bounds of \cref{res:P2.S3.R01} are used, not the divisibility conditions on $d+1$; the conditional implication is formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}vwinAt\_\allowbreak{}of\_\allowbreak{}joint}).
+
+\emph{Step 2: Discharging the hypotheses from Theorem~G and the functoriality and counting theorems.}
+We verify that the hypotheses of Step~1 hold at $C_t=401$ (and for every $C_t\ge 1$).
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.8em]
+\item \emph{Galois representations, base change, and classical bundles.} Theorem~G (\cref{res:P10.S9.R01}, proved unconditionally in Part~X using \cref{res:P10.S1.R06,res:P10.S1.R07}) supplies the polarised regular algebraic Galois-representation input, and \cref{res:P10.S8.R10a} supplies isobaric weak base change from definite unitary groups to $\GL_{\mathsf n}$. The remaining local, automorphic, Galois-cohomological, and CM bundles are assembled from \cref{res:A.4.1,res:A.4.2,res:A.4.3,res:A.4.5,res:A.4.6,res:A.4.7,res:A.4.8,res:A.4.9,res:A.4.10,res:A.4.13} (class field theory, CM, Hecke characters, and Brauer induction), \cref{res:A.6.2,res:A.6.3,res:A.6.9,res:A.7.1,res:A.7.2,res:A.7.3,res:A.7.4,res:A.7.5,res:A.8.2,res:A.8.5,res:A.9.7,res:A.10.4,res:A.10.8,res:A.11.1,res:A.11.2,res:A.12.2,res:A.12.4} (representation theory, automorphic forms, $p$-adic Hodge theory, CM elliptic curves, and Galois cohomology), and \cref{res:P2.S1.R04,res:P2.S1.R12,res:P5.S2.R08a,res:P5.S2.R11,res:P5.S2.R16,res:P5.S2.R17,res:P8.S7.R01}; in the formalization, Theorem~G is passed both directly and through an open-image wrapper whose wrapper parameter is ignored by the literature-bundle adapters, which invoke closed archive theorems directly (formalized as \LeanRef{UpperTheory.\allowbreak{}One.\allowbreak{}Join.\allowbreak{}automorphic\_\allowbreak{}window\_\allowbreak{}of\_\allowbreak{}inputs} and \LeanRef{UpperTheory.\allowbreak{}One.\allowbreak{}vwin\_\allowbreak{}of\_\allowbreak{}row}).
+\item \emph{Functoriality bundle.} Combining weak descent from $\GL_{\mathsf n}$ to definite unitary groups for $2\le\mathsf n\le 4$ (\cref{res:A.12.2}~(b)) with~(1), cyclic base change (\cref{res:P10.S8.R11a}), quadratic base change and rank-$2$ descent (\cref{res:P12.S6.R07b}), and Clozel's Galois conjugation theorem (\cref{res:P12.S8.R00a.L2}~(b), \cref{res:A.12.4}~(c)) packages the full functoriality bundle of \cref{res:P12.S8.R00a} (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}HV.\allowbreak{}DescentVanishingReductions.\allowbreak{}published\_\allowbreak{}hypotheses\_\allowbreak{}from\_\allowbreak{}patching\_\allowbreak{}alt}, and propagated through to Theorem~V via \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}v\_\allowbreak{}window\_\allowbreak{}of\_\allowbreak{}literal\_\allowbreak{}automorphy\_\allowbreak{}n}).
+\item \emph{Lemma~K, Theorem~B(a,b), and the minus part.} From \cref{res:A.11.1,res:A.11.2}, Lemma~K (\cref{res:P12.S2.R01}) holds; together with Ferrero--Washington (\cref{res:P12.S3.R06}) and Poitou--Tate comparison (\cref{res:P12.S1.R04}), \cref{res:P12.S3.R13} produces a bundle $K$ satisfying Theorem~B(a,b) for every $C_t\ge 1$. Likewise, \cref{res:P12.S4.R08} (from \cref{res:P12.S4.R06,res:P12.S4.R07}) supplies the total minus-part bound.
+\item \emph{Plus-part counts and automorphy lifting.} From~(2), \cref{res:P12.S8.R08} (resting on \cref{res:P12.S8.R18,res:P12.S8.R21,res:P12.S8.R32,res:P12.S6.R07a}) proves automorphy of irreducible points in rank~$3$; \cref{res:P12.S7.R01} proves Kato's Bloch--Kato vanishing; and \cref{res:P12.S8.R40} (resting on \cref{res:P12.S8.R26,res:P12.S8.R32a,res:P12.S6.R07b,res:P12.S8.R18,res:P12.S8.R02,res:P12.S3.R06}) proves $4$-dimensional automorphy in the symplectic branch. Combined with Lemma~K (\cref{res:P12.S2.R01}), rigidity (\cref{res:P12.S8.R02}), the $X$-datum vanishing (\cref{res:P12.S6.R06}), slope integrality (\cref{res:P12.S6.R07a}), and the Eisenstein congruence number (\cref{res:P12.S6.R11}), these yield Count~I (\cref{res:P12.S8.R08b}), Counts~II and~III (\cref{res:P12.S8.R40a}), and Count~V (\cref{res:P12.S8.R08c}).
+\end{enumerate}
+Combining~(1)--(4) via \cref{res:P12.S10.R01}~(b) gives the joint window property at $C_t=401$ (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}HV.\allowbreak{}jointWin\_\allowbreak{}of\_\allowbreak{}counts}), and Step~1 yields~(a) (formalized as \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}vwin\_\allowbreak{}of\_\allowbreak{}joint} and directly assembled by \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}HV.\allowbreak{}Core.\allowbreak{}of\_\allowbreak{}four\_\allowbreak{}alt} via \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}HV.\allowbreak{}vwin\_\allowbreak{}of\_\allowbreak{}counts}). Moreover, the counts in~(4), Case~Z, Lemma~K, and the minus-part bound \cref{res:P12.S4.R08} do not depend on~$C_t$, while \cref{res:P12.S3.R13} and \cref{res:P12.S8.R08e} (via \LeanRef{UpperTheory.\allowbreak{}V.\allowbreak{}HV.\allowbreak{}thmHV\_\allowbreak{}of\_\allowbreak{}counts}) hold for every $C_t\ge 1$; hence \cref{res:P12.S10.R01}~(a) and Step~1 equally yield $(\mathrm V_{\psi,C_t})$ and the refined bound for every $C_t\ge 1$.
+\end{proof}
+
+% ======================================================================
+\begin{remark}[Relation to Vandiver's conjecture and algebraic $K$-groups]\label{res:P12.S10.R03}\Origin{F}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \emph{Absence of Vandiver's conjecture and algebraic $K$-groups in the formalization.} The archive does not state or use Vandiver's conjecture (or any equivalent of it), nor any identification between $H^2(G_{F,\ell},\Zl(i+1))$ and algebraic $K$-groups $K_{2i}(\cO_F)\otimes\Zl$, nor any vanishing or cyclicity assertions for $K$-groups of $\Z$ (such as $K_{4\mathsf n}(\Z)=0$ or cyclicity of $K_{4\mathsf n-2}(\Z)$).
+
+\item \emph{Comparison with what Part~XII proves.} Rather than a vanishing theorem, Theorem~V (\cref{res:P12.S10.R02}) proves an explicit doubly exponential size bound $\VE{\floor{x^{401}}}\le\exp(\tfrac12 x^\eps)$ on windows $[Y,Y^2]$ for the host CM fields~$E$. Along the way, Part~XII establishes:
+\begin{itemize}[leftmargin=1.5em]
+\item for minus eigenspaces when $\ell$ is odd and $\ell\nmid[E:\Q]$, $i\ge 1$, and a character $\phi\colon\Gal(E/\Q)\to\cO^\times$ (with $\cO\subset\Qlbar$ a discrete valuation ring finite over $\Zl$) corresponds via a cyclotomic action modulo a level $N\ge 1$ (for instance $N=\operatorname{cond}(E)$) to a Dirichlet character $\chi\colon(\Z/N\Z)^\times\to\cO^\times$ with $\chi(-1)=(-1)^{i+1}$, the Kolyvagin--Rubin-type inequality $\len_{\cO}\bigl((\Sha(D_E,i)\otimes_{\Zl}\cO)^{\phi}\bigr)\le v_{\cO}\bigl(N\,(i+2)\#\,B_{i+1,\chi}\bigr)$ (\cref{res:P12.S4.R06}~(b), where $(i+2)\#:=\prod_{p\le i+2,\,p\text{ prime}}p$ is the primorial), which is one direction of a main-conjecture-type bound with an explicit clearing factor, together with a Coates--Sinnott-type Stickelberger annihilation bound for odd $\ell\mid[E:\Q]$ (\cref{res:P12.S4.R07});
+\item the crude doubly exponential bound for $H^2(G_{L,\ell},\Zl(i+1))$ (Lemma~K, \cref{res:P12.S2.R01}), which is the Galois-cohomological shadow of Soul\'e's doubly exponential torsion bound for $K$-groups (\cref{res:A.11.5}), proved directly by pairing Kummer classes with cycles in the homology of $\GL_N(\cO_L)$ without passing through $K$-theory or the Quillen--Lichtenbaum conjecture;
+\item the bounded-rank form of the Ferrero--Washington theorem (\cref{res:P12.S3.R06}, \cref{res:A.11.3}); and
+\item the vanishing $\ShaOne{\Q}{i}=\Sha^1_{\{\ell\}}(\Q,\Ql/\Zl(-i))=0$ in Case~Z when $(\ell-1)\mid 2i$ and $i\ge 2$ is even for odd primes $\ell$ (in particular $\ell\ge 5$ in Case~Z, and $\ell=3$ since $2\mid i$; \cref{res:P12.S5.R02}~(a),(c) and \cref{res:P12.S1.R05}~(c)).
+\end{itemize}
+
+\item \emph{Classical equivalence with Vandiver's conjecture.} For orientation only (not used in the paper), write $\Sha^1_{\{\ell\}}(\Q,M)$ for the subgroup of $H^1(G_{\Q,\ell},M)$ vanishing on $I(A)$ for $A\nmid\ell$ and on $D(A)$ for $A\mid\ell$ (so $\Sha^1_{\{\ell\}}(\Q,\Ql/\Zl(-i))=\ShaOne{\Q}{i}$). Classically, for an odd prime $\ell$, Vandiver's conjecture ($\ell\nmid h(\Q(\zeta_\ell)^+)$) is equivalent to $\ShaOne{\Q}{i}=0$ for all even integers $i\ge 2$: restricting to $\Q(\zeta_\ell)$ (degree $\ell-1$ prime to~$\ell$) identifies $\Sha^1_{\{\ell\}}(\Q,\F_\ell(-i))$ with $\Hom_{\Gal(\Q(\zeta_\ell)/\Q)}(\mathrm{Cl}(\Q(\zeta_\ell))/\ell,\F_\ell(\omega^{-i}))$ (since the prime above $\ell$ is principal), and for even $i$ the Teichm\"uller power $\omega^{-i}$ is even, so these groups vanish for all even $i\ge 2$ if and only if $(\mathrm{Cl}(\Q(\zeta_\ell))/\ell)^+=0$. When $(\ell-1)\nmid i$, the $H^0$-terms at $D_\ell$ vanish (while $\Ql/\Zl(-i)$ is trivial and $\ell$-divisible on $I(A)$ for $A\nmid\ell$) and $\Sha^1_{\{\ell\}}(\Q,\F_\ell(-i))=\ShaOne{\Q}{i}[\ell]$, whereas when $(\ell-1)\mid i$ both vanish (\cref{res:P12.S5.R02}~(a), since $\mathrm{Cl}(\Q)=1$). Under the norm residue isomorphism theorem, this is also equivalent to $K_{4\mathsf n}(\Z)\otimes\Zl=0$ for all $\mathsf n\ge 1$.
+
+\item \emph{Consequence for $\ShaOne{\Q}{i}$ on windows.} Although not formulated as a separate theorem in the formalization, Theorem~V implies a corresponding size bound over~$\Q$ away from primes dividing $[E:\Q]$: for any host field $E$ at a point $x\in[Y,Y^2]$ of \cref{res:P12.S10.R02} (noting $E$ is CM by \cref{res:P12.S10.R02.L1}~(a), so $2\mid[E:\Q]$ and any prime $\ell\nmid[E:\Q]$ is odd) and any prime $\ell\nmid[E:\Q]$, applying \cref{res:P12.S1.R05}~(c) with $U=G_\Q$ gives $V(\Q;i,\mathbf 1)=\len_{\Zl}\ShaOne{\Q}{i}$, while applying \cref{res:P12.S1.R05}~(b),(c) with $F_0=\Q$, $\cO=\Zl$, $\theta=\mathbf 1$, and $U=G_E$ gives $\len_{\Zl}\ShaOne{\Q}{i}=V(\Q;i,\mathbf 1)=\len_{\Zl}(\ShaOne{E}{i}^{G_\Q})\le\len_{\Zl}\ShaOne{E}{i}<\infty$ for every $1\le i<\floor{x^{401}}$ (and indeed the inequality holds for all $i\ge 1$). Summing over all $\ell\nmid[E:\Q]$ and $1\le i<\floor{x^{401}}$ yields
+\[
+\sum_{\ell\nmid[E:\Q]}\log\ell\sum_{1\le i<\floor{x^{401}}}\len_{\Zl}\ShaOne{\Q}{i}\;\le\;\VE{\floor{x^{401}}}\;\le\;\exp\bigl(\tfrac12 x^\eps\bigr).
+\]
+\end{enumerate}
+\end{remark}
+\endgroup

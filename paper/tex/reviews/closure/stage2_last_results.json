@@ -1,0 +1,39 @@
+[
+ {
+  "compiled": true,
+  "results_audited": 10,
+  "exact": 5,
+  "deviations": 1,
+  "wrong": 3,
+  "not_checked": 1,
+  "proofs_reviewed": 12,
+  "proofs_sound": 9,
+  "blockers": 1,
+  "majors": 1,
+  "minors": 4,
+  "outlines_found": 1,
+  "proofs_repaired": 2,
+  "needs_proof_repair": [
+   {
+    "file_key": "P14_S4_c",
+    "unit": "res:P14.S4.R14b.L12",
+    "issue": "(b): assembly of the Fock polynomial map io_O from L15 and L16, with the integrality and generation clauses of pin (p7), is not written: GlobalTheory.FrameRead.CoefMap.exists_ioLFRec (cone 205, of which 154 are L16 and 25 are L15). It is Ledger item (1). L5(b) bounded rows depends on it."
+   }
+  ],
+  "ledger_restored": 0,
+  "ledger_remarks_after": 1,
+  "still_open": [
+   "res:P14.S4.R14b.L1.ledger: (1) io_O assembly in L12(b), exists_ioLFRec (cone 205); (2) inherited from res:P13.S4.R04.ledger: shortValAt_eq_thP, used via P13.S4.R04.L7(i),(iii) in L12(c)"
+  ],
+  "changed_by_referee": [
+   "res:P14.S4.R14b.L9",
+   "res:P14.S4.R14b.L12",
+   "res:P14.S4.R14b.L14",
+   "res:P14.S4.R14f.L5"
+  ],
+  "statements_corrected": 4,
+  "inherited_resolved": 0,
+  "notes": "L14(b) was an outline behind MovedDatum.step; I rewrote it from the Lean. L9(c) and L12 dropped the field equality of OMPins; L14(c) dropped two IsMod clauses. All three are fixed. L5(a) statement not checked: IndefiniteRealisation not unfolded. One Ledger stays, with the open item and one inherited item. Report written: reviews/closure/P14_S4_c.referee4.md.",
+  "label": "referee4:P14_S4_c"
+ }
+]

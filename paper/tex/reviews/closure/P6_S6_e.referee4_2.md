@@ -1,0 +1,67 @@
+# Referee 4 (independent check, referee no. 2 of 2), 9 Dec 2026: P6_S6_e
+
+File: `paper/tex/sections/P6_S6_e.tex` (unit P6.S6.R42). Scope (list 2): statements and proofs of the fourth-pass results `L48`, `L47`, `L46`, `L43`, `L44`, `L45`, `L26`, `L27`, `L28`, `L29`, `L30`, `L32`, `L40`; proofs of `L13`, `L14`, `L15`; the Ledger remarks insofar as they concern these results. Every Lean declaration cited below was read in this run with `rhq.py`/`rhx.py` (statements blind first, then the printed text). Scratch: `paper/tex/build/scratch_referee4_2_P6_S6_e/` (file before this run: `P6_S6_e.orig.tex`; patch `patch1.py`; checks `checkrefs.py`, `checkledger.py`, `crefs.py`).
+Build `build_section.py ... --name P6_S6_e_ref4`: OK, 103 pages, 0 undefined control sequences, 0 multiply defined labels; all `\cref` targets are in the file or in `label_index.tsv` (the new labels `L43`-`L48` are local; they are still missing from the index, as the closing editor reported); every Lean name printed in the 16 results and in the six Ledger remarks exists in the declaration index (apart from the structure names recorded by role); CRLF line ends kept; ASCII only.
+
+## STATEMENT AUDIT
+
+| id | first Lean root | verdict before repair | what differed | fix applied |
+|---|---|---|---|---|
+| res:P6.S6.R42.L48 | `GlobalTheory.T.level_place_frame_exists_alt` | EXACT | `PlacedAlt` = placed conditions without `TopPrim`; `IsTranslate'` = translate; `latLoc`, `intLoc` = completion of `Lambda_{Y,0}` and ring of integers at `v`; quantifiers (exists `e`, `alpha` before all `u`, `f`, `B`, translates, `c`) as printed | none |
+| res:P6.S6.R42.L47 | `GlobalTheory.T.standardPairs_exist_at_levelPrime` (`AdForm.StdEx'`, `StdT`) | EXACT | (a) = `Places`; (b) conductor 1 and tie; (c) `resCard = T`; (d) valuations of `pr(pi)`, `pr(conj pi)`; (e); (f) `b = 1`; (g) = `StdT` (bijection with the primes dividing `pi`, `IsLat`, `HasVal`, which includes membership); the template facts on `T`, `pi` are the laws `T_prime`, `piT_norm`, `piT_cop`, `vT_norm`, `St.G.record_facts` used by the proof | none |
+| res:P6.S6.R42.L46 | `GlobalTheory.T.local_component_measure_relation_alt` | EXACT (correctly proved stronger form) | fewer hypotheses (exactly those `CoreLat.exists_selfDual_core_alt` uses: `(a.x j).L` self-dual, `YRat.Tau`, norm `T_u`, self-dual `L_z'` off `T_u`) and the lattice exhibited; the link is `Link` = (`tau`, `map`, `norm`) field by field; the statement says so | none |
+| res:P6.S6.R42.L43 | `GlobalTheory.T.threeOrbits_gluedCore_atPlace` (`FinPl.OrbitGlued`) | EXACT | (G1)-(G4) = `IsSelfDualC` + `GluedCore` (`unit`, `sum`, `norm`, `lat`); `latV`, `latA`, `grpAt`, `InK`, `IsLatMoved`, `lastKer`, `(lastPair q L).lat = L + q^{-1}O e_*` | none |
+| res:P6.S6.R42.L44 | `GlobalTheory.T.eq_zero_or_exists_inverse_combination_of_separating` | EXACT | -- | none |
+| res:P6.S6.R42.L45 | `GlobalTheory.T.biVacuumOperator_zero_or_left_invertible` (`FinPl.BiInv`) | EXACT | `Places`, `IsStdChar (-1)`, `BiOp`, `OpAt`, `CombAt`, `BiVacAt`, `biComb` checked; "bi-vacuum at P" is defined in `res:P6.S6.R32.L1` only for the spaces of the chain (minor) | (a): one parenthetical unfolds `BiVacAt` for arbitrary `(A,S,A')` |
+| res:P6.S6.R42.L26 | `GlobalTheory.T.placed_bessel_pair_relation_alt` (+ `placed_bessel_pair_identity_alt` for (ii)) | EXACT | placed conditions are the full `PlacedConditions` (with `PrimTop`); `k in rJ_z W` = `J_0`; `St(beta_{Y,0})` = `K_beta`; `redFn = 1` at `P_g` | none |
+| res:P6.S6.R42.L27 | `GlobalTheory.T.all_true_family_geometry_alt` ((a)); `GlobalTheory.T.all_true_family_geometry_column_alt` ((b)) | DEVIATION | (a) EXACT clause by clause; (b): the conclusion "frames and pairs are the standard template ones for the lattices (L_j)" was undefined; in the Lean it is `StdT`, which also asserts `L_j = O_E^{rk X_j}` for `j <= m` | (b) now says: `L_j = O_E^{rk X_j}` for `j <= m` and property (g) of `L47` holds (with `pi = pi_u`) |
+| res:P6.S6.R42.L28 | `GlobalTheory.GeoExists.core_data_of_point` | EXACT | hypotheses `hTy`, `hT0`, `hGT`, `hQG`, `hjj`, `hx`, `hbT`, `hLT`, `hline`, `hn`, `horth`, `hloc`, `R`, `hpre` all rendered; conclusion `A.Is`, `A.c0 = c0`, datum `= a`, `Framed`, `R` | none |
+| res:P6.S6.R42.L29 | `GlobalTheory.T.seeSawUnfoldedVacuaOfShape_proof` (`SeeSaw.VacOfShape`, `VacLaw`) | EXACT (correctly proved stronger form) | the Lean fixes `P` = complement of `P_T`; the printed "for every P disjoint from P_T" is proved on the page from results stated for every `P` | none |
+| res:P6.S6.R42.L30 | `GlobalTheory.T.seesaw_support_off_level_of_lattice_shape` (`SeeSaw.OffOfShape`) | EXACT | `Disjoint w.Q v.tP`, `t.UnrOn (offP v w)` (bf, fb, top) | none |
+| res:P6.S6.R42.L32 | `GlobalTheory.T.seesaw_levelPrime_law_all_tuples` (`SeeSaw.TOfShape`) | EXACT | `WeilOK`, `UnrOn (in tP)`, `UnrK (in tP)`, `cT` formula, `(v.withT (o.S eps) op).Is`, `r > 0` | none |
+| res:P6.S6.R42.L40 | `GlobalTheory.T.seeSawKernelLiftCombination_of_definiteClassData` (+ the `PerX`, `RdX` roots) | EXACT | `c.Is`, `(t s).Is`, `ClsPinD t` | none |
+
+## PROOF REVIEW
+
+| id | verdict | severity | the issue with the Lean evidence | the fix |
+|---|---|---|---|---|
+| res:P6.S6.R42.L48 | OPEN | major | Steps 1-4(a),(b) match `LineAtG.line_atG_alt`, `LevelLine.line_indep_alt`, `single_alt`, `cond_iff`, `line_moved`, `line_bes`, `sc_mul` line by line (the constants `kappa = sc_0 xi^rho varpi`, `kappa' = sc_0(-h_z/xi)(-1/xi)^{rho-1}varpi^{2rho+1}` and the units redone). Step 4(c) asserted `e_0(B_{0,rS}) = s mu g^{rS} e_R(0)` behind `LineIdeal.first_vec` (9): its proof compares `B` with the framed datum of the same line vector (`exists_sBes_scaled_dual`) and uses `FirstVec.first_eq` (7, 90 lines: equal flag unipotent groups and Bessel characters force the change of isotropic basis to fix `e_0`), a real argument on no page | 4(c) now states what the comparison is and that it is asserted; restored as `L8led`(c) (the editor had dropped the level-place item of `L8led`(b) as if `L48` closed it entirely) |
+| res:P6.S6.R42.L47 | SOUND | -- | follows `StdExProof.stdEx'`; split points, injectivity, characters/frames, valuations (`val_pr_eq_one`), pairs (`scPair`, `isLat_std`) checked | none |
+| res:P6.S6.R42.L46 | SOUND | -- | follows `CoreLat.exists_selfDual_core_alt`: Step 1 rank bound, Step 2 transport with `s=-1`, Step 3 `line_mat_eq` and `s=1`, Step 4 block sum; all computations redone | none |
+| res:P6.S6.R42.L43 | SOUND | minor | follows `FinPl.orbitGlued`; Steps 1-2 = `zero_col_mem`, `glued_last_integral` (facts (a) `csec_mem_iff`, (b) `pairing_inv`, (c) `form_frame`); Step 3 = `smul_gluedS_cases` (cases redone); Step 4 with `splitPlaceHermitianFrame_properties` | none (the parenthetical "that is, a glued core ... (S4)" omits the `unit` clause; harmless because (G1) states it) |
+| res:P6.S6.R42.L44 | SOUND | -- | both inductions of `isolate_abstract` redone (coset formula, projection with `Q = a(gamma)^{-1}T(gamma) - chi(x_1,gamma)`, left inverse via `T(-x_0)`) | none |
+| res:P6.S6.R42.L45 | SOUND | -- | follows `FinPl.biInv_main`: (i)-(v) of `L44` from `twoT_mul`, `twoT_comm`, `latO_ann_at`; signs from `VacSign.latO_acts_by_signs` (idempotent halves, `idem_latO`); `op'` = `ofK`; (b) = `comp_part`, `HeisComb.main` | none |
+| res:P6.S6.R42.L26 | OPEN | blocker | (i) case (1) via `L48` correct (`centralRatio_stabLoc_atLevel_alt`); case (2) open in `L8led`(b) as before; case (3) asserted the common line ideal at all places outside `P_G` and the `T`-places (an essential step: almost all places) behind `LineIdeal.common_line_alt` (8), whose proof is `LineIdeal.single_alt` plus the descent of the line ideal along the chain `LineIdeal.all_ideal` (12; `last_ideal` 10, `top_line`, `step_down`, `prim_down`: top primitivity, (S2), (S3), conductor of `psi`) and `first_vec` (9); recorded in no Ledger; `all_ideal`, `first_vec` also enter case (2) through `T.mul_incA_eR_zero_mem_latV_iff_mem_intAt` but lie outside the 77 of `L8led`(b). (ii) matches `centralRatio_red_eq_one_alt` (sketch of `base_moves_vector_z_alt_bis`, 22, with its key idea, acceptable) | case (3) now states what is computed and that it is asserted; `L8led`(c) records it with sizes |
+| res:P6.S6.R42.L27 | OPEN | minor | (a)(v) explicit and correct (`true_family_vacuum_data_alt`); (b) cites `L47`, but did not say why `L47` applies (the lattices of pinned definite data are standard: `hPin.xs` in `LevPrimeData.data_preT_alt`); the pinning constant step rests on `L9led`(b) | one clause added in the proof of (b) |
+| res:P6.S6.R42.L28 | OPEN | minor | Step 3's use of `L46` is correct (its (H1)-(H4) hold by coherence of `x_j`, Step 1 (`YRat.Tau`) and the hypotheses on `zeta_0`, `L_z`); the open items are in `L9led`. Not repaired: the cone of `core_data_of_point` (539) exceeds what `L9led` lists for `L28` (337, plus `L46`, 19) by about 180 declarations of small local verifications cited by pointer (e.g. `JacMono.monoAt_of_jacFrame` 17, `SeeSaw.SplitLat.isSelfDualC_splitL` 11, `T.goodPosition_splitLines_read_completions_at_place` 11, `T.exists_symData_symRead_at_type_places` 12, `LevPin.exists_levelData_alt` 9); not audited one by one in this run | none |
+| res:P6.S6.R42.L29 | SOUND | -- | assembly `SeeSaw.VacShape.vacOfShape` of `res:P6.S7.R18.L25`, `L26`(c), `L27`, whose printed statements were read and give what is used for arbitrary `P` | none |
+| res:P6.S6.R42.L30 | OPEN | -- | follows `offOfShape_of_supp` and `FinPl.suppSecond_holds`; Case 2 uses `L43` correctly and states that the vanishing theorem (`L12led`(b)) is open | none |
+| res:P6.S6.R42.L32 | OPEN | major (outline) | Case 1 and Case 2 cite by pointer ten local glued-place inputs besides the three entry points listed in `L12led`(d): `vacuumChangeAtSplitPlaces_proof` (13), `doubleStepSmallPairsValueAllGluedSplitPlaces_proof` (15), `lastKernelDatum_in_lastLineFrame_at_levelPrime` (8), `lastSeeSaw_combinations_operatorDatum` (19), `smallPairPairingAllGluedPlaces_proof` (13), `epsilonFourierProduct_bijective_gluedPlaces` (5), `seesawLastStage_chars_unramified_at_levelPrime` (30, not even named on the page), `gluedPlaceSourceConstant_proof` (9), `ExtZero.extFun_tensRow` (6), `extFun_tensCol_sum` (5); the Case 1 status sentence pointed to `L12led` for (b), (d) but `L12led` did not list them | Case 2 status sentence added; `L12led`(d) now lists all of them with sizes; summary Ledger updated (about 780) |
+| res:P6.S6.R42.L40 | OPEN | -- | (iii) and (i) correct; the new averaging argument of (i) matches `KJAvg.avg_span` (`Q`, `hQ`, `heq`) and gives the hypothesis of `res:P6.S7.R21.L6` (transpose conventions as corrected in `L38`); (ii) rests on `L15led`(c) | none |
+| res:P6.S6.R42.L13 | OPEN | minor | assembly faithful to `Fam.colSide_alt`; constants and (C7), (C8) computed on the page; local inputs recorded in `L13led`, which abbreviated 21 entry points with `\dots` | `L13led`: full names written (all verified in the index) |
+| res:P6.S6.R42.L14 | SOUND | -- | follows `FamPlaced.placedP_of_allTrue`; primitivity (`prim_std`) and base lattices (`lattice_eq_base_off_twist_alt`) argued on the page; local data via `L35` | none |
+| res:P6.S6.R42.L15 | OPEN | -- | assembly of printed lemmas; Step 7(d) ratio computation redone (needs `j+1<m`, true); open sub-results are in `L37`, `L39`-`L42` and `L15led` | none |
+
+## LEDGER REMARKS
+
+Six remarks titled Ledger remain: `L8led`, `L9led`, `L12led`, `L13led`, `L15led`, `Ledger`. No new remark was created; one item was restored.
+- `L8led`: opening now names `L48` among the results with open sub-theorems; new item (c) restores the part of the level-place line ideal that the fourth pass had marked as closed by `L48`: `LineIdeal.first_vec` (9, via `FirstVec.first_eq` 7), and records the common line ideal of `L26`(i) case (3): `LineIdeal.common_line_alt` (8) with `LineIdeal.all_ideal` (12, via `last_ideal` 10); it notes that `all_ideal` and `first_vec` also enter item (b).
+- `L9led`: unchanged (the `L46`, `L47` closures are correct); see the `L28` row for a possible understatement not audited here.
+- `L12led`: (d) extended by the ten local inputs of `L32` listed above.
+- `L13led`: entry points written in full; content unchanged.
+- `L15led`: unchanged; (c) is consistent with the new proof of `L40`(i).
+- `Ledger` (summary): `L48` moved from the completely proved results to the clusters; `L8led` about 480 and `L12led` about 780 declarations.
+Inherited items: none (no remark of this file cites a Ledger of another file).
+
+## CHANGED BY THE REFEREE
+
+res:P6.S6.R42.L27
+res:P6.S6.R42.L45
+
+(Statements: `L27`(b) wording of its conclusion, `L45`(a) one parenthetical. Proofs changed: `L48` (Step 4(c) status), `L26` (case (3) status), `L27` (why `L47` applies), `L32` (Case 2 status). Remarks changed: `L8led`, `L12led`, `L13led`, `Ledger`.)
+
+## REQUESTS TO OTHER FILES
+
+- `reviews/label_index.tsv` (generated): `res:P6.S6.R42.L43` to `L48` and the equation labels of the fourth pass are still not registered.
+- `P16_S13_a.tex` / `P16_S15.tex` (generated tables): `L48` is no longer completely proved; the open counts of `L8led` (about 480) and `L12led` (about 780) change.
+- A next closing pass on this file: the cheapest items are `LineIdeal.first_vec` (9) and `LineIdeal.all_ideal` (12, self-contained in `IntOfSmul.lean`), which together would close `L8led`(c) and the shared part of (b); the flag unipotent group needed for `first_vec` is defined in `res:P6.S6.R13`(e).

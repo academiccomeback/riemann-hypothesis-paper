@@ -1,0 +1,667 @@
+% P6_S10_a.tex -- Part VI, section 10, chunk 1 of 2: units P6.S10.R01 to P6.S10.R14 (file order).
+\section{Level primes and the bottom lattices $M_u$}
+
+This section treats the bottom of the column chain of a point. For every word $u$ it defines the \emph{level target} $X_u$, a closed expression in masses, local indices at the two level primes $g_0,g_1$, Vandermonde products of the Harish-Chandra parameters and formal degrees (\cref{res:P6.S10.R01}); it evaluates $\log X_u$ in closed form (\cref{res:P6.S10.R03}), bounds it above and below and in its variation over the words (\cref{res:P6.S10.R06}, \cref{res:P6.S10.R05}); it produces the level primes $\Tu u=\pi\bar\pi$ in the windows $[T^\ast(u),(1+\frac1{fk})T^\ast(u)]$ (\cref{res:P6.S10.R07}) and derives the size of $\log\Tu u$ and the counting clause (\cref{res:P6.S10.R08}). The second half computes the slope of the bottom lattice $\Mu u$ exactly from its coordinates (\cref{res:P6.S10.R09} to \cref{res:P6.S10.R12}) and prepares the upper bound for $\mumax(\Mu u)$ by short vectors and class evaluation maps (\cref{res:P6.S10.R13}, \cref{res:P6.S10.R14}). These results feed the division link (Part~XIII), the size of the level primes on the working class (\cref{res:P14.S3.R03a}) and the side facts of the global link (\cref{res:P14.S7.R02a}).
+
+\smallskip
+\noindent\emph{Standing notation.} $\mathsf P$ is a point (\cref{res:P3.S4.R02}), with ranks $(k,m,t)$, $f=2n$, $r=k+m-1$, $r_S=\frac m2-1$ (so $r=2r_S+k+1$), host field $E$ of degree $[E:\Q]=2f$ with its $f$ complex places, root discriminant $\rd_E$, and
+\[
+v_E=\rd_E/2 ;
+\]
+this is the number $v$ of \cref{res:P5.S3.R01} for the field $E$ (there $v=\abs{d_E}^{1/2f}/2$, and $\abs{d_E}^{1/2f}=\rd_E$). $\Pl$ is the set of places (with $f$ elements), $g_0\ne g_1$ are the two level primes of the host, $\mathcal W$ is the set of words with base word $u_\ast$, $P^u(\rho)=(\mathbf u^u(\rho),\mathbf v(\rho),\mathbf b(\rho),\mathbf e(\rho))$ ($\rho\in\Pl$) are the Harish-Chandra parameters of the word $u$ and $\Delta$ is the coding constant (\cref{res:P3.S4.R01}). Recall $u^u_i(\rho)>v_i(\rho)>u^u_{i+1}(\rho)$, $u^u_k(\rho)>-b_1(\rho)$ and $b_{j+1}(\rho)-b_j(\rho)\ge t+3$; in particular $\mathbf u^u(\rho)$ is strictly decreasing. The numbers $d_\sigma(\rho)>0$ are the formal degrees of the point (\cref{res:P3.S4.R01e}~(X2)), $\vol$ is the volume function of \cref{res:P3.S4.R02}~(P2) and $\Yind0$ is the indefinite space of the chain (\cref{res:P3.S4.R01a}~(C5)). For $M\ge1$, $\mathrm{mass}(I_M)$ is the mass of the standard lattice $\cO_E^M\subset E^M$ for the form $\sum_i\bar x_iy_i$ (\cref{res:P5.S3.R01}); it is positive (\cref{res:P5.S2.R08a}). For a scale $(x,\eps,J)$ (\cref{res:P2.S4.R01a}) we write $\Lx=x^{\eps}$, $b=e^{\Lx}$, $a=xb$; then $1\le\Lx$ since $x>1$. Euler's number is written $\mathrm e$.
+
+%=====================================================================
+\begin{definition}[$d_u$, $D^\ast$, the level target $X_u$, the level prime $T_u$]\label{res:P6.S10.R01}\Origin{F}
+Let $\mathsf P$ be a point.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item \emph{Vandermonde products.} For $N\ge1$ and $y=(y_1,\dots,y_N)\in\R^N$ put
+\begin{gather*}
+\operatorname{vand}(y)=\prod_{1\le i<i'\le N}(y_i-y_{i'}),\qquad \operatorname{sf}(N)=\prod_{i=0}^{N-1}i!,\\
+\dim V(y)=\operatorname{vand}(y)/\operatorname{sf}(N).
+\end{gather*}
+If $y$ is strictly decreasing, $\operatorname{vand}(y)>0$ and $\dim V(y)>0$.
+\item \emph{Local indices.} For a prime $g$, $N\ge1$ and a set $H$ of matrices in $\GL_N(\F_g)$ put $[\GL_N(\F_g):H]=\abs{\GL_N(\F_g)}/\abs H$. Let $N_k\subset M_k(\F_g)$ be the set of upper unitriangular matrices. Let $\beta\colon\{1,\dots,r\}\to\{1,\dots,2r_S+1\}$ be $\beta(i)=i$ for $i\le r_S$, $\beta(i)=r_S+1$ for $r_S<i\le r_S+k+1$ and $\beta(i)=i-k$ for $i>r_S+k+1$ (the indices $r_S+1,\dots,r_S+k+1$ form one block). Let $P_r\subset M_r(\F_g)$ be the set of matrices $A$ with $A_{ii}=1$ for all $i$; $A_{ii'}=0$ whenever $\beta(i')<\beta(i)$; $A_{ii'}=0$ whenever $\beta(i)=\beta(i')$ and $i'<i$; and $A_{i,r_S+k+1}=0$ whenever $i\ne r_S+k+1$ and $\beta(i)=r_S+1$. Both sets consist of upper unitriangular matrices, hence lie in the general linear group.
+\item \emph{The two products.} For a word $u$,
+\begin{gather*}
+\mathrm{du}^\ast(u)=\mathrm{mass}(I_k)\prod_{i=0,1}[\GL_k(\F_{g_i}):N_k]^{f}\prod_{\rho\in\Pl}\dim V(\mathbf u^u(\rho)),\\
+\mathrm D^\ast=\vol(\Yind0)\prod_{i=0,1}[\GL_r(\F_{g_i}):P_r]^{f}\prod_{\rho\in\Pl}d_\sigma(\rho).
+\end{gather*}
+Both are positive: $\mathrm{mass}(I_k)>0$, $\vol(\Yind0)>0$, $d_\sigma(\rho)>0$, $\mathbf u^u(\rho)$ is strictly decreasing, and the local indices are positive by \cref{res:P6.S10.R02}.
+\item \emph{Level target and level window.} $X_u=(\mathrm D^\ast/\mathrm{du}^\ast(u))^{1/(fk)}$, so $\log X_u=\frac1{fk}\log(\mathrm D^\ast/\mathrm{du}^\ast(u))$; for a real $\Gamma>1$, $T_\ast(u)=X_u\,\Gamma^{-2/(fk)}$. A level prime of $u$ for $\Gamma$ is a prime $\Tu u$ with $T_\ast(u)\le\Tu u\le(1+\frac1{fk})T_\ast(u)$.
+\item \emph{Data constraints.} Let $(x,\eps,J)$ be a scale (any scale; in the application it is the scale of the size data of the point), let $C_B,C_A,\Delta'\in\R$ and let $\tilde w=(\tilde w_j(\rho))_{1\le j\le m,\,\rho\in\Pl}$ be real numbers (in the application $\Delta'=\Delta$ is the coding constant and $\tilde w_j=w_j$ are the lift weights). The conditions $(\mathrm B)=(\mathrm B;C_B,\Delta',\tilde w)$ are:
+\begin{itemize}[leftmargin=2.6em]
+\item[(B1)] $\pi\le v_E$ and $\log v_E\le\Lx$;\quad (B2) $f\le x^{C_B}$ and $m^2\Lx\le k\le x^{C_B}$;\quad (B3) $(kb)^8\le g_i$ and $\log g_i\le C_B\Lx$ ($i=0,1$);
+\item[(B4)] $\Delta'\ge1$; for every $\rho$: $0\le v_i(\rho)\le4k\Delta'$ ($1\le i\le k-1$) and $v_i(\rho)-v_{i+1}(\rho)=4\Delta'$ ($1\le i\le k-2$);
+\item[(B5)] for every word $u$, every $\rho$ and $2\le l\le k-1$: $u^u_l(\rho)\in\{v_{l-1}(\rho)-\tfrac12,\ v_{l-1}(\rho)-\tfrac12-\Delta'\}$;
+\item[(B6)] if $\rho$ is a top place: $u^u_1(\rho)\le2a$ and $u^u_k(\rho)\ge-a$ for every word $u$;
+\item[(B7)] if $\rho$ is not a top place: $4k\Delta'\le u^u_1(\rho)-v_1(\rho)\le8k\Delta'$ and $u^u_k(\rho)=v_{k-1}(\rho)-\frac12$ for every word $u$;
+\item[(B8)] for $1\le j\le m$: $0<\tilde w_j(\rho)$, $b_j(\rho)<\tilde w_j(\rho)$, $\abs{\tilde w_j(\rho)-b_j(\rho)}\le b_j(\rho)/x$; for $1\le j\le m-1$: $\tilde w_j(\rho)<b_{j+1}(\rho)$;
+\item[(B9)] $4k\Delta'\le b_1(\rho)/x$ and $\tilde w_m(\rho)\le2b$;
+\item[(B10)] (\emph{gap}) $b_{j+1}(\rho)-b_j(\rho)\ge r^{19}f^5\Lx/C_B$ for $1\le j\le m-1$ (for $C_B=0$ the quotient is read as $0$, as in the formalization).
+\end{itemize}
+The conditions (B) can hold only if $C_B>0$: for $C_B\le0$, (B2) would give $5\le k\le x^{C_B}\le1$, as $x>1$ and $k\ge m+3\ge5$ (\cref{res:P2.S4.R01b}). So the convention in (B10) concerns a vacuous case.
+The conditions $(\mathrm A)=(\mathrm A;C_A,\Delta')$ are: (A1) $\log(2v_E)\le\Lx$; (A2) $\log g_i\le C_A\Lx$ ($i=0,1$); (A3) $44\le m\le k$, $m\le x$ and $\log(2k)\le\Lx$; (A4) $u^u_1(\rho)-u^u_k(\rho)\le2a$ for all $u,\rho$; (A5) if $\rho$ is a top place: $4k\Delta'\le u^u_1(\rho)-v_1(\rho)$ and $u^u_k(\rho)\le-4k\Delta'$ for every word $u$.
+\end{enumerate}
+At a point the member of $u$ carries an integer $d^\ast_u\ge1$, reals $D^\ast_{T,u}>0$, $\Gamma_u>1$ and the prime $\Tu u$ with $T^\ast_u=(D^\ast_{T,u}/d^\ast_u)^{1/(fk)}\Gamma_u^{-2/(fk)}\le\Tu u\le(1+\frac1{fk})T^\ast_u$ (\cref{res:P3.S4.R02}~(P5), (P6)); these are data. At the points of a family the compatibility bundle identifies them with the products above: $d^\ast_u=\mathrm{du}^\ast(u)$ and $D^\ast_{T,u}=\Dstar=\mathrm D^\ast$ (\cref{res:P3.S4.R08a}, \cref{res:P3.S4.R09}~(F14)), so that $T^\ast_u=T_\ast(u)$ for $\Gamma=\Gamma_u$ and $\Tu u$ is a level prime of $u$ for $\Gamma_u$; and the numbers $d_\sigma(\rho)$ are tied to formal degrees by the basic tie (e) of \cref{res:P3.S4.R08a}.
+\end{definition}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}vand, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}facProd, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}dimV, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}IsUnitri, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}blk, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}IsRowLev, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}idxColLoc, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}idxRowLoc, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}idxPi, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}idxSig, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}idxLoc, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}duStarP, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}DstarP, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}duStarU, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}DstarD, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}logXuD, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}volY0, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}massI, Formalism.\allowbreak{}BasicNotions.\allowbreak{}ColumnsAtT.\allowbreak{}Xu, Formalism.\allowbreak{}BasicNotions.\allowbreak{}ColumnsAtT.\allowbreak{}Tstar, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}DataB, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}GapA, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}RowsA, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}DataA, Formalism.\allowbreak{}BasicNotions.\allowbreak{}Host.\allowbreak{}v}\par}
+
+%=====================================================================
+\begin{lemma}[Local indices]\label{res:P6.S10.R02}\Origin{F}
+Let $g$ be a prime, $k\ge1$, $m\ge2$ even, $r=k+m-1$, $r_S=\frac m2-1$, and $\pi_N(g)=\prod_{i=1}^N(1-g^{-i})$. Then
+\[
+[\GL_k(\F_g):N_k]=g^{k(k+1)/2}\pi_k(g),\qquad [\GL_r(\F_g):P_r]=g^{(r^2+3k+1+2r_S)/2}\pi_r(g)
+\]
+(the exponents are integers), $1-2g^{-k-1}\le\pi_r(g)/\pi_k(g)=\prod_{M=k+1}^{r}(1-g^{-M})\le1$. Moreover $\frac12\le\pi_N(g)\le1$ for every $N\ge0$ and every integer $g\ge3$, prime or not. Consequently, for two primes $g_0,g_1$ and $f\ge1$,
+\[
+\frac{\prod_{i=0,1}[\GL_r(\F_{g_i}):P_r]^f}{\prod_{i=0,1}[\GL_k(\F_{g_i}):N_k]^f}=(g_0g_1)^{f\,m(2k+m-1)/2}\prod_{i=0,1}\prod_{M=k+1}^{r}(1-g_i^{-M})^{f}.
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}local\_\allowbreak{}index\_\allowbreak{}formulas\_\allowbreak{}and\_\allowbreak{}bounds, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}index\_\allowbreak{}product\_\allowbreak{}formulas\_\allowbreak{}and\_\allowbreak{}ratio, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}LocalIndexFormulasAndBounds, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}IndexProductFormulasAndRatio, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}local\_\allowbreak{}index\_\allowbreak{}at\_\allowbreak{}place, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}card\_\allowbreak{}GL\_\allowbreak{}eq\_\allowbreak{}pow\_\allowbreak{}mul\_\allowbreak{}prod', Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}partial\_\allowbreak{}product\_\allowbreak{}bounds, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}rowLevCard\_\allowbreak{}holds, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}card\_\allowbreak{}free\_\allowbreak{}positions, Formalism.\allowbreak{}LogVandermondeBounds.\allowbreak{}StandardLattice.\allowbreak{}eulerProductBounds}\par}
+\begin{proof}
+\emph{Orders.} $\abs{\GL_N(\F_g)}=\prod_{i=0}^{N-1}(g^N-g^i)=g^{N^2}\pi_N(g)$ (count the bases column by column). A matrix of $N_k$ is determined by its $k(k-1)/2$ entries above the diagonal, all free, so $\abs{N_k}=g^{k(k-1)/2}$ and $[\GL_k:N_k]=g^{k^2-k(k-1)/2}\pi_k=g^{k(k+1)/2}\pi_k$. A matrix of $P_r$ equals the identity outside the positions $(i,i')$ with $\beta(i)<\beta(i')$ or with $r_S<i<i'\le r_S+k$; the latter are the positions above the diagonal inside the block of size $k+1$ which are not in its last column. These positions are free: the conditions defining $P_r$ say exactly that all other entries are those of the identity. The blocks have sizes $1$ ($2r_S$ times) and $k+1$, so the first kind of positions number $\binom r2-\binom{k+1}2=r_S(2k+1+2r_S)$ (insert $r=2r_S+k+1$), and the second kind $k(k-1)/2$. Hence $\abs{P_r}=g^{e_P}$ with $e_P=r_S(2k+1+2r_S)+k(k-1)/2$, and $2(r^2-e_P)=r^2+3k+1+2r_S$, as one sees by expanding $r^2=(2r_S+k+1)^2$; the right side is even since $r\equiv k+1\pmod 2$. This gives the second index.
+
+\emph{Bounds.} Put $y=g^{-1}$. If $0\le y\le\frac12$, then for $c\ge0$ and $N\ge0$, $P_N:=\prod_{M=c+1}^{c+N}(1-y^M)$ satisfies $1-2y^{c+1}+2y^{c+N+1}\le P_N\le1$: the upper bound because each factor lies in $[0,1]$, the lower one by induction, since $P_{N+1}=P_N(1-y^{c+N+1})\ge(1-2y^{c+1}+2y^{c+N+1})(1-y^{c+N+1})$ and the difference between the right side and $1-2y^{c+1}+2y^{c+N+2}$ equals $y^{c+N+1}\bigl[(1-2y)+2(y^{c+1}-y^{c+N+1})\bigr]\ge0$. With $c=k$, $N=r-k$ this gives $1-2g^{-k-1}\le\pi_r/\pi_k\le1$ ($g\ge2$). If $g\ge3$, $y\le\frac13$: by induction $(1-y)\pi_N\ge1-2y+y^{N+1}$ (for $N=0$ it is $1-y\ge1-2y+y$; the step uses $(1-2y+y^{N+1})(1-y^{N+1})\ge1-2y+y^{N+2}$: the difference of the two sides is $y^{N+1}(y-y^{N+1})\ge0$, as $y^{N+1}\le y$; this part of the argument uses only that $g$ is an integer $\ge3$), so $(1-y)\pi_N>1-2y\ge\frac{1-y}2$ because $y\le\frac13$, i.e. $\pi_N\ge\frac12$; and $\pi_N\le1$.
+
+\emph{Ratio.} By the two formulas the ratio is
+\[
+\prod_i\bigl(g_i^{(r^2+3k+1+2r_S)/2-k(k+1)/2}\,\pi_r(g_i)/\pi_k(g_i)\bigr)^f,
+\]
+and $(r^2+3k+1+2r_S)-k(k+1)=m(2k+m-1)$ (expand with $m=2r_S+2$, $r=k+m-1$); $m(2k+m-1)/2$ is an integer since $m$ is even.
+\end{proof}
+
+%=====================================================================
+\begin{proposition}[Closed form of $\log X_u$]\label{res:P6.S10.R03}\Origin{F}
+Let $\mathsf P$ be a point and assume
+\begin{itemize}[leftmargin=2.6em]
+\item[(MR)] $\mathrm{mass}(I_M)/\mathrm{mass}(I_{M-1})=R(M)$ for every $M\ge3$, where $R(M)=\bigl((M-1)!\,(v_E/\pi)^M\bigr)^f(2v_E)^{-f/2}L_E(M,\eta^M)$ and $L_E(M,\eta^M)>0$ are as in \cref{res:P5.S3.R01} for the field $E$ (the form of \cref{res:P5.S3.R08});
+\item[(VM)] $\vol(\Yind0)=\mathrm{mass}(I_r)$ (the form of \cref{res:P5.S3.R17}).
+\end{itemize}
+Then for every word $u$
+\begin{multline*}
+fk\log X_u=f\Bigl((m-1)k+\frac{m(m-1)}2\Bigr)\log\frac{v_E}\pi-f\,\frac{m-1}2\log(2v_E)\\
++\sum_{M=k+1}^{r}\log L_E(M,\eta^M)+f\,\frac{m(2k+m-1)}2\log(g_0g_1)\\+f\sum_{i=0,1}\sum_{M=k+1}^{r}\log(1-g_i^{-M})+\sum_{\rho\in\Pl}\log\frac{d_\sigma(\rho)\operatorname{sf}(r)}{\operatorname{vand}(\mathbf u^u(\rho))}.
+\end{multline*}
+\end{proposition}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}log\_\allowbreak{}word\_\allowbreak{}scale\_\allowbreak{}closed\_\allowbreak{}form, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}LemmaFiveOneIdentity, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}family\_\allowbreak{}of\_\allowbreak{}global\_\allowbreak{}statements, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}identity\_\allowbreak{}five\_\allowbreak{}one\_\allowbreak{}of\_\allowbreak{}aux2b\_\allowbreak{}of\_\allowbreak{}aux2v, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}log\_\allowbreak{}mass\_\allowbreak{}ratio\_\allowbreak{}telescoping, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}log\_\allowbreak{}mass\_\allowbreak{}ratio\_\allowbreak{}formula, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}MassRatio\textsubscript{2}, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}VolumeEqMass\textsubscript{2}, GlobalTheory.\allowbreak{}LevelPrimeUpper.\allowbreak{}log\_\allowbreak{}ratio\_\allowbreak{}eq,Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}BaseVolumeEqualsMass, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}ratioH}\par}
+\begin{proof}
+All quantities below are positive (\cref{res:P6.S10.R01}~(c), and $1-g_i^{-M}\ge\frac12$, $L_E(M,\eta^M)>0$), so the logarithms are defined. Since $k\ge m+3\ge5$, (MR) applies to every $M$ with $k<M\le r$, and telescoping gives $\mathrm{mass}(I_r)=\mathrm{mass}(I_k)\prod_{M=k+1}^rR(M)$. By (VM), the definitions and \cref{res:P6.S10.R02},
+\begin{multline*}
+\frac{\mathrm D^\ast}{\mathrm{du}^\ast(u)}=\prod_{M=k+1}^rR(M)\cdot(g_0g_1)^{fm(2k+m-1)/2}\\
+\cdot\prod_{i}\prod_{M=k+1}^r(1-g_i^{-M})^f\cdot\prod_\rho\frac{d_\sigma(\rho)}{\dim V(\mathbf u^u(\rho))}.
+\end{multline*}
+Take logarithms. First, $\log R(M)=f\log(M-1)!+fM\log(v_E/\pi)-\frac f2\log(2v_E)+\log L_E(M,\eta^M)$; summing over $k<M\le r$ (there are $m-1$ values, with $\sum_M M=(m-1)k+\frac{m(m-1)}2$ and $\sum_M\log(M-1)!=\log\operatorname{sf}(r)-\log\operatorname{sf}(k)$),
+\begin{multline*}
+\sum_{M=k+1}^r\log R(M)=f\bigl(\log\operatorname{sf}(r)-\log\operatorname{sf}(k)\bigr)+f\Bigl((m-1)k+\frac{m(m-1)}2\Bigr)\log\frac{v_E}\pi\\
+-f\frac{m-1}2\log(2v_E)+\sum_{M}\log L_E(M,\eta^M).
+\end{multline*}
+Second, since $\dim V(\mathbf u^u(\rho))=\operatorname{vand}(\mathbf u^u(\rho))/\operatorname{sf}(k)$,
+\[
+\log\frac{d_\sigma(\rho)}{\dim V(\mathbf u^u(\rho))}=\log\frac{d_\sigma(\rho)\operatorname{sf}(r)}{\operatorname{vand}(\mathbf u^u(\rho))}-\bigl(\log\operatorname{sf}(r)-\log\operatorname{sf}(k)\bigr),
+\]
+and $\abs\Pl=f$. Adding, the terms $\pm f(\log\operatorname{sf}(r)-\log\operatorname{sf}(k))$ cancel and $fk\log X_u=\log(\mathrm D^\ast/\mathrm{du}^\ast(u))$ is the stated sum.
+\end{proof}
+
+\begin{remark}
+The first formal statement of \cref{res:P6.S10.R03} assumes, in place of (VM), that $\vol(W)=\mathrm{mass}(I_{\operatorname{rk}W})$ for every signature-compatible hermitian space datum $W$ over $E$ (\cref{res:P3.S4.R01a}) whose signature is $(\operatorname{rk}W,0)$ at every place, or $(P,Q)$ with $P\ge2$ at every place; this contains (VM) as the case $W=\Yind0$, of signature $(k+r_S,r_S+1)$. The form with (VM) alone, printed above, is also proved in the formalization (third entry of the Lean line), and the proof above uses (VM) only.
+\end{remark}
+
+%=====================================================================
+\begin{proposition}[Formal degree against Weyl dimension (interface)]\label{res:P6.S10.R04}\Origin{F}
+Let $\mathsf P$ be a point and $(s^+,s^-)=(k+r_S,\,r_S+1)$ the signature of $\Yind0$ (\cref{res:P3.S4.R01a}~(C5)); $s^++s^-=r$. For $\rho\in\Pl$ put
+\[
+\lambda_\rho=\bigl(v_1(\rho),\dots,v_{k-1}(\rho),-b_1(\rho),\dots,-b_m(\rho)\bigr)\in\Z^r,
+\]
+a strictly decreasing vector (as $v_{k-1}(\rho)>u_k(\rho)>-b_1(\rho)$), with the sign vector $\epsilon\in\{\pm\}^r$, $\epsilon_i=+$ for $i\le k-1$ and $\epsilon_{k-1+j}=+$ for odd $j$, $=-$ for even $j$ (so $\epsilon$ has $s^+$ signs $+$). For $\lambda\in\R^r$ and $i<i'$ let $\operatorname{sep}(i,i')$ be the number of $i''$ with $i<i''<i'$ and $\epsilon_{i''}\ne\epsilon_i$, and put
+\begin{gather*}
+d_\tau(\lambda)=\frac{\prod_{i<i',\ \epsilon_i=\epsilon_{i'}}\bigl(\lambda_i-\lambda_{i'}+\operatorname{sep}(i,i')\bigr)}{\operatorname{sf}(s^+)\operatorname{sf}(s^-)},\\
+\abs\lambda=\max_{i,i'}\abs{\lambda_i-\lambda_{i'}},\qquad \operatorname{gap}(\lambda)=\min_{\epsilon_i\ne\epsilon_{i'}}\abs{\lambda_i-\lambda_{i'}},\\
+G(\eps_0)=\frac{8192\min(s^+,s^-)(s^+s^-)^3\log r}{\eps_0^2},\\ G_3(C,\eps_0)=\frac{C\min(s^+,s^-)(s^+s^-)^3\,r\log r}{\eps_0^2}
+\end{gather*}
+for $\eps_0>0$ and $C\in\R$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $G(\eps_0)\le G_3(C,\eps_0)$ if $C\ge8192$, and $G_3(C,\frac13)\le9\max(C,0)\,r^9$.
+\item For $\eps>0$ and $C,C_B\in\R$ there is $x_0$ such that for every point and every scale $(x,\eps,J)$ with $x\ge x_0$ at which $(\mathrm B;C_B,\Delta',\tilde w)$ holds for some $\Delta',\tilde w$: $\operatorname{gap}(\lambda_\rho)\ge G_3(C,\frac13)$ for every $\rho$.
+\item If the basic tie (e) of \cref{res:P3.S4.R08a}~(A1) holds at $\mathsf P$ (for instance at every point $\mathsf P_{x,i}$, $x>\xF$, of a family, \cref{res:P3.S4.R09}~(F14)), then for every $\eps_0\in[e^{-r},\frac12)$ and every $\rho$ with $\operatorname{gap}(\lambda_\rho)\ge G(\eps_0)$,
+\[
+(1-\eps_0)\dim V(\lambda_\rho)\le d_\sigma(\rho)\le4\,d_\tau(\lambda_\rho)\,\bigl(3s^+s^-\abs{\lambda_\rho}\bigr)^{s^+s^-}.
+\]
+\end{enumerate}
+We write (FD) for the conclusion of (c) at a point (for all such $\eps_0$ and $\rho$).
+\end{proposition}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}gapB\_\allowbreak{}ev, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}SigmaDegreeTwoSidedBoundOfGap, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}spectralGapLowerBound, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}dTau, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}rowLam, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}rowSgn, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}rhoN, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}lamAbs, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}GapAtLeast, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}gap3, Formalism.\allowbreak{}BasicNotions.\allowbreak{}cdScaleTie, Formalism.\allowbreak{}BasicNotions.\allowbreak{}dsigTie}\par}
+\begin{proof}
+(a) All factors are non-negative and $r\ge1$, so $8192\log r\le C\,r\log r$ for $C\ge8192$. For the second bound we may assume $C\ge0$; then $\min(s^+,s^-)\le r$, $s^+s^-\le r^2$ and $\log r\le r$ give $G_3(C,\frac13)=9C\min(s^+,s^-)(s^+s^-)^3r\log r\le9Cr^9$.
+
+(b) First $C_B>0$: by (B2), $5\le k\le x^{C_B}$, which is impossible for $C_B\le0$ since $x\ge1$. Let $x_0\ge1$ be such that $x^\eps\ge9\max(C,0)\,\max(C_B,0)$ for $x\ge x_0$. Let $\rho\in\Pl$ and let $i<i'$ have opposite signs. If $i\le k-1$, then $\lambda_i=v_i(\rho)\ge0$ (by (B4)) and $\lambda_{i'}=-b_j(\rho)$ with $j$ even, so $\lambda_i-\lambda_{i'}\ge b_j(\rho)\ge b_2(\rho)-b_1(\rho)$, because $b_1(\rho)\ge4k\Delta'x>0$ by (B9), (B4). Otherwise $\lambda_i=-b_j(\rho)$, $\lambda_{i'}=-b_{j'}(\rho)$ with $j<j'$ of opposite parity, and $\lambda_i-\lambda_{i'}\ge b_{j+1}(\rho)-b_j(\rho)$ since $\mathbf b(\rho)$ is increasing. By (B10), in both cases $\abs{\lambda_i-\lambda_{i'}}\ge r^{19}f^5\Lx/C_B\ge r^{9}\cdot9\max(C,0)\ge G_3(C,\frac13)$ by (a).
+
+(c) The sign vector $\epsilon$ has $s^+$ signs $+$ and $s^-$ signs $-$, and $\lambda_\rho$ is a regular element of $\Z^r$; as $r$ is odd, $\Z^r$ is the lattice of Harish-Chandra parameters of $\U(s^+,s^-)$. The parameter attached to $P(\rho)$ in the tie is $\lambda_\rho$, the coordinates of sign $+$ being those of $\U(s^+)$ (the identification of indices is the one of the tie). By the existence part of \cref{res:A.6.1} there is a discrete series representation $\pi$ of $\U(s^+,s^-)$ with Harish-Chandra parameter $\lambda_\rho$. By the tie, $d_\sigma(\rho)$ is the formal degree of $\pi$ (transported to the real unitary group of the point by the identification of indices) for the scaled measure, and the scaled measure is the transport of the Haar measure of the Bessel datum on $\U(s^+,s^-)$, which is the measure $\mu_{s^+,s^-}$ of \cref{res:P3.S4.R01e}~(X4); a formal degree does not change under transport of the representation and the measure by an isomorphism of groups, so $d_\sigma(\rho)$ is the formal degree of $\pi$ for $\mu_{s^+,s^-}$. The measure $\mu_{s^+,s^-}$ has the same density at the identity as the probability Haar measure $\mu_{r,0}$ of the compact group $\U(r)$, and the Lie algebras of both groups are real forms of $M_r(\C)$ with the same normalised measures (X4); this is the normalisation of the formal degree formula of \cref{res:A.6.1}, which gives
+\[
+d_\sigma(\rho)=\prod_{i<i'}\frac{\abs{\lambda_i-\lambda_{i'}}}{i'-i}=\frac{\operatorname{vand}(\lambda_\rho)}{\operatorname{sf}(r)}=\dim V(\lambda_\rho),
+\]
+since $\prod_{1\le i<i'\le r}(i'-i)$ equals $\prod_{i'=2}^{r}(i'-1)!=\operatorname{sf}(r)$. The lower bound follows. For the upper bound split $\operatorname{vand}(\lambda_\rho)$ into the pairs of equal and of opposite signs. There are $s^+s^-$ pairs of opposite signs, each factor at most $\abs{\lambda_\rho}$; for a pair of equal signs $0<\lambda_i-\lambda_{i'}\le\lambda_i-\lambda_{i'}+\operatorname{sep}(i,i')$. Hence $\operatorname{vand}(\lambda_\rho)\le d_\tau(\lambda_\rho)\operatorname{sf}(s^+)\operatorname{sf}(s^-)\abs{\lambda_\rho}^{s^+s^-}$. Finally
+\[
+\operatorname{sf}(s^+)\operatorname{sf}(s^-)=\prod_{i<s^+}i!\prod_{i<s^-}i!\le\prod_{i<s^+}i!\prod_{i<s^-}(s^++i)!=\operatorname{sf}(r),
+\]
+so $d_\sigma(\rho)\le d_\tau(\lambda_\rho)\abs{\lambda_\rho}^{s^+s^-}\le4\,d_\tau(\lambda_\rho)(3s^+s^-\abs{\lambda_\rho})^{s^+s^-}$, as $\abs{\lambda_\rho}\ge1$. (The gap hypothesis is not needed for this argument.)
+\end{proof}
+
+\begin{remark}
+The formalization proves (c) by another route: it bounds $d_\sigma(\rho)$ through the lowest $K$-type of the discrete series (multiplicity one and the Weyl dimension of the lowest $K$-type, \cref{res:A.6.1}), and this is where the gap hypothesis $\operatorname{gap}(\lambda_\rho)\ge G(\eps_0)$ is used. The proof above uses instead the formal degree formula of \cref{res:A.6.1} for Haar measures with the density normalisation of \cref{res:P3.S4.R01e}~(X4) (in the archive's statement of that formula: for a strictly decreasing parameter $\lambda\in\R^N$ with $\lambda_i-\frac{N-1}2\in\Z$, the formal degree is $\prod_{i<i'}\abs{\lambda_i-\lambda_{i'}}/(i'-i)$), and obtains the equality $d_\sigma(\rho)=\dim V(\lambda_\rho)$, which is stronger than (c).
+\end{remark}
+
+%=====================================================================
+\begin{lemma}[Variation over words]\label{res:P6.S10.R06}\Origin{F}
+Let $\mathsf P$ be a point and $(x,\eps,J)$ a scale, and assume $(\mathrm B;C_B,\Delta',\tilde w)$ and $(\mathrm A;C_A,\Delta')$. Then for all words $u,u'$ and every $\rho$,
+\[
+\abs{\log\operatorname{vand}(\mathbf u^u(\rho))-\log\operatorname{vand}(\mathbf u^{u'}(\rho))}\le\tfrac14+\tfrac23k(1+\log k)\le k(1+\log k)+2,
+\]
+\[
+\abs{\log X_u-\log X_{u'}}\le\tfrac1{4k}+\tfrac23(1+\log k)\le1+\log k+\tfrac2k.
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}vandermonde\_\allowbreak{}variation\_\allowbreak{}holds, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}VandermondeVariationExplicitBound, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}DataA}\par}
+\begin{proof}
+Fix $\rho$ and write $\xi_l=u^u_l(\rho)$, $\xi'_l=u^{u'}_l(\rho)$ ($1\le l\le k$) and $v_l=v_l(\rho)$ ($1\le l\le k-1$). By \cref{res:P3.S4.R01}~(c), $\xi_1=\xi'_1$ and $\xi_k=\xi'_k$; by (B5), $\abs{\xi_l-\xi'_l}\le\Delta'$ for $2\le l\le k-1$. Both vectors are strictly decreasing, and for $A,B>0$, $\abs{\log A-\log B}\le\abs{A-B}/\min(A,B)$. Hence
+\[
+\abs{\log\operatorname{vand}(\xi)-\log\operatorname{vand}(\xi')}\le\sum_{1\le l<l'\le k}\frac{\abs{(\xi_l-\xi_{l'})-(\xi'_l-\xi'_{l'})}}{\min(\xi_l-\xi_{l'},\,\xi'_l-\xi'_{l'})}.
+\]
+\emph{Pairs with $l=1$.} The numerator is $\abs{\xi_{l'}-\xi'_{l'}}\le\Delta'$. For $l'\ge2$, $\xi_{l'}\le\xi_2<v_1$ and $\xi_1-v_1\ge4k\Delta'$ (by (B7) if $\rho$ is not a top place, by (A5) otherwise), so $\xi_1-\xi_{l'}>4k\Delta'$, and likewise for $\xi'$. These $k-1$ terms contribute at most $(k-1)/(4k)\le\frac14$.
+
+\emph{Pairs with $2\le l<l'\le k$.} The numerator is at most $2\Delta'$. By (B5), $\xi_l\ge v_{l-1}-\frac12-\Delta'$. If $l'\le k-1$, $\xi_{l'}\le v_{l'-1}-\frac12$, so $\xi_l-\xi_{l'}\ge v_{l-1}-v_{l'-1}-\Delta'=4\Delta'(l'-l)-\Delta'\ge3\Delta'(l'-l)$ by (B4). If $l'=k$ and $\rho$ is not a top place, $\xi_k=v_{k-1}-\frac12$ (B7) and the same computation applies. If $l'=k$ and $\rho$ is a top place, $\xi_k\le-4k\Delta'$ (A5) and $\xi_l\ge v_{k-1}-\frac12-\Delta'\ge-2\Delta'$ (as $v_{k-1}\ge0$, $\Delta'\ge1$), so $\xi_l-\xi_k\ge(4k-2)\Delta'\ge3\Delta'(k-l)$. The same bounds hold for $\xi'$. So the pair contributes at most $\frac23\cdot\frac1{l'-l}$, and these pairs contribute at most $\frac23\sum_{l=2}^{k-1}\sum_{s=1}^{k-l}\frac1s\le\frac23k(1+\log k)$.
+
+This proves the first bound; the second form follows from $\frac14\le2$ and $\frac23\le1$. For the second statement, $\mathrm D^\ast$ does not depend on the word, and in $\mathrm{du}^\ast(u)$ only the factors $\dim V(\mathbf u^u(\rho))=\operatorname{vand}(\mathbf u^u(\rho))/\operatorname{sf}(k)$ do; hence $\log X_u-\log X_{u'}=\frac1{fk}\sum_\rho\bigl(\log\operatorname{vand}(\mathbf u^{u'}(\rho))-\log\operatorname{vand}(\mathbf u^u(\rho))\bigr)$, and there are $f$ places.
+\end{proof}
+
+%=====================================================================
+\begin{proposition}[Two-sided bounds for $\log X_u$]\label{res:P6.S10.R05}\Origin{F}
+Let $\eps>0$ and $C_B\in\R$. There is $x_0=x_0(\eps,C_B)$ with the following property. Let $\mathsf P$ be a point and $(x,\eps,J)$ a scale with $x\ge x_0$, such that at $\mathsf P$ (MR) and (VM) of \cref{res:P6.S10.R03} and (FD) of \cref{res:P6.S10.R04} hold, and let $C_A,\Delta',\tilde w$ be such that $(\mathrm B;C_B,\Delta',\tilde w)$ and $(\mathrm A;C_A,\Delta')$ hold. Put
+\[
+\tilde\Sigma=\sum_{j=1}^m\frac1f\sum_{\rho\in\Pl}\log\frac{\tilde w_j(\rho)\,v_E}{\pi}+m\log(g_0g_1).
+\]
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item For every word $u$: $\tilde\Sigma-11\Lx\le\log X_u\le(15+3C_A)\,m\Lx$.
+\item If $w''>0$, $w''\le\tilde w_j(\rho)$ for all $j,\rho$, and $\frac34\Lx\le\log w''$, then for every word $u$
+\begin{gather*}
+m\log w''+m\log(g_0g_1)-11\Lx\le\log X_u,\\
+\frac{m\Lx}2\le m\log w''+m\log(g_0g_1)-11\Lx.
+\end{gather*}
+\item Let $\Fam$ be a family of parameter $\eps$ (\cref{res:P3.S4.R09}) such that (VM) and (FD) hold at all points $\mathsf P_{x,i}$ with $x\ge x_1$ and $x>\xF$, for some $x_1$. Then for all $C_B,C_A$ there is $x_2$ such that at every point $\mathsf P_{x,i}$ with $x\ge x_2$, $x>\xF$, the conclusions (i), (ii) and those of \cref{res:P6.S10.R06} hold, for the scale of the point, for all $\Delta',\tilde w$ satisfying (B) and (A) there.
+\end{enumerate}
+\end{proposition}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}division\_\allowbreak{}level\_\allowbreak{}prime\_\allowbreak{}family, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}Conclusion5Sharp, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}LogXuLowerBoundOfWeightFloor, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}lowS, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}DataA, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}DataB, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}RowsA, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}GapA, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}ramified\_\allowbreak{}rank\_\allowbreak{}lines\_\allowbreak{}of\_\allowbreak{}free, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}part\_\allowbreak{}five\_\allowbreak{}family\_\allowbreak{}of\_\allowbreak{}mass\_\allowbreak{}volume, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}VandermondeCountBound}\par}
+\begin{proof}
+Write $L=\Lx$, and choose $x_0$ such that for $x\ge x_0$: $x^\eps\ge\max(9,\ 9\cdot8192\,\max(C_B,0))$ and $\log x\le x^\eps/4$. Then $L\ge9$, $\log x\le L/4$, and by \cref{res:P6.S10.R04}~(b) (with $C=8192$) and (a), $\operatorname{gap}(\lambda_\rho)\ge G_3(8192,\frac13)\ge G(\frac13)$ for every $\rho$. As $r\ge2$, $e^{-r}\le\frac13$, so (FD) applies with $\eps_0=\frac13$ at every place:
+\begin{equation}\label{eq:P6S10a-FD}
+\tfrac23\dim V(\lambda_\rho)\le d_\sigma(\rho)\le4\,d_\tau(\lambda_\rho)\,(3s^+s^-\abs{\lambda_\rho})^{s^+s^-}.
+\end{equation}
+We use the closed form of \cref{res:P6.S10.R03} and the following facts. By (B3), $\log g_i\ge8L$, so $C_A\ge8$ by (A2). By (B1), $0\le\log(v_E/\pi)\le L$, and $\log(2v_E)\le L$ by (A1). By \cref{res:P5.S3.R09}, $\abs{\log L_E(M,\eta^M)}\le f$ for $k<M\le r$. By \cref{res:P6.S10.R02}, $1\ge\prod_{M=k+1}^r(1-g_i^{-M})\ge1-2g_i^{-k-1}\ge\frac12$. By (B2), $m^2L\le k$, so $mL/k\le1/m$. Put $S_\rho=\log\bigl(d_\sigma(\rho)\operatorname{sf}(r)/\operatorname{vand}(\mathbf u^u(\rho))\bigr)$.
+
+\emph{Interlacing.} Fix $\rho$ and write $u_l=u^u_l(\rho)$ ($1\le l\le k$) and $v_l=v_l(\rho)$ ($1\le l\le k-1$), so $u_1>v_1>u_2>\dots>v_{k-1}>u_k$, the differences $u_l-u_{l+1}$ are positive integers and $v_l-v_{l+1}=4\Delta'\ge1$ (B4). (1) $\operatorname{vand}(\mathbf v(\rho))\le\operatorname{vand}(\mathbf u^u(\rho))$: for $l<l'$, $v_l-v_{l'}\le u_l-u_{l'+1}$, the map $(l,l')\mapsto(l,l'+1)$ is injective, and the remaining factors of $\operatorname{vand}(\mathbf u^u(\rho))$ are $\ge1$. (2) $\operatorname{vand}(\mathbf u^u(\rho))\le(u_1-u_k)^{2k-3}\operatorname{vand}(\mathbf v(\rho))$: for $2\le l<l'\le k-1$, $u_l-u_{l'}\le v_{l-1}-v_{l'}$, the map $(l,l')\mapsto(l-1,l')$ is injective, the factors of $\operatorname{vand}(\mathbf v(\rho))$ not in its image are $\ge1$, and the $2k-3$ remaining factors of $\operatorname{vand}(\mathbf u^u(\rho))$ (those with $l=1$ or $l'=k$) are at most $u_1-u_k$.
+
+\emph{Lower bound in (i).} By (A4) and $\log x\le L/4$ (here $x$ is the scale), $\log(u_1-u_k)\le\log(2a)=\log2+\log x+L\le2L$. Split $\operatorname{vand}(\lambda_\rho)=\operatorname{vand}(\mathbf v(\rho))\prod_{l,j}(v_l+b_j(\rho))\prod_{j<j'}(b_{j'}(\rho)-b_j(\rho))$; the last factors are $\ge t+3\ge1$ and $v_l\ge0$, so $\operatorname{vand}(\lambda_\rho)\ge\operatorname{vand}(\mathbf v(\rho))\prod_jb_j(\rho)^{k-1}$. With \eqref{eq:P6S10a-FD} and (2),
+\[
+S_\rho\ge\log\tfrac23+(k-1)\sum_{j=1}^m\log b_j(\rho)-(2k-3)\cdot2L.
+\]
+By (B8), (B9), $b_j<\tilde w_j<b_{j+1}<\tilde w_{j+1}$, $\tilde w_m\le2b$ and $\log(\tilde w_j/b_j)\le\log(1+1/x)\le1/x$; as $b_j\ge1$, $\log b_j\le\log(2b)\le2L$, so $k\log\tilde w_j(\rho)-(k-1)\log b_j(\rho)\le k/x+2L$. Hence $S_\rho\ge k\sum_j\log\tilde w_j(\rho)-mk/x-2mL-4kL-\log\frac32$. Now compare the closed form with $fk\tilde\Sigma=k\sum_{j,\rho}\log\tilde w_j(\rho)+fkm\log(v_E/\pi)+fkm\log(g_0g_1)$: the coefficient of $\log(v_E/\pi)$ in the closed form exceeds $fkm$ by $f(\frac{m(m-1)}2-k)\ge-fk$; that of $\log(g_0g_1)$ is $fkm+f\frac{m(m-1)}2\ge fkm$. Therefore
+\begin{multline*}
+\log X_u-\tilde\Sigma\ge-L-\frac{(m-1)L}{2k}-\frac{m-1}k-\frac{2\log2+\log\frac32}{k}-\frac mx-\frac{2mL}k-4L\\
+\ge-5L-6\ge-11L,
+\end{multline*}
+using $mL\le k$, $m\le k$, $m\le x$ (A3) and $L\ge1$.
+
+\emph{Upper bound in (i).} By \eqref{eq:P6S10a-FD}, $S_\rho\le\log4+\log\bigl(d_\tau(\lambda_\rho)\operatorname{sf}(s^+)\operatorname{sf}(s^-)\bigr)+s^+s^-\log(3s^+s^-\abs{\lambda_\rho})+\log\frac{\operatorname{sf}(r)}{\operatorname{sf}(s^+)\operatorname{sf}(s^-)}-\log\operatorname{vand}(\mathbf u^u(\rho))$. In $d_\tau(\lambda_\rho)\operatorname{sf}(s^+)\operatorname{sf}(s^-)=\prod_{\epsilon_i=\epsilon_{i'}}(\lambda_i-\lambda_{i'}+\operatorname{sep}(i,i'))$ the pairs inside the first $k-1$ entries have $\operatorname{sep}=0$ and give $\operatorname{vand}(\mathbf v(\rho))$; there are at most $mr$ other pairs, each factor lying in $[1,B]$ with $B=v_1+b_m(\rho)+m$. By (B4), (B9), (B8), $v_1\le4k\Delta'\le b_1/x\le b_m<\tilde w_m\le2b$, so $B\le4b+m\le5bm$ and $\log B\le\log5+L+\log x\le\frac32L$ ($L\ge9$). Also $\abs{\lambda_\rho}=v_1+b_m\le4b$, $s^+s^-\le r^2/4$, $r\le2k$ and $\log(2k)\le L$ (A3), so $\log(3s^+s^-\abs{\lambda_\rho})\le\log3+2\log r+L\le4L$, while $s^+s^-=(k-1+\frac m2)\frac m2\le km$. Next $\frac{\operatorname{sf}(r)}{\operatorname{sf}(s^+)\operatorname{sf}(s^-)}=\prod_{i<s^-}\frac{(s^++i)!}{i!}\le r^{s^+s^-}$, with logarithm $\le kmL$. With (1), $\log\operatorname{vand}(\mathbf v(\rho))-\log\operatorname{vand}(\mathbf u^u(\rho))\le0$. So $S_\rho\le\log4+\frac32mrL+4kmL+kmL\le\log4+8kmL\le9kmL$. In the closed form, $f((m-1)k+\frac{m(m-1)}2)\log\frac{v_E}\pi\le2fkmL$; $-f\frac{m-1}2\log(2v_E)\le0$; $\sum_M\log L_E(M,\eta^M)\le fm$; $f\frac{m(2k+m-1)}2\log(g_0g_1)\le\frac32fkm\cdot2C_AL$ (A2), $m\le k$; the index term is $\le0$. Dividing by $fk$: $\log X_u\le2mL+1+3C_AmL+9mL\le(15+3C_A)mL$.
+
+(ii) Since $\log(v_E/\pi)\ge0$, $\tilde\Sigma\ge m\log w''+m\log(g_0g_1)$, and (i) gives the first inequality. For the second, $m\log(g_0g_1)\ge16mL$ by (B3) and $m\log w''\ge\frac34mL$, so the right side is $\ge(16+\frac34)mL-11L\ge\frac{mL}2$ as $m\ge1$.
+
+(iii) Let $x_2=\max(x_1,x_0(\eps,C_B))$. For $x>\xF$ the scale variable of $\mathsf P_{x,i}$ is $x$ (\cref{res:P3.S4.R09}~(F2)). (MR) holds at every point by \cref{res:P5.S3.R08} applied to the field $E$; (VM) and (FD) hold for $x\ge x_1$, $x>\xF$ by hypothesis. Apply (i), (ii) and \cref{res:P6.S10.R06}.
+\end{proof}
+
+\begin{remark}
+The first formal statement (the family statement (iii)) concludes, at the same points and for the same $\Delta',\tilde w$, also the four consequences (a) to (d) of the level window of \cref{res:P6.S10.R08}~(ii), for every $\Gamma'\ge1$ and every word whose level prime lies in the window. They are stated and proved in \cref{res:P6.S10.R08}~(ii) from (i) of the present proposition, so that the conjunction holds at the points of (iii).
+\end{remark}
+
+%=====================================================================
+\begin{theorem}[Existence of the level primes]\label{res:P6.S10.R07}\Origin{F}
+Let $0<\eps<\frac1{52}$ and $c_s>0$. There is $x_0=x_0(\eps,c_s)$ with the following property. Let $(x,\eps,J)$ be a scale with $x\ge x_0$ (\cref{res:P2.S4.R01a}), $(k,m,t)$ ranks explicit at this scale (\cref{res:P2.S4.R01b}) and $H$ a host over them (\cref{res:P2.S5.R05}), with $N=Q_Sqd$, such that
+\[
+\log N\le3x^{\eps/5}(\log x)^2,\qquad g_0,g_1\le2(kb)^8,\qquad p_{de},p'_{de}<\Xfl=\exp(x^{\eps/3}).
+\]
+Let $\mathcal W$ be a finite set, $\mathrm{du}\colon\mathcal W\to\Z_{\ge1}$, $D_s>0$ and $\Gamma>1$ be such that for every $u\in\mathcal W$
+\[
+c_s\,m\Lx\le\log T_\ast(u),\qquad T_\ast(u)=\Bigl(\frac{D_s}{\mathrm{du}(u)}\Bigr)^{1/(fk)}\Gamma^{-2/(fk)}.
+\]
+Then for every $u\in\mathcal W$ there are a prime $\Tu u$ and $\pi_u\in\cO_E\cap\Kd$ with
+\[
+T_\ast(u)<\Tu u\le\Bigl(1+\frac1{fk}\Bigr)T_\ast(u),\qquad \pi_u\bar\pi_u=\Tu u,\qquad \pi_u-1\in N(g_0g_1)^2\cO_E,
+\]
+$\Tu u\equiv1\pmod{N(g_0g_1)^2}$ (so $\Tu u\equiv1\pmod N$) and $\Tu u>\Xfl$; in particular $\Tu u\notin\{p_{de},p'_{de}\}$.
+\end{theorem}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}EX.\allowbreak{}OB.\allowbreak{}exists\_\allowbreak{}levCh\_\allowbreak{}of\_\allowbreak{}levelPrime, GlobalTheory.\allowbreak{}Mem.\allowbreak{}LevelChoice.\allowbreak{}exists\_\allowbreak{}levCh, GlobalTheory.\allowbreak{}EX.\allowbreak{}LevelPrime, GlobalTheory.\allowbreak{}EX.\allowbreak{}levelPrime\_\allowbreak{}unconditional, GlobalTheory.\allowbreak{}EX.\allowbreak{}normOne\_\allowbreak{}host, UpperTheory.\allowbreak{}T3.\allowbreak{}levelPrimeN, GlobalTheory.\allowbreak{}Fc.\allowbreak{}objCP\_\allowbreak{}and\_\allowbreak{}of\_\allowbreak{}recExP, GlobalTheory.\allowbreak{}EX.\allowbreak{}ModRow}\par}
+\begin{proof}
+Let $A,c,c'>0$ be the absolute constants of \cref{res:P2.S2.R23} ($c\le1$). As $\eps<\frac13$, the exponents $\frac16+\frac\eps2$ and $\frac16$ exceed $\eps$ and $0$, so we may choose $x_0\ge1000^{1000}$ such that for all $x\ge x_0$:
+\begin{gather*}
+2x^{40}\le e^{x^\eps},\qquad 2+9x^{\eps/5}(\log x)^2+72x^\eps\le c\sqrt{c_s}\,x^{1/6+\eps/2},\\
+8\log x\le c\sqrt{c_s}\,x^{1/6},\qquad c_s\,x^{1/3}\ge1.
+\end{gather*}
+Let $L=\Lx=x^\eps$, $b=e^L$. By \cref{res:P2.S4.R01c}~(a), $f\le x^3$, $k\le r\le x^5$ (so $fk\le x^8$), and $m\ge x^{1/2-\eps/16}\ge x^{1/3}$. Hence $2k^8\le2x^{40}\le b$ and $g_i\le2k^8b^8\le b^9$, i.e. $\log g_i\le9L$.
+
+Fix $u$, put $X=T_\ast(u)$, $h=1/(fk)$ and $M=N(g_0g_1)^2$. Then $\log X\ge c_smL\ge c_sx^{1/3}>0$, so $X>1$. The prime $d$ satisfies $d\equiv7\pmod{16}$, so $d\equiv3\pmod4$, and $d>4tr+1\ge100$ by (H2), since ranks have $t\ge k+m+4\ge11$ and $r\ge6$ (\cref{res:P2.S4.R01b}); as $d\mid N$, $M\ge d\ge3$. Next,
+\begin{multline*}
+\log(4dM^2)=\log4+\log d+2\log N+4\log(g_0g_1)\\
+\le2+3\log N+72L\le c\sqrt{c_s}\,x^{1/6+\eps/2}\le c\sqrt{\log X},
+\end{multline*}
+using $\log X\ge c_sx^{1/3+\eps}$; and $h\ge x^{-8}=e^{-8\log x}\ge e^{-c\sqrt{c_s}x^{1/6}}\ge e^{-c\sqrt{\log X}}$, $h\le1$. By \cref{res:P2.S2.R23} the number of primes $p\in\mathcal N_{d,M}$ with $X<p\le X(1+h)$ is at least $c'hX/((4dM^2)^A\log X)>0$. Let $\Tu u$ be such a prime; this gives the window.
+
+As $\Tu u\in\mathcal N_{d,M}$ (\cref{res:P2.S2.R22}), there are $s_1,s_2\in\Z$ with $s_1^2+ds_2^2=4\Tu u$, $M\mid s_2$ and $2M\mid s_1-2-s_2$. Put $\pi_u=\frac12(s_1+s_2\sqrt{-d})\in\Kd\subseteq E$ and $\omega=\frac12(1+\sqrt{-d})$, an integer of $\Kd$ because $d\equiv3\pmod4$. Then $\pi_u-1=\frac{s_1-2-s_2}2+s_2\,\omega\in M\cO_{\Kd}$; in particular $\pi_u\in\cO_{\Kd}\subseteq\cO_E$ and $\pi_u-1\in M\cO_E$. The conjugation $y\mapsto\bar y$ of $E$ is complex conjugation under every $\phi\in\Phi_E$ and $\phi(\sqrt{-d})=i\sqrt d$ (\cref{res:P2.S5.R05}), so $\overline{\sqrt{-d}}=-\sqrt{-d}$ and $\pi_u\bar\pi_u=\frac14(s_1^2+ds_2^2)=\Tu u$. Moreover $\Tu u-1=(\pi_u-1)\bar\pi_u+(\bar\pi_u-1)\in M\cO_{\Kd}\cap\Z=M\Z$, as $\cO_{\Kd}\cap\Q=\Z$. Finally $c_sm\ge c_sx^{1/3}\ge1$ and $L\ge x^{\eps/3}$, so $\Xfl\le e^{L}\le e^{c_smL}\le X<\Tu u$, and $p_{de},p'_{de}<\Xfl$.
+\end{proof}
+
+\begin{remark}
+In the formalization the hypothesis $c_sm\Lx\le\log T_\ast(u)$ is part of the record of the chain data at the point of use (the existence of objects at constructed points); it is not derived there from \cref{res:P6.S10.R05}. The statement above is used for $\Gamma=\exp(C_\Gamma m^5f\Lx)$ (\cref{res:P3.S4.R03}~(S21)); the proof does not use the form of $\Gamma$. The first formal statement is packaged differently: under the standing conditions of a pre-chain at the scale (explicit ranks, the host, $\log N\le3x^{\eps/5}(\log x)^2$, $g_0,g_1\le2(kb)^8$, every level prime of the host other than $g_0,g_1$ below $\Xfl$, and further conditions not used) and for $\Gamma=\exp(C_\Gamma m^5f\Lx)$ with $C_\Gamma\ge1$, it asserts the existence of a level choice, that is, of primes $\Tu u$ and elements $\pi_u$ with the properties above (with the weaker window $T_\ast(u)\le\Tu u$ and $\Tu u\equiv1\pmod N$), for the given $\mathrm{du}$ and $D_s$. The hypotheses of the theorem are exactly the clauses of those conditions that its proof uses.
+\end{remark}
+
+%=====================================================================
+\begin{lemma}[The data constraints at the points of a family]\label{res:P6.S10.R08.L1}\Origin{F}
+Let $\Fam$ be a family of parameter $\eps$ (\cref{res:P3.S4.R09}), $C_{YL}$ the constant of its parameter records (F9), $x>\xF$ and $i\in I(x)$, so that the scale of $\mathsf P_{x,i}$ is $(x,\eps,J)$ (F2); let $\Delta$ be the coding constant of $\mathsf P_{x,i}$ and $w=(w_j(\rho))$ its lift weights, $w_j=e_j$ (\cref{res:P3.S4.R01}~(b)).
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item \textup{(DB)} If $x\ge3$, then $(\mathrm B;\max(5,C_{YL}+1),\Delta,w)$ holds at $\mathsf P_{x,i}$.
+\item \textup{(BA)} If $x\ge44^4$, $C_0\in\R$, and $(\Delta',\tilde w)$ satisfies $(\mathrm B;C_0,\Delta',\tilde w)$ at $\mathsf P_{x,i}$, then $\Delta'=\Delta$ and $(\mathrm A;C_0,\Delta')$ holds at $\mathsf P_{x,i}$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}JDB.\allowbreak{}dataB\_\allowbreak{}fam, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}rowsAF\_\allowbreak{}fam, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}JDB.\allowbreak{}dataB\_\allowbreak{}of, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}JDB.\allowbreak{}rowsA\_\allowbreak{}of\_\allowbreak{}dataB\_\allowbreak{}fam, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}JDB.\allowbreak{}rowsA\_\allowbreak{}of\_\allowbreak{}dataB, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}JDB.\allowbreak{}rowsA\_\allowbreak{}of', Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}JDB.\allowbreak{}sizes\_\allowbreak{}clause\_\allowbreak{}seventeen, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}JDB.\allowbreak{}db\_\allowbreak{}cloud, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}JDB.\allowbreak{}db\_\allowbreak{}top, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}JDB.\allowbreak{}sizes\_\allowbreak{}clause\_\allowbreak{}thirteen, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}JDB.\allowbreak{}sizes\_\allowbreak{}clause\_\allowbreak{}fifteen, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}JDB.\allowbreak{}sizes\_\allowbreak{}clause\_\allowbreak{}sixteen}\par}
+\begin{proof}
+By (F9), $\mathsf P_{x,i}$ carries a parameter record with constant $C_{YL}$ and satisfies the size conditions (Z1) to (Z24) of \cref{res:P3.S4.R05}~(a); we use the ranks inequalities $m\ge2$, $k\ge m+3$, $t\ge k+m+4$, $f=2n\le k\le r$ (\cref{res:P2.S4.R01b}). Write $L=\Lx$, so $1\le L\le x$ and $b=e^L\ge2$; and $\log x\ge1$ as $x\ge3$. We first collect six facts, for $x\ge3$.
+
+(i) $\rd_E\le b$, $k\le b$ and $2k\le b$: by (Z7) and (Z6), as $q,d,Q_S,t\ge1$, $\rd_E\le\frac12Q_S\sqrt{qd}\le N_E\le N_E^{36}t^{150}\le\sqrt b\le b$; and $2k\le t^2\le t^{150}\le\sqrt b$ since $t\ge k+6$.
+
+(ii) $b'\le b$: with $l_A=kx^\eps/(m\delta_2)$, the last clause of (Z14) reads $r(b'+S_c)\log x\cdot kx^{\eps}\le\delta_2^2m^2b\le kb$ (as $\delta_2\le1$ by (S15), and $m^2\le m^2L\le k$ by (Z4)); since $r,\log x,x^\eps\ge1$ and $S_c>0$, $b'\le b$.
+
+(iii) $\eta\le b/27$ and $(x+1)\eta\le w_\flat$: by (Z14), $\eta\le b/(t^3fk^3)$ with $k\ge3$, and $t\eta\le w_\flat/x$ with $t\ge2\ge(x+1)/x$.
+
+(iv) $b_t\le\frac54b'$ for $t\in\Top$: by (Z11), $b_t\le b'+N^\ast x^\eps\mathrm{La}_Gb'/k$, and $4N^\ast x^\eps\mathrm{La}_G/k\le x^{-2}\le1$ by (Z10) ($\mathrm{La}_G>0$ by (Z9)).
+
+(v) $w_\flat\le w_j(\rho)\le2b$ for all $\rho$ and $1\le j\le m$: by the weight windows (S17), using $w_\flat=b'/(xn)\le b'\le b$, $b_t\ge b'$ (S2), (ii), (iii), (iv): at a thick place $b\le w_j(\rho)\le b+\eta+1\le2b$; at a top place $b'\le b_t+b'/x\le w_j(\rho)\le\frac54b'+\frac13b'+\frac1{27}b\le2b$; at a thin place $w_\flat\le w_j(\rho)\le w_\flat+\eta\le2b$.
+
+(vi) $3x\le k$: by (Z3), $k\ge x^{9/2+10\eps-\theta_s}\ge x^2\ge3x$.
+
+(a) Put $C_B=\max(5,C_{YL}+1)$. (B1) $\rd_E\ge10$ by \cref{res:P6.S10.R13}~(a), so $v_E\ge5>\pi$; and $v_E\le\rd_E\le b$ by (i), so $\log v_E\le L$. (B2) By (Z1), (Z3), $f=2n\le2x^{2+8\eps+\theta_s}\le x^5$ and $k\le x^{9/2+10\eps+\theta_s}\le x^5$, and $x^5\le x^{C_B}$; $m^2L\le k$ is (Z4). (B3) $(kb)^8\le g_i$ is (Z21); by (Q14), $Y\le g_i\le2Y$ with $\log Y\le C_{YL}L$, so $\log g_i\le\log2+C_{YL}L\le(C_{YL}+1)L\le C_BL$. (B4) $\Delta\ge N_mm^{10}\ge1$ by (Z17); $0\le v_l(\rho)\le S_c=4k\Delta$ by (S18) and (S16); and $v_l(\rho)-v_{l+1}(\rho)=4\Delta$ by the coding (\cref{res:P3.S4.R01}~(d)). (B5) is the letter condition of the coding: $u^u_l(\rho)=v_{l-1}(\rho)-\frac12-\Delta\,\mathrm{lt}_{l-1}(u)$. (B6) At $\rho=\pl t$, $u^u_1(\rho)=a_t+\frac{k-1}2$ and $u^u_k(\rho)=-b_t-\frac{k-1}2$ by (S3) and \cref{res:P3.S4.R01}~(c); by (S2), $a_t\le a+a/(kx^{13})\le\frac43a$, and $k\le b\le a/3$, $b'\le b$, so $u^u_1(\rho)\le\frac43a+\frac16a\le2a$ and $u^u_k(\rho)\ge-\frac54b-\frac12b\ge-a$. (B7) For $\rho$ not top, $S_c\le u_1(\rho)-v_1(\rho)$ by (S18), and $u_1(\rho)-v_1(\rho)\le2S_c$, $u_k(\rho)=v_{k-1}(\rho)-\frac12$ by (Q5); $u^u_1=u_1$, $u^u_k=u_k$. (B8) By \cref{res:P3.S4.R01}~(a), $e_j-b_j\ge\frac{t+3}2>0$ and $b_{j+1}-e_j\ge\frac{t+3}2>0$; $w_j\ge w_\flat>0$ by (v); and $\abs{e_j-b_j}\le\eta$ by (S18), while $b_j\ge w_j-\eta\ge w_\flat-\eta\ge x\eta$ by (v), (iii); so $\abs{w_j-b_j}\le b_j/x$. (B9) By (Z17) and (vi), $xS_c\le xw_\flat/k\le\frac13w_\flat$, and $b_1\ge w_1-\eta\ge w_\flat-\frac{w_\flat}{x+1}\ge\frac34w_\flat$; so $4k\Delta=S_c\le b_1/x$; $w_m\le2b$ is (v). (B10) By (Q10) and (Z15), $b_{j+1}(\rho)-b_j(\rho)\ge h_0\ge x^{\theta_s}r^{19}f^5L\ge r^{19}f^5L/C_B$, as $C_B\ge1$.
+
+(b) By (B4) for $(\Delta',\tilde w)$ with $l=1\le k-2$ and by the coding, $4\Delta'=v_1(\rho)-v_2(\rho)=4\Delta$. (A1) $2v_E=\rd_E\le b$ by (i). (A2) is (B3) for $(\Delta',\tilde w)$. (A3) By (Z2), with $\dOne=x^{-\eps/8}\le1$ (\cref{res:P2.S4.R01a}), $m\ge x^{-\theta_s}\sqrt{x\dOne}=x^{1/2-\eps/16-\eps/100}\ge x^{1/4}\ge44$ and $m\le x^{\theta_s}\sqrt x\le x$; $m\le k$ (ranks); $\log(2k)\le L$ by (i). (A4) At a top place, by (S3), (S2), (iv), (ii) and $k\le b$, $u^u_1-u^u_k=a_t+b_t+k-1\le\frac43a+\frac94b\le2a$, since $a=xb\ge44^4b$. At another place, by (Q5), (S18), $u^u_1-u^u_k=(u_1-v_1)+(v_1-v_{k-1})+\frac12\le3S_c+1\le4b\le2a$, as $S_c\le w_\flat/k\le b'\le b$ by (Z17). (A5) At $\rho=\pl t$, with $S_c=4k\Delta=4k\Delta'$ and $S_c\le w_\flat\le b'$ (Z17): $u^u_1(\rho)-v_1(\rho)\ge a_t-S_c\ge a-b\ge S_c$ and $u^u_k(\rho)=-b_t-\frac{k-1}2\le-b'\le-S_c$, by (S2), (S18).
+\end{proof}
+
+%=====================================================================
+\begin{proposition}[Consequences of the window; size of $T_u$; counting clause]\label{res:P6.S10.R08}\Origin{F}
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item Let $\mathsf P$ be a point and $u$ a word, with the data $d^\ast_u$, $D^\ast_{T,u}=\Dstar$, $\Gamma_u$, $\Tu u$ of its member (\cref{res:P3.S4.R02}~(P5), (P6)), and $X^\circ_u=(\Dstar/d^\ast_u)^{1/(fk)}$. Then $\log X^\circ_u-2\log\Gamma_u/(fk)\le\log\Tu u$ and $d^\sharp_u:=d^\ast_u(\Tu u^{\,k}-1)^f\le\mathrm e\,\Gamma_u^{-2}\Dstar$. If $C,L'\in\R$ satisfy $1+2Cm^5fL'\le2\log\Gamma_u$, then $d^\sharp_u\le\Dstar\exp(-2Cm^5fL')$. (The formal statement asserts these two bounds for the complex dimension of a space of forms attached to $u$ by the point, under the hypothesis that this dimension equals $d^\sharp_u$; the bounds above are that statement with the dimension replaced by $d^\sharp_u$.)
+\item Let $\mathsf P$, $x\ge x_0(\eps,C_B)$, $C_A,\Delta',\tilde w$ be as in \cref{res:P6.S10.R05}, and $\tilde\Sigma$ as there. Let $\Gamma'\ge1$ and let $u$ be a word whose level prime satisfies $X_u\Gamma'^{-2/(fk)}\le\Tu u\le(1+\frac1{fk})X_u\Gamma'^{-2/(fk)}$. Then
+\begin{enumerate}[label=(\alph*)]
+\item $\frac12\Gamma'^{-2}\mathrm D^\ast\le\mathrm{du}^\ast(u)(\Tu u^{\,k}-1)^f\le\mathrm e\,\Gamma'^{-2}\mathrm D^\ast$;
+\item $\log\Tu u\le\log X_u+1$;
+\item $\tilde\Sigma-11\Lx-2\log\Gamma'/(fk)\le\log\Tu u$;
+\item if $2\log\Gamma'/(fk)\le1$: $\log X_u-1\le\log X_u-2\log\Gamma'/(fk)\le\log\Tu u$ and $\frac12m\Lx\le\log X_u-1$.
+\end{enumerate}
+\item (\emph{Counting clause.}) Let $\mathsf P$ and $x$ be as in (ii) for every pair $(\Delta',\tilde w)$ satisfying $(\mathrm B;C_B,\Delta',\tilde w)$, and assume that each such pair satisfies $(\mathrm A;C_A,\Delta')$. Let $C\ge\max(11,16+3C_A)$ and $\tilde\Sigma_C=\tilde\Sigma-C(\Lx+m^2\Lx/k)$. Then for all such pairs, all words $u,u'$, all $\rho$, and all $\Gamma'\ge1$ for which $\Tu u$ lies in the window of (ii):
+\begin{gather*}
+\tilde\Sigma_C\le\log X_u\le Cm\Lx,\qquad\Bigl\lvert\log\frac{\mathrm{du}^\ast(u)(\Tu u^{\,k}-1)^f}{\mathrm D^\ast\Gamma'^{-2}}\Bigr\rvert\le C,\\
+\log\Tu u\le Cm\Lx,\qquad\tilde\Sigma_C-\frac{2\log\Gamma'}{fk}\le\log\Tu u,\\
+\abs{\log\operatorname{vand}(\mathbf u^u(\rho))-\log\operatorname{vand}(\mathbf u^{u'}(\rho))}\le Ck\log k,\ \abs{\log X_u-\log X_{u'}}\le C\log k.
+\end{gather*}
+\item (\emph{Families.}) Let $\Fam$ be a family of parameter $\eps$ such that, for some $x_1$, (VM) and (FD) hold at $\mathsf P_{x,i}$ for all $x\ge x_1$ with $x>\xF$ and all $i\in I(x)$, let $C_{YL}$ be its constant (\cref{res:P3.S4.R09}~(F9)) and $C_B=\max(5,C_{YL}+1)$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item there are $C\ge0$ and $x_3$ such that for $x\ge x_3$, all $i$ and all words $u,u'$ of $\mathsf P_{x,i}$, with $\mathrm{La}=\log(a\,\rd_E)$ and $\Sigma_w$ the number $\tilde\Sigma$ for the lift weights $\tilde w_j=w_j$:
+\[
+\Sigma_w-C\Bigl(\mathrm{La}+\frac{m^2\mathrm{La}}k\Bigr)\le\log\Tu u\le Cm\Lx,\qquad\abs{\log\Tu u-\log\Tu{u'}}\le C\log k;
+\]
+\item if $c_T^{\min}(C_{YL}):=\max\bigl(11,16+3\max(5,C_{YL}+1)\bigr)\le C_{Tu}$, then for all large $x$, all $i$ and all words $u$: $\Tu u\ge b^{m/2}$ and $\log\Tu u\le C_{Tu}\,m\Lx$.
+\end{enumerate}
+\end{enumerate}
+\end{proposition}
+{\raggedright\Lean{GlobalTheory.\allowbreak{}Core.\allowbreak{}Rk.\allowbreak{}levelPrime\_\allowbreak{}window, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}VandermondeCountExplicit, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}part\_\allowbreak{}five\_\allowbreak{}explicit\_\allowbreak{}of\_\allowbreak{}propositions, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}part\_\allowbreak{}five\_\allowbreak{}all\_\allowbreak{}of\_\allowbreak{}explicit, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}part\_\allowbreak{}five\_\allowbreak{}count\_\allowbreak{}of\_\allowbreak{}explicit, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}Conclusion5\textsubscript{2}, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}TorusPairsWithVariant, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}lowB, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}HarishChandraReduction.\allowbreak{}explicitConstants\_\allowbreak{}family\_\allowbreak{}of\_\allowbreak{}volume\_\allowbreak{}eq\_\allowbreak{}mass, Formalism.\allowbreak{}MainNotions.\allowbreak{}StandardLattice.\allowbreak{}HarishChandraReduction.\allowbreak{}tuSize\_\allowbreak{}min, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}tuSize\_\allowbreak{}fam, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}tuSize\_\allowbreak{}of, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}countF\_\allowbreak{}fam, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}count\_\allowbreak{}at\_\allowbreak{}of, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}logGam\_\allowbreak{}le, Formalism.\allowbreak{}MainNotions.\allowbreak{}TuSize, Formalism.\allowbreak{}BasicNotions.\allowbreak{}SizeData\textsubscript{2}.\allowbreak{}TuGe}\par}
+\begin{proof}
+(i) The window $T^\ast_u\le\Tu u$ of (P6), with $T^\ast_u=X^\circ_u\Gamma_u^{-2/(fk)}$, gives the first inequality. By the upper end of the window and $(1+\frac1{fk})^{fk}\le\mathrm e$, $d^\sharp_u\le d^\ast_u\Tu u^{\,fk}\le d^\ast_u\,\mathrm e\,(X^\circ_u)^{fk}\Gamma_u^{-2}=\mathrm e\,\Gamma_u^{-2}\Dstar$. If $1+2Cm^5fL'\le2\log\Gamma_u$, then $\mathrm e\,\Gamma_u^{-2}=\exp(1-2\log\Gamma_u)\le\exp(-2Cm^5fL')$.
+
+(ii) Write $T=\Tu u$, $Y=X_u\Gamma'^{-2/(fk)}$, so $Y^{fk}=\Gamma'^{-2}\mathrm D^\ast/\mathrm{du}^\ast(u)$. (a) $T\ge2$ as $T$ is prime, and $f=2n\le k\le2^{k-1}$ (\cref{res:P2.S4.R01b}), so by Bernoulli's inequality $(1-T^{-k})^f\ge1-f2^{-k}\ge\frac12$; hence $(T^k-1)^f\ge\frac12T^{fk}\ge\frac12Y^{fk}$. Also $(T^k-1)^f\le T^{fk}\le(1+\frac1{fk})^{fk}Y^{fk}\le\mathrm eY^{fk}$. Multiply by $\mathrm{du}^\ast(u)$. (b) $\log T\le\log Y+\log(1+\frac1{fk})\le\log X_u+1$ as $\Gamma'\ge1$. (c) $\log T\ge\log Y=\log X_u-2\log\Gamma'/(fk)$ and \cref{res:P6.S10.R05}~(i). (d) The first two inequalities are immediate. By \cref{res:P6.S10.R05}~(i), $\log X_u\ge\tilde\Sigma-11L$, and $\tilde\Sigma\ge m\log(g_0g_1)\ge16mL$ because $\tilde w_j>b_j\ge1$, $v_E\ge\pi$ and $\log g_i\ge8L$ (B1), (B3), (B4), (B8), (B9); so $\log X_u-1\ge16mL-12L\ge\frac12mL$.
+
+(iii) As $C\ge11$ and $L\ge1$, $\tilde\Sigma_C\le\tilde\Sigma-11L\le\log X_u$, and $\log X_u\le(15+3C_A)mL\le CmL$ (\cref{res:P6.S10.R05}~(i)). By (ii)(a) the ratio in the second clause lies in $[\frac12,\mathrm e]$, so its logarithm has absolute value $\le1\le C$. By (ii)(b), $\log T\le\log X_u+1\le(15+3C_A)mL+1\le CmL$ since $mL\ge1$. By (ii)(c), $\tilde\Sigma_C-2\log\Gamma'/(fk)\le\log T$. By \cref{res:P6.S10.R06}, as $k\ge5$ and $\log k\ge\frac32$, $k(1+\log k)+2\le3k\log k\le Ck\log k$ and $1+\log k+\frac2k\le3\log k\le C\log k$.
+
+(iv) Let $x>\xF$ be large; the scale variable of $\mathsf P_{x,i}$ is $x$ (\cref{res:P3.S4.R09}~(F2)). By \cref{res:P6.S10.R05}~(iii) and \cref{res:P6.S10.R08.L1}~(b) (with $C_0=C_B$, for $x\ge44^4$), the hypotheses of (iii) hold at $\mathsf P_{x,i}$ with $C_A=C_B$ for all large $x$; and by \cref{res:P6.S10.R08.L1}~(a) the pair $(\Delta,w)$, $\Delta$ the coding constant and $w_j=e_j$ the lift weights, satisfies $(\mathrm B;C_B,\Delta,w)$ (we call it \emph{the pair of (DB)}). By the compatibility bundle (\cref{res:P3.S4.R09}~(F14), \cref{res:P3.S4.R08a}), $d^\ast_u=\mathrm{du}^\ast(u)$ and $\Dstar=\mathrm D^\ast$, so $X^\circ_u=X_u$ and the window of (P6) is the window of (ii) for $\Gamma'=\Gamma_u>1$. By the size conditions (\cref{res:P3.S4.R03}~(S21) and (Z4) of \cref{res:P3.S4.R05}), $\log\Gamma_u=C_\Gamma m^5fL$ and $8C_\Gamma m^5fL\le k$, so $\log\Gamma_u/(fk)\le\frac18$.
+
+(a) Take $C'=\max(11,16+3C_B)$ in (iii), applied to the pair of (DB), and $C=C'+2$. As $\mathrm{La}=\log x+L+\log\rd_E\ge L\ge1$ ($\rd_E\ge1$), the lower bound of (iii) with $\Gamma'=\Gamma_u$ gives $\log\Tu u\ge\Sigma_w-C'(L+m^2L/k)-\frac14\ge\Sigma_w-C(\mathrm{La}+m^2\mathrm{La}/k)$, and $\log\Tu u\le C'mL\le CmL$. Next $\Gamma_u=\Gamma_{u_\ast}$ does not depend on the word (P6), and $\log\Tu u=\log X_u-2\log\Gamma_u/(fk)+\theta_u$ with $0\le\theta_u\le\log(1+\frac1{fk})\le1$. Hence $\abs{\log\Tu u-\log\Tu{u'}}\le\abs{\log X_u-\log X_{u'}}+1\le C'\log k+1\le C\log k$, since $\log k\ge1$.
+
+(b) Take $C=c_T^{\min}(C_{YL})$ in (iii) (with $C_A=C_B=\max(5,C_{YL}+1)$). Then $\log\Tu u\le CmL\le C_{Tu}mL$. For the lower bound, with the pair of (DB), $\tilde\Sigma\ge16mL$ as in (ii)(d) and $m^2L/k\le1$, so $\log\Tu u\ge\tilde\Sigma_C-\frac14\ge16mL-C(L+1)-\frac14\ge16mL-(2C+1)L$. By \cref{res:P2.S4.R01c}~(a), $m\ge x^{1/3}$, so for large $x$, $\frac{31}2m\ge2C+1$, and then $\log\Tu u\ge\frac12mL$, i.e. $\Tu u\ge b^{m/2}$.
+\end{proof}
+
+\begin{remark}[The two statements on the data constraints]\label{res:P6.S10.R08.Ledger}\raggedright
+Part (iv) uses the statements (DB) and (BA) of \cref{res:P6.S10.R08.L1}. Statement (BA) is also the step ``(B) implies the size rows'' of the global link (\cref{res:P14.S7.R02a}), where it is used with the constant $C_0'$ of that corollary.
+\end{remark}
+
+%=====================================================================
+\begin{definition}[The lattice $M_u$ and its coordinates]\label{res:P6.S10.R09}\Origin{F}
+Let $\mathsf P$ be a point and $u$ a word. The bottom lattice is the good framed lattice $\Mu u=\Lambda_0(u)=(V_0(u),b_0(u),X_0(u),L_0(u))$ over $\LL$ (\cref{res:P3.S4.R14}~(a), \cref{res:P3.S4.R01d}~(I6)), with norms $\abs{\mathsf y}_v$ and hermitian forms $h_v$ at the infinite places $v\in S_\infty$ of $\LL$ (\cref{res:P3.S1.R01}). Let $\mathrm{cls}_0$ be the set of classes of level $0$ of the column chain of $u$ and $L_c\subseteq\Xdef0$ ($c\in\mathrm{cls}_0$) the class lattices (\cref{res:P3.S4.R02}~(P6), \cref{res:P6.S2.R01}); $\Xdef0$ is a $k$-dimensional $E$-space with a hermitian form $h$ which is positive definite at every place (\cref{res:P3.S4.R01a}~(C5)). For an $\cO_E$-lattice $L\subseteq\Xdef0$ let $L^\#=\{y'\in\Xdef0:\ h(y,y')\in\cO_E\text{ for all }y\in L\}$.
+
+For $\tau\in\Pl$ let $\lambda_\tau\in\Z^k$, $\lambda_{\tau,i}=u^u_{i+1}(\tau)-\frac{k-1}2+i$ ($0\le i<k$), a non-increasing vector, $\nu_\tau=(\lambda_{\tau,i}-\lambda_{\tau,k-1})_i\in\N^k$, $\abs{\nu_\tau}=\sum_i\nu_{\tau,i}$ and $s_\tau=\sum_i\lambda_{\tau,i}$. In $\LL[z]=\LL[z_{\tau,\alpha,s}:\tau\in\Pl,\ 0\le\alpha,s<k]$ write $\otimes f=\prod_\tau f_\tau(z_{\tau,\cdot,\cdot})$ for polynomials $f_\tau$ in $k^2$ variables; let $\Delta_u$ be the $\LL$-span of the $\otimes f$ with $f_\tau\in\Delta(\nu_\tau)_\LL$ (the $\LL$-span of $\Delta_\Z(\nu_\tau)$, \cref{res:P5.S2.R10}), and for a finite place $w$ of $\LL$ let $\Delta_{u,w}$ be the $\cO_{(w)}$-span of the $\otimes f$ with $f_\tau\in\Delta_\Z(\nu_\tau)$. For $g=(g_\tau)_\tau$ with $g_\tau\in\GL_k(K)$ ($K=\LL$ or $\C$) and $p\in K[z]$ put
+\begin{gather*}
+\operatorname{act}_\lambda(g)p=\prod_\tau\det(g_\tau)^{\lambda_{\tau,k-1}}\cdot p\Bigl(z_{\tau,\alpha,s}\mapsto\sum_{\alpha'}g_\tau[\alpha',\alpha]\,z_{\tau,\alpha',s}\Bigr),\\
+\operatorname{nf}_\lambda(p,q)=\frac{\langle p,q\rangle}{\prod_\tau\langle\mathrm{hw}_{\nu_\tau},\mathrm{hw}_{\nu_\tau}\rangle}\quad(p,q\in\C[z]),
+\end{gather*}
+with $\langle\ ,\ \rangle$ the Fock form, $\langle p,q\rangle=\sum_{\mathfrak m}p_{\mathfrak m}\overline{q_{\mathfrak m}}\,\mathfrak m!$ over the monomials $\mathfrak m$ (\cref{res:P5.S2.R10}). \emph{Coordinates} of $\Mu u$ consist of:
+\begin{enumerate}[label=(C\arabic*),leftmargin=*]
+\item the information that $\mathrm{cls}_0\ne\emptyset$;
+\item field embeddings $\rho_\tau\colon E\to\LL$ ($\tau\in\Pl$);
+\item for $c\in\mathrm{cls}_0$ and $\tau\in\Pl$, good framed lattices $Q_{c,\tau}=(V_{c,\tau},\beta_{c,\tau},X_{c,\tau},L^Q_{c,\tau})$ over $\LL$ whose bases are indexed by $\{1,\dots,k\}$;
+\item additive maps $\mathrm{bc}_{c,\tau}\colon\Xdef0\to V_{c,\tau}$ with $\mathrm{bc}_{c,\tau}(\alpha y)=\rho_\tau(\alpha)\mathrm{bc}_{c,\tau}(y)$ ($\alpha\in E$), $L^Q_{c,\tau}=\OL\,\mathrm{bc}_{c,\tau}(L_c)$, and $\abs{\mathrm{bc}_{c,\tau}(y)}_v^2=\re v(\rho_\tau(h(y,y)))$ for $v\in S_\infty$, $y\in\Xdef0$;
+\item for every $c$: $L_c\subseteq L_c^\#$ and $[L_c^\#:L_c]=\Tu u^{\,[E:\Q]}$;
+\item an injective $\LL$-linear map $F_u$ from $V_0(u)$ to the maps $\mathrm{cls}_0\to\LL[z]$, whose image is the set of all $F$ with $F(c)\in\Delta_u$ for every $c$;
+\item (\emph{finite condition}) for every finite place $w$ of $\LL$ and all \emph{local bases} $\gamma_{c,\tau}\in\GL_k(\LL)$ of the $Q_{c,\tau}$ at $w$ (that is, $\cO_{(w)}L^Q_{c,\tau}$ is the $\cO_{(w)}$-span of the vectors $\sum_i\gamma_{c,\tau}[i,\alpha]\beta_{c,\tau,i}$, $1\le\alpha\le k$): $\mathsf y\in\cO_{(w)}L_0(u)$ if and only if $\operatorname{act}_\lambda((\gamma_{c,\tau}^{-1})_\tau)(F_u(\mathsf y)(c))\in\Delta_{u,w}$ for every $c$;
+\item (\emph{archimedean condition}) for $v\in S_\infty$ and $\mathsf y\in V_0(u)$,
+\[
+\abs{\mathsf y}_v^2=\sum_c\operatorname{nf}_\lambda(P_{c,v}(\mathsf y),P_{c,v}(\mathsf y)),\qquad\text{where}\]\[P_{c,v}(\mathsf y)=\operatorname{act}_\lambda((X_{c,\tau,v}^{-1})_\tau)\bigl(v(F_u(\mathsf y)(c))\bigr)
+\]
+and $v(\cdot)$ applies $v$ to the coefficients.
+\end{enumerate}
+The word $u$ \emph{admits coordinates} if coordinates of $\Mu u$ exist. Given coordinates and $c\in\mathrm{cls}_0$, $\mathrm{pr}_c$ is the $\LL$-linear map of $V_0(u)$ with $F_u(\mathrm{pr}_c\mathsf y)(c)=F_u(\mathsf y)(c)$ and $F_u(\mathrm{pr}_c\mathsf y)(c')=0$ for $c'\ne c$, and $N_c=\mathrm{pr}_c(L_0(u))$. Since the variables of different $\tau$ are disjoint, $\Delta_u$ is identified with $\bigotimes_\tau\Delta(\nu_\tau)_\LL$.
+\end{definition}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}ColVal, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}TSpan, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}ten, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}actAll, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}nfAll, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}IntSpanAt, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}LocBasis, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}LatT, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}dualSub, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}NC}\par}
+
+\smallskip
+{\sloppy
+\noindent\emph{Notation for the construction of coordinates.} Let $\mathsf P$ be a point and $u$ a word, with the objects of \cref{res:P6.S10.R09}. By \cref{res:P3.S4.R02}~(P1), (P3) the point has the embeddings $\sigma_\tau=\phi_0\circ\mathrm{gal}^{-1}(\tau)\colon E\to\C$ ($\tau\in\Pl$) and a field embedding $\jmath_E\colon E\to\LL$ with $\sigma_0\circ\jmath_E=\phi_0$ and $\jmath_E(\cO_E)\subseteq\OL$. For $\tau\in\Pl$, $y\in E$ and an infinite place $v\in S_\infty$ of $\LL$ (with its embedding $\sigma_v$, \cref{res:P3.S1.R01}) put
+\[
+\rho_\tau(y)=\jmath_E\bigl(\overline{\mathrm{gal}^{-1}(\tau)(y)}\bigr),\qquad \sigma^v_\tau=\sigma_v\circ\jmath_E\circ\mathrm{gal}^{-1}(\tau)\colon E\to\C ;
+\]
+$\rho_\tau\colon E\to\LL$ is a field embedding. As $E$ is a CM field, $\psi(\bar y)=\overline{\psi(y)}$ for every embedding $\psi\colon E\to\C$ (\cref{res:P3.S4.R01a}~(b), (c)(C1)); hence
+\begin{equation}\label{eq:P6S10a-rho}
+\sigma_v\circ\rho_\tau=\overline{\sigma^v_\tau},\qquad \sigma_0\circ\rho_\tau=\overline{\sigma_\tau},\qquad \rho_\tau(\cO_E)\subseteq\OL .
+\end{equation}
+We use the coordinates of $\Xdef0=E^k$ in its frame $(e_i)$ (\cref{res:P3.S4.R01a}~(a); this is the identification $\Xdef0=E^{N_0}$ of \cref{res:P14.S4.O12.D1}) and write $\mathsf G=(h(e_i,e_{i'}))_{i,i'}$ for the Gram matrix, so that $h(y,y')=y^\ast\mathsf Gy'$ with $y^\ast=\bar y^{\mathsf T}$, and $\mathsf G^\ast=\mathsf G$. Since $h$ is positive definite at every embedding (\cref{res:P6.S10.R09}), $\psi(\mathsf G)$ is a positive definite hermitian matrix for every embedding $\psi\colon E\to\C$. In these coordinates $L_c$ is the coordinate lattice $\Lambda_0(c)$ and $L_c^\#=\Lambda_0^\#(c)$ (\cref{res:P14.S4.O12.D1}).
+
+For a prime $p$ put $\cO_{E,(p)}=\Z_{(p)}\cO_E$. For a finitely generated $\cO_E$-submodule $L\subseteq E^k$ spanning $E^k$, a \emph{$p$-local basis} of $L$ is a matrix $A\in\GL_k(E)$ with $\Z_{(p)}L=A\,\cO_{E,(p)}^k$, that is, $y\in\Z_{(p)}L$ if and only if $A^{-1}y\in\cO_{E,(p)}^k$. One exists, since $\cO_{E,(p)}$ is a semilocal Dedekind domain, hence a principal ideal domain, and $\Z_{(p)}L$ is finitely generated, torsion-free and of rank $k$ (formalized as \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}LocalLatticeBases.\allowbreak{}LocB.\allowbreak{}exists\_\allowbreak{}isLocBasis}). If $A$ is a $p$-local basis of $L$, then $(A^\ast\mathsf G)^{-1}$ is a $p$-local basis of $L^\#$, because $y'\in\Z_{(p)}L^\#$ if and only if $h(Ae_\alpha,y')=(A^\ast\mathsf Gy')_\alpha\in\cO_{E,(p)}$ for all $\alpha$ ($L$ is finitely generated and $\cO_{E,(p)}$ is stable under conjugation; formalized as \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}isLocBasis\_\allowbreak{}dual}).
+
+For $\Upsilon=(\Upsilon_\tau)_\tau\in\prod_{\tau\in\Pl}M_k(\C)$ and $P\in\C[z]$ let $P(\Upsilon)$ be the value of $P$ at $z_{\tau,\alpha,s}=(\Upsilon_\tau)_{\alpha s}$, and $P(\Upsilon z)$ the polynomial obtained by substituting $z_{\tau,\alpha,s}\mapsto\sum_{\alpha'}(\Upsilon_\tau)_{\alpha\alpha'}z_{\tau,\alpha',s}$. On $\mathrm{Fr}_0=\prod_{\tau\in\Pl}\GL_k(\C)$ and for $\Upsilon\in\mathrm{Fr}_0$ define the function
+\[
+\operatorname{ev}_\Upsilon(P)(\vartheta)=\prod_{\tau}\det(\Upsilon_\tau\vartheta_\tau)^{\lambda_{\tau,k-1}}\,P(\Upsilon\vartheta),\qquad(\Upsilon\vartheta)_\tau=\Upsilon_\tau\vartheta_\tau\quad(\vartheta\in\mathrm{Fr}_0).
+\]
+For a ring homomorphism $\psi$ defined on $\LL$ or on $E$, $\psi(P)$ and $\psi(g)$ denote coefficientwise and entrywise application, and $g^{\mathsf T}=(g_\tau^{\mathsf T})_\tau$ for $g=(g_\tau)_\tau$. Let $\Delta_u^\C$ be the $\C$-span of $\sigma_0(\Delta_u)$. We use four elementary facts.
+\begin{itemize}[leftmargin=2.6em]
+\item[(E1)] $\operatorname{act}_\lambda(g)\operatorname{act}_\lambda(g')=\operatorname{act}_\lambda(gg')$ with $(gg')_\tau=g_\tau g'_\tau$, $\operatorname{act}_\lambda(1)=\mathrm{id}$, and $\psi(\operatorname{act}_\lambda(g)P)=\operatorname{act}_\lambda(\psi(g))\psi(P)$: the substitution of $\operatorname{act}_\lambda(g)$ is $z_\tau\mapsto g_\tau^{\mathsf T}z_\tau$ on the matrix $z_\tau=(z_{\tau,\alpha,s})_{\alpha,s}$, and $(g_\tau g'_\tau)^{\mathsf T}=g_\tau'^{\mathsf T}g_\tau^{\mathsf T}$ (formalized as \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}actAll\_\allowbreak{}comp}).
+\item[(E2)] For $\Upsilon,\Upsilon'\in\mathrm{Fr}_0$: $\operatorname{ev}_{\Upsilon'\Upsilon}(P)=\operatorname{ev}_{\Upsilon}(\operatorname{act}_\lambda(\Upsilon'^{\mathsf T})P)$, since $\operatorname{act}_\lambda(\Upsilon'^{\mathsf T})P=\prod_\tau\det(\Upsilon'_\tau)^{\lambda_{\tau,k-1}}P(\Upsilon'z)$; in particular $\operatorname{ev}_\Upsilon(P)=\operatorname{ev}_1(\operatorname{act}_\lambda(\Upsilon^{\mathsf T})P)$ (formalized as \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}LocalLatticeBases.\allowbreak{}fnOf\_\allowbreak{}mul}).
+\item[(E3)] If $\operatorname{ev}_1(P)=\operatorname{ev}_1(P')$, then $P=P'$: $P-P'$ vanishes on $\mathrm{Fr}_0$, which is Zariski dense in $\prod_\tau M_k(\C)$.
+\item[(E4)] Let $R$ be a subring of $\LL$ or of $\C$ and $g\in\prod_\tau\GL_k(R)$. Then $\operatorname{act}_\lambda(g)$ maps the $R$-span of the products $\otimes f$, $f_\tau\in\Delta_\Z(\nu_\tau)$, bijectively onto itself. Indeed $\Delta_R(\nu_\tau)$ (\cref{res:P5.S2.R10}~(b)) is the $R$-span of $\Delta_\Z(\nu_\tau)$, as $\mathrm{hw}_\nu$ and the operators $E^{(c)}_{\alpha,\beta}$ have integral coefficients; it is stable under $f\mapsto f(g_\tau^{\mathsf T}z)$ by \cref{res:P7.S7.R41a.L12}~(a); $\det(g_\tau)^{\lambda_{\tau,k-1}}\in R^\times$; and $\operatorname{act}_\lambda(g^{-1})$ is the inverse map by (E1). In particular $\operatorname{act}_\lambda(g)$ is an automorphism of $\Delta_u$ if $g\in\prod_\tau\GL_k(\LL)$, of $\Delta_{u,w}$ if $g\in\prod_\tau\GL_k(\cO_{(w)})$, and of $\Delta_u^\C$ if $g\in\mathrm{Fr}_0$.
+\end{itemize}
+\par}
+
+%=====================================================================
+\begin{lemma}[Base data of the coordinates]\label{res:P6.S10.R09.L2}\Origin{F}
+Let $\mathsf P$ be a point and $u$ a word. For $c\in\mathrm{cls}_0$ and $\tau\in\Pl$ let $V_{c,\tau}=\LL^k$ with its standard basis $\beta_{c,\tau}$, let $\mathrm{bc}_{c,\tau}\colon\Xdef0\to V_{c,\tau}$ send $y=(y_i)_i$ (coordinates in the frame) to $\rho_\tau(y)=(\rho_\tau(y_i))_i$, and let $L^Q_{c,\tau}$ be the $\OL$-span of $\mathrm{bc}_{c,\tau}(L_c)$. For $v\in S_\infty$ put $\mathsf H_{\tau,v}=\sigma_v(\rho_\tau(\mathsf G))\in M_k(\C)$, let $S_{\tau,v}\in\GL_k(\C)$ be any matrix with $S_{\tau,v}^\ast S_{\tau,v}=\mathsf H_{\tau,v}$, and put $X_{c,\tau,v}=S_{\tau,v}^{-1}$. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $\mathsf H_{\tau,v}$ is a positive definite hermitian matrix (so $S_{\tau,v}$ exists, for instance its positive square root); $Q_{c,\tau}=(V_{c,\tau},\beta_{c,\tau},X_{c,\tau},L^Q_{c,\tau})$ is a good framed lattice over $\LL$; the embeddings $\rho_\tau$ and the data $Q_{c,\tau}$, $\mathrm{bc}_{c,\tau}$ satisfy (C2), (C3) and (C4) of \cref{res:P6.S10.R09}; and $\abs{\mathrm{bc}_{c,\tau}(y)}_v^2=\sigma_v(\rho_\tau(h(y,y)))$, a real number, for all $y\in\Xdef0$ and $v\in S_\infty$.
+\item For $v\in S_\infty$ and $\tau\in\Pl$ the matrix $o_{\tau,v}$ below satisfies
+\[
+o_{\tau,v}=(S_{\tau,v}\mathsf H_{\tau,v}^{-1})^{\mathsf T},\qquad o_{\tau,v}^\ast\,\sigma^v_\tau(\mathsf G)\,o_{\tau,v}=1.
+\]
+\item Let $w$ be a finite place of $\LL$, $c\in\mathrm{cls}_0$ and $A$ a $p_w$-local basis of $L_c$. Then for every $\tau$ the matrix $\rho_\tau(A)\in\GL_k(\LL)$ is a local basis of $Q_{c,\tau}$ at $w$ in the sense of (C7): $\cO_{(w)}L^Q_{c,\tau}$ is the $\cO_{(w)}$-span of the columns of $\rho_\tau(A)$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}Inhab.\allowbreak{}ColBase\_\allowbreak{}exists, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}Inhab.\allowbreak{}base\_\allowbreak{}exists, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}Inhab.\allowbreak{}mkQ, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}Inhab.\allowbreak{}bcFun, Formalism.\allowbreak{}MainNotions.\allowbreak{}GlobalTheoryTheory.\allowbreak{}Inhab.\allowbreak{}PosFrame, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}rhoC, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}rhoC\_\allowbreak{}conj, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}Zc\_\allowbreak{}on, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}locBasis\_\allowbreak{}gamma}\par}
+\begin{proof}\sloppy
+(a) $\sigma_v\circ\rho_\tau$ is an embedding of $E$, so $\mathsf H_{\tau,v}$ is positive definite hermitian. The map $\mathrm{bc}_{c,\tau}$ is additive with $\mathrm{bc}_{c,\tau}(ay)=\rho_\tau(a)\mathrm{bc}_{c,\tau}(y)$ ($a\in E$). The module $L^Q_{c,\tau}$ is finitely generated, as $L_c$ is; and $L_c$ contains an $E$-basis $y_1,\dots,y_k$ of $\Xdef0$, whose images are $\LL$-linearly independent (the determinant of their coordinates is $\rho_\tau$ of the non-zero determinant of the coordinates of the $y_l$), so $\LL L^Q_{c,\tau}=V_{c,\tau}$; the frames are invertible. Thus $Q_{c,\tau}$ is good, and (C2), (C3) and the first two clauses of (C4) hold. For $y\in\Xdef0$ the frame coordinates are $[\mathrm{bc}_{c,\tau}(y)]_v=X_{c,\tau,v}^{-1}\sigma_v(\rho_\tau(y))=S_{\tau,v}\,\sigma_v\rho_\tau(y)$, so by \eqref{eq:P6S10a-rho}
+\[
+\abs{\mathrm{bc}_{c,\tau}(y)}_v^2=(\sigma_v\rho_\tau y)^\ast\,\mathsf H_{\tau,v}\,(\sigma_v\rho_\tau y)=\sigma_v\rho_\tau(y^\ast\mathsf Gy)=\sigma_v\rho_\tau(h(y,y)),
+\]
+a real number, which is the last clause of (C4).
+
+(b) By \eqref{eq:P6S10a-rho}, $\sigma^v_\tau(\mathsf G)=\overline{\mathsf H_{\tau,v}}=\mathsf H_{\tau,v}^{\mathsf T}$. With $Z=S_{\tau,v}\mathsf H_{\tau,v}^{-1}$,
+\[
+Z\mathsf H_{\tau,v}Z^\ast=S_{\tau,v}(S_{\tau,v}^\ast S_{\tau,v})^{-1}S_{\tau,v}^\ast=1 ;
+\]
+transposing gives $\bar Z\,\mathsf H_{\tau,v}^{\mathsf T}Z^{\mathsf T}=1$, that is $o_{\tau,v}^\ast\sigma^v_\tau(\mathsf G)o_{\tau,v}=1$ for $o_{\tau,v}=Z^{\mathsf T}$.
+
+(c) Let $p=p_w$. A positive integer prime to $p$ is a unit of $\cO_{(w)}$, and $\rho_\tau(\cO_{E,(p)})\subseteq\cO_{(w)}$ by \eqref{eq:P6S10a-rho}. Each column $a_\alpha$ of $A$ lies in $\Z_{(p)}L_c$, so $n_1a_\alpha\in L_c$ for a positive integer $n_1$ prime to $p$, and $\rho_\tau(a_\alpha)=n_1^{-1}\mathrm{bc}_{c,\tau}(n_1a_\alpha)\in\cO_{(w)}L^Q_{c,\tau}$. Conversely, for $y\in L_c$ the vector $A^{-1}y$ lies in $\cO_{E,(p)}^k$, so $\mathrm{bc}_{c,\tau}(y)=\sum_\alpha\rho_\tau((A^{-1}y)_\alpha)\rho_\tau(a_\alpha)$ lies in the $\cO_{(w)}$-span of the $\rho_\tau(a_\alpha)$; as $L^Q_{c,\tau}$ is generated by these vectors, the two $\cO_{(w)}$-modules are equal. Finally $\det\rho_\tau(A)=\rho_\tau(\det A)\ne0$.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Coordinate polynomials of the level-zero forms]\label{res:P6.S10.R09.L3}\Origin{F}
+Let $\mathsf P$ be a point carrying a system of tied symmetric column forms (\cref{res:P14.S4.O12.D1}~(II)), $u$ a word such that the stabiliser $\Gamma_{0,c}$ is trivial for every $c\in\mathrm{cls}_0$, and $e_Y\colon\mathsf Y_0(u)\to\mathrm{Fr}_0$ the frame bijection of \cref{res:P14.S4.O12.D1}~(TF3). For $\mathsf y\in V_0(u)$ and $c\in\mathrm{cls}_0$ let $\varphi_{\mathsf y,c}=\operatorname{emb}_0(\mathsf y)(c)\circ e_Y^{-1}\colon\mathrm{Fr}_0\to\C$, where $\operatorname{emb}_0\colon V_0(u)\to\mathscr F_0(u)$ is the map of \cref{res:P3.S4.R01d}~(I6).
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item For every $\mathsf y$ and $c$ there is a unique $P_c(\mathsf y)\in\Delta_u$ with $\varphi_{\mathsf y,c}=\operatorname{ev}_1(\sigma_0(P_c(\mathsf y)))$, and $\mathrm{co}\colon\mathsf y\mapsto(P_c(\mathsf y))_{c\in\mathrm{cls}_0}$ is an $\LL$-linear bijection of $V_0(u)$ onto the set of all maps $\mathrm{cls}_0\to\Delta_u$.
+\item Let $w$ be a finite place of $\LL$ and $\mathsf y\in V_0(u)$. Then $\mathsf y\in\cO_{(w)}L_0(u)$ if and only if, for every $c\in\mathrm{cls}_0$ and every $p_w$-local basis $A'$ of $L_c^\#$, there is $\tilde P\in\Delta_{u,w}$ with $\varphi_{\mathsf y,c}=\operatorname{ev}_{\sigma(A'^{-1})}(\sigma_0(\tilde P))$, where $\sigma(A'^{-1})=(\sigma_\tau(A'^{-1}))_\tau$. For fixed $c$, if such a $\tilde P$ exists for one $p_w$-local basis of $L_c^\#$, then one exists for every $p_w$-local basis of $L_c^\#$.
+\item Let $v\in S_\infty$ and let $o=(o_\tau)_\tau\in\mathrm{Fr}_0$ satisfy $o_\tau^\ast\,\sigma^v_\tau(\mathsf G)\,o_\tau=1$ for every $\tau$. Then for every $\mathsf y\in V_0(u)$
+\[
+\abs{\mathsf y}_v^2=\sum_{c\in\mathrm{cls}_0}\operatorname{nf}_\lambda\bigl(\operatorname{act}_\lambda(o^{\mathsf T})\,\sigma_v(P_c(\mathsf y)),\ \operatorname{act}_\lambda(o^{\mathsf T})\,\sigma_v(P_c(\mathsf y))\bigr).
+\]
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}coefficient\_\allowbreak{}map\_\allowbreak{}surjective, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}coefficient\_\allowbreak{}map\_\allowbreak{}injective, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}co0, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}pol\_\allowbreak{}spec, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}rd\_\allowbreak{}unique, Formalism.\allowbreak{}L2.\allowbreak{}G.\allowbreak{}Cmp.\allowbreak{}locWCrit\_\allowbreak{}proved, Formalism.\allowbreak{}L2.\allowbreak{}G.\allowbreak{}Cmp.\allowbreak{}IntAtW, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}basis\_\allowbreak{}change, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}normTie\_\allowbreak{}at, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}weight\_\allowbreak{}level\_\allowbreak{}zero\_\allowbreak{}eq\_\allowbreak{}one, Formalism.\allowbreak{}MainNotions.\allowbreak{}Ext.\allowbreak{}Lw.\allowbreak{}fiC\_\allowbreak{}eq\_\allowbreak{}pi, Formalism.\allowbreak{}L2.\allowbreak{}Forms.\allowbreak{}ValTied, Formalism.\allowbreak{}L2.\allowbreak{}Forms.\allowbreak{}NormTie, Formalism.\allowbreak{}L2.\allowbreak{}Forms.\allowbreak{}Forms0}\par}
+\begin{proof}\sloppy
+We use the level-zero part of the system, (TF2) and (TF3) of \cref{res:P14.S4.O12.D1}~(I), in the precise form in which the formalization states it (the fields $\mathrm{Fi}$, $\mathrm{rat}$, $\mathrm{lat}$ of the level-zero valuation tie and the norm tie of the record of level-zero forms). Let $U\subseteq G_0(\A_f)$, $\chi_0$ and the representatives $y_c\in G_0(\A_f)$ be those of (TF2), $G_0(\Ep)$ the unitary group of $\mathsf G$, and for $\gamma\in G_0(\Ep)$ put $\sigma(\gamma)=(\sigma_\tau(\gamma))_\tau\in\mathrm{Fr}_0$. For $\varphi\in\mathscr F_0(u)$ write $\varphi_c=\varphi(c)\circ e_Y^{-1}$.
+\begin{itemize}[leftmargin=2.6em]
+\item[(T1)] (\emph{Forms.}) $\varphi\in\mathsf M^0_u$ if and only if $(\varphi_c)_c$ is the restriction to the representatives $y_c$ of a function $F^{\rm ad}$ on $G_0(\A_f)\times\mathrm{Fr}_0$ with $F^{\rm ad}(g,\cdot)\in\operatorname{ev}_1(\Delta_u^\C)$ for every $g$ and $F^{\rm ad}(\gamma g\kappa,\sigma(\gamma)\vartheta)=\chi_0(\kappa)F^{\rm ad}(g,\vartheta)$ for $\gamma\in G_0(\Ep)$, $\kappa\in U$.
+\item[(T2)] (\emph{Rationality.}) $\varphi$ lies in the image of $\operatorname{emb}_0$ if and only if $\varphi\in\mathsf M^0_u$ and, for every $c$, $\varphi_c=\operatorname{ev}_1(\sigma_0(P))$ for some $P\in\Delta_u$.
+\item[(T3)] (\emph{Lattice.}) $\mathsf y\in L_0(u)$ if and only if for every finite place $w$, every $c$ and every $p_w$-local basis $A'$ of $L_c^\#$ there is $\tilde P\in\Delta_{u,w}$ with $\varphi_{\mathsf y,c}=\operatorname{ev}_{\sigma(A'^{-1})}(\sigma_0(\tilde P))$.
+\item[(T4)] (\emph{Norm.}) For $v\in S_\infty$, $\mathsf y\in V_0(u)$, polynomials $P_c\in\Delta_u$ with $\varphi_{\mathsf y,c}=\operatorname{ev}_1(\sigma_0(P_c))$ for all $c$, and $o$ as in (c), with $p_c=\sigma_v(P_c)$:
+\[
+\abs{\mathsf y}_v^2=\sum_c\abs{\Gamma_{0,c}}^{-1}\prod_\tau\abs{\det o_\tau}^{2\lambda_{\tau,k-1}}\operatorname{nf}_\lambda\bigl(p_c(oz),p_c(oz)\bigr).
+\]
+(The formalization states this for every embedding of $\LL$ and for frames with $o_\tau^\ast\sigma^v_\tau(\mathsf G)o_\tau=\pm1$; we use only the case stated.)
+\end{itemize}
+
+(a) Existence follows from (T2) applied to $\varphi=\operatorname{emb}_0(\mathsf y)$, uniqueness from (E3) and the injectivity of $\sigma_0$. As $\operatorname{emb}_0$ is $\sigma_0$-semilinear, $\varphi_{a\mathsf y+\mathsf y',c}=\sigma_0(a)\varphi_{\mathsf y,c}+\varphi_{\mathsf y',c}=\operatorname{ev}_1(\sigma_0(aP_c(\mathsf y)+P_c(\mathsf y')))$, so $\mathrm{co}$ is $\LL$-linear by uniqueness. If $\mathrm{co}(\mathsf y)=0$, then $\operatorname{emb}_0(\mathsf y)=0$ and $\mathsf y=0$, since $\operatorname{emb}_0$ carries the basis $b_0(u)$ to a $\C$-basis (\cref{res:P3.S4.R01d}~(I6)). For surjectivity let $F\colon\mathrm{cls}_0\to\Delta_u$ be given and let $\varphi\in\mathscr F_0(u)$ have $\varphi_c=\operatorname{ev}_1(\sigma_0(F(c)))$. By (TF2) every $g\in G_0(\A_f)$ is $\gamma y_c\kappa$ with $c\in\mathrm{cls}_0$, $\gamma\in G_0(\Ep)$, $\kappa\in U$, and $c$ is unique; if $\gamma y_c\kappa=\gamma'y_c\kappa'$, then $\gamma'^{-1}\gamma=y_c\kappa'\kappa^{-1}y_c^{-1}$ lies in $G_0(\Ep)\cap y_cUy_c^{-1}$, which by (TF2) is the image of $\Gamma_{0,c}$, hence trivial; so $\gamma=\gamma'$ and $\kappa=\kappa'$. Hence $F^{\rm ad}(\gamma y_c\kappa,\vartheta)=\chi_0(\kappa)\varphi_c(\sigma(\gamma)^{-1}\vartheta)$ is well defined; it is equivariant as in (T1), and $F^{\rm ad}(g,\cdot)\in\operatorname{ev}_1(\Delta_u^\C)$ because $\varphi_c(\sigma(\gamma)^{-1}\vartheta)=\operatorname{ev}_1\bigl(\operatorname{act}_\lambda((\sigma(\gamma)^{-1})^{\mathsf T})\sigma_0(F(c))\bigr)(\vartheta)$ by (E2), and $\Delta_u^\C$ is stable by (E4). So $\varphi\in\mathsf M^0_u$ by (T1) (formalized as \LeanRef{Formalism.\allowbreak{}MainNotions.\allowbreak{}Ext.\allowbreak{}Lw.\allowbreak{}fiC\_\allowbreak{}eq\_\allowbreak{}pi}), $\varphi=\operatorname{emb}_0(\mathsf y)$ for some $\mathsf y$ by (T2), and $\mathrm{co}(\mathsf y)=F$ by uniqueness.
+
+(b) First the second sentence. Let $A',A''$ be $p_w$-local bases of $L_c^\#$, $p=p_w$. Then $\mathsf R=A'^{-1}A''\in\GL_k(\cO_{E,(p)})$, and $\sigma_\tau(\mathsf R)=\sigma_0(\mathsf R_\tau)$ with $\mathsf R_\tau=\jmath_E(\mathrm{gal}^{-1}(\tau)(\mathsf R))\in\GL_k(\cO_{(w)})$ (as $\jmath_E(\cO_E)\subseteq\OL$ and integers prime to $p$ are units of $\cO_{(w)}$). If $\varphi_{\mathsf y,c}=\operatorname{ev}_{\sigma(A'^{-1})}(\sigma_0(\tilde P))$, then, as $\sigma(A'^{-1})=\sigma(\mathsf R)\sigma(A''^{-1})$, (E2) and (E1) give $\varphi_{\mathsf y,c}=\operatorname{ev}_{\sigma(A''^{-1})}\bigl(\sigma_0(\operatorname{act}_\lambda((\mathsf R_\tau^{\mathsf T})_\tau)\tilde P)\bigr)$, and $\operatorname{act}_\lambda((\mathsf R_\tau^{\mathsf T})_\tau)\tilde P\in\Delta_{u,w}$ by (E4) (formalized as \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}basis\_\allowbreak{}change}).
+
+Let $I_w$ be the set of $\mathsf y\in V_0(u)$ satisfying the condition of (b) at $w$. It is an $\cO_{(w)}$-submodule: $\varphi_{a\mathsf y,c}=\sigma_0(a)\varphi_{\mathsf y,c}$, and $a\tilde P\in\Delta_{u,w}$ for $a\in\cO_{(w)}$, $\tilde P\in\Delta_{u,w}$. By (T3) it contains $L_0(u)$, hence $\cO_{(w)}L_0(u)$. Conversely let $\mathsf y\in I_w$. As $L_0(u)$ spans $V_0(u)$, there is $\xi\in\OL\smallsetminus\{0\}$ with $\xi\mathsf y\in L_0(u)$; choose $\theta\in\OL\smallsetminus\fp_w$ with $\operatorname{val}_{w'}(\theta)\ge\operatorname{val}_{w'}(\xi)$ for all finite places $w'\ne w$ (Chinese remainder theorem; formalized as \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}G.\allowbreak{}Cmp.\allowbreak{}exists\_\allowbreak{}prime\_\allowbreak{}to\_\allowbreak{}le}). Then $\theta\mathsf y\in I_w$, and for $w'\ne w$, $\theta\mathsf y=(\theta/\xi)(\xi\mathsf y)\in I_{w'}$ since $\xi\mathsf y\in L_0(u)\subseteq I_{w'}$ and $\theta/\xi\in\cO_{(w')}$. By (T3), $\theta\mathsf y\in L_0(u)$, and $\mathsf y=\theta^{-1}(\theta\mathsf y)\in\cO_{(w)}L_0(u)$ (formalized as \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}G.\allowbreak{}Cmp.\allowbreak{}locWCrit\_\allowbreak{}proved}).
+
+(c) Apply (T4) with $P_c=P_c(\mathsf y)$ (by (a)) and $\abs{\Gamma_{0,c}}=1$. By the definition of $\operatorname{act}_\lambda$, $\operatorname{act}_\lambda(o^{\mathsf T})p=\prod_\tau\det(o_\tau)^{\lambda_{\tau,k-1}}\,p(oz)$, and $\operatorname{nf}_\lambda(ap,ap)=\abs a^2\operatorname{nf}_\lambda(p,p)$ for $a\in\C$; so the term of $c$ in (T4) is $\operatorname{nf}_\lambda(\operatorname{act}_\lambda(o^{\mathsf T})p_c,\operatorname{act}_\lambda(o^{\mathsf T})p_c)$ (formalized as \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}normTie\_\allowbreak{}at} and \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}weight\_\allowbreak{}level\_\allowbreak{}zero\_\allowbreak{}eq\_\allowbreak{}one}).
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Existence of coordinates]\label{res:P6.S10.R09.L1}\Origin{F}
+Let $\mathsf P$ be a point which carries a system of tied symmetric column forms and at which, for every word $u$ and every class $c$ of level $0$ of the column chain of $u$, the stabiliser $\Gamma_{0,c}$ of $c$ is trivial. Then every word of $\mathsf P$ admits coordinates. Consequently, if in a family these two conditions hold at all $\mathsf P_{x,i}$ with $x\ge x_0$, then every word of every such point admits coordinates.
+
+Here a \emph{system of tied symmetric column forms} is the datum of \cref{res:P14.S4.O12.D1}~(II) (the datum of \cref{res:P14.S3.R02b}). It is not the property (R39) of \cref{res:P14.S4.R06}: (R39) is a property of a family which asserts, besides the real ties, that such forms exist at its points from some $x$ on.
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}colValOfTiedS\_\allowbreak{}holds, Formalism.\allowbreak{}MainNotions.\allowbreak{}RT.\allowbreak{}ColumnValuationFromTwistCompatibility, Formalism.\allowbreak{}MainNotions.\allowbreak{}RT.\allowbreak{}tCV\_\allowbreak{}of\_\allowbreak{}tied, Formalism.\allowbreak{}MainNotions.\allowbreak{}RT.\allowbreak{}tCVTies, Formalism.\allowbreak{}MainNotions.\allowbreak{}tCV\_\allowbreak{}of\_\allowbreak{}ties, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}adm3}\par}
+\begin{proof}\sloppy
+Let $u$ be a word and $T=\Tu u$. Take the embeddings $\rho_\tau$ and the data $Q_{c,\tau}$, $\mathrm{bc}_{c,\tau}$ of \cref{res:P6.S10.R09.L2}; they satisfy (C2), (C3), (C4).
+
+(C1) By (TF2) of \cref{res:P14.S4.O12.D1}, $c\mapsto y_c$ induces a bijection of $\mathrm{cls}_0$ onto $G_0(\Ep)\backslash G_0(\A_f)/U$, which contains the coset of $1$; so $\mathrm{cls}_0\ne\emptyset$ (formalized as \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}classes\_\allowbreak{}level\_\allowbreak{}zero\_\allowbreak{}nonempty}).
+
+(C5) By (TF2), $L_c=\Lambda_0(c)=y_c\widehat L_b\cap E^k$ with $L_b\subseteq L_b^\#$ and $y_c\in G_0(\A_f)$. At every finite place $\mathfrak p$ of $\Ep$ the completion of $L_c$ is $y_{c,\mathfrak p}L_{b,\mathfrak p}$; as $y_{c,\mathfrak p}$ is unitary, the completion of $L_c^\#$ is $y_{c,\mathfrak p}L_{b,\mathfrak p}^\#\supseteq y_{c,\mathfrak p}L_{b,\mathfrak p}$; a lattice being determined by its completions, $L_c\subseteq L_c^\#$ (formalized as \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}class\_\allowbreak{}lattice\_\allowbreak{}integral}). The hermitian part of the system (\cref{res:P14.S4.O12.D1}~(II): its compatible hermitian lattices at $T$) contains, for every class $c$ of level $0$, an isomorphism of $\cO_E$-modules $L_c^\#/L_c\cong\cO_E/T\cO_E$ (the field $\mathrm{disc}$ of \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}Herm.\allowbreak{}AtT}); hence $[L_c^\#:L_c]=\abs{\cO_E/T\cO_E}=T^{[E:\Q]}=T^{2f}$ (formalized as \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}latT\_\allowbreak{}of\_\allowbreak{}sym}).
+
+(C6) Put $\mathsf g=(\mathsf g_\tau)_\tau$, $\mathsf g_\tau=\rho_\tau(\mathsf G)^{-1}\in\GL_k(\LL)$, and $F_u(\mathsf y)(c)=\operatorname{act}_\lambda(\mathsf g)P_c(\mathsf y)$, with $P_c(\mathsf y)$ as in \cref{res:P6.S10.R09.L3}~(a). By \cref{res:P6.S10.R09.L3}~(a) and (E4), $F_u$ is an $\LL$-linear bijection of $V_0(u)$ onto the set of maps $F$ with $F(c)\in\Delta_u$ for every $c$.
+
+(C7) Let $w$ be a finite place of $\LL$ and $p=p_w$. For every $c$ choose a $p$-local basis $A_c$ of $L_c$; then $\gamma^0_{c,\tau}=\rho_\tau(A_c)$ is a local basis of $Q_{c,\tau}$ at $w$ (\cref{res:P6.S10.R09.L2}~(c)), and $A_c^\#=(A_c^\ast\mathsf G)^{-1}$ is a $p$-local basis of $L_c^\#$. Fix $\mathsf y$ and $c$, write $P=P_c(\mathsf y)$ and $\Upsilon=\sigma(A_c^{\#-1})=(\sigma_\tau(A_c^\ast\mathsf G))_\tau$. For $\tilde P\in\LL[z]$, by (E2), (E3), (E1) and the injectivity of $\sigma_0$,
+\begin{align*}
+\varphi_{\mathsf y,c}=\operatorname{ev}_\Upsilon(\sigma_0(\tilde P))&\iff\sigma_0(P)=\operatorname{act}_\lambda(\Upsilon^{\mathsf T})\sigma_0(\tilde P)\\
+&\iff\sigma_0(\tilde P)=\operatorname{act}_\lambda\bigl(((\Upsilon_\tau^{\mathsf T})^{-1})_\tau\bigr)\sigma_0(P).
+\end{align*}
+Since $\mathsf G^{\mathsf T}=\bar{\mathsf G}$, \eqref{eq:P6S10a-rho} gives
+\begin{gather*}
+\Upsilon_\tau^{\mathsf T}=\sigma_\tau(\mathsf G^{\mathsf T}\bar A_c)=\overline{\sigma_\tau(\mathsf GA_c)},\\
+(\Upsilon_\tau^{\mathsf T})^{-1}=\sigma_0\bigl(\rho_\tau((\mathsf GA_c)^{-1})\bigr)=\sigma_0\bigl((\gamma^0_{c,\tau})^{-1}\mathsf g_\tau\bigr).
+\end{gather*}
+By (E1) the last condition therefore reads
+\[
+\sigma_0(\tilde P)=\sigma_0\bigl(\operatorname{act}_\lambda((\gamma^0_c)^{-1})F_u(\mathsf y)(c)\bigr),\qquad(\gamma^0_c)^{-1}=((\gamma^0_{c,\tau})^{-1})_\tau .
+\]
+Hence a $\tilde P\in\Delta_{u,w}$ with $\varphi_{\mathsf y,c}=\operatorname{ev}_{\sigma(A_c^{\#-1})}(\sigma_0(\tilde P))$ exists if and only if $\operatorname{act}_\lambda((\gamma^0_c)^{-1})F_u(\mathsf y)(c)\in\Delta_{u,w}$. By both statements of \cref{res:P6.S10.R09.L3}~(b),
+\[
+\mathsf y\in\cO_{(w)}L_0(u)\iff\operatorname{act}_\lambda((\gamma^0_c)^{-1})F_u(\mathsf y)(c)\in\Delta_{u,w}\ \text{for every }c,
+\]
+which is (C7) for the local bases $\gamma^0_{c,\tau}$ (formalized as \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}finCo\_\allowbreak{}of} and \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}clause\_\allowbreak{}iff}). Let now $(\gamma_{c,\tau})$ be any local bases of the $Q_{c,\tau}$ at $w$. The columns of $\gamma_{c,\tau}$ and of $\gamma^0_{c,\tau}$ are two bases of the $\cO_{(w)}$-module $\cO_{(w)}L^Q_{c,\tau}$ (they span it and are $\LL$-linearly independent), so $\gamma^0_{c,\tau}=\gamma_{c,\tau}\delta_{c,\tau}$ with $\delta_{c,\tau}\in\GL_k(\cO_{(w)})$. By (E1), $\operatorname{act}_\lambda((\gamma^0_c)^{-1})=\operatorname{act}_\lambda(\delta_c^{-1})\operatorname{act}_\lambda(\gamma_c^{-1})$, and $\operatorname{act}_\lambda(\delta_c^{-1})$ is a bijection of $\Delta_{u,w}$ onto itself by (E4); so the two membership conditions agree, and (C7) holds for all local bases (formalized as \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}mem\_\allowbreak{}iff\_\allowbreak{}of\_\allowbreak{}locBasis}).
+
+(C8) Let $v\in S_\infty$ and $\mathsf y\in V_0(u)$. As $X_{c,\tau,v}^{-1}=S_{\tau,v}$ and $\sigma_v(\mathsf g_\tau)=\mathsf H_{\tau,v}^{-1}$, (E1) gives
+\begin{align*}
+P_{c,v}(\mathsf y)&=\operatorname{act}_\lambda\bigl((S_{\tau,v})_\tau\bigr)\,\sigma_v\bigl(\operatorname{act}_\lambda(\mathsf g)P_c(\mathsf y)\bigr)\\
+&=\operatorname{act}_\lambda\bigl((S_{\tau,v}\mathsf H_{\tau,v}^{-1})_\tau\bigr)\,\sigma_v(P_c(\mathsf y))=\operatorname{act}_\lambda(o^{\mathsf T})\,\sigma_v(P_c(\mathsf y))
+\end{align*}
+with $o=(o_{\tau,v})_\tau$ of \cref{res:P6.S10.R09.L2}~(b). That lemma shows that $o$ satisfies the hypothesis of \cref{res:P6.S10.R09.L3}~(c), which gives $\abs{\mathsf y}_v^2=\sum_c\operatorname{nf}_\lambda(P_{c,v}(\mathsf y),P_{c,v}(\mathsf y))$ (formalized as \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}inf\_\allowbreak{}coT}).
+
+So $\Mu u$ has coordinates. The second statement follows from the first applied at each point $\mathsf P_{x,i}$, $x\ge x_0$.
+\end{proof}
+
+\begin{remark}[Route of the formalization]\label{res:P6.S10.R09.Ledger}\raggedright
+The formalization (\LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}colValOfTiedS\_\allowbreak{}holds}, dominating about 167 declarations) proves \cref{res:P6.S10.R09.L1} along the same lines in a slightly more general form. It builds base data for any family of embeddings, with the space, basis and map $\mathrm{bc}_{c,\tau}$ of \cref{res:P6.S10.R09.L2} and frames obtained from the orthonormal frame of $\Xdef0$ in the hermitian part of the system (\LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}colBase\_\allowbreak{}of\_\allowbreak{}sym}); here positive definiteness of $h$ and a matrix square root are used instead. It then proves (C6) to (C8) for every base datum with the embeddings $\rho_\tau$, using $F_u=\operatorname{act}_\lambda(g_C)\circ\mathrm{co}$ with $g_{C,\tau}=M_{c,\tau}\rho_\tau(\mathsf G)^{-1}$, $M_{c,\tau}$ the matrix of $\mathrm{bc}_{c,\tau}$ (the identity for the data of \cref{res:P6.S10.R09.L2}); it proves (C7) first for one family of local bases and passes to all of them (\LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}column\_\allowbreak{}value\_\allowbreak{}of\_\allowbreak{}tie\_\allowbreak{}local\_\allowbreak{}bases}); and, since for a general base datum the orthonormal frames depend on the class, it shows that each class term of the norm tie does not depend on the orthonormal frame, by applying the tie to the coordinate vector supported on one class (\LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}ColValS.\allowbreak{}termN\_\allowbreak{}indep}). With the data of \cref{res:P6.S10.R09.L2} the frames do not depend on the class and this step is not needed. The lemma is used for (E6) of \cref{res:P14.S7.R06c}.
+\end{remark}
+
+%=====================================================================
+\begin{lemma}[Slope of the base-changed class lattices]\label{res:P6.S10.R10}\Origin{F}
+Let $u$ be a word. For every system of coordinates of $\Mu u$, its lattices satisfy $\slope(Q_{c,\tau})=-\log\Tu u/k$ for all $c\in\mathrm{cls}_0$ and $\tau\in\Pl$.
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}q\_\allowbreak{}lattice\_\allowbreak{}slope, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}QSlope, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}bc\_\allowbreak{}mu, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}eLat\_\allowbreak{}mu}\par}
+\begin{proof}
+Write $L=L_c$, $Q=Q_{c,\tau}$, $\mathrm{bc}=\mathrm{bc}_{c,\tau}$, $\varrho=\rho_\tau$, $\ell=[\LL:\varrho E]$, and take $h$ $E$-linear in the second variable with $h(y',y)=\overline{h(y,y')}$ (the other convention is handled by conjugating). $E$ is a CM field, so $\sigma(\bar z)=\overline{\sigma(z)}$ for every embedding $\sigma\colon E\to\C$.
+
+\emph{A free sublattice.} As $E L=\Xdef0$, choose an $E$-basis $y_1,\dots,y_k$ of $\Xdef0$ in $L$ and let $Y=\sum_l\cO_Ey_l\subseteq L$; then $[L:Y]<\infty$. Put $G=(h(y_l,y_{l'}))_{l,l'}$; its entries lie in $\cO_E$ since $L\subseteq L^\#$ (C5), and $\delta=\det G\ne0$. In coordinates $x=\sum x_{l'}y_{l'}$, $h(y_l,x)=(Gx)_l$, so $Y^\#=G^{-1}\cO_E^k$ and $[Y^\#:Y]=\abs{\mathrm N_{E/\Q}(\delta)}$. From $Y\subseteq L\subseteq L^\#\subseteq Y^\#$ and $[Y^\#:L^\#]=[L:Y]$ (localise at the primes of $\cO_E$, where $L$ and $Y$ are free, take elementary divisors and dual bases; conjugation preserves norms of ideals) we get
+\[
+\abs{\mathrm N_{E/\Q}(\delta)}=[L:Y]^2\,[L^\#:L].
+\]
+\emph{Base change.} Since $\delta_0L\subseteq Y$ for a non-zero integer $\delta_0$, $Q$'s module $L^Q=\OL\,\mathrm{bc}(L)$ lies in $\delta_0^{-1}\sum_l\OL\,\mathrm{bc}(y_l)$; as $\dim V_{c,\tau}=k$ and $\LL L^Q=V_{c,\tau}$, the vectors $\mathrm{bc}(y_l)$ form an $\LL$-basis. Let $Y_Q=\sum_l\OL\,\mathrm{bc}(y_l)\subseteq L^Q$. As $\OL$ is flat over $\cO_E$ (via $\varrho$), $\OL\otimes_{\cO_E}L\to V_{c,\tau}$ is injective with image $L^Q$, and likewise for $Y$; hence $L^Q/Y_Q\cong\OL\otimes_{\cO_E}(L/Y)$, and since $\abs{\OL/\mathfrak a\OL}=\mathrm N(\mathfrak a)^{\ell}$ for ideals $\mathfrak a$ of $\cO_E$, $[L^Q:Y_Q]=[L:Y]^{\ell}$.
+
+\emph{Gram matrix.} Let $v\in S_\infty$ and $y,y'\in\Xdef0$, $\theta\in E$. Expanding $\abs{\mathrm{bc}(y+\theta y')}_v^2=\re v\varrho(h(y+\theta y',y+\theta y'))$ by (C4), with $\abs{v\varrho(\theta)}^2=v\varrho(\theta\bar\theta)$, gives $\re\bigl(z\,h_v(\mathrm{bc}\,y,\mathrm{bc}\,y')\bigr)=\re\bigl(z\,v\varrho(h(y,y'))\bigr)$ for $z=v\varrho(\theta)$. Taking $\theta=1$ and $\theta=\sqrt{-d}$ ($z=\pm i\sqrt d$) shows $h_v(\mathrm{bc}\,y,\mathrm{bc}\,y')=v\varrho(h(y,y'))$. So the Gram matrix of $(\mathrm{bc}\,y_l)$ at $v$ is $v\varrho(G)$, and by the Gram formula (\cref{res:P3.S1.R16}~(d)) and the fact that $\LL$ is totally complex,
+\begin{gather*}
+\operatorname{ht}(Y_Q)=\prod_{v\in S_\infty}v\varrho(\delta)=\abs{\mathrm N_{\LL/\Q}(\varrho\delta)}^{1/2}=\abs{\mathrm N_{E/\Q}(\delta)}^{\ell/2},\\
+\operatorname{ht}(L^Q)=\frac{\operatorname{ht}(Y_Q)}{[L^Q:Y_Q]}=[L^\#:L]^{\ell/2}.
+\end{gather*}
+By \cref{res:P3.S1.R02}~(a), $\slope(Q)=-\frac{2}{[\LL:\Q]k}\cdot\frac\ell2\log[L^\#:L]=-\frac{\log\Tu u^{2f}}{[E:\Q]\,k}=-\frac{\log\Tu u}k$, as $[E:\Q]=2f$ and $[L^\#:L]=\Tu u^{\,2f}$ (C5).
+\end{proof}
+
+%=====================================================================
+\begin{proposition}[Exact slope of $M_u$]\label{res:P6.S10.R11}\Origin{F}
+Let $u$ admit coordinates. Then there are values $\mu_\tau$ of the standard slopes $\mu_{\rm std}(\nu_\tau)$ (\cref{res:P5.S2.R10}) with
+\[
+\slope(\Mu u)=-\sum_{\tau\in\Pl}\frac{s_\tau}k\log\Tu u+\sum_{\tau\in\Pl}\mu_\tau .
+\]
+\end{proposition}
+{\raggedright\Lean{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}column\_\allowbreak{}lattice\_\allowbreak{}exact\_\allowbreak{}slope, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}colSlopeEq\_\allowbreak{}of, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}colSlopeEq\_\allowbreak{}of\_\allowbreak{}Q, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}col\_\allowbreak{}mu, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}translate\_\allowbreak{}span\_\allowbreak{}eq, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}TSpanEqVV, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}standard\_\allowbreak{}basis\_\allowbreak{}z, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}ZBasisStd, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}ZBasis, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}gramZ, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}ColSlopeEq}\par}
+\begin{proof}
+\emph{Step 1: a tensor basis.} For each $\tau$ let $e^\tau=(e^\tau_\iota)_{\iota<D_\tau}$ be a $\Z$-basis of $\Delta_\Z(\nu_\tau)$ and $\mu_\tau=-\frac1{D_\tau}\log\det G(e^\tau)$, $G(e^\tau)=(\langle e^\tau_\iota,e^\tau_{\iota'}\rangle/\langle\mathrm{hw}_{\nu_\tau},\mathrm{hw}_{\nu_\tau}\rangle)$, a value of $\mu_{\rm std}(\nu_\tau)$. The products $Z_{\boldsymbol\iota}=\otimes_\tau e^\tau_{\iota_\tau}$ ($\boldsymbol\iota\in\mathcal I=\prod_\tau\{0,\dots,D_\tau-1\}$) are linearly independent (polynomials in disjoint sets of variables), span $\Delta_u$ over $\LL$ and $\Delta_{u,w}$ over $\cO_{(w)}$ by multilinearity, and $D=\abs{\mathcal I}=\prod_\tau D_\tau=\dim\Delta_u$. Monomials and factorials factor over the disjoint sets of variables, so the Fock form is multiplicative on such products and $G_Z=(\operatorname{nf}_\lambda(Z_{\boldsymbol\iota},Z_{\boldsymbol\iota'}))$ is the Kronecker product of the $G(e^\tau)$; it is real, positive definite, and $-\frac1D\log\det G_Z=\sum_\tau\mu_\tau$.
+
+\emph{Step 2: the action on $\Delta_u$.} The space $\Delta(\nu)_K$ is stable under the substitution action of $\GL_k(K)$ (\cref{res:P5.S2.R10}, \cref{res:A.8.5}), so $\operatorname{act}_\lambda(g)$ preserves $\Delta_u\otimes K$; it is multiplicative in $g$. We claim $\det(\operatorname{act}_\lambda(g)|_{\Delta_u})^k=\prod_\tau\det(g_\tau)^{s_\tau D}$. On $\bigotimes_\tau\Delta(\nu_\tau)$ the operator is $\prod_\tau\det(g_\tau)^{\lambda_{\tau,k-1}}\otimes_\tau\varrho_\tau(g_\tau)$, with $\varrho_\tau$ the substitution action on $\Delta(\nu_\tau)$, so its determinant is $\prod_\tau\det(g_\tau)^{\lambda_{\tau,k-1}D}\det\varrho_\tau(g_\tau)^{D/D_\tau}$. The function $g\mapsto\det\varrho_\tau(g)$ is a polynomial homomorphism $\GL_k\to\mathbb G_m$, hence a power $\det(g)^{e}$: on the diagonal torus it is a monomial, invariant under permutations of the entries, hence $(t_1\cdots t_k)^e$; on an elementary matrix it is a polynomial $p$ in one variable with $p(s+s')=p(s)p(s')$, $p(0)=1$, which has no zero, so $p=1$; and these matrices generate. For $g=t\cdot1$ the substitution multiplies the homogeneous polynomials of degree $\abs{\nu_\tau}$ in $\Delta(\nu_\tau)$ by $t^{\abs{\nu_\tau}}$, so $ke=\abs{\nu_\tau}D_\tau$. Since $s_\tau=\abs{\nu_\tau}+k\lambda_{\tau,k-1}$, the claim follows.
+
+\emph{Step 3: local bases and Gram matrices of $\Mu u$.} Let $e_{c,\boldsymbol\iota}\in V_0(u)$ be defined by $F_u(e_{c,\boldsymbol\iota})(c')=\delta_{cc'}Z_{\boldsymbol\iota}$; by (C6) these $\abs{\mathrm{cls}_0}D$ vectors form an $\LL$-basis. For a finite place $w$ choose local bases $\gamma_{c,\tau}(w)$ of the $Q_{c,\tau}$ (they exist, $\cO_{(w)}$ being a principal ideal domain; take $\gamma=1$ where $\beta_{c,\tau}$ is a local basis). By (C7) and Step 2, $\cO_{(w)}L_0(u)$ is the free $\cO_{(w)}$-module with basis the vectors $x$ with $F_u(x)(c')=\delta_{cc'}\operatorname{act}_\lambda(\gamma_c(w))Z_{\boldsymbol\iota}$; so $\cO_{(w)}L_0(u)=A_w\cdot\sum\cO_{(w)}e_{c,\boldsymbol\iota}$ with $A_w$ block diagonal, of blocks the matrices of $\operatorname{act}_\lambda(\gamma_c(w))$ on $\Delta_u$ in the basis $Z$. For $v\in S_\infty$, both sides of (C8) are hermitian forms in $x$ ($F_u$ is linear, $v(\cdot)$ is $\sigma_v$-semilinear, $\operatorname{act}_\lambda$ linear), so (C8) holds for the forms by polarisation; as $v(Z_{\boldsymbol\iota})=Z_{\boldsymbol\iota}$ (integer coefficients), the Gram matrix of $(e_{c,\boldsymbol\iota})$ at $v$ is block diagonal with blocks $B_{c,v}^\ast G_ZB_{c,v}$, $B_{c,v}$ the matrix of $\operatorname{act}_\lambda((X_{c,\tau,v}^{-1})_\tau)$.
+
+\emph{Step 4: heights.} For a good framed lattice $(V,\beta',X',L')$ of rank $n'$ over the totally complex field $\LL$, a basis $e'$ of $V$, and local matrices with $\cO_{(w)}L'=A'_w\sum\cO_{(w)}e'_i$ ($A'_w=1$ for almost all $w$),
+\[
+\log\operatorname{ht}(L')=\sum_{v\in S_\infty}\log\det G_v(e')+\sum_w\operatorname{val}_w(\det A'_w)\log\mathrm N\fp_w .
+\]
+Indeed, for a non-zero integer $\delta_0$ with $Y'=\delta_0\sum\OL e'_i\subseteq L'$, $\operatorname{ht}(Y')=\abs{\mathrm N_{\LL/\Q}(\delta_0)}^{n'}\prod_v\det G_v(e')$ by the Gram formula (\cref{res:P3.S1.R16}~(d)), the index $[L':Y']$ is $\prod_w\mathrm N\fp_w^{\,e_w}$ with $e_w=n'\operatorname{val}_w(\delta_0)-\operatorname{val}_w(\det A'_w)$ (local-global principle, \cref{res:P3.S1.R17}), $\abs{\mathrm N(\delta_0)}=\prod_w\mathrm N\fp_w^{\operatorname{val}_w\delta_0}$, and $\operatorname{ht}(L')=\operatorname{ht}(Y')/[L':Y']$. Apply this to $\Mu u$ with Steps 2 and 3, and to $Q_{c,\tau}$ with its basis $\beta_{c,\tau}$, the matrices $\gamma_{c,\tau}(w)$ and $\det G_v(\beta_{c,\tau})=\abs{\det X_{c,\tau,v}}^{-2}$:
+\[
+\log\operatorname{ht}(\Mu u)=\frac Dk\sum_{c,\tau}s_\tau\log\operatorname{ht}(Q_{c,\tau})+\abs{S_\infty}\abs{\mathrm{cls}_0}\log\det G_Z .
+\]
+\emph{Step 5.} By \cref{res:P3.S1.R02}~(a), with $[\LL:\Q]=2\abs{S_\infty}$, $\operatorname{rk}\Mu u=\abs{\mathrm{cls}_0}D$ and $\operatorname{rk}Q_{c,\tau}=k$,
+\[
+\slope(\Mu u)=\frac1{\abs{\mathrm{cls}_0}}\sum_{c,\tau}s_\tau\,\slope(Q_{c,\tau})-\frac1D\log\det G_Z=-\sum_\tau\frac{s_\tau}k\log\Tu u+\sum_\tau\mu_\tau
+\]
+by \cref{res:P6.S10.R10} and Step 1.
+\end{proof}
+
+%=====================================================================
+\begin{corollary}[Lower bound for $\mu(M_u)$]\label{res:P6.S10.R12}\Origin{F}
+At every point (in particular at every point of every family), every word $u$ which admits coordinates satisfies
+\[
+\slope(\Mu u)\ge-\sum_{\tau\in\Pl}\Bigl[\frac{s_\tau}k\log\Tu u+\abs{\nu_\tau}\log k+k^2\log(\nu_{\tau,0}+k)\Bigr].
+\]
+\end{corollary}
+{\raggedright\Lean{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}lower\_\allowbreak{}slope\_\allowbreak{}inequality\_\allowbreak{}family, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}slopeLowerOpen\_\allowbreak{}of\_\allowbreak{}std\_\allowbreak{}hook, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}SlopeLowerOpenPart, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}familySlopeLowerOpen\_\allowbreak{}of\_\allowbreak{}std, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}column\_\allowbreak{}exact\_\allowbreak{}slope\_\allowbreak{}family}\par}
+\begin{proof}
+Each $\nu_\tau\in\N^k$ is non-increasing, so by \cref{res:P5.S2.R14} (with $N=k$) $\mu_\tau\ge-(\abs{\nu_\tau}\log k+\log c_{\nu_\tau})$ and by \cref{res:P5.S2.R13} $\log c_{\nu_\tau}\le k^2\log(\nu_{\tau,0}+k)$. Insert into \cref{res:P6.S10.R11}.
+\end{proof}
+
+%=====================================================================
+\begin{lemma}[Short vectors in the dual class lattices]\label{res:P6.S10.R13}\Origin{F}
+Let $\mathsf P$ be a point with host field $E$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $\rd_E\ge\sqrt d\ge10$; in particular $\rd_E\ge4$ and $v_E\ge2$.
+\item Let $u$ be a word and $c\in\mathrm{cls}_0$ with $L_c\subseteq L_c^\#$ (for instance if (C5) holds). Then there are $E$-linearly independent $y_1,\dots,y_k\in L_c^\#$ with $\operatorname{Tr}_{E/\Q}h(y_l,y_l)/(2f)\le k^2(2v_E)^2$ for all $l$ (\emph{short vectors at $c$}); and $\re w(h(y_l,y_l))>0$ for every complex place $w$ of $E$.
+\end{enumerate}
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}shortDual\_\allowbreak{}holds, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}ShortDual, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}ShortAt, Formalism.\allowbreak{}MainNotions.\allowbreak{}flipTwoThree.\allowbreak{}two\_\allowbreak{}le\_\allowbreak{}half\_\allowbreak{}rootDiscr, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}shortAt\_\allowbreak{}pos}\par}
+\begin{proof}
+(a) $\Kd=\Q(\sqrt{-d})\subseteq E$ (\cref{res:P2.S5.R05}) has discriminant $-d$ as $d\equiv3\pmod4$. From $d_E=d_{\Kd}^{[E:\Kd]}\mathrm N_{\Kd/\Q}(\mathfrak d_{E/\Kd})$, $\abs{d_E}^{1/[E:\Q]}\ge\abs{d_{\Kd}}^{1/2}=\sqrt d$. By (H2) and the ranks, $d>4tr+1\ge100$ (as in the proof of \cref{res:P6.S10.R07}).
+
+(b) Write $L=L_c$, $N_\Q=2fk=\dim_\Q\Xdef0$, and let $X_\R=\Xdef0\otimes_\Q\R$ carry the symmetric bilinear form $B(z,z')=\operatorname{Tr}_{E/\Q}h(z,z')$ (symmetric as $\operatorname{Tr}(\bar\alpha)=\operatorname{Tr}(\alpha)$ for $\alpha\in E$). For $z\ne0$, $h(z,z)$ is totally positive, so $\norm z_B^2=B(z,z)=\sum_\sigma\sigma(h(z,z))>0$ (sum over the $2f$ embeddings); $X_\R$ is a Euclidean space for $B$, and $\re w(h(y,y))=w(h(y,y))>0$ for $y\ne0$ and every complex place $w$. The group $L^\#$ is a lattice of rank $N_\Q$ in $X_\R$. Its dual is
+\[
+(L^\#)^\ast=\{z:B(z,L^\#)\subseteq\Z\}=\{z:h(y,z)\in\mathfrak D^{-1}\ \forall y\in L^\#\}=\mathfrak D^{-1}(L^\#)^\#=\mathfrak D^{-1}L,
+\]
+where $\mathfrak D$ is the different of $E$ ($L^\#$ is an $\cO_E$-module, $\mathfrak D=\bar{\mathfrak D}$, and $(L^\#)^\#=L$ by the local duality used in \cref{res:P6.S10.R10}). For $0\ne z\in\mathfrak D^{-1}L$, $h(z,z)\in\mathfrak D^{-2}$ is non-zero and totally positive (as $h(L,L)\subseteq\cO_E$), so $\mathrm N_{E/\Q}(h(z,z))\ge\mathrm N(\mathfrak D)^{-2}=\abs{d_E}^{-2}$, and by the inequality of arithmetic and geometric means $\norm z_B^2\ge2f\,\mathrm N(h(z,z))^{1/(2f)}\ge2f/\rd_E^2$. Banaszczyk's transference theorem (\cref{res:A.3.10} with $i=N_\Q$, for the full lattice $L^\#$ of the Euclidean space $(X_\R,B)$; the formalization proves it from the Poisson summation formula for Gaussians, \LeanRef{transference\_\allowbreak{}successive\_\allowbreak{}minima}) gives $\lambda_{N_\Q}(L^\#)\,\lambda_1((L^\#)^\ast)\le N_\Q$ for the successive minima with respect to $\norm\cdot_B$, so $\lambda_{N_\Q}(L^\#)^2\le N_\Q^2\rd_E^2/(2f)=2fk^2\rd_E^2$. Hence (the minimum being attained, last sentence of \cref{res:A.3.10}) $L^\#$ contains $N_\Q$ $\Q$-linearly independent vectors $z$ with $\norm z_B^2\le2fk^2(2v_E)^2$ ($\rd_E=2v_E$); they span $\Xdef0$ over $\Q$, hence over $E$, and an $E$-basis $y_1,\dots,y_k$ can be chosen among them. For these, $\operatorname{Tr}_{E/\Q}h(y_l,y_l)/(2f)=\norm{y_l}_B^2/(2f)\le k^2(2v_E)^2$.
+\end{proof}
+
+%=====================================================================
+\begin{proposition}[The class evaluation map]\label{res:P6.S10.R14}\Origin{F}
+Let $u$ be a word, fix a system of coordinates of $\Mu u$ (on which $N_c$ depends), and let $c\in\mathrm{cls}_0$ have short vectors $y_1,\dots,y_k$ at $c$ (\cref{res:P6.S10.R13}). Let $\mathrm{Mon}$ be the finite set of maps $\mathfrak m\colon\Pl\times\{0,\dots,k-1\}^2\to\N$ with $\sum_\alpha\mathfrak m(\tau,\alpha,s)=\nu_{\tau,s}$ for all $\tau,s$, $\omega_{\mathfrak m}=\mathfrak m!/\prod_\tau\langle\mathrm{hw}_{\nu_\tau},\mathrm{hw}_{\nu_\tau}\rangle$ ($\mathfrak m!=\prod\mathfrak m(\tau,\alpha,s)!$), and give $\LL^{\mathrm{Mon}}$ the standard basis and the frames $\operatorname{diag}(\omega_{\mathfrak m}^{-1/2})$, so that $(\abs F^\omega_v)^2=\sum_{\mathfrak m}\omega_{\mathfrak m}\abs{v(F_{\mathfrak m})}^2$. There are an $\LL$-linear $\varphi\colon V_0(u)\to\LL^{\mathrm{Mon}}$, a non-zero fractional ideal $I$ of $\LL$ and reals $B_v>0$ ($v\in S_\infty$) such that $\varphi$ is injective on $N_c$, $\varphi(N_c)\subseteq I^{\mathrm{Mon}}$, $(\abs{\varphi(\mathsf y)}^\omega_v)^2\le B_v\abs{\mathsf y}_v^2$ for all $v$ and $\mathsf y\in V_0(u)$, and
+\[
+-\frac{2\log\mathrm N(I)}{[\LL:\Q]}+\frac1{\abs{S_\infty}}\sum_v\log B_v\le\sum_\tau\Bigl[\abs{\nu_\tau}\log\bigl(k^3(2v_E)^2\bigr)-\lambda_{\tau,k-1}\log\Tu u\Bigr].
+\]
+\end{proposition}
+{\raggedright\Lean{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}ClassMap, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}class\_\allowbreak{}map\_\allowbreak{}of\_\allowbreak{}archimedean, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}NC, Formalism.\allowbreak{}L2.\allowbreak{}Col.\allowbreak{}MonI, Formalism.\allowbreak{}L2.\allowbreak{}Col.\allowbreak{}monW, Formalism.\allowbreak{}L2.\allowbreak{}Col.\allowbreak{}monD, Formalism.\allowbreak{}L2.\allowbreak{}Col.\allowbreak{}brp\_\allowbreak{}latK\_\allowbreak{}mu}\par}
+
+\begin{lemma}[Fock norm of a linear substitution]\label{res:P6.S10.R14.L3}\Origin{F}
+Let $\Pl'$ be a finite set, $k\ge1$, and give $\C[z]=\C[z_{\tau,\alpha,s}:\tau\in\Pl',\ 0\le\alpha,s<k]$ the Fock form $\langle p,q\rangle=\sum_{\mathfrak m}p_{\mathfrak m}\overline{q_{\mathfrak m}}\,\mathfrak m!$ of \cref{res:P6.S10.R09}, $\norm p^2=\langle p,p\rangle$. For $U=(U_\tau)_\tau$ with $U_\tau\in M_k(\C)$ let $\operatorname{sub}(U)p=p\bigl(z_{\tau,\alpha,s}\mapsto\sum_{\alpha'}U_\tau[\alpha',\alpha]\,z_{\tau,\alpha',s}\bigr)$, and $\norm{U_\tau}_{\rm HS}^2=\sum_{\alpha,\alpha'}\abs{U_\tau[\alpha,\alpha']}^2$. If $d=(d_\tau)\in\N^{\Pl'}$ and every monomial of $p$ has degree $d_\tau$ in the variables of index $\tau$, for every $\tau$, then
+\[
+\norm{\operatorname{sub}(U)p}^2\le\prod_{\tau}\norm{U_\tau}_{\rm HS}^{2d_\tau}\,\norm p^2 .
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}L2.\allowbreak{}Col.\allowbreak{}fockSubNorm, Formalism.\allowbreak{}L2.\allowbreak{}Col.\allowbreak{}FockSubNorm}\par}
+\begin{proof}
+This is the classical description of the Fock (Bombieri) norm on homogeneous polynomials as a norm on symmetric tensors; the formalization proves it from scratch. Consider first one block of $M=k^2$ variables $x_1,\dots,x_M$ (the $z_{\tau,\alpha,s}$ for one $\tau$) and the homogeneous polynomials of degree $d$. For a monomial $x^{\mathfrak m}$ choose a sequence $(i_1,\dots,i_d)$ with multiset $\mathfrak m$ and put $T(x^{\mathfrak m})=\sum_{\pi\in S_d}e_{i_{\pi(1)}}\otimes\dots\otimes e_{i_{\pi(d)}}\in(\C^M)^{\otimes d}$, extended linearly. Distinct monomials give orthogonal tensors, and $\norm{T(x^{\mathfrak m})}^2=d!\,\mathfrak m!$ (each of the $d!/\mathfrak m!$ distinct terms occurs $\mathfrak m!$ times), so $\norm{Tp}^2=d!\norm p^2$. With the bilinear pairing of tensors, $\langle T(x^{\mathfrak m}),y^{\otimes d}\rangle=d!\,y^{\mathfrak m}$, hence $p(y)=\frac1{d!}\langle Tp,y^{\otimes d}\rangle$ for $y\in\C^M$. If $B\in M_M(\C)$ and $p_B(y)=p(B^{\mathsf T}y)$, then $p_B(y)=\frac1{d!}\langle B^{\otimes d}Tp,y^{\otimes d}\rangle$, and as a symmetric tensor is determined by its values on the $y^{\otimes d}$, $T(p_B)=B^{\otimes d}Tp$. So $\norm{p_B}^2\le\norm B_{\rm op}^{2d}\norm p^2$. Here $\operatorname{sub}(U)$ is $p\mapsto p_B$ for the matrix $B$ acting on $\C^M=\C^k\otimes\C^k$ (row index $\alpha$, column index $s$) as $U_\tau\otimes1$, so $\norm B_{\rm op}=\norm{U_\tau}_{\rm op}\le\norm{U_\tau}_{\rm HS}$. For several blocks, the Fock form is the tensor product of the Fock forms of the blocks (monomials and factorials factor over disjoint sets of variables), the polynomials of multidegree $d$ correspond to $\bigotimes_\tau\mathrm{Sym}^{d_\tau}$ by $\bigotimes_\tau T_\tau$, with $\norm{\cdot}^2$ multiplied by $\prod_\tau d_\tau!$, and $\operatorname{sub}(U)$ to $\bigotimes_\tau B_\tau^{\otimes d_\tau}$, of operator norm $\prod_\tau\norm{B_\tau}_{\rm op}^{d_\tau}$.
+\end{proof}
+
+\begin{lemma}[Class map with archimedean factors]\label{res:P6.S10.R14.L1}\Origin{F}
+In the situation of \cref{res:P6.S10.R14}, let $G_{v,\tau}=\sum_l\re v(\rho_\tau(h(y_l,y_l)))$, where $\rho_\tau$ are the embeddings \textup{(C2)} of the fixed system of coordinates. There are $\varphi$ and $I$ as there and reals $D_v>0$ such that $(\abs{\varphi(\mathsf y)}^\omega_v)^2\le\bigl(\prod_\tau G_{v,\tau}^{\abs{\nu_\tau}}\bigr)D_v\abs{\mathsf y}_v^2$ for all $v$ and $\mathsf y\in V_0(u)$, and
+\[
+-\frac{2\log\mathrm N(I)}{[\LL:\Q]}+\frac1{\abs{S_\infty}}\sum_v\log D_v\le-\sum_\tau\lambda_{\tau,k-1}\log\Tu u .
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}class\_\allowbreak{}map\_\allowbreak{}archimedean, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}ClassMapT, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}classMapT\_\allowbreak{}of, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}q\_\allowbreak{}frame\_\allowbreak{}degree, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}QFrameDeg, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}cf\_\allowbreak{}mem\_\allowbreak{}twId, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}class\_\allowbreak{}norm, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}gM\_\allowbreak{}unit, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}gM\_\allowbreak{}int, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}hsN\_\allowbreak{}gM, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}injOn\_\allowbreak{}NC, Formalism.\allowbreak{}L2.\allowbreak{}Col.\allowbreak{}twIdeal, Formalism.\allowbreak{}L2.\allowbreak{}Col.\allowbreak{}cfMap}\par}
+\begin{proof}
+Write $Q_\tau=Q_{c,\tau}$, $\beta_{\tau,i}=\beta_{c,\tau,i}$, $\mathrm{bc}_\tau=\mathrm{bc}_{c,\tau}$, $X_{\tau,v}=X_{c,\tau,v}$, $L=L_c$, and take $h$ $E$-linear in the second variable, as in the proof of \cref{res:P6.S10.R10}. For $g=(g_\tau)_\tau$, $g_\tau\in\GL_k(K)$ ($K=\LL$ or $\C$), let $\operatorname{sub}(g)$ be the substitution of \cref{res:P6.S10.R14.L3}, so that $\operatorname{act}_\lambda(g)=\det_\lambda(g)\operatorname{sub}(g)$ with $\det_\lambda(g)=\prod_\tau\det(g_\tau)^{\lambda_{\tau,k-1}}$, and $\operatorname{sub}(gg')=\operatorname{sub}(g)\operatorname{sub}(g')$. Every element of $\Delta_u\otimes K$ is a combination of monomials $z^{\mathfrak m}$ with $\mathfrak m\in\mathrm{Mon}$ (an element of $\Delta(\nu)$ has degree $\nu_s$ in the variables of column $s$: so has $\mathrm{hw}_\nu$, and the operators of \cref{res:P5.S2.R10}~(b) act on rows), and $\operatorname{sub}(g)$ preserves $\Delta_u\otimes K$ (Step~2 of the proof of \cref{res:P6.S10.R11}).
+
+\emph{The substitution matrix.} By the proof of \cref{res:P6.S10.R10}, $\mathrm{bc}_\tau(y_1),\dots,\mathrm{bc}_\tau(y_k)$ is an $\LL$-basis of $V_{c,\tau}$, and both $z\mapsto\mathrm{bc}_\tau(z)$ and $z\mapsto\rho_\tau(h(y_a,z))$ are additive and $\rho_\tau$-semilinear on $\Xdef0$. Hence there is a unique $\LL$-linear form $\ell_{\tau,a}$ on $V_{c,\tau}$ with $\ell_{\tau,a}(\mathrm{bc}_\tau(z))=\rho_\tau(h(y_a,z))$ for $z\in\Xdef0$. Let $g_\tau\in M_k(\LL)$, $g_\tau[a,i]=\ell_{\tau,a}(\beta_{\tau,i})$. It is invertible: as the $y_a$ are an $E$-basis and $h$ is non-degenerate, for each $b$ there is $z_b$ with $h(y_a,z_b)=\delta_{ab}$, and if $\sum_at_ag_\tau[a,i]=0$ for all $i$ then $0=\sum_at_a\ell_{\tau,a}(\mathrm{bc}_\tau(z_b))=t_b$. Moreover $\ell_{\tau,a}(L^Q_{c,\tau})\subseteq\OL$: for $z\in L$, $h(y_a,z)=\overline{h(z,y_a)}\in\cO_E$ because $y_a\in L^\#$, and $L^Q_{c,\tau}=\OL\,\mathrm{bc}_\tau(L)$ (C4).
+
+\emph{The map.} Put $\varphi(x)_{\mathfrak m}=$ the coefficient of $z^{\mathfrak m}$ in $\operatorname{sub}(g)\bigl(F_u(x)(c)\bigr)$, $\mathfrak m\in\mathrm{Mon}$; $\varphi$ is $\LL$-linear, and $\operatorname{sub}(g)F_u(x)(c)=\sum_{\mathfrak m\in\mathrm{Mon}}\varphi(x)_{\mathfrak m}z^{\mathfrak m}$. \emph{Injectivity on $N_c$:} if $x,x'\in N_c$ and $\varphi(x)=\varphi(x')$, then $F_u(x)(c)=F_u(x')(c)$, as $\operatorname{sub}(g)$ is invertible; $F_u(x)$ and $F_u(x')$ vanish at the classes $c'\ne c$ (definition of $\mathrm{pr}_c$); so $F_u(x)=F_u(x')$ and $x=x'$ by (C6).
+
+\emph{The ideal.} For each $\tau$ let $\mathfrak d_\tau$ be the fractional ideal of $\LL$ with $\bigwedge^k_{\OL}L^Q_{c,\tau}=\mathfrak d_\tau\cdot\beta_{\tau,1}\wedge\dots\wedge\beta_{\tau,k}$; for a finite place $w$ and a local basis $\gamma_\tau$ of $Q_\tau$ at $w$ (as in (C7)), $\cO_{(w)}\mathfrak d_\tau=\det(\gamma_\tau)\cO_{(w)}$. Put $I=\prod_\tau\mathfrak d_\tau^{\lambda_{\tau,k-1}}\ne0$, so $\cO_{(w)}I=\det_\lambda(\gamma)\cO_{(w)}$. \emph{Integrality:} let $x=\mathrm{pr}_cx'\in N_c$ with $x'\in L_0(u)$, $F=F_u(x)(c)=F_u(x')(c)$, and $w$ a finite place. Choose local bases $\gamma_{c',\tau}$ of all $Q_{c',\tau}$ at $w$ ($\cO_{(w)}$ is a principal ideal domain), and write $\gamma_\tau=\gamma_{c,\tau}$. By (C7) for $x'\in L_0(u)$, $G:=\operatorname{act}_\lambda(\gamma^{-1})F\in\Delta_{u,w}$, so $G$ has coefficients in $\cO_{(w)}$, and $\operatorname{sub}(\gamma^{-1})F=\det_\lambda(\gamma)\,G$. Hence
+\[
+\operatorname{sub}(g)F=\operatorname{sub}(g\gamma)\operatorname{sub}(\gamma^{-1})F=\det_\lambda(\gamma)\operatorname{sub}(g\gamma)G .
+\]
+The entries $(g_\tau\gamma_\tau)[a,j]=\ell_{\tau,a}\bigl(\sum_i\gamma_\tau[i,j]\beta_{\tau,i}\bigr)$ lie in $\cO_{(w)}$, as $\sum_i\gamma_\tau[i,j]\beta_{\tau,i}\in\cO_{(w)}L^Q_{c,\tau}$; so $\operatorname{sub}(g\gamma)G$ has coefficients in $\cO_{(w)}$ and $\varphi(x)_{\mathfrak m}\in\cO_{(w)}I$. This holds at every $w$, and $I=\bigcap_w\cO_{(w)}I$, so $\varphi(x)_{\mathfrak m}\in I$.
+
+\emph{The archimedean bound.} Fix $v\in S_\infty$, $x\in V_0(u)$, $F=F_u(x)(c)$ and $P=P_{c,v}(x)=\operatorname{act}_\lambda(X_v^{-1})\,v(F)$ as in (C8), $X_v=(X_{\tau,v})_\tau$. Then $v(F)=\det_\lambda(X_v)\operatorname{sub}(X_v)P$ and $v\bigl(\operatorname{sub}(g)F\bigr)=\det_\lambda(X_v)\operatorname{sub}(U)P$ with $U_\tau=v(g_\tau)X_{\tau,v}$. Since $\omega_{\mathfrak m}=\mathfrak m!/\prod_\tau\langle\mathrm{hw}_{\nu_\tau},\mathrm{hw}_{\nu_\tau}\rangle$ and $P\in\Delta_u\otimes\C$ has degree $\abs{\nu_\tau}$ in the variables of index $\tau$, \cref{res:P6.S10.R14.L3} gives
+\[
+(\abs{\varphi(x)}^\omega_v)^2=\frac{\abs{\det_\lambda(X_v)}^2\,\norm{\operatorname{sub}(U)P}^2}{\prod_\tau\langle\mathrm{hw}_{\nu_\tau},\mathrm{hw}_{\nu_\tau}\rangle}\le\abs{\det_\lambda(X_v)}^2\prod_\tau\norm{U_\tau}_{\rm HS}^{2\abs{\nu_\tau}}\operatorname{nf}_\lambda(P,P),
+\]
+and $\operatorname{nf}_\lambda(P,P)\le\abs x_v^2$ by (C8), all terms of its sum being non-negative. The vectors $e_j=\sum_iX_{\tau,v}[i,j]\beta_{\tau,i}$ of $V_{c,\tau}\otimes_{\LL,v}\C$ have frame coordinates the standard basis (\cref{res:P3.S1.R01}~(ii)), so they are orthonormal for $h_v$. The $\C$-linear extension of $v\circ\ell_{\tau,a}$ is $h_v(\mathrm{bc}_\tau(y_a),\cdot\,)$: both are $\sigma_v$-semilinear on $V_{c,\tau}$ and agree on $\mathrm{bc}_\tau(\Xdef0)$, which spans, by the identity $h_v(\mathrm{bc}\,y,\mathrm{bc}\,y')=v\varrho(h(y,y'))$ of the proof of \cref{res:P6.S10.R10}. Hence $U_\tau[a,j]=h_v(\mathrm{bc}_\tau(y_a),e_j)$ and, by Parseval and (C4),
+\[
+\norm{U_\tau}_{\rm HS}^2=\sum_a\abs{\mathrm{bc}_\tau(y_a)}_v^2=\sum_a\re v\bigl(\rho_\tau(h(y_a,y_a))\bigr)=G_{v,\tau}.
+\]
+Put $D_v=\abs{\det_\lambda(X_v)}^2=\prod_\tau\abs{\det X_{\tau,v}}^{2\lambda_{\tau,k-1}}>0$. This is the bound of the statement.
+
+\emph{The identity.} By the height formula of Step~4 of the proof of \cref{res:P6.S10.R11}, applied to $Q_\tau$ with its basis $\beta_\tau$, the local matrices $\gamma_\tau(w)$ and $\det G_v(\beta_\tau)=\abs{\det X_{\tau,v}}^{-2}$, $\log\operatorname{ht}(Q_\tau)=\log\mathrm N(\mathfrak d_\tau)-\sum_v\log\abs{\det X_{\tau,v}}^2$. By \cref{res:P3.S1.R02}~(a) and \cref{res:P6.S10.R10}, with $[\LL:\Q]=2\abs{S_\infty}$,
+\[
+-\frac{2\log\mathrm N(\mathfrak d_\tau)}{[\LL:\Q]}+\frac1{\abs{S_\infty}}\sum_v\log\abs{\det X_{\tau,v}}^2=-\frac{2\log\operatorname{ht}(Q_\tau)}{[\LL:\Q]}=k\,\slope(Q_\tau)=-\log\Tu u .
+\]
+Multiplying by $\lambda_{\tau,k-1}$ and summing over $\tau$, since $\log\mathrm N(I)=\sum_\tau\lambda_{\tau,k-1}\log\mathrm N(\mathfrak d_\tau)$ and $\log D_v=\sum_\tau\lambda_{\tau,k-1}\log\abs{\det X_{\tau,v}}^2$, the left side of the statement equals $-\sum_\tau\lambda_{\tau,k-1}\log\Tu u$.
+\end{proof}
+
+\begin{remark}[Formal sources]\label{res:P6.S10.R14.Ledger}\raggedright
+The proof follows the formalization: $\varphi$ is the coefficient map after the substitution by the matrices $g_\tau$, $I$ is the twisted ideal of the lattices $L^Q_{c,\tau}$ in the coordinates of $\beta_{c,\tau}$, and $D_v$ the squared norm of the twisted determinant of the frames. The identity of the last step is formalized as two statements, the norm formula for the twisted ideal and the frame-degree identity $k\,\slope(Q_{c,\tau})=k\,\slope(\text{coordinate lattice})+\abs{S_\infty}^{-1}\sum_v\log\abs{\det X_{c,\tau,v}}^2$ (formalized as \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}Col.\allowbreak{}twisted\_\allowbreak{}ideal\_\allowbreak{}norm\_\allowbreak{}formula} and \LeanRef{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}q\_\allowbreak{}frame\_\allowbreak{}degree}); their content is the height formula used above.
+\end{remark}
+
+\begin{lemma}[Mean of the short traces]\label{res:P6.S10.R14.L2}\Origin{F}
+With $y_1,\dots,y_k$ short at $c$ and $S_\infty(E)$ the set of the $f$ complex places of $E$,
+\[
+\frac1f\sum_{w\in S_\infty(E)}\log\sum_l\re w(h(y_l,y_l))\le\log\bigl(k^3(2v_E)^2\bigr).
+\]
+\end{lemma}
+{\raggedright\Lean{Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}shortAt\_\allowbreak{}mean\_\allowbreak{}log, Formalism.\allowbreak{}L2.\allowbreak{}GlobalTheoryTheory.\allowbreak{}TraceIntegrality.\allowbreak{}shortAt\_\allowbreak{}pos}\par}
+\begin{proof}
+The terms are positive by \cref{res:P6.S10.R13}~(b). By concavity of $\log$ the left side is at most $\log\bigl(\frac1f\sum_w\sum_l\re w(h(y_l,y_l))\bigr)$. Each complex place gives a pair of conjugate embeddings, so $\sum_w\re w(z)=\frac12\operatorname{Tr}_{E/\Q}(z)$, and $\frac1f\sum_{w,l}\re w(h(y_l,y_l))=\frac1{2f}\sum_l\operatorname{Tr}_{E/\Q}h(y_l,y_l)\le k\cdot k^2(2v_E)^2$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{res:P6.S10.R14}]
+Take $\varphi,I,D_v$ from \cref{res:P6.S10.R14.L1} and $B_v=\bigl(\prod_\tau G_{v,\tau}^{\abs{\nu_\tau}}\bigr)D_v$; $G_{v,\tau}>0$ by \cref{res:P6.S10.R13}~(b), since $v\circ\rho_\tau$ is a complex embedding of $E$. Then
+\[
+\frac1{\abs{S_\infty}}\sum_v\log B_v=\sum_\tau\abs{\nu_\tau}\,\frac1{\abs{S_\infty}}\sum_v\log G_{v,\tau}+\frac1{\abs{S_\infty}}\sum_v\log D_v .
+\] For fixed $\tau$, $G_{v,\tau}$ depends only on the place $w$ of $E$ induced by $v\circ\rho_\tau$, and every complex place of $E$ has exactly $[\LL:\rho_\tau E]$ places of $\LL$ above it (all completions are $\C$). So $\frac1{\abs{S_\infty}}\sum_v\log G_{v,\tau}$ is the mean of \cref{res:P6.S10.R14.L2}, which is $\le\log(k^3(2v_E)^2)$. Add the bound of \cref{res:P6.S10.R14.L1}.
+\end{proof}
