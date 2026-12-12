@@ -6,6 +6,11 @@
 \usepackage{enumitem,booktabs,longtable,array}
 \usepackage{xcolor}
 \usepackage{microtype}
+% Long calculations use the same centred measure on both sides of a letter sheet.
+\setlength{\textwidth}{454pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{.45\textwidth}
 \usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
 \usepackage[capitalise,noabbrev]{cleveref}
 

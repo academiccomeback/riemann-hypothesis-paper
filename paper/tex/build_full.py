@@ -1,29 +1,36 @@
 #!/usr/bin/env python3
-"""Build the WHOLE paper: every file of paper/tex/sections in blueprint order (Parts 0 to XIV, Appendix A, Appendices
-B to D), one PDF.
+"""Build all parts and appendices with Tectonic.
 
-  python -X utf8 "E:/Riemann Hypothesis/paper/tex/build_full.py" [--name full] [--front paper/tex/front_full.tex]
-                                                              [--out paper/out/paper.pdf] [--no-finish] [--parts 0,1,15]
+    python -X utf8 paper/tex/build_full.py [--out book.pdf] [--name full]
 
-Steps: (1) build_standalone.py over all keys in natural order (it prints pages, undefined references, undefined control
-sequences, overfull boxes); (2) unless --no-finish: the pages on which typeset material runs past the paper edge are
-widened so that nothing is cut off (the method of the working manuscript of 29 Nov 2026), and the file is saved
-compressed. Step (2) needs PyMuPDF, which is on disk only for Python 3.12:
-paper/tex/build/working_20261129/fitz_runtime (run through "py -3.12"). Without it the unfinished PDF is copied.
---parts builds only those Parts (a test build; references to the other Parts are then printed as words).
+Set TECTONIC to the executable if it is not on PATH. PyMuPDF is used to
+compress the PDF, set its metadata and check the page bounds. Pass --no-finish
+to keep the original compiler output. The default destination is
+paper/out/paper.pdf. Use --parts 0,1,15 to test a selection of parts.
 """
+import importlib.util
 import io, os, re, sys, glob, shutil, subprocess
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-RUNTIME = os.path.join(HERE, 'build', 'working_20261129', 'fitz_runtime')
+
 
 FINISH = r'''
 import sys
 import pymupdf as p
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from pdf_navigation import fix_navigation
 src, dst = sys.argv[1], sys.argv[2]
 d = p.open(src)
+metadata = d.metadata
+metadata.update(title='The Lean proof of the Riemann hypothesis',
+                subject='An exposition in ordinary mathematics (12 December 2026)',
+                keywords='Riemann hypothesis, Dirichlet L-functions, Lean 4')
+d.set_metadata(metadata)
+changes=fix_navigation(d)
+print('Aligned %d anchors including %d across a page break.' % (len(changes),sum(r['before']!=r['after'] for r in changes)))
 wide = 0
 for page in d:
     boxes = [rect for kind, rect in page.get_bboxlog() if kind in ('fill-text', 'stroke-text', 'fill-image') and all(abs(x) < 100000 for x in rect)]
@@ -53,6 +60,8 @@ def opt(name, default=None):
 
 def main():
     name = opt('--name', 'full')
+    if not re.fullmatch(r'[A-Za-z0-9_-][A-Za-z0-9_.-]*', name):
+        sys.exit('Invalid build directory name')
     front = opt('--front', os.path.join(HERE, 'front_full.tex'))
     out = os.path.abspath(opt('--out', os.path.join(ROOT, 'paper', 'out', 'paper.pdf')))
     parts = opt('--parts')
@@ -70,18 +79,17 @@ def main():
         print('BUILD FAILED')
         return 1
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    if '--no-finish' in sys.argv or not os.path.isdir(RUNTIME):
+    if '--no-finish' in sys.argv or importlib.util.find_spec("pymupdf") is None:
         shutil.copyfile(raw, out)
         print('copied WITHOUT the finishing step to', out, os.path.getsize(out), 'bytes')
         return 0
     script = os.path.join(HERE, 'build', name, 'finish_pdf.py')
     open(script, 'w', encoding='utf-8').write(FINISH)
-    env = dict(os.environ, PYTHONPATH=RUNTIME)
-    r = subprocess.run(['py', '-3.12', script, raw, out], env=env)
+    r = subprocess.run([sys.executable, script, raw, out])
     if r.returncode != 0:
         shutil.copyfile(raw, out)
-        print('finishing step failed; copied the unfinished PDF to', out)
-        return 0
+        print('finishing step failed. Copied the unfinished PDF to', out)
+        return 1
     print('written', out, os.path.getsize(out), 'bytes')
     return 0
 

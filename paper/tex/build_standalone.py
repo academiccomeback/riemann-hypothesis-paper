@@ -1,6 +1,6 @@
 """Build a STAND-ALONE PDF of some section files of the paper (an installment released before the whole paper exists).
 
-  python "E:/Riemann Hypothesis/paper/tex/build_standalone.py" --name NAME [--front FRONT.tex] [--out FILE.pdf] [--toc] KEY [KEY ...]
+  python paper/tex/build_standalone.py --name NAME [--front FRONT.tex] [--out FILE.pdf] [--toc] KEY [KEY ...]
 
 KEY = stem of a file in paper/tex/sections (for example P0_S1). The section files are NOT edited. In build copies, every
 \\cref / \\Cref to a numbered result that is not defined in the given files is replaced by words: the Part and the title
@@ -15,7 +15,7 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="repla
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 BP = os.path.join(ROOT, "paper", "blueprint")
-TECTONIC = os.path.join(ROOT, "tools", "tectonic", "tectonic.exe")
+TECTONIC = os.environ.get("TECTONIC") or shutil.which("tectonic") or os.path.join(ROOT, "tools", "tectonic", "tectonic.exe")
 ROMAN = {1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII", 9: "IX", 10: "X", 11: "XI", 12: "XII",
          13: "XIII", 14: "XIV"}
 
@@ -77,6 +77,44 @@ def join_words(items):
     return ", ".join(items[:-1]) + " and " + items[-1]
 
 
+def break_lean_names(text):
+    """Offer breakpoints in printed Lean names without changing the source or links."""
+    def typeset(m):
+        # Limit to simple arguments, skipping commands such as \cref and \label.
+        arg = re.sub(r"(?<=[A-Za-z0-9])\.(?=[a-zA-Z])", lambda _: r".\allowbreak{}", m[2])
+        arg = re.sub(r"\\_(?=[a-zA-Z0-9])", lambda _: r"\_\allowbreak{}", arg)
+        return m[1] + arg + "}"
+    clean = r"(?:[^{}\\]|\\[_.']|\\allowbreak(?:\{\}| )|\\(?:rho|kappa|zeta|ell|par)\b)*"
+    return re.sub(r"(\\(?:Lean|LeanRef|texttt)\{)(" + clean + r")\}", typeset, text)
+
+
+def typeset_headings(text):
+    """Give mathematical headings readable Unicode PDF outlines."""
+    names = {
+        r"$\sigma$": "σ", r"$\ell$": "ℓ", r"$\leftrightarrow$": "↔",
+        r"$M_u$": "M_u", r"$L_\eta$": "L_η", r"$_T$": "_T",
+        r"$\GL_{\mathsf m+2}(\C)$": "GL(m+2, C)",
+    }
+
+    def heading(m):
+        def replace_token(token):
+            raw = token[0]
+            if raw.startswith(r"\cref"):
+                plain = "the comparison of cocycles"
+            else:
+                plain = names.get(raw, raw[1:-1])
+                if "\\" in plain:
+                    return raw
+            return r"\texorpdfstring{" + raw + "}{" + plain.replace("_", r"\_") + "}"
+
+        if r"\texorpdfstring" in m[0]:
+            return m[0]
+        return re.sub(r"\$[^$\n]+\$|\\cref\{res:P10\.S5\.R05\.L8\}", replace_token, m[0])
+    text = re.sub(r"^\\(?:sub)*section\*?\{[^\n]+", heading, text, flags=re.M)
+    # Let amsthm place its end mark after displays it cannot tag.
+    return re.sub(r"\\qedhere(?=\s*\\end\{(?:aligned|multline\*)\})", "", text)
+
+
 def main():
     args = sys.argv[1:]
     opt = {"--name": None, "--front": None, "--out": None}
@@ -111,16 +149,24 @@ def main():
     other_undefined = collections.Counter()
     doubled = [0]
     prev_part = [None]
-    # Part titles from the design: "### Part I. From a one-sided prime count to the Riemann hypothesis  (file ..."
-    ptitles = {}
-    inv = {v: k for k, v in ROMAN.items()}
-    try:
-        for line in open(os.path.join(BP, "blueprint.md"), encoding="utf-8"):
-            hm = re.match(r"^### Part (0|[IVX]+)\. (.+?)\s{2,}\(", line)
-            if hm:
-                ptitles[0 if hm.group(1) == "0" else inv.get(hm.group(1))] = clean_title(hm.group(2).strip())
-    except OSError:
-        pass
+    # The public sources carry their own part titles.
+    ptitles = {k:clean_title(t) for k,t in enumerate([
+        'Introduction and conventions',
+        'From a one-sided prime count to the Riemann hypothesis',
+        'Hosts',
+        'The skeleton: slopes of hermitian lattices and the master inequality',
+        'Theta correspondence for unitary groups: the toolkit and Theorem K',
+        'Three computations: periods, norms, masses',
+        'The theta chain',
+        'The CM theta kernel at inert primes: the gain link and the integrality of column periods',
+        'Near-orthogonality of the columns',
+        'Arithmetic geometry of unitary Shimura varieties: the covolume bound',
+        'Galois representations: admissible local maps and Theorem G',
+        'Congruence lengths at twisted places',
+        'The weak Vandiver bound',
+        'Division',
+        'Assembly',
+    ])}
     ptitles.setdefault(15, "Classical results in the form used")
 
     def repl(m):
@@ -187,7 +233,8 @@ def main():
         if pn == 16:
             s = re.sub(r"\\section\{Appendix [B-D]: (\w)", lambda m: "\\section{" + m.group(1).upper(), s)
         with open(os.path.join(out, "body%d.tex" % i), "w", encoding="utf-8") as fh:
-            fh.write(s)
+            # Tectonic omits source boundaries in the transcript.
+            fh.write(r"\typeout{PAPER-SECTION " + k + "}" + typeset_headings(break_lean_names(s)))
         inputs.append("\\input{body%d}" % i)
     for aux in ("preamble.tex", "macros.tex"):
         shutil.copyfile(os.path.join(HERE, aux), os.path.join(out, aux))
@@ -205,11 +252,15 @@ def main():
     lp = os.path.join(out, "main.log")
     log = open(lp, encoding="utf-8", errors="replace").read() if os.path.exists(lp) else ""
     pdf = os.path.join(out, "main.pdf")
+    duplicates = [line for line in p.stderr.splitlines() if 'already defined' in line and 'Object @' in line]
+    if duplicates:
+        print('Duplicate PDF destinations', duplicates[:6])
+        return 1
     ok = p.returncode == 0 and os.path.exists(pdf)
     m = re.search(r"Output written on .*?\((\d+) pages?", log)
     print("%s  %s  pages=%s" % ("OK" if ok else "FAILED", name, m.group(1) if m else "?"))
     lines = log.split("\n")
-    for i in [i for i, l in enumerate(lines) if l.startswith("!")][:12]:
+    for i in [i for i, l in enumerate(lines) if re.match(r"^! (?:[A-Za-z]|\\[a-zA-Z]+ error)", l)][:12]:
         print("  ERROR:", " | ".join(x.strip() for x in lines[i:i + 6] if x.strip())[:500])
     if not ok and "!" not in log:
         print("  tectonic said:", (p.stderr or p.stdout)[-1500:])

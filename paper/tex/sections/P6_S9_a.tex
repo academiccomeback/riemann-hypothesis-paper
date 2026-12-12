@@ -137,7 +137,7 @@ Let $p$ be a prime, $\lambda\colon\Qbar\to\C_p$ an embedding with a fixed field 
 \begin{proof}
 By \cref{res:P6.S2.R06b.L3}~(i) and \cref{res:P6.S2.R06b}~(i), $\Delta(\Lambda)=g_2(\Lambda)^3-27g_3(\Lambda)^2=1$, $g_2(\Lambda),g_3(\Lambda)\in\Qbar$, and for every $v\in\Q\Lambda\smallsetminus\Lambda$ both $\wp_\Lambda(v)$ and $(U^\Lambda_v\sigma^\ast_\Lambda)(0)$ lie in $\Qbar$, so $E^\iota_\Lambda$, $c(v)$ and $x_W(v)$ depend only on $\lambda$. The short Weierstrass model $E^\iota_\Lambda\colon Y^2=X^3-\frac{\iota g_2(\Lambda)}4X-\frac{\iota g_3(\Lambda)}4$ has discriminant $\Delta(E^\iota_\Lambda)=1$. Thus $1=\abs{\Delta(W)}_p=\abs{u^{-12}\Delta(E^\iota_\Lambda)}_p=\abs u_p^{-12}$, giving $\abs u_p=1$. Define $\mu\colon\Q\Lambda\to\R_{>0}$ by $\mu(v)=1$ for $v\in\Lambda$ and $\mu(v)=\abs{c(v)}_p^2\max(1,\abs{x_W(v)}_p)$ for $v\in\Q\Lambda\smallsetminus\Lambda$ (note $c(v)\ne0$ as $\sigma^\ast_\Lambda$ vanishes only on $\Lambda$).
 
-\emph{Step 1: periodicity modulo $\Lambda$.} Let $v\in\Q\Lambda$ and $\omega\in\Lambda$, with $m\ge1$ such that $mv\in\Lambda$. By the one-variable form of (CR) and the quasi-periodicity $U^\Lambda_\omega\sigma^\ast_\Lambda=\operatorname{sg}_\Lambda(\omega)\sigma^\ast_\Lambda$ ($\operatorname{sg}_\Lambda(\omega)=\pm1$, \cref{res:P7.S5.R07.L16}~(a)), we have $U^\Lambda_{v+\omega}\sigma^\ast_\Lambda=\operatorname{sg}_\Lambda(\omega)e^{\pi\mathrm i\im H_\Lambda(v,\omega)}U^\Lambda_v\sigma^\ast_\Lambda$, where $e^{2m\pi\mathrm i\im H_\Lambda(v,\omega)}=e^{2\pi\mathrm i\im H_\Lambda(mv,\omega)}=1$. Hence $c(v+\omega)=\zeta c(v)$ for a root of unity $\zeta\in\C_p$, so $\abs{c(v+\omega)}_p=\abs{c(v)}_p$; as $\wp_\Lambda(v+\omega)=\wp_\Lambda(v)$, we obtain $\mu(v+\omega)=\mu(v)$.
+\emph{Step 1: periodicity modulo $\Lambda$.} For $v\in\Lambda$ periodicity is immediate. Let $v\in\Q\Lambda\smallsetminus\Lambda$ and $\omega\in\Lambda$, with $m\ge1$ such that $mv\in\Lambda$. By the one-variable form of (CR) and the quasi-periodicity $U^\Lambda_\omega\sigma^\ast_\Lambda=\operatorname{sg}_\Lambda(\omega)\sigma^\ast_\Lambda$ ($\operatorname{sg}_\Lambda(\omega)=\pm1$, \cref{res:P7.S5.R07.L16}~(a)), we have $U^\Lambda_{v+\omega}\sigma^\ast_\Lambda=\operatorname{sg}_\Lambda(\omega)e^{\pi\mathrm i\im H_\Lambda(v,\omega)}U^\Lambda_v\sigma^\ast_\Lambda$, where $e^{2m\pi\mathrm i\im H_\Lambda(v,\omega)}=e^{2\pi\mathrm i\im H_\Lambda(mv,\omega)}=1$. Hence $c(v+\omega)=\zeta c(v)$ for a root of unity $\zeta\in\C_p$, so $\abs{c(v+\omega)}_p=\abs{c(v)}_p$; as $\wp_\Lambda(v+\omega)=\wp_\Lambda(v)$, we obtain $\mu(v+\omega)=\mu(v)$.
 
 \emph{Step 2: complex duplication and half-period identity.} Dividing the addition formula $\sigma^\ast_\Lambda(z+w)\sigma^\ast_\Lambda(z-w)=\sigma^\ast_\Lambda(z)^2\sigma^\ast_\Lambda(w)^2(\wp_\Lambda(w)-\wp_\Lambda(z))$ (\cref{res:A.8.9}~(d), multiplied by the Gaussian factor $e^{-s_2(\Lambda)(z^2+w^2)}$) by $z-w$ and letting $w\to z$ (using $(\sigma^\ast_\Lambda)'(0)=1$) yields $\sigma^\ast_\Lambda(2z)=-\wp'_\Lambda(z)\sigma^\ast_\Lambda(z)^4$ for all $z\in\C\smallsetminus\Lambda$. Multiplying by $\exp(-\pi\abs{2z}^2/(2A_\Lambda))=\exp(-2\pi\abs z^2/A_\Lambda)$ gives
 \[
@@ -249,7 +249,7 @@ by \cref{res:A.8.9}~(d), so transferring to $T$ yields
 \]
 By \cref{res:P6.S9.R01.L12} at $v\in\Q\Lambda\smallsetminus\Lambda$, $\abs{c(v)}_p^2\max(1,\abs{x_W(v)}_p)=1$, so both $\abs{c(v)}_p^2\le1$ and $\abs{c(v)^2x_W(v)}_p\le1$, whence $(A(z)A(-z))_W\in\cO_{\C_p}[[T]]$. Substituting $[\mathsf N_0]_WT\in T\cO_{\C_p}[[T]]$ and noting $(A(-\mathsf N_0z))_W=F([-1]_WT)$ gives $F(T)F([-1]_WT)\in\cO_{\C_p}[[T]]$.
 
-\emph{Step 4: Gauss-norm reflection and conclusion.} We claim that if $f,g\in\C_p[[T]]$ have bounded coefficients and $\abs{(fg)_n}_p\le1$ for all $n\ge0$, then $\abs{f_i}_p\abs{g_j}_p\le1$ for all $i,j\ge0$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}EvenTheta.\allowbreak{}sup\_\allowbreak{}norm\_\allowbreak{}mul\_\allowbreak{}padicComplex}). Indeed, fix $0<\rho<1$. Since $f$ and $g$ are bounded, $\abs{f_k}_p\rho^k\to0$ and $\abs{g_k}_p\rho^k\to0$ as $k\to\infty$; let $i_0$ and $j_0$ be the least indices maximising $\abs{f_k}_p\rho^k$ and $\abs{g_k}_p\rho^k$, respectively. In $(fg)_{i_0+j_0}\rho^{i_0+j_0}=\sum_{a+b=i_0+j_0}(f_a\rho^a)(g_b\rho^b)$, every term with $(a,b)\ne(i_0,j_0)$ has either $a<i_0$ or $b<j_0$ and hence strictly smaller $p$-adic absolute value than $(f_{i_0}\rho^{i_0})(g_{j_0}\rho^{j_0})$. By the ultrametric inequality, for all $i,j\ge0$,
+\emph{Step 4: Gauss-norm reflection and conclusion.} We claim that if $f,g\in\C_p[[T]]$ have bounded coefficients and $\abs{(fg)_n}_p\le1$ for all $n\ge0$, then $\abs{f_i}_p\abs{g_j}_p\le1$ for all $i,j\ge0$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}EvenTheta.\allowbreak{}sup\_\allowbreak{}norm\_\allowbreak{}mul\_\allowbreak{}padicComplex}). For a zero series the assertion is immediate, so assume $f,g\ne0$. Fix a real $0<\rho<1$. As the coefficients are bounded, $\abs{f_k}_p\rho^k$ and $\abs{g_k}_p\rho^k$ tend to zero. Let $i_0$ and $j_0$ be their respective least maximizing indices. In $(fg)_{i_0+j_0}=\sum_{a+b=i_0+j_0}f_ag_b$, every term with $(a,b)\ne(i_0,j_0)$ has either $a<i_0$ or $b<j_0$, so $\abs{f_ag_b}_p\rho^{a+b}<\abs{f_{i_0}g_{j_0}}_p\rho^{i_0+j_0}$. The common real weight cancels, giving strict dominance in $\C_p$. By the ultrametric inequality, for all $i,j\ge0$,
 \[
 \abs{f_i}_p\rho^i\abs{g_j}_p\rho^j\le\abs{f_{i_0}}_p\rho^{i_0}\abs{g_{j_0}}_p\rho^{j_0}=\abs{(fg)_{i_0+j_0}}_p\rho^{i_0+j_0}\le\rho^{i_0+j_0}\le1;
 \]
@@ -423,13 +423,13 @@ We verify that each $\chi_i$ is non-trivial on $\{a+\bar a:a\in\cO_E\}$. Suppose
 \end{multline*}
 Since $\chi_i(a)\chi_i(\bar a)=\chi_i(a+\bar a)=1$, cancelling $\chi_i(\bar a)\ne0$ gives $\mathrm{bc}(X_i(1),Y_i(a))=\chi_i(a)=\mathrm{bc}(Y_i(a),X_i(1))$. For $j\ne i$, $\mathrm{bc}(X_i(1),Y_j(a))=1=\mathrm{bc}(Y_j(a),X_i(1))$ by (T1); and for $u\in A_1\cap A_2$, $\mathrm{bc}(X_i(1),u)=1=\mathrm{bc}(u,X_i(1))$ as $A_2$ is nice. By (T4), every $y\in A_3$ satisfies $\mathrm{bc}(X_i(1),y)=\mathrm{bc}(y,X_i(1))$, so self-duality of $A_3$ forces $X_i(1)\in A_3$. Writing $X_i(1)-\sum_jY_j(a_j)\in A_1\cap A_2$ by (T4) gives $\sum_jY_j(a_j)\in A_2$, so $a_j\in\mathfrak P$ for all $j$ by (T5), hence $\sum_jY_j(a_j)\in A_1$ by (T3), whence $X_i(1)\in A_1$, forcing $1\in\mathfrak P$ by (T5), a contradiction.
 
-By (T2)--(T5), the maps $(a_i)\mapsto\sum_iX_i(a_i)$ and $(b_i)\mapsto\sum_iY_i(b_i)$ induce bijections $k^r\xrightarrow{\sim}A_2/(A_1\cap A_2)$ and $k^r\xrightarrow{\sim}A_3/(A_2\cap A_3)$ (since $A_1\cap A_3\subseteq A_2$ modulo $\mathrm{im}\sum X_i$ gives the coset identifications). For $x\equiv\sum_iX_i(a_i)\pmod{A_1\cap A_3}$ and $y\equiv\sum_iY_i(b_i)\pmod{A_1\cap A_2}$, we have $y+x\in A_1$ if and only if $\sum_iX_i(a_i-b_i)\in A_1$ (using $X_i(b_i)+Y_i(b_i)\in A_1$), i.e.\ $a_i\equiv b_i\pmod{\mathfrak P}$ for all $i$ by (T5); and when $a_i\equiv b_i\pmod{\mathfrak P}$, niceness of $A_2,A_3$ and (T1) give $\mathrm{bc}(y,x)=\prod_{i=1}^r\chi_i(a_i\bar a_i)$. Substituting into $(\dagger)$ yields
+By (T2)--(T5), the maps $(a_i)\mapsto\sum_iX_i(a_i)$ and $(b_i)\mapsto\sum_iY_i(b_i)$ induce bijections $k^r\xrightarrow{\sim}A_2/(A_1\cap A_2)$ and $k^r\xrightarrow{\sim}A_3/(A_2\cap A_3)$ (by (T4), the remainder after subtracting $\sum_iX_i(a_i)$ from an element of $A_2$ lies in $A_1\cap A_3$ and also in $A_2$ by (T2). The same holds with $A_3$ and the $Y_i$. Thus both maps are onto, and (T3), (T5) give their kernels before reduction). For $x\equiv\sum_iX_i(a_i)\pmod{A_1\cap A_3}$ and $y\equiv\sum_iY_i(b_i)\pmod{A_1\cap A_2}$, we have $y+x\in A_1$ if and only if $\sum_iX_i(a_i-b_i)\in A_1$ (using $X_i(b_i)+Y_i(b_i)\in A_1$), i.e.\ $a_i\equiv b_i\pmod{\mathfrak P}$ for all $i$ by (T5); and when $a_i\equiv b_i\pmod{\mathfrak P}$, niceness of $A_2,A_3$ and (T1) give $\mathrm{bc}(y,x)=\prod_{i=1}^r\chi_i(a_i\bar a_i)$. Substituting into $(\dagger)$ yields
 \[
 \mu=r_0\prod_{i=1}^r\sum_{t\in k}\chi_i\bigl(t\,s(t)\bigr)
 \]
 for a real constant $r_0>0$. By part~(a), each factor in the product lies in $\R_{<0}$, so $\mu=(-1)^r\cdot r_1$ with $r_1>0$. Since $\mu^8=1$, we conclude $\mu=(-1)^r$.
 
-(c) Let $\mathfrak I=\mathfrak c\mathfrak b^{-1}\subseteq E$, a non-zero fractional $\cO_E$-ideal. By the Chinese remainder theorem for Dedekind domains, choose $t_0\in\mathfrak I\smallsetminus\mathfrak P\mathfrak I$ (so $\mathfrak I=\cO_Et_0+\mathfrak P\mathfrak I$; formalized as \LeanRef{GlobalTheory.\allowbreak{}IdealGenerator.\allowbreak{}exists\_\allowbreak{}generator\_\allowbreak{}Iid}). Note that in any $\mathfrak P$-neighbour triple $(A,B,C)$ with $A=M+\cO_E(b+x)$, $B=M+\cO_Eb$, $C=M+\cO_Ex$, $\mathfrak Pb,\mathfrak Px\subseteq M$ and $h_E(b,x)\notin\cO_E$, self-duality gives $A\cap B=B\cap C=A\cap C=M$ and $\mathfrak Ph_E(b,x)\subseteq\cO_E$.
+(c) Let $\mathfrak I=\mathfrak c\mathfrak b^{-1}\subseteq E$, a non-zero fractional $\cO_E$-ideal. By the Chinese remainder theorem for Dedekind domains, choose $t_0\in\mathfrak I\smallsetminus\mathfrak P\mathfrak I$ (so $\mathfrak I=\cO_Et_0+\mathfrak P\mathfrak I$; formalized as \LeanRef{GlobalTheory.\allowbreak{}IdealGenerator.\allowbreak{}exists\_\allowbreak{}generator\_\allowbreak{}Iid}). Note that in any $\mathfrak P$-neighbour triple $(A,B,C)$ with $A=M+\cO_E(b+x)$, $B=M+\cO_Eb$, $C=M+\cO_Ex$, $\mathfrak Pb,\mathfrak Px\subseteq M$ and $h_E(b,x)\notin\cO_E$, self-duality gives $A\cap B=B\cap C=A\cap C=M$ and $\mathfrak Ph_E(b,x)\subseteq\cO_E$. Also $\bar{\mathfrak P}h_E(b,x)\subseteq\cO_E$ since $\mathfrak Px\subseteq M\subseteq B$, so $\mathfrak P=\bar{\mathfrak P}$ by nonintegrality and maximality. Thus $h_E(x,b)$ has the same denominator ideal as $h_E(b,x)$.
 
 For the column case ($A,B,C\subseteq E^{\mathsf d}$, $r=\mathsf a$), put $X_i(a)=\delta\sigma(at_0be_i^\top)$, $Y_i(a)=\delta\sigma(at_0xe_i^\top)$ ($1\le i\le\mathsf a$, $a\in\cO_E$, where $e_i$ is the $i$-th standard basis vector of $E^{\mathsf a}$) and $\varphi_i(c)=\frac{\abs\delta^2}{A_\Lambda}\phi_0(\operatorname{Tr}_{E/\Kd}(c\,t_0\bar t_0\,h_E(x,b)))$. Then (T1) holds directly because the $i$-th and $j$-th columns are disjoint for $i\ne j$ and $\sum_\rho\sigma_\rho=\phi_0\circ\operatorname{Tr}_{E/\Kd}$; (T2) and (T3) hold because $t_0\in\mathfrak I$ and $\mathfrak Pb,\mathfrak Px\subseteq M=A\cap B\cap C$; (T4) holds because $\mathfrak IB=\mathfrak IM+\cO_Et_0b$ and $\mathfrak IC=\mathfrak IM+\cO_Et_0x$; and for (T5), if $\sum_iX_i(a_i)\in\mathrm{La}(\cO_E^{\mathsf a},A)$, then each column $a_it_0b$ lies in $\mathfrak IA\cap\mathfrak IB=\mathfrak IM$, so $a_it_0h_E(b,x)\in\mathfrak I$, which forces $a_i\in\mathfrak P$ because $t_0\notin\mathfrak P\mathfrak I$ and $h_E(b,x)\in\mathfrak P^{-1}\smallsetminus\cO_E$ (and symmetrically for $Y_i$).
 
@@ -797,6 +797,116 @@ Since $N\ge1$, $fB\ge1$ and $\log Q\ge0$, we have $6fNBL\le36fNBL=Cf(2N)BL$ and 
 \begin{multline*}
 \frac2{[K':\Q]}\sum_{v\mid\infty}\log^+\abs{\tau_v(\mathsf z)}\le C'f(2N)B\bigl(\mathsf L+\log(2NB)\bigr)\\+C'fN^2\bigl(\mathsf L+\log(2fNB)\bigr)+C'N^2\log Q,
 \end{multline*}
-the sum running over the archimedean places $v$ of $K'$, $\tau_v\colon K'\to\C$ an embedding inducing $v$, $\abs{\cdot}$ the ordinary absolute value of $\C$ (not its square) and $\log^+y=\log\max(y,1)$ for $y\ge0$. This statement is a Ledger entry: its proof (\texttt{GlobalTheory.ArchNorm.norm\_meanInf\_posLog\_le}, $118$ lines, resting on \texttt{GlobalTheory.PositiveMeans.means\_le}, whose proof uses the Chowla--Selberg statement \texttt{GlobalTheory.T.mean\_log\_period\_conjugates\_eq\_chowlaSelberg}, and on \texttt{GlobalTheory.NormSum.CoordConj.coord\_conj\_le}, \texttt{GlobalTheory.MinorBound.minor\_bound}, \texttt{GlobalTheory.ArchNorm.sizes}, \texttt{GlobalTheory.ArchMean.meanInf\_posLog\_le}) is not reconstructed in this paper, and no other result of the paper carries the statement. It is not used in this section, but it is used later: the Lean root of the evaluation grid (\cref{res:P13.S5.R06}) uses it together with \cref{res:P6.S9.R02}, and the proof of the functional row (\cref{res:P13.S5.R11}) cites it.
+the sum running over the archimedean places $v$ of $K'$, $\tau_v\colon K'\to\C$ an embedding inducing $v$, $\abs{\cdot}$ the ordinary absolute value of $\C$ (not its square) and $\log^+y=\log\max(y,1)$ for $y\ge0$.
+We give the argument since the archimedean and finite estimates
+enter the grid in different ways.
+
+\smallskip\noindent\emph{The two means.}
+Write $a=\mathsf a$, $d=\mathsf d$, $s=\sum_\tau n_\tau$ and
+$g=fad$. For each conjugate curve write $A_\rho$ for the period area
+and $\nu_\rho$ for the squared norm of the degree-one theta function
+normalised at an admissible two-torsion point on that curve. Average
+over the embeddings $\rho$ of any finite normal extension containing
+the invariants $g_2,g_3$ of the curve and the abscissa of $t_0$. Then
+\[
+ \mathbb E_\rho\log^+ A_\rho^{-1}\le C_0\mathsf L,\qquad
+ \mathbb E_\rho\log^+\nu_\rho\le C_0\mathsf L .
+\]
+Indeed $\Delta(\Lambda^\rho)=1$ bounds $A_\rho$ above absolutely,
+since $y^6|\Delta(x+iy)|$ is modular invariant and decays at the cusp.
+Hence $\log^+ A_\rho^{-1}\le O(1)-\log A_\rho$. The first bound follows
+from the mean-period identity in \cref{res:P5.S1.R16}~(b) and
+$\log\abs{\mathrm{disc}(\Kd)}\le 2\log\rd_E$.
+For the second, dividing the squared norm of the odd theta function by
+its squared translated value at zero gives the normalised norm. The
+degree-one norm estimate bounds its positive logarithm by
+$18\mathsf L+\frac32\log^+(2\pi^2)+\frac32\log^+ A_\rho^{-1}$
+(\LeanRef{GlobalTheory.\allowbreak{}PositiveMeans.\allowbreak{}means\_\allowbreak{}le}). These bounds are unchanged
+on enlarging the field, since every embedding has the same number
+of extensions.
+
+\smallskip\noindent\emph{Coordinates.}
+Let $c_j$ denote the number of classes at full integral level in
+rank $j$. For $z_{h,\Sigma}=\theta(h;\Sigma)$ the bound we need is
+\begin{align*}
+ \abs{\rho z_{h,\Sigma}}^2
+ &\le c_a^2 Q^{ad}(a!)^{2s}
+       \,3(2g\,\rd_E+1)^g\nu_\rho^g
+       (2e\pi B/A_\rho)^{as}.
+\end{align*}
+Here and below we take one representative for each class.
+To see this, expand the vector at $(x,h)$ as in Step~1 of
+\cref{res:P6.S9.R01.L7}. The change of vacuum has modulus one at
+every embedding and the phases of the translations are roots of unity.
+Consequently the squared sum of absolute values of the coefficients
+is at most $Q^{ad}$, by the coefficient condition on the test vector
+(\LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}definiteThetaPair\_\allowbreak{}testVector\_\allowbreak{}expansion}).
+The conjugate of a single torsion translate has algebraic Taylor
+coefficients before applying $\rho$, and its conjugated Taylor series
+defines an entire function $H$. The CM theta transformation and norm
+formulas give
+\[
+ |H(z)|^2\le S_\rho\exp(\pi\norm z^2/A_\rho),
+ \qquad S_\rho=3(2g\,\rd_E+1)^g\nu_\rho^g .
+\]
+In fact for an embedding fixing the imaginary quadratic field the
+translated torsion point is carried to the conjugate torsion point,
+with the permutation of embeddings acting by an isometry. The theta
+norm is the product of $g$ degree-one norms. Apply the supremum
+estimate to this translated section in the invariant metric and
+remove its Gaussian factor. For the other embeddings first compose
+with complex conjugation, which preserves area and absolute values
+(\LeanRef{GlobalTheory.\allowbreak{}ConjGrowth.\allowbreak{}facts\_\allowbreak{}fix}, \LeanRef{GlobalTheory.\allowbreak{}ConjGrowth.\allowbreak{}facts\_\allowbreak{}all}).
+This also gives algebraicity of the coordinates.
+
+Expand the product of minors into at most $(a!)^s$ monomials.
+For a derivative of multi-index $\alpha$ each exponent is at most
+$2B$, since a coordinate occurs at most once in each determinant
+for its embedding. Cauchy's inequality on radii
+$r_j^2=A_\rho\alpha_j/\pi$ for the positive exponents, with the other
+variables set to zero, gives
+\[
+ |\partial^\alpha H(0)|^2
+ \le S_\rho\prod_{\alpha_j>0}(\alpha_j!)^2
+       (e\pi/(A_\rho\alpha_j))^{\alpha_j}
+ \le S_\rho(2e\pi B/A_\rho)^{as},
+ \qquad |\alpha|=as .
+\]
+The triangle inequality for the monomials, the translates and the
+$c_a$ terms of the inner class sum now gives the asserted estimate,
+since the stabiliser denominators are at least one
+(\LeanRef{GlobalTheory.\allowbreak{}MinorBound.\allowbreak{}minor\_\allowbreak{}bound},
+\LeanRef{GlobalTheory.\allowbreak{}NormSum.\allowbreak{}CoordConj.\allowbreak{}coord\_\allowbreak{}conj\_\allowbreak{}le}).
+
+\smallskip\noindent\emph{From coordinates to the norm.}
+Enlarge the normal field to contain $\sigma(K')$ and all coordinates.
+Let $c$ be complex conjugation on it and set
+$D_\rho=\sum_{h,\Sigma}\abs{\rho z_{h,\Sigma}}^2/\abs{\Gamma_J(h)}$.
+The identity for $\sigma(\mathsf z)$ involves the products
+$z_{h,\Sigma}\,c(z_{h,\Sigma})$. Thus Cauchy--Schwarz gives
+\[
+ |\rho\sigma(\mathsf z)|\le (D_\rho D_{\rho c})^{1/2}.
+\]
+The map $\rho\mapsto\rho c$ permutes the embeddings. Averaging the
+positive logarithms and restricting back to the totally complex
+field $K'$ shows that the left side of the claimed inequality is at
+most $\mathbb E_\rho\log^+D_\rho$
+(\LeanRef{GlobalTheory.\allowbreak{}ArchMean.\allowbreak{}meanInf\_\allowbreak{}posLog\_\allowbreak{}le}). This step avoids
+commuting $\rho$ with complex conjugation.
+
+There are at most $c_d Q^{d^2+4}$ outer classes and $2^{ds}$ choices
+of minors, by the index bound and the choice of $a$ rows from $d$
+for each determinant. The class estimate
+$c_j\le (12f^2j^4\rd_E^2)^{6fj^2}$ for $j>0$ (with $c_0=1$)
+is \LeanRef{GlobalTheory.\allowbreak{}NormSum.\allowbreak{}cls\_\allowbreak{}finite\_\allowbreak{}card\_\allowbreak{}le}.
+Use $a\le d\le2N$, $s\le2fB$ and $a!\le\max(1,a)^a$ in the
+coordinate estimate. The logarithms of the class counts and
+$(2g\,\rd_E+1)^g$ cost $O(fN^2(\mathsf L+\log(2fNB)))$,
+the powers of $Q$ cost $O(N^2\log Q)$, and the choices of minors,
+factorials and $(2e\pi B)^{as}$ cost $O(fNB(\mathsf L+\log(2NB)))$.
+The two remaining terms are at most
+$4fN^2\log^+\nu_\rho+4fNB\log^+ A_\rho^{-1}$.
+Taking the means just proved gives the required absolute constant
+(\LeanRef{GlobalTheory.\allowbreak{}ArchNorm.\allowbreak{}sizes}, \LeanRef{GlobalTheory.\allowbreak{}ArchNorm.\allowbreak{}norm\_\allowbreak{}meanInf\_\allowbreak{}posLog\_\allowbreak{}le}).
 \end{remark}
 {\raggedright\Lean{GlobalTheory.NormSum.ArchSt, GlobalTheory.T.thetaJetClassSum\_archimedeanBound\_of\_cmTheta, GlobalTheory.ArchTop.archSt\_of\_inp, Formalism.L2.Indef.Tree.ArchimedeanLeafBounds.Cuts.ArchimedeanHeightBound, Formalism.PairingDivisionLocalBalance.meanInf, Formalism.MainNotions.TaylorLogMetric.logDerivativeAtOne}\par}

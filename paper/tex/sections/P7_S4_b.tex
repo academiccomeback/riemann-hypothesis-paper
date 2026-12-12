@@ -429,8 +429,7 @@ then $v([\xi^\mu]B_{\mathsf x})\ge\frac1{p-1}-\rho_p\abs\mu$.
 {\raggedright\Lean{Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}pure\_\allowbreak{}cross\_\allowbreak{}term\_\allowbreak{}weight, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}PureCross, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}frob\_\allowbreak{}iter, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}jet\_\allowbreak{}collapse, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}frame\_\allowbreak{}pure\_\allowbreak{}formula, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}frame\_\allowbreak{}pure\_\allowbreak{}weight, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}FramePure, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}bSum, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}linSub, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}frameM, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}pureMon}\par}
 \begin{proof}\sloppy
 Write $\mathrm{lin}_s=\mathrm{lin}^M_{s,\alpha,\alpha'}$ for fixed $(\alpha,\alpha')$. We use the \emph{Frobenius congruence}: in a commutative ring $\mathcal B$,
-$(\sum_\iota c_\iota)^{p^l}-\sum_\iota c_\iota^{\,p^l}\in p\,\mathcal B$ for all $c_1,\dots,c_N\in\mathcal B$ and $l\ge0$, because $\mathcal B/p\mathcal B$ has
-characteristic $p$; it is applied to $\mathcal B=\cO_{\mathsf K}$ and to $\mathcal B=\cO_{\mathsf K}[\xi]$.
+$(\sum_\iota c_\iota)^{p^l}-\sum_\iota c_\iota^{\,p^l}\in p\,\mathcal B$ for all $c_1,\dots,c_N\in\mathcal B$ and $l\ge0$, because $p=0$ in $\mathcal B/p\mathcal B$. The congruence is applied to $\mathcal B=\cO_{\mathsf K}$ and to $\mathcal B=\cO_{\mathsf K}[\xi]$.
 
 (a) Each $\mathrm{lin}_s$ has integral coefficients and is homogeneous of degree $1$, so $\mathrm{lin}_s\in\mathcal W_{\rho_p}(\rho_p)$, and the first
 assertion follows from \cref{res:P7.S4.R09.L7}\,(a),(b). For the second, $[\xi^\mu]B_M=\sum_{\alpha,\alpha'}\sum_\kappa\beta_\kappa\,[\xi^\mu]\prod_s\mathrm{lin}_s^{\kappa_s}$,
@@ -449,7 +448,7 @@ $(\frac1{p-1}-1-\rho_p\abs\kappa)+(\rho_p\abs\kappa+1-\rho_p\abs\mu)$.
 variables of each letter $s$. Hence only $\kappa=\operatorname{lt}_*\mu$ contributes to $[\xi^\mu]B_M$, with a coefficient that is a sum of
 products of entries of $M$ with positive integer coefficients, an element of $\cO_{\mathsf K}$.
 
-(c) By (b) only $\kappa=h\mathbf 1_s+h'\mathbf 1_{s'}$ contributes. Since $\xi_{v'}$ does not occur in $\mathrm{lin}_s$ and $\xi_v$ does not occur in
+(c) Write $v=\imath$ and $v'=\imath'$. By (b) only $\kappa=h\mathbf 1_s+h'\mathbf 1_{s'}$ contributes. Since $\xi_{v'}$ does not occur in $\mathrm{lin}_s$ and $\xi_v$ does not occur in
 $\mathrm{lin}_{s'}$, the coefficient of $\xi_v^{h}\xi_{v'}^{h'}$ in $\mathrm{lin}_s^{h}\mathrm{lin}_{s'}^{h'}$ is
 $M_{(s,\alpha,\alpha'),v}^{h}M_{(s',\alpha,\alpha'),v'}^{h'}$.
 
@@ -843,7 +842,7 @@ $p^{-\rho_p\abs\nu+N_0N_1(\log_p\mathsf a'+1)}\le p^{-(\rho_p\abs\nu-N_0N_1(\log
 \end{proof}
 
 \begin{remark}
-\Cref{res:P7.S4.R09} is used in \cref{res:P7.S4.R11}\,(e) in the form ``(A), (B) with constant $C_6$ in front of
+\Cref{res:P7.S4.R11} assumes the bounds of \cref{res:P7.S4.R09} (using (B) in its clause (e)) in the form ``(A), (B) with constant $C_6$ in front of
 $\sum_sw(s)/p$ and constant $C$ in front of $\mathsf nN_0N_1(\log_p\mathsf a+1)$, and (C) with constant $C$''; by the theorem
 this holds with $(C_6,C)=(11,1)$, and then for all $C_6\ge11$, $C\ge1$.
 \end{remark}
@@ -936,7 +935,7 @@ $\abs{K_0^\times}\subseteq p^{\Z}$, a primitive $(p^{2n_p}-1)$-th root of unity 
 a unit $\upsilon$, signs $\mathrm{sg}_{z_0}$, series $\beta_{z_0}\in\C_p[[y_s:s\in\Z/2n_p]]$ satisfying \textup{(G1)--(G4)} of
 \cref{res:P7.S4.R09.L3} for $2n_p$ letters relative to $(K_0,\zeta)$, and an integral $U$ with
 \[
-\Theta(\upsilon\mathbf L(Y))=U(Y)\cdot\exp\Bigl(\sum_{z_0\in\mathcal R}\frac{\mathrm{sg}_{z_0}}2\sum_{\alpha,\alpha'}\beta_{z_0}\bigl((Y_{z_0^{+s},\alpha,\alpha'})_{s\in\Z/2n_p}\bigr)\Bigr)\circ\mathbf L,
+\Theta(\upsilon\mathbf L(Y))=U(Y)\cdot\Bigl(\exp\Bigl(\sum_{z_0\in\mathcal R}\frac{\mathrm{sg}_{z_0}}2\sum_{\alpha,\alpha'}\beta_{z_0}\bigl((Y_{z_0^{+s},\alpha,\alpha'})_{s\in\Z/2n_p}\bigr)\Bigr)\circ\mathbf L\Bigr),
 \]
 $\mathbf L$ as in \eqref{eq:P7S4b-allorb} (the letter $s\in\Z/2n_p$ is sent to $z_0^{+s}$, so each orbit is run through twice).
 
@@ -1378,9 +1377,6 @@ by the inequality of \cref{res:P7.S4.R11.L8} and $fN_iN_j(2L+1)\le3fN_m^2L$ ($N_
 \end{proof}
 
 \begin{remark}
-The bounds for the entries at places over primes of inert class with $n_p$ even or of signal class (jet valuation
-$\ge\sum_{z_0\in\mathcal R_p}\beta_I(z_0)$, with $\beta_I=g_0$ on kind A and $g_0+F_{\rm orb}-\mathrm{err}_F$ on kind BC) and at
-places over primes of inert class with $h_p=0$ are not part of \cref{res:P7.S4.R11}: they follow from (a), (c), (e), and from
-(b), (d), (g), together with the bound $\max(g_0,0)$ of \cref{res:P7.S4.R06} on kind A, in \cref{res:P7.S6.R02.L3}. In (h2) the formalization assumes, besides $c_6\ge12$, lower bounds for two further error
+Under the hypotheses of \cref{res:P7.S6.R02.L3}, the entry estimates apply at level-free places with $p\le X_{\flat\flat}$. For signal primes or primes of inert class with $n_p$ even, the jet valuation is at least $\sum_{z_0\in\mathcal R_p}\beta_I(z_0)$ by \cref{res:P7.S4.R11}\,(a), (e) and the kind A bound of \cref{res:P7.S4.R06}, given the admissible expansions. For primes of inert class with $h_p=0$, the real-place expansion, \cref{res:P7.S4.R11}\,(b) and the one-letter bound \cref{res:P7.S4.R09}\,(C) give the estimate in \cref{res:P7.S6.R02.L3}\,(ii). Clause (g) of \cref{res:P7.S4.R11} then compares this estimate with the ledger. In (h2) the formalization assumes, besides $c_6\ge12$, lower bounds for two further error
 constants; the proof given (\cref{res:P7.S4.R11.L6}\,(c)) does not need them.
 \end{remark}

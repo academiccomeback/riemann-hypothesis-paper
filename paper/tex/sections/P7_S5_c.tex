@@ -146,9 +146,9 @@ satisfies (B1)--(B4) for every $z_0\in\mathcal R$ (the data are admissible in th
 Let $\mathsf P$ be a point whose host has split bound $b_s\ge3$, and let $p$ be a prime of inert or signal class. Then
 $p\ge5$. If moreover $p$ is of signal class or even inert, then $n_p$ is even and $n_p\ge2$.
 \end{lemma}
-\Lean{{\raggedright Formalism.MainNotions.DIV.Inh.orbit\_admissible\_of\_split\_bound,
+{\raggedright\sloppy\Lean{Formalism.MainNotions.DIV.Inh.orbit\_admissible\_of\_split\_bound,
 Formalism.MainNotions.DIV.Inh.five\_le\_of\_class, Formalism.MainNotions.DIV.Inh.orbOK\_of\_class,
-Formalism.MainNotions.DIV.Inh.orbOK\_iff, Formalism.MainNotions.OrbitPlaces.OrbOK\par}}
+Formalism.MainNotions.DIV.Inh.orbOK\_iff, Formalism.MainNotions.OrbitPlaces.OrbOK}\par}
 \begin{proof}
 A prime of inert or signal class does not divide $Q_S$, differs from $q$ and $d$, and satisfies
 $(\tfrac{-d}p)=-1$ (\cref{res:P2.S4.R01d}~(1)). Since $2\mid Q_S$, $p\ne2$.
@@ -171,8 +171,8 @@ and $\lambda_{\tau_z}$ define the same valuation of $E$.
 \]
 \end{enumerate}
 \end{lemma}
-\Lean{{\raggedright GlobalTheory.KerStd.exists\_kur\_frob\_tauEmb\_posPl, GlobalTheory.KerStd.HypCoord.exists\_ringHom\_rhoK,
-GlobalTheory.KerStd.HypCoord.sigma\_rhoK, GlobalTheory.KerStd.norm\_tauEmb\_posPl\_conj\_eq, GlobalTheory.InertCompare.samePrime\_step, GlobalTheory.InertCompare.rhoH\_posPl\_one, GlobalTheory.InertCompare.plGG\_posPl\_one, GlobalTheory.InertCompare.exists\_frob\_step, GlobalTheory.KerStd.host\_image\_mem\_Kur\_complex\par}}
+{\raggedright\sloppy\Lean{GlobalTheory.KerStd.exists\_kur\_frob\_tauEmb\_posPl, GlobalTheory.KerStd.HypCoord.exists\_ringHom\_rhoK,
+GlobalTheory.KerStd.HypCoord.sigma\_rhoK, GlobalTheory.KerStd.norm\_tauEmb\_posPl\_conj\_eq, GlobalTheory.InertCompare.samePrime\_step, GlobalTheory.InertCompare.rhoH\_posPl\_one, GlobalTheory.InertCompare.plGG\_posPl\_one, GlobalTheory.InertCompare.exists\_frob\_step, GlobalTheory.KerStd.host\_image\_mem\_Kur\_complex}\par}
 \begin{proof}
 Since $p\nmid Q_Sqd$ (\cref{res:P2.S4.R01d}~(1)), $p$ is unramified in $E$, and the arithmetic Frobenius element at every prime
 above $p$ is the unique $\Frob_p$ with $\mathrm{gal}(\Frob_p)=\mathrm{art}(p)$ (\cref{res:P2.S1.R06}~(iii)); by
@@ -213,9 +213,9 @@ same valuation of $E$.
 \end{enumerate}
 Then $P$ is a system of standard bases of $L$ at $(p,\lambda)$. \textup{(}In the formalization the result holds for every prime $p$ once the ramified duality condition at $p=d$ is included in the definition of a system of standard bases; for inert and signal primes that condition is void, and the general case is proved in \cref{res:P7.S5.R13.L3}.\textup{)}
 \end{lemma}
-\Lean{{\raggedright GlobalTheory.T.isStandardBasesLatticeAtPlace\_of\_adapted\_bases, GlobalTheory.KerStd.stdBases\_of\_basR,
+{\raggedright\sloppy\Lean{GlobalTheory.T.isStandardBasesLatticeAtPlace\_of\_adapted\_bases, GlobalTheory.KerStd.stdBases\_of\_basR,
 GlobalTheory.KerStd.AdBas.locBasis\_of, GlobalTheory.KerStd.AdBas.exists\_intBasis, GlobalTheory.KerStd.AdBas.span\_top,
-GlobalTheory.KerStd.AdBas.dualM\_left, Formalism.MainNotions.GL3Columns.BasR\par}}
+GlobalTheory.KerStd.AdBas.dualM\_left, Formalism.MainNotions.GL3Columns.BasR}\par}
 \begin{proof}
 Fix $\tau$, write $\rho=\lambda_\tau$, $P=P(\tau)$, and let $\cO_{(\rho)}=\{y\in E:\abs{\rho(y)}\le1\}$, the localisation of
 $\cO_E$ at the prime $\{y\in\cO_E:\abs{\rho y}<1\}$; every $y\in\cO_{(\rho)}$ is $y'/y''$ with $y',y''\in\cO_E$,
@@ -266,7 +266,7 @@ Then there are $\mathsf f,\mathsf f':\mathcal H\times I\to \breve{\Q}_p$ with
 s,\mathsf a,\mathsf b}\ +\sum_{e\in\mathcal H}\mathsf f'(e,i)\!\!\sum_{s\ \mathrm{odd}}\!\!\sigma^s(\omega_\iota)\,y_{z_0\cdot s,\mathsf a,\mathsf b}.\notag
 \end{gather}
 \end{lemma}
-\Lean{{\raggedright GlobalTheory.T.standardSeries\_scaled\_eq\_orthonormalSeries\_hyperbolicSubst,
+{\raggedright\sloppy\Lean{GlobalTheory.T.standardSeries\_scaled\_eq\_orthonormalSeries\_hyperbolicSubst,
 GlobalTheory.KerStd.hyp\_of\_stdBases, GlobalTheory.KerStd.HypCoord.gK, GlobalTheory.KerStd.HypCoord.hK,
 GlobalTheory.KerStd.HypCoord.fOf, GlobalTheory.KerStd.HypCoord.fOf', GlobalTheory.KerStd.hypZ,
 GlobalTheory.KerStd.HypCoord.FrobMove.frob\_moves\_coords, GlobalTheory.KerStd.HypCoord.hK\_gK\_dual,
@@ -274,7 +274,7 @@ GlobalTheory.KerStd.HypCoord.norm\_hK\_le\_one, GlobalTheory.KerStd.HypCoord.fOf
 GlobalTheory.KerStd.HypCoord.fOf\_isotropic, GlobalTheory.KerStd.HypCoord.fOf\_fOf'\_dual,
 GlobalTheory.KerStd.HypCoord.trDual\_expand, GlobalTheory.KerStd.HypCoord.linForm\_hypZ,
 GlobalTheory.KerStd.HypCoord.lamB\_sum\_gK, GlobalTheory.KerStd.HypCoord.stdSer\_scaled\_eq\_thOrth,
-Formalism.L2.KerInert.RepFrame.lamONB\_of\_cols, Formalism.L2.Th1.Top.IsHypPair\par}}
+Formalism.L2.KerInert.RepFrame.lamONB\_of\_cols, Formalism.L2.Th1.Top.IsHypPair}\par}
 \begin{proof}
 Write $\rho_z=\lambda_{\tau_z}$; by \cref{res:P7.S5.R11.L2}~(i) it takes values in $\breve{\Q}_p$, and so do all expressions below.
 
@@ -392,9 +392,9 @@ is symmetric and satisfies \textup{(F1)} of \cref{res:P7.S4.R01}~(6) for $F$: it
 \beta_0(y,F(x,x'))-\beta_0(y,x)-\beta_0(y,x')\simeq0 .
 \end{gather*}
 \end{lemma}
-\Lean{{\raggedright Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}first\_\allowbreak{}level\_\allowbreak{}curve\_\allowbreak{}holds, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}CurveExponentCoboundaryCocycle,
+{\raggedright\sloppy\Lean{Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}first\_\allowbreak{}level\_\allowbreak{}curve\_\allowbreak{}holds, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}CurveExponentCoboundaryCocycle,
 Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}first\_\allowbreak{}level\_\allowbreak{}on\_\allowbreak{}curve, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}transport\_\allowbreak{}first\_\allowbreak{}level\_\allowbreak{}holds,
-Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}CoboundaryCocycleTransportAlongHom, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}theta\_\allowbreak{}homomorphism, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}phi\_\allowbreak{}comparison\par}}
+Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}CoboundaryCocycleTransportAlongHom, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}theta\_\allowbreak{}homomorphism, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}phi\_\allowbreak{}comparison}\par}
 \noindent The formalization states this over every ultrametric field of characteristic $0$ with $\abs p=p^{-1}$, $p>2$.
 \begin{proof}
 Let $W$ be the curve $\mathsf y^2=\mathsf x^3-\frac{g_2}4\mathsf x-\frac{g_3}4$ over $\C_p$; its coefficients are integral ($\abs4=1$), $b_2=0$, and
@@ -444,11 +444,11 @@ formal points $x,x',y$ over $\C_p$:
 In particular $\beta_0$ satisfies \textup{(F2)} of \cref{res:P7.S4.R01}~(6) for $\sigma$. For curve data $(g_2,g_3,s_2,\upsilon,\sigma,F)$ at $p$ and
 $\varphi$ as in \textup{(C5)} all hypotheses hold, by \cref{res:P7.S5.R11.L9} and the norm relation in \textup{(C5)}.
 \end{lemma}
-\Lean{{\raggedright Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}BrC.\allowbreak{}all, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}second\_\allowbreak{}level\_\allowbreak{}of\_\allowbreak{}norm\_\allowbreak{}holds, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}SecondLevelOfNorm,
+{\raggedright\sloppy\Lean{Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}BrC.\allowbreak{}all, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}second\_\allowbreak{}level\_\allowbreak{}of\_\allowbreak{}norm\_\allowbreak{}holds, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}SecondLevelOfNorm,
 Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}C.\allowbreak{}norm\_\allowbreak{}adjoint\_\allowbreak{}all\_\allowbreak{}places, Formalism.\allowbreak{}HermitianLattices.\allowbreak{}IntegralLatticeDensity.\allowbreak{}norm\_\allowbreak{}for\_\allowbreak{}all\_\allowbreak{}alpha,
 Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}C.\allowbreak{}adjoint\_\allowbreak{}from\_\allowbreak{}norm\_\allowbreak{}form, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}C.\allowbreak{}adjoint\_\allowbreak{}additive\_\allowbreak{}alt, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}BrC.\allowbreak{}two\_\allowbreak{}units,
 Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}BrC.\allowbreak{}endInt, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}C.\allowbreak{}first\_\allowbreak{}level\_\allowbreak{}from\_\allowbreak{}universal\_\allowbreak{}holds, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}C.\allowbreak{}zLinInt, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}C.\allowbreak{}zLinClosed,
-Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}C.\allowbreak{}binomClosed, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}C.\allowbreak{}intBinomScalar, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}fixed\_\allowbreak{}is\_\allowbreak{}limit\par}}
+Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}C.\allowbreak{}binomClosed, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}C.\allowbreak{}intBinomScalar, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}fixed\_\allowbreak{}is\_\allowbreak{}limit}\par}
 \noindent The first declaration states (b) and (d) (with the identification $F=\oplus$); (a) and (c) are auxiliary statements of its proof
 (the ninth declaration, and the last five), and the assertion on \textup{(F2)} is the first conclusion of the second declaration.
 \begin{proof}
@@ -502,10 +502,10 @@ be given by the formulas of \cref{res:P7.S4.R01}~(6) for these data \textup{(}\t
 \item with $\delta^\pm$ and the orbit logarithm $\mathbf L$ \textup{(}$J=\{0,1\}$\textup{)} as in \textup{(B4)}, $\delta^+\beta(\mathbf L(y))\simeq0$ and $\delta^-\beta(\mathbf L(y))\simeq0$.
 \end{enumerate}
 \end{lemma}
-\Lean{{\raggedright Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}biextension\_\allowbreak{}hypotheses\_\allowbreak{}of\_\allowbreak{}level\_\allowbreak{}one, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}MeanBiextensionHypothesesOfCocycle,
+{\raggedright\sloppy\Lean{Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}biextension\_\allowbreak{}hypotheses\_\allowbreak{}of\_\allowbreak{}level\_\allowbreak{}one, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}MeanBiextensionHypothesesOfCocycle,
 Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}biextension\_\allowbreak{}hypotheses\_\allowbreak{}of\_\allowbreak{}conditions, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}torus\_\allowbreak{}sum\_\allowbreak{}coboundary\_\allowbreak{}condition,
 Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}TorusSumCoboundaryCondition, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}mean\_\allowbreak{}second\_\allowbreak{}biextension\_\allowbreak{}condition,
-Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}mean\_\allowbreak{}third\_\allowbreak{}biextension\_\allowbreak{}condition, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}torusTil, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}shiftIP, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}BHyp\par}}
+Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}mean\_\allowbreak{}third\_\allowbreak{}biextension\_\allowbreak{}condition, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}torusTil, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}shiftIP, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}BHyp}\par}
 \begin{proof}
 Put $N_\zeta=p^{\mathsf n}-1$; then $p\nmid N_\zeta$ and $\beta=N_\zeta^{-1}\sum_{l=0}^{N_\zeta-1}\tilde\beta\circ\mathrm{tw}_{\zeta^l}$.
 
@@ -544,12 +544,12 @@ For every even $n'\ge2$ there are $\omega,\omega^*\in(\breve{\Q}_p)^{n'/2}$ and 
 $\beta(\sigma,F,\beta_0,\omega,\omega^*,\zeta)$ is a standard Gaussian. If $p\ge5$, every standard Gaussian for an even $n'\ge2$ satisfies
 \textup{(B1)--(B4)}.
 \end{lemma}
-\Lean{{\raggedright GlobalTheory.T.exists\_of\_inertPrimeEllipticCurveLocalData, GlobalTheory.KerStd.BeData.exists\_of\_curveData,
+{\raggedright\sloppy\Lean{GlobalTheory.T.exists\_of\_inertPrimeEllipticCurveLocalData, GlobalTheory.KerStd.BeData.exists\_of\_curveData,
 GlobalTheory.KerStd.BeData, GlobalTheory.KerStd.beOf, GlobalTheory.KerStd.BeStd,
 Formalism.L2.Th1.D.trDualExists, Formalism.L2.Th1.D.trace\_dual\_exists,
 GlobalTheory.T.standard\_series\_b\_conditions\_large\_prime, GlobalTheory.KerStd.bHyps\_of\_beStd,
 GlobalTheory.KerStd.StdHyp.kur\_sub\_wfrac, GlobalTheory.KerStd.StdHyp.b2\_of\_subst\_torus\_eq,
-GlobalTheory.KerStd.StdHyp.b3\_of\_noLowBidegree, GlobalTheory.KerStd.StdHyp.b4\_of\_coeff\_subst\_letterLog\par}}
+GlobalTheory.KerStd.StdHyp.b3\_of\_noLowBidegree, GlobalTheory.KerStd.StdHyp.b4\_of\_coeff\_subst\_letterLog}\par}
 \begin{proof}
 \emph{(F1), (F2).} \textup{(F1)} for $\beta_0=\varphi\circ F-\varphi\otimes1-1\otimes\varphi$ is \cref{res:P7.S5.R11.L9}, and \textup{(F2)} is the last
 assertion of \cref{res:P7.S5.R11.L10}, whose hypotheses hold for curve data.
@@ -594,9 +594,9 @@ Then for all formal points $t_e,t'_e$ \textup{(}$e\in\mathcal H$\textup{)} over 
 \sum_{i\in I}\varphi\Bigl(\mathcal E\Bigl(\sum_{e\in\mathcal H}\bigl(\mathsf f(e,i)\mathcal L(t_e)+\mathsf f'(e,i)\mathcal L(t'_e)\bigr)\Bigr)\Bigr)\simeq\sum_{e\in\mathcal H}\beta_0(t_e,t'_e).
 \]
 \end{lemma}
-\Lean{{\raggedright Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}C.\allowbreak{}hyperbolic\_\allowbreak{}sum\_\allowbreak{}identity, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}C.\allowbreak{}HyperbolicSum,
+{\raggedright\sloppy\Lean{Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}C.\allowbreak{}hyperbolic\_\allowbreak{}sum\_\allowbreak{}identity, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}C.\allowbreak{}HyperbolicSum,
 Formalism.\allowbreak{}HermitianLattices.\allowbreak{}IntegralLatticeDensity.\allowbreak{}hyperbolic\_\allowbreak{}plane\_\allowbreak{}split, Formalism.\allowbreak{}HermitianLattices.\allowbreak{}IntegralLatticeDensity.\allowbreak{}PD.\allowbreak{}diag',
-Formalism.\allowbreak{}HermitianLattices.\allowbreak{}IntegralLatticeDensity.\allowbreak{}PD.\allowbreak{}cross'\par}}
+Formalism.\allowbreak{}HermitianLattices.\allowbreak{}IntegralLatticeDensity.\allowbreak{}PD.\allowbreak{}cross'}\par}
 \noindent In the formalization (second declaration) the hypotheses are the conclusions of \cref{res:P7.S5.R11.L10}, and the
 identity is derived from an abstract statement on quadratic maps from a module over the ring $\mathcal O_\sigma$ with the involution $\sigma$
 (the third declaration); the proof below is that argument written for formal points.
@@ -628,12 +628,12 @@ $\sum_i\varphi(B_i)\simeq0$. By additivity and \eqref{eq:P7S5c-cross},
 Let $(g_2,g_3,s_2,\upsilon,\sigma,F)$ be curve data at $p$, $\varphi$ as in \textup{(C5)} and $\beta_0=\partial\varphi$. Let $\mathcal H$ and $I$ be finite
 sets, $(\mathsf f,\mathsf f')$ a hyperbolic pair for $\sigma$ indexed by $\mathcal H\times I$ \textup{(}\textup{(H1)}--\textup{(H3)} of
 \cref{res:P7.S5.R11.L4}\textup{)}, and $\Theta'\in\C_p[[x_i:i\in I]]$ such that $\exp(\sum_i\varphi(x_i))\cdot\Theta'$ is integral. In the variables
-$X_{0,e},X_{1,e}$ \textup{(}$e\in\mathcal H$\textup{)} put $h_i=\mathcal E\bigl(\sum_e\mathsf f(e,i)\mathcal L(X_{0,e})+\mathsf f'(e,i)\mathcal L(X_{1,e})\bigr)$.
+$X_{0,e},X_{1,e}$ \textup{(}$e\in\mathcal H$\textup{)} put $h_i=\mathcal E\Bigl(\sum_e\bigl(\mathsf f(e,i)\mathcal L(X_{0,e})+\mathsf f'(e,i)\mathcal L(X_{1,e})\bigr)\Bigr)$.
 Then there are an integral $\mathcal U_0$ and a series $\Phi$ with $\Phi(0)=0$, $\Phi\simeq\sum_{e\in\mathcal H}\beta_0(X_{0,e},X_{1,e})$ and
 $\Theta'((h_i)_{i\in I})=\exp(-\Phi)\,\mathcal U_0$.
 \end{lemma}
-\Lean{{\raggedright Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}Top.\allowbreak{}HypShape\_\allowbreak{}of, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}Top.\allowbreak{}HypShape, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}Top.\allowbreak{}CalcC\_\allowbreak{}proof, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}Top.\allowbreak{}CalcC,
-Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}Top.\allowbreak{}inHyp, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}E.\allowbreak{}hypCoord, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}E.\allowbreak{}substExpInt\par}}
+{\raggedright\sloppy\Lean{Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}Top.\allowbreak{}HypShape\_\allowbreak{}of, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}Top.\allowbreak{}HypShape, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}Top.\allowbreak{}CalcC\_\allowbreak{}proof, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}Top.\allowbreak{}CalcC,
+Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}Top.\allowbreak{}inHyp, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}E.\allowbreak{}hypCoord, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}E.\allowbreak{}substExpInt}\par}
 \noindent The formalization states the lemma for index sets $\mathcal H$ of the form $\{1..\nu\}\times\{1..N\}\times\{1..N'\}$, the only ones used.
 \begin{proof}
 By (H1), $\mathsf f,\mathsf f'$ take values in $\mathcal O_\sigma$, so each
@@ -650,7 +650,7 @@ $\Phi\simeq\sum_e\beta_0(X_{0,e},X_{1,e})$.
 % ---------------------------------------------------------------------------------------------
 \begin{lemma}[Averaging in orbit coordinates]\label{res:P7.S5.R11.L14}\Origin{F}
 Let $(\sigma,F,\beta_0,\omega,\omega^*,\zeta)$ be standard data \textup{(}\cref{res:P7.S4.R01}~(6)\textup{)} with $\mathsf n=2\nu$, and $\beta=\beta_{\rm std}$. Let
-$M,N'\ge1$, and in the variables $X_{0,e},X_{1,e}$, $e=(\iota,\mathsf m,\mathsf b)\in\{1..\nu\}\times\{1..M\}\times\{1..N'\}$, let $\mathcal U_0,\Phi\in\C_p[[X]]$
+$M,N'\ge0$ be integers, and in the variables $X_{0,e},X_{1,e}$, $e=(\iota,\mathsf m,\mathsf b)\in\{1..\nu\}\times\{1..M\}\times\{1..N'\}$, let $\mathcal U_0,\Phi\in\C_p[[X]]$
 with $\mathcal U_0$ integral, $\Phi(0)=0$ and $\Phi\simeq\sum_e\beta_0(X_{0,e},X_{1,e})$. In the variables $Z_{s,\mathsf m,\mathsf b}$ ($s\in\Z/\mathsf n$) let
 $\mathcal L_{\rm ent}(Z)_{s,\mathsf m,\mathsf b}=\sum_{e'\ge0}p^{-e'}Z_{s-2e',\mathsf m,\mathsf b}^{p^{2e'}}$ be the entrywise orbit logarithm, and let $\Xi$ be the
 substitution $X_{0,(\iota,\mathsf m,\mathsf b)}\mapsto\mathcal E\bigl(\sum_{s\ \mathrm{even}}\sigma^s(\omega^*_\iota)Z_{s,\mathsf m,\mathsf b}\bigr)$,
@@ -660,9 +660,9 @@ $\mathcal U_1\in\C_p[[Z]]$ such that for every family $g=(g_{s,\mathsf m,\mathsf
 \bigl(\exp(-\Phi)\,\mathcal U_0\bigr)\circ\Xi=\mathcal U_1(g)\cdot\exp\Bigl(-\sum_{\mathsf m,\mathsf b}\beta\bigl((Z_{s,\mathsf m,\mathsf b})_{s\in\Z/\mathsf n}\bigr)\Bigr).
 \]
 \end{lemma}
-\Lean{{\raggedright Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}b0, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}B0, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}biextension\_\allowbreak{}of\_\allowbreak{}exp\_\allowbreak{}spec,
+{\raggedright\sloppy\Lean{Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}b0, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}B0, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}biextension\_\allowbreak{}of\_\allowbreak{}exp\_\allowbreak{}spec,
 Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}biextension\_\allowbreak{}points\_\allowbreak{}of\_\allowbreak{}exp\_\allowbreak{}spec, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}BiextensionPointsIntegral, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}MeanSimeqL,
-Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}thetaInZ, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}xOfZ, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}thetaZ, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}entLog\par}}
+Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}thetaInZ, Formalism.\allowbreak{}L2.\allowbreak{}Th1.\allowbreak{}D.\allowbreak{}xOfZ, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}thetaZ, Formalism.\allowbreak{}DworkPowerSeriesWeights.\allowbreak{}entLog}\par}
 \noindent The formalization states the lemma for standard data over any ultrametric field mapped isometrically into the field of $\Phi$; here
 that map is the inclusion $\breve{\Q}_p\subseteq\C_p$.
 \begin{proof}
@@ -688,22 +688,21 @@ $\Theta\in\C_p[[x_i:i\in I]]$ with integral host logarithm. If $c\in\C_p$ and $\
 $\mathrm{Th}(cy)=\Theta((\hbar_i(y))_i)$ with $\hbar_i$ as in \eqref{eq:P7S5c-hyp}, then $\mathrm{Th}$ has an all-orbits theta expansion
 $(\mathcal R,c,-1,\beta)$ \textup{(}the same Gaussian $\beta$ and the sign $-1$ at every $z_0\in\mathcal R$\textup{)}.
 \end{lemma}
-\Lean{{\raggedright GlobalTheory.T.orbitIdentity\_all\_of\_integralClass\_hostLog\_alt,
+{\raggedright\sloppy\Lean{GlobalTheory.T.orbitIdentity\_all\_of\_integralClass\_hostLog\_alt,
 GlobalTheory.KerStd.IntegralSeriesSubstitution.\allowbreak orbitIdentity\_all\_of\_integralClass\_hostLog,
 GlobalTheory.KerStd.IntegralSeriesSubstitution.\allowbreak orb\_bijective,
 GlobalTheory.KerStd.IntegralSeriesSubstitution.\allowbreak integral\_subst\_X\_of\_injective,
 GlobalTheory.KerStd.IntegralSeriesSubstitution.\allowbreak sumE\_reindex, GlobalTheory.KerStd.IntegralSeriesSubstitution.\allowbreak subst\_entLog\_orb,
-GlobalTheory.KerStd.HostLog\par}}
+GlobalTheory.KerStd.HostLog}\par}
 \begin{proof}
 Put $\Theta^\flat=\Theta((\mathcal L(x_i))_i)$, so that $\exp(\sum_i\varphi(x_i))\Theta^\flat$ is integral. Write $X_{0,e},X_{1,e}$
 ($e\in\mathcal H$) for the variables of the hyperbolic coordinates
-$x_i\mapsto\mathcal E\bigl(\sum_e\mathsf f(e,i)\mathcal L(X_{0,e})+\mathsf f'(e,i)\mathcal L(X_{1,e})\bigr)$, and $\Theta^\flat_{\rm hyp}$ for
-the substitution of these coordinates into $\Theta^\flat$, i.e. $\Theta^\flat_{\rm hyp}=\Theta\bigl((\sum_e\mathsf f(e,i)\mathcal L(X_{0,e})+
-\mathsf f'(e,i)\mathcal L(X_{1,e}))_i\bigr)$.
+$x_i\mapsto\mathcal E\Bigl(\sum_e\bigl(\mathsf f(e,i)\mathcal L(X_{0,e})+\mathsf f'(e,i)\mathcal L(X_{1,e})\bigr)\Bigr)$, and $\Theta^\flat_{\rm hyp}$ for
+the substitution of these coordinates into $\Theta^\flat$, i.e. $\Theta^\flat_{\rm hyp}=\Theta\bigl((\sum_e\bigl(\mathsf f(e,i)\mathcal L(X_{0,e})+\mathsf f'(e,i)\mathcal L(X_{1,e})\bigr))_i\bigr)$.
 
 \emph{Step 1 (Gauss model).} The pair $(\mathsf f,\mathsf f')$ is hyperbolic for $\sigma$, and the product of
 $\exp(\sum_i\varphi(x_i))$ and $\Theta^\flat$ is integral because $\Theta$ has integral host logarithm. With $h_i$ as in \cref{res:P7.S5.R11.L13},
-$\mathcal L(h_i)=\sum_e\mathsf f(e,i)\mathcal L(X_{0,e})+\mathsf f'(e,i)\mathcal L(X_{1,e})$, so $\Theta^\flat((h_i)_i)=\Theta^\flat_{\rm hyp}$. Hence, by
+$\mathcal L(h_i)=\sum_e\bigl(\mathsf f(e,i)\mathcal L(X_{0,e})+\mathsf f'(e,i)\mathcal L(X_{1,e})\bigr)$, so $\Theta^\flat((h_i)_i)=\Theta^\flat_{\rm hyp}$. Hence, by
 \cref{res:P7.S5.R11.L13} with $\Theta'=\Theta^\flat$, there are an integral $\mathcal U_0$ and $\Phi$ with $\Phi(0)=0$,
 $\Phi\simeq\sum_{e\in\mathcal H}\beta_0(X_{0,e},X_{1,e})$ and $\Theta^\flat_{\rm hyp}=\exp(-\Phi)\,\mathcal U_0$.
 
@@ -747,9 +746,9 @@ are $c\in\C_p$ with $\abs c=1$ and a standard Gaussian $\beta$ such that for eve
 $L,L'$ at $(p,\lambda)$, every $p$-combination $G$ for $(L,L')$ and every system of orbit representatives $\mathcal R$, the standard series
 $\operatorname{std}_{P,P'}(G)$ has an all-orbits theta expansion $(\mathcal R,c,-1,\beta)$.
 \end{lemma}
-\Lean{{\raggedright GlobalTheory.T.normalisedFamily\_standardBases\_integrality\_alt,
+{\raggedright\sloppy\Lean{GlobalTheory.T.normalisedFamily\_standardBases\_integrality\_alt,
 GlobalTheory.KerStd.normalisedFamily\_standardBases\_integrality, GlobalTheory.KerStd.HostAt, GlobalTheory.KerStd.CurveData,
-GlobalTheory.KerStd.HostLog, GlobalTheory.KerStd.thOrth, GlobalTheory.KerStd.StdBases, GlobalTheory.KerStd.stdSer\par}}
+GlobalTheory.KerStd.HostLog, GlobalTheory.KerStd.thOrth, GlobalTheory.KerStd.StdBases, GlobalTheory.KerStd.stdSer}\par}
 \begin{proof}
 The host datum gives $c$ with $\abs c=1$ and curve data $(g_2,g_3,s_2,\upsilon,\sigma,F)$. \Cref{res:P7.S5.R11.L5} with $n'=n_p$ gives
 $(\omega,\omega^*,\zeta)$; let $\beta=\beta(\sigma,F,\beta_0,\omega,\omega^*,\zeta)$, standard by that lemma. Now let $(L,L')$, $P,P'$, $G$, $\mathcal
@@ -807,7 +806,7 @@ $\Xi_j(\kappa,\kappa')(x)$ is algebraic and integral outside $S_0$ for every $x$
 \end{enumerate}
 \end{enumerate}
 \end{definition}
-\Lean{{\raggedright Formalism.L2.Ker.KerRead, Formalism.L2.Ker.KerRead.Th, Formalism.L2.Ker.KerRead.Hyp, Formalism.L2.Ker.Seam, Formalism.L2.Ker.Amb, Formalism.L2.Ker.LamC, Formalism.L2.Ker.AC, Formalism.L2.Ker.BC, Formalism.L2.Ker.thC, Formalism.L2.Ker.xiL, Formalism.L2.Ker.xiS, Formalism.L2.Ker.hatS, Formalism.L2.Ker.LatInt, Formalism.L2.Ker.IntOff, Formalism.L2.Ker.SNum, Formalism.MainNotions.TaylorLogMetric.area\par}}
+{\raggedright\sloppy\Lean{Formalism.L2.Ker.KerRead, Formalism.L2.Ker.KerRead.Th, Formalism.L2.Ker.KerRead.Hyp, Formalism.L2.Ker.Seam, Formalism.L2.Ker.Amb, Formalism.L2.Ker.LamC, Formalism.L2.Ker.AC, Formalism.L2.Ker.BC, Formalism.L2.Ker.thC, Formalism.L2.Ker.xiL, Formalism.L2.Ker.xiS, Formalism.L2.Ker.hatS, Formalism.L2.Ker.LatInt, Formalism.L2.Ker.IntOff, Formalism.L2.Ker.SNum, Formalism.MainNotions.TaylorLogMetric.area}\par}
 
 % ---------------------------------------------------------------------------------------------
 \begin{lemma}[The reading hypothesis implies \textup{(Hyp$^*$)}]\label{res:P7.S5.R11.L16}\Origin{F}
@@ -817,7 +816,7 @@ If $(\mathsf r,\mathsf s,\mathsf A,B,\chi,S_0,j)$ satisfies the reading hypothes
 \]
 In particular, if data \textup{(K0)}--\textup{(K2)} over $\mathsf P$ arise from a fields datum, seam, ambient datum and kernel readings $\mathsf r_{u,\mu}$ with $L_j(\kappa)=\mathsf s(N_j(\kappa))$ and $\Theta_j(\kappa,\kappa')=\Theta_{\mathsf r_{u,\mu},\mathsf s,\mathsf A,j}(\kappa,\kappa')$ satisfying \textup{(Hyp)} at $S_0=S(u,\mu)$ for all $u,\mu$ and $j<m$, then \textup{(Hyp$^*$)} holds.
 \end{lemma}
-\Lean{{\raggedright Formalism.L2.Ker.reading\_is\_kernel, Formalism.L2.Ker.theta\_coset\_kernel, Formalism.L2.Ker.twist\_lattice\_kernel, Formalism.L2.Ker.half\_periods\_torsion, Formalism.L2.Ker.kernel\_comparison\_holds, Formalism.L2.Ker.snum\_relIdx, Formalism.L2.Ker.push\_opU, Formalism.L2.Ker.HV\_push\par}}
+{\raggedright\sloppy\Lean{Formalism.L2.Ker.reading\_is\_kernel, Formalism.L2.Ker.theta\_coset\_kernel, Formalism.L2.Ker.twist\_lattice\_kernel, Formalism.L2.Ker.half\_periods\_torsion, Formalism.L2.Ker.kernel\_comparison\_holds, Formalism.L2.Ker.snum\_relIdx, Formalism.L2.Ker.push\_opU, Formalism.L2.Ker.HV\_push}\par}
 \begin{proof}
 Fix $\kappa,\kappa'$ and write $M=N_j(\kappa)$, $M'=N_{j+1}(\kappa')$, $\theta=e_{\mathsf A}(M,M')$, $H=H_{\mathrm{sc}}$, $c_0=\tfrac12\sqrt{d_{\mathsf A}}$.
 
@@ -855,9 +854,9 @@ Assume hypothesis \textup{(Alg)} of \cref{res:P7.S5.R11}. Let data \textup{(K0)}
 $(u,\mu)$, every $0\le j<m$ and all classes $\kappa,\kappa'$ at the levels $j,j+1$: the pair $(L_j(\kappa),L_{j+1}(\kappa'))$ is admitted, and
 $T_{\lambda_w}(\Theta_j(\kappa,\kappa'))$ is a $p_w$-combination for it with respect to $(\mathfrak c,\delta,e^\chi,\lambda_w)$.
 \end{lemma}
-\Lean{{\raggedright GlobalTheory.Ggeo.KerComb.comb\_of\_tied, Formalism.L2.Ker.first\_kernel\_law\_reading,
+{\raggedright\sloppy\Lean{GlobalTheory.Ggeo.KerComb.comb\_of\_tied, Formalism.L2.Ker.first\_kernel\_law\_reading,
 Formalism.L2.Ker.FirstKernelLawReading, Formalism.L2.Ker.kernel\_combination\_form, Formalism.L2.Ker.reading\_is\_kernel,
-Formalism.L2.Ker.transcendence\_algebraic\_eigen, Formalism.L2.Ker.TransAlg, Formalism.MainNotions.GL3Theta.IsKer\par}}
+Formalism.L2.Ker.transcendence\_algebraic\_eigen, Formalism.L2.Ker.TransAlg, Formalism.MainNotions.GL3Theta.IsKer}\par}
 \begin{proof}
 \emph{Admissibility.} The rank at level $j$ is $N(j)=k+j(t+1)$, even because $k$ is even and $t$ is odd (\cref{res:P4.S4.R00a}); the
 lattices $L_j(\kappa)$ are self-dual hermitian lattices by (K1) (\cref{res:P6.S2.R02}).
@@ -929,13 +928,13 @@ representatives $\mathcal R$ for $p_w$: $\mathrm{OK}(\mathcal R,c_w,-1,\beta_w)$
 series $\mathrm{Th}(u,\mu,w,j,\kappa,\kappa')$ has an all-orbits theta expansion $(\mathcal R,c_w,-1,\beta_w)$.
 \end{enumerate}
 \end{theorem}
-\Lean{{\raggedright GlobalTheory.T.admissibleKernelSeries\_inertPrime\_nonConjugateFrobenius,
+{\raggedright\sloppy\Lean{GlobalTheory.T.admissibleKernelSeries\_inertPrime\_nonConjugateFrobenius,
 GlobalTheory.KerStd.exists\_beFam\_evenConditionsInert\_of\_kerEnt, GlobalTheory.KerStd.BeFam,
 Formalism.MainNotions.OrbitPlaces.EvenConditionsInert, Formalism.MainNotions.OrbitPlaces.ofKer, PI.OrbJet.BeOK,
 Formalism.MainNotions.OrbitPlaces.LevelFree, Formalism.L2.KerInert.AlgTAll, GlobalTheory.KerStd.HostAt,
 Formalism.L2.Ker.KerEntTied, Formalism.L2.Ker.KerEntTied.Hyp, Formalism.L2.Ker.KerEntTied.Adapted, Formalism.L2.Ker.AdaptedTh,
 Formalism.L2.Ker.AdPl, Formalism.MainNotions.G.IsSg, Formalism.MainNotions.G.IsResidueClassZero,
-Formalism.MainNotions.G.HEv, GlobalTheory.T.atLin\_adaptedCoef\_eq\_standardSeries, GlobalTheory.atLin\_adCoef\_eq\_stdSer\par}}
+Formalism.MainNotions.G.HEv, GlobalTheory.T.atLin\_adaptedCoef\_eq\_standardSeries, GlobalTheory.atLin\_adCoef\_eq\_stdSer}\par}
 \begin{proof}
 For each place $w$ write $p=p_w$. If $p$ is of signal class or even inert, \cref{res:P7.S5.R11.L1} gives $p\ge5$ and $n_p$ even, $n_p\ge2$;
 moreover $h_p\ne0$ if $p$ is even inert ($\operatorname{ord}(0)=1$ is odd). By (Host) for the data $(\mathfrak c,\delta,B,\chi)$ of (K0), $p$ and
@@ -957,8 +956,9 @@ $(\mathcal R,c_w,-1,\beta_w)$.
 (a) The theorem is conditional on (Alg) and (Host); the formalization states it in this form. (Alg) is the hypothesis (CM-a) of
 \cref{res:P7.S5.R13}, and (Host) follows from the three statements assumed in \cref{res:P7.S5.R11.P1} below, which are derived from Artin
 reciprocity in \cref{res:P7.S5.R20.L1}~(3)--(5) (using \cref{res:P7.S5.R20.L5}--\cref{res:P7.S5.R20.L10}). (b) In the formalization the conclusion is stated for the entry structure
-obtained from the kernel entries by attaching $(c_w)$, $(\beta_w)$ (for every representative the same $\beta_w$) and the constant signs
-$-1$, together with a datum of Young diagrams which the conclusion does not use; the theta expansion is required only for those $j$ with
+obtained from the kernel entries by attaching $(c_w)$, a family $(\beta_{w,z})$ and the constant signs
+$-1$, together with a datum of Young diagrams which the conclusion does not use. The proof chooses $\beta_{w,z}=\beta_w$ for every $z$.
+The theta expansion is required only for those $j$ with
 $N(j)N(j+1)$ even, which is every $j$ here. (c) (Ad) is also imposed at places of ramified-$d$ class, which the conclusion does not concern.
 (d) The hypothesis of the formalization is
 \begin{itemize}
@@ -971,11 +971,11 @@ By \cref{res:P7.S5.R11.L16}, \textup{(Hyp)} implies \textup{(Hyp$^*$)}; this is 
 \begin{lemma}[Orthonormal $p$-local bases]\label{res:P7.S5.R11.L15}\Origin{F}
 Let $p\ge5$ be a prime with $(\tfrac{-d}p)=-1$ and $(L,L')$ an admitted pair. Then $Y(L,L')$ has an orthonormal $p$-local basis.
 \end{lemma}
-\Lean{{\raggedright Formalism.\allowbreak{}L2.\allowbreak{}KerInert.\allowbreak{}orthBasisExists\_\allowbreak{}of, Formalism.\allowbreak{}L2.\allowbreak{}KerInert.\allowbreak{}OrthBasisExists,
-Formalism.\allowbreak{}L2.\allowbreak{}KerInert.\allowbreak{}global\_\allowbreak{}orthonormal\_\allowbreak{}basis\_\allowbreak{}four, Formalism.\allowbreak{}L2.\allowbreak{}KerInert.\allowbreak{}weakApprox\_\allowbreak{}of\_\allowbreak{}approx\_\allowbreak{}and\_\allowbreak{}separation\par}}
+{\raggedright\sloppy\Lean{Formalism.\allowbreak{}L2.\allowbreak{}KerInert.\allowbreak{}orthBasisExists\_\allowbreak{}of, Formalism.\allowbreak{}L2.\allowbreak{}KerInert.\allowbreak{}OrthBasisExists,
+Formalism.\allowbreak{}L2.\allowbreak{}KerInert.\allowbreak{}global\_\allowbreak{}orthonormal\_\allowbreak{}basis\_\allowbreak{}four, Formalism.\allowbreak{}L2.\allowbreak{}KerInert.\allowbreak{}weakApprox\_\allowbreak{}of\_\allowbreak{}approx\_\allowbreak{}and\_\allowbreak{}separation}\par}
 \begin{proof}
-Let $L\subseteq E^N$, $L'\subseteq E^{N'}$, with $N,N'$ even. Steps 2, 5 and 7 of the proof of \cref{res:P7.S5.R20.L5}, which use none of the
-hypotheses (I-a) to (I-d) of that lemma, give: an orthonormal $p$-local basis $\mathbf v^\circ$ of $Y(L^0_N,L^0_{N'})$ (Step 7 for $N=N'=2$, then
+Let $L\subseteq E^N$, $L'\subseteq E^{N'}$, with $N,N'$ even. Steps 2 and 7 and the block basis construction in Step 5 of the proof of \cref{res:P7.S5.R20.L5} give, independently of
+hypotheses (I-a) to (I-d) of that lemma, an orthonormal $p$-local basis $\mathbf v^\circ$ of $Y(L^0_N,L^0_{N'})$ (Step 7 for $N=N'=2$, then
 the block basis of Step 5); and matrices $\gamma\in M_N(E)$, $\gamma'\in M_{N'}(E)$ with $\gamma\bar\gamma^\top=1$, $\gamma'\bar\gamma'^\top=1$ and self-dual
 hermitian lattices $M,M'$ with $L=\gamma M$, $L'=\gamma'M'$, $L^0_N\sim_pM$ and $L^0_{N'}\sim_pM'$ (Step 2). By fact (R3) of that proof,
 $Y(M,M')$ and $Y(L^0_N,L^0_{N'})$ have the same $p$-local bases, so $\mathbf v^\circ$ is an orthonormal $p$-local basis of $Y(M,M')$. The map
@@ -1005,10 +1005,10 @@ model along $(\mathbf v_i)$, multiplied by the product over $i\in I$ of the inve
 every $p$-combination for $(L,L')$ is log-integral for $(L,L')$ in the sense of \cref{res:P7.S5.R20.D1}~\textup{(b)}\textup{)}. Then
 hypothesis \textup{(Host)} of \cref{res:P7.S5.R11} holds.
 \end{proposition}
-\Lean{{\raggedright GlobalTheory.KerStd.HostInert.hostAt\_inert, GlobalTheory.KerStd.HostInert.jacobi\_of\_class,
+{\raggedright\sloppy\Lean{GlobalTheory.KerStd.HostInert.hostAt\_inert, GlobalTheory.KerStd.HostInert.jacobi\_of\_class,
 Formalism.L2.KerInert.IntInert, Formalism.L2.KerInert.IntFirst, Formalism.L2.KerInert.GenusOneModelExistsLattice,
 Formalism.L2.KerInert.Rep.CurveDict, Formalism.L2.KerInert.kernels\_integral\_inert,
-Formalism.L2.KerInert.integral\_inert\_of\_approx\_basis, Formalism.L2.KerInert.integral\_inert\_of\_weakApprox\par}}
+Formalism.L2.KerInert.integral\_inert\_of\_approx\_basis, Formalism.L2.KerInert.integral\_inert\_of\_weakApprox}\par}
 \begin{proof}
 Let $p\ge5$ be of inert or signal class. Then $p\ne d$ and $(\tfrac{-d}p)\ne1$; as $d$ is prime and $p\ne d$, $(\tfrac{-d}p)\ne0$, so
 $(\tfrac{-d}p)=-1$. By (a), for $(\mathfrak c,\delta)$, $p$ and $\lambda$ there are a curve ideal $\mathfrak c'$ of norm prime to $p$ and $\delta'$

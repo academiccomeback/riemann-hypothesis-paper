@@ -552,7 +552,32 @@ Both cases lead to a contradiction; hence $\re\rho\le\theta$ for every $\rho\in 
 \end{proof}
 
 \begin{remark}\label{rem:P1S3-landau}
-The hypothesis $\theta<1$ enters the proof of \cref{res:P1.S3.R13} only through $\theta<\sigma$. The positivity of the residue at a real pole (the last clause of condition (vii) of \cref{res:P1.S2.R12}) is used only in Case (B); in Case (A) only $c_\rho\ne0$ is used. \Cref{res:P1.S3.R13} is a windowed form of Landau's theorem on integrals of non-negative functions (\cref{res:A.1.5}), in which the one-sided condition is required on a whole half-line; its proof is Landau's argument through the Taylor coefficients at a real point, with kernels concentrated on the windows $[U,(1+\delta)U]$. Localised one-sided results of a related kind are in the literature. According to the survey of G.~Martin and J.~Scarfy (Comparative prime number theory: a survey, arXiv:1202.3408, 2012), S.~Knapowski and P.~Tur\'an (Comparative prime-number theory~II, Acta Math.\ Acad.\ Sci.\ Hungar.\ 13 (1962)) derived from a zero of a Dirichlet $L$-function, by Tur\'an's power-sum method and under a hypothesis on real zeros, both large positive and large negative values of differences of prime-counting functions in every interval $[T^{1/3},T]$ with $T$ large. Effective forms of Landau's theorem, which draw a conclusion on zeros from a bound on a finite range, are obtained by the power-sum method; D.~Johnston and T.~Trudgian (A round of Pintz to celebrate oscillations in sums, arXiv:2511.09978, 2025) attribute them to J.~Pintz and give two papers in Acta Arith.\ 36 and~37 (1980) as references. The number of sign changes of such remainder terms in an interval was studied by J.~Kaczorowski and J.~Pintz (Oscillatory properties of arithmetical functions~I,~II, Acta Math.\ Hungar.\ 48 (1986) and~49 (1987)). The works of Knapowski and Tur\'an, of Pintz and of Kaczorowski and Pintz were not read for the present text: what is said about them is taken from the survey, from the paper of Johnston and Trudgian and from a review, \cref{res:P1.S3.R13} was not compared with their statements in detail, and no claim of priority is made for it. This comparison is not used in any proof.
+The hypothesis $\theta<1$ enters the proof of \cref{res:P1.S3.R13} only through $\theta<\sigma$. The positivity of the residue at a real pole (the last clause of condition (vii) of \cref{res:P1.S2.R12}) is used only in Case (B); in Case (A) only $c_\rho\ne0$ is used. \Cref{res:P1.S3.R13} is a windowed form of Landau's theorem on integrals of non-negative functions (\cref{res:A.1.5}), in which the one-sided condition is required on a whole half-line; its proof is Landau's argument through the Taylor coefficients at a real point, with kernels concentrated on the windows $[U,(1+\delta)U]$. For comparison, G.~Martin and J.~Scarfy (Comparative prime number theory: a survey, arXiv:1202.3408, Definition~1.20 and Theorems~3.4 and~3.6) report the following results of S.~Knapowski and P.~Tur\'an (Comparative prime-number theory~II, Acta Math.\ Acad.\ Sci.\ Hungar.\ 13 (1962), Theorems~1.2 and~2.2). For the moduli $k$ of the survey's (3.1), take a zero $\beta+i\gamma$ of a Dirichlet $L$-function of character $\chi$ modulo $k$ with $\beta\ge1/2$, $\gamma>0$, and $\chi(l)\ne1$ for a reduced residue class $l$. For all sufficiently large $T$, the difference of the counts for classes $1$ and $l$ takes large values of both signs on $[T^{1/3},T]$, both for the weight $\Lambda(n)$ and for $\Lambda(n)/\log n$ on $n>1$, with $\Lambda$ the von Mangoldt function. D.~Johnston and T.~Trudgian (A round of Pintz to celebrate oscillations in sums, arXiv:2511.09978, p.~2, references [24, 26--28]) discuss effective versions of Landau's theorem by the power-sum method and the framework developed by J.~Pintz. These comparisons are based on those secondary accounts. They are independent of the proof, and we make no claim of priority for \cref{res:P1.S3.R13}.
+
+\smallskip
+\noindent\emph{A deduction from an earlier oscillation theorem.}
+The following comparison is an editorial observation, independent of the formal proof. In fact the conclusion of \cref{res:P1.S3.R13} also follows from J.~Kaczorowski and J.~Pintz, \emph{Oscillatory properties of arithmetical functions.~I}, Acta Math.\ Hungar.\ \textbf{48} (1986), 173--185, Theorem~1, (2.2), and Corollary~1, pp.~175--176. We use their sign-change assertion with regularity at the real point on the boundary of holomorphy, as in the proof on p.~179.
+
+Suppose $\Theta=\sup_{\rho\in Z}\re\rho>\theta$. Then $\Theta\le2$ by absolute convergence and holomorphy of the Laplace integral to the right of~$2$. Put $h(v)=\int_v^{v+1}g(u)\,du$ for $v\ge0$. Integrating first in $v$ for $\re s>2$ gives
+\[
+ \int_0^\infty h(v)e^{-sv}\,dv
+ =\frac{e^s-1}{s}\Phi(s)-\int_0^1 g(u)\frac{e^{s(1-u)}-1}{s}\,du .
+\]
+The last integral is entire, and the multiplier has no zero for $\re s>0$. If the transform has a pole at the real point $\Theta$, its residue $c$ is positive. In that case set
+\[
+ h_1(v)=h(v)-ce^{\Theta v}\bigl(1-\tfrac12\cos(tv)\bigr)
+\]
+with $t>0$ chosen so that neither $\Theta+it$ nor $\Theta-it$ belongs to~$Z$. This cancels the real pole and introduces two nonreal poles on the same line. Otherwise put $h_1=h$. In either case $h_1\le h$.
+
+Choose $\theta<b<\Theta$ and put $f(x)=h_1(\log x)-x^b$ for $x\ge1$, with $f(x)=0$ for $0<x<1$. Its Mellin integral with measure $x^{-s-1}dx$ converges absolutely for $\re s>2$. Subtracting $1/(s-b)$ from the transform of $h_1$ leaves it regular at $\Theta$, meromorphic for $\re s>0$ and holomorphic for $\re s>\Theta$ but in no larger right half-plane. Indeed the supremum of the real parts of the poles is still $\Theta$, whether or not it is attained. Thus (2.2) gives a sign change on $[Y^{1-\varepsilon},Y]$ for each fixed $0<\varepsilon<\delta/(1+\delta)$ and all sufficiently large~$Y$.
+
+Take $0<\eta<b-\theta$. On any window supplied by $\mathrm W(g,\theta,\delta)$ we have
+\[
+ h(v)\le e^{\theta(v+1)}\int_v^{v+1}R(u)e^{-\theta u}\,du
+ \le e^{\theta(v+1)+\eta U}<e^{bv}
+ \qquad (U\le v\le (1+\delta)U-1)
+\]
+once $U$ is large. With $Y=\exp((1+\delta)U-1)$ the whole interval $[Y^{1-\varepsilon},Y]$ then lies where $f<0$, a contradiction.
 \end{remark}
 
 % ---------------------------------------------------------------- R14

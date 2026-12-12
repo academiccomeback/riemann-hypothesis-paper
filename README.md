@@ -1,78 +1,57 @@
 # The Lean proof of the Riemann hypothesis
 
-An exposition in ordinary mathematics.
+*An exposition in ordinary mathematics*
 
-**[paper.pdf](paper.pdf)**: the edition of 9 December 2026, 9,408 pages, 54 MB.
-GitHub does not preview a file of this size; download it from the link above, or read the same file at
-<https://rh.academiccomeback.com/paper.pdf>.
+[Read the PDF](https://rh.academiccomeback.com/paper.pdf) · [Download from GitHub](https://raw.githubusercontent.com/academiccomeback/riemann-hypothesis-paper/main/paper.pdf) · [New Mathematics](https://rh.academiccomeback.com/new-mathematics) · [Review records](paper/tex/reviews/verification/) · [Cited results](paper/tex/reviews/verification/source_notes.md)
 
-## What this is
+**12 December 2026** · 8,436 pages · 54.9 MB
 
-On 20 November 2026 L. Alpöge announced a proof of the Riemann hypothesis and of the generalised Riemann hypothesis
-for Dirichlet L-functions. The proof exists as a formalization in the proof assistant Lean 4. This paper presents that
-proof in ordinary mathematical language.
+This paper follows the original Lean 4 development announced by L. Alpöge on 20 November 2026. It presents the argument for the Riemann hypothesis and its generalisation to Dirichlet *L*-functions. The [main deduction](https://rh.academiccomeback.com/paper.pdf#page=30) shows how a one-sided bound for weighted prime counts on selected intervals leads to nonvanishing to the right of the critical line.
 
-## Who wrote it
+## Reading the paper
 
-The text was prepared by machine, by AI systems of two makers, Claude (Anthropic) and Gemini (Google), working from
-the Lean source. It was not written, read or endorsed by the authors of the proof. The Lean formalization is the
-authority: where the paper and the Lean disagree, the Lean is right.
-
-## What the file contains now
-
-The edition of 9 December 2026 contains Parts 0–XIV and Appendices A–D in 9,408 pages. Earlier drafts named 2,365
-arguments of the formal proof without explaining them; four closing passes wrote out or cited most of these, and
-independent referees then re-opened those that had been marked as written but were not on the page. The 77 remarks
-that still mark an unexplained argument are listed in Appendix D; Parts 0 to V, Part X and Appendix A have none. The
-printed statements of Parts 0 to XIV have each been compared with the Lean formalization in a pass separate from the
-writing. The first pages say how each Part was checked and what the document does not establish. The appendices also
-include a concordance to Lean declarations and a guide to the parameters.
-
-## Where else to find it
-
-- The paper's page: <https://rh.academiccomeback.com>
-- Candidate new ideas in the proof, each compared with the nearest published work:
-  <https://rh.academiccomeback.com/new-mathematics>
-
-## What is in this repository
-
-| Path | What it is |
+| Start with | What to look for |
 |---|---|
-| `paper.pdf` | The paper, edition of 9 December 2026. |
-| `paper/tex/sections/` | The LaTeX source: 301 section files (`P0_*` to `P14_*` are Parts 0 to XIV, `P15_*` is Appendix A, `P16_*` is Appendices B to D). Beside each is an `.evidence.md` file: the writer's notes on which Lean declarations were read for each result, and how far. |
-| `paper/tex/*.tex` | Preamble, macros and the generated first pages. |
-| `paper/tex/reviews/` | The review record, about 1,850 files: referee reports per section file, statement audits against the Lean, citation checks, the reports of the four closing passes (`closure_pass1/` to `closure_pass3/`, and `closure/` for the latest), and the result files the first pages take their counts from. |
-| `paper/tex/*.py` | The scripts that assemble and check the paper: build, label index, dangling references, the generated appendices and first pages, and the bookkeeping of each pass. |
-| `paper/workflows/` | The scripts that ran the writing and refereeing agents, with the instructions each agent was given, and their job lists (`args/`). |
-| `paper/blueprint/results_part*.jsonl` | The list of results per Part that fixes the order of the build. |
+| [Part 0](https://rh.academiccomeback.com/paper.pdf#page=11) | The statements, strategy and choices of notation |
+| [Part I, Theorem I.3.14](https://rh.academiccomeback.com/paper.pdf#page=110) | The window criterion and a comparison with Kaczorowski and Pintz |
+| [Appendix B](https://rh.academiccomeback.com/paper.pdf#page=8137) | A concordance of 5,094 results with the formal development |
+| [Appendix C](https://rh.academiccomeback.com/paper.pdf#page=8419) | The order of parameter choices |
+| [Appendix D](https://rh.academiccomeback.com/paper.pdf#page=8434) | The history and current inventory of omitted arguments |
 
-The folder layout is the one the scripts and reports assume, so a path such as `paper/tex/sections/P3_S4_a.tex` in a
-report is the path in this repository.
+The [New Mathematics page](https://rh.academiccomeback.com/new-mathematics) discusses [73 comparisons](paper/tex/reviews/verification/comparison_index.csv), including 22 candidate results. The assessments are provisional. A separate [note on Lemma K](paper/tex/reviews/verification/lemma_k.md) gives a K-theoretic derivation of a bound of the same form as Theorem XII.2.50.
 
-The reports are published as they were written, including the ones that found errors. A report describes the text as
-it stood on its date; later passes changed many of the passages they discuss. The first pages of the paper and
-Appendix D say what is still open.
+## What changed
 
-### Building the PDF
+The 9 December edition had 9,408 pages and recorded 77 open Ledger entries. The later revisions expanded the arguments, widened the text area and revised the appendices. All 77 entries now have [individual follow-up notes](paper/tex/reviews/verification/former_ledger_review.csv), and none remain open in the inventory.
 
-`python paper/tex/build_full.py` builds the whole paper with [Tectonic](https://tectonic-typesetting.github.io/). The
-build has not been tested from a fresh copy of this repository: it was run inside a larger working folder, and the
-last step, which adds the PDF outline, needs PyMuPDF. The agent scripts in `paper/workflows/` call lookup tools over a
-local index of the Lean source (`analysis/rhq.py`, `analysis/rhx.py`); those and the Lean source itself are not part
-of this repository.
+The review of the 11 December text covered all 5,101 numbered entries, 401 additional remarks and 4,518 explicit proof blocks. It identified issues in 2,485 entries. This edition incorporates changes to hypotheses, proof steps, citations and links to Lean. Those counts describe the text **before correction**. The [verification record](paper/tex/reviews/verification/) explains what was checked and what remains uncertain.
 
-### What was left out or changed
+Claude (Anthropic) and Gemini (Google) prepared the earlier drafts. GPT-6.3 Astra (OpenAI) prepared the revisions of 11 and 12 December. This exposition has no human referee report or endorsement by the authors of the formal development. The editors consulted the archive without running the proof checkers again. The [external verification reports](https://math.mit.edu/~drew/grh/) concern the formal statements. Errors and gaps may remain in the exposition.
 
-- Not included: build snapshots and intermediate files, early drafts, the working log, the site's code, and the Lean
-  source.
-- In three files a path on the machine the work was done on showed its account name; the name is replaced by `USER`.
-  Nothing else differs from the working copies.
+## Building and checking the edition
 
-## This edition
+The complete build uses Python, [Tectonic](https://tectonic-typesetting.github.io/) and PyMuPDF. The release was built with Python 3.12, Tectonic 0.17.0 and PyMuPDF 1.26.7. Install Tectonic on your PATH or set `TECTONIC` to its executable. The first compilation may download the TeX bundle. From the repository root run
 
-| | |
+```sh
+python -m pip install pymupdf==1.26.7
+python -X utf8 paper/tex/build_full.py
+```
+
+The build writes `paper/out/paper.pdf` and leaves the distributed `paper.pdf` intact. The submitted TeX files already contain the opening pages and appendices. The older generators and agent workflows document earlier editions. Running those tools can replace current material with historical content.
+
+Run `python paper/tex/check_edition.py` to check the release digests and review records using the standard library. Add `--pdf` to check links, page boundaries and printed headings using PyMuPDF. To check a local rebuild, use `python paper/tex/pdf_navigation.py paper/out/paper.pdf` and `python paper/tex/pass5_pdf_check.py paper/out/paper.pdf`. A [clean rebuild from the distributed sources](paper/tex/reviews/verification/rebuild.json) reproduced the text on every page after normalizing whitespace. Metadata, compression and some line breaks can differ. Changing fonts or package versions can also affect pagination.
+
+## Repository guide
+
+| Path | Contents |
 |---|---|
-| Edition | 9 December 2026 |
-| Pages | 9,408 |
-| File size | 53,950,632 bytes |
-| SHA-256 | `19a0b3eac38ba1bbdbdf177d890b5797bc0989d0351ea7a0282e82259f8f4a23` |
+| [paper.pdf](paper.pdf) | The 12 December edition, 54,906,043 bytes |
+| [paper/tex/sections](paper/tex/sections/) | The 301 section files and earlier writers’ evidence notes |
+| [paper/tex](paper/tex/) | Shared TeX inputs, opening pages, build and checking tools |
+| [paper/tex/reviews](paper/tex/reviews/) | Earlier reports as written and the [December verification records](paper/tex/reviews/verification/) |
+| [paper/workflows](paper/workflows/) | Historical writing and review workflows |
+| [paper/blueprint](paper/blueprint/) | Part inventories used by the build |
+
+The earlier reports describe the manuscripts of their own dates. The repository omits working folders, draft snapshots, the site code and the Lean archive. Some historical tools require the original local declaration databases. Three historical path examples use `USER` in place of a local account name.
+
+**PDF SHA-256** `61af5501202136a9eae4a1685c76fd9d08c2158755c883e7b6b4d9aed346833e`

@@ -162,8 +162,7 @@ where $\mathbf g_{\mathbf C,g'}$ has entries $g_{C_{l''}}$ at $l''<l$ and $g'$ a
 $g_0,\dots,g_l$). The same holds for the second chain, with $L'_N$ also right invariant under $J'_N$ by Step 0.
 
 \emph{Step 2 (the last integral).} Let $\Phi(z)=L_N(s(z))L'_N(z)$ on $G_{V'_N}(\A)$. It is left invariant ($s$ maps
-rational points to rational points) and right $J'_N$-invariant (by Step 0, since $L_N$ is an integral of
-$\vartheta_{N-1}$ in its second variable if $N\ge1$, and $L_N=F$ if $N=0$). For $h\in G_{V'_N,f}$ we have $s(h\mathsf k)=e(h)s(\mathsf k)$ with $e(h)\in
+rational points to rational points) and right $J'_N$-invariant (by Step 0, since for $N\ge1$ the integral in the first variable defining $L_N$ preserves the right invariance of $\vartheta_{N-1}$ in its second variable, and $L_N=F$ if $N=0$). For $h\in G_{V'_N,f}$ we have $s(h\mathsf k)=e(h)s(\mathsf k)$ with $e(h)\in
 G_{V_N,f}$ and $s(\mathsf k)\in G_{V_N,\infty}$, so
 \[
 \Phi(h\mathsf k)=\lambda_N\bigl(\varrho_N(s(\mathsf k))^{-1}w_N(e(h))\bigr)\,\lambda'_N\bigl(\varrho'_N(\mathsf k)^{-1}w'_N(h)\bigr),
@@ -218,7 +217,7 @@ $E\to\C$ (formalized as \LeanRef{GlobalTheory.\allowbreak{}FunObj.\allowbreak{}p
 \LeanRef{GlobalTheory.\allowbreak{}FunObj.\allowbreak{}posDef\_\allowbreak{}grid}). The coefficient spaces $\mathsf W^{\mathrm{top}}_j$, $\mathsf W^{\mathrm{row}}_i$
 ($i,j\le m$; the Weyl modules of the weights of the nodes) carry the coefficient actions $\varrho^{\mathrm{top}}_j$,
 $\varrho^{\mathrm{row}}_i$ of the adelic groups through the real frames of $ch$, trivial on the finite parts. At the real
-points these actions are polynomial in the matrix entries, so for every linear form $\lambda$ and every vector $w$ the
+points these actions are polynomial in the matrix entries and their conjugates in unitary frames, since inverse determinants are conjugate determinants. Thus for every linear form $\lambda$ and every vector $w$ the
 function $\mathsf k\mapsto\lambda(\varrho(\mathsf k)^{-1}w)$ is continuous on the compact real points of every node
 (formalized as \LeanRef{GlobalTheory.\allowbreak{}T.\allowbreak{}realActionOnVertexWeight\_\allowbreak{}continuous}). Concretely,
 $\mathsf W^{\mathrm{top}}_j=\nabla_\C(\Lambda^{\mathrm{top}}_j)$ is the polynomial model of \cref{res:P6.S2.R04}~(a) in the
@@ -1186,13 +1185,12 @@ $\mathsf e_\varsigma,\mathsf e'_\varsigma\in\tfrac12\Z$ with $\alpha_\varsigma(z
 $\beta_\varsigma(z)=(z/\abs z)^{2\mathsf e'_\varsigma}$ and $2(\mathsf e_\varsigma-\mathsf e'_\varsigma)<-\dim X$; and at every finite place
 $v$ of $\Ep$ either $\alpha$ and $\beta$ are unramified at $v$, or $v$ splits in $E$, $\alpha/\beta$ is ramified at $v$ and $v$
 does not divide the different of $\Ep$. A \emph{matching} of an admissible triple, with frames of $W,W_1,X$, consists of
-Weil representations $\omega_A$ of $\U(W)\times\U(X)$ with splitting characters $(\beta,\beta/\alpha)$ and $\omega_B$ of
-$\U(W_1^-)\times\U(X)$ with splitting characters $(\alpha,\alpha/\beta)$ ($W_1^-$ is $W_1$ with the opposite form;
+Weil representations $\omega_A$ of $\U(W^-)\times\U(X)$ with splitting characters $(\beta,\beta/\alpha)$ and $\omega_B$ of
+$\U(W_1)\times\U(X)$ with splitting characters $(\alpha,\alpha/\beta)$ ($W^-$ is $W$ with the opposite form. We identify the two unitary groups of $W$ and $W^-$ and retain $W$ for the underlying vector space in the notation below. See
 \cref{res:A.5.1}); a non-zero module $\Pi$ with actions of $G_{X,f}$ and of the real Lie algebras of $\U(X)$ having no
-invariant subspace other than $0$ and $\Pi$; and linear maps $\mathsf p$, $\mathsf p'$ from the Schwartz spaces of $W\otimes X$,
+invariant subspace other than $0$ and $\Pi$, and linear maps $\mathsf p$, $\mathsf p'$ from the ambient function spaces of $W\otimes X$,
 $W_1\otimes X$ to $\Pi$ which are \emph{coinvariant maps} on the algebraic Schwartz spaces $\mathcal S_{\mathrm{alg}}(W\otimes X)$,
-$\mathcal S_{\mathrm{alg}}(W_1\otimes X)$ (spans of the Fock vectors $\mathrm{fock}(\mathsf f,Q)$ with $\mathsf f$ a finite vacuum vector
-and $Q$ a polynomial): for $\mathsf p$, the space $\mathcal S_{\mathrm{alg}}(W\otimes X)$ is stable under $\omega_A$ of both groups,
+$\mathcal S_{\mathrm{alg}}(W_1\otimes X)$. These spaces are spanned by the Fock vectors $\mathrm{fock}(\mathsf f,Q)$ formed for the indicated signs, where $Q$ is polynomial and a finite vacuum vector $\mathsf f$ is a theta function satisfying the Fock vacuum condition at every real place. For $\mathsf p$, the space $\mathcal S_{\mathrm{alg}}(W\otimes X)$ is stable under $\omega_A$ of the finite parts of both groups and admits all first derivatives along their real Lie algebras in that space,
 $\mathsf p$ maps it onto $\Pi$, $\mathsf p(\omega_A(g,1)\Upsilon)=\mathsf p(\Upsilon)$ for $g\in G_{W,f}$ and $\mathsf p$ kills the derivatives
 of $\omega_A$ along the real Lie algebras of $\U(W)$, while $\mathsf p(\omega_A(1,h)\Upsilon)=h\cdot\mathsf p(\Upsilon)$ for $h\in G_{X,f}$ and
 $\mathsf p$ intertwines the derivatives along the real Lie algebras of $\U(X)$ with their action on $\Pi$; likewise for $\mathsf p'$
@@ -1210,7 +1208,7 @@ type, the theta integral converges with moderate growth.
 \item For all $W,W_1,X$ with frames and all half-integral exponents $(\mathsf e_\varsigma)$, $(\mathsf e'_\varsigma)$ there are a space
 $\Pi_\infty$ and surjections $\mathsf q$, $\mathsf q'$ of the polynomial Fock spaces of $W\otimes X$, $W_1\otimes X$ onto $\Pi_\infty$ such
 that every admissible triple with these exponents has a matching, and for every matching there are a space $\Pi_f$,
-linear maps $\mathsf r$, $\mathsf r'$ from the Schwartz spaces to $\Pi_f$ which are onto already on finite vacuum vectors, and an
+linear maps $\mathsf r$, $\mathsf r'$ from the ambient function spaces to $\Pi_f$ which are onto already on finite vacuum vectors, and an
 isomorphism $\mathrm{iso}\colon\Pi_\infty\otimes\Pi_f\to\Pi$ with
 $\mathsf p(\mathrm{fock}(\mathsf f,Q))=\mathrm{iso}(\mathsf q(Q)\otimes\mathsf r(\mathsf f))$ and
 $\mathsf p'(\mathrm{fock}(\mathsf f',Q'))=\mathrm{iso}(\mathsf q'(Q')\otimes\mathsf r'(\mathsf f'))$ for finite vacuum vectors $\mathsf f,\mathsf f'$ and
@@ -1233,7 +1231,7 @@ Assume the published inputs of \cref{res:P6.S6.R10b.Inputs}, Theorem K \textup{(
 of the square $(i,j)$ at $t$ \textup{(}along the big and the small route, matched relative to the frames of the sum choice and
 to the real match of $ch$\textup{)}, a finitely supported function $z$ on $G_{V_{i,j}}(\A)$ and points $g'\in G_{V_{i,j+1}}(\A)$,
 $g''\in G_{V_{i+1,j}}(\A)$ such that the big kernel $\kappa_{\mathrm{big}}(\Theta;g',g'')$ and the translate
-$z\ast\kappa_{\mathrm{small}}(\Theta';g',g'')$ are integrable on $\mathcal F_{V_{i,j}}$ and
+$z\ast\kappa_{\mathrm{small}}(\Theta';g',g'')$ are integrable on $\mathcal F_{V_{i+1,j+1}}$ and $\mathcal F_{V_{i,j}}$, respectively, and
 $\int_{\mathcal F_{V_{i,j}}}z\ast\kappa_{\mathrm{small}}(\Theta';g',g'')\,d\nu\ne0$ \textup{(}notation of \cref{res:P6.S6.R10c}(c), with
 $\mathcal F$, $\nu$ those of $M'$\textup{)}; and $c(i,j,t)\neq0$;
 \item $\mathrm{ConvK}(\mathsf a,u)$ holds for all $\mathsf a$ and all $u\in H_E$ \textup{(}\cref{res:P6.S6.R10a}(a): every step of the lift
@@ -1295,15 +1293,14 @@ properties pass to products and inverses, the image of $\LL^\times$ being a grou
 the image of some $\zeta_t\in\LL$, and $\zeta_t^{n_t}=1$ because the embedding of $\LL$ is injective and $(z_tz'_t)^{n_t}=1$.
 
 \emph{The formula.} Fix $t$, a good rational $\mathsf x$ and $\mathsf a$; put $y=j_X\mathsf x$. Take $\tau$ from (Fl) for $\Phi_{\mathsf a}$, a
-volume datum $M$ at $t$ (one exists: at every node of the grid choose a Haar measure normalised at the level of $t$
-with a measurable fundamental domain, as at the beginning of the subsection, and on the Bessel radical its unit measure
+volume datum $M$ at $t$ (at each node take a Haar measure with the prescribed finite level normalization and a measurable fundamental domain. As in \cref{res:P6.S6.R08.D1}(e), take archimedean probability measure at negative index zero and the prescribed Haar density when the negative index is positive. On the Bessel radical take Haar measure of quotient volume one
 with a fundamental domain; formalized as \LeanRef{GlobalTheory.\allowbreak{}FunObj.\allowbreak{}exists\_\allowbreak{}vol}), for each $\beta\in\mathrm{supp}(t,\Phi_{\mathsf a})$
 a term volume $M_\beta$ for $(t,\Phi_{\mathsf a},\beta)$ (\cref{res:P6.S7.R21}) and an expansion $\tau_\beta$ (it exists by (a)). By
 definition $\psi_K(\mathsf a,u)=B^+(\varphi_{\mathsf a},\theta_\chi(\Phi_{\mathsf a})(\mathrm{form}(u)))$ (\cref{res:P6.S6.R10a}), and the form of
 $\Theta_t(y)$ is $e_0\,\mathrm{lift}_t(y)$: this is an axiom of the chain vector of $ch$ (\cref{res:P6.S6.R08}~(b)), valid
 under the chain condition of $\mathcal R$ (part of the core condition (H5)) (formalized as
 \LeanRef{GlobalTheory.\allowbreak{}RowTest.\allowbreak{}form\_\allowbreak{}Th}).
-By (P) it is $\mathrm{lift}_t(y)$. Since $B^+$ is linear in
+By (P) it is $\mathrm{lift}_t(y)$. Since $B^+$ is homogeneous in
 its second argument, \eqref{eq:P6S7d-flip} and \eqref{eq:P6S7d-unf} give
 \[
 \psi_K(\mathsf a,\Theta_ty)=\bigl(z_tc_{\mathrm{tot}}(t)\bigr)^{-1}z'^{-1}_t\,s_{AA}\,U,

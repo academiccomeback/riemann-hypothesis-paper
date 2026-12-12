@@ -265,6 +265,10 @@ Let $0<\eps<\tfrac1{52}$ and put $c_{\mathrm{seg}}=2(6r_G+1)\bigl((h_G+3)10^{6r_
 \item[(a)] $G'\dOne\le c_{\mathrm{seg}}\log x$, $\ N_1\le16.8\,G'\dOne\le C_{\mathrm{orb}}\log x$, and $3G'\le n'$ for every integer $n'\ge x^{\eps/4}$;
 \item[(b)] for every prime $p$ of inert class with $n':=\mathrm{ord}(h_p)\ge x^{\eps/4}$ and every $t_0\in\operatorname{greps}(p)$:
 $$\frac{n'\dOne}{C_{\mathrm{orb}}\log x}\le N_v(p,t_0)\le40\,n'\dOne .$$
+\item[(c)] More generally take the parameters of \cref{res:P2.S4.R05a} with $\varrho\ge1$, $\vartheta\ge0$, $0<\delta\le1$ and $x\ge3$. Use the same constants $c_{\rm seg},C_{\rm orb}$ with $\varrho,\vartheta$ in place of $r_G,h_G$. Then $G_\ast\delta\le c_{\rm seg}\log x$ and $N_\ast\le16.8G_\ast\delta\le C_{\rm orb}\log x$. For every good pattern $T$ of length $n'\ge3G_\ast$, with arbitrary short-window parameters $L,\varkappa$, one has
+\[
+  \frac{n'\delta}{C_{\rm orb}\log x}\le |T|\le40n'\delta .
+\]
 \end{enumerate}
 \end{lemma}
 {\raggedright\Lean{Formalism.MainNotions.G.TopChoiceBounds.master\_orbit\_sizes\_hold, Formalism.MainNotions.G.TopChoiceBounds.segment\_count\_log\_bounds, Formalism.MainNotions.G.TopChoiceBounds.bc\_size, Formalism.MainNotions.G.TopChoiceBounds.bc\_size\_real, Formalism.MainNotions.G.TopChoiceBounds.period\_ge\_three\_gap\_eventually, Formalism.GrowthSums.Top.topCount, Formalism.GrowthSums.TopCount, Formalism.MainNotions.CornerGLContinuity.OrbitSizeBounds}}
@@ -278,17 +282,19 @@ $$\frac{n'\dOne}{C_{\mathrm{orb}}\log x}\le N_v(p,t_0)\le40\,n'\dOne .$$
 \emph{Upper bound.} The windows $W_{n'}(jG',G')$, $0\le j<\ceil{n'/G'}$, cover $\Z/n'$ and each contains at most $N_1$ elements of $\mathsf P$ by condition (GI). So $\abs{\mathsf P}\le N_1\ceil{n'/G'}\le N_1(n'+G')/G'$.
 
 Combining with (a): $N_v\ge n'/G'\ge n'\dOne/(c_{\mathrm{seg}}\log x)\ge n'\dOne/(C_{\mathrm{orb}}\log x)$, and, as $n'+G'\le\frac43n'$, $N_v\le16.8\,G'\dOne\cdot\frac43n'/G'=22.4\,n'\dOne\le40n'\dOne$.
+
+(c) The estimates in (a) up to the bound for $N_1$ use only $x\ge3$, $0<\delta\le1$ and the defining formulas with $\varrho,\vartheta$ in place of $r_G,h_G$. The remaining argument from (b), starting with the tiling of the cycle, applies directly to $T$ with $G_\ast,N_\ast$ in place of $G',N_1$. Indeed $n'\ge3G_\ast$ supplies the length condition, and only (GT) and (GI) enter the two counting estimates.
 \end{proof}
 
 \begin{lemma}[The size package]\label{res:P3.S4.R25a.L2}
 \Origin{F}
 Let $\Fam$ be a family of parameter $\eps$ with gain constants $K\ge0$. There is $x_2$ such that at every point $P_{x,i}$ with $x\ge x_2$ (so $x>\xF$), the number $\Upsilon=\exp(x^{\eps/2})$ satisfies:
-$\Upsilon\ge40$; $\ C_{\mathrm{orb}}\log x\le\Upsilon$; $\ 1/\dOne\le\Upsilon$; $\ k,n,r_G\le\Upsilon$; $\ 2\log a\le\Upsilon$; $\ c_G\le\Upsilon$; $\ x^{26}\le\Upsilon$; $\ \Xfl^{\,G'}\le\Upsilon$; $\ K_{D\rm I},K_{\kappa2}\le\Upsilon$; $\ \Upsilon^{20}\le b'$; $\ N_1\mathrm{La}(K)\le k$; $\ N_1\le\pzero$; $\ 120\,C_{\mathrm{orb}}\log x\cdot\pzero\le\Xfl$; $\ N_1\le C_{\mathrm{orb}}\log x$; $\ b_t\le2b'$ for all $t\in\Top$; and the conclusion (b) of \cref{res:P3.S4.R25a.L1}.
+$\Upsilon\ge40$; $\ C_{\mathrm{orb}}\log x\le\Upsilon$; $\ 1/\dOne\le\Upsilon$; $\ k,n,r_G\le\Upsilon$; $\ 2\log a\le\Upsilon$; $\ c_G\le\Upsilon$; $\ x^{26}\le\Upsilon$; $\ \Xfl^{\,G'}\le\Upsilon$; $\ K_{D\rm I},K_{\kappa2}\le\Upsilon$; $\ \Upsilon^{20}\le b'$; $\ N_1\mathrm{La}(K)\le k$; $\ N_1\le\pzero$; $\ 120\,C_{\mathrm{orb}}\log x\cdot\pzero\le\Xfl$; $\ N_1\le C_{\mathrm{orb}}\log x$; $\ b_t\le2b'$ for all $t\in\Top$; and the conclusion (b) of \cref{res:P3.S4.R25a.L1}. In fact for every $n'\ge x^{\eps/4}$ and every good pattern $T$ of length $n'$ at the family parameters, one has $n'\dOne/(C_{\rm orb}\log x)\le|T|\le40n'\dOne$.
 \end{lemma}
 {\raggedright\Lean{Formalism.MainNotions.G.TopChoiceBounds.bt\_H\_ev, Formalism.MainNotions.G.TopChoiceBounds.bt\_H\_of, Formalism.MainNotions.G.TopChoiceBounds.bt\_H}}
 \begin{proof}
 Put $y=x^{\eps/2}$, so $\Upsilon=e^y\ge y$ and $x^\eps=y^2$. Choose $x_2\ge\max(x_1(\eps),\xF+1)$ such that for $x\ge x_2$: $y\ge48$; $26\log x\le y$; $C_{\mathrm{orb}}\log x\le x^{\eps/24}$; $r_G,K_{D\rm I},K_{\kappa2}\le y$; $x^{\eps/4}\ge\frac32$; $K_{\rm La}\le x^{1/2}$; $C_{\mathrm{orb}}\log x\le x^{1/2}$; $120\,C_{\mathrm{orb}}\log x\le x$; $37\log x\le x^{\eps/3}$. Each of these holds for large $x$ because $\eps>0$. Let $x\ge x_2$; the size conditions of \cref{res:P3.S4.R05} hold (\cref{res:P3.S4.R09} (F9)); with $\theta_s=\eps/100$ they give $n\le x^3$ (Z1) and $x^4\le k\le x^5$ (Z3).
-$\Upsilon\ge y\ge48$. $C_{\mathrm{orb}}\log x\le x^{\eps/24}\le y$. $1/\dOne=x^{\eps/8}\le y$. $k\le x^5=e^{5\log x}\le e^y$ and $n\le x^3\le e^y$; $r_G,K_{D\rm I},K_{\kappa2}\le y$. $\log a=\log x+y^2$, and $e^y\ge y^3/6\ge8y^2\ge2(\log x+y^2)$. $c_G=16k\Delta$ with $16\le e^{y/3}$, $k\le x^5\le e^{y/3}$, and $\log\Delta\le\frac12x^{\eps/4}\le\frac y3$ by (Z17) (as $(x^{\eps/4})^2=y$ and $x^{\eps/4}\ge\frac32$), so $c_G\le e^y$. $x^{26}=e^{26\log x}\le e^y$. By \cref{res:P3.S4.R25a.L1} (a), $G'\le c_{\mathrm{seg}}\log x\,x^{\eps/8}\le x^{\eps/24+\eps/8}$, so $G'x^{\eps/3}\le x^{\eps/2}$, which is $\Xfl^{G'}\le\Upsilon$. $\Upsilon^{20}\le b'=xe^{y^2}/e^{x^{\eps/3}}$ because $20y+x^{\eps/3}\le21y\le y^2$. With $z=x^{1/2}$: $N_1\le C_{\mathrm{orb}}\log x\le z$ (\cref{res:P3.S4.R25a.L1} (a)), $K_{\rm La}\le z$, $\log a\le2z^2$, so $N_1\mathrm{La}(K)=K_{\rm La}N_1^3\log a\le2z^6\le z^8=x^4\le k$. $N_1\le z\le x^{26}\le\pzero$. $120C_{\mathrm{orb}}\log x\cdot\pzero\le x\cdot x^{10}x^{26}=e^{37\log x}\le\Xfl$. By (Z11) and (Z10), $b_t\le b'+N^*x^\eps\mathrm{La}_Gb'/k\le2b'$. Finally the conclusion of \cref{res:P3.S4.R25a.L1} (b) holds because $x\ge x_1(\eps)$.
+$\Upsilon\ge y\ge48$. $C_{\mathrm{orb}}\log x\le x^{\eps/24}\le y$. $1/\dOne=x^{\eps/8}\le y$. $k\le x^5=e^{5\log x}\le e^y$ and $n\le x^3\le e^y$; $r_G,K_{D\rm I},K_{\kappa2}\le y$. $\log a=\log x+y^2$, and $e^y\ge y^3/6\ge8y^2\ge2(\log x+y^2)$. $c_G=16k\Delta$ with $16\le e^{y/3}$, $k\le x^5\le e^{y/3}$, and $\log\Delta\le\frac12x^{\eps/4}\le\frac y3$ by (Z17) (as $(x^{\eps/4})^2=y$ and $x^{\eps/4}\ge\frac32$), so $c_G\le e^y$. $x^{26}=e^{26\log x}\le e^y$. By \cref{res:P3.S4.R25a.L1} (a), $G'\le c_{\mathrm{seg}}\log x\,x^{\eps/8}\le x^{\eps/24+\eps/8}$, so $G'x^{\eps/3}\le x^{\eps/2}$, which is $\Xfl^{G'}\le\Upsilon$. $\Upsilon^{20}\le b'=xe^{y^2}/e^{x^{\eps/3}}$ because $20y+x^{\eps/3}\le21y\le y^2$. With $z=x^{1/2}$: $N_1\le C_{\mathrm{orb}}\log x\le z$ (\cref{res:P3.S4.R25a.L1} (a)), $K_{\rm La}\le z$, $\log a\le2z^2$, so $N_1\mathrm{La}(K)=K_{\rm La}N_1^3\log a\le2z^6\le z^8=x^4\le k$. $N_1\le z\le x^{26}\le\pzero$. $120C_{\mathrm{orb}}\log x\cdot\pzero\le x\cdot x^{10}x^{26}=e^{37\log x}\le\Xfl$. By (Z11) and (Z10), $b_t\le b'+N^*x^\eps\mathrm{La}_Gb'/k\le2b'$. Finally the conclusion of \cref{res:P3.S4.R25a.L1} (b) holds because $x\ge x_1(\eps)$. For the final assertion apply (a) there to obtain $3G'\le n'$, then (c) with $\delta=\dOne$, $\varrho=r_G$ and $\vartheta=h_G$.
 \end{proof}
 
 \begin{lemma}[Cut sizes: bounds for the entries of the operator cost]\label{res:P3.S4.R25a}
@@ -365,7 +371,7 @@ Summing over the primes $p<\Xfl$, of which there are at most $\ceil{\Xfl}$, and 
 For the first term, with $f=2n$, $n,k\le\Upsilon$, $2\log a\le\Upsilon$, $C^+\le\Upsilon$ and $\ceil{\Xfl}\le\Xfl+1\le2\Upsilon$ (\cref{res:P3.S4.R25a.L2}; $\Xfl\le\Upsilon$): $2C^+fk^2\log a\ceil{\Xfl}\le4\Upsilon^6\le\Upsilon^8=\exp(8x^{\eps/2})=b^{\delta(x)}$, because $b^{\delta(x)}=\exp(x^\eps\cdot8x^{-\eps/2})$.
 
 For the consequence, let also $x\ge5$, $x^9\le b$, $4\abs{C_T}+1\le x$ and $\delta(x)\le1$. By the size conditions, $m\le f\le2x^3$, $\abs{\Top}\le2n\dOne\le2x^3$ (Z8), $\log\Xfl=x^{\eps/3}\le x$, and $b^{\delta(x)}\le b$. Hence $\mathrm{Ta}\le\abs{C_T}\cdot2x^3\cdot2x^3\cdot xb\cdot x+b=(4\abs{C_T}x^8+1)b\le x^9b\le b^2$.
-\emph{Budget.} $\mathrm{Ta}$ enters the slope inequalities of \cref{res:P3.S4.R28} only multiplied by the deficit $1-r_u/d_u\le2f/\Tu u$, where it contributes at most $1$ to $\Lo(u)$ (\cref{res:P3.S4.R27}).
+\emph{Budget.} In the application to \cref{res:P3.S4.R28}, let $d_e=1-r_u/d_u$. The coefficient of $\mathrm{Ta}$ in the loss bound is $d_e/(1-d_e)\le2d_e\le4f/\Tu u$. Thus (e) and (f) pay for this term and the level-prime slope correction together with the single unit in $\Lo(u)$ (\cref{res:P3.S4.R27}).
 
 (f) Let $x$ be so large that $x>\xF$, $x\ge5$, $x^9\le b$, $m\ge6$ (by (Z2), $m\ge x^{-\eps/100}(x\dOne)^{1/2}\ge x^{2/5}$, which is $\ge6$ for $x\ge6^{5/2}$), and level primes have the right size. Then $\Tu u\ge b^{m/2}\ge b^3$, and $b\ge\Xfl$ as $\eps/3\le\eps$; so $\tau(w)=0$ over $\Tu u$ by (b). The size conditions give $f=2n\le2x^3$, so $16f\le32x^3\le x^9\le b$, and $b\ge4$. For real $f\ge0$, $b$ and $T$ with $16f\le b$, $b\ge4$, $T\ge b^3$: $T\ge b^3\ge64$, so $T>2$ and $2f/T\le b/(8T)\le\frac12$; $\frac{4f}Tb^2\le\frac{b^3}{4T}\le\frac14$; and as $\log(T-1)\le\log T=2\log\sqrt T\le2\sqrt T$ and $16f\le b\le\sqrt T$, $\frac{f\log(T-1)}{T-2}\le\frac{2f\sqrt T}{T-2}\le\frac{T/8}{T-2}\le\frac14$. The sum is at most $\frac12\le1$.
 \end{proof}
@@ -385,12 +391,12 @@ $\mathrm{Ta}=2\sum_wl_w\tau_w$ and $\mathrm{IO}=\sum_w2l_w\io_w$.
 \[
 \mu_N=\mu_{Mu}+\mathrm{Sg}(s')-\sum_{w\in W}2l_w\frac{\operatorname{len}_w-d_N\tau_w}{d_N}.
 \]
-Assume moreover $T>2$ (so that the quotients and the logarithm below are defined; the formal statement imposes no condition on $T$ and reads these terms, for $T\le2$, by its conventions for division by $0$ and for the logarithm of a non-positive number), $\mu_{Mu}=\mu_M-\frac{f\log(T-1)}{T-2}$, $d_e\le2f/T\le\frac12$, $\tau_w\ge0$ ($w\in W$), $\mathrm{Ta}\le b^2$, $\frac{4f}Tb^2+\frac{f\log(T-1)}{T-2}\le1$, $\mathrm{IO}=2\,\mathrm{IO}'$, $P_T\le L_T$ and $R_d\le R_X$. Then
+Use the total conventions $a/0=0$, $\log 0=0$ and $\log s=\log|s|$ for $s<0$ (the application has $T>2$). Assume moreover $\mu_{Mu}=\mu_M-\frac{f\log(T-1)}{T-2}$, $d_e\le2f/T\le\frac12$, $\tau_w\ge0$ ($w\in W$), $\mathrm{Ta}\le b^2$, $\frac{4f}Tb^2+\frac{f\log(T-1)}{T-2}\le1$, $\mathrm{IO}=2\,\mathrm{IO}'$, $P_T\le L_T$ and $R_d\le R_X$. Then
 \[
 \mu_M+\Ga+\Fo-\Ee-(4\,\mathrm{IO}'+L_T+R_X+1)\le\mu_N .
 \]
 \item[(High)] If $l_w\ge0$, $s'_w\le\operatorname{sg}_w$ ($w\in W$), $\mu^{\max}_N\le\mu^{\max}_{Mu}+\mathrm{Sg}(s')$ and $\mu^{\max}_{Mu}\le\mu^{\max}_M$, then $\mu^{\max}_N\le\mu^{\max}_M+\Ga+\Fo-\Ee$.
-\item[(Deficit)] If $f\in\N$, $d_M>0$, $T>2$ and $d_N=d_M(1-\frac1{T-1})^f$, then $0\le1-d_N/d_M\le2f/T$ and $1-d_N/d_M<1$.
+\item[(Deficit)] If $f\in\N$, $d_M>0$, $T>2$ and $d_N=d_M(1-\frac1{T-1})^f$, then $d_N=(1-(1-d_N/d_M))d_M$, $0\le1-d_N/d_M\le2f/T$ and $1-d_N/d_M<1$.
 \end{enumerate}
 \end{lemma}
 {\raggedright\Lean{Formalism.LFunctionChainParameters.UnitWeightPartition.lower\_bound\_simplified, Formalism.LFunctionChainParameters.UnitWeightPartition.claimHigh\_valid, Formalism.LFunctionChainParameters.UnitWeightPartition.deficit\_bounds, Formalism.LFunctionChainParameters.UnitWeightPartition.weightedSlopeExcess\_decomposition, Formalism.LFunctionChainParameters.UnitWeightPartition.HypLow, Formalism.LFunctionChainParameters.UnitWeightPartition.HypLow2, Formalism.LFunctionChainParameters.UnitWeightPartition.HypHigh, Formalism.LFunctionChainParameters.UnitWeightPartition.ClaimLow2, Formalism.LFunctionChainParameters.UnitWeightPartition.ClaimHigh}}
@@ -409,7 +415,7 @@ Now $\mathrm{IO}'\ge0$ and $\mathrm{Ta}\ge0$ (as $l_w,\io_w,\tau_w\ge0$), and $d
 
 (High) $l_w\ge0$ and $s'_w\le\operatorname{sg}_w$ give $\mathrm{Sg}(s')\le\mathrm{Sg}(\operatorname{sg})=\Ga+\Fo-\Ee$.
 
-(Deficit) Put $y=1-\frac1{T-1}\in(0,1)$ (as $T-1>1$). Then $d_N/d_M=y^f\in(0,1]$, so $0\le1-d_N/d_M<1$. Bernoulli's inequality gives $y^f\ge1-\frac f{T-1}$, and $\frac f{T-1}\le\frac{2f}T$ because $T\le2(T-1)$.
+(Deficit) Since $d_M>0$, the first identity follows by cancellation. Put $y=1-\frac1{T-1}\in(0,1)$ (as $T-1>1$). Then $d_N/d_M=y^f\in(0,1]$, so $0\le1-d_N/d_M<1$. Bernoulli's inequality gives $y^f\ge1-\frac f{T-1}$, and $\frac f{T-1}\le\frac{2f}T$ because $T\le2(T-1)$.
 \end{proof}
 
 %=====================================================================
@@ -460,13 +466,13 @@ With $4\mathrm{IO}\le C\,\mathrm{IO}$ ($\mathrm{IO}\ge0$), $C_{26},C_\mu\le C$ a
 
 \emph{Hypotheses of (High).} $s'_w\le\operatorname{sg}(u,w)$ as $\floor y\le y$ and $e_w>0$. For $w\in S$ put $\kappa_w=e_w\tau(w)$ if $p_w\ne T$ and $\kappa_w=0$ if $p_w=T$; these are non-negative integers by \cref{res:P3.S4.R26}~(a). If $p_w\ne T$, $\Nzero u\subseteq\fp_w^{\max(0,\floor{e_w\tau(w)})}\Mram u=\fp_w^{\kappa_w}\Mram u$ locally at $w$ by (G1); if $p_w=T$, $\Nzero u\subseteq\Mram u$ locally at $w$ by (H1)(d); for $w\notin S$ the same holds by (N1) and (H1)(d). \Cref{res:P3.S4.R24}~(c) gives $\mumax(\Nu u)\le\mumax(\Mram u)+\sum_{w\in S}2\ell_w(\floor{e_w\operatorname{sg}}-\kappa_w)=\mumax(\Mram u)+\mathrm{Sg}(s')$, because $\tau(w)=0$ over $T$ (\cref{res:P3.S4.R26}~(f)). With $\mumax(\Mram u)\le\mumax(\Mu u)$ ((H1)(c)), (High) gives the first inequality. As $C\ge0$, $m\ge0$ and $B_0\ge0$, the recorded form follows.
 
-\emph{Budget.} In $\Lo(u)$: the term $C\abs{\Top}m(a/k+b')\log\Tu u$ is paid by $\abs{\Top}a\,m^2/k$ of $\Brk$ with a factor $x^{\eps}$ (as after \cref{res:P3.S4.R22}); the term $CX_{\flat\flat}$ by $2nm^2bx^{\eps}$ (as after \cref{res:P3.S4.R25}); the term $C\,\mathrm{IO}$ is bounded in the loss clause (\cref{res:P14.S6.R08}) by a multiple of $\abs{\Top}m\,b\,x^{e_L\eps}$, which is at most $\abs{\Top}a\,x^{e_L\eps}$ (as $m\le x$, so $mb\le xb=a$), paid by the term $\abs{\Top}a$ of $\Brk$.
+\emph{Budget.} In $\Lo(u)$: the term $C\abs{\Top}m(a/k+b')\log\Tu u$ is paid by $\abs{\Top}a\,m^2/k$ of $\Brk$ with a factor $x^{\eps}$ (as after \cref{res:P3.S4.R22}); the term $CX_{\flat\flat}$ by $2nm^2bx^{\eps}$ (as after \cref{res:P3.S4.R25}); on members satisfying the additional hypotheses of the loss bound in \cref{res:P14.S6.R08}~(a), including the wall condition, the term $C\,\mathrm{IO}$ is bounded by a multiple of $\abs{\Top}m\,b\,x^{e_L\eps}$, which is at most $\abs{\Top}a\,x^{e_L\eps}$ (as $m\le x$, so $mb\le xb=a$), paid by the term $\abs{\Top}a$ of $\Brk$.
 \end{proof}
 
 %=====================================================================
 \begin{definition}[Division link, twisted-place budget]\label{res:P3.S4.R18}
 \Origin{F}
-Let $\Fam$ be a family of parameter $\eps$ (\cref{res:P3.S4.R09}) and $\Cabs$, $\CH$ real numbers. At a point: $\Nu u$ ($u$ a word) and $\Rrow$ are the divided column lattices and the glued row lattice, framed hermitian lattices over $\OL$ in the $\LL$-vector spaces $V_u$ and $V_R$ (\cref{res:P3.S4.R02}~(P7), \cref{res:P3.S4.R14}, \cref{res:P3.S4.R15}); $\Rdual\subset V_R^{\ast}=\Hom_{\LL}(V_R,\LL)$ is the dual lattice with the dual frame (\cref{res:P3.S1.R01}); $\Bu u\colon V_u\to V_R^{\ast}$ is the divided period map and $\hu u\in\R$ the explicit height (\cref{res:P3.S4.R02} (P7), \cref{res:P3.S4.R15} (H)); $\hgt(\Bu u)$ is the height of $\Bu u$ for the frame of $\Nu u$ and the dual frame of $\Rrow$ (\cref{res:P3.S1.R01}). Put
+Let $\Fam$ be a family of parameter $\eps$ (\cref{res:P3.S4.R09}) and $\Cabs$, $\CH$ real numbers. At a point: $\Nu u$ ($u$ a word) and $\Rrow$ are the divided column lattices and the glued row lattice, framed hermitian lattices over $\OL$ in the $\LL$-vector spaces $V_u$ and $V_R$ (\cref{res:P3.S4.R02}~(P7), \cref{res:P3.S4.R14}, \cref{res:P3.S4.R15}); $\Rdual\subset V_R^{\ast}=\Hom_{\LL}(V_R,\LL)$ is the dual lattice with the dual frame (\cref{res:P3.S1.R01}); $\Bu u\colon V_u\to V_R^{\ast}$ is the divided period map and $\hu u\in\R$ the assigned height, equal for $x>\xF$ to the explicit height (\cref{res:P3.S4.R02} (P7), \cref{res:P3.S4.R15} (H)); $\hgt(\Bu u)$ is the height of $\Bu u$ for the frame of $\Nu u$ and the dual frame of $\Rrow$ (\cref{res:P3.S1.R01}). Put
 $$s_W=\frac{\sum_u\rk(\Nu u)\bigl(\slope(\Nu u)-\hu u\bigr)}{\sum_u\rk(\Nu u)}\qquad(\text{read as }0\text{ if the denominator vanishes}),$$
 and recall from \cref{res:P3.S4.R03}: $B_0=f\,m\,b\,x^{\eps}$, $N_c=\abs{\Thick}\,k\,b\,x^{2\eps}/n^{2}$, $\mathrm{La}=\log(a\,\rd_E)$, $\mathrm{ph}(y)=y\log y-y$, $\log\Om=\gamma+\log(2\pi/\rd_E)-\re\LdL{\chid}$ and
 $$\mathrm{MAIN}(u)=\sum_{t\in\Top}\Bigl(m\bigl(\mathrm{ph}(a_t)-a_t\log\Om\bigr)-a_t\log\Tu u\Bigr)$$
@@ -532,17 +538,17 @@ The numbers $\eta_0,\eta_1,e_0$ may depend on the point; $x$ and $\eps$ in the t
 \Origin{F}
 Let $\Fam$ be a family of parameter $\eps$ (\cref{res:P3.S4.R09}). At a point: $E$ is the host field, $t$ the step of the chain, $\ShaOne Ei$ and $\VE t=\sum_{\ell}\log\ell\sum_{0<i<t}\len_{\Zl}\ShaOne Ei$ are as in Theorem~V (\cref{res:P0.S1.R06}; they do not depend on the algebraic closure of $E$ nor on the local data used to define them); $\etaj jw\ge0$ are the congruence lengths of the point, $\eta\Sigma_j=\sum_{w\in S,\ w\ \mathrm{twisted}}\ell_we_w\,\etaj jw$ (\cref{res:P3.S4.R18} (b)), $\dZ j=\dim_{\C}Z_j(\mu_0)$ is the theta rank of lift $j$ at the base label $\mu_0$ and $D_0$ the dimension of the base row space (\cref{res:P3.S4.R02}, \cref{res:P3.S4.R03}); $B_0$ and $N_c$ are as in \cref{res:P3.S4.R18}.
 
-\textbf{(a) Congruence-length link.} The family satisfies $\LN$ if there are $C$, $x_0$ such that for every $x\ge x_0$, every $i\in I(x)$ and every lift $1\le j\le m$: if all groups $\ShaOne Ei$ ($\ell$ prime, $0<i<t$) of the host field of $P_{x,i}$ are finite and $\VE t<\infty$, then
+\textbf{(a) Congruence-length link.} The family satisfies $\LN$ if there are $C$, $x_0$ such that for every $x\ge x_0$, every $a\in I(x)$ and every lift $1\le j\le m$, if all groups $\ShaOne Ei$ ($\ell$ prime, $0<i<t$) of the host field of $P_{x,a}$ are finite and $\VE t<\infty$, then
 $$\eta\Sigma_j\ \le\ \dZ j\,\Bigl(C\bigl(f\,m\,b\,\Lx^{2}+(\log x)^{2}N_c\bigr)+\VE t\Bigr).$$
 
-\textbf{(b) Sha hypothesis.} The family satisfies the \emph{Sha hypothesis} if there is $x_0$ such that for every $x\ge x_0$ and $i\in I(x)$, for the host field $E$ and the step $t$ of $P_{x,i}$: all groups $\ShaOne Ei$ ($\ell$ prime, $0<i<t$) are finite and $\VE t\le\sqrt b$.
+\textbf{(b) Sha hypothesis.} The family satisfies the \emph{Sha hypothesis} if there is $x_0$ such that for every $x\ge x_0$ and $a\in I(x)$, writing $E$ and $t$ for the host field and step of $P_{x,a}$, all groups $\ShaOne Ei$ ($\ell$ prime, $0<i<t$) are finite and $\VE t\le\sqrt b$.
 
 \textbf{(c) Rank equality at small level.} The family satisfies the \emph{rank equality at small level} if there is $x_0$ such that for every $x\ge x_0$, $i\in I(x)$ and $1\le j\le m$: $\ \dZ j=D_0$.
 \end{definition}
 {\raggedright\Lean{Formalism.MainNotions.LinkN, UpperTheory.Top.HypV, Formalism.MainNotions.SmallLevelRankEq, Formalism.MainNotions.LinkN\_at, Formalism.MainNotions.vvTerm, Formalism.MainNotions.ShaFinOdd, UpperTheory.Top.VVle, Formalism.GaloisCohomology.Sha, Formalism.GaloisCohomology.shaLen, Formalism.BasicNotions.SizeData₂.dZ0, UpperTheory.Top.vvRecord}}
 
 \begin{remark}[The Lean form of (a) and (b)]\label{rem:P3.S4.R20.lean}
-In the formalization (a) is stated for the local data carried by the point and for the rational numbers $\operatorname{sl}(\ell,i)$ recorded in its row data as the lengths of the groups $\ShaOne Ei$; the point identifies them with the true lengths when these are finite (\cref{res:P3.S4.R01e}~(X6)), and (b) is stated for every algebraic closure of $E$ and every choice of local data. Definition~\ref{res:P3.S4.R20} is the reading under these identifications and under the independence of $\ShaOne Ei$ of these choices recorded with Theorem~V (\cref{res:P0.S1.R06}).
+In the formalization (a) is stated for the local data carried by the point and for the rational numbers $\operatorname{sl}(\ell,i)$ recorded in its row data as the lengths of the groups $\ShaOne Ei$; the point identifies them with the true lengths for prime $\ell$ and $0<i<t$ when these lengths are finite (\cref{res:P3.S4.R01e}~(X6)), and (b) is stated for every algebraic closure of $E$ and every choice of local data. Definition~\ref{res:P3.S4.R20} is the reading under these identifications and under the independence of $\ShaOne Ei$ of these choices recorded with Theorem~V (\cref{res:P0.S1.R06}).
 \end{remark}
 
 %=====================================================================
@@ -557,7 +563,7 @@ with $\Lo(u)=C\,\mathrm{IO}+C\abs{\Top}m(a/k+b')\log\Tu u+C\,X_{\flat\flat}+1$ a
 \end{corollary}
 {\raggedright\Lean{Formalism.L2.DIV.LvlWire.slope\_lemma\_division\_side, Formalism.MainNotions.LocalQuadraticParts.SlopeLemmaFamily, Formalism.MainNotions.LocalQuadraticParts.Conclusion4, Formalism.L2.DIV.LvlWire.nuFullF\_of\_lvl, Formalism.L2.DIV.LvlWire.muRank\_of\_lvl}}
 \begin{proof}
-By \cref{res:P3.S4.R22}, $\Fam$ satisfies the level-prime package with constant $36$; this is (H1) of \cref{res:P3.S4.R28} with $C_{26}=36$. By \cref{res:P3.S4.R23} (B), whose hypothesis is part of (L4), (H2) holds. (H3) to (H6) are hypotheses. \Cref{res:P3.S4.R28} gives the two inequalities with $C=\max(36,C_\mu,4)\ge4$, the first one without and hence (as $C\,m\,B_0\ge0$) with the term $C\,m\,B_0$.
+For $x>\xF$ the definitions of the two column lattices in \cref{res:P3.S4.R09} (F12), together with the gain and dropped-prime conditions in (F10), give the antecedent of the formal slope inequalities. By \cref{res:P3.S4.R22}, $\Fam$ satisfies the level-prime package with constant $36$; this is (H1) of \cref{res:P3.S4.R28} with $C_{26}=36$. By \cref{res:P3.S4.R23} (B), whose hypothesis is part of (L4), (H2) holds. (H3) to (H6) are hypotheses. \Cref{res:P3.S4.R28} gives the two inequalities with $C=\max(36,C_\mu,4)\ge4$, the first one without and hence (as $C\,m\,B_0\ge0$) with the term $C\,m\,B_0$.
 \emph{Budget.} The terms of $\Lo(u)$ are paid as after \cref{res:P3.S4.R28}; the slack $C\,m\,B_0=C\,fm^2b\,x^{\eps}=2C\,nm^2bx^{\eps}$ is paid by the term $m\cdot2nmbx^{\eps}$ of $\Brk$.
 \end{proof}
 

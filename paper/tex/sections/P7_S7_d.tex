@@ -183,7 +183,7 @@ $\deg(2i+1)=C_i(\alpha,b)\dot-\mathrm g_i$ for $i<s^\flat$ and $C_i(\alpha,b)$ f
 $z_l:=A_{u_l}(b)\dot-\mathrm o_{u_l}$. The thresholds are indexed by $0\le q\le t_{\rm seg}$:
 $J_q:=2u_q+1$ and $\vartheta_q:=\floor{\operatorname{cap}_{u_q}(b)-\varrho}$ for $q<t_{\rm seg}$, and
 $J_{t_{\rm seg}}:=2s+1$, $\vartheta_{t_{\rm seg}}:=\floor{\operatorname{cap}_s(b)-\varrho}$. Finally
-$z_+:=\alpha_+\dot-\mathrm o_+$ for $\alpha_+\in\N$. (On blocks kept for $\alpha$, the truncated subtractions $A_i(b)\dot-\mathrm w_i$, $C_i(\alpha,b)\dot-\mathrm g_i$, $A_{u_l}(b)\dot-\mathrm o_{u_l}$ are exact.)
+$z_+:=\alpha_+\dot-\mathrm o_+$ for $\alpha_+\in\N$. This subtraction can truncate even on kept blocks, since the definition of kept imposes no condition on $\alpha_+$. (On blocks kept for $\alpha$, the truncated subtractions $A_i(b)\dot-\mathrm w_i$, $C_i(\alpha,b)\dot-\mathrm g_i$, $A_{u_l}(b)\dot-\mathrm o_{u_l}$ are exact.)
 \end{enumerate}
 \end{definition}
 {\raggedright\Lean{Formalism.MainNotions.G.SegBlock, Formalism.MainNotions.G.coarseA, Formalism.MainNotions.G.coarseC,
@@ -671,7 +671,7 @@ $o',n'',z'\in\N$ let
 Let $\phi_l:=\Phi^{\deg_\ell(2u_l),\deg_\ell(2u_l+1),z_l}_{X_{2u_l,\cdot},X_{2u_l+1,\cdot}}$,
 $\Phi^{\rm Y}_\ell:=\phi_0\circ\dots\circ\phi_{t_{\rm seg}-1}$ and
 $\Phi^{\rm all}_\ell:=\Phi^{\deg_\ell(2s),\,b^+-j_+,\,z_+}_{X_{2s,\cdot},\xi}\circ\Phi^{\rm Y}_\ell$.
-\item \emph{Level forms and bad counts.} For a $\Z_p$-module $\mathbf L'$ with a map $\mathfrak b'$ to $\Q_p$ and $D'\in\Z$, let
+\item \emph{Level forms and bad counts.} For a finite-rank $\Z_p$-module $\mathbf L'$ with a bilinear form $\mathfrak b'\colon\mathbf L'\times\mathbf L'\to\Q_p$ and $D'\in\Z$, let
 $\operatorname{gc}(\mathbf L',\mathfrak b',D')$ be the largest $n$ for which there are $x_1,\dots,x_n,y_1,\dots,y_n\in\mathbf L'$
 with $\mathfrak b'(x_i,y_j)=p^{D'}\delta_{ij}$, and $\operatorname{bad}:=\rk\mathbf L'-\operatorname{gc}$. (Below $\mathfrak b'$ is
 bilinear and $\mathbf L'$ lies in a space of polynomials of bounded degree; a relation $\sum_ic_ix_i=0$ paired with
@@ -782,7 +782,7 @@ $\kappa_0\le2\kappa_0$ gives the claim.
 \begin{lemma}[An averaging inequality]\label{res:P7.S7.R21.L16}\Origin{F}
 Let $\mathsf A,\mathsf V,\mathsf I,\mathsf T$ be finite sets, $\mathrm{bl}\colon\mathsf A\times\mathsf V\times\mathsf I\to\R$,
 $\mathrm{bq},\mathrm{dy}\colon\mathsf A\times\mathsf I\to\R$, $\mathrm{dx}\colon\mathsf I\to\R_{\ge0}$, $\mathrm{u}\colon\mathsf A\times\mathsf T\to\mathsf A$,
-$\mathrm m\colon\mathsf A\to\R$, and $\varepsilon_1,\varepsilon_2\ge0$, $K'\in\R$. Assume, for $x\in\mathsf A$, $z\in\mathsf I$, $i\in\mathsf T$:
+$\mathrm m\colon\mathsf A\to\R$, and $\varepsilon_1,\varepsilon_2\ge0$, $K'\in\R$. Assume the following four inequalities, quantifying only the free indices in each clause. The ranges are $x\in\mathsf A$, $z\in\mathsf I$, $i\in\mathsf T$.
 \begin{enumerate}[label=(\roman*)]
 \item $\sum_{w''\in\mathsf V}\mathrm{bl}(x,w'',z)\le\abs{\mathsf V}\bigl(\mathrm{bq}(x,z)\mathrm{dx}(z)+\varepsilon_2\,\mathrm{dy}(x,z)\mathrm{dx}(z)\bigr)$;
 \item $\sum_{x\in\mathsf A}\mathrm{bq}(x,z)\le\varepsilon_1\sum_{i\in\mathsf T}\sum_{x\in\mathsf A}\mathrm{dy}(\mathrm u(x,i),z)$;
@@ -1149,8 +1149,8 @@ $\rk_{\cO}\mathbf L_b=\operatorname{brk}(\alpha,\alpha_+,b)$ by \cref{res:P7.S7.
 
 (c) The $K$-span of $\iota_p(\operatorname{YC}_j(M))$ is stable under the $E^{(j)}_{cd}$ and has monomials of
 $\operatorname{wt}_j\le M$, so $\iota_p(Y_{\Z_p}(\mathcal L_\ell,J,\vartheta))\subseteq Y_{\cO}(\mathcal L_\ell,J,\vartheta)$; as
-$\Pi_\ell$, $\zeta$ have integer coefficients, $\iota_p$ maps the generators of $\mathrm{SSZ}_{\Z_p}$ into
-$\operatorname{Gen}(\ell)$. The formula for the Fock form is clear on monomials. A $\Q_p$-linearly independent family of
+$\Pi_\ell$, $\zeta$ have integer coefficients, $\iota_p$ maps the pure products $\Pi_\ell\zeta\,yg$ generating $\mathrm{SSZ}_{\Z_p}$ into
+$\operatorname{Gen}(\ell)$, and hence maps $\Pi_\ell\zeta\,\mathbf L_\ell$ into its $\cO$-span. The formula for the Fock form is clear on monomials. A $\Q_p$-linearly independent family of
 $\mathcal R$ is mapped by $\iota_p$ to a $K$-linearly independent family (extension of scalars of a polynomial ring;
 formalized as \LeanRef{Formalism.MainNotions.G.SymmetricFormBlocks.li\_map}), so a $\Q_p$-basis of
 $\Q_p\mathrm{SSZ}_{\Z_p}$ gives independent elements of $K\cdot\mathrm{SSZ}$, whose dimension is $\operatorname{brk}$.
@@ -1218,7 +1218,7 @@ $\tau<t_{\rm seg}$. Let $z_0,W,h\in\N$ and $D''\in\Z$ with $D''\ge0$, $1\le W\le
 \sum_{i<W}\operatorname{bad}\bigl(\mathbf L^{e},\mathfrak b^{[z_0+i]}_\ell,D''\bigr)\le
 W\,n_1\Bigl(\frac{\mathsf J}{W}+\frac{x^\sharp+D+\lambda^\sharp+1+\mathsf Jh/W}{D''+1}\Bigr).
 \]
-(In the formalization, \textup{(a)} holds with $a^\sharp$ replaced by any integer $A\ge1$ in the degree and multiplicity bounds and in $\lambda^\sharp,x^\sharp$ of \cref{res:P7.S7.R21.L19}~(iv), and more generally over any prime $p$ and $k\ge2$ for any admissible letter-and-tie block datum of \cref{res:P7.S7.R38.D1} whose tie positions satisfy $u_\tau+1<\lambda_{\rm last}=N-1$ with $\lambda_{\rm last}$ a vector letter, of which $(X,\alpha,b)$ is the instance used in \textup{(b)}; the proof below applies verbatim.)
+(In the formalization, \textup{(a)} holds with $a^\sharp$ replaced by any integer $A\ge1$ in the degree and multiplicity bounds and in $\lambda^\sharp,x^\sharp$ of \cref{res:P7.S7.R21.L19}~(iv), and more generally over any prime $p$ and $k\ge2$ for any admissible letter-and-tie block datum of \cref{res:P7.S7.R38.D1} on $N$ letters whose tie positions satisfy $\mathrm{pos}_\tau+1<\lambda_{\rm last}=N-1$ with $\lambda_{\rm last}$ a vector letter (using $N+1$ for $2s+2$ in $x^\sharp$), of which $(X,\alpha,b)$ is the instance used in \textup{(b)}; the proof below applies verbatim.)
 \item Assume \textup{(HI)} with $C_{\bar Y}\ge2$, $C_b\ge1$, $C_D\ge0$, $C_{E1},C_{E2}\ge0$; let $C_M\ge1$,
 $\delta\in\mathrm{Dig}$, $\alpha\in\operatorname{cbox}(\delta)$, $(b,\ell)\in\operatorname{idx}(\delta,\alpha)$ and
 $D=\floor{D_1(C_M)}$. Then, $\mathfrak b_\ell$ being formed with the last input $\alpha_+$,
@@ -1378,9 +1378,9 @@ $\eta_1:=\max_\ell v_p(\mathrm{lc}_\ell\mathrm{df}_\ell)$ and $\mathsf s_\ell:=p
 \mathbf x_{\ell,i}:=p^{\eta}\,\Theta_\ell(y^\ell_i),\qquad\mathbf y_{\ell,i}:=\mathsf s_\ell\,p^{\eta}\,\Theta_\ell(x^\ell_i).
 \]
 These lie in $\mathrm{SSZ}_{\Z_p}$ by \cref{res:P7.S7.R21.L21}~(d), and by \cref{res:P7.S7.R21.L21}~(b) and the symmetry of
-the Fock form
+the Fock form the pairing is zero for $\ell\ne\ell'$. For $\ell=\ell'$ we obtain
 \[
-\langle\mathbf x_{\ell,i},\mathbf y_{\ell',i'}\rangle=\delta_{\ell\ell'}\,\mathsf s_\ell\,p^{2\eta}\,\mathrm{lc}_\ell\,\langle\Phi^{\rm all}_\ell x^\ell_{i'},y^\ell_i\rangle
+\langle\mathbf x_{\ell,i},\mathbf y_{\ell',i'}\rangle=\mathsf s_\ell\,p^{2\eta}\,\mathrm{lc}_\ell\,\langle\Phi^{\rm all}_\ell x^\ell_{i'},y^\ell_i\rangle
 =p^{\mathsf e}\,\delta_{\ell\ell'}\delta_{ii'},\qquad\mathsf e:=D'+2\eta+\eta_1 .
 \]
 This is a pair of dual families of $n:=\sum_\ell n_\ell$ elements of $\mathrm{SSZ}_{\Z_p}$. By
@@ -1495,9 +1495,9 @@ $S_\tau\le\mathsf n^0_\tau$, which is (d), and then (e), every quantity there be
 \LeanRef{Formalism.MainNotions.G.SymmetricFormBlocks.restTMSize\_proved} and
 \LeanRef{Formalism.MainNotions.G.SymmetricFormBlocks.restTMHyp\_of}). The conclusion of \cref{res:P7.S7.R38},
 multiplied by $\abs{\mathsf G_0}$, is \eqref{eq:P7S7R21-fibre} with $\vartheta_\tau$ in place of $31/Y$ in the $\tau$-th
-term. Finally $\vartheta_\tau\le17/Y$: the window contains at least $a/(kY)-1$ consecutive integers, whence
-$\mathsf Y_\tau P_{u_\tau}\ge a/(2kY)$; from (W6) with $C_{\bar Y}\ge2$ and $C_0\ge1$, $kY^2b'\le a/2$; with $k^2Y^2\le p$ and
-the bound for $S_\tau P_{u_\tau}$ this gives $S_\tau/\mathsf Y_\tau\le7/Y$; and $24\,\mathrm{lg}\le\kappa_S$. Therefore
+term. Finally $\vartheta_\tau\le17/Y$: the window contains at least $a/(kY)$ consecutive integers. Every complete string of $P_{u_\tau}$ of them contributes once, so
+$\mathsf Y_\tau P_{u_\tau}\ge a/(kY)-P_{u_\tau}\ge a/(2kY)$ by $kP_{u_\tau}\le b'<a/p$ and $p\ge2Y$. Thus
+$S_\tau/\mathsf Y_\tau\le(5+8s+4)kY/p\le7/Y$ by $pb'<a$, $2s+3\le k$ and $k^2Y^2\le p$. Also $24\,\mathrm{lg}\le\kappa_S$. Therefore
 \[
 \vartheta_\tau=\frac{2S_\tau}{\mathsf Y_\tau}+\frac{2\kappa_S+2S_\tau\,\mathrm{lg}/\mathsf Y_\tau}{Y\kappa_S}\le\frac{14}{Y}+\frac2Y+\frac1Y\le\frac{31}{Y}
 \]

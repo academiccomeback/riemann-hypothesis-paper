@@ -193,7 +193,12 @@ Indeed, if $(1-\beta_1)\mathcal L_0\ge c_{DH}$ then $h(\mathcal L_0)\le0<1-\beta
 \end{proof}
 
 \begin{remark}
-The loss $\log^B$ of the formal statement (a) is not present in the published form; the formal proofs (by Tur\'an's inequality in the form \cref{res:P2.S2.R05}~(a), a positivity argument for the Dirichlet series of the high derivatives of $-\log\bigl(\zeta(s)L(s,\chi_1)L(s,\chi)L(s,\chi\chi_1)\bigr)$, and the zero-density and Siegel bounds) are not reproduced.
+The published estimate has a single $\log(MT)$ in the inner denominator of (a), whereas the formal statement allows $\log^B(MT)$. The formal argument uses Tur\'an's inequality as in \cref{res:P2.S2.R05}~(a). For positivity, write $D_\xi=-L'(\cdot,\xi)/L(\cdot,\xi)$ and let $\chi_0$ denote the principal character modulo $M$. For $\sigma>1$, $\gamma\in\R$ and $k\ge0$, the real part of
+\[
+ (-1)^k\bigl(D_{\chi_0}^{(k)}(\sigma)+D_{\chi_1}^{(k)}(\sigma)
+       +D_\chi^{(k)}(\sigma+i\gamma)+D_{\chi\chi_1}^{(k)}(\sigma+i\gamma)\bigr)
+\]
+is nonnegative. At each $n$ coprime to $M$ the character factor is $(1+\chi_1(n))(1+\Re(\chi(n)n^{-i\gamma}))$, and the other terms vanish. The remaining formal arguments, including the zero-density and Siegel bounds, are omitted.
 \end{remark}
 
 % ------------------------------------------------------------------ P2.S2.R12
@@ -227,7 +232,7 @@ Let $\kappa=\min(c_0,\frac1{20})$ with $c_0$ of \cref{res:P2.S2.R07}~(a). For al
 \begin{equation}\label{eq:P2S2a-loc}
 \Bigl|\frac{L'}L(s,\chi)+\frac{\delta_\chi}{s-1}-\sum_{\rho:\ 0<\beta<1,\ \abs{\tau-\gamma}<1}\frac1{s-\rho}\Bigr|\le C_W'\log(N(\abs\tau+2)),
 \end{equation}
-the sum running over zeros with multiplicity (for $\chi=1$ and $\abs\tau\le2$ the sum is empty and the left side is a continuous function on a compact set, as $\zeta$ has no zeros with $\abs\gamma<14$).
+the sum running over zeros with multiplicity. Omit $\delta_\chi/(s-1)$ when $\delta_\chi=0$. At a zero of $L$ or at its pole, take the removable limit of the combined expression along the horizontal line through $s$, so the set of summands stays fixed. Use the same convention for the difference of logarithmic derivatives below.
 
 Fix $\kappa$, $M$, $\chi$, $T$, and write $F(s)=-\frac{L'}L(s,\chi)$. For $\re s\ge\frac12$, by \cref{res:P1.S1.R04},
 \begin{equation}\label{eq:P2S2a-imp}
@@ -381,7 +386,7 @@ where $E=(\operatorname{li}X-\chi_1(l_0)\operatorname{li}(X^{\beta_1}))/\varphi(
 {\raggedright\Lean{Formalism.HermitianLattices.Ext.PrimesInProgressions.pnt\_progressions\_relative\_weak\_holds, Formalism.HermitianLattices.Ext.LogarithmicIntegralBounds.PNTAPRelW, Formalism.HermitianLattices.Ext.LogarithmicIntegralBounds.mainAP, Formalism.HermitianLattices.Ext.LogarithmicIntegralBounds.piAP, Formalism.HermitianLattices.Ext.LogarithmicIntegralBounds.liX, Formalism.HermitianLattices.Ext.PrimesInProgressions.prime\_count\_of\_psi, Formalism.HermitianLattices.Ext.PrimesInProgressions.glue\_ranges, Formalism.HermitianLattices.Ext.PrimesInProgressions.psi\_relative\_near\_range, Formalism.HermitianLattices.Ext.PrimesInProgressions.psi\_relative\_far\_range, Formalism.HermitianLattices.Ext.PrimesInProgressions.PsiRel, Formalism.HermitianLattices.Ext.PrimesInProgressions.PsiRelA, Formalism.HermitianLattices.Ext.PrimesInProgressions.PsiRelBOf, GlobalTheory.Lin.PrimesRel}}
 
 \begin{proof}
-Throughout, $M$ is an integer with $8\mid M$; so $\log M>2$ and $\log(\log M+2)>1$. Let $c_Z$, $e(M)$, $\eta(M)$ and $\mathbf 1_M$ be as in \cref{res:P2.S2.R12}~(c), and take $e=e(M)$. The two conditions on $e$ hold by definition, since $e(M)$ is an exceptional pair whenever one exists. If $e(M)=(\chi_1,\beta_1)$ then $\beta_1>1-1/(8\log M)>\frac{15}{16}$. For $\chi$ modulo $M$ let $\iota_\chi=1$ if $e(M)=(\chi,\beta_1)$ for some $\beta_1$, and $\iota_\chi=0$ otherwise; so $\sum_\chi\iota_\chi\le1$.
+Throughout, $M$ is an integer with $8\mid M$; so $\log M>2$ and $\log(\log M+2)>1$. Let $c_Z$, $e(M)$, $\eta(M)$ and $\mathbf 1_M$ be as in \cref{res:P2.S2.R12}~(c), and take $e=e(M)$. The two conditions on $e$ hold by definition, since $e(M)$ is an exceptional pair whenever one exists. If $e(M)=(\chi_1,\beta_1)$ then $\beta_1>1-1/(8\log M)>\frac{15}{16}$. For $\chi$ modulo $M$ let $\iota_\chi=1$ if $e(M)=(\chi,\beta_1)$ for some $\beta_1$, and $\iota_\chi=0$ otherwise; so $\sum_\chi\iota_\chi\le1$. When $e(M)=\mathrm{none}$, use $\chi_1=1$ and $\beta_1=1$ as dummy values in expressions multiplied by $\iota_\chi$ or $\iota$.
 
 \emph{Two facts on $e(M)$.} (E1) If $e(M)=(\chi_1,\beta_1)$, then $1-\beta_1\ge c(1)/M$ by \cref{res:P2.S2.R02}~(b) with $\delta=1$, so $(1-\beta_1)\log M\ge2c(1)/M$. Hence in all cases $\eta(M)\ge c_\eta/M$ with $c_\eta=\min(1,c(1))$.
 (E2) Let $\mathcal R'_M=\{s:\ \re s\ge1-c_Z/\log(M(\abs{\im s}+2))\}$. If $\rho\in\mathcal R'_M$ is a zero of $L(s,\chi)$, $\chi$ modulo $M$, then $e(M)$ is strong, $e(M)=(\chi,\rho)$, and $\rho$ is a simple zero. Indeed $\mathcal R'_M\subset\mathcal R_M$ as $c_Z\le c_\star$, so by \cref{res:P2.S2.R01}~(a) $\chi$ is real and non-principal and $\rho=\beta$ is real and simple; $\beta<1$ by \cref{res:A.1.2}, and $\beta\ge1-c_Z/\log(2M)>1-1/(8\log M)$ because $c_Z\le\frac1{20}$ and $8\log M<20\log(2M)$. So $(\chi,\beta)$ is a strong exceptional pair, and it is $e(M)$ by the definition of $e(M)$ and the uniqueness of the strong pair.

@@ -12,7 +12,7 @@ This appendix gathers in one place the full bookkeeping of the parameters and co
 This unit collects four structural components of the global parameter scheme introduced in \cref{res:P0.S2.R02,res:P0.S2.R03,res:P0.S2.R04,res:P0.S2.R04c,res:P0.S2.R04f}: the dependency order, the catalogue of named quantities, the size constraints~\textup{(Z)}, and the package architecture. Because multi-page tables cannot sit inside a theorem environment, the tables attached to this remark follow immediately after the Lean line.
 
 \smallskip\noindent\textbf{(1) The hierarchy of parameters (Levels~0 to~11) and its rules.}
-In the derivation of the Main Theorem (\cref{res:P0.S1.R10}), every parameter and constant is fixed in the strict dependency order of Levels~0 to~11 below; each level uses only quantities chosen at earlier levels. (This corrects the provisional summary recorded during the blueprint stage by separating the threshold $\mathbf K$ of closed properties at Level~5, the host-supply constants at Level~6, the threshold $\mathbf K_0$ of eventual statements at Level~(7a), the standard package at Level~(7b), the exponents $c_D,c_h$ at Level~(7c), the kit threshold $\xF$ at Level~(7d), and the family $\Fam\in\clsA$ with reset $C_{Tu}=c_T(\eps,9)=46$ at Level~(7e).)
+In the derivation of the Main Theorem (\cref{res:P0.S1.R10}), the choices follow Levels~0 to~11 below. Each choice may use earlier levels and the preceding choices within its own level. (This corrects the provisional summary recorded during the blueprint stage by separating the threshold $\mathbf K$ of closed properties at Level~5, the host-supply constants at Level~6, the threshold $\mathbf K_0$ of eventual statements at Level~(7a), the standard package at Level~(7b), the exponents $c_D,c_h$ at Level~(7c), the kit threshold $\xF$ at Level~(7d), and the family $\Fam\in\clsA$ with reset $C_{Tu}=c_T(\eps,9)=46$ at Level~(7e).)
 
 \begin{enumerate}[label=\textup{Level \arabic*.},leftmargin=4.8em,start=0,itemsep=2pt]
 \item \emph{Absolute numbers.}
@@ -98,7 +98,7 @@ Tables~\ref{tab:C1-tiers} and~\ref{tab:C1-std} list the exact ordered entries of
 Table~\ref{tab:C1-all-constants} lists all named parameters and constants of the proof, grouped by role, giving their value or defining constraints, hierarchy level (and family tier, if any), direct dependencies, and primary defining and consuming units. Consumption references beyond Parts~0, II, III, VI and~XIV reflect cross-archive references summarised with the caveats of Rule~W8.
 
 {\footnotesize
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}@{}}
 \caption{Named parameters and constants of the proof (Levels~0--11).}\label{tab:C1-all-constants}\\
 \toprule
 symbol & value / defining constraint & level / tier & depends on & defined \& consumed \\
@@ -390,7 +390,7 @@ tag & mathematical condition & (Q) group & twin in (Z) & Part~VI / consumers \\
 (P22) & $j_0\le C_{j_0}\log x$ & (Q4) & none & (Q4); candidate unprojected (W8) \\
 (P23) & $b_t\le b'+N^*x^{\eps}\Lambda_Gb'/k$ ($\forall t\in\Top$) & (Q5) & (Z11) & (Q5); Part~VI, VII, XI, XIII, XIV \\
 (P24) & $\mathsf b_0(\tau_1(t))=b_t+\floor{b'/x}$ ($\forall t\in\Top$) & (Q5) & none & (Q5); Part~XIV \\
-(P25) & $2b/\ell^*+\tfrac t2+3\le\abs{\mathsf b_i(\tau)-\mathsf e_j(\tau)}$ ($\forall\tau,i,j$) & (Q5) & none & (Q5); Part~XI, XIII \\
+(P25) & $2b/\ell^*+\tfrac t2+3\le\abs{\mathsf b_i(\tau)-\mathsf e_j(\tau)}$ ($\forall\tau,\ 0\le i,j\le m-1$) & (Q5) & none & (Q5); Part~XI, XIII \\
 (P26) & $w_j(\tau)\le X_{\flat\flat}(n)\,w_{j'}(\tau')$ ($1\le j,j'\le m$, $\tau,\tau'\in\Pl$) & (Q5) & (Z20) & (Q5); Part~XIII \\
 (P27) & $\mathsf u_0(\tau)-\mathsf v_0(\tau)\le2S_{\mathrm c}$ ($\tau$ not top) & (Q5) & none & (Q5); Part~VII, XIII, XIV \\
 (P28) & $\mathsf u_{k-1}(\tau)=\mathsf v_{k-2}(\tau)-\tfrac12$ ($\tau$ not top) & (Q5) & none & (Q5); Part~VII, XIII, XIV \\
@@ -427,7 +427,7 @@ tag & mathematical condition & (Q) group & twin in (Z) & Part~VI / consumers \\
 (P59) & $p_{de},p'_{de}$ split completely in $E$ ($[E:\Q]$ primes above) & (Q14) & none & (HA) in Part~VI; Part~XI \\
 (P60) & $p_{de}\ne g_i$ and $p'_{de}\ne g_i$ ($i=0,1$) & (Q14) & host (a4) & (Q14); Part~XI, XIII, XIV \\
 (P61) & $\log p_{de}\le\Lx$ and $\log p'_{de}\le\Lx$ & (Q14) & (Z22) & (Q14); Part~XIII \\
-(P62) & every level prime of host is split in $\Kd$ & (Q14) & none & (HA) in Part~VI; Part~VI, XIII \\
+(P62) & every level prime $p$ has host class \emph{split in $\Kd$} as in \cref{res:P0.S2.R04d}~\textup{(P62)}, including $p\nmid Q_S$ and $p\notin\{q,d\}$ & (Q14) & none & (HA) in Part~VI; Part~VI, XIII \\
 (P63) & $\log N(\mathfrak c_K)\le\Lx$ & (Q14) & none & (Q14); Part~XIII \\
 (P64) & $\prod_{\tau\in\Pl}\varphi_\tau(\zeta)^{\mathsf e_j(\tau)}=1$ ($0\le j\le m-1$, $\forall\zeta\in\mu(E)$; integral exponents) & (Q14) & none & (Q14); re-derived from (V10) \\
 (P65) & $N(\mathfrak c_K)\le C_{ccK}d$ & (Q14) & none & (Q14) \\
